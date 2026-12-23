@@ -13,9 +13,9 @@ struct Index_141031CD0
     bool operator==(const Index_141031CD0& t) const { return nValue == t.nValue; }
     bool Valid() const;
 };
-extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
-inline bool Index_141031CD0::Valid() const { return !(*this == g_0000000141D38140); }
+inline bool Index_141031CD0::Valid() const { return !(*this == (*(Index_141031CD0*)&g_0000000141D38140)); }
 
 typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
@@ -151,7 +151,7 @@ struct Array_140FBD460
         const Index_141031CD0 t(nSize);
         const unsigned int& nIndex = t.nValue;
         if (nIndex >= nCapacity && !Reserve(nIndex + 1))
-            return g_0000000141D38140;
+            return (*(Index_141031CD0*)&g_0000000141D38140);
         nSize = nIndex + 1;
         Entry_140FBD770* pSlot = &pData[nIndex];
         if (pSlot)
@@ -214,7 +214,7 @@ __forceinline bool Take(Table_140FBD770* pThis, TypeId_140FBD460 tType, unsigned
         {
             nFound = Index_141031CD0(i);
             if (pEntry->nSize < nNeed && !pEntry->Grow(nNeed))
-                nFound = g_0000000141D38140;
+                nFound = (*(Index_141031CD0*)&g_0000000141D38140);
             break;
         }
     }

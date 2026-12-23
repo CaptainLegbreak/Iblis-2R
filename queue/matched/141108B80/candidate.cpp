@@ -103,7 +103,7 @@ struct Metadata_141108B80
 
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
-extern const char g_00000001417D9AD8[];   // 0x00000001417D9AD8
+extern void* g_00000001417D9AD8[];   // 0x00000001417D9AD8
 
 struct IMessage_141108B80
 {
@@ -183,7 +183,7 @@ struct Message_00000001411EA160
     Message_000000014119D330* f_20;             // 0x20
     Message_00000001411765B0* f_28;             // 0x28
 
-    __forceinline Message_00000001411EA160() : pVtbl((void**)g_00000001417D9AD8)
+    __forceinline Message_00000001411EA160() : pVtbl((void**)((const char*)g_00000001417D9AD8))
     {
         nCachedSize = 0;
         f_18 = nullptr;
@@ -224,7 +224,7 @@ struct Request_141108B80 : Message_00000001411EA160
 {
     __forceinline ~Request_141108B80()
     {
-        pVtbl = (void**)g_00000001417D9AD8;
+        pVtbl = (void**)((const char*)g_00000001417D9AD8);
         if ((void*)this != Message_1411E99D0::default_instance_)
         {
             if (f_18)
@@ -248,7 +248,7 @@ struct Kept_141108B80
     void* f_20;                                 // 0x20
     unsigned long long f_28;                    // 0x28
 
-    Kept_141108B80(const Message_00000001411EA160& from) : pVtbl((void**)g_00000001417D9AD8), internal_metadata(nullptr)
+    Kept_141108B80(const Message_00000001411EA160& from) : pVtbl((void**)((const char*)g_00000001417D9AD8)), internal_metadata(nullptr)
     {
         has_bits = 0;
         nCachedSize = 0;

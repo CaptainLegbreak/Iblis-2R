@@ -529,13 +529,13 @@ extern const char g_00000001417D98F8[];   // 0x00000001417D98F8
 extern char g_00000001417D9F18[];   // 0x00000001417D9F18
 extern const char g_00000001417D9B70[];   // 0x00000001417D9B70
 extern char g_00000001417DA2A8[];   // 0x00000001417DA2A8
-extern const char g_00000001417DA508[];   // 0x00000001417DA508
+extern void* g_00000001417DA508[];   // 0x00000001417DA508
 extern char g_00000001417D97C8[];   // 0x00000001417D97C8
-extern const char g_00000001417D9730[];   // 0x00000001417D9730
-extern char g_00000001417DA210[];   // 0x00000001417DA210
-extern const char g_00000001417D9AD8[];   // 0x00000001417D9AD8
+extern void* g_00000001417D9730[];   // 0x00000001417D9730
+extern const char g_00000001417DA210[];   // 0x00000001417DA210
+extern void* g_00000001417D9AD8[];   // 0x00000001417D9AD8
 extern char g_00000001417D93A0[];   // 0x00000001417D93A0
-extern const char g_00000001417D9308[];   // 0x00000001417D9308
+extern void* g_00000001417D9308[];   // 0x00000001417D9308
 extern void* g_00000001417D9600[];   // 0x00000001417D9600
 extern const char g_00000001417D9E80[];   // 0x00000001417D9E80
 extern const char g_00000001417D9C08[];   // 0x00000001417D9C08
@@ -841,7 +841,7 @@ struct Object13_1411DF310
     void* p28;
     Object13_1411DF310()
     {
-        pVtbl = g_00000001417DA508;
+        pVtbl = (const char*)g_00000001417DA508;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -886,7 +886,7 @@ struct Object15_1411DF310
     void* p28;
     Object15_1411DF310()
     {
-        pVtbl = g_00000001417D9730;
+        pVtbl = (const char*)g_00000001417D9730;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -907,7 +907,7 @@ struct Object16_1411DF310
     void* p20;
     Object16_1411DF310()
     {
-        pVtbl = g_00000001417DA210;
+        pVtbl = (char*)g_00000001417DA210;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -928,7 +928,7 @@ struct Object17_1411DF310
     void* p28;
     Object17_1411DF310()
     {
-        pVtbl = g_00000001417D9AD8;
+        pVtbl = (const char*)g_00000001417D9AD8;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -972,7 +972,7 @@ struct Object19_1411DF310
     void* p28;
     Object19_1411DF310()
     {
-        pVtbl = g_00000001417D9308;
+        pVtbl = (const char*)g_00000001417D9308;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

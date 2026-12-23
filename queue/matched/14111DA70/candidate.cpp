@@ -1,7 +1,7 @@
 unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417E3C48[];   // 0x00000001417E3EA8
-extern void* g_00000001417BF6D0[];   // 0x00000001417BF4C0
+extern const char g_00000001417E3EA8[];   // 0x00000001417E3EA8
+extern void* g_00000001417BF4C0[];   // 0x00000001417BF4C0
 
 struct Value_1412416D0
 {
@@ -29,7 +29,7 @@ struct Event14111DAF0
 __forceinline void CopyBound_14111DAF0(Bound_14111DAF0* pTo, const Bound_14111DAF0* pFrom)
 {
     Value_1412416D0* pValue = &pTo->tValue;
-    pValue->pVtable = (void**)g_00000001417E3C48;
+    pValue->pVtable = (void**)g_00000001417E3EA8;
     pValue->p08 = nullptr;
     pValue->p10 = nullptr;
     pValue->p18 = nullptr;
@@ -46,6 +46,6 @@ Event14111DAF0* sub_000000014111DA70(Event14111DAF0* pEvent, const Bound_14111DA
 {
     pEvent->pVTable = g_0000000141717548;
     CopyBound_14111DAF0(&pEvent->tBound, pSource);
-    pEvent->pVTable = g_00000001417BF6D0;
+    pEvent->pVTable = g_00000001417BF4C0;
     return pEvent;
 }

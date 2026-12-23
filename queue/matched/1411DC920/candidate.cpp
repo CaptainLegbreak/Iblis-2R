@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417CE4C0[];   // 0x00000001417CE4C0
+extern char g_00000001417CE4C0[];   // 0x00000001417CE4C0
 
 // A protobuf message with five pointer-sized fields.
 struct Msg_1411DC920

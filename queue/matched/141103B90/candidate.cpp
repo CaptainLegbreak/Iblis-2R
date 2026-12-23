@@ -7,7 +7,7 @@ struct Inner_141103B90
 };
 
 // A message used as a hash key: its nested pair and an id.
-struct Key_141103B90
+struct Message
 {
     char pad00[0x18];                       // 0x00
     Inner_141103B90* pInner;                // 0x18
@@ -16,13 +16,13 @@ struct Key_141103B90
     const Inner_141103B90& Inner() const;
 };
 
-extern Key_141103B90* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs the message type's default instance, seen here as the key message
 
 // The nested pair, or the default instance's when it is not set.
-inline const Inner_141103B90& Key_141103B90::Inner() const
+inline const Inner_141103B90& Message::Inner() const
 {
-    return pInner ? *pInner : *g_0000000141E0F9B8->pInner;
+    return pInner ? *pInner : *ChannelId_default_instance_->pInner;
 }
 
 inline unsigned long long Mix_141103B90(unsigned long long k)
@@ -50,12 +50,12 @@ inline unsigned long long HashInner_141103B90(const Inner_141103B90& tInner)
 
 struct KeyHash_141103B90
 {
-    unsigned long long operator()(const Key_141103B90& tKey) const;
+    unsigned long long operator()(const Message& tKey) const;
 };
 
 // Hashes the key's id, then its nested pair, combined boost-style.
 // 0x0000000141103B90
-unsigned long long KeyHash_141103B90::operator()(const Key_141103B90& tKey) const
+unsigned long long KeyHash_141103B90::operator()(const Message& tKey) const
 {
     unsigned long long nSeed = 0;
     Combine_141103B90(nSeed, Mix_141103B90(tKey.nId));

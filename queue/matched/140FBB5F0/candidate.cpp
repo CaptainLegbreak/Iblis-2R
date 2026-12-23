@@ -1,12 +1,12 @@
 extern "C" long _InterlockedExchangeAdd(long volatile* p, long v);
 #pragma intrinsic(_InterlockedExchangeAdd)
-typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
-extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs the hook and this fallback are called with the same (pointer, 0) pair here; edx is zeroed for both
 void sub_00000001407ECCF0(void* pMember);   // 0x00000001407ECCF0
 extern const char g_00000001417560E8[];   // 0x00000001417560E8
-extern const void* g_00000001417B91B8[];   // 0x00000001417B91B8
+extern const void* const g_00000001417B91B8[];   // 0x00000001417B91B8
 
 inline void Free_140FBB5F0(void* pMemory)
 {
@@ -66,7 +66,7 @@ struct Object_140FBB5F0
 // 0x0000000140FBB5F0
 void sub_0000000140FBB5F0(Object_140FBB5F0* pThis)
 {
-    pThis->pVtbl = g_00000001417B91B8;
+    pThis->pVtbl = (const void**)g_00000001417B91B8;
     pThis->t88.~Buffer_140FBB5F0();
     pThis->t78.~Buffer_140FBB5F0();
     pThis->t68.~Buffer_140FBB5F0();

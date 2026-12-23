@@ -32,13 +32,13 @@ struct Owned_0000000140C18100
 };
 
 // A generated message: vtable, metadata and has-bits, and an owned submessage.
-struct Message_0000000140C18100
+struct Message
 {
     const void* pVtbl;                      // 0x00
     char aMembers[0x10];                    // 0x08
     Owned_0000000140C18100* pOwned;         // 0x18
 };
-extern Message_0000000140C18100* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -58,7 +58,7 @@ struct Object_141125CF0
 {
     const void* pVtbl;                      // 0x000
     char aPad008[0x08];
-    Message_0000000140C18100 tMessage;      // 0x010
+    Message tMessage;      // 0x010
     char aPad030[0x08];
     OwnedString_141125CF0 tFirst;           // 0x038
     OwnedString_141125CF0 tSecond;          // 0x060
@@ -102,9 +102,9 @@ void sub_0000000141125CF0(Object_141125CF0* pThis)
         char* pData = pThis->tFirst.pData;
         sub_0000000140BB4BD0()->Free(pData);
     }
-    Message_0000000140C18100* pMessage = &pThis->tMessage;
+    Message* pMessage = &pThis->tMessage;
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pMessage != g_0000000141E0F9B8)
+    if (pMessage != ChannelId_default_instance_)
     {
         pMessage->pVtbl = g_00000001417CE390;
         if (pMessage->pOwned)

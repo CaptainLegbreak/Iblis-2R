@@ -35,7 +35,7 @@ void sub_0000000140900760(Map_140900760* pMap);   // 0x0000000140900760
 void sub_00000001410F41A0(Array_1410F41A0* pArray);   // 0x00000001410F41A0
 void sub_00000001410F4430(Array_1410F4430* pArray);   // 0x00000001410F4430
 extern char g_00000001417BFB78[];   // 0x00000001417BFB78
-extern char g_00000001417BFE40[];   // 0x00000001417BFE40
+extern const char g_00000001417BFE40[];   // 0x00000001417BFE40
 
 struct Object_14111ECB0
 {
@@ -54,7 +54,7 @@ Object_14111ECB0* sub_000000014111ECB0(Object_14111ECB0* pThis, unsigned nFlags)
     pThis->pVtbl = g_00000001417BFB78;
     DeleteCriticalSection((_RTL_CRITICAL_SECTION*)pThis->aLock);
     sub_0000000140900760((Map_140900760*)pThis->aMember);
-    pThis->pVtbl = g_00000001417BFE40;
+    pThis->pVtbl = (char*)g_00000001417BFE40;
     sub_00000001410F41A0((Array_1410F41A0*)pThis->aItems);
     sub_00000001410F4430((Array_1410F4430*)pThis->aItems);
     if (nFlags & 1)

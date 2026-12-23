@@ -12,7 +12,7 @@ struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
-extern const char g_00000001417D2968[];   // 0x00000001417D2968
+extern void* g_00000001417D2968[];   // 0x00000001417D2968
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct Message141103020
@@ -25,7 +25,7 @@ struct Message141103020
 
     ~Message141103020()
     {
-        pVtbl = g_00000001417D2968;
+        pVtbl = (const char*)g_00000001417D2968;
         sub_0000000140724520((Array_140724520*)tList1);
         sub_0000000140724520((Array_140724520*)tList0);
         sub_0000000140A7CCF0(&pMetadata);

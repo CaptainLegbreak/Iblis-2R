@@ -94,7 +94,7 @@ struct Function_14008F8C0
     }
 };
 
-extern char g_00000001417D9270[];   // 0x00000001417D9270
+extern const char g_00000001417D9270[];   // 0x00000001417D9270
 
 // The protobuf message the job carries.
 struct Message_14110AF90
@@ -106,7 +106,7 @@ struct Message_14110AF90
     void* p18;                                  // 0x18
     void* p20;                                  // 0x20
 
-    Message_14110AF90(const Message_14110AF90& tOther) : pVtbl((void**)g_00000001417D9270), p08(nullptr), nHasBits(0), nCachedSize(0), p18(nullptr), p20(nullptr)
+    Message_14110AF90(const Message_14110AF90& tOther) : pVtbl((void**)((char*)g_00000001417D9270)), p08(nullptr), nHasBits(0), nCachedSize(0), p18(nullptr), p20(nullptr)
     {
         MergeFrom(tOther);
     }

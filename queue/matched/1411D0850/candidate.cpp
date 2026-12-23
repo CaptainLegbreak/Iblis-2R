@@ -43,7 +43,8 @@ extern void* g_0000000141E0FC48;   // 0x0000000141E0FC48
 extern void* GetFriendsOptions_reflection_;   // 0x0000000141F66AE8
 extern void* g_0000000141E0FC00;   // 0x0000000141E0FC00
 extern void* UserDescription_reflection_;   // 0x0000000141F66A90
-extern void* g_0000000141E0FBF0;   // 0x0000000141E0FBF0
+struct Inner;
+extern Inner* g_0000000141E0FBF0;   // 0x0000000141E0FBF0
 // iblis: differs a plain pointer global here; elsewhere it is the message class's static default_instance_
 extern void* ReceivedInvitation_reflection_;   // 0x0000000141F66B18
 extern void* g_0000000141E0FC40;   // 0x0000000141E0FC40
@@ -89,8 +90,8 @@ void sub_00000001411D0850()
         ((Deletable_1411D0850*)g_0000000141E0FC00)->DeletingDestructor(1);
     if (UserDescription_reflection_)
         ((Deletable_1411D0850*)UserDescription_reflection_)->DeletingDestructor(1);
-    if (g_0000000141E0FBF0)
-        ((Deletable_1411D0850*)g_0000000141E0FBF0)->DeletingDestructor(1);
+    if ((void*)g_0000000141E0FBF0)
+        ((Deletable_1411D0850*)((void*)g_0000000141E0FBF0))->DeletingDestructor(1);
     if (ReceivedInvitation_reflection_)
         ((Deletable_1411D0850*)ReceivedInvitation_reflection_)->DeletingDestructor(1);
     if (g_0000000141E0FC40)

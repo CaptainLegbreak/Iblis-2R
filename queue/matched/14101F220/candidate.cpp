@@ -5,10 +5,11 @@ void sub_00000001410234E0(OtherSpan_14101F220* pSpan);   // 0x00000001410234E0
 // iblis: differs the original keeps two separate calls to one address, as two folded instances of a template would; with one name the compiler merges them
 
 struct Index_14101F220 { int nValue; };
-extern Index_14101F220 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
 struct Id_14101F220 { int nValue; };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 
 struct Position_14101F220
@@ -116,7 +117,7 @@ inline Index_14101F220 FindId_14101F220(const Table_14101F220* pTable, Id_14101F
                 return Index_14101F220{(int)i};
         }
     }
-    return g_0000000141D38140;
+    return (*(Index_14101F220*)&g_0000000141D38140);
 }
 
 // Finds the nearest point of the sampler's shape for each position, within that position's radius, and writes its
@@ -131,14 +132,14 @@ void sub_000000014101F220(Span_14101F220<Value_14101F220>* pOut, const Samplers_
     }
     const Descriptor_14101F220* pDescriptor = pSamplers->pLayer->pDescriptor;
     Id_14101F220 nId = pSamplers->pIds[nSampler];
-    if (pDescriptor && g_0000000141EBB498 == pDescriptor->pClass->nId)
+    if (pDescriptor && (*(int*)&g_0000000141EBB498) == pDescriptor->pClass->nId)
     {
         const Shape_14101F220* pShape = pDescriptor->pShape;
         if (pShape)
         {
             void* pTransforms = pDescriptor->pResource->GetTransforms();
             Index_14101F220 nIndex = FindId_14101F220(pDescriptor->pResource->GetTable(), nId);
-            if (nIndex.nValue != g_0000000141D38140.nValue)
+            if (nIndex.nValue != (*(Index_14101F220*)&g_0000000141D38140).nValue)
             {
                 Value_14101F220* pTo = pOut->pData;
                 Value_14101F220* const pEnd = pOut->End();

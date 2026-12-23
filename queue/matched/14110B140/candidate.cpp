@@ -120,7 +120,7 @@ struct Callback_14110B140
     }
 };
 
-extern char g_00000001417D9270[];   // 0x00000001417D9270
+extern const char g_00000001417D9270[];   // 0x00000001417D9270
 
 // The protobuf message the job carries.
 struct IMessage_141232150
@@ -132,7 +132,7 @@ struct IMessage_141232150
     void* p18;                                  // 0x18
     void* p20;                                  // 0x20
 
-    IMessage_141232150(const IMessage_141232150& tOther) : pVtbl((void**)g_00000001417D9270), p08(nullptr), nHasBits(0), nCachedSize(0), p18(nullptr), p20(nullptr)
+    IMessage_141232150(const IMessage_141232150& tOther) : pVtbl((void**)((char*)g_00000001417D9270)), p08(nullptr), nHasBits(0), nCachedSize(0), p18(nullptr), p20(nullptr)
     {
         MergeFrom(tOther);
     }
@@ -196,7 +196,7 @@ struct EntityId_14110B140
 };
 
 struct Result_14110B140 { unsigned int nCode; };
-extern const Result_14110B140 g_00000001416D2B74;   // 0x00000001416D2B74
+extern const int g_00000001416D2B74;   // 0x00000001416D2B74
 
 struct ResultCallback_14110B140
 {
@@ -245,7 +245,7 @@ void Owner_14110B140::sub_000000014110B140(const IMessage_141232150& tMessage, C
     LeaveCriticalSection((_RTL_CRITICAL_SECTION*)tSection);
     if (bIdle)
     {
-        ((ResultCallback_14110B140*)tCallback.Get())->Invoke(&g_00000001416D2B74);
+        ((ResultCallback_14110B140*)tCallback.Get())->Invoke((const Result_14110B140*)&g_00000001416D2B74);
     }
     else
     {

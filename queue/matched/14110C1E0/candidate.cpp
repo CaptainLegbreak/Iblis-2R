@@ -1,7 +1,7 @@
 // 0x000000014110C1E0: destroys the holder: drops the shared reference, then runs the generated message's destructor in place.
 
 struct Owned;
-struct Object
+struct Message
 {
     const void* pVtbl;
     char aMembers[0x10];
@@ -14,7 +14,7 @@ struct Owned
 };
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
-extern Object* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -26,7 +26,7 @@ struct Shared_14110C1E0
 
 struct Bound_14110C1E0
 {
-    Object tMessage;                        // 0x00
+    Message tMessage;                        // 0x00
     Shared_14110C1E0* pShared;              // 0x28
 };
 
@@ -38,10 +38,10 @@ struct Holder_14110C1E0
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 
-__forceinline void DestroyMessage_14110C1E0(Object* pObject)
+__forceinline void DestroyMessage_14110C1E0(Message* pObject)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pObject != g_0000000141E0F9B8)
+    if (pObject != ChannelId_default_instance_)
     {
         pObject->pVtbl = g_00000001417CE390;
         if (pObject->pOwned)

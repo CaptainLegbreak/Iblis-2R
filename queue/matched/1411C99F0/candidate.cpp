@@ -202,7 +202,7 @@ static void* VersionInfo_default_instance_;   // 0x0000000141E0FBC0
 extern const char g_00000001417D4268[];   // 0x00000001417D4268
 extern char g_00000001417D3F60[];   // 0x00000001417D3F60
 static void* g_0000000141E0FBD0;   // 0x0000000141E0FBD0
-extern char g_00000001417D4300[];   // 0x00000001417D4300
+extern const char g_00000001417D4300[];   // 0x00000001417D4300
 static void* g_0000000141E0FBD8;   // 0x0000000141E0FBD8
 extern char g_00000001417D3FF8[];   // 0x00000001417D3FF8
 static void* g_0000000141E0FBA8;   // 0x0000000141E0FBA8
@@ -357,7 +357,7 @@ struct Object9_1411C99F0
     void* p18;
     Object9_1411C99F0()
     {
-        pVtbl = g_00000001417D4300;
+        pVtbl = (char*)g_00000001417D4300;
         p08 = nullptr;
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

@@ -1,5 +1,5 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417E4400[];   // 0x00000001417E4400
+extern void* g_00000001417E4400[];   // 0x00000001417E4400
 extern void* g_00000001417BF4F0[];   // 0x00000001417BF4F0
 
 struct String_140035890;
@@ -45,7 +45,7 @@ Callable_14111D1B0* sub_000000014111D1B0(const Callable_14111D1B0* pThis, Callab
     *pCount = 1;
     sub_00000001400781C0((Storage_1400781C0*)pCount, (Storage_1400781C0*)&pThis->nValue);
     Value_14111D1B0* pValue = &pWhere->tValue;
-    pValue->pVtable = g_00000001417E4400;
+    pValue->pVtable = (const char*)g_00000001417E4400;
     pValue->p08 = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;

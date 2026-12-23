@@ -39,7 +39,7 @@ inline void FreeBlock_1410E67A0(void* pMemory)
 }
 
 extern const char g_00000001417BD2C0[];   // 0x00000001417BD2C0
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 struct Object_1410E67A0
 {

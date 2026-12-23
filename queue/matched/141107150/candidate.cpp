@@ -196,7 +196,7 @@ struct EntityId_141107150
 };
 
 struct Result_141107150 { unsigned int nCode; };
-extern const Result_141107150 g_00000001416D2B74;   // 0x00000001416D2B74
+extern const int g_00000001416D2B74;   // 0x00000001416D2B74
 
 struct ResultCallback_141107150
 {
@@ -245,7 +245,7 @@ void Owner_141107150::sub_0000000141107150(const IMessage_1412318D0& tMessage, C
     LeaveCriticalSection((_RTL_CRITICAL_SECTION*)tSection);
     if (bIdle)
     {
-        ((ResultCallback_141107150*)tCallback.Get())->Invoke(&g_00000001416D2B74);
+        ((ResultCallback_141107150*)tCallback.Get())->Invoke((const Result_141107150*)&g_00000001416D2B74);
     }
     else
     {

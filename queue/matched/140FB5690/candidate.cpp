@@ -4,8 +4,8 @@
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-typedef void (*Free_140FB5690)(void* pMemory, int nFlags);
-extern Free_140FB5690 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
@@ -44,7 +44,7 @@ struct Holder_140FB5F50
 struct Object_0000000140FA2F70;
 void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F70
 
-extern const void* const g_00000001417B8B10[];   // 0x00000001417B8B10
+extern void const* g_00000001417B8B10[];   // 0x00000001417B8B10
 
 struct Object_140FB5690
 {
@@ -62,7 +62,7 @@ struct Object_140FB5690
 // 0x0000000140FB5690
 void sub_0000000140FB5690(Object_140FB5690* pThis)
 {
-    pThis->pVtable = g_00000001417B8B10;
+    pThis->pVtable = (const void* const*)g_00000001417B8B10;
     pThis->tRef178.~RefPtr_140FB5690();
     pThis->tHolder.Release();
     pThis->tRef158.~RefPtr_140FB5690();

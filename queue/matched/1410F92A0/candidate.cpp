@@ -227,7 +227,7 @@ struct Header_1410F92A0
     unsigned char pad00[0x18];
     Message_0000000141175800* pAddress;              // 0x18
 };
-extern Header_1410F92A0* g_0000000141E0F938;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 // iblis: differs the others only pass the pointer on; this one reads the address through it
 struct Text_1410F92A0
 {
@@ -268,7 +268,7 @@ void sub_000000014122E9A0(unsigned int nConnection, const String_14120A9B0& sTar
 // 0x00000001410F92A0
 void Client_1410F92A0::Start(const Header_1410F92A0& tHeader, const Text_1410F92A0& tText)
 {
-    tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *g_0000000141E0F938->pAddress);
+    tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *((Header_1410F92A0*)Identity_default_instance_)->pAddress);
     sub_0000000140069E00(aText, tText.pData, tText.nSize);
     IMessage_14122E9A0 tMessage;
     Payload_1413832F0 tHandler(Binder_1410F92A0(&Owner_1410F8E40::OnLoaded, this, tMessage));

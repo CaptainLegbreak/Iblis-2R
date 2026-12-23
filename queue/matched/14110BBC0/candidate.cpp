@@ -20,13 +20,13 @@ struct Owned_0000000140C18100
 };
 
 // A generated message: vtable, metadata and has-bits, and an owned submessage.
-struct Message_0000000140C18100
+struct Message
 {
     const void* pVtbl;                      // 0x00
     char aMembers[0x10];                    // 0x08
     Owned_0000000140C18100* pOwned;         // 0x18
 };
-extern Message_0000000140C18100* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -41,7 +41,7 @@ struct Shared_14110BBC0
 struct Node_14110BBC0
 {
     Node_14110BBC0* pNext;                  // 0x00
-    Message_0000000140C18100 tMessage;      // 0x08
+    Message tMessage;      // 0x08
     char aGap28[8];                         // 0x28
     Shared_14110BBC0* pShared;              // 0x30
 };
@@ -64,12 +64,12 @@ void sub_000000014110BBC0(Map_14110BBC0* pMap)
         while (pNode)
         {
             Node_14110BBC0* pNext = pNode->pNext;
-            Message_0000000140C18100* pMessage = &pNode->tMessage;
+            Message* pMessage = &pNode->tMessage;
             Shared_14110BBC0* pShared = pNode->pShared;
             if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
                 pShared->DeletingDestructor(1);
             // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-            if (pMessage != g_0000000141E0F9B8)
+            if (pMessage != ChannelId_default_instance_)
             {
                 pMessage->pVtbl = g_00000001417CE390;
                 if (pMessage->pOwned)

@@ -78,19 +78,19 @@ struct Metadata_00000001411C7CC0
     ~Metadata_00000001411C7CC0() { sub_0000000140A7CCF0(this); }
 };
 
-struct Message : Base_00000001411C7CC0
+struct Default_1411ACBE0 : Base_00000001411C7CC0
 {
     Metadata_00000001411C7CC0 tMetadata;            // 0x08
     char aUnk10[0x08];                              // 0x10
     ProtoString_1413B9650* pText;                   // 0x18
     IMessage_00000001411C7CC0* pChild;              // 0x20
-    ~Message();
+    ~Default_1411ACBE0();
 };
 
-extern Message* g_0000000141E0FB88;   // 0x0000000141E0FB88
+extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
 // iblis: differs the message's default instance, only compared by address here; typed as this message so the comparison needs no cast
 
-inline Message::~Message()
+inline Default_1411ACBE0::~Default_1411ACBE0()
 {
     ProtoString_1413B9650* pString = pText;
     if (pString == g_0000000141DEAF58)
@@ -106,12 +106,12 @@ inline Message::~Message()
             GetAllocator_00000001411C7CC0()->Free(pString);
         }
     }
-    if (this != g_0000000141E0FB88 && pChild)
+    if (this != Attribute_default_instance_ && pChild)
         pChild->DeletingDestructor(1);
 }
 
 // 0x00000001411C7CC0
-void sub_00000001411C7CC0(Message* pThis)
+void sub_00000001411C7CC0(Default_1411ACBE0* pThis)
 {
-    pThis->~Message();
+    pThis->~Default_1411ACBE0();
 }

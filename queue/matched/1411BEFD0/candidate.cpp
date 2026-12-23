@@ -121,7 +121,7 @@ static unsigned char* sub_0000000140713C40(int nField, const String_140713C40* p
     return pTarget + nSize;
 }
 
-struct Message_1411BEFD0
+struct Message
 {
     void* pVtbl;                                                // 0x00
     Metadata_1411BEFD0 tMetadata;                               // 0x08
@@ -141,13 +141,13 @@ struct Message_1411BEFD0
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
-extern Message_1411BEFD0* g_0000000141E0FB50;   // 0x0000000141E0FB50
+extern Message* g_0000000141E0FB50;   // 0x0000000141E0FB50
 // iblis: differs this is the message's default instance; the field reads need its type
 
 unsigned char* sub_00000001411C24E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411C24E0
 
 // 0x00000001411BEFD0
-unsigned char* Message_1411BEFD0::Serialize(unsigned char* pTarget)
+unsigned char* Message::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_00000001411C24E0(1, pFirst ? pFirst : g_0000000141E0FB50->pFirst, pTarget);

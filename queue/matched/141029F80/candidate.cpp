@@ -1,8 +1,9 @@
 struct Index_141029F80 { int nValue; };
-extern Index_141029F80 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
 struct Id_141029F80 { int nValue; };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 
 struct Position_141029F80
@@ -125,7 +126,7 @@ inline Index_141029F80 FindId_141029F80(const Table_141029F80* pTable, Id_141029
                 return Index_141029F80{(int)i};
         }
     }
-    return g_0000000141D38140;
+    return (*(Index_141029F80*)&g_0000000141D38140);
 }
 
 template <class T> struct W_141029F80 { T v; };
@@ -135,14 +136,14 @@ bool sub_0000000141029F80(Span_141029F80<Value_141029F80>* pOut, const Samplers_
     if (!pSamplers || !pSamplers->pLayer || !pSamplers->pUnknown08)
         return false;
     const Descriptor_141029F80* pDescriptor = pSamplers->pLayer->pDescriptor;
-    if (!pDescriptor || g_0000000141EBB498 != pDescriptor->pClass->nId)
+    if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
     const Shape_141029F80* pShape = pDescriptor->pShape;
     if (!pShape)
         return false;
     void* pTransforms = pDescriptor->pResource->GetTransforms();
     Index_141029F80 nIndex = FindId_141029F80(pDescriptor->pResource->GetTable(), nId);
-    if (nIndex.nValue == g_0000000141D38140.nValue)
+    if (nIndex.nValue == (*(Index_141029F80*)&g_0000000141D38140).nValue)
         return false;
     Value_141029F80 aValues[64];
     int aCounts[64];

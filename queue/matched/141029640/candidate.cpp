@@ -69,10 +69,11 @@ __forceinline void* operator_new_dummy() { return 0; }
 __forceinline void* operator new(unsigned long long, void* p, Here) noexcept { return p; }
 __forceinline void operator delete(void*, void*, Here) noexcept {}
 struct Index_141029640 { int nValue; };
-extern Index_141029640 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
 struct Id_141029640 { int nValue; };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 
 struct Position_141029640
@@ -185,7 +186,7 @@ inline Index_141029640 FindId_141029640(const Table_141029640* pTable, Id_141029
                 return Index_141029640{(int)i};
         }
     }
-    return g_0000000141D38140;
+    return (*(Index_141029640*)&g_0000000141D38140);
 }
 
 template <class T> struct W_141029640 { T v; };
@@ -195,14 +196,14 @@ bool sub_0000000141029640(Span_141029640<Value_141029640>* pOut, const Samplers_
     if (!pSamplers || !pSamplers->pLayer || !pSamplers->pUnknown08)
         return false;
     const Descriptor_141029640* pDescriptor = pSamplers->pLayer->pDescriptor;
-    if (!pDescriptor || g_0000000141EBB498 != pDescriptor->pClass->nId)
+    if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
     const Shape_141029640* pShape = pDescriptor->pShape;
     if (!pShape)
         return false;
     void* pTransforms = pDescriptor->pResource->GetTransforms();
     Index_141029640 nIndex = FindId_141029640(pDescriptor->pResource->GetTable(), nId);
-    if (nIndex.nValue == g_0000000141D38140.nValue)
+    if (nIndex.nValue == (*(Index_141029640*)&g_0000000141D38140).nValue)
         return false;
     Value_141029640 aValues[64];
     int aCounts[64];

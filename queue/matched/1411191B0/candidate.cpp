@@ -50,7 +50,7 @@ struct RepeatedField_Message
     RepeatedField_Message() : ppElements(nullptr), nCurrent(0), nAllocated(0), nTotal(0) {}
 };
 
-extern char g_00000001417D5408[];   // 0x00000001417D5408
+extern const char g_00000001417D5408[];   // 0x00000001417D5408
 
 // A generated protobuf (2.x) message.
 struct Message_00000001411D4940
@@ -67,7 +67,7 @@ struct Message_00000001411D4940
     unsigned long long f_50;                // 0x50
     unsigned long long f_58;                // 0x58
 
-    Message_00000001411D4940(const Message_00000001411D4940& tFrom) : pVtbl(g_00000001417D5408)
+    Message_00000001411D4940(const Message_00000001411D4940& tFrom) : pVtbl((char*)g_00000001417D5408)
     {
         SharedCtor();
         MergeFrom(tFrom);

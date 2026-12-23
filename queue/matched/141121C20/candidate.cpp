@@ -104,11 +104,11 @@ struct Response_141121C20
 
     const Message_0000000141175800& identity() const;
 };
-extern void* default_instance_;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 
 inline const Message_0000000141175800& Response_141121C20::identity() const
 {
-    return pIdentity != nullptr ? *pIdentity : *static_cast<const Response_141121C20*>(default_instance_)->pIdentity;
+    return pIdentity != nullptr ? *pIdentity : *static_cast<const Response_141121C20*>(Identity_default_instance_)->pIdentity;
 }
 
 struct Owner_141121130

@@ -8,8 +8,8 @@ struct Matrix_14104E650
     Unk140950E60Quat aRows[4];
 };
 
-typedef __declspec(align(16)) Matrix_14104E650 AlignedMatrix_14104E650;
-extern AlignedMatrix_14104E650 g_0000000142091C90;   // 0x0000000142091C90
+typedef __declspec(align(16)) Matrix_14104E650 Store_140FCB000;
+extern Store_140FCB000 g_0000000142091C90;   // 0x0000000142091C90
 // iblis: differs here the four 16-byte rows are read as one identity matrix, not as the store's header
 
 struct Value_140FCB4B0

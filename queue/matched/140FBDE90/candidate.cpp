@@ -24,12 +24,12 @@ inline IAllocator* GetAllocator()
 }
 
 void sub_00000001407E3030(void**); // 0x1407E3030
-using FreeHook_140FBDE90=void(*)(void*,int);
-extern FreeHook_140FBDE90 g_0000000141DE7278; // 0x141DE7278
+using Free_0000000140614050=void(*)(void*,int);
+extern Free_0000000140614050 g_0000000141DE7278; // 0x141DE7278
 extern const char g_00000001417B9230[]; // 0x1417B9230
 extern const char g_00000001417B9208[]; // 0x1417B9208
 // Non-original Win64 ABI adaptation: defaultfree consumes only pointerRCX; observed zeroRDX is passed explicitly without altering its canonical declaration.
-inline void Release_140FBDE90(void*p,int size){auto release=g_0000000141DE7278;if(release)release(p,size);else reinterpret_cast<FreeHook_140FBDE90>(sub_00000001407E3030)(p,size);}
+inline void Release_140FBDE90(void*p,int size){auto release=g_0000000141DE7278;if(release)release(p,size);else reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(p,size);}
 struct Held_140FBDE90{virtual void Destroy(int);};
 struct Object_140FBDE90{const void*vtbl;void*pad;Held_140FBDE90*held;~Object_140FBDE90(){vtbl=g_00000001417B9230;auto p=held;if(p){p->Destroy(0);Release_140FBDE90(p,0);}vtbl=g_00000001417B9208;}};
 // non-original: inferred deleting-dtor and named engine delete adapter.

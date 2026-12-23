@@ -150,19 +150,21 @@ struct Steam_141100EA0
     char pad00[0x80];
     void** (*pfnContextInit)(void* pContextData);   // 0x80
 };
-extern Steam_141100EA0* g_0000000141F40E20;   // 0x0000000141F40E20
+struct sub_00000001407B6C00_ClientPtr;
+extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E20
 // iblis: differs the Steam client table, seen here through its context-init entry at +0x80
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
-extern void* g_000000014198BDF8[];   // 0x000000014198BDF8
+struct Context_140145EC0;
+extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
 // iblis: differs others name the fields of the context
 __forceinline void** SteamContext()
 {
-    if (g_0000000141F40E20)
+    if ((*(Steam_141100EA0**)&g_0000000141F40E20))
     {
-        void** (*pfnContextInit)(void* pContextData) = g_0000000141F40E20->pfnContextInit;
+        void** (*pfnContextInit)(void* pContextData) = (*(Steam_141100EA0**)&g_0000000141F40E20)->pfnContextInit;
         return pfnContextInit(g_000000014198BDE8);
     }
-    return g_000000014198BDF8;
+    return ((void**)&g_000000014198BDF8);
 }
 struct String_140095090;
 struct Map_140095090;

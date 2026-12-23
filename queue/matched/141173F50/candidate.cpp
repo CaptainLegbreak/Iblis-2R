@@ -298,7 +298,7 @@ static void* g_0000000141E0F8A0;   // 0x0000000141E0F8A0
 extern const char g_00000001417CBA20[];   // 0x00000001417CBA20
 static void* RAFInfo_default_instance_;   // 0x0000000141E0F830
 extern const char g_00000001417CB790[];   // 0x00000001417CB790
-extern const char g_00000001417D4268[];   // 0x00000001417CB230
+extern const char g_00000001417CB230[];   // 0x00000001417CB230
 extern const char g_00000001417CB580[];   // 0x00000001417CB580
 static void* g_0000000141E0F888;   // 0x0000000141E0F888
 extern const char g_00000001417CB988[];   // 0x00000001417CB988
@@ -877,7 +877,7 @@ struct Object24_141173F50
     void* p18;
     Object24_141173F50()
     {
-        pVtbl = g_00000001417D4268;
+        pVtbl = g_00000001417CB230;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

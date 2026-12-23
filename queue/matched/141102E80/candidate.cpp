@@ -95,7 +95,7 @@ struct Function_14008F8C0
 
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-extern const char g_00000001417D2968[];   // 0x00000001417D2968
+extern void* g_00000001417D2968[];   // 0x00000001417D2968
 struct Repeated_141102E80
 {
     void* pElements;                                // 0x00
@@ -114,7 +114,7 @@ struct Message_00000001411C3C30
     Repeated_141102E80 f_18;                                // 0x18
     Repeated_141102E80 f_30;                                // 0x30
 
-    __forceinline Message_00000001411C3C30(const Message_00000001411C3C30& t) : pVtable(g_00000001417D2968), internal_metadata(nullptr)
+    __forceinline Message_00000001411C3C30(const Message_00000001411C3C30& t) : pVtable((const char*)g_00000001417D2968), internal_metadata(nullptr)
     {
         nCachedSize = 0;
         memset(has_bits, 0, sizeof(has_bits));

@@ -1,7 +1,7 @@
 // Builds a callable from its bound captures: a protobuf message that starts empty and merges the source's,
 // followed by a counted value that starts at 1 and is then copied.
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417E8660[];   // 0x00000001417E8660
+extern void* g_00000001417E8660[];   // 0x00000001417E8660
 extern void* g_00000001417BFDD0[];   // 0x00000001417BFDD0
 
 struct Message_0000000141260FD0
@@ -22,7 +22,7 @@ struct Bound_141125400
 
     void CopyFrom(const Bound_141125400& other)
     {
-        tMessage.pVtbl = g_00000001417E8660;
+        tMessage.pVtbl = (const char*)g_00000001417E8660;
         tMessage.p08 = 0;
         tMessage.p10 = 0;
         tMessage.p18 = 0;

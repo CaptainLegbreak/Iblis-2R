@@ -56,19 +56,19 @@ struct Owned_1411BF450
 };
 
 // A generated message with an owned submessage and one string field.
-struct Message_1411BF450 : Base_1411BF450
+struct Message_1411BF9E0 : Base_1411BF450
 {
     Owned_1411BF450* pOwned;                // 0x18
     ProtoString_1413B9650* pString20;       // 0x20
 
-    ~Message_1411BF450();
+    ~Message_1411BF9E0();
 };
-extern Message_1411BF450* g_0000000141E0FB48;   // 0x0000000141E0FB48
+extern Message_1411BF9E0* g_0000000141E0FB48;   // 0x0000000141E0FB48
 // iblis: differs the default instance of this message, compared with the object being destroyed
 
 // Deletes the string unless it is the shared empty one, and the owned submessage unless this is the default instance.
 // 0x00000001411BF450
-Message_1411BF450::~Message_1411BF450()
+Message_1411BF9E0::~Message_1411BF9E0()
 {
     // non-original: the class's vtable store, written once per branch so it stays after the first string check
     if (pString20 != g_0000000141DEAF58)

@@ -95,7 +95,7 @@ struct Function_14008F8C0
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 
 struct Message_0000000141175800
@@ -118,7 +118,7 @@ struct Message_0000000141175800
     {
         pVtbl = g_00000001417CBD98;
         sub_0000000140A7CCF0(&internal_metadata);
-        pVtbl = (void**)g_000000014176C5F0;
+        pVtbl = (void**)((char*)g_000000014176C5F0);
     }
     void MergeFrom(const Message_0000000141175800& from);   // 0x0000000141175800
 };

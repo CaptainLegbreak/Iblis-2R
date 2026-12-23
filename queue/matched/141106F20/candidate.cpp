@@ -18,20 +18,20 @@ struct Owned
 {
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
-struct Object
+struct Deletable_0000000140714120
 {
     const void* pVtbl;
     char aMembers[0x10];
     struct Owned* pOwned;   // 0x18
 };
 extern void* g_00000001417DB660[];   // 0x00000001417DB660
-extern Object* g_0000000141E0FDE8;   // 0x0000000141E0FDE8
+extern Deletable_0000000140714120* g_0000000141E0FDE8;   // 0x0000000141E0FDE8
 // iblis: differs the default instance of this message, compared with the message being destroyed
 
 struct Holder_141106F20
 {
     void* pUnused00;                        // 0x00
-    Object tMessage;                        // 0x08
+    Deletable_0000000140714120 tMessage;                        // 0x08
     Tagged14005F1C0 tSlot;                  // 0x28
 };
 
@@ -46,7 +46,7 @@ void sub_0000000141106F20(Holder_141106F20* pObject)
         pHeld->Destroy(0);
         sub_000000014005F1C0(&pObject->tSlot);
     }
-    Object* pMessage = &pObject->tMessage;
+    Deletable_0000000140714120* pMessage = &pObject->tMessage;
     if (pMessage != g_0000000141E0FDE8)
     {
         pMessage->pVtbl = g_00000001417DB660;

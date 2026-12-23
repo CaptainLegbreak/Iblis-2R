@@ -16,7 +16,7 @@ inline void FreeMemory_1410F3C00(void* pMemory)
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140069CC0;
 void sub_0000000140069CC0(Array_140069CC0* pMember);   // 0x0000000140069CC0
-extern const char g_00000001417CC7D0[];   // 0x00000001417CC7D0
+extern char g_00000001417CC7D0[];   // 0x00000001417CC7D0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct MessageBase_1410F3C00

@@ -30,8 +30,8 @@ template<class T, class I> __forceinline T& AtM(T* p, I i) { AtS<T> s; s.b = p; 
 template<class T, class I> __forceinline T& AtN(T* p, I i) { T* const* pp = &p; const I* pi = &i; return (*pp)[*pi]; }
 template<class T, class I> __forceinline T& AtO(T* p, I i) { AtS<T> s; s.b = p; const AtS<T>* r = &s; return *(T*)((unsigned long long)i * sizeof(T) + (unsigned long long)r->b); }
 template<class T, class I> __forceinline T& AtR(T* p, I i) { AtS<T> s; s.b = p; T*& r = s.b; return r[i]; }
-typedef void (*Free_000000014108E6A0)(void* pMemory, int nFlags);
-extern Free_000000014108E6A0 g_0000000141DE7278;      // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;      // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags); // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 

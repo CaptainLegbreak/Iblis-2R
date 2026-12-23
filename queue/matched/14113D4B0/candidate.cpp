@@ -8,18 +8,18 @@ struct Message_000000014128A660
     virtual void Slot10();
     virtual void Clear();                   // 0x18
 };
-struct Config_14113D4B0
+struct Deletable_000000014128B270
 {
     char aUnk00[0x18];
     Message_000000014128A660* pSettings;          // 0x18
     int nKeep;                              // 0x20
 };
-extern Config_14113D4B0* g_0000000141E10380;   // 0x0000000141E10380
+extern Deletable_000000014128B270* LogonCompleteNotification_default_instance_;   // 0x0000000141E10380
 // iblis: differs the configuration message's default instance, read here for its settings field
 struct Handler_14113D4B0
 {
     virtual void Slot00();
-    virtual void Apply(void* pContext, const Config_14113D4B0* pConfig);   // 0x08
+    virtual void Apply(void* pContext, const Deletable_000000014128B270* pConfig);   // 0x08
 };
 struct Slot_14113D4B0
 {
@@ -42,14 +42,14 @@ struct Owner_14113D4B0
     Message_000000014128A660 tSettings;           // 0xC0
 };
 // 0x000000014113D4B0
-void sub_000000014113D4B0(Owner_14113D4B0* pThis, void* pContext, const Config_14113D4B0* pConfig)
+void sub_000000014113D4B0(Owner_14113D4B0* pThis, void* pContext, const Deletable_000000014128B270* pConfig)
 {
     if (!pConfig->nKeep)
     {
         const Message_000000014128A660* pFrom = pConfig->pSettings;
         Message_000000014128A660* pTarget = &pThis->tSettings;
         if (!pFrom)
-            pFrom = g_0000000141E10380->pSettings;
+            pFrom = LogonCompleteNotification_default_instance_->pSettings;
         if (pFrom != pTarget)
         {
             pTarget->Clear();

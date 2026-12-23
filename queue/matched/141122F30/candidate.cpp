@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417D5A60[];   // 0x00000001417D5A60
+extern void* g_00000001417D5A60[];   // 0x00000001417D5A60
 
 struct Metadata_141122F30
 {
@@ -55,7 +55,7 @@ struct Msg_141122F30
     Repeated_141122F30 tItems;          // 0x18
     int nValue;                         // 0x30
 
-    Msg_141122F30() : pVtbl(g_00000001417D5A60)
+    Msg_141122F30() : pVtbl((const char*)g_00000001417D5A60)
     {
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

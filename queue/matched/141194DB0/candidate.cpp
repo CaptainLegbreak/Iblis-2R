@@ -155,7 +155,7 @@ inline void LogMessage_ProtoMerge::Finish()
 
 struct Value_1410ED3D0;
 struct Owner_1410ED3D0;
-struct Owner_194F40;
+struct Message_141196B40;
 
 Value_1410ED3D0* sub_00000001410ED3D0(Owner_1410ED3D0* pThis);   // 0x00000001410ED3D0
 struct SubMerge_1411943E0
@@ -163,7 +163,7 @@ struct SubMerge_1411943E0
     void MergeFrom(const void* pFrom);   // 0x00000001411943E0
 };
 
-extern Owner_194F40* FieldOperation_default_instance_;   // 0x0000000141E0F948
+extern Message_141196B40* FieldOperation_default_instance_;   // 0x0000000141E0F948
 
 struct Default_141E0F948
 {

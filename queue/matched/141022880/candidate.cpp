@@ -125,7 +125,8 @@ struct Id_14101E9F0
 {
     unsigned int n;
 };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only its 32-bit id is read here
 
 struct Position_141027730
@@ -477,7 +478,7 @@ static __declspec(noinline) bool sub_0000000140FBD770(Table_140FBD770* pThis, Ty
     }
     return false;
 }
-extern TypeId_140FBD460 g_0000000141EBB278;   // 0x0000000141EBB278
+extern int g_0000000141EBB278;   // 0x0000000141EBB278
 // iblis: differs the type id is a one-member struct here, as the two functions that take it need it
 struct Context_1410230E0
 {
@@ -495,7 +496,7 @@ __forceinline Cache_1410230E0* GetCache(Context_1410230E0* pContext, unsigned in
     if (nRanks)
     {
         const unsigned int nSize = Cache_1410230E0::GetSize(nCount, nRanks);
-        const TypeId_140FBD460 nType = g_0000000141EBB278;
+        const TypeId_140FBD460 nType = (*(TypeId_140FBD460*)&g_0000000141EBB278);
         if (!sub_0000000140FBD770(pContext->pTable, nType, nSize, &tResult, -1) && sub_0000000140FBD460(pContext->pTable, nType, nSize, &tResult, -1))
         {
             Cache_1410230E0* pCache = (Cache_1410230E0*)tResult.pData;
@@ -600,7 +601,7 @@ bool sub_0000000141022880(Span_141027730<V1>* pOut, const Table_14101E9F0* pTabl
     if (!pTable || !pTable->pLayer || !pTable->p08)
         return false;
     const Descriptor_141027730* pDescriptor = pTable->pLayer->pDescriptor;
-    if (!pDescriptor || g_0000000141EBB498 != pDescriptor->pClass->nId)
+    if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
     const Handles_141031CD0* pHandles = pDescriptor->pHandles;
     if (!pHandles)

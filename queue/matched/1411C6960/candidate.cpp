@@ -46,7 +46,7 @@ extern Default_1411ACBE0* g_0000000141E0FB90;   // 0x0000000141E0FB90
 extern Plain_1411C6960* g_0000000141F66990;   // 0x0000000141F66990
 extern Default_1411ACBE0* g_0000000141F669A8;   // 0x0000000141F669A8
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
-extern Default_1411ACBE0* default_instance_;   // 0x0000000141E0FB88
+extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
 extern Default_1411ACBE0* g_0000000141F66998;   // 0x0000000141F66998
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern Default_1411ACBE0* g_0000000141E0FB98;   // 0x0000000141E0FB98
@@ -60,7 +60,7 @@ void sub_00000001411C6960()
     delete g_0000000141E0FB90;
     delete g_0000000141F66990;
     delete g_0000000141F669A8;
-    delete default_instance_;
+    delete Attribute_default_instance_;
     delete g_0000000141F66998;
     delete g_0000000141E0FB98;
     delete g_0000000141F66988;

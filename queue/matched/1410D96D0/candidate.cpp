@@ -6,16 +6,16 @@
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedIncrement)
 
-typedef void* (*AllocHook_1410D96D0)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
-extern AllocHook_1410D96D0 g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
-typedef void (*Free_1410D96D0)(void* pMemory, int nFlags);
-extern Free_1410D96D0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, since it stands in for the hook
-typedef void* (*Realloc_1410D96D0)(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);
-extern Realloc_1410D96D0 g_0000000141DE7260;   // 0x0000000141DE7260
+typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);
+extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 // iblis: differs called the way the reallocation hook is called, since it stands in for the hook
 extern int g_0000000141D38140;   // 0x0000000141D38140

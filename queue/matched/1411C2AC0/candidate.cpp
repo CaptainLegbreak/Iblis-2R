@@ -22,7 +22,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417F1000[];   // 0x00000001417F1000
+extern void* g_00000001417F1000[];   // 0x00000001417F1000
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 struct ProtoString_1413B9650;
 // the shared empty string
@@ -50,7 +50,7 @@ struct Message_1411C2AC0
     void* n28;
 
     Message_1411C2AC0()
-        : pVtbl(g_00000001417F1000)
+        : pVtbl((const char*)g_00000001417F1000)
     {
         SharedCtor();
     }

@@ -105,7 +105,7 @@ struct Target_1410F8BA0
 };
 
 struct Deletable_000000014122BDE0;
-extern Deletable_000000014122BDE0* default_instance_;   // 0x0000000141E10000
+extern Deletable_000000014122BDE0* UnblockPlayerRequest_default_instance_;   // 0x0000000141E10000
 
 struct Message_000000014122E490
 {
@@ -137,7 +137,7 @@ struct Request_1410F8BA0
     inline ~Request_1410F8BA0()
     {
         pVtbl = (void**)g_00000001417E2220;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)UnblockPlayerRequest_default_instance_)
         {
             if (pTarget)
                 ((Object_14122A130*)pTarget)->DeletingDestructor(1);

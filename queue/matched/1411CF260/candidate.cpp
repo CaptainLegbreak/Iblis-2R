@@ -59,7 +59,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417D3FF8[];   // 0x00000001417D3FF8
+extern char g_00000001417D3FF8[];   // 0x00000001417D3FF8
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 

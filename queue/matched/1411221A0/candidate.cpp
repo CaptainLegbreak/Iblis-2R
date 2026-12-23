@@ -35,7 +35,7 @@ struct MessageA_1411221A0
     char pad00[0x20];
     Message_0000000141175800* pSource20;    // 0x20
 };
-struct Holder_1411221A0
+struct Deletable_00000001411FEE30
 {
     char pad00[0x20];
     void* p20;                              // 0x20
@@ -58,9 +58,9 @@ struct Context_1411221A0
 };
 
 extern void* g_00000001417CBD98[];          // 0x00000001417CBD98
-extern Holder_1411221A0* g_0000000141E0FE08;   // 0x0000000141E0FE08
+extern Deletable_00000001411FEE30* WhisperEchoNotification_default_instance_;   // 0x0000000141E0FE08
 // iblis: differs local holder view of the default instance pointer
-extern Holder_1411221A0* g_0000000141E0FE40;   // 0x0000000141E0FE40
+extern Deletable_00000001411FEE30* Whisper_default_instance_;   // 0x0000000141E0FE40
 // iblis: differs local holder view of the default instance pointer
 void sub_00000001410EC550(char* pThis, void* pMsg);   // 0x00000001410EC550
 // iblis: differs local call site passes only the two used arguments
@@ -72,14 +72,14 @@ __forceinline MessageA_1411221A0& SubA_1411221A0(Input_1411221A0* pMsg)
 {
     MessageA_1411221A0* pA = pMsg->pField20;
     if (!pA)
-        pA = (MessageA_1411221A0*)g_0000000141E0FE08->p20;
+        pA = (MessageA_1411221A0*)WhisperEchoNotification_default_instance_->p20;
     return *pA;
 }
 __forceinline Message_0000000141175800& Source_1411221A0(MessageA_1411221A0* pA)
 {
     Message_0000000141175800* pSource = pA->pSource20;
     if (!pSource)
-        pSource = (Message_0000000141175800*)g_0000000141E0FE40->p20;
+        pSource = (Message_0000000141175800*)Whisper_default_instance_->p20;
     return *pSource;
 }
 
@@ -97,7 +97,7 @@ void sub_00000001411221A0(Context_1411221A0* pThis, Input_1411221A0* pMsg)
 
     void* pCurrent = pMsg->pField20;
     if (!pCurrent)
-        pCurrent = g_0000000141E0FE08->p20;
+        pCurrent = WhisperEchoNotification_default_instance_->p20;
 
     RepeatedPtrField_141122570* pField = sub_0000000141145E00(pThis->pMap230, &tKey);
     Message_0000000141204150* pEntry = sub_0000000141122570(pField);

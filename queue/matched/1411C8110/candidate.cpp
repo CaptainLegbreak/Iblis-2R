@@ -20,7 +20,7 @@ struct sub_000000014122C650Inner
 
 struct Field2_1411ACBE0;
 
-struct Message
+struct Default_1411ACBE0
 {
     const void* pVtbl;                      // 0x00
     sub_000000014122C650Inner tInner;       // 0x08
@@ -30,14 +30,14 @@ struct Message
     Field2_1411ACBE0* pSecond;               // 0x20
 };
 
-extern Message* Attribute_default_instance_;   // 0x0000000141E0FB88
+extern Default_1411ACBE0* Attribute_default_instance_;   // 0x0000000141E0FB88
 unsigned char* sub_00000001411C4B00(int nField, const Field2_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411C4B00
 struct uint8;
 struct string;
 uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 
 // 0x00000001411C8110
-sub_000000014122C650Res* sub_00000001411C8110(Message* pThis, sub_000000014122C650Res* pOut)
+sub_000000014122C650Res* sub_00000001411C8110(Default_1411ACBE0* pThis, sub_000000014122C650Res* pOut)
 {
     if (pThis->nFirstByte & 1)
         pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pThis->pFirst, (uint8*)pOut));

@@ -139,7 +139,7 @@ unsigned char* sub_00000001411967E0(int nField, IMessage* pMessage, unsigned cha
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 struct Message_141196B40;
-extern Message_141196B40* default_instance_;   // 0x0000000141E0F948
+extern Message_141196B40* FieldOperation_default_instance_;   // 0x0000000141E0F948
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141196B40
@@ -159,7 +159,7 @@ struct Message_141196B40
     unsigned char* Serialize(unsigned char* pTarget) const
     {
         if (nFirstByte & 1)
-            pTarget = sub_00000001411967E0(1, pSub ? pSub : default_instance_->pSub, pTarget);
+            pTarget = sub_00000001411967E0(1, pSub ? pSub : FieldOperation_default_instance_->pSub, pTarget);
         if (HasBit(1))
             pTarget = WriteInt32ToArray(2, nValue, pTarget);
         if (tMetadata.HasFields())
@@ -236,7 +236,7 @@ inline unsigned char* WriteBoolToArray(int nField, bool bValue, unsigned char* p
 }
 
 struct Message_141195C40;
-extern Message_141195C40* g_0000000141E0F970;   // 0x0000000141E0F970
+extern void* ChannelState_default_instance_;   // 0x0000000141E0F970
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141195C40
@@ -257,7 +257,7 @@ struct Message_141195C40
 
     const Message_14118EFD0& sub() const
     {
-        return pSub ? *pSub : *g_0000000141E0F970->pSub;
+        return pSub ? *pSub : *((Message_141195C40*)ChannelState_default_instance_)->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

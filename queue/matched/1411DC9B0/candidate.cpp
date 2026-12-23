@@ -289,7 +289,7 @@ struct Message_141E0FCF0
 {
     static void* default_instance_;   // 0x0000000141E0FCF0
 };
-extern int g_000000014174A138[];   // 0x000000014174A138
+extern const int g_000000014174A138[];   // 0x000000014174A138
 namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
 extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelRequest_reflection_;   // 0x0000000141F66D80
 extern void* DissolveChannelRequest_descriptor_;   // 0x0000000141F66D48
@@ -326,7 +326,7 @@ extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublic
 extern void* GetPublicChannelTypesResponse_descriptor_;   // 0x0000000141F66BE0
 struct Message_1411DEC70;
 extern Message_1411DEC70* g_0000000141E0FD30;   // 0x0000000141E0FD30
-extern int g_00000001417CE7D8[];   // 0x00000001417CE7D8
+extern const int g_00000001417CE7D8[];   // 0x00000001417CE7D8
 extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublicChannelTypesResponse_reflection_;   // 0x0000000141F66D70
 extern void* FindChannelRequest_descriptor_;   // 0x0000000141F66C28
 struct Message_141E0FD48
@@ -566,7 +566,7 @@ struct Message_141E0FCC0
 {
     static Message_1411F5DD0* default_instance_;   // 0x0000000141E0FCC0
 };
-extern int g_000000014174C238[];   // 0x000000014174C238
+extern const int g_000000014174C238[];   // 0x000000014174C238
 extern void* SuggestionAddedNotification_descriptor_;   // 0x0000000141F66BD8
 extern const ::google::protobuf::internal::GeneratedMessageReflection* SuggestionAddedNotification_reflection_;   // 0x0000000141F66CD8
 struct Message_1411F68F0;
@@ -587,7 +587,7 @@ void sub_00000001411DC9B0()
     GOOGLE_CHECK(file != NULL);
     CreateChannelRequest_descriptor_ = (void*)file->message_type(0);
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)CreateChannelRequest_descriptor_, (Message_140712050* const&)Message_141E0FCF0::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1, 0x28);
+        (const Descriptor_140712050* const&)CreateChannelRequest_descriptor_, (Message_140712050* const&)Message_141E0FCF0::default_instance_, (const int*)((int*)g_000000014174A138), 0x10, 0x8, -1, 0x28);
     void* pDescriptor1 = (void*)file->message_type(1);
     CreateChannelRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
     DissolveChannelRequest_descriptor_ = pDescriptor1;
@@ -612,7 +612,7 @@ void sub_00000001411DC9B0()
     GetPublicChannelTypesRequest_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection9;
     GetPublicChannelTypesResponse_descriptor_ = pDescriptor9;
     GeneratedMessageReflection_140712050* pReflection11 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)GetPublicChannelTypesResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FD30, (const int*)g_00000001417CE7D8, 0x10, 0x8, -1, 0x38);
+        (const Descriptor_140712050* const&)GetPublicChannelTypesResponse_descriptor_, (Message_140712050* const&)g_0000000141E0FD30, (const int*)((int*)g_00000001417CE7D8), 0x10, 0x8, -1, 0x38);
     void* pDescriptor11 = (void*)file->message_type(6);
     GetPublicChannelTypesResponse_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection11;
     FindChannelRequest_descriptor_ = pDescriptor11;
@@ -751,7 +751,7 @@ void sub_00000001411DC9B0()
         DescriptorPool_140712050::generated_pool(), generated_factory(), 0x38);
     InvitationRemovedNotification_descriptor_ = (void*)file->message_type(36);
     InvitationRemovedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)new Reflection_140A71910(
-        (const Descriptor_140712050*)InvitationRemovedNotification_descriptor_, (Message_140712050*)Message_141E0FCC0::default_instance_, (const int*)g_000000014174C238, 0x10, 0x8, -1,
+        (const Descriptor_140712050*)InvitationRemovedNotification_descriptor_, (Message_140712050*)Message_141E0FCC0::default_instance_, (const int*)((int*)g_000000014174C238), 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), generated_factory(), 0x40);
     SuggestionAddedNotification_descriptor_ = (void*)file->message_type(37);
     SuggestionAddedNotification_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)new Reflection_140A71910(

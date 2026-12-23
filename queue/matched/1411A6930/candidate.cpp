@@ -27,7 +27,7 @@ static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 void SetEmpty_1411A6930(ProtoString_1413B9650* p) { g_0000000141DEAF58 = p; }
 struct Object_1411A6930;
 struct D2Object140C60C80Strc;
-extern D2Object140C60C80Strc* default_instance_;   // 0x0000000141E0F9C0
+extern D2Object140C60C80Strc* ChannelDescription_default_instance_;   // 0x0000000141E0F9C0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -82,7 +82,7 @@ struct Object_1411A6930 : Base_1411A6930
             delete pString;
         if (nCase)
             ClearChoice();
-        if ((void*)this != default_instance_)
+        if ((void*)this != ChannelDescription_default_instance_)
         {
             delete p18;
             delete p20;

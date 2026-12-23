@@ -184,7 +184,7 @@ struct IMessage;
 unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E0E0
 
 struct Message_1411C27D0;
-extern Message_1411C27D0* g_0000000141E10468;   // 0x0000000141E10468
+extern void* g_0000000141E10468;   // 0x0000000141E10468
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_1411C27D0
@@ -205,7 +205,7 @@ struct Message_1411C27D0
     unsigned char* Serialize(unsigned char* pTarget) const
     {
         if (nFirstByte & 1)
-            pTarget = sub_000000014118E0E0(1, pSub ? pSub : g_0000000141E10468->pSub, pTarget);
+            pTarget = sub_000000014118E0E0(1, pSub ? pSub : ((Message_1411C27D0*)g_0000000141E10468)->pSub, pTarget);
         if (HasBit(1))
             pTarget = sub_0000000140713C40(2, pString, pTarget);
         if (HasBit(2))

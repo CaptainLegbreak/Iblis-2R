@@ -21,7 +21,7 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-extern const char g_00000001417E4238[];   // 0x00000001417E4238
+extern void* g_00000001417E4238[];   // 0x00000001417E4238
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140724520(void* p0);   // 0x0000000140724520
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
@@ -52,7 +52,7 @@ void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 // 0x0000000141113C90
 void sub_0000000141113C90(Owner_141113C90* pThis)
 {
-    pThis->tMember.pVtbl = g_00000001417E4238;
+    pThis->tMember.pVtbl = (const char*)g_00000001417E4238;
     sub_0000000140724520(pThis->tMember.tB);
     sub_0000000140A7CCF0(pThis->tMember.tA);
     pThis->tMember.pVtbl = g_000000014176C5F0;

@@ -1,5 +1,5 @@
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* g_00000001417AE598[];   // 0x00000001417AE598
 extern void* g_00000001417B91E8[];   // 0x00000001417B91E8
@@ -34,7 +34,7 @@ Object_0000000140FBD990* sub_0000000140FBD990(Object_0000000140FBD990* pThis)
     pThis->nRefs = 0;
     pThis->nWeakRefs = 0;
     pThis->pVtbl = (void**)g_000000014171B3F0;
-    pThis->pSecondVtbl = (void**)g_00000001417320E0;
+    pThis->pSecondVtbl = (void**)((char*)g_00000001417320E0);
     pThis->n10 = 0;
     pThis->p20 = 0;
     pThis->pVtbl = g_00000001417AFCB8;

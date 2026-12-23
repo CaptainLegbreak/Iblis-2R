@@ -8,7 +8,7 @@ extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 #include <xmmintrin.h>
-extern const float g_0000000142068548;   // 0x0000000142068548
+extern float g_0000000142068548;   // 0x0000000142068548
 struct Vector_141032000
 {
     float x, y;

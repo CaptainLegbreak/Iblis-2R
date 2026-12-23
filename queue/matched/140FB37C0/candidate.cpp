@@ -11,7 +11,7 @@ extern void* g_00000001417B8B08[];   // 0x00000001417B8B08
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 inline void FreeMemory_140FB37C0(void* pMemory)
 {

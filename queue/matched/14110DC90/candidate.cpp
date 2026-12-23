@@ -11,7 +11,7 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
     return pWhere;
 }
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417D9730[];   // 0x00000001417D9730
+extern void* g_00000001417D9730[];   // 0x00000001417D9730
 extern void* g_00000001417BF0B8[];   // 0x00000001417BF0B8
 
 struct Value_1411E8FB0
@@ -41,7 +41,7 @@ Callable_14110DC90* sub_000000014110DC90(const Callable_14110DC90* pThis, Callab
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
     Value_1411E8FB0* pValue = &pWhere->tValue;
-    pValue->pVtable = (void**)g_00000001417D9730;
+    pValue->pVtable = (void**)((const char*)g_00000001417D9730);
     pValue->p08 = nullptr;
     pValue->p10 = nullptr;
     pValue->p18 = nullptr;

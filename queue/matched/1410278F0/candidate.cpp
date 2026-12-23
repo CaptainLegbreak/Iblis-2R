@@ -8,7 +8,7 @@ struct Index_141031CD0
 extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
-extern const float g_0000000142068548;   // 0x0000000142068548
+extern float g_0000000142068548;   // 0x0000000142068548
 struct Vector_141032000
 {
     float x, y;
@@ -110,7 +110,8 @@ struct Id_14101E9F0
 {
     unsigned int n;
 };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only its 32-bit id is read here
 
 struct Position_141027730
@@ -225,7 +226,7 @@ bool sub_00000001410278F0(Span_141027730<Vector_141032000>* pOut, const Table_14
     if (!pTable || !pTable->pLayer || !pTable->p08)
         return false;
     const Descriptor_141027730* pDescriptor = pTable->pLayer->pDescriptor;
-    if (!pDescriptor || g_0000000141EBB498 != pDescriptor->pClass->nId)
+    if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
     const Handles_141031CD0* pHandles = pDescriptor->pHandles;
     if (!pHandles)

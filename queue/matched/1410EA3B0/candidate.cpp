@@ -6,7 +6,7 @@ struct Value_1410EA3B0
     bool bKeep;                             // 0xF0
 };
 
-struct Listener_1410EA3B0
+struct Interface
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -15,7 +15,7 @@ struct Listener_1410EA3B0
     virtual void Slot4();
     virtual void OnRemove(int nId);
 };
-extern Listener_1410EA3B0* g_0000000141EBC390;   // 0x0000000141EBC390
+extern Interface* g_0000000141EBC390;   // 0x0000000141EBC390
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Node_1410EA3B0

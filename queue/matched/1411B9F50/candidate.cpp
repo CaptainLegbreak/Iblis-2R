@@ -30,7 +30,7 @@ struct Message
     void* pSecond;                          // 0x20
 };
 
-extern Message* g_0000000141E0FAE8;   // 0x0000000141E0FAE8
+extern Message* DestroySessionRequest_default_instance_;   // 0x0000000141E0FAE8
 unsigned char* sub_00000001411C24E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411C24E0
 struct uint8;
 struct string;
@@ -40,7 +40,7 @@ uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target
 sub_000000014122C650Res* sub_00000001411B9F50(Message* pThis, sub_000000014122C650Res* pOut)
 {
     if (pThis->nFirstByte & 1)
-        pOut = ((sub_000000014122C650Res*)sub_00000001411C24E0(1, pThis->pFirst ? pThis->pFirst : g_0000000141E0FAE8->pFirst, (unsigned char*)pOut));
+        pOut = ((sub_000000014122C650Res*)sub_00000001411C24E0(1, pThis->pFirst ? pThis->pFirst : DestroySessionRequest_default_instance_->pFirst, (unsigned char*)pOut));
     if ((unsigned char)(pThis->nHasBits >> 1) & 1)
         pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(2, *(const string*)pThis->pSecond, (uint8*)pOut));
     if (pThis->tInner.pNode && pThis->tInner.pNode->p8)

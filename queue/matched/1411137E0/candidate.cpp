@@ -167,7 +167,7 @@ struct Message_000000014123E6D0
     void MergeFrom(const Message_000000014123E6D0& from);   // 0x000000014123E6D0
 };
 
-extern const char g_00000001417E4238[];   // 0x00000001417E4238
+extern void* g_00000001417E4238[];   // 0x00000001417E4238
 
 // the reply: a repeated sub-message and a 64-bit field
 struct MessageBase_1411137E0
@@ -188,7 +188,7 @@ struct Response_1411137E0 : MessageBase_1411137E0
     unsigned long long nField2;     // 0x30
 
     __forceinline Response_1411137E0(const Response_1411137E0& tOther) 
-        : MessageBase_1411137E0(g_00000001417E4238), pUnknown(0), ppItems(0), nItems(0), nAllocated(0), nTotal(0)
+        : MessageBase_1411137E0((const char*)g_00000001417E4238), pUnknown(0), ppItems(0), nItems(0), nAllocated(0), nTotal(0)
     {
         nCachedSize = 0;
         nField2 = 0;

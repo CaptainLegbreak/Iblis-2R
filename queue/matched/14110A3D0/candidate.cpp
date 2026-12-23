@@ -38,7 +38,7 @@ struct Message_14119DD40
 void sub_000000014119DD40(Message_14119DD40* pMessage);   // 0x000000014119DD40
 
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern const char g_00000001417CBF80[];   // 0x00000001417CBF80
+extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 // iblis: differs this unit declares it on its own view of the same types
 extern const char g_00000001417CE390[];   // 0x00000001417CE390
 // non-original: noalias, link-time code generation knew what this callee does with the memory it is given
@@ -79,7 +79,7 @@ struct Message_14110A3D0
 
     __forceinline ~Message_14110A3D0()
     {
-        pVtbl = g_00000001417CBF80;
+        pVtbl = (const char*)g_00000001417CBF80;
         sub_0000000140A7CCF0(&aMembers[0x0]);
         pVtbl = g_000000014176C5F0;
     }

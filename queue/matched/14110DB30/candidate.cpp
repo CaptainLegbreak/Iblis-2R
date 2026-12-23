@@ -9,7 +9,7 @@ typedef unsigned long long size_t;
 // default-constructed and then copied with 0x1411E9730, the last capture by its own copy constructor, then the
 // derived vtable.
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_00000001417DA210[];   // 0x00000001417DA210
+extern const char g_00000001417DA210[];   // 0x00000001417DA210
 extern void* g_00000001417BEEC8[];   // 0x00000001417BEEC8
 struct Message_00000001411E9730
 {
@@ -39,7 +39,7 @@ Callable_14110DB30* sub_000000014110DB30(const Callable_14110DB30* pThis, Callab
     pWhere->pVtbl = g_0000000141717548;
     pWhere->pContext = pThis->pContext;
     Message_14110DB30* pMessage = &pWhere->tMessage;
-    pMessage->pVtbl = g_00000001417DA210;
+    pMessage->pVtbl = (char*)g_00000001417DA210;
     pMessage->apData[0] = 0;
     pMessage->apData[1] = 0;
     pMessage->apData[2] = 0;

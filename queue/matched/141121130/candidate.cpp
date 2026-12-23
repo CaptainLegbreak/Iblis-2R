@@ -95,7 +95,7 @@ struct Function_14008F8C0
 };
 
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pObject, const char* pData, unsigned long long nSize);   // 0x000000014005CDA0
@@ -147,7 +147,7 @@ struct Message_141121130
     {
         pVtbl = g_00000001417CBD98;
         sub_0000000140A7CCF0(&pMetadata);
-        pVtbl = (void**)g_000000014176C5F0;
+        pVtbl = (void**)((char*)g_000000014176C5F0);
     }
     void MergeFrom(const Message_141121130& tOther);   // 0x0000000141175800
 };

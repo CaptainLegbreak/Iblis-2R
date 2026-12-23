@@ -1,6 +1,6 @@
 // iblis: std:c++17
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_00000001417D2968[];   // 0x00000001417D2968
+extern void* g_00000001417D2968[];   // 0x00000001417D2968
 extern void* g_00000001417BE630[];   // 0x00000001417BE630
 
 struct Layout_140C7BD90
@@ -90,7 +90,7 @@ __forceinline void CopyBound_1411032D0(Bound_1411032D0* pTo, const Bound_1411032
 {
     CopyErased_140C7BD90(&pTo->tErased, &pFrom->tErased);
     Message_00000001411C3C30* pValue = &pTo->tValue;
-    pValue->pVtable = reinterpret_cast<void**>(g_00000001417D2968);
+    pValue->pVtable = reinterpret_cast<void**>((char*)g_00000001417D2968);
     pValue->internal_metadata = nullptr;
     pValue->p18 = nullptr;
     pValue->p20 = nullptr;

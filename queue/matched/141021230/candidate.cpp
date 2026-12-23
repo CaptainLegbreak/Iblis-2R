@@ -5,10 +5,11 @@ void sub_0000000141022C80(OtherSpan_141021230* pSpan);   // 0x0000000141022C80
 // iblis: differs the original keeps two separate calls to one address, as two folded instances of a template would; with one name the compiler merges them
 
 struct Index_141021230 { int nValue; };
-extern Index_141021230 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
 struct Id_141021230 { int nValue; };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 extern float g_0000000142068548;   // 0x0000000142068548
 extern float g_00000001426219F0;   // 0x00000001426219F0
@@ -113,7 +114,7 @@ inline Index_141021230 FindId_141021230(const Table_141021230* pTable, Id_141021
                 return Index_141021230{(int)i};
         }
     }
-    return g_0000000141D38140;
+    return (*(Index_141021230*)&g_0000000141D38140);
 }
 
 // Finds the nearest point of the sampler's shape for each position, within that position's radius, and writes its
@@ -128,14 +129,14 @@ void sub_0000000141021230(Span_141021230<Value_141021230>* pOut, const Samplers_
     }
     const Descriptor_141021230* pDescriptor = pSamplers->pLayer->pDescriptor;
     Id_141021230 nId = pSamplers->pIds[nSampler];
-    if (pDescriptor && g_0000000141EBB498 == pDescriptor->pClass->nId)
+    if (pDescriptor && (*(int*)&g_0000000141EBB498) == pDescriptor->pClass->nId)
     {
         const Shape_141020650* pShape = pDescriptor->pShape;
         if (pShape)
         {
             void* pTransforms = pDescriptor->pResource->GetTransforms();
             Index_141021230 nIndex = FindId_141021230(pDescriptor->pResource->GetTable(), nId);
-            if (nIndex.nValue != g_0000000141D38140.nValue)
+            if (nIndex.nValue != (*(Index_141021230*)&g_0000000141D38140).nValue)
             {
                 Value_141021230* pTo = pOut->pData;
                 Value_141021230* const pEnd = pOut->End();

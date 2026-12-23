@@ -83,21 +83,21 @@ struct Child_1411C1030
 };
 
 // A generated message with one message field and one string field.
-struct Message_1411C1030 : Base_141182D40
+struct Message_1411C1660 : Base_141182D40
 {
     Child_1411C1030* pChild;   // 0x18
     ProtoString_1413B9650* pString20;   // 0x20
 
-    ~Message_1411C1030();
+    ~Message_1411C1660();
 };
 
 // points at the default instance, which does not own its child
-extern Message_1411C1030* g_0000000141E0FB10;   // 0x0000000141E0FB10
+extern Message_1411C1660* g_0000000141E0FB10;   // 0x0000000141E0FB10
 // iblis: differs other units type this as a pointer to their own generated message; here it points at this message type
 
 // Deletes the string unless it is the shared empty one, and the child unless this is the default instance.
 // 0x00000001411C1030
-Message_1411C1030::~Message_1411C1030()
+Message_1411C1660::~Message_1411C1660()
 {
     // non-original: the class's vtable store, written once per branch so it stays after the first string check
     if (pString20 != g_0000000141DEAF58)

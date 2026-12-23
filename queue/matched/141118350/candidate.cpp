@@ -50,7 +50,7 @@ struct Message_0000000141175800
 };
 // iblis: differs the message's vtable is spelled out as virtual functions here (Clear is slot 3)
 struct Source_141118350;
-extern void* default_instance_;   // 0x0000000141E0F938
+extern void* Identity_default_instance_;   // 0x0000000141E0F938
 struct Source_141118350
 {
     char pad00[0x18];
@@ -58,7 +58,7 @@ struct Source_141118350
 
     const Message_0000000141175800& settings() const
     {
-        return pSettings != nullptr ? *pSettings : *static_cast<Source_141118350*>(default_instance_)->pSettings;
+        return pSettings != nullptr ? *pSettings : *static_cast<Source_141118350*>(Identity_default_instance_)->pSettings;
     }
 };
 

@@ -8,7 +8,7 @@ struct Descriptor_14110C260
     int nB;                                 // +0x1C
 };
 
-struct Defaults_14110C260
+struct Message
 {
     char pad00[0x18];
     Descriptor_14110C260* pDescriptor;      // +0x18
@@ -29,7 +29,7 @@ struct Node_14110C260
     int nId;                                // +0x28
 };
 
-extern Defaults_14110C260* default_instance_;   // 0x0000000141E0F9B8
+extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Table_14110C260
@@ -39,12 +39,12 @@ struct Table_14110C260
 
 __forceinline const Descriptor_14110C260* NodeDescriptor_14110C260(const Node_14110C260* pNode)
 {
-    return pNode->pDescriptor ? pNode->pDescriptor : default_instance_->pDescriptor;
+    return pNode->pDescriptor ? pNode->pDescriptor : ChannelId_default_instance_->pDescriptor;
 }
 
 __forceinline const Descriptor_14110C260* KeyDescriptor_14110C260(const Key_14110C260* pKey)
 {
-    return pKey->pDescriptor ? pKey->pDescriptor : default_instance_->pDescriptor;
+    return pKey->pDescriptor ? pKey->pDescriptor : ChannelId_default_instance_->pDescriptor;
 }
 
 __forceinline bool KeysEqual_14110C260(const Key_14110C260* pKey, const Node_14110C260* pNode)

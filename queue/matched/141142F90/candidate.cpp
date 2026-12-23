@@ -2,8 +2,8 @@
 // buffer member, then builds the virtual base in place around the buffer and runs the buffer's init.
 
 extern const int g_00000001417C5BD8[];   // 0x00000001417C5BD8
-extern char g_00000001417320E0[];   // 0x00000001417320E0
-extern char g_0000000141732110[];   // 0x0000000141732110
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_0000000141732110[];   // 0x0000000141732110
 extern void* g_00000001417C5BD0[];   // 0x00000001417C5BD0
 
 struct VirtualBase_141142F90
@@ -30,10 +30,10 @@ Stream_141142F90* sub_0000000141142F90(Stream_141142F90* pThis)
 { Stream_141142F90*& l_pThis = pThis;
     l_pThis->pVbtable = g_00000001417C5BD8;
     l_pThis->p80 = nullptr;
-    l_pThis->pBufferVtbl = ((void**)g_00000001417320E0);
+    l_pThis->pBufferVtbl = ((void**)((char*)g_00000001417320E0));
     l_pThis->n88 = 0;
     char* pBuffer = l_pThis->aBuffer;
-    ((VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]))->pVtbl = ((void**)g_0000000141732110);
+    ((VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]))->pVtbl = ((void**)((char*)g_0000000141732110));
     VirtualBase_141142F90* pBase = (VirtualBase_141142F90*)((char*)l_pThis + l_pThis->pVbtable[1]);
     pBase->pBuffer = pBuffer;
     pBase->bNoBuffer = pBuffer == nullptr;

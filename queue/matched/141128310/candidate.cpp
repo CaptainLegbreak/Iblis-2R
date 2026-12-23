@@ -14,18 +14,19 @@ IMemory_141128310* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern "C" void* memset(void* p, int n, unsigned long long nBytes);
 #pragma intrinsic(memset)
-extern const char* g_0000000141DEAF58;   // 0x0000000141DEAF58
+struct ProtoString_1413B9650;
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // iblis: differs the same global, seen through the types this unit names
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs the same function, seen through the types this unit names
-extern const void* const g_00000001417E1380[];   // 0x00000001417E1380
+extern void* g_00000001417E1380[];   // 0x00000001417E1380
 // iblis: differs the same global, seen through the types this unit names
 struct Base_141128310
 {
     const void* const* pVtbl;               // 0x00
     void* p08;                              // 0x08
 
-    __forceinline Base_141128310() : pVtbl(g_00000001417E1380), p08(nullptr) {}
+    __forceinline Base_141128310() : pVtbl((const void* const*)g_00000001417E1380), p08(nullptr) {}
 };
 struct Message_0000000141227730 : Base_141128310
 {
@@ -43,7 +44,7 @@ struct Message_0000000141227730 : Base_141128310
         n14 = 0;
         n18 = 0;
         n1C = 0;
-        const char* const p = g_0000000141DEAF58;
+        const char* const p = (const char*)g_0000000141DEAF58;
         p20 = p;
         p28 = p;
         memset(&n10, 0, 4);
@@ -52,7 +53,7 @@ struct Message_0000000141227730 : Base_141128310
     __forceinline Message_0000000141227730(const Message_0000000141227730& t)
     {
         sub_0000000140713320();
-        const char* const p = g_0000000141DEAF58;
+        const char* const p = (const char*)g_0000000141DEAF58;
         p20 = p;
         p28 = p;
         n14 = 0;

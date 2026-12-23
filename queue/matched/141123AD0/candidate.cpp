@@ -94,7 +94,7 @@ struct Function_14008F8C0
 
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
-extern const char g_00000001417D5A60[];   // 0x00000001417D5A60
+extern void* g_00000001417D5A60[];   // 0x00000001417D5A60
 
 struct Message_00000001411DA170
 {
@@ -109,7 +109,7 @@ struct Message_00000001411DA170
     int nPadding2C;                                 // 0x2C
     int f_30;                                       // 0x30
 
-    __forceinline Message_00000001411DA170(const Message_00000001411DA170& from) : pVtbl(g_00000001417D5A60), internal_metadata(nullptr), elements_(nullptr), current_size_(0), allocated_size_(0), total_size_(0)
+    __forceinline Message_00000001411DA170(const Message_00000001411DA170& from) : pVtbl((const char*)g_00000001417D5A60), internal_metadata(nullptr), elements_(nullptr), current_size_(0), allocated_size_(0), total_size_(0)
     {
         nCachedSize = 0;
         f_30 = 0;

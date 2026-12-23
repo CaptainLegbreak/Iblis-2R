@@ -45,12 +45,12 @@ struct Delegate_140FB5CD0
     void (*pfnCallback)();          // 0x08
 };
 void sub_00000001409443A0(void* pListeners, Delegate_140FB5CD0* pDelegate);   // 0x00000001409443A0
-struct Manager_140FF1FB0
+struct sub_00000001407EBCF0_Obj
 {
     char aUnk000[0x138];
     char tListeners[0x8];                   // 0x138
 };
-extern Manager_140FF1FB0* g_0000000141DEA0B8;   // 0x0000000141DEA0B8
+extern sub_00000001407EBCF0_Obj* g_0000000141DEA0B8;   // 0x0000000141DEA0B8
 // iblis: differs read here only for its listener list at +0x138
 struct Resource_140FF1FB0
 {

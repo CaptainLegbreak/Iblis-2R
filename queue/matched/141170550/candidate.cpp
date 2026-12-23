@@ -30,7 +30,7 @@ struct Object
 {
     const void* pVtbl;
 };
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 // Scalar deleting destructor (compiler-made in the original): sets the vtable, then frees when bit 0 is set.
 // 0x0000000141170550

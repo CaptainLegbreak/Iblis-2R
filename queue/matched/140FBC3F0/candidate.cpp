@@ -20,7 +20,7 @@ struct Shared_0000000140614050
 struct Object_0000000140FA2F70;
 void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F70
 
-extern void* g_00000001417B9130[];   // 0x00000001417B9130
+extern void* const g_00000001417B9130[];   // 0x00000001417B9130
 
 inline void FreeMemory_140FBC3F0(void* pMemory)
 {
@@ -49,7 +49,7 @@ struct Object_140FBC3F0
 // 0x0000000140FBC3F0
 void sub_0000000140FBC3F0(Object_140FBC3F0* pThis)
 {
-    pThis->pVtbl = g_00000001417B9130;
+    pThis->pVtbl = (void**)g_00000001417B9130;
     void* pBuffer = pThis->pBuffer1B8;
     if (pBuffer)
     {

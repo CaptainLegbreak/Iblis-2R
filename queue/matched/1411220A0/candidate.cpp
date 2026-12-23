@@ -35,7 +35,7 @@ struct MessageA_1411220A0
     char pad00[0x18];
     Message_0000000141175800* pSource18;    // 0x18
 };
-struct Holder_1411220A0
+struct Deletable_0000000141202AD0
 {
     char pad00[0x18];
     Message_0000000141175800* pSource18;    // 0x18
@@ -59,9 +59,9 @@ struct Context_1411220A0
 };
 
 extern void* g_00000001417CBD98[];          // 0x00000001417CBD98
-extern Holder_1411220A0* g_0000000141E0FE10;   // 0x0000000141E0FE10
+extern Deletable_0000000141202AD0* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
 // iblis: differs local holder view of the default instance pointer
-extern Holder_1411220A0* g_0000000141E0FE40;   // 0x0000000141E0FE40
+extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
 // iblis: differs local holder view of the default instance pointer
 void sub_00000001410EC550(char* pThis, void* pMsg);   // 0x00000001410EC550
 // iblis: differs local call site passes only the two used arguments
@@ -73,14 +73,14 @@ __forceinline MessageA_1411220A0& SubA_1411220A0(Input_1411220A0* pMsg)
 {
     MessageA_1411220A0* pA = pMsg->pField20;
     if (!pA)
-        pA = g_0000000141E0FE10->pMsg20;
+        pA = WhisperNotification_default_instance_->pMsg20;
     return *pA;
 }
 __forceinline Message_0000000141175800& Source_1411220A0(MessageA_1411220A0* pA)
 {
     Message_0000000141175800* pSource = pA->pSource18;
     if (!pSource)
-        pSource = g_0000000141E0FE40->pSource18;
+        pSource = Whisper_default_instance_->pSource18;
     return *pSource;
 }
 
@@ -98,7 +98,7 @@ void sub_00000001411220A0(Context_1411220A0* pThis, Input_1411220A0* pMsg)
 
     void* pCurrent = pMsg->pField20;
     if (!pCurrent)
-        pCurrent = g_0000000141E0FE10->pMsg20;
+        pCurrent = WhisperNotification_default_instance_->pMsg20;
 
     RepeatedPtrField_141122570* pField = sub_0000000141145E00(pThis->pMap230, &tKey);
     Message_0000000141204150* pEntry = sub_0000000141122570(pField);

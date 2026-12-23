@@ -22,7 +22,7 @@ struct Owned
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-struct Message_141123F40
+struct Deletable_000000014125F150
 {
     const void* pVtbl;                      // 0x00
     char aMembers[0x10];                    // 0x08
@@ -32,12 +32,12 @@ struct Message_141123F40
 
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern void* g_00000001417E8660[];   // 0x00000001417E8660
-extern Message_141123F40* g_0000000141E101D8;   // 0x0000000141E101D8
+extern Deletable_000000014125F150* AddRecentPlayersRequest_default_instance_;   // 0x0000000141E101D8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x0000000141123F40
-void sub_0000000141123F40(Message_141123F40* pObject)
+void sub_0000000141123F40(Deletable_000000014125F150* pObject)
 {
     Function_141123F40* pCallback = &pObject->tCallback;
     Callable_00000001400A4060* pTarget;
@@ -51,7 +51,7 @@ void sub_0000000141123F40(Message_141123F40* pObject)
         sub_000000014005F1C0((Tagged14005F1C0*)pCallback);
     }
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pObject != g_0000000141E101D8)
+    if (pObject != AddRecentPlayersRequest_default_instance_)
     {
         pObject->pVtbl = g_00000001417E8660;
         if (pObject->pOwned)

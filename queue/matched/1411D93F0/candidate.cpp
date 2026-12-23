@@ -158,7 +158,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x0000
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fattribute_types_2eproto();   // 0x00000001411C6A30
 extern const char g_00000001417D5540[];   // 0x00000001417D5540
 void* sub_00000001411D9180(void* pArg1, void* pArg2);   // 0x00000001411D9180
-extern const char g_00000001417D5A60[];   // 0x00000001417D5A60
+extern void* g_00000001417D5A60[];   // 0x00000001417D5A60
 extern Deletable_00000001411D92D0* g_0000000141E0FC80;   // 0x0000000141E0FC80
 extern const char g_00000001417D5AF8[];   // 0x00000001417D5AF8
 extern Deletable_00000001411D92D0* g_0000000141E0FC60;   // 0x0000000141E0FC60
@@ -197,7 +197,7 @@ struct Object1_1411D93F0
     char pad34[0x4];
     Object1_1411D93F0()
     {
-        pVtbl = g_00000001417D5A60;
+        pVtbl = (const char*)g_00000001417D5A60;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;

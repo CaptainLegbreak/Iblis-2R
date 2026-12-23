@@ -18,7 +18,7 @@ struct MemoryTable_1410F4660
 IMemory_1410F4660* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the same function, seen through the types this unit names
 
-extern const void* const g_00000001417D2E00[];   // 0x00000001417D2E00
+extern void* g_00000001417D2E00[];   // 0x00000001417D2E00
 // iblis: differs the same global, seen through the types this unit names
 struct Message_00000001411C5AE0
 {
@@ -31,7 +31,7 @@ struct Message_00000001411C5AE0
     int n20;                                // 0x20
     int n24;                                // 0x24
 
-    __forceinline Message_00000001411C5AE0() : pVtbl(g_00000001417D2E00), p08(nullptr) { n14 = 0; memset(&n10, 0, 4); n18 = 0; n1C = 0; n20 = 0; n24 = 0; }
+    __forceinline Message_00000001411C5AE0() : pVtbl((const void* const*)g_00000001417D2E00), p08(nullptr) { n14 = 0; memset(&n10, 0, 4); n18 = 0; n1C = 0; n20 = 0; n24 = 0; }
     void MergeFrom(const Message_00000001411C5AE0& tOther);   // 0x00000001411C5AE0
     __forceinline Message_00000001411C5AE0(Message_00000001411C5AE0&& t) : Message_00000001411C5AE0() { MergeFrom(t); }
     __forceinline ~Message_00000001411C5AE0() { reinterpret_cast<void (*)(Message_00000001411C5AE0*, unsigned int)>(const_cast<void*>(pVtbl[0]))(this, 0); }

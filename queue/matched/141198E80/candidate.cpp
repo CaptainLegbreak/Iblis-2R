@@ -129,11 +129,11 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub_141198E80& tMess
     return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
-struct Message_141198E80;
-extern Message_141198E80* g_0000000141E0F988;   // 0x0000000141E0F988
+struct Deletable_0000000141197260;
+extern Deletable_0000000141197260* Attribute_default_instance_;   // 0x0000000141E0F988
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141198E80
+struct Deletable_0000000141197260
 {
     void* pVtbl;
     Metadata_141198E80 tMetadata;   // 0x08
@@ -151,12 +151,12 @@ struct Message_141198E80
 };
 
 // 0x0000000141198E80
-unsigned char* Message_141198E80::SerializeWithCachedSizesToArray(unsigned char* pTarget)
+unsigned char* Deletable_0000000141197260::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140713C40(1, pString, pTarget);
     if (HasBit(1))
-        pTarget = WriteMessageToArray(2, pSub ? *pSub : *g_0000000141E0F988->pSub, pTarget);
+        pTarget = WriteMessageToArray(2, pSub ? *pSub : *Attribute_default_instance_->pSub, pTarget);
     if (tMetadata.HasFields())
         return tMetadata.Get(pTarget);
     return pTarget;

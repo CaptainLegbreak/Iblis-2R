@@ -20,7 +20,7 @@ extern void* EntityId_descriptor_;   // 0x0000000141F66960
 // the second message's descriptor
 extern void* Identity_descriptor_;   // 0x0000000141F66970
 // the second message's default instance
-extern void* g_0000000141E0FB78;   // 0x0000000141E0FB78
+extern void* Identity_default_instance_;   // 0x0000000141E0FB78
 // iblis: differs only the pointer is handled here; the teardown unit deletes it through its virtual destructor
 
 inline void InternalRegisterGeneratedMessage_1411C5200(void* pDescriptor, void* pMessage)
@@ -31,9 +31,9 @@ inline void InternalRegisterGeneratedMessage_1411C5200(void* pDescriptor, void* 
 
 inline void* SecondDefaultInstance_1411C5200()
 {
-    if (g_0000000141E0FB78 == nullptr)
+    if (Identity_default_instance_ == nullptr)
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();
-    return g_0000000141E0FB78;
+    return Identity_default_instance_;
 }
 
 // 0x00000001411C5200

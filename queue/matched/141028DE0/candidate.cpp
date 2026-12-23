@@ -1,8 +1,9 @@
 struct Index_141028DE0 { int nValue; };
-extern Index_141028DE0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "not found" index is an index object, not a plain int
 struct Id_141028DE0 { int nValue; };
-extern int g_0000000141EBB498;   // 0x0000000141EBB498
+struct sub_0000000140F0CDA0_Value;
+extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 // iblis: differs only the 32-bit id is read here
 
 struct Position_141028A70
@@ -123,7 +124,7 @@ inline Index_141028DE0 FindId_141028DE0(const Table_141028DE0* pTable, Id_141028
                 return Index_141028DE0{(int)i};
         }
     }
-    return g_0000000141D38140;
+    return (*(Index_141028DE0*)&g_0000000141D38140);
 }
 
 // Finds the nearest point of the sampler's shape for each position, within that position's radius, and writes its
@@ -134,14 +135,14 @@ bool sub_0000000141028DE0(Span_141028DE0<Value_141028DE0>* pOut, const Samplers_
     if (!pSamplers || !pSamplers->pLayer || !pSamplers->pUnknown08)
         return false;
     const Descriptor_141028DE0* pDescriptor = pSamplers->pLayer->pDescriptor;
-    if (!pDescriptor || g_0000000141EBB498 != pDescriptor->pClass->nId)
+    if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
     const Shape_141028A70* pShape = pDescriptor->pShape;
     if (!pShape)
         return false;
     void* pTransforms = pDescriptor->pResource->GetTransforms();
     Index_141028DE0 nIndex = FindId_141028DE0(pDescriptor->pResource->GetTable(), nId);
-    if (nIndex.nValue == g_0000000141D38140.nValue)
+    if (nIndex.nValue == (*(Index_141028DE0*)&g_0000000141D38140).nValue)
         return false;
     Value_141028DE0* pTo = pOut->pData;
     Value_141028DE0* const pEnd = pOut->End();

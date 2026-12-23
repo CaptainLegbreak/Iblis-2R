@@ -3,7 +3,7 @@ struct Ratio_141035920
     int nNumerator;                         // 0x00
     int nDenominator;                       // 0x04
 };
-extern const Ratio_141035920 g_0000000141D38330;   // 0x0000000141D38330
+extern const unsigned long long g_0000000141D38330;   // 0x0000000141D38330
 
 #pragma pack(push, 4)
 struct Entry_141035920
@@ -73,7 +73,7 @@ void sub_0000000141035920(Out_141035920* pOut, Index_141035920* pIndex, Handle_1
     while (pTo < pEnd)
     {
         unsigned int n = *(const unsigned int*)pFrom;
-        const Ratio_141035920& tRatio = n < nEntries ? tSpan.pData[n].tRatio : g_0000000141D38330;
+        const Ratio_141035920& tRatio = n < nEntries ? tSpan.pData[n].tRatio : (*(const Ratio_141035920*)&g_0000000141D38330);
         *pTo = (float)tRatio.nNumerator / (float)tRatio.nDenominator;
         pFrom += pIndex->nStride;
         ++pTo;

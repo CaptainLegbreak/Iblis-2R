@@ -304,7 +304,7 @@ struct Event_140FA86A0
         sub_0000000140F0F2C0((Array_140F0F2C0*)this, (Index_140F0F2C0*)&nIndex, (const Delegate_140F0F2C0*)&t);
     }
 };
-extern Event_140FA86A0 g_0000000141EBB618;   // 0x0000000141EBB618
+extern char g_0000000141EBB618;   // 0x0000000141EBB618
 // iblis: differs the event itself; the units that declare it char only pass its address
 void sub_0000000140FA9DC0();   // 0x0000000140FA9DC0
 
@@ -351,13 +351,13 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, u
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, unsigned long long dwSize, unsigned long dwFreeType);
 extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void* lpAddress, unsigned long long dwSize, unsigned long flNewProtect, unsigned long* lpflOldProtect);
 
-typedef void* (*Realloc_1407E6270)(void*, unsigned long long, unsigned long long, int);
+typedef void* (*Realloc_0000000141041C90)(void*, unsigned long long, unsigned long long, int);
 typedef void* (*Alloc_1407E6270)(unsigned long long, unsigned long long, int);
 typedef void (*Hook20_1407E6270)(void*, void*, int, int);
 typedef void (*Free_1407E6270)(void*, int);
 typedef void* (*SysAlloc_1407E6270)(unsigned long long, int);
 typedef void (*SysFree_1407E6270)(void*);
-extern Realloc_1407E6270 g_0000000141DE7260;   // 0x0000000141DE7260
+extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 extern Hook20_1407E6270 g_0000000141DE7270;   // 0x0000000141DE7270
 extern SysAlloc_1407E6270 g_0000000141997268;   // 0x0000000141997268
 extern void* g_0000000141996908;   // 0x0000000141996908
@@ -382,7 +382,7 @@ struct MemoryHooks_1407E6270
     SysFree_1407E6270 pFree;                // 0x18
     Hook20_1407E6270 pHook20;               // 0x20
     Alloc_1407E6270 pAlloc28;               // 0x28
-    Realloc_1407E6270 pRealloc30;           // 0x30
+    Realloc_0000000141041C90 pRealloc30;           // 0x30
     Free_1407E6270 pFree38;                 // 0x38
 };
 
@@ -430,5 +430,5 @@ bool sub_00000001407E6270(void* pUnused, const MemoryHooks_1407E6270* pHooks)
 Registry_140FA86A0::Registry_140FA86A0()
 {
     tTable.Rehash(0x200);
-    g_0000000141EBB618.Add(this, sub_0000000140FA9DC0);
+    (*(Event_140FA86A0*)&g_0000000141EBB618).Add(this, sub_0000000140FA9DC0);
 }

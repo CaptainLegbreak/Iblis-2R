@@ -27,12 +27,12 @@ struct Message_141121520 : Base_141121520
     ~Message_141121520();
 };
 
-extern Message_141121520* g_0000000141E101B0;   // 0x0000000141E101B0
+extern void* g_0000000141E101B0;   // 0x0000000141E101B0
 // iblis: differs only compared by address here; typed as this message so the comparison with this needs no cast
 
 inline Message_141121520::~Message_141121520()
 {
-    if (this == g_0000000141E101B0)
+    if (this == (Message_141121520*)g_0000000141E101B0)
         pVtbl = g_00000001417E7DE8;
     else
     {
