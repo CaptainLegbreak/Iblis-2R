@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404D6C40",
+ "target": "sub_00000001404D6C40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x00000001404D6C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "added the TLS slot to the epoch's offset at +0x18"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d8cd2a0d90b030c87073461fc840f2d54b6c4ef62a60a658568de6003a7882bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:18:01",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:13:49Z",
+   "released": "2026-12-22 19:35:27Z",
+   "reason": "all bytes equal; one unwind entry covers what the original splits in two",
+   "compiles": 23,
+   "distance": 13,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; added the TLS slot to the epoch's offset at +0x18; moved the static guard's initialiser inline at +0x2c (307 bytes); copied the epilogue and tail-called _Init_thread_footer at +0x87; moved the static guard's initialiser inline at +0x3b (74 bytes))",
+   "best": true
+  }
+ ]
+}

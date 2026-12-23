@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406BA8F0",
+ "target": "sub_00000001406BA8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new"
+ ],
+ "functions_verified": [
+  "0x00000001406BA8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "added the TLS slot to the epoch's offset at +0x18"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5a82a70dc3a9491f292f608f5defc4927d931d596f7bb01b14f738f1467a929",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:18:06",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "wider3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:43:35Z",
+   "released": "2026-12-22 15:00:37",
+   "reason": "UI type registration; best 361 vs 360 after PGO layout; the original folds the TLS index and inlines both static guard initialisers, but our compiler puts the rbx home-slot store between the TLS index load and the epoch load and the second guard's home-slot restore between its cmp and jg, so the PGO layout leaves 1 extra byte.",
+   "best": true,
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x2c (218 bytes)): sub_00000001406BA8F0: ours is 361 bytes, the original is 360"
+  }
+ ]
+}
