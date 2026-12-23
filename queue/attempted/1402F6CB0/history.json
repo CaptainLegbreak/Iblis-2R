@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:32:27Z",
+  "released": "2026-12-23 21:37:09Z",
+  "reason": "DRLGOUTPLACE_PlaceLevelNextTo (Codex 0x00676C00): structure equal, register allocation differs (ours moves pLevelLinkData to r10, pSrc in rdx, switch value in r8d before the roll's test; original pSrc in r8, switch value in ecx); see NOTES",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_00000001402F6CB0: ours ends after 461 bytes, but the original continues (next byte 00)"
+ }
+]
