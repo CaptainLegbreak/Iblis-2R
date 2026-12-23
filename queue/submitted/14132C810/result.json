@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132C810",
+ "target": "sub_000000014132C810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Min, Array_A2CEF0::Array_A2CEF0, Array_A2CEF0::~Array_A2CEF0, Array_A2CEF0::operator=, Array_A2CEF0::FindLastOf, Array_A2CEF0::RFind, Array_A2CEF0::From, Array_A2CEF0::Left"
+ ],
+ "functions_verified": [
+  "0x000000014132C810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e60265f1102e968909cc271bb579e777b81922fa02308da296c03cefbd5a5eef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 15:51:12",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
