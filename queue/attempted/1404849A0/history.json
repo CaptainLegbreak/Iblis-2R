@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:43:42Z",
+  "released": "2026-12-23 05:07:28Z",
+  "reason": "original keeps three copies of the call to 0x140441530 and pGame in a volatile register spilled to its home; tried helper shapes for the state check and 1200 variants, source in d2r/lane13/close",
+  "compiles": 65,
+  "distance": 1047,
+  "last_problem": "sub_00000001404849A0: ours is 521 bytes, the original is 573",
+  "best": true
+ }
+]

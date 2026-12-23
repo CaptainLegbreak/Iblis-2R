@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:43:42Z",
+  "released": "2026-12-23 05:07:28Z",
+  "reason": "store of the frame into +0x48 sits after the call setup in the original and pParams+0x20 is read once into ebp; tried 1200 variants, source in d2r/lane13/close",
+  "compiles": 12,
+  "distance": 1037,
+  "last_problem": "sub_0000000140488360: ours is 508 bytes, the original is 552",
+  "best": true
+ }
+]

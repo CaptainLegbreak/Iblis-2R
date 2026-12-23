@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:43:42Z",
+  "released": "2026-12-23 05:07:28Z",
+  "reason": "early exits set edi=1 and esi=edi on each path in the original, ours keeps one register for both; tried 1200 variants, source in d2r/lane13/close",
+  "compiles": 47,
+  "distance": 1001,
+  "last_problem": "sub_000000014045C6C0: ours is 535 bytes, the original is 558",
+  "best": true
+ }
+]

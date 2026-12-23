@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:43:42Z",
+  "released": "2026-12-23 05:07:28Z",
+  "reason": "same size within a few bytes; left: the zero register (original keeps rbx for 0 and rsi for the target, pAiData in rbp) and the test of pAiData+0x40 hoisted before the seed roll; tried 1800 variants (1 cost 15), source in d2r/lane13/close",
+  "compiles": 41,
+  "distance": 1001,
+  "last_problem": "sub_00000001404418E0: ours is 456 bytes, the original is 464",
+  "best": true
+ }
+]
