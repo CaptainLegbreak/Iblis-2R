@@ -41,8 +41,22 @@ struct Entry_14064B770
     short nShort;                               // 0xC8
     int nValue;                                 // 0xCC
 };
-
-Entry_14064B770* sub_000000014064B770(Entry_14064B770* pEntry, const WeakRef_14064B770* pWeak);   // 0x000000014064B770
+// 0x000000014064B770
+static __declspec(noinline) Entry_14064B770* sub_000000014064B770(Entry_14064B770* pEntry, const WeakRef_14064B770* pWeak)
+{
+    pEntry->pObject = pWeak->pObject;
+    RefCount_14064B770* pRep = pWeak->pRep;
+    pEntry->pRep = pRep;
+    if (pRep && !IncrementIfNonZero_14064B770(pRep))
+        pEntry->pObject = 0;
+    pEntry->nNameSize = 0;
+    pEntry->pName = pEntry->szName;
+    pEntry->pName[0] = '\0';
+    pEntry->nNameCapacity = 0x800000000000009Aull;
+    pEntry->nShort = 0;
+    pEntry->nValue = 0;
+    return pEntry;
+}
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
@@ -53,7 +67,9 @@ struct IAllocator_140BB4BD0
 };
 IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator is called through its function table here
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890;
+struct Param2_140069E00 { unsigned long long value; };
+String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nLength);   // 0x0000000140069E00
 
 struct Node_14064C5B0
 {
@@ -84,7 +100,8 @@ inline unsigned long long Length_14064C5B0(const char* szText)
 }
 inline void Assign_14064C5B0(char** pString, const char* szText)
 {
-    sub_0000000140069E00(pString, szText, Length_14064C5B0(szText));
+    String_140035890* pName = reinterpret_cast<String_140035890*>(pString);
+    sub_0000000140069E00(pName, szText, { Length_14064C5B0(szText) });
 }
 
 // Sets the owner's value under its lock and adds an entry for it (with the name and three flags) at the front of
