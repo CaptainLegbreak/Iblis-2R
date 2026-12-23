@@ -1,4 +1,4 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141201440 (Message_141201440::Serialize): the same code once relocations are masked.
+// Ported by tools/clone_port.py from the verified 0x0000000141201440 (Message_1412217A0::Serialize): the same code once relocations are masked.
 // Writes the message's two optional sub-message fields and its optional field 3, then any unknown fields it carries.
 struct Node_141201440
 {
@@ -24,11 +24,11 @@ unsigned char* sub_000000014118EFD0(int nField, IMessage* pMessage, unsigned cha
 unsigned char* sub_0000000140711FE0(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140711FE0
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
-struct Message_141201440;
-extern Message_141201440* g_0000000141E0FF48;   // 0x0000000141E0FF48
+struct Message_1412217A0;
+extern Message_1412217A0* g_0000000141E0FF48;   // 0x0000000141E0FF48
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141201440
+struct Message_1412217A0
 {
     void* pVtbl;                // 0x00
     Metadata_141201440 tMetadata;   // 0x08
@@ -57,7 +57,7 @@ struct Message_141201440
 };
 
 // 0x000000014121EA40
-unsigned char* Message_141201440::sub_000000014121EA40(unsigned char* pTarget)
+unsigned char* Message_1412217A0::sub_000000014121EA40(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_000000014118EFD0(1, const_cast<IMessage*>(&first()), pTarget);

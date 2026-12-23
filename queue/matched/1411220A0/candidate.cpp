@@ -35,7 +35,7 @@ struct MessageA_1411220A0
     char pad00[0x18];
     Message_0000000141175800* pSource18;    // 0x18
 };
-struct Deletable_0000000141202AD0
+struct Deletable_00000001411FEE30
 {
     char pad00[0x18];
     Message_0000000141175800* pSource18;    // 0x18
@@ -59,9 +59,9 @@ struct Context_1411220A0
 };
 
 extern void* g_00000001417CBD98[];          // 0x00000001417CBD98
-extern Deletable_0000000141202AD0* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
+extern Deletable_00000001411FEE30* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
 // iblis: differs local holder view of the default instance pointer
-extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E0FE40
+extern Deletable_00000001411FEE30* Whisper_default_instance_;   // 0x0000000141E0FE40
 // iblis: differs local holder view of the default instance pointer
 void sub_00000001410EC550(char* pThis, void* pMsg);   // 0x00000001410EC550
 // iblis: differs local call site passes only the two used arguments

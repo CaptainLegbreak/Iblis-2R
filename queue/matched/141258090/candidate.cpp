@@ -1,23 +1,23 @@
 // Registers ten generated messages' default instances by name, building them on first use.
-struct Message_1412582A0 { virtual ~Message_1412582A0(); };
+struct SendWhisperResponse { virtual ~SendWhisperResponse(); };
 struct Owned_140718EE0 { virtual ~Owned_140718EE0(); };
 extern void* g_0000000141E101B0;   // 0x0000000141E101B0
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* g_0000000141E101A8;   // 0x0000000141E101A8
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* g_0000000141E101A0;   // 0x0000000141E101A0
+extern SendWhisperResponse* g_0000000141E101A0;   // 0x0000000141E101A0
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* SendWhisperRequest_default_instance_;   // 0x0000000141E10170
+extern SendWhisperResponse* SendWhisperRequest_default_instance_;   // 0x0000000141E10170
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* default_instance_;   // 0x0000000141E10178
+extern SendWhisperResponse* default_instance_;   // 0x0000000141E10178
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* SetTypingIndicatorRequest_default_instance_;   // 0x0000000141E10198
+extern SendWhisperResponse* SetTypingIndicatorRequest_default_instance_;   // 0x0000000141E10198
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* AdvanceViewTimeRequest_default_instance_;   // 0x0000000141E101B8
+extern SendWhisperResponse* AdvanceViewTimeRequest_default_instance_;   // 0x0000000141E101B8
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* g_0000000141E10188;   // 0x0000000141E10188
+extern SendWhisperResponse* g_0000000141E10188;   // 0x0000000141E10188
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Message_1412582A0* GetWhisperMessagesRequest_default_instance_;   // 0x0000000141E10180
+extern SendWhisperResponse* GetWhisperMessagesRequest_default_instance_;   // 0x0000000141E10180
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* g_0000000141E10190;   // 0x0000000141E10190
 // iblis: differs the same default instance; the other unit names it by its own message type
@@ -40,9 +40,9 @@ void* sub_140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);
 void* sub_0000000141258090(void* pArg1, void* pArg2)
 {
     sub_141258000(pArg1, pArg2);
-    Message_1412582A0* d; void* n; void* r;
-    d = (Message_1412582A0*)g_0000000141E101B0; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (Message_1412582A0*)g_0000000141E101B0; } n = SubscribeRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = (Message_1412582A0*)g_0000000141E101A8; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (Message_1412582A0*)g_0000000141E101A8; } n = SubscribeResponse_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    SendWhisperResponse* d; void* n; void* r;
+    d = (SendWhisperResponse*)g_0000000141E101B0; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (SendWhisperResponse*)g_0000000141E101B0; } n = SubscribeRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = (SendWhisperResponse*)g_0000000141E101A8; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (SendWhisperResponse*)g_0000000141E101A8; } n = SubscribeResponse_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
     d = g_0000000141E101A0; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = g_0000000141E101A0; } n = UnsubscribeRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
     d = SendWhisperRequest_default_instance_; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = SendWhisperRequest_default_instance_; } n = SendWhisperRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
     d = default_instance_; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = default_instance_; } n = SendWhisperResponse_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
@@ -50,5 +50,5 @@ void* sub_0000000141258090(void* pArg1, void* pArg2)
     d = AdvanceViewTimeRequest_default_instance_; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = AdvanceViewTimeRequest_default_instance_; } n = AdvanceViewTimeRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
     d = g_0000000141E10188; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = g_0000000141E10188; } n = AdvanceClearTimeRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
     d = GetWhisperMessagesRequest_default_instance_; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = GetWhisperMessagesRequest_default_instance_; } n = GetWhisperMessagesRequest_descriptor_; r = sub_140A69D80(); sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
-    d = (Message_1412582A0*)g_0000000141E10190; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (Message_1412582A0*)g_0000000141E10190; } n = GetWhisperMessagesResponse_descriptor_; r = sub_140A69D80(); return sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
+    d = (SendWhisperResponse*)g_0000000141E10190; if (!d) { protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fwhisper_service_2eproto(); d = (SendWhisperResponse*)g_0000000141E10190; } n = GetWhisperMessagesResponse_descriptor_; r = sub_140A69D80(); return sub_140A6A0B0(r, n, reinterpret_cast<Owned_140718EE0*>(d));
 }

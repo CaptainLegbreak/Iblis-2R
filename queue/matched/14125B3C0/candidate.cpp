@@ -8,7 +8,7 @@ struct SubMessage_14125B3C0
     virtual void DeletingDestructor(unsigned int nFlags);
 };
 
-struct Message_14125B3C0
+struct Message_1412582A0
 {
     const void* pVtbl;                       // 0x00
     void* pMetadata;                         // 0x08
@@ -16,10 +16,10 @@ struct Message_14125B3C0
     SubMessage_14125B3C0* pFirst;                 // 0x18
     SubMessage_14125B3C0* pSecond;                // 0x20
 };
-extern Message_14125B3C0* AdvanceViewTimeRequest_default_instance_;   // 0x0000000141E101B8
+extern Message_1412582A0* AdvanceViewTimeRequest_default_instance_;   // 0x0000000141E101B8
 
 // 0x000000014125B3C0
-void sub_000000014125B3C0(Message_14125B3C0* pThis)
+void sub_000000014125B3C0(Message_1412582A0* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
     if (pThis != AdvanceViewTimeRequest_default_instance_)

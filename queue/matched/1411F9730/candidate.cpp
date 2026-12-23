@@ -4,7 +4,8 @@ struct D2Object140C60CC0Strc
     virtual ~D2Object140C60CC0Strc();
 };
 
-extern D2Object140C60CC0Strc* g_0000000141E0FDE0;   // 0x0000000141E0FDE0
+struct Deletable_0000000140714120;
+extern Deletable_0000000140714120* g_0000000141E0FDE0;   // 0x0000000141E0FDE0
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern D2Object140C60CC0Strc* g_0000000141F66EA0;   // 0x0000000141F66EA0
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
@@ -12,7 +13,7 @@ extern D2Object140C60CC0Strc* SubscribeResponse_default_instance_;   // 0x000000
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern D2Object140C60CC0Strc* g_0000000141F66E30;   // 0x0000000141F66E30
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
-extern D2Object140C60CC0Strc* g_0000000141E0FDE8;   // 0x0000000141E0FDE8
+extern Deletable_0000000140714120* g_0000000141E0FDE8;   // 0x0000000141E0FDE8
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern D2Object140C60CC0Strc* g_0000000141F66E68;   // 0x0000000141F66E68
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
@@ -20,7 +21,7 @@ extern D2Object140C60CC0Strc* g_0000000141E0FDF0;   // 0x0000000141E0FDF0
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern D2Object140C60CC0Strc* g_0000000141F66E60;   // 0x0000000141F66E60
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
-extern D2Object140C60CC0Strc* g_0000000141E0FDF8;   // 0x0000000141E0FDF8
+extern Deletable_0000000140714120* g_0000000141E0FDF8;   // 0x0000000141E0FDF8
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern D2Object140C60CC0Strc* g_0000000141F66E40;   // 0x0000000141F66E40
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
@@ -48,15 +49,15 @@ extern D2Object140C60CC0Strc* g_0000000141F66E78;   // 0x0000000141F66E78
 // 0x00000001411F9730
 void sub_00000001411F9730()
 {
-    delete g_0000000141E0FDE0;
+    delete ((D2Object140C60CC0Strc*)g_0000000141E0FDE0);
     delete g_0000000141F66EA0;
     delete SubscribeResponse_default_instance_;
     delete g_0000000141F66E30;
-    delete g_0000000141E0FDE8;
+    delete ((D2Object140C60CC0Strc*)g_0000000141E0FDE8);
     delete g_0000000141F66E68;
     delete g_0000000141E0FDF0;
     delete g_0000000141F66E60;
-    delete g_0000000141E0FDF8;
+    delete ((D2Object140C60CC0Strc*)g_0000000141E0FDF8);
     delete g_0000000141F66E40;
     delete ((D2Object140C60CC0Strc*)ChannelAddedNotification_default_instance_);
     delete g_0000000141F66E90;

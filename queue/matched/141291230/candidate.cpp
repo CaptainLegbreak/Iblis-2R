@@ -33,7 +33,7 @@ struct Owned_0000000140C18100
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-struct Message_141291230
+struct Object
 {
     const void* pVtbl;                      // 0x00
     char aMembers[0x10];                    // 0x08
@@ -42,14 +42,14 @@ struct Message_141291230
     Owned_0000000140C18100* pValue;         // 0x28  the oneof's message, for cases 3 to 8
     int nValueCase;                         // 0x30
 };
-extern Message_141291230* g_0000000141E103A0;   // 0x0000000141E103A0
+extern Object* g_0000000141E103A0;   // 0x0000000141E103A0
 // iblis: differs the default instance of this message, compared with the object being destroyed
 extern const char g_00000001417EF058[];   // 0x00000001417EF058
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x0000000141291230
-Message_141291230* sub_0000000141291230(Message_141291230* pThis, unsigned int nFlags)
+Object* sub_0000000141291230(Object* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_00000001417EF058;
     if (pThis->nValueCase)
