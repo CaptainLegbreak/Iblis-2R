@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401189B0",
  "target": "MISSILE_CltDoLightGrow",
  "problems": [
@@ -47,5 +47,7 @@
    "last_problem": "MISSILE_CltDoLightGrow: ours is 1636 bytes, the original is 1629",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:41:52"
 }

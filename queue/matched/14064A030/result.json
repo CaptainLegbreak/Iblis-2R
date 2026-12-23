@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014064A030",
  "target": "sub_000000014064A030",
  "problems": [
@@ -38,5 +38,7 @@
    "last_problem": "data __real@3f800000 would sit at 0x19874938c, outside the image: the original's instruction there is not ours",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:41:52"
 }

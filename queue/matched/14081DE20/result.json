@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014081DE20",
  "target": "Messages_14081DE20::Create",
  "problems": [
@@ -48,5 +48,7 @@
    "distance": 1001,
    "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:41:52"
 }
