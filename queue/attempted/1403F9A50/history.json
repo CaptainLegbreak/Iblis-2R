@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:36:48Z",
+  "reason": "lambda operator() packet builder; close: rbp/rsi swapped throughout and the null paths of the +0x30/+0x34 pointer getters laid out differently; layout and getters in best source/NOTES",
+  "compiles": 27,
+  "distance": 1011,
+  "last_problem": "MissilePacketBuilder_1403F9A50::operator(): ours is 1037 bytes, the original is 1018",
+  "best": true
+ }
+]

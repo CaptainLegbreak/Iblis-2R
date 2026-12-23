@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:36:48Z",
+  "reason": "equal but for three reloads of pMissile->pMissileData before the skill/level/count getters (ours loads it once); tried memset, unions, store orders (all 210), forceinline; see NOTES",
+  "compiles": 222,
+  "distance": 1001,
+  "last_problem": "sub_00000001403FD730: ours is 584 bytes, the original is 601",
+  "best": true
+ }
+]

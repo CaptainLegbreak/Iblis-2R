@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:36:48Z",
+  "reason": "only the converted Codex draft tried (1246 of 2121 bytes): D2R inlined several callees; untouched by hand",
+  "compiles": 2,
+  "distance": 1851,
+  "last_problem": "MISSMODE_SrvDmgHitHandler: ours is 1270 bytes, the original is 2121",
+  "best": true
+ }
+]
