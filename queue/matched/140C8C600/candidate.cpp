@@ -15,18 +15,18 @@ struct Entry_0000000140C8C600
     int nUnknown2C;
 };
 
-struct Array_0000000140C8C600
+struct MessageVector_14006ABD0
 {
+    void Resize(unsigned long long nNewSize);   // 0x000000014006ABD0
     Entry_0000000140C8C600* pEntries;
     unsigned long long nCount;
 };
 
-void Resize(Array_0000000140C8C600* pArray, unsigned long long nCount); // 0x000000014006ABD0
 
 struct Object_0000000140C8C600
 {
     void* pUnknown00;
-    Array_0000000140C8C600 tEntries;
+    MessageVector_14006ABD0 tEntries;
     unsigned char aUnknown18[0x1A0 - 0x18];
     unsigned long long nCurrent;
     unsigned char aUnknown1A8[0x08];
@@ -38,7 +38,7 @@ bool sub_0000000140C8C600(Object_0000000140C8C600* pThis)
 {
     AcquireSRWLockExclusive(&pThis->tLock);
     if (pThis->tEntries.nCount == 0)
-        Resize(&pThis->tEntries, 8);
+        (&pThis->tEntries)->Resize(8);
     const bool bResult = pThis->tEntries.pEntries[pThis->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pThis->tLock);
     return bResult;

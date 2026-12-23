@@ -12,7 +12,7 @@ struct Child_140CB74C0
     bool bActive;             // 0x50
 };
 
-struct Manager_140CB74C0
+struct D2Object140D33A80Strc
 {
     unsigned char aUnknown00[0x58];
     Child_140CB74C0** ppChildren;   // 0x58
@@ -20,16 +20,17 @@ struct Manager_140CB74C0
 };
 
 extern bool g_0000000141EAB004;   // 0x0000000141EAB004
-void sub_0000000140CB8620(Manager_140CB74C0* pManager);   // 0x0000000140CB8620
-void sub_0000000140CB8730(Manager_140CB74C0* pManager);   // 0x0000000140CB8730
+void sub_0000000140CB8620(D2Object140D33A80Strc* pPanel);   // 0x0000000140CB8620
+struct Owner_140CB8730;
+void sub_0000000140CB8730(Owner_140CB8730* pThis);   // 0x0000000140CB8730
 
 // Clears the pending flag, runs both update passes, then refreshes every active child.
 // 0x0000000140CB74C0
-void sub_0000000140CB74C0(Manager_140CB74C0* pManager)
+void sub_0000000140CB74C0(D2Object140D33A80Strc* pManager)
 {
     g_0000000141EAB004 = false;
     sub_0000000140CB8620(pManager);
-    sub_0000000140CB8730(pManager);
+    sub_0000000140CB8730((Owner_140CB8730*)pManager);
     for (Child_140CB74C0** it = pManager->ppChildren, **end = pManager->ppChildren + pManager->nCount; it != end; ++it)
     {
         Child_140CB74C0* pChild = *it;

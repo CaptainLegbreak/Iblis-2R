@@ -1,4 +1,4 @@
-void sub_0000000140BCE050(void* pArg);   // 0x0000000140BCE050
+void sub_0000000140BCE050(const char* szText);   // 0x0000000140BCE050
 
 struct sub_0000000140C78C80_Object
 {
@@ -12,6 +12,6 @@ struct sub_0000000140C78C80_Object
 void sub_0000000140C78C80(sub_0000000140C78C80_Object* pObject, void* pData, void* pArg)
 {
     pObject->nState = 1;
-    sub_0000000140BCE050(pArg);
+    sub_0000000140BCE050((const char*)pArg);
     pObject->pData = pData;
 }

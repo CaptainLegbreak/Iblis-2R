@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141795B20[];   // 0x0000000141795B20
 
 struct SkillSelectPanel_0000000140CC00B0 : EnumType_000000014014D5A0
@@ -43,17 +43,17 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CC00B0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("SkillSelectDisplayGroup"), { 0x190, 7, 0xC58 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("SkillSelectDisplayGroup"))), { 0x190, 7, 0xC58 } },
         { "centerMirrorSkills", 1, 0xC5C, nullptr, { 1, -1, -1 } },
         { "centerMirrorGapWidth", 0, 0xC60, nullptr, { 4, -1, -1 } },
         { "leftAlignSkills", 1, 0xC64, nullptr, { 1, -1, -1 } },
-        { "titlePadding", 4, 0xC68, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
-        { "skillPadding", 4, 0xC78, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "titlePadding", 4, 0xC68, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
+        { "skillPadding", 4, 0xC78, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "forceTrayMargin", 0, 0xC80, nullptr, { 4, -1, -1 } },
         { "wrapFocusHorizontal", 1, 0xCC0, nullptr, { 1, -1, -1 } },
         { "wrapFocusVertical", 1, 0xCC1, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static SkillSelectPanel_0000000140CC00B0 s_tType("SkillSelectPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static SkillSelectPanel_0000000140CC00B0 s_tType("SkillSelectPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

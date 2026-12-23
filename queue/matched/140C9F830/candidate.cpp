@@ -25,16 +25,18 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_0000000140C9F910(void* pMember);   // 0x0000000140C9F910
-void sub_0000000140069240(void* pMember);   // 0x0000000140069240
+struct List_140C9F910;
+void sub_0000000140C9F910(List_140C9F910* pList);   // 0x0000000140C9F910
+struct Map_140069240;
+void sub_0000000140069240(Map_140069240* pMap);   // 0x0000000140069240
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
 // asked to.
 // 0x0000000140C9F830
 void* sub_0000000140C9F830(void* pObject, unsigned int nFlags)
 {
-    sub_0000000140C9F910(reinterpret_cast<char*>(pObject) + 0x30);
-    sub_0000000140069240(reinterpret_cast<char*>(pObject) + 0x10);
+    sub_0000000140C9F910((List_140C9F910*)(reinterpret_cast<char*>(pObject) + 0x30));
+    sub_0000000140069240((Map_140069240*)(reinterpret_cast<char*>(pObject) + 0x10));
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

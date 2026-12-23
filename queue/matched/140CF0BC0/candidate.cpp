@@ -43,8 +43,8 @@ struct Function_140CF17B0
     }
 };
 
-struct Queue_140CF17B0;
-void sub_00000001404EDE20(Queue_140CF17B0* pQueue, Function_140CF17B0* pFunction);   // 0x00000001404EDE20
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001404EDE20(Storage_1400781C0* pTo, const Storage_1400781C0* pFrom);   // 0x00000001404EDE20
 
 struct Entry_14005CC30;
 struct Array_14005CC30
@@ -95,7 +95,7 @@ void sub_0000000140CF0BC0(Panel_140CF0BC0* pPanel)
     if (pPanel->pOwner)
     {
         Function_140CF17B0 tFunction(sub_0000000140326210);
-        sub_00000001404EDE20((Queue_140CF17B0*)(pPanel->pOwner + 0x9F8), &tFunction);
+        sub_00000001404EDE20((Storage_1400781C0*)(pPanel->pOwner + 0x9F8), (const Storage_1400781C0*)&tFunction);
     }
     sub_0000000140CE2C50((Widget*)pPanel);
     if (pPanel->pList && pPanel->pSource)

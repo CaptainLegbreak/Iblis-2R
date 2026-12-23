@@ -13,11 +13,15 @@ struct Manager
     unsigned int nOptions;
 };
 
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-void* GetResult(void* pQueue);   // 0x0000000140C2FD00
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Owner_140C2FD00
+{
+    void* GetResult();   // 0x0000000140C2FD00
+};
 
 // 0x0000000140C72840
 bool sub_0000000140C72840(sub_0000000140C72840_Object* pObject)
 {
-    return !GetResult((char*)sub_0000000140C062C0() + 0x508578) && !pObject->bFlag52 && !pObject->bFlag50;
+    return !((Owner_140C2FD00*)((char*)((Manager*)sub_0000000140C062C0()) + 0x508578))->GetResult() && !pObject->bFlag52 && !pObject->bFlag50;
 }

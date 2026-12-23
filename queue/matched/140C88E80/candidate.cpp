@@ -10,16 +10,16 @@ struct Element140C88E80
     int nState;
     char pUnused34[0x4];
 };
-struct Pool140C88E80
+struct Array_140C93C30
 {
+    void Resize(unsigned long long nNewSize);   // 0x0000000140C93C30
     Element140C88E80* pData;
     long long nCapacity;
 };
-void Resize(Pool140C88E80* pPool, long long nCount);   // 0x0000000140C93C30
 struct D2Object140C88E80Strc
 {
     void* pUnused00;
-    Pool140C88E80 Pool;
+    Array_140C93C30 Pool;
     char pUnused18[0x1C8];
     long long nIndex;
     char pUnused1E8[0x8];
@@ -33,7 +33,7 @@ bool sub_0000000140C88E80(D2Object140C88E80Strc* pObject)
     AcquireSRWLockExclusive(&pObject->Lock);
     if (pObject->Pool.nCapacity == 0)
     {
-        Resize(&pObject->Pool, 8);
+        (&pObject->Pool)->Resize(8);
     }
     bool bResult = pObject->Pool.pData[pObject->nIndex].nState == 2;
     ReleaseSRWLockExclusive(&pObject->Lock);

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417991F0[];   // 0x00000001417991F0
 
 struct HirelingInventoryPanel_0000000140CECAC0 : EnumType_000000014014D5A0
@@ -56,9 +56,9 @@ EnumType_000000014014D5A0* sub_0000000140CECAC0()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "slotBackgroundOverrides"), 0x168, nullptr, { 0x28, -1, -1 } },
-        { "slotBackgroundOverrides", 4, 0x190, (const void*)sub_0000000140665A70("HirelingSlotBackgroundOverride"), { 0xC, 0x14, 0x280 } },
+        { "slotBackgroundOverrides", 4, 0x190, (const void*)((long long)sub_0000000140665A70((const char*)("HirelingSlotBackgroundOverride"))), { 0xC, 0x14, 0x280 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static HirelingInventoryPanel_0000000140CECAC0 s_tType("HirelingInventoryPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static HirelingInventoryPanel_0000000140CECAC0 s_tType("HirelingInventoryPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

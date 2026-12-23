@@ -17,7 +17,9 @@ struct Widget {
     virtual WidgetType* type() = 0;    // 0x58
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc* pObject, const char* szName);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller compares the returned type pointer with each ancestor of the widget's type; the void declarations ignore the return value
 WidgetType* sub_000000014067BD20();   // 0x000000014067BD20
@@ -65,14 +67,14 @@ void sub_0000000140CDDD90(Panel_140CDDD90* pPanel)
     D2Object140D33A80Strc* pObject = (D2Object140D33A80Strc*)pPanel;
     if (pPanel->pAC8)
         sub_0000000140663BF0(pPanel->tC40, pPanel->pAC0, 0);
-    pPanel->pLabel = Cast_140CDDD90(UI_FindDescendantByName(pObject, "Label"), sub_0000000140675C90);
+    pPanel->pLabel = Cast_140CDDD90(((void*)UI_FindDescendantByName((Object_0000000140667550*)pObject, "Label")), sub_0000000140675C90);
     if (g_0000000141EBE4B7)
     {
         pPanel->b459 = false;
         pPanel->b57A = true;
         sub_000000014066E050((Control*)pPanel);
     }
-    Widget* pPulse = Cast_140CDDD90(UI_FindDescendantByName(pObject, "Pulse"), sub_000000014067BD20);
+    Widget* pPulse = Cast_140CDDD90(((void*)UI_FindDescendantByName((Object_0000000140667550*)pObject, "Pulse")), sub_000000014067BD20);
     if (pPulse)
     {
         pPanel->pPulse = pPulse;

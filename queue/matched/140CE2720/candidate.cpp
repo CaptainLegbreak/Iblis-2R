@@ -1,5 +1,5 @@
 // iblis: std:c++17
-struct Panel_140CB3A40;
+struct Panel_140CEC490;
 struct Widget;
 struct Object1_140CE2720
 {
@@ -16,7 +16,7 @@ struct Object1_140CE2720
     virtual void Slot10();
     virtual long long Slot11();
 };
-void sub_0000000140CEC490(Panel_140CB3A40 *);   // 0x0000000140CEC490
+void sub_0000000140CEC490(Panel_140CEC490* pThis);   // 0x0000000140CEC490
 Widget * UI_FindDescendantByName(Widget *, char const *);   // 0x0000000140667600
 long long sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller uses the value it leaves
@@ -34,7 +34,7 @@ void sub_0000000140CE2720(void* pObject)
     long long nValue1;
     long long pValue2;
 
-    sub_0000000140CEC490((Panel_140CB3A40 *)pObject);
+    sub_0000000140CEC490((Panel_140CEC490 *)pObject);
     pValue1 = (long long *)(UI_FindDescendantByName((Widget *)pObject, (char const *)((void *)"RenameProfileLabel")));
     if (pValue1 != nullptr)
     {

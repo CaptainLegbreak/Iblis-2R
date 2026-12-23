@@ -19,14 +19,17 @@ struct Owner_140C8B990
     char unk0x58[0x08];
     _RTL_SRWLOCK tLock;   // 0x60
 };
-void Resize(void* pTable, unsigned long long nCount);   // 0x0000000140C948E0
+struct MessageVector_140C948E0
+{
+    void Resize(unsigned long long nNewSize);   // 0x0000000140C948E0
+};
 
 // 0x0000000140C8B990
 bool sub_0000000140C8B990(Owner_140C8B990* pThis)
 {
     AcquireSRWLockExclusive(&pThis->tLock);
     if (!pThis->pEnd)
-        Resize(&pThis->pBegin, 1);
+        ((MessageVector_140C948E0*)(&pThis->pBegin))->Resize(1);
     bool bResult = pThis->pBegin[pThis->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pThis->tLock);
     return bResult;

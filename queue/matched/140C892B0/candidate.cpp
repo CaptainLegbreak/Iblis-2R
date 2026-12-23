@@ -15,7 +15,10 @@ struct sub_0000000140C892B0Vector
     sub_0000000140C892B0Entry* pEnd;
 };
 
-void Resize(sub_0000000140C892B0Vector* pVector, int nCount);   // 0x0000000140183050
+struct MessageVector_140183050
+{
+    void Resize(unsigned long long nNewSize);   // 0x0000000140183050
+};
 
 struct sub_0000000140C892B0Strc
 {
@@ -32,7 +35,7 @@ bool sub_0000000140C892B0(sub_0000000140C892B0Strc* p)
 {
     AcquireSRWLockExclusive(&p->lock);
     if (!p->entries.pEnd)
-        Resize(&p->entries, 1);
+        ((MessageVector_140183050*)(&p->entries))->Resize(1);
     bool bResult = p->entries.pBegin[p->nIndex].nState == 2;
     ReleaseSRWLockExclusive(&p->lock);
     return bResult;

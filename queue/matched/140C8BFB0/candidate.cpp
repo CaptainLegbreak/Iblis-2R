@@ -9,8 +9,9 @@ struct Entry_140C8BFB0
     int n34;
 };
 
-struct Array_140C8BFB0
+struct Array_1404E9500
 {
+    void Resize(unsigned long long nNewSize);   // 0x00000001404E9500
     Entry_140C8BFB0* pData;               // 0x00
     unsigned long long nCapacity;   // 0x08
 };
@@ -18,14 +19,13 @@ struct Array_140C8BFB0
 struct Pool_140C8BFB0
 {
     void* p0;
-    Array_140C8BFB0 tEntries;             // 0x08
+    Array_1404E9500 tEntries;             // 0x08
     char pad18[0x90 - 0x18];
     unsigned long long nCurrent;    // 0x90
     char padIndex[0xA0 - 0x90 - 8];
     _RTL_SRWLOCK tLock;             // 0xA0
 };
 
-void Resize(Array_140C8BFB0* pArray, unsigned long long nCount);   // 0x00000001404E9500
 
 // Under the pool's lock, makes sure the entry array exists and tells whether the current entry is in state 2.
 // 0x0000000140C8BFB0
@@ -33,7 +33,7 @@ bool sub_0000000140C8BFB0(Pool_140C8BFB0* pPool)
 {
     AcquireSRWLockExclusive(&pPool->tLock);
     if (!pPool->tEntries.nCapacity)
-        Resize(&pPool->tEntries, 2);
+        (&pPool->tEntries)->Resize(2);
     bool bResult = pPool->tEntries.pData[pPool->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pPool->tLock);
     return bResult;

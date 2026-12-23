@@ -10,8 +10,9 @@ struct Entry_140C896F0
     unsigned char aUnknownTail[0x48 - 0x40 - 4];
 };
 
-struct Table_140C896F0
+struct MessageVector_140183450
 {
+    void Resize(unsigned long long nNewSize);   // 0x0000000140183450
     Entry_140C896F0* pEntries;                           // 0x08
     void* pEnd;                                   // 0x10
 };
@@ -19,21 +20,20 @@ struct Table_140C896F0
 struct Object_140C896F0
 {
     void* pUnknown00;                             // 0x00
-    Table_140C896F0 tTable;                              // 0x08
+    MessageVector_140183450 tTable;                              // 0x08
     unsigned char aUnknown18[0x260 - 0x18];
     unsigned long long nCurrent;                  // 0x260
     unsigned char aUnknownPad[0x270 - 0x260 - 8];
     _RTL_SRWLOCK tLock;                           // 0x270
 };
 
-void Resize(Table_140C896F0* pTable, int nCount);   // 0x0000000140183450
 
 // 0x0000000140C896F0
 bool sub_0000000140C896F0(Object_140C896F0* pThis)
 {
     AcquireSRWLockExclusive(&pThis->tLock);
     if (!pThis->tTable.pEnd)
-        Resize(&pThis->tTable, 8);
+        (&pThis->tTable)->Resize(8);
     bool bResult = pThis->tTable.pEntries[pThis->nCurrent].nState == 2;
     ReleaseSRWLockExclusive(&pThis->tLock);
     return bResult;

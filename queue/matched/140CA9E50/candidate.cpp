@@ -1,3 +1,5 @@
+#include <cstdint>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -31,7 +33,7 @@ struct Node_140CA9E50
     int nValue;                 // 0x58
 };
 
-unsigned long long sub_0000000140064860(const char* pData, unsigned long long nSize);   // 0x0000000140064860
+uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 
 struct Table_140CA9E50
@@ -49,7 +51,7 @@ int sub_0000000140CA9E50(Table_140CA9E50* pThis, String_140CA9E50 tKey)
     Node_140CA9E50* pNode;
     if (ppBuckets)
     {
-        unsigned long long nHash = sub_0000000140064860(tKey.pData, tKey.nSize);
+        unsigned long long nHash = sub_0000000140064860((const void*)tKey.pData, tKey.nSize);
         unsigned long long nIndex = (pThis->nBucketCount - 1) & nHash;
         pNode = *sub_0000000140069FB0(nIndex, &ppBuckets[nIndex], &tKey);
     }

@@ -13,7 +13,8 @@ struct Entry_140C8C7D0
     char aData[0x90];
 };
 
-void sub_000000014071AD10(void* pEntry);   // 0x000000014071AD10
+struct Message_14071AD10;
+void sub_000000014071AD10(Message_14071AD10* pMessage);   // 0x000000014071AD10
 
 struct Array_140C8C7D0
 {
@@ -28,7 +29,7 @@ void sub_0000000140C8C7D0(Array_140C8C7D0* pArray)
 {
     Entry_140C8C7D0* pEnd = pArray->pData + pArray->nCount;
     for (Entry_140C8C7D0* pEntry = pArray->pData; pEntry != pEnd; ++pEntry)
-        sub_000000014071AD10(pEntry);
+        sub_000000014071AD10((Message_14071AD10*)pEntry);
     if (pArray->nCapacity >= 0)
     {
         void* pMemory = pArray->pData;

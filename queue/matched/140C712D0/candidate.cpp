@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_0000000140C71C50(void* pMember);   // 0x0000000140C71C50
+struct Array_140C71C50;
+void sub_0000000140C71C50(Array_140C71C50* pArray);   // 0x0000000140C71C50
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 struct Object_140C712D0
@@ -40,7 +41,7 @@ struct Object_140C712D0
 // 0x0000000140C712D0
 Object_140C712D0* sub_0000000140C712D0(Object_140C712D0* pObject, unsigned int nFlags)
 {
-    sub_0000000140C71C50(pObject->tMember);
+    sub_0000000140C71C50((Array_140C71C50*)pObject->tMember);
     pObject->pVtbl = g_00000001417320E0;
     if (nFlags & 1)
     {

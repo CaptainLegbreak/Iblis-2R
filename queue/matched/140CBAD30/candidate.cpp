@@ -62,7 +62,9 @@ struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 Widget* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC60
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 Widget* sub_0000000140CAA000();   // 0x0000000140CAA000
 void sub_0000000140CD25B0(Widget* pWidget, int nMode);   // 0x0000000140CD25B0
 struct Panel_140CBBC90;
@@ -92,7 +94,7 @@ void sub_0000000140CBAD30(Screen_140CBAD30* pScreen)
     unsigned int nPlayer = g_PlayerIndex;
     g_0000000141E12221[nPlayer].bActive = 0;
     sub_00000001401073B0(nPlayer);
-    Widget* pBackground = (Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)pScreen, "Background");
+    Widget* pBackground = (Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)pScreen), "Background"));
     if (pBackground)
     {
         Widget* pSwitcher;

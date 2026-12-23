@@ -55,7 +55,9 @@ struct String_140D139A0
 String_140D139A0* sub_00000001400D7BD0(String_140D139A0* pOut, int nValue);   // 0x00000001400D7BD0
 
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 int sub_00000001401501D0(bool bFlag, int nId, int nInstance);    // 0x00000001401501D0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
@@ -75,7 +77,7 @@ inline Panel_1406770C0* CastText_140CCF080(Panel_1406770C0* pWidget)
 void sub_0000000140CCF080(void* pUnused, D2Object140D33A80Strc* pWidget, bool bFlag, int nId, int nInstance)
 {
     const int nKey = sub_00000001401501D0(bFlag, nId, nInstance);
-    Panel_1406770C0* pText = CastText_140CCF080((Panel_1406770C0*)UI_FindDescendantByName(pWidget, "HotkeyText"));
+    Panel_1406770C0* pText = CastText_140CCF080((Panel_1406770C0*)((void*)UI_FindDescendantByName((Object_0000000140667550*)pWidget, "HotkeyText")));
     if (!pText)
         return;
     const bool bBound = nKey >= 0;

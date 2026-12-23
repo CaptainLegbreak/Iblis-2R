@@ -14,7 +14,8 @@ struct Element_0000000140C8B510
 {
     unsigned char aData[0x68];
 };
-void sub_0000000140726810(void* pObject);   // 0x0000000140726810
+struct Message_140726810;
+void sub_0000000140726810(Message_140726810* pMessage);   // 0x0000000140726810
 
 struct Array_0000000140C8B510
 {
@@ -27,7 +28,7 @@ struct Array_0000000140C8B510
 void sub_0000000140C8B510(Array_0000000140C8B510* pArray)
 {
     for (Element_0000000140C8B510* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
-        sub_0000000140726810(p);
+        sub_0000000140726810((Message_140726810*)p);
     if (pArray->nCapacity >= 0)
     {
         void* pMemory = pArray->pData;

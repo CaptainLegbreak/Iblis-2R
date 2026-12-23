@@ -7,7 +7,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001407284A0(void* pObject);   // 0x00000001407284A0
+struct Message_1407284A0;
+void sub_00000001407284A0(Message_1407284A0* pMessage);   // 0x00000001407284A0
 
 struct Element_140C8AAB0
 {
@@ -27,7 +28,7 @@ void sub_0000000140C8AAB0(Array_140C8AAB0* pThis)
 {
     Element_140C8AAB0* pEnd = pThis->pData + pThis->nCount;
     for (Element_140C8AAB0* pElement = pThis->pData; pElement != pEnd; ++pElement)
-        sub_00000001407284A0(pElement);
+        sub_00000001407284A0((Message_1407284A0*)pElement);
     if (pThis->nHandle >= 0)
     {
         void* pMemory = pThis->pData;

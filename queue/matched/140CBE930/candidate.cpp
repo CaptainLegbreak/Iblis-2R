@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417957F0[];   // 0x00000001417957F0
 
 struct MiniMenuButtonWidget_0000000140CBE930 : EnumType_000000014014D5A0
@@ -43,12 +43,12 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CBE930()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("MiniMenuButtonMenu"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("MiniMenuButtonMenu"))), { 4, -1, -1 } },
         { "statusUpdateNormalFrame", 0, 0xAC4, nullptr, { 4, -1, -1 } },
         { "statusUpdatePressedFrame", 0, 0xAC8, nullptr, { 4, -1, -1 } },
         { "statusUpdateHoveredFrame", 0, 0xACC, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static MiniMenuButtonWidget_0000000140CBE930 s_tType("MiniMenuButtonWidget", sub_0000000140665A70("ButtonWidget"), s_aProperties);
+    static MiniMenuButtonWidget_0000000140CBE930 s_tType("MiniMenuButtonWidget", ((long long)sub_0000000140665A70((const char*)("ButtonWidget"))), s_aProperties);
     return &s_tType;
 }

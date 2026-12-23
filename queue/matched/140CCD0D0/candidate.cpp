@@ -66,7 +66,8 @@ struct Widget
 Widget* sub_0000000140CD0450();   // 0x0000000140CD0450
 void sub_0000000140CF82D0(Widget* pWidget);   // 0x0000000140CF82D0
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 Widget* sub_000000014068FC60(UI*, const char*);   // 0x000000014068FC60
 
 // Leaving the button binding screen: when controller input is on, resets the binding list; outside the game,
@@ -93,8 +94,8 @@ void sub_0000000140CCD0D0(Widget* pPanel)
             Widget* pTabs = *(Widget**)((char*)pOptions + 0x440);
             if (pTabs)
             {
-                sub_0000000140670F90(pTabs, 0);
-                sub_0000000140670F90(pTabs, 1);
+                sub_0000000140670F90((Handler_140670F90*)pTabs, 0);
+                sub_0000000140670F90((Handler_140670F90*)pTabs, 1);
             }
         }
         if (g_0000000141EF6910 && sub_000000014068FC60(g_0000000141EF6910, "ButtonBindingModal"))

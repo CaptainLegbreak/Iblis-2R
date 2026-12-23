@@ -84,16 +84,19 @@ struct Message_140C81110
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
-struct Message_140236B00;
-struct Object_140236B00;
-void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+struct Key_140C12500;
+struct TextView_140C12500;
+struct Owner_140C12500
+{
+    void Queue(const Key_140C12500& tKey, const TextView_140C12500& tText);   // 0x0000000140C12500
+};
 __forceinline void PostString_140C81110(const String_140C81110& tText)
 {
     if (tText.nSize > 0)
     {
         Message_140C81110 tMessage;
         tMessage.nKind = 10;
-        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
+        ((Owner_140C12500*)((char*)sub_0000000140C062C0() + 0x50BAC0))->Queue(*(const Key_140C12500*)((Key_140C12500*)&tMessage), *(const TextView_140C12500*)((TextView_140C12500*)&tText));
     }
 }
 

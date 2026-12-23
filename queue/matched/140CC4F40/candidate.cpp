@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417964B0[];   // 0x00000001417964B0
 
 struct QuantityWidget_0000000140CC4F40 : EnumType_000000014014D5A0
@@ -56,13 +56,13 @@ EnumType_000000014014D5A0* sub_0000000140CC4F40()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(0, "amountsArrowsBolts"), 0x88, nullptr, { 4, -1, -1 } },
-        { "amountsArrowsBolts", 4, 0x8C, (const void*)sub_0000000140665A70("QuantityWarningAmounts"), { 0xC, -1, -1 } },
-        { "amountsJavelins", 4, 0x98, (const void*)sub_0000000140665A70("QuantityWarningAmounts"), { 0xC, -1, -1 } },
-        { "amountsPotions", 4, 0xA4, (const void*)sub_0000000140665A70("QuantityWarningAmounts"), { 0xC, -1, -1 } },
-        { "amountsThrowingKnives", 4, 0xB0, (const void*)sub_0000000140665A70("QuantityWarningAmounts"), { 0xC, -1, -1 } },
-        { "amountsThrowingAxes", 4, 0xBC, (const void*)sub_0000000140665A70("QuantityWarningAmounts"), { 0xC, -1, -1 } },
+        { "amountsArrowsBolts", 4, 0x8C, (const void*)((long long)sub_0000000140665A70((const char*)("QuantityWarningAmounts"))), { 0xC, -1, -1 } },
+        { "amountsJavelins", 4, 0x98, (const void*)((long long)sub_0000000140665A70((const char*)("QuantityWarningAmounts"))), { 0xC, -1, -1 } },
+        { "amountsPotions", 4, 0xA4, (const void*)((long long)sub_0000000140665A70((const char*)("QuantityWarningAmounts"))), { 0xC, -1, -1 } },
+        { "amountsThrowingKnives", 4, 0xB0, (const void*)((long long)sub_0000000140665A70((const char*)("QuantityWarningAmounts"))), { 0xC, -1, -1 } },
+        { "amountsThrowingAxes", 4, 0xBC, (const void*)((long long)sub_0000000140665A70((const char*)("QuantityWarningAmounts"))), { 0xC, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static QuantityWidget_0000000140CC4F40 s_tType("QuantityWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static QuantityWidget_0000000140CC4F40 s_tType("QuantityWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

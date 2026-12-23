@@ -40,7 +40,9 @@ struct Tabs_140CB6940
     char pad008[0xDC4 - 0x8];
     int nCurrentTab;                        // 0xDC4
 };
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 Node_140CB6940* sub_0000000140668440();   // 0x0000000140668440
 // iblis: differs returns the focused node
 // An optional value: raw storage for the value, then the engaged flag. The value is constructed in place, so assigning a
@@ -96,7 +98,7 @@ void* sub_0000000140CB6940(Panel_140CB6940* pThis, unsigned int nFlags)
     pThis->pVtbl = g_0000000141794CF8;
     if (pThis->bRememberTab)
     {
-        Tabs_140CB6940* pTabs = static_cast<Tabs_140CB6940*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(pThis), "Tabs"));
+        Tabs_140CB6940* pTabs = static_cast<Tabs_140CB6940*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(pThis)), "Tabs")));
         if (pTabs)
         {
             Node_140CB6940* pFocus = sub_0000000140668440();

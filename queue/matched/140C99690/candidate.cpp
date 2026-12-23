@@ -1,9 +1,13 @@
-void* sub_00000001400A85E0();   // 0x00000001400A85E0
-void* sub_00000001400A87A0();   // 0x00000001400A87A0
-void* sub_00000001400A8960();   // 0x00000001400A8960
-void* sub_00000001400A8B00();   // 0x00000001400A8B00
-void* sub_00000001400A8C30();   // 0x00000001400A8C30
-void* sub_00000001400A8D60();   // 0x00000001400A8D60
+struct Setting_00000001400A4060;
+Setting_00000001400A4060* sub_00000001400A85E0();   // 0x00000001400A85E0
+Setting_00000001400A4060* sub_00000001400A87A0();   // 0x00000001400A87A0
+Setting_00000001400A4060* sub_00000001400A8960();   // 0x00000001400A8960
+struct AutoMapCentersSetting_1400A8B00;
+AutoMapCentersSetting_1400A8B00* sub_00000001400A8B00();   // 0x00000001400A8B00
+struct AutoMapCentersSetting_1400A8C30;
+AutoMapCentersSetting_1400A8C30* sub_00000001400A8C30();   // 0x00000001400A8C30
+struct AutoMapCentersSetting_1400A8D60;
+AutoMapCentersSetting_1400A8D60* sub_00000001400A8D60();   // 0x00000001400A8D60
 int sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
 // iblis: differs the verified body ends in a tail call to the second stage, whose int result is returned; this caller stores it
 
@@ -32,10 +36,10 @@ struct Message_140C99690
 // 0x0000000140C99690
 void sub_0000000140C99690(Message_140C99690* pMessage)
 {
-    pMessage->set_n24(sub_0000000140823E40(sub_00000001400A8960()));
-    pMessage->set_b28(sub_0000000140823E40(sub_00000001400A8B00()) != 0);
-    pMessage->set_b29(sub_0000000140823E40(sub_00000001400A8C30()) != 0);
-    pMessage->set_b2A(sub_0000000140823E40(sub_00000001400A8D60()) != 0);
-    pMessage->set_n18(sub_0000000140823E40(sub_00000001400A85E0()));
-    pMessage->set_n20(sub_0000000140823E40(sub_00000001400A87A0()));
+    pMessage->set_n24(sub_0000000140823E40(((void*)sub_00000001400A8960())));
+    pMessage->set_b28(sub_0000000140823E40(((void*)sub_00000001400A8B00())) != 0);
+    pMessage->set_b29(sub_0000000140823E40(((void*)sub_00000001400A8C30())) != 0);
+    pMessage->set_b2A(sub_0000000140823E40(((void*)sub_00000001400A8D60())) != 0);
+    pMessage->set_n18(sub_0000000140823E40(((void*)sub_00000001400A85E0())));
+    pMessage->set_n20(sub_0000000140823E40(((void*)sub_00000001400A87A0())));
 }

@@ -1,4 +1,7 @@
-void sub_0000000140657E90(void* pObject);   // 0x0000000140657E90
+struct Widget_140657E90
+{
+    ~Widget_140657E90();   // 0x0000000140657E90
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -16,7 +19,7 @@ extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 // 0x0000000140CD4D20
 void* sub_0000000140CD4D20(void* pThis, unsigned int nFlags)
 {
-    sub_0000000140657E90(pThis);
+    ((Widget_140657E90*)pThis)->~Widget_140657E90();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

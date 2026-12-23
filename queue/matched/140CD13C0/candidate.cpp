@@ -86,7 +86,8 @@ struct UI
     Focus_140CD13C0* group;                 // 0x0D0
 };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 
 // Sets the first of the controller prompts to expanding or collapsing the list entry while it is the selected one.
 // 0x0000000140CD13C0
@@ -112,6 +113,6 @@ void sub_0000000140CD13C0(Object_140CD13C0* pObject)
             sub_0000000140670C80(pWidget, 0, tText);
         }
         else
-            sub_0000000140670F90(pWidget, 0);
+            sub_0000000140670F90((Handler_140670F90*)pWidget, 0);
     }
 }

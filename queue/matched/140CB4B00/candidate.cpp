@@ -10,9 +10,11 @@ struct View_1406B2F30
     int nId;   // 0x148
 };
 
-void sub_0000000140CB4C00(void* pObject);   // 0x0000000140CB4C00
+struct Object_140CB4C00;
+void sub_0000000140CB4C00(Object_140CB4C00* pObject);   // 0x0000000140CB4C00
 void sub_000000014067F7A0(View_1406B2F30* pView, int nId, bool bForce, bool bNotify);   // 0x000000014067F7A0
-void sub_000000014067FF80(void* pView);   // 0x000000014067FF80
+struct Owner_67FF80;
+void sub_000000014067FF80(Owner_67FF80* owner);   // 0x000000014067FF80
 
 struct Panel_0000000140CB4B00
 {
@@ -29,12 +31,12 @@ struct Panel_0000000140CB4B00
 void sub_0000000140CB4B00(Panel_0000000140CB4B00* pPanel)
 {
     if (g_0000000141EBE4B7 && pPanel->n8B8 == 0)
-        sub_0000000140CB4C00(pPanel);
+        sub_0000000140CB4C00((Object_140CB4C00*)pPanel);
     if (View_1406B2F30* pView = pPanel->pView)
     {
         if (g_0000000141EBE4B7 && pView->bActive && pView->nId != pPanel->nViewId)
             sub_000000014067F7A0(pView, pPanel->nViewId, true, true);
         if (pPanel->pView->nId == pPanel->nViewId)
-            sub_000000014067FF80(pPanel->pView);
+            sub_000000014067FF80((Owner_67FF80*)pPanel->pView);
     }
 }

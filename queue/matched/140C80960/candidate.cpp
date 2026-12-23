@@ -7,7 +7,7 @@ struct sub_0000000140C80960_Object
     void* pLast;
 };
 
-void* sub_000000014006B8F0(void* pTo, const void* pFrom); // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 extern void* g_0000000141717548[]; // 0x0000000141717548
 extern void* g_0000000141792978[]; // 0x0000000141792978
 
@@ -17,7 +17,7 @@ sub_0000000140C80960_Object* sub_0000000140C80960(const sub_0000000140C80960_Obj
     pCopy->pVtbl = g_0000000141717548;
     pCopy->pFirst = pThis->pFirst;
     pCopy->pSecond = pThis->pSecond;
-    sub_000000014006B8F0(pCopy->member, pThis->member);
+    ((void*)sub_000000014006B8F0((unsigned long long*)pCopy->member, (const unsigned long long*)pThis->member));
     pCopy->pLast = pThis->pLast;
     pCopy->pVtbl = g_0000000141792978;
     return pCopy;

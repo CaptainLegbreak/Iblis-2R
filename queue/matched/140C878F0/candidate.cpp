@@ -3,7 +3,8 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLoc
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
 struct Manager;
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 
 struct Slot
 {
@@ -22,18 +23,18 @@ struct RingSlot_140C878F0 : Slot
     unsigned int nUnknown;
 };
 
-struct SlotArray_140C878F0
+struct Vector_140C92BD0
 {
+    void Resize(unsigned long long nNewSize);   // 0x0000000140C92BD0
     RingSlot_140C878F0* pSlots;
     unsigned long long nCount;
 };
 
-void Resize(SlotArray_140C878F0* pArray, unsigned long long nCount);   // 0x0000000140C92BD0
 
 struct Ring_140C878F0
 {
     void* pUnknown;
-    SlotArray_140C878F0 tSlots;
+    Vector_140C92BD0 tSlots;
     unsigned char aUnk18[0xD0 - 0x18];
     unsigned long long nCurrent;
     unsigned long long nNext;
@@ -46,10 +47,10 @@ void sub_0000000140C878F0(Ring_140C878F0* pRing)
 {
     AcquireSRWLockExclusive(&pRing->tLock);
     if (!pRing->tSlots.nCount)
-        Resize(&pRing->tSlots, 1);
+        (&pRing->tSlots)->Resize(1);
 
     RingSlot_140C878F0* pSlot = &pRing->tSlots.pSlots[pRing->nCurrent];
-    sub_0000000140C792A0(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x5087A8, pSlot);
+    sub_0000000140C792A0(reinterpret_cast<char*>(((Manager*)sub_0000000140C062C0())) + 0x5087A8, pSlot);
     pSlot->nState = 0;
     pSlot->Reset();
 

@@ -6,7 +6,8 @@ void* sub_00000001400A9A50();   // 0x00000001400A9A50
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 void* sub_00000001400A9B80();   // 0x00000001400A9B80
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void* sub_00000001400A91F0();   // 0x00000001400A91F0
+struct Setting_00000001400A4060;
+Setting_00000001400A4060* sub_00000001400A91F0();   // 0x00000001400A91F0
 
 struct Options_140C99B20
 {
@@ -29,6 +30,6 @@ void sub_0000000140C99B20(Options_140C99B20* pThis)
     pThis->nFlags |= 2;
     pThis->b1D = sub_0000000140823E40(sub_00000001400A9B80()) != 0;
     pThis->nFlags |= 4;
-    pThis->n20 = sub_0000000140823E40(sub_00000001400A91F0());
+    pThis->n20 = sub_0000000140823E40(((void*)sub_00000001400A91F0()));
     pThis->nFlags |= 8;
 }

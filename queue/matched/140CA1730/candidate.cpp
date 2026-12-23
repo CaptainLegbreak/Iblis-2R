@@ -137,8 +137,9 @@ struct Loader_1407B9990
         return tLoaded.tResource;
     }
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
-__forceinline Loader_1407B9990* GetLoader() { return static_cast<Loader_1407B9990*>(sub_00000001407B9990()); }
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
+__forceinline Loader_1407B9990* GetLoader() { return static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990())); }
 
 // A request to load one file: its path, a priority and what to call once it is loaded.
 struct Request_140CA1730
@@ -162,7 +163,7 @@ __forceinline void CopyText(char* pDest, const char* pText, unsigned long long n
     pDest[nLength] = 0;
 }
 
-void sub_0000000140BC5F20(char* pDest, unsigned int nSize, const char* pText);   // 0x0000000140BC5F20
+unsigned long long sub_0000000140BC5F20(char* szDest, unsigned long long nSize, const char* szSource);   // 0x0000000140BC5F20
 
 struct Resource_140CA1730
 {

@@ -3,7 +3,8 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLoc
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
 struct Manager;
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 
 class Slot_140C89CB0
 {
@@ -17,8 +18,9 @@ public:
     unsigned char aUnknown64[0x4];
 };
 
-struct Pool140C89D70
+struct MessageVector_140086470
 {
+    void Resize(unsigned long long nNewSize);   // 0x0000000140086470
     Slot_140C89CB0* pData;                      // +0x00
     unsigned long long nCapacity;              // +0x08
 };
@@ -26,15 +28,15 @@ struct Pool140C89D70
 struct Owner_140C89CB0
 {
     unsigned char aUnknown00[0x08];
-    Pool140C89D70 tSlots;                      // +0x08
+    MessageVector_140086470 tSlots;                      // +0x08
     unsigned char aUnknown18[0x70];
     unsigned long long nCurrent;            // +0x88
     unsigned long long nNext;               // +0x90
     _RTL_SRWLOCK tLock;                     // +0x98
 };
 
-void Resize(Pool140C89D70* pData, long long nCapacity);   // 0x0000000140086470
-void sub_0000000140C792A0(void* pPool, Slot_140C89CB0* pSlot);   // 0x0000000140C792A0
+struct Slot;
+void sub_0000000140C792A0(void*,Slot*);   // 0x0000000140C792A0
 
 // Under the lock: creates the slots on first use, hands the current slot back to the manager's pool, resets it, then
 // moves the current index on (around the ring) unless it has caught up with the next one.
@@ -43,9 +45,9 @@ void sub_0000000140C89CB0(Owner_140C89CB0* pOwner)
 {
     AcquireSRWLockExclusive(&pOwner->tLock);
     if (pOwner->tSlots.nCapacity == 0)
-        Resize(&pOwner->tSlots, 1);
+        (&pOwner->tSlots)->Resize(1);
     Slot_140C89CB0* pSlot = &pOwner->tSlots.pData[pOwner->nCurrent];
-    sub_0000000140C792A0((char*)sub_0000000140C062C0() + 0x5087A8, pSlot);
+    sub_0000000140C792A0((char*)((Manager*)sub_0000000140C062C0()) + 0x5087A8, (Slot*)pSlot);
     pSlot->nState = 0;
     pSlot->Reset();
     if (pOwner->nCurrent != pOwner->nNext)

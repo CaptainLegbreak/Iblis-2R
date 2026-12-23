@@ -5,7 +5,7 @@ typedef __int64 (*FrequencyGetter)();
 extern FrequencyGetter g_0000000141D1CA38; // 0x0000000141D1CA38
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
 
-struct sub_0000000140C79FE0_Object
+struct Session_140C7B740
 {
     void* pUnk0x00;                                  // +0x00
     int nState;                                      // +0x08
@@ -13,12 +13,12 @@ struct sub_0000000140C79FE0_Object
     unsigned __int64 nStartTime;                     // +0xE8
 };
 
-void sub_0000000140C7B740(sub_0000000140C79FE0_Object* pObject, void* pFirst, void* pSecond);   // 0x0000000140C7B740
+void sub_0000000140C7B740(Session_140C7B740* pSession, unsigned long long nError, const char* szText);   // 0x0000000140C7B740
 
 // 0x0000000140C79F70
-void sub_0000000140C79F70(sub_0000000140C79FE0_Object* pObject, void* pFirst, void* pSecond)
+void sub_0000000140C79F70(Session_140C7B740* pObject, void* pFirst, void* pSecond)
 {
-    sub_0000000140C7B740(pObject, pFirst, pSecond);
+    sub_0000000140C7B740(pObject, (unsigned long long)pFirst, (const char*)pSecond);
     int nPrevious = pObject->nState;
     pObject->nState = 2;
     if (nPrevious != 0)

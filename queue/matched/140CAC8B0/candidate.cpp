@@ -83,7 +83,8 @@ struct Entry_0000000140667550;
 Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550*, const char*);   // 0x0000000140667550
 WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 
 __forceinline bool IsA_140CAC8B0(Widget_140CAC8B0* pWidget, WidgetType* pExpected)
@@ -132,5 +133,5 @@ void sub_0000000140CAC8B0(PartyPanel_140CAC8B0* pPanel)
         sub_0000000140670C80(pWidget, 1, tText);
     }
     else
-        sub_0000000140670F90(pWidget, 1);
+        sub_0000000140670F90((Handler_140670F90*)pWidget, 1);
 }

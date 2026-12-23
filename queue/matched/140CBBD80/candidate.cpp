@@ -52,17 +52,17 @@ struct UiManager_140CBBD80
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
-struct Panel_140CBBD80
+struct Panel_140CBBC90
 {
     char unk0x000[0x16C];
     int nPanel;                     // 0x16C
 };
-const char* sub_0000000140CBBAD0(Panel_140CBBD80* pThis, int nPanel);   // 0x0000000140CBBAD0
+const char* sub_0000000140CBBAD0(Panel_140CBBC90* pThis, int nPanel);   // 0x0000000140CBBAD0
 // The first argument is never set at the call (LTCG dropped it); its value here is a placeholder.
 
 // Closes the panel that is open and marks none as open.
 // 0x0000000140CBBD80
-void sub_0000000140CBBD80(Panel_140CBBD80* pThis)
+void sub_0000000140CBBD80(Panel_140CBBC90* pThis)
 {
     if (pThis->nPanel != 2)
     {

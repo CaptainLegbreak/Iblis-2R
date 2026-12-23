@@ -20,12 +20,13 @@ struct sub_0000000140CC1B60_Owner
 };
 
 extern void* g_0000000141EF6918; // 0x0000000141EF6918
-void sub_00000001401670A0(void* pDispatcher, unsigned long long nHash); // 0x00000001401670A0
+struct Table_1670A0;
+void sub_00000001401670A0(Table_1670A0*p,unsigned long long key);   // 0x00000001401670A0
 
 // 0x0000000140CC1B60
 void sub_0000000140CC1B60(sub_0000000140CC1B60_Owner* pOwner)
 {
-    sub_00000001401670A0(g_0000000141EF6918, 0x7D8F57E3857C067Dull);
+    sub_00000001401670A0((Table_1670A0*)g_0000000141EF6918, 0x7D8F57E3857C067Dull);
     sub_0000000140CC1B60_Child** ppEnd = pOwner->ppChildren + pOwner->nChildren;
     for (sub_0000000140CC1B60_Child** pp = pOwner->ppChildren; pp != ppEnd; ++pp)
     {

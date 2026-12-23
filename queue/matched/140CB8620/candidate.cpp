@@ -30,13 +30,15 @@ struct Widget
     virtual WidgetType* GetType();          // +0x58
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller compares the returned type pointer with each ancestor type; other callers ignore it
 
 inline Widget* FindTyped_140CB8620(D2Object140D33A80Strc* pPanel, const char* szName)
 {
-    Widget* pChild = (Widget*)UI_FindDescendantByName(pPanel, szName);
+    Widget* pChild = (Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)pPanel, szName));
     if (pChild)
     {
         WidgetType* pWanted = sub_0000000140675C90();

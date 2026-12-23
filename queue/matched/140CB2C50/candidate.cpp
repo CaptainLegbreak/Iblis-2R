@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417943F8[];   // 0x00000001417943F8
 
 struct HelpButtonPanel_0000000140CB2C50 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CB2C50()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "resolution640x480HelpPanelPosition", 4, 0x170, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "resolution640x480HelpPanelPosition", 4, 0x170, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static HelpButtonPanel_0000000140CB2C50 s_tType("HelpButtonPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static HelpButtonPanel_0000000140CB2C50 s_tType("HelpButtonPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

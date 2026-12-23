@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141797FE8[];   // 0x0000000141797FE8
 
 struct LevelUpButtonWidget_0000000140CDD760 : EnumType_000000014014D5A0
@@ -43,19 +43,19 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CDD760()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("LevelUpType"), { 4, 3, 0xA94 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("LevelUpType"))), { 4, 3, 0xA94 } },
         { "isFloating", 1, 0xA98, nullptr, { 1, -1, -1 } },
-        { "leftPanelOffset", 4, 0xA9C, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "leftPanel800BonusOffset", 4, 0xAA4, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "rightPanelOffset", 4, 0xAAC, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "rightPanel800BonusOffset", 4, 0xAB4, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "leftPanelOffset", 4, 0xA9C, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "leftPanel800BonusOffset", 4, 0xAA4, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "rightPanelOffset", 4, 0xAAC, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "rightPanel800BonusOffset", 4, 0xAB4, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "socketFilename", 3, 0xAC0, nullptr, { 0x28, -1, -1 } },
-        { "socketOffset", 4, 0xAE8, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "socketOffset", 4, 0xAE8, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "labels", 3, 0xAF0, nullptr, { 0x28, 8, -1 } },
-        { "tooltipOffset", 4, 0xC30, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "newStatsButtonOverlapOffset", 4, 0xC38, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "tooltipOffset", 4, 0xC30, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "newStatsButtonOverlapOffset", 4, 0xC38, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static LevelUpButtonWidget_0000000140CDD760 s_tType("LevelUpButtonWidget", sub_0000000140665A70("ButtonWidget"), s_aProperties);
+    static LevelUpButtonWidget_0000000140CDD760 s_tType("LevelUpButtonWidget", ((long long)sub_0000000140665A70((const char*)("ButtonWidget"))), s_aProperties);
     return &s_tType;
 }

@@ -53,7 +53,8 @@ void sub_0000000140C99B20(Options_140C99B20* pThis);   // 0x0000000140C99B20
 Message_140713540* sub_0000000140713540(Owner_140713540* pThis);   // 0x0000000140713540
 void sub_0000000140C99C60(void* pState);   // 0x0000000140C99C60
 Message_1407135F0* sub_00000001407135F0(Owner_1407135F0* pThis);   // 0x00000001407135F0
-void sub_0000000140C99EB0(void* pState);   // 0x0000000140C99EB0
+struct Message_140C99EB0;
+void sub_0000000140C99EB0(Message_140C99EB0* pMessage);   // 0x0000000140C99EB0
 Sub_1407136B0* sub_00000001407136B0(Message_1407136B0* pThis);   // 0x00000001407136B0
 unsigned long long sub_0000000140BB8EE0();   // 0x0000000140BB8EE0
 struct Stamp_140C8CC50
@@ -63,16 +64,16 @@ struct Stamp_140C8CC50
     char aPad14[4];
     float fTime;                            // 0x18
 };
-struct Owner_140C8CC50
+struct Ring_140C924F0
 {
+    void sub_0000000140C924F0();   // 0x0000000140C924F0
     char pad00[0xb8];
     RTL_SRWLOCK tLock;                      // 0xb8
     char bDirty;                            // 0xc0
 };
-void sub_0000000140C924F0(Owner_140C8CC50* pOwner);   // 0x0000000140C924F0
 
 // 0x0000000140C8CC50
-void sub_0000000140C8CC50(Owner_140C8CC50* pOwner)
+void sub_0000000140C8CC50(Ring_140C924F0* pOwner)
 {
     void* pSlot = sub_0000000140069A60((Owner_140069A60*)pOwner);
     sub_0000000140C95BF0(sub_0000000140713480((Owner_140713480*)pSlot));
@@ -83,13 +84,13 @@ void sub_0000000140C8CC50(Owner_140C8CC50* pOwner)
     sub_0000000140C997A0(((Message_140713A20*)pSlot)->MutableChild());
     sub_0000000140C99B20((Options_140C99B20*)sub_0000000140713BB0((Owner_140713BB0*)pSlot));
     sub_0000000140C99C60(sub_0000000140713540((Owner_140713540*)pSlot));
-    sub_0000000140C99EB0(sub_00000001407135F0((Owner_1407135F0*)pSlot));
+    sub_0000000140C99EB0((Message_140C99EB0*)(sub_00000001407135F0((Owner_1407135F0*)pSlot)));
     Stamp_140C8CC50* pStamp = (Stamp_140C8CC50*)sub_00000001407136B0((Message_1407136B0*)pSlot);
     float fTime = (float)sub_0000000140BB8EE0() * (1.0f / 1073741824.0f);
     pStamp->nHasBits |= 1;
     pStamp->fTime = fTime;
     AcquireSRWLockExclusive(&pOwner->tLock);
-    sub_0000000140C924F0(pOwner);
+    pOwner->sub_0000000140C924F0();
     pOwner->bDirty = 0;
     ReleaseSRWLockExclusive(&pOwner->tLock);
 }

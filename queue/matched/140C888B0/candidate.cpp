@@ -6,29 +6,31 @@ extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void*);
 
 struct Element_140C888B0{char unknown[0x30];int state;char tail[0x4];};
-struct Pool140C88A60{Element_140C888B0* data;long long count;};
-void Resize(Pool140C88A60* pData, long long nCapacity);   // 0x0000000140C93830
-struct Owner_140C888B0{void* unknown;Pool140C88A60 slots;char gap[0x1E8-0x18];unsigned long long next;void* lock;bool active;Element_140C888B0* Current(){if(!slots.count)Resize(&slots,8);return slots.data+next;}};
-inline Element_140C888B0* Acquire_140C888B0(Owner_140C888B0* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)Resize(&self->slots,8);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}
+struct Array_140C93830{
+    void Resize(unsigned long long nNewSize);   // 0x0000000140C93830
+Element_140C888B0* data;long long count;};
+struct Ring_140C8EAA0{
+    void sub_0000000140C8EAA0();   // 0x0000000140C8EAA0
+void* unknown;Array_140C93830 slots;char gap[0x1E8-0x18];unsigned long long next;void* lock;bool active;Element_140C888B0* Current(){if(!slots.count)(&slots)->Resize(8);return slots.data+next;}};
+inline Element_140C888B0* Acquire_140C888B0(Ring_140C8EAA0* self){AcquireSRWLockExclusive(&self->lock);if(!self->slots.count)(&self->slots)->Resize(8);decltype(self->Current()) slot;if(self->active)slot=self->slots.data+self->next;else{slot=self->Current();_ReadWriteBarrier();self->active=true;slot->state=1;}ReleaseSRWLockExclusive(&self->lock);return slot;}
 
 struct Message_1404E5770;
 struct Message_140718AE0;
 struct Owner_140718AE0;
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
-sub_000000014073F6D0_Object* sub_00000001404E5770(Message_1404E5770* pThis);   // 0x00000001404E5770
+sub_000000014073F6D0_Msg* sub_00000001404E5770(Message_1404E5770* pThis);   // 0x00000001404E5770
 void sub_0000000140C95BF0(void* pState);   // 0x0000000140C95BF0
 void sub_0000000140C97170(void* pState);   // 0x0000000140C97170
-void sub_0000000140C8EAA0(Owner_140C888B0* pOwner);   // 0x0000000140C8EAA0
 
 // 0x0000000140C888B0
-void sub_0000000140C888B0(Owner_140C888B0* pOwner)
+void sub_0000000140C888B0(Ring_140C8EAA0* pOwner)
 {
     Element_140C888B0* pSlot = Acquire_140C888B0(pOwner);
     sub_0000000140C95BF0(sub_0000000140718AE0((Owner_140718AE0*)pSlot));
     sub_0000000140C97170(sub_00000001404E5770((Message_1404E5770*)pSlot));
     AcquireSRWLockExclusive(&pOwner->lock);
-    sub_0000000140C8EAA0(pOwner);
+    pOwner->sub_0000000140C8EAA0();
     pOwner->active = false;
     ReleaseSRWLockExclusive(&pOwner->lock);
 }

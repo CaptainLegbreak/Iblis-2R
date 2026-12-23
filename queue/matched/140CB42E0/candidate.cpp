@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141794848[];   // 0x0000000141794848
 
 struct ChronicleItemListItem_0000000140CB42E0 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CB42E0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
-        { "standaloneFocusIndicatorPadding", 4, 0x8A8, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
+        { "standaloneFocusIndicatorPadding", 4, 0x8A8, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static ChronicleItemListItem_0000000140CB42E0 s_tType("ChronicleItemListItem", sub_0000000140665A70("ListItemWidget"), s_aProperties);
+    static ChronicleItemListItem_0000000140CB42E0 s_tType("ChronicleItemListItem", ((long long)sub_0000000140665A70((const char*)("ListItemWidget"))), s_aProperties);
     return &s_tType;
 }

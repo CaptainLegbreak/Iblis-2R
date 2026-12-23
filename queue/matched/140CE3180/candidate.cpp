@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417988D8[];   // 0x00000001417988D8
 
 struct VideoOptionsPanel_0000000140CE3180 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CE3180()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "vramUsageBarDefaultTintColor", 4, 0x1C0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "vramUsageBarOffset", 4, 0x1D0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "vramUsageBarDefaultTintColor", 4, 0x1C0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "vramUsageBarOffset", 4, 0x1D0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static VideoOptionsPanel_0000000140CE3180 s_tType("VideoOptionsPanel", sub_0000000140665A70("OptionsPanel"), s_aProperties);
+    static VideoOptionsPanel_0000000140CE3180 s_tType("VideoOptionsPanel", ((long long)sub_0000000140665A70((const char*)("OptionsPanel"))), s_aProperties);
     return &s_tType;
 }

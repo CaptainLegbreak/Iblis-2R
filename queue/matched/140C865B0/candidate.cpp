@@ -1,6 +1,7 @@
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140747900(void* pObject);   // 0x0000000140747900
+struct Message_140747900;
+void sub_0000000140747900(Message_140747900* pMessage);   // 0x0000000140747900
 
 struct Element_140C865B0
 {
@@ -19,7 +20,7 @@ struct Array_140C865B0
 void sub_0000000140C865B0(Array_140C865B0* pArray)
 {
 	for (Element_140C865B0* pElement = pArray->pData, *pEnd = pArray->pData + pArray->nCount; pElement != pEnd; ++pElement)
-		sub_0000000140747900(pElement);
+		sub_0000000140747900((Message_140747900*)pElement);
 	if (pArray->nCapacity >= 0)
 	{
 		void* pData = pArray->pData;

@@ -1,13 +1,13 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141792918[];   // 0x0000000141792918
-void* sub_000000014006B8F0(void* pTo, const void* pFrom);   // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 
 inline void* operator new(unsigned __int64, void* pWhere) { return pWhere; }
 
 struct Text_140C80720
 {
     void* pad[8];
-    Text_140C80720(const Text_140C80720& other) { sub_000000014006B8F0(this, &other); }
+    Text_140C80720(const Text_140C80720& other) { ((void*)sub_000000014006B8F0((unsigned long long*)this, (const unsigned long long*)&other)); }
 };
 
 struct Base_140C80720

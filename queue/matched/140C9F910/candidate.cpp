@@ -11,18 +11,18 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Value_140C9F910
+struct Owner_140C9F980
 {
     char aData[0x8];
 };
 
-void sub_0000000140C9F980(Value_140C9F910* pValue);   // 0x0000000140C9F980
+void sub_0000000140C9F980(Owner_140C9F980* pThis);   // 0x0000000140C9F980
 
 struct Node_140C9F910
 {
     Node_140C9F910* pPrev;                  // 0x00
     Node_140C9F910* pNext;                  // 0x08
-    Value_140C9F910 tValue;                 // 0x10
+    Owner_140C9F980 tValue;                 // 0x10
 };
 
 struct List_140C9F910

@@ -15,7 +15,10 @@ struct sub_0000000140C8BD00Vector
     Settings_140C84E20* pEnd;
 };
 
-void Resize(sub_0000000140C8BD00Vector* pVector, int nCount);   // 0x0000000140C94B00
+struct MessageVector_140C94B00
+{
+    void Resize(unsigned long long nNewSize);   // 0x0000000140C94B00
+};
 
 struct Object_140C8BD60
 {
@@ -29,7 +32,7 @@ struct Object_140C8BD60
     Settings_140C84E20* Current()
     {
         if (!entries.pEnd)
-            Resize(&entries, 1);
+            ((MessageVector_140C94B00*)(&entries))->Resize(1);
         return &entries.pBegin[nCurrent];
     }
 };
@@ -41,7 +44,7 @@ Settings_140C84E20* sub_0000000140C8BD60(Object_140C8BD60* p)
     AcquireSRWLockExclusive(&p->lock);
     Settings_140C84E20* pEntry;
     if (!p->entries.pEnd)
-        Resize(&p->entries, 1);
+        ((MessageVector_140C94B00*)(&p->entries))->Resize(1);
     if (p->bStarted)
     {
         pEntry = &p->entries.pBegin[p->nCurrent];

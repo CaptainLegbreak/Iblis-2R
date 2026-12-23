@@ -46,8 +46,8 @@ struct Function_140CF17B0
     }
 };
 
-struct Queue_140CF17B0;
-void sub_00000001404EDE20(Queue_140CF17B0* pQueue, Function_140CF17B0* pFunction);   // 0x00000001404EDE20
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001404EDE20(Storage_1400781C0* pTo, const Storage_1400781C0* pFrom);   // 0x00000001404EDE20
 
 struct Owner_140CF17B0
 {
@@ -91,7 +91,7 @@ void sub_0000000140CF17B0(Panel_140CF17B0* pPanel)
     {
         {
             Function_140CF17B0 tFunction(sub_0000000140326240);
-            sub_00000001404EDE20((Queue_140CF17B0*)((char*)pPanel->pOwner + 0x9F8), &tFunction);
+            sub_00000001404EDE20((Storage_1400781C0*)((char*)pPanel->pOwner + 0x9F8), (const Storage_1400781C0*)&tFunction);
         }
         pPanel->pOwner->pPending = nullptr;
     }

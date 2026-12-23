@@ -14,7 +14,8 @@ struct Manager_C84210
 };
 
 Manager_C84210* sub_0000000140C84210();   // 0x0000000140C84210
-Settings_140C84E20* sub_0000000140C8BD60(void* pEntry);   // 0x0000000140C8BD60
+struct Object_140C8BD60;
+Settings_140C84E20* sub_0000000140C8BD60(Object_140C8BD60* p);   // 0x0000000140C8BD60
 
 extern int g_0000000141E15820;   // 0x0000000141E15820
 extern int g_0000000141E157E0;   // 0x0000000141E157E0
@@ -22,7 +23,7 @@ extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // 0x0000000140C84E20
 void sub_0000000140C84E20()
 {
-    Settings_140C84E20* pSettings = sub_0000000140C8BD60(sub_0000000140C84210()->tEntry);
+    Settings_140C84E20* pSettings = sub_0000000140C8BD60((Object_140C8BD60*)(sub_0000000140C84210()->tEntry));
     pSettings->nFirst = g_0000000141E15820;
     pSettings->nFlags |= 8;
     pSettings->nSecond = g_0000000141E157E0;

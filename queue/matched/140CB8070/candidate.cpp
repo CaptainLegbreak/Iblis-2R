@@ -318,7 +318,9 @@ struct OptionalInt_140CB8070
 };
 extern OptionalInt_140CB8070 g_0000000141EAAFF8;   // 0x0000000141EAAFF8
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc* pRoot, const char* szName);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 EnumType_000000014014D5A0* sub_0000000140675C90();   // 0x0000000140675C90
 
 static __forceinline const Quest_140CB8070* GetQuest_140CB8070(int nId)
@@ -382,7 +384,7 @@ void sub_0000000140CB8070(Widget_140CB8070* pThis, Message_140CB8070* pEvent)
                     continue;
                 g_0000000141EAAFF8 = nSpeech;
                 SendPanel_140CB8070("OpenPanel", "QuestLogSpeechPanel", sizeof("QuestLogSpeechPanel"));
-                Widget_140CB8070* pText = reinterpret_cast<Widget_140CB8070*>(UI_FindDescendantByName(reinterpret_cast<D2Object140D33A80Strc*>(pThis), "LongDescription"));
+                Widget_140CB8070* pText = reinterpret_cast<Widget_140CB8070*>(((void*)UI_FindDescendantByName((Object_0000000140667550*)(reinterpret_cast<D2Object140D33A80Strc*>(pThis)), "LongDescription")));
                 if (pText && IsA_140CB8070(pText, sub_0000000140675C90()))
                 {
                     pText->V09(false);
