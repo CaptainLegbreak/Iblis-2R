@@ -10,12 +10,12 @@ public:
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Value_140CF2D80
+struct Array_140CF2DF0
 {
 	unsigned char aData[8];
 };
 
-void sub_0000000140CF2DF0(Value_140CF2D80* pValue);   // 0x0000000140CF2DF0
+void sub_0000000140CF2DF0(Array_140CF2DF0* pArray);   // 0x0000000140CF2DF0
 
 struct TreeNode_140CF2D80
 {
@@ -23,7 +23,7 @@ struct TreeNode_140CF2D80
 	TreeNode_140CF2D80* pRight;      // +0x08
 	TreeNode_140CF2D80* pLeft;       // +0x10
 	unsigned char pad18[0x58];       // +0x18
-	Value_140CF2D80 tValue;          // +0x70
+	Array_140CF2DF0 tValue;          // +0x70
 };
 
 struct Tree_140CF2D80

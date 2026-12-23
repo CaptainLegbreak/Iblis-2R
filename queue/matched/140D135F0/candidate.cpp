@@ -2,13 +2,14 @@ struct IAllocator141A87F18 { virtual void Slot0(); virtual void Slot1(); virtual
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs this caller passes the block and its size (sized delete)
-void Elem_14066EB10(char* pThis);   // 0x00000001401C8AB0
+struct sub_00000001401C8AB0_Obj;
+void Elem_14066EB10(sub_00000001401C8AB0_Obj* pThis);   // 0x00000001401C8AB0
 
 // Scalar deleting destructor: destroy, then free (bit 0) through the sized delete (bit 2) or the UI allocator.
 // 0x0000000140D135F0
 char* sub_0000000140D135F0(char* pThis, unsigned int nFlags)
 {
-    Elem_14066EB10(pThis);
+    Elem_14066EB10((sub_00000001401C8AB0_Obj*)pThis);
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

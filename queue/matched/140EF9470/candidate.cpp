@@ -1,5 +1,6 @@
-struct SmallArray_00000001407ECC80
+struct SmallArray_1407F3920
 {
+    bool sub_00000001407F3920(unsigned int nNew);   // 0x00000001407F3920
     unsigned int nBits;   // bits 0-30: size, bit 31: storage is on the heap
     union
     {
@@ -20,7 +21,7 @@ struct Set_0000000140EE9210
     unsigned int nCapacity;   // 0x14
 };
 
-struct SetIterator_0000000140EF9470
+struct SetIterator_0000000140EE9210
 {
     Set_0000000140EE9210* pSet;   // 0x00
     unsigned int nHeader;   // 0x08, inline array of visited slots
@@ -38,9 +39,8 @@ struct Owner_0000000140EF9470
     Set_0000000140EE9210 tSet;   // 0x68
 };
 
-void sub_00000001407F3920(SmallArray_00000001407ECC80* pArray, unsigned int nCount);   // 0x00000001407F3920
-bool sub_0000000140EF95F0(SetIterator_0000000140EF9470* pIt);   // 0x0000000140EF95F0
-void sub_00000001407ECC80(SmallArray_00000001407ECC80* pArray);   // 0x00000001407ECC80
+bool sub_0000000140EF95F0(SetIterator_0000000140EE9210* pIt);   // 0x0000000140EF95F0
+void sub_00000001407ECC80(SmallArray_1407F3920* pArray);   // 0x00000001407ECC80
 // non-original: the barriers keep the iterator stores in the original order
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -52,7 +52,7 @@ bool sub_0000000140EF9470(Owner_0000000140EF9470* pOwner)
     void* pArg = pOwner->pArg;
     if (pSet->nCount == 0)
         return true;
-    SetIterator_0000000140EF9470 it;
+    SetIterator_0000000140EE9210 it;
     it.pSet = pSet;
     _ReadWriteBarrier();
     it.nHeader = 0;
@@ -63,9 +63,9 @@ bool sub_0000000140EF9470(Owner_0000000140EF9470* pOwner)
     it.nEnd = pSet->nCapacity;
     _ReadWriteBarrier();
     if (it.pSet->nCount > 0x10)
-        sub_00000001407F3920((SmallArray_00000001407ECC80*)&it.nHeader, it.pSet->nCount);
+        ((SmallArray_1407F3920*)&it.nHeader)->sub_00000001407F3920(it.pSet->nCount);
     while (sub_0000000140EF95F0(&it))
         it.pfnCallback(it.pContext, pArg);
-    sub_00000001407ECC80((SmallArray_00000001407ECC80*)&it.nHeader);
+    sub_00000001407ECC80((SmallArray_1407F3920*)&it.nHeader);
     return true;
 }

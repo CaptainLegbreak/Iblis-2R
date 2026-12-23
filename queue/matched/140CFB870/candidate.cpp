@@ -7,7 +7,7 @@ int sub_0000000140823E40(void* pSetting);   // 0x0000000140823E40
 // iblis: differs this caller tests the returned int
 void sub_0000000140824160(void* pObject, int nValue);   // 0x0000000140824160
 // iblis: differs this call passes a full 32-bit value and the callee saves EDX as a dword
-void sub_00000001407CC450(int nValue);   // 0x00000001407CC450
+bool sub_00000001407CC450(int nValue);   // 0x00000001407CC450
 
 struct Panel_140CFB870
 {

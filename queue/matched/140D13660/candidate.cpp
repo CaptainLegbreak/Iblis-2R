@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179C6C0[];   // 0x000000014179C6C0
 
 struct SkillButtonPromptWidget_0000000140D13660 : EnumType_000000014014D5A0
@@ -43,9 +43,9 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140D13660()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("SKILL_BUTTON"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("SKILL_BUTTON"))), { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static SkillButtonPromptWidget_0000000140D13660 s_tType("SkillButtonPromptWidget", sub_0000000140665A70("TextBoxWidget"), s_aProperties);
+    static SkillButtonPromptWidget_0000000140D13660 s_tType("SkillButtonPromptWidget", ((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), s_aProperties);
     return &s_tType;
 }

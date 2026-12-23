@@ -22,7 +22,8 @@ Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
 Widget* sub_0000000140668440();   // 0x0000000140668440
 // iblis: differs the tree declares it void(), but here its result (the focused widget) is compared against the children
 void sub_000000014066A700(Widget* pWidget, int nTab, int nFlags);   // 0x000000014066A700
-void sub_0000000140D2E040(Widget* pPanel);   // 0x0000000140D2E040
+struct Lobby_140D2E040;
+void sub_0000000140D2E040(Lobby_140D2E040* pLobby);   // 0x0000000140D2E040
 
 // 0x0000000140D2E320
 void sub_0000000140D2E320(Widget* pPanel, int nTab)
@@ -38,7 +39,7 @@ void sub_0000000140D2E320(Widget* pPanel, int nTab)
             if (pTabs->nSelectedTab != nTab)
             {
                 sub_000000014066A700(pTabs, nTab, 0);
-                sub_0000000140D2E040(pPanel);
+                sub_0000000140D2E040((Lobby_140D2E040*)pPanel);
             }
             return;
         }

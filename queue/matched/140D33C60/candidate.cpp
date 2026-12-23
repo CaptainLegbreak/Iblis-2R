@@ -19,14 +19,16 @@ struct Widget {
     bool visible;   // 0x51
 };
 struct D2Object140D33A80Strc;
-void* sub_0000000140667550(D2Object140D33A80Strc* pObject, const char* szName);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller compares the returned type pointer with each ancestor of the prompt's type; the void declarations ignore the return value
 
 // 0x0000000140D33C60
 bool sub_0000000140D33C60(D2Object140D33A80Strc* pObject)
 {
-    Widget* pPrompt = (Widget*)sub_0000000140667550(pObject, "InputPrompt");
+    Widget* pPrompt = (Widget*)((void*)sub_0000000140667550((Object_0000000140667550*)pObject, "InputPrompt"));
     if (pPrompt)
     {
         WidgetType* pPromptType = sub_0000000140675C90();

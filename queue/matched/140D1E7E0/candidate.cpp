@@ -29,7 +29,9 @@ struct List_0000000140D1E7E0
 };
 
 void sub_0000000140CF2D10(List_0000000140D1E7E0* pList, void* pKey);   // 0x0000000140CF2D10
-void sub_0000000140CF2D80(void** ppChildren, void* pChildren);   // 0x0000000140CF2D80
+struct Tree_140CF2D80;
+struct TreeNode_140CF2D80;
+void sub_0000000140CF2D80(Tree_140CF2D80* pTree, TreeNode_140CF2D80* pNode);   // 0x0000000140CF2D80
 
 // Frees every node (unlinking its key and its children first) and resets the list to empty.
 // 0x0000000140D1E7E0
@@ -40,7 +42,7 @@ void sub_0000000140D1E7E0(List_0000000140D1E7E0* pList)
     {
         sub_0000000140CF2D10(pList, pNode->pKey);
         Node_0000000140D1E7E0* pNext = pNode->pNext;
-        sub_0000000140CF2D80(&pNode->pChildren, pNode->pChildren);
+        sub_0000000140CF2D80((Tree_140CF2D80*)&pNode->pChildren, (TreeNode_140CF2D80*)pNode->pChildren);
         ((Allocator_0000000140D1E7E0*)sub_0000000140BB4BD0())->Free(pNode);
         pNode = pNext;
     }

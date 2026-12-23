@@ -1,7 +1,8 @@
 extern "C" int __cdecl atexit(void(__cdecl*)());
 void sub_00000001401619A0();   // 0x00000001401619A0
 void sub_00000001415B0A60();   // 0x00000001415B0A60
-bool sub_000000014021EEC0(void*, int); // 0x000000014021EEC0
+struct Table_14021EEC0;
+bool sub_000000014021EEC0(Table_14021EEC0* pTables, unsigned int nTable);   // 0x000000014021EEC0
 extern char g_0000000141F892A0[]; // 0x0000000141F892A0
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
@@ -37,7 +38,7 @@ struct Panel_140CFC260
 void sub_0000000140CFC260(Panel_140CFC260* pPanel)
 {
     static Init_140CFC260 init;
-    if (sub_000000014021EEC0(g_0000000141F892A0, g_PlayerIndex))
+    if (sub_000000014021EEC0((Table_14021EEC0*)g_0000000141F892A0, g_PlayerIndex))
         sub_0000000140CFDF90(pPanel);
     if (!pPanel->bVisible)
         return;

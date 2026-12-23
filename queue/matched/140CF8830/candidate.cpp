@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417999B8[];   // 0x00000001417999B8
 
 struct StaminaBarWidget_0000000140CF8830 : EnumType_000000014014D5A0
@@ -57,11 +57,11 @@ EnumType_000000014014D5A0* sub_0000000140CF8830()
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "jumpSmoothingSeconds"), 0x158, nullptr, { 4, -1, -1 } },
         { "jumpSmoothingSeconds", 2, 0x15C, nullptr, { 4, -1, -1 } },
-        { "normalColor", 4, 0x160, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "criticalColor", 4, 0x170, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "boostedColor", 4, 0x180, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
+        { "normalColor", 4, 0x160, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "criticalColor", 4, 0x170, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "boostedColor", 4, 0x180, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static StaminaBarWidget_0000000140CF8830 s_tType("StaminaBarWidget", sub_0000000140665A70("ProgressBarWidget"), s_aProperties);
+    static StaminaBarWidget_0000000140CF8830 s_tType("StaminaBarWidget", ((long long)sub_0000000140665A70((const char*)("ProgressBarWidget"))), s_aProperties);
     return &s_tType;
 }

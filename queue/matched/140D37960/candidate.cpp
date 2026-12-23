@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179DF00[];   // 0x000000014179DF00
 
 struct PlayerMoverWidget_0000000140D37960 : EnumType_000000014014D5A0
@@ -56,11 +56,11 @@ EnumType_000000014014D5A0* sub_0000000140D37960()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "position"), 0x88, nullptr, { 4, -1, -1 } },
-        { "position", 4, 0x8C, (const void*)sub_0000000140665A70("bcVec3"), { 0xC, -1, -1 } },
+        { "position", 4, 0x8C, (const void*)((long long)sub_0000000140665A70((const char*)("bcVec3"))), { 0xC, -1, -1 } },
         { "activateOnMessage", 6, 0x98, nullptr, { 0x20, -1, -1 } },
         { "moveAlways", 1, 0xB8, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static PlayerMoverWidget_0000000140D37960 s_tType("PlayerMoverWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static PlayerMoverWidget_0000000140D37960 s_tType("PlayerMoverWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

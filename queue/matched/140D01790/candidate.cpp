@@ -70,7 +70,8 @@ struct Screen_140D01790
 };
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
-void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 bool sub_0000000140CB8560(Widget* pWidget, int nIndex);   // 0x0000000140CB8560
 const char* sub_00000001400A0720(int);   // 0x00000001400A0720
 
@@ -135,5 +136,5 @@ void sub_0000000140D01790(QuestPanel_140D01790* pPanel)
         sub_0000000140670C80(pPrompts, 0, tText);
     }
     else
-        sub_0000000140670F90(pPrompts, 0);
+        sub_0000000140670F90((Handler_140670F90*)pPrompts, 0);
 }

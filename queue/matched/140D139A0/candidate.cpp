@@ -25,8 +25,9 @@ struct String_140D139A0
     }
 };
 
-struct Target_0000000140CB3B10
+struct Panel_1406770C0
 {
+    void sub_00000001406770C0();   // 0x00000001406770C0
     char aUnk00[0x88];
     char tName[0x230 - 0x88];   // 0x88
     int nValue;                 // 0x230
@@ -34,14 +35,13 @@ struct Target_0000000140CB3B10
 
 String_140D139A0* sub_00000001400D7BD0(String_140D139A0* pOut, int nValue);   // 0x00000001400D7BD0
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-void sub_00000001406770C0(Target_0000000140CB3B10* pTarget);   // 0x00000001406770C0
 
 // Sets the name at +0x88 to the text of the value at +0x230, then refreshes the object.
 // 0x0000000140D139A0
-void sub_0000000140D139A0(Target_0000000140CB3B10* pThis)
+void sub_0000000140D139A0(Panel_1406770C0* pThis)
 {
     String_140D139A0 tText;
     String_140D139A0* pText = sub_00000001400D7BD0(&tText, pThis->nValue);
     sub_0000000140069E00(pThis->tName, pText->pText, pText->nLength);
-    sub_00000001406770C0(pThis);
+    pThis->sub_00000001406770C0();
 }

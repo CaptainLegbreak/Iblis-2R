@@ -26,7 +26,7 @@ inline bool IsExpired_140D5C8A0(Block_140D5C8A0* pBlock)
     return pBlock->pCounter ? pBlock->pCounter->nCount == 0 : true;
 }
 
-int sub_0000000140D7F6D0(void* pInner, void* pArg);   // 0x0000000140D7F6D0
+int sub_0000000140D7F6D0(unsigned long long nHandle, bool* pPlaying);   // 0x0000000140D7F6D0
 
 // 0x0000000140D5C8A0
 bool sub_0000000140D5C8A0(void* pContext, Handle_140D5C8A0* pHandle, void* pArg)
@@ -40,5 +40,5 @@ bool sub_0000000140D5C8A0(void* pContext, Handle_140D5C8A0* pHandle, void* pArg)
     {
         return false;
     }
-    return sub_0000000140D7F6D0(pTarget->pInner, pArg) == 0;
+    return sub_0000000140D7F6D0((unsigned long long)pTarget->pInner, (bool*)pArg) == 0;
 }

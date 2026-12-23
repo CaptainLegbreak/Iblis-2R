@@ -23,7 +23,9 @@ struct Widget
     int value;                              // 0x90
 };
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 WidgetType* sub_000000014066BE80(); // 0x14066BE80
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 void* sub_000000014066D900(void* pThis, unsigned long long* pMessage);   // 0x000000014066D900
@@ -61,7 +63,7 @@ void QuestEntry_140D01AF0::OnMessage(Message_140D01AF0* pMessage)
         && pMessage->nAction == sub_00000001400649B0("electQuest", 0xaf640e4c86024182ull))
     {
         bSelected = *pMessage->pData == nQuest;
-        Widget* pSocket = (Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)this, "Socket");
+        Widget* pSocket = (Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)this), "Socket"));
         if (!pSocket)
             return;
         WidgetType* pExpected = sub_000000014066BE80();

@@ -35,9 +35,12 @@ void* sub_000000014065E330();   // 0x000000014065E330
 struct Holder140234DB0;
 Holder140234DB0* sub_0000000140234DB0();   // 0x0000000140234DB0
 bool sub_00000001402352A0(Holder140234DB0* pHolder, const String_140035890* pText, int nMode);   // 0x00000001402352A0
-struct Message_140236B00;
-struct Object_140236B00;
-void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+struct Key_140C12500;
+struct TextView_140C12500;
+struct Owner_140C12500
+{
+    void Queue(const Key_140C12500& tKey, const TextView_140C12500& tText);   // 0x0000000140C12500
+};
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 void sub_0000000140686CC0(char* pThis, bool bValue);   // 0x0000000140686CC0
@@ -60,9 +63,9 @@ struct Chat_140D3A9B0
     char aMessage[1];                       // 0xC3AC0
 };
 
-inline void Send_140D3A9B0(Message_140236B00* pMessage, String_140035890* pText)
+inline void Send_140D3A9B0(Key_140C12500* pMessage, String_140035890* pText)
 {
-    Queue((char*)sub_0000000140C062C0() + 0x50BAC0, pMessage, (Object_140236B00*)pText);
+    ((Owner_140C12500*)((char*)sub_0000000140C062C0() + 0x50BAC0))->Queue(*(const Key_140C12500*)pMessage, *(const TextView_140C12500*)((TextView_140C12500*)pText));
 }
 
 struct Panel_140D3A9B0
@@ -86,7 +89,7 @@ void sub_0000000140D3A9B0(Panel_140D3A9B0* pPanel)
         Holder140234DB0* pHolder = sub_0000000140234DB0();
         if (!sub_00000001402352A0(pHolder, &sText, 0))
         {
-            Send_140D3A9B0((Message_140236B00*)((Chat_140D3A9B0*)sub_000000014065E330())->aMessage, &sText);
+            Send_140D3A9B0((Key_140C12500*)((Chat_140D3A9B0*)sub_000000014065E330())->aMessage, &sText);
         }
         sub_0000000140686CC0((char*)pPanel->pInput, true);
         sub_0000000140681720((Widget_140681720*)pPanel->pInput, false);

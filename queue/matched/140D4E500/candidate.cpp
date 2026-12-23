@@ -17,19 +17,19 @@ struct Child_140D4E500
     bool bVisible;                          // 0x50
 };
 
-void ShowHeader(struct Object_140D4E500* pThis, bool bValue);   // 0x0000000140D4ED70
 
-struct Object_140D4E500
+struct Screen_140D4ED70
 {
+    void ShowHeader(bool bShow);   // 0x0000000140D4ED70
     char aUnk00[0x58];
     Child_140D4E500** ppChildren;           // 0x58
     unsigned long long nChildren;           // 0x60
 };
 
 // 0x0000000140D4E500
-void sub_0000000140D4E500(Object_140D4E500* pThis)
+void sub_0000000140D4E500(Screen_140D4ED70* pThis)
 {
-    ShowHeader(pThis, true);
+    pThis->ShowHeader(true);
     sub_000000014065D120(g_0000000141EF6910->group, pThis);
     Child_140D4E500** ppEnd = pThis->ppChildren + pThis->nChildren;
     for (Child_140D4E500** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)

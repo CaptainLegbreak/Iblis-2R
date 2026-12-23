@@ -5,7 +5,7 @@ struct Link_140D5AD50 { Link_140D5AD50* pNext; Link_140D5AD50* pPrev; };
 struct Registry_140D5AD50 { void* pUnk00; Link_140D5AD50 tHead; };
 
 // The FMOD system: its 3D settings are kept beside it.
-struct Entry_140D5AD50
+struct Entry_140D5AC80
 {
     void* pUnk00;
     Link_140D5AD50 tLink;                   // 0x08
@@ -20,11 +20,11 @@ struct Source_140D5AD50
     virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4();
     virtual bool IsReady();
     char aUnk08[0x10];
-    Entry_140D5AD50* pEntry;                // 0x18
+    Entry_140D5AC80* pEntry;                // 0x18
 };
 
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
-int sub_0000000140D7F1E0(Entry_140D5AD50* pSystem, float fDopplerScale, float fDistanceFactor, float fRolloffScale);   // 0x0000000140D7F1E0
+int sub_0000000140D7F1E0(Entry_140D5AC80* pSystem, float fDopplerScale, float fDistanceFactor, float fRolloffScale);   // 0x0000000140D7F1E0
 
 // Sets the 3D rolloff scale, keeping the doppler scale and the distance factor (twin of 0x140D5AC80).
 // 0x0000000140D5AD50
@@ -37,7 +37,7 @@ bool sub_0000000140D5AD50(Source_140D5AD50* pSource, float fRolloffScale)
     }
     else
     {
-        Entry_140D5AD50* pEntry = pSource->pEntry;
+        Entry_140D5AC80* pEntry = pSource->pEntry;
         if (pEntry)
         {
             Registry_140D5AD50* pRegistry = (Registry_140D5AD50*)g_0000000141998658->pFirst;

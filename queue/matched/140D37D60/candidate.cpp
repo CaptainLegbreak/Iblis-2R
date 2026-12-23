@@ -1,5 +1,7 @@
 struct D2Object140D33A80Strc;
-void* sub_0000000140667550(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 
 struct Type_140D37D60
 {
@@ -71,7 +73,7 @@ inline bool IsA_140D37D60(Node_140D37D60* pNode, Type_140D37D60* pType)
 // 0x0000000140D37D60
 void sub_0000000140D37D60(Owner_140D37D60* pOwner)
 {
-    Node_140D37D60* pNode = static_cast<Node_140D37D60*>(sub_0000000140667550(pOwner->pScene, "Player"));
+    Node_140D37D60* pNode = static_cast<Node_140D37D60*>(((void*)sub_0000000140667550((Object_0000000140667550*)pOwner->pScene, "Player")));
     pOwner->pPlayer = (pNode && IsA_140D37D60(pNode, sub_00000001404E0450())) ? pNode : nullptr;
     for (Child_140D37D60* pChild : pOwner->tChildren)
     {

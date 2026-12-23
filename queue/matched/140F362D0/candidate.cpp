@@ -18,7 +18,7 @@ struct Stream_140F362D0
 };
 
 // A stream as the normals function takes it: the address as a number.
-struct Span_140F362D0
+struct Span_140F326B0
 {
     unsigned long long nData;
     unsigned int nCount;
@@ -39,7 +39,7 @@ struct Job_140F362D0
 void sub_0000000140F39240(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, unsigned int nFirst, unsigned int nCount, Stream_140F362D0* pOut);   // 0x0000000140F39240
 void sub_0000000140F3A2E0(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, unsigned int nFirst, unsigned int nCount, Stream_140F362D0* pOut);   // 0x0000000140F3A2E0
 void sub_0000000140F3AFE0(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, unsigned int nFirst, unsigned int nCount, Stream_140F362D0* pOut);   // 0x0000000140F3AFE0
-void sub_0000000140F2F4D0(const Span_140F362D0& tSource, const Span_140F362D0& tTarget);   // 0x0000000140F2F4D0
+void sub_0000000140F2F4D0(const Span_140F326B0& tSource, const Span_140F326B0& tTarget);   // 0x0000000140F2F4D0
 
 // Moves a range of quads with the joints and weights the job gives.
 inline void Skin_140F362D0(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, unsigned int nFirst, unsigned int nCount, Stream_140F362D0* pOut)
@@ -138,8 +138,8 @@ void sub_0000000140F362D0(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, u
                 EdgeRatios_140F362D0(tOut, pJob->tLengths.At(nVertex));
             else if (pJob->tNormals.IsValid())
             {
-                Span_140F362D0 tTarget = { (unsigned long long)pJob->tNormals.At(nVertex), nVertices, pJob->tNormals.nStride };
-                Span_140F362D0 tSource = { (unsigned long long)tOut.pData, tOut.nCount, tOut.nStride };
+                Span_140F326B0 tTarget = { (unsigned long long)pJob->tNormals.At(nVertex), nVertices, pJob->tNormals.nStride };
+                Span_140F326B0 tSource = { (unsigned long long)tOut.pData, tOut.nCount, tOut.nStride };
                 sub_0000000140F2F4D0(tSource, tTarget);
             }
             memcpy(pJob->tPositions.At(nVertex), tOut.pData, tOut.ByteSize());

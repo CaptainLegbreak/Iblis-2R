@@ -12,7 +12,7 @@ class Message_140D733F0;
 bool sub_0000000140D733F0(::google::protobuf::io::CodedInputStream* input, Message_140D733F0* value);   // 0x0000000140D733F0
 class Message_140758630;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_140725700
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -20,7 +20,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_0000000140724790(::google::protobuf::io::CodedInputStream* input, Message_140758630* value);   // 0x0000000140724790
-Message_140758630* sub_0000000140725700(RepeatedPtrField_14015C740* pField);   // 0x0000000140725700
+struct Message_140725700;
+Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
 class Message_14075C6F0;
 bool sub_00000001407248B0(::google::protobuf::io::CodedInputStream* input, Message_14075C6F0* value);   // 0x00000001407248B0
 class Message_14075A1E0;
@@ -37,7 +38,7 @@ public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     Message_140748F50* mutable_field1();   // 0x0000000140718AE0
     Message_140D733F0* mutable_field2();   // 0x0000000140D71070
-    inline Message_140758630* add_field3() { return sub_0000000140725700(&field3_); }
+    inline Message_140758630* add_field3() { return ((Message_140758630*)sub_0000000140725700(&field3_)); }
     Message_14075C6F0* mutable_field4();   // 0x0000000140721C60
     Message_14075A1E0* mutable_field5();   // 0x0000000140721D00
     Message_14073D9F0* mutable_field6();   // 0x0000000140721DA0
@@ -54,7 +55,7 @@ private:
     mutable int _cached_size_;
     Message_140748F50* field1_;
     Message_140D733F0* field2_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_140725700 field3_;
     Message_14075C6F0* field4_;
     Message_14075A1E0* field5_;
     Message_14073D9F0* field6_;

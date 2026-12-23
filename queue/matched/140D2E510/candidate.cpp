@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179D980[];   // 0x000000014179D980
 
 struct LadderPanel_0000000140D2E510 : EnumType_000000014014D5A0
@@ -56,10 +56,10 @@ EnumType_000000014014D5A0* sub_0000000140D2E510()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(0, "defaultCharacterNameColor"), 0x168, nullptr, { 4, -1, -1 } },
-        { "defaultCharacterNameColor", 4, 0x3C0, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "deceasedCharacterNameColor", 4, 0x3D0, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { "defaultCharacterNameColor", 4, 0x3C0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "deceasedCharacterNameColor", 4, 0x3D0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static LadderPanel_0000000140D2E510 s_tType("LadderPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static LadderPanel_0000000140D2E510 s_tType("LadderPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

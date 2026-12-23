@@ -12,11 +12,12 @@ struct D2Object140DD6E20Strc : D2Base140DD6E20Strc, D2Interface140DD6E20Strc
 {
 };
 
-void sub_0000000140DD5710(D2Object140DD6E20Strc* pObject);   // 0x0000000140DD5710
+struct sub_0000000140DD5710_Screen;
+int sub_0000000140DD5710(sub_0000000140DD5710_Screen* pScreen);   // 0x0000000140DD5710
 
 // Forwards a call made through the object's second base to the object itself.
 // 0x0000000140DD6E20
 void sub_0000000140DD6E20(D2Interface140DD6E20Strc* pInterface)
 {
-    sub_0000000140DD5710(static_cast<D2Object140DD6E20Strc*>(pInterface));
+    sub_0000000140DD5710((sub_0000000140DD5710_Screen*)(static_cast<D2Object140DD6E20Strc*>(pInterface)));
 }

@@ -17,8 +17,14 @@ struct Object_140D4C8D0
 };
 
 extern const char g_000000014179F2F8[];   // 0x000000014179F2F8
-void sub_00000001404E1C00(char* pMember);   // 0x00000001404E1C00
-void Base_140688160(void* pThis);   // 0x00000001406736F0
+struct Screen_1404E1C00
+{
+    ~Screen_1404E1C00();   // 0x00000001404E1C00
+};
+struct Panel_1406736F0
+{
+    ~Panel_1406736F0();   // 0x00000001406736F0
+};
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the sized delete takes the block and its size; the definition was generated from a body that forwards them
 
@@ -28,8 +34,8 @@ void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 Object_140D4C8D0* sub_0000000140D4C8D0(Object_140D4C8D0* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_000000014179F2F8;
-    sub_00000001404E1C00(pThis->tMember);
-    Base_140688160(pThis);
+    ((Screen_1404E1C00*)(pThis->tMember))->~Screen_1404E1C00();
+    ((Panel_1406736F0*)pThis)->~Panel_1406736F0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

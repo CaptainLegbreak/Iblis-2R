@@ -1,7 +1,8 @@
 struct State_0000000140EE9AD0;
 typedef void (*Handler_0000000140EE9AD0)(State_0000000140EE9AD0* pState);
 void sub_0000000140EEEFF0(State_0000000140EE9AD0* pState);   // 0x0000000140EEEFF0
-void sub_0000000140EECCE0(void* pTable, int nSize);   // 0x0000000140EECCE0
+struct EntryArray_140EECCE0;
+bool sub_0000000140EECCE0(EntryArray_140EECCE0* pArray, unsigned int nNewCount);   // 0x0000000140EECCE0
 
 struct State_0000000140EE9AD0
 {
@@ -42,7 +43,7 @@ void sub_0000000140EE9AD0(State_0000000140EE9AD0* pState)
 {
     pState->p78 = nullptr;
     pState->n80 = 0;
-    sub_0000000140EECCE0(pState->tTable, pState->nTableSize);
+    sub_0000000140EECCE0((EntryArray_140EECCE0*)pState->tTable, pState->nTableSize);
     pState->nA0 = 0;
     pState->pfnHandler = sub_0000000140EEEFF0;
     pState->nB0 = 0;

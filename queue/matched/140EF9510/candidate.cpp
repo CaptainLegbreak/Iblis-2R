@@ -62,7 +62,7 @@ struct Set_0000000140EE9210
     unsigned int nCapacity;   // 0x14
 };
 
-struct SetIterator_0000000140EF8030
+struct SetIterator_0000000140EE9210
 {
     Set_0000000140EE9210* pSet;   // 0x00
     unsigned int nHeader;   // 0x08, inline array of visited slots
@@ -76,7 +76,7 @@ struct SetIterator_0000000140EF8030
 
 void sub_00000001407F3920(SmallArray_00000001407ECC80* pArray, unsigned int nCount);   // 0x00000001407F3920
 // iblis: differs it is SmallArray_1407F3920's member resize, called here on the array with the new count
-bool sub_0000000140EF97E0(SetIterator_0000000140EF8030* pIt);   // 0x0000000140EF97E0
+bool sub_0000000140EF97E0(SetIterator_0000000140EE9210* pIt);   // 0x0000000140EF97E0
 // non-original: the barriers keep the iterator stores in the original order
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -87,7 +87,7 @@ void sub_0000000140EF9510(Set_0000000140EE9210* pSet, void* pArg)
 {
     if (pSet->nCount == 0)
         return;
-    SetIterator_0000000140EF8030 it;
+    SetIterator_0000000140EE9210 it;
     it.pSet = pSet;
     it.nHeader = 0;
     it.pContext = 0;

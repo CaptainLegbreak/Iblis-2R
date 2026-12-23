@@ -6,8 +6,8 @@ struct sub_00000001406AF190_Heap
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014179C108[];   // 0x000000014179C108
 
-struct sub_0000000140657A60_Object;
-sub_0000000140657A60_Object* sub_0000000140657A60(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140657A60
+struct Object_140657A60;
+Object_140657A60* sub_0000000140657A60(Object_140657A60* pThis, void* pArg1, void* pArg2);   // 0x0000000140657A60
 
 struct Widget_0000000140D0F700
 {
@@ -27,7 +27,7 @@ Widget_0000000140D0F700* sub_0000000140D0F700(void* pUnused, void* pFirst, void*
     void* pMemory = reinterpret_cast<sub_00000001406AF190_Heap*>(g_0000000141A87F18)->Alloc(0x218, 4);
     if (pMemory)
     {
-        sub_0000000140657A60(pMemory, pFirst, pSecond);
+        sub_0000000140657A60((Object_140657A60*)pMemory, pFirst, pSecond);
         Widget_0000000140D0F700* pWidget = static_cast<Widget_0000000140D0F700*>(pMemory);
         pWidget->pVtbl = g_000000014179C108;
         pWidget->n200 = 0;

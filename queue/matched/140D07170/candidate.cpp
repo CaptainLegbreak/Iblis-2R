@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179B148[];   // 0x000000014179B148
 
 struct KeyBindingPanel_0000000140D07170 : EnumType_000000014014D5A0
@@ -43,15 +43,15 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140D07170()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
-        { "startBindingKeySound", 5, 0x16C, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
-        { "changeBindingSound", 5, 0x170, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
-        { "cancelBindingSound", 5, 0x174, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
-        { "clearBindingSound", 5, 0x178, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
-        { "exitMenuKeySound", 5, 0x17C, (const void*)sub_0000000140665A70("ESOUND"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
+        { "startBindingKeySound", 5, 0x16C, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
+        { "changeBindingSound", 5, 0x170, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
+        { "cancelBindingSound", 5, 0x174, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
+        { "clearBindingSound", 5, 0x178, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
+        { "exitMenuKeySound", 5, 0x17C, (const void*)((long long)sub_0000000140665A70((const char*)("ESOUND"))), { 4, -1, -1 } },
         { "errorMessageSeconds", 2, 0x180, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static KeyBindingPanel_0000000140D07170 s_tType("KeyBindingPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static KeyBindingPanel_0000000140D07170 s_tType("KeyBindingPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

@@ -53,10 +53,11 @@ struct StringView_1401EB9D0
     unsigned long long nSize;
 };
 
-void sub_0000000140C81B80(void* pContext, bool bFlag);   // 0x0000000140C81B80
+bool sub_0000000140C81B80(unsigned long long index,unsigned char value);   // 0x0000000140C81B80
 void sub_0000000140C81C30();   // 0x0000000140C81C30
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
-void sub_0000000140656180(void* pText);   // 0x0000000140656180
+struct Widget_140656180;
+void sub_0000000140656180(Widget_140656180* pWidget);   // 0x0000000140656180
 
 inline void* Localize(StringView_1401EB9D0 tName)
 {
@@ -67,7 +68,7 @@ inline void* Localize(StringView_1401EB9D0 tName)
 // 0x0000000140D3C5D0
 void sub_0000000140D3C5D0(Screen_140D3C5D0* pScreen)
 {
-    sub_0000000140C81B80(pScreen->pContext, false);
+    sub_0000000140C81B80((unsigned long long)pScreen->pContext, false);
     sub_0000000140C81C30();
     {
         auto nAction = HashName("ClosePanel");
@@ -83,5 +84,5 @@ void sub_0000000140D3C5D0(Screen_140D3C5D0* pScreen)
     }
 
     void* pText = Localize({ "strBNPleaseWait", sizeof("strBNPleaseWait") - 1 });
-    sub_0000000140656180(pText);
+    sub_0000000140656180((Widget_140656180*)pText);
 }

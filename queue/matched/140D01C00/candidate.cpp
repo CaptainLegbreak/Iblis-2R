@@ -5,7 +5,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
-void sub_000000014067E290(void* pThis);   // 0x000000014067E290
+struct sub_000000014067E290_Obj;
+void sub_000000014067E290(sub_000000014067E290_Obj* pThis);   // 0x000000014067E290
 
 struct String_140D01C00
 {
@@ -39,7 +40,7 @@ void* sub_0000000140D01C00(Object_140D01C00* pObject, unsigned int nFlags)
 {
     pObject->sSecond.Destroy();
     pObject->sFirst.Destroy();
-    sub_000000014067E290(pObject);
+    sub_000000014067E290((sub_000000014067E290_Obj*)pObject);
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

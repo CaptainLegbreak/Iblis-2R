@@ -12,12 +12,13 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs the sized delete takes the block and its size; this caller passes both
-void sub_00000001406928C0(char* pThis);   // 0x00000001406928C0
+struct Object_1406928C0;
+void sub_00000001406928C0(Object_1406928C0* pThis);   // 0x00000001406928C0
 
 // 0x0000000140D3DDB0
 char* sub_0000000140D3DDB0(char* pThis, unsigned int nFlags)
 {
-    sub_00000001406928C0(pThis);
+    sub_00000001406928C0((Object_1406928C0*)pThis);
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

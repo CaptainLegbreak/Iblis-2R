@@ -26,8 +26,9 @@ struct Target_0000000140CB3B10
     char tText[0x28];                           // 0x088
 };
 
-struct Panel_140D0DDE0
+struct Counter_140D0DF50
 {
+    void Refresh();   // 0x0000000140D0DF50
     char pad000[0x1E0];
     Input_140D0DDE0* pInput;                    // 0x1E0
     Target_0000000140CB3B10* pTarget;           // 0x1E8
@@ -37,7 +38,6 @@ struct Panel_140D0DDE0
 
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
-void Refresh(Panel_140D0DDE0* pPanel);   // 0x0000000140D0DF50
 void sub_000000014066E0F0(Control* pControl);   // 0x000000014066E0F0
 void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
@@ -46,12 +46,12 @@ void sub_00000001406770C0(Target_0000000140CB3B10* pTarget);   // 0x000000014067
 
 // Turns the panel's text input on or off. Off clears the text; with a controller in use the button takes the focus back.
 // 0x0000000140D0DDE0
-void sub_0000000140D0DDE0(Panel_140D0DDE0* pPanel, bool bActive)
+void sub_0000000140D0DDE0(Counter_140D0DF50* pPanel, bool bActive)
 {
     if (bActive)
     {
         pPanel->pInput->Activate();
-        Refresh(pPanel);
+        pPanel->Refresh();
         Control* pButton = pPanel->pButton;
         if (pButton && g_0000000141EBE4B7)
         {

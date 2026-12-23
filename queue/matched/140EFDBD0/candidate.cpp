@@ -10,16 +10,16 @@ struct RefObject_140EFDBD0
     long volatile nRefs;                        // 0x08
 };
 
-struct Array_140EFDBD0
+struct Batch_140EFEE40
 {
     char aUnk00[0x0C];
     unsigned int nCount;                        // 0x0C
 };
 
-void sub_0000000140EFEE40(Array_140EFDBD0* pArray);   // 0x0000000140EFEE40
+void sub_0000000140EFEE40(Batch_140EFEE40* pBatch);   // 0x0000000140EFEE40
 
 // 0x0000000140EFDBD0
-void sub_0000000140EFDBD0(Array_140EFDBD0* pArray, void* pUnused)
+void sub_0000000140EFDBD0(Batch_140EFEE40* pArray, void* pUnused)
 {
     sub_0000000140EFEE40(pArray);
     RefObject_140EFDBD0** ppItems = (RefObject_140EFDBD0**)(((unsigned long long)pArray + 0x17) & ~7ull);

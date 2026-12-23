@@ -1,7 +1,9 @@
 struct Widget;
-void sub_000000014067FF80(void* p1);   // 0x000000014067FF80
+struct Owner_67FF80;
+void sub_000000014067FF80(Owner_67FF80* owner);   // 0x000000014067FF80
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
-void sub_0000000140670F90(Widget*, int);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 struct Owner140D02450
 {
@@ -22,7 +24,7 @@ void sub_0000000140D02450(Owner140D02450* pOwner)
 {
     if (pOwner->pChild)
     {
-        sub_000000014067FF80(pOwner->pChild);
+        sub_000000014067FF80((Owner_67FF80*)pOwner->pChild);
     }
     if (g_0000000141EBE4B7)
     {
@@ -32,8 +34,8 @@ void sub_0000000140D02450(Owner140D02450* pOwner)
             Widget* pWidget = pScreen->pWidget;
             if (pWidget)
             {
-                sub_0000000140670F90(pWidget, 2);
-                sub_0000000140670F90(pWidget, pOwner->nState);
+                sub_0000000140670F90((Handler_140670F90*)pWidget, 2);
+                sub_0000000140670F90((Handler_140670F90*)pWidget, pOwner->nState);
             }
         }
     }

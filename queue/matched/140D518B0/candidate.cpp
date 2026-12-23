@@ -11,7 +11,8 @@ struct UI
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 void sub_000000014065D120(Owner_14065D120* pScreen, IObject_14065D120* pObject);   // 0x000000014065D120
 void sub_0000000140C04170();   // 0x0000000140C04170
-void sub_00000001404D4910(void* pShared);   // 0x00000001404D4910
+struct SharedPtr_1404D4910;
+void sub_00000001404D4910(SharedPtr_1404D4910* pThis);   // 0x00000001404D4910
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
@@ -47,6 +48,6 @@ void sub_0000000140D518B0(Object_140D518B0* pThis)
         }
     }
     sub_0000000140C04170();
-    sub_00000001404D4910(pThis->tShared);
+    sub_00000001404D4910((SharedPtr_1404D4910*)pThis->tShared);
     sub_0000000140069E00(pThis->tName, g_00000001415F6C40, 0);
 }

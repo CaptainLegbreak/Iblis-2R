@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -17,7 +19,7 @@ class Message_14075A1E0;
 bool sub_00000001407249D0(::google::protobuf::io::CodedInputStream* input, Message_14075A1E0* value);   // 0x00000001407249D0
 class Message_140758630;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_140725700
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -25,7 +27,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_0000000140724790(::google::protobuf::io::CodedInputStream* input, Message_140758630* value);   // 0x0000000140724790
-Message_140758630* sub_0000000140725700(RepeatedPtrField_14015C740* pField);   // 0x0000000140725700
+struct Message_140725700;
+Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
 class Message_140750000;
 bool sub_0000000140716E00(::google::protobuf::io::CodedInputStream* input, Message_140750000* value);   // 0x0000000140716E00
 class Message_140756570;
@@ -74,7 +77,7 @@ public:
     Message_14073D9F0* mutable_field4();   // 0x0000000140747130
     Message_14073FB60* mutable_field5();   // 0x0000000140C826A0
     Message_14075A1E0* mutable_field6();   // 0x0000000140C82710
-    inline Message_140758630* add_field7() { return sub_0000000140725700(&field7_); }
+    inline Message_140758630* add_field7() { return ((Message_140758630*)sub_0000000140725700(&field7_)); }
     Message_140750000* mutable_field8();   // 0x0000000140C827B0
     Message_140756570* MutableChild();   // 0x0000000140C82870
     Message_140717040* mutable_field10();   // 0x0000000140C82930
@@ -102,7 +105,7 @@ private:
     Message_14073D9F0* field4_;
     Message_14073FB60* field5_;
     Message_14075A1E0* field6_;
-    RepeatedPtrField_14015C740 field7_;
+    RepeatedPtrField_140725700 field7_;
     Message_140750000* field8_;
     Message_140756570* field9_;
     Message_140717040* field10_;

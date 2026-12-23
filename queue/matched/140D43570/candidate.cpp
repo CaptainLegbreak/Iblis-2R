@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179EDB8[];   // 0x000000014179EDB8
 
 struct CharacterCreatePanel_0000000140D43570 : EnumType_000000014014D5A0
@@ -43,7 +43,7 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140D43570()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "barbarianNames", 3, 0x210, nullptr, { 0x28, 0x1E, 0x6C0 } },
         { "amazonNames", 3, 0x6C8, nullptr, { 0x28, 0x1E, 0xB78 } },
         { "sorceressNames", 3, 0xB80, nullptr, { 0x28, 0x1E, 0x1030 } },
@@ -55,6 +55,6 @@ EnumType_000000014014D5A0* sub_0000000140D43570()
         { "gameVersionNames", 3, 0x27D0, nullptr, { 0x28, 4, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static CharacterCreatePanel_0000000140D43570 s_tType("CharacterCreatePanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static CharacterCreatePanel_0000000140D43570 s_tType("CharacterCreatePanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

@@ -7,13 +7,13 @@ struct Buffer_0000000140F0C530
 bool sub_0000000140F0C530(Buffer_0000000140F0C530* pBuffer, unsigned int nCapacity);   // 0x0000000140F0C530
 
 // A list of buffers, one per index.
-struct BufferList_140F0BFA0
+struct Array_140F0BFA0
 {
+    bool sub_0000000140F0BFA0(unsigned int nNewCount);   // 0x0000000140F0BFA0
     Buffer_0000000140F0C530* pItems;        // 0x00
     unsigned int nCount;                    // 0x08
     unsigned int nCapacity;                 // 0x0C
 };
-bool sub_0000000140F0BFA0(BufferList_140F0BFA0* pList, unsigned int nCount);   // 0x0000000140F0BFA0
 
 inline bool ResizeBuffer(Buffer_0000000140F0C530* pBuffer, unsigned int nSize)
 {
@@ -52,9 +52,9 @@ struct Pool_140F0B100
     char pad14[0x78 - 0x14];
     unsigned char aInline[8];               // 0x78
 
-    BufferList_140F0BFA0* Lists()
+    Array_140F0BFA0* Lists()
     {
-        return reinterpret_cast<BufferList_140F0BFA0*>((reinterpret_cast<unsigned long long>(this) + 0x7F) & ~7ull);
+        return reinterpret_cast<Array_140F0BFA0*>((reinterpret_cast<unsigned long long>(this) + 0x7F) & ~7ull);
     }
 };
 
@@ -63,17 +63,17 @@ struct Pool_140F0B100
 // 0x0000000140F0B100
 unsigned char* sub_0000000140F0B100(Pool_140F0B100* pPool, unsigned int nStride, unsigned int nIndex, unsigned int nSlot)
 {
-    BufferList_140F0BFA0* pList = &pPool->Lists()[nStride - 1];
+    Array_140F0BFA0* pList = &pPool->Lists()[nStride - 1];
     unsigned int nOld = pList->nCount;
     if (nIndex >= nOld)
     {
-        if (!sub_0000000140F0BFA0(pList, nIndex + 1))
+        if (!pList->sub_0000000140F0BFA0(nIndex + 1))
             return nullptr;
         for (unsigned int i = nOld; i < pList->nCount; ++i)
         {
             if (!ResizeBuffer(&pList->pItems[i], nStride * pPool->nElementSize))
             {
-                sub_0000000140F0BFA0(pList, nOld);
+                pList->sub_0000000140F0BFA0(nOld);
                 return nullptr;
             }
         }

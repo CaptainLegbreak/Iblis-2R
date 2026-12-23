@@ -31,7 +31,8 @@ struct Owner_140EF7E50
     void* pContext;                 // 0xA0
 };
 
-void sub_0000000140EF8030(void* pContext, void* pState);   // 0x0000000140EF8030
+struct Set_0000000140EE9210;
+void sub_0000000140EF8030(Set_0000000140EE9210* pSet, void* pArg);   // 0x0000000140EF8030
 
 // Walks the items, hands each one to the context and adds up the totals.
 // 0x0000000140EF7E50
@@ -43,7 +44,7 @@ bool sub_0000000140EF7E50(Owner_140EF7E50* pThis)
         Item_140EF7E50* pItem = ppItems[i];
         int nCount = pItem->nCount;
         pThis->pCurrent = pItem;
-        sub_0000000140EF8030(pThis->pContext, pThis->t78);
+        sub_0000000140EF8030((Set_0000000140EE9210*)pThis->pContext, pThis->t78);
         pThis->nTotal += nCount;
         pThis->nTotalWidth += nCount * pThis->pInfo->nWidth;
         pThis->nTotalHeight += nCount * pThis->pInfo->nHeight;

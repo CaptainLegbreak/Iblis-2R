@@ -18,8 +18,8 @@ struct Widget
     virtual EnumType_000000014014D5A0* GetType();   // slot 11 (+0x58)
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
-struct Object_00000001406B6580;
-void sub_00000001406B6360(Object_00000001406B6580* pThis, int nValue, bool bFlag, bool bNotify);   // 0x00000001406B6360
+struct ScrollController_1406B6360;
+void sub_00000001406B6360(ScrollController_1406B6360* pThis, int nValue, bool bManual, bool bNotify);   // 0x00000001406B6360
 
 unsigned long long sub_00000001400649B0(const char*, unsigned long long); // 0x00000001400649B0
 struct Buffer_1406577E0;
@@ -53,7 +53,7 @@ void GammaPanel_140D0E5D0::sub_0000000140D0E5D0()
     sub_0000000140824160(sub_00000001400A4060(), nGamma);
     Widget* pSlider = UI_FindDescendantByName(this, "GammaHD");
     if (pSlider && IsA_140D0E5D0(pSlider, sub_00000001406B5A30()))
-        sub_00000001406B6360(reinterpret_cast<Object_00000001406B6580*>(pSlider), nGamma, true, true);
+        sub_00000001406B6360(reinterpret_cast<ScrollController_1406B6360*>(pSlider), nGamma, true, true);
     auto action = sub_00000001400649B0("nloadPanel", 0xaf64084c86023750ull);
     auto target = sub_00000001400649B0("anelManager", 0xaf640d4c86023fcfull);
     Message_140D0E5D0 m;

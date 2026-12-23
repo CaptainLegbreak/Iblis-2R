@@ -1,7 +1,9 @@
-void sub_0000000140F362D0(void* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140F362D0
+struct Skinner_140F362D0;
+struct Job_140F362D0;
+void sub_0000000140F362D0(Skinner_140F362D0* pThis, const Job_140F362D0* pJob, unsigned int nFirst, unsigned int nCount);   // 0x0000000140F362D0
 
 // 0x0000000140F35F40
 void sub_0000000140F35F40(void* pUnused, void* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    sub_0000000140F362D0(pArg1, pArg2, nArg3, nArg4);
+    sub_0000000140F362D0((Skinner_140F362D0*)pArg1, (const Job_140F362D0*)pArg2, nArg3, nArg4);
 }

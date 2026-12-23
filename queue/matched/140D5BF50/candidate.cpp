@@ -112,7 +112,7 @@ public:
     virtual bool NeedsRefresh(EntryRef_0000000140D5BF50* pRef);   // vtable slot 0x1B0
 };
 
-int sub_0000000140D7F8F0(void* pHandle, float* pValue);   // 0x0000000140D7F8F0
+int sub_0000000140D7F8F0(void* pHandle, int* pValue);   // 0x0000000140D7F8F0
 
 // Reads the entry's value, refreshing it from its source first when the owner asks for that.
 // 0x0000000140D5BF50
@@ -128,7 +128,7 @@ bool sub_0000000140D5BF50(Owner_0000000140D5BF50* pOwner, EntryRef_0000000140D5B
     if (!pOwner->NeedsRefresh(pRef))
         return true;
 
-        int nError = sub_0000000140D7F8F0(pSource->pHandle, pValue);
+        int nError = sub_0000000140D7F8F0(pSource->pHandle, (int*)pValue);
         if (nError == 0)
             pSource->fValue = *pValue;
         return nError == 0;

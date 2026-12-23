@@ -1,6 +1,8 @@
 // 0x0000000140D2AEB0  resets the figurine images of a panel: the main one and Figurine1..Figurine8
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 int sub_00000001400BCC00(char* szBuffer, const char* szFormat, ...);   // 0x00000001400BCC00
 struct Instance_1415BB0D0;
 Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
@@ -51,7 +53,7 @@ struct Widget_140D2AEB0
 
 inline Widget_140D2AEB0* FindImage(D2Object140D33A80Strc* pRoot, const char* szName)
 {
-    Widget_140D2AEB0* pWidget = (Widget_140D2AEB0*)UI_FindDescendantByName(pRoot, szName);
+    Widget_140D2AEB0* pWidget = (Widget_140D2AEB0*)((void*)UI_FindDescendantByName((Object_0000000140667550*)pRoot, szName));
     if (pWidget && pWidget->IsA((Class_1406BB760*)sub_000000014066BE80()))
         return pWidget;
     return nullptr;

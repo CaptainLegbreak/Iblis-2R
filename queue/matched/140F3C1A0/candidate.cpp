@@ -32,7 +32,8 @@ typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
-void sub_00000001407FD730(void* pThis);   // 0x00000001407FD730
+struct List_1407FC010;
+void sub_00000001407FD730(List_1407FC010* self);   // 0x00000001407FD730
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -46,7 +47,7 @@ struct Member30
     void* pExtra;
     __forceinline void Destroy()
     {
-        sub_00000001407FD730(this);
+        sub_00000001407FD730((List_1407FC010*)this);
         if (pExtra)
         {
             if (g_0000000141DE7278)

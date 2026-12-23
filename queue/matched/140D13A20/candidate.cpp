@@ -10,7 +10,10 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
-void sub_000000014066E3D0(char* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 
 struct IAllocator_415AEB00
 {
@@ -40,7 +43,7 @@ void* sub_0000000140D13A20(Object_140D13A20* pObject, unsigned int nFlags)
         void* pMemory = pObject->pBuffer;
         sub_0000000140BB4BD0()->Free(pMemory);
     }
-    sub_000000014066E3D0((char*)pObject);
+    ((Widget_14066E3D0*)((char*)pObject))->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

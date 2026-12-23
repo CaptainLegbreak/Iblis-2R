@@ -23,18 +23,18 @@ struct Widget
     virtual WidgetType* type() = 0;   // 0x58
 };
 
-struct Panel_140D09130 : Widget
+struct Panel_140CEC490 : Widget
 {
     char pad0x08[0x1D0];
     Widget* pCodeTextBox;     // 0x1D8
 };
 
-void sub_0000000140CEC490(Panel_140D09130* pPanel);   // 0x0000000140CEC490
+void sub_0000000140CEC490(Panel_140CEC490* pThis);   // 0x0000000140CEC490
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller compares the returned type pointer with each widget ancestor; the void wrappers ignore it
 
-inline Widget* FindTyped_140D09130(Panel_140D09130* pPanel, const char* szName)
+inline Widget* FindTyped_140D09130(Panel_140CEC490* pPanel, const char* szName)
 {
     Widget* pChild = UI_FindDescendantByName(pPanel, szName);
     if (pChild)
@@ -50,7 +50,7 @@ inline Widget* FindTyped_140D09130(Panel_140D09130* pPanel, const char* szName)
 }
 
 // 0x0000000140D09130
-void sub_0000000140D09130(Panel_140D09130* pPanel)
+void sub_0000000140D09130(Panel_140CEC490* pPanel)
 {
     sub_0000000140CEC490(pPanel);
     pPanel->pCodeTextBox = FindTyped_140D09130(pPanel, "ProfileCodeTextBox");

@@ -6,7 +6,8 @@ struct Widget
 
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
-void sub_0000000140670F90(Widget* pWidget, int nValue);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 
 // 0x0000000140D14380
 void sub_0000000140D14380()
@@ -16,7 +17,7 @@ void sub_0000000140D14380()
         Widget* pWidget = sub_000000014018B0C0();
         if (pWidget && pWidget->pTarget0x440)
         {
-            sub_0000000140670F90(pWidget->pTarget0x440, 0);
+            sub_0000000140670F90((Handler_140670F90*)pWidget->pTarget0x440, 0);
         }
     }
 }

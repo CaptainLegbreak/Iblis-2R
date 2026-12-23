@@ -6,8 +6,9 @@ extern Free_00000001407ECC80 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-struct SmallArray_00000001407ECC80
+struct SmallArray_1407F3920
 {
+    bool sub_00000001407F3920(unsigned int nNew);   // 0x00000001407F3920
     unsigned int nBits;   // bits 0-30: size, bit 31: storage is on the heap
     union
     {
@@ -34,7 +35,7 @@ struct SmallArray_00000001407ECC80
 };
 
 // 0x00000001407ECC80
-inline void sub_00000001407ECC80(SmallArray_00000001407ECC80* pArray)
+inline void sub_00000001407ECC80(SmallArray_1407F3920* pArray)
 {
     pArray->nBits &= 0x80000000;
     if (pArray->IsHeap())
@@ -74,7 +75,6 @@ struct SetIterator_0000000140EF8030
 
 
 // iblis: differs placeholder prototypes for the iterator helpers
-void sub_00000001407F3920(SmallArray_00000001407ECC80* pArray, unsigned int nCount);   // 0x00000001407F3920
 bool sub_0000000140EF8300(SetIterator_0000000140EF8030* pIt);   // 0x0000000140EF8300
 // non-original: the barriers keep the iterator stores in the original order
 extern "C" void _ReadWriteBarrier(void);
@@ -96,8 +96,8 @@ void sub_0000000140EF8030(Set_0000000140EE9210* pSet, void* pArg)
     it.nEnd = pSet->nCapacity;
     _ReadWriteBarrier();
     if (pSet->nCount > 0x10)
-        sub_00000001407F3920((SmallArray_00000001407ECC80*)&it.nHeader, pSet->nCount);
+        ((SmallArray_1407F3920*)&it.nHeader)->sub_00000001407F3920(pSet->nCount);
     while (sub_0000000140EF8300(&it))
         it.pfnCallback(it.pContext, pArg);
-    sub_00000001407ECC80((SmallArray_00000001407ECC80*)&it.nHeader);
+    sub_00000001407ECC80((SmallArray_1407F3920*)&it.nHeader);
 }

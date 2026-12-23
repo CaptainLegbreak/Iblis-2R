@@ -11,7 +11,8 @@ struct Format_140EF7F90
     int nStrideB;                       // 0x10
 };
 
-void sub_0000000140EF8030(void* pTarget, void* pSource);   // 0x0000000140EF8030
+struct Set_0000000140EE9210;
+void sub_0000000140EF8030(Set_0000000140EE9210* pSet, void* pArg);   // 0x0000000140EF8030
 
 struct Batch_140EF7F90
 {
@@ -39,7 +40,7 @@ bool sub_0000000140EF7F90(Batch_140EF7F90* pBatch)
         Item_140EF7F90* pItem = ppItems[i];
         unsigned int nCount = pItem->nCount;
         pBatch->pCurrent = pItem;
-        sub_0000000140EF8030(pBatch->pOwner + 0x18, pBatch->aRange);
+        sub_0000000140EF8030((Set_0000000140EE9210*)(pBatch->pOwner + 0x18), pBatch->aRange);
         pBatch->nTotal += nCount;
         pBatch->nTotalA += nCount * pBatch->pFormat->nStrideA;
         pBatch->nTotalB += nCount * pBatch->pFormat->nStrideB;

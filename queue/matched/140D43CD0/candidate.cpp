@@ -6,9 +6,11 @@ struct Manager
     unsigned char aTimeWindow[1];            // 0x516430
 };
 
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-bool sub_0000000140C1D7B0(void* pWindow, int64_t* pStart);   // 0x0000000140C1D7B0
-bool sub_0000000140C1D870(void* pWindow, int64_t* pEnd);   // 0x0000000140C1D870
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Owner_140C1D7B0;
+bool sub_0000000140C1D7B0(Owner_140C1D7B0* pThis, unsigned long long* pValue);   // 0x0000000140C1D7B0
+bool sub_0000000140C1D870(Owner_140C1D7B0* pThis, unsigned long long* pEnd);   // 0x0000000140C1D870
 int64_t sub_0000000140C02EE0();   // 0x0000000140C02EE0
 
 // Whether the current time (nanoseconds from 0x140C02EE0, in seconds) is inside the manager's window at 0x516430:
@@ -17,10 +19,10 @@ int64_t sub_0000000140C02EE0();   // 0x0000000140C02EE0
 bool sub_0000000140D43CD0()
 {
     int64_t nStart = 0;
-    if (!sub_0000000140C1D7B0(sub_0000000140C062C0()->aTimeWindow, &nStart))
+    if (!sub_0000000140C1D7B0((Owner_140C1D7B0*)(((Manager*)sub_0000000140C062C0())->aTimeWindow), (unsigned long long*)&nStart))
         return false;
     int64_t nEnd = 0;
-    if (!sub_0000000140C1D870(sub_0000000140C062C0()->aTimeWindow, &nEnd))
+    if (!sub_0000000140C1D870((Owner_140C1D7B0*)(((Manager*)sub_0000000140C062C0())->aTimeWindow), (unsigned long long*)&nEnd))
         return false;
     int64_t nNow = sub_0000000140C02EE0() / 1000000000;
     if (nNow < nStart)

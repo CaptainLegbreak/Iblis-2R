@@ -17,17 +17,17 @@ struct Point_140D5DCB0
     float fDistance;
     float fGain;
 };
-struct PointArray_140D5DCB0
+struct Vector_140D5EA20
 {
+    void Resize(unsigned long long nNewSize);   // 0x0000000140D5EA20
     Point_140D5DCB0* pData;
 };
-void Resize(PointArray_140D5DCB0* pArray, unsigned long long nCount);   // 0x0000000140D5EA20
 struct Reference_140D5DCB0
 {
     RolloffCurve_140D5DCB0** ppCurve;
 };
 // 0x0000000140D5DCB0
-bool sub_0000000140D5DCB0(void* pThis, const Reference_140D5DCB0* pReference, PointArray_140D5DCB0* pOut)
+bool sub_0000000140D5DCB0(void* pThis, const Reference_140D5DCB0* pReference, Vector_140D5EA20* pOut)
 {
     (void)pThis;
     if (pReference->ppCurve)
@@ -35,7 +35,7 @@ bool sub_0000000140D5DCB0(void* pThis, const Reference_140D5DCB0* pReference, Po
         RolloffCurve_140D5DCB0* pCurve = *pReference->ppCurve;
         if (pCurve)
         {
-            Resize(pOut, pCurve->nPoints);
+            pOut->Resize(pCurve->nPoints);
             unsigned long long i = 0;
             if (i < pCurve->nPoints)
             {

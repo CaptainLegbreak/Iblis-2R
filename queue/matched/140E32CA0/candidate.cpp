@@ -12,8 +12,8 @@ struct Model_140E33D50
 };
 void sub_0000000140E33D50(Model_140E33D50* pModel);   // 0x0000000140E33D50
 
-struct Tail_140E32CA0;
-void sub_0000000140E32B60(Tail_140E32CA0* pTail);   // 0x0000000140E32B60
+struct Decoder_140E32B60;
+void sub_0000000140E32B60(Decoder_140E32B60* pThis);   // 0x0000000140E32B60
 
 struct Models_140E32CA0
 {
@@ -37,5 +37,5 @@ void sub_0000000140E32CA0(Models_140E32CA0* pModels)
         pModel->bCosts = 0;
         sub_0000000140E33D50(pModel);
     }
-    sub_0000000140E32B60(reinterpret_cast<Tail_140E32CA0*>(pModels->aTail));
+    sub_0000000140E32B60(reinterpret_cast<Decoder_140E32B60*>(pModels->aTail));
 }

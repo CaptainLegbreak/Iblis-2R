@@ -11,7 +11,7 @@ class Message_140748F50;
 bool sub_00000001407130C0(::google::protobuf::io::CodedInputStream* input, Message_140748F50* value);   // 0x00000001407130C0
 class Message_14075B8D0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_14075D240
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -19,7 +19,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_000000014075D120(::google::protobuf::io::CodedInputStream* input, Message_14075B8D0* value);   // 0x000000014075D120
-Message_14075B8D0* sub_000000014075D240(RepeatedPtrField_14015C740* pField);   // 0x000000014075D240
+struct Message_14075D240;
+Message_14075D240* sub_000000014075D240(RepeatedPtrField_14075D240* pField);   // 0x000000014075D240
 class Message_14073FB60;
 bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Message_14073FB60* value);   // 0x0000000140724C10
 
@@ -29,8 +30,8 @@ class Object_140D7DD10 : public ::google::protobuf::Message
 public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     Message_140748F50* mutable_field1();   // 0x0000000140718AE0
-    inline Message_14075B8D0* add_field2() { return sub_000000014075D240(&field2_); }
-    inline Message_14075B8D0* add_field3() { return sub_000000014075D240(&field3_); }
+    inline Message_14075B8D0* add_field2() { return ((Message_14075B8D0*)sub_000000014075D240(&field2_)); }
+    inline Message_14075B8D0* add_field3() { return ((Message_14075B8D0*)sub_000000014075D240(&field3_)); }
     Message_14073FB60* mutable_field6();   // 0x0000000140C82400
 
     Object_140D7DD10();
@@ -45,8 +46,8 @@ private:
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
     Message_140748F50* field1_;
-    RepeatedPtrField_14015C740 field2_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_14075D240 field2_;
+    RepeatedPtrField_14075D240 field3_;
     ::google::protobuf::uint64 field4_;
     ::google::protobuf::uint64 field5_;
     Message_14073FB60* field6_;

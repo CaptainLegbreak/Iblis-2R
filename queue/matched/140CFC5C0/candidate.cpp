@@ -81,7 +81,8 @@ struct Hud_140CFC5C0
     Widget* pWidget;                    // 0x440
 };
 Panel* sub_000000014018B0C0();   // 0x000000014018B0C0
-void sub_0000000140670F90(Widget* pWidget, int nState);   // 0x0000000140670F90
+struct Handler_140670F90;
+void sub_0000000140670F90(Handler_140670F90* pThis, int nValue);   // 0x0000000140670F90
 
 // With a controller in use, clears two states of the hud's widget and asks the panel manager to close the controller
 // overlay; then updates every visible child of this panel.
@@ -94,8 +95,8 @@ void sub_0000000140CFC5C0(Panel_140CFC5C0* pPanel)
         {
             if (Widget* pWidget = reinterpret_cast<Hud_140CFC5C0*>(pHud)->pWidget)
             {
-                sub_0000000140670F90(pWidget, 0);
-                sub_0000000140670F90(pWidget, 2);
+                sub_0000000140670F90((Handler_140670F90*)pWidget, 0);
+                sub_0000000140670F90((Handler_140670F90*)pWidget, 2);
             }
         }
         Message_140CFC5C0 tMessage("anelManager", 0xAF640D4C86023FCFull, "losePanel", 0xAF63FE4C86022652ull);

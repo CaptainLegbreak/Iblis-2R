@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179A168[];   // 0x000000014179A168
 
 struct CalibrationPanel_0000000140CFEBE0 : EnumType_000000014014D5A0
@@ -56,10 +56,10 @@ EnumType_000000014014D5A0* sub_0000000140CFEBE0()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "saveAndClosePosition"), 0x1A8, nullptr, { 0x28, -1, -1 } },
-        { "saveAndClosePosition", 4, 0x1D0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "continuePosition", 4, 0x1D8, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "saveAndClosePosition", 4, 0x1D0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "continuePosition", 4, 0x1D8, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static CalibrationPanel_0000000140CFEBE0 s_tType("CalibrationPanel", sub_0000000140665A70("OptionsPanel"), s_aProperties);
+    static CalibrationPanel_0000000140CFEBE0 s_tType("CalibrationPanel", ((long long)sub_0000000140665A70((const char*)("OptionsPanel"))), s_aProperties);
     return &s_tType;
 }

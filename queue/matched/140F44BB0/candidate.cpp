@@ -8,11 +8,11 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-struct Node_140F44BB0
+struct Pool_140F46520
 {
-    Node_140F44BB0* pNext;
+    ~Pool_140F46520();   // 0x0000000140F46520
+    Pool_140F46520* pNext;
 };
-void sub_0000000140F46520(Node_140F44BB0* pNode);   // 0x0000000140F46520
 
 inline void Free_140F44BB0(void* pMemory)
 {
@@ -22,12 +22,12 @@ inline void Free_140F44BB0(void* pMemory)
         sub_00000001407E3030(pMemory, 0);
 }
 
-inline void FreeChain_140F44BB0(Node_140F44BB0* pNode)
+inline void FreeChain_140F44BB0(Pool_140F46520* pNode)
 {
     while (pNode)
     {
-        Node_140F44BB0* pNext = pNode->pNext;
-        sub_0000000140F46520(pNode);
+        Pool_140F46520* pNext = pNode->pNext;
+        pNode->~Pool_140F46520();
         Free_140F44BB0(pNode);
         pNode = pNext;
     }
@@ -35,10 +35,10 @@ inline void FreeChain_140F44BB0(Node_140F44BB0* pNode)
 
 struct Buckets_140F44BB0
 {
-    Node_140F44BB0** ppData;
+    Pool_140F46520** ppData;
     unsigned int nCount;
-    Node_140F44BB0** begin() const { return ppData; }
-    Node_140F44BB0** end() const { return ppData + nCount; }
+    Pool_140F46520** begin() const { return ppData; }
+    Pool_140F46520** end() const { return ppData + nCount; }
     // Frees the bucket array (the caller resets the count first).
     void Free()
     {
@@ -53,7 +53,7 @@ struct Buckets_140F44BB0
 struct Store_140F44BB0
 {
     CRITICAL_SECTION tLock;                     // 0x00
-    Node_140F44BB0 tHead;                       // 0x28
+    Pool_140F46520 tHead;                       // 0x28
     char pad0x30[0x54B0];
     Buckets_140F44BB0 tBuckets;                 // 0x54E0
 };
@@ -63,10 +63,10 @@ void sub_0000000140F44BB0(Store_140F44BB0* pStore)
 {
     FreeChain_140F44BB0(pStore->tHead.pNext);
     pStore->tHead.pNext = nullptr;
-    for (Node_140F44BB0* pChain : pStore->tBuckets)
+    for (Pool_140F46520* pChain : pStore->tBuckets)
         FreeChain_140F44BB0(pChain);
     pStore->tBuckets.nCount = 0;
     pStore->tBuckets.Free();
-    sub_0000000140F46520(&pStore->tHead);
+    (&pStore->tHead)->~Pool_140F46520();
     DeleteCriticalSection(&pStore->tLock);
 }

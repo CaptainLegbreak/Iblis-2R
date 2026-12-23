@@ -61,8 +61,9 @@ struct Set_0000000140EE9210
     unsigned int nCapacity;   // 0x14
 };
 
-struct SetIterator_0000000140EF8030
+struct Iterator_140EF7C60
 {
+    bool sub_0000000140EF7C60();   // 0x0000000140EF7C60
     Set_0000000140EE9210* pSet;   // 0x00
     unsigned int nHeader;   // 0x08, inline array of visited slots
     unsigned int nPad; void* pHeap; void* apStorage[0x20];
@@ -75,7 +76,6 @@ struct SetIterator_0000000140EF8030
 // iblis: differs placeholder prototypes for the iterator helpers
 void sub_00000001407F3920(SmallArray_00000001407ECC80* pArray, unsigned int nCount);   // 0x00000001407F3920
 // iblis: differs called on the iterator's inline array as a free function, as in the verified 0x140EF8030; its member form returns a bool nobody reads here
-bool sub_0000000140EF7C60(SetIterator_0000000140EF8030* pIt);   // 0x0000000140EF7C60
 // non-original: the barriers keep the iterator stores in the original order
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -120,7 +120,7 @@ bool Owner_140EF7860::sub_0000000140EF7860()
         Set_0000000140EE9210* pSet = tEvent.pSet;
         if (pSet->nCount != 0)
         {
-            SetIterator_0000000140EF8030 it;
+            Iterator_140EF7C60 it;
             it.pSet = pSet;
             it.nHeader = 0;
             it.pContext = 0;
@@ -131,7 +131,7 @@ bool Owner_140EF7860::sub_0000000140EF7860()
             _ReadWriteBarrier();
             if (pSet->nCount > 0x10)
                 sub_00000001407F3920((SmallArray_00000001407ECC80*)&it.nHeader, pSet->nCount);
-            while (sub_0000000140EF7C60(&it))
+            while ((&it)->sub_0000000140EF7C60())
                 it.pfnCallback(it.pContext, &tEvent);
             sub_00000001407ECC80((SmallArray_00000001407ECC80*)&it.nHeader);
         }

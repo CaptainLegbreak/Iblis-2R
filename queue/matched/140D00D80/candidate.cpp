@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179A5D0[];   // 0x000000014179A5D0
 
 struct QuestLogButtonWidget_0000000140D00D80 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140D00D80()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { "ticksPerFrame", 0, 0xA90, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static QuestLogButtonWidget_0000000140D00D80 s_tType("QuestLogButtonWidget", sub_0000000140665A70("ButtonWidget"), s_aProperties);
+    static QuestLogButtonWidget_0000000140D00D80 s_tType("QuestLogButtonWidget", ((long long)sub_0000000140665A70((const char*)("ButtonWidget"))), s_aProperties);
     return &s_tType;
 }

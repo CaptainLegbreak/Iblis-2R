@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179BA40[];   // 0x000000014179BA40
 
 struct KeyBindingItemWidget_0000000140D0AE10 : EnumType_000000014014D5A0
@@ -43,14 +43,14 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140D0AE10()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "boundColor", 4, 0x568, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "unboundColor", 4, 0x578, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "allUnboundColor", 4, 0x588, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "boundColor", 4, 0x568, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "unboundColor", 4, 0x578, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "allUnboundColor", 4, 0x588, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { "blinkOnSeconds", 2, 0x598, nullptr, { 4, -1, -1 } },
         { "blinkOffSeconds", 2, 0x59C, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static KeyBindingItemWidget_0000000140D0AE10 s_tType("KeyBindingItemWidget", sub_0000000140665A70("FocusableWidget"), s_aProperties);
+    static KeyBindingItemWidget_0000000140D0AE10 s_tType("KeyBindingItemWidget", ((long long)sub_0000000140665A70((const char*)("FocusableWidget"))), s_aProperties);
     return &s_tType;
 }

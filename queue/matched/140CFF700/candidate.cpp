@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014179A240[];   // 0x000000014179A240
 
 struct DamageIndicatorWidget_0000000140CFF700 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140CFF700()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "damageColor", 4, 0xD0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "damageColor", 4, 0xD0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
         { "animationLengthSeconds", 2, 0xE0, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static DamageIndicatorWidget_0000000140CFF700 s_tType("DamageIndicatorWidget", sub_0000000140665A70("RectangleWidget"), s_aProperties);
+    static DamageIndicatorWidget_0000000140CFF700 s_tType("DamageIndicatorWidget", ((long long)sub_0000000140665A70((const char*)("RectangleWidget"))), s_aProperties);
     return &s_tType;
 }

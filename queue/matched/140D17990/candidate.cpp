@@ -43,14 +43,14 @@ inline void Send(Event_140CCA320* pMessage)
 struct Widget;
 Widget* sub_0000000140D0E050();   // 0x0000000140D0E050
 
-struct Rule_140D17990
+struct Entry_140CF2080
 {
     char aData[0x108];
 };
 
 struct Rules_140D17990
 {
-    Rule_140D17990* pRules;                 // 0x00
+    Entry_140CF2080* pRules;                 // 0x00
     unsigned long long nCount;              // 0x08
 };
 
@@ -60,12 +60,12 @@ struct Details_140D17990
     Rules_140D17990* pRules;                // 0x08
 };
 
-struct DetailsPanel_140D17990
+struct Panel_140CF2080
 {
+    void Select(Entry_140CF2080* pEntry, int nIndex);   // 0x0000000140CF2080
     char pad0[0x168];
     Details_140D17990* pDetails;            // 0x168
 };
-void Select(DetailsPanel_140D17990* pPanel, Rule_140D17990* pRule, int nMode);   // 0x0000000140CF2080
 
 struct Owner_140D17990
 {
@@ -92,10 +92,10 @@ void Owner_140D17990::ShowRule(unsigned char nIndex)
     sub_00000001406577E0(reinterpret_cast<Buffer_1406577E0*>(&tEvent), "LootFilterRuleDetailsPanel", sizeof("LootFilterRuleDetailsPanel"));
     tEvent.bFlag = true;
     Send(&tEvent);
-    DetailsPanel_140D17990* pPanel = (DetailsPanel_140D17990*)sub_0000000140D0E050();
+    Panel_140CF2080* pPanel = (Panel_140CF2080*)sub_0000000140D0E050();
     if (pPanel)
     {
-        Select(pPanel, &pList->pRules[nIndex], 0);
+        pPanel->Select(&pList->pRules[nIndex], 0);
         if (Details_140D17990* pDetails = pPanel->pDetails)
             pDetails->pRules = pRules;
     }

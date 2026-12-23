@@ -5,8 +5,8 @@ struct IAllocator_140674900
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014179A920[];   // 0x000000014179A920
-struct sub_000000014067E100_Object;
-sub_000000014067E100_Object* sub_000000014067E100(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014067E100
+struct Panel_14067E100;
+Panel_14067E100* sub_000000014067E100(Panel_14067E100* pThis, void* szName, void* pOwner);   // 0x000000014067E100
 struct Object_140D02080
 {
     const void* pVtbl;
@@ -17,7 +17,7 @@ struct Object_140D02080
 };
 inline Object_140D02080* Construct_140D02080(Object_140D02080* pThis, void* pFirst, void* pSecond)
 {
-    sub_000000014067E100(pThis, pFirst, pSecond);
+    sub_000000014067E100((Panel_14067E100*)pThis, pFirst, pSecond);
     pThis->pVtbl = g_000000014179A920;
     pThis->p830 = 0;
     pThis->p838 = 0;

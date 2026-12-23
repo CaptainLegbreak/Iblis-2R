@@ -34,7 +34,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140C0A940(void* pMember);   // 0x0000000140C0A940
+struct Table_140C0A940;
+void sub_0000000140C0A940(Table_140C0A940* pThis);   // 0x0000000140C0A940
 void sub_0000000140CF2C50(void* pMember);   // 0x0000000140CF2C50
 struct List_0000000140D1E7E0;
 void sub_0000000140CF2BE0(List_0000000140D1E7E0* pList);   // 0x0000000140CF2BE0
@@ -61,7 +62,7 @@ void sub_0000000140CF2B40(void* pUnused, Object_140CF2B40* pObject)
 {
     if (!pObject)
         return;
-    sub_0000000140C0A940(pObject->aMember80);
+    sub_0000000140C0A940((Table_140C0A940*)pObject->aMember80);
     sub_0000000140CF2C50(pObject->aMember60);
     if (pObject->tArray.nCapacity >= 0)
     {

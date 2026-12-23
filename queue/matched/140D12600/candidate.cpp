@@ -1,8 +1,10 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014179C298[];   // 0x000000014179C298
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Bound_140D12600
 {
@@ -21,10 +23,10 @@ struct Callable_140D12600
 
 __forceinline void CopyBound_140D12600(Bound_140D12600* pTo, const Bound_140D12600* pFrom)
 {
-    sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aText, (const char*)((const void*)pFrom->aText[0]), pFrom->aText[1]);
     unsigned long long* pValue = &pTo->nValue;
     *pValue = 1;
-    sub_00000001400781C0(pValue, &pFrom->nValue);
+    sub_00000001400781C0((Storage_1400781C0*)pValue, (Storage_1400781C0*)&pFrom->nValue);
     pTo->pFirst = pFrom->pFirst;
     pTo->pSecond = pFrom->pSecond;
 }

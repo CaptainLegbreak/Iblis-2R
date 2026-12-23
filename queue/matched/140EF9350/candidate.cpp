@@ -26,7 +26,8 @@ struct Builder_140EF9350
     Item_140EF9350** Items() { return (Item_140EF9350**)(((unsigned long long)aInline64 + 7) & ~7ull); }
 };
 
-void sub_0000000140EF9510(void* pSection, void* pState);   // 0x0000000140EF9510
+struct Set_0000000140EE9210;
+void sub_0000000140EF9510(Set_0000000140EE9210* pSet, void* pArg);   // 0x0000000140EF9510
 
 // 0x0000000140EF9350
 bool sub_0000000140EF9350(Builder_140EF9350* pBuilder)
@@ -36,7 +37,7 @@ bool sub_0000000140EF9350(Builder_140EF9350* pBuilder)
         Item_140EF9350* pItem = pBuilder->Items()[i];
         unsigned int nCount = pItem->nCount;
         pBuilder->pCurrent = pItem;
-        sub_0000000140EF9510(pBuilder->pTarget->aSection18, pBuilder->aState80);
+        sub_0000000140EF9510((Set_0000000140EE9210*)pBuilder->pTarget->aSection18, pBuilder->aState80);
         pBuilder->nTotal += nCount;
         pBuilder->nTotal3 += nCount * 3;
     }

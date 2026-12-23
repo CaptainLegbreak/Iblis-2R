@@ -2,7 +2,8 @@ unsigned long long sub_00000001400649B0(const char* pString, unsigned long long 
 struct Child_140CC74C0;
 void sub_000000014066D770(Child_140CC74C0* pChild);   // 0x000000014066D770
 void sub_000000014066D850(Child_140CC74C0* pChild, bool bValue);   // 0x000000014066D850
-void sub_0000000140D02900(void* p);   // 0x0000000140D02900
+struct Object_140D02900;
+void sub_0000000140D02900(Object_140D02900* pObject);   // 0x0000000140D02900
 
 struct ActionData_140D02310
 {
@@ -62,7 +63,7 @@ void sub_0000000140D02310(Widget_140CB4860* pThis, Message_140CB4860* pMessage)
         if (nButton == 2 && pThis->pCancel)
         {
             Press(pThis->pCancel);
-            sub_0000000140D02900(pThis);
+            sub_0000000140D02900((Object_140D02900*)pThis);
         }
         else if (nButton == pThis->nConfirmButton && pThis->pConfirm)
         {

@@ -1,5 +1,8 @@
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
-void Add(void* pTable, void* pEntry);   // 0x00000001409010A0
+struct Owner_1409010A0
+{
+    void Add(void* pItem);   // 0x00000001409010A0
+};
 
 struct HandleOps_140D16770
 {
@@ -57,7 +60,7 @@ void sub_0000000140D16770(Owner_140D16770* pThis)
 {
     if (*pThis->ppPooled)
     {
-        Add(g_0000000141D0B978, *pThis->ppPooled);
+        ((Owner_1409010A0*)g_0000000141D0B978)->Add(*pThis->ppPooled);
         *pThis->ppPooled = 0;
     }
     pThis->ppPooled = 0;

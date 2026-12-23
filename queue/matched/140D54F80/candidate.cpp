@@ -2,7 +2,8 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014179F9A0[];   // 0x000000014179F9A0
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Text_0000000140D54F80
 {
@@ -24,7 +25,7 @@ Callable_0000000140D54F80* sub_0000000140D54F80(const Callable_0000000140D54F80*
 {
     pWhere->pVtbl = g_0000000141717548;
     pWhere->bFlag = pThis->bFlag;
-    sub_000000014005CDA0(&pWhere->tText, pThis->tText.pData, pThis->tText.nSize);
+    sub_000000014005CDA0((String_140035890*)&pWhere->tText, (const char*)pThis->tText.pData, pThis->tText.nSize);
     pWhere->pValue = pThis->pValue;
     pWhere->pVtbl = g_000000014179F9A0;
     return pWhere;

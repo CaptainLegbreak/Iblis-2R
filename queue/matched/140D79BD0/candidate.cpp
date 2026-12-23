@@ -286,13 +286,13 @@ static inline bool ReadMessage_140D78E10(CodedInputStream* input, Object_140D78B
     DecrementRecursionDepth(input);
     return true;
 }
-struct Sub_140D79BD0_3;
+struct Message_140725700;
 struct Message_140758630;
-struct Repeated_140D79BD0_3
+struct RepeatedPtrField_140725700
 {
     void* aWords[3];
 };
-Sub_140D79BD0_3* sub_0000000140725700(Repeated_140D79BD0_3* pField);   // 0x0000000140725700
+Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
 bool sub_0000000140724790(CodedInput_14122C5C0* input, Message_140758630* value);   // 0x0000000140724790
 struct SubMessage_140721C60;
 struct Message_140721C60;
@@ -309,10 +309,10 @@ struct Owner_140721DA0;
 struct Message_14073D9F0;
 Message_140721DA0* sub_0000000140721DA0(Owner_140721DA0* pThis);   // 0x0000000140721DA0
 bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Message_140721E60;
 struct Message_14073FB60;
-sub_000000014073F6D0_Object* sub_0000000140721E60(Message_140721E60* pThis);   // 0x0000000140721E60
+sub_000000014073F6D0_Msg* sub_0000000140721E60(Message_140721E60* pThis);   // 0x0000000140721E60
 bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
 
 // A generated protobuf message (2.x).
@@ -324,11 +324,11 @@ struct Message_140D79BD0
     int nCachedSize;                        // 0x14
     Message_140718AE0* pField1;   // 0x18
     Message_140C825D0* pField2;   // 0x20
-    Repeated_140D79BD0_3 tField3;   // 0x28
+    RepeatedPtrField_140725700 tField3;   // 0x28
     SubMessage_140721C60* pField4;   // 0x40
     SubMessage_140721D00* pField5;   // 0x48
     Message_140721DA0* pField6;   // 0x50
-    sub_000000014073F6D0_Object* pField7;   // 0x58
+    sub_000000014073F6D0_Msg* pField7;   // 0x58
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };
