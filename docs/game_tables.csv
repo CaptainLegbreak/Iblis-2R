@@ -159,7 +159,7 @@ skill do,87,0x0000000140475F50,629,verified,,table
 skill do,88,0x00000001404762F0,774,tried,,table
 skill do,89,0x0000000140476AA0,1760,untried,,table
 skill do,90,0x0000000140477310,208,verified,,table
-skill do,91,0x0000000140477630,751,untried,,table
+skill do,91,0x0000000140477630,751,tried,,table
 skill do,92,0x0000000140477AE0,434,verified,,table
 skill do,93,0x0000000140477CA0,799,tried,SKILLS_SrvDo093_GargoyleTrap,table
 skill do,94,0x0000000140477FE0,70,verified,,table
@@ -232,7 +232,7 @@ skill do,160,0x00000001404556C0,400,tried,,table
 skill do,161,0x0000000140455B80,862,verified,,table
 skill do,162,0x0000000140456AB0,634,verified,,table
 skill do,163,0x0000000140457810,872,verified,,table
-skill do,164,0x0000000140457CE0,779,untried,,table
+skill do,164,0x0000000140457CE0,779,tried,,table
 skill do,165,0x0000000140458340,1198,untried,,table
 skill do,166,0x0000000140459040,757,untried,,table
 skill do,167,0x0000000140459A50,357,verified,,table
@@ -368,7 +368,7 @@ AI,24,0x000000014049B780,855,verified,AITHINK_Fn024_Mosquito,good
 AI,25,0x000000014049BB90,3706,untried,AITHINK_Fn025_Willowisp,good
 AI,26,0x000000014049CA10,1620,untried,AITHINK_Fn026_Arach,good
 AI,27,0x000000014049D070,960,verified,AITHINK_Fn027_ThornHulk,good
-AI,28,0x000000014049D430,2711,untried,AITHINK_Fn028_Vampire,good
+AI,28,0x000000014049D430,2711,tried,AITHINK_Fn028_Vampire,good
 AI,29,0x000000014049DFE0,2111,untried,AITHINK_Fn029_BatDemon,good
 AI,30,0x000000014049E820,1363,untried,AITHINK_Fn030_Fetish,good
 AI,33,0x000000014049EFC0,711,untried,AITHINK_Fn033_HellMeteor,unsure
@@ -402,7 +402,7 @@ AI,69,0x00000001404A71A0,359,tried,AITHINK_Fn069_VileDog,good
 AI,70,0x00000001404A7310,1550,untried,AITHINK_Fn070_FingerMage,good
 AI,71,0x00000001404A7A90,2005,untried,AITHINK_Fn071_Regurgitator,good
 AI,72,0x00000001404A8270,346,tried,AITHINK_Fn072_DoomKnight,good
-AI,73,0x00000001404A83D0,897,untried,AITHINK_Fn073_AbyssKnight,good
+AI,73,0x00000001404A83D0,897,verified,AITHINK_Fn073_AbyssKnight,good
 AI,74,0x00000001404A8910,1542,untried,AITHINK_Fn074_OblivionKnight,good
 AI,75,0x00000001404A8F20,392,untried,AITHINK_Fn075_QuillMother,good
 AI,76,0x00000001404A90B0,1055,verified,AITHINK_Fn076_EvilHole,good
