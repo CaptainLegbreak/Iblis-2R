@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5C5F0",
+ "target": "sub_0000000140D5C5F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, RefCount::Release, EntryRef::IsEmpty, Pair_140D5EF60::~Pair_140D5EF60, Node_140D5EF60::~Node_140D5EF60, ??_GNode_140D5EF60@@QEAAPEAXI@Z, Hash, Map_140D5EF60::Erase, Owner_140D593E0::NextKey, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140D5C5F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "abeeb7fb7edf319b47b3b566b86a56a50112d013879fa802289913cba1ed9f07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:37:04",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
