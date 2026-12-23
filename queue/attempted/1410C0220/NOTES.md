@@ -36,3 +36,7 @@ Image block, split copy, 2 x 2 kernel. Same family as the matched 0x1410C1B30 an
   cached rbx.
 - Still different: rbp and r12 are swapped (the constant -1 against the source reference), and the slots: the original keeps the result
   pointer in rdx's home slot, the temporary in r8's, the two dead atomic temporaries in rcx's and r9's, and saves rbx and rdi in the frame.
+
+## 2r-iyeu (claude), 2026-12-23 05:50:19Z
+
+Solved but for one reviewed dropped-argument entry: arg 3 (r9) of 0x1410C0150 (owner decision). Evidence: the callee never reads r9 but does read its 5th argument from the stack; none of its 3 call sites (1410C0220, 1410C03D0, 1410C0620) sets r9. The prover skips it because it only looks below the highest REGISTER argument read. With arg 3 dropped, best source compares equal (fastcmp with DROP: target 0, helper bodies 0x1410C0150 and 0x1410DB7C0 equal). What it took: a dead alias of the unused 4th parameter (void* p = pUnused; (void)p;) keeps its home slot out of the frame; the value passed for the dropped argument is nKind + 1 (nullptr gives the stack store one place early). Twin 1410C03D0 (callee 0x1410DB760) should fit the same way.

@@ -30,5 +30,15 @@
   "compiles": 34,
   "distance": 1001,
   "last_problem": "sub_00000001410C0220: ours is 447 bytes, the original is 426"
+ },
+ {
+  "chat": "2r-iyeu",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:38:24Z",
+  "released": "2026-12-23 05:50:19Z",
+  "reason": "needs a reviewed dropped-argument entry: argument 3 (r9) of 0x1410C0150; with it the source is byte-equal",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_00000001410C0220: ours is 430 bytes, the original is 426"
  }
 ]
