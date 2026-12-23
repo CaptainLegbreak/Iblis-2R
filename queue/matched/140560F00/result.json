@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140560F00",
  "target": "emplace_or_replace",
  "problems": [
@@ -24,5 +24,7 @@
  "contributor": "claude",
  "chat": "2r-cx7a",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:27:26"
 }

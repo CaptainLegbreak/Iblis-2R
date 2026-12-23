@@ -18330,6 +18330,7 @@ struct Panel_140D18210;
 struct Panel_140D25440;
 struct Panel_140D2F750;
 struct Panel_140D32D20;
+struct Panel_140D33AB0;
 struct Panel_140D39AC0;
 struct Panel_140D3A9B0;
 struct Panel_140D3BD40;
@@ -157511,6 +157512,14 @@ struct Panel_140D32D20
 {
     char _unk0x00[0x180];
     Lists_140D32D20* pLists;                         // +0x180  0x0000000140D32D20
+};
+
+struct Panel_140D33AB0
+{
+    char _unk0x00[0x168];
+    bool b168;                                       // +0x168  0x0000000140D33AB0
+    char _unk0x169[0x7];
+    Widget* p170;                                    // +0x170  0x0000000140D33AB0
 };
 
 struct Panel_140D39AC0
