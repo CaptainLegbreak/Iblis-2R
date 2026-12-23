@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <cstring>
 #include <new>
 
@@ -147,7 +145,7 @@ struct SetIterator_14111B920
         if (++ppBucket < ppEnd)
         {
             // non-original: a use that leaves no code; it makes the compiler align the first loop
-            if ((int)(long long)pNode) { _ReadWriteBarrier(); }
+            if ((int)(long long)pNode) { for (int nOnce = 1; nOnce; --nOnce) {} }
             do
             {
                 pNode = *ppBucket;
