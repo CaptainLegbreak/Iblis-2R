@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140577CE0",
+ "target": "Owner_140577CE0::Swap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_140545710::RefCount_140545710::Release, callee_140545710::Shared_140545710::~Shared_140545710, callee_140545710::Node_140545710::~Node_140545710, ??_GNode_140545710@callee_140545710@@QEAAPEAXI@Z, call_140545710, One_140577CE0::One_140577CE0, Map_140545710::Map_140545710, Map_140545710::operator=, Map_140545710::~Map_140545710"
+ ],
+ "functions_verified": [
+  "0x0000000140545710",
+  "0x0000000140577CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7612b04c147a82f2488e50268b153a696e00fd8f07050b6fda7490696ad5b0c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:40:52",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-21 23:36:33Z",
+   "released": "2026-12-21 23:41:53Z",
+   "reason": "temporary kept in memory instead of registers (209 vs 213)",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "Owner_140577CE0::Swap: ours is 209 bytes, the original is 213",
+   "best": true
+  }
+ ]
+}
