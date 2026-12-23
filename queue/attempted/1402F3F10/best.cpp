@@ -14,8 +14,8 @@ __forceinline U32 Random(Seed*s){U64 n=s->high+0x6AC690C5ull*s->low;s->high=U32(
 __forceinline U32 Limited(Seed*s,int max){if(max<=0)return 0;if((max-1)&max)return Random(s)%max;return Random(s)&(max-1);}
 // 0x00000001402F3F10
 int sub_00000001402F3F10(unsigned char version, Level* level, Coord* coords, int preset, int sourcePickedFile_p, int sourceOffset_p, int sourceFlags_p){
-    int sourcePickedFile = sourcePickedFile_p; (void)sourcePickedFile;
-    int sourceOffset = sourceOffset_p; (void)sourceOffset;
+    int sourcePickedFile = sourcePickedFile_p;
+    int sourceOffset = sourceOffset_p;
     int sourceFlags = sourceFlags_p;
 
  Outdoor*out=level->out;

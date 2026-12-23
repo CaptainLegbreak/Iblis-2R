@@ -39,5 +39,16 @@
   "distance": null,
   "last_problem": "the bytes match, but the source has something the original cannot have had: line 19: warning C4189: 'sourceFlags': local variable is initialized but not referenced",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:41:41Z",
+  "released": "2026-12-23 23:42:48Z",
+  "reason": "equal only with dead copies of three parameters (their locals are never read, compiler warning C4189); without them 696 to 703 of 716 bytes",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "sub_00000001402F3F10: ours is 696 bytes, the original is 716",
+  "best": true
  }
 ]
