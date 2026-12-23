@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 02:50:32Z",
+  "released": "2026-12-23 03:11:27Z",
+  "reason": "frame 0x10 smaller than the original and a register rotation of tries/width/height; all else equal (NOTES)",
+  "compiles": 87,
+  "distance": 35,
+  "last_problem": "VIEW_CreateDenOfEvilLight: ours is 517 bytes, the original is 514",
+  "best": true
+ }
+]
