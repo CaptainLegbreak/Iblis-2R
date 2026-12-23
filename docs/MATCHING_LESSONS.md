@@ -3924,3 +3924,22 @@ The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x1
 - **Parameters fetched in a helper that returns its string by value** (0x1404EC8F0, two registers short): one `||` expression keeps the per-branch tests;
   separate ifs merge them.
 - **An early `return 0` instead of a nested if**, and an event array member with its own constructor plus `= {}` (0x14039C890, two instructions short).
+
+## From a Codex draft to a match (2r-c104, 2026-12-22)
+
+Sixteen functions matched from Iblis-Codex bodies in one evening, most of them never attempted. What made the difference:
+
+- **Keep Codex's helpers as they are**, asserts and shape included. `if (pUnit->pDynamicPath) return PATH_GetXPosition(pUnit->pDynamicPath); return 0;`
+  with the assert in `PATH_GetXPosition` gives the original's second `xor` (the path pointer known to be null); `?:` or no assert doesn't (0x140134F70).
+  The nested `STATLIST_FindStatListByFlag` beat every flattened version (0x14039D3C0).
+- **A helper that has a call in ours and none in the original**: `__forceinline` it before anything else (0x140283410, 0x1401FFB60).
+- **Registers saved in home slots where ours pushes, in a function with a stack cookie**: put the verified body of the callee that gets those
+  parameters in the unit (0x1402945D0 with 0x140294340). Match the callee first.
+- **A global pointer loaded one store too early**: keep it in a small local struct in the inline helper (0x1400CDC60).
+- **Two tables filled inside a loop** stay in the loop as one `int a[2][4]`; as two arrays they are hoisted out (0x1401AA0D0, not finished).
+- **`ecx` and `edx` swapped in a last `|=` / `&=` of a flags member**: take a pointer to the member first (0x1400E5AC0).
+- **`cmovl ax, cx` where the original has `cmovl eax, ecx`**: name the limit and use an `if` instead of `?:` (0x1401FFB60).
+- **Two 16-bit loads that ours reads as one 64-bit load**, or a value recomputed where ours shares it: an empty loop in the helper before (labelled;
+  0x1403E6290, 0x14042CEE0).
+- **Two constants stored as one 16-byte constant**: `_mm_storeu_si128` with `_mm_set_epi64x` (labelled; 0x14035D530, not finished).
+- For functions with a switch, a diff that stops at the first `$LN` label hides the rest: compare to the end of the section.
