@@ -37,7 +37,7 @@ struct SlotRule_1403E5120
     int bByFlag;                            // 0x08
 };
 
-struct SlotState_1403E5120
+struct ModeChange
 {
     int nSlot;                              // 0x00
     int nValue;                             // 0x04
@@ -66,7 +66,7 @@ inline int HasClassFlag_1403E5120(D2UnitStrc* pUnit, int nFlag)
 // Starts the state of one of a unit's 16 slots: clears it, then marks it 101 when the slot's rule says it is
 // always on, or when the rule goes by the unit's class flags and the class has that slot's flag set; else 100.
 // 0x00000001403E5120
-void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState)
+void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, ModeChange* pState)
 {
     D2_ASSERT(nSlot < 16);
     D2_ASSERT(pState);

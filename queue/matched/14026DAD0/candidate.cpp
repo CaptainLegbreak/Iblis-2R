@@ -2,7 +2,7 @@
 
 typedef unsigned char uint8_t;
 
-struct Record_14026DAD0
+struct ItemTypeRecord
 {
     char aData[0xE8];
 };
@@ -10,7 +10,7 @@ struct Record_14026DAD0
 struct D2DataTablesStrc
 {
     char unk0x00[0x1368];
-    Record_14026DAD0* pRecords_1368;                    // 0x1368
+    ItemTypeRecord* pRecords_1368;                    // 0x1368
     unsigned long long nRecords_1368;
 };
 
@@ -24,7 +24,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
 // Returns the record for an id in the version's table, or null when the id is out of range.
 // 0x000000014026DAD0
-Record_14026DAD0* sub_000000014026DAD0(uint8_t nVersion, int nId)
+ItemTypeRecord* sub_000000014026DAD0(uint8_t nVersion, int nId)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     if (nId >= 0)

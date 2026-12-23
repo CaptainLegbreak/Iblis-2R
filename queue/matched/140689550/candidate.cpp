@@ -1,9 +1,9 @@
 #include <new>
 // The CarouselWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -11,9 +11,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141740818[];   // 0x0000000141740818
 
-struct CarouselWidget_0000000140689550 : EnumType_000000014014D5A0
+struct CarouselWidget_0000000140689550 : WidgetType
 {
-    CarouselWidget_0000000140689550(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    CarouselWidget_0000000140689550(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_0000000141740818;
     }
@@ -61,7 +61,7 @@ extern int g_0000000142060244;   // 0x0000000142060244
 extern int g_0000000142060240;   // 0x0000000142060240
 
 // 0x0000000140689550
-EnumType_000000014014D5A0* sub_0000000140689550()
+WidgetType* sub_0000000140689550()
 {
     if (g_0000000142060244 > _Init_thread_epoch)
     {
@@ -165,6 +165,6 @@ EnumType_000000014014D5A0* sub_0000000140689550()
             crt::_Init_thread_footer(&g_0000000142060240);
         }
     }
-    return (EnumType_000000014014D5A0*)&g_0000000142060218;
+    return (WidgetType*)&g_0000000142060218;
 }
 

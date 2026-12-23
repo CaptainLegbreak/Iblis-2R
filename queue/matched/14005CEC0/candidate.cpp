@@ -13,7 +13,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct String_14005CEC0
+struct String_140035890
 {
     char* pData;                                // 0x00
     unsigned long long nSize;                   // 0x08
@@ -24,7 +24,7 @@ struct String_14005CEC0
 // Grows the string's storage by half (at least to the requested capacity), copies the text and its terminator
 // over, and frees the old storage when the string owned it.
 // 0x000000014005CEC0
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired)
+void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired)
 {
     if (nRequired > pString->nCapacity)
     {

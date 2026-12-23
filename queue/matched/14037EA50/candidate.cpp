@@ -1,16 +1,16 @@
 #include "D2Assert.h"
 // Finds the player's list node whose id is the other unit's id (-1 for none); a player never finds itself.
 
-struct Node_14037EA50
+struct Node_14037F410
 {
     unsigned nUnitId;                            // 0x00
     char unk0x04[0x18 - 0x04];
-    Node_14037EA50* pNext;                  // 0x18
+    Node_14037F410* pNext;                  // 0x18
 };
 struct D2PlayerDataStrc
 {
     char unk0x00[0x88];
-    Node_14037EA50* pList;                  // 0x88
+    Node_14037F410* pList;                  // 0x88
 };
 struct D2UnitStrc
 {
@@ -25,7 +25,7 @@ struct D2UnitStrc
 // same source equality bits as primary PlayerList.cpp26; new exact missile callers independently establish this nullable-ID boundary.
 inline unsigned UnitGUID(D2UnitStrc*u){if(!u)return ~0u;return u->id;}
 // 0x000000014037EA50
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther)
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther)
 {
     D2_ASSERT(pPlayer);
     D2_ASSERT(pPlayer->dwUnitType == 0);
@@ -33,7 +33,7 @@ Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther)
     const unsigned nUnitId = UnitGUID(pOther);
     if (pPlayer != pOther)
     {
-        for (Node_14037EA50* pNode = pPlayerData->pList; pNode; pNode = pNode->pNext)
+        for (Node_14037F410* pNode = pPlayerData->pList; pNode; pNode = pNode->pNext)
         {
             if (pNode->nUnitId == nUnitId)
                 return pNode;

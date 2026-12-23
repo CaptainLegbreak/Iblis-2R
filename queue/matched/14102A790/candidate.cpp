@@ -4,7 +4,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-struct Vector3_140932EE0
+struct Position_141027730
 {
     float aValues[3];
 };
@@ -49,7 +49,7 @@ struct Cell_14102A790
     unsigned int nPoints;                   // 0x08
 };
 
-struct PointGrid_14102A790
+struct Handles_141031CD0
 {
     char unk0x00[0x4];
     float fInverseCellSize;                 // 0x04
@@ -68,7 +68,7 @@ struct PointGrid_14102A790
     int FindCell(const CellKey_14102A790& tKey, unsigned int nMask) const;
 };
 
-struct Nearest_14102A790
+struct Search_14102A790
 {
     char unk0x00[0x4];
     float fDistanceSq;
@@ -95,7 +95,7 @@ __declspec(noinline) bool sub_00000001407E8030(float fValue)
 }
 
 // 0x0000000140932EE0
-__declspec(noinline) bool sub_0000000140932EE0(const Vector3_140932EE0* pVector)
+__declspec(noinline) bool sub_0000000140932EE0(const Position_141027730* pVector)
 {
     unsigned int aMask[3];
     aMask[0] = (unsigned int)!sub_00000001407E8030(pVector->aValues[0]) - 1;
@@ -133,7 +133,7 @@ __forceinline __m128 Mask1_14102A790()
     return s_tMask.v;
 }
 
-__forceinline __m128 Load3_14102A790(const Vector3_140932EE0* p)
+__forceinline __m128 Load3_14102A790(const Position_141027730* p)
 {
     return _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)p), _mm_and_ps(_mm_load_ss(&p->aValues[2]), Mask1_14102A790()));
 }
@@ -149,7 +149,7 @@ __forceinline unsigned int Hash_14102A790(CellKey_14102A790 tKey)
     return ((unsigned int)tKey.y * 0x12740A5u) ^ ((unsigned int)tKey.z * 0x4F9FFB7u) ^ ((unsigned int)tKey.x * 0x466F45Du);
 }
 
-__forceinline int PointGrid_14102A790::FindCell(const CellKey_14102A790& tKey, unsigned int nMask) const
+__forceinline int Handles_141031CD0::FindCell(const CellKey_14102A790& tKey, unsigned int nMask) const
 {
     unsigned int nHash = Hash_14102A790(tKey);
     nHash &= nMask;
@@ -226,10 +226,10 @@ __forceinline Int4 FloorToInt(const Float4& v)
     return Int4(_mm_add_epi32(_mm_castps_si128(_mm_cmplt_ps(v.m, _mm_cvtepi32_ps(n))), n));
 }
 __forceinline void Store(CellBound_14102A790* p, const Int4& n) { _mm_storeu_ps((float*)p, _mm_castsi128_ps(n.m)); }
-__forceinline Float4 Clamp(const PointGrid_14102A790* pGrid, const Float4& v) { return v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum)); }
-__forceinline Int4 ToCell(const PointGrid_14102A790* pGrid, const Float4& v) { return FloorToInt(v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum))); }
+__forceinline Float4 Clamp(const Handles_141031CD0* pGrid, const Float4& v) { return v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum)); }
+__forceinline Int4 ToCell(const Handles_141031CD0* pGrid, const Float4& v) { return FloorToInt(v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum))); }
 // 0x000000014102A790
-void sub_000000014102A790(const PointGrid_14102A790* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Nearest_14102A790* pNearest)
+void sub_000000014102A790(const Handles_141031CD0* pGrid, const Position_141027730* pPosition, float fRadius, Search_14102A790* pNearest)
 {
     if (pGrid->nPoints != 0 && sub_0000000140932EE0(pPosition) && IsFinite_14102A790(fRadius) && fRadius != 0.0f)
     {

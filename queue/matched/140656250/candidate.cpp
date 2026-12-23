@@ -56,12 +56,12 @@ struct Callable_140656250
     virtual void Invoke();
 };
 // A callable: inline storage, or a tagged heap pointer in its first word.
-struct Callback_140656250 : Storage_1400781C0
+struct Callback_1404D3620 : Storage_1400781C0
 {
-    Callback_140656250(const Callback_140656250& t)
+    Callback_1404D3620(const Callback_1404D3620& t)
     {
         aWords[0] = reinterpret_cast<void*>(1);
-        sub_00000001400781C0(this, const_cast<Callback_140656250*>(&t));
+        sub_00000001400781C0(this, const_cast<Callback_1404D3620*>(&t));
     }
     Callable_140656250* Get()
     {
@@ -75,7 +75,7 @@ struct Callback_140656250 : Storage_1400781C0
             : reinterpret_cast<Callable_140656250*>(this);
         p->Invoke();
     }
-    ~Callback_140656250()
+    ~Callback_1404D3620()
     {
         Callable_140656250* p = reinterpret_cast<Tagged14005F1C0*>(this)->bHeap
             ? reinterpret_cast<Callable_140656250*>(reinterpret_cast<unsigned long long>(aWords[0]) & ~1ull)
@@ -88,7 +88,7 @@ struct Callback_140656250 : Storage_1400781C0
     }
 };
 struct Owner_140653270;
-void sub_0000000140653270(Owner_140653270* pThis, Callback_140656250 tFrom);   // 0x0000000140653270
+void sub_0000000140653270(Owner_140653270* pThis, Callback_1404D3620 tFrom);   // 0x0000000140653270
 // iblis: differs the slot is the callback, passed by value
 
 __forceinline void ClosePanel_140656250(const char* pName, unsigned long long nSize)
@@ -108,7 +108,7 @@ __forceinline void ClosePanel_140656250(const char* pName, unsigned long long nS
 // Runs the callback once the licence or account linking modal is closed (closing the one that is up), or, when a
 // timed blocking panel is still busy, hands the callback to it; otherwise closes the blocking panel and runs it.
 // 0x0000000140656250
-void sub_0000000140656250(Callback_140656250 tCallback)
+void sub_0000000140656250(Callback_1404D3620 tCallback)
 {
     Widget* pEula = g_0000000141EF6910 ? sub_000000014068FC60(g_0000000141EF6910, "EULAModal") : nullptr;
     Widget* pLinking = g_0000000141EF6910 ? sub_000000014068FC60(g_0000000141EF6910, "AccountLinkingModal") : nullptr;

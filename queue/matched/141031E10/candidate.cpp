@@ -7,11 +7,11 @@ struct Index_141031CD0
 extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
-struct Pair_141031E10
+struct I2
 {
     unsigned int nFirst, nSecond;
 
-    static Pair_141031E10 GetDefault() { return Pair_141031E10{0, 0}; }
+    static I2 GetDefault() { return I2{0, 0}; }
 };
 
 // Where an element lives: which storage, and its place there.
@@ -91,15 +91,15 @@ inline Decoded Decode(const Place_141031CD0& p) { return Decoded{p.GetElement(),
 
 // Reads one element's value of a stream; zero without an element.
 // 0x0000000141031E10
-void sub_0000000141031E10(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, Pair_141031E10* pOut)
+void sub_0000000141031E10(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, I2* pOut)
 {
     if (tHandle.nValue != g_0000000141D38140.nValue)
     {
         const Decoded t = Decode(pHandles->Find((unsigned int)tHandle.nValue));
         const unsigned int nElement = t.nElement;
         const unsigned int nStorage = t.nStorage;
-        *pOut = pStorages->GetStream<Pair_141031E10>(nStorage, tStream)[nElement];
+        *pOut = pStorages->GetStream<I2>(nStorage, tStream)[nElement];
         return;
     }
-    *pOut = Pair_141031E10::GetDefault();
+    *pOut = I2::GetDefault();
 }

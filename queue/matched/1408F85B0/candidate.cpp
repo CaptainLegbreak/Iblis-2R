@@ -29,16 +29,16 @@ struct Key_1408F85B0
     int nValue;
 };
 
-struct Entry_1408F85B0
+struct Entry_1408F8320
 {
     Key_1408F85B0 tKey;                                            // 0x00
     Vector_1408F85B0 tItems;                        // 0x08
 };
 
 // 0x00000001408F85B0
-Entry_1408F85B0* sub_00000001408F85B0(const Entry_1408F85B0* pFirst, const Entry_1408F85B0* pLast, Entry_1408F85B0* pDest)
+Entry_1408F8320* sub_00000001408F85B0(const Entry_1408F8320* pFirst, const Entry_1408F8320* pLast, Entry_1408F8320* pDest)
 {
     for (; pFirst != pLast; ++pDest, ++pFirst)
-        ::new (static_cast<void*>(pDest)) Entry_1408F85B0(*pFirst);
+        ::new (static_cast<void*>(pDest)) Entry_1408F8320(*pFirst);
     return pDest;
 }

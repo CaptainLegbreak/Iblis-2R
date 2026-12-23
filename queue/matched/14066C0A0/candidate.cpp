@@ -1,9 +1,9 @@
 #include <new>
 // The ButtonWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -11,9 +11,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173EA30[];   // 0x000000014173EA30
 
-struct ButtonWidget_000000014066C0A0 : EnumType_000000014014D5A0
+struct ButtonWidget_000000014066C0A0 : WidgetType
 {
-    ButtonWidget_000000014066C0A0(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    ButtonWidget_000000014066C0A0(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_000000014173EA30;
     }
@@ -61,7 +61,7 @@ extern int g_000000014205FE04;   // 0x000000014205FE04
 extern int g_000000014205FE00;   // 0x000000014205FE00
 
 // 0x000000014066C0A0
-EnumType_000000014014D5A0* sub_000000014066C0A0()
+WidgetType* sub_000000014066C0A0()
 {
     if (g_000000014205FE04 > _Init_thread_epoch)
     {
@@ -263,6 +263,6 @@ EnumType_000000014014D5A0* sub_000000014066C0A0()
             crt::_Init_thread_footer(&g_000000014205FE00);
         }
     }
-    return (EnumType_000000014014D5A0*)&g_000000014205FDD8;
+    return (WidgetType*)&g_000000014205FDD8;
 }
 

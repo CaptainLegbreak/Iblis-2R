@@ -9,7 +9,7 @@
 #include "google/protobuf/wire_format_lite_array_ltcg.h"
 #include "google/protobuf/wire_format.h"
 
-class Message_140717C70 : public ::google::protobuf::Message
+class Object_14074FD50 : public ::google::protobuf::Message
 {
 public:
     inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -36,7 +36,7 @@ private:
     ::google::protobuf::uint32 field_34_;   // 0x34
 };
 
-__forceinline ::google::protobuf::uint8* Message_140717C70::SerializeWithCachedSizesToArray(
+__forceinline ::google::protobuf::uint8* Object_14074FD50::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
   // optional string field_18 = 1;
   if (has_field_18()) {
@@ -76,11 +76,11 @@ namespace internal {
 
 template <>
 // 0x0000000140717C70
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_140717C70>(int field_number, const Message_140717C70& value, uint8* target)
+uint8* WireFormatLite::WriteMessageNoVirtualToArray<Object_14074FD50>(int field_number, const Object_14074FD50& value, uint8* target)
 {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_140717C70::GetCachedSize(), target);
-  return value.Message_140717C70::SerializeWithCachedSizesToArray(target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(value.Object_14074FD50::GetCachedSize(), target);
+  return value.Object_14074FD50::SerializeWithCachedSizesToArray(target);
 }
 
 }  // namespace internal

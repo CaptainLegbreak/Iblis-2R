@@ -23,7 +23,7 @@ struct Node_14084BAD0
     char aValue[1];                         // 0x08, destroyed by 0x141334470
 };
 
-struct Table_14084BAD0
+struct Member_141335840
 {
     unsigned long long nBucketCount;        // 0x00
     Node_14084BAD0** pBuckets;              // 0x08
@@ -31,7 +31,7 @@ struct Table_14084BAD0
 
 // Destroys every node in every bucket, then frees the bucket array.
 // 0x0000000141335840
-void sub_0000000141335840(Table_14084BAD0* pThis)
+void sub_0000000141335840(Member_141335840* pThis)
 {
     if (!pThis->pBuckets)
         return;

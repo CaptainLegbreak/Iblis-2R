@@ -23,7 +23,7 @@ struct State_00000001409D5AC0
     void* pBufferE;                     // 0x40
 };
 
-struct Decoder_00000001409D5AC0
+struct FT_GlyphLoaderRec_
 {
     IMemory_00000001409D5AC0* pMemory;  // 0x00
     unsigned long long nPosition;       // 0x08
@@ -34,7 +34,7 @@ struct Decoder_00000001409D5AC0
 };
 
 // 0x00000001409D5AC0
-void sub_00000001409D5AC0(Decoder_00000001409D5AC0* pThis)
+void sub_00000001409D5AC0(FT_GlyphLoaderRec_* pThis)
 {
     IMemory_00000001409D5AC0* pMemory = pThis->pMemory;
     auto& tSub = pThis->tCurrent;

@@ -3,7 +3,7 @@ struct Owned_000000014006B7E0
 {
     virtual void Destroy(unsigned int nFlags);
 };
-struct Deletable_000000014071D140
+struct Message_000000014006B7E0
 {
     const void* pVtbl;                  // 0x00
     void* pMetadata;                    // 0x08
@@ -13,12 +13,12 @@ struct Deletable_000000014071D140
     unsigned long long nBits;           // 0x28
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern Deletable_000000014071D140* SettingsUpdated_default_instance_;   // 0x0000000141DDCD40
+extern Message_000000014006B7E0* SettingsUpdated_default_instance_;   // 0x0000000141DDCD40
 extern const char g_000000014174A140[];   // 0x000000014174A140
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x000000014006B7E0
-void sub_000000014006B7E0(Deletable_000000014071D140* pBegin, Deletable_000000014071D140* pEnd)
+void sub_000000014006B7E0(Message_000000014006B7E0* pBegin, Message_000000014006B7E0* pEnd)
 {
     for (; pBegin != pEnd; ++pBegin)
     {

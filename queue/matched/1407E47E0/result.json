@@ -32,6 +32,16 @@
     "type Array_1407E47E0 -> Buffer_1407ED9C0"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

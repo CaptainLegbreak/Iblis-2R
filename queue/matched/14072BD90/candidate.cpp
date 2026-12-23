@@ -4,7 +4,7 @@ struct Owned_14072BD90
 {
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
-struct sub_000000014072B990_Object
+struct Message_14072BD90
 {
     const void* pVtbl;
     char aMembers[0x10];
@@ -15,11 +15,11 @@ struct sub_000000014072B990_Object
 };
 extern const char g_000000014174C1A0[];   // 0x000000014174C1A0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern sub_000000014072B990_Object* LoadingScreenUpdated_default_instance_;   // 0x0000000141DDCDA0
+extern Message_14072BD90* LoadingScreenUpdated_default_instance_;   // 0x0000000141DDCDA0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x000000014072BD90
-void sub_000000014072BD90(sub_000000014072B990_Object* pObject)
+void sub_000000014072BD90(Message_14072BD90* pObject)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
     if (pObject != LoadingScreenUpdated_default_instance_)

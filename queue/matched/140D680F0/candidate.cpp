@@ -46,7 +46,7 @@ struct Base_140D680F0
 };
 
 // A generated message with 6 owned submessage(s).
-struct Element_140C8AFB0 : Base_140D680F0
+struct Message_140D680F0 : Base_140D680F0
 {
     Member08_140D680F0 tMember08;   // 0x8
     char aPad10[0x8];
@@ -60,7 +60,7 @@ struct Element_140C8AFB0 : Base_140D680F0
     Owned_140D680F0* pOwned58;   // 0x58
 
     // Deletes the submessages unless this is the default instance; the members and the base follow.
-    ~Element_140C8AFB0()
+    ~Message_140D680F0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
         if ((void*)this != (void*)CompletedRespec_default_instance_)
@@ -86,7 +86,7 @@ struct Element_140C8AFB0 : Base_140D680F0
 
 // The complete destructor.
 // 0x0000000140D680F0
-void sub_0000000140D680F0(Element_140C8AFB0* pMessage)
+void sub_0000000140D680F0(Message_140D680F0* pMessage)
 {
-    pMessage->~Element_140C8AFB0();
+    pMessage->~Message_140D680F0();
 }

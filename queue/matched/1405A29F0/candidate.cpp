@@ -33,7 +33,7 @@ struct Array_1405A3000
     long long nCapacity;                // 0x10
 };
 
-struct Array_1405A3180
+struct Outer_1405A2830
 {
     void* pFirst;                       // 0x000
     void* pLast;                        // 0x008
@@ -42,13 +42,13 @@ struct Array_1405A3180
     Array_1405A3000 tArray;        // 0x390
 };
 
-void sub_00000001405A3180(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A3180
+void sub_00000001405A3180(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A3180
 void sub_00000001405A3000(Array_1405A3000* pThis, Array_1405A3000* pOther);   // 0x00000001405A3000
 
 // Move assignment, the counterpart of the move constructor 0x1405A2830: the vector, the three entries with their
 // flags, then the small array (its records destroyed and its storage freed first).
 // 0x00000001405A29F0
-Array_1405A3180* sub_00000001405A29F0(Array_1405A3180* pThis, Array_1405A3180* pOther)
+Outer_1405A2830* sub_00000001405A29F0(Outer_1405A2830* pThis, Outer_1405A2830* pOther)
 {
     if (pThis != pOther)
     {

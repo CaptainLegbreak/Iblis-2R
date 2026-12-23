@@ -7,7 +7,7 @@ typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSiz
 extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
 void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
 
-struct ShortArray_1407EEA40
+struct Array_1407EEA40
 {
     unsigned short* pData;      // 0x00
     char aUnknown08[0x04];
@@ -33,7 +33,7 @@ inline void* Reallocate_1407EEA40(void* pData, unsigned long long nSize)
 // Resizes the array to nCount 16-bit entries. A zero count frees the storage and reports failure, as does a failed
 // reallocation; on success the new storage and count are stored.
 // 0x00000001407EEA40
-bool sub_00000001407EEA40(ShortArray_1407EEA40* pArray, unsigned int nCount)
+bool sub_00000001407EEA40(Array_1407EEA40* pArray, unsigned int nCount)
 {
     void* pNew = Reallocate_1407EEA40(pArray->pData, (unsigned long long)nCount * 2);
     if (!pNew)

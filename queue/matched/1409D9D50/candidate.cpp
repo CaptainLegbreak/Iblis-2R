@@ -1,4 +1,4 @@
-struct Table_1409D9C90
+struct gray_TWorker_
 {
     char aJmpBuf[0x100];                // 0x000 (the error jump buffer)
     int nKey;                           // 0x100
@@ -11,12 +11,12 @@ struct Table_1409D9C90
     int nSecond;                        // 0x11C
     int bOutside;                       // 0x120
 };
-void sub_00000001409D9C90(Table_1409D9C90* pTable);   // 0x00000001409D9C90
+void sub_00000001409D9C90(gray_TWorker_* pTable);   // 0x00000001409D9C90
 
 // Moves to a new cell: flushes the amounts gathered for the old cell, clears them and notes whether the new cell
 // is outside the table.
 // 0x00000001409D9D50
-void sub_00000001409D9D50(Table_1409D9C90* pTable, int nKey, int nIndex)
+void sub_00000001409D9D50(gray_TWorker_* pTable, int nKey, int nIndex)
 {
     if (nKey < pTable->nKeyMin)
         nKey = pTable->nKeyMin - 1;

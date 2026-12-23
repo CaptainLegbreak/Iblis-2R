@@ -27,9 +27,9 @@ struct Buffer_1406579A0
     }
 };
 
-struct Object_0000000140666FD0
+struct Object_1406579A0
 {
-    ~Object_0000000140666FD0();   // 0x0000000140666FD0
+    ~Object_1406579A0();   // 0x0000000140666FD0
     void** volatile pVtbl;
     char aUnk08[0x98 - 0x08];
     Buffer_1406579A0 tBuffer;               // 0x98
@@ -37,10 +37,10 @@ struct Object_0000000140666FD0
 
 
 // 0x00000001406579A0
-void sub_00000001406579A0(Object_0000000140666FD0* pThis)
+void sub_00000001406579A0(Object_1406579A0* pThis)
 {
     pThis->pVtbl = g_000000014173D550;
     pThis->tBuffer.~Buffer_1406579A0();
     pThis->pVtbl = g_000000014173D618;
-    pThis->~Object_0000000140666FD0();
+    pThis->~Object_1406579A0();
 }

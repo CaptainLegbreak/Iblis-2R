@@ -1,8 +1,8 @@
 // The DropdownListWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -10,9 +10,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141746838[];   // 0x0000000141746838
 
-struct DropdownListWidget_00000001406C5290 : EnumType_000000014014D5A0
+struct DropdownListWidget_00000001406C5290 : WidgetType
 {
-    DropdownListWidget_00000001406C5290(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    DropdownListWidget_00000001406C5290(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_0000000141746838;
     }
@@ -52,7 +52,7 @@ __forceinline int RuntimeKind(int nKind, const char* szNext)
 
 // The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
 // 0x00000001406C5290
-EnumType_000000014014D5A0* sub_00000001406C5290()
+WidgetType* sub_00000001406C5290()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "background"), 0xE80, nullptr, { 0x28, 0xFA, 0x3594 } },

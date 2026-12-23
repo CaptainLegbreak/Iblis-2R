@@ -9,7 +9,7 @@
 #include "google/protobuf/io/coded_stream_ltcg.h"
 #include "google/protobuf/wire_format_ltcg.h"
 
-class Message_1413F6E80 : public ::google::protobuf::MessageLite
+class Child_14140D320 : public ::google::protobuf::MessageLite
 {
 public:
     inline bool has_field_38() const { return (_has_bits_[0] & 0x00000001u) != 0; }
@@ -26,7 +26,7 @@ private:
     ::google::protobuf::string* field_40_;   // 0x40
 };
 
-__forceinline int Message_1413F6E80::ByteSize() const {
+__forceinline int Child_14140D320::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
@@ -59,9 +59,9 @@ namespace internal {
 
 template <>
 // 0x00000001413F6E80
-int WireFormatLite::MessageSizeNoVirtual<Message_1413F6E80>(const Message_1413F6E80& value)
+int WireFormatLite::MessageSizeNoVirtual<Child_14140D320>(const Child_14140D320& value)
 {
-  return LengthDelimitedSize(value.Message_1413F6E80::ByteSize());
+  return LengthDelimitedSize(value.Child_14140D320::ByteSize());
 }
 
 }  // namespace internal

@@ -110,7 +110,7 @@ struct Node_1401414C0
     Node_1401414C0* pNext;      // 0x08
 };
 
-struct Owner_1401414C0
+struct Unit_14010D840
 {
     char unk0x00[0xC0];
     Node_1401414C0* pFirst;     // 0xC0
@@ -119,7 +119,7 @@ struct Owner_1401414C0
 
 // Returns the owner's first item that matches the record value for the index, when the feature is on.
 // 0x00000001401414C0
-Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nIndex)
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex)
 {
     if (g_0000000141EDB0E4)
     {

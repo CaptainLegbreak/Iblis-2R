@@ -35,7 +35,7 @@ struct Entry_14005CC30
 };
 
 // An array of entries in a buffer of the same kind.
-struct Array_14005CC30
+struct DynArray
 {
     Entry_14005CC30* pEntries;          // 0x00
     unsigned long long nCount;          // 0x08
@@ -44,7 +44,7 @@ struct Array_14005CC30
 
 // Frees every entry's buffer, then the array's own buffer when it owns one, and drops the pointer to it.
 // 0x000000014005CC30
-void sub_000000014005CC30(Array_14005CC30* pArray)
+void sub_000000014005CC30(DynArray* pArray)
 {
     for (Entry_14005CC30* pEntry = pArray->pEntries, *pEnd = pEntry + pArray->nCount; pEntry != pEnd; ++pEntry)
         pEntry->tBuffer.FreeData();

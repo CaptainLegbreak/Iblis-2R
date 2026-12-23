@@ -1,9 +1,9 @@
 #include <new>
 // The TabBarWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -11,9 +11,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173E658[];   // 0x000000014173E658
 
-struct TabBarWidget_0000000140668440 : EnumType_000000014014D5A0
+struct TabBarWidget_0000000140668440 : WidgetType
 {
-    TabBarWidget_0000000140668440(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    TabBarWidget_0000000140668440(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_000000014173E658;
     }
@@ -61,7 +61,7 @@ extern int g_000000014205FD40;   // 0x000000014205FD40
 extern int g_000000014205FD74;   // 0x000000014205FD74
 
 // 0x0000000140668440
-EnumType_000000014014D5A0* sub_0000000140668440()
+WidgetType* sub_0000000140668440()
 {
     if (g_000000014205FD40 > _Init_thread_epoch)
     {
@@ -298,6 +298,6 @@ EnumType_000000014014D5A0* sub_0000000140668440()
             crt::_Init_thread_footer(&g_000000014205FD74);
         }
     }
-    return (EnumType_000000014014D5A0*)&g_000000014205FD48;
+    return (WidgetType*)&g_000000014205FD48;
 }
 

@@ -7,7 +7,7 @@ struct Index_141031CD0
 extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
-struct Vector_141031D70
+struct I3
 {
     int a[3];
 };
@@ -87,14 +87,14 @@ inline Decoded Decode(const Place_141031CD0& p) { return Decoded{p.GetElement(),
 
 // Reads one element's value of a stream; zero without an element.
 // 0x0000000141031D70
-void sub_0000000141031D70(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, Vector_141031D70* pOut)
+void sub_0000000141031D70(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, I3* pOut)
 {
     if (tHandle.nValue != g_0000000141D38140.nValue)
     {
         const Decoded t = Decode(pHandles->Find((unsigned int)tHandle.nValue));
         const unsigned int nElement = t.nElement;
         const unsigned int nStorage = t.nStorage;
-        *pOut = pStorages->GetStream<Vector_141031D70>(nStorage, tStream)[nElement];
+        *pOut = pStorages->GetStream<I3>(nStorage, tStream)[nElement];
         return;
     }
     pOut->a[0] = 0;

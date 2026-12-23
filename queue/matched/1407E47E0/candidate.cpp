@@ -25,7 +25,7 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
     return sub_00000001407E2E00(pMemory, nSize, 8, 0);
 }
 
-struct Buffer_1407ED9C0
+struct Array_1407E47E0
 {
     void* pData;                            // 0x00
     unsigned int nSize;                     // 0x08
@@ -34,7 +34,7 @@ struct Buffer_1407ED9C0
 
 // Resizes the array's storage to nCount entries of 4 bytes.
 // 0x00000001407E47E0
-bool sub_00000001407E47E0(Buffer_1407ED9C0* pArray, unsigned int nCount)
+bool sub_00000001407E47E0(Array_1407E47E0* pArray, unsigned int nCount)
 {
     void* pData = Reallocate(pArray->pData, (unsigned long long)nCount * 4);
     if (!pData)

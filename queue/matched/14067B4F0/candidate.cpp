@@ -1,9 +1,9 @@
 #include <new>
 // The ToggleButtonWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -11,9 +11,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F768[];   // 0x000000014173F768
 
-struct ToggleButtonWidget_000000014067B4F0 : EnumType_000000014014D5A0
+struct ToggleButtonWidget_000000014067B4F0 : WidgetType
 {
-    ToggleButtonWidget_000000014067B4F0(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    ToggleButtonWidget_000000014067B4F0(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_000000014173F768;
     }
@@ -61,7 +61,7 @@ extern int g_0000000142060068;   // 0x0000000142060068
 extern int g_0000000142060064;   // 0x0000000142060064
 
 // 0x000000014067B4F0
-EnumType_000000014014D5A0* sub_000000014067B4F0()
+WidgetType* sub_000000014067B4F0()
 {
     if (g_0000000142060068 > _Init_thread_epoch)
     {
@@ -165,6 +165,6 @@ EnumType_000000014014D5A0* sub_000000014067B4F0()
             crt::_Init_thread_footer(&g_0000000142060064);
         }
     }
-    return (EnumType_000000014014D5A0*)&g_0000000142060070;
+    return (WidgetType*)&g_0000000142060070;
 }
 

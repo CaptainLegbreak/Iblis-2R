@@ -9,7 +9,7 @@
 #include "google/protobuf/wire_format_lite_array_ltcg.h"
 #include "google/protobuf/wire_format.h"
 
-class Object_14075B6A0 : public ::google::protobuf::Message
+class Message_140725350 : public ::google::protobuf::Message
 {
 public:
     inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
@@ -25,10 +25,10 @@ namespace google {
 namespace protobuf {
 namespace internal {
 template <>
-__forceinline uint8* WireFormatLite::WriteMessageNoVirtualToArray<Object_14075B6A0>(int field_number, const Object_14075B6A0& value, uint8* target) {
+__forceinline uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_140725350>(int field_number, const Message_140725350& value, uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Object_14075B6A0::GetCachedSize(), target);
-  return value.Object_14075B6A0::SerializeWithCachedSizesToArray(target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_140725350::GetCachedSize(), target);
+  return value.Message_140725350::SerializeWithCachedSizesToArray(target);
 }
 }  // namespace internal
 }  // namespace protobuf
@@ -38,7 +38,7 @@ class Message_140724F20 : public ::google::protobuf::Message
 {
 public:
     inline int field_18_size() const { return field_18_.size(); }
-    inline const Object_14075B6A0& field_18(int index) const { return field_18_.Get(index); }
+    inline const Message_140725350& field_18(int index) const { return field_18_.Get(index); }
     inline bool has_field_30() const { return (_has_bits_[0] & 0x00000002u) != 0; }
     inline ::google::protobuf::uint64 field_30() const { return field_30_; }
     inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
@@ -52,7 +52,7 @@ private:
     ::google::protobuf::UnknownFieldSet _unknown_fields_;
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
-    ::google::protobuf::RepeatedPtrField< Object_14075B6A0 > field_18_;   // 0x18
+    ::google::protobuf::RepeatedPtrField< Message_140725350 > field_18_;   // 0x18
     ::google::protobuf::uint64 field_30_;   // 0x30
     ::google::protobuf::uint64 field_38_;   // 0x38
     ::google::protobuf::uint32 field_40_;   // 0x40
@@ -60,7 +60,7 @@ private:
 
 __forceinline ::google::protobuf::uint8* Message_140724F20::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // repeated .Object_14075B6A0 field_18 = 1;
+  // repeated .Message_140725350 field_18 = 1;
   for (int i = 0; i < this->field_18_size(); i++) {
     target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
         1, this->field_18(i), target);

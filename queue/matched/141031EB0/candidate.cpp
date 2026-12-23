@@ -8,15 +8,15 @@ extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 #include <xmmintrin.h>
-struct Vector_141031EB0
+struct V4
 {
     float a[4];
 };
 extern float g_0000000142068548;   // 0x0000000142068548
 // 0x000000014102A540
-static __declspec(noinline) Vector_141031EB0* sub_000000014102A540(Vector_141031EB0* p)
+static __declspec(noinline) V4* sub_000000014102A540(V4* p)
 {
-    Vector_141031EB0 t;
+    V4 t;
     _mm_storeu_ps((float*)&t, _mm_set1_ps(g_0000000142068548));
     *p = t;
     return p;
@@ -97,16 +97,16 @@ inline Decoded Decode(const Place_141031CD0& p) { return Decoded{p.GetElement(),
 
 // Reads one element's value of a stream; the default without an element.
 // 0x0000000141031EB0
-void sub_0000000141031EB0(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, Vector_141031EB0* pOut)
+void sub_0000000141031EB0(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, V4* pOut)
 {
     if (tHandle.nValue != g_0000000141D38140.nValue)
     {
         const Decoded t = Decode(pHandles->Find((unsigned int)tHandle.nValue));
         const unsigned int nElement = t.nElement;
         const unsigned int nStorage = t.nStorage;
-        *pOut = pStorages->GetStream<Vector_141031EB0>(nStorage, tStream)[nElement];
+        *pOut = pStorages->GetStream<V4>(nStorage, tStream)[nElement];
         return;
     }
-    Vector_141031EB0 tNone;
+    V4 tNone;
     *pOut = *sub_000000014102A540(&tNone);
 }

@@ -9,10 +9,10 @@ struct BlockHeader_140BBD210
     BlockHeader_140BBD210* pPrevFree;       // 0x18
 };
 
-struct Control_140BBD210;
+struct Registry_14064ACE0;
 
-void sub_0000000140BBD210(Control_140BBD210* pControl, BlockHeader_140BBD210* pBlock);   // 0x0000000140BBD210
-void sub_0000000140BBD150(Control_140BBD210* pControl, BlockHeader_140BBD210* pBlock);   // 0x0000000140BBD150
+void sub_0000000140BBD210(Registry_14064ACE0* pControl, BlockHeader_140BBD210* pBlock);   // 0x0000000140BBD210
+void sub_0000000140BBD150(Registry_14064ACE0* pControl, BlockHeader_140BBD210* pBlock);   // 0x0000000140BBD150
 
 static const size_t kBlockHeaderFree = 1;
 static const size_t kBlockHeaderPrevFree = 2;
@@ -70,7 +70,7 @@ static inline BlockHeader_140BBD210* BlockAbsorb(BlockHeader_140BBD210* pPrev, B
     return pPrev;
 }
 
-static inline BlockHeader_140BBD210* BlockMergePrev(Control_140BBD210* pControl, BlockHeader_140BBD210* pBlock)
+static inline BlockHeader_140BBD210* BlockMergePrev(Registry_14064ACE0* pControl, BlockHeader_140BBD210* pBlock)
 {
     if (pBlock->nSize & kBlockHeaderPrevFree)
     {
@@ -81,7 +81,7 @@ static inline BlockHeader_140BBD210* BlockMergePrev(Control_140BBD210* pControl,
     return pBlock;
 }
 
-static inline BlockHeader_140BBD210* BlockMergeNext(Control_140BBD210* pControl, BlockHeader_140BBD210* pBlock)
+static inline BlockHeader_140BBD210* BlockMergeNext(Registry_14064ACE0* pControl, BlockHeader_140BBD210* pBlock)
 {
     BlockHeader_140BBD210* pNext = BlockNext(pBlock);
     if (pNext->nSize & kBlockHeaderFree)
@@ -94,7 +94,7 @@ static inline BlockHeader_140BBD210* BlockMergeNext(Control_140BBD210* pControl,
 
 // TLSF free: marks the block free, merges it with free neighbours and puts it back on the free lists.
 // 0x0000000140BBDAF0
-void sub_0000000140BBDAF0(Control_140BBD210* pControl, void* p)
+void sub_0000000140BBDAF0(Registry_14064ACE0* pControl, void* p)
 {
     if (p)
     {

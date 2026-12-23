@@ -6,10 +6,10 @@ extern unsigned char g_0000000141EDADCD; // 0x0000000141EDADCD
 struct SelectionWidget_14065D670;
 struct SelectionVtbl_14065D670 {void* slots[12];void (*OnActivate)(SelectionWidget_14065D670*);void (*OnDeactivate)(SelectionWidget_14065D670*);void (*OnRelatedDeactivate)(SelectionWidget_14065D670*);};
 struct SelectionWidget_14065D670 {SelectionVtbl_14065D670* pVtbl;};
-struct Registry {bool bEnabled;SelectionWidget_14065D670* pActive;SelectionWidget_14065D670* pRelated;};
+struct SelectionGroup_14065D670 {bool bEnabled;SelectionWidget_14065D670* pActive;SelectionWidget_14065D670* pRelated;};
 // Transitions the active/related widgets, notifying changed selections and restarting the hover timer.
 // 0x000000014065D670
-void sub_000000014065D670(Registry* p,SelectionWidget_14065D670* active,SelectionWidget_14065D670* related) {
+void sub_000000014065D670(SelectionGroup_14065D670* p,SelectionWidget_14065D670* active,SelectionWidget_14065D670* related) {
  SelectionWidget_14065D670* oldActive=p->pActive;SelectionWidget_14065D670* oldRelated=p->pRelated;
  if(p->bEnabled) {
   p->pActive=nullptr;p->pRelated=nullptr;

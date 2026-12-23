@@ -15,22 +15,22 @@ struct FT_MemoryRec_
     void* (*realloc)(FT_Memory memory, long cur_size, long new_size, void* block);
 };
 
-struct PS_MaskRec
+struct PS_MaskRec_
 {
     FT_UInt num_bits;
     FT_UInt max_bits;
     FT_Byte* bytes;
     FT_UInt end_point;
 };
-typedef PS_MaskRec* PS_Mask;
+typedef PS_MaskRec_* PS_Mask;
 
-struct PS_Mask_TableRec
+struct PS_Mask_TableRec_
 {
     FT_UInt num_masks;
     FT_UInt max_masks;
     PS_Mask masks;
 };
-typedef PS_Mask_TableRec* PS_Mask_Table;
+typedef PS_Mask_TableRec_* PS_Mask_Table;
 
 static __forceinline void* ft_mem_qrealloc(FT_Memory memory, FT_Long item_size, FT_Long cur_count, FT_Long new_count, void* block, FT_Error* p_error)
 {

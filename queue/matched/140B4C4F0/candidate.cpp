@@ -9,10 +9,10 @@ struct Device_140B4C4F0
     char tHeap[0x10];       // 0x890
 };
 
-struct Job_140B4C4F0;
+struct Request_140B4C6C0;
 typedef void (*Callback_140B4C4F0)(void* pContext, Device_140B4C4F0* pDevice, void* pUser);
 
-struct Job_140B4C4F0
+struct Request_140B4C6C0
 {
     void* _unk00[2];                // 0x00
     Device_140B4C4F0* pDevice;      // 0x10
@@ -30,7 +30,7 @@ struct Job_140B4C4F0
 };
 
 // 0x0000000140B4C4F0
-void sub_0000000140B4C4F0(Job_140B4C4F0* pThis, unsigned char nResult)
+void sub_0000000140B4C4F0(Request_140B4C6C0* pThis, unsigned char nResult)
 {
     pThis->nState = 3;
     if (pThis->pBufferA)

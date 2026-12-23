@@ -9,11 +9,11 @@ extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
 
 #include <xmmintrin.h>
 extern float g_0000000142068548;   // 0x0000000142068548
-struct Vector_141032000
+struct V2
 {
     float x, y;
 
-    static Vector_141032000 GetDefault() { return Vector_141032000{g_0000000142068548, g_0000000142068548}; }
+    static V2 GetDefault() { return V2{g_0000000142068548, g_0000000142068548}; }
 };
 
 // Where an element lives: which storage, and its place there.
@@ -93,15 +93,15 @@ inline Decoded Decode(const Place_141031CD0& p) { return Decoded{p.GetElement(),
 
 // Reads one element's value of a stream; infinity without an element.
 // 0x0000000141032000
-void sub_0000000141032000(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, Vector_141032000* pOut)
+void sub_0000000141032000(Index_141031CD0 tStream, const Handles_141031CD0* pHandles, Index_141031CD0 tHandle, const Storages_141031CD0* pStorages, V2* pOut)
 {
     if (tHandle.nValue != g_0000000141D38140.nValue)
     {
         const Decoded t = Decode(pHandles->Find((unsigned int)tHandle.nValue));
         const unsigned int nElement = t.nElement;
         const unsigned int nStorage = t.nStorage;
-        *pOut = pStorages->GetStream<Vector_141032000>(nStorage, tStream)[nElement];
+        *pOut = pStorages->GetStream<V2>(nStorage, tStream)[nElement];
         return;
     }
-    *pOut = Vector_141032000::GetDefault();
+    *pOut = V2::GetDefault();
 }

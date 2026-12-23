@@ -3,7 +3,7 @@
 
 typedef unsigned char uint8_t;
 
-struct Unit;
+struct D2UnitStrc;
 struct D2QuestDataStrc
 {
     int id;                                 // 0x00
@@ -16,7 +16,7 @@ struct QuestList
 {
     D2QuestDataStrc* first;                 // 0x00
 };
-struct Game
+struct D2GameStrc
 {
     unsigned char reserved[260];
     unsigned char difficulty;               // 0x104
@@ -48,7 +48,7 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 #define Get(s) QUESTRECORD_GetQuestState(pQuestFlags, 14, (s))
 
 // 0x00000001404103B0
-int sub_00000001404103B0(Game* game, Unit* player)
+int sub_00000001404103B0(D2GameStrc* game, D2UnitStrc* player)
 {
     D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)game, (Unit_14030DF30*)player);
     D2_ASSERT(pQuestFlags);

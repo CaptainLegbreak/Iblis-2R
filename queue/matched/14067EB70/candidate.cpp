@@ -1,8 +1,8 @@
 // The ListWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -10,9 +10,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173FB70[];   // 0x000000014173FB70
 
-struct ListWidget_000000014067EB70 : EnumType_000000014014D5A0
+struct ListWidget_000000014067EB70 : WidgetType
 {
-    ListWidget_000000014067EB70(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    ListWidget_000000014067EB70(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_000000014173FB70;
     }
@@ -40,7 +40,7 @@ struct Property_1401F0850
 
 // The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
 // 0x000000014067EB70
-EnumType_000000014014D5A0* sub_000000014067EB70()
+WidgetType* sub_000000014067EB70()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ListDirection"))), { 4, -1, -1 } },

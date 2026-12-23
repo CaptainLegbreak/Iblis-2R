@@ -6,7 +6,7 @@ struct Item_1407FC010
     virtual void Destroy(int);
     volatile long uses;
 };
-struct List_1407FC010
+struct Table_140F3DD50
 {
     unsigned count, pad;
     Item_1407FC010** ppItems;
@@ -38,7 +38,7 @@ inline void Assign(Item_1407FC010** slot, Item_1407FC010* value)
     }
 }
 // 0x00000001407FD730
-void sub_00000001407FD730(List_1407FC010* self)
+void sub_00000001407FD730(Table_140F3DD50* self)
 {
     self->n14 = 0;
     self->n10 = self->count;

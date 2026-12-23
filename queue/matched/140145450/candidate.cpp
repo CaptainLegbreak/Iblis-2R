@@ -35,7 +35,7 @@ struct Node_140145450
 };
 
 // A chained hash table: its bucket count and bucket array.
-struct Map_140145450
+struct Field_00000001408620E0
 {
     unsigned long long nBuckets;   // 0x00
     Node_140145450** ppBuckets;      // 0x08
@@ -43,7 +43,7 @@ struct Map_140145450
 
 // Destroys and frees every node, then frees the bucket array and forgets it.
 // 0x0000000140145450
-void sub_0000000140145450(Map_140145450* pMap)
+void sub_0000000140145450(Field_00000001408620E0* pMap)
 {
     if (pMap->ppBuckets != nullptr)
     {

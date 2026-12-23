@@ -7,7 +7,7 @@ struct Allocator_140A0CAD0
     void (*pfnFree)(Allocator_140A0CAD0* pAllocator, void* pMemory);   // 0x10
 };
 
-struct Owner_140A0CAD0
+struct TT_FaceRec_
 {
     char unk0x00[0x98];
     Allocator_140A0CAD0* pAllocator;        // 0x98
@@ -20,7 +20,7 @@ struct Entry_140A0CAD0
     void* pSecond;                          // 0x10
 };
 
-struct Table_140A0CAD0
+struct GX_ItemVarStoreRec_
 {
     unsigned int nEntries;                  // 0x00
     Entry_140A0CAD0* pEntries;              // 0x08
@@ -38,7 +38,7 @@ struct Table_140A0CAD0
     } while (0)
 
 // 0x0000000140A0CAD0
-void sub_0000000140A0CAD0(Owner_140A0CAD0* pOwner, Table_140A0CAD0* pTable)
+void sub_0000000140A0CAD0(TT_FaceRec_* pOwner, GX_ItemVarStoreRec_* pTable)
 {
     Allocator_140A0CAD0* pAllocator = pOwner->pAllocator;
     if (pTable->pEntries)

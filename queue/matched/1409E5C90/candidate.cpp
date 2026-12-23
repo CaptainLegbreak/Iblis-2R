@@ -61,7 +61,7 @@ struct TT_NameRec_FT
 };
 typedef TT_NameRec_FT* TT_Name;
 // FreeType TT_FaceRec, only what this function uses
-struct TT_FaceRec_GetName_FT
+struct TT_FaceRec_
 {
     char unk0x000[0x98];
     FT_Memory memory;                       // 0x098 (root.memory)
@@ -166,7 +166,7 @@ static inline FT_Error FT_Stream_Read(FT_Stream stream, FT_Byte* buffer, FT_ULon
 
 // FreeType tt_face_get_name (sfobjs.c)
 // 0x00000001409E5C90
-FT_Error sub_00000001409E5C90(TT_FaceRec_GetName_FT* face, FT_UShort nameid, FT_String** name)
+FT_Error sub_00000001409E5C90(TT_FaceRec_* face, FT_UShort nameid, FT_String** name)
 {
     FT_Memory memory = face->memory;
     FT_Error error = 0;

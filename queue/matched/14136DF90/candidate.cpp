@@ -42,7 +42,7 @@ extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 
-struct Message_14136DF90
+struct Object_14151BF90
 {
     char pad00[0x30];
     unsigned int aHasBits[1];   // 0x30
@@ -59,7 +59,7 @@ void sub_0000000140069E00(void* pString, const char* pText, unsigned long long n
 // set_ of a string field from a C string: marks it present, gives it its own string on first use, then copies the
 // text in.
 // 0x000000014136DF90
-void sub_000000014136DF90(Message_14136DF90* pThis, const char* pValue)
+void sub_000000014136DF90(Object_14151BF90* pThis, const char* pValue)
 {
     pThis->aHasBits[0] |= 0x1;
     if (pThis->pString == g_0000000141DEAF58)

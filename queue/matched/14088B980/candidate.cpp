@@ -14,19 +14,19 @@ struct Allocator_14088C930
 Allocator_14088C930* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator is called through its function table here
 
-struct Array_14088C930
+struct Array_140855000
 {
     void** pData;                               // 0x00
     unsigned long long nCount;                  // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 };
-void* sub_000000014088C930(Array_14088C930* pArray, unsigned long long nMinCapacity);   // 0x000000014088C930
+void* sub_000000014088C930(Array_140855000* pArray, unsigned long long nMinCapacity);   // 0x000000014088C930
 
 // reserve(): grows the storage to hold nCapacity entries, moving the entries over and freeing the old block
 // when the array owned it.
 // 0x000000014088B980
-void sub_000000014088B980(Array_14088C930* pArray, unsigned long long nCapacity)
+void sub_000000014088B980(Array_140855000* pArray, unsigned long long nCapacity)
 {
     if (nCapacity <= pArray->nCapacity)
         return;

@@ -2,7 +2,7 @@
 
 struct StatList;
 struct Record_1400F94C0;
-struct Unit {
+struct D2UnitStrc {
     unsigned char reserved[0x88];
     StatList* stats;
     unsigned char padding[301];
@@ -22,4 +22,4 @@ inline int STATLIST_GetTotalStatValue(unsigned char version,StatList*stats,int s
 }
 // Actual StatsEx.cpp781 UnitGetItemStatOrSkillStatValue plus retail nonnull contract.
 // 0x140254600
-int sub_0000000140254600(Unit*unit,int stat,unsigned short layer){D2_ASSERT(unit);return STATLIST_GetTotalStatValue(unit->tableIndex,unit->stats,stat,layer);}
+int sub_0000000140254600(D2UnitStrc*unit,int stat,unsigned short layer){D2_ASSERT(unit);return STATLIST_GetTotalStatValue(unit->tableIndex,unit->stats,stat,layer);}

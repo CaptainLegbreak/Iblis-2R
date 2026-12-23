@@ -1,8 +1,8 @@
 // The MonsterHealthPanel enum type: built on first use from its name, its descriptor's count and its entry table.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nCount, const void* pEntries);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nCount, const void* pEntries);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -10,9 +10,9 @@ void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern const char g_0000000141F6F188[];   // 0x0000000141F6F188
 extern const char g_0000000141745578[];   // 0x0000000141745578
 
-struct MonsterHealthPanel_000000014019F5B0 : EnumType_000000014014D5A0
+struct MonsterHealthPanel_000000014019F5B0 : WidgetType
 {
-    MonsterHealthPanel_000000014019F5B0() : EnumType_000000014014D5A0("TableRowWidget", ((long long)sub_0000000140665A70("Widget")), g_0000000141F6F188)
+    MonsterHealthPanel_000000014019F5B0() : WidgetType("TableRowWidget", ((long long)sub_0000000140665A70("Widget")), g_0000000141F6F188)
     {
         pVtbl = g_0000000141745578;
     }
@@ -23,7 +23,7 @@ struct MonsterHealthPanel_000000014019F5B0 : EnumType_000000014014D5A0
 };
 
 // 0x00000001406BAA70
-EnumType_000000014014D5A0* sub_00000001406BAA70()
+WidgetType* sub_00000001406BAA70()
 {
     static MonsterHealthPanel_000000014019F5B0 s_tType;
     return &s_tType;

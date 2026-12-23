@@ -15,9 +15,9 @@
           FT_END_STMNT
 #define FT_FREE( ptr )  FT_MEM_FREE( ptr )
 
-typedef struct FT_MemoryRec_* FT_Memory;
+typedef struct Allocator_140A02130* FT_Memory;
 typedef void (*FT_Free_Func)( FT_Memory memory, void* block );
-struct FT_MemoryRec_
+struct Allocator_140A02130
 {
   unsigned char  unk0x000[0x10]; /* 0x000 */
   FT_Free_Func free;             /* 0x010 */
@@ -33,7 +33,7 @@ typedef struct PS_MaskRec_
   FT_UInt end_point;            /* 0x010 */
   unsigned char  unk0x014[0x4]; /* 0x014 */
 } PS_MaskRec, *PS_Mask;
-typedef struct PS_Mask_TableRec_
+typedef struct Block_140A02130
 {
   FT_UInt num_masks; /* 0x000 */
   FT_UInt max_masks; /* 0x004 */

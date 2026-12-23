@@ -89,7 +89,7 @@ struct Sink_1413A34F0
     virtual void Write(const char* pText, unsigned long long nLength) = 0;
 };
 
-struct Stream_1413A34F0
+struct Object_1413A3390
 {
     Owner_1413A34F0* pOwner;                // 0x00
     WeakPtr_1413A34F0 tSink;                // 0x08
@@ -97,7 +97,7 @@ struct Stream_1413A34F0
 
 // Writes a text to the sink, if it is still alive and enabled, counting the bytes.
 // 0x00000001413A34F0
-void sub_00000001413A34F0(Stream_1413A34F0* pThis, const char* pText, unsigned long long nLength)
+void sub_00000001413A34F0(Object_1413A3390* pThis, const char* pText, unsigned long long nLength)
 {
     StrongPtr_1413A34F0 tSink(pThis->tSink);
     if (Sink_1413A34F0* pSink = tSink.pObject)

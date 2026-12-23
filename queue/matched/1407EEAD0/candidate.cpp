@@ -12,7 +12,7 @@ struct Triple_1407EEAD0
     unsigned char a[3];
 };
 
-struct TripleArray_1407EEAD0
+struct Array_1407EEAD0
 {
     Triple_1407EEAD0* pData;     // 0x00
     char aUnknown08[0x04];
@@ -38,7 +38,7 @@ inline void* Reallocate_1407EEAD0(void* pData, unsigned long long nSize)
 // Resizes the array to nCount 3-byte entries. A zero count frees the storage and reports failure, as does a failed
 // reallocation; on success the new storage and count are stored.
 // 0x00000001407EEAD0
-bool sub_00000001407EEAD0(TripleArray_1407EEAD0* pArray, unsigned int nCount)
+bool sub_00000001407EEAD0(Array_1407EEAD0* pArray, unsigned int nCount)
 {
     void* pNew = Reallocate_1407EEAD0(pArray->pData, (unsigned long long)nCount * 3);
     if (!pNew)

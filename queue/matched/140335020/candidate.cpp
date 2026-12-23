@@ -1,25 +1,25 @@
 struct Room_140335020;
-struct Unit_140335020;
+struct UnitEvent;
 
 extern const int g_0000000141647B20[];   // 0x0000000141647B20
 
 struct FreeUnits_140335020
 {
     char aUnknown0000[0xBB80];
-    Unit_140335020* pFirst;                     // 0xBB80
+    UnitEvent* pFirst;                     // 0xBB80
 };
 
 struct UnitLists_140335020
 {
     void* pUnknown0000;                         // 0x0000
-    Unit_140335020* aHash[5][64];               // 0x0008
-    Unit_140335020* aTail[5][64];               // 0x0A08
-    Unit_140335020* aWithoutId[5];              // 0x1408
-    Unit_140335020* pIterator;                  // 0x1430
+    UnitEvent* aHash[5][64];               // 0x0008
+    UnitEvent* aTail[5][64];               // 0x0A08
+    UnitEvent* aWithoutId[5];              // 0x1408
+    UnitEvent* pIterator;                  // 0x1430
     FreeUnits_140335020* pFree;                 // 0x1438
 };
 
-struct Game_140335020
+struct Game
 {
     char aUnknown000[0x188];
     UnitLists_140335020* pUnitLists;            // 0x188
@@ -28,10 +28,10 @@ struct Game_140335020
 struct Room_140335020
 {
     char aUnknown000[0x148];
-    Unit_140335020* pFirstUnit;                 // 0x148
+    UnitEvent* pFirstUnit;                 // 0x148
 };
 
-struct Unit_140335020
+struct UnitEvent
 {
     unsigned short wUnknown00;                  // 0x00
     unsigned short wFlags;                      // 0x02
@@ -40,13 +40,13 @@ struct Unit_140335020
     char aUnknown10[4];                         // 0x10
     int nListType;                              // 0x14
     char aUnknown18[0x10];                      // 0x18
-    Unit_140335020* pListNext;                  // 0x28
-    Unit_140335020* pListPrev;                  // 0x30
-    Unit_140335020* pRoomNext;                  // 0x38
-    Unit_140335020* pRoomPrev;                  // 0x40
+    UnitEvent* pListNext;                  // 0x28
+    UnitEvent* pListPrev;                  // 0x30
+    UnitEvent* pRoomNext;                  // 0x38
+    UnitEvent* pRoomPrev;                  // 0x40
 };
 
-inline Unit_140335020** GetListHead_140335020(Game_140335020* pGame, Unit_140335020* pUnit)
+inline UnitEvent** GetListHead_140335020(Game* pGame, UnitEvent* pUnit)
 {
     int nList = g_0000000141647B20[pUnit->nListType];
     if (pUnit->nUnitId == -1)
@@ -54,7 +54,7 @@ inline Unit_140335020** GetListHead_140335020(Game_140335020* pGame, Unit_140335
     return &pGame->pUnitLists->aHash[nList][pUnit->nUnitId % 64];
 }
 
-inline Unit_140335020** GetListTail_140335020(Game_140335020* pGame, Unit_140335020* pUnit)
+inline UnitEvent** GetListTail_140335020(Game* pGame, UnitEvent* pUnit)
 {
     if (pUnit->nUnitId == -1)
         return 0;
@@ -64,7 +64,7 @@ inline Unit_140335020** GetListTail_140335020(Game_140335020* pGame, Unit_140335
 // Takes a unit out of the game's lists and its room's unit list and puts it on the free list; a unit that is
 // still in use is only marked for removal.
 // 0x0000000140335020
-void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit)
+void sub_0000000140335020(Game* pGame, UnitEvent* pUnit)
 {
     UnitLists_140335020* pLists = pGame->pUnitLists;
     if (pUnit->wFlags & 1)
@@ -87,7 +87,7 @@ void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit)
     }
     else
     {
-        Unit_140335020** ppTail = GetListTail_140335020(pGame, pUnit);
+        UnitEvent** ppTail = GetListTail_140335020(pGame, pUnit);
         if (ppTail && *ppTail == pUnit)
             *ppTail = pUnit->pListPrev;
     }

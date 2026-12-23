@@ -6,7 +6,7 @@ typedef long long sljit_sw;
 typedef unsigned char sljit_ub;
 typedef signed char sljit_sb;
 
-struct Compiler_1412E8730
+struct Compiler_1412EC4A0
 {
     int nError;                             // 0x00
     char pad04[0x68 - 0x04];
@@ -18,9 +18,9 @@ struct Compiler_1412E8730
 
 struct Pool_1412E8080;
 void* sub_00000001412E8080(Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
-int sub_00000001412E8730(Compiler_1412E8730* pCompiler, int nReg, long long nImm);   // 0x00000001412E8730
-int sub_00000001412E8CF0(Compiler_1412E8730* pCompiler, unsigned char nRex, unsigned char nOpcode, long long nImm);   // 0x00000001412E8CF0
-sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412E8D80
+int sub_00000001412E8730(Compiler_1412EC4A0* pCompiler, int nReg, long long nImm);   // 0x00000001412E8730
+int sub_00000001412E8CF0(Compiler_1412EC4A0* pCompiler, unsigned char nRex, unsigned char nOpcode, long long nImm);   // 0x00000001412E8CF0
+sljit_ub* sub_00000001412E8D80(Compiler_1412EC4A0* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412E8D80
 
 
 #define SLJIT_UNUSED        0
@@ -90,7 +90,7 @@ typedef unsigned long long sljit_uw;
 #define GROUP_FF            0xff
 #define EMIT_MOV(compiler, dst, dstw, src, srcw) FAIL_IF(sub_00000001412E9730(compiler, dst, dstw, src, srcw))
 
-static inline sljit_si emit_mov(Compiler_1412E8730* compiler,
+static inline sljit_si emit_mov(Compiler_1412EC4A0* compiler,
     sljit_si dst, sljit_sw dstw,
     sljit_si src, sljit_sw srcw)
 {
@@ -175,13 +175,13 @@ static inline sljit_si emit_mov(Compiler_1412E8730* compiler,
 #define VARIABLE_FLAG_SHIFT (10)
 #define XOR        (/* BINARY */ 6 << 3)
 
-sljit_s32 sub_00000001412EB320(Compiler_1412E8730* compiler, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB320
-sljit_s32 sub_00000001412EA510(Compiler_1412E8730* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EA510
-sljit_s32 sub_00000001412EAAC0(Compiler_1412E8730* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EAAC0
-sljit_s32 sub_00000001412EB4D0(Compiler_1412E8730* compiler, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB4D0
-sljit_s32 sub_00000001412EAF90(Compiler_1412E8730* compiler, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EAF90
-sljit_s32 sub_00000001412EB720(Compiler_1412E8730* compiler, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB720
-sljit_s32 sub_00000001412EBD80(Compiler_1412E8730* compiler, sljit_u8 mode, sljit_s32 set_flags, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EBD80
+sljit_s32 sub_00000001412EB320(Compiler_1412EC4A0* compiler, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB320
+sljit_s32 sub_00000001412EA510(Compiler_1412EC4A0* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EA510
+sljit_s32 sub_00000001412EAAC0(Compiler_1412EC4A0* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EAAC0
+sljit_s32 sub_00000001412EB4D0(Compiler_1412EC4A0* compiler, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB4D0
+sljit_s32 sub_00000001412EAF90(Compiler_1412EC4A0* compiler, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EAF90
+sljit_s32 sub_00000001412EB720(Compiler_1412EC4A0* compiler, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EB720
+sljit_s32 sub_00000001412EBD80(Compiler_1412EC4A0* compiler, sljit_u8 mode, sljit_s32 set_flags, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EBD80
 
 #define ADD_r_rm 0x03
 #define ADD_rm_r 0x01
@@ -207,7 +207,7 @@ sljit_s32 sub_00000001412EBD80(Compiler_1412E8730* compiler, sljit_u8 mode, slji
 
 #define BINARY_OPCODE(op) op ## _r_rm, op ## _rm_r, op, op ## _EAX_i32
 
-static __forceinline sljit_s32 emit_lea_binary(Compiler_1412E8730* compiler,
+static __forceinline sljit_s32 emit_lea_binary(Compiler_1412EC4A0* compiler,
     sljit_s32 dst, sljit_sw dstw,
     sljit_s32 src1, sljit_sw src1w,
     sljit_s32 src2, sljit_sw src2w)
@@ -254,7 +254,7 @@ static __forceinline sljit_s32 emit_lea_binary(Compiler_1412E8730* compiler,
 }
 
 // 0x00000001412EBF70
-sljit_s32 sub_00000001412EBF70(Compiler_1412E8730* compiler, sljit_s32 op,
+sljit_s32 sub_00000001412EBF70(Compiler_1412EC4A0* compiler, sljit_s32 op,
     sljit_s32 dst, sljit_sw dstw,
     sljit_s32 src1, sljit_sw src1w,
     sljit_s32 src2, sljit_sw src2w)

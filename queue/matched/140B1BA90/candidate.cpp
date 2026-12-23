@@ -15,7 +15,7 @@ struct Element_140B1BA90
     char unk0x00[0x08];
 };
 
-struct Array_140B1BA90
+struct SocketArray_140B44310
 {
     IAllocator_140B1BA90* pAllocator;       // 0x00
     Element_140B1BA90* pData;               // 0x08
@@ -23,7 +23,7 @@ struct Array_140B1BA90
     unsigned int nCapacity;                 // 0x14
 };
 
-inline void Reallocate(Array_140B1BA90* pArray, unsigned long long nCapacity)
+inline void Reallocate(SocketArray_140B44310* pArray, unsigned long long nCapacity)
 {
     Element_140B1BA90* pData = (Element_140B1BA90*)pArray->pAllocator->Allocate(nCapacity * sizeof(Element_140B1BA90), 8);
     unsigned long long nCount = pArray->nSize;
@@ -36,7 +36,7 @@ inline void Reallocate(Array_140B1BA90* pArray, unsigned long long nCapacity)
 
 // Grows the array's storage to hold at least nMinCapacity elements, by half again at least and never below 8.
 // 0x0000000140B1BA90
-void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity)
+void sub_0000000140B1BA90(SocketArray_140B44310* pArray, unsigned int nMinCapacity)
 {
     unsigned int nOld = pArray->nCapacity;
     if (nMinCapacity > nOld)

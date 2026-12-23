@@ -24,18 +24,18 @@ struct Unit
     Data_140378920* pPath;                  // 0x100
 };
 
-struct Game_140378920
+struct Game
 {
     char pad0x000[0x170];
     int nValue;                             // 0x170
 };
 
-void sub_0000000140398E40(Game_140378920* pGame, Unit* pUnit);   // 0x0000000140398E40
+void sub_0000000140398E40(Game* pGame, Unit* pUnit);   // 0x0000000140398E40
 void sub_0000000140254410(Unit* p,int stat,int value,unsigned short layer);   // 0x0000000140254410
 void UNITS_ChangeAnimMode(Unit*, int); // 0x14027F320
 
 // 0x0000000140378920
-void sub_0000000140378920(Game_140378920* pGame, Unit* pUnit, int nMode)
+void sub_0000000140378920(Game* pGame, Unit* pUnit, int nMode)
 {
     sub_0000000140398E40(pGame, pUnit);
 

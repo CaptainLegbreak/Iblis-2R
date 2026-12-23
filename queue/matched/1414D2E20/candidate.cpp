@@ -1,7 +1,7 @@
 void* sub_0000000141585E48(unsigned long long nSize);   // 0x0000000141585E48
 // iblis: differs the verified declaration is a placeholder void(); this jump thunk to the allocator takes a size and returns the block
 
-struct Bits_1414D2E20
+struct mp_int
 {
     int nUnknown00;                 // 0x00
     int nWords;                     // 0x04
@@ -11,7 +11,7 @@ struct Bits_1414D2E20
 
 // Allocates and clears the storage for the given number of bits, rounded up with a word to spare; -2 when out of memory.
 // 0x00000001414D2E20
-int sub_00000001414D2E20(Bits_1414D2E20* pBits, int nCount)
+int sub_00000001414D2E20(mp_int* pBits, int nCount)
 {
     nCount += 64 - nCount % 32;
     pBits->pWords = (unsigned int*)sub_0000000141585E48(nCount * sizeof(unsigned int));

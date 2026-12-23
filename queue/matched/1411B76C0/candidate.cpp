@@ -8,9 +8,9 @@ extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001417D1BC0[];   // 0x00000001417D1BC0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
-struct Message_00000001411B8980
+struct Message_1411B76C0
 {
-    void MergeFrom(const Message_00000001411B8980& from);   // 0x00000001411B8980
+    void MergeFrom(const Message_1411B76C0& from);   // 0x00000001411B8980
     const void* pVtbl;                      // 0x00
     void* pMetadata;                        // 0x08
     unsigned aHasBits[1];                   // 0x10
@@ -29,7 +29,7 @@ struct Message_00000001411B8980
 
 
 // 0x00000001411B76C0
-Message_00000001411B8980* sub_00000001411B76C0(Message_00000001411B8980* pThis, void* pArena)
+Message_1411B76C0* sub_00000001411B76C0(Message_1411B76C0* pThis, void* pArena)
 {
     pThis->pVtbl = g_00000001417D1BC0;
     pThis->pMetadata = 0;
@@ -47,6 +47,6 @@ Message_00000001411B8980* sub_00000001411B76C0(Message_00000001411B8980* pThis, 
     pThis->p48 = 0;
     pThis->b44 = false;
     memset(pThis->aHasBits, 0, sizeof(pThis->aHasBits));
-    pThis->MergeFrom(*(const Message_00000001411B8980*)pArena);
+    pThis->MergeFrom(*(const Message_1411B76C0*)pArena);
     return pThis;
 }

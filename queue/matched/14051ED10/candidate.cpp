@@ -4,18 +4,18 @@ struct Inner
     unsigned long long aPad[7];
 };
 
-struct Entry
+struct sub_000000014051E4F0_Entry
 {
     int n0;
     Inner aInner[3];
 };
 
 // 0x000000014051ED10
-Entry* sub_000000014051ED10(const Entry* pFirst, const Entry* pLast, Entry* pDest)
+sub_000000014051E4F0_Entry* sub_000000014051ED10(const sub_000000014051E4F0_Entry* pFirst, const sub_000000014051E4F0_Entry* pLast, sub_000000014051E4F0_Entry* pDest)
 {
     for (; pFirst != pLast; ++pDest, ++pFirst)
     {
-        pDest->Entry::Entry(*pFirst);
+        pDest->sub_000000014051E4F0_Entry::sub_000000014051E4F0_Entry(*pFirst);
     }
     return pDest;
 }

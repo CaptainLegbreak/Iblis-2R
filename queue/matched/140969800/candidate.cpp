@@ -24,14 +24,14 @@ inline void PushBack_140969800(Array_000000014091ACE0* pArray, void* const& rVal
     ++pArray->nCount;
 }
 
-struct Owner_140969800
+struct Element
 {
     char aPad0[0xA0];
     Array_000000014091ACE0 tArray;                     // 0xA0
 };
 
 // 0x0000000140969800
-Owner_140969800* sub_0000000140969800(Owner_140969800* pOwner, void* pValue)
+Element* sub_0000000140969800(Element* pOwner, void* pValue)
 {
     PushBack_140969800(&pOwner->tArray, pValue);
     return pOwner;

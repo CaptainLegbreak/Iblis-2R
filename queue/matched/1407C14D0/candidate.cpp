@@ -1,6 +1,6 @@
 extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
 
-struct __declspec(align(16)) Global_1407C14D0
+struct __declspec(align(16)) Pools
 {
     bool bEnabled;                  // 0x000
     void* pData;                    // 0x008
@@ -21,7 +21,7 @@ extern const char g_0000000141753F80[];   // 0x0000000141753F80
 void sub_00000001415B9BB0();   // 0x00000001415B9BB0
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
-extern Global_1407C14D0 g_0000000142067CE0;   // 0x0000000142067CE0
+extern Pools g_0000000142067CE0;   // 0x0000000142067CE0
 
 struct Initializer_00000001407C14D0
 {
@@ -43,7 +43,7 @@ struct Initializer_00000001407C14D0
 
 // Returns the shared object, building it on first use.
 // 0x00000001407C14D0
-Global_1407C14D0* sub_00000001407C14D0()
+Pools* sub_00000001407C14D0()
 {
     static Initializer_00000001407C14D0 s_tInit;
     return &g_0000000142067CE0;

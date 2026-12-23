@@ -6,7 +6,7 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-struct SmallArray_00000001407ECC80
+struct Array_00000001407FD010
 {
     unsigned int nBits;   // bits 0-30: size, bit 31: storage is on the heap
     union
@@ -33,7 +33,7 @@ struct SmallArray_00000001407ECC80
 };
 
 // 0x00000001407ECC80
-void sub_00000001407ECC80(SmallArray_00000001407ECC80* pArray)
+void sub_00000001407ECC80(Array_00000001407FD010* pArray)
 {
     pArray->nBits &= 0x80000000;
     if (pArray->IsHeap())

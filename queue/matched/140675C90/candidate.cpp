@@ -1,8 +1,8 @@
 // The TextBoxWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+struct WidgetType
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
+    WidgetType(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
+    ~WidgetType();   // 0x00000001406657F0
     const void* pVtbl;
 };
 
@@ -10,9 +10,9 @@ struct EnumType_000000014014D5A0
 void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F320[];   // 0x000000014173F320
 
-struct TextBoxWidget_0000000140675C90 : EnumType_000000014014D5A0
+struct TextBoxWidget_0000000140675C90 : WidgetType
 {
-    TextBoxWidget_0000000140675C90(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    TextBoxWidget_0000000140675C90(const char* szName, long long nBase, const void* pProperties) : WidgetType(szName, nBase, pProperties)
     {
         pVtbl = g_000000014173F320;
     }
@@ -52,7 +52,7 @@ __forceinline int RuntimeKind(int nKind, const char* szNext)
 
 // The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
 // 0x0000000140675C90
-EnumType_000000014014D5A0* sub_0000000140675C90()
+WidgetType* sub_0000000140675C90()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "fontType"), 0x88, nullptr, { 0x28, -1, -1 } },

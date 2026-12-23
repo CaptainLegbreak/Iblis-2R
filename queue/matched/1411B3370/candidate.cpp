@@ -5,9 +5,9 @@ extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001417CFD20[];   // 0x00000001417CFD20
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
-struct Message_00000001411B3B30
+struct sub_00000001411B3370_Msg
 {
-    void MergeFrom(const Message_00000001411B3B30& from);   // 0x00000001411B3B30
+    void MergeFrom(const sub_00000001411B3370_Msg& from);   // 0x00000001411B3B30
     const void* pVtbl;
     void* pMetadata;
     unsigned aHasBits[1];
@@ -21,7 +21,7 @@ struct Message_00000001411B3B30
 
 // Copy constructor: default fields, then merge from the source message.
 // 0x00000001411B3370
-Message_00000001411B3B30* sub_00000001411B3370(Message_00000001411B3B30* m, const Message_00000001411B3B30* pFrom)
+sub_00000001411B3370_Msg* sub_00000001411B3370(sub_00000001411B3370_Msg* m, const sub_00000001411B3370_Msg* pFrom)
 {
     m->pVtbl = g_00000001417CFD20;
     m->pMetadata = 0;
@@ -33,6 +33,6 @@ Message_00000001411B3B30* sub_00000001411B3370(Message_00000001411B3B30* m, cons
     m->nCachedSize = 0;
     memset(m->aHasBits, 0, sizeof(m->aHasBits));
     m->pName = pEmpty;
-    m->MergeFrom(*(const Message_00000001411B3B30*)pFrom);
+    m->MergeFrom(*(const sub_00000001411B3370_Msg*)pFrom);
     return m;
 }

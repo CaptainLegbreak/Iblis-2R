@@ -33,7 +33,7 @@ struct Value_140538340
     Second_140538340 second;                // 0x20
 };
 
-struct Entry_140538340
+struct Item_14053DAC0
 {
     unsigned long long nKey;                // 0x00
     Value_140538340 value;                  // 0x08
@@ -41,11 +41,11 @@ struct Entry_140538340
 
 // Copy-constructs [pFirst, pLast) into the uninitialised memory at pDest and returns the end of the copies.
 // 0x0000000140538340
-Entry_140538340* sub_0000000140538340(Entry_140538340* pFirst, Entry_140538340* pLast, Entry_140538340* pDest)
+Item_14053DAC0* sub_0000000140538340(Item_14053DAC0* pFirst, Item_14053DAC0* pLast, Item_14053DAC0* pDest)
 {
     for (; pFirst != pLast; ++pFirst, ++pDest)
     {
-        new (pDest) Entry_140538340(*pFirst);
+        new (pDest) Item_14053DAC0(*pFirst);
     }
     return pDest;
 }

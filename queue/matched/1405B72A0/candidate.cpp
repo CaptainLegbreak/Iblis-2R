@@ -23,7 +23,7 @@ struct String_1405B72A0
     }
 };
 
-struct Element_1405B72A0
+struct Element_1405A27B0
 {
     String_1405B72A0 tFirst;                // 0x00
     char unk0x18[0x58 - 0x18];
@@ -35,8 +35,8 @@ struct Element_1405B72A0
 
 // Destroys every element in [pBegin, pEnd), freeing the three owned strings of each.
 // 0x00000001405B72A0
-void sub_00000001405B72A0(Element_1405B72A0* pBegin, Element_1405B72A0* pEnd)
+void sub_00000001405B72A0(Element_1405A27B0* pBegin, Element_1405A27B0* pEnd)
 {
     for (; pBegin != pEnd; ++pBegin)
-        pBegin->~Element_1405B72A0();
+        pBegin->~Element_1405A27B0();
 }
