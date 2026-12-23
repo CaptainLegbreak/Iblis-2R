@@ -1,4 +1,3 @@
-extern const char g_000000014171AEF0[]; // 0x000000014171AEF0
 // Registers c_tween with generated default3 and floating range0..5, then frees temporary text.
 struct IAllocator_415AEB00
 {
@@ -28,12 +27,11 @@ void sub_000000014002EB00()
 {
     String_0000000140037770 tDefault;
     sub_0000000140BC5040(&tDefault, 3);
-    sub_00000001407CE660("c_tween", tDefault.pData, 1, g_000000014171AEF0, 0.0f, 5.0f);
+    sub_00000001407CE660("c_tween", tDefault.pData, 1, "Changes the lerp operation used when opening or\nclosing the console", 0.0f, 5.0f);
     if ((tDefault.nCapacity & 0x8000000000000000ULL) == 0)
     {
         void* pMemory = tDefault.pData;
         sub_0000000140BB4BD0()->Free(pMemory);
     }
 }
-
 

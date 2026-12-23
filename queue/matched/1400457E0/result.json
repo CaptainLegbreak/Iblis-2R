@@ -18,5 +18,17 @@
  "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-13 00:44:10",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:05:05Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

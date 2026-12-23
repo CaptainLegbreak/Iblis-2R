@@ -5,11 +5,10 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415B3900();   // 0x00000001415B3900
 extern char g_0000000141E15778[];   // 0x0000000141E15778
-extern const char g_0000000141732B68[];   // 0x0000000141732B68
 
 // 0x0000000140034380
 void sub_0000000140034380()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E15778, (const char*)g_0000000141732B68, 11);
+    sub_000000014005CDA0((String_140035890*)g_0000000141E15778, "accel-mf-30", 11);
     atexit(sub_00000001415B3900);
 }

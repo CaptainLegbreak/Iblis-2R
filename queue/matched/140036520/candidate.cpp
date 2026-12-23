@@ -34,7 +34,6 @@ struct SharedBlock
     long nRefCount;
 };
 extern SharedBlock* g_0000000141E169C0;   // 0x0000000141E169C0
-extern const char g_0000000141739CE8[];   // 0x0000000141739CE8
 
 inline RefString_140036520* String_140036520() { return reinterpret_cast<RefString_140036520*>(g_0000000141E169C0); }
 
@@ -48,7 +47,7 @@ void sub_0000000140036520()
     pString->nCapacity = 0x10;
     pString->nRefs = 1;
     g_0000000141E169C0 = reinterpret_cast<SharedBlock*>(&pString->nRefs);
-    memcpy(String_140036520()->aText, g_0000000141739CE8, 0x10);
+    memcpy(String_140036520()->aText, "TeleportPosition", 0x10);
     String_140036520()->aText[0x10] = 0;
     String_140036520()->nLength = 0x10;
     atexit(sub_00000001415B4E60);

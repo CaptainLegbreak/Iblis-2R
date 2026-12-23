@@ -5,11 +5,10 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
 void sub_00000001415BFBF0();   // 0x00000001415BFBF0
 extern char g_0000000141E54220[];   // 0x0000000141E54220
-extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 // 0x00000001400471F0
 void sub_00000001400471F0()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E54220, (const char*)g_00000001415F6C40, 0);
+    sub_000000014005CDA0((String_140035890*)g_0000000141E54220, "", 0);
     atexit(sub_00000001415BFBF0);
 }

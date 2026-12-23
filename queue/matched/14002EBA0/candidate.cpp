@@ -1,4 +1,3 @@
-extern const char g_000000014171AE90[]; // 0x000000014171AE90
 extern void* g_0000000141E11B48; // 0x0000000141E11B48
 // Registers a console setting and frees its temporary default text.
 struct IAllocator_415AEB00
@@ -29,7 +28,7 @@ void sub_000000014002EBA0()
 {
     String_0000000140037770 tDefault;
     sub_0000000140BC5040(&tDefault, 1);
-    void* pSetting = sub_00000001407CE660("s_show_console", tDefault.pData, 0, g_000000014171AE90, 0.0f, 0.0f);
+    void* pSetting = sub_00000001407CE660("s_show_console", tDefault.pData, 0, "Set to false to hide the console \n(Must restart the game to re-enable it)", 0.0f, 0.0f);
     if ((tDefault.nCapacity & 0x8000000000000000ULL) == 0)
     {
         void* pMemory = tDefault.pData;
@@ -37,5 +36,4 @@ void sub_000000014002EBA0()
     }
     g_0000000141E11B48 = pSetting;
 }
-
 

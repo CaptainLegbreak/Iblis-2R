@@ -34,7 +34,6 @@ struct SharedBlock
     long nRefCount;
 };
 extern SharedBlock* g_0000000141E169F8;   // 0x0000000141E169F8
-extern const char g_0000000141739CA0[];   // 0x0000000141739CA0
 
 inline RefString_1400366A0* String_1400366A0() { return reinterpret_cast<RefString_1400366A0*>(g_0000000141E169F8); }
 
@@ -48,7 +47,7 @@ void sub_00000001400366A0()
     pString->nCapacity = 0x10;
     pString->nRefs = 1;
     g_0000000141E169F8 = reinterpret_cast<SharedBlock*>(&pString->nRefs);
-    memcpy(String_1400366A0()->aText, g_0000000141739CA0, 0x10);
+    memcpy(String_1400366A0()->aText, "MissileSpawnType", 0x10);
     String_1400366A0()->aText[0x10] = 0;
     String_1400366A0()->nLength = 0x10;
     atexit(sub_00000001415B4F20);
