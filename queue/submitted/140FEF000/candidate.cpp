@@ -9,6 +9,8 @@ template<class T> struct Stream_140FEF000
 
     __forceinline T& operator[](unsigned int i) const { return *(T*)(pData + i * nStride); }
 };
+template<class T> __forceinline T ReadOnce(const T& r) { const T n = r; for (int nOnce = 1; nOnce; --nOnce) {} return n; }
+template<class T> __forceinline T Snapshot(const T& v) { T r = v; const T& q = r; return q; }
 struct Times_140FEF000
 {
     char unk0x00[0x28];
@@ -25,8 +27,8 @@ void sub_0000000140FEF000(const Times_140FEF000* pThis, const Stream_140FEF000<f
     for (unsigned int i = 0; i < pFirsts->nCount; ++i)
     {
         const unsigned int nFirst = (*pFirsts)[i];
-        const unsigned int nLast = *(const volatile unsigned int*)&(*pLasts)[i];
-        if (nLast == nFirst)
+        const unsigned int nLast = (*pLasts)[i];
+        if (nLast - nFirst == 0)
             continue;
         const float fStart = (*pStarts)[i];
         const float fEnd = (*pEnds)[i];
