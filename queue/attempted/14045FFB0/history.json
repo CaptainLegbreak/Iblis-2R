@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 07:05:15Z",
+  "released": "2026-12-23 07:45:44Z",
+  "reason": "the first pet's owner flags: original and/or in eax with one store, ours two read-modify-writes in memory; all else equal",
+  "compiles": 76,
+  "distance": 1002,
+  "last_problem": "SKILLS_SrvDo062_BonePrison: ours is 723 bytes, the original is 725",
+  "best": true
+ }
+]
