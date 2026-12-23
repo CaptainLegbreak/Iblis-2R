@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023C720",
+ "target": "sub_000000014023C720",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014023C720"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf5",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x11b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "93683e94d2afd59024b88a987daac2afb405c32a01ef82c671327f43ec569b1e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:32:54",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:28:11",
+   "released": "2026-12-17 06:31:21",
+   "reason": "Three probes:296/300 normalized vs299. Native coordinate Point lives incoming-home78 and final29DA80 tailcalls; ours Point frame50 and CALL+epilogue. RegionPoint incoming union adds home store and is worse305; all body/guards recovered.",
+   "compiles": 3,
+   "distance": 1011,
+   "last_problem": "sub_000000014023C720: ours is 319 bytes, the original is 299",
+   "best": true
+  }
+ ]
+}

@@ -1,10 +1,13 @@
+#include <string.h>
 // Swaps two elements of the owner's record vector by index.
-struct Member20_14057E040;
-struct Inner_1405A26B0;
-struct Member_1401B03A0;
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
-void sub_0000000140088E90(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
-void sub_00000001401B0520(Member_1401B03A0* pThis, Member_1401B03A0* pOther);   // 0x00000001401B0520
+struct SharedPtr_140097000;
+struct String_140035890;
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pRight);   // 0x0000000140097000
+String_140035890* sub_00000001401B0520(String_140035890* pThis, String_140035890* pOther);   // 0x00000001401B0520
 
 struct Head_1401B0310
 {
@@ -14,12 +17,12 @@ struct Head_1401B0310
     {
         a[0] = tOther.a[0];
         a[1] = tOther.a[1];
-        tOther.a[0] = 0;
-        tOther.a[1] = 0;
+        memset(&tOther.a[0], 0, sizeof(tOther.a[0]));
+        memset(&tOther.a[1], 0, sizeof(tOther.a[1]));
     }
     Head_1401B0310& operator=(Head_1401B0310& tRight)
     {
-        sub_0000000140097000(reinterpret_cast<Member20_14057E040*>(this), reinterpret_cast<Member20_14057E040*>(&tRight));
+        sub_0000000140097000(reinterpret_cast<SharedPtr_140097000*>(this), reinterpret_cast<SharedPtr_140097000*>(&tRight));
         return *this;
     }
 };
@@ -30,11 +33,11 @@ struct Inner_1401B0310
 
     Inner_1401B0310(Inner_1401B0310& tOther)
     {
-        sub_00000001401B0520(reinterpret_cast<Member_1401B03A0*>(this), reinterpret_cast<Member_1401B03A0*>(&tOther));
+        sub_00000001401B0520(reinterpret_cast<String_140035890*>(this), reinterpret_cast<String_140035890*>(&tOther));
     }
     Inner_1401B0310& operator=(Inner_1401B0310& tRight)
     {
-        sub_0000000140088E90(reinterpret_cast<Inner_1405A26B0*>(this), reinterpret_cast<Inner_1405A26B0*>(&tRight));
+        reinterpret_cast<String_140088E90*>(this)->MoveFrom(reinterpret_cast<String_140088E90&>(tRight));
         return *this;
     }
 };

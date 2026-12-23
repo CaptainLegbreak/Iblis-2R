@@ -79,8 +79,10 @@ struct Picker_1409483E0
 
     bool sub_0000000140EE3940(View_1409483E0<const Item_1409483E0* const> tItems);   // 0x0000000140EE3940
 };
-struct Sorter_1409C78C0;
-void sub_00000001409C78C0(Sorter_1409C78C0* pThis, unsigned int nCount);   // 0x00000001409C78C0
+struct Vector_1409C78C0
+{
+    void Resize(unsigned long long nCount);   // 0x00000001409C78C0
+};
 struct Order_1409483E0
 {
     char aUnknown00[0x18];
@@ -97,12 +99,13 @@ struct Buffers_1409483E0
     char aUnknown4C[0x1C0 - 0x4C];
     Order_1409483E0 tOrder;                 // 0x1C0
 
-    bool Prepare(void* pContext, const Request_1409483E0& tRequest, const void* pViews, unsigned int nKind)
+    bool Prepare(void* pContext, const Request_1409483E0& tRequest)
     {
-        const bool bDone = sub_00000001409CA5E0(this, pContext, tRequest, pViews, nKind);
+        // the last two arguments are never read, so the link dropped them: what the original passed isn't known
+        const bool bDone = sub_00000001409CA5E0(this, pContext, tRequest, this, 0);
         tOrder.bSorted = tRequest.bSorted;
         tOrder.tPicked = tRequest.tPicked;
-        sub_00000001409C78C0(reinterpret_cast<Sorter_1409C78C0*>(&tOrder), nCapacity);
+        reinterpret_cast<Vector_1409C78C0*>(&tOrder)->Resize(nCapacity);
         return bDone;
     }
 };
@@ -156,7 +159,7 @@ bool Batch_1409483E0::Setup(void* pContext, const View_1409483E0<void*>& tViews,
         tRequest.UseStreams(tItems);
 
     // The callee never reads its last two parameters, so the original has no code for them: the values here are guesses.
-    if (!tBuffers.Prepare(pContext, tRequest, &tViews, (unsigned int)(unsigned long long)pContext))
+    if (!tBuffers.Prepare(pContext, tRequest))
         return false;
     return true;
 }

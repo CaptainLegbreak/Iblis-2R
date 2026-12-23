@@ -6,7 +6,11 @@
 struct D2DataTables;
 struct D2DataTablesSlotStrc;
 struct D2GameStrc;
-struct D2ItemStatCostTxt;
+struct Event_1403EACC0;
+struct Record;
+struct StatList;
+struct StatRecord;
+struct Unit;
 struct D2SkillsTxt;
 struct D2StatListExStrc;
 struct D2StatListStrc;
@@ -42,8 +46,8 @@ struct D2GameStrc
 struct D2SkillsTxt
 {
     char unk0x00[0xA4];
-    short aAuraEvents[4];                   // 0xA4
-    short aAuraEventFunctions[4];           // 0xAC
+    short wAuraEvent[4];                    // 0xA4
+    short wAuraEventFunc[4];                // 0xAC
 };
 
 struct D2DataTables
@@ -63,23 +67,25 @@ struct D2DataTablesSlotStrc
 struct D2UnitStrc
 {
     char unk0x00[0x88];
-    D2StatListExStrc* pStatListEx;          // 0x88
+    D2StatListExStrc* stats;                // 0x88
     char unk0x90[0x9C];
-    int nCastId;                            // 0x12C
+    int dwOwnerGUID;                        // 0x12C
     char unk0x130[0x8D];
     unsigned char nDataSet;                 // 0x1BD
 };
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
-D2ItemStatCostTxt* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
-int sub_0000000140250F10(D2StatListExStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);   // 0x0000000140250F10
+// iblis: differs its third parameter is unused, and the callers in this build leave r8 unset
+StatRecord* sub_00000001400F94C0(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
+int sub_0000000140250F10(StatList* pStatList, int nLayer_StatId, StatRecord* pItemStatCostTxtRecord);   // 0x0000000140250F10
 int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
 void sub_0000000140254410(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
 D2StatListStrc* ApplyState(StateListParams* pParams);   // 0x00000001403AEF40
-void sub_0000000140466D20(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
-void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nUnused5, int nState, void* pfCallback, const short* pEvents, const short* pEventFunctions, int nUnused10);   // 0x00000001403B6D00
-void sub_0000000140254220(unsigned char nDataSet, D2StatListStrc* pList, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254220
+// iblis: differs this caller uses the list it returns, and passes its own view of the argument
+void sub_0000000140466D20(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
+void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nCastId, int nUnused5, int nState, D2UnitStrc* pCallbackUnit, const short* pEvents, const short* pEventFunctions, int nUnused10);   // 0x00000001403B6D00
+int STATLIST_SetStatValue(unsigned char nDataSet, StatList* pList, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254220
 
 inline int ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 {
@@ -102,34 +108,38 @@ inline int ApplyRatio(int nValue, int nMultiplier, int nDivisor)
 
 inline int DATATBLS_GetOverlayTxtCount(unsigned char nVersion)
 {
+    if (nVersion >= 1 && nVersion <= 3)
+        return static_cast<int>(g_aDataTables[nVersion].pDataTables->nOverlayTxtRecordCount);
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return static_cast<int>(g_aDataTables[nVersion].pDataTables->nOverlayTxtRecordCount);
+    return 0;
 }
 
 inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
 {
     if (!pUnit)
         return 0;
-    D2StatListExStrc* pStatListEx = pUnit->pStatListEx;
+    D2StatListExStrc* pStatListEx = pUnit->stats;
     if (!pStatListEx)
         return 0;
-    D2ItemStatCostTxt* pItemStatCostTxtRecord = sub_00000001400F94C0(pUnit->nDataSet, nStatId);
+    StatRecord* pItemStatCostTxtRecord = sub_00000001400F94C0(pUnit->nDataSet, nStatId);
     if (!pItemStatCostTxtRecord)
         return 0;
-    return sub_0000000140250F10(pStatListEx, (nStatId << 16) + nLayer, pItemStatCostTxtRecord);
+    return sub_0000000140250F10(reinterpret_cast<StatList*>(pStatListEx), (nStatId << 16) + nLayer, pItemStatCostTxtRecord);
 }
 
 inline int DATATBLS_GetStatesTxtCount(unsigned char nVersion)
 {
+    if (nVersion >= 1 && nVersion <= 3)
+        return static_cast<int>(g_aDataTables[nVersion].pDataTables->nStatesTxtRecordCount);
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return static_cast<int>(g_aDataTables[nVersion].pDataTables->nStatesTxtRecordCount);
+    return 0;
 }
 
 inline int GetUnitCastId(D2UnitStrc* pUnit)
 {
     int nCastId = -1;
     if (pUnit)
-        nCastId = pUnit->nCastId;
+        nCastId = pUnit->dwOwnerGUID;
     return nCastId;
 }
 
@@ -157,12 +167,13 @@ void sub_0000000140455850_HealAndApplyState(D2GameStrc* pGame, D2UnitStrc* pCast
         if (D2StatListStrc* pList = ApplyState(pState))
         {
             const int nCastId = GetUnitCastId(pCaster);
-            sub_0000000140466D20(pState->pCaster, pList, pContext->pSkillsTxt, pState->nSkillId, pState->nSkillLevel);
+            sub_0000000140466D20(reinterpret_cast<Unit*>(pState->pCaster), reinterpret_cast<StatList*>(pList), reinterpret_cast<Record*>(const_cast<D2SkillsTxt*>(pContext->pSkillsTxt)), pState->nSkillId, pState->nSkillLevel);
+            // arguments 5 and 10 are never read, so the link dropped them: what the original passed isn't known
             sub_00000001403B6D00(pGame, pState->pCaster, pState->nSkillId, pState->nSkillLevel, nCastId, 0,
-                pState->nState, nullptr, pContext->pSkillsTxt->aAuraEvents, pContext->pSkillsTxt->aAuraEventFunctions, 1);
-            sub_0000000140254220(pGame->nDataSet, pList, 0x15e, pState->nSkillId, 0);
-            sub_0000000140254220(pGame->nDataSet, pList, 0x15f, pState->nSkillLevel, 0);
-            sub_0000000140254220(pGame->nDataSet, pList, 0xca, nCastId, 0);
+                pState->nState, nullptr, pContext->pSkillsTxt->wAuraEvent, pContext->pSkillsTxt->wAuraEventFunc, 1);
+            STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0x15e, pState->nSkillId, 0);
+            STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0x15f, pState->nSkillLevel, 0);
+            STATLIST_SetStatValue(pGame->nDataSet, reinterpret_cast<StatList*>(pList), 0xca, nCastId, 0);
         }
     }
 }

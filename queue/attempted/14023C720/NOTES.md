@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:31:21
-
-Three grounded scratch probes for tile-coordinate conversion/free-position wrapper. Initial separate tileX/tileY and Point310raw/296normalized (native299), negative early return/no tailcall. Reusing Point.x as initial tileX with positive room branch314raw/300normalized: native operation/order recovered, but Point at frame50 vs native incoming-home78, other tileY78 vs native50; final29DA80 remains CALL+epilogue vs tailcall. Non-original ABI-equivalent incoming RegionPoint union probe305normalized adds initial RDX home and is worse; no exact model asserted. Actual native must allocate coordinate result at incoming home to allow tailcall. No fabricated padding or flags. All asserts ordinary D2_ASSERT. Direct2E5F60/2ACDB0 remain opaque calls, not missing inlined bodies. Best source automatic raw-score may be initial296normalized.

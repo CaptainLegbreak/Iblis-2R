@@ -12,7 +12,8 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0;
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Array_14070EED0;
 void sub_000000014070EED0(Array_14070EED0* pThis, Array_14070EED0* pOther);   // 0x000000014070EED0
@@ -34,8 +35,8 @@ struct SmallArray_14070FEE0
 
 struct SmallArray_140710B40;
 SmallArray_140710B40* sub_0000000140710B40(void*, const SmallArray_140710B40*, const SmallArray_140710B40*, SmallArray_140710B40*);   // 0x0000000140710B40
-struct SmallArray_14070FEE0;
-void sub_00000001407109F0(void*, const SmallArray_14070FEE0*, const SmallArray_14070FEE0*, SmallArray_14070FEE0*);   // 0x00000001407109F0
+struct Element_1407109F0;
+void sub_00000001407109F0(void*, const Element_1407109F0*, const Element_1407109F0*, Element_1407109F0*);   // 0x00000001407109F0
 struct FullEntry_140710950;
 struct Vector_140710950;
 void sub_0000000140710950(Vector_140710950*, FullEntry_140710950*, unsigned long long, unsigned long long);   // 0x0000000140710950
@@ -46,14 +47,15 @@ class std::allocator<SmallArray_14070FEE0>
 public:
     typedef SmallArray_14070FEE0 value_type;
     allocator() {}
-    SmallArray_14070FEE0* allocate(size_t n) { return static_cast<SmallArray_14070FEE0*>(sub_00000001406DC3E0()->Allocate(n * sizeof(SmallArray_14070FEE0), alignof(SmallArray_14070FEE0))); }
-    void deallocate(SmallArray_14070FEE0* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
+    SmallArray_14070FEE0* allocate(size_t n) { return static_cast<SmallArray_14070FEE0*>(reinterpret_cast<IAllocator_14053D7B0*>(sub_00000001406DC3E0())->Allocate(n * sizeof(SmallArray_14070FEE0), alignof(SmallArray_14070FEE0))); }
+    void deallocate(SmallArray_14070FEE0* p, size_t) { if (p) reinterpret_cast<IAllocator_14053D7B0*>(sub_00000001406DC3E0())->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
 };
-template<> __forceinline SmallArray_14070FEE0* std::vector<SmallArray_14070FEE0>::_Umove(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { return (SmallArray_14070FEE0*)sub_0000000140710B40(nullptr, (const SmallArray_140710B40*)(pFirst), (const SmallArray_140710B40*)(pLast), (SmallArray_140710B40*)(pTo)); }
-template<> __forceinline void std::vector<SmallArray_14070FEE0>::_Umove_if_noexcept(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { sub_00000001407109F0(nullptr, (const SmallArray_14070FEE0*)(pFirst), (const SmallArray_14070FEE0*)(pLast), (SmallArray_14070FEE0*)(pTo)); }
+// The first argument of these two calls is never read, so the link dropped it: what the original passed isn't known.
+template<> __forceinline SmallArray_14070FEE0* std::vector<SmallArray_14070FEE0>::_Umove(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { return (SmallArray_14070FEE0*)sub_0000000140710B40((void*)1, (const SmallArray_140710B40*)(pFirst), (const SmallArray_140710B40*)(pLast), (SmallArray_140710B40*)(pTo)); }
+template<> __forceinline void std::vector<SmallArray_14070FEE0>::_Umove_if_noexcept(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { sub_00000001407109F0(nullptr, (const Element_1407109F0*)(pFirst), (const Element_1407109F0*)(pLast), (Element_1407109F0*)(pTo)); }
 template<> __forceinline void std::vector<SmallArray_14070FEE0>::_Change_array(SmallArray_14070FEE0* const pNew, const size_t nSize, const size_t nCapacity) { sub_0000000140710950((Vector_140710950*)(this), (FullEntry_140710950*)(pNew), (unsigned long long)(nSize), (unsigned long long)(nCapacity)); }
 template<> [[noreturn]] void std::vector<SmallArray_14070FEE0>::_Xlength();   // 0x00000001401B4B70
 // iblis: differs the standard library's own name for it

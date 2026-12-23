@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014070FEE0",
+ "target": "emplace_back",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, SmallArray_14070FEE0::SmallArray_14070FEE0, USmallArray_14070FEE0::?$allocator::allocate, USmallArray_14070FEE0::?$allocator::max_size, USmallArray_14070FEE0::V?$allocator::?$_Normal_allocator_traits::max_size, USmallArray_14070FEE0::?$vector::max_size, USmallArray_14070FEE0::?$vector::capacity, USmallArray_14070FEE0::?$vector::_Umove, USmallArray_14070FEE0::?$vector::_Umove_if_noexcept, USmallArray_14070FEE0::?$vector::_Calculate_growth, USmallArray_14070FEE0::?$vector::_Change_array, USmallArray_14070FEE0::?$vector::_Orphan_range, USmallArray_14070FEE0::?$vector::_Getal, USmallArray_14070FEE0::?$vector::_Getal, USmallArray_14070FEE0::V?$allocator::?$_Compressed_pair::_Get_first, USmallArray_14070FEE0::V?$allocator::?$_Compressed_pair::_Get_first, _Emplace_reallocate, forward, construct, min, _Emplace_back_with_unused_capacity, _Unfancy"
+ ],
+ "functions_verified": [
+  "0x000000014070FEE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x13f",
+   "callee": "0x00000001407109F0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x14b",
+   "callee": "0x0000000140710B40",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 1",
+   "bytes": "b901000000"
+  },
+  {
+   "at": "+0x163",
+   "callee": "0x0000000140710B40",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 1",
+   "bytes": "b901000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "66fbc40588a581794de24a8310c54d041a627d44349be90c1fe70c176b3d3846",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 09:32:57",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 22:43:09Z",
+   "released": "2026-12-22 22:57:11Z",
+   "reason": "equal but for one xor ecx shared by two calls: the pass can't remove a zero that also feeds a second call; passing this to one helper swaps rbx and rdi. Best source 1 instruction off",
+   "compiles": 40,
+   "distance": 1004,
+   "last_problem": "emplace_back: ours is 416 bytes, the original is 408",
+   "best": true
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // For a record flagged 0x20 with a positive first id below the table's count and a non-negative second value within
 // its limit, removes the unit's overlays for the three ids starting at the record's first id.
 #include "D2Assert.h"
@@ -22,7 +23,7 @@ Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   //
 struct D2DataTablesStrc
 {
     char unk0x0000[0x1268];
-    int nIdCount;                           // 0x1268
+    int nRecords_1268;                           // 0x1268
     char unk0x126C[0x2C];
     int nValueLimit;                        // 0x1298
 };
@@ -33,7 +34,8 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
-void sub_00000001400E28D0(D2UnitStrc* pUnit, int nUnused, int nId);   // 0x00000001400E28D0
+struct Unit;
+void sub_00000001400E28D0(Unit* pUnit, int nValue, int nId);   // 0x00000001400E28D0
 
 inline unsigned char GetVersion_1401CBE30(D2UnitStrc* pUnit)
 {
@@ -51,10 +53,13 @@ void sub_00000001401CBE30(D2UnitStrc* pUnit, int nIndex)
         return;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     D2DataTablesStrc* pTables = g_aDataTables[nVersion].pDataTables;
-    if (pRecord->nFirstId >= pTables->nIdCount)
+    if (pRecord->nFirstId >= pTables->nRecords_1268)
         return;
     if (pRecord->nValue < 0 || pRecord->nValue > pTables->nValueLimit)
         return;
     for (int i = 0; i < 3; i++)
-        sub_00000001400E28D0(pUnit, 0, pRecord->nFirstId + i);
+    {
+        // its second argument is never read, so the link dropped it: which value the original passed isn't known
+        sub_00000001400E28D0(reinterpret_cast<Unit*>(pUnit), pRecord->nValue, pRecord->nFirstId + i);
+    }
 }

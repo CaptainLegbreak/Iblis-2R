@@ -1,0 +1,74 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140455850",
+ "target": "sub_0000000140455850_HealAndApplyState",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ApplyRatio, DATATBLS_GetOverlayTxtCount, STATLIST_UnitGetStatValue, DATATBLS_GetStatesTxtCount, GetUnitCastId"
+ ],
+ "functions_verified": [
+  "0x0000000140455850"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25e",
+   "callee": "0x00000001403B6D00",
+   "name": "sub_00000001403B6D00",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x25e",
+   "callee": "0x00000001403B6D00",
+   "name": "sub_00000001403B6D00",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x2f0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x316",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "162a255b0a450708efa834116cbbb6bc0b985161b260a6eb621c431a6fcd6ba4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:32:56",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:45:59Z",
+   "released": "2026-12-22 13:16:42Z",
+   "reason": "needs dropped arguments 5 and 10 of 0x1403B6D00 (requested); with them only the order of ~8 instructions before that call differs (our dead stores shift the schedule)",
+   "compiles": 7,
+   "distance": 1027,
+   "last_problem": "sub_0000000140455850_HealAndApplyState: ours is 836 bytes, the original is 806",
+   "best": true
+  }
+ ]
+}
