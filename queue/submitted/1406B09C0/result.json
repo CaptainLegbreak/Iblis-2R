@@ -1,0 +1,31 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B09C0",
+ "target": "sub_00000001406B09C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xc2bacc93::D2UIPointStrc::D2UIPointStrc, ?A0xc2bacc93::D2UIRectStrc::D2UIRectStrc, GetRectInlined, RightOf, ??B?$Callable@XAEAUListItem@@H@@QEBA_NXZ, XAEAUListItem::?$Callable::operator(), ScrollList::FindShown, ScrollList::Last, GetSize, GetRectInlined, GetSize, GetPosition, CopyPoint, SetPoint"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406B09C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bab7be04aed17ba5293b72261eaf29130835dcdee84775fadf99aeab38f5e194",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 11:20:30",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
