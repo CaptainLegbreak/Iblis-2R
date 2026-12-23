@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <cstring>
 #include <new>
 
@@ -25,7 +27,7 @@ struct Map_00000001411459C0
 
 static inline Node_00000001411459C0** FindLink_00000001411459C0(const Map_00000001411459C0* pMap, Node_00000001411459C0** ppBuckets, unsigned long long nKey)
 {
-    long long nHash = nKey;
+    unsigned long long nHash = nKey;
     nHash ^= nHash >> 33;
     nHash *= 0xff51afd7ed558ccdull;
     nHash ^= nHash >> 33;
@@ -144,6 +146,8 @@ struct SetIterator_14111B920
     {
         if (++ppBucket < ppEnd)
         {
+            // non-original: a use that leaves no code; it makes the compiler align the first loop
+            if ((int)(long long)pNode) { _ReadWriteBarrier(); }
             do
             {
                 pNode = *ppBucket;
@@ -154,16 +158,14 @@ struct SetIterator_14111B920
     }
     void Next()
     {
-        pNode = pNode->pNext;
-        if (!pNode)
+        NodeSet_14111B920* pNext = pNode->pNext;
+        if (pNext)
         {
-            for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-            {
-                pNode = *ppBucket;
-                if (pNode)
-                    return;
-            }
+            pNode = pNext;
+            return;
         }
+        pNode = 0;
+        SkipEmpty();
     }
 };
 
