@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA92E0",
+ "target": "Handler_140FA92E0::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140FA92E0, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Drop, Shared_0000000140614050::Kill, Shared_0000000140614050::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140FA92E0::Data, Text_140FA92E0::Length, Name_140FA92E0::Name_140FA92E0, UText_140FA92E0::?$Ref_140FA92E0::?$Ref_140FA92E0, UText_140FA92E0::?$Ref_140FA92E0::~?$Ref_140FA92E0, Name_140FA92E0::Data, Name_140FA92E0::IsEmpty, Name_140FA92E0::Hash, Name_140FA92E0::Length, Name_140FA92E0::~Name_140FA92E0, Resource_140FA92E0::IsEmpty, Resource_140FA92E0::Take, UResource_140FA92E0::?$Ref_140FA92E0::?$Ref_140FA92E0, UResource_140FA92E0::?$Ref_140FA92E0::?$Ref_140FA92E0, UResource_140FA92E0::?$Ref_140FA92E0::~?$Ref_140FA92E0, UResource_140FA92E0::?$Ref_140FA92E0::Assign, UResource_140FA92E0::?$Ref_140FA92E0::Clear, Allocate_140FA92E0, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, Table_140F3DD50::FindNode, Path_140FA92E0::Path_140FA92E0, Path_140FA92E0::~Path_140FA92E0, Section_140FA92E0::Lock, Section_140FA92E0::Unlock, Guard_140FA92E0::Guard_140FA92E0, Guard_140FA92E0::~Guard_140FA92E0, Report_140FA92E0::Set, New_140FA92E0, Handler_140FA92E0::Section, Handler_140FA92E0::Enter, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x0000000140FA92E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2dbf0528629aa88207a594e53577d9a54c2f2872e8e3828a82e6d8267aa309e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 08:56:10",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

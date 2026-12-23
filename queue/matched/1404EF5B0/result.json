@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404EF5B0",
+ "target": "Session_1404EF5B0::Send",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TIME_GetNanoseconds, Session_1404EF5B0::SendNumbered, Session_1404EF5B0::SendQueued"
+ ],
+ "functions_verified": [
+  "0x00000001404EF5B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bee1706d49717a962be77f83a0733e2439ff4f855ea2c58cc4ec86d26d652ad2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:36:38",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C0AA0",
+ "target": "sub_00000001410C0AA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_integral::operator--, Block_1410C0AA0::Destroy, Block_1410C0AA0::Init, Ref_1410C0AA0::Ref_1410C0AA0, Ref_1410C0AA0::Ref_1410C0AA0, Ref_1410C0AA0::~Ref_1410C0AA0, Ref_1410C0AA0::Release, Dims_1410C0AA0::Count, Allocate_1410C0AA0, Make_1410C0AA0, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001410C0AA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa2",
+   "callee": "0x000000014107D8C0",
+   "name": "",
+   "argument": 2,
+   "removed": "mov rdx, rcx",
+   "bytes": "488bd1"
+  },
+  {
+   "at": "+0x94",
+   "callee": "0x000000014107D8C0",
+   "name": "",
+   "argument": 4,
+   "removed": "mov r9, r8",
+   "bytes": "4d8bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cc72d48e34a3e5948ea6c6daa729b38ac0c68b9df643988b0b4b4a4d79f7744c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:45:03",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l10m",
+   "contributor": "claude-lane10",
+   "claimed": "2026-12-22 22:15:41Z",
+   "released": "2026-12-22 22:20:20Z",
+   "reason": "20 bytes, one register: the image loads the source reference into rax, ours into rcx, with both unused arguments passed; tried 17 argument forms (d2r/lane10/waiting/1410C0AA0.cpp)",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001410C0AA0: ours is 198 bytes, the original is 193",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

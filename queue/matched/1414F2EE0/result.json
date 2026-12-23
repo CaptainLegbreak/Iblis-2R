@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414F2EE0",
+ "target": "sub_00000001414F2EE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1414F2EE0::DecWeak, RefCount_1414F2EE0::DecRef, SharedPtr_1414F2EE0::SharedPtr_1414F2EE0, SharedPtr_1414F2EE0::~SharedPtr_1414F2EE0, PushHeap_1414F2EE0, ?4??PushHeap_1414F2EE0::Value::Value, ?4??PushHeap_1414F2EE0::Value::~Value"
+ ],
+ "functions_verified": [
+  "0x00000001414F2EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "daf41099a87a83708cf2f914d62ff428fb6655c8717ae7ecf0323740f4f19c78",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:38:03",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:18:47Z",
+   "released": "2026-12-22 05:21:24Z",
+   "reason": "Bounded heap push: returns false when nLimit (+0) is set and count (+0x10) reached; else 84BB80(&heap) adds an entry and an inline std::push_heap moves the last shared_ptr into a temp and calls 1414EA150 (_Push_heap_by_index). 1414EA150 looks like it has LTCG-dropped args (r8 = top 0 never set, the caller leaves the count there; stack arg 5 = empty predicate never stored) but it is not in build/ltcg_dropped_args.json (owner-side). With a 5-arg prototype the frame matches (0x48); left: our predicate store and the temp's release reloading [rsp+0x38] per use in the image.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001414F2EE0: ours is 198 bytes, the original is 196",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}
