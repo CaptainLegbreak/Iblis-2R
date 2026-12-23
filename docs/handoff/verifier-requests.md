@@ -11,7 +11,18 @@ How it works:
 
 ## Open
 - 09:50, the earlier verifier, `tool`: d1b6ec213f on lane24-stackargs-names, a test source only. Already reviewed: pass (verifier.md, section 4). It waits for the user before it's merged.
-- 09:50, the earlier verifier, `tool`: 88285ec116 on lane24-tls-exe, /GA for one unit. Already reviewed: pass (verifier.md, section 4). The coordinator decides on the merge. After it, verify.py stops once.
+- 10:30, 2r-l24p, `tool`: d45ceab1d1 on lane24-tls-exe, `// iblis: tls:exe` = /GA for one unit. It is 88285ec116, which the earlier verifier passed (verifier.md, section 4), plus
+  one commit that closes the gap it found: verify.py now compares the unit without the line itself and rejects one that doesn't need it. Test: tools/tls_test.py, case 7. The
+  coordinator decides on the merge. After it, verify.py stops once.
+- 10:30, 2r-l24p, `tool`: 2a4bbad6ef on lane24-jump-tables. strip() in tools/ltcg.py keeps a function's jump tables as data instead of giving up on them. Test:
+  tools/ltcg_tabletest.py (a changed constant and a changed table entry must fail). Old and new strip() give the same object for 4,643 recorded functions: every one with a
+  switch or with a removed argument.
+- 10:30, 2r-l24p, `tool`: 25cd9575c9 on lane24-standin (stands on lane24-jump-tables). New tools/standin.py: a source keeps the real 0 for a reviewed register argument; match.py compiles a second copy with
+  a number there, whose setup leaves no trace when it is removed. It frees 0x1412F9680 and none of the 200 attempted functions that call such a callee. It runs only
+  after a DIFF, so no recorded match changes. Tests: tools/standin_test.py.
+- 10:30, 2r-l24p, `tool`: 7e4a3a6352 on lane24-stackargs-c. tools/stackargs.py takes a C function whose declaration shows a plain return type, and in C a sum as the dropped argument. Frees 0x1412FFB30,
+  0x1413010C0 and 0x141308060, with the entry 0x1412EDC90 argument 4. The 41 recorded functions that use the pass give the same results. Tests: tools/stackargs_ctest.py. (tools/stackargs_test.py fails in case 9 here
+  as on main; d1b6ec213f repairs that.)
 - 09:50, the earlier verifier, `question`: 0x1409F7CF0, 0x140A0FD40, 0x1409F84C0 and 0x1409F8310 wait in the queue and carry a copied-in helper with `__restrict`. They should go back to chat 2r-l21a.
 - 09:50, the earlier verifier, `question`: 0x1410BE640, 0x1410BE7B0 and 0x1410C0AA0 are recorded with a volatile read written by hand (`IsUnique()`). Do they stay?
 - 09:51, 2r-l26c, `argument`: 0x1412EDC90 argument 4 (PCRE's init_frame, `stacktop`, used only in debug asserts; the recorded definition declares it), for 0x141303B80, 0x1412FE210, 0x1412FFB30, 0x1413010C0 and 0x141308060. The five call sites, 0x1412FE6CF, 0x1413004C0, 0x141301619, 0x141303D69 and 0x14130828C, all leave [rsp+20h] unset; no jumps, address uses or pointers to it. The body never reads the slot, it only writes it at +0x532 as an argument of its own closing jump.
