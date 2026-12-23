@@ -9,22 +9,6 @@
 #include "google/protobuf/wire_format_lite_array_ltcg.h"
 #include "google/protobuf/wire_format.h"
 
-namespace google {
-namespace protobuf {
-namespace internal {
-namespace {
-
-// WireFormatLite::WriteFixed64ToArray, out of line in the image (as in wire_format_lite_array_ltcg.h).
-// 0x0000000140A6C790
-__declspec(noinline) uint8* WireFormatLite_WriteFixed64ToArray(int field_number, uint64 value, uint8* target) {
-  return Inline_WriteFixed64ToArray(field_number, value, target);
-}
-
-}  // namespace
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
 class Message_14129EFA0 : public ::google::protobuf::Message
 {
 };
