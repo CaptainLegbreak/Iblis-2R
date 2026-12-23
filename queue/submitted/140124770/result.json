@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140124770",
+ "target": "MISSILE_CltHitOwnerRequest",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner, GetRecord, Skill, Level"
+ ],
+ "functions_verified": [
+  "0x0000000140124770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "98419cbe7112572c674cb2e45e2794a92419b06d5683c442fe51168915f20388",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:56:42",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:36:05",
+   "released": "2026-12-19 17:40:27",
+   "reason": "Complete Hit24 primary4 getters210/210/205/222 vs219; native retains data-pointer reload and Skill/Level/missile operand phase, no omitted9slot inputs",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "MISSILE_CltHitOwnerRequest: ours is 222 bytes, the original is 219",
+   "best": true
+  }
+ ]
+}

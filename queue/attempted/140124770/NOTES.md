@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-19 17:40:27
-
-Validated ClientMissileHit24, complete primary ClientMissile1307 + CommonMissile163/187, actual nine-slot SubmitOwnerRequest132810 with ownerGUID7/input8/input9 retained. Four substantive stock source bodies: literal combined signed-short getters210/native219; actual nested negative-data getters210 inert; real nullable Type/GetData early-return205; non-original proven signed-short return-value views222 (all fieldvalues preserved/promoted normally). Native retains extra pData reload and Skill/Level/missile register roles, sourceCSE/argument scheduling differs; not isolated3/9-byte length residue. Allfields C/E proven signed-short by actual loads; no unproved narrowing, extras/aliases/clobbers/flags/barriers. Restored literal primary baseline210; variants and receipts retained, no EQUAL.
