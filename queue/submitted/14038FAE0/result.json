@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038FAE0",
+ "target": "ACT5Q6_UnitIterate_CreateLastPortal",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetCoords"
+ ],
+ "functions_verified": [
+  "0x000000014038FAE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcd",
+   "callee": "0x000000014036AF70",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rsi",
+   "bytes": "488bce"
+  },
+  {
+   "at": "+0x1ac",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8bc5209666b1b4b4da39daa587491115059376c244a367db52a7c4c6b64e95e3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:07:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 20:16:15Z",
+   "released": "2026-12-22 20:29:18Z",
+   "reason": "only the schedule around the call to 0x14036AF70 differs: the original never stores its arguments 0, 6 and 7 (dropped by the link, requested), and our dead stores move the two instructions beside them. EQUAL when the prototype stops at six parameters and argument 0 is dropped",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "ACT5Q6_UnitIterate_CreateLastPortal: ours is 458 bytes, the original is 448",
+   "best": true
+  }
+ ]
+}

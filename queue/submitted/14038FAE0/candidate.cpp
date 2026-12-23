@@ -40,7 +40,7 @@ struct D2DrlgRoomStrc
 struct D2ActiveRoomStrc
 {
     char unk0x00[0x18];
-    D2DrlgRoomStrc* pDrlgRoom;              // 0x18
+    D2DrlgRoomStrc* data;              // 0x18
 };
 struct D2UnitStrc
 {
@@ -70,9 +70,10 @@ struct D2TxtRecord_000000014029C050
 };
 D2TxtRecord_000000014029C050* sub_000000014029C050(unsigned char nVersion, unsigned int nClassId);   // 0x000000014029C050
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
+void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
 void sub_000000014036AF70(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom);   // 0x000000014036AF70
 D2UnitStrc* AllocUnit(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, unsigned short nArg7, int nMode, int nArg9, void* pArg10);   // 0x00000001403767C0
+// iblis: differs the same object, seen through the types this unit names
 
 inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
 {
@@ -104,7 +105,7 @@ inline void UNITS_GetCoords(D2UnitStrc* pUnit, D2CoordStrc* pCoord)
 int ACT5Q6_UnitIterate_CreateLastPortal(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    if (!pRoom || pRoom->pDrlgRoom->pLevel->nLevelId != 132)
+    if (!pRoom || pRoom->data->pLevel->nLevelId != 132)
         return 0;
     D2CoordStrc tCoord;
     UNITS_GetCoords(pUnit, &tCoord);
@@ -117,7 +118,7 @@ int ACT5Q6_UnitIterate_CreateLastPortal(D2GameStrc* pGame, D2UnitStrc* pUnit, vo
         if (pPortal)
         {
             const D2TxtRecord_000000014029C050* pObjectsTxtRecord = sub_000000014029C050(pGame->nItemsTxtVersion, pPortal->dwClassId);
-            sub_0000000140336310(pGame, pPortal, 1, pGame->frame + 1 + (static_cast<unsigned int>(pObjectsTxtRecord->dwFrameCnt[1]) >> 8), nullptr, 0, 0, 0);
+            Event(pGame, pPortal, 1, pGame->frame + 1 + (static_cast<unsigned int>(pObjectsTxtRecord->dwFrameCnt[1]) >> 8), nullptr, 0, 0, 0);
         }
     }
     return 1;
