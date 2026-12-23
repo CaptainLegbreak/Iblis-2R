@@ -4464,3 +4464,18 @@ Still open and closer as the other standard (distance now, other standard; funct
 140FC4C80 (46.25, 38.75), 1402C8DA0 (44.25, 39.25), 1403B3D90 (53.25, 47.25), 14093EA90 (57.5, 51), 1401FC750 (71, 59.75),
 140F78250 (200.75, 62.75), 140C55350 (86.25, 76.25), 1401189B0 (119, 81), 140119AF0 (355.25, 83.25), 140C7DED0 (150.75,
 84.5), 140401BB0 (130, 101.75), 140F741B0 (2092.25, 1426.75)
+
+## Objects returned by value, shared exits, helpers in a constructor (2r-8osc, 2026-12-23, third)
+
+- **`lea rcx,[tmp]; call Ctor; movups xmm0,[rsp+..]` into a member** where ours reads the copy through rax (temporary assigned directly) or with movaps (a named local): build the
+  object in an inline function that returns it by value, `pThis->tTabs = MakeTabs(...);` (0x140D4DFA0).
+- **`mov rcx,[p+10h]; test rcx,rcx; lea rax,[rcx+220h]; cmovne rbp,rax`** with rbp the function's zero: early return in the getter, `if (!p) return nullptr; return p->a;`. The
+  conditional expression gives cmove the other way round (0x140CC3590).
+- **A shared pointer parameter released at one exit** where ours has a second copy of the release: nest the conditions instead of returning early (0x140692F60).
+- **`mov rax,[rcx]; mov rdx,arg; call [rax+8]`** on a callable kept in place or behind a tagged pointer, where ours loads the function first: an empty loop at the start of its
+  call operator (0x140CC3150).
+- **Saved registers nobody uses in a constructor** (r12, r13 and r15 saved, never touched): a getter returning the conditional address of one of two members needs a named local for it,
+  `const String* pText = b ? &tOther : &tText; return pText;` (0x1406931C0, 38 off to 0).
+- **A one-member move of a pointer** (`load; store 0 to the source; store`) in an init list: a small static `Release(void*& p)` (0x1406931C0).
+- **A flag kept in a register over several exits**: an `int` local is not threaded where a `bool` or `char` is (0x140D10EE0, still open because the original's is a byte).
+
