@@ -40,7 +40,10 @@ struct LootFilterNamed
 LootFilterCheckResult* sub_0000000140325F80_CheckName(LootFilterCheckResult* pResult, LootFilterString tName);   // 0x0000000140325F80
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pData, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // 0x000000014013ECD0
 bool sub_000000014013ECD0_SetName(LootFilterNamed* pNamed, const LootFilterString* pName)
@@ -56,7 +59,7 @@ bool sub_000000014013ECD0_SetName(LootFilterNamed* pNamed, const LootFilterStrin
 
     if (!bError)
     {
-        sub_0000000140069E00(&pNamed->tName, pName->pData, pName->nLength);
+        ((String_140035890*)(&pNamed->tName))->assign(pName->pData, pName->nLength);
         return true;
     }
 

@@ -23,8 +23,11 @@ struct String_140088E90
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 struct String_1402A5050
 {

@@ -14,7 +14,10 @@ extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize)
 #pragma intrinsic(memcpy)
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
 // iblis: differs appends text to the string; the same registers as its definition's (string, text, length)
 
@@ -44,7 +47,7 @@ struct String16_1401AB580
     template <unsigned long long N>
     void Assign(const char (&szText)[N])
     {
-        sub_000000014005CEC0((String_140035890*)this, N - 1);
+        ((String_140035890*)this)->reserve(N - 1);
         memcpy(pData, szText, N - 1);
         pData[N - 1] = 0;
         nSize = N - 1;

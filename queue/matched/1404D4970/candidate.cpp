@@ -4,13 +4,13 @@ extern "C" void* memcpy(void* pDest, const void* pSource, unsigned long long nSi
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 extern "C" unsigned long long strlen(const char* pString);
 #pragma intrinsic(strlen)
@@ -28,7 +28,7 @@ String_140035890* sub_00000001404D4970(String_140035890* pString, const char* pT
     const unsigned long long nSize = *pText ? strlen(pText) : 0;
     pString->nCapacity = 0x7F;
     pString->bNotOwned = 1;
-    sub_000000014005CEC0(pString, nSize);
+    pString->reserve(nSize);
     if (nSize)
         memcpy(pString->pData, pText, nSize);
     pString->pData[nSize] = '\0';

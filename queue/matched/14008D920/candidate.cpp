@@ -4,6 +4,7 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity : 63;   // 0x10
@@ -11,7 +12,6 @@ struct String_140035890
     char aBuffer[16];               // 0x18
 };
 
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength);   // 0x000000014005CEC0
 
 // Constructs the string from a C string.
 // 0x14008D920
@@ -24,7 +24,7 @@ String_140035890* sub_000000014008D920(String_140035890* pString, const char* pT
     pString->pData[0] = 0;
     unsigned long long nLength = *pText ? strlen(pText) : 0;
     pString->nCapacity = 0xFF;
-    sub_000000014005CEC0(pString, nLength);
+    pString->reserve(nLength);
     if (nLength != 0)
         memcpy(pString->pData, pText, nLength);
     pString->pData[nLength] = 0;

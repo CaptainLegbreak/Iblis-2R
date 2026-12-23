@@ -11,7 +11,10 @@ __declspec(noalias) void* sub_00000001404C3C50(const StringView_1401EB9D0* pName
 struct Manager;
 Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
 // iblis: differs the same function, seen through the types this unit names
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 inline unsigned long long Length_140C04390(const char* psz)
 {
@@ -59,5 +62,5 @@ void sub_0000000140C04390(Channel_140C04390* pThis, void* pOut)
         pText = pThis->pName;
         nLength = pThis->nNameLength;
     }
-    sub_0000000140069E00(pOut, pText, nLength);
+    ((String_140035890*)pOut)->assign(pText, nLength);
 }

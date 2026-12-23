@@ -19,5 +19,17 @@
  "attempts": 2,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 09:37:37"
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

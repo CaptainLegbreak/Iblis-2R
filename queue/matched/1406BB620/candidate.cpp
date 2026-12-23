@@ -4,7 +4,10 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 
 struct String_140035890;
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nLength); // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct WidgetType
 {
@@ -33,7 +36,7 @@ struct Text_1406BB620
     char aData[0x30];
     void Assign(const char* szText)
     {
-        sub_0000000140069E00(reinterpret_cast<String_140035890*>(this), szText, { *szText ? strlen(szText) : 0 });
+        (reinterpret_cast<String_140035890*>(this))->assign(szText, { *szText ? strlen(szText) : 0 });
     }
 };
 struct Entry_1406BB620
@@ -68,7 +71,7 @@ struct List_1406BB620
 
 inline void Assign_1406BB620(void* pString, const char* szText)
 {
-    sub_0000000140069E00(reinterpret_cast<String_140035890*>(pString), szText, { *szText ? strlen(szText) : 0 });
+    (reinterpret_cast<String_140035890*>(pString))->assign(szText, { *szText ? strlen(szText) : 0 });
 }
 
 // Links the list's entries in order: each one learns the names of the entries before and after it.

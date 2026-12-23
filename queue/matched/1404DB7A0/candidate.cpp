@@ -23,13 +23,13 @@ inline unsigned long long TextLength(const char* szText)
 // A string; the top bit of its capacity marks storage it does not own.
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 // A string with its first 512 bytes in place.
 struct String512_1404DF170 : String_140035890
@@ -57,7 +57,7 @@ struct String512_1404DF170 : String_140035890
             nLength = strlen(szText);
             nCapacity = 0x1FF;
             bNotOwned = 1;
-            sub_000000014005CEC0(this, nLength);
+            this->reserve(nLength);
             if (nLength)
                 memcpy(pData, szText, nLength);
         }
@@ -65,7 +65,7 @@ struct String512_1404DF170 : String_140035890
         {
             nCapacity = 0x1FF;
             bNotOwned = 1;
-            sub_000000014005CEC0(this, nLength);
+            this->reserve(nLength);
         }
         pData[nLength] = '\0';
         nSize = nLength;

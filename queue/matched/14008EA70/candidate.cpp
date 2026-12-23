@@ -25,13 +25,13 @@ extern void* g_0000000141718C18[];   // 0x0000000141718C18
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 __forceinline void MoveString_140035890(String_140035890* pTo, String_140035890* pFrom)
 {
@@ -54,7 +54,7 @@ __forceinline void MoveString_140035890(String_140035890* pTo, String_140035890*
     const unsigned long long nSize = pFrom->nSize;
     pTo->nCapacity = 0x10;
     pTo->bNotOwned = 1;
-    sub_000000014005CEC0(pTo, nSize);
+    pTo->reserve(nSize);
     if (nSize)
         memcpy(pTo->pData, pData, nSize);
     pTo->pData[nSize] = '\0';

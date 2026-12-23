@@ -1,4 +1,7 @@
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Text_140674620
 {
@@ -25,12 +28,12 @@ void sub_0000000140674620(Owner_140674620* pThis, const Text_140674620* pText)
     {
         Slot_140674620* pSlot = pThis->aSlots;
         for (int i = 4; i > 0; --i, ++pSlot)
-            sub_0000000140069E00(pSlot, "", 0);
+            ((String_140035890*)pSlot)->assign("", 0);
         pThis->bSet = 0;
     }
     else
     {
-        sub_0000000140069E00(&pThis->aSlots[0], pText->pData, pText->nLength);
+        ((String_140035890*)(&pThis->aSlots[0]))->assign(pText->pData, pText->nLength);
         pThis->bSet = 1;
     }
 }

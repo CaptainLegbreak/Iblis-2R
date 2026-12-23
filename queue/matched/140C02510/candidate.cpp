@@ -4,13 +4,13 @@
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 struct StringView_0000000140C02510
 {
@@ -31,7 +31,7 @@ String_140035890* sub_0000000140C02510(String_140035890* pString, const StringVi
     const char* pData = pView->pData;
     pString->nCapacity = 0x31;
     pString->bNotOwned = 1;
-    sub_000000014005CEC0(pString, nSize);
+    pString->reserve(nSize);
     if (nSize)
         memcpy(pString->pData, pData, nSize);
     pString->pData[nSize] = '\0';

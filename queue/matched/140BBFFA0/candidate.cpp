@@ -2,12 +2,12 @@
 // Copy assignment of a record: an id, three strings, two numbers, two type-erased callables in small buffers and a trailing callable.
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
 };
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount_p);   // 0x0000000140069E00
 
 struct IAllocator_415AEB00
 {
@@ -97,7 +97,7 @@ struct Text_140BBFFA0
 {
     String_140035890 tString;       // 0x00
     char aLocal[0x10];              // 0x18
-    void operator=(const Text_140BBFFA0& tOther) { sub_0000000140069E00(&tString, tOther.tString.pData, { tOther.tString.nSize }); }
+    void operator=(const Text_140BBFFA0& tOther) { (&(&tString)->assign(tOther.tString.pData, { tOther.tString.nSize })); }
 };
 
 struct Record_140BBFFA0

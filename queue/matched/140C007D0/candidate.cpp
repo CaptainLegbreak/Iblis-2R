@@ -7,13 +7,13 @@ extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 // String with a 16-byte inline buffer; the capacity's top bit marks storage it does not own.
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 struct StringView_14008DAA0
 {
@@ -49,7 +49,7 @@ struct String64_140C007D0
         const char* pSource = tView.pData;
         nCapacity = 0x3F;
         bNotOwned = 1;
-        sub_000000014005CEC0((String_140035890*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pSource, nLength);
         pData[nLength] = '\0';

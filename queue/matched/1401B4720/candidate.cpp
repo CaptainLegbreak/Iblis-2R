@@ -85,7 +85,10 @@ int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 float sub_00000001400AC6E0(int nIndex);   // 0x00000001400AC6E0
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 struct Emitter_401B4720
 {
@@ -108,7 +111,7 @@ struct SoundName_401B4720
         pData = aBuffer;
         nCapacity = 0x800000000000009Aull;
         *pData = 0;
-        sub_000000014005CEC0((String_140035890*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
         pData[nLength] = 0;

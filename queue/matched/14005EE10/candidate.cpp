@@ -38,16 +38,16 @@ inline int Count_14005EE10(const char* szFormat, void* pArgs)
     }
     return -1;
 }
-struct String_14005CEC0
+struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                                // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 };
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
 // 0x000000014005EE10
-String_14005CEC0* sub_000000014005EE10(String_14005CEC0* pString, const char* pFormat, ...)
+String_140035890* sub_000000014005EE10(String_140035890* pString, const char* pFormat, ...)
 {
     const char* pText = pFormat;
     Args_14005EE10 args;
@@ -55,7 +55,7 @@ String_14005CEC0* sub_000000014005EE10(String_14005CEC0* pString, const char* pF
     long long nLength = Count_14005EE10(pText, args);
     unsigned long long nOld = pString->nSize;
     unsigned long long nNew = nOld + nLength;
-    sub_000000014005CEC0(pString, nNew);
+    pString->reserve(nNew);
     sub_0000000140BC6AA0(pString->pData + nOld, nLength + 1, pText, args);
     pString->pData[nNew] = 0;
     pString->nSize = nNew;

@@ -35,7 +35,10 @@ struct Panel_1401C97A0 : Widget
 
 struct Object;
 void sub_000000014066CD70(Object* pObject);   // 0x000000014066CD70
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct D2Object140D33A80Strc;
 struct Entry_0000000140667550;
 struct Object_0000000140667550;
@@ -64,7 +67,7 @@ inline Widget* FindTyped_1401C97A0(Panel_1401C97A0* pPanel, const char* szName)
 // 0x00000001401C97A0
 void sub_00000001401C97A0(Panel_1401C97A0* pPanel)
 {
-    sub_0000000140069E00(pPanel->tLabel, pPanel->pLabelText, pPanel->nLabelLength);
+    ((String_140035890*)(pPanel->tLabel))->assign(pPanel->pLabelText, pPanel->nLabelLength);
     pPanel->pSelectionBorder = FindTyped_1401C97A0<sub_000000014066BE80>(pPanel, "SelectionBorder");
     pPanel->pQuantityText = FindTyped_1401C97A0<sub_0000000140675C90>(pPanel, "QuantityText");
     pPanel->pHotkeyText = FindTyped_1401C97A0<sub_0000000140675C90>(pPanel, "HotkeyText");

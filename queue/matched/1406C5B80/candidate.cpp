@@ -17,7 +17,10 @@ struct Screen_1406C5B80
 
 struct Object;
 void sub_000000014066CD70(Object* pObject);   // 0x000000014066CD70
-void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_00000001406C6170(Screen_1406C5B80* pScreen, int nMode);   // 0x00000001406C6170
 
 // 0x00000001406C5B80
@@ -25,6 +28,6 @@ void sub_00000001406C5B80(Screen_1406C5B80* pScreen)
 {
     sub_000000014066CD70((Object*)pScreen);
     pScreen->tListener.Reset();
-    sub_0000000140069E00(pScreen->aTitle, pScreen->szName, pScreen->nNameLength);
+    ((String_140035890*)(pScreen->aTitle))->assign(pScreen->szName, pScreen->nNameLength);
     sub_00000001406C6170(pScreen, 0);
 }

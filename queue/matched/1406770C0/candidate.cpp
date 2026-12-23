@@ -9,7 +9,10 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_140088E90
 {
@@ -61,7 +64,7 @@ void Panel_1406770C0::sub_00000001406770C0()
     }
     else
     {
-        sub_0000000140069E00(&tText, "", 0);
+        ((String_140035890*)(&tText))->assign("", 0);
         b1F7 = false;
     }
 }

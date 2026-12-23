@@ -3,11 +3,11 @@
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 struct InlineString_1406CD0D0
 {
@@ -23,7 +23,7 @@ InlineString_1406CD0D0* sub_00000001406CD0D0(InlineString_1406CD0D0* pThis, unsi
     pThis->tString.pData = pThis->aInline;
     pThis->tString.nCapacity = 0x800000000000000F;
     pThis->tString.pData[0] = '\0';
-    sub_000000014005CEC0(&pThis->tString, nCount);
+    (&pThis->tString)->reserve(nCount);
     if (nCount)
         memset(pThis->tString.pData, ch, nCount);
     pThis->tString.pData[nCount] = '\0';

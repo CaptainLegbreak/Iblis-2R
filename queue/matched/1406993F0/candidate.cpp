@@ -12,7 +12,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 
 // A string with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct String_140069D50
@@ -33,7 +36,7 @@ struct String_140069D50
     }
     void Append(const char* pText)
     {
-        sub_000000014005F130((String_140035890*)this, (const char*)((void*)pText), *pText ? strlen(pText) : 0);
+        ((String_140035890*)this)->append((const char*)((void*)pText), *pText ? strlen(pText) : 0);
     }
 };
 

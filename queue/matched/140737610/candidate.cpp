@@ -23,7 +23,10 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 extern void* g_0000000141F25B98;   // 0x0000000141F25B98
@@ -104,7 +107,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -153,7 +156,7 @@ struct Msg_0000000140733420;
 struct RepeatedPtrField_14015C740;
 struct Message_140718AE0;
 struct Owner_140718AE0;
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Owner_140140D30;
 struct Msg_0000000140733420;
 struct Message_1407363E0;
@@ -167,7 +170,7 @@ struct Message_00000001407356B0
 };
 Msg_0000000140733420* sub_0000000140228CC0(Array_140A692E0* pool);   // 0x0000000140228CC0
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
-sub_000000014073F6D0_Object* sub_00000001407363E0(Message_1407363E0* pThis);   // 0x00000001407363E0
+sub_000000014073F6D0_Msg* sub_00000001407363E0(Message_1407363E0* pThis);   // 0x00000001407363E0
 Msg_0000000140733420* sub_0000000140140D30(Owner_140140D30* pThis);   // 0x0000000140140D30
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
 struct Message_0000000140749830

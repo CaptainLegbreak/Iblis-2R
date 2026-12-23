@@ -2,6 +2,7 @@ extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize)
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                    // 0x00
     unsigned long long nSize;       // 0x08
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
@@ -14,7 +15,6 @@ struct View_1404D54C0
     unsigned long long nLength;     // 0x08
 };
 
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength);   // 0x000000014005CEC0
 
 // 0x00000001404D54C0
 String_140035890* sub_00000001404D54C0(String_140035890* pString, const View_1404D54C0* pView)
@@ -26,7 +26,7 @@ String_140035890* sub_00000001404D54C0(String_140035890* pString, const View_140
     unsigned long long nLength = pView->nLength;
     const char* pText = pView->pText;
     pString->nCapacity = 0x800000000000003C;
-    sub_000000014005CEC0(pString, nLength);
+    pString->reserve(nLength);
     if (nLength != 0)
     {
         memcpy(pString->pData, pText, nLength);

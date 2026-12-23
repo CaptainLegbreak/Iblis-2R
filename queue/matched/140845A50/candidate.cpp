@@ -12,7 +12,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 // iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
 
@@ -81,7 +84,7 @@ struct Text_140845A50 : String_140069D50
         {
             nLength = strlen(pText);
             nCapacity = 0x800000000000009Aull;
-            sub_000000014005CEC0((String_140035890*)this, nLength);
+            ((String_140035890*)this)->reserve(nLength);
             if (nLength)
                 memcpy(pData, pText, nLength);
         }
@@ -89,7 +92,7 @@ struct Text_140845A50 : String_140069D50
         {
             nCapacity = 0x800000000000009Aull;
             nLength = 0;
-            sub_000000014005CEC0((String_140035890*)this, 0);
+            ((String_140035890*)this)->reserve(0);
         }
         char* pEnd = pData + nLength;
         *pEnd = 0;
@@ -232,8 +235,8 @@ struct TextureRef_140845A50
 void sub_000000014084E290();   // 0x000000014084E290
 TextureRef_140845A50 sub_0000000140852A50(const char* szPath, void (*pfnLoad)());   // 0x0000000140852A50
 struct Shared_1408437D0;
-struct Array_1408437D0;
-void sub_00000001408437D0(Array_1408437D0* pArray, Shared_1408437D0* const& pValue);   // 0x00000001408437D0
+struct OwnerArray_140844020;
+void sub_00000001408437D0(OwnerArray_140844020* pArray, Shared_1408437D0* const& pValue);   // 0x00000001408437D0
 struct Models_140845A50
 {
     char aUnknown000[0xA88];
@@ -290,7 +293,7 @@ void sub_0000000140845A50(const char* szPath, void* pUnused, const JsonRef_14084
                 if (!pLoader->bDecalsOnly || Contains(tPath.pData, "/decal/", 7))
                 {
                     TextureRef_140845A50 tTexture = sub_0000000140852A50(tPath.pData, sub_000000014084E290);
-                    sub_00000001408437D0(reinterpret_cast<Array_1408437D0*>(pLoader->pModels->tTextures), reinterpret_cast<Shared_1408437D0* const&>(tTexture));
+                    sub_00000001408437D0(reinterpret_cast<OwnerArray_140844020*>(pLoader->pModels->tTextures), reinterpret_cast<Shared_1408437D0* const&>(tTexture));
                 }
             }
         }

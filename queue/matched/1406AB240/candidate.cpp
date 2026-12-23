@@ -48,7 +48,10 @@ inline bool SpriteMode_14066BB00() {if(g_0000000141EF6910)return g_0000000141EF6
 extern long long g_0000000141D709B8; // 0x141D709B8
 extern const char g_0000000141744310[];   // 0x0000000141744310
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Panel_1406770C0
 {
@@ -75,7 +78,7 @@ void Counter_1406AB240::SetCount(long long nCount)
     sub_000000014005EE10(&tText, !SpriteMode_14066BB00() ? "%d" : g_0000000141744310, nCount);
     if (Panel_1406770C0* pLabel = this->pLabel)
     {
-        sub_0000000140069E00(pLabel->aText, tText.pData, tText.nSize);
+        ((String_140035890*)(pLabel->aText))->assign(tText.pData, tText.nSize);
         pLabel->sub_00000001406770C0();
     }
 }

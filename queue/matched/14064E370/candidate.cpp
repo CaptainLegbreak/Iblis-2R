@@ -20,7 +20,7 @@ struct IAllocator_14064E370
 IAllocator_14064E370* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator interface, spelled here with only the slots this unit calls
 
-struct String_14005CEC0;
+struct String_140035890;
 
 // Blizzard's string with a 32-byte inline buffer; the capacity's top bit marks storage it does not own.
 struct String_14064E370
@@ -42,7 +42,10 @@ struct String_14064E370
         }
     }
 };
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 inline String_14064E370::String_14064E370(const char* pText)
 {
@@ -52,7 +55,7 @@ inline String_14064E370::String_14064E370(const char* pText)
     unsigned long long n = strlen(pText);
     nCapacity = 0x1F;
     bNotOwned = 1;
-    sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), n);
+    (reinterpret_cast<String_140035890*>(this))->reserve(n);
     if (n)
         memcpy(pData, pText, n);
     pData[n] = '\0';

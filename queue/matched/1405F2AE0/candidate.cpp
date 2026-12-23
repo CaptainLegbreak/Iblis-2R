@@ -9,7 +9,10 @@ struct Handle_14090FB40
     Handle_14090FB40& operator=(const Handle_14090FB40& tOther);   // 0x00000001401ADFB0
 };
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength); // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_1405F2AE0
 {
@@ -20,7 +23,7 @@ struct String_1405F2AE0
     String_1405F2AE0& operator=(const String_1405F2AE0& tOther)
     {
         if (this != &tOther)
-            sub_0000000140069E00(this, tOther.pString, tOther.nLength);
+            ((String_140035890*)this)->assign(tOther.pString, tOther.nLength);
         return *this;
     }
 };

@@ -3,7 +3,10 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 #pragma intrinsic(memcpy, strlen)
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct String_140069D50
@@ -29,14 +32,14 @@ String_140069D50::String_140069D50(const char* pText)
     {
         nLength = strlen(pText);
         nCapacity = 0x800000000000009AULL;
-        sub_000000014005CEC0((String_140035890*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
     }
     else
     {
         nCapacity = 0x800000000000009AULL;
-        sub_000000014005CEC0((String_140035890*)this, 0);
+        ((String_140035890*)this)->reserve(0);
     }
     pData[nLength] = 0;
     nSize = nLength;

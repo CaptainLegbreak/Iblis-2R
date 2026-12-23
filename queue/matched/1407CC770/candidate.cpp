@@ -17,8 +17,11 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 struct Inner_14051EDB0
 {
@@ -39,7 +42,7 @@ struct Inner_14051EDB0
         {
             n = strlen(szText);
             nCapacity = 0x800000000000003F;
-            sub_000000014005CEC0((String_14005CEC0*)this, n);
+            ((String_140035890*)this)->reserve(n);
             if (n)
                 memcpy(pData, szText, n);
         }
@@ -47,7 +50,7 @@ struct Inner_14051EDB0
         {
             n = 0;
             nCapacity = 0x800000000000003F;
-            sub_000000014005CEC0((String_14005CEC0*)this, 0);
+            ((String_140035890*)this)->reserve(0);
         }
         pData[n] = 0;
         nSize = n;

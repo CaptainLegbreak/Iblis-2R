@@ -1,4 +1,7 @@
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A string with an inline buffer: the text pointer, its length and the buffer.
 struct String_1404D5300
@@ -10,7 +13,7 @@ struct String_1404D5300
     String_1404D5300& operator=(const String_1404D5300& tOther)
     {
         if (this != &tOther)
-            sub_0000000140069E00(this, tOther.pText, tOther.nLength);
+            ((String_140035890*)this)->assign(tOther.pText, tOther.nLength);
         return *this;
     }
 };

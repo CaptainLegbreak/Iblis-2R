@@ -5,8 +5,11 @@
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 96-byte buffer inside it; the capacity's high bit marks the inline buffer.
 struct String_1408FF8A0
@@ -27,7 +30,7 @@ struct String_1408FF8A0
         unsigned long long n = tOther.nSize;
         const char* pText = tOther.pData;
         nCapacity = 0x5f;
-        sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), n);
+        (reinterpret_cast<String_140035890*>(this))->reserve(n);
         if (n)
             memcpy(pData, pText, n);
         pData[n] = 0;

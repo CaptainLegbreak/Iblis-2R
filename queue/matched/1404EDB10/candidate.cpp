@@ -23,7 +23,10 @@ Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject
 WidgetType* sub_0000000140675C90(); // 0x140675C90
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Panel_1406770C0
 {
     void sub_00000001406770C0();   // 0x00000001406770C0
@@ -48,7 +51,7 @@ static inline Widget* FindTyped_1404EDB10(Widget* pRoot, const char* szName)
 
 static inline void ClearText_1404EDB10(Widget* pText)
 {
-    sub_0000000140069E00((char*)pText + 0x88, "", 0);
+    ((String_140035890*)((char*)pText + 0x88))->assign("", 0);
     ((Panel_1406770C0*)pText)->sub_00000001406770C0();
 }
 

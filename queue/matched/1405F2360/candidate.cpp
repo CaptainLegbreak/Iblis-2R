@@ -15,7 +15,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 0x9A-character buffer of its own; a negative capacity means the storage is not owned.
 struct String_1402A5050
@@ -36,7 +39,7 @@ struct String_1402A5050
         {
             n = strlen(pSource);
             nRoom = (long long)0x800000000000009AULL;
-            sub_000000014005CEC0((String_140035890*)this, n);
+            ((String_140035890*)this)->reserve(n);
             if (n)
                 memcpy(pData, pSource, n);
         }
@@ -44,7 +47,7 @@ struct String_1402A5050
         {
             n = 0;
             nRoom = (long long)0x800000000000009AULL;
-            sub_000000014005CEC0((String_140035890*)this, 0);
+            ((String_140035890*)this)->reserve(0);
         }
         pData[n] = 0;
         nSize = n;

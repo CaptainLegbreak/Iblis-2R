@@ -1,8 +1,8 @@
 #include <cstring>
 struct String_140035890 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
  char* data; unsigned long long size; unsigned long long capacity:63; unsigned long long notOwned:1; char local[16];
 };
-void sub_000000014005CEC0(String_140035890*,unsigned long long); // 0x000000014005CEC0
 // 0x0000000140237940
 String_140035890* sub_0000000140237940(String_140035890* self,String_140035890* source)
 {
@@ -14,7 +14,7 @@ String_140035890* sub_0000000140237940(String_140035890* self,String_140035890* 
  } else {
   auto size=source->size;
   self->capacity=31;
-  sub_000000014005CEC0(self,size);
+  self->reserve(size);
   if(size) std::memcpy(self->data,data,size);
   self->data[size]=0;self->size=size;
  }

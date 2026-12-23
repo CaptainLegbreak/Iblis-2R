@@ -3,7 +3,10 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 
 void sub_0000000140203970(char* pBuffer, int nMin, int nMax);   // 0x0000000140203970
 void sub_0000000140209810(void* pSource, void* pItem, void* pExtra, void* pOwner, int* pMin, int* pMax, void* pStats, int nIndex);   // 0x0000000140209810
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // Works out a value range for the item and writes it ("min-max") into the string.
 // 0x0000000140209A40
@@ -24,5 +27,5 @@ void sub_0000000140209A40(void* pSource, void* pOwner, void* pStats, void* pItem
     unsigned long long nLength = 0;
     if (szText[0])
         nLength = strlen(szText);
-    sub_0000000140069E00(pString, szText, nLength);
+    ((String_140035890*)pString)->assign(szText, nLength);
 }

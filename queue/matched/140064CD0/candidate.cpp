@@ -33,7 +33,10 @@ extern "C" unsigned long long __cdecl strlen(const char* pText);
 #pragma intrinsic(strlen)
 
 // assigns from text and length
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // set_ of a string field from a C string: marks it present, gives it its own string on first use, then copies the
 // text in.
@@ -45,5 +48,5 @@ void sub_0000000140064CD0(Message_140064CD0* pThis, const char* pValue)
     {
         pThis->pString = new (GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10)) ProtoString_1413B9650();
     }
-    sub_0000000140069E00(pThis->pString, pValue, *pValue ? strlen(pValue) : 0);
+    ((String_140035890*)(pThis->pString))->assign(pValue, *pValue ? strlen(pValue) : 0);
 }

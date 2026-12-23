@@ -1,6 +1,9 @@
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_1407D8CB0
 {
@@ -40,6 +43,6 @@ String_1407D8CB0* Vector_1407D8CB0::sub_00000001407D8CB0(String_1407D8CB0* pWher
     if (tGap.pFirst == tGap.pLast)
         sub_000000014005CDA0(tGap.pLast, tValue.pText, tValue.nLength);
     else
-        sub_0000000140069E00(tGap.pFirst, tValue.pText, tValue.nLength);
+        ((String_140035890*)(tGap.pFirst))->assign(tValue.pText, tValue.nLength);
     return pBegin + nIndex;
 }

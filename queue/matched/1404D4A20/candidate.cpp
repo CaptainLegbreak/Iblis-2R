@@ -1,8 +1,11 @@
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 128-byte buffer inside it; the capacity's high bit marks the inline buffer.
 struct Inner_1405A24B0
@@ -39,7 +42,7 @@ Inner_1405A24B0::Inner_1405A24B0(Inner_1405A24B0&& tOther)
     {
         unsigned long long n = tOther.nSize;
         nCapacity = 0x7f;
-        sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), n);
+        (reinterpret_cast<String_140035890*>(this))->reserve(n);
         if (n)
             memcpy(pData, pText, n);
         pData[n] = 0;

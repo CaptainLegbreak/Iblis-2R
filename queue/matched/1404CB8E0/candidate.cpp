@@ -1,12 +1,12 @@
 #include <string.h>
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity : 63;
     unsigned long long bNotOwned : 1;
 };
-void sub_000000014005CEC0(String_140035890*, unsigned long long); // 0x000000014005CEC0
 struct String_4CB8E0 : String_140035890
 {
     char storage[1024];
@@ -33,7 +33,7 @@ String_4CB8E0* sub_00000001404CB8E0(String_4CB8E0* p, String_140035890* source)
     }
     auto size = source->nSize;
     p->nCapacity = 1023;
-    sub_000000014005CEC0(p, size);
+    p->reserve(size);
     if (size)
         memcpy(p->pData, text, size);
     p->pData[size] = 0;

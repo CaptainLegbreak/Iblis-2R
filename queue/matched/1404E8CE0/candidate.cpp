@@ -87,9 +87,12 @@ Entry_14015A330* sub_00000001407C9B70(Json_14015A330* pContents, const char* szN
 extern "C" unsigned long long __cdecl strlen(const char* pText);
 #pragma intrinsic(strlen)
 struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 struct String_140BC5440
 {
     char* pData;                            // 0x00
@@ -127,13 +130,13 @@ struct Name_1404E8CE0
     __forceinline const char* CStr() const { return pData; }
     __forceinline void Assign(const char* pText, unsigned long long nLength)
     {
-        sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), nLength);
+        ((String_140035890*)(reinterpret_cast<String_14005CEC0*>(this)))->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
         pData[nLength] = 0;
         nSize = nLength;
     }
-    __forceinline void Append(const char* pText, unsigned long long nLength) { sub_000000014005F130((String_140035890*)this, (const char*)(const_cast<char*>(pText)), nLength); }
+    __forceinline void Append(const char* pText, unsigned long long nLength) { (&((String_140035890*)this)->append((const char*)(const_cast<char*>(pText)), nLength)); }
     __forceinline void Append(const String_140BC5440& tText) { Append(tText.pData, tText.nSize); }
     __forceinline ~Name_1404E8CE0()
     {

@@ -16,7 +16,10 @@ Allocator_14060B620* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give (as 0x14002CC70)
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with 64 bytes of inline storage.
 struct String64_14060B620
@@ -35,7 +38,7 @@ struct String64_14060B620
         unsigned long long n = tFrom.nSize;
         const char* pText = tFrom.pData;
         nCapacity = 0x800000000000003Full;
-        sub_000000014005CEC0(reinterpret_cast<String_140035890*>(this), n);
+        (reinterpret_cast<String_140035890*>(this))->reserve(n);
         if (n)
             memcpy(pData, pText, n);
         pData[n] = 0;

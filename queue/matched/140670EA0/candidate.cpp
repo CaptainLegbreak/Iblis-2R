@@ -1,4 +1,7 @@
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A key: up to a few ints and their count, then a text value.
 struct Entry_140670EA0
@@ -77,7 +80,7 @@ void Owner_140670EA0::sub_0000000140670EA0(const Item_140671B30* pUpdate)
     Entry_140670EA0* pEntry = pEntries->Find(pUpdate);
     if (pEntry != pEntries->end())
     {
-        sub_0000000140069E00(pEntry->tValue, pUpdate->pText, pUpdate->nLength);
+        ((String_140035890*)(pEntry->tValue))->assign(pUpdate->pText, pUpdate->nLength);
     }
     else
     {

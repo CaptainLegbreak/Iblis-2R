@@ -8,7 +8,10 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_140088E90
@@ -21,9 +24,9 @@ struct String_140088E90
 
     void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
-struct EntryArray_1404D4D50;
-void sub_00000001404D4D50(EntryArray_1404D4D50* pArray); // 0x00000001404D4D50
-void sub_00000001404DF9F0(EntryArray_1404D4D50* pArray, EntryArray_1404D4D50* pOther); // 0x1404DF9F0
+struct Array_1404DF9F0;
+void sub_00000001404D4D50(Array_1404DF9F0* pArray); // 0x00000001404D4D50
+void sub_00000001404DF9F0(Array_1404DF9F0* pThis, Array_1404DF9F0* pOther);   // 0x00000001404DF9F0
 
 struct Array_1404DFB40
 {
@@ -31,8 +34,8 @@ struct Array_1404DFB40
     Array_1404DFB40& operator=(Array_1404DFB40&& tOther)
     {
         if (this != &tOther) {
-            sub_00000001404D4D50(reinterpret_cast<EntryArray_1404D4D50*>(this));
-            sub_00000001404DF9F0(reinterpret_cast<EntryArray_1404D4D50*>(this), reinterpret_cast<EntryArray_1404D4D50*>(&tOther));
+            sub_00000001404D4D50(reinterpret_cast<Array_1404DF9F0*>(this));
+            sub_00000001404DF9F0(reinterpret_cast<Array_1404DF9F0*>(this), reinterpret_cast<Array_1404DF9F0*>(&tOther));
         }
         return *this;
     }

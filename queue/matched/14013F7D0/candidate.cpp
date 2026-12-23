@@ -5,7 +5,10 @@ typedef unsigned long long uint64_t;
 uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
 // iblis: differs FreeType prototype; this unit spells the record types its own way
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct IAllocator_415AEB00
 {
@@ -71,7 +74,7 @@ Buffer* sub_000000014013F7D0(Object_14013F7D0* pObject)
     if (pObject->tMap.nCount == 0)
         return &g_00000001419E7270;
     Text_14013F7D0 tKey("", 0);
-    sub_0000000140069E00(&tKey, pObject->tName.pData, pObject->tName.nSize);
+    ((String_140035890*)(&tKey))->assign(pObject->tName.pData, pObject->tName.nSize);
     char* pEnd = tKey.pData + tKey.nSize;
     for (char* p = tKey.pData; p != pEnd; ++p)
         *p = (char)toupper(*p);

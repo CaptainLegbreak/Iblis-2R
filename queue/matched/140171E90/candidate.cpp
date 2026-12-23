@@ -15,8 +15,11 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, U64 nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 void sub_0000000140650590(void* pName, float fVolume);   // 0x0000000140650590
 
 static inline void Free_140171E90(void* pData)
@@ -41,7 +44,7 @@ struct Text32_140171E90
         {
             n = strlen(text);
             capacity = 0x800000000000001full;
-            sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), n);
+            (reinterpret_cast<String_140035890*>(this))->reserve(n);
             if (n)
                 memcpy(data, text, n);
         }
@@ -49,7 +52,7 @@ struct Text32_140171E90
         {
             n = 0;
             capacity = 0x800000000000001full;
-            sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), 0);
+            (reinterpret_cast<String_140035890*>(this))->reserve(0);
         }
         data[n] = 0;
         size = n;

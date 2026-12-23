@@ -69,7 +69,10 @@ IAllocator_140BB4BD0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the allocator is called through its function table here
 struct String_140035890;
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Node_14064C5B0
 {
@@ -101,7 +104,7 @@ inline unsigned long long Length_14064C5B0(const char* szText)
 inline void Assign_14064C5B0(char** pString, const char* szText)
 {
     String_140035890* pName = reinterpret_cast<String_140035890*>(pString);
-    sub_0000000140069E00(pName, szText, { Length_14064C5B0(szText) });
+    pName->assign(szText, { Length_14064C5B0(szText) });
 }
 
 // Sets the owner's value under its lock and adds an entry for it (with the name and three flags) at the front of

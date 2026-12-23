@@ -1,5 +1,8 @@
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct String_140069D50
@@ -15,7 +18,7 @@ struct String_140069D50
         pData = aBuffer;
         *pData = 0;
         nCapacity = 0x800000000000009AULL;
-        sub_000000014005CEC0((String_140035890*)this, 0);
+        ((String_140035890*)this)->reserve(0);
         pData[0] = 0;
         nSize = 0;
     }

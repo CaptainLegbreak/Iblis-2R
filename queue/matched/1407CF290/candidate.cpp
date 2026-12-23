@@ -11,7 +11,10 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nLength);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 struct StringView_1407CF290
 {
@@ -55,7 +58,7 @@ struct String_000000014005D060
     void Append(char c)
     {
         unsigned long long nNew = nSize + 1;
-        sub_000000014005CEC0((String_14005CEC0*)this, nNew);
+        ((String_140035890*)((String_14005CEC0*)this))->reserve(nNew);
         char* pText = pData;
         pText[nSize] = c;
         pData[nNew] = 0;

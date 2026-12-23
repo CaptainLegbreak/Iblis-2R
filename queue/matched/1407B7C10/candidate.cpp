@@ -4,7 +4,10 @@ extern "C" long __cdecl _InterlockedExchange(long volatile* pTarget, long nValue
 #pragma intrinsic(_InterlockedExchange)
 
 int sub_0000000140064500(char* szBuffer, const char* szFormat, ...);   // 0x0000000140064500
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
 void sub_00000001407C33B0(char* szPath);   // 0x00000001407C33B0
 extern char g_0000000141E29C80[672];   // 0x0000000141E29C80
@@ -38,6 +41,6 @@ int sub_00000001407B7C10(SaveSystem_1407B7C10* pSave, int nMode)
     _InterlockedExchange(&pSave->nMode, nMode);
     void* pMountPath = pSave->tMountPath;
     unsigned long long nLength = *szPath ? strlen(szPath) : 0;
-    sub_0000000140069E00(pMountPath, szPath, nLength);
+    ((String_140035890*)pMountPath)->assign(szPath, nLength);
     return 0;
 }

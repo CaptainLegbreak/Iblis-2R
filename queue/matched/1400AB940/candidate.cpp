@@ -10,13 +10,13 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 
-struct String_14005CEC0
+struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                  // 0x00
     unsigned long long nSize;     // 0x08
     unsigned long long nCapacity; // 0x10
 };
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired); // 0x000000014005CEC0
 
 struct String_140CA9E50
 {
@@ -61,7 +61,7 @@ struct Text48_1400AB940
         const unsigned long long nLength = *pText ? strlen(pText) : 0;
         nCapacity = 0x2F;
         bNotOwned = 1;
-        sub_000000014005CEC0(reinterpret_cast<String_14005CEC0*>(this), nLength);
+        (reinterpret_cast<String_140035890*>(this))->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
         pData[nLength] = '\0';

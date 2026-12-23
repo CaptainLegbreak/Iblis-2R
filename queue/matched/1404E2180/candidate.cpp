@@ -1,12 +1,12 @@
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength);   // 0x000000014005CEC0
 
 // A string with its first N bytes in place; the top bit of its capacity marks storage it does not own.
 template <unsigned long long N>
@@ -23,7 +23,7 @@ struct FixedString : String_140035890
         pData[0] = '\0';
         nCapacity = N - 1;
         bNotOwned = 1;
-        sub_000000014005CEC0(this, 0);
+        this->reserve(0);
         pData[0] = '\0';
         nSize = 0;
     }

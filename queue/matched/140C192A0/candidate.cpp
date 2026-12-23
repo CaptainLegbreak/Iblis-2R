@@ -13,7 +13,10 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_140C192A0
 {
@@ -24,7 +27,7 @@ struct String_140C192A0
 
     String_140C192A0& operator=(const String_140C192A0& tOther)
     {
-        sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+        ((String_140035890*)this)->assign(tOther.pData, tOther.nSize);
         return *this;
     }
     ~String_140C192A0()

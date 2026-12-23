@@ -24,7 +24,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 // A path with a 0x9A-character buffer of its own; the capacity's top bit marks that buffer.
 struct Path
 {
@@ -62,7 +65,7 @@ __forceinline Path::Path(const char* pText, int)
     {
         nLength = strlen(pText);
         nCapacity = 0x800000000000009AULL;
-        sub_000000014005CEC0((String_140035890*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
     }
@@ -70,7 +73,7 @@ __forceinline Path::Path(const char* pText, int)
     {
         nLength = 0;
         nCapacity = 0x800000000000009AULL;
-        sub_000000014005CEC0((String_140035890*)this, 0);
+        ((String_140035890*)this)->reserve(0);
     }
     pData[nLength] = 0;
     nSize = nLength;

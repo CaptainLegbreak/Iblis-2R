@@ -10,7 +10,10 @@ struct Param2_140069E00
     unsigned long long n;
     Param2_140069E00(unsigned long long nValue) : n(nValue) {}
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Weapon_140209430;
 void sub_0000000140208460(unsigned char nVersion, Unit* pUnit, int* pMin, int* pMax, int* pColor, int nUnk6, int nUnk7, void* pSkill, int nUnk9, void* pWeapon);   // 0x0000000140208460
 // iblis: differs with the arguments that this caller sets up
@@ -35,5 +38,5 @@ void sub_0000000140209430(unsigned char nVersion, Unit* pUnit, void* pSkill, voi
     if (nMin < nMax)
         nTop = nMax;
     sub_0000000140203970(szRange, nMin, nTop);
-    sub_0000000140069E00((String_140035890*)pText, szRange, szRange[0] ? strlen(szRange) : 0);
+    ((String_140035890*)pText)->assign(szRange, szRange[0] ? strlen(szRange) : 0);
 }

@@ -43,7 +43,10 @@ struct Buffer_1400863A0
 };
 Buffer_1400863A0* sub_00000001407CDA10();   // 0x00000001407CDA10
 void sub_00000001400B07D0(const char* szFormat, ...);   // 0x00000001400B07D0
-void sub_0000000140069E00(void* pString, const char* szText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_00000001407CDAA0(CVar_1407CDD90* pCVar);   // 0x00000001407CDAA0
 // iblis: differs the same console variable, declared here with the fields this reset uses (CVar_1407CF1B0 elsewhere)
 
@@ -59,7 +62,7 @@ void sub_00000001407CDD90()
         if (Equal_1407CDD90(pCVar->sValue, pCVar->sDefault))
             continue;
         sub_00000001400B07D0("Reset %s from %s to %s", pCVar->szName, pCVar->sValue.pData, pCVar->sDefault.pData);
-        sub_0000000140069E00(&(*ppCVar)->sValue, (*ppCVar)->sDefault.pData, (*ppCVar)->sDefault.nSize);
+        ((String_140035890*)(&(*ppCVar)->sValue))->assign((*ppCVar)->sDefault.pData, (*ppCVar)->sDefault.nSize);
         CVar_1407CDD90* pReset = *ppCVar;
         pReset->fValue = (float)atof(pReset->sValue.pData);
         pReset->nValue = atoi(pReset->sValue.pData);

@@ -4,8 +4,11 @@
 extern "C" void* __cdecl memcpy(void* pDest, const void* pSrc, unsigned long long nSize);
 #pragma intrinsic(memcpy)
 
-struct String_14005CEC0;
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890;
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 struct String_1408E7980
 {
@@ -41,7 +44,7 @@ String_1408E7980::String_1408E7980(String_1408E7980&& other)
         unsigned long long nLength = other.nSize;
         nCapacity = 0x10;
         bNotOwned = 1;
-        sub_000000014005CEC0((String_14005CEC0*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pOther, nLength);
         pData[nLength] = 0;

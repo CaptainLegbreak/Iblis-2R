@@ -86,7 +86,10 @@ struct Param2_140069E00
 {
     unsigned long long value;
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_0000000140663BF0(void* pBuffer, void* pSource, void* pExtra);   // 0x0000000140663BF0
 void sub_000000014066BB00(sub_000000014066C040_Panel* pThis);   // 0x000000014066BB00
 
@@ -124,7 +127,7 @@ void sub_00000001406AC9D0(Self_1406AC9D0* pSelf, Widget** ppWidget)
         {
             Image_1406AC9D0* pImage = (Image_1406AC9D0*)pChild;
             Path_1406AC9D0* pPath = pSelf->pPath;
-            sub_0000000140069E00((String_140035890*)pImage->aSource, pPath->pText, { pPath->nLength });
+            ((String_140035890*)pImage->aSource)->assign(pPath->pText, { pPath->nLength });
             sub_0000000140663BF0(pImage->aBuffer, pPath->pText, 0);
             pImage->pActiveBuffer = pImage->aBuffer;
             sub_000000014066BB00((sub_000000014066C040_Panel*)pImage);

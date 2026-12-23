@@ -13,7 +13,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 // iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
 
@@ -82,7 +85,7 @@ struct Text_140844460 : String_140069D50
         {
             nLength = strlen(pText);
             nCapacity = 0x800000000000009Aull;
-            sub_000000014005CEC0((String_140035890*)this, nLength);
+            ((String_140035890*)this)->reserve(nLength);
             if (nLength)
                 memcpy(pData, pText, nLength);
         }
@@ -90,7 +93,7 @@ struct Text_140844460 : String_140069D50
         {
             nCapacity = 0x800000000000009Aull;
             nLength = 0;
-            sub_000000014005CEC0((String_140035890*)this, 0);
+            ((String_140035890*)this)->reserve(0);
         }
         char* pEnd = pData + nLength;
         *pEnd = 0;

@@ -21,7 +21,10 @@ struct Widget_1406C62C0 {
 };
 Widget_1406C62C0* sub_00000001406C62C0(Widget_1406C62C0* root); // 0x1406C62C0
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Text_1406C6000
 {
@@ -70,7 +73,7 @@ void sub_00000001406C6000(List_1406C6000* pThis, const TextList_1406C6000* pLine
     {
         if (i >= nMax)
             break;
-        sub_0000000140069E00(&pThis->aLines[i], pLines->pData[i].pData, pLines->pData[i].nSize);
+        ((String_140035890*)(&pThis->aLines[i]))->assign(pLines->pData[i].pData, pLines->pData[i].nSize);
     }
     pThis->nHighlighted = -1;
     pThis->nLineCount = (int)pLines->nCount < nMax ? (int)pLines->nCount : nMax;

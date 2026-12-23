@@ -3,12 +3,12 @@
 
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
 };
 
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 // Replaces at most one character at nPos with the character c (appending it at the end), keeping the string
 // terminated; the two counts were folded to 1 by the linker.
@@ -21,7 +21,7 @@ String_140035890* sub_0000000140B24020(String_140035890* pString, unsigned long 
     if (nRemove > 1)
         nRemove = 1;
     unsigned long long nNewSize = nSize - nRemove + 1;
-    sub_000000014005CEC0(pString, nNewSize);
+    pString->reserve(nNewSize);
     char* pAt = pString->pData + nPos;
     unsigned long long nMove = pString->nSize - nRemove - nPos;
     if (nMove)

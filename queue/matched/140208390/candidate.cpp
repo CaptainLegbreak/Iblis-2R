@@ -13,7 +13,10 @@ struct SkillRecord_140208390
 
 int sub_0000000140254600(D2UnitStrc*, int, unsigned short); // 0x0000000140254600
 void sub_0000000140203970(char* pBuffer, int nMin, int nMax);   // 0x0000000140203970
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // Writes the record's value (scaled by its shift, plus the unit's stat 0x89) as text.
 // 0x0000000140208390
@@ -32,5 +35,5 @@ void sub_0000000140208390(Context_140208390* pContext, D2UnitStrc* pUnit, Skill_
     unsigned long long nLength = 0;
     if (szText[0])
         nLength = strlen(szText);
-    sub_0000000140069E00(pString, szText, nLength);
+    ((String_140035890*)pString)->assign(szText, nLength);
 }

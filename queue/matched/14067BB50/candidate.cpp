@@ -47,10 +47,13 @@ struct Object
 };
 
 void sub_000000014066DD50(Object* pObject, int nFirst, int nSecond, const OptionalInt_140CD1830& tThird, const OptionalInt_140CD1830& tFourth);   // 0x000000014066DD50
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 inline void SetPad(Object* o, int a, int b) { o->n6F4 = b; o->n6F0 = a; }
-struct Text { inline void Assign(const String_14067BB50& s) { sub_0000000140069E00(this, s.pData, s.nSize); } };
+struct Text { inline void Assign(const String_14067BB50& s) { ((String_140035890*)this)->assign(s.pData, s.nSize); } };
 inline bool Empty(const String_14067BB50& s) { return s.nSize == 0; }
 // Switches between the two looks: the frames, the text and the color of the chosen one.
 // 0x000000014067BB50
