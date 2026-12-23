@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:43:23Z",
+  "released": "2026-12-23 21:49:35Z",
+  "reason": "every instruction and the 0x70 frame; left is register allocation: original keeps pUnit=0 in rbx and tests rbx after CreatePresetUnit (ours rax), ours CSEs nType==2 in the object block (lea r8d,[rbp+3], cmp [rbx],ebp) so ebp/r14 swap; mode via sete/inc vs our neg/sbb; 64-bit loop counter; CreatePresetUnit's 8th arg dropped by LTCG (not in ltcg_dropped_args.json). Needed forms in NOTES.md (32-byte coords local, ternary event frame, charges cast)",
+  "compiles": 30,
+  "distance": 1069,
+  "last_problem": "SUNITINACTIVE_RestoreInactiveUnits: ours is 1609 bytes, the original is 1540",
+  "best": true
+ }
+]
