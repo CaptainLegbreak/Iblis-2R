@@ -1,5 +1,3 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <atomic>
 #include <new>
 
@@ -57,13 +55,13 @@ struct Array_140F97C40
                         } while (n < nNew);
                     }
                     if ((int)nNew)              // non-original: one more use of the count, which leaves no code
-                        _ReadWriteBarrier();
+                        for (int nOnce = 1; nOnce; --nOnce) {}
                 }
             }
         }
     }
 
-    __forceinline Array_140F97C40(const Array_140F97C40& tOther) : pData(nullptr), nCount(0), nCapacity(0) { Assign(tOther.pData, tOther.nCount); }
+    __forceinline Array_140F97C40(const Array_140F97C40& tOther) : pData(nullptr), nCount(0), nCapacity(0) { if ((int)(long long)(tOther.nCount)) { for (int nOnce = 1; nOnce; --nOnce) {} } Assign(tOther.pData, tOther.nCount); }
 };
 
 struct Object_140F97C40
