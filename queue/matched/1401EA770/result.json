@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401EA770",
+ "target": "sub_00000001401EA770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindChild, AsGrid_1401EA770, AsButton_1401EA770, AsImage_1401EA770"
+ ],
+ "functions_verified": [
+  "0x00000001401EA770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f4e96a6ec93e67fb4bbd8634792449103201a790131fd3256a69e312d487026c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 08:55:07",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

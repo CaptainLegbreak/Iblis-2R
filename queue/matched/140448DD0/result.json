@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140448DD0",
+ "target": "SKILLS_ApplyProgressiveElementalConversion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, STATLIST_GetStatValue, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel, SKILLDESC_GetSkillParamFive, DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x0000000140448DD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3b3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3d9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3ff",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8e63db14803a52cd376e3b1609fed45326ff08f58efd453bfc81cd6f1161948b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:51:20",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 06:33:36Z",
+   "released": "2026-12-23 07:04:54Z",
+   "reason": "the level clamp in the inlined 0x1402924A0 body: original cmp ebx,[rcx]; jl; mov ebx,[rcx], ours cmovge ebx,[rcx]; all else equal",
+   "compiles": 219,
+   "distance": 1003,
+   "last_problem": "SKILLS_ApplyProgressiveElementalConversion: ours is 1052 bytes, the original is 1032",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

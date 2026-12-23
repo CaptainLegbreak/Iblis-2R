@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403BE890",
+ "target": "D2GAME_MERCS_Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2MercNameStrc::D2MercNameStrc, MONSTERS_GetActFromHirelingTxt, SUNIT_GetClient, SUNITPROXY_GetNpcRecordFromClassId"
+ ],
+ "functions_verified": [
+  "0x00000001403BE890"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x262",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x288",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "833bc2fd0cb31774d7725a3be2315a8738990a834ab29251ae36eec66d20fac4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 23:30:56",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

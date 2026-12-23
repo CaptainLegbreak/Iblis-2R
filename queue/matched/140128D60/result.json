@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140128D60",
+ "target": "MISSILE_CltDoObjectRing",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_ceilf, Common, UnitType, Current, Remaining, Previous, CameraEnabled, TargetWord, TargetX"
+ ],
+ "functions_verified": [
+  "0x0000000140128D60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "196d2c8730999f29a53b785abb607cf5a51b1af02bc5b1cb7e6fa1a1f2585442",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:55:44",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

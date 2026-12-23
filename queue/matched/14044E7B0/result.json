@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014044E7B0",
+ "target": "SKILLS_ScaleSummonedPetStats",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_ApplyRatio, SKILLDESC_GetSkillParamOne"
+ ],
+ "functions_verified": [
+  "0x000000014044E7B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x332",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x358",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1777ffb133206381c167f26d739dcd4a4026f462642ea78482103efdc1ad8911",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 06:39:37",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

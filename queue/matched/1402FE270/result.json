@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FE270",
+ "target": "sub_00000001402FE270",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Grid_1402FE270::GetIndex, TileFlags::TileFlags, GetWall, GetFloor"
+ ],
+ "functions_verified": [
+  "0x00000001402FE270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ba72a9649f9f85baad180a408284edd0e7e643038ec4061b3e8c890732542255",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 22:13:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}

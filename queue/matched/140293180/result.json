@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140293180",
+ "target": "SKILLS_GetMaxPhysDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, SKILLS_GetWeaponDamage, DATATBLS_ApplyRatio"
+ ],
+ "functions_verified": [
+  "0x0000000140293180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x50",
+   "callee": "0x0000000140292E00",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9",
+   "tail": true
+  },
+  {
+   "at": "+0x4a",
+   "callee": "0x0000000140292E00",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "tail": true
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "756a836e68b81a20d751c44acedc353560f081cf7f84f73a54245c819db9ba45",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:16:45",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:10:12"
+}
