@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014053E5D0",
+ "target": "sub_000000014053E5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_14053E5D0::operator=, Less::operator(), Swap, Swap, Swap, Next, InsertionSort"
+ ],
+ "functions_verified": [
+  "0x000000014053E5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "003aabd0948040e51a12ce37276e87e1968ef3ddc800d1f8d1ab208b8840dd0b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:59:39",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
