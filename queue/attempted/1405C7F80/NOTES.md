@@ -9,3 +9,7 @@ allocation call and the tail right (388 vs 404). What is left:
   ours keeps separate source and destination pointers whatever loop form is used (for, while, do, indexed);
 - the tree's leftmost/rightmost walk: the original reloads the root from memory before the rightmost walk
   and keeps the tree in rbx and the entry in rdi; ours keeps the root in a register.
+
+## 2r-cx7a (claude), 2026-12-23 10:43:02Z
+
+equivalent filed (C++17). r14 and rbp are swapped: the original keeps the constant 0 in rbp and the source entry in r14, ours the other way round, which costs 4 bytes in the original. Tried the copy loop as a template and as an Assign method, begin()/end() on the array, the virtual allocator: all the same. walk 100 s from two sources.

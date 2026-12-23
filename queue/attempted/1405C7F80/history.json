@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "Allocator_1405C7F80::Construct: ours is 388 bytes, the original is 404",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:02Z",
+  "reason": "equivalent filed (C++17). r14 and rbp are swapped: the original keeps the constant 0 in rbp and the source entry in r14, ours the other way round, which costs 4 bytes in the original. Tried the copy loop as a template and as an Assign method, begin()/end() on the array, the virtual allocator: all the same. walk 100 s from two sources.",
+  "compiles": 4,
+  "distance": 43,
+  "last_problem": "Allocator_1405C7F80::Construct: ours is 400 bytes, the original is 404",
+  "best": true
  }
 ]

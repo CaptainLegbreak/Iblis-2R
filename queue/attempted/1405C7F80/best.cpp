@@ -1,5 +1,16 @@
+// iblis: std:c++17
 // Copy-constructs an entry in place: a 12-byte key, an ordered tree (cloned node by node), a small array of
 // ints that keeps up to eight in place, then a flag, a value, a pair and a count.
+
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> struct ArgClass_E { T n; __forceinline ArgClass_E(const ArgClass_E& o) : n(o.n) {} };
+template<class T> __forceinline T ArgCopy_E(const T& r) { return ArgClass_E<T>((const ArgClass_E<T>&)r).n; }
+template<class T> __forceinline T ArgValue_E(T v) { return v; }
+template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
+template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
+template<class T> __forceinline T SampleB_E(const T& r) { _ReadWriteBarrier(); return r; }
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 struct IAllocator_415AEB00;
 struct AllocatorVtbl_1405D16A0
 {
@@ -46,6 +57,7 @@ struct Tree_14057F7B0
 
     __forceinline Tree_14057F7B0(const Tree_14057F7B0& tOther)
     {
+            int o_nOnce0 = 1; int& nOnce = o_nOnce0; for (; nOnce; --nOnce) {}
         pFirst = (TreeNode_1414EDB70*)this;
         pRoot = nullptr;
         pLast = (TreeNode_1414EDB70*)this;
@@ -56,7 +68,7 @@ struct Tree_14057F7B0
             sub_000000014057F7B0(this);
             if (tOther.pRoot)
             {
-                pRoot = sub_00000001405D16A0(this, tOther.pRoot, this);
+                pRoot = sub_00000001405D16A0(this, tOther.pRoot, ArgCopy_E(this));
                 pFirst = Minimum(pRoot);
                 pLast = Maximum(pRoot);
                 nSize = tOther.nSize;
@@ -76,19 +88,19 @@ struct IntArray_1405C7F80
         : pData(aBuffer), nSize(0), nCapacity(8 | 0x8000000000000000ull)
     {
         const int* pBegin = tOther.pData;
-        const int* pEnd = tOther.pData + tOther.nSize;
-        unsigned long long nCount = pEnd - pBegin;
+        struct W_pEnd_1 { int* v; }; W_pEnd_1 w_pEnd; w_pEnd.v = tOther.pData + tOther.nSize;
+        unsigned long long nCount; nCount = w_pEnd.v - pBegin;
         if (nCount)
         {
             if (nCount > 8)
             {
-                IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+                struct W_pAllocator_2 { IAllocator_415AEB00* v; }; W_pAllocator_2 w_pAllocator; w_pAllocator.v = sub_0000000140BB4BD0(); IAllocator_415AEB00*& pAllocator = w_pAllocator.v;
                 void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned __int64, unsigned __int64) = pAllocator->pVtbl->Allocate;
                 pData = (int*)pfnAllocate(pAllocator, nCount * 4, 0x10);
                 nCapacity = nCount & 0x7FFFFFFFFFFFFFFFull;
             }
             int* pDest = pData;
-            for (const int* p = pBegin; p != pEnd; ++p)
+            for (const int* p = pBegin; p != w_pEnd.v; ++p)
                 *pDest++ = *p;
             nSize = nCount;
         }
