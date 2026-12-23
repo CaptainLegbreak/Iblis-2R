@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001403F2790: ours is 834 bytes, the original is 833",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:54:39Z",
+  "released": "2026-12-23 21:59:53Z",
+  "reason": "frame/registers equal; ours hoists (nSpan-1)&nSpan across the two seed rolls, the original recomputes it inside each roll after the low-word store; getter form fixed the skill/level reloads; roll forms from 0x1404A04C0 tried",
+  "compiles": 31,
+  "distance": 1001,
+  "last_problem": "sub_00000001403F2790: ours is 708 bytes, the original is 833"
  }
 ]
