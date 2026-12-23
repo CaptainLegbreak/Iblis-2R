@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "time": "2026-12-23 15:02:59Z",
+  "reason": "looks like FMOD's 16-bit sample conversion (it ends with a jump into the middle of another function); needs a library check first."
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:52:46Z",
+  "released": "2026-12-23 15:02:59Z",
+  "reason": "64 lines off, 422 against 434 bytes, nearly all registers. The virtual call's address must be read before the notice is made (function pointer local). The original keeps the notice in rdi, this in rsi, the function in r14 and the code in r15, ours rbx, rdi, rsi, r14; and it keeps p50->n10 in rcx and compares p60->n18 with it. About 130 forms tried (block made four ways, counts as base or member, log call with or without values, exception settings).",
+  "compiles": 1,
+  "distance": 1012,
+  "last_problem": "Connection_1414EC890::sub_00000001414EC890: ours is 422 bytes, the original is 434",
+  "best": true
+ }
+]

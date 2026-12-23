@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:52:46Z",
+  "released": "2026-12-23 15:02:59Z",
+  "reason": "29 lines off at 453 against 437 bytes, all in the first loop: the original steps to the next node in one register (ours goes through a second one) and doesn't align the two loop heads. Everything after it is equal. About 300 forms tried for the iterator (order of fields, how the empty buckets are skipped, loop forms, plain locals).",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "sub_00000001406D3BA0: ours is 453 bytes, the original is 437",
+  "best": true
+ }
+]
