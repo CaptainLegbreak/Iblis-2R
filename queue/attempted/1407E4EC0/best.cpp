@@ -1,18 +1,44 @@
+// iblis: std:c++17
 struct StringData_1407E4EC0
 {
     void* pVTable;                          // 0x00
     long volatile nRefs;                    // 0x08
     int nPad0C;                             // 0x0C
     int nLength;                            // 0x10: length in the low 30 bits, a negative value keeps the text on the heap
-    char* pHeap;                            // 0x18
-    char aInline[8];                        // 0x20
+    char aPad14[0xC];
+    char aInline[8];                        // 0x20: the characters, or the address of them
 
     char* GetText()
     {
-        return nLength >= 0 ? aInline : pHeap;
+        char* p = aInline;
+        if (nLength < 0)
+            p = *(char**)p;
+        return p;
     }
 };
 
+// The characters of a shared text, which are in place or elsewhere, or null for none.
+__forceinline const char* Data_1407E4EC0(const StringData_1407E4EC0* p)
+{
+    const char* pText = nullptr;
+    if (p)
+    {
+        pText = p->aInline;
+        if (p->nLength < 0)
+            pText = *(const char* const*)pText;
+    }
+    return pText;
+}
+// Tells whether a shared text has any characters.
+__forceinline bool HasText_1407E4EC0(const StringData_1407E4EC0* p)
+{
+    const char* pText = Data_1407E4EC0(p);
+    int nHas = 0;
+    if (pText && *pText)
+        nHas = 1;
+    return nHas != 0;
+}
+__forceinline char Next_1407E4EC0(const char*& p) { char c = *p; ++p; return c; }
 struct String_1407E4EC0
 {
     StringData_1407E4EC0* pShared;
@@ -32,8 +58,7 @@ extern unsigned char g_0000000141DE7930[256];   // 0x0000000141DE7930
 // 0x00000001407E4EC0
 String_1407E4EC0* sub_00000001407E4EC0(String_1407E4EC0* pString)
 {
-    char* szText = pString->GetText();
-    if (szText && *szText)
+    if (HasText_1407E4EC0(pString->pShared))
     {
         sub_00000001407E4FE0(pString);
         char* pBegin = pString->pShared->GetText();
@@ -41,12 +66,12 @@ String_1407E4EC0* sub_00000001407E4EC0(String_1407E4EC0* pString)
         while (*pWrite && *pWrite != '\\')
             ++pWrite;
         const char* pRead = pWrite;
-        for (char c = *pRead; c; c = *pRead, ++pWrite)
+        char c = *pRead;
+        while (c)
         {
-            ++pRead;
             if (c != '\\')
             {
-                *pWrite = c;
+                *pWrite++ = c;
             }
             else
             {
@@ -55,23 +80,23 @@ String_1407E4EC0* sub_00000001407E4EC0(String_1407E4EC0* pString)
                     break;
                 unsigned char nMapped = g_0000000141DE7930[nEscaped];
                 ++pRead;
-                *pWrite = nMapped ? nMapped : nEscaped;
+                *pWrite++ = nMapped == 0 ? nEscaped : nMapped;
             }
+            
+            c = *pRead;
+++pRead;
         }
         *pWrite = 0;
-        int nNewLength = (int)(pWrite - pBegin);
+        unsigned int nNewLength = (int)(pWrite - pBegin);
 
         StringData_1407E4EC0* pData = pString->pShared;
         char* pText = pData->GetText();
         unsigned int nLength = pData->nLength & 0x3FFFFFFF;
         int nExtra = nLength - nNewLength;
-        if (nExtra > 1)
+        while (nExtra > 1)
         {
-            for (unsigned long long i = nExtra - 1; i; --i)
-            {
-                --nLength;
-                pText[nLength] = 0;
-            }
+            pText[--nLength] = 0;
+            --nExtra;
         }
         pData->nLength = (pData->nLength & 0xC0000000) | (nNewLength & 0x3FFFFFFF);
     }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:56:29Z",
+  "released": "2026-12-23 09:01:05Z",
+  "reason": "source form right, two things missing: the matched body of 0x140F035D0 copied in as a static noinline callee (the original keeps the loaded file's pointer over that call), and three unused arguments (0x140F02E80 number 2, 0x140806D20 numbers 4 and 5, set by neither caller). See docs/handoff/lane16.md",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_0000000140F03000: ours is 492 bytes, the original is 482",
+  "best": true
+ }
+]

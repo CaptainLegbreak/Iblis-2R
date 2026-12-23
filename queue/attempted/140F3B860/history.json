@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_0000000140F3B860: ours is 472 bytes, the original is 462",
   "best": true
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:56:29Z",
+  "released": "2026-12-23 09:01:05Z",
+  "reason": "472 against 462 bytes: the second text's release reads [rbp-8] again, and the original loads the first text before it. Source docs/handoff/lane16/near/140F3B860.cpp",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_0000000140F3B860: ours is 472 bytes, the original is 462"
  }
 ]

@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140808E10: ours is 272 bytes, the original is 271",
   "best": true
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:56:29Z",
+  "released": "2026-12-23 09:01:05Z",
+  "reason": "rsi and rdi swapped, and szMessage in rcx where the original has rdx. Source docs/handoff/lane16/near/140808E10.cpp",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140808E10: ours is 272 bytes, the original is 271"
  }
 ]

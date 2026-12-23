@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "sub_00000001407E4EC0+0x75: g_0000000141DE7930 is marked 0x141de7930 but the original uses 0xcdc67f5d",
   "best": true
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:56:29Z",
+  "released": "2026-12-23 09:01:05Z",
+  "reason": "one null test and one increment differ. Source docs/handoff/lane16/near/1407E4EC0.cpp",
+  "compiles": 7,
+  "distance": 44,
+  "last_problem": "sub_00000001407E4EC0: 110 byte(s) differ, first at +0x71: ours 4e 48 89 7c 24 30 48 8d / original 46 48 89 7c 24 30 48 8d",
+  "best": true
  }
 ]
