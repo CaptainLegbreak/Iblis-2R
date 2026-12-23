@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "Scene_140799540::AssignPending: ours is 402 bytes, the original is 394",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:38Z",
+  "reason": "C++17 brings it from 39 to 22: left is only that the original keeps the sign mask in xmm4 across the call in the loop (the linker knew the callee leaves xmm4 alone), ours in xmm6 with its save and restore, 13 bytes. Nothing in the source can give that.",
+  "compiles": 3,
+  "distance": 1013,
+  "last_problem": "Scene_140799540::AssignPending: ours is 407 bytes, the original is 394"
  }
 ]
