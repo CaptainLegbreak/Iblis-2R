@@ -19,5 +19,15 @@
   "compiles": 7,
   "distance": 1002,
   "last_problem": "sub_000000014028FAC0: ours is 100 bytes, the original is 96"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:23:26Z",
+  "released": "2026-12-23 23:27:54Z",
+  "reason": "5 bytes at +0x1B: loop entered by jmp to its test in the original, test/je in ours, whatever the source form and with /LTCG; asked whether match.py may fold it",
+  "compiles": 21,
+  "distance": 1004,
+  "last_problem": "sub_000000014028FAC0: ours is 103 bytes, the original is 96"
  }
 ]

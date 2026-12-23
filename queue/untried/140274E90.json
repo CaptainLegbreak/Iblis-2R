@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-23 23:27:54Z",
+  "reason": "contains the guarded callback call (0x140078480/0x140078490 with add cl,4; sub cl,4 and a dead read through null), which needs a hand-written volatile; that is refused"
+ }
+]
