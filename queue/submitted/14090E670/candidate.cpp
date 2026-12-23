@@ -82,6 +82,7 @@ struct Work_14090E670
 bool sub_000000014090E670(Request_14090E670* pThis, void* pUnused_p)
 {
     void* pUnused = pUnused_p;
+    (void)pUnused;
     Work_14090E670 tWork(*pThis);
     const int nValue = tWork.nValue;
     return sub_000000014090DB20(tWork.tJob, tWork.tTarget, nValue);
