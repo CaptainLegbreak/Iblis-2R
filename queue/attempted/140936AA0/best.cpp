@@ -1,8 +1,8 @@
 struct Tag_0000000140936AA0 {};
-void sub_0000000140942460(void* pOwner, void* pFirst, void* pSecond, void* pThird, bool bFlag, Tag_0000000140936AA0 tTag, void* pValue, int nValue);   // 0x0000000140942460
+void sub_0000000140942460(void* pOwner, void* pFirst, void* pSecond, void* pThird, bool bFlag, int nTag, void* pValue, int nValue);   // 0x0000000140942460
 
 // 0x0000000140936AA0
 void sub_0000000140936AA0(void* pFirst, void* pSecond, void* pThird, bool bFlag, Tag_0000000140936AA0 tTag, void* pValue, int nValue)
 {
-    sub_0000000140942460(pFirst, pFirst, pSecond, pThird, bFlag, tTag, pValue, nValue);
+    sub_0000000140942460(pFirst, pFirst, pSecond, pThird, bFlag, 0, pValue, nValue);
 }

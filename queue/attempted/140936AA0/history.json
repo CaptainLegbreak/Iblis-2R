@@ -29,5 +29,16 @@
   "compiles": 4,
   "distance": 1006,
   "last_problem": "sub_0000000140936AA0: ours is 61 bytes, the original is 52"
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:34:50Z",
+  "released": "2026-12-23 00:38:24Z",
+  "reason": "the entry for 0x140942460 argument 5 is in, and the store goes, but the load or lea that feeds it stays (57 bytes against 52): the check that compiles without the argument says \"not tried, a tail call\"",
+  "compiles": 16,
+  "distance": 1005,
+  "last_problem": "sub_0000000140936AA0: ours is 61 bytes, the original is 52",
+  "best": true
  }
 ]
