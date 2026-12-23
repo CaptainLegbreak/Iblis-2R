@@ -42,8 +42,8 @@ struct Table_140603DD0
 
 struct Map_00000001405C6900;
 void sub_00000001405C6900(void*, Map_00000001405C6900*, const Map_00000001405C6900*);   // 0x00000001405C6900
-struct Table_140603DD0;
-Table_140603DD0* sub_00000001405D0D60(void*, Table_140603DD0*, Table_140603DD0*, Table_140603DD0*);   // 0x00000001405D0D60
+struct Value_1405C69E0;
+Value_1405C69E0* sub_00000001405D0D60(void*, Value_1405C69E0*, Value_1405C69E0*, Value_1405C69E0*);   // 0x00000001405D0D60
 struct Entry_1405D0CC0;
 struct Vector_1405D0CC0;
 void sub_00000001405D0CC0(Vector_1405D0CC0*, Entry_1405D0CC0*, unsigned long long, unsigned long long);   // 0x00000001405D0CC0
@@ -62,7 +62,7 @@ public:
 };
 template<> template<> __forceinline void std::_Normal_allocator_traits<std::allocator<Table_140603DD0>>::construct<Table_140603DD0, const Table_140603DD0&>(std::allocator<Table_140603DD0>& tAllocator, Table_140603DD0* const pWhere, const Table_140603DD0& tValue) { sub_00000001405C6900(nullptr, (Map_00000001405C6900*)(pWhere), (const Map_00000001405C6900*)(&tValue)); }
 template<> template<> __forceinline void std::_Normal_allocator_traits<std::allocator<Table_140603DD0>>::construct<Table_140603DD0, Table_140603DD0&>(std::allocator<Table_140603DD0>& tAllocator, Table_140603DD0* const pWhere, Table_140603DD0& tValue) { sub_00000001405C6900(nullptr, (Map_00000001405C6900*)(pWhere), (const Map_00000001405C6900*)(&tValue)); }
-template<> __forceinline Table_140603DD0* std::vector<Table_140603DD0>::_Umove(Table_140603DD0* pFirst, Table_140603DD0* pLast, Table_140603DD0* pTo) { return (Table_140603DD0*)sub_00000001405D0D60(nullptr, (Table_140603DD0*)(pFirst), (Table_140603DD0*)(pLast), (Table_140603DD0*)(pTo)); }
+template<> __forceinline Table_140603DD0* std::vector<Table_140603DD0>::_Umove(Table_140603DD0* pFirst, Table_140603DD0* pLast, Table_140603DD0* pTo) { return (Table_140603DD0*)sub_00000001405D0D60(nullptr, (Value_1405C69E0*)(pFirst), (Value_1405C69E0*)(pLast), (Value_1405C69E0*)(pTo)); }
 template<> __forceinline void std::vector<Table_140603DD0>::_Umove_if_noexcept(Table_140603DD0* pFirst, Table_140603DD0* pLast, Table_140603DD0* pTo) 
 {
     std::_Uninitialized_backout_al<std::allocator<Table_140603DD0>> tBackout{pTo, _Getal()};

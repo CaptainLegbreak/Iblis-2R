@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140603DD0",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Buckets_140603DD0::Buckets_140603DD0, Table_140603DD0::Table_140603DD0, UTable_140603DD0::?$allocator::allocate, UTable_140603DD0::?$allocator::max_size, UTable_140603DD0::V?$allocator::?$_Normal_allocator_traits::max_size, construct, UTable_140603DD0::?$vector::max_size, UTable_140603DD0::?$vector::capacity, UTable_140603DD0::?$vector::_Umove, UTable_140603DD0::?$vector::_Umove_if_noexcept, UTable_140603DD0::?$vector::_Calculate_growth, UTable_140603DD0::?$vector::_Change_array, UTable_140603DD0::?$vector::_Getal, UTable_140603DD0::?$vector::_Getal, UTable_140603DD0::V?$allocator::?$_Compressed_pair::_Get_first, UTable_140603DD0::V?$allocator::?$_Compressed_pair::_Get_first, UTable_140603DD0::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UTable_140603DD0::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UTable_140603DD0::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, construct, _Destroy_range, min, _Unfancy, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140603DD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x117",
+   "callee": "0x00000001405C6900",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x136",
+   "callee": "0x00000001405D0D60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x148",
+   "callee": "0x00000001405D0D60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c00af1de04c3cf1000547766eae6fbb44a78b3d0c247699f1d169370f3ad3af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:31:40",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-22 23:16:23",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
