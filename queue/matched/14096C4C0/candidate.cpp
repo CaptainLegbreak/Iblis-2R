@@ -137,7 +137,7 @@ struct Callback
 };
 
 struct Shared_1408437D0;
-struct Array_1408437D0
+struct OwnerArray_140844020
 {
     Shared_1408437D0** pData;         // 0x00
     unsigned long long nCount;        // 0x08
@@ -145,7 +145,7 @@ struct Array_1408437D0
     Shared_1408437D0* const* begin() const { return pData; }
     Shared_1408437D0* const* end() const { return pData + nCount; }
 };
-void sub_00000001408437D0(Array_1408437D0* pArray, Shared_1408437D0* const& pValue);   // 0x00000001408437D0
+void sub_00000001408437D0(OwnerArray_140844020* pArray, Shared_1408437D0* const& pValue);   // 0x00000001408437D0
 struct Table_1409790C0;
 struct List_1409790C0;
 List_1409790C0* sub_00000001409790C0(Table_1409790C0* pThis, const int* pKey);   // 0x00000001409790C0
@@ -179,7 +179,7 @@ struct PropertyTable
 // Puts each value it is given at the end of an array.
 struct BackInserter
 {
-    Array_1408437D0* pList;
+    OwnerArray_140844020* pList;
     void Put(Shared_1408437D0* const& p) { sub_00000001408437D0(pList, p); }
 };
 template <class I, class O> inline void Copy(I pFirst, I pLast, O tTo)
@@ -210,14 +210,14 @@ struct Element
     Look tLook;                    // 0xFC
 
     Element& AddStyle(void* pName) { return *sub_0000000140969800(this, pName); }
-    Element& AddClasses(const Array_1408437D0& tClasses)
+    Element& AddClasses(const OwnerArray_140844020& tClasses)
     {
         AddToList(10, tClasses.begin(), tClasses.end());
         return *this;
     }
     void AddToList(int nKind, Shared_1408437D0* const* pFirst, Shared_1408437D0* const* pLast)
     {
-        Array_1408437D0* const pList = (Array_1408437D0*)sub_00000001409790C0((Table_1409790C0*)aClassTable, &nKind);
+        OwnerArray_140844020* const pList = (OwnerArray_140844020*)sub_00000001409790C0((Table_1409790C0*)aClassTable, &nKind);
         Copy(pFirst, pLast, BackInserter{ pList });
     }
     Element& SetLook(const Look& t)
@@ -245,7 +245,7 @@ struct Owner_1409698A0
 struct AddElement   // a closure
 {
     Owner_1409698A0* pOwner;            // 0x00
-    const Array_1408437D0* pClasses;    // 0x08
+    const OwnerArray_140844020* pClasses;    // 0x08
     const Look* pLook;                  // 0x10
     const float* pValue;                // 0x18
 

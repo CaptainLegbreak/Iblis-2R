@@ -16,7 +16,8 @@ extern const void* const g_00000001417B91B8[];   // 0x00000001417B91B8
 void sub_00000001407EEF60(void* pUnused, void* pFirst, void* pSecond, void* pThird);   // 0x00000001407EEF60
 
 struct Object_140FBB530;
-long long sub_0000000140FB9E20(Object_140FBB530* pObject);   // 0x0000000140FB9E20
+struct ClassInfo;
+ClassInfo* sub_0000000140FB9E20(char* pObject);   // 0x0000000140FB9E20
 
 struct Pair_140FBB530
 {
@@ -54,7 +55,7 @@ Object_140FBB530* sub_0000000140FBB530(Object_140FBB530* pThis)
     {
         long long nHandle = sub_0000000140FB9DC0();
         if (!nHandle)
-            nHandle = sub_0000000140FB9E20(pThis);
+            nHandle = ((long long)sub_0000000140FB9E20((char*)pThis));
         sub_00000001407EEF60(nullptr, (void*)nHandle, (void*)g_0000000141E0F098, pThis);
     }
     pThis->tCounts.nFirst = 0;

@@ -11,30 +11,30 @@ struct Item_1407245B0
     virtual void Reset();
 };
 
-struct RepeatedPtrField_14110CA40
+struct List_1407245B0
 {
-    void MergeFrom(const RepeatedPtrField_14110CA40& other);   // 0x000000014110CA40
+    void MergeFrom(const List_1407245B0& other);   // 0x000000014110CA40
     Item_1407245B0** ppItems;   // 0x00
     int nCount;                 // 0x08
     int nUnk0C;                 // 0x0C
     int nUnk10;                 // 0x10
 
-    RepeatedPtrField_14110CA40()
+    List_1407245B0()
         : ppItems(nullptr), nCount(0), nUnk0C(0), nUnk10(0)
     {
     }
 
-    RepeatedPtrField_14110CA40& operator=(const RepeatedPtrField_14110CA40& tOther);
+    List_1407245B0& operator=(const List_1407245B0& tOther);
 };
 
-void sub_00000001407245B0(RepeatedPtrField_14110CA40* pThis);   // 0x00000001407245B0
+void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
 
-inline RepeatedPtrField_14110CA40& RepeatedPtrField_14110CA40::operator=(const RepeatedPtrField_14110CA40& tOther)
+inline List_1407245B0& List_1407245B0::operator=(const List_1407245B0& tOther)
 {
     if (&tOther != this)
     {
         sub_00000001407245B0(this);
-        this->MergeFrom(*(const RepeatedPtrField_14110CA40*)(&tOther));
+        this->MergeFrom(*(const List_1407245B0*)(&tOther));
     }
     return *this;
 }
@@ -55,7 +55,7 @@ struct Message_000000014111E7C0
 {
     Tagged_000000014111E7C0 tObject;        // 0x00
     char aUnk08[0x28 - 0x08];
-    RepeatedPtrField_14110CA40 tList;                   // 0x28
+    List_1407245B0 tList;                   // 0x28
 
     Message_000000014111E7C0(const Message_000000014111E7C0& tOther);
 };

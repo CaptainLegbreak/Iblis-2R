@@ -2,7 +2,7 @@
 #include <cstring>
 
 struct sub_0000000140BC7BB0_Allocator;
-struct sub_0000000140BC7BB0_Object
+struct Pool_140BC7C00
 {
     sub_0000000140BC7BB0_Allocator* pAllocator;      // +0x00
     char _unk0x08[0x70];
@@ -25,14 +25,14 @@ struct Entry_140B55F50
 struct Owner_140B55F50
 {
     char unk0x00[0x30];
-    sub_0000000140BC7BB0_Object tEntryPool; // 0x30
+    Pool_140BC7C00 tEntryPool; // 0x30
     char unk0xC8[0xF0 - 0xC8];
     char* pShared;                          // 0xF0
     char unk0xF8[0x178 - 0xF8];
     int nEntries;                           // 0x178
 };
 
-void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object* pPool);   // 0x0000000140BC8000
+void* sub_0000000140BC8000(Pool_140BC7C00* pPool);   // 0x0000000140BC8000
 void* sub_0000000140B32460(void* pArena, unsigned int nSize);   // 0x0000000140B32460
 
 // Allocates an entry, copies the payload into the shared arena and counts it.

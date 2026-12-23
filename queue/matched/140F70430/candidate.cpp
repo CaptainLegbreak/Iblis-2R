@@ -13,7 +13,8 @@ extern long long g_0000000141E0EE80;   // 0x0000000141E0EE80
 extern const char g_00000001417B1788[];   // 0x00000001417B1788
 
 void sub_00000001407EEF60(void* pUnused, void* pFirst, void* pSecond, void* pThird);   // 0x00000001407EEF60
-long long sub_0000000140F6F720(void* pObject);   // 0x0000000140F6F720
+struct ClassInfo;
+ClassInfo* sub_0000000140F6F720(char* pObject);   // 0x0000000140F6F720
 
 inline bool IsTrackerActive()
 {
@@ -32,7 +33,7 @@ struct Registered_140F70430
         {
             long long nKey = g_0000000141E0EE78;
             if (!nKey)
-                nKey = sub_0000000140F6F720(this);
+                nKey = ((long long)sub_0000000140F6F720((char*)this));
             sub_00000001407EEF60(nullptr, (void*)nKey, (void*)g_0000000141E0EE80, this);
         }
     }

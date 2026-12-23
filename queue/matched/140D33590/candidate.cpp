@@ -34,17 +34,17 @@ struct Box_140D33590
         }
     }
 };
-struct Item_140C20380
+struct Entry_140C21060
 {
     Box_140D33590 tName;                            // 0x00
     Box_140D33590 tText;                            // 0x28
     char a50[0x30];                         // 0x50
 };
-Item_140C20380* sub_0000000140C21060(const Item_140C20380* pFirst, const Item_140C20380* pLast, Item_140C20380* pTo);   // 0x0000000140C21060
+Entry_140C21060* sub_0000000140C21060(Entry_140C21060* pFirst, Entry_140C21060* pLast, Entry_140C21060* pTo);   // 0x0000000140C21060
 
 struct Vector_140D33590
 {
-    Item_140C20380* pData;                            // 0x00
+    Entry_140C21060* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
@@ -55,10 +55,10 @@ struct Vector_140D33590
         void* (*const pAllocate)(IMemory_140D33590*, unsigned long long, unsigned long long) = (*reinterpret_cast<MemoryTable_140D33590**>(pMemory))->pAllocate;
         return pAllocate(pMemory, nBytes, nAlignment);
     }
-    static __forceinline void DestroyRange(Item_140C20380* p, Item_140C20380* pEnd)
+    static __forceinline void DestroyRange(Entry_140C21060* p, Entry_140C21060* pEnd)
     {
         for (; p != pEnd; ++p)
-            p->~Item_140C20380();
+            p->~Entry_140C21060();
     }
     __forceinline void Reserve(unsigned long long nWanted)
     {
@@ -68,8 +68,8 @@ struct Vector_140D33590
             if (nNew < nWanted)
                 nNew = nWanted;
             nCapacity = nNew;
-            Item_140C20380* const pNew = static_cast<Item_140C20380*>(Allocate(nNew * sizeof(Item_140C20380), 16));
-            sub_0000000140C21060(pData, pData + nSize, pNew);
+            Entry_140C21060* const pNew = static_cast<Entry_140C21060*>(Allocate(nNew * sizeof(Entry_140C21060), 16));
+            sub_0000000140C21060((Entry_140C21060*)pData, (Entry_140C21060*)(pData + nSize), pNew);
             DestroyRange(pData, pData + nSize);
             if (!bNotOwned)
             {

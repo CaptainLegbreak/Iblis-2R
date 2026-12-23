@@ -53,8 +53,8 @@ struct Function_1411104F0
     }
 };
 
-struct Message_1411E71B0;
-void sub_00000001411E71B0(Message_1411E71B0* pMember);   // 0x00000001411E71B0
+struct Owner_1411E7E30;
+void sub_00000001411E71B0(Owner_1411E7E30* pThis);   // 0x00000001411E71B0
 
 struct Object_1411104F0
 {
@@ -70,7 +70,7 @@ struct Object_1411104F0
 Object_1411104F0* sub_00000001411104F0(Object_1411104F0* pObject, unsigned int nFlags)
 {
     pObject->tCallback.~Function_1411104F0();
-    sub_00000001411E71B0(reinterpret_cast<Message_1411E71B0*>(pObject->tMember));
+    sub_00000001411E71B0(reinterpret_cast<Owner_1411E7E30*>(pObject->tMember));
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

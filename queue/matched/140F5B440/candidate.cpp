@@ -11,7 +11,8 @@ extern long long g_0000000141E0ED50;   // 0x0000000141E0ED50
 extern long long g_0000000141E0ED70;   // 0x0000000141E0ED70
 extern void* g_00000001417B08B8[];   // 0x00000001417B08B8
 void sub_00000001407EEF60(void* pUnused, void* pFirst, void* pSecond, void* pThird);   // 0x00000001407EEF60
-long long sub_0000000140F5B0B0(void* pObject);   // 0x0000000140F5B0B0
+struct ClassInfo;
+ClassInfo* sub_0000000140F5B0B0(char* pObject);   // 0x0000000140F5B0B0
 
 struct Owner_F5B7C0;
 struct Guard_140F5B440 { long volatile* pLock; };
@@ -50,7 +51,7 @@ struct Registered_140F5B440
         {
             long long nKey = g_0000000141E0ED50;
             if (!nKey)
-                nKey = sub_0000000140F5B0B0(this);
+                nKey = ((long long)sub_0000000140F5B0B0((char*)this));
             sub_00000001407EEF60(nullptr, (void*)nKey, (void*)g_0000000141E0ED70, this);
         }
     }

@@ -1,15 +1,15 @@
 // Marks, in the top bits of each entry of a list of triangles, which of four rectangles the triangle touches, and counts them.
 #include <xmmintrin.h>
-struct Vec4_1410CF300
+struct Box_1410CD970
 {
     float a[4];
 };
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-struct Vec2_1410CF300
+struct Vector2_1410CD970
 {
     float x, y;
 };
-bool sub_00000001410CD970(const Vec2_1410CF300* p0, const Vec2_1410CF300* p1, const Vec2_1410CF300* p2, const Vec4_1410CF300* pBox);   // 0x00000001410CD970
+bool sub_00000001410CD970(const Vector2_1410CD970* pA, const Vector2_1410CD970* pB, const Vector2_1410CD970* pC, const Box_1410CD970* pBox);   // 0x00000001410CD970
 
 // A four float vector; its empty constructor is a function of its own.
 struct Vector_1410CF300
@@ -50,7 +50,7 @@ struct Four_1410CF300
 };
 
 // 0x00000001410CF300
-void sub_00000001410CF300(const Rect_1410CF300* pRects, const unsigned int* pIndices, List_1410CF300* pList, const Vec2_1410CF300* const* ppVertices, unsigned int nMask, int* pCounts)
+void sub_00000001410CF300(const Rect_1410CF300* pRects, const unsigned int* pIndices, List_1410CF300* pList, const Vector2_1410CD970* const* ppVertices, unsigned int nMask, int* pCounts)
 {
     Vector_1410CF300 aBoxes[4][2];
     const Box_1410CF300* const pBoxes = (const Box_1410CF300*)pRects;
@@ -66,14 +66,14 @@ void sub_00000001410CF300(const Rect_1410CF300* pRects, const unsigned int* pInd
     {
         const unsigned int nEntry = pList->pEntries[i] & 0xF0FFFFFF;
         const unsigned int nFirst = ((nEntry * 2) & nMask) + nEntry;
-        const Vec2_1410CF300* const pVertices = *ppVertices;
-        const Vec2_1410CF300* const p0 = &pVertices[pIndices[nFirst]];
-        const Vec2_1410CF300* const p1 = &pVertices[pIndices[nFirst + 1]];
-        const Vec2_1410CF300* const p2 = &pVertices[pIndices[nFirst + 2]];
+        const Vector2_1410CD970* const pVertices = *ppVertices;
+        const Vector2_1410CD970* const p0 = &pVertices[pIndices[nFirst]];
+        const Vector2_1410CD970* const p1 = &pVertices[pIndices[nFirst + 1]];
+        const Vector2_1410CD970* const p2 = &pVertices[pIndices[nFirst + 2]];
         unsigned int nBits = 0;
         for (unsigned int j = 0; j < 4; ++j)
         {
-            const unsigned int bHit = sub_00000001410CD970(p0, p1, p2, (const Vec4_1410CF300*)aBoxes[j]);
+            const unsigned int bHit = sub_00000001410CD970(p0, p1, p2, (const Box_1410CD970*)aBoxes[j]);
             pCounts[j] += bHit;
             nBits |= bHit << (j + 24);
         }

@@ -50,7 +50,7 @@ struct RefCount_1413A9210
 };
 
 // A response: its connection, the weak reference to whoever waits on it, and whether it has been started.
-struct Object_1413A3390
+struct Stream_1413A34F0
 {
     Connection_1413A9210* pConnection;      // 0x00
     void* pTarget;                          // 0x08
@@ -75,10 +75,10 @@ struct Range_1413A3400
     void* pEnd;                             // 0x08
 };
 
-void SendHeaders(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
+void SendHeaders(Stream_1413A34F0* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
 void sub_0000000140095510(Desc_1413A3390* pDesc);   // 0x0000000140095510
 // iblis: differs the hash table's destructor: only the table is passed here
-void sub_00000001413A3400(Object_1413A3390* pObject, Range_1413A3400* pRange);   // 0x00000001413A3400
+void sub_00000001413A3400(Stream_1413A34F0* pObject, Range_1413A3400* pRange);   // 0x00000001413A3400
 struct Owner_1413A3470;
 void sub_00000001413A3470(Owner_1413A3470* pOwner);   // 0x00000001413A3470
 // iblis: differs the response, whose weak reference it locks
@@ -86,7 +86,7 @@ void sub_00000001413A3470(Owner_1413A3470* pOwner);   // 0x00000001413A3470
 struct Request_1413A9210
 {
     char pad00[0x10];
-    Object_1413A3390 tResponse;             // 0x10
+    Stream_1413A34F0 tResponse;             // 0x10
 };
 
 // Finishes the request: restarts the connection's idle timer, answers 204 "No Content" when nothing was sent, tells
@@ -94,7 +94,7 @@ struct Request_1413A9210
 // 0x00000001413A9210
 void sub_00000001413A9210(Request_1413A9210* pThis)
 {
-    Object_1413A3390* pResponse = &pThis->tResponse;
+    Stream_1413A34F0* pResponse = &pThis->tResponse;
     if (char* pTimer = pResponse->pConnection->pTimer)
         reinterpret_cast<Handle_14131F350*>(pTimer + 0xC0)->Restart();
     if (!pResponse->bReady)

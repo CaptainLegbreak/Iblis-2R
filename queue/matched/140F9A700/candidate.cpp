@@ -4,10 +4,10 @@ typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
-struct Handle_1409B2840;
-void sub_00000001409B2840(Handle_1409B2840* pHandle);   // 0x00000001409B2840
+struct Handle_0000000140FA82B0;
+void sub_00000001409B2840(Handle_0000000140FA82B0* pHandle);   // 0x00000001409B2840
 struct Holder_140F9BD20;
-void sub_0000000140F9BD20(Holder_140F9BD20* pHolder); // 0x0000000140F9BD20
+void sub_0000000140F9BD20(Handle_0000000140FA82B0* pHolder);   // 0x0000000140F9BD20
 struct Object_0000000140FA2F70;
 void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F70
 extern const char g_00000001417B6730[];   // 0x00000001417B6730
@@ -80,8 +80,8 @@ void sub_0000000140F9A700(Object_140F9A700* pThis)
     pThis->t1D0.~Ref_140F9A700();
     pThis->t1C8.~Ref_140F9A700();
     pThis->t1C0.~Ref_140F9A700();
-    sub_00000001409B2840((Handle_1409B2840*)pThis->t1A0);
-    sub_0000000140F9BD20((Holder_140F9BD20*)pThis->t190);
+    sub_00000001409B2840((Handle_0000000140FA82B0*)pThis->t1A0);
+    sub_0000000140F9BD20((Handle_0000000140FA82B0*)((Holder_140F9BD20*)pThis->t190));
     pThis->t160.~Ref_140F9A700();
     pThis->t148.~Ref_140F9A700();
     sub_0000000140FA2F70((Object_0000000140FA2F70*)pThis);

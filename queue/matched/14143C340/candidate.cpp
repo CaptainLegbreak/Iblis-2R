@@ -9,12 +9,12 @@ void sub_000000014143BBC0(Tagged_000000014143BBC0* pThis);   // 0x000000014143BB
 
 extern void* g_0000000141812E48[];   // 0x0000000141812E48
 
-struct Check_14143C3F0;
+struct Context_14143C4B0;
 
 // What the callback captures: the check and the addresses of the two other arguments.
 struct Capture_14143C340
 {
-    Check_14143C3F0* pThis;
+    Context_14143C4B0* pThis;
     void** ppArg;
     unsigned char* pFlag;
 };
@@ -59,11 +59,11 @@ struct Function_14143C3F0
     }
 };
 
-int sub_000000014143C3F0(Check_14143C3F0* pThis, Function_14143C3F0* pCallback);   // 0x000000014143C3F0
+int sub_000000014143C3F0(Context_14143C4B0* pThis, Function_14143C3F0* pCallback);   // 0x000000014143C3F0
 
 // Runs the check with a callback bound to this call's other two arguments.
 // 0x000000014143C340
-int sub_000000014143C340(Check_14143C3F0* pThis, void* pArg, unsigned char nFlag)
+int sub_000000014143C340(Context_14143C4B0* pThis, void* pArg, unsigned char nFlag)
 {
     Capture_14143C340 tCapture = { pThis, &pArg, &nFlag };
     Function_14143C3F0 tCallback(tCapture);

@@ -219,10 +219,10 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_1412AC140;
-struct Sub_141208690_2;
-struct Message_141208690;
+struct Sub_141134690;
+struct Message_141134690;
 struct Message_14127ADD0;
-Sub_141208690_2* mutable_field2(Message_141208690* pThis);   // 0x0000000141134690
+Sub_141134690* mutable_field2(Message_141134690* pThis);   // 0x0000000141134690
 bool sub_0000000141282640(CodedInput_14122C5C0* input, Message_14127ADD0* value);   // 0x0000000141282640
 
 // A generated protobuf message (2.x).
@@ -233,7 +233,7 @@ struct Message_1412AC140
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
     unsigned long long nField1;   // 0x18
-    Sub_141208690_2* pField2;   // 0x20
+    Sub_141134690* pField2;   // 0x20
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };
@@ -269,7 +269,7 @@ bool Message_1412AC140::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_0000000141282640(input, reinterpret_cast<Message_14127ADD0*>(mutable_field2(reinterpret_cast<Message_141208690*>(this)))));
+                DO_(sub_0000000141282640(input, reinterpret_cast<Message_14127ADD0*>(mutable_field2(reinterpret_cast<Message_141134690*>(this)))));
             }
             else
             {

@@ -64,8 +64,8 @@ struct Delegate_140FB5CD0
 };
 void sub_00000001409443A0(void* pListeners, Delegate_140FB5CD0* pDelegate); // 0x00000001409443A0
 void sub_0000000140FBE220();                                                // 0x0000000140FBE220
-struct Holder_140F9BD20;
-void sub_0000000140F9BD20(Holder_140F9BD20* pHolder); // 0x0000000140F9BD20
+struct Handle_0000000140FA82B0;
+void sub_0000000140F9BD20(Handle_0000000140FA82B0* pHolder);   // 0x0000000140F9BD20
 
 struct Source_140FBE0E0
 {
@@ -78,7 +78,7 @@ struct Holder_140FBE0E0
 
     __forceinline ~Holder_140FBE0E0()
     {
-        sub_0000000140F9BD20((Holder_140F9BD20*)this);
+        sub_0000000140F9BD20((Handle_0000000140FA82B0*)this);
     }
 };
 

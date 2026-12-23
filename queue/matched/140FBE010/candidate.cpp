@@ -25,8 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-struct Handle_1409B2840;
-void sub_00000001409B2840(Handle_1409B2840* pMember);   // 0x00000001409B2840
+struct Handle_0000000140FA82B0;
+void sub_00000001409B2840(Handle_0000000140FA82B0* pHandle);   // 0x00000001409B2840
 struct Holder_140F15D10;
 void sub_0000000140F15D10(Holder_140F15D10* pMember);   // 0x0000000140F15D10
 
@@ -35,7 +35,7 @@ void sub_0000000140F15D10(Holder_140F15D10* pMember);   // 0x0000000140F15D10
 // 0x0000000140FBE010
 void* sub_0000000140FBE010(void* pObject, unsigned int nFlags)
 {
-    sub_00000001409B2840(reinterpret_cast<Handle_1409B2840*>(reinterpret_cast<char*>(pObject) + 0x30));
+    sub_00000001409B2840(reinterpret_cast<Handle_0000000140FA82B0*>(reinterpret_cast<char*>(pObject) + 0x30));
     sub_0000000140F15D10(reinterpret_cast<Holder_140F15D10*>(pObject));
     if (nFlags & 1)
     {

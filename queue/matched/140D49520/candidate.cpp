@@ -32,7 +32,8 @@ Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetType* sub_00000001406C5290();   // 0x00000001406C5290
 int sub_0000000140D495B0();   // 0x0000000140D495B0
 bool sub_000000014008C7B0();   // 0x000000014008C7B0
-void sub_0000000140D49310(Widget* pPanel, bool bValue);   // 0x0000000140D49310
+struct Panel_140D43D70;
+void sub_0000000140D49310(Panel_140D43D70* pThis, bool bUpsell);   // 0x0000000140D49310
 
 static __forceinline bool IsLocked() { bool r = true; if (sub_0000000140D495B0() == 7) r = sub_000000014008C7B0(); return r; }
 // Finds a descendant by name and returns it only if it is of the given type.
@@ -56,5 +57,5 @@ static inline Widget* FindTyped_140D49520(Widget* pRoot, const char* szName)
 // 0x0000000140D49520
 void sub_0000000140D49520(Widget* pThis)
 {
-    bool b; if (FindTyped_140D49520<sub_00000001406C5290>(pThis, "GameVersionDropdown")) b = !IsLocked(); else b = false; sub_0000000140D49310(pThis, b);
+    bool b; if (FindTyped_140D49520<sub_00000001406C5290>(pThis, "GameVersionDropdown")) b = !IsLocked(); else b = false; sub_0000000140D49310((Panel_140D43D70*)pThis, b);
 }

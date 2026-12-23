@@ -277,9 +277,9 @@ struct Client_141115390
     Services_141115390* pServices;              // 0xB8
     char tContext[8];                           // 0xC0
 };
-struct String_14124AA50;
+struct String_14120A9B0;
 struct IMessage_14124AA50;
-void sub_000000014124AA50(unsigned int nConnection, const String_14124AA50& sTarget, const IMessage_14124AA50* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014124AA50
+void sub_000000014124AA50(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_14124AA50* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014124AA50
 
 struct Owner_141115390
 {
@@ -322,6 +322,6 @@ void Owner_141115390::sub_0000000141115390(unsigned long long nId, Payload_14138
     tRequest.set_18(nId);
     {
         Payload_1413832F0 tJob((CallImpl_141115390*)nullptr, Call_141115390(tRequest, static_cast<Payload_1413832F0&&>(tCallback), this));
-        sub_000000014124AA50(pClient->pServices->pService->nId, *(const String_14124AA50*)pClient->tContext, (const IMessage_14124AA50*)&tRequest, *(const Payload_1413832F0*)(&tJob));
+        sub_000000014124AA50(pClient->pServices->pService->nId, *(const String_14120A9B0*)pClient->tContext, (const IMessage_14124AA50*)&tRequest, *(const Payload_1413832F0*)(&tJob));
     }
 }

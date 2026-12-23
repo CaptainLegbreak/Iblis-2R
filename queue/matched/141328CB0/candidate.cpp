@@ -5,9 +5,9 @@ struct D2FileTimeStrc{unsigned long dwLowDateTime,dwHighDateTime;};
 union ULARGE_INTEGER{struct{unsigned long LowPart,HighPart;};unsigned long long QuadPart;};
 typedef void(*D2GetSystemTimeFn)(D2FileTimeStrc*);
 extern D2GetSystemTimeFn g_0000000141D1CA40; // 0x0000000141D1CA40
-struct Text_141326770;
+struct View_140D3D990;
 struct Value_1413269B0;
-void sub_00000001413269B0(const Text_141326770* pText, Value_1413269B0* pValue);   // 0x00000001413269B0
+void sub_00000001413269B0(const View_140D3D990* pText, Value_1413269B0* pValue);   // 0x00000001413269B0
 inline long long Nanoseconds_141328CB0()
 {
     D2FileTimeStrc ft;
@@ -20,7 +20,7 @@ inline long long Nanoseconds_141328CB0()
 inline double ReadStart_141328CB0(void* pSource)
 {
     double dStart = 0.0;
-    sub_00000001413269B0((const Text_141326770*)pSource, (Value_1413269B0*)&dStart);
+    sub_00000001413269B0((const View_140D3D990*)pSource, (Value_1413269B0*)&dStart);
     return dStart;
 }
 struct State_141328CB0

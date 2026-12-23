@@ -143,7 +143,8 @@ struct Callback_1413AC020
     void* aData[5];
     Callback_1413AC020(const Callback_1413AC020& other);   // 0x000000014008D6F0
 };
-void sub_000000014112E340(void* pMember);   // 0x000000014112E340
+struct Handler_14112E340;
+void sub_000000014112E340(Handler_14112E340* pHandler);   // 0x000000014112E340
 // The function object: a callable and an owner, locked while it is copied.
 struct Handler_1413AC020
 {
@@ -158,7 +159,7 @@ struct Handler_1413AC020
         if (p && !p->IncrementIfNonZero())
             pObject = nullptr;
     }
-    __forceinline ~Handler_1413AC020() { sub_000000014112E340(this); }
+    __forceinline ~Handler_1413AC020() { sub_000000014112E340((Handler_14112E340*)this); }
 };
 template <> void Callable_1413AC020<Handler_1413AC020>::Destroy(int nFlags);   // 0x00000001413AC810
 template <> void Callable_1413AC020<Handler_1413AC020>::Invoke();   // 0x00000001413AC750

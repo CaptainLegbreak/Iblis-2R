@@ -1,6 +1,6 @@
 // Under the owner's lock, finds the entry for a 64-bit id in the owner's hash map and adds a range of values to the
 // entry's object, which is set up with kind 0xC8 first when it isn't ready yet.
-struct Stream_1413A34F0
+struct Object_1413A3390
 {
     char _unk0x00[0x20];
     bool bReady;                            // 0x20
@@ -17,15 +17,15 @@ struct Desc_1413A3390
     Desc_1413A3390() { fScale = 1.0f; pSecond = 0; pFirst = 0; nStride = 8; }
 };
 
-void SendHeaders(Stream_1413A34F0* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
+void SendHeaders(Object_1413A3390* pObject, int nKind, Desc_1413A3390* pDesc);   // 0x00000001413A3200
 void sub_0000000140095510(Desc_1413A3390* pDesc);   // 0x0000000140095510
 // iblis: differs the hash table's destructor: only the table is passed here
-void sub_00000001413A34F0(Stream_1413A34F0* pThis, const char* pText, unsigned long long nLength);   // 0x00000001413A34F0
+void sub_00000001413A34F0(Object_1413A3390* pThis, const char* pText, unsigned long long nLength);   // 0x00000001413A34F0
 
 struct Target_14138BAF0
 {
     char pad00[0x20];
-    Stream_1413A34F0* pObject;          // 0x20
+    Object_1413A3390* pObject;          // 0x20
 };
 
 struct Node_14138BAF0
@@ -82,7 +82,7 @@ void Owner_14138BAF0::sub_000000014138BAF0(unsigned long long nId, void* pBegin,
         Node_14138BAF0** ppLink = FindLink(&ppBuckets[HashKey(nId) & (nBucketCount - 1)], nId);
         if (Node_14138BAF0* pNode = *ppLink)
         {
-            Stream_1413A34F0* pObject = pNode->pTarget->pObject;
+            Object_1413A3390* pObject = pNode->pTarget->pObject;
             if (!pObject->bReady)
             {
                 Desc_1413A3390 desc;

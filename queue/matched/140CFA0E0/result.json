@@ -31,6 +31,16 @@
     "type Target_0000000140CFA0E0 -> Widget_689120"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

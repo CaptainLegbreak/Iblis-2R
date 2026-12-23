@@ -127,8 +127,8 @@ struct Packet_141343FE0
     __forceinline Packet_141343FE0(const void* p, int n) : pData(p), pOwned(nullptr), nSize(n), nUsed(0), nFlags(0) {}
     __forceinline ~Packet_141343FE0() { sub_0000000140BB4BD0()->Free(pOwned); }
 };
-struct Socket_141343FE0;
-int sub_000000014081E080(Socket_141343FE0* pSocket, Packet_141343FE0* pPacket);   // 0x000000014081E080
+struct Probe_14081E080;
+int sub_000000014081E080(Probe_14081E080* pThis, void* pArg);   // 0x000000014081E080
 struct Write_141343FE0
 {
     char pad00[0x10];
@@ -137,17 +137,17 @@ struct Write_141343FE0
     char pad1C[0xC];
     Slot_141343FE0 tCallback;              // 0x28
 
-    int Run(Socket_141343FE0* pSocket);
+    int Run(Probe_14081E080* pSocket);
 };
 // Writes the data to the socket; a failure is logged and handed to the callback. Returns the socket error.
 // 0x0000000141343FE0
-int Write_141343FE0::Run(Socket_141343FE0* pSocket)
+int Write_141343FE0::Run(Probe_14081E080* pSocket)
 {
     WSASetLastError(0);
     int nResult;
     {
         Packet_141343FE0 tPacket(pData, nSize);
-        nResult = sub_000000014081E080(pSocket, &tPacket);
+        nResult = sub_000000014081E080(pSocket, (void*)&tPacket);
     }
     if (nResult)
     {

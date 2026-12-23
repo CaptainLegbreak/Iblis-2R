@@ -76,13 +76,13 @@ struct Function_140C11570
     }
 };
 
-struct Tree_140C17E10;
-void sub_0000000140C17E10(Tree_140C17E10* pTree);   // 0x0000000140C17E10
+struct Tree_140C17F60;
+void sub_0000000140C17E10(Tree_140C17F60* pTree);   // 0x0000000140C17E10
 struct Values_140C11570
 {
     void* pRoot;                            // 0x00
     char aRest[0x20];
-    ~Values_140C11570() { sub_0000000140C17E10((Tree_140C17E10*)this); }
+    ~Values_140C11570() { sub_0000000140C17E10((Tree_140C17F60*)this); }
 };
 struct Node_140C17FD0;
 void sub_0000000140C17FD0(void* pTree, Node_140C17FD0* pNode);   // 0x0000000140C17FD0

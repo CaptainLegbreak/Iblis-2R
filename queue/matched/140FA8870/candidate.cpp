@@ -35,8 +35,8 @@ struct Guard_14093E9A0;
 struct SharedLock_14093E9A0;
 Guard_14093E9A0* sub_000000014093E9A0(Guard_14093E9A0* pThis,SharedLock_14093E9A0* pLock);   // 0x000000014093E9A0
 void sub_00000001407E7E40(void* dest, const void* source, long long length);   // 0x00000001407E7E40
-struct List_1407FC010;
-void sub_00000001407FD730(List_1407FC010* self);   // 0x00000001407FD730
+struct Table_140F3DD50;
+void sub_00000001407FD730(Table_140F3DD50* self);   // 0x00000001407FD730
 void sub_0000000140FA9DC0();   // 0x0000000140FA9DC0
 
 struct SpinGuard_140FA8870
@@ -108,7 +108,7 @@ struct Table_140FA8870
     void* unk0x00;
     Buffer_140FA8870 tBuffer;               // 0x08
 
-    __forceinline ~Table_140FA8870() { sub_00000001407FD730((List_1407FC010*)this); }
+    __forceinline ~Table_140FA8870() { sub_00000001407FD730((Table_140F3DD50*)this); }
 };
 
 struct Base_140FA8870

@@ -16,7 +16,8 @@ extern CRITICAL_SECTION g_0000000141EBB1C0;   // 0x0000000141EBB1C0
 extern int g_0000000141DEA0C8;   // 0x0000000141DEA0C8
 extern int g_0000000141D37F2C;   // 0x0000000141D37F2C
 
-void sub_0000000140F15BE0(void* pMember, int nTypeId, void* pArg);   // 0x0000000140F15BE0
+struct Table_0000000140F15BE0;
+bool sub_0000000140F15BE0(Table_0000000140F15BE0* pTable, unsigned int nIndex, void* pValue);   // 0x0000000140F15BE0
 
 struct Holder_140F47550
 {
@@ -37,5 +38,5 @@ void sub_0000000140F47550(Holder_140F47550* pThis, void* pArg)
         LeaveCriticalSection(&g_0000000141EBB1C0);
         nTypeId = g_0000000141D37F2C;
     }
-    sub_0000000140F15BE0(pMember, nTypeId, pArg);
+    sub_0000000140F15BE0((Table_0000000140F15BE0*)pMember, nTypeId, pArg);
 }

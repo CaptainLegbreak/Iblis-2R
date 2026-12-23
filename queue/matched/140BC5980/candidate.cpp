@@ -19,8 +19,8 @@ struct WideSpec_140BC5A90
     bool b34;                                       // 0x34
 };
 void sub_0000000140BC3D10(WideSpec_140BC5A90* pSpec, unsigned long long nValue, WideWriter_140BC5A90* pWriter);   // 0x0000000140BC3D10
-struct WideString_140A2CEF0;
-void sub_0000000140A2CBF0(WideString_140A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
+struct Array_A2CEF0;
+void sub_0000000140A2CBF0(Array_A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
 struct String_140BC5980
 {
     wchar_t* pData;
@@ -29,7 +29,7 @@ struct String_140BC5980
     wchar_t aBuffer[0x8];
     String_140BC5980(const wchar_t* pText, unsigned long long nLength)
     {
-        sub_0000000140A2CBF0(reinterpret_cast<WideString_140A2CEF0*>(this), pText, nLength);
+        sub_0000000140A2CBF0(reinterpret_cast<Array_A2CEF0*>(this), pText, nLength);
     }
 };
 extern "C" unsigned long long __cdecl wcslen(const wchar_t* pText);

@@ -32,13 +32,13 @@ struct Array_140B3C250
 };
 void sub_0000000140B3C250(Array_140B3C250* pArray, unsigned int nMinCapacity);   // 0x0000000140B3C250
 
-struct Rec140B1B2E0
+struct Array_140B1BA90
 {
     void* pOwner;          // +0x00
     long long nUnk8;       // +0x08
     long long nUnk10;      // +0x10
 };
-Rec140B1B2E0* sub_0000000140B1B2E0(Rec140B1B2E0* pRec, void* pOwner);   // 0x0000000140B1B2E0
+Array_140B1BA90* sub_0000000140B1B2E0(Array_140B1BA90* pRec, void* pOwner);   // 0x0000000140B1B2E0
 
 struct Reader_140B2E5D0
 {
@@ -69,7 +69,7 @@ struct Items_140B3B8A0 : Array_140B3C250
     }
 };
 
-struct Recs_140B3B8A0 : Rec140B1B2E0
+struct Recs_140B3B8A0 : Array_140B1BA90
 {
     Recs_140B3B8A0(Owner_0000000140B2E550* pOwnerIn) { sub_0000000140B1B2E0(this, pOwnerIn); }
 };

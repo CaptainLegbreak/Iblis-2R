@@ -12,7 +12,7 @@ struct Message_14141B290;
 struct CodedInputStream;
 bool sub_000000014141B290(Message_14141B290* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014141B290
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct Array_140A692E0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -20,7 +20,7 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 struct Message_141382CA0;
-Message_141382CA0* sub_0000000141382CA0(RepeatedPtrField_14015C740* pool);   // 0x0000000141382CA0
+Message_141382CA0* sub_0000000141382CA0(Array_140A692E0* pool);   // 0x0000000141382CA0
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -85,7 +85,7 @@ struct Message_141430980
     int _cached_size_;
     ::google::protobuf::string* field1_;
     ::google::protobuf::string* field2_;
-    RepeatedPtrField_14015C740 field3_;
+    Array_140A692E0 field3_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
     inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
     inline const ::google::protobuf::string& field1() const { return *field1_; }

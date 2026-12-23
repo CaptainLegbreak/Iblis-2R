@@ -15,8 +15,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct WideString_140A2CEF0;
-void sub_0000000140A2CBF0(WideString_140A2CEF0* pThis, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
+struct Array_A2CEF0;
+void sub_0000000140A2CBF0(Array_A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
 
 // A wide string with 16 characters of room in itself; the capacity's top bit marks that room.
 struct Entry_14150D2D0
@@ -41,7 +41,7 @@ struct Entry_14150D2D0
             other.pData[0] = 0;
         }
         else
-            sub_0000000140A2CBF0(reinterpret_cast<WideString_140A2CEF0*>(this), pOther, other.nSize);
+            sub_0000000140A2CBF0(reinterpret_cast<Array_A2CEF0*>(this), pOther, other.nSize);
     }
     ~Entry_14150D2D0()
     {

@@ -72,8 +72,8 @@ typedef FT_GlyphSlotRec_GD_FT* FT_GlyphSlot;
 
 void sub_00000001409D64C0(FT_GlyphSlot slot);   // 0x00000001409D64C0
 // iblis: differs FreeType ft_glyphslot_free_bitmap, called with the glyph slot record this unit names FT_GlyphSlotRec_GD_FT
-struct Decoder_00000001409D5AC0;
-void sub_00000001409D5AC0(Decoder_00000001409D5AC0* pThis);   // 0x00000001409D5AC0
+struct FT_GlyphLoaderRec_;
+void sub_00000001409D5AC0(FT_GlyphLoaderRec_* pThis);   // 0x00000001409D5AC0
 
 // FreeType FT_GlyphLoader_Done (ftgloadr.c)
 static inline void FT_GlyphLoader_Done(FT_GlyphLoader loader)
@@ -82,7 +82,7 @@ static inline void FT_GlyphLoader_Done(FT_GlyphLoader loader)
     {
         FT_Memory memory = loader->memory;
 
-        sub_00000001409D5AC0((Decoder_00000001409D5AC0*)loader);
+        sub_00000001409D5AC0((FT_GlyphLoaderRec_*)loader);
         FT_FREE(loader);
     }
 }

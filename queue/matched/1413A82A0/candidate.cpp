@@ -20,7 +20,7 @@ uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x00000001400
 struct Hash_1405BBDA0;
 struct Set_140086D30;
 void sub_0000000140086D30(Set_140086D30* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
-bool sub_0000000140095600(Hash_1405BBDA0* pHash);   // 0x0000000140095600
+bool sub_0000000140095600(Set_140086D30* pHash);   // 0x0000000140095600
 
 struct String_140CA9E50
 {
@@ -84,7 +84,7 @@ Value_1413A82A0* sub_00000001413A82A0(Map_1413A82A0* pMap, const String_140CA9E5
         new (&pNode->tValue) Value_1413A82A0();
         *ppBucket = pNode;
         ++pMap->nSize;
-        sub_0000000140095600(reinterpret_cast<Hash_1405BBDA0*>(pMap));
+        sub_0000000140095600((Set_140086D30*)(reinterpret_cast<Hash_1405BBDA0*>(pMap)));
         return &pNode->tValue;
     }
     return &pFound->tValue;

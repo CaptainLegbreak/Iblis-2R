@@ -173,9 +173,9 @@ template <> void Callable_141112790<Handler_141112790>::GetInfo(PayloadInfo_1400
 template <> void Callable_141112790<Handler_141112790>::MoveTo(void* pWhere);   // 0x000000014111D3C0
 template <> void Callable_141112790<Handler_141112790>::CopyTo(void* pWhere) const;   // 0x000000014111D3D0
 
-struct String_1412490D0;
+struct String_14120A9B0;
 struct IMessage_1412490D0;
-void sub_00000001412490D0(unsigned int nConnection, const String_1412490D0& sTarget, const IMessage_1412490D0* pRequest, const Payload_1413832F0& tCallback);   // 0x00000001412490D0
+void sub_00000001412490D0(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_1412490D0* pRequest, const Payload_1413832F0& tCallback);   // 0x00000001412490D0
 
 struct Connection_141112790
 {
@@ -222,6 +222,5 @@ struct Request_141112790
 void Session_141112790::sub_0000000141112790(Payload_1413832F0 tCallback)
 {
     Request_141112790 tRequest;
-    sub_00000001412490D0(pOwner->pNetwork->pConnection->nId, (const String_1412490D0&)pOwner->tTarget, (const IMessage_1412490D0*)&tRequest,
-        Payload_1413832F0(Handler_141112790(this, (const Message_000000014123D270&)tRequest, tCallback)));
+    sub_00000001412490D0(pOwner->pNetwork->pConnection->nId, (const String_14120A9B0&)pOwner->tTarget, (const IMessage_1412490D0*)&tRequest, Payload_1413832F0(Handler_141112790(this, (const Message_000000014123D270&)tRequest, tCallback)));
 }

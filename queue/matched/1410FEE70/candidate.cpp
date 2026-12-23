@@ -11,7 +11,10 @@ struct D2OuterStrc
     D2InnerStrc* pInner;                    // 0x28
 };
 
-void sub_000000014113C150(D2InnerStrc* pInner, int nValue);   // 0x000000014113C150
+struct Owner_14113C150
+{
+    void sub_000000014113C150(unsigned int nChannel);   // 0x000000014113C150
+};
 void sub_000000014113CDC0(D2InnerStrc* pInner, int nValue);   // 0x000000014113CDC0
 
 // 0x00000001410FEE70
@@ -21,7 +24,7 @@ void sub_00000001410FEE70(D2OuterStrc* pOuter, int nValue)
     bool bFlag = pInner->bFlag;
     pInner->nValue = nValue;
     if (bFlag)
-        sub_000000014113C150(pInner, nValue);
+        ((Owner_14113C150*)pInner)->sub_000000014113C150(nValue);
     else
         sub_000000014113CDC0(pInner, nValue);
 }

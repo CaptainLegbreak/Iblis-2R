@@ -49,8 +49,8 @@ struct LockGuard_140B3EC70
     }
 };
 
-struct Buffer_140B3ED60;
-char* sub_0000000140B3ED60(Buffer_140B3ED60* pBuffer, unsigned int nFirst, const void* pData, unsigned int nSecond);   // 0x0000000140B3ED60
+struct Array_1400E4190;
+char* sub_0000000140B3ED60(Array_1400E4190* pBuffer, unsigned int nOffset, const void* pSource, unsigned int nLength);   // 0x0000000140B3ED60
 
 class Object_140B3EC70
 {
@@ -86,7 +86,7 @@ bool Object_140B3EC70::Post(int nC8Value, void* pData, unsigned int nSecond, uns
         if (this)
             AddRef();
         nC8 = nC8Value;
-        sub_0000000140B3ED60((Buffer_140B3ED60*)tBuffer, nFirst, pEntry, nSecond);
+        sub_0000000140B3ED60((Array_1400E4190*)tBuffer, nFirst, pEntry, nSecond);
     }
     Release();
     return true;

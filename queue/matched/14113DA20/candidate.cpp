@@ -108,8 +108,8 @@ template <class T> inline OutStream& operator<<(OutStream& tStream, T* const& sz
 inline OutStream& operator<<(OutStream& tStream, unsigned long long nValue) { return *(OutStream*)sub_0000000140326880((OutStream_140326880*)&tStream, nValue); }
 struct Array_14005EAF0;
 void sub_000000014005EAF0(Array_14005EAF0* pArray);   // 0x000000014005EAF0
-struct Object_141142F20;
-void sub_0000000141142F20(Object_141142F20* pObject);   // 0x0000000141142F20
+struct FileBuffer_141143220;
+void sub_0000000141142F20(FileBuffer_141143220* pObject);   // 0x0000000141142F20
 struct Array_14113DA20
 {
     void* pData;                            // 0x00
@@ -121,7 +121,7 @@ struct Array_14113DA20
 struct FileBuffer_14113DA20
 {
     FileBuffer_14113DA20();
-    ~FileBuffer_14113DA20() { sub_0000000141142F20((Object_141142F20*)this); }
+    ~FileBuffer_14113DA20() { sub_0000000141142F20((FileBuffer_141143220*)this); }
 
     char pad00[0x70];
 };

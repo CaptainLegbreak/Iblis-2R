@@ -1,5 +1,7 @@
 struct Entry_140F044E0;
-bool sub_00000001407E6080(void* pName, void* pKey);   // 0x00000001407E6080
+struct Text_1407E6080;
+struct TextView_1407E6080;
+bool sub_00000001407E6080(const Text_1407E6080& tText, const TextView_1407E6080& tView);   // 0x00000001407E6080
 
 struct List_140F044E0
 {
@@ -24,7 +26,7 @@ char* sub_0000000140F044E0(List_140F044E0* pList, Key_140F044E0* pKey)
     for (char** pp = pList->ppEntries, **ppEnd = pList->ppEntries + nCount; pp != ppEnd; ++pp)
     {
         char* pEntry = *pp;
-        if (pEntry && sub_00000001407E6080(pEntry + 0x50, pKey))
+        if (pEntry && sub_00000001407E6080(*(const Text_1407E6080*)(pEntry + 0x50), *(const TextView_1407E6080*)pKey))
             return pEntry;
     }
     return nullptr;

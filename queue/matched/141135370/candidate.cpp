@@ -15,7 +15,7 @@ inline void FreeMemory_141135370(void* pMemory)
 
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_141135440;
-void sub_0000000141135440(Array_141135440* pMember);   // 0x0000000141135440
+void sub_0000000141135440(void* pObject);   // 0x0000000141135440
 extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
@@ -40,7 +40,7 @@ struct Message_141135370 : MessageBase_141135370
 struct Field_141135370
 {
     char aData[0x10];
-    ~Field_141135370() { sub_0000000141135440(reinterpret_cast<Array_141135440*>(this)); }
+    ~Field_141135370() { sub_0000000141135440((void*)(reinterpret_cast<Array_141135440*>(this))); }
 };
 
 struct Value_141135370 : Message_141135370

@@ -29,8 +29,8 @@ struct ProtoString_1413B9650;
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001417E5868[];   // 0x00000001417E5868
-struct Message_14124E410;
-void sub_000000014124E410(Message_14124E410* pMessage);   // 0x000000014124E410
+struct Deletable_0000000140714120;
+void sub_000000014124E410(Deletable_0000000140714120* pMessage);   // 0x000000014124E410
 struct Repeated_14111F760
 {
     void* pElements;                                // 0x00
@@ -65,7 +65,7 @@ struct Message_000000014124EF00
         memset(&has_bits, 0, sizeof(has_bits));
         MergeFrom(t);
     }
-    __forceinline ~Message_000000014124EF00() { sub_000000014124E410((Message_14124E410*)this); }
+    __forceinline ~Message_000000014124EF00() { sub_000000014124E410((Deletable_0000000140714120*)this); }
     void MergeFrom(const Message_000000014124EF00& from);   // 0x000000014124EF00
     __forceinline const Message_0000000141175800& first() const { return f_20 != nullptr ? *f_20 : *default_instance_->f_20; }
     __forceinline const Message_0000000141175800& second() const { return f_28 != nullptr ? *f_28 : *default_instance_->f_28; }

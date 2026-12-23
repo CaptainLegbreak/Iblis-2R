@@ -32,7 +32,7 @@ struct Hash_1405BBDA0
     float fMaxLoadFactor;                   // 0x18
 };
 void sub_0000000140097280(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
-bool sub_0000000140097D60(Hash_1405BBDA0* pHash);   // 0x0000000140097D60
+bool sub_0000000140097D60(UIntHashTable_14008B260* pHash);   // 0x0000000140097D60
 
 static inline unsigned long long Hash_14138FA90(unsigned int nKey)
 {
@@ -100,7 +100,7 @@ void sub_000000014138FA90(void* p1, void* p2, void* p3, int nArg, void* p5, cons
         pNode->nKey = nKey;
         *ppSlot = pNode;
         ++pSet->nSize;
-        sub_0000000140097D60((Hash_1405BBDA0*)pSet);
+        sub_0000000140097D60((UIntHashTable_14008B260*)((Hash_1405BBDA0*)pSet));
     }
     Tagged_14138FA90* pTagged = pOwner->pCallback;
     *(bool*)&nArg = false;

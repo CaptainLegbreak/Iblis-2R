@@ -21,14 +21,17 @@ struct Node_140B47630
     int nCapacity;                              // 0x14
 };
 
-struct Inserted_140B47630
+struct InsertResult_140B489D0
 {
     Node_140B47630* pNode;
     bool bInserted;
 };
 
-struct Map_140B47630;
-void sub_0000000140B489D0(Map_140B47630* pMap, Inserted_140B47630* pResult, unsigned int* pKey);   // 0x0000000140B489D0
+struct HashMap_140B464B0;
+struct HashMap_140B464B0
+{
+    InsertResult_140B489D0* Insert(InsertResult_140B489D0* pResult, const unsigned int& rKey);   // 0x0000000140B489D0
+};
 
 struct Owner_140B47630
 {
@@ -52,9 +55,9 @@ unsigned int sub_0000000140B47630(Owner_140B47630* pThis, const int* pValue)
 {
     Guard_140B47630 tGuard(*((Section_140B47630*)(&pThis->tLock)));
     unsigned int nId = pThis->nNextId++;
-    Inserted_140B47630 tResult;
+    InsertResult_140B489D0 tResult;
     unsigned int nKey = nId;
-    sub_0000000140B489D0(reinterpret_cast<Map_140B47630*>(pThis->aMap), &tResult, &nKey);
+    (reinterpret_cast<HashMap_140B464B0*>(pThis->aMap))->Insert(&tResult, *(const unsigned int*)(&nKey));
     Node_140B47630* pNode = tResult.pNode;
     Registry_140B36D20* pRegistry = sub_0000000140B2F040();
     int* pValues = static_cast<int*>(pRegistry->pfnRegister(pRegistry->pContext, nullptr, (void*)0x20, (void*)4, false, "", 0));

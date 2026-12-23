@@ -62,8 +62,8 @@ __declspec(noinline) Record_140C9C730::Record_140C9C730(const Record_140C9C730& 
 }
 }
 
-struct Owner_140C9C8B0;
-void sub_0000000140C9C8B0(Owner_140C9C8B0* pOwner);   // 0x0000000140C9C8B0
+struct Object_0000000140C9C7F0;
+void sub_0000000140C9C8B0(Object_0000000140C9C7F0* pOwner);   // 0x0000000140C9C8B0
 
 void sub_0000000140C9BAF0(Locked_140C9C730* pFirst, Locked_140C9C730* pSecond, Locked_140C9C730* pThird,
                           Locked_140C9C730* pTarget, int n30, int n34, int n38, int n3C);   // 0x0000000140C9BAF0
@@ -90,6 +90,6 @@ bool sub_0000000140CA0100(Task_140CA0100* pThis)
     if (tJob.tTarget.pObject)
         sub_0000000140C9BAF0(&tJob.tRecord.tFirst, &tJob.tRecord.tSecond, &tJob.tRecord.tThird, &tJob.tTarget,
                              tJob.tRecord.n30, tJob.tRecord.n34, tJob.tRecord.n38, tJob.tRecord.n3C);
-    sub_0000000140C9C8B0(reinterpret_cast<Owner_140C9C8B0*>(&tJob.tRecord));
+    sub_0000000140C9C8B0(reinterpret_cast<Object_0000000140C9C7F0*>(&tJob.tRecord));
     return true;
 }

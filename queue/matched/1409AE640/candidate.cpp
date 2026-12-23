@@ -34,11 +34,11 @@ struct Counted_1409B2840
     virtual ~Counted_1409B2840();
     long volatile nRefs;            // 0x08
 };
-struct Handle_1409B2840
+struct Handle_0000000140FA82B0
 {
     Counted_1409B2840* pObject;     // 0x00
 };
-void sub_00000001409B2840(Handle_1409B2840* pHandle);   // 0x00000001409B2840
+void sub_00000001409B2840(Handle_0000000140FA82B0* pHandle);   // 0x00000001409B2840
 
 extern const char g_00000001417610B8[];   // 0x00000001417610B8
 extern const char g_00000001417610D8[];   // 0x00000001417610D8
@@ -47,7 +47,7 @@ struct Object_1409AE640
 {
     const void* pVtbl;              // 0x00
     unsigned char pad8[0x10];
-    Handle_1409B2840 handle;        // 0x18
+    Handle_0000000140FA82B0 handle;        // 0x18
     unsigned char pad20[0x10];
     void* pBuffer;                  // 0x30
 };

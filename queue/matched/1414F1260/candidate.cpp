@@ -4,10 +4,14 @@ struct Node_00000001414F1260
     unsigned long long nUses;           // 0x80
 };
 
-struct Table_00000001414F10D0;
+struct InnerMap_141507730;
 
-Table_00000001414F10D0* sub_0000000141507730(void* pTables, void* pKey);   // 0x0000000141507730
-Node_00000001414F1260* sub_00000001415075D0(Table_00000001414F10D0* pTable, void* pValue);   // 0x00000001415075D0
+struct Text_141507730;
+struct Map_141507730
+{
+    InnerMap_141507730& sub_0000000141507730(const Text_141507730* pKey);   // 0x0000000141507730
+};
+Node_00000001414F1260* sub_00000001415075D0(InnerMap_141507730* pTable, void* pValue);   // 0x00000001415075D0
 // iblis: differs this caller reads a different counter on the node it returns
 
 struct Source_00000001414F1260
@@ -42,7 +46,7 @@ void Owner_00000001414F1260::Add(Source_00000001414F1260* pSource)
         void* pValue = pSource->GetValue();
         void* pKey = pSource->GetKey();
         ++tEntry.nVersion;
-        Table_00000001414F10D0* pTable = sub_0000000141507730(tEntry.aTables, pKey);
+        InnerMap_141507730* pTable = (&((Map_141507730*)(tEntry.aTables))->sub_0000000141507730((const Text_141507730*)pKey));
         Node_00000001414F1260* pNode = sub_00000001415075D0(pTable, pValue);
         ++pNode->nUses;
     }

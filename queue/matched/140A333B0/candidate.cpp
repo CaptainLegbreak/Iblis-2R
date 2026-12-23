@@ -11,8 +11,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern const char g_0000000141766DE0[];   // 0x0000000141766DE0
 extern const char g_00000001417680D0[];   // 0x00000001417680D0
 
-struct Object_140A35BA0;
-void sub_0000000140A35BA0(Object_140A35BA0* pObject);   // 0x0000000140A35BA0
+struct Object_140A37B10;
+void sub_0000000140A35BA0(Object_140A37B10* pObject);   // 0x0000000140A35BA0
 
 void sub_0000000140A17350(char* pIndex, void* pKey);   // 0x0000000140A17350
 // iblis: differs the last two arguments are never read by the callee, and this caller leaves them unset
@@ -76,5 +76,5 @@ void sub_0000000140A333B0(Object_140A389F0* pNode)
     pObject->tFirstBuffer.~Buffer_140A333B0();
     pObject->tSecondKey.~IndexedKey_140A333B0();
     pObject->tFirstKey.~IndexedKey_140A333B0();
-    sub_0000000140A35BA0(reinterpret_cast<Object_140A35BA0*>(pObject));
+    sub_0000000140A35BA0(reinterpret_cast<Object_140A37B10*>(pObject));
 }

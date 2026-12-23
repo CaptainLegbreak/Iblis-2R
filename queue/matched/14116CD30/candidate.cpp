@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -24,7 +26,7 @@ struct UIntHashNode_14008B260
     UIntHashNode_14008B260* pNext;                  // +0x00
     unsigned int nKey;                              // +0x08
 };
-struct Hash_1405BBDA0
+struct UIntHashTable_14008B260
 {
     unsigned long long nBucketCount;                // +0x00
     UIntHashNode_14008B260** ppBuckets;             // +0x08
@@ -40,8 +42,11 @@ struct Entry_14116CD30
     unsigned int nKey;                      // 0x00
     unsigned long long aPayload[12];         // 0x08
 };
-unsigned long long* sub_0000000141267200(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x0000000141267200
-struct HashSet_14116CD30 : Hash_1405BBDA0
+struct Message_00000001412684B0
+{
+    Message_00000001412684B0(const Message_00000001412684B0& from);   // 0x0000000141267200
+};
+struct HashSet_14116CD30 : UIntHashTable_14008B260
 {
     struct InsertResult_14116CD30 sub_000000014116CD30(Entry_14116CD30& tEntry);
 };
@@ -59,7 +64,7 @@ struct InsertResult_14116CD30
     bool bInserted;                         // 0x18
 };
 
-void sub_0000000140097280(Hash_1405BBDA0* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
+void sub_0000000140097280(UIntHashTable_14008B260* pMap, unsigned long long nRequested);   // 0x0000000140097280
 
 static inline unsigned long long Hash_14116CD30(unsigned int nKey)
 {
@@ -96,7 +101,7 @@ InsertResult_14116CD30 HashSet_14116CD30::sub_000000014116CD30(Entry_14116CD30& 
     Node_14116CD30* pNode = (Node_14116CD30*)pfnAlloc(pAllocator, sizeof(Node_14116CD30), 0x10);
     pNode->pNext = nullptr;
     pNode->nKey = tEntry.nKey;
-    sub_0000000141267200(pNode->aPayload, tEntry.aPayload);
+    ((unsigned long long*)new (pNode->aPayload) Message_00000001412684B0(*(const Message_00000001412684B0*)tEntry.aPayload));
     *ppSlot = pNode;
     ++nSize;
     if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)

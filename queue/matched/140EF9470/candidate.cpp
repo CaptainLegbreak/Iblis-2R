@@ -1,4 +1,4 @@
-struct SmallArray_1407F3920
+struct Array_00000001407FD010
 {
     bool sub_00000001407F3920(unsigned int nNew);   // 0x00000001407F3920
     unsigned int nBits;   // bits 0-30: size, bit 31: storage is on the heap
@@ -40,7 +40,7 @@ struct Owner_0000000140EF9470
 };
 
 bool sub_0000000140EF95F0(SetIterator_0000000140EE9210* pIt);   // 0x0000000140EF95F0
-void sub_00000001407ECC80(SmallArray_1407F3920* pArray);   // 0x00000001407ECC80
+void sub_00000001407ECC80(Array_00000001407FD010* pArray);   // 0x00000001407ECC80
 // non-original: the barriers keep the iterator stores in the original order
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -63,9 +63,9 @@ bool sub_0000000140EF9470(Owner_0000000140EF9470* pOwner)
     it.nEnd = pSet->nCapacity;
     _ReadWriteBarrier();
     if (it.pSet->nCount > 0x10)
-        ((SmallArray_1407F3920*)&it.nHeader)->sub_00000001407F3920(it.pSet->nCount);
+        ((Array_00000001407FD010*)&it.nHeader)->sub_00000001407F3920(it.pSet->nCount);
     while (sub_0000000140EF95F0(&it))
         it.pfnCallback(it.pContext, pArg);
-    sub_00000001407ECC80((SmallArray_1407F3920*)&it.nHeader);
+    sub_00000001407ECC80((Array_00000001407FD010*)&it.nHeader);
     return true;
 }

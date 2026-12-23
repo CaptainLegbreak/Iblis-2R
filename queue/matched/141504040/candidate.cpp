@@ -4,8 +4,8 @@
 struct Object_14151B2F0;
 struct Field_14133FC30;
 Object_14151B2F0* sub_000000014133FC30(Field_14133FC30* p);   // 0x000000014133FC30
-struct Message_14136DF90;
-void sub_000000014136DF90(Message_14136DF90* pMessage, const char* szKey);   // 0x000000014136DF90
+struct Object_14151BF90;
+void sub_000000014136DF90(Object_14151BF90* pThis, const char* pValue);   // 0x000000014136DF90
 int sub_00000001400649E0(void* pFirst, void* pSecond, const char* szFormat, ...);   // 0x00000001400649E0
 
 struct Metric_141504040
@@ -62,7 +62,7 @@ struct Report_141504040
     __forceinline Metric_141504040* AddMetric(const char* szName)
     {
         Metric_141504040* pMetric = (Metric_141504040*)sub_000000014133FC30((Field_14133FC30*)aMetrics);
-        sub_000000014136DF90((Message_14136DF90*)pMetric, szName);
+        sub_000000014136DF90((Object_14151BF90*)pMetric, szName);
         return pMetric;
     }
     __forceinline void AddCount(const char* szName, unsigned long long nValue, int nKind)

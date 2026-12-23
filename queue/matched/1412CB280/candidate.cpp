@@ -11,7 +11,8 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct StringView;
-void sub_000000014005CDA0(StringView* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 // Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
 struct StringView
@@ -33,7 +34,7 @@ struct StringView
     }
     explicit StringView(const char* szText)
     {
-        sub_000000014005CDA0(this, szText, 0);
+        sub_000000014005CDA0((String_140035890*)this, szText, 0);
     }
     ~StringView()
     {

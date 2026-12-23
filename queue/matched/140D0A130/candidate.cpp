@@ -238,7 +238,9 @@ static __forceinline void ForChildren_140D0A130(Widget_140D0A130* pWidget)
             (*ppChild)->V06();
     }
 }
-void* sub_000000014066E520(Widget* pThis);   // 0x000000014066E520
+struct Widget_14066E520;
+struct Screen_14066E520;
+Widget_14066E520* sub_000000014066E520(Screen_14066E520* pThis);   // 0x000000014066E520
 struct Registry;
 struct SelectionWidget_14065D670;
 void sub_000000014065D670(Registry* p, SelectionWidget_14065D670* active, SelectionWidget_14065D670* related);   // 0x000000014065D670
@@ -271,7 +273,7 @@ static __forceinline void Select_140D0A130(char* pInput, Widget_140D0A130* pWidg
         return;
     Widget_140D0A130* pRelated = pWidget->pRelated;
     if (!pRelated)
-        pRelated = static_cast<Widget_140D0A130*>(sub_000000014066E520(reinterpret_cast<Widget*>(pWidget)));
+        pRelated = static_cast<Widget_140D0A130*>(((void*)sub_000000014066E520((Screen_14066E520*)(reinterpret_cast<Widget*>(pWidget)))));
     Registry* pRegistry = reinterpret_cast<Registry*>(pInput + 0x180);
     pWidget->pRelated = pRelated;
     sub_000000014065D670(pRegistry, reinterpret_cast<SelectionWidget_14065D670*>(pWidget), reinterpret_cast<SelectionWidget_14065D670*>(pRelated));

@@ -13,7 +13,7 @@ class Message_14118E940;
 bool sub_000000014118E940(::google::protobuf::io::CodedInputStream* input, Message_14118E940* value);   // 0x000000014118E940
 class Message_141198C10;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct Array_140A692E0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -22,7 +22,7 @@ struct RepeatedPtrField_14015C740
 };
 bool sub_0000000141199900(::google::protobuf::io::CodedInputStream* input, Message_141198C10* value);   // 0x0000000141199900
 struct Message_140C31730;
-Message_140C31730* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
+Message_140C31730* sub_000000014111FB90(Array_140A692E0* pField);   // 0x000000014111FB90
 class Message_1411C22D0;
 bool sub_00000001411C22D0(::google::protobuf::io::CodedInputStream* input, Message_1411C22D0* value);   // 0x00000001411C22D0
 
@@ -83,7 +83,7 @@ private:
     Message_14118E940* field1_;
     Message_14118E940* field2_;
     ::google::protobuf::string* field3_;
-    RepeatedPtrField_14015C740 field4_;
+    Array_140A692E0 field4_;
     Message_14118E940* field5_;
     Message_14118E940* field6_;
     ::google::protobuf::string* field7_;

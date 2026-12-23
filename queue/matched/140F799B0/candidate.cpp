@@ -1,5 +1,7 @@
 // Creates the global service object and registers it under its lazily numbered type id with the registry;
 // returns false when it cannot be created.
+#include <new>
+
 typedef struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -18,9 +20,13 @@ typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long lon
 extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called (size, alignment, flags), since it stands in for the hook
-void sub_0000000140F15BE0(void* pMember, int nTypeId, void* pArg);   // 0x0000000140F15BE0
+struct Table_0000000140F15BE0;
+bool sub_0000000140F15BE0(Table_0000000140F15BE0* pTable, unsigned int nIndex, void* pValue);   // 0x0000000140F15BE0
 struct Service_140F799B0;
-Service_140F799B0* sub_0000000140F3C030(void* pMemory);   // 0x0000000140F3C030
+struct Registry_140F3C030
+{
+    Registry_140F3C030();   // 0x0000000140F3C030
+};
 extern Service_140F799B0* g_0000000141E0EED8;   // 0x0000000141E0EED8
 struct Registry_140F799B0
 {
@@ -38,7 +44,7 @@ inline void* Allocate_140F799B0(unsigned long long nSize)
 bool sub_0000000140F799B0()
 {
     void* pMemory = Allocate_140F799B0(0x48);
-    Service_140F799B0* pService = pMemory ? sub_0000000140F3C030(pMemory) : nullptr;
+    Service_140F799B0* pService = pMemory ? ((Service_140F799B0*)new (pMemory) Registry_140F3C030()) : nullptr;
     g_0000000141E0EED8 = pService;
     if (!pService)
         return false;
@@ -52,6 +58,6 @@ bool sub_0000000140F799B0()
         LeaveCriticalSection(&g_0000000141EBB1C0);
         nTypeId = g_0000000141D33080;
     }
-    sub_0000000140F15BE0(pMember, nTypeId, pService);
+    sub_0000000140F15BE0((Table_0000000140F15BE0*)pMember, nTypeId, pService);
     return true;
 }

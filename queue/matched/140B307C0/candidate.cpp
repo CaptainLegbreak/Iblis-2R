@@ -20,7 +20,7 @@ struct Object_140B30360
 struct Array_140B302D0;
 
 void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
-Container_140B30360* sub_0000000140B305F0(Container_140B30360* pItems, Container_140B30360* pFrom);   // 0x0000000140B305F0
+Array_140B302D0* sub_0000000140B305F0(Array_140B302D0* pItems, Array_140B302D0* pFrom);   // 0x0000000140B305F0
 Object_140B30360* sub_0000000140B30360(Object_140B30360* pThis, const Object_140B30360* pFrom);   // 0x0000000140B30360
 
 inline void MoveConstruct(Object_140B30360* pThis, Object_140B30360* pFrom)
@@ -31,7 +31,7 @@ inline void MoveConstruct(Object_140B30360* pThis, Object_140B30360* pFrom)
     pThis->tItems.p8 = 0;
     pThis->tItems.p10 = 0;
     sub_0000000140B302D0(reinterpret_cast<Array_140B302D0*>(&pThis->tItems), 0);
-    sub_0000000140B305F0(&pThis->tItems, &pFrom->tItems);
+    ((Container_140B30360*)sub_0000000140B305F0((Array_140B302D0*)&pThis->tItems, (Array_140B302D0*)&pFrom->tItems));
 }
 
 // Moves nCount objects from pFrom into the uninitialised storage at pDest and returns pDest.

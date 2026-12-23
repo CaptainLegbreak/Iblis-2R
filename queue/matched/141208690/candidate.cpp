@@ -218,27 +218,27 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
     return false;
 }
 
-struct Message_141208690;
-struct Sub_141208690_2;
+struct Message_141134690;
+struct Sub_141134690;
 struct Message_14127ADD0;
-Sub_141208690_2* mutable_field2(Message_141208690* pThis);   // 0x0000000141134690
+Sub_141134690* mutable_field2(Message_141134690* pThis);   // 0x0000000141134690
 bool sub_0000000141282640(CodedInput_14122C5C0* input, Message_14127ADD0* value);   // 0x0000000141282640
 
 // A generated protobuf message (2.x).
-struct Message_141208690
+struct Message_141134690
 {
     const void* pVtbl;                      // 0x00
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
     unsigned long long nField1;   // 0x18
-    Sub_141208690_2* pField2;   // 0x20
+    Sub_141134690* pField2;   // 0x20
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
-inline bool Message_141208690::MergePartialFromCodedStream(CodedInputStream* input)
+inline bool Message_141134690::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)
@@ -295,7 +295,7 @@ failure:
 
 // WireFormatLite::ReadMessageNoVirtual for that message.
 // 0x0000000141208690
-bool sub_0000000141208690(CodedInput_14122C5C0* input, Message_141208690* value)
+bool sub_0000000141208690(CodedInput_14122C5C0* input, Message_141134690* value)
 {
     uint32 length;
     if (!ReadVarint32(input, &length))
@@ -303,7 +303,7 @@ bool sub_0000000141208690(CodedInput_14122C5C0* input, Message_141208690* value)
     if (!IncrementRecursionDepth(input))
         return false;
     int limit = sub_0000000140A6AE90(input, length);
-    if (!value->Message_141208690::MergePartialFromCodedStream(input))
+    if (!value->Message_141134690::MergePartialFromCodedStream(input))
         return false;
     if (!ConsumedEntireMessage(input))
         return false;

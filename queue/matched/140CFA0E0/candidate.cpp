@@ -1,8 +1,8 @@
 // Sets the volume (or ratio) of the component at 0xC0: stores it at 0x5CC, passes it with the flag at 0x5C8 to the
 // interface 0x140689120 returns (slot 12), then to 0x1406B6580 for the object at 0x690.
 
-struct Object_00000001406B6580;
-void sub_00000001406B6580(Object_00000001406B6580* pThis, float fRatio, bool bFlag);   // 0x00000001406B6580
+struct ScrollController_1406B6360;
+void sub_00000001406B6580(ScrollController_1406B6360* pThis, float fRatio, bool bFlag);   // 0x00000001406B6580
 
 struct Widget_689120
 {
@@ -27,7 +27,7 @@ struct Owner_689120
     bool b5C8;                                  // 0x5C8
     float f5CC;                                 // 0x5CC
     char pad5D0[0x690 - 0x5D0];
-    Object_00000001406B6580* p690;              // 0x690
+    ScrollController_1406B6360* p690;              // 0x690
 };
 
 Widget_689120* sub_0000000140689120(Owner_689120* pComponent);   // 0x0000000140689120

@@ -1,5 +1,5 @@
 // Appends a fixed entry to the pointer array at +0x60, growing it first when it is full.
-struct Array_140B1BA90
+struct SocketArray_140B44310
 {
     void* pOwner;                   // 0x00
     const void** pData;             // 0x08
@@ -10,15 +10,15 @@ struct Array_140B1BA90
 struct ArrayOwner_140B3B4B0
 {
     char unk0x00[0x60];             // 0x00
-    Array_140B1BA90 entries; // 0x60
+    SocketArray_140B44310 entries; // 0x60
 };
 
-void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
+void sub_0000000140B1BA90(SocketArray_140B44310* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
 
 // 0x0000000140B3B4B0
 bool sub_0000000140B3B4B0(ArrayOwner_140B3B4B0* pOwner)
 {
-    Array_140B1BA90* pArray = &pOwner->entries;
+    SocketArray_140B44310* pArray = &pOwner->entries;
     if (pArray->nCount == pArray->nCapacity)
         sub_0000000140B1BA90(pArray, pArray->nCount + 1);
     pArray->pData[pArray->nCount] = "";

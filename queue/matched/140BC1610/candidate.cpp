@@ -1,8 +1,8 @@
 // Move constructor of a UTF-16 string with a 16-character inline buffer: takes over owned storage and leaves the source empty
 // on its own buffer; storage the source does not own (top bit of the capacity word) is copied instead.
 
-struct WideString_140A2CEF0;
-void sub_0000000140A2CBF0(WideString_140A2CEF0* pObject, const wchar_t* pData, unsigned long long nSize);   // 0x0000000140A2CBF0
+struct Array_A2CEF0;
+void sub_0000000140A2CBF0(Array_A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
 
 struct String_0000000140BC1610
 {
@@ -32,6 +32,6 @@ String_0000000140BC1610::String_0000000140BC1610(String_0000000140BC1610&& other
     }
     else
     {
-        sub_0000000140A2CBF0(reinterpret_cast<WideString_140A2CEF0*>(this), other.pData, other.nSize);
+        sub_0000000140A2CBF0(reinterpret_cast<Array_A2CEF0*>(this), other.pData, other.nSize);
     }
 }

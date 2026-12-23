@@ -67,14 +67,14 @@ struct Object_0000000140B2E550
     Object_0000000140B2E550(Owner_0000000140B2E550* pOwnerIn);   // 0x0000000140B2E550
 };
 
-struct Rec140B1B2E0
+struct Array_140B1BA90
 {
     void* pOwner;          // +0x00
     long long nUnk8;       // +0x08
     long long nUnk10;      // +0x10
 };
-Rec140B1B2E0* sub_0000000140B1B2E0(Rec140B1B2E0* pRec, void* pOwner);   // 0x0000000140B1B2E0
-void sub_0000000140B1BA90(Rec140B1B2E0* pRec, int nValue);   // 0x0000000140B1BA90
+Array_140B1BA90* sub_0000000140B1B2E0(Array_140B1BA90* pRec, void* pOwner);   // 0x0000000140B1B2E0
+void sub_0000000140B1BA90(Array_140B1BA90* pRec, int nValue);   // 0x0000000140B1BA90
 // iblis: differs this unit's own types for the same values
 
 struct Reader_140B2E5D0
@@ -123,7 +123,7 @@ struct Flavors_140B2F3C0
     const char* First() const { return nNames > 0 ? apNames[0] : nullptr; }
 };
 
-struct Pointers_140B2F3C0 : Rec140B1B2E0
+struct Pointers_140B2F3C0 : Array_140B1BA90
 {
     Pointers_140B2F3C0(void* pOwnerIn)
     {
@@ -134,7 +134,7 @@ struct Pointers_140B2F3C0 : Rec140B1B2E0
     }
 };
 
-struct Recs_140B2F3C0 : Rec140B1B2E0
+struct Recs_140B2F3C0 : Array_140B1BA90
 {
     Recs_140B2F3C0(void* pOwnerIn) { sub_0000000140B1B2E0(this, pOwnerIn); }
 };

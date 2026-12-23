@@ -14,15 +14,15 @@ struct Message_0000000141175800
     void MergeFrom(const Message_0000000141175800& from);   // 0x0000000141175800
 };
 
-struct Message_0000000141204150;
+struct Message_141122570;
 struct Vtbl_141122570
 {
     void* aSlots[3];
-    void (*pSlot18)(Message_0000000141204150*);    // 0x18
+    void (*pSlot18)(Message_141122570*);    // 0x18
 };
-struct Message_0000000141204150
+struct Message_141122570
 {
-    void MergeFrom(const Message_0000000141204150& from);   // 0x0000000141204150
+    void MergeFrom(const Message_141122570& from);   // 0x0000000141204150
     Vtbl_141122570* pVtbl;                  // 0x00
 };
 struct RepeatedPtrField_141122570
@@ -63,7 +63,7 @@ extern Deletable_0000000141202AD0* Whisper_default_instance_;   // 0x0000000141E
 void sub_00000001410EC550(char* pThis, void* pMsg);   // 0x00000001410EC550
 // iblis: differs local call site passes only the two used arguments
 RepeatedPtrField_141122570* sub_0000000141145E00(Map_141145E00* pMap, const Message_0000000141175800* pKey);   // 0x0000000141145E00
-Message_0000000141204150* sub_0000000141122570(RepeatedPtrField_141122570* pField);   // 0x0000000141122570
+Message_141122570* sub_0000000141122570(RepeatedPtrField_141122570* pField);   // 0x0000000141122570
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 __forceinline MessageA_1411221A0& SubA_1411221A0(Input_1411221A0* pMsg)
@@ -98,11 +98,11 @@ void sub_00000001411221A0(Context_1411221A0* pThis, Input_1411221A0* pMsg)
         pCurrent = WhisperEchoNotification_default_instance_->p20;
 
     RepeatedPtrField_141122570* pField = sub_0000000141145E00(pThis->pMap230, &tKey);
-    Message_0000000141204150* pEntry = sub_0000000141122570(pField);
+    Message_141122570* pEntry = sub_0000000141122570(pField);
     if (pCurrent != pEntry)
     {
         pEntry->pVtbl->pSlot18(pEntry);
-        pEntry->MergeFrom(*(const Message_0000000141204150*)pCurrent);
+        pEntry->MergeFrom(*(const Message_141122570*)pCurrent);
     }
 
     sub_00000001410EC550(pThis->tForwardA0, pMsg);

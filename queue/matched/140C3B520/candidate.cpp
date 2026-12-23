@@ -13,14 +13,14 @@ inline void FreeMemory_140C3B520(void* pMemory)
     sub_0000000140BB4BD0()->Free(pMemory);
 }
 
-struct Object_140C3B5D0;
-void sub_0000000140C3B5D0(void* pContext, Object_140C3B5D0* pObject);   // 0x0000000140C3B5D0
+struct Object_140C31B00;
+void sub_0000000140C3B5D0(void* pThis, Object_140C31B00* pObject);   // 0x0000000140C3B5D0
 
 struct Node_140C3B520
 {
     Node_140C3B520* pNext;                  // 0x00
     char aPad08[0x10 - 8];
-    Object_140C3B5D0* pValue;                   // 0x10, owned
+    Object_140C31B00* pValue;                   // 0x10, owned
 };
 
 struct Table_140C3B520

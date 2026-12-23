@@ -19,7 +19,7 @@ struct Map_140B3D650
 };
 
 typedef void* (*Alloc_140B2F0D0)(void* pContext, void* pOld, unsigned long long nSize, unsigned long long nAlign, bool bFlag, const char* szTag, int nLine);
-struct Adapter_140B2F0D0
+struct Hooks_140B40DC0
 {
     const void* pVtbl;                      // 0x00
     Alloc_140B2F0D0 pfnAlloc;               // 0x08
@@ -32,7 +32,7 @@ struct Adapter_140B2F0D0
             pfnAlloc(pContext, pMemory, 0, 0, true, nullptr, 0);
     }
 };
-Adapter_140B2F0D0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
+Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 
 struct Cache_140B3D240
 {

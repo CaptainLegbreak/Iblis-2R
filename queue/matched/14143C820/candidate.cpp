@@ -48,8 +48,8 @@ struct Function_14143C3F0
     }
 };
 
-struct Check_14143C3F0;
-int sub_000000014143C3F0(Check_14143C3F0* pThis, Function_14143C3F0* pCallback);   // 0x000000014143C3F0
+struct Context_14143C4B0;
+int sub_000000014143C3F0(Context_14143C4B0* pThis, Function_14143C3F0* pCallback);   // 0x000000014143C3F0
 
 struct Request_14143C820
 {
@@ -98,7 +98,7 @@ Result_14143C820 Stream_14143C820::Handshake(Request_14143C820* pRequest)
         int nCode;
         {
             Function_14143C3F0 fnCheck(this);
-            nCode = sub_000000014143C3F0((Check_14143C3F0*)this, &fnCheck);
+            nCode = sub_000000014143C3F0((Context_14143C4B0*)this, &fnCheck);
         }
         tResult.nCode = nCode;
         break;

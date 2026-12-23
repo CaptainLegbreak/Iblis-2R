@@ -76,7 +76,8 @@ struct SourceRef_140CC8F10
 
 void sub_0000000140675870();   // 0x0000000140675870
 struct Widget;
-void sub_0000000140CE2C50(Widget*); // 0x140CE2C50
+struct Panel_140CE2C50;
+void sub_0000000140CE2C50(Panel_140CE2C50* pThis);   // 0x0000000140CE2C50
 
 struct Panel_140CF0BC0
 {
@@ -97,7 +98,7 @@ void sub_0000000140CF0BC0(Panel_140CF0BC0* pPanel)
         Function_140CF17B0 tFunction(sub_0000000140326210);
         sub_00000001404EDE20((Storage_1400781C0*)(pPanel->pOwner + 0x9F8), (const Storage_1400781C0*)&tFunction);
     }
-    sub_0000000140CE2C50((Widget*)pPanel);
+    sub_0000000140CE2C50((Panel_140CE2C50*)((Widget*)pPanel));
     if (pPanel->pList && pPanel->pSource)
     {
         Lines_140CC8F10 tLines;

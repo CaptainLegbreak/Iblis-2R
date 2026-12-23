@@ -27,7 +27,10 @@ inline IAllocator* GetAllocator()
 void sub_00000001411362C0(void* pMember);   // 0x00000001411362C0
 void sub_00000001411369A0(void* pMember);   // 0x00000001411369A0
 void sub_0000000141135EF0(void* pObject);   // 0x0000000141135EF0
-void sub_0000000141136D90(void* pObject);   // 0x0000000141136D90
+struct Table_141136D90
+{
+    void Destroy();   // 0x0000000141136D90
+};
 
 struct Object_1410F3F00
 {
@@ -45,7 +48,7 @@ void sub_00000001410F3F00(Object_1410F3F00** ppObject)
         sub_00000001411362C0(pObject->tMember);
         sub_00000001411369A0(pObject->tMember);
         sub_0000000141135EF0(pObject);
-        sub_0000000141136D90(pObject);
+        ((Table_141136D90*)pObject)->Destroy();
         GetAllocator()->Free(pObject);
     }
 }

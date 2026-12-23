@@ -22,8 +22,8 @@ struct Owner_141328E70
     State_141328E70* pState;
 };
 
-struct Text_141326770;
-void sub_00000001413268F0(const Text_141326770* pSource, int* pValue);   // 0x00000001413268F0
+struct View_140D3D990;
+void sub_00000001413268F0(const View_140D3D990* pText, int* ppValue);   // 0x00000001413268F0
 struct Stats_141320D30;
 void sub_0000000141320D30(const int* pValue, Stats_141320D30* pStats, int nMode);   // 0x0000000141320D30
 
@@ -42,7 +42,7 @@ __forceinline int NowSeconds_141328E70()
 __forceinline int ReadValue_141328E70(void* pSource)
 {
     int nValue = 0;
-    sub_00000001413268F0((const Text_141326770*)pSource, &nValue);
+    sub_00000001413268F0((const View_140D3D990*)pSource, &nValue);
     return nValue;
 }
 

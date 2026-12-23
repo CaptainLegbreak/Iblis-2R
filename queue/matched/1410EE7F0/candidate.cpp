@@ -31,8 +31,8 @@ union Tagged14005F1C0
     unsigned long long nValue;
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-struct Message_14121EDE0;
-void sub_000000014121EDE0(Message_14121EDE0* pThis);   // 0x000000014121EDE0
+struct Message_1412217A0;
+void sub_000000014121EDE0(Message_1412217A0* pThis);   // 0x000000014121EDE0
 
 // The object the tagged slot holds, inline or on the heap; slot 0 is its destructor.
 struct Held_00000001410EE7F0
@@ -73,7 +73,7 @@ struct Object_00000001410EE7F0
 // 0x00000001410EE7F0
 Object_00000001410EE7F0* sub_00000001410EE7F0(Object_00000001410EE7F0* pObject, unsigned int nFlags)
 {
-    sub_000000014121EDE0((Message_14121EDE0*)pObject->aMember);
+    sub_000000014121EDE0((Message_1412217A0*)pObject->aMember);
     DestroyHeld(&pObject->tTagged);
     if (nFlags & 1)
         Release(pObject);

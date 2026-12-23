@@ -4,7 +4,7 @@ struct Id_141029850 { int nValue; };
 struct sub_0000000140F0CDA0_Value;
 extern sub_0000000140F0CDA0_Value g_0000000141EBB498;   // 0x0000000141EBB498
 
-struct Position_141029850
+struct Vector3_140932EE0
 {
     float x, y, z;
 };
@@ -29,7 +29,7 @@ struct Table_141029850
     Entry_141029850* pEntries;                  // 0x00
     unsigned int nCount;                    // 0x08
 };
-struct Shape_141029850;
+struct PointGrid_14102AF00;
 struct Resource_141029850
 {
     virtual void Slot00();
@@ -55,7 +55,7 @@ struct Descriptor_141029850
     void* pUnknown00;
     Class_141029850* pClass;                    // 0x08
     char unk0x10[0x10];
-    const Shape_141029850* pShape;              // 0x20
+    const PointGrid_14102AF00* pShape;              // 0x20
     Resource_141029850* pResource;              // 0x28
 };
 struct Layer_141029850
@@ -94,14 +94,14 @@ struct Weights_141029850;
 struct Other_141029850;
 
 // The nearest points of a shape found so far, and the shape they are on.
-struct Nearest_141029850
+struct Average_141030C30
 {
     float fRadiusSquared;                   // 0x00
     float fInverseRadius;                   // 0x04
     Plain_141029850 vA;                     // 0x08
     Plain_141029850 vB;                     // 0x0C
     int nA; int nB;                          // 0x10
-    const Shape_141029850* pShape;
+    const PointGrid_14102AF00* pShape;
     const Weights_141029850* pWeights;
     const Other_141029850* pOther;
     void* pTransforms;
@@ -111,11 +111,11 @@ struct Nearest_141029850
     int nFound;
     int nId;
 
-    Nearest_141029850(const Shape_141029850* pTheShape, const Weights_141029850* pTheWeights, const Other_141029850* pTheOther, void* pTheTransforms, Index_141029850 nTheIndex, Value_141029850* pTheValues, int* pTheCounts)
+    Average_141030C30(const PointGrid_14102AF00* pTheShape, const Weights_141029850* pTheWeights, const Other_141029850* pTheOther, void* pTheTransforms, Index_141029850 nTheIndex, Value_141029850* pTheValues, int* pTheCounts)
         : fRadiusSquared(0), fInverseRadius(0), vA(0), vB(0), nA(0), nB(0), pShape(pTheShape), pWeights(pTheWeights), pOther(pTheOther), pTransforms(pTheTransforms), nIndex(nTheIndex), pValues(pTheValues), pCounts(pTheCounts), nFound(0), nId(-1) {}
     void Reset(float f, int nTheId) { fRadiusSquared = f * f; fInverseRadius = 1.0f / f; vA = Plain_141029850(0); nA = 0; nB = 0; nId = nTheId; }
 };
-void sub_0000000141030C30(const Shape_141029850* pShape, const Position_141029850* pPoint, float fRadius, Nearest_141029850* pNearest);   // 0x0000000141030C30
+void sub_0000000141030C30(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Average_141030C30* pSink);   // 0x0000000141030C30
 
 inline Index_141029850 FindId_141029850(const Table_141029850* pTable, Id_141029850 nId)
 {
@@ -132,14 +132,14 @@ inline Index_141029850 FindId_141029850(const Table_141029850* pTable, Id_141029
 
 template <class T> struct W_141029850 { T v; };
 // 0x0000000141029850
-bool sub_0000000141029850(Span_141029850<Value_141029850>* pOut, const Samplers_141029850* pSamplers, const Span_141029850<const Position_141029850>* pPositions, const Span_141029850<const float>* pRadii, const Weights_141029850* pWeights, Id_141029850 nId, const Ids_141029850* pIds, const Other_141029850* pOther, bool bSecond)
+bool sub_0000000141029850(Span_141029850<Value_141029850>* pOut, const Samplers_141029850* pSamplers, const Span_141029850<const Vector3_140932EE0>* pPositions, const Span_141029850<const float>* pRadii, const Weights_141029850* pWeights, Id_141029850 nId, const Ids_141029850* pIds, const Other_141029850* pOther, bool bSecond)
 {
     if (!pSamplers || !pSamplers->pLayer || !pSamplers->pUnknown08)
         return false;
     const Descriptor_141029850* pDescriptor = pSamplers->pLayer->pDescriptor;
     if (!pDescriptor || (*(int*)&g_0000000141EBB498) != pDescriptor->pClass->nId)
         return false;
-    const Shape_141029850* pShape = pDescriptor->pShape;
+    const PointGrid_14102AF00* pShape = pDescriptor->pShape;
     if (!pShape)
         return false;
     void* pTransforms = pDescriptor->pResource->GetTransforms();
@@ -150,10 +150,10 @@ bool sub_0000000141029850(Span_141029850<Value_141029850>* pOut, const Samplers_
     int aCounts[64];
     Value_141029850* pTo = pOut->pData;
     Value_141029850* const pEnd = pOut->End();
-    const Position_141029850* pFrom = pPositions->pData;
+    const Vector3_140932EE0* pFrom = pPositions->pData;
     const float* pRadius = pRadii->pData;
     W_141029850<const int*> pId = {pIds->pValues};
-    Nearest_141029850 tNearest(pShape, pWeights, pOther, pTransforms, nIndex, aValues, aCounts);
+    Average_141030C30 tNearest(pShape, pWeights, pOther, pTransforms, nIndex, aValues, aCounts);
     while (pTo < pEnd)
     {
         tNearest.Reset(*pRadius, *pId.v);

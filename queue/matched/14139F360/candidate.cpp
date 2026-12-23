@@ -9,7 +9,7 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Text_141346120
+struct TextView_14131BB40
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -17,14 +17,14 @@ struct Text_141346120
     unsigned long long bNotOwned : 1;
     char aInline[16];                       // 0x18
 
-    Text_141346120()
+    TextView_14131BB40()
     {
         nSize = 0;
         pData = aInline;
         *reinterpret_cast<unsigned long long*>(&pData + 2) = 0x800000000000000Full;
         pData[0] = 0;
     }
-    ~Text_141346120()
+    ~TextView_14131BB40()
     {
         if (!bNotOwned)
         {
@@ -37,12 +37,12 @@ struct Text_141346120
 struct Address_141346120
 {
     int nCode;                              // 0x00
-    Text_141346120 tText;                 // 0x08
+    TextView_14131BB40 tText;                 // 0x08
     int n30 = 0;                            // 0x30
     short n34 = 0;                          // 0x34
 };
 
-Address_141346120 sub_0000000141346120(const Text_141346120* pText);   // 0x0000000141346120
+Address_141346120 sub_0000000141346120(const TextView_14131BB40* pText);   // 0x0000000141346120
 
 struct Source_14139F360
 {
@@ -50,7 +50,7 @@ struct Source_14139F360
     virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
     virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
     virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
-    virtual Text_141346120 GetName();     // 0x80
+    virtual TextView_14131BB40 GetName();     // 0x80
 };
 
 struct Inner_14139F360

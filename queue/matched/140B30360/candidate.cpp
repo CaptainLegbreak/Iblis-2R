@@ -1,6 +1,6 @@
 // Copy-constructs the object: copies the first 24 bytes, then builds the container at +0x18 empty and copies the
 // source's into it.
-struct Container_140B30360
+struct Array_140B302D0
 {
     void* p0;                // 0x00
     void* p8;                // 0x08
@@ -16,11 +16,11 @@ struct Object_140B30360
 {
     Pair_140B30360 tHead;        // 0x00
     void* p10;                   // 0x10
-    Container_140B30360 tItems;  // 0x18
+    Array_140B302D0 tItems;  // 0x18
 };
 
-void sub_0000000140B302D0(Container_140B30360* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
-Container_140B30360* sub_0000000140B305F0(Container_140B30360* pItems, Container_140B30360* pFrom);   // 0x0000000140B305F0
+void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
+Array_140B302D0* sub_0000000140B305F0(Array_140B302D0* pItems, Array_140B302D0* pFrom);   // 0x0000000140B305F0
 
 // 0x0000000140B30360
 Object_140B30360* sub_0000000140B30360(Object_140B30360* pThis, const Object_140B30360* pFrom)
@@ -31,6 +31,6 @@ Object_140B30360* sub_0000000140B30360(Object_140B30360* pThis, const Object_140
     pThis->tItems.p8 = 0;
     pThis->tItems.p10 = 0;
     sub_0000000140B302D0(&pThis->tItems, 0);
-    sub_0000000140B305F0(&pThis->tItems, (Container_140B30360*)&pFrom->tItems);
+    sub_0000000140B305F0(&pThis->tItems, (Array_140B302D0*)&pFrom->tItems);
     return pThis;
 }

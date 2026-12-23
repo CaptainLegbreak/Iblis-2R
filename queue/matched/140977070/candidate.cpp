@@ -50,8 +50,8 @@ struct Body_1409698A0;
 struct Owner_1409698A0;
 Body_1409698A0* sub_00000001409698A0(Owner_1409698A0* pOwner, void* pPosition, Handle_14090FB40 tValue);   // 0x00000001409698A0
 
-struct Owner_140969800;
-Owner_140969800* sub_0000000140969800(Owner_140969800* pOwner, void* pValue);   // 0x0000000140969800
+struct Element;
+Element* sub_0000000140969800(Element* pOwner, void* pValue);   // 0x0000000140969800
 
 struct Settings_140977070
 {
@@ -78,6 +78,6 @@ void Builder_140977070::Insert(void* pPosition, Handle_14090FB40 tHandle)
 {
     Owner_1409698A0* pList = pOwner;
     Body_1409698A0* pBody = sub_00000001409698A0(pList, pPosition, tHandle);
-    Entry_140977070* pEntry = (Entry_140977070*)sub_0000000140969800((Owner_140969800*)pBody, pValue);
+    Entry_140977070* pEntry = (Entry_140977070*)sub_0000000140969800((Element*)pBody, pValue);
     pEntry->tSettings = *pSettings;
 }

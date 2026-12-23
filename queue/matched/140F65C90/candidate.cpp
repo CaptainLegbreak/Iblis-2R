@@ -132,7 +132,8 @@ void sub_00000001407E9A20(RefArray_1407E9A20* pArray);   // 0x00000001407E9A20
 void sub_0000000140F65BF0(Object_140F65BF0* pThis);   // 0x0000000140F65BF0
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* pSection);
 void sub_00000001407EEF60(void* pUnused, void* pFirst, void* pSecond, void* pThird);   // 0x00000001407EEF60
-long long sub_0000000140F65F70(void* pObject);   // 0x0000000140F65F70
+struct ClassInfo;
+ClassInfo* sub_0000000140F65F70(char* pObject);   // 0x0000000140F65F70
 inline bool IsTrackerActive()
 {
     EnterCriticalSection(&g_0000000141E2A238);
@@ -150,7 +151,7 @@ struct Registered
         {
             long long nKey = g_0000000141E0ED90;
             if (!nKey)
-                nKey = sub_0000000140F65F70(this);
+                nKey = ((long long)sub_0000000140F65F70((char*)this));
             sub_00000001407EEF60(nullptr, (void*)nKey, (void*)g_0000000141E0EDA0, this);
         }
     }

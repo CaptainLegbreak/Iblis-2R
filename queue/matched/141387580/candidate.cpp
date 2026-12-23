@@ -28,14 +28,14 @@ struct Client_1413B4CD0
     void sub_00000001414254D0(void* pTarget, Payload_1413832F0& tHandler, const Text_1414254D0* pText);   // 0x00000001414254D0
 };
 
-struct Message_14136DF90;
+struct Object_14151BF90;
 struct Message_140C32A00;
 struct Message_141426780;
 struct ProtoString_1413B9650;
 struct D2Message141426720Strc;
 void* sub_0000000141426720(D2Message141426720Strc* pObject);   // 0x0000000141426720
 void sub_0000000141426780(Message_141426780* pMessage);   // 0x0000000141426780
-void sub_000000014136DF90(Message_14136DF90* pMessage, const char* szKey);   // 0x000000014136DF90
+void sub_000000014136DF90(Object_14151BF90* pThis, const char* pValue);   // 0x000000014136DF90
 void sub_0000000140C32A00(Message_140C32A00* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140C32A00
 
 struct Message_141387580
@@ -142,7 +142,7 @@ void Service_141387580::sub_0000000141387580(unsigned long long nKey, const char
         return;
     }
     Message_141387580 tMessage;
-    sub_000000014136DF90((Message_14136DF90*)&tMessage, szName);
+    sub_000000014136DF90((Object_14151BF90*)&tMessage, szName);
     sub_0000000140C32A00((Message_140C32A00*)&tMessage, (const ProtoString_1413B9650*)pSession->tName);
     tClient.sub_00000001414254D0(&tMessage, Payload_1413832F0(), (const Text_1414254D0*)pNode->pEntry->tName);
 }

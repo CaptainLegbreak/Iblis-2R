@@ -29,7 +29,7 @@ struct Child_140D11B70
     bool bActive;                           // 0x50
 };
 
-struct Panel_140D11B70
+struct Owner_140D12000
 {
     char pad0[0x58];
     Child_140D11B70** ppChildren;           // 0x58
@@ -37,7 +37,7 @@ struct Panel_140D11B70
     char pad68[0x1A0 - 0x68];
     bool bModalOpen;                        // 0x1A0
 };
-void sub_0000000140D12000(Panel_140D11B70* pPanel, int nValue);   // 0x0000000140D12000
+void sub_0000000140D12000(Owner_140D12000* pThis, void* pArg);   // 0x0000000140D12000
 struct Owner_14065D120;
 struct IObject_14065D120;
 void sub_000000014065D120(Owner_14065D120* pScreen, IObject_14065D120* pObject);   // 0x000000014065D120
@@ -52,7 +52,7 @@ __forceinline bool IsUIEnabled_140D11B70()
 // Closes the panel: resets it when the UI is off, hides the confirmation modal it opened, hands the panel back to
 // the screen and refreshes its active children.
 // 0x0000000140D11B70
-void sub_0000000140D11B70(Panel_140D11B70* pPanel)
+void sub_0000000140D11B70(Owner_140D12000* pPanel)
 {
     if (!IsUIEnabled_140D11B70())
         sub_0000000140D12000(pPanel, 0);

@@ -5,7 +5,7 @@ struct RTL_SRWLOCK
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(RTL_SRWLOCK* SRWLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(RTL_SRWLOCK* SRWLock);
 
-struct Ring_140C8D030
+struct Pool_1406B8900
 {
     void sub_0000000140C8D030();   // 0x0000000140C8D030
     char pad00[0x70];
@@ -14,7 +14,7 @@ struct Ring_140C8D030
 };
 
 struct sub_0000000140C867C0Entry;
-sub_0000000140C867C0Entry* sub_00000001406B8900(Ring_140C8D030* p);   // 0x00000001406B8900
+sub_0000000140C867C0Entry* sub_00000001406B8900(Pool_1406B8900* p);   // 0x00000001406B8900
 struct Message_140747070;
 struct Owner_140747070;
 Message_140747070* sub_0000000140747070(Owner_140747070* pThis);   // 0x0000000140747070
@@ -25,7 +25,7 @@ void sub_0000000140C95BF0(void* pState);   // 0x0000000140C95BF0
 void sub_0000000140C96650(void* pState);   // 0x0000000140C96650
 
 // 0x0000000140C866B0
-void sub_0000000140C866B0(Ring_140C8D030* pOwner)
+void sub_0000000140C866B0(Pool_1406B8900* pOwner)
 {
     void* pObject = ((void*)sub_00000001406B8900(pOwner));
     sub_0000000140C95BF0(((void*)sub_0000000140747070((Owner_140747070*)pObject)));

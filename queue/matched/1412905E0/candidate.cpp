@@ -218,24 +218,20 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
     return false;
 }
 
-struct Message_1412905E0;
-struct Sub_1412905E0_1;
+struct Owner_14128D720;
+struct Field1_14128D160;
 struct Message_1412920C0;
-Sub_1412905E0_1* sub_000000014128D160(Message_1412905E0* pThis);   // 0x000000014128D160
 bool sub_0000000141294BA0(CodedInput_14122C5C0* input, Message_1412920C0* value);   // 0x0000000141294BA0
-struct Sub_1412905E0_2;
-Sub_1412905E0_2* sub_000000014128D250(Message_1412905E0* pThis);   // 0x000000014128D250
-bool sub_0000000141294CC0(CodedInput_14122C5C0* input, Sub_1412905E0_2* value);   // 0x0000000141294CC0
-struct Sub_1412905E0_3;
-Sub_1412905E0_3* sub_000000014128D340(Message_1412905E0* pThis);   // 0x000000014128D340
-bool sub_0000000141294F00(CodedInput_14122C5C0* input, Sub_1412905E0_3* value);   // 0x0000000141294F00
+struct Field2_14128D250;
+bool sub_0000000141294CC0(CodedInput_14122C5C0* input, Field2_14128D250* value);   // 0x0000000141294CC0
+struct Field3_14128D340;
+bool sub_0000000141294F00(CodedInput_14122C5C0* input, Field3_14128D340* value);   // 0x0000000141294F00
 struct Sub_1412905E0_4;
 struct Message_141293970;
-Sub_1412905E0_4* sub_000000014128D430(Message_1412905E0* pThis);   // 0x000000014128D430
+Sub_1412905E0_4* sub_000000014128D430(Owner_14128D720* pThis);   // 0x000000014128D430
 bool sub_0000000141295140(CodedInput_14122C5C0* input, Message_141293970* value);   // 0x0000000141295140
-struct Sub_1412905E0_5;
-Sub_1412905E0_5* sub_000000014128D540(Message_1412905E0* pThis);   // 0x000000014128D540
-bool MergePartialFromCodedStream(Sub_1412905E0_5* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000141291460
+struct Field5_14128D540;
+bool MergePartialFromCodedStream(Field5_14128D540* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000141291460
 const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
@@ -274,7 +270,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         return ReadVarint32FallbackClean(input, value);
     }
 }
-static inline bool ReadMessage_141291460(CodedInputStream* input, Sub_1412905E0_5* value)
+static inline bool ReadMessage_141291460(CodedInputStream* input, Field5_14128D540* value)
 {
     uint32 length;
     if (!ReadVarint32Clean(input, &length))
@@ -290,31 +286,35 @@ static inline bool ReadMessage_141291460(CodedInputStream* input, Sub_1412905E0_
     DecrementRecursionDepth(input);
     return true;
 }
-struct Sub_1412905E0_6;
+struct Field6_14128D630;
 struct Message_141243AC0;
-Sub_1412905E0_6* mutable_field6(Message_1412905E0* pThis);   // 0x000000014128D630
 bool sub_0000000141243AC0(CodedInput_14122C5C0* input, Message_141243AC0* value);   // 0x0000000141243AC0
-struct Sub_1412905E0_7;
+struct Field7_14128D720;
 struct Message_141293F90;
-Sub_1412905E0_7* mutable_field7(Message_1412905E0* pThis);   // 0x000000014128D720
 bool sub_0000000141295260(CodedInput_14122C5C0* input, Message_141293F90* value);   // 0x0000000141295260
 struct Sub_1412905E0_8;
-Sub_1412905E0_8* sub_000000014128D810(Message_1412905E0* pThis);   // 0x000000014128D810
+Sub_1412905E0_8* sub_000000014128D810(Owner_14128D720* pThis);   // 0x000000014128D810
 
 // A generated protobuf message (2.x).
-struct Message_1412905E0
+struct Owner_14128D720
 {
+    Field7_14128D720* mutable_field7();   // 0x000000014128D720
+    Field6_14128D630* mutable_field6();   // 0x000000014128D630
+    Field5_14128D540* mutable_field5();   // 0x000000014128D540
+    Field3_14128D340* mutable_field3();   // 0x000000014128D340
+    Field2_14128D250* mutable_field2();   // 0x000000014128D250
+    Field1_14128D160* mutable_field1();   // 0x000000014128D160
     const void* pVtbl;                      // 0x00
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Sub_1412905E0_1* pField1;
-    Sub_1412905E0_2* pField2;
-    Sub_1412905E0_3* pField3;
+    Field1_14128D160* pField1;
+    Field2_14128D250* pField2;
+    Field3_14128D340* pField3;
     Sub_1412905E0_4* pField4;
-    Sub_1412905E0_5* pField5;
-    Sub_1412905E0_6* pField6;
-    Sub_1412905E0_7* pField7;
+    Field5_14128D540* pField5;
+    Field6_14128D630* pField6;
+    Field7_14128D720* pField7;
     Sub_1412905E0_8* pField8;
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
@@ -322,7 +322,7 @@ struct Message_1412905E0
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x00000001412905E0
-bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
+bool Owner_14128D720::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)
@@ -336,7 +336,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
         {
             if (tag == 10)
             {
-                DO_(sub_0000000141294BA0(input, reinterpret_cast<Message_1412920C0*>(sub_000000014128D160(this))));
+                DO_(sub_0000000141294BA0(input, reinterpret_cast<Message_1412920C0*>(this->mutable_field1())));
             }
             else
             {
@@ -350,7 +350,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_0000000141294CC0(input, sub_000000014128D250(this)));
+                DO_(sub_0000000141294CC0(input, this->mutable_field2()));
             }
             else
             {
@@ -364,7 +364,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 26)
             {
             parse_f3:
-                DO_(sub_0000000141294F00(input, sub_000000014128D340(this)));
+                DO_(sub_0000000141294F00(input, this->mutable_field3()));
             }
             else
             {
@@ -392,7 +392,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 42)
             {
             parse_f5:
-                DO_(ReadMessage_141291460(input, sub_000000014128D540(this)));
+                DO_(ReadMessage_141291460(input, this->mutable_field5()));
             }
             else
             {
@@ -406,7 +406,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 50)
             {
             parse_f6:
-                DO_(sub_0000000141243AC0(input, reinterpret_cast<Message_141243AC0*>(mutable_field6(this))));
+                DO_(sub_0000000141243AC0(input, reinterpret_cast<Message_141243AC0*>(this->mutable_field6())));
             }
             else
             {
@@ -420,7 +420,7 @@ bool Message_1412905E0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 58)
             {
             parse_f7:
-                DO_(sub_0000000141295260(input, reinterpret_cast<Message_141293F90*>(mutable_field7(this))));
+                DO_(sub_0000000141295260(input, reinterpret_cast<Message_141293F90*>(this->mutable_field7())));
             }
             else
             {

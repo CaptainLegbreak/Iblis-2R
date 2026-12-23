@@ -218,9 +218,9 @@ struct Bound_1410F9C50
     ~Bound_1410F9C50();   // 0x00000001410F8B00
 };
 
-struct String_14122EFD0;
+struct String_14120A9B0;
 struct IMessage_14122EFD0;
-void sub_000000014122EFD0(unsigned int nConnection, const String_14122EFD0& sTarget, const IMessage_14122EFD0* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014122EFD0
+void sub_000000014122EFD0(unsigned int nConnection, const String_14120A9B0& sTarget, const IMessage_14122EFD0* pRequest, const Payload_1413832F0& tCallback);   // 0x000000014122EFD0
 
 struct Service_1410F8900
 {
@@ -252,5 +252,5 @@ void sub_00000001410F8900(Owner_1410F8900* pOwner, const Message_141175800& tAcc
     Request_1410F8900 tRequest;
     tRequest.mutable_target()->set_18(tAccount.n18);
      { Payload_1413832F0 tJob(Bound_1410F9C50(tAccount, tRequest, tCallback));
-        sub_000000014122EFD0(pOwner->pClient->pServices->pService->nConnection, *(const String_14122EFD0*)pOwner->sTarget, (const IMessage_14122EFD0*)&tRequest, tJob); }
+        sub_000000014122EFD0(pOwner->pClient->pServices->pService->nConnection, *(const String_14120A9B0*)pOwner->sTarget, (const IMessage_14122EFD0*)&tRequest, tJob); }
 }

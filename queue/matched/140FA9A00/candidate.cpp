@@ -116,19 +116,19 @@ struct CallbackList_140FAA3F0
     void Call(void* pArgument);   // 0x0000000140FAA3F0
     __forceinline CallbackList_140FAA3F0() : pElements(nullptr), nCount(0), nCapacity(0), nLock(0), nVersion(0) {}
 };
-struct Resource_140FA9A00;
+struct Resource_140FA92E0;
 struct Object_0000000140FAA080;             // both names stand for the resource
 void sub_0000000140FAA080(Object_0000000140FAA080* pObject);   // 0x0000000140FAA080
 struct Object;
 void sub_0000000140FAA100(Object* left, Object* right);   // 0x0000000140FAA100
 // A resource of 0xC0 bytes that is built, emptied and swapped elsewhere; other code is told before and after its contents change.
-struct __declspec(novtable) Resource_140FA9A00 : Shared_0000000140614050
+struct __declspec(novtable) Resource_140FA92E0 : Shared_0000000140614050
 {
     CallbackList_140FAA3F0 tBefore;         // 0x10
     CallbackList_140FAA3F0 tAfter;          // 0x28
     char unk0x40[0x80];                     // 0x40
 
-    __forceinline void Take(Resource_140FA9A00* p)
+    __forceinline void Take(Resource_140FA92E0* p)
     {
         if (p)
             sub_0000000140FAA100((Object*)this, (Object*)p);
@@ -136,10 +136,10 @@ struct __declspec(novtable) Resource_140FA9A00 : Shared_0000000140614050
             sub_0000000140FAA080((Object_0000000140FAA080*)this);
     }
 };
-Resource_140FA9A00* sub_0000000140FA9E90(void* pMemory);   // 0x0000000140FA9E90
+Resource_140FA92E0* sub_0000000140FA9E90(void* pMemory);   // 0x0000000140FA9E90
 struct Value_140FA9A00
 {
-    Ref_140FA9A00<Resource_140FA9A00> tResource;   // 0x00
+    Ref_140FA9A00<Resource_140FA92E0> tResource;   // 0x00
     unsigned int nUsers;                    // 0x08
 };
 
@@ -265,7 +265,7 @@ struct Pack_140FA9A00
     Name_140FA9A00 tPath;                    // 0x18
 };
 // Where a file is: in a pack, or on its own.
-struct File_140FA9A00
+struct File_140FA92E0
 {
     Pack_140FA9A00* pPack;                  // 0x00
     Name_140FA9A00 tName;                    // 0x08
@@ -273,7 +273,7 @@ struct File_140FA9A00
 // The whole path of a file.
 struct Path_140FA9A00 : Name_140FA9A00
 {
-    __forceinline Path_140FA9A00(const File_140FA9A00* pFile) : Name_140FA9A00(NoText_140FA9A00())
+    __forceinline Path_140FA9A00(const File_140FA92E0* pFile) : Name_140FA9A00(NoText_140FA9A00())
     {
         if (pFile->pPack)
         {
@@ -309,19 +309,19 @@ struct Guard_140FA9A00
     __forceinline Guard_140FA9A00(CRITICAL_SECTION* p) : t(*(Section_140FA9A00*)p) { t.Lock(); }
     __forceinline ~Guard_140FA9A00() { t.Unlock(); }
 };
-struct Stream_140FA9A00;
-struct Options_140FA9A00
+struct Stream_140FA92E0;
+struct Options_140FA92E0
 {
     bool b0, b1, b2, b3;                    // all set at once: only the third is true
 };
-bool sub_0000000140FA89C0(Stream_140FA9A00* pStream, const File_140FA9A00* pFile, Resource_140FA9A00* pResource, const Options_140FA9A00* pOptions);   // 0x0000000140FA89C0
+bool sub_0000000140FA89C0(Stream_140FA92E0* pStream, const File_140FA92E0* pFile, Resource_140FA92E0* pResource, const Options_140FA92E0* pOptions);   // 0x0000000140FA89C0
 struct Manager_140FA9A00
 {
-    Stream_140FA9A00* pStream;              // 0x00
+    Stream_140FA92E0* pStream;              // 0x00
 };
-__forceinline Resource_140FA9A00* New_140FA9A00()
+__forceinline Resource_140FA92E0* New_140FA9A00()
 {
-    void* const pMemory = Allocate_140FA9A00(sizeof(Resource_140FA9A00), 8);
+    void* const pMemory = Allocate_140FA9A00(sizeof(Resource_140FA92E0), 8);
     return pMemory ? sub_0000000140FA9E90(pMemory) : nullptr;
 }
 struct Handler_140FA9A00
@@ -340,22 +340,22 @@ struct Handler_140FA9A00
         return &p->tValue;
     }
 
-    void Reload(Manager_140FA9A00* pManager, const File_140FA9A00* pFile);
+    void Reload(Manager_140FA9A00* pManager, const File_140FA92E0* pFile);
 };
 
 // Loads a file again and gives the resource that is in use its new contents.
 // 0x0000000140FA9A00
-void Handler_140FA9A00::Reload(Manager_140FA9A00* pManager, const File_140FA9A00* pFile)
+void Handler_140FA9A00::Reload(Manager_140FA9A00* pManager, const File_140FA92E0* pFile)
 {
     if (pFile->tName.IsEmpty())
         return;
     const Path_140FA9A00 tPath(pFile);
     if (!FindLocked(tPath))
         return;
-    Options_140FA9A00 tOptions;
+    Options_140FA92E0 tOptions;
     *(int*)&tOptions = 0x10000;
-    Resource_140FA9A00* const pNew = New_140FA9A00();
-    Ref_140FA9A00<Resource_140FA9A00> tNew(pNew);
+    Resource_140FA92E0* const pNew = New_140FA9A00();
+    Ref_140FA9A00<Resource_140FA92E0> tNew(pNew);
     if (pNew && !sub_0000000140FA89C0(pManager->pStream, pFile, pNew, &tOptions))
         tNew.Clear();
     Guard_140FA9A00 tGuard(Section());
@@ -364,7 +364,7 @@ void Handler_140FA9A00::Reload(Manager_140FA9A00* pManager, const File_140FA9A00
     {
         if (Value_140FA9A00* const pValue = &pNode->tValue)
         {
-            Ref_140FA9A00<Resource_140FA9A00> tOld = pValue->tResource;
+            Ref_140FA9A00<Resource_140FA92E0> tOld = pValue->tResource;
             tOld.pShared->tBefore.Call(tOld.pShared);
             tOld.pShared->Take(tNew.pShared);
             tOld.pShared->tAfter.Call(tOld.pShared);

@@ -19,11 +19,11 @@ struct Object_0000000140CFA0E0;
 void sub_0000000140CFA0E0(Object_0000000140CFA0E0* pThis, float fValue);   // 0x0000000140CFA0E0
 struct Panel_140CF9C10;
 void sub_0000000140CF9C10(Panel_140CF9C10* pPanel);   // 0x0000000140CF9C10
-struct Player_140CF9570;
-void sub_00000001406B2320(Player_140CF9570* pThis);   // 0x00000001406B2320
+struct ScrollView_1406B2320;
+void sub_00000001406B2320(ScrollView_1406B2320* pView);   // 0x00000001406B2320
 extern bool g_0000000141F58E4E;   // 0x0000000141F58E4E
 
-struct Player_140CF9570
+struct ScrollView_1406B2320
 {
     char pad000[0xF8];
     int nFirstFrame;                        // 0x0F8
@@ -35,7 +35,7 @@ struct Player_140CF9570
 // Advances the frame animation from the time since it started (unless updates are frozen), finishing it once it
 // reaches the end; then runs the base update.
 // 0x0000000140CF9570
-void sub_0000000140CF9570(Player_140CF9570* pThis)
+void sub_0000000140CF9570(ScrollView_1406B2320* pThis)
 {
     if (!g_0000000141F58E4E)
     {

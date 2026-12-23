@@ -4,20 +4,20 @@ struct AllocatorVtbl_14150D470 { void* pSlot0; AllocFn_14150D470 pfnAlloc; };
 struct IAllocator_415AEB00 { AllocatorVtbl_14150D470* pVtbl; };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct WideString_140A2CEF0
+struct Array_A2CEF0
 {
     wchar_t* pData;                         // 0x00
     unsigned long long nLength;             // 0x08
     unsigned long long nCapacity;           // 0x10
     wchar_t aInline[16];                    // 0x18
 };
-void sub_0000000140A2CBF0(WideString_140A2CEF0* pThis, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
+void sub_0000000140A2CBF0(Array_A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct Pair_14150D470
 {
-    WideString_140A2CEF0 tKey;                 // 0x00
+    Array_A2CEF0 tKey;                 // 0x00
     void* pValue;                           // 0x38
 
     __forceinline void CopyFrom(const Pair_14150D470& o)

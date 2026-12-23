@@ -1,5 +1,5 @@
-struct Adapter_140B2F0D0;
-Adapter_140B2F0D0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
+struct Hooks_140B40DC0;
+Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 
 struct IAllocator_140B302D0;
 struct Element_140B302D0
@@ -26,9 +26,9 @@ struct PointerArray_140B3B4B0
 };
 
 void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
-struct Array_140B1BA90;
+struct SocketArray_140B44310;
 // Grows the pointer array's storage to at least the count (the same record type 140B1B2E0 builds).
-void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
+void sub_0000000140B1BA90(SocketArray_140B44310* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
 
 struct Range_140B31EE0
 {
@@ -64,7 +64,7 @@ struct Pointers_140B31EE0 : PointerArray_140B3B4B0
         pData = nullptr;
         nCount = 0;
         nCapacity = 0;
-        sub_0000000140B1BA90(reinterpret_cast<Array_140B1BA90*>(static_cast<PointerArray_140B3B4B0*>(this)), 0);
+        sub_0000000140B1BA90(reinterpret_cast<SocketArray_140B44310*>(static_cast<PointerArray_140B3B4B0*>(this)), 0);
     }
 };
 

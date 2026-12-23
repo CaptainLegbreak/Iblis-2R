@@ -94,6 +94,16 @@
     "one declaration per variable"
    ],
    "replaced": "previous7.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous8.cpp"
   }
  ]
 }

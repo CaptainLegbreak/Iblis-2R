@@ -67,7 +67,8 @@ struct SecondBase_1413414C0
 {
     const void* pVtbl;                      // 0x00
 };
-void* sub_000000014081D670(SecondBase_1413414C0* pBase, Shared_1413403D0* pShared);   // 0x000000014081D670
+struct Object_14081D670;
+Object_14081D670* sub_000000014081D670(void* pArg0, void* pArg1);   // 0x000000014081D670
 class Owner_1413403D0
 {
 public:
@@ -95,7 +96,7 @@ struct Object_1413414C0 : Base_1413414C0, SecondBase_1413414C0
         Base_1413414C0::pVtbl = g_00000001417F9630;
         SecondBase_1413414C0::pVtbl = g_00000001417F96C8;
         new (&uMember.tOwner) Owner_1413403D0();
-        pHandle = sub_000000014081D670(static_cast<SecondBase_1413414C0*>(this), uMember.tOwner.pShared);
+        pHandle = ((void*)sub_000000014081D670((void*)(static_cast<SecondBase_1413414C0*>(this)), (void*)uMember.tOwner.pShared));
     }
 };
 

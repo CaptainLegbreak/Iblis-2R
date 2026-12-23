@@ -30,7 +30,7 @@ struct RefCounted_14134E580
     long volatile nWeaks;               // 0x0C
 };
 
-struct Result_14134E580
+struct Result_14134E3E0
 {
     void* p0;                           // 0x00
     RefCounted_14134E580* p1;           // 0x08
@@ -54,7 +54,7 @@ struct Context_14134E580
 
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
-void* sub_000000014134DB80(Result_14134E580* pOut, void* p1, void* p2, void* p3, void* p4, void* p5);   // 0x000000014134DB80
+void* sub_000000014134DB80(Result_14134E3E0* pOut, void* p1, void* p2, void* p3, void* p4, void* p5);   // 0x000000014134DB80
 struct SharedPtr_140548190;
 const SharedPtr_140548190* sub_000000014134D510(void* pTable, void* pKey);   // 0x000000014134D510
 struct SharedPtr_140097000;
@@ -71,8 +71,8 @@ void sub_000000014134E580(Context_14134E580* pThis, void* pUnused1, void* pUnuse
     tBound.pField30 = pOther;
 
     int nZero = 0;
-    Result_14134E580 tResult;
-    Result_14134E580* pResult = reinterpret_cast<Result_14134E580*>(sub_000000014134DB80(&tResult, reinterpret_cast<char*>(pThis) + 0x18, &nZero, nullptr, &tBound, reinterpret_cast<char*>(pOther) + 0x78));
+    Result_14134E3E0 tResult;
+    Result_14134E3E0* pResult = reinterpret_cast<Result_14134E3E0*>(sub_000000014134DB80(&tResult, reinterpret_cast<char*>(pThis) + 0x18, &nZero, nullptr, &tBound, reinterpret_cast<char*>(pOther) + 0x78));
     void* pOtherAfter = pThis->pOther08;
     sub_0000000140097000((SharedPtr_140097000*)sub_000000014134D510(reinterpret_cast<char*>(pOtherAfter) + 0x108, &pThis->pField10), (SharedPtr_140097000*)pResult);
 

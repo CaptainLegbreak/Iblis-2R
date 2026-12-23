@@ -288,7 +288,8 @@ struct Validators_1403240D0
         sub_000000014005F1C0(&tFirst);
     }
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 struct FoundFolder_140D4B040
 {
     char aFolder[0x18];                     // 0x00
@@ -338,7 +339,7 @@ inline void UpdateChildren(Widget* pThis)
 // 0x0000000140D4B040
 void sub_0000000140D4B040(Dialog_140D4B350* pThis)
 {
-    if (IsValidName(pThis->pName->szText) && !static_cast<Store_140D4B040*>(sub_00000001407CA910())->sub_00000001407CB6D0(g_0000000141DE1624, pThis->pName->szText).bHasValue)
+    if (IsValidName(pThis->pName->szText) && !static_cast<Store_140D4B040*>(((void*)sub_00000001407CA910()))->sub_00000001407CB6D0(g_0000000141DE1624, pThis->pName->szText).bHasValue)
         SetDisabled(pThis->pConfirm, false);
     else
         SetDisabled(pThis->pConfirm, true);
