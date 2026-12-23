@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001401A3BA0: ours is 241 bytes, the original is 238",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:48:14Z",
+  "released": "2026-12-23 22:52:17Z",
+  "reason": "register swap only now: the best source fixes the prologue (rbx saved in the rdx home slot: an unused second parameter) and the flag test (`mov ecx,[+18h]; and ecx,10h` from a forceinline ITEMS_CheckItemFlag returning the masked value). Left: the result lives in dil and the unit in rbx where the original has bl and rdi; one-member struct wraps on the unit, the result or the record, and an int result, did not swap them. automut depth 2 found nothing better.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "sub_00000001401A3BA0: ours is 243 bytes, the original is 238",
+  "best": true
  }
 ]
