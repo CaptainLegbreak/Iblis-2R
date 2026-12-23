@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:06:04Z",
+  "released": "2026-12-23 19:43:00Z",
+  "reason": "equal but for two branch targets at +0xa6 and +0xaf under tls:exe, the PGO layout and two dropped arguments: the two assert blocks stand in the opposite order; a tool question (docs/handoff/verifier-requests.md)",
+  "compiles": 98,
+  "distance": 1001,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x10a (50 bytes); moved the static guard's initialiser inline at +0x41d (61 bytes); padded the loop heads again for their new place): sub_0000000140CA4000: ours is 1336 bytes, the original is 1322",
+  "best": true
+ }
+]
