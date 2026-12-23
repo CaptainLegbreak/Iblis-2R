@@ -23,3 +23,7 @@ Run 3 0x141628858 (D2Client skill-handler table): 1401D2120 client skill handler
 
 Run 1 0x14164C9F8: 1403B0DD0 SKILLS_SrvDo001_Attack_LeftHandSwing EQUAL 1277/1277 submitted; 1403B12D0 SKILLS_SrvDo002 DIFF 856/892; 140447790 SKILLS_SrvDo033_PsychicHammer DIFF 1275/1283; 14044DB60 SKILLS_SrvDo047_CloakOfShadows DIFF 1012/989; 14045E5B0 SKILLS_SrvDo056_Golem DIFF 1217/1207.
 Run 2 0x1417AE5A0: 140F295A0, 140F28C20, 140F2A420 are SIMD float/coordinate routines, a different kind from the tiny interface-wrapper neighbours; stopped at attempt 1 each.
+
+# Round 26 size-checked run 1 and PsychicHammer retry
+
+Added size check under method line in vtable_nbr.md: nearest matched neighbour must be within 30% of target size. Run 1 passing open slots: 14045F370 SKILLS_SrvDo058_Revive DIFF 1088/1083, 273/273; 140453050 SKILLS_SrvDo158 DIFF 715/709, 188/191. Only 2 slots in run 1 passed the check. 140447790 SKILLS_SrvDo033_PsychicHammer retry: 2 attempts, best 1278/1283 bytes, 326/332 ins; seven missing instructions identified before edit (3 version-pointer leas, 2 skill-record spill/reload, nSkillLevel reload, MONSTERS_IsBoss movzx/and); attempt 1 change fixed the flag-test instruction. 1403B0DD0 release reason recorded in near_misses.md and not retried.

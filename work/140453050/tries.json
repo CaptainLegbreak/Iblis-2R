@@ -1,0 +1,37 @@
+[
+ {
+  "time": "2026-12-23 15:32:57",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140453050: ours is 715 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 15:35:23",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1017,
+  "first_problem": "sub_0000000140453050: ours is 726 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 15:38:58",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1017,
+  "first_problem": "sub_0000000140453050: ours is 726 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 15:40:18",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 15:41:16",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ }
+]

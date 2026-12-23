@@ -1,0 +1,37 @@
+[
+ {
+  "time": "2026-12-23 15:23:03",
+  "scratch": false,
+  "status": "REJECTED",
+  "distance": null,
+  "first_problem": "no \"// 0x000000014045F370\" line directly above the definition of the function"
+ },
+ {
+  "time": "2026-12-23 15:23:13",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1005,
+  "first_problem": "sub_000000014045F370: ours is 1088 bytes, the original is 1083"
+ },
+ {
+  "time": "2026-12-23 15:25:14",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "sub_000000014045F370: ours is 1096 bytes, the original is 1083"
+ },
+ {
+  "time": "2026-12-23 15:25:35",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1047,
+  "first_problem": "sub_000000014045F370: ours is 1036 bytes, the original is 1083"
+ },
+ {
+  "time": "2026-12-23 15:25:58",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\14045F370\\candidate.cpp(205): error C2374: 'nPetMax': redefinition; multiple initialization"
+ }
+]

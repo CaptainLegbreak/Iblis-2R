@@ -265,7 +265,9 @@ inline int MONSTERS_IsBoss(D2UnitStrc* pUnit)
     if (!pUnit || pUnit->dwUnitType != 1)
         return 0;
     Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->nItemsTxtVersion, pUnit->dwClassId);
-    return pRecord && (pRecord->nFlags & 0x40);
+    if (!pRecord)
+        return 0;
+    return pRecord->nFlags & 0x40;
 }
 
 inline int MONSTERUNIQUE_CheckMonTypeFlag(D2UnitStrc* pUnit, int nFlag)
