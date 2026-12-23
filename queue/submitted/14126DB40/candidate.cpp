@@ -24,8 +24,8 @@ Message_1411918C0* sub_00000001412703B0(RepeatedPtrField_1411918C0* pField);   /
 struct Message_14015C740;
 struct Array_140A692E0 { char aData[0x18]; };
 Message_14015C740* sub_0000000141270460(Array_140A692E0* pField);   // 0x0000000141270460
-struct Message_1411AC5C0;
-bool sub_00000001411AC5C0(::google::protobuf::io::CodedInputStream* input, Message_1411AC5C0* value);   // 0x00000001411AC5C0
+struct SubMessage_141199C50;
+bool sub_00000001411AC5C0(::google::protobuf::io::CodedInputStream* input, SubMessage_141199C50* value);   // 0x00000001411AC5C0
 // inferred: the last string is reached through an object that holds the array and the index (the array is loaded first)
 struct ElementAt
 {
@@ -268,7 +268,7 @@ bool sub_000000014126DB40(Message_14126DB40* pThis, ::google::protobuf::io::Code
       case 10: {
         if (tag == 82) {
          parse_field10:
-          DO_(sub_00000001411AC5C0(input, reinterpret_cast<Message_1411AC5C0*>(sub_00000001412703B0(&pThis->field10_))));
+          DO_(sub_00000001411AC5C0(input, reinterpret_cast<SubMessage_141199C50*>(sub_00000001412703B0(&pThis->field10_))));
         } else {
           goto handle_unusual;
         }

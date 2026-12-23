@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141280DB0",
+ "target": "sub_0000000141280DB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, String_140035890::data, String_140035890::size, String_140035890::~String_140035890, ??_GString_140035890@@QEAAPEAXI@Z, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::GetEmptyStringAlreadyInited, google::protobuf::io::?A0xa5632f35::ReadVarint32FromArray, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Message_141280DB0::type_case, Message_141280DB0::clear_type_inline, Message_141280DB0::clear_type, Message_141280DB0::field1, Message_141280DB0::mutable_field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x0000000141280DB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f5307fa1cac611caa8e80b3b6a0b74ed570d67c299159344aef606bb1239273",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:58:19",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:16:29Z",
+   "released": "2026-12-22 03:16:48Z",
+   "reason": "protoc-form draft: sub_0000000141280DB0: ours is 469 bytes, the original is 472",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000141280DB0: ours is 469 bytes, the original is 472",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:01:56Z",
+   "released": "2026-12-22 04:02:13Z",
+   "reason": "protoc-form draft: sub_0000000141280DB0: ours is 469 bytes, the original is 472",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_0000000141280DB0: ours is 469 bytes, the original is 472"
+  }
+ ]
+}
