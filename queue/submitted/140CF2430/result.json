@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CF2430",
+ "target": "sub_0000000140CF2430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, ShowResult"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140CF2430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d523aa6eabf62013c2dbc89948f59567a23be0b83eac4133c9621f0bbbf15ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:51:09",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:37:09Z",
+   "released": "2026-12-22 08:40:56Z",
+   "reason": "Near miss in work/140CF2430/candidate.cpp (229 vs 232), twin of matched 140CF7050: everything equal except the name-valid byte at +0x3F8 lives in r10b in the original (mov r10b,1 / xor r10b,r10b) where ours uses al. Tried a shared bool local, per-branch stores, !bError after the if, and an inline helper returning the bool; LTCG the same.",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "sub_0000000140CF2430: ours is 229 bytes, the original is 232",
+   "best": true
+  }
+ ]
+}
