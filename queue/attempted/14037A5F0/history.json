@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:23:49Z",
+  "released": "2026-12-23 09:05:09Z",
+  "reason": "everything is the original's but where the tile (the third argument of 0x14028D740) lives: ours puts it in the free home slot of nY ([rsp+C0]), the original in pUnit's home slot ([rsp+A8]), which it shares with the coordinate pair and the packet; r14, r15 and the frame size (0x70 against 0x78) follow from that. After that only 'lea rcx' against 'lea rax' for the event callback and the place of the packet's header store. What got it here: nX and nY copied from the parameters into locals (moves the coordinate pair to the home slot), an empty loop after the room coordinates (gives the two movups), the pair in a block of its own. Tried: the tile in blocks, inline functions, as a temporary, with constructors, as a union, aligned; parameters as classes; walk 3 x 300 s.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "SUNIT_TeleportUnit: ours is 1150 bytes, the original is 1128",
+  "best": true
+ }
+]
