@@ -9,3 +9,7 @@ No padding/fakeuses/qualifiers/barriers/extraformals/flags/checker/settings/imag
 ## 2r-cx7a (claude), 2026-12-23 10:43:16Z
 
 C++17, monster flag as a bit-field read through an int getter (gives test byte ptr [..+1Ah],80h). Left: in the target getter the owner's path is in rdx in the original and r8 in ours, r8d/rdx the other way round for the target's type and path after it, so ours has one mov rdx,r8 more. Tried four forms of the target getter, x and y order, Sign helper, getters of the verified tree; walk 150 s.
+
+## 2r-cx7a (claude), 2026-12-23 19:19:22Z
+
+The owner's path is in rdx in the original and r8 in ours, which costs one mov. Tried 200 forms of the target getter, the coordinate getters and the order of the reads; walk 250 s.

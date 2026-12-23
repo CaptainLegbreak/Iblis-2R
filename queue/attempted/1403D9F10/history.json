@@ -20,5 +20,15 @@
   "distance": 1015,
   "last_problem": "sub_00000001403D9F10: ours is 852 bytes, the original is 837",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:19:22Z",
+  "reason": "The owner's path is in rdx in the original and r8 in ours, which costs one mov. Tried 200 forms of the target getter, the coordinate getters and the order of the reads; walk 250 s.",
+  "compiles": 8,
+  "distance": 1015,
+  "last_problem": "sub_00000001403D9F10: ours is 852 bytes, the original is 837"
  }
 ]
