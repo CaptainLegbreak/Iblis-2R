@@ -18,7 +18,7 @@ void sub_00000001405A2AF0(Object_1405A2AF0* self);   // 0x00000001405A2AF0
 struct Array_1404CA380;
 void sub_00000001404CA380(Array_1404CA380* pArray);   // 0x00000001404CA380
 struct Object_00000001405A2960;
-void sub_00000001405A2960(Object_00000001405A2960* pObject);   // 0x00000001405A2960
+void sub_00000001405A2960(Array_1404CA380* pObject);   // 0x00000001405A2960
 
 struct Entry_1405A07A0
 {
@@ -27,7 +27,7 @@ struct Entry_1405A07A0
 };
 
 // The 0x6B0-byte element: a vector, three entries with flags, and records with inline room.
-struct Outer_1405A2830
+struct Array_1405A3180
 {
     void* pFirst;                       // 0x000
     void* pLast;                        // 0x008
@@ -39,7 +39,7 @@ struct Outer_1405A2830
     char aInline[0x6B0 - 0x3A8];        // 0x3A8
 
     // The destructor 0x1405A2960, inline.
-    ~Outer_1405A2830()
+    ~Array_1405A3180()
     {
         sub_00000001405B7150(pRecords, pRecords + nRecords);
         if (nCapacity >= 0)
@@ -54,15 +54,15 @@ struct Outer_1405A2830
         sub_00000001404CA380((Array_1404CA380*)this);
     }
 };
-Outer_1405A2830* sub_00000001405A2830(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A2830
-Outer_1405A2830* sub_00000001405A29F0(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A29F0
+Array_1405A3180* sub_00000001405A2830(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A2830
+Array_1405A3180* sub_00000001405A29F0(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A29F0
 // iblis: differs the move assignment returns this (its body ends with mov rax, rdi); the other unit's caller ignores the result and names the type Item_1405A08B0
 
 struct Owner_1405A07A0
 {
     char pad00[0x38];
-    Outer_1405A2830* pBegin;            // 0x38
-    Outer_1405A2830* pEnd;              // 0x40
+    Array_1405A3180* pBegin;            // 0x38
+    Array_1405A3180* pEnd;              // 0x40
 
     void RemoveAt(unsigned long long nIndex);
 };
@@ -71,11 +71,11 @@ struct Owner_1405A07A0
 // 0x00000001405A07A0
 void Owner_1405A07A0::RemoveAt(unsigned long long nIndex)
 {
-    alignas(8) char aStorage[sizeof(Outer_1405A2830)];
-    Outer_1405A2830* pLast = (Outer_1405A2830*)aStorage;
+    alignas(8) char aStorage[sizeof(Array_1405A3180)];
+    Array_1405A3180* pLast = (Array_1405A3180*)aStorage;
     sub_00000001405A2830(pLast, pEnd - 1);
     sub_00000001405A29F0(&pBegin[nIndex], pLast);
-    sub_00000001405A2960((Object_00000001405A2960*)(pEnd - 1));
+    sub_00000001405A2960((Array_1404CA380*)((Object_00000001405A2960*)(pEnd - 1)));
     --pEnd;
-    pLast->~Outer_1405A2830();
+    pLast->~Array_1405A3180();
 }

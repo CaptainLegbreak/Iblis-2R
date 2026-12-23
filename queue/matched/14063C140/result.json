@@ -26,5 +26,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 00:22:29"
+ "verified": "2026-12-23 00:22:29",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

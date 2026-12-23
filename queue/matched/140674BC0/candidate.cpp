@@ -54,7 +54,8 @@ struct Vtbl
 
 struct Point { int x, y; };
 struct Widget;
-Point* PositionPhysical_140D096B0(Widget* pWidget, Point* pOut);   // 0x0000000140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 void sub_00000001405276D0(int nX, int nY, int nWidth, int nHeight, const Color_1406754C0* pColor);   // 0x00000001405276D0
 
 // 0x0000000140674BC0
@@ -62,7 +63,7 @@ void sub_0000000140674BC0(D2UIWidgetStrc* pWidget)
 {
     D2UIPointStrc tSize;
     Point tPosHome;
-    Point tPos = *PositionPhysical_140D096B0(reinterpret_cast<Widget*>(pWidget), &tPosHome);
+    Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)(reinterpret_cast<Widget*>(pWidget)), &tPosHome);
     tSize = pWidget->sub_00000001401891A0();
     int nLeft = tPos.x;
     int nTop = tPos.y;

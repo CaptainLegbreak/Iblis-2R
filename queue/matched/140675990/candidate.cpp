@@ -74,7 +74,9 @@ struct Initializer_0000000140675990
 };
 
 void sub_000000014065D120(Owner_14065D120* pThis, IObject_14065D120* pObject);   // 0x000000014065D120
-void* sub_000000014066E520(Widget* pWidget);   // 0x000000014066E520
+struct Widget_14066E520;
+struct Screen_14066E520;
+Widget_14066E520* sub_000000014066E520(Screen_14066E520* pThis);   // 0x000000014066E520
 void sub_000000014065D670(SelectionGroup_14065D670* pGroup, SelectionWidget_14065D670* pActive, SelectionWidget_14065D670* pRelated);   // 0x000000014065D670
 void sub_000000014065CCD0(void* p, bool b);   // 0x000000014065CCD0
 void sub_000000014015FA50(void* p);   // 0x000000014015FA50
@@ -102,7 +104,7 @@ void sub_0000000140675990(Screen_140675990* pScreen)
             Owner_14065D120* pOwner = g_0000000141EF6910->group;
             void* pContext = pChild->handle;
             if (!pContext)
-                pContext = sub_000000014066E520(pChild);
+                pContext = ((void*)sub_000000014066E520((Screen_14066E520*)pChild));
             pChild->handle = pContext;
             sub_000000014065D670((SelectionGroup_14065D670*)((char*)pOwner + 0x180), (SelectionWidget_14065D670*)pChild, (SelectionWidget_14065D670*)pContext);
             *(Widget**)((char*)pOwner + 0x198) = pChild;

@@ -1,12 +1,12 @@
 struct Point { int x, y; };
 bool sub_000000014015F0C0();   // 0x000000014015F0C0
-struct View_1406B2F30;
-void sub_000000014067FF10(View_1406B2F30* pView, bool bKeep);   // 0x000000014067FF10
+struct Widget_1406800D0;
+void sub_000000014067FF10(Widget_1406800D0* pView, bool bKeep);   // 0x000000014067FF10
 struct Owner_67FF80;
 void sub_000000014067FF80(Owner_67FF80* owner);   // 0x000000014067FF80
 struct ListView_14067F310;
-struct Player_140CF9570;
-void sub_00000001406B2320(Player_140CF9570* pView);   // 0x00000001406B2320
+struct ScrollView_1406B2320;
+void sub_00000001406B2320(ScrollView_1406B2320* pView);   // 0x00000001406B2320
 extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 
 struct Data_14067F310
@@ -54,7 +54,7 @@ void ListView_14067F310::Update()
             HitTestFn pfnHitTest = (*reinterpret_cast<HitTestFn**>(this))[8];
             Point tAt = { tCursor.x, tCursor.y };
             if (pfnHitTest(this, tAt))
-                sub_000000014067FF10((View_1406B2F30*)this, true);
+                sub_000000014067FF10((Widget_1406800D0*)this, true);
             else
                 ClearHover();
             tLastCursor = tCursor;
@@ -63,5 +63,5 @@ void ListView_14067F310::Update()
     if (!pData->nCount)
         ClearHover();
     sub_000000014067FF80((Owner_67FF80*)this);
-    sub_00000001406B2320(reinterpret_cast<Player_140CF9570*>(this));
+    sub_00000001406B2320(reinterpret_cast<ScrollView_1406B2320*>(this));
 }

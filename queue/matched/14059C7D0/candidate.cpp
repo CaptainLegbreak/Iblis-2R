@@ -1,7 +1,7 @@
 extern const void* const g_0000000141658BC0;   // 0x0000000141658BC0
 struct HandleArray_14057EB70;
 void sub_000000014057EB70(HandleArray_14057EB70* pArray);   // 0x000000014057EB70
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -9,7 +9,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct Element_14059C7D0
 {
     const void* pVtbl;       // 0x00

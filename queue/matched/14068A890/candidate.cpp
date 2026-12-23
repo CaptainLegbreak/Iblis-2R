@@ -17,8 +17,9 @@ struct Rect_14068A890
 {
     unsigned char aData[0x10];
 };
-struct Tabs_14068A890
+struct Selector_14068A5E0
 {
+    void Select(int nOption);   // 0x000000014068A5E0
     unsigned char pad000[0x7D8];
     bool aSelected[16];                     // 0x7D8
     int nCount;                             // 0x7E8
@@ -36,10 +37,9 @@ struct Tabs_14068A890
     unsigned char pad8A0[0x928 - 0x8A0];
     Rect_14068A890 tShownRect;              // 0x928
 };
-void sub_000000014068A5E0(Tabs_14068A890* pTabs, int nIndex);   // 0x000000014068A5E0
 
 // 0x000000014068A890
-void sub_000000014068A890(Tabs_14068A890* pTabs, const View_14068AA30& tName)
+void sub_000000014068A890(Selector_14068A5E0* pTabs, const View_14068AA30& tName)
 {
     View_14068AA30 tCopy;
     tCopy.text = tName.text;
@@ -47,7 +47,7 @@ void sub_000000014068A890(Tabs_14068A890* pTabs, const View_14068AA30& tName)
     int nIndex = (int)sub_000000014068AA30((Widget_14068AA30*)pTabs, &tCopy);
     for (int i = 0; i < pTabs->nCount; ++i)
         pTabs->aSelected[i] = i == nIndex;
-    sub_000000014068A5E0(pTabs, nIndex);
+    pTabs->Select(nIndex);
     pTabs->tRect = pTabs->tShownRect;
     pTabs->pTarget->tBlock = pTabs->tBlock;
 }

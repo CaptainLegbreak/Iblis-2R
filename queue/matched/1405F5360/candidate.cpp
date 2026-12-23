@@ -2,7 +2,7 @@ void* sub_00000001406DB100();   // 0x00000001406DB100
 
 // A component pool: sparse pages of 256 slots (each a packed index, or 0xFFFFF in its low 20 bits when free),
 // then the packed float values.
-struct FloatPool_1405F5360
+struct Pool_14058CF20
 {
     char pad00[0x08];
     unsigned int** pPagesBegin;             // 0x08
@@ -28,7 +28,10 @@ struct FloatPool_1405F5360
     }
 };
 
-FloatPool_1405F5360* Assure(void* pRegistry);   // 0x000000014058CF20
+struct Registry_14058CF20
+{
+    Pool_14058CF20& Assure();   // 0x000000014058CF20
+};
 
 struct EntityList_1405F5360
 {
@@ -60,7 +63,7 @@ void sub_00000001405F5360(unsigned int nGroup, float fValue)
     for (; p != pEnd; ++p)
     {
         unsigned int nEntity = *p;
-        float* pTarget = Assure(pRegistry)->TryGet(nEntity);
+        float* pTarget = (&((Registry_14058CF20*)pRegistry)->Assure())->TryGet(nEntity);
         if (pTarget)
             *pTarget = fValue;
     }

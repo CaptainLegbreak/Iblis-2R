@@ -23,7 +23,8 @@ struct Object_1405A27B0
 };
 
 void sub_00000001405B72A0(Element_1405A27B0* pBegin, Element_1405A27B0* pEnd);   // 0x00000001405B72A0
-Object_1405A27B0* sub_00000001405A27B0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A27B0
+struct Array_1405A37A0;
+Array_1405A37A0* sub_00000001405A27B0(Array_1405A37A0* pThis, const Array_1405A37A0* pOther);   // 0x00000001405A27B0
 struct Array_1405A37A0;
 void sub_00000001405A37A0(Array_1405A37A0* pThis, Array_1405A37A0* pOther);   // 0x00000001405A37A0
 
@@ -45,7 +46,7 @@ void sub_00000001405A04E0(Owner_1405A04E0* pThis, unsigned long long nFirst, uns
     tTemp.nHandle = (long long)0x8000000000000002ull;
     sub_00000001405A37A0((Array_1405A37A0*)&tTemp, (Array_1405A37A0*)pA);
     tTemp.bFlag = pA->bFlag;
-    sub_00000001405A27B0(pA, pB);
+    ((Object_1405A27B0*)sub_00000001405A27B0((Array_1405A37A0*)pA, (const Array_1405A37A0*)pB));
     if (pB != &tTemp)
     {
         sub_00000001405B72A0(pB->pData, pB->pData + pB->nCount);

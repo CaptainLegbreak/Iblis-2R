@@ -1,4 +1,4 @@
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -6,7 +6,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 void Release(void* pHandle);   // 0x00000001406435A0
 // iblis: differs the handle is passed in rcx (the caller loads it there and tests it before the call); the void() declarations elsewhere leave it out
 

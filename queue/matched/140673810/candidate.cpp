@@ -74,7 +74,8 @@ struct State_140673810
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 Widget* sub_00000001401E3850();   // 0x00000001401E3850
 void sub_0000000140679B60(Widget* pTooltip, const char* szName, Rect_140673810 tRect, void* pText, const char* szExtra);   // 0x0000000140679B60
 
@@ -86,7 +87,7 @@ void sub_0000000140673810(TipWidget_140673810* pWidget)
     if (pManager->pFocused == pWidget || pManager->pHovered == pWidget)
     {
         Point tFirst;
-        Point tPos = *PositionPhysical_140D096B0(pWidget, &tFirst);
+        Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)pWidget, &tFirst);
         D2UIPointStrc tSize;
         tSize = ((const D2UIWidgetStrc*)pWidget)->sub_00000001401891A0();
         const char* szName = pWidget->szTip;

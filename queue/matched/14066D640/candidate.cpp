@@ -30,7 +30,8 @@ struct Container : Widget
     SpriteHolder_140663EB0* pSprites;   // 0x88
     int state;                          // 0x90
 };
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x0000000140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 void sub_000000014066BCE0(Widget*, int, Point*); // 0x000000014066BCE0
 
 struct TipWidget_140673810
@@ -58,9 +59,9 @@ void sub_000000014066D640(TipWidget_140673810* pPanel)
             int nWidth = pList->pSprites->GetFrameSize(0).nWidth;
             Point tA;
             Point tPos;
-            tPos.x = (i - nFirst) * nWidth + PositionPhysical_140D096B0(pList, &tA)->x;
+            tPos.x = (i - nFirst) * nWidth + PositionPhysical_140D096B0((Widget_140667CC0*)pList, &tA)->x;
             Point tB;
-            tPos.y = PositionPhysical_140D096B0(pList, &tB)->y;
+            tPos.y = PositionPhysical_140D096B0((Widget_140667CC0*)pList, &tB)->y;
             sub_000000014066BCE0(pList, i, &tPos);
         }
         if (pList->visible)

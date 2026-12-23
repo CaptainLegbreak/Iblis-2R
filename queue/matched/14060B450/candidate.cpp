@@ -4,7 +4,7 @@
 #include <vector>
 
 // The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -12,16 +12,16 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-struct Outer_1405A2830;
-Outer_1405A2830* sub_00000001405A2830(Outer_1405A2830*, Outer_1405A2830*);   // 0x00000001405A2830
+struct Array_1405A3180;
+Array_1405A3180* sub_00000001405A2830(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A2830
 struct alignas(16) Outer_14060B450
 {
     void* aData[214];
 
     Outer_14060B450(const Outer_14060B450& tOther);   // 0x000000014060BAC0
-    Outer_14060B450(Outer_14060B450&& tOther) { sub_00000001405A2830((Outer_1405A2830*)(this), (Outer_1405A2830*)(&tOther)); }
+    Outer_14060B450(Outer_14060B450&& tOther) { sub_00000001405A2830((Array_1405A3180*)(this), (Array_1405A3180*)(&tOther)); }
     Outer_14060B450& operator=(Outer_14060B450&& tOther);
 };
 

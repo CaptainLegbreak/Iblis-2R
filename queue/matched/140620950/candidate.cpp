@@ -5,7 +5,7 @@ struct Entry_140620950
     char aUnkB8[0xC0 - 0xB8];
 };
 
-struct Table_140620950
+struct Pool_14062AE70
 {
     void* pUnk00;
     unsigned int** ppPages;                 // 0x08
@@ -13,14 +13,17 @@ struct Table_140620950
     Entry_140620950* pEntries;              // 0x38
 };
 
-Table_140620950* Assure(void* pThis);   // 0x000000014062AE70
+struct Registry_14062AE70
+{
+    Pool_14062AE70& Assure();   // 0x000000014062AE70
+};
 void Release();   // 0x00000001406435A0
 // iblis: differs releases the resource passed to it
 
 // 0x0000000140620950
 void sub_0000000140620950(void* pThis, unsigned int nHandle)
 {
-    Table_140620950* pTable = Assure(pThis);
+    Pool_14062AE70* pTable = (&((Registry_14062AE70*)pThis)->Assure());
     Entry_140620950* pEntry = &pTable->pEntries[pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF]];
     if (pEntry->pResource)
     {

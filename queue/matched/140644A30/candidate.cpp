@@ -15,7 +15,7 @@ struct Record_140644A30
     char pad80[0xD0 - 0x80];
 };
 
-struct Table_140644A30
+struct Pool_1401B2D50
 {
     char pad00[0x08];
     unsigned int** ppPages;                 // 0x08
@@ -34,7 +34,10 @@ struct Object_140644A30
 };
 
 void* sub_00000001406DB100();   // 0x00000001406DB100
-Table_140644A30* Assure(void* pSource);   // 0x00000001401B2D50
+struct Registry_1401B2D50
+{
+    Pool_1401B2D50& Assure();   // 0x00000001401B2D50
+};
 __m128 sub_0000000140BCBD60(const Vec4_140644A30* pSource);   // 0x0000000140BCBD60
 extern const __m128 g_0000000141658C90;   // 0x0000000141658C90
 
@@ -45,7 +48,7 @@ void sub_0000000140644A30(Object_140644A30* pThis)
 {
     void* pSource = sub_00000001406DB100();
     unsigned int nHandle = pThis->nHandle;
-    Table_140644A30* pTable = Assure(pSource);
+    Pool_1401B2D50* pTable = (&((Registry_1401B2D50*)pSource)->Assure());
     unsigned int nSlot = pTable->ppPages[(nHandle >> 8) & 0xFFF][nHandle & 0xFF];
     Record_140644A30* pRecord = &pTable->pRecords[nSlot];
     pThis->tVector = pRecord->tVector;

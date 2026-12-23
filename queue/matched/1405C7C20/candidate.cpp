@@ -25,8 +25,8 @@ struct Allocator_1405C7C20
 {
     AllocTable_1405C7C20* pTable;
 };
-struct IAllocator_14053D7B0;
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0;
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Element_140575440;
 struct Vector_1405D0C20;

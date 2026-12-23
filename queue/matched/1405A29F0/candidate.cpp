@@ -10,8 +10,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Array_1404CA380;
 void sub_00000001404CA380(Array_1404CA380* pArray);   // 0x00000001404CA380
-struct Object_1405A28F0;
-Object_1405A28F0* sub_00000001405A2B90(Object_1405A28F0* pThis, Object_1405A28F0* pOther);   // 0x00000001405A2B90
+struct Array_1405A32A0;
+Array_1405A32A0* sub_00000001405A2B90(Array_1405A32A0* pThis, Array_1405A32A0* pOther);   // 0x00000001405A2B90
 
 struct Record_1405B7150
 {
@@ -21,7 +21,7 @@ void sub_00000001405B7150(Record_1405B7150* pBegin, Record_1405B7150* pEnd);   /
 
 struct Entry_1405A29F0
 {
-    void* aObject[0x24];                // 0x00, an Object_1405A28F0
+    void* aObject[0x24];                // 0x00, an Array_1405A32A0
     bool bFlag;                         // 0x120
 };
 
@@ -33,7 +33,7 @@ struct Array_1405A3000
     long long nCapacity;                // 0x10
 };
 
-struct Outer_1405A2830
+struct Array_1405A3180
 {
     void* pFirst;                       // 0x000
     void* pLast;                        // 0x008
@@ -42,24 +42,24 @@ struct Outer_1405A2830
     Array_1405A3000 tArray;        // 0x390
 };
 
-void sub_00000001405A3180(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A3180
+void sub_00000001405A3180(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A3180
 void sub_00000001405A3000(Array_1405A3000* pThis, Array_1405A3000* pOther);   // 0x00000001405A3000
 
 // Move assignment, the counterpart of the move constructor 0x1405A2830: the vector, the three entries with their
 // flags, then the small array (its records destroyed and its storage freed first).
 // 0x00000001405A29F0
-Outer_1405A2830* sub_00000001405A29F0(Outer_1405A2830* pThis, Outer_1405A2830* pOther)
+Array_1405A3180* sub_00000001405A29F0(Array_1405A3180* pThis, Array_1405A3180* pOther)
 {
     if (pThis != pOther)
     {
         sub_00000001404CA380((Array_1404CA380*)pThis);
         sub_00000001405A3180(pThis, pOther);
     }
-    sub_00000001405A2B90((Object_1405A28F0*)pThis->aEntries[0].aObject, (Object_1405A28F0*)pOther->aEntries[0].aObject);
+    sub_00000001405A2B90((Array_1405A32A0*)pThis->aEntries[0].aObject, (Array_1405A32A0*)pOther->aEntries[0].aObject);
     pThis->aEntries[0].bFlag = pOther->aEntries[0].bFlag;
-    sub_00000001405A2B90((Object_1405A28F0*)pThis->aEntries[1].aObject, (Object_1405A28F0*)pOther->aEntries[1].aObject);
+    sub_00000001405A2B90((Array_1405A32A0*)pThis->aEntries[1].aObject, (Array_1405A32A0*)pOther->aEntries[1].aObject);
     pThis->aEntries[1].bFlag = pOther->aEntries[1].bFlag;
-    sub_00000001405A2B90((Object_1405A28F0*)pThis->aEntries[2].aObject, (Object_1405A28F0*)pOther->aEntries[2].aObject);
+    sub_00000001405A2B90((Array_1405A32A0*)pThis->aEntries[2].aObject, (Array_1405A32A0*)pOther->aEntries[2].aObject);
     pThis->aEntries[2].bFlag = pOther->aEntries[2].bFlag;
     Array_1405A3000* pOtherArray = &pOther->tArray;
     Array_1405A3000* pArray = &pThis->tArray;

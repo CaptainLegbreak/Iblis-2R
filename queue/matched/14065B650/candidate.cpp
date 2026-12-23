@@ -40,7 +40,8 @@ struct Widget {
     unsigned long long count;
 };
 
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 struct Rect_14065B650
 {
     Rect_14065B650(int a, int b, int c, int d) : nX(a), nY(b), nWidth(c), nHeight(d) {}
@@ -74,7 +75,7 @@ void sub_000000014065B650(Widget* pWidget)
     {
         const float fScale = GetScale_14065B650();
         Point tFirst;
-        Point tPos = *PositionPhysical_140D096B0(pWidget, &tFirst);
+        Point tPos = *PositionPhysical_140D096B0((Widget_140667CC0*)pWidget, &tFirst);
         D2UIPointStrc tSize;
         tSize = ((const D2UIWidgetStrc*)pWidget)->sub_00000001401891A0();
         sub_00000001406CFD10(*(const char**)((char*)pWidget + 0x168), Rect_14065B650(tPos.x, tPos.y, tSize.nX, tSize.nY), (char*)pWidget + 0x190, fScale);

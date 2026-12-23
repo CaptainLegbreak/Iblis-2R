@@ -10,14 +10,15 @@ struct Widget {
     unsigned long long count;
 };
 struct Container : Widget { unsigned char gap[40]; int state; };
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
+struct Widget_140667CC0;
+Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result);   // 0x0000000140667CC0
 void sub_000000014066BCE0(Widget*, int, Point*); // 0x14066BCE0
 
 // 0x14066BBE0
 void sub_000000014066BBE0(Container* widget)
 {
     Point position;
-    sub_000000014066BCE0(widget, widget->state, PositionPhysical_140D096B0(widget, &position));
+    sub_000000014066BCE0(widget, widget->state, PositionPhysical_140D096B0((Widget_140667CC0*)widget, &position));
     if (!widget->visible)
         return;
     Widget** end = widget->begin + widget->count;

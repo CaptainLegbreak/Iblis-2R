@@ -23,7 +23,7 @@ struct Array_1405A37A0
 };
 struct Object_1405A27B0;
 void sub_00000001405A37A0(Array_1405A37A0* pThis, Array_1405A37A0* pOther);   // 0x00000001405A37A0
-Object_1405A27B0* sub_00000001405A27B0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A27B0
+Array_1405A37A0* sub_00000001405A27B0(Array_1405A37A0* pThis, const Array_1405A37A0* pOther);   // 0x00000001405A27B0
 
 struct Entry_1405A03B0
 {
@@ -64,7 +64,7 @@ struct Owner_1405A03B0
 void Owner_1405A03B0::RemoveAt(unsigned long long nIndex)
 {
     Entry_1405A03B0 tLast(static_cast<Entry_1405A03B0&&>(pEnd[-1]));
-    sub_00000001405A27B0((Object_1405A27B0*)&pBegin[nIndex], (const Object_1405A27B0*)&tLast);
+    ((Object_1405A27B0*)sub_00000001405A27B0((Array_1405A37A0*)((Object_1405A27B0*)&pBegin[nIndex]), (const Array_1405A37A0*)((const Object_1405A27B0*)&tLast)));
     pEnd[-1].~Entry_1405A03B0();
     --pEnd;
 }

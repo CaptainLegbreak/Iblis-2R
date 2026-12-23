@@ -1,4 +1,4 @@
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -6,10 +6,10 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 struct alignas(8) FullEntry_14060B1A0 { char data[0x6B0]; };
-struct Element_1405A0740;
-void sub_00000001405A2960(Element_1405A0740* pElement);   // 0x00000001405A2960
+struct Array_1404CA380;
+void sub_00000001405A2960(Array_1404CA380* pObject);   // 0x00000001405A2960
 
 struct Vector_14060B1A0
 {
@@ -21,7 +21,7 @@ struct Vector_14060B1A0
 inline void DestroyRange_14060B1A0(FullEntry_14060B1A0* pFirst, FullEntry_14060B1A0* pLast)
 {
     for (; pFirst != pLast; ++pFirst)
-        sub_00000001405A2960((Element_1405A0740*)pFirst);
+        sub_00000001405A2960((Array_1404CA380*)pFirst);
 }
 inline void Deallocate_14060B1A0(FullEntry_14060B1A0* pMemory)
 {

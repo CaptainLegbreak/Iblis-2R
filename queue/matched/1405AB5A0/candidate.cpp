@@ -5,7 +5,7 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -16,9 +16,9 @@ struct IAllocator_14053D7B0
 struct AllocatorVtbl_14053D7B0
 {
     void* pfnSlot0;
-    void* (*pfnAllocate)(IAllocator_14053D7B0* pThis, unsigned long long nSize, unsigned long long nAlignment);
+    void* (*pfnAllocate)(Registry_1406DC3E0* pThis, unsigned long long nSize, unsigned long long nAlignment);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 int sub_00000001405B9690();   // 0x00000001405B9690
 
@@ -71,8 +71,8 @@ public:
 
 inline void* Allocate_1405AB5A0(unsigned long long nSize, unsigned long long nAlignment)
 {
-    IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-    void* (*pfnAllocate)(IAllocator_14053D7B0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
+    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+    void* (*pfnAllocate)(Registry_1406DC3E0*, unsigned long long, unsigned long long) = (*(AllocatorVtbl_14053D7B0**)pAllocator)->pfnAllocate;
     return pfnAllocate(pAllocator, nSize, nAlignment);
 }
 
@@ -129,7 +129,7 @@ struct PoolData_1405AB5A0
         pPool = pNew;
         if (pOld)
         {
-            IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
+            Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
             pOld->Destroy(0);
             pAllocator->Free(pOld);
         }

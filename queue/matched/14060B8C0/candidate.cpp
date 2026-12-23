@@ -22,8 +22,8 @@ struct Object_1405A2AF0;
 void sub_00000001405A2AF0(Object_1405A2AF0* self);   // 0x00000001405A2AF0
 struct Record_1405B7150;
 void sub_00000001405B7150(Record_1405B7150* pBegin, Record_1405B7150* pEnd);   // 0x00000001405B7150
-struct Outer_1405A2830;
-Outer_1405A2830* sub_00000001405A2830(Outer_1405A2830* pThis, Outer_1405A2830* pOther);   // 0x00000001405A2830
+struct Array_1405A3180;
+Array_1405A3180* sub_00000001405A2830(Array_1405A3180* pThis, Array_1405A3180* pOther);   // 0x00000001405A2830
 
 struct List_14060B8C0
 {
@@ -69,7 +69,7 @@ struct Component_14060B8C0
     SmallArray_14060B8C0 tRecords;          // 0x390
 
     Component_14060B8C0(const Component_14060B8C0& tOther);   // 0x000000014060BAC0
-    Component_14060B8C0(Component_14060B8C0&& tOther) { sub_00000001405A2830(reinterpret_cast<Outer_1405A2830*>(this), reinterpret_cast<Outer_1405A2830*>(&tOther)); }
+    Component_14060B8C0(Component_14060B8C0&& tOther) { sub_00000001405A2830(reinterpret_cast<Array_1405A3180*>(this), reinterpret_cast<Array_1405A3180*>(&tOther)); }
 };
 
 template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity nEntity);   // 0x00000001405394F0

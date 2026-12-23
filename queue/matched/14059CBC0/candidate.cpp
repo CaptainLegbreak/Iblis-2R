@@ -3,8 +3,8 @@
 // element. The element has a user-written copy, so the moves are element loops, not memcpy.
 #include <new>
 typedef unsigned long long U64;
-struct IAllocator_14053D7B0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 [[noreturn]] void sub_00000001401B4B70();   // 0x00000001401B4B70
 // iblis: differs its body only calls the [[noreturn]] _Xlength_error; declaring it noreturn keeps the original cold-path layout
 
@@ -56,8 +56,8 @@ Value_14059CBC0& Vector_14059CBC0::sub_000000014059CBC0(const Value_14059CBC0& t
         if (nNewCapacity < nNewSize)
             nNewCapacity = nNewSize;
     }
-    IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-    auto pfnAllocate = (*(void* (***)(IAllocator_14053D7B0*, U64, U64))pAllocator)[1];
+    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+    auto pfnAllocate = (*(void* (***)(Registry_1406DC3E0*, U64, U64))pAllocator)[1];
     Value_14059CBC0* const pNew = (Value_14059CBC0*)pfnAllocate(pAllocator, nNewCapacity * sizeof(Value_14059CBC0), 4);
     Value_14059CBC0* const pConstructed = pNew + nWhereOff;
     new (pConstructed) Value_14059CBC0(tValue);
