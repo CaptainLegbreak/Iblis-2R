@@ -83,8 +83,10 @@ __forceinline unsigned long long ReadValue_141328FA0(void* pSource)
 }
 
 // 0x0000000141328FA0
-void sub_0000000141328FA0(Owner_141328FA0* pOwner, void* pSource)
+void sub_0000000141328FA0(Owner_141328FA0* pOwner_p, void* pSource_p)
 {
+    void* pSource = pSource_p;
+    Owner_141328FA0* pOwner = pOwner_p;
     pOwner->pState->nValue.store(ReadValue_141328FA0(pSource));
     State_141328FA0* pState = pOwner->pState;
     callee_14131FEE0::sub_000000014131FEE0((const unsigned long long*)&pState->nValue, (callee_14131FEE0::Stats_14131FEE0*)pState->aBuffer, pState->nCount);

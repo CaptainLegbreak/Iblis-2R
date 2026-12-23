@@ -20,5 +20,16 @@
   "distance": 19,
   "last_problem": "sub_0000000141328FA0: 19 byte(s) differ, first at +0xa: ours c7 44 24 30 00 00 00 00 / original 8b d9 48 8d 54 24 30 48",
   "best": true
+ },
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:24:44Z",
+  "released": "2026-12-23 15:26:22Z",
+  "reason": "the two clock slots and the state register are right now (both parameters copied into locals first); left: the zero store of the 64-bit value stands before mov rbx,rcx and the lea instead of after them",
+  "compiles": 2,
+  "distance": 16,
+  "last_problem": "sub_0000000141328FA0: 16 byte(s) differ, first at +0xa: ours c7 44 24 30 00 00 00 00 / original 8b d9 48 8d 54 24 30 48",
+  "best": true
  }
 ]
