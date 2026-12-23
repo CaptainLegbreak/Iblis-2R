@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141307B60",
+ "target": "compile_backtrackingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_alloc_memory, sljit_set_label, set_jumps, add_jump, free_stack, compile_braminzero_backtrackingpath"
+ ],
+ "functions_verified": [
+  "0x0000000141307B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0c8d4ce75ce9557db8f8d55e86ff7b2327b2e2b5c4011d2d16383fd8ca4bdc4c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:33:59",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}

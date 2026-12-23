@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412FC480",
+ "target": "compile_dnref_search",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_alloc_memory, sljit_set_label, set_jumps, add_jump"
+ ],
+ "functions_verified": [
+  "0x00000001412FC480"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x93",
+   "callee": "0x00000001412EC870",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "loads": [
+    "lea edx, [r8 + 3] -> ba03000000"
+   ]
+  },
+  {
+   "at": "+0x11a",
+   "callee": "0x00000001412EC870",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0",
+   "loads": [
+    "lea edx, [r8 + 3] -> ba03000000"
+   ]
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb2b325bcf4fce3ed239ffa09e382f189f8b9f62f7a123102bbf6e2d9357a9cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:33:59",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
