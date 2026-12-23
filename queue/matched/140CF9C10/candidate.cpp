@@ -51,7 +51,7 @@ void sub_0000000140CF9C10(Panel_140CF9C10* pPanel)
 {
     if (!pPanel->bOpen)
         return;
-    sub_000000014010FAC0(g_0000000141F64C08, 0, 1, 4);
+    sub_000000014010FAC0(g_0000000141F64C08, 0, 0, 4);
     Target_0000000140CB3B10* pTarget = pPanel->pTarget;
     g_0000000141F64C08 = nullptr;
     if (pTarget)

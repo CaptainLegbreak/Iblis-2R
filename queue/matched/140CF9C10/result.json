@@ -52,6 +52,16 @@
     "callees' signatures"
    ],
    "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-c104",
+   "verified": "2026-12-23T18:03:30Z",
+   "verifier": "claude",
+   "what": [
+    "0 for an unused argument whose original value is not known"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

@@ -29,7 +29,7 @@ void sub_000000014014C8E0(bool bValue)
             {
                 if ((*pp)->nState == 1)
                 {
-                    sub_000000014010FAC0(g_0000000141ED9F40, 0, 1, 0x19);
+                    sub_000000014010FAC0(g_0000000141ED9F40, 0, 0, 0x19);
                     g_0000000141ED9F40 = nullptr;
                 }
                 break;

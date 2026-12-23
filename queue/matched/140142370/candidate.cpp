@@ -71,7 +71,7 @@ void sub_0000000140142370(Unit_0000000140130B20* pUnit)
             if (IsPlaying_140142370(pSound))
                 sub_000000014010D840(pSound, pUnit, 1);
             else
-                sub_000000014010FAC0(pSound, 0, 1, 6);
+                sub_000000014010FAC0(pSound, 0, 0, 6);
         }
         pNode = pNext;
     }

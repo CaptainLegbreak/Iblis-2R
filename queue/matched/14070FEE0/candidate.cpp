@@ -54,7 +54,7 @@ public:
     bool operator!=(const allocator&) const { return false; }
 };
 // The first argument of these two calls is never read, so the link dropped it: what the original passed isn't known.
-template<> __forceinline SmallArray_14070FEE0* std::vector<SmallArray_14070FEE0>::_Umove(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { return (SmallArray_14070FEE0*)sub_0000000140710B40((void*)1, (const SmallArray_140710B40*)(pFirst), (const SmallArray_140710B40*)(pLast), (SmallArray_140710B40*)(pTo)); }
+template<> __forceinline SmallArray_14070FEE0* std::vector<SmallArray_14070FEE0>::_Umove(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { return (SmallArray_14070FEE0*)sub_0000000140710B40(nullptr, (const SmallArray_140710B40*)(pFirst), (const SmallArray_140710B40*)(pLast), (SmallArray_140710B40*)(pTo)); }
 template<> __forceinline void std::vector<SmallArray_14070FEE0>::_Umove_if_noexcept(SmallArray_14070FEE0* pFirst, SmallArray_14070FEE0* pLast, SmallArray_14070FEE0* pTo) { sub_00000001407109F0(nullptr, (const Element_1407109F0*)(pFirst), (const Element_1407109F0*)(pLast), (Element_1407109F0*)(pTo)); }
 template<> __forceinline void std::vector<SmallArray_14070FEE0>::_Change_array(SmallArray_14070FEE0* const pNew, const size_t nSize, const size_t nCapacity) { sub_0000000140710950((Vector_140710950*)(this), (FullEntry_140710950*)(pNew), (unsigned long long)(nSize), (unsigned long long)(nCapacity)); }
 template<> [[noreturn]] void std::vector<SmallArray_14070FEE0>::_Xlength();   // 0x00000001401B4B70
