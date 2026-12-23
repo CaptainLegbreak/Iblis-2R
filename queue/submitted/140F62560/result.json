@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140F62560",
+ "target": "Object_140F62560::SetOwner",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryView_140F62560::EntryView_140F62560, EntryView_140F62560::operator[], Index_140F62560::Index_140F62560, Object_140F62560::SetByIndex, Length_140F62560, Same_140F62560, Find_140F62560, Lookup_140F62560"
+ ],
+ "functions_verified": [
+  "0x0000000140F62560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (145 bytes)",
+  "padded the loop heads again for their new place",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "702c5291a116f5a8b67fb6fdb1178ac36b778555a91cb1e1b457a38a11451b76",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:28:31",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:18:47Z",
+   "released": "2026-12-22 09:27:36Z",
+   "reason": "static-init block layout and registers; notes in NOTES.md",
+   "compiles": 6,
+   "distance": 1008,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x16; padded the loop heads again for their new place): Object_140F62560::sub_0000000140F62560: ours is 273 bytes, the original is 265",
+   "best": true
+  }
+ ]
+}
