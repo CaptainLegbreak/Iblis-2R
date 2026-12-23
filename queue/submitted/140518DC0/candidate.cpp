@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // blz chained hash map from a 64-bit id to a value of 0x2D8 bytes: emplace(piecewise_construct, key tuple, value tuple).
 // The node is built first; if the key is already there, the new node is destroyed again. Returns {iterator, inserted}.
 struct IAllocator_415AEB00
@@ -35,7 +36,8 @@ struct BlzIntHashTable
     unsigned long long nSize;                   // 0x10
     float fMaxLoadFactor;                       // 0x18
 };
-void sub_00000001400F9220_Rehash(BlzIntHashTable*, unsigned long long);   // 0x1400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220_Rehash(U64HashTable_1400F9220*, unsigned long long);   // 0x1400F9220
 
 inline unsigned long long Hash(const unsigned long long& key)
 {
@@ -82,7 +84,9 @@ struct InsertResult_140518DC0
 };
 
 struct Node_140518DC0;
-void sub_0000000140519060(Node_140518DC0* pNode, int nUnused1, int nUnused2, KeyTuple_140518DC0* pKey, ValueTuple_140518DC0* pValue);   // 0x0000000140519060
+struct Tag_140519060 { explicit Tag_140519060() = default; };
+inline constexpr Tag_140519060 g_tPiecewise_140519060{};
+void sub_0000000140519060(Node_140518DC0* pNode, int nUnused, Tag_140519060 tPiecewise, KeyTuple_140518DC0* pKey, ValueTuple_140518DC0* pValue);   // 0x0000000140519060
 
 struct IdMap_140518DC0 : BlzIntHashTable
 {
@@ -93,11 +97,13 @@ struct IdMap_140518DC0 : BlzIntHashTable
 InsertResult_140518DC0 IdMap_140518DC0::Emplace(int nUnused, KeyTuple_140518DC0* pKey, ValueTuple_140518DC0* pValue)
 {
     if (!ppBuckets)
-        sub_00000001400F9220_Rehash(this, nBucketCount);
+        sub_00000001400F9220_Rehash(reinterpret_cast<U64HashTable_1400F9220*>(this), nBucketCount);
     auto allocator = sub_0000000140BB4BD0();
     auto allocate = (*reinterpret_cast<VTable_140518DC0**>(allocator))->Allocate;
     auto node = static_cast<Node_140518DC0*>(allocate(allocator, sizeof(Node_140518DC0), 16));
-    sub_0000000140519060(node, 0, 0, pKey, pValue);
+    // the callee reads neither its second nor its third argument and the call sets neither, so what was passed isn't
+    // known: 0, and an empty tag for the constructor that takes two tuples
+    sub_0000000140519060(node, 0, g_tPiecewise_140519060, pKey, pValue);
     const unsigned long long& nodeKey = node->nKey;
     auto bucket = &ppBuckets[Hash(nodeKey) & (nBucketCount - 1)];
     auto link = FindLink(bucket, nodeKey);
@@ -113,7 +119,7 @@ InsertResult_140518DC0 IdMap_140518DC0::Emplace(int nUnused, KeyTuple_140518DC0*
     ++nSize;
     if ((float)nSize / (float)nBucketCount > fMaxLoadFactor)
     {
-        sub_00000001400F9220_Rehash(this, nBucketCount * 2);
+        sub_00000001400F9220_Rehash(reinterpret_cast<U64HashTable_1400F9220*>(this), nBucketCount * 2);
         bucket = &ppBuckets[Hash(node->nKey) & (nBucketCount - 1)];
     }
     return InsertResult_140518DC0(Iterator_140518DC0(node, bucket, ppBuckets + nBucketCount), true);
