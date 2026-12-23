@@ -4417,7 +4417,7 @@ Found on 0x140F8E960 (PopcornFX, 160 stack objects) and small test functions. It
 - **An event's hash compared after the call that makes it**: compute the hash first, then read the event (0x140D33CD0).
 ## Published C libraries: what the link changed (2r-l23w, 2026-12-23)
 
-Found on PCRE 8.41 (60 functions equal with its source as published). Worth trying on every library, and the first three on game code too.
+Found on PCRE 8.41 (59 functions equal with its source as published). Worth trying on every library, and the first three on game code too.
 
 - **Give an extern array its real size.** `extern const unsigned char table[];` and `table[8704]` compile differently: registers, loads and even the order of a loop. Three
   functions went from 0.69 to 0.92 alike to equal by that alone. The size is in the library's source, or the distance to the next global in the image.
