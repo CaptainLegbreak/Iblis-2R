@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F5420",
+ "target": "DRLGOUTDOORS_FreeOutdoorInfo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, Grid::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001402F5420"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "60ec65413ba182f961711b61ba021a82035d4292783cadb1ac3cb3bc51f2a83e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:05:02",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
