@@ -9,5 +9,15 @@
   "distance": 1026,
   "last_problem": "SKILLS_SrvDo025_Enchant: ours is 692 bytes, the original is 666",
   "best": true
+ },
+ {
+  "chat": "2r-vt24",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 22:46:55",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "argument 0 of 0x140379E10 is never read and what the original passed isn't known: pass nullptr with a line that says so. It stays EQUAL (checked), so submit it again as it is otherwise",
+  "reason": "verifier (claude) sent it back: argument 0 of 0x140379E10 is never read and what the original passed isn't known: pass nullptr with a line that says so. It stays EQUAL (checked), so submit it again as it is otherwise"
  }
 ]

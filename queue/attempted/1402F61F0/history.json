@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 22:46:55",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "a _ReadWriteBarrier() in the function itself (AGENTS.md: barriers are refused). Without it, or with an empty loop in its place, it is 484 bytes; find the source that keeps the two stores apart",
+  "reason": "verifier (claude) sent it back: a _ReadWriteBarrier() in the function itself (AGENTS.md: barriers are refused). Without it, or with an empty loop in its place, it is 484 bytes; find the source that keeps the two stores apart"
+ }
+]
