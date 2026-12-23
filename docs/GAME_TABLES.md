@@ -6,10 +6,10 @@
 | Table | Address | Entries | Verified | Tried | Untried | KB open |
 |---|---|---:|---:|---:|---:|---:|
 | Skill start (`srvstfunc`) | 0x14164C710 | 70 | 53 | 13 | 4 | 13 |
-| Skill do (`srvdofunc`) | 0x14164C9F0 | 171 | 95 | 47 | 29 | 75 |
+| Skill do (`srvdofunc`) | 0x14164C9F0 | 171 | 95 | 49 | 27 | 75 |
 | Missile do (`pSrvDoFunc`) | 0x14164D980 | 45 | 12 | 28 | 5 | 20 |
 | Missile hit (`pSrvHitFunc`) | 0x14164DB40 | 60 | 34 | 17 | 9 | 19 |
-| Monster AI | see below | 133 listed | 49 | 13 | 71 | 102 |
+| Monster AI | see below | 133 listed | 50 | 14 | 69 | 101 |
 
 Function *n* is at table + 8 × *n*. `basis` is `table` for these four: the number is certain, the name comes from the verified or
 best source and may be missing. Some functions fill two numbers (skill do 95 and 152, 24 and 40 in the missile table).

@@ -4640,3 +4640,15 @@ More from the same evening:
 - **Two stores of constants merged into one quadword sit at the second field's place** in the source order: move the fields that lie next to each other together and try the rest (0x1404ADDC0).
 - **`mov byte [q+31h],1` stays before `mov byte [q+13h],2` in one arm where ours hoists the second store above the test**: the first field belongs to a record of its own, reached
   through a cast pointer into the outer one (0x140499FB0).
+
+## Monster AIs with several rolls (2r-ai7z, 2026-12-23)
+
+- **A roll through the unit and one through a kept `pSeed` pick different registers further on**, though each compiles to the same instructions: in one function the original mixes them.
+  When a chain of rolls sits in r9/r11 instead of r10/r11, change one roll at a time to `AI_RollPercentage(pUnit)` (0x14049D430: one roll fixed the next two).
+- **"Skill A or skill B, 50/50"** has two forms: arguments set before the compare and two calls is `if (roll < 50) { UseSkill(A); return; } UseSkill(B); return;`; one call with
+  `movzx eax; jmp` in each arm is `if / else`, then `return`. One function can hold both (0x14049D430).
+- **A bonus held to 0..120 with `mov edx,78h; cmovg ecx,eax; cmp ecx,edx; cmovl edx,ecx`**: `n = n > 0 ? n : 0; int nBonus = 120; if (n < 120) nBonus = n;`. `?:`, std::min and std::clamp
+  put the 120 in eax (0x14049D430).
+- **A coin toss used as a parameter** (`SetAiParam(pUnit, 2, 0, (roll & 1) + 6)`): the toss is a local of its own before the call (0x1404A83D0, equal).
+- The stored `best.cpp` of 0x14049D430 and 0x140457CE0 is the one the judge measured closest, so it differs in a few helpers from what their NOTES.md call the candidate. In 0x14049D430
+  the helpers RA to RH are leftovers of a search and unused: drop them, and use `AI_RollPercentage(pUnit)` for the roll against wAiParam[1] in the open block.
