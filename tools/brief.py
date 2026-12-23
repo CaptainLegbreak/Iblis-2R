@@ -32,6 +32,22 @@ def load_names():
     return out
 
 
+def table_start(img, va, size):
+    """Where the function's jump tables start: MSVC puts them behind the code, inside the function's range, and reads
+    them as [image base + index*4 + rva] (or *1 for the byte table in front). va + size when there are none."""
+    end = va + size
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
+    md.detail = True
+    for ins in md.disasm(img.read(va - BASE, size), va):
+        if ins.address >= end:
+            break
+        for op in ins.operands:
+            if op.type == capstone.x86.X86_OP_MEM and op.mem.base and op.mem.base != capstone.x86.X86_REG_RIP and \
+                    ins.address < BASE + op.mem.disp < end:
+                end = BASE + op.mem.disp
+    return end
+
+
 def assert_site(img, lam):
     """If lam is a D2_ASSERT lambda, return (file, line)."""
     if img.read(lam - BASE, 15) != ASSERT_LAMBDA:
@@ -337,7 +353,8 @@ def main():
                    'widen_movzx': 'D2RLoader (suspected): movzx/movsx r32, r16 replaced by mov + nop%s; the original extended a 16-bit value',
                    'prefix_shift': 'D2RLoader (suspected): a 16-bit op with its 66 prefix dropped, moved up a byte, nop after%s; the original may be 16-bit here',
                    'import_call': 'D2RLoader: call replaced by a call through a D2RCore import slot %s; the original callee is unknown'}
-    for ins in md.disasm(img.read(va - BASE, size), va):
+    code_end = table_start(img, va, size)
+    for ins in md.disasm(img.read(va - BASE, code_end - va), va):
         note = ''
         tgt = None
         rec = next((patched[x] for x in range(ins.address, ins.address + ins.size) if x in patched), None)
@@ -363,6 +380,8 @@ def main():
                     imp = imp[2:]
                 note = 'import ' + imp
                 imports[tgt] = imp
+            elif ins.mnemonic in ('call', 'jmp') and sec is None:
+                note = 'not an address in the image: data read as code'
             elif ins.mnemonic in ('call', 'jmp') and not (va <= tgt < va + size):
                 site = assert_site(img, tgt)
                 if site:
@@ -393,6 +412,9 @@ def main():
                     note = '%s %s' % (sec, nm)
                     globals_[tgt] = (nm, sec)
         lines.append('%016X  %-36s %s' % (ins.address, (ins.mnemonic + ' ' + ins.op_str), ('; ' + note) if note else ''))
+
+    if code_end < va + size:
+        lines.append('%016X  %d bytes of jump tables (data, not code)' % (code_end, va + size - code_end))
 
     # similar verified functions to learn from
     examples = []
