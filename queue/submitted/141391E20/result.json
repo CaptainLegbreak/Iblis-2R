@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141391E20",
+ "target": "sub_0000000141391E20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, GetAllocator, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Table_141391E20::Table_141391E20, State_141391E20::State_141391E20, State_141391E20::~State_141391E20, Service_141391E20::Ptr::Ptr, Service_141391E20::Service_141391E20, Service_141391E20::~Service_141391E20, RefBase_141391E20::RefBase_141391E20, Block_141391E20::Block_141391E20, Shared_141391E20::Shared_141391E20"
+ ],
+ "functions_verified": [
+  "0x0000000141391E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "de1f667f1043164088ff100e7162084d86d67f807d41dbee959620dd34e00316",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:40",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
