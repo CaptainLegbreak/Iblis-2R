@@ -166,6 +166,9 @@
 
 struct AFM_StreamRec_FT;
 struct AI;
+struct AccountLevelInfo;
+struct AccountState;
+struct AccountStorage_140C0D4A0;
 struct Achievement_1407C5730;
 struct Acquired_14083F070;
 struct Acquired_140846540;
@@ -479,6 +482,7 @@ struct Allocator_6818C0;
 struct Allocator_88ABB0;
 struct Allocator_B33C30;
 struct AlternateFrames;
+struct Anchor_1406C84F0;
 struct AnchoredPanel_140CC5A10;
 struct AnchoredPanel_140D058C0;
 struct AnimData_1400E5910;
@@ -3067,6 +3071,7 @@ struct Child_140675990;
 struct Child_140691980;
 struct Child_1406AF460;
 struct Child_1406B2320;
+struct Child_1406C84F0;
 struct Child_1406CBD00;
 struct Child_1407138E0;
 struct Child_140713A20;
@@ -8451,6 +8456,7 @@ struct GenericValue_140095C90;
 struct GenericValue_140C26860;
 struct GeometryDesc_140A2A7C0;
 struct Geometry_141087F00;
+struct GetAccountStateResponse;
 struct Gfx;
 struct Gfx_1401D1950;
 struct Given_140614100;
@@ -9161,6 +9167,7 @@ struct Holder_1409F0970;
 struct Holder_140A5DA70;
 struct Holder_140ADC960;
 struct Holder_140B1BB20;
+struct Holder_140C0D4A0;
 struct Holder_140C27A50;
 struct Holder_140C32000;
 struct Holder_140C36830;
@@ -9782,6 +9789,7 @@ struct Info_140A34400;
 struct Info_140A48CC0;
 struct Info_140A5F5C0;
 struct Info_140B9A690;
+struct Info_140C0D4A0;
 struct Info_140C2E800;
 struct Info_140C46460;
 struct Info_140EF7E50;
@@ -10886,6 +10894,7 @@ struct Label;
 struct Label_14013B620;
 struct Label_140226130;
 struct Label_14083BB30;
+struct Label_140CB9610;
 struct Label_140CBEC00;
 struct Label_140CBECD0;
 struct Label_140D0DF50;
@@ -14693,6 +14702,7 @@ struct Node_1406A8900;
 struct Node_1406A89D0;
 struct Node_1406ABC20;
 struct Node_1406B59A0;
+struct Node_1406BB470;
 struct Node_1406D3800;
 struct Node_1406D4E10;
 struct Node_1406D5710;
@@ -21709,6 +21719,7 @@ struct Session_140C00E40;
 struct Session_140C00F20;
 struct Session_140C04A40;
 struct Session_140C04AF0;
+struct Session_140C0D4A0;
 struct Session_140C1CCB0;
 struct Session_140C1CFE0;
 struct Session_140C2F9F0;
@@ -22075,6 +22086,7 @@ struct SharedPtr_1414DFC80;
 struct SharedPtr_1414E3410;
 struct SharedPtr_1414EE4F0;
 struct SharedPtr_1415DB2C0;
+struct SharedRef;
 struct SharedRef16;
 struct SharedRef_0000000140532C30;
 struct SharedRef_0000000140614050;
@@ -22286,6 +22298,7 @@ struct ShortString_140C04AF0;
 struct ShortString_141454C40;
 struct ShortText_14080B450;
 struct ShortText_140F47490;
+struct Shown_1406C86E0;
 struct Shown_14082AEF0;
 struct Side140982560;
 struct Side140999560;
@@ -24094,6 +24107,7 @@ struct Store_140B4DDB0;
 struct Store_140B4DE70;
 struct Store_140B4E0C0;
 struct Store_140C0CEA0;
+struct Store_140C0D4A0;
 struct Store_140C43270;
 struct Store_140C45F90;
 struct Store_140DD3CB0;
@@ -30092,6 +30106,30 @@ struct AI
     int ownerType;                                   // +0x6C  0x00000001404619B0
 };
 
+struct AccountLevelInfo
+{
+    char _unk0x00[0x10];
+    unsigned aHasBits[1];                            // +0x10  0x00000001410E8AF0
+};
+
+struct AccountState
+{
+    char _unk0x00[0x18];
+    AccountLevelInfo* pLevelInfo;                    // +0x18  0x00000001410E8AF0
+};
+
+struct Holder_140C0D4A0
+{
+    char _unk0x00[0x20];                           // size only, from 0x0000000140C0D4A0
+};
+
+struct AccountStorage_140C0D4A0
+{
+    char _unk0x00[0x2AF8];
+    Session_140C0D4A0* pSession;                     // +0x2AF8  0x0000000140C0D4A0
+    Holder_140C0D4A0 tHolder;                        // +0x2B00  0x0000000140C0D4A0
+};
+
 struct Achievement_1407C5730
 {
     char _unk0x00[0x8];
@@ -31338,10 +31376,16 @@ struct Allocator_88ABB0
     AllocatorTable_88ABB0*table;                     // +0x00  0x000000014088ABB0
 };
 
+struct Anchor_1406C84F0
+{
+    char _unk0x00[0x4];
+    float fY;                                        // +0x04  0x00000001406C84F0
+};
+
 struct D2UIPointStrc
 {
-    int nX;                                          // +0x00  0x0000000140667940
-    int nY;                                          // +0x04  0x0000000140667940
+    int nX;                                          // +0x00  0x0000000140657860
+    int nY;                                          // +0x04  0x0000000140657860
 };
 
 struct D2UIRectStrc
@@ -31355,7 +31399,7 @@ struct D2UIRectStrc
     union
     {
         int nWidth;                                  // +0x08  0x00000001401E2C10
-        D2UIPointStrc tSize;                         // +0x08  0x0000000140667940
+        D2UIPointStrc tSize;                         // +0x08  0x0000000140657860
     };
     // overlapping member at 0xC: int nHeight; (from 0x00000001401E2C10)
 };
@@ -51067,6 +51111,12 @@ struct Child_1406B2320
     bool bVisible;                                   // +0x50  0x00000001406B2320
 };
 
+struct Child_1406C84F0
+{
+    char _unk0x00[0x48];
+    Anchor_1406C84F0 tAnchor;                        // +0x48  0x00000001406C84F0
+};
+
 struct Child_1406CBD00
 {
     char _unk0x00[0x50];
@@ -61042,6 +61092,12 @@ struct Count
     int units;                                       // +0x04  0x0000000140310270
 };
 
+struct Counted
+{
+    char _unk0x00[0xC4];
+    long nRefs;                                      // +0xC4  0x0000000140620F50
+};
+
 struct CountedRef
 {
     Counted* p;                                      // +0x00  0x000000014063BE40
@@ -66770,16 +66826,16 @@ struct D2TypeNameStrc
 struct D2UIWidgetStrc
 {
     char _unk0x00[0x30];
-    D2UIWidgetStrc* pParent;                         // +0x30  0x0000000140676330
+    D2UIWidgetStrc* pParent;                         // +0x30  0x0000000140657860
     char _unk0x38[0x18];
     bool bFlag50;                                    // +0x50  0x0000000140676330
     bool bVisible;                                   // +0x51  0x0000000140667990
-    bool bFitToParent;                               // +0x52  0x0000000140676330
+    bool bFitToParent;                               // +0x52  0x0000000140657860
     char _unk0x53[0x5];
     D2UIWidgetStrc** ppChildren;                     // +0x58  0x0000000140674BC0
     unsigned long long nChildren;                    // +0x60  0x0000000140674BC0
     char _unk0x68[0x8];
-    D2UIRectStrc tRect;                              // +0x70  0x0000000140676330
+    D2UIRectStrc tRect;                              // +0x70  0x0000000140657860
     float fScale;                                    // +0x80  0x0000000140667990
     char _unk0x84[0x4];
     Color_1406754C0 color88;                         // +0x88  0x0000000140674BC0
@@ -86333,6 +86389,14 @@ struct Geometry_141087F00
     Semantics_141087F00* pSemantics;                 // +0x38  0x0000000141087F00
 };
 
+struct GetAccountStateResponse
+{
+    char _unk0x00[0x10];
+    unsigned aHasBits[1];                            // +0x10  0x00000001410E8AF0
+    char _unk0x14[0x4];
+    AccountState* pState;                            // +0x18  0x00000001410E8AF0
+};
+
 struct Gfx
 {
     char _unk0x00[0x440];
@@ -93207,6 +93271,12 @@ struct Info_140B9A690
     long long n8;                                    // +0x08  0x0000000140B9A690
 };
 
+struct Info_140C0D4A0
+{
+    char _unk0x00[0x4];
+    unsigned int nId;                                // +0x04  0x0000000140C0D4A0
+};
+
 struct Info_140C46460
 {
     char _unk0x00[0x18];
@@ -99732,6 +99802,12 @@ struct Label_14083BB30
     char* pData;                                     // +0x00  0x000000014083BB30
     char _unk0x08[0x8];
     long long nCapacity;                             // +0x10  0x000000014083BB30
+};
+
+struct Label_140CB9610
+{
+    char _unk0x00[0x108];
+    char tText[0x28];                                // +0x108  0x0000000140CB9610
 };
 
 struct Label_140CBEC00
@@ -126739,6 +126815,12 @@ struct Node_1406B59A0
 {
     char _unk0x00[0x90];
     int nTick;                                       // +0x90  0x00000001406B59A0
+};
+
+struct Node_1406BB470
+{
+    char _unk0x00[0x51];
+    bool bOpen;                                      // +0x51  0x00000001406BB470
 };
 
 struct Node_1406D3800
@@ -167839,6 +167921,13 @@ struct RefCopy_1407E58E0
     Body* p;                                         // +0x00  0x00000001407E58E0
 };
 
+struct RefCount
+{
+    char _unk0x00[0x8];
+    long nUses;                                      // +0x08  0x0000000140620F50
+    long nWeaks;                                     // +0x0C  0x0000000140620F50
+};
+
 struct RefCount141338500
 {
     char _unk0x00[0xC];
@@ -177104,6 +177193,17 @@ struct Session_140C04AF0
     Record_140C38AC0 tRecord;                        // +0x5082D0  0x0000000140C04AF0
 };
 
+struct Store_140C0D4A0
+{
+    char _unk0x00[0x1];                           // size only, from 0x0000000140C0D4A0
+};
+
+struct Session_140C0D4A0
+{
+    char _unk0x00[0xF0];
+    Store_140C0D4A0 tStore;                          // +0xF0  0x0000000140C0D4A0
+};
+
 struct Session_140C1CCB0
 {
     char _unk0x00[0xC0];
@@ -178611,6 +178711,12 @@ struct SharePacket_14030AF50
     unsigned char aData[0xFF];                       // +0x07  0x000000014030AF50
 };
 
+struct Shared16
+{
+    char _unk0x00[0x28];
+    short nRefs;                                     // +0x28  0x0000000140620F50
+};
+
 struct SharedBase_1413403D0
 {
     const void* pVtbl;                               // +0x00  0x00000001413403D0
@@ -179302,6 +179408,12 @@ struct SharedPtr_1414EE4F0
 struct SharedPtr_1415DB2C0
 {
     Settings_1413AA450* pObject;                     // +0x00  0x00000001413AA450
+};
+
+struct SharedRef
+{
+    char _unk0x00[0x8];
+    RefCount* pRefCount;                             // +0x08  0x0000000140620F50
 };
 
 struct SharedRef16
@@ -180324,6 +180436,12 @@ struct ShortText_14080B450
 struct ShortText_140F47490
 {
     char szText[9];                                  // +0x00  0x0000000140F47490
+};
+
+struct Shown_1406C86E0
+{
+    char _unk0x00[0x51];
+    bool bShown;                                     // +0x51  0x00000001406C86E0
 };
 
 struct Shown_14082AEF0

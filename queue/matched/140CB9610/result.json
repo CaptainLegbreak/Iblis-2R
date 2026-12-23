@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140CB9610",
  "target": "Owner_140CB9610::Load",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "sub_0000000140CB9610: ours is 122 bytes, the original is 133",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:30:45"
 }

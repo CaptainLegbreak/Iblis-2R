@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001406BB470",
  "target": "List_1406BB470::SetOpen",
  "problems": [
@@ -25,5 +25,7 @@
  "contributor": "claude-lane10",
  "chat": "2r-l10m",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:30:45"
 }
