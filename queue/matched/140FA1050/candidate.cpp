@@ -9,7 +9,7 @@ extern void* g_00000001417B6D80[];   // 0x00000001417B6D80
 extern void* g_00000001417B6DA0[];   // 0x00000001417B6DA0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 struct Member30_140EDE7B0
@@ -19,7 +19,7 @@ struct Member30_140EDE7B0
 };
 // non-original: volatile vptr fields model the compiler-written teardown stores.
 struct BaseA_140FA1050{const void* volatile pVtbl;char pad8[0x10];~BaseA_140FA1050(){pVtbl=g_000000014171B3F0;}};
-struct BaseB_140FA1050{const void* volatile pVtbl;char pad8[0x10];~BaseB_140FA1050(){pVtbl=g_00000001417320E0;}};
+struct BaseB_140FA1050{const void* volatile pVtbl;char pad8[0x10];~BaseB_140FA1050(){pVtbl=(char*)g_00000001417320E0;}};
 struct Middle_140FA1050:BaseA_140FA1050,BaseB_140FA1050{Member30_140EDE7B0 member;~Middle_140FA1050(){BaseA_140FA1050::pVtbl=g_00000001417AFCB8;BaseB_140FA1050::pVtbl=vt_DerivedSecond_140FBD990;}};
 struct Shared_0000000140614050{virtual void Destroy(int);long volatile nRefs;};
 // non-original: the volatile pointer retains the observed read after vptr installation.

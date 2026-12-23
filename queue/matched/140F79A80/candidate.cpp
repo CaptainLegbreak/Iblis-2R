@@ -15,8 +15,8 @@ extern CRITICAL_SECTION g_0000000141EBB1C0;   // 0x0000000141EBB1C0
 extern int g_0000000141DEA0C8;   // 0x0000000141DEA0C8
 extern int g_0000000141D33080;   // 0x0000000141D33080
 
-typedef void (*Free_0000000140FA82B0)(void* pMemory, int nFlags);
-extern Free_0000000140FA82B0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
@@ -26,7 +26,7 @@ struct Service_140F799B0
 };
 extern Service_140F799B0* g_0000000141E0EED8;   // 0x0000000141E0EED8
 
-struct Registry_140F79A80
+struct Registry_140F799B0
 {
     void* pVtbl;                            // 0x00
     CRITICAL_SECTION tLock;                 // 0x08
@@ -41,7 +41,7 @@ struct Registry_140F79A80
         LeaveCriticalSection(&tLock);
     }
 };
-extern Registry_140F79A80* g_0000000141DEA0C0;   // 0x0000000141DEA0C0
+extern Registry_140F799B0* g_0000000141DEA0C0;   // 0x0000000141DEA0C0
 // iblis: differs the registry viewed through its lock and entry table here; the create path names only its member at +8
 
 inline unsigned int TypeId_140F79A80()
@@ -62,7 +62,7 @@ void sub_0000000140F79A80()
     if (!g_0000000141E0EED8)
         return;
     Service_140F799B0* pService = g_0000000141E0EED8;
-    Registry_140F79A80* pRegistry = g_0000000141DEA0C0;
+    Registry_140F799B0* pRegistry = g_0000000141DEA0C0;
     unsigned int nTypeId = TypeId_140F79A80();
     if (pService)
         pRegistry->Remove(nTypeId, pService);

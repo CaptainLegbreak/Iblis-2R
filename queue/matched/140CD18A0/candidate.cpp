@@ -35,7 +35,7 @@ struct Entry14007A650
     unsigned int nState;                               // +0x06
 };
 #pragma pack(pop)
-extern Entry14007A650 g_00000001419E95F0[138];   // 0x00000001419E95F0
+extern char g_00000001419E95F0[];   // 0x00000001419E95F0
 // iblis: differs the table under its own type
 
 inline unsigned long long Length_140CD18A0(const char* szText)
@@ -63,7 +63,7 @@ inline unsigned short GetKey_140CD18A0(unsigned int nCommand, unsigned int nSlot
 {
     for (int i = 0; i < 138; ++i)
     {
-        const Entry14007A650& t = g_00000001419E95F0[i];
+        const Entry14007A650& t = ((Entry14007A650*)g_00000001419E95F0)[i];
         if (t.nKey == nCommand && t.nState == nSlot)
             return t.nKind;
     }

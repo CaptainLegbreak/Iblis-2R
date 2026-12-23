@@ -29,8 +29,8 @@ inline IAllocator* GetAllocator()
 extern const char g_00000001417AFD18[];   // 0x00000001417AFD18
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
-typedef void (*FreeFn_140F15610)(void* pMemory, int nUnused);
-extern FreeFn_140F15610 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nUnused);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nUnused);   // 0x00000001407E3030
 // iblis: differs this unit's own view of the types; same registers and sizes
 inline void FreeMemory_140F15610(void*& pMemory)

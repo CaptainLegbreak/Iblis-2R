@@ -1,5 +1,5 @@
-typedef void (*Free_140B83060)(void* p);
-extern Free_140B83060 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* p);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Buffers_140B83060
 {

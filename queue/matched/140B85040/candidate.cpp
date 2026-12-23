@@ -1,5 +1,5 @@
-typedef void (*FreeFn_140B85040)(void* pMemory);
-extern FreeFn_140B85040 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pMemory);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Node_140B85040
 {

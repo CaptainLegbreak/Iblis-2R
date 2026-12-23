@@ -1,8 +1,8 @@
 // Ported by tools/clone_port.py from the verified 0x00000001410793C0 (sub_00000001410793C0): the same code once relocations are masked.
 // 0x00000001410793C0: clears the scratch buffer, resets the count, runs the pair cleanup, frees the scratch buffer again and releases the pair.
 
-typedef void (*Free_0000000140F009A0)(void* pMemory, int nFlags);
-extern Free_0000000140F009A0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called as the fallback of the two-argument free hook at g_141DE7278, so it takes the hook's signature here
 

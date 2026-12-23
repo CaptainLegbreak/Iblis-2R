@@ -1,7 +1,7 @@
 void sub_00000001407E2F40(void* p1, void* p2, void* p3, int n4, int n5);   // 0x00000001407E2F40
 
-typedef void* (*AllocFn_1407E2F70)(unsigned long long nSize, int nFlags);
-extern AllocFn_1407E2F70 g_0000000141997268;   // 0x0000000141997268
+typedef void* (*SysAlloc_1407E6270)(unsigned long long nSize, int nFlags);
+extern SysAlloc_1407E6270 g_0000000141997268;   // 0x0000000141997268
 
 // A four-byte state the caller passes by value; its flag is the retry answer.
 struct Retry_1407E2F70
@@ -18,7 +18,7 @@ void* sub_00000001407E2F70(unsigned long long nSize, unsigned int nAlignment, in
 {
     unsigned int nPadding = nAlignment + 15;
     unsigned long long nTotal = nSize + nPadding;
-    AllocFn_1407E2F70 pfnAlloc = g_0000000141997268;
+    SysAlloc_1407E6270 pfnAlloc = g_0000000141997268;
     void* pRaw = pfnAlloc(nTotal, nFlags);
     if (!pRaw)
     {
@@ -26,7 +26,7 @@ void* sub_00000001407E2F70(unsigned long long nSize, unsigned int nAlignment, in
         sub_00000001407E2F40(&tRetry.bRetry, pRaw, (void*)nTotal, nAlignment, nFlags);
         if (tRetry.bRetry)
         {
-            AllocFn_1407E2F70 pfnRetry = *(AllocFn_1407E2F70 volatile*)&g_0000000141997268;   // non-original: volatile keeps the pointer load apart from the call
+            SysAlloc_1407E6270 pfnRetry = *(SysAlloc_1407E6270 volatile*)&g_0000000141997268;   // non-original: volatile keeps the pointer load apart from the call
             pfnRetry(nTotal, nFlags);
         }
         return nullptr;

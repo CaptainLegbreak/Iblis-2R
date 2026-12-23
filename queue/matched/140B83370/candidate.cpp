@@ -1,6 +1,6 @@
 // Removes every cookie whose expiry time has passed from the 256 hash chains, freeing it.
-typedef void (*Free_140B83370)(void* pMemory);
-extern Free_140B83370 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pMemory);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 typedef long long __time64_t;
 __time64_t common_time(__time64_t* pTime);   // 0x000000014157A840

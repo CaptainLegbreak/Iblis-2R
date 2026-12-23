@@ -7,8 +7,8 @@ struct Shared_140F66530
 extern "C" long _InterlockedDecrement(long volatile* pValue);
 #pragma intrinsic(_InterlockedDecrement)
 
-typedef void (*FreeHook_140F66530)(void* pMemory, int nFlags);
-extern FreeHook_140F66530 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs legacy source spelling; ABI-identical
 

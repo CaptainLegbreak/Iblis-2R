@@ -1,12 +1,12 @@
 // iblis: std:c++17
 #include <emmintrin.h>
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
-typedef void (*Free_141DE7278)(void* pMemory, int nFlags);
-extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 

@@ -32,11 +32,11 @@ struct Node_140842A40
     unsigned int nKey;                      // 0x08
     void* pValue;                           // 0x10
 };
-struct Map_140842A40 : UIntHashTable_14008B260
+struct BlzHashTable : UIntHashTable_14008B260
 {
     void*& sub_0000000140842A40(const unsigned int& nKey);
 };
-extern Map_140842A40 g_0000000141D0B5A0;   // 0x0000000141D0B5A0
+extern BlzHashTable g_0000000141D0B5A0;   // 0x0000000141D0B5A0
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Emplaced_140842A40
@@ -45,7 +45,7 @@ struct Emplaced_140842A40
     bool bInserted;
 };
 
-inline Emplaced_140842A40 TryEmplace_140842A40(Map_140842A40* pMap, const unsigned int& nKeyRef)
+inline Emplaced_140842A40 TryEmplace_140842A40(BlzHashTable* pMap, const unsigned int& nKeyRef)
 {
     if (!pMap->ppBuckets)
         sub_0000000140843860(pMap, pMap->nBucketCount);
@@ -90,7 +90,7 @@ inline Emplaced_140842A40 TryEmplace_140842A40(Map_140842A40* pMap, const unsign
 // Returns the value for the key, adding a zero at the front of its bucket when the key is new (and doubling the
 // buckets when the map gets too full).
 // 0x0000000140842A40
-void*& Map_140842A40::sub_0000000140842A40(const unsigned int& nKeyRef)
+void*& BlzHashTable::sub_0000000140842A40(const unsigned int& nKeyRef)
 {
     return TryEmplace_140842A40(&g_0000000141D0B5A0, nKeyRef).pNode->pValue;
 }

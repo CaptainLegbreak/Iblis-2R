@@ -2,8 +2,8 @@
 // 0x0000000140F718A0  destructor body: sets its own vtable, drops its reference on the shared object at +0x50
 // (destroying and freeing it when this was the last), then drops to the base vtable and destroys the base at +0x18.
 
-typedef void (*Free_0000000140808FE0)(void* pMemory, int nFlags);
-extern Free_0000000140808FE0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs the fallback free is called the same way as the free hook, with a zero flag in edx
 

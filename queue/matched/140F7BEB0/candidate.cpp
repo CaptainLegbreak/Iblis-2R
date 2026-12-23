@@ -5,8 +5,8 @@ struct CRITICAL_SECTION
     char aUnknown[0x28];
 };
 extern "C" __declspec(dllimport) void DeleteCriticalSection(CRITICAL_SECTION* pLock);
-typedef void (*Free_140F7BEB0)(void* pMemory, int nFlags);
-extern Free_140F7BEB0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 

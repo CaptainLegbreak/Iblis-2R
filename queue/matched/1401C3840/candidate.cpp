@@ -32,11 +32,11 @@ inline void TargetY(Unit*u,int v){auto p=TargetYValue(u);if(p)*p=v;}
 struct MissileRow{char gap[0x5C];int param[2];};
 MissileRow*sub_00000001400DD730(unsigned char,int); // 0x1400DD730
 // iblis: differs actual Missile record param5C/60 projection of same464? canonical full460B record.
-extern int g_ringX[16]; // 0x14171C7E0
-extern int g_ringY[16]; // 0x14171C400
+extern const int g_ringX[];   // 0x000000014171C7E0
+extern const int g_ringY[];   // 0x000000014171C400
 // Non-original ordinary const-reference Max view retains signed source clamp boundary; both argument temporaries live through the full expression.
 inline const int& Max(const int&a,const int&b){return a<b?b:a;}
 // Full primary Unknown004DF4B0.cpp890, all three callback/factory2 inputs retained.
 // 0x1401C3840
-int sub_00000001401C3840(Unit*u,int id,int level){auto v=Version(u);auto row=sub_000000014006CD90(v,id);if(!row)return 0;int missile=row->missileA;MissileRow*r=nullptr;if(missile>=0&&missile<Count(v))r=sub_00000001400DD730(v,missile);if(!r)return 0;if(u)u->flags|=0x40;D2MissileStrc p={};p.flags=0x1F;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.origin=reinterpret_cast<D2UnitStrc*>(u);p.missile=missile;p.x=X(u);p.y=Y(u);p.level=level;p.loops=Evaluate(v,u,row->calc0,id,level);p.velocity=static_cast<int>(static_cast<unsigned>(r->param[0])<<6);int step=Max(Evaluate(v,u,row->calc1,id,level),1);for(int i=0;i<16;i+=2){p.targetX=g_ringX[i];p.targetY=g_ringY[i];sub_00000001401316E0(&p,0);}p.velocity=static_cast<int>(static_cast<unsigned>(r->param[1])<<6);if(step>1){for(int i=0;i<15;i+=step){p.targetX=g_ringX[i+1];p.targetY=g_ringY[i+1];sub_00000001401316E0(&p,0);}}return 1;}
+int sub_00000001401C3840(Unit*u,int id,int level){auto v=Version(u);auto row=sub_000000014006CD90(v,id);if(!row)return 0;int missile=row->missileA;MissileRow*r=nullptr;if(missile>=0&&missile<Count(v))r=sub_00000001400DD730(v,missile);if(!r)return 0;if(u)u->flags|=0x40;D2MissileStrc p={};p.flags=0x1F;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.origin=reinterpret_cast<D2UnitStrc*>(u);p.missile=missile;p.x=X(u);p.y=Y(u);p.level=level;p.loops=Evaluate(v,u,row->calc0,id,level);p.velocity=static_cast<int>(static_cast<unsigned>(r->param[0])<<6);int step=Max(Evaluate(v,u,row->calc1,id,level),1);for(int i=0;i<16;i+=2){p.targetX=((int*)g_ringX)[i];p.targetY=((int*)g_ringY)[i];sub_00000001401316E0(&p,0);}p.velocity=static_cast<int>(static_cast<unsigned>(r->param[1])<<6);if(step>1){for(int i=0;i<15;i+=step){p.targetX=((int*)g_ringX)[i+1];p.targetY=((int*)g_ringY)[i+1];sub_00000001401316E0(&p,0);}}return 1;}
 

@@ -10,8 +10,8 @@ struct D2Object140B90ED0Strc
     D2Owner140B90ED0Strc* pOwner;       // 0x18
 };
 
-typedef void (*D2FnRelease140B90ED0)(void* pResource);
-extern D2FnRelease140B90ED0 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pResource);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 // 0x0000000140B90ED0
 void sub_0000000140B90ED0(D2Object140B90ED0Strc* pObject)

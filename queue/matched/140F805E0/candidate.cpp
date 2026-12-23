@@ -5,7 +5,7 @@ extern void* g_00000001417B3410[];   // 0x00000001417B3410
 extern void* g_00000001417B3408[];   // 0x00000001417B3408
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 
 struct Member30_140EDE7B0
@@ -44,6 +44,6 @@ void sub_0000000140F805E0(Object_140F805E0* pThis)
     pThis->pVtbl = g_00000001417AFCB8;
     pThis->pSecondVtbl = vt_DerivedSecond_140FBD990;
     pThis->tMember.~Member30_140EDE7B0();
-    pThis->pSecondVtbl = reinterpret_cast<void**>(g_00000001417320E0);
+    pThis->pSecondVtbl = reinterpret_cast<void**>((char*)g_00000001417320E0);
     pThis->pVtbl = reinterpret_cast<void**>(g_000000014171B3F0);
 }

@@ -64,13 +64,13 @@ struct D2UnitStrc
     unsigned int secondaryFlags;                  // 0x128
 };
 
-struct D2ClientGame_141E11688
+struct Settings_077F30
 {
     char _unk0x00[0x68];
     int nSkillUseCounter;                   // 0x68
 };
 
-extern D2ClientGame_141E11688* g_0000000141E11688;   // 0x0000000141E11688
+extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 // iblis: differs the same object, seen through the types this unit names
 extern const int g_000000014171B350[5];   // 0x000000014171B350
 D2UnitStrc* sub_0000000140132740(D2UnitStrc* pUnit, int nMissile, int nX, int nY, int nSkill, int nLevel, int nCastId, int nArg8, int nArg9);   // 0x0000000140132740
@@ -139,7 +139,7 @@ inline unsigned int CLIENT_GetNextCastId()
     // non-original: the pointer in a class of its own decides where it is loaded
     struct
     {
-        D2ClientGame_141E11688* p;
+        Settings_077F30* p;
     } tGame;
     tGame.p = g_0000000141E11688;
     if (!tGame.p)

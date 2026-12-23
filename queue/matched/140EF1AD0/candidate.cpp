@@ -42,7 +42,7 @@ struct Self_EF0A90
     Index_141031CD0 n44;                              // 0x44
     unsigned char bSpecial : 1;             // 0x48
 };
-extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 bool sub_0000000140EF0A90(Self_EF0A90* self, const unsigned long long* value, unsigned long long handle, Source_EF0A90* source);   // 0x0000000140EF0A90
 
@@ -54,7 +54,7 @@ inline Index_141031CD0 Find_140EF1AD0(const Source_EF0A90* pSource, int nKey)
         if (p->first == nKey)
             return Index_141031CD0{ p->second };
     }
-    return g_0000000141D38140;
+    return (*(Index_141031CD0*)&g_0000000141D38140);
 }
 
 // 0x0000000140EF1AD0
@@ -67,6 +67,6 @@ bool sub_0000000140EF1AD0(Self_EF0A90* self, Owner_140EF1AD0* const* value, unsi
     self->n04 = Find_140EF1AD0(pSource, 2);
     self->n40 = Find_140EF1AD0(pSource, 1);
     self->n44 = Find_140EF1AD0(pSource, 14);
-    self->bSpecial = self->n40.nValue != g_0000000141D38140.nValue && (unsigned int)self->n40.nValue < pTargets->nCount && pTargets->pData[(unsigned int)self->n40.nValue].nFormat == 0x21;
+    self->bSpecial = self->n40.nValue != (*(Index_141031CD0*)&g_0000000141D38140).nValue && (unsigned int)self->n40.nValue < pTargets->nCount && pTargets->pData[(unsigned int)self->n40.nValue].nFormat == 0x21;
     return sub_0000000140EF0A90(self, reinterpret_cast<const unsigned long long*>(value), handle, pSource);
 }

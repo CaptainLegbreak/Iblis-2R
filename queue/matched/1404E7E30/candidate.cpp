@@ -105,9 +105,9 @@ void sub_00000001404C9350(int nSlot);   // 0x00000001404C9350
 void sub_00000001404CA030(unsigned int nAct);   // 0x00000001404CA030
 void sub_00000001404E8250(Owner_1404E80C0* p);   // 0x00000001404E8250
 
-extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
+extern int g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs the list's count is compared here as a 64-bit size
-extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
+extern int g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs the list's count is compared here as a 64-bit size
 extern bool g_0000000141D6738D;   // 0x0000000141D6738D
 extern bool g_0000000141D6738E;   // 0x0000000141D6738E
@@ -125,7 +125,7 @@ extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 
 inline unsigned long long GetCount_1404E7E30(int nMode)
 {
-    return !nMode ? g_0000000141E157E0 : g_0000000141E15820;
+    return !nMode ? (*(unsigned long long*)&g_0000000141E157E0) : (*(unsigned long long*)&g_0000000141E15820);
 }
 
 template <unsigned long long N>

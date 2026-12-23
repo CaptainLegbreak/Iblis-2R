@@ -8,7 +8,7 @@ struct FormatInfo_140F6B6F0
 };
 
 struct FormatInfo_140F6B630;
-extern FormatInfo_140F6B630 g_000000014165B130[];   // 0x000000014165B130
+extern const FormatInfo_140F6B630 g_000000014165B130[];   // 0x000000014165B130
 
 struct Surface_140F6B6F0
 {
@@ -22,9 +22,9 @@ struct Surface_140F6B6F0
 // 0x0000000140F6B6F0
 void sub_0000000140F6B6F0(Surface_140F6B6F0* pFrom, Surface_140F6B6F0* pTo, unsigned int nRows)
 {
-    unsigned int nDwords = ((FormatInfo_140F6B6F0*)g_000000014165B130)[pFrom->nFormat + 1].nRank < ((FormatInfo_140F6B6F0*)g_000000014165B130)[pTo->nFormat + 1].nRank
-        ? ((FormatInfo_140F6B6F0*)g_000000014165B130)[pFrom->nFormat + 1].nRowDwords
-        : ((FormatInfo_140F6B6F0*)g_000000014165B130)[pTo->nFormat + 1].nRowDwords;
+    unsigned int nDwords = ((FormatInfo_140F6B6F0*)((FormatInfo_140F6B630*)g_000000014165B130))[pFrom->nFormat + 1].nRank < ((FormatInfo_140F6B6F0*)((FormatInfo_140F6B630*)g_000000014165B130))[pTo->nFormat + 1].nRank
+        ? ((FormatInfo_140F6B6F0*)((FormatInfo_140F6B630*)g_000000014165B130))[pFrom->nFormat + 1].nRowDwords
+        : ((FormatInfo_140F6B6F0*)((FormatInfo_140F6B630*)g_000000014165B130))[pTo->nFormat + 1].nRowDwords;
     unsigned int nToPitch = pTo->nPitch;
     unsigned int nFromPitch = pFrom->nPitch;
     unsigned char* pSrc = pFrom->pData;

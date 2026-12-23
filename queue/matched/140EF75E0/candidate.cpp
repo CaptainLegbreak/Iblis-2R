@@ -1,5 +1,5 @@
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
 namespace LinkedVtables { extern void* vt_DerivedSecond_140FBD990[]; }   // 0x00000001417AE598
@@ -34,7 +34,7 @@ Object_140EF75E0* sub_000000014140EF75E0(Object_140EF75E0* pThis)
     pThis->nField_08 = 0;
     pThis->nField_0C = 0;
     pThis->pVtbl = reinterpret_cast<void**>(g_000000014171B3F0);
-    pThis->pVtbl2 = reinterpret_cast<void**>(g_00000001417320E0);
+    pThis->pVtbl2 = reinterpret_cast<void**>((char*)g_00000001417320E0);
     pThis->nField_10 = 0;
     pThis->pField_20 = 0;
     pThis->pVtbl = g_00000001417AFCB8;

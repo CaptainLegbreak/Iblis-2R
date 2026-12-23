@@ -1,5 +1,5 @@
-typedef void (*Free_0000000140F0A070)(void* pMemory, int nFlags);
-extern Free_0000000140F0A070 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs caller passes unused 0 in edx so xor edx,edx hoists before the hook null check
 

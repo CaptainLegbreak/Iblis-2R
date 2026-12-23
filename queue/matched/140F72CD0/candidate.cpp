@@ -21,7 +21,7 @@ struct Releasable_140F72CD0
 void sub_00000001407ECCF0(void* pThis);   // 0x00000001407ECCF0
 
 extern const char g_00000001417B17E8[];   // 0x00000001417B17E8
-extern char g_00000001417560E8[];   // 0x00000001417560E8
+extern const char g_00000001417560E8[];   // 0x00000001417560E8
 
 inline void ReleaseShared_140F72CD0(Shared_0000000140614050* pShared)
 {
@@ -55,6 +55,6 @@ void sub_0000000140F72CD0(Object_140F72CD0* pThis)
     if (pRef && _InterlockedExchangeAdd(&pRef->nRefs, -1) == 1)
         pRef->Release();
     ReleaseShared_140F72CD0(pThis->pFirst);
-    pThis->pVtbl = (void**)g_00000001417560E8;
+    pThis->pVtbl = (void**)((char*)g_00000001417560E8);
     sub_00000001407ECCF0(pThis->aBase18);
 }

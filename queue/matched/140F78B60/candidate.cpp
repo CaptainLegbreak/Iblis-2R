@@ -9,7 +9,7 @@ struct Guard_14093E9A0
     long volatile* pLock;
 };
 
-typedef void (*Free_140F78B60)(void* pMemory, int nFlags);
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
 
 struct SharedLock_14093E9A0;
 extern SharedLock_14093E9A0 g_0000000141EBB628;   // 0x0000000141EBB628
@@ -17,7 +17,7 @@ extern void* g_0000000141EBB618;   // 0x0000000141EBB618
 // iblis: differs read here as the cached buffer pointer (loaded as a qword, freed and cleared), not a char
 extern int g_0000000141EBB620;   // 0x0000000141EBB620
 extern int g_0000000141EBB624;   // 0x0000000141EBB624
-extern Free_140F78B60 g_0000000141DE7278;   // 0x0000000141DE7278
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 
 struct SharedLock_14093E9A0;
 Guard_14093E9A0* sub_000000014093E9A0(Guard_14093E9A0* pThis,SharedLock_14093E9A0* pLock);   // 0x000000014093E9A0

@@ -1,8 +1,8 @@
 // 0x0000000140F49050  releases what an object holds: frees its buffer at +0x20 (clearing the pointer), then drops
 // its reference on the shared object at +0x08, destroying and freeing it when this was the last.
 
-typedef void (*Free_0000000140808FE0)(void* pMemory, int nFlags);
-extern Free_0000000140808FE0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs the fallback free is called the same way as the free hook, with a zero flag in edx
 

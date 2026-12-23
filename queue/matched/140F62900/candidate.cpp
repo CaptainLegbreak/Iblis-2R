@@ -9,8 +9,8 @@ extern long long g_0000000141E0ED98;   // 0x0000000141E0ED98
 extern long long g_0000000141E0ED78;   // 0x0000000141E0ED78
 void sub_00000001407EEF60(void* pUnused, void* pFirst, void* pSecond, void* pThird);   // 0x00000001407EEF60
 
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 

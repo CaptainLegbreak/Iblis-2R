@@ -73,13 +73,13 @@ struct D2MissileStrc
     char _unk0x78[0x20];                    // 0x78
 };
 
-struct D2ClientGame_141E11688
+struct Settings_077F30
 {
     char _unk0x00[0x68];
     int nSkillUseCounter;                   // 0x68
 };
 
-extern D2ClientGame_141E11688* g_0000000141E11688;   // 0x0000000141E11688
+extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 // iblis: differs the same object, seen through the types this unit names
 StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
 // iblis: differs the same object, seen through the types this unit names
@@ -158,7 +158,7 @@ inline unsigned int CLIENT_GetNextCastId()
 {
     struct
     {
-        D2ClientGame_141E11688* p;
+        Settings_077F30* p;
     } tGame;
     tGame.p = g_0000000141E11688;
     if (!tGame.p)

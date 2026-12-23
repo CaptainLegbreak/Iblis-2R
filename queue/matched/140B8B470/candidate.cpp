@@ -1,5 +1,5 @@
-typedef void* (*CurlMallocFunc)(unsigned long long nSize);
-extern CurlMallocFunc gpfn_0000000141998558;   // 0x0000000141998558
+typedef void* (*AllocFunc_140B7A880)(unsigned long long nSize);
+extern AllocFunc_140B7A880 gpfn_0000000141998558;   // 0x0000000141998558
 typedef char* (*D2StrdupCallback)(const char* szString);
 extern D2StrdupCallback gpfn_0000000141997938;   // 0x0000000141997938
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0

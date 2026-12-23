@@ -23,7 +23,7 @@ void sub_0000000140FA2F70(Object_0000000140FA2F70* pThis);   // 0x0000000140FA2F
 
 extern void* g_00000001417B37D8[];   // 0x00000001417B37D8
 extern void* g_00000001417B3888[];   // 0x00000001417B3888
-extern char g_00000001417B37C8[];   // 0x00000001417B37C8
+extern const char g_00000001417B37C8[];   // 0x00000001417B37C8
 
 inline void ReleaseShared_140F85980(Shared_0000000140614050* pShared)
 {
@@ -62,6 +62,6 @@ void sub_0000000140F85980(Object_140F85980* pThis)
     if (pRef && _InterlockedExchangeAdd(&pRef->nRefs, -1) == 1)
         pRef->Release();
     ReleaseShared_140F85980(pThis->pFirst);
-    pThis->pSecondVtbl = (void**)g_00000001417B37C8;
+    pThis->pSecondVtbl = (void**)((char*)g_00000001417B37C8);
     sub_0000000140FA2F70((Object_0000000140FA2F70*)pThis);
 }

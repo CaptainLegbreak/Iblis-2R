@@ -21,7 +21,7 @@ struct Releasable_140F70540
 void sub_00000001407ECCF0(void* pThis);   // 0x00000001407ECCF0
 
 extern const char g_00000001417B1788[];   // 0x00000001417B1788
-extern char g_00000001417560E8[];   // 0x00000001417560E8
+extern const char g_00000001417560E8[];   // 0x00000001417560E8
 
 inline void ReleaseShared_140F70540(Shared_0000000140614050* pShared)
 {
@@ -84,6 +84,6 @@ void sub_0000000140F70540(Object_140F70540* pThis)
         pRef->Release();
     DestroyArray_140F70540(&pThis->tArray);
     ReleaseShared_140F70540(pThis->pFirst);
-    pThis->pVtbl = (void**)g_00000001417560E8;
+    pThis->pVtbl = (void**)((char*)g_00000001417560E8);
     sub_00000001407ECCF0(pThis->aBase18);
 }

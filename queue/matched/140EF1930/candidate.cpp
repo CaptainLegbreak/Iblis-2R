@@ -24,7 +24,7 @@ struct Index_140EF1930
 {
     unsigned int nValue;
 };
-extern Index_140EF1930 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int: only as one does the compiler keep the original's registers
 
 inline void* Alloc_140EF1930(unsigned long long nSize, unsigned long long nAlign)
@@ -72,7 +72,7 @@ struct Pool_140EF1A30
     __forceinline Index_140EF1930 Pop()
     {
         if (!tFreeSlots.nFree)
-            return g_0000000141D38140;
+            return (*(Index_140EF1930*)&g_0000000141D38140);
         Lock_140EF1930 tLock(&tSection);
         return tFreeSlots.Pop();
     }
@@ -104,7 +104,7 @@ Ref_140EF1930 Allocator_140EF1930::sub_0000000140EF1930(Pool_140EF1A30* pFirst)
     do
     {
         Index_140EF1930 tIndex = pPool->Pop();
-        if (tIndex.nValue != g_0000000141D38140.nValue)
+        if (tIndex.nValue != (*(Index_140EF1930*)&g_0000000141D38140).nValue)
             return Ref_140EF1930(&pPool->aEntries[tIndex.nValue]);
         pPool = pPool->pHead;
     } while (pPool);
@@ -117,7 +117,7 @@ Ref_140EF1930 Allocator_140EF1930::sub_0000000140EF1930(Pool_140EF1A30* pFirst)
     pPool->pHead = pFirst->pHead;
     pFirst->pHead = pPool;
     Index_140EF1930 tIndex = pPool->Pop();
-    if (tIndex.nValue == g_0000000141D38140.nValue)
+    if (tIndex.nValue == (*(Index_140EF1930*)&g_0000000141D38140).nValue)
         return Ref_140EF1930(nullptr);
     return Ref_140EF1930(&pPool->aEntries[tIndex.nValue]);
 }

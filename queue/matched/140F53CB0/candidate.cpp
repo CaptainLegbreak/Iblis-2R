@@ -2,8 +2,8 @@
 // arrays, a buffer at +0x38, two more arrays and the buffer at +0x00. Each raw buffer goes to the free hook when one
 // is set (else 0x1407E3030) and is cleared.
 
-typedef void (*Free_140F53CB0)(void* pMemory, int nFlags);
-extern Free_140F53CB0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 

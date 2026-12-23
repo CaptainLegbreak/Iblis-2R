@@ -73,7 +73,8 @@ struct D2MonsterEquipmentStrc
 };
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-extern D2InventoryGridInfoStrc g_GridInfo;   // 0x0000000141995918
+struct GridInfo;
+extern GridInfo g_GridInfo;   // 0x0000000141995918
 // iblis: differs the same object, seen through the types this unit names
 Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
@@ -135,7 +136,7 @@ inline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(D2InventoryStrc* pInventory, int
     {
         return nullptr;
     }
-    D2InventoryGridStrc* pGrid = sub_0000000140285100(pInventory, 0, &g_GridInfo);
+    D2InventoryGridStrc* pGrid = sub_0000000140285100(pInventory, 0, (D2InventoryGridInfoStrc*)&g_GridInfo);
     if (!pGrid)
     {
         return nullptr;

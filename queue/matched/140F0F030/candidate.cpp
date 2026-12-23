@@ -25,19 +25,19 @@ static inline void* AllocBlock(unsigned long long nSize)
 }
 
 // 0x28 bytes of settings; +8/+0xC a range.
-struct Range_140F0F030
+struct sub_0000000141038AC0Params
 {
     unsigned long long n00;
     float fMin;                             // 0x08
     float fMax;                             // 0x0C
     unsigned long long a10[3];
 };
-extern Range_140F0F030 g_0000000141EBB198;  // 0x0000000141EBB198
+extern sub_0000000141038AC0Params g_0000000141EBB198;  // 0x0000000141EBB198
 
 struct Source_140F0F030
 {
     char aUnk00[0x70];
-    Range_140F0F030* pRange;                // 0x70
+    sub_0000000141038AC0Params* pRange;                // 0x70
 };
 
 struct Config_140F0F030
@@ -55,7 +55,7 @@ struct Object_140F0F030
     Source_140F0F030* pSource;              // 0x10
     char aUnk18[0x20];
     Config_140F0F030* pConfig;              // 0x38
-    Range_140F0F030* pRange;                // 0x40
+    sub_0000000141038AC0Params* pRange;                // 0x40
 };
 
 // Keeps a private copy of the source's range (or the default) with the config's limits applied, or drops it when the
@@ -72,10 +72,10 @@ void sub_0000000140F0F030(Object_140F0F030* pThis)
         }
         return;
     }
-    const Range_140F0F030* pFrom = pThis->pSource->pRange ? pThis->pSource->pRange : &g_0000000141EBB198;
+    const sub_0000000141038AC0Params* pFrom = pThis->pSource->pRange ? pThis->pSource->pRange : &g_0000000141EBB198;
     if (!pThis->pRange)
     {
-        Range_140F0F030* pRange = (Range_140F0F030*)AllocBlock(sizeof(Range_140F0F030));
+        sub_0000000141038AC0Params* pRange = (sub_0000000141038AC0Params*)AllocBlock(sizeof(sub_0000000141038AC0Params));
         if (pRange)
         {
             *pRange = *pFrom;
@@ -96,7 +96,7 @@ void sub_0000000140F0F030(Object_140F0F030* pThis)
     f = pThis->pConfig->fMax;
     if (f >= 0.0f)
         pThis->pRange->fMax = f;
-    Range_140F0F030* pRange = pThis->pRange;
+    sub_0000000141038AC0Params* pRange = pThis->pRange;
     if (pRange->fMin > pRange->fMax)
     {
         float fMin = pRange->fMin;

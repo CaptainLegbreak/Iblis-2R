@@ -2,10 +2,10 @@
 // written, or null when formatting failed or the buffer could not grow.
 typedef char* va_list;
 
-typedef void (*Free_140B96770)(void* pMemory);
-extern Free_140B96770 gpfn_0000000141997548;   // 0x0000000141997548
-typedef char* (*Strdup_140B96770)(const char* szString);
-extern Strdup_140B96770 gpfn_0000000141997938;   // 0x0000000141997938
+typedef void (*FreeFunc)(void* pMemory);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
+typedef char* (*D2StrdupCallback)(const char* szString);
+extern D2StrdupCallback gpfn_0000000141997938;   // 0x0000000141997938
 
 struct StringBuffer_140B96770
 {

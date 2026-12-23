@@ -32,11 +32,11 @@ struct Node_1400AD5E0
     int nKey;                               // 0x08
     int nValue;                             // 0x0C
 };
-struct Map_1400AD5E0 : UIntHashTable_14008B260
+struct HashTable_1400ACF00 : UIntHashTable_14008B260
 {
     int& sub_00000001400AD5E0(const int& nKey);
 };
-extern Map_1400AD5E0 g_00000001419D4C30;   // 0x00000001419D4C30
+extern HashTable_1400ACF00 g_00000001419D4C30;   // 0x00000001419D4C30
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Emplaced_1400AD5E0
@@ -45,7 +45,7 @@ struct Emplaced_1400AD5E0
     bool bInserted;
 };
 
-inline Emplaced_1400AD5E0 TryEmplace_1400AD5E0(Map_1400AD5E0* pMap, const int& nKeyRef)
+inline Emplaced_1400AD5E0 TryEmplace_1400AD5E0(HashTable_1400ACF00* pMap, const int& nKeyRef)
 {
     if (!pMap->ppBuckets)
         sub_00000001400AD760(pMap, pMap->nBucketCount);
@@ -90,7 +90,7 @@ inline Emplaced_1400AD5E0 TryEmplace_1400AD5E0(Map_1400AD5E0* pMap, const int& n
 // Returns the value for the key, adding a zero at the front of its bucket when the key is new (and doubling the
 // buckets when the map gets too full).
 // 0x00000001400AD5E0
-int& Map_1400AD5E0::sub_00000001400AD5E0(const int& nKeyRef)
+int& HashTable_1400ACF00::sub_00000001400AD5E0(const int& nKeyRef)
 {
     return TryEmplace_1400AD5E0(&g_00000001419D4C30, nKeyRef).pNode->nValue;
 }

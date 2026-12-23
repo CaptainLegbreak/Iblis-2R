@@ -82,7 +82,7 @@ struct D2QuestDataStrc
 };
 typedef int (*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
-extern const unsigned int g_dwBitMasks[32];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 // iblis: differs the same object under the type this unit uses
 extern int questDebug;   // 0x0000000141D70684
 
@@ -113,7 +113,7 @@ __forceinline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int n
     D2_ASSERT(pQuestFlags);
     unsigned char* pBuffer = pQuestFlags->pBuffer;
     const long long nBit = static_cast<long long>(16 * nQuest) + nState;
-    pBuffer[nBit >> 3] |= g_dwBitMasks[nBit & 7];
+    pBuffer[nBit >> 3] |= ((const unsigned int*)g_dwBitMasks)[nBit & 7];
 }
 
 inline bool QUESTS_IsPlayerInList(const PlayerList* pQuestGUID, int nPlayerGUID)

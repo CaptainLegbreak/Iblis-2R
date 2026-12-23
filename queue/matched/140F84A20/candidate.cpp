@@ -1,12 +1,12 @@
 // iblis: std:c++17
 #include <emmintrin.h>
-typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
 // iblis: differs called the way the allocation hook is called, since it stands in for the hook
 
-typedef void (*Free_141DE7278)(void* pMemory, int nFlags);
-extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
@@ -438,7 +438,8 @@ inline MemberInfo* MemberInfo::Apply(const Vec3Settings& tSettings)
 }
 
 extern const Vec3 g_0000000141D38150;   // 0x0000000141D38150
-extern const Vec3 g_0000000141D382C0;   // 0x0000000141D382C0
+struct Vector3_141074430;
+extern Vector3_141074430 g_0000000141D382C0;   // 0x0000000141D382C0
 // iblis: differs the same three floats; this unit keeps them as an array for all its settings
 
 // Registers the class with its reflected members.
@@ -463,7 +464,7 @@ ClassInfo* sub_0000000140F84A20(char* pObject)
         ->sub_0000000140F06F30("Orientation", pObject + 0x1A4)
         ->Apply(Vec3Settings(g_0000000141D38150) << Settings((void*)sub_0000000140F86110) << Settings("Track orientation in euler angles (degrees)"))
         ->sub_0000000140F06F30("Scale", pObject + 0x1C4)
-        ->Apply(Vec3Settings(g_0000000141D382C0) << Settings((void*)Object_140F86130::Update) << Settings(20) << Settings("Track scale"));
+        ->Apply(Vec3Settings((*(const Vec3*)&g_0000000141D382C0)) << Settings((void*)Object_140F86130::Update) << Settings(20) << Settings("Track scale"));
     pClass->Finish(pObject);
     return pClass;
 }

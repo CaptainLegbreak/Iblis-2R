@@ -1,7 +1,7 @@
 // Hands the object's three pointers (0x6E8, 0x6E0, 0x700) to the release callback in the global pointer,
 // clearing each, and returns 0.
-typedef void (*Callback_140BA5750)(void* pValue);
-extern Callback_140BA5750 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pValue);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Object_140BA5750
 {

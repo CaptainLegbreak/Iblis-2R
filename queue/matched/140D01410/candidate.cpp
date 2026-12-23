@@ -217,7 +217,7 @@ struct D2QuestRecordStrc
 };
 D2QuestRecordStrc* sub_0000000140180070();   // 0x0000000140180070
 // iblis: differs the same object under the type this unit uses
-extern const int g_dwBitMasks[];   // 0x000000014165ABB0
+extern int g_dwBitMasks[];   // 0x000000014165ABB0
 void sub_0000000140147FE0(unsigned char nCommand, unsigned short nId);   // 0x0000000140147FE0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 struct AnimatedImage_140D01410

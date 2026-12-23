@@ -18,7 +18,8 @@ struct Item_140F14A40
     Node_140F14A40* pNode;  // 0x30
 };
 
-extern char g_0000000141EBB198[];   // 0x0000000141EBB198
+struct sub_0000000141038AC0Params;
+extern sub_0000000141038AC0Params g_0000000141EBB198;   // 0x0000000141EBB198
 void sub_0000000140F147D0(void* pName, Owner_140F14A40* pOwner, Item_140F14A40* pItem);   // 0x0000000140F147D0
 
 // 0x0000000140F14A40
@@ -30,7 +31,7 @@ int sub_0000000140F14A40(Item_140F14A40* pItem)
     if (!pName)
     {
         void* pOwnerName = pNode->pOwner->pName;
-        pName = pOwnerName ? pOwnerName : g_0000000141EBB198;
+        pName = pOwnerName ? pOwnerName : ((char*)&g_0000000141EBB198);
     }
     sub_0000000140F147D0(pName, pOwner, pItem);
     return 0;

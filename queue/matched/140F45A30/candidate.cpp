@@ -10,8 +10,8 @@ typedef struct _RTL_CRITICAL_SECTION
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 
-typedef void* (*AllocFunc)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
-extern AllocFunc g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
 // iblis: differs callers leave the fourth (retry tag) argument unset, so it is left out here
 

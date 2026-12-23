@@ -3,8 +3,8 @@ extern "C" long _InterlockedIncrement(long volatile* p);
 extern "C" long _InterlockedExchangeAdd(long volatile* p, long v);
 extern "C" long _InterlockedExchange(long volatile* p, long v);
 #pragma intrinsic(_InterlockedIncrement, _InterlockedExchangeAdd, _InterlockedExchange)
-typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
-extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs the hook and this fallback are called with the same (pointer, 0) pair here; edx is zeroed for both
 

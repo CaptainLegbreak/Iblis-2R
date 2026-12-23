@@ -2,7 +2,7 @@ struct Index_140EE3940
 {
     int nValue;
 };
-extern Index_140EE3940 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 struct Item_140EE3940
@@ -69,7 +69,7 @@ bool sub_0000000140EE3940(State_140EE45E0* pThis, const ItemSpan_140EE3940* pIte
     {
         Item_140EE3940* pItem = pSpan->ppItems[i];
         pThis->nTotalWeight += pItem->nWeight;
-        pThis->bAnyIndexed |= pItem->nIndex != g_0000000141D38140.nValue;
+        pThis->bAnyIndexed |= pItem->nIndex != (*(Index_140EE3940*)&g_0000000141D38140).nValue;
     }
     if (!sub_0000000140EE3A20(pThis))
     {

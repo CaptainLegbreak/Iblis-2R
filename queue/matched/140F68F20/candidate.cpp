@@ -3,7 +3,7 @@ struct Index_140F68F20
 {
     int nValue;
 };
-extern Index_140F68F20 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
 // A counted object: deletes itself when its last holder lets go.
@@ -67,7 +67,7 @@ struct Items_140F68F20
                 return nFound;
             }
         }
-        return g_0000000141D38140;
+        return (*(Index_140F68F20*)&g_0000000141D38140);
     }
 };
 
@@ -86,7 +86,7 @@ bool sub_0000000140F68F20(Owner_140F68F20* pOwner, const Items_140F68F20* pOld)
     for (unsigned int i = 0; i < pOld->nCount; ++i)
     {
         Item_140F68F20* pItem = pOld->ppItems[i];
-        if (pItem && pItem->pOwner && pItem->pOwner == pOwner && pOwner->tItems.Find(pItem).nValue == g_0000000141D38140.nValue)
+        if (pItem && pItem->pOwner && pItem->pOwner == pOwner && pOwner->tItems.Find(pItem).nValue == (*(Index_140F68F20*)&g_0000000141D38140).nValue)
             pItem->sub_0000000140F62560(Ref_140F68F20<Owner_140F68F20>());
     }
     for (unsigned int i = 0; i < pOwner->tItems.nCount; ++i)

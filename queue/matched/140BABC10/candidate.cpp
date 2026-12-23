@@ -11,8 +11,8 @@ struct sub_140BABC10_Funcs
 };
 
 extern sub_140BABC10_Funcs* g_0000000141DEB0E8;   // 0x0000000141DEB0E8
-typedef void (*sub_140BABC10_FreeFunc)(void* pMemory);
-extern sub_140BABC10_FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pMemory);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 // 0x0000000140BABC10
 void sub_0000000140BABC10(sub_140BABC10_Object* pObject)

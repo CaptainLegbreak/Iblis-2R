@@ -3,8 +3,8 @@
 typedef char* va_list;
 extern "C" void __cdecl __va_start(va_list*, ...);
 
-typedef void (*Free_140B80740)(void* pMemory);
-extern Free_140B80740 gpfn_0000000141997548;   // 0x0000000141997548
+typedef void (*FreeFunc)(void* pMemory);
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct StringBuffer_140B80740
 {

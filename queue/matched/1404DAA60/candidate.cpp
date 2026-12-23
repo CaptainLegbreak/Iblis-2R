@@ -295,7 +295,7 @@ void sub_00000001404DE670(Object_140CC84C0* pThis);   // 0x00000001404DE670
 extern Optional<int> g_0000000141E15BF8;   // 0x0000000141E15BF8
 extern Optional<unsigned long long> g_0000000141E15C00;   // 0x0000000141E15C00
 extern Optional<int> g_0000000141E15C10;   // 0x0000000141E15C10
-extern bool g_0000000141EBE4B7;   // 0x0000000141EBE4B7
+extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 // iblis: differs the same object under the type this unit uses
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
@@ -405,7 +405,7 @@ void sub_00000001404DAA60(Object_140CC84C0* pThis)
     }
     if (Widget* pClose = UI_CastWidget(UI_FindDescendantByName(pThis, "CloseButton"), sub_000000014066C0A0))
     {
-        const bool bShow = !g_0000000141EBE4B7;
+        const bool bShow = !(*(bool*)&g_0000000141EBE4B7);
         pClose->SetVisible(bShow);
         pClose->SetEnabled(bShow);
     }

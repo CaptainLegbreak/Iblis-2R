@@ -149,8 +149,8 @@ union D2LargeIntegerStrc
     };
     long long nQuadPart;
 };
-typedef void (*GetSystemTimeFn_0000000141D1CA40)(D2FileTimeStrc*);
-extern GetSystemTimeFn_0000000141D1CA40 g_0000000141D1CA40;   // 0x0000000141D1CA40
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
+extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 
 // non-original: the loop runs once; it keeps the product from being spread over the difference, as the original's
 // late inlining did.

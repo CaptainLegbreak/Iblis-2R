@@ -24,17 +24,17 @@ struct Index_140EFDAB0
 {
     unsigned int nValue;
 };
-extern Index_140EFDAB0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
-struct ThreadSlot_140EFDAB0
+struct ThreadSlot_140EDE1C0
 {
     unsigned long nThreadId;                // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
 };
 extern bool g_0000000141D70762;   // 0x0000000141D70762
-extern ThreadSlot_140EFDAB0* g_0000000141E2A280;   // 0x0000000141E2A280
+extern ThreadSlot_140EDE1C0* g_0000000141E2A280;   // 0x0000000141E2A280
 
 inline void* Alloc_140EFDAB0(unsigned long long nSize, unsigned long long nAlign)
 {
@@ -121,7 +121,7 @@ static __forceinline Index_140EFDAB0 GetThreadSlot_140EFDAB0()
             ++i;
         } while (i < 0x80);
     }
-    return g_0000000141D38140;
+    return (*(Index_140EFDAB0*)&g_0000000141D38140);
 }
 
 // Takes an entry from the calling thread's pool, or from the shared one under its lock.

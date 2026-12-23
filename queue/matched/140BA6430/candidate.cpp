@@ -1,9 +1,9 @@
 typedef void* (*AllocFunc_140B7A880)(unsigned long long nSize);
 typedef char* (*D2StrdupCallback)(const char* szString);
-typedef void (*D2Callback140B76800)(void* pMemory);
+typedef void (*FreeFunc)(void* pMemory);
 extern AllocFunc_140B7A880 gpfn_0000000141998558;   // 0x0000000141998558
 extern D2StrdupCallback gpfn_0000000141997938;   // 0x0000000141997938
-extern D2Callback140B76800 gpfn_0000000141997548;   // 0x0000000141997548
+extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 struct Link_140BA6430
 {

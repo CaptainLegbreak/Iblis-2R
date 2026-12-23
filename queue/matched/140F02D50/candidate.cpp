@@ -21,7 +21,7 @@ struct Index_140F06530
 {
     int nValue;
 };
-extern Index_140F06530 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int: read as one, the compiler keeps it in eax as the original does
 
 // A bound callback: an object and the function to call on it.
@@ -99,7 +99,7 @@ struct SmallArray_1407F3920
             if (pElements[i].pObject == tWanted.pObject && pElements[i].pfnCall == tWanted.pfnCall)
                 return Index_140F06530{(int)i};
         }
-        return g_0000000141D38140;
+        return (*(Index_140F06530*)&g_0000000141D38140);
     }
     __forceinline Index_140F06530 Add(const Callback_140F06530& tNew)
     {
@@ -111,7 +111,7 @@ struct SmallArray_1407F3920
             {
                 unsigned int nGrown = nNeed + (nNeed >> 1) + 8;
                 if (nGrown < nNeed || !sub_00000001407F3920(nGrown))
-                    return g_0000000141D38140;
+                    return (*(Index_140F06530*)&g_0000000141D38140);
             }
         }
         SetCount(nOld + 1);
@@ -149,7 +149,7 @@ struct Iterator_140F06530
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 Callback_140F06530& tCallback = pList->pElements[i];
-                if (tVisited.Find(tCallback).nValue == g_0000000141D38140.nValue)
+                if (tVisited.Find(tCallback).nValue == (*(Index_140F06530*)&g_0000000141D38140).nValue)
                 {
                     tCurrent = tCallback;
                     nIndex = i;

@@ -1,6 +1,6 @@
 extern void* g_00000001417AFCB8[];   // 0x00000001417AFCB8
 extern void* vt_DerivedSecond_140FBD990[];   // 0x00000001417AE598
-extern char g_00000001417320E0[];   // 0x00000001417320E0
+extern const char g_00000001417320E0[];   // 0x00000001417320E0
 extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 extern char g_00000001417AE528[];   // 0x00000001417AE528
 
@@ -34,7 +34,7 @@ Object_140EDE820* sub_0000000140EDE820(Object_140EDE820* pThis)
     pThis->n08 = 0;
     pThis->n0C = 0;
     pThis->pVtbl = reinterpret_cast<void**>(g_000000014171B3F0);
-    pThis->pSecondVtbl = reinterpret_cast<void**>(g_00000001417320E0);
+    pThis->pSecondVtbl = reinterpret_cast<void**>((char*)g_00000001417320E0);
     pThis->n10 = 0;
     pThis->p20 = 0;
     pThis->pVtbl = g_00000001417AFCB8;

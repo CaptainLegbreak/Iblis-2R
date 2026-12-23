@@ -1,5 +1,5 @@
-typedef void (*Free_140F14330)(void* p, void* pContext);
-extern Free_140F14330 g_0000000141DE7278; // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* p, void* pContext);
+extern Free_0000000140614050 g_0000000141DE7278; // 0x0000000141DE7278
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_00000001407E3030(void* p, void* pContext); // 0x00000001407E3030
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype

@@ -93,7 +93,7 @@ int sub_00000001400A3C50(const char* szBuffer, const char* szFormat, ...);   // 
 unsigned short sub_00000001404EDC90(int nQuest);   // 0x00000001404EDC90
 extern void* g_00000001419F0968;   // 0x00000001419F0968
 // The filter the player typed, or _N for quest N.
-extern String_140035890 g_00000001419F50A8;   // 0x00000001419F50A8
+extern void* g_00000001419F50A8;   // 0x00000001419F50A8
 // iblis: differs the same object under the type this unit uses
 
 struct WidgetType
@@ -166,13 +166,13 @@ struct Panel_1404DB7A0 : Widget
 
 __forceinline String512_1404DF170 GetFilterText()
 {
-    if (g_00000001419F50A8.nSize == 0)
+    if ((*(String_140035890*)&g_00000001419F50A8).nSize == 0)
     {
         const StringView_1401EB9D0 tName = { "EmptyGameNameFilter", 0x13 };
         String512_1404DF170 tText(static_cast<const char*>(sub_00000001404C3C50(&tName)));
         return String512_1404DF170(static_cast<String512_1404DF170&&>(tText));
     }
-    const char* szFilter = g_00000001419F50A8.pData;
+    const char* szFilter = (*(String_140035890*)&g_00000001419F50A8).pData;
     String512_1404DF170 tText;
     if (*szFilter != '_')
         tText.Assign(szFilter);
@@ -194,7 +194,7 @@ void sub_00000001404DB7A0(Panel_1404DB7A0* pPanel)
         const String512_1404DF170 tFilter = GetFilterText();
         pText->SetText(tFilter);
         const Color_1404DB7A0* pColor = &pPanel->tEmptyColor;
-        if (g_00000001419F50A8.nSize)
+        if ((*(String_140035890*)&g_00000001419F50A8).nSize)
             pColor = &pPanel->tFilterColor;
         pText->tColor = *pColor;
     }
