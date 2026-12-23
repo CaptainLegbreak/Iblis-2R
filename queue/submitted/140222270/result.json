@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140222270",
+ "target": "Grid_140222270::GetBlockRect",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xb5016dc2::D2UIPointStrc::D2UIPointStrc, ?A0xb5016dc2::D2UIRectStrc::D2UIRectStrc, GetRectInlined_140222270, Vector2_140222270::Vector2_140222270, Vector2_140222270::Vector2_140222270, Vector2_140222270::operator+=, Vector2_140222270::operator*=, Vector2_140222270::operator*=, operator+, operator*, operator*, GetTotalScale_140222270, ToPoint_140222270"
+ ],
+ "functions_verified": [
+  "0x0000000140189160",
+  "0x0000000140222270",
+  "0x0000000140667940",
+  "0x0000000140667CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dc6cee87c8a8ee356283b37cb7ce6378cf4b6db841938102c3c24e1ae80eb489",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:20:35",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:45:33Z",
+   "released": "2026-12-22 11:55:32Z",
+   "reason": "Logic is right (see best.cpp): rect from 0x1401F3DB0, scale = inlined 0x140189160 body (parent ? f(parent) : 1.0f) * fScale, dx/dy = roundf(step*scale*offset), position from 0x140667CC0 written into the Point arg's own home slot. Use D2UIRectStrc (ctor) or /GS adds a cookie. Wall: the original keeps xmm1/xmm2 (step X, offset X) live across the call to 0x140189160 (LTCG knows it only clobbers xmm0), so it saves only xmm6-8 in a 0x60 frame; our compile spills to xmm9/xmm10. Result also needs per-field stores, not the struct copy.",
+   "compiles": 3,
+   "distance": 1018,
+   "last_problem": "sub_0000000140222270: ours is 316 bytes, the original is 269",
+   "best": true
+  },
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:30:14Z",
+   "released": "2026-12-22 12:32:37Z",
+   "reason": "Now 44 bytes off (best.cpp): defining the verified 0x140189160 locally (anonymous namespace + __declspec(noinline), as 0x1401891A0 does) lets xmm1/xmm2 live across it like the original, frame and saves match, result stores match. Left: xmm register naming and cvt order. The original loads offY, stepX, stepY then converts x, offY, stepX, stepY, with offY=xmm8, stepY=xmm7, stepX=xmm1, x=xmm2, and multiplies into stepX/stepY's registers; our compiler gets either the order (convert in that order) or the registers (convert in reverse order), not both, and multiplies into xmm0/xmm6.",
+   "compiles": 18,
+   "distance": 42,
+   "last_problem": "sub_0000000140222270: 44 byte(s) differ, first at +0x40: ours 0f 6e bc 24 9c 00 00 00 / original 44 0f 6e 84 24 9c 00 00",
+   "best": true
+  }
+ ]
+}
