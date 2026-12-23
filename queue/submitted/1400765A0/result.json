@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400765A0",
+ "target": "CUNIT_GetUnitName",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1401EB9D0::StringView_1401EB9D0, D2LANG_GetStringByName, D2LANG_GetStringFromTblIndex, DUNGEON_GetFirstUnitInRoom, CUNIT_FindTileUnit, UNITS_IsShrine"
+ ],
+ "functions_verified": [
+  "0x00000001400765A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2db",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x303",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x32b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a6e09a8156acae610b93770c730c6514643541a6594abc874c1e3c8423c00bc6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:19:21",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": []
+}
