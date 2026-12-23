@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB1570",
+ "target": "sub_0000000140EB1570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Int2_140EB1570::Int2_140EB1570, Int2_140EB1570::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140EB1570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3de41dd8540bc9bd7168ae7b6d5374ecf954bc175583c08e161f5dd4c0443787",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:25:12",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "2026-12-23 14:02:32Z",
+   "released": "2026-12-23 14:10:29Z",
+   "reason": "every instruction is equal; only the 8-byte local sits in rdx's home slot (+0x10) and the original has it in rcx's (+8): a leaf without unwind record, which tools/homeslot.py refuses",
+   "compiles": 2,
+   "distance": 3,
+   "last_problem": "sub_0000000140EB1570: 3 byte(s) differ, first at +0x22: ours 10 41 0f be 42 01 89 44 / original 08 41 0f be 42 01 89 44",
+   "best": true
+  }
+ ]
+}

@@ -301,8 +301,12 @@ __forceinline void Store(CellBound_14102AF00* p, const Int4& n) { _mm_storeu_ps(
 __forceinline Float4 Clamp(const PointGrid_14102AF00* pGrid, const Float4& v) { return v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum)); }
 __forceinline Int4 ToCell(const PointGrid_14102AF00* pGrid, const Float4& v) { return FloorToInt(v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum))); }
 // 0x00000001410310C0
-void sub_00000001410310C0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Object_1410322D0* pSink)
+void sub_00000001410310C0(const PointGrid_14102AF00* pGrid_p, const Vector3_140932EE0* pPosition_p, float fRadius_p, Object_1410322D0* pSink_p)
 {
+    const PointGrid_14102AF00* pGrid = pGrid_p;
+    const Vector3_140932EE0* pPosition = pPosition_p;
+    float fRadius = fRadius_p;
+    Object_1410322D0* pSink = pSink_p;
     if (pGrid->nPoints != 0 && sub_0000000140932EE0(pPosition) && IsFinite_14102AF00(fRadius) && fRadius != 0.0f)
     {
         const float fScale = pGrid->fInverseCellSize;

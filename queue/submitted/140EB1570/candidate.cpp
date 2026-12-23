@@ -13,8 +13,9 @@ struct Int2_140EB1570
 };
 
 // 0x0000000140EB1570
-void sub_0000000140EB1570(const Byte2_140EB1570* pSrc, Int2_140EB1570* pDst, Int2_140EB1570* pEnd, const unsigned int* pIndices)
+void sub_0000000140EB1570(const Byte2_140EB1570* pSrc_p, Int2_140EB1570* pDst, Int2_140EB1570* pEnd, const unsigned int* pIndices)
 {
+    const Byte2_140EB1570* pSrc = pSrc_p;
     for (; pDst < pEnd; ++pDst)
     {
         *pDst = pSrc[*pIndices++];
