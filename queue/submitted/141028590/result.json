@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141028590",
+ "target": "sub_0000000141028590",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec_14102D200::Vec_14102D200, Object_1410325A0::Object_1410325A0, Object_1410325A0::Reset, FindId_141028590, UVec_14102D200::?$Span_141028590::End, Advance_141028590, Advance_141028590"
+ ],
+ "functions_verified": [
+  "0x0000000141028590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49978cf8aa25e74753381aa68af9440e4987f7147e2a2d44d3e0a1dccd5db71d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:57:23",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": []
+}
