@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140197540",
+ "target": "sub_0000000140197540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140197540, ClosePanel_140197540"
+ ],
+ "functions_verified": [
+  "0x0000000140197540"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x59",
+   "callee": "0x0000000140183680",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7344a3676033a17fe30abdbc25d149b32e7ec964a446d881a4243859009fa39c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:55:14",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 2,
+ "history": []
+}
