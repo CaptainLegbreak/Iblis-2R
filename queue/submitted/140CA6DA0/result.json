@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA6DA0",
+ "target": "sub_0000000140CA6DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Array_1401048D0::Array_1401048D0, Packet_140CA6DA0::Packet_140CA6DA0, RefCount_140CA7FF0::~RefCount_140CA7FF0, RefCount_140CA7FF0::RefCount_140CA7FF0, RefCount_140CA7FF0::AddRef, RefCount_140CA7FF0::Release, PacketCount_140CA6DA0::PacketCount_140CA6DA0, PacketCount_140CA6DA0::~PacketCount_140CA6DA0, Element_140CA8170::Element_140CA8170, Shared_140CA6DA0::Shared_140CA6DA0, Shared_140CA6DA0::~Shared_140CA6DA0, Block_140CA6DA0::IsKey"
+ ],
+ "functions_verified": [
+  "0x00000001400784A0",
+  "0x000000014064AC10",
+  "0x0000000140CA6DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f290b3c3c0b7bf3b727a10e131afd9886a860f71152e598fe11f6480641058c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:38:17",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
