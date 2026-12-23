@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Owner_140572B50::Add: ours is 227 bytes, the original is 228",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:42:54Z",
+  "reason": "as C++17 everything is equal but argument 0 (rcx) of 0x14054D280: the original never sets it (3 call sites: 0x14055BCF0 area, 0x140572BB4, 0x1405B4190 area; the argument is already in ltcg_proved_args.json), ours keeps this in r10 across the lock loop and moves it back. Needs the entry in ltcg_dropped_args.json, and the saved copy mov r10,rcx dropped with it. The last count test (lea eax,[rdi-1]; test eax,eax) comes from a helper that returns the new count: long n = _InterlockedExchangeAdd(&nWeaks, -1); return n - 1;",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "Owner_140572B50::Add: ours is 232 bytes, the original is 228"
  }
 ]

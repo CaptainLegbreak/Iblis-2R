@@ -10,3 +10,7 @@ Left: the original never sets rcx for 0x14054D280: LTCG dropped its first argume
 context into r8 before the IncrefNz loop clobbers ecx, keeps no copy of rcx, and sets edi = -1 only after the call.
 That drop is only in build/ltcg_proved_args.json, not the reviewed build/ltcg_dropped_args.json, so submit.py would
 refuse even an exact match until it is reviewed.
+
+## 2r-cx7a (claude), 2026-12-23 10:42:54Z
+
+as C++17 everything is equal but argument 0 (rcx) of 0x14054D280: the original never sets it (3 call sites: 0x14055BCF0 area, 0x140572BB4, 0x1405B4190 area; the argument is already in ltcg_proved_args.json), ours keeps this in r10 across the lock loop and moves it back. Needs the entry in ltcg_dropped_args.json, and the saved copy mov r10,rcx dropped with it. The last count test (lea eax,[rdi-1]; test eax,eax) comes from a helper that returns the new count: long n = _InterlockedExchangeAdd(&nWeaks, -1); return n - 1;
