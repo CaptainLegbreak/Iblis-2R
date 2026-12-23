@@ -184,7 +184,7 @@ void sub_000000014025D080(unsigned char version){
  if(!(result.nCapacity&0x8000000000000000)){auto a=FOG_GetAllocator();a->pVtbl->pfFree(a,result.pData);}
  }
  ValidateUniqueCount(tables->unique.nSize);
- for(Size i=0;i<tables->unique.nSize;++i){
+ for(Size i=0;i<GetTables(version)->unique.nSize;++i){
  auto row=((UniqueRow*)target->pData)+i;row->id=(unsigned short)i;
  AddLinkRecord(tables->uniqueLinker,row->name,0);
  sub_00000001404C3BF0_Key key(row->name);

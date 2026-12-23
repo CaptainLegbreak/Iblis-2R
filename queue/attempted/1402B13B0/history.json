@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "DATATBLS_CalculateMonsterStatsByLevel: ours is 3148 bytes, the original is 3085",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:43:09Z",
+  "released": "2026-12-23 21:48:34Z",
+  "reason": "best source 3084/3085 B distance 1001; __restrict on pMonStatsInit makes it 3110 B (distance 1025) with this best, so the earlier restrict finding does not carry over to the current best; not worked further",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "DATATBLS_CalculateMonsterStatsByLevel: ours is 3110 bytes, the original is 3085"
  }
 ]

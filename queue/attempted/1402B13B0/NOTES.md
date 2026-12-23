@@ -28,3 +28,7 @@ matches.
 - operand order in all three ApplyRatio products; __forceinline on ApplyRatio; C++17
 - a local for the monlvl value, with and without a local for the second multiplier (both worse, 3148+ bytes)
 - compute both results into locals then store (much worse without restrict)
+
+## 2r-l34k (claude), 2026-12-23 21:48:34Z
+
+## 2r-l34k, 2026-12-23: two compiles. Best 3084 vs 3085 B (distance 1001). Adding __restrict to pMonStatsInit on this best gave 3110 B, distance 1025.

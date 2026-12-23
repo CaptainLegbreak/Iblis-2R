@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "sub_000000014025D080: ours is 3845 bytes, the original is 3831",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:43:09Z",
+  "released": "2026-12-23 21:48:34Z",
+  "reason": "assert cold-block order still swapped (count before version in retail): if/return forms for either assert and an inline version check are inert; a version-check copy in the loop condition flips the order but reloads the table pointer each iteration (see NOTES)",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "sub_000000014025D080: ours is 3847 bytes, the original is 3831",
+  "best": true
  }
 ]
