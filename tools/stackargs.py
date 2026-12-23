@@ -18,14 +18,18 @@ Narrow on purpose. The pass refuses unless all of this holds:
 The original also keeps the stack room of all the arguments, unused ones included, where our copy only makes room for the
 arguments it passes. The compiler rounds that room up to 16 bytes and puts everything else of the frame above it, so when
 the count crosses such a step the copy's frame is 0x10 (or more) smaller and every local sits that much lower. room() then
-moves the copy's frame up by that much, in place. How much isn't read from the original: it is how much smaller the copy's
-frame is than the unit's own, which passes all the arguments, and only where the two argument counts explain it.
+moves the copy's frame up by that much. How much isn't read from the original: it is how much smaller the copy's frame is
+than the unit's own, which passes all the arguments, and only where the two argument counts explain it.
+A displacement that needs a longer instruction then is written the way the compiler writes it: from rsp up to 0x7F, from
+rbp above that when the function has it as its frame register (`lea rbp, [rsp - x]` before the frame is made), otherwise
+from rsp in 32 bits. The code after it moves, with its jumps, relocations, labels and unwind records. All of it follows
+from the copy alone; the original is only read by the compare afterwards.
 Nothing else is changed: the registers and every other instruction are the compiler's own for that copy.
 
 variant() edits the source, room() gives the frame its room back, shift() moves the stores; match.py runs them as its last attempt and labels the result.
 Tests: tools/stackargs_test.py.
 """
-import copy, os, re, struct, sys
+import bisect, copy, os, re, struct, sys
 import capstone
 from capstone import x86
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -154,67 +158,198 @@ def _up16(n):
     return (n + 15) & ~15
 
 
+def _writes_rbp(ins):
+    return any(ins.reg_name(r) in ('rbp', 'ebp', 'bp', 'bpl') for r in ins.regs_access()[1])
+
+
+def _rbp(insns, depths, full, frame):
+    """rbp - rsp in the body where rbp is the frame register, set once by `lea rbp, [rsp - x]` right before `sub rsp`; None
+    where rbp isn't one. Raises Refused where it is one in another way."""
+    def from_rsp(i):
+        o = i.operands
+        return i.id == x86.X86_INS_LEA and o[0].reg == x86.X86_REG_RBP and (o[1].mem.base in homeslot.RSP or o[1].mem.index in homeslot.RSP) \
+            or i.id == x86.X86_INS_MOV and o[0].type == o[1].type == x86.X86_OP_REG and o[0].reg == x86.X86_REG_RBP and o[1].reg in homeslot.RSP
+    made = [k for k, i in enumerate(insns) if from_rsp(i)]
+    if not made:
+        return None
+    k, m = made[0], insns[made[0]].operands[1]
+    if len(made) != 1 or m.type != x86.X86_OP_MEM or m.mem.base != x86.X86_REG_RSP or m.mem.index or depths[k:k + 2] != [full - frame] * 2 \
+            or insns[k + 1].id != x86.X86_INS_SUB \
+            or any(_writes_rbp(i) for n, i in enumerate(insns) if n != k and i.id not in (x86.X86_INS_PUSH, x86.X86_INS_POP)):
+        raise Refused('a frame register')
+    return frame + m.mem.disp
+
+
+def _reach(ins, at, rb):
+    """The bytes of `ins` with its stack operand `at` bytes above rsp, written the way the compiler writes it."""
+    b, m = bytes(ins.bytes), ins.modrm_offset
+    mode, reg, rm = b[m] >> 6, b[m] >> 3 & 7, b[m] & 7
+    sib = b[m + 1] if rm == 4 else None
+    if mode == 3 or mode == 0 and (rm == 5 or sib is not None and sib & 7 == 5):
+        raise Refused('the operand at +%#x has no base' % ins.address)
+    tail = b[m + 1 + (sib is not None) + {0: 0, 1: 1, 2: 4}[mode]:]
+    mem = next(o for o in ins.operands if o.type == x86.X86_OP_MEM).mem
+    if rb is not None and at > 0x7F and (mem.base == x86.X86_REG_RBP or mem.disp <= 0x7F):  # a saved register stays on rsp
+        d = at - rb
+        w = 1 if -0x80 <= d <= 0x7F else 2
+        mid = bytes([w << 6 | reg << 3 | 4, sib & 0xF8 | 5]) if mem.index else bytes([w << 6 | reg << 3 | 5])
+    else:
+        d = at
+        w = 1 if at <= 0x7F else 2
+        mid = bytes([w << 6 | reg << 3 | 4, (sib & 0xF8 if mem.index else 0x20) | 4])
+    return b[:m] + mid + struct.pack('<b' if w == 1 else '<i', d) + tail
+
+
 def room(unit, usym, new, nsym, most, fewest):
     """(a copy of `new`, bytes) with the frame of `nsym` made larger by the stack room of the arguments left out, or
     (new, 0) where they take none. `unit` is the object that passes every argument; `most` and `fewest` are the largest
     argument counts of the edited callees with and without the parameters left out."""
     _, _, upush, uframe = _frame(unit, usym)
     insns, depths, pushed, frame = _frame(new, nsym)
+    had, least = _up16(8 * max(most, 4)), _up16(8 * max(fewest, 4))
     delta = uframe - frame
     if not delta:
         return new, 0
     if pushed != upush:
         raise Refused('the copy pushes other registers')
-    had, least = _up16(8 * max(most, 4)), _up16(8 * max(fewest, 4))
     area = had - delta                                  # the copy's room for arguments; its locals start here
     if delta < 0 or delta % 16 or area < least:
         raise Refused('the copy\'s frame is %#x bytes smaller, its arguments explain at most %#x' % (delta, had - least))
     full = frame + 8 * len(pushed)
+    rb = _rbp(insns, depths, full, frame)
     start, end = _span(new, nsym)
-    data = bytearray(new.sections[nsym['sec'] - 1]['data'])
-    top = 0x20
-
-    def put(ins, off, size, old):
-        v = old + delta
-        if size not in (1, 4) or (size == 1) != (v <= 0x7F) or int.from_bytes(data[ins.address + off:ins.address + off + size], 'little') != old:
-            raise Refused('the instruction at +%#x cannot hold %#x in place' % (ins.address - start, v))
-        data[ins.address + off:ins.address + off + size] = v.to_bytes(size, 'little')
-
+    top, repl = 0x20, {}
     for ins, depth in zip(insns, depths):
         ops = ins.operands
-        mem = [o for o in ops if o.type == x86.X86_OP_MEM and (o.mem.base in homeslot.RSP or o.mem.index in homeslot.RSP)]
+        mem = [o for o in ops if o.type == x86.X86_OP_MEM and (o.mem.base in homeslot.RSP or o.mem.index in homeslot.RSP
+                                                               or rb is not None and x86.X86_REG_RBP in (o.mem.base, o.mem.index))]
         reg = [o for o in ops if o.type == x86.X86_OP_REG and o.reg in homeslot.RSP]
         where = '+%#x' % (ins.address - start)
         if ins.id in (x86.X86_INS_SUB, x86.X86_INS_ADD) and reg:
             if ops[1].type != x86.X86_OP_IMM or ops[1].imm != frame or depth != (full if ins.id == x86.X86_INS_ADD else full - frame):
                 raise Refused('another change of rsp at %s' % where)
-            put(ins, ins.imm_offset, ins.imm_size, frame)
+            v, op = frame + delta, 0xEC if ins.id == x86.X86_INS_SUB else 0xC4
+            repl[ins.address] = bytes([0x48, 0x83, op, v]) if v <= 0x7F else bytes([0x48, 0x81, op]) + struct.pack('<i', v)
             continue
-        if any(o.type == x86.X86_OP_REG and o.reg == x86.X86_REG_RBP for o in ops[:1]) and (reg or mem) and ins.id in (x86.X86_INS_LEA, x86.X86_INS_MOV) \
-                and not (ins.id == x86.X86_INS_MOV and mem):
-            raise Refused('a frame register')
+        if rb is not None and depth == full - frame and ins.id == x86.X86_INS_LEA and ops[0].reg == x86.X86_REG_RBP:
+            v = ops[1].mem.disp - delta                 # rbp stays where it is above rsp
+            repl[ins.address] = b'\x48\x8D\x6C\x24' + struct.pack('<b', v) if v >= -0x80 else b'\x48\x8D\xAC\x24' + struct.pack('<i', v)
+            continue
         if depth != full:
             continue                                    # before the frame is made or after it is gone: unchanged
+        if rb is not None and any(o.type == x86.X86_OP_REG and ins.reg_name(o.reg) in ('rbp', 'ebp', 'bp', 'bpl') for o in ops):
+            raise Refused('rbp is copied at %s' % where)
         if reg and not (ins.id == x86.X86_INS_XOR and ops[0].reg not in homeslot.RSP) \
                 and not (ins.id == x86.X86_INS_MOV and ops[0].reg == x86.X86_REG_RSP and ops[1].type == x86.X86_OP_REG and ops[1].reg == x86.X86_REG_R11):
             raise Refused('rsp is copied at %s' % where)
         for o in mem:
-            if o.mem.base != x86.X86_REG_RSP or o.mem.index in homeslot.RSP:
+            if o.mem.base != x86.X86_REG_RSP and (rb is None or o.mem.base != x86.X86_REG_RBP) \
+                    or o.mem.index in homeslot.RSP or rb is not None and o.mem.index == x86.X86_REG_RBP:
                 raise Refused('an address from rsp at %s' % where)
-            at = o.mem.disp
+            at = o.mem.disp + (rb if o.mem.base == x86.X86_REG_RBP else 0)
             if at >= area:
-                put(ins, ins.disp_offset, ins.disp_size, at)
+                repl[ins.address] = _reach(ins, at + delta, rb)
             elif at < 0x20 or o.mem.index or at + o.size > area or ins.id == x86.X86_INS_LEA or o is not ops[0] or not o.access & capstone.CS_AC_WRITE:
                 raise Refused('the access at %s is not a plain store of an argument' % where)
             else:
                 top = max(top, at + 8)
     if _up16(top) != area:
         raise Refused('the arguments of the copy fill %#x bytes, not %#x' % (_up16(top), area))
-    out = copy.copy(new)
-    out.sections = [dict(s) for s in new.sections]
-    out.sections[nsym['sec'] - 1]['data'] = bytes(data)
-    _unwind_room(out, nsym, start, end, frame, area, delta)
+    out = _rewrite(new, nsym, insns, repl)
+    osym = out.symbols[nsym['idx']]
+    start, end = _span(out, osym)
+    _unwind_room(out, osym, start, end, frame, area, delta)
     return out, delta
+
+
+def _rewrite(obj, fsym, insns, repl):
+    """A copy of `obj` with the instructions at the addresses in `repl` replaced. Where a length changes, the code behind
+    it moves, and with it the relocations, the labels, the .pdata entries and the unwind codes; a jump is short where it
+    reaches, as the compiler makes it. Padding before a loop isn't made again: such a function stays different."""
+    sec = obj.sections[fsym['sec'] - 1]
+    data, (start, end) = sec['data'], _span(obj, fsym)
+    out = copy.copy(obj)
+    out.sections = [dict(s) for s in obj.sections]
+    out.symbols = {k: dict(s) for k, s in obj.symbols.items()}
+    sizes = {i.address: i.size for i in insns}
+    if all(len(b) == sizes[a] for a, b in repl.items()):
+        d = bytearray(data)
+        for a, b in repl.items():
+            d[a:a + len(b)] = b
+        out.sections[fsym['sec'] - 1]['data'] = bytes(d)
+        return out
+    rel_at = {off for off, _, _ in sec['relocs']}
+    if any(start <= off < end and kind in ('ADDR32NB', 'ADDR64') for off, _, kind in sec['relocs']):
+        raise Refused('a jump table behind code that moves')
+    code, jumps = {}, {}
+    for i in insns:
+        if i.address in repl:
+            code[i.address] = repl[i.address]
+        elif i.group(capstone.CS_GRP_JUMP) and i.operands[0].type == x86.X86_OP_IMM \
+                and not any(o in rel_at for o in range(i.address, i.address + i.size)):
+            if i.operands[0].imm not in sizes or i.bytes[0] not in (0xE9, 0xEB) and not 0x70 <= i.bytes[0] <= 0x7F \
+                    and not (i.bytes[0] == 0x0F and 0x80 <= i.bytes[1] <= 0x8F):
+                raise Refused('another kind of jump at +%#x' % (i.address - start))
+            jumps[i.address] = (i.operands[0].imm, None if i.bytes[0] in (0xE9, 0xEB) else i.bytes[i.size == 6] & 15)
+        else:
+            code[i.address] = bytes(i.bytes)
+    far = set()
+    while True:                                         # all short, then the ones that don't reach get longer, until all do
+        pos, at = {}, start
+        for i in insns:
+            a = pos[i.address] = at
+            at += len(code[i.address]) if i.address in code else 2 if i.address not in far else 5 if jumps[i.address][1] is None else 6
+        pos[end] = at
+        more = {a for a, (t, _) in jumps.items() if a not in far and not -0x80 <= pos[t] - pos[a] - 2 <= 0x7F}
+        if not more:
+            break
+        far |= more
+    new_code = bytearray(data[:start])
+    for i in insns:
+        a = i.address
+        if a in code:
+            new_code += code[a]
+            continue
+        t, cc = jumps[a]
+        if a not in far:
+            new_code += bytes([0xEB if cc is None else 0x70 | cc]) + struct.pack('<b', pos[t] - pos[a] - 2)
+        elif cc is None:
+            new_code += b'\xE9' + struct.pack('<i', pos[t] - pos[a] - 5)
+        else:
+            new_code += bytes([0x0F, 0x80 | cc]) + struct.pack('<i', pos[t] - pos[a] - 6)
+    new_code += data[end:]
+    heads = sorted(sizes)
+
+    def new(off):
+        if off < start:
+            return off
+        if off >= end:
+            return off - end + pos[end]
+        a = heads[bisect.bisect_right(heads, off) - 1]
+        # in a changed instruction only what follows the displacement can be pointed at: counted from its end
+        return pos[a] + len(code[a]) - (a + sizes[a] - off) if a in repl and off != a else pos[a] + off - a
+
+    own = out.sections[fsym['sec'] - 1]
+    own['data'] = bytes(new_code)
+    own['relocs'] = [(new(off), idx, kind) for off, idx, kind in sec['relocs']]
+    for s in out.symbols.values():
+        if s['sec'] == fsym['sec'] and s['value'] >= start:
+            s['value'] = new(s['value'])
+    # references from other sections into this one (.pdata, scope tables): the addend sits in the field
+    for si, sx in enumerate(out.sections):
+        if si == fsym['sec'] - 1:
+            continue
+        d = bytearray(sx['data'])
+        for off, idx, kind in sx['relocs']:
+            t = obj.symbols[idx]
+            if t['sec'] != fsym['sec'] or kind not in ('ADDR32NB', 'ADDR64', 'REL32'):
+                continue
+            f = '<q' if kind == 'ADDR64' else '<i'
+            a = struct.unpack_from(f, d, off)[0]
+            struct.pack_into(f, d, off, new(t['value'] + a) - new(t['value']))
+        sx['data'] = bytes(d)
+    ltcg._move_unwind_codes(obj, out, fsym, end, new)
+    return out
 
 
 def _unwind_room(obj, fsym, start, end, frame, area, delta):
@@ -244,10 +379,21 @@ def _unwind_room(obj, fsym, start, end, frame, area, delta):
                 at = p + 4 + 2 * i
                 op, info = d[at + 1] & 15, d[at + 1] >> 4
                 if op == 2:                             # a small allocation: 8 * info + 8
-                    if 8 * info + 8 != frame or frame + delta > 128:
+                    if 8 * info + 8 != frame:
                         raise Refused('the unwind record allocates something else')
-                    d[at + 1] = (frame + delta - 8) // 8 << 4 | 2
                     made += 1
+                    if frame + delta <= 128:
+                        d[at + 1] = (frame + delta - 8) // 8 << 4 | 2
+                    else:                               # a large one takes a second slot
+                        if p or [r for r in xs['relocs'] if r[0] < p + 4 + 2 * count]:
+                            raise Refused('the unwind record is not alone in its section')
+                        behind = p + 4 + 2 * (count + count % 2)
+                        codes = d[p + 4:at] + bytes([d[at], 1]) + struct.pack('<H', (frame + delta) // 8) + d[at + 2:p + 4 + 2 * count]
+                        count += 1
+                        more = p + 4 + 2 * (count + count % 2) - behind
+                        d = d[:p + 2] + bytes([count, d[p + 3]]) + codes + bytes(2 * (count % 2)) + d[behind:]
+                        xs['relocs'] = [(r[0] + more if r[0] >= behind else r[0],) + tuple(r[1:]) for r in xs['relocs']]
+                        op = 1
                 elif op == 1:
                     if info or 8 * struct.unpack_from('<H', d, at + 2)[0] != frame:
                         raise Refused('the unwind record allocates something else')
