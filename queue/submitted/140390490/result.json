@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140390490",
+ "target": "sub_0000000140390490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, SUNIT_GetClientFromPlayer, CLIENTS_SendPacket5D, SUNIT_AttachSound"
+ ],
+ "functions_verified": [
+  "0x0000000140390490"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xd9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xff",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x20; 8 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "43868bfce32b958e1e88cd4e5510a2a0df2d30a8771674072ba3b6156615b0a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:15:47",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-13 09:42:30",
+   "released": "2026-12-13 09:46:01",
+   "reason": "32 bytes long: our compile duplicates the packet build into the null-player assert path; retail keeps one path (likely PGO). Tried inline helpers",
+   "compiles": 3,
+   "distance": 1046,
+   "last_problem": "sub_0000000140390490: ours is 317 bytes, the original is 271",
+   "best": true
+  }
+ ]
+}
