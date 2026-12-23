@@ -9,5 +9,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:10:42Z",
+  "released": "2026-12-23 19:18:25Z",
+  "reason": "close, see notes: registers or placement only",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "sub_00000001403D68E0: ours is 791 bytes, the original is 775",
+  "best": true
  }
 ]
