@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014136EBC0",
+ "target": "State_14136EBC0::State_14136EBC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, Iterator_14136E3A0::Iterator_14136E3A0, Iterator_14136E3A0::operator*, Iterator_14136E3A0::operator++, Iterator_14136E3A0::operator!=, Range_14136EBC0::begin, Range_14136EBC0::end, List_14136E3A0::List_14136E3A0, Table_14136E3A0::Table_14136E3A0, Entries_14136E3A0::Entries_14136E3A0, Named_141371BB0::Named_141371BB0"
+ ],
+ "functions_verified": [
+  "0x000000014136EBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "03c543995f2676084a467aec89f1a770ece372c7187890d26e23881311a68e61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 15:49:44",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
