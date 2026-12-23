@@ -302,7 +302,8 @@ struct Variables
         if (!ppBuckets)
             return nullptr;
         const unsigned long long nIndex = sub_0000000140064860(tName.pData, tName.nSize) & (tNames.nBuckets - 1);
-        return *(NamedVariable**)sub_0000000140069FB0(nIndex, (Node_140CA9E50**)&ppBuckets[nIndex], (const String_140CA9E50*)&tName);
+        // The 0: the callee never reads its first argument, and what the original passes is not known.
+        return *(NamedVariable**)sub_0000000140069FB0(0, (Node_140CA9E50**)&ppBuckets[nIndex], (const String_140CA9E50*)&tName);
     }
 };
 // A name and a value from the command line.

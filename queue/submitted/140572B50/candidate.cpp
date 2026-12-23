@@ -5,8 +5,7 @@ template<class T> struct ArgClass_E { T n; __forceinline ArgClass_E(const ArgCla
 template<class T> __forceinline T ArgCopy_E(const T& r) { return ArgClass_E<T>((const ArgClass_E<T>&)r).n; }
 template<class T> __forceinline T ArgValue_E(T v) { return v; }
 template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
-template<class T> __forceinline T SampleA_E(const T& r) { const T n = r; _ReadWriteBarrier(); return n; }
-template<class T> __forceinline T SampleB_E(const T& r) { _ReadWriteBarrier(); return r; }
+// non-original, no code: a loop that vanishes; it only settles which registers the compiler hands out.
 static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 extern "C" int __iso_volatile_load32(const volatile int* pAddress);
 #pragma intrinsic(__iso_volatile_load32)
@@ -30,6 +29,7 @@ public:
         while (nCount != 0)
         {
             const long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
+            // non-original, no code: an empty loop, settles the registers of the count
             for (int nOnce = 1; nOnce; --nOnce) {}
             if (nOld == nCount)
                 return true;
