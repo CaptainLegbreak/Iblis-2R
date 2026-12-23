@@ -1,0 +1,233 @@
+#include "D2Assert.h"
+#include <algorithm>
+
+struct D2StatListStrc;
+struct StatRecord_1400F94C0;
+
+struct D2SkillsTxtId
+{
+    short nSkillId;                         // 0x00
+};
+
+struct D2SkillStrc
+{
+    D2SkillsTxtId* pSkillsTxt;              // 0x00
+    D2SkillStrc* pNextSkill;                // 0x08
+    char _unk0x10[0x38 - 0x10];
+    int nSkillLevel;                        // 0x38
+    char _unk0x3C[0x44 - 0x3C];
+    int nOwnerGUID;                         // 0x44
+    char _unk0x48[0x4C - 0x48];
+    int bExcludeFromHighest;                // 0x4C
+};
+
+struct D2SkillListStrc
+{
+    D2SkillStrc* pFirstSkill;               // 0x00
+};
+
+struct D2UnitStrc
+{
+    char _unk0x00[0x100];
+    D2SkillListStrc* pSkills;               // 0x100
+    char _unk0x108[0x1BD - 0x108];
+    unsigned char nDataSet;                 // 0x1BD
+};
+
+struct D2DamageStrc
+{
+    char _unk0x00[0x04];
+    unsigned short wResultFlags;            // 0x04
+    char _unk0x06[0x118 - 0x06];
+    int dwColdLen;                          // 0x118
+    int dwFrzLen;                           // 0x11C
+};
+
+struct Record_1401B7560
+{
+    char _unk0x00[0x74];
+    short wAuraStat[6];                     // 0x74
+    char _unk0x80[0x1B8 - 0x80];
+    int dwParam[2];                         // 0x1B8
+    char _unk0x1C0[0x284 - 0x1C0];
+    unsigned char nEType;                   // 0x284
+};
+
+struct D2ExperienceTxt
+{
+    int nMaxLevel;                          // 0x00
+};
+
+struct D2DataTablesStrc
+{
+    char _unk0x00[0x1298];
+    int nItemStatCostTxtRecordCount;        // 0x1298
+    char _unk0x129C[0x1500 - 0x129C];
+    D2ExperienceTxt* pExperienceTxt;        // 0x1500
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused08;                        // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
+int sub_0000000140250EA0(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250EA0
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+int sub_0000000140292180(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x0000000140292180
+int sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+
+// The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
+__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+
+inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+    {
+        return 0;
+    }
+    return pUnit->nDataSet;
+}
+
+inline int STATLIST_GetStatValue(unsigned char nDataSet, D2StatListStrc* pStatList, int nStatId, unsigned short nLayer)
+{
+    if (!pStatList)
+    {
+        return 0;
+    }
+
+    StatRecord_1400F94C0* pRecord = sub_00000001400F94C0(nDataSet, nStatId);
+    if (!pRecord)
+    {
+        return 0;
+    }
+
+    return sub_0000000140250EA0(pStatList, (nStatId << 16) | nLayer, pRecord);
+}
+
+inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, const int& nSkillId)
+{
+    D2_ASSERT(pUnit);
+    if (!pUnit->pSkills)
+    {
+        return nullptr;
+    }
+
+    D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill;
+    if (!pSkill)
+    {
+        return nullptr;
+    }
+    D2SkillStrc* pHighestLevelSkill = nullptr;
+    for (; pSkill; pSkill = pSkill->pNextSkill)
+    {
+        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->bExcludeFromHighest == 0)
+        {
+            if (!pHighestLevelSkill)
+            {
+                pHighestLevelSkill = pSkill;
+            }
+            else if (pSkill->nOwnerGUID == -1)
+            {
+                pHighestLevelSkill = pSkill;
+            }
+            else if (pHighestLevelSkill->nOwnerGUID != -1 && pSkill->nSkillLevel > pHighestLevelSkill->nSkillLevel)
+            {
+                pHighestLevelSkill = pSkill;
+            }
+        }
+    }
+    return pHighestLevelSkill;
+}
+
+inline int DATATBLS_GetMaxLevel(unsigned char nDataSet)
+{
+    return DATATBLS_GetDataTables(nDataSet)->pExperienceTxt->nMaxLevel;
+}
+
+inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
+{
+    if (pUnit && pSkill)
+    {
+        int nLevel = pSkill->nSkillLevel;
+        if (bBonus && pSkill->nOwnerGUID == -1)
+        {
+            nLevel += sub_0000000140292180(pUnit, pSkill, 0);
+        }
+
+        const D2ExperienceTxt* pExperienceTxt = DATATBLS_GetDataTables(pUnit->nDataSet)->pExperienceTxt;
+        const int nSkillLevel = std::max(nLevel, 0);
+        return std::min(nSkillLevel, pExperienceTxt->nMaxLevel);
+    }
+
+    return 0;
+}
+
+inline int SKILLDESC_GetSkillParamTwo(unsigned char nDataSet, int nSkillId)
+{
+    Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(nDataSet, nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return 0;
+    }
+
+    return pSkillsTxtRecord->dwParam[1];
+}
+
+// Adds the elemental damage of a charged-up skill to a hit; two or more charges of a cold one freeze.
+// After Iblis-Codex's SKILLS_ApplyProgressiveElementalDamage.
+// 0x0000000140448AE0
+void SKILLS_ApplyProgressiveElementalDamage(D2UnitStrc* pUnit, D2StatListStrc* pStatList, D2DamageStrc* pDamage)
+{
+    const int nSkillId = STATLIST_GetStatValue(UNITS_GetDataSet(pUnit), pStatList, 350, 0);
+    const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
+    Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(nDataSet, nSkillId);
+    if (!pSkillsTxtRecord)
+    {
+        return;
+    }
+
+    const int nListLevel = STATLIST_GetStatValue(UNITS_GetDataSet(pUnit), pStatList, 351, 0);
+    int nSkillLevel = SKILLS_GetSkillLevel(pUnit, SKILLS_GetHighestLevelSkillFromSkillId(pUnit, nSkillId), 1);
+    if (nSkillLevel <= nListLevel)
+    {
+        nSkillLevel = nListLevel;
+    }
+
+    if (nSkillLevel <= 0 || pSkillsTxtRecord->wAuraStat[0] < 0 || pSkillsTxtRecord->wAuraStat[0] >= DATATBLS_GetDataTables(nDataSet)->nItemStatCostTxtRecordCount)
+    {
+        return;
+    }
+
+    const int nValue = STATLIST_GetStatValue(UNITS_GetDataSet(pUnit), pStatList, pSkillsTxtRecord->wAuraStat[0], 0);
+    if (nValue <= 0)
+    {
+        return;
+    }
+
+    sub_00000001403B5C20(pUnit, pDamage, nSkillId, nSkillLevel);
+    if (pSkillsTxtRecord->nEType == 4)
+    {
+        switch (nValue)
+        {
+        case 2:
+        case 3:
+        {
+            const int nDivisor = SKILLDESC_GetSkillParamTwo(nDataSet, nSkillId);
+            if (nDivisor)
+            {
+                pDamage->dwFrzLen += pDamage->dwColdLen / nDivisor;
+            }
+            break;
+        }
+        }
+    }
+
+    pDamage->wResultFlags |= 0x4000;
+}

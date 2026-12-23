@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:33:36Z",
+  "released": "2026-12-23 07:04:54Z",
+  "reason": "registers only: original has nSkillId in r13 and spills the move mask to [rsp+70], ours the reverse",
+  "compiles": 129,
+  "distance": 1023,
+  "last_problem": "SKILLS_RemoveWhirlwindStats: ours is 699 bytes, the original is 676",
+  "best": true
+ }
+]

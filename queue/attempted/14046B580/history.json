@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:33:36Z",
+  "released": "2026-12-23 07:04:54Z",
+  "reason": "filed as equivalent: only the stack store of the fifth argument and mov rdx,rbx are swapped before one call",
+  "compiles": 25,
+  "distance": 1024,
+  "last_problem": "SKILLS_DamageImpaleWeapon: ours is 660 bytes, the original is 635",
+  "best": true
+ }
+]
