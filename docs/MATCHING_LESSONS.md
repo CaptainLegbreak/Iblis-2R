@@ -4458,7 +4458,8 @@ every attempt.** What C++17 changes, seen in the functions it solved:
 - **An address computed before the branch that uses it** (`cmp; lea rdx,[rbx+20h]; je`): name it in a local before the `if` (0x14040A600).
 - **`lea eax,[rdi-1]; test eax,eax`** after `lock xadd`: a helper that returns the new count, `long n = _InterlockedExchangeAdd(&x, -1); return n - 1;` (0x140572B50).
 
-First round over that list (18 of the functions that gained most, plus 0x1403BB070 found on the way): 11 matched, 7 left with what differs in their notes.
+First round over that list: 25 functions taken, 10 matched, 15 left with what differs in their notes (0x1403BB070 was solved the same way before the
+scan).
 Still open and closer as the other standard, not worked yet (distance now, with the other standard); take any:
 
 141358450 (10, 9.25), 140123050 (12, 9.25), 1401CA540 (10.5, 9.5), 14081DE20 (13, 10), 1413AB4A0 (13, 11.25), 140124770
