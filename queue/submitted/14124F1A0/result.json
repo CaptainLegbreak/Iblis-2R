@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014124F1A0",
+ "target": "sub_000000014124F1A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadVarint32, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::ConsumedEntireMessage, google::protobuf::io::CodedInputStream::PopLimit, google::protobuf::io::CodedInputStream::IncrementRecursionDepth, google::protobuf::io::CodedInputStream::DecrementRecursionDepth, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::RecomputeBufferLimits, google::protobuf::io::CodedInputStream::ReadVarint32Fallback, google::protobuf::io::CodedInputStream::ReadVarint32Slow, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, min, Message_14124F1A0::type_case, Message_14124F1A0::clear_type, Message_14124F1A0::MergePartialFromCodedStream, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x0000000140A6AFF0",
+  "0x000000014124F1A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bdec45b67a0187d06e3ef7334f7d4e3883001e9bbd0687c46fba565dfa6c2c9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:59:13",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:43:55",
+   "released": "2026-12-20 02:44:37",
+   "reason": "family generator spec [u32:1@18 msg:2:14124BF00:14118DE90] gives DIFF:   sub_000000014124F1A0: ours is 521 bytes, the original is 543",
+   "compiles": 2,
+   "distance": 1022,
+   "last_problem": "sub_000000014124F1A0: ours is 521 bytes, the original is 543",
+   "best": true
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:51:58Z",
+   "released": "2026-12-22 02:53:06Z",
+   "reason": "generator draft only: sub_000000014124F1A0: ours is 521 bytes, the original is 543",
+   "compiles": 2,
+   "distance": 1022,
+   "last_problem": "Message_14124F1A0::MergePartialFromCodedStream: ours is 268 bytes, the original is 543"
+  }
+ ]
+}
