@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1CF80",
+ "target": "sub_0000000140D1CF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_140D1CF80::Less_140D1CF80, Less_140D1CF80::~Less_140D1CF80, Less_140D1CF80::operator(), PushHeap_140D1CF80"
+ ],
+ "functions_verified": [
+  "0x0000000140D1CF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a94ab71de5a2c635ecc502bd6c81006740343e4887dccd03d4b90f511c7df7e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:27:59",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:23:39Z",
+   "released": "2026-12-21 07:33:01Z",
+   "reason": "Body matches instruction for instruction (needs std:c++17 so the comparator's vtable slot loads first). Only the prologue/epilogue differ: retail pushes all 7 callee-saved registers, ours saves rbx/rbp/rsi/rdi to the home slots (447 vs 415). noexcept callees and reference parameters didn't change it.",
+   "compiles": 12,
+   "distance": 1012,
+   "last_problem": "sub_0000000140D1CF80: ours is 447 bytes, the original is 415",
+   "best": true
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:36:36Z",
+   "released": "2026-12-23 03:48:24Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

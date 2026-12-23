@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014064A030",
+ "target": "sub_000000014064A030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cross_14064A030"
+ ],
+ "functions_verified": [
+  "0x000000014064A030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d8e3e4c45bf3e13f2e81793a46662abf10cf31c4d60b93ce89d9c1f20009205c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:28:00",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-21 07:24:51Z",
+   "released": "2026-12-21 12:30:16Z",
+   "reason": "float register assignment (y/z swapped), same length; logic in notes",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "data __real@3f800000 would sit at 0x19874938c, outside the image: the original's instruction there is not ours",
+   "best": true
+  }
+ ]
+}

@@ -1,13 +1,15 @@
+// iblis: std:c++17
 // 0x0000000140D1CF80  Pops the heap hole at an index: moves the larger child up until the bottom is reached, then
 // pushes the value back up from that hole (std::_Pop_heap_hole_by_index over 0x1E8-byte elements with a
 // small-buffer callable as the comparison).
 
-struct Element_140D1CF80
+struct Element_0000000140CB9220
 {
     char aUnknown[0x1E8];
+
+    Element_0000000140CB9220& operator=(Element_0000000140CB9220&& tOther);   // 0x0000000140D1C4E0
 };
 
-void sub_0000000140D1C4E0(Element_140D1CF80* pThis, Element_140D1CF80* pOther);   // 0x0000000140D1C4E0
 
 union Tagged14005F1C0
 {
@@ -20,22 +22,23 @@ void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 struct Target_140D1CF80
 {
     virtual void Destroy(bool bFree) = 0;
-    virtual bool Compare(Element_140D1CF80&& tLeft, Element_140D1CF80&& tRight) = 0;
+    virtual bool Compare(Element_0000000140CB9220&& tLeft, Element_0000000140CB9220&& tRight) = 0;
 };
 
 // A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.
 struct Less_140D1CF80;
-Less_140D1CF80* sub_00000001400781C0(Less_140D1CF80* pDest, const Less_140D1CF80* pSource);   // 0x00000001400781C0
+struct Storage_1400781C0;
+Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0* pDest, Storage_1400781C0* pSource);   // 0x00000001400781C0
 
 struct Less_140D1CF80
 {
     Tagged14005F1C0 tWord;
-    unsigned long long n08, n10, n18, n20;
+    char aStorage[0x20];            // the rest of the in-place target
 
     Less_140D1CF80(const Less_140D1CF80& tOther)
     {
         tWord.nValue = 1;
-        sub_00000001400781C0(this, &tOther);
+        sub_00000001400781C0(reinterpret_cast<Storage_1400781C0*>(this), reinterpret_cast<Storage_1400781C0*>(const_cast<Less_140D1CF80*>(&tOther)));
     }
     ~Less_140D1CF80()
     {
@@ -46,26 +49,26 @@ struct Less_140D1CF80
             sub_000000014005F1C0(&tWord);
         }
     }
-    bool operator()(Element_140D1CF80* pLeft, Element_140D1CF80* pRight)
+    bool operator()(Element_0000000140CB9220* pLeft, Element_0000000140CB9220* pRight)
     {
         Target_140D1CF80* pTarget = tWord.bHeap ? (Target_140D1CF80*)(tWord.nValue & ~1ull) : (Target_140D1CF80*)this;
-        return pTarget->Compare((Element_140D1CF80&&)*pLeft, (Element_140D1CF80&&)*pRight);
+        return pTarget->Compare((Element_0000000140CB9220&&)*pLeft, (Element_0000000140CB9220&&)*pRight);
     }
 };
 
-inline void PushHeap_140D1CF80(Element_140D1CF80* pFirst, long long nHole, long long nTop, Element_140D1CF80* pValue,
+inline void PushHeap_140D1CF80(Element_0000000140CB9220* pFirst, long long nHole, long long nTop, Element_0000000140CB9220* pValue,
                                Less_140D1CF80 tLess)
 {
     for (long long nIdx = (nHole - 1) >> 1; nHole > nTop && tLess(&pFirst[nIdx], pValue); nIdx = (nHole - 1) >> 1)
     {
-        sub_0000000140D1C4E0(&pFirst[nHole], &pFirst[nIdx]);
+        pFirst[nHole] = (Element_0000000140CB9220&&)pFirst[nIdx];
         nHole = nIdx;
     }
-    sub_0000000140D1C4E0(&pFirst[nHole], pValue);
+    pFirst[nHole] = (Element_0000000140CB9220&&)*pValue;
 }
 
 // 0x0000000140D1CF80
-void sub_0000000140D1CF80(Element_140D1CF80* pFirst, long long nHole, long long nBottom, Element_140D1CF80* pValue,
+void sub_0000000140D1CF80(Element_0000000140CB9220* pFirst, long long nHole, long long nBottom, Element_0000000140CB9220* pValue,
                           Less_140D1CF80 tLess)
 {
     const long long nTop = nHole;
@@ -74,13 +77,13 @@ void sub_0000000140D1CF80(Element_140D1CF80* pFirst, long long nHole, long long 
     {
         if (tLess(&pFirst[nIdx], &pFirst[nIdx - 1]))
             --nIdx;
-        sub_0000000140D1C4E0(&pFirst[nHole], &pFirst[nIdx]);
+        pFirst[nHole] = (Element_0000000140CB9220&&)pFirst[nIdx];
         nHole = nIdx;
     }
     if (nIdx == nBottom)
     {
-        sub_0000000140D1C4E0(&pFirst[nHole], &pFirst[nBottom - 1]);
-        nHole = nBottom - 1;
+        pFirst[nHole] = (Element_0000000140CB9220&&)pFirst[nIdx - 1];
+        nHole = nIdx - 1;
     }
     PushHeap_140D1CF80(pFirst, nHole, nTop, pValue, tLess);
 }
