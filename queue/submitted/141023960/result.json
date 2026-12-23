@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141023960",
+ "target": "sub_0000000141023960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_141031CD0::Index_141031CD0, Index_141031CD0::Index_141031CD0, Index_141031CD0::operator==, Index_141031CD0::Valid, Place_141031CD0::GetElement, Place_141031CD0::GetStorage, VanishingLoop, Handles_141031CD0::Find, Decode, Read, GetStream, H::?$View_141031CD0::?$View_141031CD0, H::?$View_141031CD0::?$View_141031CD0, H::?$View_141031CD0::operator[], H::?$View_141031CD0::At, Read2, Search_14102A790::Search_14102A790, Cache_1410230E0::GetKeys, Cache_1410230E0::GetSize, Free, Allocate, Reallocate, Entry_140FBD770::~Entry_140FBD770, Entry_140FBD770::Allocate2, Entry_140FBD770::Grow, ??_GEntry_140FBD770@@QEAAPEAXI@Z, Array_140FBD460::SetCapacity, Array_140FBD460::Reserve, Array_140FBD460::Add, Array_140FBD460::Remove, Result_140FBD770::Clear, Take, GetCache, FindId, Fill, H::?$Span_141027730::GetSize, H::?$Span_141027730::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140FBD460",
+  "0x0000000140FBD770",
+  "0x0000000141023960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5b7d799df4f77c4a793050e2f0bfbb39b05075cfc84cbee1a8252989fa132fa3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:44:29",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 2,
+ "history": []
+}
