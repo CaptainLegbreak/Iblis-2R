@@ -55,6 +55,8 @@ How it works:
   number (`lea r9d, [rbx + n]`), callees whose verified body is in the unit, and in strip() the long form of a branch within 15 bytes of its reach when the image has it. Frees 0x14046E1E0 and
   0x14044EB20 (2,112 bytes) with 0 and nullptr, besides 0x1412F9680; the open callers of 0x1403B6880 need it too. Tests: tools/standin_test.py (cases 6 and 7: one other constant, a body that reads the argument, no
   table entry and random byte changes must fail). Old and new strip() give the same object for 2,040 recorded functions that use the pass. The coordinator decides on the merge.
+- 14:45, 2r-l24p, `tool`: 75ba89d785 on lane24-brief-tables. tools/brief.py ends the disassembly where a function's jump tables start, instead of reading them as code. It stopped with an error on
+  0x14152DBA0 (lane 25) and 50 more functions. Only the brief for a chat to read, no judging; match.py and verify.py don't use it. Test: tools/brief_tabletest.py. Not urgent.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
