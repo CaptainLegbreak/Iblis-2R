@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1004,
   "last_problem": "sub_00000001403917E0: ours is 348 bytes, the original is 344"
+ },
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:14:30Z",
+  "released": "2026-12-23 15:18:18Z",
+  "reason": "packet written into the by-value second parameter; left: the copy inside the send takes the first home slot, the original's shares the parameter's slot",
+  "compiles": 1,
+  "distance": 1009,
+  "last_problem": "sub_00000001403917E0: ours is 353 bytes, the original is 344"
  }
 ]
