@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:24:20Z",
+  "released": "2026-12-23 22:35:10Z",
+  "reason": "DIFF (717 vs 724): PATH_FindNonCollidingTargetPoint; D2R's saved-point first pass in place, only register choice for the offsets table and the two skip marks differs; see NOTES",
+  "compiles": 11,
+  "distance": 1006,
+  "last_problem": "PATH_FindNonCollidingTargetPoint: ours is 717 bytes, the original is 724",
+  "best": true
+ }
+]
