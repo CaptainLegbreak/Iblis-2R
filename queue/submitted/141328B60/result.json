@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141328B60",
+ "target": "sub_0000000141328B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): <lambda_418f8a7040889adf82523eab14fcd892>::operator(), <lambda_418f8a7040889adf82523eab14fcd892>::<lambda_418f8a7040889adf82523eab14fcd892>, NowSeconds_141328B60, ReadValue_141328B60"
+ ],
+ "functions_verified": [
+  "0x0000000141320320",
+  "0x0000000141328B60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "local(s) moved to the original's home slots (+0x18 -> +0x10; 3 instruction(s))"
+ ],
+ "imports": {},
+ "source_sha256": "2174e49899455cc50ab83becc4fbc98e4d6b274ed3058ef8fcbc541ae4b66184",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:12:28",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:26:05Z",
+   "released": "2026-12-22 08:26:16Z",
+   "reason": "Known family (0x141328650 and 0x141328E70 are solved; 0x1413290D0 is stuck at the same place). After the apply call the original loads the state into rcx, stores -1 at +0xB0, then does lea rcx for the clock call; ours loads it into rax and moves the lea up. A compiler barrier after the store (std::atomic_signal_fence) fixes the order and leaves the register and the two clock slots. Tried: std::atomic, volatile, struct, memset, placement-new and setter forms of the -1, five forms of the clock helper.",
+   "compiles": 70,
+   "distance": 8,
+   "last_problem": "sub_0000000141328B60: 8 byte(s) differ, first at +0x4d: ours 43 08 c7 80 b0 00 00 00 / original 4b 08 c7 81 b0 00 00 00",
+   "best": true
+  }
+ ]
+}
