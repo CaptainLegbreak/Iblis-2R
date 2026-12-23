@@ -3950,6 +3950,16 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **A global read once before two calls and again only after a call between them**: the link knew the first callee leaves it alone. A
   local, set again after the other call, gives it (labelled non-original, 0x140215FC0).
 - **Six table look-ups that ours calls**: `__forceinline` on the data-table getter with its assert (0x1401FD300).
+- **`mov esi, eax` beside `mov edx, eax`** (a byte count kept twice, compared as `cmp rsi, 0x20`): the caller has the byte, the inlined
+  helper takes an `int` and compares it with `sizeof(value) * 8`; the bit test `lea edx, [rsi + 0xff]; bt` is
+  `1 << (static_cast<unsigned long long>(nBits) - 1)` (0x1403A6130). `nValue |= 0xFFFFFFFF << nBits` with a 64-bit count gives `mov rcx, rdi`.
+- **A zero register shared by a 32-bit store and a loop's variable** (`xor ebp, ebp; lea edx, [rbp + 9]; mov [..], ebp`): the variable is
+  64-bit (`unsigned long long nLayer = 0`), even where it is only used as a word later (same function).
+- **Flags set before every `return pUnit`**: a `switch` whose cases each do `if (pUnit) pUnit->dwFlags |= ..; break;` and one `return pUnit;` at
+  the end, not a shared `if` after it (that shares the code) and not a `return` per case (that moves the pushes) (0x1403780F0).
+- **A pointer getter with `je; add rdx, 4; jmp; mov rdx, 0`** and no `lea`/`cmov`: `if (T* p = ..) return &p->x; else return nullptr;` with the `else`
+  written out (0x140328D10). Its seed roll stores the low word first.
+- **A packet and its copy in one home slot**: build it in a scope or helper of its own, copy it out, and let the send helper take it by value (0x140367660).
 
 ## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
 
