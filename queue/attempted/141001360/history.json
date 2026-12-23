@@ -19,5 +19,15 @@
   "distance": 1002,
   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0xda (81 bytes); padded the loop heads again for their new place; the initialiser at +0xdc shares the unwind entry around it): Noise_141001360::sub_0000000141001360: ours is 1231 bytes, the original is 1215",
   "best": true
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "indexing the weight loop by nBase + i with nBase += nBatch after it made it worse (1221 B); equiv.py: static guard could be at 30 places; best unchanged",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0xda (81 bytes); padded the loop heads again for their new place; the initialiser at +0xdc shares the unwind entry around it): Noise_141001360::sub_0000000141001360+0x76: Cell_141001360::Cell_141001360 is marked 0x1403264a0 but the"
  }
 ]

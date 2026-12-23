@@ -20,5 +20,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000141057370: ours is 216 bytes, the original is 217",
   "best": true
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "still waits for 0x14107C020 (973 B, open, never tried) to go in the unit as static noinline; equiv.py refuses (ours reads part of a stack slot); this chat claims 0x14107C020 next",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_0000000141057370: ours is 216 bytes, the original is 217"
  }
 ]

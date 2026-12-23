@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "bit writer fully inlined, 1377 vs 1502 B: the first write (0x95/8) is a branch with table[8] hoisted (profile shape), later writes keep cmovbe but the original reloads the table and keeps two pointer copies per write; best uses an if/else copy of the writer for the first write. See NOTES.md",
+  "compiles": 8,
+  "distance": 1125,
+  "last_problem": "SCMD_SendVitals: ours is 1377 bytes, the original is 1502",
+  "best": true
+ }
+]

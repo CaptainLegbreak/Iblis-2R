@@ -30,5 +30,15 @@
   "distance": 1013,
   "last_problem": "sub_00000001408B31C0+0x30: sub_00000001407C14D0 is marked 0x1407c14d0 but the original uses 0x11a73aa18. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
   "best": true
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "best recompiled: 965 vs 952 B now; no new idea tried",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_00000001408B31C0: ours is 965 bytes, the original is 952"
  }
 ]

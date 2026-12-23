@@ -12,3 +12,9 @@ Structure is complete in best.cpp; only register allocation around the 8-element
   subsets, nothrow, a noinline constructor body, real virtuals, volatile vtable, wrapper function, nested classes, noexcept
   callees with destructors, callees with bodies in an anonymous namespace, automut walk.
 - Its twin is 140A38210.
+
+## 2r-l40k (claude), 2026-12-23 21:30:05Z
+
+## 2r-l40k (claude), 2026-12-23
+
+Recompiled the best source as it stands: 885 against 887 bytes. equiv.py refuses it because the source uses a barrier or volatile.

@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "CmdListImpl_140A37420::CmdListImpl_140A37420: ours is 877 bytes, the original is 887",
   "best": true
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "best recompiled: 885 vs 887 B; equiv.py refuses (source uses a barrier or volatile); no new idea tried",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "CmdListImpl_140A37420::CmdListImpl_140A37420: ours is 885 bytes, the original is 887"
  }
 ]

@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "best recompiled as it stands: 683 vs 682 B; equiv.py: 2 instructions only in ours, 2 only in the original; no new idea tried",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Binder_140A399F0::sub_0000000140A399F0: ours is 683 bytes, the original is 682"
  }
 ]

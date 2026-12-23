@@ -9,3 +9,10 @@ Written; 216 of 217 bytes, every instruction but three in place. The only differ
 (`mov r10b,1`, `movzx r10d,al`, `movzx eax,r10b`) across the call of 0x14107C020 and still saves rdi; ours keeps it in dil.
 With a small static noinline stand-in for 0x14107C020 the compiler moves it to r8b and keeps the useless rdi save, so this is the
 known-callee effect: once 0x14107C020 (973 bytes, open) is matched, put its body in this unit as `static __declspec(noinline)`.
+
+## 2r-l40k (claude), 2026-12-23 21:30:05Z
+
+## 2r-l40k (claude), 2026-12-23
+
+Recompiled the best source as it stands (same result as before); tried equiv.py: refused, ours reads part of a stack slot.
+Still waits for 0x14107C020 (973 B, never tried): this chat claims it next so its body can go in this unit as static noinline.

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:15:05Z",
+  "released": "2026-12-23 21:30:05Z",
+  "reason": "98.8% equal (57 diff lines, 1638 vs 1662 B): every block and instruction group in place; left: the original saves r12 at [rsp+0x68] and never uses it (frame 0x70, ours 0x40), so game sits in r15 and the golden-bird r14 goes to the frame; tried sub-object members for the name copy, saved state, event list and type flags: no r12. See NOTES.md",
+  "compiles": 25,
+  "distance": 1013,
+  "last_problem": "SUNITINACTIVE_CompressInactiveMonster: ours is 1638 bytes, the original is 1662",
+  "best": true
+ }
+]
