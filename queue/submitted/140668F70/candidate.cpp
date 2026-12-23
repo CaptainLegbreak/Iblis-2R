@@ -57,6 +57,8 @@ struct Entry_140668F70
 
 struct BlzHashTable;
 void sub_14066B3C0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x000000014066B3C0
+// non-original: the map's ppBuckets (+0x08 of g_000000014205FD20) under a second name, read only. The original reads it twice:
+// it is compared with zero at 0x00000001406690CC and loaded again at 0x00000001406690E7; under one name our compiler reads it once.
 extern void* g_000000014205FD28;   // 0x000000014205FD28
 
 // A chained hash map from names to values.
@@ -128,8 +130,11 @@ struct Map_140668F70
 };
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
-// non-original: a function-local static's guard, spelled out. Under its plain name the compiler takes the header call for the
-// start of a block that hardly ever runs and lays the block out at the end, in pieces; the retail build's profile kept it in place.
+// non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
+// isn't equal: the compiler takes the block behind a guard for one that hardly ever runs and lays it out at the end, in
+// pieces, where the retail build's profile kept it in place. It knows the block by the header's plain name, so the two helpers
+// stand in a namespace here. The object's destructor runs from the function handed to atexit, 0x00000001415B6CD0, which only
+// stands here by its address and is matched as a function of its own.
 namespace crt
 {
 void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
