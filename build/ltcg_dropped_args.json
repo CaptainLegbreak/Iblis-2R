@@ -4361,6 +4361,51 @@
    "sites": 9,
    "manual": true,
    "evidence": "The body writes rcx before it reads it on every path and passes it nowhere. None of the nine calls sets rcx for it: 0x1403BF1BE, 0x1403BF563, 0x1403BFBD1, 0x1403C0BA5, 0x1403C1376, 0x1403C185F, 0x1403C1D32, 0x1403C1E52 and 0x1403C284E hold what a call left or a value used for something else; no jumps, address uses or pointers to it. The recorded definition declares it. Checked by 2r-l26c, 2r-cx7a and the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001406BFF80": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body passes rcx on to 0x1406ACEE0 only, which writes it first. The call 0x1406C114B in 0x1406C0F80 holds the switch's counter in rcx; the thunk that also jumps here leaves its own rcx untouched. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001406C04B0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body passes rcx on to 0x1406ACEE0 only, which writes it first. The call 0x1406C113C in 0x1406C0F80 holds the switch's counter in rcx; the thunk that also jumps here leaves its own rcx untouched. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001406C0930": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body passes rcx on to 0x1406ACEE0 only, which writes it first. The call 0x1406C112D in 0x1406C0F80 holds the switch's counter in rcx; the thunk that also jumps here leaves its own rcx untouched. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001406C0D10": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body passes rcx on to 0x1406ACEE0 only, which writes it first. The call 0x1406C111E in 0x1406C0F80 holds the switch's counter in rcx; the thunk that also jumps here leaves its own rcx untouched. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
+  },
+  "0x00000001406C19E0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. The calls 0x1406BFC8E, 0x1406C0A29 and 0x1406C0E06 leave whatever the call before left; no jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-8osc, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md)."
   }
  }
 }

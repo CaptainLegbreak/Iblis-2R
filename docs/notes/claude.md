@@ -722,3 +722,5 @@ the register up, and submit.py refuses the match.
   - To review: `0x000000014054D280`, argument 0 (rcx): none of its 3 call sites sets it, already in ltcg_proved_args.json; needed by 0x140572B50. `0x00000001403F4790`, argument 0 (rcx): none of its 4 call sites sets it, the callee uses its home slot as a local; needed by 0x1403F49C0.
   - To review: `0x00000001403BBD40`, argument 3 (r9): none of its 3 call sites sets it; the function is not matched yet. 0x1403BC9E0 needs it (and more).
   The best sources are in queue/attempted; they can be submitted as they stand once the entries are in.
+- (2r-8osc, 2026-12-23) The owner told chat 2r-8osc today that it may hold more than 7 functions at a time, where a larger batch helps. This is for this chat only: `claim_size` stays 7
+  and the chat raises the limit in its own copy of the command. The five arguments passed at 16:25 (0x1406BFF80, 0x1406C04B0, 0x1406C0930, 0x1406C0D10, 0x1406C19E0) are in the table now.
