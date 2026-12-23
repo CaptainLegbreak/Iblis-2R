@@ -244,7 +244,8 @@ inline sub_0000000140326C60_Stream& operator<<(sub_0000000140326C60_Stream& tStr
 {
     return (sub_0000000140326C60_Stream&)*sub_00000001410E7FB0((OutStream_1410E7FB0*)&tStream, nValue);
 }
-struct DNSServiceOp;
+struct _DNSServiceOp_t;
+typedef struct _DNSServiceOp_t DNSServiceOp;
 int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void* pfnReply, void* context);   // 0x00000001413B2170
 
 // An answer that the name service is still working on.
@@ -297,6 +298,7 @@ struct Browser
 void Browser::sub_000000014138F870(unsigned int nInterface, const char* szType, const char* szDomain)
 {
     DNSServiceOp* pService = nullptr;
+    // Its flags and callback are never read there; what the original passes for them is not known, so zeros.
     const int nError = DNSServiceResolve(&pService, 0, nInterface, szName, szType, szDomain, nullptr, this);
     if (nError)
     {
