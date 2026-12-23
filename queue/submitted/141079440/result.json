@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141079440",
+ "target": "HashSet_141079440::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, Index_141079440::Index_141079440, Hash_141079440, InsertImpl"
+ ],
+ "functions_verified": [
+  "0x0000000141079440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49f0def130c14d37e414ad25a1a3e4f85a999b3b0c43d7f5aa7c621c7d35e210",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:18:12",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:44:46",
+   "released": "2026-12-20 12:55:11",
+   "reason": "all bytes match up to +0xA9; only the epilogue schedule differs: original stores result [rbx]=r9d before restoring regs, ours after. Tried return-in-loop, named result, out-param, bigger result types, c++17. See NOTES.",
+   "compiles": 17,
+   "distance": 24,
+   "last_problem": "HashSet_141079440::Insert: 24 byte(s) differ, first at +0xa9: ours 48 8b 74 24 10 48 8b c3 / original 44 89 0b 48 8b c3 48 8b",
+   "best": true
+  }
+ ]
+}
