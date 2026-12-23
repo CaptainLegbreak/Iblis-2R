@@ -1,3 +1,6 @@
+// iblis: std:c++17
+#include <atomic>
+static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
 typedef int BOOL;
 typedef void* HANDLE;
 typedef unsigned long DWORD;
@@ -65,10 +68,10 @@ extern DumpRequest_140BE9BB0* g_0000000141F2E970;   // 0x0000000141F2E970
 
 // The minidump thread: writes each requested dump (with the request's comment as a user stream) and signals it done.
 // 0x0000000140BE9A30
-DWORD __stdcall sub_0000000140BE9A30(void* pParam, void* pOther, void* pThird)
+DWORD __stdcall sub_0000000140BE9A30(void* pParam)
 {
-    volatile int nUnused = 0;
-    (void)nUnused;
+    std::atomic<int> nUnused(0);
+    nUnused.load(std::memory_order_relaxed);
     ERRORMANAGER_SetMiniDumpThreadName();
     for (;;)
     {
@@ -76,14 +79,17 @@ DWORD __stdcall sub_0000000140BE9A30(void* pParam, void* pOther, void* pThird)
         DumpRequest_140BE9BB0* pRequest = g_0000000141F2E970;
         if (!pRequest)
             break;
+        const DWORD dwThreadId = pRequest->dwThreadId;
+        const char* szComment = pRequest->szComment;
+        VanishingLoop(1);
         MinidumpExceptionInformation_140BE9A30 tException;
-        tException.ThreadId = pRequest->dwThreadId;
+        tException.ThreadId = dwThreadId;
         tException.ExceptionPointers = pRequest->pExceptionPointers;
         tException.ClientPointers = 0;
+        VanishingLoop(1);
         MinidumpUserStream_140BE9A30 tStream;
         MinidumpUserStreamInformation_140BE9A30 tStreams;
         DWORD nStreams = 0;
-        const char* szComment = pRequest->szComment;
         if (szComment)
         {
             tStream.Type = 0x1000;
