@@ -43,19 +43,25 @@ struct Tree_1406039F0
     Tree_1406039F0(const Tree_1406039F0&);
     void Reset() { pLeft = this; pParent = this; nColor = 0; nSize = 0; }
 };
-struct Component_1406039F0
+// The settings: only the first name hash has its value from the declaration, the constructor sets the rest.
+struct Settings_1406039F0
 {
     unsigned int nField00 = 0x811C9DC5;
-    float fField04 = 0.25f;
-    float fField08 = 0.25f;
+    float fField04;
+    float fField08;
     Tree_1406039F0 tTree;
     SmallVector_1406039F0 tItems;
-    bool bField70 = true;            // 0x70
-    int nField74 = -1;               // 0x74
-    unsigned int nField78 = 0x811C9DC5;
-    float fField7C = 0.25f;
-    float fField80 = 0.25f;
-
+    bool bField70;
+    int nField74;
+    unsigned int nField78;
+    float fField7C;
+    float fField80;
+    Settings_1406039F0() { fField04 = 0.25f; fField08 = 0.25f; bField70 = true; nField74 = -1; nField78 = 0x811C9DC5; fField7C = 0.25f; fField80 = 0.25f; }
+    Settings_1406039F0(const Settings_1406039F0&);
+};
+struct Component_1406039F0
+{
+    Settings_1406039F0 tSettings;
     Component_1406039F0() = default;
     Component_1406039F0(const Component_1406039F0& tOther);
     Component_1406039F0(Component_1406039F0&& tOther);
