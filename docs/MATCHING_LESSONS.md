@@ -4814,3 +4814,20 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **Reading a type off its copy.** `movsd` of 8 bytes and `mov` of 4 side by side is a 12-byte struct (three floats); 8 bytes through `rax` twice, not
   `movups`, is two separate 8-byte members. A local struct over 8 bytes with no pointer in it gives its function a stack cookie.
 - **A comparison through a function pointer** loads the pointer first (`mov rax, [r12]` before the arguments): copy it to a local, then call.
+
+## Network code: settings, handlers and queues (2r-cx7a, 2026-12-23, second round)
+
+- **A date in one stack slot with another temporary**: give the struct a real constructor that sets every field. As an aggregate (`T{ 2026, 10, 20, ... }`) it gives the same instructions and other slots (0x1413433A0, 54 bytes).
+- **`movzx eax,[string]; neg al; sbb r8,r8; and N`**: the string is a named array (`extern const char g_...[17]` with its marker) and the length is `*sz ? 16 : 0` (0x1413433A0, 0x141385840).
+- **`lea rdx,[rcx+100h]; add rcx,rsi; add rdx,rax` before a `memcpy` inside one string** (cutting it to a length): the count is read through a const reference to a local, and so is the new length (0x14133A760).
+- **A weak pointer's lock that reads the count again on every turn**: `do { n = nUses.load(); if (!n) return false; } while (!nUses.compare_exchange_weak(n, n + 1));`. The holder that is made afterwards releases without
+  testing its counts (0x1413AADF0).
+- **`mov al,1; jmp; xor al,al; test al,al` for the log condition in an `else`**: write the three tests out in the `if`; the inline function makes a bool of them there (0x1413455E0).
+- **A smart pointer's destructor that loads the counts from the stack again** (`mov rcx,[rsp+28h]` before each virtual call): `if (pRep && pRep->nUses.fetch_add(-1) == 1 && pRep->DestroyObject()) pRep->DeleteThis();`, not a
+  `Release()` on the counts. `Reset()` as a swap with an empty one gives the two separate zero stores (0x1413455E0).
+- **An inlined dnssd client function** (0x141390000): Apple's source as it stands reloads `*sdRef` after each call; the original keeps it in a register. Pass a local's address to ConnectToServer, copy it into `*sdRef` after the name
+  test, and clear both at the end, `*sdRef` first.
+- **`lea r14,[this+8]` kept for a later call**: the base is passed as `static_cast<IListener*>(this)` to a `void*` parameter (0x14137A340).
+- **Four pointers cleared in rising order after the block size**: `for (int i = 0; i < 4; ++i) a08[i] = nullptr; nBlock = 1;` (0x14131B160).
+- **Constructor parameters read late**, one from the stack: an inline member that takes them by const reference (0x141385840).
+- Open: two log messages in the branches of one `if` share a slot only while the function has no local whose destructor has a branch (0x14135D950).

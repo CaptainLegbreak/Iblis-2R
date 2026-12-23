@@ -739,3 +739,5 @@ the register up, and submit.py refuses the match.
   0x14020F257 in 0x14020EF70) store +0x28, +0x30 and +0x38 but never +0x20; the callee reads [rsp+0xd8], [rsp+0xe0], [rsp+0xe8] but never [rsp+0xd0]. Codex passes 0
   there. Makes 0x14020E250 EQUAL (source in queue/attempted/14020E250, checked with a local entry). Also: 0x14020A560 matched with `int nTop = nHigh; if (nLow >= nHigh)
   nTop = nLow + 1;` where the image has `lea r8,[low+1]; cmp low,high; cmovl r8,high`; the usual `nTop = nLow + 1; if (nLow < nHigh) nTop = nHigh;` swaps them.
+- 2026-12-23 (chat 2r-cx7a), network code, second round: submitted 14131B160, 141385840, 14133A760, 1413AADF0, 1413455E0, 141390000, 1413433A0. Waiting for an argument review only: 14138F870 (submit queue/attempted's source once
+  0x1413B2170's arguments 1 and 6 are recorded). Close: 14137A340 (two neighbours swapped), 14134B9D0 and 14135D950 (stack slots), 141336000 (18 bytes, r8 kept over 0x14132FAA0), 14138ECD0 (one store). Not started: 14139B400, 14133B7B0.
