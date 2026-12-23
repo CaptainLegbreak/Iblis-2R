@@ -37,6 +37,9 @@ that the unit uses the most common one. By the first method the later count is 1
 units** link by name; 49,559 references to verified functions carry the definition's name and 15,926 another; 2,430 declarations
 differ from a verified definition's prototype.
 
+2026-12-23, evening, after 335 protobuf functions took Blizzard's own generated source (docs/PROTO_FILES.md): **13,949 of 40,479 units** link by
+name; 51,360 references to verified functions carry the definition's name, 15,872 another, and 2,120 go to a copy the unit has itself.
+
 An executable cannot be linked while functions are missing; a **byte-exact image with every verified function compiled from
 source and the rest carried over** can.
 
