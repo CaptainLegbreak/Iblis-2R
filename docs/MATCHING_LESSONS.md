@@ -3735,3 +3735,62 @@ Seen so far in 0x140F73B50, 0x140F71980, 0x140F70F50, 0x140F73010, 0x140F73470, 
 - **Swapping the sizes of two arrays at the end of each branch** (0x14041F1B0): written once after the branches, the compiler keeps `&pThis->nSize` in a register;
   written in each branch it is merged back into one tail and the register is gone.
 - **A clear merged into one `mov qword [m], 0` with an immediate** next to clears that use the zero register: two int members, not one 8 byte member (0x14041B1A0).
+
+## Components added to an entity and filled from JSON: the callers of 0x1406E5560 (2r-n5kt, 2026-12-23)
+
+About 30 functions do `registry.emplace<T>(entity)` and hand the component to 0x1406E5560 with a JSON object. Written with EnTT 3.6 itself they come out
+equal; hand-written copies of that code never did. 32 are in, for example 0x140899CB0 (plain), 0x1409080D0 (default values), 0x14070DA10 (a list of strings),
+0x140906F40 (a switch), 0x140905330 (nested objects).
+
+**The unit**
+- `#define _HAS_EXCEPTIONS 0`, `<vector>`, `#define ENTT_PAGE_SIZE 1024`, then `entt/entt.hpp`. `template <> class std::allocator<T>` on the game's allocator
+  (0x1406DC3E0) with `max_size() == 0xFFFFFFFF`. Specialisations declared with address markers stand for the parts that are functions of their own: `assure<T>`,
+  `basic_vtable<T&>`, `meta_node<T>::resolve`, `basic_sparse_set::emplace` (0x1405394F0).
+- An **aggregate** is pushed as a temporary, anything else is made in place. `explicit T() = default;` makes a struct with default member values no aggregate (0x140905330).
+- The growth function: only declared, or with its body in the unit. With the body the compiler knows that it keeps no pointer to the temporary, which moves stores
+  across the call (0x140906F40, the last 6 instructions). `push_back(T&&)` can be specialised when the whole emplace_back is a call (0x14070FEE0, 0x1408C64F0).
+- A constructor that is a function of its own: specialise `std::_Normal_allocator_traits<allocator<T>>::construct<T>` as forceinline and call it there.
+- An element that is copied, not moved, when the vector grows has a move constructor without noexcept (0x1407104D0).
+
+**/GS decides much of the frame**
+- A struct over 8 bytes without any pointer that is cleared with `= {}` gets a cookie and goes to the top of the frame; with one pointer member it doesn't (0x1409080D0).
+- `alignas(8)` on a char array changes where the cookie goes by 8 bytes; leave it out (0x14070DA10).
+- A char array inside an unnamed struct doesn't make a guarded local: `struct { char aBuffer[16]; };` (0x1405EBFE0's small string).
+
+**RapidJSON**
+- `FindMember` returns its iterator through a hidden pointer; wrap it once more (`JsonIterator(t.value.FindMember(p).pMember)`) as GenericObject does.
+- `MemberEnd()` taken from the object wrapper or from the value loads count and pointer in the other order: try both, on each `if` by itself.
+- `IsString()` as `(nFlags >> 10) & 1` gives `movzx ecx, word; shr cx, 0xa; test cl, 1`; `nFlags & 0x400` gives a `test` with an immediate.
+- `const JsonObject tEntry(*pEntry)` with `pEntry = &list[i]` keeps the address in a register; `list[i]` written twice is worked out twice.
+- A one-line helper that takes the object by value changed the registers of the whole loop around it (0x140950560, 11 instructions). It isn't solved: 4 bytes are left.
+
+**Strings and lists with a buffer of their own**
+- `nCapacity : 63` and `bLocal : 1`, and the destructor reads the pointer into a local before it asks for the allocator:
+  `char* const pOld = pData; sub_0000000140BB4BD0()->Free(pOld);`. Reading it in the call loads it after the call.
+- Reading a string through `c_str()` instead of the member moved a whole document and a path to each other's place in the frame (0x1405EBFE0).
+- `push_back(x)` of an element that may be in the list: `nIndex = &x - pData`, grow, then `nIndex < nSize ? pData[nIndex] : x` written inside the constructor call (0x14070DA10).
+- `Full()` as an inline member of the list instead of the comparison written out moves constants out of a loop (0x1408DE130).
+- A local set in both branches (`pTo = aRoom; if (n > 16) { pTo = Allocate(n); pData = pTo; }`) keeps the pointer in a register; reading `pData` back afterwards loads it (0x1407104D0).
+
+**Loading files**
+- A resource's state is set with a locked compare-exchange (0x1407BA2CD), so read it as `std::atomic<int>` with a relaxed load: `mov eax, [p]; cmp eax, 3`.
+- An inline helper that takes its request **by value** lets the temporary die before the caller's assignment, and orders the stack slots like the image (0x1407097E0).
+- Passing `p->pData, p->nSize` as two arguments to an inline parse helper settles rax against rdx (0x140544CF0).
+- `std::min(static_cast<unsigned int>(nCount), size)` with a 64-bit count gives `mov r15, r9` and `cmovb eax, [mem]` (0x1408759D0).
+
+**Sorted maps** (0x140950560, after 0x1409B2EE0): the node's link part is a base struct of 0x20 bytes, so the key starts at 0x20. The search keeps values in r8 across
+0x1400B0EC0, so that function's body stands in the unit, static and noinline.
+
+**Not allowed, and what stops there**: 0x14058B720, a lookup inlined in 0x1405EBFE0, 0x1408374B0, 0x140837790, 0x140845E30, 0x140903D70 and 0x140605BA0, reads its state byte
+atomically. Its recorded body has compiler barriers; a changed copy of it counts as a helper of your own, where they are refused. See 0x1405EBFE0's notes.
+
+## Item functions around the "has inventory" flag, and other small shapes (2r-n5kt, 2026-12-22)
+
+- A getter that returns int for a flag gives `and eax, imm; je`; one that returns bool gives `test`.
+- `if (pData && (flags & x)) return true; return false;` and `return pData && (flags & x);` differ (item flag getters).
+- A seed getter and a roll helper with an `unsigned long long` product give the image's `imul r64` and its order (0x140328AB0).
+- An `unsigned char` parameter of an inline function instead of an int adds the `movzx` at the call (0x1400BDC60).
+- A 64-bit local count that is returned as unsigned int swaps rsi and rdi (0x14016A5D0).
+- The local declared first gets rdi (0x14037AD50). Two min/max boxes that reuse the same two outer locals give the image's stack slots (0x14070BAA0).
+- An item place that keeps a pointer member avoids the /GS cookie.
+- A 64 byte matrix copied through a local struct of `__m128[4]` loads with movaps and stores with movups (0x14070BAA0).
