@@ -1,4 +1,10 @@
-void sub_00000001407CD3B0(void* pWriter, unsigned int nBits, int nCount);   // 0x00000001407CD3B0
+struct BitWriter_1407CD3B0;
+struct Writer_1407CD3B0
+{
+    BitWriter_1407CD3B0* pWriter;
+    Writer_1407CD3B0(BitWriter_1407CD3B0* pWriterIn) : pWriter(pWriterIn) {}
+};
+void sub_00000001407CD3B0(Writer_1407CD3B0 pWriter, int nBits, unsigned long long nCount);   // 0x00000001407CD3B0
 
 struct Data_140279D60
 {
@@ -21,14 +27,18 @@ struct Flags_140279D60
 
 static inline unsigned char GetLevel_140279D60(Unit_140279D60* pUnit)
 {
-    if (pUnit && pUnit->nType == 4 && pUnit->pData)
-        return pUnit->pData->nLevel;
+    if (pUnit && pUnit->nType == 4)
+    {
+        auto* pData = pUnit->pData;
+        return pData ? pData->nLevel : 0;
+    }
     return 0;
 }
 
+inline unsigned int Clamp(unsigned int n, unsigned int nMin, unsigned int nMax) { n = n > nMin ? n : nMin; return n < nMax ? n : nMax; }
 // Writes a presence bit, then (when present) the unit's level clamped to 0..255 in 8 bits.
 // 0x0000000140279D60
-void sub_0000000140279D60(Unit_140279D60* pUnit, void* pWriter, Flags_140279D60* pFlags)
+void sub_0000000140279D60(Unit_140279D60* pUnit, BitWriter_1407CD3B0* pWriter, Flags_140279D60* pFlags)
 {
     unsigned int nValue;
     long long nCount;
@@ -36,10 +46,7 @@ void sub_0000000140279D60(Unit_140279D60* pUnit, void* pWriter, Flags_140279D60*
     {
         nCount = 1;
         sub_00000001407CD3B0(pWriter, 1, 1);
-        unsigned int nLevel = GetLevel_140279D60(pUnit);
-        nValue = nLevel > 0 ? nLevel : 0;
-        if (nValue > 0xFF)
-            nValue = 0xFF;
+        nValue = Clamp(GetLevel_140279D60(pUnit), 0, 0xFF);
         nCount = 8;
     }
     else
