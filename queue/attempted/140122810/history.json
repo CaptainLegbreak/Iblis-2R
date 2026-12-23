@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:10:27Z",
+  "released": "2026-12-23 22:28:35Z",
+  "reason": "register allocation only: original keeps the Missiles.txt record in a stack slot (rsp+0x30, reloaded per iteration), ours in r12; with it forced to memory (UB alias, not usable) only 12 instrs differ; see NOTES",
+  "compiles": 12,
+  "distance": 1007,
+  "last_problem": "sub_0000000140122810: ours is 784 bytes, the original is 814",
+  "best": true
+ }
+]
