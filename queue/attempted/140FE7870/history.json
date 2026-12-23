@@ -14,5 +14,16 @@
     "first_problem": "sub_0000000140FE7870: ours is 896 bytes, the original is 925"
    }
   ]
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:33:57Z",
+  "released": "2026-12-23 19:12:18Z",
+  "reason": "given back for an hour, lane 27 is still on it: right code and frame, left are the registers of the stream, the provider and the positions, and `mov ecx, r15d; imul ecx, edx` in the last cut (best source x11_b4n)",
+  "compiles": 2,
+  "distance": 1003,
+  "last_problem": "sub_0000000140FE7870: ours is 928 bytes, the original is 925",
+  "best": true
  }
 ]
