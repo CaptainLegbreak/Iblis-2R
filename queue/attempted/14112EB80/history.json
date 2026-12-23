@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-twin2",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 11:37:25",
+  "compiles": 46,
+  "distance": null,
+  "last_problem": "library code (middleware in build/functions.json), not a target: nothing to resubmit",
+  "reason": "verifier (claude) sent it back: library code (middleware in build/functions.json), not a target: nothing to resubmit"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 11:37:25",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the pointer that makes the compiler emit the thunk is volatile: it is equal without that word (tried), so take it out and resubmit",
+  "reason": "verifier (claude) sent it back: the bytes match, but the pointer that makes the compiler emit the thunk is volatile: it is equal without that word (tried), so take it out and resubmit"
+ }
+]

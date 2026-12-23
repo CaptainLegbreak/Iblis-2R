@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mid1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:00:57Z",
+  "released": "2026-12-21 12:32:22Z",
+  "reason": "DIFF, 167 vs 168 B: register allocation differs (original buffer rsi/new rbp, ours rbx/rsi); delta uses rcx copy vs original memory operand and reload; tried type/delta variants",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_00000001412CC3E0: ours is 167 bytes, the original is 168",
+  "best": true
+ },
+ {
+  "chat": "2r-l23w",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 11:37:25",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it",
+  "reason": "verifier (claude) sent it back: the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it"
+ }
+]
