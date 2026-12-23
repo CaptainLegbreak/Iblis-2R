@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B5AB0",
+ "target": "sub_00000001404B5AB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B5AB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3b",
+   "callee": "0x0000000140339B40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b21d237b71a03211f5c7e8b01101289a972ea369070bc60c857c81fbf9a856f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:01:54",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 13:55:21",
+   "released": "2026-12-14 13:58:07",
+   "reason": "LTCG register knowledge: rcx (game) assumed preserved across sub_1404B59E0",
+   "compiles": 3,
+   "distance": 1018,
+   "last_problem": "sub_00000001404B5AB0: ours is 152 bytes, the original is 134",
+   "best": true
+  }
+ ]
+}

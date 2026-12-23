@@ -4,8 +4,8 @@ struct AiCommand
 {
     unsigned char reserved[20];
     int x, y;                           // 0x14
-    int nRange;                         // 0x1C
-    int nTimeout;                       // 0x20
+    int nKind;                         // 0x1C
+    int nNext;                       // 0x20
 };
 struct Args_1404B5AB0
 {
@@ -23,13 +23,13 @@ bool sub_00000001404B5AB0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg, Args
     if (!pUnit || !pArgs || !pArgs->nX || !pArgs->nY)
         return false;
     bool bResult = sub_00000001404B59E0(pGame, pUnit, pArg, pArgs);
-    AiCommand* pCommand = sub_0000000140339B40(pGame, pUnit, 4);
-    if (pCommand)
-    {
-        pCommand->x = pArgs->nX;
-        pCommand->y = pArgs->nY;
-        pCommand->nRange = 0x14;
-        pCommand->nTimeout = 10;
-    }
+    // its first argument is never read and the call sets none, so what was passed isn't known: nullptr here
+    AiCommand* pCommand = sub_0000000140339B40(nullptr, pUnit, 4);
+    if (!pCommand)
+        return bResult;
+    pCommand->x = pArgs->nX;
+    pCommand->y = pArgs->nY;
+    pCommand->nKind = 0x14;
+    pCommand->nNext = 10;
     return bResult;
 }
