@@ -10220,6 +10220,7 @@ struct Item_1408F7F30;
 struct Item_1408FE020;
 struct Item_140905CA0;
 struct Item_140906270;
+struct Item_140907EC0;
 struct Item_1409109A0;
 struct Item_140921500;
 struct Item_1409219D0;
@@ -10647,6 +10648,7 @@ struct JsonMember_140544CF0;
 struct JsonMember_1407097E0;
 struct JsonMember_14070DA10;
 struct JsonMember_1408759D0;
+struct JsonMember_140904DC0;
 struct JsonMember_140905330;
 struct JsonMember_140906F40;
 struct JsonObject;
@@ -18253,6 +18255,7 @@ struct Panel_1401F2300;
 struct Panel_1401F6AC0;
 struct Panel_140226130;
 struct Panel_140228FB0;
+struct Panel_1404CE380;
 struct Panel_1404E1DB0;
 struct Panel_1404E2840;
 struct Panel_1404E2B70;
@@ -18657,6 +18660,7 @@ struct Point_14028D740;
 struct Point_14028D970;
 struct Point_140373D50;
 struct Point_1404B59E0;
+struct Point_1404CE380;
 struct Point_14057D5C0;
 struct Point_14065A160;
 struct Point_14066D770;
@@ -24457,6 +24461,7 @@ struct String_1408759D0;
 struct String_1408C4930;
 struct String_1408E7980;
 struct String_1408FF8A0;
+struct String_140904DC0;
 struct String_14090C1E0;
 struct String_14090DF80;
 struct String_140920D00;
@@ -25567,6 +25572,7 @@ struct TombMisc;
 struct Totals_140A0D620;
 struct Totals_140A0D7A0;
 struct Track_14057D030;
+struct Track_140904DC0;
 struct Track_140919F20;
 struct Tracker140387DE0;
 struct Tracker_1409C6B90;
@@ -95581,6 +95587,30 @@ struct Item_140906270
     Info_140906270* pInfo;                           // +0x00  0x0000000140906270
 };
 
+struct String_140904DC0
+{
+    char _unk0x00[0x58];                           // size only, from 0x0000000140904DC0
+};
+
+struct Track_140904DC0
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140904DC0
+};
+
+struct Item_140907EC0
+{
+    String_140904DC0 tFootBone;                      // +0x00  0x0000000140904DC0
+    String_140904DC0 tKneeBone;                      // +0x58  0x0000000140904DC0
+    String_140904DC0 tHipBone;                       // +0xB0  0x0000000140904DC0
+    Track_140904DC0 tLocationTrack;                  // +0x108  0x0000000140904DC0
+    unsigned int nEnabledTrack;                      // +0x118  0x0000000140904DC0
+    float fHyperExtensionStart;                      // +0x11C  0x0000000140904DC0
+    float fHyperExtensionScale;                      // +0x120  0x0000000140904DC0
+    bool bDefaultEnabled;                            // +0x124  0x0000000140904DC0
+    unsigned char nKneeRotationAxis;                 // +0x125  0x0000000140904DC0
+    bool bFlipKneeRotationAxis;                      // +0x126  0x0000000140904DC0
+};
+
 struct Shared_1409109A0
 {
     void* pObject;                                   // +0x00  0x00000001409109A0
@@ -98345,6 +98375,12 @@ struct JsonMember_1408759D0
 {
     char _unk0x00[0x10];
     JsonValue_1406E5560 value;                       // +0x10  0x00000001408759D0
+};
+
+struct JsonMember_140904DC0
+{
+    char _unk0x00[0x10];
+    JsonValue_1406E5560 value;                       // +0x10  0x0000000140904DC0
 };
 
 struct JsonMember_140905330
@@ -156705,6 +156741,23 @@ struct Panel_140228FB0
     Widget* pInputBox;                               // +0x170  0x0000000140228FB0
     Widget* pChannelName;                            // +0x178  0x0000000140228FB0
     int nWidth;                                      // +0x180  0x0000000140228FB0
+};
+
+struct Point_1404CE380
+{
+    char _unk0x00[0x8];                           // size only, from 0x00000001404CE380
+};
+
+struct Panel_1404CE380
+{
+    char _unk0x00[0x170];
+    Widget* pPlayerInfo;                             // +0x170  0x00000001404CE380
+    Widget* pPlayButton;                             // +0x178  0x00000001404CE380
+    Widget* pSecondaryButton;                        // +0x180  0x00000001404CE380
+    char _unk0x188[0x124];
+    Point_1404CE380 tLadderIcon;                     // +0x2AC  0x00000001404CE380
+    Point_1404CE380 tClassicIcon;                    // +0x2B4  0x00000001404CE380
+    Point_1404CE380 tHardcoreIcon;                   // +0x2BC  0x00000001404CE380
 };
 
 struct Panel_1404E1DB0

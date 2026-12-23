@@ -126319,6 +126319,68 @@
 "0x0000000140906270"
 ]
 },
+"Item_140907EC0": {
+"bDefaultEnabled": [
+292,
+1,
+"bool bDefaultEnabled;",
+"0x0000000140904DC0"
+],
+"bFlipKneeRotationAxis": [
+294,
+1,
+"bool bFlipKneeRotationAxis;",
+"0x0000000140904DC0"
+],
+"fHyperExtensionScale": [
+288,
+4,
+"float fHyperExtensionScale;",
+"0x0000000140904DC0"
+],
+"fHyperExtensionStart": [
+284,
+4,
+"float fHyperExtensionStart;",
+"0x0000000140904DC0"
+],
+"nEnabledTrack": [
+280,
+4,
+"unsigned int nEnabledTrack;",
+"0x0000000140904DC0"
+],
+"nKneeRotationAxis": [
+293,
+1,
+"unsigned char nKneeRotationAxis;",
+"0x0000000140904DC0"
+],
+"tFootBone": [
+0,
+88,
+"String_140904DC0 tFootBone;",
+"0x0000000140904DC0"
+],
+"tHipBone": [
+176,
+88,
+"String_140904DC0 tHipBone;",
+"0x0000000140904DC0"
+],
+"tKneeBone": [
+88,
+88,
+"String_140904DC0 tKneeBone;",
+"0x0000000140904DC0"
+],
+"tLocationTrack": [
+264,
+16,
+"Track_140904DC0 tLocationTrack;",
+"0x0000000140904DC0"
+]
+},
 "Item_1409109A0": {
 "bFixed": [
 16,
@@ -131913,6 +131975,14 @@
 16,
 "JsonValue_1406E5560 value;",
 "0x00000001408759D0"
+]
+},
+"JsonMember_140904DC0": {
+"value": [
+16,
+16,
+"JsonValue_1406E5560 value;",
+"0x0000000140904DC0"
 ]
 },
 "JsonMember_140905330": {
@@ -258809,6 +258879,44 @@
 8,
 "Widget* pInputBox;",
 "0x0000000140228FB0"
+]
+},
+"Panel_1404CE380": {
+"pPlayButton": [
+376,
+8,
+"Widget* pPlayButton;",
+"0x00000001404CE380"
+],
+"pPlayerInfo": [
+368,
+8,
+"Widget* pPlayerInfo;",
+"0x00000001404CE380"
+],
+"pSecondaryButton": [
+384,
+8,
+"Widget* pSecondaryButton;",
+"0x00000001404CE380"
+],
+"tClassicIcon": [
+692,
+8,
+"Point_1404CE380 tClassicIcon;",
+"0x00000001404CE380"
+],
+"tHardcoreIcon": [
+700,
+8,
+"Point_1404CE380 tHardcoreIcon;",
+"0x00000001404CE380"
+],
+"tLadderIcon": [
+684,
+8,
+"Point_1404CE380 tLadderIcon;",
+"0x00000001404CE380"
 ]
 },
 "Panel_1404E1DB0": {
