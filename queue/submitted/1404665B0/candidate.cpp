@@ -6,17 +6,16 @@ struct D2GameStrc
     char p000[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-// What a player's own data holds of the unit it points at.
+struct D2DynamicPathStrc
+{
+    char p00[0x70];
+    D2UnitStrc* pTargetUnit;                // 0x70
+};
 struct PlayerData_1404665B0
 {
     char p000[0x1D8];
     int nTargetId;                          // 0x1D8
     int nTargetType;                        // 0x1DC
-};
-struct Path_1404665B0
-{
-    char p00[0x70];
-    D2UnitStrc* pTarget;                    // 0x70
 };
 struct D2UnitStrc
 {
@@ -24,14 +23,13 @@ struct D2UnitStrc
     int dwClassId;                          // 0x004
     int id;                                 // 0x008
     char p00C[0x4];
-    void* pData;                            // 0x010
+    PlayerData_1404665B0* pPlayerData;              // 0x010
     char p018[0x20];
-    Path_1404665B0* pPath;                  // 0x038
+    D2DynamicPathStrc* pDynamicPath;        // 0x038
     char p040[0xE4];
     unsigned int dwFlagEx;                  // 0x124
     char p128[0x4];
     int dwOwnerGUID;                        // 0x12C
-    int nNode;                              // 0x130
 };
 struct Record_1401B7560
 {
@@ -74,27 +72,26 @@ struct D2SummonArgStrc
 
     D2SummonArgStrc() {}
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
-int sub_00000001403B6880(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);   // 0x00000001403B6880
-// iblis: differs D2UnitStrc is the unit that the definition calls Unit
-int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
-D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403B4DD0
-// iblis: differs the same call, with the game, unit and argument types this unit uses
-struct Unit;
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-// iblis: differs the game and unit types go by the names of this unit
 struct Record_14006CAE0
 {
     char p000[0x1C4];
     short nSkill;                           // 0x1C4
 };
 Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
-void sub_000000014028FEF0(void* pUnit, int nSkill, int nLevel, int nFlag, int nUnused);   // 0x000000014028FEF0
-// iblis: differs the level is passed on as the whole number here
+void sub_000000014028FEF0(void* pUnit, int nSkill, int nLevel, int nMode, int nUnused);   // 0x000000014028FEF0
+// iblis: differs the body tests both arguments as ints, and this caller passes the level as a whole int
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+int sub_00000001403B6880(D2UnitStrc* pUnit, int nArg2, int nArg3, void* pArg4, int* pArg5, int* pArg6, int* pArg7);   // 0x00000001403B6880
+// iblis: differs D2UnitStrc is the unit that the definition calls Unit
+int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
+D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   // 0x00000001403B4DD0
+// iblis: differs the same call, with the game, unit and argument types this unit uses
+void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+// iblis: differs D2UnitStrc is the unit that the definition calls Unit
 int sub_000000014045D090(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x000000014045D090
 // iblis: differs the game and unit types go by the names of this unit
 void sub_000000014045C8F0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x000000014045C8F0
+void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
 
 __forceinline DataTables_1404665B0* GetTables(unsigned char nVersion)
 {
@@ -102,53 +99,49 @@ __forceinline DataTables_1404665B0* GetTables(unsigned char nVersion)
     return g_aDataTables[nVersion].pTables;
 }
 
-inline unsigned int GetOwnerId(D2UnitStrc* pUnit) 
+inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    unsigned int nId = 0xFFFFFFFFu;
-    if (pUnit)
-        nId = pUnit->dwOwnerGUID;
-    return nId;
-}
-inline D2UnitStrc* GetTarget(D2UnitStrc* pUnit)
-{
+    sub_0000000140378760(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
-    Path_1404665B0* pPath = pUnit->pPath;
-    D2UnitStrc* pTarget = nullptr;
+    D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
-        return pTarget;
-    D2UnitStrc* const pUsed = pPath->pTarget;
-    if (pUsed != pUnit)
-        pTarget = pUsed;
-    return pTarget;
+        return nullptr;
+    D2UnitStrc* pTarget = pPath->pTargetUnit;
+    return pTarget != pUnit ? pTarget : nullptr;
+}
+
+inline int GetUnitType(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+inline PlayerData_1404665B0* GetPlayerData(D2UnitStrc* pUnit)
+{
+    if (GetUnitType(pUnit) != 0)
+        return nullptr;
+    return pUnit->pPlayerData;
 }
 inline void SetTargetId(D2UnitStrc* pUnit, int nId)
 {
-    if (nId != -1 && pUnit->dwUnitType == 0)
-    {
-        PlayerData_1404665B0* pData = (PlayerData_1404665B0*)pUnit->pData;
-        if (pData)
-            pData->nTargetId = nId;
-    }
+    if (nId != -1 && pUnit->dwUnitType == 0 && pUnit->pPlayerData)
+        pUnit->pPlayerData->nTargetId = nId;
 }
 inline void SetTargetType(D2UnitStrc* pUnit, int nType)
 {
-    if (pUnit->dwUnitType == 0)
-    {
-        PlayerData_1404665B0* pData = (PlayerData_1404665B0*)pUnit->pData;
-        if (pData)
-            pData->nTargetType = nType;
-    }
+    PlayerData_1404665B0* pData = GetPlayerData(pUnit);
+    if (pData)
+        pData->nTargetType = nType;
+}
+inline unsigned int GetOwnerId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwOwnerGUID;
 }
 
-struct Key_1404665B0
-{
-    int nType;
-    int nClass;
-    int nId;
-};
-
-// Makes the skill's pet with the unit as its owner, gives it the skill's levels and the owner's target, and the skill of its kind.
+// Makes the skill's pet beside the unit, gives it the skill's levels and sets it on the unit's target.
 // 0x00000001404665B0
 int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
 {
@@ -182,24 +175,20 @@ int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
         if (!pPet)
             return 0;
-        pPet->dwFlagEx &= ~4u;
-        sub_0000000140254410((Unit*)pPet, 74, 0, 0);
-        int nBase = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
-        if (nBase < 1)
-            nBase = 1;
-        sub_000000014045D090(pGame, pUnit, pPet, nBase, nLevel);
+        pPet->dwFlagEx &= ~4;
+        sub_0000000140254410(pPet, 74, 0, 0);
+        const int nCalc = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
+        sub_000000014045D090(pGame, pUnit, pPet, nCalc < 1 ? 1 : nCalc, nLevel);
         sub_000000014045C8F0(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
-        sub_0000000140378760(pGame, pUnit);
-        D2UnitStrc* pTarget = GetTarget(pUnit);
+        D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
         if (pTarget)
         {
-            const Key_1404665B0 tKey = { pTarget->dwUnitType, 0, pTarget->id };
-            SetTargetId(pUnit, tKey.nId);
-            SetTargetType(pUnit, tKey.nType);
+            SetTargetId(pUnit, pTarget->id);
+            SetTargetType(pUnit, GetUnitType(pTarget));
         }
-        Record_14006CAE0* pMonster = sub_000000014006CAE0(pGame->nItemsTxtVersion, nMonster);
-        if (pMonster)
-            sub_000000014028FEF0(pPet, pMonster->nSkill, nLevel, 0, 0);
+        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nMonster);
+        if (pMonStats)
+            sub_000000014028FEF0(pPet, pMonStats->nSkill, nLevel, 0, 1);
         return 1;
     }
     return 0;
