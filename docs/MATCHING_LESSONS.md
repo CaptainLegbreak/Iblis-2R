@@ -4081,3 +4081,17 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **`cmovne` on the other register of a pair**: `T* pNext = a; if (flag) pNext = b;` instead of `flag ? b : a` (0x140D49310).
 - **A static whose constructor call sets no `rcx`**: an inline constructor that calls a static member function (the link dropped `this`); its atexit destructor can be copied from the verified one (0x140D4B040).
 - **A bit set in a buffer, `movsxd` then a 64-bit add**: `const long long nBit = (long long)(nQuest * 16) + nState;` with the buffer's pointer in a local first (0x140D01410).
+
+## Register rank, stores before loads, reads kept over calls (2r-8osc, 2026-12-22, second batch)
+
+- **Which variable gets rbx first**: a local that is the only member of a small struct and is used through a reference (`struct Hash { unsigned long long n; }; Hash t; …& n = t.n;`)
+  is ranked before the parameters, in order of its first assignment. Message hashes in rbx/rdi with `this` in rbp were exactly that (0x1406C15E0).
+- **A load that ours moves up before stores to the same object**: do those accesses through a reference to a copied pointer (`T* pCopy = p; T*& r = pCopy;`). A reference to the
+  parameter itself changes its rank too (0x1406C15E0).
+- **`test/setg/test/jle` on a count**: `bAny = pList ? pList->n > 0 : false; bOpen = bAny ? stored : false;` and `if (bAny) f(false); else f(true);`, not `f(!bAny)`.
+- **A global's pointer read once and kept over calls we know nothing about**: read it into a local at the place of the first reload (0x140D4E1B0, before the hashes of the next message).
+- **`movzx edx, [global]` before the store of the pointer that is passed too**: read the global into a local before the store (0x140D3ED20).
+- **Two loop counters 8 bytes apart, both stepped by the record size**: write `pThis->aItems[i].x` everywhere and `&pThis->aItems[i]` for the call, no reference or pointer to the item (0x140D4E1B0).
+- **`cmp edi, 7; jae` before a loop that starts at a computed value**: the start value comes from an inline function with several returns (0x140D3ED20).
+- **A format string fetched before the arguments are made** (`lea r8, [rdi+1]` before `mov rdx, rax`): put it in a local first (0x1401EAB50).
+- **A time compared with a clock that may be off**: `inline bool HasPassed(t) { return t < GetServerTime(); }` loads the time before the second clock call (0x140D4C5F0).
