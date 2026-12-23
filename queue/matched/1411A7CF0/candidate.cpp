@@ -8,7 +8,7 @@
 
 class Message_1411A6BD0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1411AE770
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -17,11 +17,12 @@ struct RepeatedPtrField_14015C740
 };
 bool sub_00000001411ADED0(::google::protobuf::io::CodedInputStream* input, Message_1411A6BD0* value);   // 0x00000001411ADED0
 
-void* sub_00000001411AE840(RepeatedPtrField_14015C740* pField);   // 0x00000001411AE840
+void* sub_00000001411AE840(RepeatedPtrField_1411AE770* pField);   // 0x00000001411AE840
 // iblis: differs void and Message_1411A6BD0 are one message: Add() makes what the reader reads
 class Message_1411AA2A0;
 bool sub_00000001411AD820(::google::protobuf::io::CodedInputStream* input, Message_1411AA2A0* value);   // 0x00000001411AD820
-Message_1411AA2A0* sub_00000001411AE770(RepeatedPtrField_14015C740* pField);   // 0x00000001411AE770
+struct Message_1411AE770;
+Message_1411AE770* sub_00000001411AE770(RepeatedPtrField_1411AE770* pField);   // 0x00000001411AE770
 
 // the message whose vtable at slot 0 has 0x00000001411A7B30 (its deleting destructor)
 class Object_1411A7B30 : public ::google::protobuf::Message
@@ -29,7 +30,7 @@ class Object_1411A7B30 : public ::google::protobuf::Message
 public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     inline Message_1411A6BD0* add_field1() { return reinterpret_cast<Message_1411A6BD0*>(sub_00000001411AE840(&field1_)); }
-    inline Message_1411AA2A0* add_field2() { return sub_00000001411AE770(&field2_); }
+    inline Message_1411AA2A0* add_field2() { return ((Message_1411AA2A0*)sub_00000001411AE770(&field2_)); }
 
     Object_1411A7B30();
 
@@ -40,8 +41,8 @@ private:
     ::google::protobuf::UnknownFieldSet _unknown_fields_;
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-    RepeatedPtrField_14015C740 field2_;
+    RepeatedPtrField_1411AE770 field1_;
+    RepeatedPtrField_1411AE770 field2_;
 };
 
 // 0x00000001411A7CF0

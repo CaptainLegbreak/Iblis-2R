@@ -9,7 +9,8 @@
 
 class CodedInput_14122C5C0;
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 
 class Helper_0000000140C60AA0;
 class Owner_0000000140C60AA0;
@@ -46,7 +47,7 @@ bool Object_1411BCBB0::sub_00000001411BCBB0(::google::protobuf::io::CodedInputSt
       // optional Message_14118DE90 field1 = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this)))));
+          DO_(sub_000000014118DE90(reinterpret_cast<CodedInput_14122C5C0*>(input), (Message_14118DE90*)(reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this))))));
         } else {
           goto handle_unusual;
         }

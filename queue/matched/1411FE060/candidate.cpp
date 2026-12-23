@@ -226,13 +226,13 @@ struct Field_1411AE840
 };
 void* sub_00000001411AE840(Field_1411AE840* pField);   // 0x00000001411AE840
 bool sub_00000001411ADED0(CodedInput_14122C5C0* input, Message_1411A6BD0* value);   // 0x00000001411ADED0
-struct Sub_1411FE060_2;
+struct Message_1411AE770;
 struct Message_1411AA2A0;
-struct Repeated_1411FE060_2
+struct RepeatedPtrField_1411AE770
 {
     void* aWords[3];
 };
-Sub_1411FE060_2* sub_00000001411AE770(Repeated_1411FE060_2* pField);   // 0x00000001411AE770
+Message_1411AE770* sub_00000001411AE770(RepeatedPtrField_1411AE770* pField);   // 0x00000001411AE770
 bool sub_00000001411AD820(CodedInput_14122C5C0* input, Message_1411AA2A0* value);   // 0x00000001411AD820
 
 // A generated protobuf message (2.x).
@@ -243,7 +243,7 @@ struct Message_1411FE060
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
     Field_1411AE840 tField1;   // 0x18
-    Repeated_1411FE060_2 tField2;   // 0x30
+    RepeatedPtrField_1411AE770 tField2;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };

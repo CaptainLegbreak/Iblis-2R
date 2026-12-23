@@ -25,17 +25,17 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-struct Object_1411A5470;
-Object_1411A5470* sub_00000001411A5270(void* pMemory);   // 0x00000001411A5270
+struct Message_1411A5270;
+Message_1411A5270* sub_00000001411A5270(Message_1411A5270* pThis);   // 0x00000001411A5270
 
 // Allocates a 0x98-byte object through the default allocator and constructs it.
 // 0x00000001411A5470
-Object_1411A5470* sub_00000001411A5470()
+Message_1411A5270* sub_00000001411A5470()
 {
     void* pMemory = GetAllocator()->Alloc(0x98, 0x10);
     if (pMemory != nullptr)
     {
-        return sub_00000001411A5270(pMemory);
+        return sub_00000001411A5270((Message_1411A5270*)pMemory);
     }
     return nullptr;
 }

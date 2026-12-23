@@ -219,12 +219,12 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_141240220;
-struct Sub_141240220_1;
-struct Repeated_141240220_1
+struct Message_1412447E0;
+struct RepeatedPtrField_1412447E0
 {
     void* aWords[3];
 };
-Sub_141240220_1* sub_00000001412447E0(Repeated_141240220_1* pThis);   // 0x00000001412447E0
+Message_1412447E0* sub_00000001412447E0(RepeatedPtrField_1412447E0* pField);   // 0x00000001412447E0
 namespace google { namespace protobuf { namespace io { class CodedInputStream; } } }
 struct Object_1411D7DC0
 {
@@ -292,7 +292,7 @@ struct Message_141240220
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Repeated_141240220_1 tField1;   // 0x18
+    RepeatedPtrField_1412447E0 tField1;   // 0x18
     unsigned long long nField2;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);

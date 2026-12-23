@@ -13,21 +13,21 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // A blz string: the buffer is owned when nCapacity is not negative.
-struct String_1412330E0
+struct String_14120A9B0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     long long nCapacity;                    // 0x10
     char aBuffer[16];                       // 0x18
 
-    __forceinline String_1412330E0()
+    __forceinline String_14120A9B0()
     {
         nSize = 0;
         pData = aBuffer;
         nCapacity = 0x800000000000000Fll;
         aBuffer[0] = 0;
     }
-    __forceinline ~String_1412330E0()
+    __forceinline ~String_14120A9B0()
     {
         if (nCapacity >= 0)
         {
@@ -35,7 +35,7 @@ struct String_1412330E0
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
-    int Compare(const String_1412330E0& tOther) const
+    int Compare(const String_14120A9B0& tOther) const
     {
         const unsigned long long nCount = tOther.nSize < nSize ? tOther.nSize : nSize;
         if (nCount)
@@ -52,7 +52,7 @@ struct String_1412330E0
 struct RpcResult_1412330E0
 {
     unsigned int nCode;                     // 0x00
-    String_1412330E0 sMessage;                      // 0x08
+    String_14120A9B0 sMessage;                      // 0x08
 
     __forceinline explicit RpcResult_1412330E0(unsigned int nError) : nCode(nError) {}
 };
@@ -77,21 +77,21 @@ struct Payload_1413832F0
 extern void* g_00000001417DD0C8[];   // 0x00000001417DD0C8
 // iblis: differs it is a virtual function table, an array of function pointers
 // Waits for the response and hands it to the caller's callback.
-struct ResponseHandler_1412330E0
+struct ResponseHandler_14120A9B0
 {
     void** pVtbl;                           // 0x00
     Payload_1413832F0 tCallback;            // 0x08
 
-    __forceinline ResponseHandler_1412330E0(const Payload_1413832F0& tOther) : pVtbl(g_00000001417DD0C8), tCallback(tOther) {}
+    __forceinline ResponseHandler_14120A9B0(const Payload_1413832F0& tOther) : pVtbl(g_00000001417DD0C8), tCallback(tOther) {}
     static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
 
-struct ResponseQueue_1412330E0;
-unsigned int sub_000000014114D710(ResponseQueue_1412330E0* pThis, ResponseHandler_1412330E0* pHandler);   // 0x000000014114D710
+struct ResponseQueue_14120A9B0;
+unsigned int sub_000000014114D710(ResponseQueue_14120A9B0*, ResponseHandler_14120A9B0*);   // 0x000000014114D710
 
 struct IConnection_1412330E0
 {
-    virtual ResponseQueue_1412330E0* GetResponses();
+    virtual ResponseQueue_14120A9B0* GetResponses();
     virtual bool IsReady();
 };
 struct IMessage_1412330E0;
@@ -131,7 +131,7 @@ struct Message_14126D680
     ~Message_14126D680();   // 0x000000014126D6F0
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
-void sub_0000000141164D00(Message_14126D680* pThis, const String_1412330E0& sValue);   // 0x0000000141164D00
+void sub_0000000141164D00(Message_14126D680* pThis, const String_14120A9B0& sValue);   // 0x0000000141164D00
 
 struct IRpcClient_1412330E0
 {
@@ -145,9 +145,9 @@ struct EventSinkHolder
     IRpcClient_1412330E0* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-extern String_1412330E0 g_0000000141EBCB28;   // 0x0000000141EBCB28
+extern String_14120A9B0 g_0000000141EBCB28;   // 0x0000000141EBCB28
 // iblis: differs the static-object constructors see it as bytes
-extern String_1412330E0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
+extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
 // iblis: differs the static-object constructors see it as bytes
 
 // Calls method 31 of the service: sends the request to nConnection and keeps the callback for the response. Without a
@@ -161,7 +161,7 @@ void sub_00000001412330E0(unsigned int nConnection, const IMessage_1412330E0* pR
         tCallback(RpcResult_1412330E0(0xBD3));
         return;
     }
-    ResponseQueue_1412330E0* pResponses = pConnection->GetResponses();
+    ResponseQueue_14120A9B0* pResponses = pConnection->GetResponses();
     if (!pResponses)
     {
         tCallback(RpcResult_1412330E0(0x76C));
@@ -172,7 +172,7 @@ void sub_00000001412330E0(unsigned int nConnection, const IMessage_1412330E0* pR
         tCallback(RpcResult_1412330E0(0xBCD));
         return;
     }
-    unsigned int nToken = sub_000000014114D710(pResponses, new ResponseHandler_1412330E0(tCallback));
+    unsigned int nToken = sub_000000014114D710(pResponses, new ResponseHandler_14120A9B0(tCallback));
     Message_14126D680 tHeader;
     tHeader.SetToken(nToken);
     if (g_0000000141EBCB28.Compare(g_0000000141EBC6B0) != 0)

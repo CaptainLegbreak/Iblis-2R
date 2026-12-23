@@ -14,7 +14,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -103,7 +104,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -200,7 +201,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     void Append(const ProtoString_Typed& from)
     {
-        sub_000000014005F130(this, from.pData, from.nSize);
+        sub_000000014005F130((String_140035890*)this, (const char*)from.pData, from.nSize);
     }
 };
 
@@ -246,7 +247,10 @@ struct RepeatedField_141239810_40
     }
 };
 
-void sub_0000000140735B70(void* pTo, const void* pFrom);   // 0x0000000140735B70
+struct RepeatedField_140735B70
+{
+    void MergeFrom(const RepeatedField_140735B70& other);   // 0x0000000140735B70
+};
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
 
 struct Message_0000000141239810
@@ -284,7 +288,7 @@ void Message_0000000141239810::MergeFrom(const Message_0000000141239810& from)
 #line 1542 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\channel_role_set.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
     f_18.MergeFrom(from.f_18);
-    sub_0000000140735B70(&f_30, &from.f_30);
+    ((RepeatedField_140735B70*)(&f_30))->MergeFrom(*(const RepeatedField_140735B70*)(&from.f_30));
     if (from.has_bits[0] & (0xFFu << 2))
     {
         if (from.has_48())

@@ -100,9 +100,9 @@ static unsigned char* sub_0000000140719C70(int nField, int nValue, unsigned char
     return WriteVarint32ToArray(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
 }
 
-struct Sub_14119D090;
+struct Message_1411AC7D0;
 
-unsigned char* sub_00000001411AC7D0(int nField, Sub_14119D090* pMessage, unsigned char* pTarget);   // 0x00000001411AC7D0
+unsigned char* sub_00000001411AC7D0(int nField, const Message_1411AC7D0& tMessage, unsigned char* pTarget);   // 0x00000001411AC7D0
 
 struct Message_14119D090
 {
@@ -110,7 +110,7 @@ struct Message_14119D090
     Metadata_14119D090 tMetadata;           // 0x08
     union { unsigned char nFirstByte; unsigned int nHasBits; }; // 0x10
     int nCachedSize;                        // 0x14
-    Sub_14119D090* pFirst;                  // 0x18
+    Message_1411AC7D0* pFirst;                  // 0x18
     unsigned int nSecond;                   // 0x20
     int nThird;                             // 0x24
 
@@ -129,7 +129,7 @@ extern Message_14119D090* g_0000000141E0F9B8;   // 0x0000000141E0F9B8
 unsigned char* Message_14119D090::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_00000001411AC7D0(2, pFirst ? pFirst : g_0000000141E0F9B8->pFirst, pTarget);
+        pTarget = sub_00000001411AC7D0(2, *(const Message_1411AC7D0*)(pFirst ? pFirst : g_0000000141E0F9B8->pFirst), pTarget);
     if (HasBit(1))
         pTarget = sub_0000000140A6C720(3, nSecond, pTarget);
     if (HasBit(2))

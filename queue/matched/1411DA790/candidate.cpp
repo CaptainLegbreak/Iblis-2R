@@ -32,7 +32,7 @@ struct Metadata_1411DA790
     unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
 };
 
-struct Sub_1411DA790;
+struct Message_1411ACBE0;
 
 struct RepeatedPtrFieldBase
 {
@@ -67,7 +67,7 @@ struct RepeatedPtrField : RepeatedPtrFieldBase
 unsigned char* sub_0000000140711FE0(int nField, long long nValue, unsigned char* pTarget);   // 0x0000000140711FE0
 // iblis: differs this serializer passes the 64-bit field value and the output cursor as plain values
 
-unsigned char* sub_00000001411ACBE0(int nField, const Sub_1411DA790& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
+unsigned char* sub_00000001411ACBE0(int nField, const Message_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
 
 struct Message_1411DA790
 {
@@ -75,7 +75,7 @@ struct Message_1411DA790
     Metadata_1411DA790 tMetadata;   // 0x08
     unsigned int nHasBits;   // 0x10
     long long nValue;   // 0x18
-    RepeatedPtrField<Sub_1411DA790> tItems;   // 0x20
+    RepeatedPtrField<Message_1411ACBE0> tItems;   // 0x20
 
     bool has_value() const
     {

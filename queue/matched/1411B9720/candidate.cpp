@@ -19,7 +19,8 @@ struct Metadata_1411B9720
 struct IMessage;
 
 unsigned char* sub_00000001411C24E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411C24E0
-unsigned char* sub_00000001411AE110(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411AE110
+struct Message_1411AE110;
+unsigned char* sub_00000001411AE110(int nField, const Message_1411AE110& tMessage, unsigned char* pTarget);   // 0x00000001411AE110
 unsigned char* sub_0000000140713C40(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140713C40
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
@@ -61,7 +62,7 @@ unsigned char* Message_1411B9720::Serialize(unsigned char* pTarget)
     if (nFirstByte & 1)
         pTarget = sub_00000001411C24E0(1, const_cast<IMessage*>(&first()), pTarget);
     if (HasBit(1))
-        pTarget = sub_00000001411AE110(2, const_cast<IMessage*>(&second()), pTarget);
+        pTarget = sub_00000001411AE110(2, *(const Message_1411AE110*)(const_cast<IMessage*>(&second())), pTarget);
     if (HasBit(2))
         pTarget = sub_0000000140713C40(3, pThird, pTarget);
     if (tMetadata.HasFields())

@@ -10,13 +10,15 @@
 class Message_140748F50;
 class CodedInput_14122C5C0;
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 class Message_14075B8D0;
 class CodedInput_14122C5C0;
 class Message_1411AD4B0;
 bool sub_00000001411AD4B0(CodedInput_14122C5C0* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
 class Message_14073FB60;
-bool sub_00000001411F7E80(::google::protobuf::io::CodedInputStream* input, Message_14073FB60* value);   // 0x00000001411F7E80
+struct Message_1411F7E80;
+bool sub_00000001411F7E80(CodedInput_14122C5C0* input, Message_1411F7E80* value);   // 0x00000001411F7E80
 
 class Helper_0000000140C60AA0;
 class Owner_0000000140C60AA0;
@@ -63,7 +65,7 @@ bool Object_1411EADF0::sub_00000001411EADF0(::google::protobuf::io::CodedInputSt
       // optional Message_140748F50 field1 = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this)))));
+          DO_(sub_000000014118DE90(reinterpret_cast<CodedInput_14122C5C0*>(input), (Message_14118DE90*)(reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C60AA0(reinterpret_cast<Owner_0000000140C60AA0*>(this))))));
         } else {
           goto handle_unusual;
         }
@@ -87,7 +89,7 @@ bool Object_1411EADF0::sub_00000001411EADF0(::google::protobuf::io::CodedInputSt
       case 3: {
         if (tag == 26) {
          parse_field3:
-          DO_(sub_00000001411F7E80(input, reinterpret_cast<Message_14073FB60*>(sub_00000001411039E0(reinterpret_cast<Message_1411039E0*>(this)))));
+          DO_(sub_00000001411F7E80((CodedInput_14122C5C0*)input, (Message_1411F7E80*)(reinterpret_cast<Message_14073FB60*>(sub_00000001411039E0(reinterpret_cast<Message_1411039E0*>(this))))));
         } else {
           goto handle_unusual;
         }

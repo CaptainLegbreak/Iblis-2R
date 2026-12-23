@@ -16,7 +16,8 @@ struct Message_14121EDE0
 };
 
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 extern Message_14121EDE0* g_0000000141E0FF58;   // 0x0000000141E0FF58
 // iblis: differs the default instance of this message; only compared by address here
 extern char g_00000001417E0658[];   // 0x00000001417E0658
@@ -35,7 +36,7 @@ void sub_000000014121EDE0(Message_14121EDE0* pThis)
         if (pThis->pSecond)
             pThis->pSecond->Destroy(1);
     }
-    sub_0000000140724520(pThis->aRepeated);
+    sub_0000000140724520((Array_140724520*)pThis->aRepeated);
     sub_0000000140A7CCF0(&pThis->pMetadata);
     pThis->pVtbl = g_000000014176C5F0;
 }

@@ -18,7 +18,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -105,7 +106,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -166,7 +167,9 @@ struct Message_00000001411C5AE0
     void MergeFrom(const Message_00000001411C5AE0& from);
 };
 static const char* const s_marker_00000001411C5AE0 = "Message_00000001411C5AE0::MergeFrom(";   // 0x00000001411C5AE0
-void* sub_00000001410E8610(void* pThis);   // 0x00000001410E8610
+struct SubMessage_1410E8610;
+struct Message_1410E8610;
+SubMessage_1410E8610* sub_00000001410E8610(Message_1410E8610* pThis);   // 0x00000001410E8610
 struct Message_000000014117A7B0
 {
     void MergeFrom(const Message_000000014117A7B0& from);
@@ -231,7 +234,7 @@ void Message_0000000141211180::MergeFrom(const Message_0000000141211180& from)
         }
         if (from.has_28())
         {
-            reinterpret_cast<Message_000000014117A7B0*>(sub_00000001410E8610(this))->MergeFrom(*reinterpret_cast<Message_000000014117A7B0*>(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FEE8*>(GetAccountStateRequest_default_instance_)->f_28));
+            reinterpret_cast<Message_000000014117A7B0*>(((void*)sub_00000001410E8610((Message_1410E8610*)this)))->MergeFrom(*reinterpret_cast<Message_000000014117A7B0*>(from.f_28 ? from.f_28 : reinterpret_cast<Default_141E0FEE8*>(GetAccountStateRequest_default_instance_)->f_28));
         }
         if (from.has_30())
         {

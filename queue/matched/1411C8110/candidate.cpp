@@ -18,7 +18,7 @@ struct sub_000000014122C650Inner
     sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
 };
 
-struct Value_1411C8110;
+struct Field2_1411ACBE0;
 
 struct Message
 {
@@ -27,20 +27,22 @@ struct Message
     union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
     char unk0x14[4];
     void* pFirst;                           // 0x18
-    Value_1411C8110* pSecond;               // 0x20
+    Field2_1411ACBE0* pSecond;               // 0x20
 };
 
 extern Message* Attribute_default_instance_;   // 0x0000000141E0FB88
-sub_000000014122C650Res* sub_00000001411C4B00(int nField, Value_1411C8110* pValue, sub_000000014122C650Res* pOut);   // 0x00000001411C4B00
-sub_000000014122C650Res* sub_0000000140713C40(int nField, void* pValue, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
+unsigned char* sub_00000001411C4B00(int nField, const Field2_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411C4B00
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 
 // 0x00000001411C8110
 sub_000000014122C650Res* sub_00000001411C8110(Message* pThis, sub_000000014122C650Res* pOut)
 {
     if (pThis->nFirstByte & 1)
-        pOut = sub_0000000140713C40(1, pThis->pFirst, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pThis->pFirst, (uint8*)pOut));
     if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-        pOut = sub_00000001411C4B00(2, pThis->pSecond ? pThis->pSecond : Attribute_default_instance_->pSecond, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_00000001411C4B00(2, *(const Field2_1411ACBE0*)(pThis->pSecond ? pThis->pSecond : Attribute_default_instance_->pSecond), (unsigned char*)pOut));
     if (pThis->tInner.pNode && pThis->tInner.pNode->p8)
         return pThis->tInner.Get(pOut);
     return pOut;

@@ -121,9 +121,9 @@ static unsigned char* sub_0000000140713C40(int nField, const String_140713C40* p
     return pTarget + nSize;
 }
 
-struct Value_1411C02F0;
+struct IMessage;
 
-unsigned char* sub_00000001411C24E0(int nField, const Value_1411C02F0* pValue, unsigned char* pTarget);   // 0x00000001411C24E0
+unsigned char* sub_00000001411C24E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411C24E0
 
 struct Message_1411C02F0;
 extern Message_1411C02F0* g_0000000141E0FB38;   // 0x0000000141E0FB38
@@ -135,7 +135,7 @@ struct Message_1411C02F0
     Metadata_1411C02F0 tMetadata;   // 0x08
     union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
     int nCachedSize;                // 0x14
-    Value_1411C02F0* pSub;          // 0x18
+    IMessage* pSub;          // 0x18
     String_140713C40* pString;      // 0x20
     int nValue;                     // 0x28
 
@@ -151,7 +151,7 @@ struct Message_1411C02F0
 unsigned char* Message_1411C02F0::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_00000001411C24E0(1, pSub ? pSub : g_0000000141E0FB38->pSub, pTarget);
+        pTarget = sub_00000001411C24E0(1, (IMessage*)(pSub ? pSub : g_0000000141E0FB38->pSub), pTarget);
     if (HasBit(1))
         pTarget = sub_0000000140719C70(2, nValue, pTarget);
     if (HasBit(2))

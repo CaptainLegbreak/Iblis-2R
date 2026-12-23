@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -16,7 +18,9 @@ class CodedInput_14122C5C0;
 class Message_1411C22D0;
 bool sub_00000001411C22D0(CodedInput_14122C5C0* input, Message_1411C22D0* value);   // 0x00000001411C22D0
 
-void* sub_00000001411B4BC0(void* pThis);   // 0x00000001411B4BC0
+struct SubMessage_1411B4BC0;
+struct Message_1411B4BC0;
+SubMessage_1411B4BC0* sub_00000001411B4BC0(Message_1411B4BC0* pThis);   // 0x00000001411B4BC0
 
 class CodedInput_14122C5C0;
 class Message_1411A8550;
@@ -79,7 +83,7 @@ bool Object_1411B93B0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 2: {
         if (tag == 18) {
          parse_field2:
-          DO_(sub_00000001411ADFF0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_1411A8550*>(sub_00000001411B4BC0(this))));
+          DO_(sub_00000001411ADFF0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_1411A8550*>(((void*)sub_00000001411B4BC0((Message_1411B4BC0*)this)))));
         } else {
           goto handle_unusual;
         }

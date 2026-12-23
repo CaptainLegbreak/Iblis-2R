@@ -226,9 +226,9 @@ Value_141103540* sub_0000000141103540(Owner_141103540* pThis);   // 0x0000000141
 bool sub_00000001411AD4B0(CodedInput_14122C5C0* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
 struct Helper_0000000140C35770;
 struct Owner_0000000140C35770;
-struct Helper_0000000140C60AA0;
+struct Message_14118DE90;
 Helper_0000000140C35770* sub_0000000140C35770(Owner_0000000140C35770* pThis);   // 0x0000000140C35770
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 struct Helper_0000000141103660;
 struct Owner_0000000141103660;
 Helper_0000000141103660* sub_0000000141103660(Owner_0000000141103660* pThis);   // 0x0000000141103660
@@ -276,7 +276,7 @@ inline bool Message_1411F85A0::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_000000014118DE90(input, reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C35770(reinterpret_cast<Owner_0000000140C35770*>(this)))));
+                DO_(sub_000000014118DE90(input, reinterpret_cast<Message_14118DE90*>(sub_0000000140C35770(reinterpret_cast<Owner_0000000140C35770*>(this)))));
             }
             else
             {
@@ -290,7 +290,7 @@ inline bool Message_1411F85A0::MergePartialFromCodedStream(CodedInputStream* inp
             if (tag == 26)
             {
             parse_f3:
-                DO_(sub_000000014118DE90(input, reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000141103660(reinterpret_cast<Owner_0000000141103660*>(this)))));
+                DO_(sub_000000014118DE90(input, reinterpret_cast<Message_14118DE90*>(sub_0000000141103660(reinterpret_cast<Owner_0000000141103660*>(this)))));
             }
             else
             {

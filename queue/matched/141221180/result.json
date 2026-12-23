@@ -30,5 +30,17 @@
   "  data $LN50 -> 0x141221180 (431 bytes equal)",
   "  data $unwind$?MergeFrom@Message_0000000141221180@@QEAAXAEBU1@@Z -> 0x1418a1518 (20 bytes equal)",
   "  function Message_0000000141221180::MergeFrom -> 0x141221180 (431 bytes equal, 3 unwind entries)"
+ ],
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
  ]
 }

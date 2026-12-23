@@ -24,7 +24,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* sub_00000001411B75D0(void* pMemory);   // 0x00000001411B75D0
+struct sub_00000001411B75D0_Msg;
+sub_00000001411B75D0_Msg* sub_00000001411B75D0(sub_00000001411B75D0_Msg* m);   // 0x00000001411B75D0
 
 // 0x00000001411B7970
 void* sub_00000001411B7970()
@@ -32,7 +33,7 @@ void* sub_00000001411B7970()
     void* pMemory = GetAllocator()->Alloc(0x60, 0x10);
     if (pMemory)
     {
-        return sub_00000001411B75D0(pMemory);
+        return ((void*)sub_00000001411B75D0((sub_00000001411B75D0_Msg*)pMemory));
     }
     return nullptr;
 }

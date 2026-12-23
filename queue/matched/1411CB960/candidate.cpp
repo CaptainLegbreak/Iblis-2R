@@ -4,7 +4,8 @@ extern "C" void* memset(void*, int, unsigned long long);
 // string fields at the shared empty string and clears the plain fields.
 extern const char g_00000001417D4090[];   // 0x00000001417D4090
 
-void sub_0000000140713320();   // 0x0000000140713320
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58

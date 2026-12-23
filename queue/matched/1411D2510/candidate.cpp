@@ -32,7 +32,7 @@ struct Metadata_1411D2510
     unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
 };
 
-struct Sub_1411D2510;
+struct Message_1411ACBE0;
 
 struct RepeatedPtrFieldBase
 {
@@ -137,14 +137,14 @@ static unsigned char* sub_0000000140719C70(int nFieldNumber, int nValue, unsigne
 }
 
 
-unsigned char* sub_00000001411ACBE0(int nField, const Sub_1411D2510& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
+unsigned char* sub_00000001411ACBE0(int nField, const Message_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
 
 struct Message_1411D2510
 {
     void* pVtbl;
     Metadata_1411D2510 tMetadata;   // 0x08
     unsigned int nHasBits;   // 0x10
-    RepeatedPtrField<Sub_1411D2510> tItems;   // 0x18
+    RepeatedPtrField<Message_1411ACBE0> tItems;   // 0x18
     int nValue;   // 0x30
 
     bool has_value() const

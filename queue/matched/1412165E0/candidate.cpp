@@ -35,7 +35,10 @@ struct Object
 };
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-void sub_0000000140746DE0(void* pField);   // 0x0000000140746DE0
+struct Array_140746DE0
+{
+    ~Array_140746DE0();   // 0x0000000140746DE0
+};
 
 // Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
 // of the flags is set.
@@ -61,7 +64,7 @@ Object* sub_00000001412165E0(Object* pObject, unsigned int nFlags)
     }
     else
         pObject->pVtbl = g_00000001417DEFE0;
-    sub_0000000140746DE0(pObject->aField20);
+    ((Array_140746DE0*)(pObject->aField20))->~Array_140746DE0();
     sub_0000000140A7CCF0(&pObject->aMembers[0x0]);
     pObject->pVtbl = g_000000014176C5F0;
     if (nFlags & 1)

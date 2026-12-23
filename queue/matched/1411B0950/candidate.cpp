@@ -9,7 +9,7 @@
 
 class Message_141207290;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1411B4A40
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -17,14 +17,15 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_00000001411B4920(::google::protobuf::io::CodedInputStream* input, Message_141207290* value);   // 0x00000001411B4920
-Message_141207290* sub_00000001411B4A40(RepeatedPtrField_14015C740* pField);   // 0x00000001411B4A40
+struct Message_1411B4A40;
+Message_1411B4A40* sub_00000001411B4A40(RepeatedPtrField_1411B4A40* pField);   // 0x00000001411B4A40
 
 // the message whose vtable at slot 0 has 0x00000001411B07D0 (its deleting destructor)
 class Object_1411B07D0 : public ::google::protobuf::Message
 {
 public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_141207290* add_field3() { return sub_00000001411B4A40(&field3_); }
+    inline Message_141207290* add_field3() { return ((Message_141207290*)sub_00000001411B4A40(&field3_)); }
 
     Object_1411B07D0();
 
@@ -39,7 +40,7 @@ private:
     mutable int _cached_size_;
     ::google::protobuf::uint64 field1_;
     ::google::protobuf::uint64 field2_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_1411B4A40 field3_;
 };
 
 // 0x00000001411B0950

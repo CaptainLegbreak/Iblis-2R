@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -14,7 +16,10 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-void* Message_1411CB960(void* pObject);   // 0x00000001411CB960
+struct Message_1411CB960
+{
+    Message_1411CB960();   // 0x00000001411CB960
+};
 
 // Installs the default allocator on first use (inlined into each caller).
 inline IAllocator* GetAllocator()
@@ -34,7 +39,7 @@ void* sub_00000001411CBCD0()
     void* pMemory = GetAllocator()->Alloc(0x80, 16);
     if (pMemory)
     {
-        return Message_1411CB960(pMemory);
+        return ((void*)new (pMemory) Message_1411CB960());
     }
 
     return 0;

@@ -62,8 +62,11 @@ struct Message_14119CD90
     void Message_14119CD90::Clear();   // 0x000000014119CD90
 };
 
-struct Message_14073F9D0;
-void sub_000000014119E720(Message_14073F9D0* pMessage);   // 0x000000014119E720
+struct Message_14119E720;
+struct Message_14119E720
+{
+    void Clear();   // 0x000000014119E720
+};
 
 struct Message_1411E8900
 {
@@ -73,7 +76,7 @@ struct Message_1411E8900
     int nCachedSize;
     Message_140748E70* pChild0;
     Message_14073D910* pChild1;
-    Message_14073F9D0* pChild2;
+    Message_14119E720* pChild2;
 
     bool HasBit(int nBit) const
     {
@@ -93,7 +96,7 @@ void Message_1411E8900::Clear()
         if (HasBit(1) && pChild1)
             ((Message_14119CD90*)(pChild1))->Clear();
         if (HasBit(2) && pChild2)
-            sub_000000014119E720(pChild2);
+            pChild2->Clear();
     }
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknown.Clear();

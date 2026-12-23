@@ -1,8 +1,11 @@
 // Written by contrib/families/protobuf_mergefrom.py from the disassembly.
 
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
-struct List_1407245B0;
-void sub_000000014110CA40(List_1407245B0* pThis, const List_1407245B0* pOther);   // 0x000000014110CA40
+struct RepeatedPtrField_14110CA40;
+struct RepeatedPtrField_14110CA40
+{
+    void MergeFrom(const RepeatedPtrField_14110CA40& other);   // 0x000000014110CA40
+};
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -19,7 +22,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -106,7 +110,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -168,7 +172,7 @@ void Message_00000001411DAA00::MergeFrom(const Message_00000001411DAA00& from)
 {
 #line 734 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\recent_players_types.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    sub_000000014110CA40(reinterpret_cast<List_1407245B0*>(&this->field_20), reinterpret_cast<const List_1407245B0*>(&from.field_20));
+    (reinterpret_cast<RepeatedPtrField_14110CA40*>(&this->field_20))->MergeFrom(*(const RepeatedPtrField_14110CA40*)(reinterpret_cast<const RepeatedPtrField_14110CA40*>(&from.field_20)));
     if (from.has_bits & 0xffu)
     {
         if (from.has_bits & 1u)

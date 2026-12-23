@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -12,7 +14,7 @@ bool sub_00000001411ACDC0(::google::protobuf::io::CodedInputStream* input, Messa
 bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
 class Message_1411AC9B0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1411AE5D0
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -21,11 +23,12 @@ struct RepeatedPtrField_14015C740
 };
 bool sub_00000001411AC9B0(::google::protobuf::io::CodedInputStream* input, Message_1411AC9B0* value);   // 0x00000001411AC9B0
 class Sub_1411ACEE0_3;
-Sub_1411ACEE0_3* sub_0000000140C31730(RepeatedPtrField_14015C740* pField);   // 0x0000000140C31730
+Sub_1411ACEE0_3* sub_0000000140C31730(RepeatedPtrField_1411AE5D0* pField);   // 0x0000000140C31730
 // iblis: differs Sub_1411ACEE0_3 and Message_1411AC9B0 are one message: Add() makes what the reader reads
 class Message_14118E2B0;
 bool sub_000000014118E2B0(::google::protobuf::io::CodedInputStream* input, Message_14118E2B0* value);   // 0x000000014118E2B0
-Message_14118E2B0* sub_00000001411AE5D0(RepeatedPtrField_14015C740* pField);   // 0x00000001411AE5D0
+struct Message_1411AE5D0;
+Message_1411AE5D0* sub_00000001411AE5D0(RepeatedPtrField_1411AE5D0* pField);   // 0x00000001411AE5D0
 
 // the message whose vtable at slot 0 has 0x00000001411A24F0 (its deleting destructor)
 class Object_1411A24F0 : public ::google::protobuf::Message
@@ -44,7 +47,7 @@ public:
       return field2_;
     }
     inline Message_1411AC9B0* add_field4() { return reinterpret_cast<Message_1411AC9B0*>(sub_0000000140C31730(&field4_)); }
-    inline Message_14118E2B0* add_field6() { return sub_00000001411AE5D0(&field6_); }
+    inline Message_14118E2B0* add_field6() { return ((Message_14118E2B0*)sub_00000001411AE5D0(&field6_)); }
 
     Object_1411A24F0();
 
@@ -59,8 +62,8 @@ private:
     mutable int _cached_size_;
     Message_14119D6C0* field1_;
     ::google::protobuf::string* field2_;
-    RepeatedPtrField_14015C740 field4_;
-    RepeatedPtrField_14015C740 field6_;
+    RepeatedPtrField_1411AE5D0 field4_;
+    RepeatedPtrField_1411AE5D0 field6_;
     ::google::protobuf::uint32 field3_;
 };
 

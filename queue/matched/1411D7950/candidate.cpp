@@ -166,7 +166,7 @@ struct LogFinisher
 #define GOOGLE_DCHECK(EXPRESSION) \
     while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-struct Item_1411D7950;
+struct Message_1411ACBE0;
 
 struct RepeatedPtrFieldBase
 {
@@ -197,7 +197,7 @@ struct RepeatedPtrField : RepeatedPtrFieldBase
     }
 };
 
-unsigned char* sub_00000001411ACBE0(int nField, const Item_1411D7950& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
+unsigned char* sub_00000001411ACBE0(int nField, const Message_1411ACBE0& tMessage, unsigned char* pTarget);   // 0x00000001411ACBE0
 
 struct Message_1411D7950
 {
@@ -206,7 +206,7 @@ struct Message_1411D7950
     union { unsigned char nFirstByte; unsigned int nHasBits; }; // 0x10
     int nCachedSize;                                            // 0x14
     unsigned long long nFirst;                                  // 0x18
-    RepeatedPtrField<Item_1411D7950> tItems;                    // 0x20
+    RepeatedPtrField<Message_1411ACBE0> tItems;                    // 0x20
     char aPad30[8];                                             // 0x30
     int nSecond;                                                // 0x38
 
@@ -220,7 +220,7 @@ struct Message_1411D7950
         return tItems.size();
     }
 
-    const Item_1411D7950& items(int nIndex) const
+    const Message_1411ACBE0& items(int nIndex) const
     {
         return tItems.Get(nIndex);
     }

@@ -18,7 +18,7 @@ int WireFormatLite::MessageSizeNoVirtual<Message_141190A30>(const Message_141190
 }  // namespace protobuf
 }  // namespace google
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_141191D20
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -26,7 +26,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_0000000141190A30(::google::protobuf::io::CodedInputStream* input, Message_141190A30* value);   // 0x0000000141190A30
-Message_141190A30* sub_0000000141191D20(RepeatedPtrField_14015C740* pField);   // 0x0000000141191D20
+struct Message_141191D20;
+Message_141191D20* sub_0000000141191D20(RepeatedPtrField_141191D20* pField);   // 0x0000000141191D20
 class Message_141178960 : public ::google::protobuf::Message
 {
 public:
@@ -51,7 +52,7 @@ public:
     inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
     static Object_141219DB0* default_instance_;   // 0x0000000141E0FEF0
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_141190A30* add_field1() { return sub_0000000141191D20(&field1_); }
+    inline Message_141190A30* add_field1() { return ((Message_141190A30*)sub_0000000141191D20(&field1_)); }
     Message_141178960* mutable_field3();   // 0x000000014120B500
 
     Object_141219DB0();
@@ -65,7 +66,7 @@ private:
     ::google::protobuf::UnknownFieldSet _unknown_fields_;
     ::google::protobuf::uint32 _has_bits_[1];
     mutable int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
+    RepeatedPtrField_141191D20 field1_;
     ::google::protobuf::uint64 field2_;
     Message_141178960* field3_;
 };

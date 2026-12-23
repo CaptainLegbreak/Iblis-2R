@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -10,7 +12,9 @@
 #include "google/protobuf/wire_format.h"
 
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 bool sub_0000000140735EB0(int tag_size, ::google::protobuf::uint32 tag, ::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);   // 0x0000000140735EB0
 bool sub_0000000140736280(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* values);   // 0x0000000140736280
 class Message_1411AC9B0;
@@ -90,7 +94,7 @@ bool Object_14119F580::MergePartialFromCodedStream(::google::protobuf::io::Coded
       // optional Helper_0000000140C60AA0 field1 = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(input, mutable_field1()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
         } else {
           goto handle_unusual;
         }

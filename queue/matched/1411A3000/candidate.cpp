@@ -14,7 +14,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -101,7 +102,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -153,7 +154,7 @@ struct Default_141E0FA08
     static void* default_instance_;   // 0x0000000141E0FA08
 };
 
-struct List_1407245B0;
+struct RepeatedPtrField_14110CA40;
 struct Message_000000014119DB40;
 struct Message_140064D90;
 struct Message_140C60B30;
@@ -171,7 +172,10 @@ struct RepeatedPtrField_1411AC440
 void sub_0000000140064D90(Message_140064D90* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000140064D90
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
 Message_140C60B30* sub_0000000140C60B30(Owner_140C60B30* pThis);   // 0x0000000140C60B30
-void sub_000000014110CA40(List_1407245B0* pThis, const List_1407245B0* pOther);   // 0x000000014110CA40
+struct RepeatedPtrField_14110CA40
+{
+    void MergeFrom(const RepeatedPtrField_14110CA40& other);   // 0x000000014110CA40
+};
 
 struct Message_00000001411A3000
 {
@@ -200,7 +204,7 @@ void Message_00000001411A3000::MergeFrom(const Message_00000001411A3000& from)
 {
 #line 4001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\channel_types.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    sub_000000014110CA40((List_1407245B0*)&f_28, (const List_1407245B0*)&from.f_28);
+    ((RepeatedPtrField_14110CA40*)&f_28)->MergeFrom(*(const RepeatedPtrField_14110CA40*)((const RepeatedPtrField_14110CA40*)&from.f_28));
     ((RepeatedPtrField_1411AC440*)&f_40)->MergeFrom(*(const RepeatedPtrField_1411AC440*)&from.f_40);
     if (from.has_bits & 0xFFu)
     {

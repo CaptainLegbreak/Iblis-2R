@@ -50,7 +50,10 @@ struct UnknownFieldSet
     }
 };
 
-void sub_00000001411A54D0(void* pMessage);   // 0x00000001411A54D0
+struct Message_1411A54D0
+{
+    void Clear();   // 0x00000001411A54D0
+};
 
 struct Message_1411E2BC0
 {
@@ -67,7 +70,7 @@ struct Message_1411E2BC0
 void Message_1411E2BC0::Clear()
 {
     if ((nHasBits & 1) && pChild)
-        sub_00000001411A54D0(pChild);
+        ((Message_1411A54D0*)pChild)->Clear();
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknown.Clear();
 }

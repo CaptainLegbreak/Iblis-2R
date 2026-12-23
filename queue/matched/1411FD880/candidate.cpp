@@ -9,7 +9,9 @@
 #include "google/protobuf/wire_format.h"
 
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);   // 0x0000000140A6C3F0
 
 enum Object_1411FD6A0_Field4 {
@@ -78,7 +80,7 @@ bool Object_1411FD6A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       // optional Helper_0000000140C60AA0 field1 = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(input, mutable_field1()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
         } else {
           goto handle_unusual;
         }
@@ -90,7 +92,7 @@ bool Object_1411FD6A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       case 2: {
         if (tag == 18) {
          parse_field2:
-          DO_(sub_000000014118DE90(input, mutable_field2()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field2())));
         } else {
           goto handle_unusual;
         }

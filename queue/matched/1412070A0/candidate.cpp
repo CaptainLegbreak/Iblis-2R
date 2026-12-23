@@ -87,7 +87,10 @@ struct UnknownFieldSet_1412070A0
 };
 
 struct Message_14123FC90;
-void sub_000000014123FC90(Message_14123FC90* pThis);   // 0x000000014123FC90
+struct Message_14123FC90
+{
+    void Clear();   // 0x000000014123FC90
+};
 
 struct Child0_1412070A0
 {
@@ -109,7 +112,7 @@ struct Child0_1412070A0
         {
             nValue18 = 0;
             if (HasBit(1) && pChild)
-                sub_000000014123FC90(pChild);
+                pChild->Clear();
         }
         memset(aHasBits, 0, sizeof(aHasBits));
         tUnknown.Clear();

@@ -1,4 +1,5 @@
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern const char g_00000001417D9B70[];   // 0x00000001417D9B70
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
@@ -38,7 +39,7 @@ void sub_00000001411E5FD0(Message1411E5FD0* pMessage)
             pMessage->pSecond->DeletingDestructor(1);
         }
     }
-    sub_0000000140724520(pMessage->tFields);
+    sub_0000000140724520((Array_140724520*)pMessage->tFields);
     sub_0000000140A7CCF0(pMessage->tMetadata);
     pMessage->pVTable = g_000000014176C5F0;
 }

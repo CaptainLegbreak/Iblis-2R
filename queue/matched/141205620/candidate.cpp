@@ -35,7 +35,9 @@ extern Message* g_0000000141E0FE30;   // 0x0000000141E0FE30
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_000000014118E480(int nField, Value_1411B9F50* pValue, sub_000000014122C650Res* pOut);   // 0x000000014118E480
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
-sub_000000014122C650Res* sub_0000000140713C40(int nField, void* pValue, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 
 // 0x0000000141205620
 sub_000000014122C650Res* sub_0000000141205620(Message* pThis, sub_000000014122C650Res* pOut)
@@ -43,7 +45,7 @@ sub_000000014122C650Res* sub_0000000141205620(Message* pThis, sub_000000014122C6
     if (pThis->nFirstByte & 1)
         pOut = sub_000000014118E480(1, pThis->pFirst ? pThis->pFirst : g_0000000141E0FE30->pFirst, pOut);
     if ((unsigned char)(pThis->nHasBits >> 1) & 1)
-        pOut = sub_0000000140713C40(2, pThis->pSecond, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(2, *(const string*)pThis->pSecond, (uint8*)pOut));
     if (pThis->tInner.pNode && pThis->tInner.pNode->p8)
         return pThis->tInner.Get(pOut);
     return pOut;

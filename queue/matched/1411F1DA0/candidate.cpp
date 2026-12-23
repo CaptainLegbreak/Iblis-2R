@@ -219,10 +219,10 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_1411F1DA0;
-struct Helper_0000000140C60AA0;
+struct Message_14118DE90;
 struct Owner_0000000140C60AA0;
-Helper_0000000140C60AA0* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis);   // 0x0000000140C60AA0
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+Message_14118DE90* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis);   // 0x0000000140C60AA0
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 struct Helper_0000000140C35770;
 struct Owner_0000000140C35770;
 Helper_0000000140C35770* sub_0000000140C35770(Owner_0000000140C35770* pThis);   // 0x0000000140C35770
@@ -231,13 +231,13 @@ struct Owner_1411DC540;
 struct Message_1411AD4B0;
 Value_1411DC540* sub_00000001411DC540(Owner_1411DC540* pThis);   // 0x00000001411DC540
 bool sub_00000001411AD4B0(CodedInput_14122C5C0* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
-struct Sub_1411F1DA0_4;
+struct Message_1411F8A50;
 struct Message_1411F7E80;
-struct Repeated_1411F1DA0_4
+struct RepeatedPtrField_1411F8A50
 {
     void* aWords[3];
 };
-Sub_1411F1DA0_4* sub_00000001411F8A50(Repeated_1411F1DA0_4* pField);   // 0x00000001411F8A50
+Message_1411F8A50* sub_00000001411F8A50(RepeatedPtrField_1411F8A50* pField);   // 0x00000001411F8A50
 bool sub_00000001411F7E80(CodedInput_14122C5C0* input, Message_1411F7E80* value);   // 0x00000001411F7E80
 
 // A generated protobuf message (2.x).
@@ -247,10 +247,10 @@ struct Message_1411F1DA0
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Helper_0000000140C60AA0* pField1;   // 0x18
+    Message_14118DE90* pField1;   // 0x18
     Helper_0000000140C35770* pField2;   // 0x20
     Value_1411DC540* pField3;   // 0x28
-    Repeated_1411F1DA0_4 tField4;   // 0x30
+    RepeatedPtrField_1411F8A50 tField4;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };
@@ -285,7 +285,7 @@ bool Message_1411F1DA0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 18)
             {
             parse_f2:
-                DO_(sub_000000014118DE90(input, reinterpret_cast<Helper_0000000140C60AA0*>(sub_0000000140C35770(reinterpret_cast<Owner_0000000140C35770*>(this)))));
+                DO_(sub_000000014118DE90(input, reinterpret_cast<Message_14118DE90*>(sub_0000000140C35770(reinterpret_cast<Owner_0000000140C35770*>(this)))));
             }
             else
             {

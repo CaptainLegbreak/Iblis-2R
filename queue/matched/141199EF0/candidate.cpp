@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -24,7 +26,10 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* Object_1411A45F0(void* pMemory);   // 0x00000001411A45F0
+struct Object_1411A45F0
+{
+    Object_1411A45F0();   // 0x00000001411A45F0
+};
 
 struct Holder_141199EF0
 {
@@ -41,7 +46,7 @@ void* sub_0000000141199EF0(Holder_141199EF0* pThis)
     {
         pThis->nState = 0x6E;
         void* pMemory = GetAllocator()->Alloc(0x58, 0x10);
-        void* pObject = pMemory ? Object_1411A45F0(pMemory) : pMemory;
+        void* pObject = pMemory ? ((void*)new (pMemory) Object_1411A45F0()) : pMemory;
         pThis->pObject = pObject;
         return pObject;
     }

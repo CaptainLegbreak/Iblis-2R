@@ -3,7 +3,8 @@ extern Message* QueryRequest_default_instance_;   // 0x0000000141E0FF60
 extern char g_00000001417E0978[];   // 0x00000001417E0978
 extern char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-void sub_0000000140724520(void* pMember);   // 0x0000000140724520
+struct Array_140724520;
+void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 
 struct SubMessage
 {
@@ -30,7 +31,7 @@ void sub_000000014121F9C0(GeneratedMessage* __restrict pThis)
         delete pThis->pFirst;
         delete pThis->pSecond;
     }
-    sub_0000000140724520(&pThis->tString);
+    sub_0000000140724520((Array_140724520*)&pThis->tString);
     sub_0000000140A7CCF0(&pThis->pMetadata);
     pThis->pVtbl = g_000000014176C5F0;
 }
