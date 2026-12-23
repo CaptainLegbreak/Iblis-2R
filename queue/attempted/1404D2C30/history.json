@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001404D2C30: ours is 884 bytes, the original is 881",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:25:57Z",
+  "released": "2026-12-23 04:28:01Z",
+  "reason": "the code is equal but for registers and slots: the six values read first take rbx, rsi, rdi, r12, r14, r15 in load order in the original (+0x4F..+0xBF), and rbx/rsi/rdi are saved in the home slots where ours saves them in the frame (0x20 larger); the bound arguments sit at rsp+0x50, ours at rsp+0x48",
+  "compiles": 41,
+  "distance": 1001,
+  "last_problem": "sub_00000001404D2C30: ours is 891 bytes, the original is 881",
+  "best": true
  }
 ]

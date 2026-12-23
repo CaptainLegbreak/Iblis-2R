@@ -80,17 +80,14 @@ struct Callable_1404D2C30
 };
 struct Callback_1404D2C30
 {
-    union
-    {
-        unsigned long long nTagged;         // 0x00
-        char aStorage[0x28];
-    };
+    unsigned long long nTagged;             // 0x00
+    char aStorage2[0x20];                   // 0x08
 
     __forceinline Callback_1404D2C30(void (*pfnMember)(Panel_1404D2C30*, Owner*), const BoundArgs_1404D2C30& tArgs)
     {
-        Callable_1404D2C30* pCallable = reinterpret_cast<Callable_1404D2C30*>(aStorage);
-        pCallable->pVtbl = g_0000000141736420;
+        Callable_1404D2C30* pCallable = reinterpret_cast<Callable_1404D2C30*>(this);
         pCallable->pfnMember = pfnMember;
+        pCallable->pVtbl = g_0000000141736420;
         pCallable->tArgs = tArgs;
     }
     Callback_1404D2C30() {}
@@ -199,17 +196,18 @@ inline bool UI_IsPanelOpen(const char* szName)
     return pPanel && pPanel->bActive;
 }
 
-struct NameBuffer
+struct RawName
 {
-    char* pData;
-    unsigned long long nSize;
-    long long nCapacity;
-    char aBuffer[0x80];
+    void* aStorage[sizeof(FixedString<0x80>) / 8];
+
+    RawName() {}
 };
-struct NameTemp : NameBuffer
+inline RawName MakeRaw() { return RawName(); }
+inline Callback_1404D2C30 MakeCallback(Panel_1404D2C30* pThis)
 {
-};
-inline FixedString<0x80>& ConstructName(FixedString<0x80>* pString, const StringView& tText)
+    return Callback_1404D2C30(sub_00000001404D3480, BoundArgs_1404D2C30(pThis));
+}
+inline FixedString<0x80>& ConstructName(void* pString, const StringView& tText)
 {
     return *reinterpret_cast<FixedString<0x80>*>(sub_00000001404D4AF0(reinterpret_cast<String_1404D4AF0*>(pString), reinterpret_cast<const StringView_1404D4AF0*>(&tText)));
 }
@@ -252,9 +250,9 @@ void sub_00000001404D2C30(Panel_1404D2C30* pThis, int nTemplate, int nMaxPlayers
     tRequest.n237 = static_cast<unsigned char>(sub_0000000140823E40(sub_00000001401D6750()));
     tRequest.tRegion.Assign(g_0000000141D67E2B);
     tRequest.n350 = n228;
-    NameTemp tName;
     {
-        FixedString<0x80>& tText = ConstructName(reinterpret_cast<FixedString<0x80>*>(&tName), *pName);
+        RawName&& tRaw = RawName();
+        FixedString<0x80>& tText = ConstructName(&tRaw, *pName);
         tRequest.tName = tText;
         tText.~FixedString<0x80>();
     }
