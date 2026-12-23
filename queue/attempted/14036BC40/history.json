@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:28:21Z",
+  "released": "2026-12-23 23:47:42Z",
+  "reason": "logic complete; pRoom/nY swapped between r14 and r15, one store of the spawn arguments in another place",
+  "compiles": 21,
+  "distance": 1009,
+  "last_problem": "sub_000000014036BC40: ours is 815 bytes, the original is 765",
+  "best": true
+ }
+]
