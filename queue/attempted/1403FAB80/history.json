@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:57:56Z",
+  "released": "2026-12-23 23:02:29Z",
+  "reason": "DIFF 948 vs 950: whole logic in place; the null class id stays a lea from the null unit register (NOTES.md)",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_00000001403FAB80+0x66: sub_00000001400DD730 is marked 0x1400dd730 but the original uses 0x16b8493ea. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]
