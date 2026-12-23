@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_000000014016CD10: ours is 187 bytes, the original is 180",
   "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:59:19Z",
+  "released": "2026-12-23 23:00:52Z",
+  "reason": "still block placement only: the image keeps the shared `xor eax,eax; jmp` zero right after the attached-list null test, and every other failing path jumps into it; ours places it last whatever the form. Tried this session: early returns in each order, a positive count test, a separate attached-flag helper, ternaries, a helper returning the active list. Looks like profile-guided placement.",
+  "compiles": 9,
+  "distance": 1007,
+  "last_problem": "sub_000000014016CD10: ours is 187 bytes, the original is 180"
  }
 ]
