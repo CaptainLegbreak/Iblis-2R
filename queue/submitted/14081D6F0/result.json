@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081D6F0",
+ "target": "sub_000000014081D6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ListHead_14081D6F0::Init"
+ ],
+ "functions_verified": [
+  "0x000000014081D6F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9d",
+   "callee": "0x000000014081DA30",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], ebp",
+   "bytes": "896c2420"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4cfaf6372cbd135a371b9963d42c5b662851ea2bc3c83398cc999e91637c87e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:18:18",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 6,
+ "history": []
+}
