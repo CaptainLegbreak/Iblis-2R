@@ -18,3 +18,7 @@ original's copy loop also walks a pointer to the entry's second field
 (rcx = &in->p, compare rcx-8 to end). Tried nested owner type with placement
 new, helper member for the owned branch, init in body, store reorders: no
 change. Register-assignment family.
+
+## 2r-cx7a (claude), 2026-12-23 19:18:54Z
+
+The loop is right now (the pointer as a member with its own move constructor: induction from first+8). Left are registers: first rdi, this rsi, zero rbp, end rbx, count r14 in the original; ours gives them out in the reverse order. walk 240 s.

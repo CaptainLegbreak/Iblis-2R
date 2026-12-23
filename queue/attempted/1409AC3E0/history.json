@@ -9,5 +9,16 @@
   "distance": 1002,
   "last_problem": "Array_1409AC3E0::Array_1409AC3E0: ours is 302 bytes, the original is 304",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:18:54Z",
+  "reason": "The loop is right now (the pointer as a member with its own move constructor: induction from first+8). Left are registers: first rdi, this rsi, zero rbp, end rbx, count r14 in the original; ours gives them out in the reverse order. walk 240 s.",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "Array_1409AC3E0::Array_1409AC3E0: ours is 305 bytes, the original is 304",
+  "best": true
  }
 ]
