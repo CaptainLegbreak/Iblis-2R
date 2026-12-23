@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:40:37Z",
+  "released": "2026-12-23 22:45:07Z",
+  "reason": "allocate-and-construct (0x700 bytes, base ctor 0x1401F2DD0, vtable 0x1417224A0): layout settled in the best source (members 0x5E0..0x638 with a gap at 0x614, then inline texts of 64, 32 and 16 bytes at 0x640, 0x698, 0x6D0, capacities 0x3F, 0x1F, 0x10). Left: store order. The original writes 0x618 and 0x61C before the vtable and then the members in declaration order with the texts last; ours writes the texts first and sinks the member stores after `mov rax,rbx`, with NSDMI or ctor-body assignments alike. A placement new without the ternary drops the null check.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014021F2A0: ours is 361 bytes, the original is 365",
+  "best": true
+ }
+]
