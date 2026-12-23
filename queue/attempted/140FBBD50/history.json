@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 23:58:01Z",
+  "released": "2026-12-23 00:40:37Z",
+  "reason": "every line equal except rsi and rdi swapped (class and last member); source in handoff/lane11-files/classinfo/140FBBD50-close.cpp",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_0000000140FBBD50: ours is 1461 bytes, the original is 1454",
+  "best": true
+ }
+]
