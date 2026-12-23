@@ -1,4 +1,5 @@
 #include "D2Assert.h"
+#include "D2R/SkillLevel.h"
 
 struct D2SkillsTxt
 {
@@ -46,12 +47,7 @@ static __forceinline int GetSkillLevel(Unit* pUnit, D2SkillStrc* pSkill)
     if (pSkill->nOwnerGUID == -1)
         nLevel += sub_0000000140292180(pUnit, pSkill, false);
     D2_ASSERT(pUnit->tableIndex >= 1 && pUnit->tableIndex <= 3);
-    int* pMax = g_aDataTables[pUnit->tableIndex].pDataTables->pLimit_1500;
-    int nResult = nLevel > 0 ? nLevel : 0;
-    if (nResult < *pMax)
-        return nResult;
-    // non-original: volatile read, keeps the original's second load behind the branch
-    return *(int volatile*)pMax;
+    return SKILLS_CapSkillLevel(nLevel, g_aDataTables[pUnit->tableIndex].pDataTables);
 }
 
 // 0x00000001404BFA00
