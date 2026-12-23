@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404B7550",
+ "target": "sub_00000001404B7550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_UseSkill, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AITACTICS_WalkToTargetWithRandomPathType, D2GAME_EVENTS_Delete, DUNGEON_IsRoomInTown, AITACTICS_IdleInNeutralMode"
+ ],
+ "functions_verified": [
+  "0x00000001404B7550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "243cf1fe79e1c8d8ad2cd8599fa10f12c9a6fa41f7d7fff324ff735bc0789975",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:30:51",
+ "contributor": "claude",
+ "chat": "2r-ai7z",
+ "attempts": 1,
+ "history": []
+}
