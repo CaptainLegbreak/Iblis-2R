@@ -458,10 +458,7 @@ inline void CopyText(String_140035890& tTo, const String_140035890& tFrom)
 }
 inline bool IsIdle()
 {
-    bool bIdle;
-    bIdle = !g_0000000141E267F0;
-    _ReadWriteBarrier();
-    return bIdle;
+    return !g_0000000141E267F0;
 }
 inline bool IsModalOpen()
 {
@@ -480,13 +477,22 @@ inline void Release(SharedReply*& pReply)
     pReply = nullptr;
 }
 
+inline bool IsReady(const Panel_140D44A00* pThis)
+{
+    if (!pThis->pLoading || !pThis->pLoading->bOpen)
+        return false;
+    if (!sub_00000001405F2870() || g_0000000141E16BB0 <= 1)
+        return false;
+    return IsIdle();
+}
+
 // Keeps the character creation panel up to date: the loading screen, the name that was typed, the server's answer and
 // the ladder option.
 // 0x0000000140D44A00
 void sub_0000000140D44A00(Panel_140D44A00* pThis)
 {
     Widget* pRoot = reinterpret_cast<Widget*>(pThis);
-    if (pThis->pLoading && pThis->pLoading->bOpen && sub_00000001405F2870() && g_0000000141E16BB0 > 1 && IsIdle())
+    if (IsReady(pThis))
     {
         Widget* pLoading = pThis->pLoading;
         g_0000000141EFC158 = 0;

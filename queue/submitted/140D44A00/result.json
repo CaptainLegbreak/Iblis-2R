@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D44A00",
+ "target": "sub_0000000140D44A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Load_barrier, Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, AssignText, UI_GetPanel, Block_1404CAB30::~Block_1404CAB30, Reply::~Reply, Reply::Reply, std::E$00::?$_Atomic_storage::load, Finished::Finished, Finished::~Finished, MovedReply::MovedReply, MovedReply::~MovedReply, CallableBase::CallableBase, Callable::Callable, UI_CastWidget, SetDisabled, UpdateChildren, CopyText, IsIdle, IsModalOpen, Release, IsReady, ?0UFinished, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140D44A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b857250d8168fc994e7c534a64f6d9ffdaf0d3b73264b51ea1d78b25f4ee17e6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:34:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 8,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:22:45",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because of `_ReadWriteBarrier()` in its own helper IsIdle. That isn't allowed in the target or in a helper written for it, labelled or not, because it only steers the compiler. Also give the address of a locked write to the byte at +0x2A next t",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
