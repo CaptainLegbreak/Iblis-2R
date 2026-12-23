@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B6C30",
+ "target": "sub_00000001403B6C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetUnitType, GetUnitId, GetUnitGuid"
+ ],
+ "functions_verified": [
+  "0x00000001403B6C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0977a8ed306bba46955bac46367df3a9bbd6641965e0309ffa05a04ffb382547",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:11:42",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:04:15",
+   "released": "2026-12-17 11:06:55",
+   "reason": "Three honest identity-model probes184/186 vs194; native immediate field publication and same-slot8B copy phase absent. Special event14 and regular dispatcher shape recovered; original identity type unknown.",
+   "compiles": 3,
+   "distance": 1008,
+   "last_problem": "sub_00000001403B6C30: ours is 184 bytes, the original is 194",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

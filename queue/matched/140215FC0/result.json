@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140215FC0",
+ "target": "INV_AppendAttackSpeed",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1401EB9D0::StringView_1401EB9D0, D2LANG_GetStringFromTblIndex, INV_CopyText"
+ ],
+ "functions_verified": [
+  "0x0000000140215FC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0166ea5cb704cc8ddbaa090ed4da09b825624982ae3092047ba4380f23a5f6cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:25:33",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

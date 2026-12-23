@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B4DD0",
+ "target": "sub_00000001403B4DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpawnArgs_140430680::SpawnArgs_140430680, GetX, GetY, GetPath, GetPathTarget, DATATBLS_GetDataTables, CheckState, GetAiControl, SetOwner, GetUnitType, GetUnitId, EVENT_DeleteEvent, SpawnMonster"
+ ],
+ "functions_verified": [
+  "0x00000001403B4750",
+  "0x00000001403B4DD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xec",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4750"
+  },
+  {
+   "at": "+0x112",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403B4750"
+  },
+  {
+   "at": "+0x294",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ba",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d18661aed81e62aae1ec120797f0c86d6625a9a9e77e1f71a119ae676dbe750",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:22:11",
+ "contributor": "claude",
+ "chat": "2r-l17k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

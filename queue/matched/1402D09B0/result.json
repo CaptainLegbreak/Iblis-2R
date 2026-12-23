@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402D09B0",
+ "target": "ITEMMODS_UpdateFullSetBoni",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_GetItemQuality, ITEMMODS_GetSetItemsCountFromMask, ITEMMODS_IsPropertySet"
+ ],
+ "functions_verified": [
+  "0x00000001402D09B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x123",
+   "callee": "0x00000001402CFC60",
+   "name": "",
+   "argument": 8,
+   "removed": "mov qword ptr [rsp + 0x38], 1",
+   "bytes": "48c744243801000000"
+  },
+  {
+   "at": "+0x19b",
+   "callee": "0x00000001402CFC60",
+   "name": "",
+   "argument": 8,
+   "removed": "mov qword ptr [rsp + 0x38], 1",
+   "bytes": "48c744243801000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "756f16f0b5dba0ee506a86b2e2d5309aa79aac34fa0508e2147838cd01b2a811",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:16:23",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

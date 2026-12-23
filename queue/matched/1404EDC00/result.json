@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404EDC00",
+ "target": "Owner_1404EDC00::Refresh",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SetHidden_1404EDC00"
+ ],
+ "functions_verified": [
+  "0x00000001404EDC00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e4f698d3fb181db126aa9b6fbcb8d34c5820485a8711234252b62b747520778f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:00:14",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "2026-12-14 15:11:01",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403780F0",
+ "target": "SUNIT_CreatePresetUnit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DRLGROOM_GetLevelId, DUNGEON_GetLevelIdFromRoom, OBJECTS_SpawnPresetObject"
+ ],
+ "functions_verified": [
+  "0x00000001403780F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e6ceff02569c8da787d58f07ad7cdaa511841867720cd3e9398a8ae0ca25c0e0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:46:42",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140560CA0",
+ "target": "sub_0000000140560CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_14051EDB0::Inner_14051EDB0, Inner_14051EDB0::~Inner_14051EDB0, Optional::Optional, Optional::~Optional, Record_1405BB400::~Record_1405BB400, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], URecord_1405BB400::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, Storage_140560CA0::Get, EmplaceOrReplace, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, forward, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140560CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e1eb95a2e533773480e7f13e51df32751b16314615ad3ca96eb730416d224f8b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 17:54:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402CE030",
+ "target": "ITEMMODS_AssignAllResist",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402CE030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18a, +0x1bd, +0x1f0, +0x223",
+   "callee": "0x00000001402CDA70",
+   "name": "sub_00000001402CDA70",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x255",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2e4dec23976391f093b9a03c11057d40cc718c4d0f42cebcd9f1d8dd8f8aa840",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:06:12",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

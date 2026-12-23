@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404A2060",
+ "target": "sub_00000001404A2060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetXPosition, UNITS_GetYPosition, UNITS_IsDead, ReadOnce, STATLIST_GetLife"
+ ],
+ "functions_verified": [
+  "0x00000001404A2060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d7b13961414dad9b1267ab06a07da9388ea12816efb11804da6be67246b7a58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 16:48:06",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 22:55:33",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source ",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

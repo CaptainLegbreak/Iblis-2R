@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402352A0",
+ "target": "sub_00000001402352A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsUpper, Lower, IsSpace, CompareFront"
+ ],
+ "functions_verified": [
+  "0x00000001402352A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3e092ed61f16654930a6bc01ebffb64686a97f80fdb3d3d85e38b72e4a62315",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:58:24",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 13,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

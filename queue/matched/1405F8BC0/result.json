@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405F8BC0",
+ "target": "sub_00000001405F8BC0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405F8BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0cf853aef1382f782cfe7bf84ccc7f5dee17917847fb1aa2afc00b21618ff67d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:22:02",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:38:01",
+   "released": "2026-12-17 06:41:03",
+   "reason": "Four payload/reset/link boundary variants164/native166, broader self/kind/zero register roles and link-rebase schedule. Switch semantics exact, no fake unused arg.",
+   "compiles": 4,
+   "distance": 133,
+   "last_problem": "sub_00000001405F8BC0: ours ends after 164 bytes, but the original continues (next byte eb)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

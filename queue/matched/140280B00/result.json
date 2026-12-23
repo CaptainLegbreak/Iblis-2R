@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140280B00",
+ "target": "sub_0000000140280B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Sequence::At"
+ ],
+ "functions_verified": [
+  "0x0000000140280B00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x95",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xbb",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55a0c3db3884abf788724e18cd315746eb459bd3279e1ceb93460bf0d4c10b10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:25:30",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:31:38",
+   "released": "2026-12-17 07:36:28",
+   "reason": "Four probes218raw204norm/native203: afterexactprefix nativeSHL32/SAR32/MOVSXD vsoursSHL32/MOVSXD/SAR64 plusframes/rowregswap. True24bitfield, explicit unsignedshift cast, At(int)/constref boundaries inert. No bogus negativeguard.",
+   "compiles": 4,
+   "distance": 1015,
+   "last_problem": "sub_0000000140280B00: ours is 218 bytes, the original is 203",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

@@ -1,0 +1,85 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EBE00",
+ "target": "OBJECTS_OperateFunction_WeaponRack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, Type, Coords"
+ ],
+ "functions_verified": [
+  "0x00000001403EBE00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x96",
+   "callee": "0x000000014032CB20",
+   "name": "",
+   "argument": 4,
+   "removed": "mov r9d, 0xffffffff",
+   "bytes": "41b9ffffffff"
+  },
+  {
+   "at": "+0xa8",
+   "callee": "0x000000014032CB20",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], ebp",
+   "bytes": "896c2420"
+  },
+  {
+   "at": "+0xf0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x116",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "179feeee18def6ebd8663eeb266f5eeeaa05447e9459a016155ddcdc39c5bf57",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:55:38",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 21:56:22",
+   "released": "2026-12-18 21:59:34",
+   "reason": "Fullprimary293/native284 after2probes. Fullsix DropWeapon formals retained vsnativeunusedR9/stack20setup; broadzero/homephase, no argument omission or checkchanges.",
+   "compiles": 2,
+   "distance": 1023,
+   "last_problem": "OBJECTS_OperateFunction_WeaponRack: ours is 307 bytes, the original is 284",
+   "best": true
+  },
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-23 00:39:00Z",
+   "released": "2026-12-23 04:00:52Z",
+   "reason": "equal once 0x14032CB20 arguments 3 and 4 are in the dropped table (tested on a local copy); source in d2r/lane12/wip/1403EBE00.waits-arg.cpp. The twin 0x14032C900 has the same entry",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "OBJECTS_OperateFunction_WeaponRack: ours is 308 bytes, the original is 284",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140325CF0",
+ "target": "sub_0000000140325CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, ??_GString_140035890@@QEAAPEAXI@Z, Text_14008DF30::Text_14008DF30, Text_14008DF30::Text_14008DF30, Text_14008DF30::~Text_14008DF30, Result_14008DF30::Result_14008DF30, Result_14008DF30::Assign, Result_14008DF30::~Result_14008DF30, StringView_1401EB9D0::StringView_1401EB9D0, CountCharacters, IsSpace, Tagged14005F1C0::Tagged14005F1C0, Tagged14005F1C0::~Tagged14005F1C0, Tagged14005F1C0::Get, LOOTFILTER_HasInvalidCharacters, Localize, Localize, Localize"
+ ],
+ "functions_verified": [
+  "0x000000014013E060",
+  "0x0000000140325CF0",
+  "0x00000001415B37C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1ac",
+  "gave the guard read at +0x1bb the registers of the original",
+  "moved the static guard's initialiser inline at +0x1cd (54 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8ff47804f9808b63c9a73a4c0965afedafdc8a9398cd1943bfbd3319273a1df9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:31:14",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:03:21"
+}
