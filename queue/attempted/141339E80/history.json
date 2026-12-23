@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:34:46Z",
+  "released": "2026-12-23 23:22:09Z",
+  "reason": "same size (998), one difference: the bucket pointer is in rbx, the original has it in r13. The constant 0 for argument 0 of 0x140069FB0 (reviewed) is written. Tried: the bucket as a local, a reference, a one-member struct, find and insert as one or two inline functions; a 300 s random walk found nothing closer. An equivalent, not filed: tools/equiv.py stops at the empty string (??_C@_00CNPNBAHC@@ could be at 6 places)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "CommandRegistry::Register+0x28f: sub_0000000140069FB0 is marked 0x140069fb0 but the original uses 0xcc809fe5. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there"
+ }
+]
