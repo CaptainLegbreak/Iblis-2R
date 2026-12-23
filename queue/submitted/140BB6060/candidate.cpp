@@ -5,6 +5,7 @@ typedef HMENU__* HMENU;
 struct tagRECT { long left, top, right, bottom; };
 struct tagPOINT { long x, y; };
 struct tagSIZE { long cx, cy; };
+struct WindowSize : tagSIZE { WindowSize(long nWidth, long nHeight) { cx = nWidth; cy = nHeight; } };
 
 extern "C" __declspec(dllimport) long long __stdcall GetWindowLongPtrW(HWND hWnd, int nIndex);
 extern "C" __declspec(dllimport) long __stdcall GetWindowLongW(HWND hWnd, int nIndex);
@@ -32,16 +33,14 @@ struct WindowData_140BB6060
 // Resizes a windowed window so its client area is the given size, refreshes the cached client rectangle and, when
 // cursor clipping is on and the window is in front, clips the cursor to the clip rectangle.
 // 0x0000000140BB6060
-void sub_0000000140BB6060(HWND hWnd, tagSIZE tSize_p)
+void sub_0000000140BB6060(HWND hWnd, WindowSize tSize)
 {
-    tagSIZE tSize = tSize_p;
     if (((WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21))->bFullscreen != 0)
         return;
     unsigned long nStyle = GetWindowLongW(hWnd, -16);
     unsigned long nExStyle = GetWindowLongW(hWnd, -20);
-    int bMenu = GetMenu(hWnd) != 0;
-    const int* pSize = (const int*)&tSize;
-    tagRECT tRect = { 0, 0, pSize[0], pSize[1] };
+    long long bMenu = GetMenu(hWnd) != 0;
+    tagRECT tRect = { 0, 0, tSize.cx, tSize.cy };
     AdjustWindowRectEx(&tRect, nStyle, bMenu, nExStyle);
     SetWindowPos(hWnd, 0, 0, 0, tRect.right - tRect.left, tRect.bottom - tRect.top, 0xE);
     WindowData_140BB6060* pData = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
