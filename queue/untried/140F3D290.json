@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:51:24Z",
   "reason": "not attempted by 2r-fr7q (not a settings compare)"
+ },
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "time": "2026-12-23 05:33:28Z",
+  "reason": "1023 of 1023 B: only the last release of tNew differs (original: pointer in rdx, count in eax; ours rax, ecx). About 60 destructor, holder and load forms tried. Source: best.cpp"
  }
 ]
