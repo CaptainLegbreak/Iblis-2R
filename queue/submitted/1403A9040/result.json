@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403A9040",
+ "target": "sub_00000001403A9040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Release, Element_1403A9040::Element_1403A9040, CopyRange, Array_1403A9040::begin, Array_1403A9040::end, Array_1403A9040::CopyElements, Swap, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x00000001403A9040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf36c82e8e8f884e9dcdea1264054a42be240d4af406ba6dd73dd9e1766ff475",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:08:29",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
