@@ -4686,3 +4686,35 @@ More from the same evening:
 - **A pool picked by size**: an inline member with an early `return` per size (0x14081DE20). A table of slots behind a class with `operator[](unsigned int)` (0x1401CA540).
 - `class id == n` with an unsigned id, `const int n = Remaining(pUnit);` before the compare, and the getter that tests the unit type, then its data, in two separate `if`s settled the last
   registers in 0x140124770 and 0x1401189B0. Try C++14 and C++17 for each source.
+
+## The game's quicksort: one template, about 30 instances (2r-8osc, 2026-12-23)
+
+A function of 500 to 1,300 bytes that calls itself once, halves its third argument (`sar r, 1`) before that call, compares the range with
+32 elements at the top and has an insertion sort at its end is the string library's sort (first, last, depth, comparison). `0x140D5FAA0` is the
+plain example (median and heap sort are calls), `0x140853DB0` the one with both inlined (calls of a median of three and of the heap step).
+Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0, 0x140781EB0, 0x1408C35B0, 0x1408C37D0, 0x1408D42F0, 0x140A1B560,
+0x140B71D10, 0x140B745C0. Copy the source, change the entry type and the comparison. What decides the bytes:
+
+- **The four running pointers are set before the median is found**, so they live across that call in saved registers. Declared after it, everything shifts.
+- **`mov rcx, r12; add r12, n` before the swap with the left equal end**: `Swap(*Next(pLeftEqual), *pLeft)` with an inline `Next` (or a local copy, then the
+  increment, then the swap). Where the original reads through `[r12]` and adds later: `Swap(*pLeftEqual++, *pLeft)` (0x140A1B560).
+- **The pivot**: `T* const pPivot = pLast - 1` in most; when the original addresses it from the end again after the median, write `pLast[-1]` and `pLast - 1` each time.
+- **A swap that goes field by field** (`movzx`/`mov` pairs, no 8-byte `mov`): the entry is a pair; swap its members one after the other (0x1402970C0, 0x1408C37D0).
+- **Registers of a swapped 4- or 8-byte value the other way round**: `typedef int Entry` against `struct Entry { int n; }`. Both occur (0x1401B4B90 is the plain int,
+  0x140781EB0 the struct). The same for a string compare's two characters: a one-member struct for each first read (0x140853DB0, 0x140854CE0).
+- **The insertion sort's copy of a comparison with members**: the copy comes after the test for an empty range, so that test is outside: `else { if (pLast > pFirst) InsertionSort(...); }` (0x140A1B560).
+- **`lea r9, [the compare function]` at the recursion while the body calls that function directly**: the comparison is a function pointer that link-time code generation
+  resolved. The original still stores the unused argument in its home slot; 0x140781EB0 shows a labelled way to get that store, without which every stack slot moves.
+- `if (pLast > pFirst)` and not `pFirst < pLast` ahead of the insertion sort.
+
+## Taking registers and layout from the shape of small things (2r-8osc, 2026-12-23, sixth)
+
+- **`if (a || b) return false;` with a by-value argument to destroy, laid out at the end of the function**, where the original has it first: write two ifs, `if (!a) return false; if (!b) return false;` (0x140D5B4A0).
+- **`mov rbx, rsi` for "no count" beside a `lock cmpxchg` loop**: the temporary takes the count first and clears it when the last user is gone; then the object is read only if a count is left (0x140D5B4A0).
+- **A pointer stored before the old one is read**: read the old one through `T* const* const pp = &p;` (0x140D5B4A0, as in 0x1401ADFB0).
+- **An 80-byte entry cleared with five `movups` and then given only its string's pointer and capacity**: `new (memset(p, 0, sizeof(T))) T`, and a string constructor that sets only those two (0x140D590B0).
+- **`cmp rcx, r8; je` right after a search loop that already knows the answer**: the end is written out again (`p != list.pData + list.nCount`), not kept in a local (0x140D598B0).
+- **Two calls that differ in one constant and share their tail**: when ours becomes one call with `setne`, let one of them test its result (`if (r != 0) return r; return 0;`) (0x140D5A060).
+- **A global read between two groups of stores to an object**: the first group in an inline member that also reads the global and returns it (0x140D7ECE0).
+- **`jne` to the loop's end against `jne` over the call**: `continue;` against an `if` around it. An aligned listing hides this, since it drops branch targets (0x140D593E0).
+- **A slot of the stack shared by three small locals**, which our compiler keeps apart: one union for them (0x140D593E0).
