@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413328C0",
+ "target": "Values::sub_00000001413328C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String::String, String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetText, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, StringStream::StringStream, StringStream::SetVtable, StringStream::~StringStream, ??_GStringStream@@QEAAPEAXI@Z, ??_DStringStream@@QEAAXXZ, StreamRoom::Open, LengthOf, Map::Find, LookupKey::LookupKey, LookupKey::Free, ScopedLock::ScopedLock, ScopedLock::~ScopedLock"
+ ],
+ "functions_verified": [
+  "0x00000001413328C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x211",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "78a1458d179ddf4fe713d52e1556d2cfe404eb31f4df4d98bff8b45f2444c14a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:05:35",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
