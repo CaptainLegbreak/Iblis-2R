@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5CA60",
+ "target": "sub_0000000140D5CA60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_storage::load, Sound::IsReady, Sound::GetFirst, Sound::GetFormat, Sound::GetLength, EntryRef::IsEmpty, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140D5CA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "785bd27e6acf24fef7bf2bb632f9745c452cc6ee08bac5a92bb7eaa5ba1816b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:09:44",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

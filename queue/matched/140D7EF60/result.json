@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D7EF60",
+ "target": "sub_0000000140D7EF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains, Validate, GetState, GetNumDrivers, GetDriverInfo"
+ ],
+ "functions_verified": [
+  "0x0000000140D7EF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4051482fcab72921255fd8eb57d17d3bc9898935f126b8fec574c3af82cbb6e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:18:05",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

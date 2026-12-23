@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014137C2D0",
+ "target": "sub_000000014137C2D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, $00$0JIJGIA::_JU?$ratio::?$duration::count, ?0_J$0A, $00$0DLJKMKAA::_JU?$ratio::?$duration::count, $00$0DLJKMKAA::_JU?$ratio::?$duration::operator-=, ?0_J$0A, String_140035890::String_140035890, String_140035890::~String_140035890, Now_14137C2D0, ?0_JU?$ratio, IntArray_00000001402675C0::push_back, TextArray_14137C2D0::push_back, Address_141346120::~Address_141346120, duration_cast"
+ ],
+ "functions_verified": [
+  "0x000000014137C2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b5f8924794321678bc709d5fe2a372dc4703fb70e9c205f1ec7cdbd01a4214bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:19:36",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

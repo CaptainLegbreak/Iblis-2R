@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408D7550",
+ "target": "sub_00000001408D7550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Owned_1408D77E0::Owned_1408D77E0, Object_1408D77E0::Object_1408D77E0"
+ ],
+ "functions_verified": [
+  "0x00000001408D7550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e393c743d3434ba7b5f5d0e5b312736a9d63c94dad7459c08882864ec0e6412d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:08:31",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:13:37",
+   "released": "2026-12-17 06:16:28",
+   "reason": "Five grounded104B move-range probes; closest162/native165, source whole-value cursor RCX/R9 versus native ownership-field RAX/RCX, alignment differs. Placement lifetime retained.",
+   "compiles": 5,
+   "distance": 157,
+   "last_problem": "sub_00000001408D7550: ours ends after 162 bytes, but the original continues (next byte 8b)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

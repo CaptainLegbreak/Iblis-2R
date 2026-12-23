@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139FF70",
+ "target": "Owner_14139FF70::sub_000000014139FF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FreeText, String_140088E90::String_140088E90, String_140088E90::~String_140088E90, Range_14139FF70::Range_14139FF70, Entry_14139FF70::Entry_14139FF70, Entry_14139FF70::operator=, Entry_14139FF70::Entry_14139FF70, Entry_14139FF70::~Entry_14139FF70, Hash_14139FF70, Map_14139FF70::Get"
+ ],
+ "functions_verified": [
+  "0x000000014139FF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "99ae489453f9613634a6e7edadd0f8ed8f21b7af8cd28dc0f8344b193f5c41fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:23:49",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

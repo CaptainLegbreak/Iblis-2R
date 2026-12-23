@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5CF90",
+ "target": "sub_0000000140D5CF90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_storage::load, EntryRef::IsEmpty, Clamp, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140D5CF90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "68a912e2d26cb0a46b29c3d4168371701794dbdd5e114f347e32bab23706ed2b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:14:35",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:26:28Z",
+   "released": "2026-12-22 11:36:36Z",
+   "reason": "Logic matches, registers differ: for a live handle (as 0x140D5CF00), copies the eight info floats to the state at +0x80, clamps each to 0..5 (a std::clamp-style reference clamp only when out of range), sets 0x800 or 0x400 in +0xA4 and +0xA8 by the bool, then tail-calls 0x140D593E0(source, handle, false). The image moves the handle to r10 and the source to r11 at entry and keeps the bool in r9; ours needs r9 for the expiry flag, so it moves the bool to r11 and the source to rbx (a push). Tried both expiry forms, pointer and range loops, a flag local, char/bool argument types (vary, 24 variants).",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_0000000140D5CF90: ours ends after 219 bytes, but the original continues (next byte ba)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

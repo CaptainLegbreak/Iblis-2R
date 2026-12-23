@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141331B80",
+ "target": "sub_0000000141331B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release, String_14005CCC0::~String_14005CCC0, ??_GString_14005CCC0@@QEAAPEAXI@Z, Swap, CopyRange, DestroyRange, Array_141331B80::begin, Array_141331B80::end, Array_141331B80::CopyElements, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x0000000141331B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1edcc31a51e60408d3170682c116342f0a8798c9fb12163b36293a92d7e9a816",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:08:28",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

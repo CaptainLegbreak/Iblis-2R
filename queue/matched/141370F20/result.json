@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141370F20",
+ "target": "sub_0000000141370F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Guard_141370F20::Guard_141370F20, Guard_141370F20::~Guard_141370F20, Callback_141370F20::~Callback_141370F20, Service_141370F20::Find, Service_141370F20::GetLock, Text_141370F20::Text_141370F20, Text_141370F20::~Text_141370F20, RepeatedPtrField_141370F20::RepeatedPtrField_141370F20, RepeatedPtrField_141370F20::~RepeatedPtrField_141370F20, Base_141370F20::~Base_141370F20, Base_141370F20::Base_141370F20, Request_141370F20::Request_141370F20, Request_141370F20::~Request_141370F20, Request_141370F20::SetKey, Request_141370F20::AddItem, ImplBase_141370F20::ImplBase_141370F20, Impl_141370F20::Impl_141370F20, Callback2_141370F20::Callback2_141370F20, Callback2_141370F20::~Callback2_141370F20"
+ ],
+ "functions_verified": [
+  "0x0000000141370F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9275cf845c492dd3aed733a0ed1ee1bdd39df35b5dd60414b03d5705917e4859",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:02:37",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

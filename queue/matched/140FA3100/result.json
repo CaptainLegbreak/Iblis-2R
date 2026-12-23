@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA3100",
+ "target": "Object_140FA3100::SetInnerRadius",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Object_140FA3100::SetByIndex, Index_140FA3100"
+ ],
+ "functions_verified": [
+  "0x0000000140FA3100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1b",
+  "moved the static guard's initialiser inline at +0x38 (69 bytes)",
+  "the instructions around the TLS read put in the image's order (2 instructions at +0x1b): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cfa1ad3a3b6a65ff5769c0f2f94b7301aad6c2d25b34c4810642ec2f8ce1d864",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:10:58",
+ "contributor": "claude",
+ "chat": "2r-l20v",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 05:47:39Z",
+   "released": "2026-12-22 05:51:04Z",
+   "reason": "Reads the \"InnerRadius\" property: static index = FA33F0({\"InnerRadius\",11}) (thread-safe static g_141F7198C), then 7F65C0(this, this->GetClass()(slot 0x28)->props(+0x30)[index], value) != 0. With the index read through an inline getter before the vcall the main path matches the image (rdi/rsi/rbx); what is left is the guard prologue after the PGO pass: our TLS/epoch setup order (mov ecx,epoch after mov rsi,rdx) differs from the image's (mov ecx,0x18 before), and match.py reports the epoch reloc at +0x1f. Probably tools/pgo.py territory.",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x1b; moved the static guard's initialiser inline at +0x38 (69 bytes)): sub_0000000140FA3100+0x1f: _Init_thread_epoch is marked 0x14182cc88 but the original uses 0x2340e1470",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D5D090",
+ "target": "sub_0000000140D5D090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_storage::load, EntryRef::IsEmpty, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140D5D090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8403a06933213cd2954ad2f0534cc603c9439933d53784062bce8cfbb60680bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:14:51",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:45:33Z",
+   "released": "2026-12-22 11:48:57Z",
+   "reason": "3 bytes off: the original moves the owner (rcx) into r8 after moving the output pointer to rdi; ours picks r9. Everything else is equal (volatile use count makes the reference reload after the expired check; eight int outputs of 0x140D7FF60 in a 32-byte local; copies through +0x80). Tried a dummy 4th parameter and a member-function form.",
+   "compiles": 5,
+   "distance": 3,
+   "last_problem": "sub_0000000140D5D090: 3 byte(s) differ, first at +0x24: ours c9 48 85 c0 0f 84 be 00 / original c1 48 85 c0 0f 84 be 00",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

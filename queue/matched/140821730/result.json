@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140821730",
+ "target": "Deque_140821730::Free",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_140821730::operator*, Iterator_140821730::operator++, Iterator_140821730::operator!="
+ ],
+ "functions_verified": [
+  "0x0000000140821730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fb0fc489dc50b163b4f06a4aed57af6a6f3d721aa890b8f0257571ab17334866",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:23:47",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 21:16:45",
+   "released": "2026-12-19 21:18:38",
+   "reason": "same instructions; rsi and rdi swapped",
+   "compiles": 5,
+   "distance": 69,
+   "last_problem": "Deque_140821730::~Deque_140821730: 69 byte(s) differ, first at +0x15: ours f9 48 8b 71 18 48 03 f3 / original f1 48 8b 79 18 48 03 fb",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

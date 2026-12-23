@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136D2B0",
+ "target": "sub_000000014136D2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, operator new, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, String_140035890::operator=, Lambda_14136D2B0::Lambda_14136D2B0, Lambda_14136D2B0::~Lambda_14136D2B0, CallableBase_14136D2B0::CallableBase_14136D2B0, Callable_14136D2B0::Callable_14136D2B0, Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::~Payload_1413832F0, Base_14136D2B0::Base_14136D2B0, Request_14136D2B0::Text::Text, Request_14136D2B0::Request_14136D2B0, Request_14136D2B0::SetName, Make_14136D2B0"
+ ],
+ "functions_verified": [
+  "0x000000014136D2B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6241287cb2323d6199b7b1d34fae89a07d1a2d538f3a1c40bf7caf065996e995",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:19:36",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

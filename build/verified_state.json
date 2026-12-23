@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-23 20:00:40",
+ "time": "2026-12-23 20:26:47",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -80,9 +80,9 @@
   "tools/pbserialize.py": "3f4ad8fc280923739d67dd2b8703b808004366bba360918bee6b56f0ab1abca0",
   "tools/pbsize.py": "fb728a7e31f672cb9a8be3dfede6704d6b826a09d7a230bf0d02941ccaf7f809",
   "tools/pbtoarray.py": "d477cb02f25acba5113860aa59e14d93d0c096abf7e6437a4e4af69d0cad20c8",
-  "tools/pgo.py": "fd569a91d58d95c9a11830625fe64146e72ecb471e6270ca09173e1e4aabc2ce",
+  "tools/pgo.py": "f31af192c31ed148d2a93ac8b603b738fbcf302eff88af4e41776527cf4f94ef",
   "tools/pgo_droppedtest.py": "d2c6872a301c0280d4f2560a51593115330a45d55425d977225259b9764fd997",
-  "tools/pgo_guardtest.py": "7069ad316a97d01ccfe20522646f6b0bc65d2a6c7512f39e87e93124fa2fdac4",
+  "tools/pgo_guardtest.py": "04f29328ad6a1a62c59de06f005b6c91144406208f0195685b86c0718dadfe3a",
   "tools/pgodiag.py": "0221422e72f671f56142a5cd6d10dee17c657eb48d03953dc9fc4854877d542d",
   "tools/port93847.py": "f490090bc089be2bb45eca71d2d7e437c17f3b909edfd369579b29ed4503e8c4",
   "tools/proto_sources.py": "99efce292e11633b8179f1a517ba1a8f51736c8d0ba6adab3799ad8e0fb3d601",

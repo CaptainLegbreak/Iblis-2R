@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014015BEE0",
+ "target": "sub_000000014015BEE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Unregister, Register, Unregister, Register"
+ ],
+ "functions_verified": [
+  "0x000000014015BEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2afb9ae41f207ffeb4040f17d09d0a8b9278d7a8cf989c1f3719d386210805bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:12:32",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

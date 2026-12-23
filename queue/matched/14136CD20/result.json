@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136CD20",
+ "target": "sub_000000014136CD20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LiteString_14136CD20::LiteString_14136CD20, LiteString_14136CD20::~LiteString_14136CD20, Message_14136CD20::Message_14136CD20, Message_14136CD20::~Message_14136CD20, ReplyRef_14136CD20::Get, Callback_14136CD20::Get, Callback_14136CD20::Reset, Callback_14136CD20::Call, Callback_14136CD20::~Callback_14136CD20, Callback_14136CD20::operator=, EmptyCallback_14136CD20::EmptyCallback_14136CD20, EmptyCallback_14136CD20::~EmptyCallback_14136CD20, State_14136CD20::CopyFrom, State2_14136CD20::State2_14136CD20, State2_14136CD20::~State2_14136CD20, Text_14136CD20::clear"
+ ],
+ "functions_verified": [
+  "0x000000014136CD20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5cc296567a8b6a853b335fbee42adee23d3152259e17f1a0899314bd9f0eef26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:19:10",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}
