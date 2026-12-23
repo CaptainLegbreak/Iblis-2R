@@ -1,3 +1,4 @@
+// argument 4 of sub_00000001403B6880 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2ActiveRoomStrc;
@@ -120,7 +121,7 @@ int sub_0000000140475F50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill)
         return 0;
     int nMode;
     // the fourth argument is never read, and the link removed it
-    const int nMonster = sub_00000001403B6880(pUnit, 1, nSkill, reinterpret_cast<void*>(-1), &nMode, nullptr, nullptr);
+    const int nMonster = sub_00000001403B6880(pUnit, 1, nSkill, nullptr, &nMode, nullptr, nullptr);
     if (nMonster < 0)
         return 0;
     D2UnitStrc* pTarget = GetTarget(pGame, pUnit);

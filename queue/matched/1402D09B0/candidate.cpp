@@ -1,3 +1,4 @@
+// argument 8 of sub_00000001402CFC60 (counting this, where there is one): never read, so the link dropped it, and what the original passed isn't known; the 0 stands for it
 #include "D2Assert.h"
 
 struct D2ItemDataStrc
@@ -100,7 +101,7 @@ void ITEMMODS_UpdateFullSetBoni(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nState
         const D2PropertyStrc* pProperty = &pSet->aPartialBoni[i];
         if (ITEMMODS_IsPropertySet(pProperty))
         {
-            sub_00000001402CFC60(nDataSet, 4, pUnit, pItem, nullptr, i, 0, reinterpret_cast<void*>(1), pProperty, nState, 0, nullptr);
+            sub_00000001402CFC60(nDataSet, 4, pUnit, pItem, nullptr, i, 0, nullptr, pProperty, nState, 0, nullptr);
         }
     }
 
@@ -113,7 +114,7 @@ void ITEMMODS_UpdateFullSetBoni(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nState
             {
                 break;
             }
-            sub_00000001402CFC60(nDataSet, 4, pUnit, pItem, nullptr, i, 0, reinterpret_cast<void*>(1), pProperty, nState, 0, nullptr);
+            sub_00000001402CFC60(nDataSet, 4, pUnit, pItem, nullptr, i, 0, nullptr, pProperty, nState, 0, nullptr);
         }
     }
 }

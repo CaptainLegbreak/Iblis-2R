@@ -36261,7 +36261,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 335 unit(s)",
+"source": "declarations in 334 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38150": {
@@ -43743,7 +43743,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 498 unit(s)",
+"source": "declarations in 497 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -114209,7 +114209,7 @@
 "0x000000014028FEF0": {
 "name": "sub_000000014028FEF0",
 "proto": "void(void*,int,unsigned char,unsigned char,int)",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "void sub_000000014028FEF0(void* pUnit, int nValue, unsigned char bFlag, unsigned char bMode, int nDropped);"
 },
 "0x0000000140290070": {
@@ -129941,7 +129941,7 @@
 "0x000000014045C8F0": {
 "name": "sub_000000014045C8F0",
 "proto": "void(void*,void*,void*,int,int,int,int)",
-"source": "declarations in 6 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "void sub_000000014045C8F0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);"
 },
 "0x000000014045D090": {
@@ -130189,12 +130189,6 @@
 "proto": "int(Game*,Unit*,int,int)",
 "source": "definition in 0x0000000140466300",
 "text": "int SKILLS_SrvDo141_BaalCorpseExplode(Game*g,Unit*u,int skill,int level);"
-},
-"0x00000001404665B0": {
-"name": "sub_00000001404665B0",
-"proto": "int(D2GameStrc*,D2UnitStrc*,int,int)",
-"source": "definition in 0x00000001404665B0",
-"text": "int sub_00000001404665B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel);"
 },
 "0x00000001404668A0": {
 "name": "sub_00000001404668A0",
@@ -187952,12 +187946,6 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140944680(Owner_14093FC90* pOwner, Node_14093FC90* pNode);"
 },
-"0x0000000140944DC0": {
-"name": "Batch_140944DC0::Setup",
-"proto": "bool(void*,View_140944DC0 const<void*>&,bool)",
-"source": "definition in 0x0000000140944DC0",
-"text": "bool Batch_140944DC0::Setup(void* pContext, const View_140944DC0<void*>& tViews, bool bSort);"
-},
 "0x0000000140945330": {
 "name": "Owner_140945330::AddEntry",
 "proto": "bool(EntryArray_14093F9D0&) const",
@@ -187981,12 +187969,6 @@
 "proto": "bool(EntryArray_14093F9D0&) const",
 "source": "definition in 0x0000000140946340",
 "text": "bool Owner_140946340::AddEntry(EntryArray_14093F9D0& tEntries) const;"
-},
-"0x0000000140946BB0": {
-"name": "Batch_140946BB0::Setup",
-"proto": "bool(void*,View_140946BB0 const<void*>&,bool)",
-"source": "definition in 0x0000000140946BB0",
-"text": "bool Batch_140946BB0::Setup(void* pContext, const View_140946BB0<void*>& tViews, bool bSort);"
 },
 "0x0000000140946DA0": {
 "name": "Owner_140946DA0::AddEntries",
@@ -188128,15 +188110,15 @@
 },
 "0x000000014094DBE0": {
 "name": "sub_000000014094DBE0",
-"proto": "bool(Material_140944DC0 const&,View_140944DC0 const<void*>&,Request_140944DC0&,bool)",
-"source": "declarations in 3 unit(s)",
-"text": "bool sub_000000014094DBE0(const Material_140944DC0& tMaterial, const View_140944DC0<void*>& tViews, Request_140944DC0& tRequest, bool bSort);"
+"proto": "bool(Material_140945DB0 const&,View_140945DB0 const<void*>&,Request_140945DB0&,bool)",
+"source": "declarations in 2 unit(s)",
+"text": "bool sub_000000014094DBE0(const Material_140945DB0& tMaterial, const View_140945DB0<void*>& tViews, Request_140945DB0& tRequest, bool bSort);"
 },
 "0x000000014094DDE0": {
 "name": "sub_000000014094DDE0",
-"proto": "bool(Material_140944DC0 const&,View_140944DC0 const<void*>&,Request_140944DC0&,bool)",
-"source": "declarations in 3 unit(s)",
-"text": "bool sub_000000014094DDE0(const Material_140944DC0& tMaterial, const View_140944DC0<void*>& tViews, Request_140944DC0& tRequest, bool bSort);"
+"proto": "bool(Material_140945DB0 const&,View_140945DB0 const<void*>&,Request_140945DB0&,bool)",
+"source": "declarations in 2 unit(s)",
+"text": "bool sub_000000014094DDE0(const Material_140945DB0& tMaterial, const View_140945DB0<void*>& tViews, Request_140945DB0& tRequest, bool bSort);"
 },
 "0x000000014094E340": {
 "name": "sub_000000014094E340",
@@ -191641,12 +191623,6 @@
 "proto": "()",
 "source": "definition in 0x00000001409CA400",
 "text": "Object_1409C94B0::~Object_1409C94B0();"
-},
-"0x00000001409CA5E0": {
-"name": "sub_00000001409CA5E0",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
 },
 "0x00000001409CB650": {
 "name": "sub_00000001409CB650",
