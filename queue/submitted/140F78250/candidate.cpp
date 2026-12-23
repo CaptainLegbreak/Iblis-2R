@@ -1,3 +1,4 @@
+// iblis: std:c++17
 typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
 extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlignment, int nFlags);   // 0x00000001407E2F70
@@ -13,19 +14,31 @@ inline void* operator new(unsigned long long, void* pMemory) noexcept { return p
 struct MemberInfo;
 
 // Describes one reflected class: its name, category, size and list of members.
+struct Place
+{
+    int nValue;
+    Place() : nValue(-1) {}
+};
+struct MemberList
+{
+    void* pData;                        // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+
+    MemberList() : pData(0), nSize(0), nCapacity(0) {}
+};
 struct ClassInfo
 {
     const char* szName;                 // 0x00
     const char* szCategory;             // 0x08
-    long long n10;                      // 0x10
+    Place tTitle;                       // 0x10  the member shown as the title
+    Place tDescription;                 // 0x14  the member shown as the description
     int nSize;                          // 0x18
     int n1C;                            // 0x1C
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
+    MemberList tMembers;                // 0x20
+    MemberList tOther;                  // 0x30
 
-    ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
+    ClassInfo() : szCategory("General"), n1C(0) {}
 
     void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
     void Finish(void* pObject);   // 0x00000001407ECE20
@@ -60,6 +73,13 @@ struct Kind
     }
 };
 
+struct MemberInfo;
+template <class T>
+__forceinline MemberInfo* Create(ClassInfo* const& pClass, const char* const& szName, void* const& pValue)
+{
+    void* pMemory = AllocateObject(sizeof(T), 8);
+    return pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+}
 // One reflected member. Its fluent operators add the next member to the same class and return it.
 struct MemberInfo
 {
@@ -81,16 +101,7 @@ struct MemberInfo
 
     // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-    {
-        pVtbl = g_00000001417320E0;
-        pValue = pValueIn;
-        tKind.Set(nKindIn, bList);
-        szName = szNameIn;
-        pTraits = pTraitsIn;
-        pClass = pClassIn;
-        tIndex.nValue = -1;
-        szCategory = pClassIn ? pClassIn->szCategory : 0;
-    }
+        : pVtbl(g_00000001417320E0), tKind{ nKindIn | 0x80000000 }, pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1), szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0) {}
 
     MemberInfo* sub_00000001407E9D10(const char* szName, void* pValue);   // 0x00000001407E9D10
     MemberInfo* sub_0000000140F76A50(const char* szName, void* pValue);   // 0x0000000140F76A50
@@ -115,8 +126,7 @@ struct StringMember : MemberInfo
 template <class T>
 __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* pValue)
 {
-    void* pMemory = AllocateObject(sizeof(T), 8);
-    MemberInfo* pMember = pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+    MemberInfo* pMember = Create<T>(pClass, szName, pValue);
     pClass->AddMember(pMember);
     return pMember;
 }
@@ -191,7 +201,7 @@ struct Member1 : Member1Base
     }
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
+extern const char g_0000000141755E28_Second[];   // 0x0000000141755E28
 extern long long g_0000000141E0EEA8;   // 0x0000000141E0EEA8
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member2Base : MemberInfo
@@ -199,7 +209,7 @@ struct Member2Base : MemberInfo
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141755E28_Second;
     }
 };
 
@@ -214,7 +224,7 @@ struct Member2 : Member2Base
     }
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
+extern const char g_0000000141755E28_Third[];   // 0x0000000141755E28
 extern long long g_0000000141E0EEA0;   // 0x0000000141E0EEA0
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member3Base : MemberInfo
@@ -222,7 +232,7 @@ struct Member3Base : MemberInfo
     __forceinline Member3Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141755E28_Third;
     }
 };
 
@@ -237,7 +247,7 @@ struct Member3 : Member3Base
     }
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
+extern const char g_0000000141755E28_Fourth[];   // 0x0000000141755E28
 extern long long g_0000000141E0EEC0;   // 0x0000000141E0EEC0
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member4Base : MemberInfo
@@ -245,7 +255,7 @@ struct Member4Base : MemberInfo
     __forceinline Member4Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo(0x13, true, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_0000000141755E28_Fourth;
     }
 };
 
