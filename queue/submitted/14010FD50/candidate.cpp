@@ -21,7 +21,7 @@ struct DataTables_1400AB780
 };
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-extern char g_0000000141D6826A;   // 0x0000000141D6826A
+extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 
 inline Record_1400AB780* GetRecord_14010FD50(DataTables_1400AB780* const& pTables, int nIndex)
 {
