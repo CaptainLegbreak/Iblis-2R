@@ -3845,6 +3845,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "checked 2026-12-23 by the verifier and again by 2r-l17k: neither call site (0x14108DAD3, 0x1410D890A) stores the fifth argument's stack slot and the body never touches it; not recorded yet, so its own definition has to declare the argument"
+  },
+  "0x00000001403A3DB0": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rcx on no path before writing it, calls and tail calls followed; none of the 2 call sites sets it; no tail calls or address-taken uses"
   }
  }
 }
