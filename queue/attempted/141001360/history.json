@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:15:51Z",
+  "released": "2026-12-23 05:31:07Z",
+  "reason": "Every instruction, the frame and the block order are right (match.py's PGO layout moves the static guard's initialiser). One swap is left: in the unrolled weight loop the original has i in r9d and nBase + 2 in r10d, ours the other way round. A use of i after the loop, 'if (i == 9) { _ReadWriteBarrier(); }', gives the right registers but leaves a dead 'mov r9d, edi'. Loop heads, index types, inline sums, empty loops, __assume and automut sets 1 to H tried. 0x141001820 is the exact twin (callee 0x140FB97D0)",
+  "compiles": 44,
+  "distance": 1002,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0xda (81 bytes); padded the loop heads again for their new place; the initialiser at +0xdc shares the unwind entry around it): Noise_141001360::sub_0000000141001360: ours is 1231 bytes, the original is 1215",
+  "best": true
  }
 ]
