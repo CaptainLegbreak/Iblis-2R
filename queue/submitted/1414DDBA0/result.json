@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DDBA0",
+ "target": "sub_00000001414DDBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_L"
+ ],
+ "functions_verified": [
+  "0x00000001414DDBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (43 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c5a1fe6fbf80adffbad6b99cb81ac4a9d8f3cacada889621f3e717baa95a2487",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 06:00:12",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lym7",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:51:17",
+   "released": "2026-12-13 00:55:49",
+   "reason": "LTCG magic static; the constant folds without LTCG",
+   "compiles": 4,
+   "distance": 1079,
+   "last_problem": "sub_00000001414DDBA0: ours is 7 bytes, the original is 86",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:40:20",
+   "released": "2026-12-19 23:41:39",
+   "reason": "magic static: guard reads _Init_thread_epoch through SECREL (mov edx,0x18), parked with the thread-local family",
+   "compiles": 1,
+   "distance": 1079,
+   "last_problem": "sub_00000001414DDBA0: ours is 7 bytes, the original is 86"
+  }
+ ]
+}
