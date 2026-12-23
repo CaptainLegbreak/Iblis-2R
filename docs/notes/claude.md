@@ -735,3 +735,7 @@ the register up, and submit.py refuses the match.
   14132B070, 1410E7930. One instruction out of place: 14131DDA0 (its answer opens 14131E350). Close: 14132A950. Later the same day: 1413328C0, 14136B350, 141342200,
   141328790 submitted, 141341930 equal and waiting for the home-slot change. Close: 14133A270, 1414FF840. Open and of the same kind: 14143CF50, 14143D4A0, 14150B990, 14150F890, 14113FCA0. Start from the classes of the two sources above.
 - 2026-12-23 (chat 2r-cx7a), for the chat on 0x140F54B60 and 0x140FAB830: 0x140F741B0 and 0x140F00BB0 are equal; docs/MATCHING_LESSONS.md ("PopcornFX class registration, the rest", second list) says what it took.
+- 2026-12-23 (chat 2r-l32k), for build/ltcg_dropped_args.json: `0x000000014020D6D0` argument 4 (the fifth, stack [rsp+0x20]). Its 2 call sites (0x14020E250 and
+  0x14020F257 in 0x14020EF70) store +0x28, +0x30 and +0x38 but never +0x20; the callee reads [rsp+0xd8], [rsp+0xe0], [rsp+0xe8] but never [rsp+0xd0]. Codex passes 0
+  there. Makes 0x14020E250 EQUAL (source in queue/attempted/14020E250, checked with a local entry). Also: 0x14020A560 matched with `int nTop = nHigh; if (nLow >= nHigh)
+  nTop = nLow + 1;` where the image has `lea r8,[low+1]; cmp low,high; cmovl r8,high`; the usual `nTop = nLow + 1; if (nLow < nHigh) nTop = nHigh;` swaps them.
