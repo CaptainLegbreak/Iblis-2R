@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:06:09Z",
+  "released": "2026-12-23 15:10:53Z",
+  "reason": "5 bytes off: a second null test after the reach call that every form optimises away (NOTES.md)",
+  "compiles": 4,
+  "distance": 1019,
+  "last_problem": "sub_0000000140474290: ours is 497 bytes, the original is 478",
+  "best": true
+ }
+]
