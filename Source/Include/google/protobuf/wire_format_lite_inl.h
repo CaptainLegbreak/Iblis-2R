@@ -674,18 +674,22 @@ inline uint8* WireFormatLite::WriteInt64ToArray(int field_number,
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteInt64NoTagToArray(value, target);
 }
+#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
 inline uint8* WireFormatLite::WriteUInt32ToArray(int field_number,
                                                  uint32 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteUInt32NoTagToArray(value, target);
 }
+#endif
+#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
 inline uint8* WireFormatLite::WriteUInt64ToArray(int field_number,
                                                  uint64 value,
                                                  uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteUInt64NoTagToArray(value, target);
 }
+#endif
 inline uint8* WireFormatLite::WriteSInt32ToArray(int field_number,
                                                  int32 value,
                                                  uint8* target) {
@@ -734,12 +738,14 @@ inline uint8* WireFormatLite::WriteDoubleToArray(int field_number,
   target = WriteTagToArray(field_number, WIRETYPE_FIXED64, target);
   return WriteDoubleNoTagToArray(value, target);
 }
+#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
 inline uint8* WireFormatLite::WriteBoolToArray(int field_number,
                                                bool value,
                                                uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_VARINT, target);
   return WriteBoolNoTagToArray(value, target);
 }
+#endif
 inline uint8* WireFormatLite::WriteEnumToArray(int field_number,
                                                int value,
                                                uint8* target) {
@@ -747,6 +753,7 @@ inline uint8* WireFormatLite::WriteEnumToArray(int field_number,
   return WriteEnumNoTagToArray(value, target);
 }
 
+#ifndef IBLIS_WRITE_TO_ARRAY_BODIES
 inline uint8* WireFormatLite::WriteStringToArray(int field_number,
                                                  const string& value,
                                                  uint8* target) {
@@ -757,6 +764,7 @@ inline uint8* WireFormatLite::WriteStringToArray(int field_number,
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
   return io::CodedOutputStream::WriteStringWithSizeToArray(value, target);
 }
+#endif
 inline uint8* WireFormatLite::WriteBytesToArray(int field_number,
                                                 const string& value,
                                                 uint8* target) {

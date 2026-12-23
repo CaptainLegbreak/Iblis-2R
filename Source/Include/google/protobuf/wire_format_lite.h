@@ -243,6 +243,12 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
 #define output io::CodedOutputStream* output_arg
 #define field_number int field_number_arg
 #define INL GOOGLE_ATTRIBUTE_ALWAYS_INLINE
+// The functions below marked so have a body of their own in this image. A unit that defines one says IBLIS_WRITE_TO_ARRAY_BODIES.
+#ifdef IBLIS_WRITE_TO_ARRAY_BODIES
+#define IBLIS_KEPT static
+#else
+#define IBLIS_KEPT static inline
+#endif
 
   // Read fields, not including tags.  The assumption is that you already
   // read the tag to determine what field to read.
@@ -402,10 +408,10 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
     field_number, int32 value, output) INL;
   static inline uint8* WriteInt64ToArray(
     field_number, int64 value, output) INL;
-  static inline uint8* WriteUInt32ToArray(
-    field_number, uint32 value, output) INL;
-  static inline uint8* WriteUInt64ToArray(
-    field_number, uint64 value, output) INL;
+  IBLIS_KEPT uint8* WriteUInt32ToArray(
+    field_number, uint32 value, output) INL;   // 0x0000000140719C70
+  IBLIS_KEPT uint8* WriteUInt64ToArray(
+    field_number, uint64 value, output) INL;   // 0x0000000140711FE0
   static inline uint8* WriteSInt32ToArray(
     field_number, int32 value, output) INL;
   static inline uint8* WriteSInt64ToArray(
@@ -422,12 +428,12 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
     field_number, float value, output) INL;
   static inline uint8* WriteDoubleToArray(
     field_number, double value, output) INL;
-  static inline uint8* WriteBoolToArray(
-    field_number, bool value, output) INL;
+  IBLIS_KEPT uint8* WriteBoolToArray(
+    field_number, bool value, output) INL;   // 0x000000014071CC80
   static inline uint8* WriteEnumToArray(
     field_number, int value, output) INL;
 
-  static inline uint8* WriteStringToArray(
+  IBLIS_KEPT uint8* WriteStringToArray(
     field_number, const string& value, output) INL;   // 0x0000000140713C40
   static inline uint8* WriteBytesToArray(
     field_number, const string& value, output) INL;   // 0x0000000140713C40
@@ -450,6 +456,7 @@ class LIBPROTOBUF_EXPORT WireFormatLite {
 #undef output
 #undef input
 #undef INL
+#undef IBLIS_KEPT
 
 #undef field_number
 

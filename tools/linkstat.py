@@ -129,6 +129,8 @@ def main():
                     k = 'function: verified, name not read'
                 elif name[t] == s:
                     k = 'function: verified, same name'
+                elif inside:
+                    k = 'function: verified, a copy in the unit itself'
                 else:
                     k = 'function: verified, other name'
                     bad[t] += 1
