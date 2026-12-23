@@ -1,5 +1,7 @@
 // Weighs up one unit as a target: not itself, not a dead, hidden or untouchable one. Counts those in range and close by,
 // and keeps the nearest one, the one with the least life and the nearest player. Always 0: go on to the next unit.
+template<class T> __forceinline T ReadOnce(const T& r) { const T n = r; for (int nOnce = 1; nOnce; --nOnce) {} return n; }
+template<class T> __forceinline T Snapshot(const T& v) { T r = v; const T& q = r; return q; }
 struct StatList;
 struct StatRecord;
 struct Game;
@@ -83,7 +85,7 @@ inline int UNITS_GetYPosition(Unit* pUnit)
 }
 inline bool UNITS_IsDead(Unit* pUnit)
 {
-    switch (*(volatile int*)&pUnit->type)   // non-original: volatile keeps the read through the first parameter register
+    switch (ReadOnce(pUnit->type))   // non-original: volatile keeps the read through the first parameter register
     {
     case 0:
         return pUnit->mode == 0 || pUnit->mode == 17;
