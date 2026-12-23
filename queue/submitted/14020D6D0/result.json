@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014020D6D0",
+ "target": "SKILLDESC_AddPhysDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1401EB9D0::StringView_1401EB9D0, ApplyRatio, D2LANG_GetString"
+ ],
+ "functions_verified": [
+  "0x000000014020D6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "27e02c9c2f323d6f2a2da4b6b80f7cbc0a6df9bea2f77c364411c39065cc608f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:02:16",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": []
+}
