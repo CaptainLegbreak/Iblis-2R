@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141024380",
+ "target": "sub_0000000141024380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Index_141031CD0::Index_141031CD0, Index_141031CD0::Index_141031CD0, Index_141031CD0::operator==, Index_141031CD0::Valid, Zero, Place_141031CD0::GetElement, Place_141031CD0::GetStorage, Handles_141031CD0::Find, Decode, GetStream, UI3::?$View_141031CD0::?$View_141031CD0, UI3::?$View_141031CD0::?$View_141031CD0, UI3::?$View_141031CD0::operator[], Search_14102A790::Search_14102A790, Cache_1410230E0::GetKeys, Cache_1410230E0::GetSize, VanishingLoop, Free, Allocate, Reallocate, Entry_140FBD770::~Entry_140FBD770, Entry_140FBD770::Allocate2, Entry_140FBD770::Grow, ??_GEntry_140FBD770@@QEAAPEAXI@Z, Array_140FBD460::SetCapacity, Array_140FBD460::Reserve, Array_140FBD460::Add, Array_140FBD460::Remove, Result_140FBD770::Clear, Take, GetCache, FindId, Fill, UI3::?$Span_141027730::GetSize, UI3::?$Span_141027730::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140FBD460",
+  "0x0000000140FBD770",
+  "0x0000000141024380",
+  "0x0000000141031D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eb182d79b2d4e24bb877c8cee165c59cc932e8f45e3a19f826018dd59ff734d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:03:12",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-iyeu",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 00:35:33",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "equal, so keep this source: all six of the family (0x141022880, 0x141022CB0, 0x1410230E0, 0x141023510, 0x141023F10, 0x141024380) are equal. It goes back only because its copied-in 0x140FBD460 contains a volatile write behind a check that never passes (the VanishingLoop lines in Free and Reallocate).",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
