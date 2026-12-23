@@ -6,14 +6,14 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 
 | | |
 |---|---|
-| Functions | 57,209 (49,324 with unwind entries, 7,885 leaf functions: call targets, address-taken, or in a code pointer table) |
-| Code bytes | 22,105,052 |
-| Targets | 47,659 game functions |
-| Library code (not a target) | 2,495: Microsoft runtime 965 by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork by source path |
+| Functions | 57,146 (49,190 with unwind entries, 7,956 leaf functions: call targets, address-taken, or in a code pointer table) |
+| Code bytes | 22,307,198 |
+| Targets | 51,207 game functions |
+| Library code (not a target) | 5,669: Microsoft runtime by identity; FMOD, bgs-sdk, Botan, Granny, NVIDIA NGX, bsNetwork, ICU, libcurl, libvpx and the prebuilt protobuf runtime by source path or published source |
 | Missing (not a target) | 1 function grazes a residual zero run; the 105 previously zero-filled pages are now filled from a verified static decode of the retail `.text` (`build/missing.json`) |
-| Arxan-protected (not a target) | 260 functions |
-| Paired with an Iblis-Codex body | 89 (`build/codex_pairs.json`), 4 of them in missing pages |
-| Source file known | 18 functions in 13 files (the retail build keeps almost no paths) |
+| Arxan-protected (not a target) | 269 functions |
+| Paired with an Iblis-Codex body | 1,624 (`build/codex_pairs.json`) |
+| Source file known | 61 functions in 13 files (the retail build keeps almost no paths) |
 | Verified | see the README key |
 
 ## First match
@@ -30,7 +30,7 @@ assert (`Source/Include/D2Assert.h`) and the way to reproduce LTCG's cross-file 
   `tools/survey.py` (for the stub tree) when convenient.
 
 - Most functions have no name and no file. The richest source of names is pairing with Iblis-Codex; with the retail
-  build's asserts gone, pairing has only strings and the call graph (89 pairs so far). Every verified function adds
+  build's asserts gone, pairing has only strings and the call graph (1,624 pairs so far). Every verified function adds
   call-graph anchors, so `tools/codex_pairs.py` should be re-run as matches come in.
 - LTCG may also have changed code in ways an `inline` helper cannot reproduce (cross-file constant propagation, a
   callee known not to return). Those show up as releases with the reason; collect them in docs/MATCHING_LESSONS.md.
