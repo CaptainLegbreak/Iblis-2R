@@ -9,7 +9,7 @@ written as while / do, an argument through a temporary. tools/match.py's own com
 home-slot passes count. Each function's best result is a line in <results.jsonl> (best 0 = bytes equal, "src" its source).
 
 It claims nothing: claim a hit (claim.py --va) before you use it, check that its meaning is unchanged, then match.py
-and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|G|H or any of them together (which sets, 12), JOBS=<processes> (4).
+and submit.py as usual. WALK=<n> tries n random chains of two to four rewrites instead (SECS=<seconds a function at most>). Settings: LIM=<rewrites a function> (170), MSET=1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|G|H|I or any of them together (which sets, 12), JOBS=<processes> (4).
 """
 import subprocess,sys,os,re,json,shutil,tempfile,time,multiprocessing as mp,random
 if __name__=='__main__' and len(sys.argv)<3: sys.exit(__doc__)
@@ -792,6 +792,37 @@ def muts17(s,va):
         if len(out)>200: break
         out.append((f'one:{a.group(3)},{b.group(3)}',put([a,b])))
     return out
+def muts18(s,va):
+    """Set 'I': the whole body as an inline function that the function itself returns the result of. A struct result is then stored through the
+    hidden pointer before the saved registers come back, where a direct return lets that store sink into the epilogue."""
+    out=[]
+    mk=[x for x in re.finditer(r'^\s*//\s*0x0*([0-9A-Fa-f]+)[^\n]*\n',s,re.M) if int(x.group(1),16)==va]
+    if not mk: return out
+    at=mk[-1].start(); a=mk[-1].end(); b=s.find('{',a); sig=s[a:b]
+    pr=re.match(r'\s*((?:[\w:*&<>, ]|__declspec\(\w+\))*?[\s*&])((?:\w+::)*)(\w+)\s*\(([^()]*)\)([^()]*)$',sig,re.S)
+    if not pr or b<0 or ';' in sig or ':' in pr.group(5): return out
+    e=scope_end(s,b+1); ty,cl,nm,ps,tl=pr.groups(); ty=ty.strip()
+    if 'static' in ty.split(): return out
+    ns=[]
+    for q in ([] if ps.strip() in ('','void') else ps.split(',')):
+        m=re.search(r'(\w+)\s*(?:=[^,]*)?$',q)
+        if not m: return out
+        ns.append(m.group(1))
+    base=re.sub(r'__declspec\(\w+\)|\bextern\b|"C"|__fastcall|__cdecl','',ty).strip(); void=base=='void'
+    call=f'Inner_L({", ".join(ns)})'; body=s[b:e+1]
+    note='// non-original split: the body as an inline function\n'
+    head=''; at2=at
+    if cl:
+        c=[x for x in re.finditer(r'^[ \t]*(?:struct|class)\s+(?:__declspec\(\w+\)\s*)?'+re.escape(cl[:-2].split('::')[-1])+r'\b[^;{]*\{',s,re.M)]
+        if not c: return out
+        k=scope_end(s,c[-1].end())
+        def mk1(rt): return s[:k]+f'    __forceinline {rt} Inner_L({ps}){tl.rstrip()};\n'+s[k:at]+note+f'__forceinline {rt} {cl}Inner_L({ps}){tl.rstrip()}\n{body}\n\n'+s[at:b]
+    else:
+        def mk1(rt): return s[:at]+note+f'__forceinline {rt} Inner_L({ps})\n{body}\n\n'+s[at:b]
+    if void: out.append(('outer',mk1(base)+f'{{\n    {call};\n}}'+s[e+1:])); return out
+    out.append(('outer',mk1(base)+f'{{\n    return {call};\n}}'+s[e+1:]))
+    out.append(('outerv',mk1(base)+f'{{\n    {base} tResult = {call};\n    return tResult;\n}}'+s[e+1:]))
+    return out
 def muts12(s,va,two=False,part=False):
     """A twelfth set, 'C': uses that leave no code. `if (x) { _ReadWriteBarrier(); }` and a null pointer chosen by a test
     of x disappear, but only after the registers have been given out, so each adds weight to x (or to the constant zero)."""
@@ -944,7 +975,7 @@ def muts14(s,va):
 _muts1=muts
 def muts(s,va):
     m=os.environ.get('MSET','12')
-    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14),('F',muts15),('G',muts16),('H',muts17)) if k in m for x in f(s,va)]
+    return [x for k,f in (('1',_muts1),('2',muts2),('3',muts3),('4',muts4),('5',muts5),('6',muts6),('7',muts7),('8',muts8),('9',muts9),('A',muts10),('B',muts11),('C',muts12),('D',muts13),('E',muts14),('F',muts15),('G',muts16),('H',muts17),('I',muts18)) if k in m for x in f(s,va)]
 TMP=os.path.join(tempfile.gettempdir(),'iblis_automut')
 _img=None
 def judge(va,f):
@@ -955,7 +986,7 @@ def judge(va,f):
     if res['status'] in ('EQUAL','INCONSISTENT'): return ('EQUAL',0,'')
     d=match.distance(res)
     p=(res['problems'] or [''])[0]
-    if d is None and 'is marked' in p and 'but the original uses' in p: d=900   # the size is right, an address is not yet
+    if d is None and ('is marked' in p and 'but the original uses' in p or 'would sit at' in p): d=900   # the size is right, an address is not yet
     return (res['status'],d if d is not None else 99999,p[:150])
 _cu=common.compile_unit
 # the judge reads the function list and the runtime names again for every compare: once a process is enough here
