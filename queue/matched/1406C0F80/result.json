@@ -1,0 +1,77 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C0F80",
+ "target": "sub_00000001406C0F80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UI_CastWidget, Show"
+ ],
+ "functions_verified": [
+  "0x00000001406C0F80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x19b",
+   "callee": "0x00000001406C0D10",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1ac",
+   "callee": "0x00000001406C0930",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1bd",
+   "callee": "0x00000001406C04B0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1ce",
+   "callee": "0x00000001406BFF80",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4466838b489d5c51f5b46547fe7640586aa8571844a508bda197034754d1cacd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:07:36",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:45:02Z",
+   "released": "2026-12-23 09:58:40Z",
+   "reason": "EQUAL already (best.cpp): waits only for the review of dropped argument 0 of 0x1406BFF80, 0x1406C04B0, 0x1406C0930, 0x1406C0D10; submit it as it is once they are in ltcg_dropped_args.json",
+   "compiles": 8,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): UI_CastWidget, Show",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F5380",
+ "target": "MISSMODE_SrvDo26_Vines_PlagueVines",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, MissileRecord, Owner, X, Y, Skill, Level, Remaining, H::?$Par_E::?$Par_E"
+ ],
+ "functions_verified": [
+  "0x00000001403F5380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "28ce8d928b22ff11285458c28dde3f476a6e4a8840ba2ce10ad13e17ce18bde0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:19:07",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:31:13",
+   "released": "2026-12-18 18:35:25",
+   "reason": "Full primary/unpaired Vines fourprobes477/native456; genuine remaining-frame getter/canonical roundup ABI and full8arg create retained. Native nullable-unit proof removes later coordinate assert; source keeps real assert, no assumption",
+   "compiles": 4,
+   "distance": 1028,
+   "last_problem": "MISSMODE_SrvDo26_Vines_PlagueVines: ours is 484 bytes, the original is 456",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

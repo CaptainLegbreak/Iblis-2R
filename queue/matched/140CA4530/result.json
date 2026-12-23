@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CA4530",
+ "target": "sub_0000000140CA4530",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PoolAllocate, FindTileHash, FindTileCreateNode, FindTileAddToEntry, FindTileAddEntry, FindTileCreateTable, FindTileAddTile"
+ ],
+ "functions_verified": [
+  "0x0000000140CA4530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d22a7c6f148e6b5f9f04cc1694bebcb76c074178dec5bc63037b555988e3efd4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:21:09",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

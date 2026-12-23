@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C0D10",
+ "target": "sub_00000001406C0D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UI_CastWidget, Hide, HidePart"
+ ],
+ "functions_verified": [
+  "0x00000001406C0D10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf6",
+   "callee": "0x00000001406C19E0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d4d25c33170f8a480f04bdd7db1979ed145903d75079ce9af97cc3791d5265e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:10:00",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:59:19Z",
+   "released": "2026-12-23 10:12:13Z",
+   "reason": "EQUAL already (best.cpp): waits only for the review of dropped argument 0 of 0x1406C19E0",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

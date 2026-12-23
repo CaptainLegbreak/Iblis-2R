@@ -1,0 +1,149 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403777D0",
+ "target": "SUNIT_Restore",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClientSpan::begin, ClientSpan::end, DUNGEON_GetLevelIdFromRoom, SUNIT_RoomHasClients, UNITS_InitializeStaticPath, UNITS_GetDynamicPath, UNITS_SetCurrentRoomInvalid, UNITS_SetAct, UNITS_SetDynamicPath, UNITS_FreeDynamicPath, UNITS_SetCorpseCollision, MONSTERS_IsDead"
+ ],
+ "functions_verified": [
+  "0x00000001403777D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1ba",
+   "callee": "0x0000000140377CF0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x39d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3c3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3e9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x40f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x435",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x45b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x481",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4a7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4cd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4f3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x519",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x53f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7be546cbb05174761393901390e70cadf8a7eee0f1fc04025dac3fcf64c17637",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:13:07",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:08:24Z",
+   "released": "2026-12-23 09:42:43Z",
+   "reason": "EQUAL once argument 0 (rcx) of 0x140377CF0 is listed as dropped by LTCG: its three call sites 0x14030C243, 0x1403774E4, 0x14037798A never set rcx and the callee overwrites it before reading. Needs that entry in build/ltcg_dropped_args.json (owner/verifier); nothing else is left to do.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ClientSpan::begin, ClientSpan::end, DUNGEON_GetLevelIdFromRoom, SUNIT_RoomHasClients, UNITS_InitializeStaticPath, UNITS_GetDynamicPath, UNITS_SetCurrentRoomInvalid, UNITS_SetAct, UNITS_SetDynamicPath, UNITS_FreeDynamicPath, UNITS_SetCorpseC",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}

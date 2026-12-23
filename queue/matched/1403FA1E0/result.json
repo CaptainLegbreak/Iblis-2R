@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FA1E0",
+ "target": "MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClassId, SkillId, Level, Owner, X, Y, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, OptionalArea::OptionalArea, CastId, SetCastId, Element, SetLength"
+ ],
+ "functions_verified": [
+  "0x00000001403FA1E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f5cc1ca476a29a74e2648d9240c7040501838d7c965a1432200b641bc2357631",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:19:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:07:17",
+   "released": "2026-12-18 19:11:48",
+   "reason": "True full primary+supported source1062/native1061 but multiple game/level roles and calc-lifetime/storage differences, not1byte nearhit. Bounded actual defaultconstructor/unsignedClassId/max/getter probes negative. Read full NOTES.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown: ours is 1062 bytes, the original is 1061",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 18:27:16"
+}
