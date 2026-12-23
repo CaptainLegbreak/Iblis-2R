@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F51D0",
+ "target": "MISSMODE_SrvDo25_EruptionCenter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Level, SkillId, ClassId, Owner"
+ ],
+ "functions_verified": [
+  "0x00000001403F51D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2ce23d75bbcdc77f9f11aeeb049c4d582e466ed7c0bf1eb3589e01b6107db316",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:53:09",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:31:13",
+   "released": "2026-12-18 18:35:10",
+   "reason": "Full Eruption primary source fourprobes426/native430; pre-owner-call calc snapshots recover layout, remaining calc-vs-Level phase and record/calculation R12-R13 roles; current DWORD mask retained, no omission",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "MISSMODE_SrvDo25_EruptionCenter: ours is 417 bytes, the original is 430",
+   "best": true
+  }
+ ]
+}

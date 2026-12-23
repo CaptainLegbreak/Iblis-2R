@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 18:35:10
-
-Anchored srvdo25 EruptionCenter, full primary MissMode.cpp5072; complete rare two-formula/range-rate/collision-mask45 flow independently corroborated. Known matched skills/missile tables, actual fiveformal Evaluate2C1610, ordinary owner/hash/collision dependencies remain opaque. Direct protected none.
-Four grounded probes: primary indirect Formula boundary408/native430; direct actual Evaluate +current physical DWORD mask406; explicit real calc0/calc1 pre-owner-call snapshots plus negative owner426 (best structure); move calc0 beforeLevel417 regresses. Native loads calc0 before testing missile data, ours after level load; native recordR13/calculationR12 vs oursrecordR12/calculationR13, causing remaining REX/SIB/phase differences. Mask slot is32-bit in current native (DWORD stack store), unlike primary ushort; labelled safe widening retained, no argument omission. Full primary collision-check helper body read at MissMode.cpp1390 establishes its ordinary role and six arguments; current reordered physical signature is Game,Unit,range,rate,missile,mask. No helper-body/clobber invention.
