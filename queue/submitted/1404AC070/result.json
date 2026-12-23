@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404AC070",
+ "target": "sub_00000001404AC070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_WalkToTargetUnitWithFlags, AITACTICS_UseSkill, AI_RollSeed, AI_RollUnitSeed, AI_RollPercentage"
+ ],
+ "functions_verified": [
+  "0x00000001404AC070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x259",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ad92b23ba25f72a9bbcd9200d16cc4498349b736032aa7ef328171a90003439f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:08:09",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": []
+}
