@@ -8,3 +8,8 @@ D2_GetAllocator), sub_140CC9010(this); toggle = +0x180: +0x170 set -> toggle+0x5
 best.cpp 231 vs 246. Left (the same family of differences as 141336A50): the original has no ip2state nops after the calls,
 shrink-wraps the rbx save after the source test, indexes `[rdx+rax]` (source base, offset index), and duplicates the cookie
 epilogue in the first toggle branch. noexcept on the ctor and the setter removed one nop only.
+
+## 2r-8osc (claude), 2026-12-23 03:55:55Z
+
+Chat 2r-8osc. No EH in the original (__GSHandlerCheck only): leave eh:sc out. With the matched bodies of 0x14066E050 and 0x14066E0F0 in the unit everything else is equal.
+Tried: member pointers, an offset, if instead of ?:, getters, SetText/SetToggle helpers, asmclimb (1300).

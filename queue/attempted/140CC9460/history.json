@@ -9,5 +9,16 @@
   "distance": 1015,
   "last_problem": "sub_0000000140CC9460: ours is 231 bytes, the original is 246",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 03:48:46Z",
+  "released": "2026-12-23 03:55:55Z",
+  "reason": "three small spots: rbx is saved at +0x2F instead of around the text's destructor, [rdx+rax] where ours has [rax+rdx] (+0x49, +0x53), and lea rdx before lea rcx at +0x5C",
+  "compiles": 3,
+  "distance": 1012,
+  "last_problem": "sub_0000000140CC9460+0x53: String_140035890::String_140035890 is marked 0x14005cda0 but the original uses 0x142e11fff. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); l",
+  "best": true
  }
 ]
