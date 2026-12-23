@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:59:19Z",
+  "released": "2026-12-23 10:12:25Z",
+  "reason": "two instructions swapped: mov rdx,rax; mov r8,rbx at +0x26E, ours mov r8,rbx first; everything else is equal. Also needs argument 0 of 0x1406C19E0 reviewed (ltcg_proved_args.json lists it)",
+  "compiles": 13,
+  "distance": 1018,
+  "last_problem": "sub_00000001406C0930+0xfc: sub_00000001406C19E0 is marked 0x1406c19e0 but the original uses 0xcdb40a30. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
