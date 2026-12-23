@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EB0EF0",
+ "target": "sub_0000000140EB0EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Float4_140EB0EF0::Float4_140EB0EF0, Float4_140EB0EF0::Float4_140EB0EF0, Load_140EB0EF0, Store_140EB0EF0"
+ ],
+ "functions_verified": [
+  "0x0000000140EB0EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "44c873c007ea0d316121a73f038406e6e5c4efb0e68dd36e346b3aa29d8b62c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:13:21",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
