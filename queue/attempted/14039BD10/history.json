@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 07:22:14Z",
+  "released": "2026-12-23 08:04:59Z",
+  "reason": "filed as equivalent (register choice only). Ours keeps the attacker in rdi, the flags in bp and the 1/block result in esi; the original has rsi, di and ebp. Everything else is the original's: both type tests through one inline function that takes a const reference and reads the type into a local (gives eax), the defender as a class parameter, the block chance and the block result each held in a one-member struct (gives the flag block its registers). Tried on top: every pair of parameters as classes, C++17, five spellings of nFlags, asmclimb and walk.",
+  "compiles": 9,
+  "distance": 1010,
+  "last_problem": "SUNITDMG_GetResultFlags: ours is 644 bytes, the original is 634",
+  "best": true
+ }
+]
