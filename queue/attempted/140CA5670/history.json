@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:08:45Z",
+  "released": "2026-12-23 18:49:30Z",
+  "reason": "2,588 of 2,592 bytes; slow path (+0x37..+0x2F7): the start x is in r12 and the next row in r14, the original has them the other way round, and it writes add r13d,-1 where ours is sub r13d,1 (+0xDC); inlined CelDrawRleLightShift (+0x3C0..+0x516): r9 and r10 swapped",
+  "compiles": 103,
+  "distance": 1004,
+  "last_problem": "CelDrawRle: ours is 2588 bytes, the original is 2592",
+  "best": true
+ }
+]
