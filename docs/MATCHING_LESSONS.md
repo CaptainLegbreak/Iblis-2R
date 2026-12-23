@@ -3973,6 +3973,11 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **A position whose reads aren't repeated after a store through it**: a 16 byte struct passed by value (the caller hands over a copy's address).
 - **A test's second half duplicated in both arms** (town check, then the range check): `if (a && b) { continue; }` instead of `if (!a || !b) { ... }`.
 - **The same local read again after a helper took it**: read the position's members into locals *after* the helper call, not before (42 differences to 27).
+- **The skill level clamp, `cmp r,[max]; jl; mov r,[max]`** (table at +0x1500): the body of 0x1402924A0, inlined into about 110 open functions. The source is
+  plainly `Min(Max(nLevel, 0), GetMaxLevel())` by value: on its own that gives everything but the last step, where this compiler makes
+  `mov t,[max]; cmp r,t; cmovl t,r`. The retail build's profile said the limit is never reached, so it kept a jump and read the limit again. About 60 other
+  sources (loops, asserts, struct and pointer forms, memcpy, a switch, dead calls in the branch) all end in the same cmov; only a volatile second read keeps the
+  jump, and that is refused. Don't spend compiles on this step: finish the rest of the function and release it with this reason until the owner decides.
 - **Adding a unique modifier** (0x14045F050): the count is declared in the `for`, the pointer before it; the getter tests the data pointer in an `if`.
 
 ## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
