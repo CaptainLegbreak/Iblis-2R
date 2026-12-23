@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B2320",
+ "target": "sub_00000001406B2320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x693a3827::D2UIPointStrc::D2UIPointStrc, ?A0x693a3827::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406B2320"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406B2320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "330d42e53dc25aa02f95ec41aa79743f761ab084eedccd2901082b0c664bff92",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:21:09",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 07:11:53Z",
+   "released": "2026-12-22 07:22:50Z",
+   "reason": "Logic exact (scroll bar on when content rect 0x140667990 exceeds GetRect inlined as in 0x1406AFFA0, along the bar's direction at +0x5C8; then refresh visible children). Only register choice differs: the image holds the view width in r8d and loads the bar into rcx for the compare and the call; ours swaps them (ecx/r8 then mov rcx,r8), in every phrasing tried.",
+   "compiles": 3,
+   "distance": 69,
+   "last_problem": "sub_00000001406B2320: 69 byte(s) differ, first at +0x29: ours 20 48 8b 4f 30 48 8d 54 / original 22 48 8b 4f 30 48 8d 54",
+   "best": true
+  }
+ ]
+}

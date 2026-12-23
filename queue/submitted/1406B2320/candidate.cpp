@@ -27,10 +27,25 @@ struct D2UIWidgetStrc
     char _unk0x53[0x1D];
     D2UIRectStrc tRect;                                // +0x70
 
-    D2UIRectStrc GetRect() const;   // 0x0000000140667940
+    D2UIRectStrc GetRect() const;
+    D2UIRectStrc GetChildrenRect() const;   // 0x0000000140667990
 };
 
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
+// 0x0000000140667940
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
 }
+}
+
 
 // GetRect, as LTCG inlined it into its callers one level deep.
 inline D2UIRectStrc GetRectInlined_1406B2320(const D2UIWidgetStrc* pWidget)
@@ -44,11 +59,6 @@ inline D2UIRectStrc GetRectInlined_1406B2320(const D2UIWidgetStrc* pWidget)
     return pWidget->tRect;
 }
 
-
-struct Content_1406B2320
-{
-    D2UIRectStrc GetContentRect() const;   // 0x0000000140667990
-};
 
 struct Owner_140688E60
 {
@@ -69,7 +79,7 @@ struct Child_1406B2320
 struct ScrollView_1406B2320 : D2UIWidgetStrc
 {
     char _unk0x80[0x90 - 0x80];
-    Content_1406B2320* pContent;                       // +0x90
+    D2UIWidgetStrc* pContent;                          // +0x90
     char _unk0x98[0xC0 - 0x98];
     Owner_140688E60* pScrollBar;                       // +0xC0
 };
@@ -90,7 +100,7 @@ void sub_00000001406B2320(ScrollView_1406B2320* pView)
 {
     if (pView->pScrollBar)
     {
-        D2UIRectStrc tContent = pView->pContent->GetContentRect();
+        D2UIRectStrc tContent = pView->pContent->GetChildrenRect();
         D2UIRectStrc tRect = GetRectInlined_1406B2320(pView);
         const D2UIPointStrc tViewSize = tRect.tSize;
         bool bNeeded = pView->pScrollBar->bHorizontal ? tContent.tSize.nX > tViewSize.nX : tContent.tSize.nY > tViewSize.nY;

@@ -1,6 +1,8 @@
 // Shows or hides a panel's two sides from the two flags the check reports: with both set, both sides are turned off;
 // otherwise both are turned on and the panel is placed so its centre sits at the offset (positive, negative or 0)
 // the flags pick. Then every visible child is refreshed.
+namespace
+{
 struct D2UIPointStrc
 {
     int nX;                                            // +0x00
@@ -28,8 +30,23 @@ struct D2UIWidgetStrc
     char _unk0x53[0x1D];
     D2UIRectStrc tRect;                                // +0x70
 
-    D2UIRectStrc GetRect() const;   // 0x0000000140667940
+    D2UIRectStrc GetRect() const;
 };
+
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
+// 0x0000000140667940
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
+}
+}
 
 inline D2UIRectStrc GetRectInlined_140CCB050(const D2UIWidgetStrc* pWidget)
 {
@@ -111,7 +128,8 @@ void Screen_140CCB050::Update()
             nX = nOffset;
         else if (bBoth)
             nX = -nOffset;
-        pPanel->tRect.tPosition.nX = nX - GetRectInlined_140CCB050(pPanel).tSize.nX / 2;
+        D2UIWidgetStrc* const pMoved = pPanel;
+        pMoved->tRect.tPosition.nX = nX - GetRectInlined_140CCB050(pMoved).tSize.nX / 2;
     }
     if (bVisible)
     {

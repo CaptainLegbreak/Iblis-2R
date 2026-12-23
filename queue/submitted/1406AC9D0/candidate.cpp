@@ -1,3 +1,5 @@
+namespace
+{
 struct D2UIPointStrc
 {
     int nX;                                            // +0x00
@@ -25,9 +27,24 @@ struct D2UIWidgetStrc
     char _unk0x53[0x1D];
     D2UIRectStrc tRect;                                // +0x70
 
-    D2UIRectStrc GetRect() const;   // 0x0000000140667940
+    D2UIRectStrc GetRect() const;
     void SetSize(D2UIPointStrc t) { tRect.tSize.nX = t.nX; tRect.tSize.nY = t.nY; }
 };
+
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
+// 0x0000000140667940
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
+}
+}
 
 __forceinline D2UIRectStrc InlineRect_1406AC9D0(const D2UIWidgetStrc* p)
 {
@@ -64,7 +81,12 @@ Widget* UI_FindDescendantByName(Widget* root, const char* name);   // 0x00000001
 WidgetType* sub_000000014066BE80();   // 0x000000014066BE80
 
 struct sub_000000014066C040_Panel;
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890;
+struct Param2_140069E00
+{
+    unsigned long long value;
+};
+String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 void sub_0000000140663BF0(void* pBuffer, void* pSource, void* pExtra);   // 0x0000000140663BF0
 void sub_000000014066BB00(sub_000000014066C040_Panel* pThis);   // 0x000000014066BB00
 
@@ -102,7 +124,7 @@ void sub_00000001406AC9D0(Self_1406AC9D0* pSelf, Widget** ppWidget)
         {
             Image_1406AC9D0* pImage = (Image_1406AC9D0*)pChild;
             Path_1406AC9D0* pPath = pSelf->pPath;
-            sub_0000000140069E00(pImage->aSource, pPath->pText, pPath->nLength);
+            sub_0000000140069E00((String_140035890*)pImage->aSource, pPath->pText, { pPath->nLength });
             sub_0000000140663BF0(pImage->aBuffer, pPath->pText, 0);
             pImage->pActiveBuffer = pImage->aBuffer;
             sub_000000014066BB00((sub_000000014066C040_Panel*)pImage);

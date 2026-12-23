@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406B24F0",
+ "target": "sub_00000001406B24F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xb10be905::D2UIPointStrc::D2UIPointStrc, ?A0xb10be905::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406B24F0"
+ ],
+ "functions_verified": [
+  "0x0000000140667940",
+  "0x00000001406B24F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eb6834603c90d37d58b1cd80bbb704d43eb9625b0132d8d8c5e8c016d0bdca13",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:21:10",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:40:19",
+   "released": "2026-12-14 00:47:43",
+   "reason": "unfinished: source-branch temp copy differs; work moved to another chat",
+   "compiles": 3,
+   "distance": 1010,
+   "last_problem": "sub_00000001406B24F0: ours is 108 bytes, the original is 118",
+   "best": true
+  }
+ ]
+}
