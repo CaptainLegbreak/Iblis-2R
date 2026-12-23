@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014057AAC0",
+ "target": "sub_000000014057AAC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Release, Ref_14057AAC0::Ref_14057AAC0, Swap, Swap, Swap, MoveRange, Array_14057AAC0::begin, Array_14057AAC0::end, Array_14057AAC0::MoveElements, Swap, Swap"
+ ],
+ "functions_verified": [
+  "0x000000014057AAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "83fd226e695539da144e7a3f11e3f9a662ac18ce15cb3389028b4f6893991965",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:33:14",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l27b",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:57:02Z",
+   "released": "2026-12-23 10:06:10Z",
+   "reason": "one instruction out of order: the element swap loads the second word of the right side before it stores the first; the original stores first. About 260 forms of the swap and random edits didn't change it",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "sub_000000014057AAC0: 6 byte(s) differ, first at +0xea: ours 8b 41 08 49 89 09 49 8b / original 89 09 49 8b 41 08 49 8b",
+   "best": true
+  }
+ ]
+}

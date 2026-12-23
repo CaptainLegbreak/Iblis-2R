@@ -39,6 +39,8 @@ typedef Ref_14057AAC0 Element_14057AAC0;
 inline void Swap(Ref_14057AAC0& tLeft, Ref_14057AAC0& tRight)
 {
     Swap(tLeft.pObject, tRight.pObject);
+    // non-original, no code: an empty loop. With it the compiler orders the operands or registers as the original.
+    for (int nOnce = 1; nOnce; --nOnce) {}
     Swap(tLeft.pRep, tRight.pRep);
 }
 struct SharedPtr_140548190;
