@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400CDC60",
+ "target": "MONSTER_CastRandomCurse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, UNITS_GetXPosition, UNITS_GetYPosition, SEED_RollRandomNumber, CLIENT_GetNextCastId, CUNIT_GetGfxData, GFX_GetGfxMotion, GFXUTIL_SetMotionFlag10"
+ ],
+ "functions_verified": [
+  "0x00000001400CDC60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x165",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x18b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "689571e1b03e5c1cc26052680d0ea8939807898dced03964d4d3917b07a8a41b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:17:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 5,
+ "history": []
+}
