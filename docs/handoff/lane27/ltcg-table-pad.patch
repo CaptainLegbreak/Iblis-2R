@@ -1,0 +1,32 @@
+diff --git a/tools/ltcg.py b/tools/ltcg.py
+index 0d11298ed..c7161b15d 100644
+--- a/tools/ltcg.py
++++ b/tools/ltcg.py
+@@ -560,6 +560,7 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
+                 and fsym['value'] <= off < t['value']:   # code refers forward to its table; the table back to code
+             tstart = t['value'] if tstart is None else min(tstart, t['value'])
+     tpad = []
++    tbare = None
+     if tstart is not None:
+         k = next((i for i, ins in enumerate(insns) if ins.address >= tstart), None)
+         if k is not None and insns[k].address == tstart:
+@@ -571,6 +572,8 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
+                 pad[tpad[0]] = tpad
+                 padded.update(tpad)
+                 tpad_align = 4
++            else:
++                tbare = tstart      # no nops because the code ended 4-aligned: the removal can make some necessary
+ 
+     # lay out again: the new offset of every instruction start
+     want = None
+@@ -641,6 +644,10 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
+             for a in pad[ins.address]:
+                 old_slot[a] = len(layout) - 1
+             continue
++        if ins.address == tbare:
++            layout.append((None, None, ('pad', 4, 0)))
++            at += _pad_bytes(at, 4, 0)
++            old_slot[ins.address] = len(layout)
+         if ins.address in bare and want is not None:
+             # whether it is padded is decided in the layout below, once the branches before it have their final length
+             at += _bare_pad(at, want[at - fsym['value']:])
