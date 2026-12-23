@@ -650,4 +650,8 @@ the register up, and submit.py refuses the match.
   between 25 and 60. Use another seed for another pass; the second range gave one match in 75.
 - (2r-c104, 2026-12-22) Not added, for the owner: arguments that a callee only spills to the home slot and overwrites before reading (0x140432AB0 arg 0, 0x14010CF60
   arg 1, 0x1401D6B50 arg 0). The strict check counts the spill as a read. The first two leave 0x140433B30 and 0x14010B950 equal in every byte.
-
+- 2026-12-22 (chat 2r-8osc), for build/ltcg_dropped_args.json:
+  - 0x00000001404E3AB0, argument 0 (rcx): already in ltcg_proved_args.json; none of its six call sites, all in 0x1404E3800, sets it. Makes 0x1404E3800 EQUAL (queue/attempted/1404E3800/best.cpp).
+  - 0x000000014041EFA0, argument 4 (stack rsp+20h): neither call site (0x14041CFAA, 0x14041CFD3, both in 0x14041CF60) stores it, though the frame has room for it; it is std::copy_if's
+    empty predicate, which the verified body never reads. Makes 0x14041CF60 EQUAL: checked with a local entry, not committed.
+  - 0x000000014039C790, argument 1 (rdx): already in ltcg_proved_args.json; 0x140401460 needs it (not EQUAL yet).

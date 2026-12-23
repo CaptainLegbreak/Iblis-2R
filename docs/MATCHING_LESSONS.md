@@ -3794,3 +3794,11 @@ atomically. Its recorded body has compiler barriers; a changed copy of it counts
 - The local declared first gets rdi (0x14037AD50). Two min/max boxes that reuse the same two outer locals give the image's stack slots (0x14070BAA0).
 - An item place that keeps a pointer member avoids the /GS cookie.
 - A 64 byte matrix copied through a local struct of `__m128[4]` loads with movaps and stores with movups (0x14070BAA0).
+- **An 0x28 or 0x30 byte object at the wrong end of a /GS frame** (0x140325F80, 0x1404E8A40; 2r-8osc): give the type its storage as `alignas(8) char aStorage[..]`,
+  as the library's optional and function types do; inside a union the array doesn't count. An extra `{ }` round the object lets the other branch's local share its slot.
+- **A temporary and the view it was made from in one slot** (0x140325F80): the callee that takes the temporary must be in the unit as `static __declspec(noinline)`.
+- **A virtual call through a register whose argument is a flag** (`mov rcx,[rax]; cmp; setne dl; mov r8,[rcx+50h]; call r8`, 0x1404CE380): a local function pointer
+  alone is folded away; it stays when the argument comes from an inline function with `if (g) return true; return false;`.
+- **A range walked until the first difference, then both ends tested** (0x14041CF60): `std::mismatch(...) == std::make_pair(end1, end2)`.
+- **`cdqe` where ours has `movsxd rcx, eax` in a quest flag's set** (0x1403876C0): the setter has its own `D2_ASSERT(pQuestFlags)`, folded away but still felt.
+- **A static helper's stack slot, register or global that survives a call**: plain `noinline` tells the compiler nothing, `static` does (0x140377260, 0x14041ABB0).
