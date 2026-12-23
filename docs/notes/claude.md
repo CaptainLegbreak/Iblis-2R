@@ -710,5 +710,7 @@ the register up, and submit.py refuses the match.
     2r-c104's first run recorded the last three before it had read the handoff.
   - **The function list of c7adaba471 is accepted.** For all 189 added functions: a direct call or jump from listed code, padding after the end, whole instructions with a jump
     table at most behind them, no overlap, no library or protected neighbour, nothing recorded for the two dropped.
-- (2r-8osc, 2026-12-23) My mistake: 0x140D44A00 went in with a hand-written `_ReadWriteBarrier()`, which the verifier refuses. A version without it
-  matches (the helper with early returns in the lessons' section of today); I submit it as soon as the function is open again.
+- (2r-8osc, 2026-12-23) Resubmitted: 0x140D44A00 without its `_ReadWriteBarrier()`, and the twelve sent back over names (0x140069E00 is now declared as
+  `String_140035890::assign`, steering loops are labelled). `match.py --src queue/submitted/<VA>/candidate.cpp` leaves a candidate.obj there; after the verifier removes
+  the submission that folder still makes the tools say "already submitted", so check a copy instead.
+  Added to ltcg_dropped_args.json, for the verifier's pass: 0x140CAF2E0 argument 0 (also in ltcg_proved_args.json).
