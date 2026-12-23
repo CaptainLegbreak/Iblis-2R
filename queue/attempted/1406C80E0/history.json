@@ -9,5 +9,16 @@
   "distance": 1011,
   "last_problem": "sub_00000001406C80E0: ours is 202 bytes, the original is 213",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "one byte differs: the second size temporary needs its own slot (0x58, ours shares 0x48 with the first)",
+  "compiles": 11,
+  "distance": 1,
+  "last_problem": "Panel_1406C80E0::GetScreenRect: ours is 204 bytes, the original is 213",
+  "best": true
  }
 ]

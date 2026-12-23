@@ -1,63 +1,185 @@
-#include <new>
-// non-original: local class linkage exposes verified callee register contracts without changing their physical ABI.
-namespace {
-struct D2UIPointStrc {int nX,nY;D2UIPointStrc()=default;D2UIPointStrc(int x,int y):nX(x),nY(y){}};
-struct D2UIRectStrc {D2UIPointStrc tPosition,tSize;D2UIRectStrc()=default;D2UIRectStrc(int x,int y,int w,int h):tPosition(x,y),tSize(w,h){}};
-struct D2UIWidgetStrc {char _unk0x00[0x30];D2UIWidgetStrc* pParent;char _unk0x38[0x1a];bool bFitToParent;char _unk0x53[0x1d];D2UIRectStrc tRect;float fScale;
- __declspec(noinline)
- D2UIRectStrc GetRect()const; // 0x0000000140667940
- D2UIPointStrc sub_00000001401891A0()const;
+#include <math.h>
+
+namespace
+{
+struct D2UIPointStrc
+{
+    int nX;                                            // +0x00
+    int nY;                                            // +0x04
+
+    D2UIPointStrc() = default;
+    D2UIPointStrc(int nNewX, int nNewY) : nX(nNewX), nY(nNewY) {}
 };
-struct sub_0000000140189160_Node {char unk0x00[0x30];sub_0000000140189160_Node* pParent;char unk0x38[0x48];float fScale;};
-__declspec(noinline)
-static float sub_0000000140189160(sub_0000000140189160_Node* p); // 0x0000000140189160
-// Actual verified recursive scale body; internal noinline exposes its real preserved-register set.
-__declspec(noinline)
-// 0x0000000140189160
-static float sub_0000000140189160(sub_0000000140189160_Node* p){return (p->pParent?sub_0000000140189160(p->pParent):1.0f)*p->fScale;}
-// Actual verified member body; local type linkage exposes its preserved-register set.
-__declspec(noinline)
+
+struct D2UIRectStrc
+{
+    D2UIPointStrc tPosition;                           // +0x00
+    D2UIPointStrc tSize;                               // +0x08
+
+    D2UIRectStrc() = default;
+    D2UIRectStrc(int nX, int nY, int nWidth, int nHeight) : tPosition(nX, nY), tSize(nWidth, nHeight) {}
+};
+
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x30];
+    D2UIWidgetStrc* pParent;                           // +0x30
+    char _unk0x38[0x10];
+    float fAnchorX;                                    // +0x48
+    float fAnchorY;                                    // +0x4C
+    char _unk0x50[0x02];
+    bool bFitToParent;                                 // +0x52
+    char _unk0x53[0x1D];
+    D2UIRectStrc tRect;                                // +0x70
+    float fScale;                                      // +0x80
+
+    D2UIRectStrc GetRect() const;
+    D2UIPointStrc sub_00000001401891A0() const;
+};
+
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
 // 0x0000000140667940
-D2UIRectStrc D2UIWidgetStrc::GetRect()const {if(bFitToParent){const D2UIRectStrc parent=pParent->GetRect();return D2UIRectStrc(0,0,parent.tSize.nX,parent.tSize.nY);}return tRect;}
-// non-original: one call-site copy of verified GetRect retains the original LTCG inline level; parent recursion calls the real compared member.
-__forceinline D2UIRectStrc InlineRect_1401891A0(const D2UIWidgetStrc* p){if(p->bFitToParent){const auto parent=p->pParent->GetRect();return D2UIRectStrc(0,0,parent.tSize.nX,parent.tSize.nY);}return p->tRect;}
-// Returns scaled dimensions from the selected local or parent rectangle.
-// 0x00000001401891A0
-__declspec(noinline) D2UIPointStrc D2UIWidgetStrc::sub_00000001401891A0()const {auto p=this;float scale=(p->pParent?sub_0000000140189160((sub_0000000140189160_Node*)p->pParent):1.0f)*p->fScale;D2UIRectStrc rect=InlineRect_1401891A0(p);const D2UIPointStrc size=rect.tSize;D2UIPointStrc result;result.nX=(int)(size.nX*scale);result.nY=(int)(size.nY*scale);
-// non-original: return the temporary as an lvalue to retain its observed final packed copy.
-return static_cast<const D2UIPointStrc&>(result);}
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
+}
 }
 
-D2UIPointStrc* PositionPhysical_140D096B0(const D2UIWidgetStrc* pWidget, D2UIPointStrc* pOut);   // 0x0000000140667CC0
-
-struct Panel_1406C80E0
+// GetRect, as LTCG inlined it into its callers one level deep.
+inline D2UIRectStrc GetRectInlined_1406C80E0(const D2UIWidgetStrc* pWidget)
 {
-    char pad000[0x5C8];
-    D2UIWidgetStrc tChild;                  // 0x5C8
+    if (pWidget->bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pWidget->pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return pWidget->tRect;
+}
+
+struct Widget;
+
+struct Vector2_1406C80E0
+{
+    float fX;                                          // +0x00
+    float fY;                                          // +0x04
+
+    Vector2_1406C80E0(float fNewX, float fNewY) : fX(fNewX), fY(fNewY) {}
+    explicit Vector2_1406C80E0(const D2UIPointStrc& t)
+        : fX(static_cast<float>(t.nX)), fY(static_cast<float>(t.nY))
+    {
+    }
+    Vector2_1406C80E0& operator+=(const Vector2_1406C80E0& t) { fX += t.fX; fY += t.fY; return *this; }
+    Vector2_1406C80E0& operator*=(const Vector2_1406C80E0& t) { fX *= t.fX; fY *= t.fY; return *this; }
+    Vector2_1406C80E0& operator*=(float f) { fX *= f; fY *= f; return *this; }
+};
+inline Vector2_1406C80E0 operator+(Vector2_1406C80E0 a, const Vector2_1406C80E0& b) { a += b; return a; }
+inline Vector2_1406C80E0 operator*(Vector2_1406C80E0 a, const Vector2_1406C80E0& b) { a *= b; return a; }
+inline Vector2_1406C80E0 operator*(Vector2_1406C80E0 a, float b) { a *= b; return a; }
+
+struct Point
+{
+    int x;                                             // +0x00
+    int y;                                             // +0x04
 };
 
-static __forceinline int Min(int a, int b) { return a < b ? a : b; }
-static __forceinline int MaxG(int a, int b) { return b >= a ? b : a; }
-static __forceinline const int& MinR(const int& a, const int& b) { return a < b ? a : b; }
-static __forceinline const int& MaxR(const int& a, const int& b) { return b < a ? a : b; }
-static __forceinline const int& MaxS(const int& a, const int& b) { return a < b ? b : a; }
-static __forceinline int MinB(int a, int b) { return b < a ? b : a; }
-struct Rc { D2UIPointStrc p; D2UIPointStrc s; int L() const { return p.nX; } int T() const { return p.nY; } int Ri() const { return p.nX + s.nX; } int Bo() const { return p.nY + s.nY; } };
-inline Rc PhysRect(const D2UIWidgetStrc* w) { D2UIPointStrc t; Rc r; r.p = *PositionPhysical_140D096B0(w, &t); r.s = w->sub_00000001401891A0(); return r; }
-inline void Join(D2UIRectStrc* pOut, const Rc& a, const Rc& b)
+// The verified position getter, kept in this unit like GetRect.
+// 0x0000000140667CC0
+static __declspec(noinline) Point* PositionPhysical_140D096B0(Widget* pStart, Point* pOut)
 {
-    int l = MinB(a.p.nX, b.p.nX);
-    int t = MinB(a.p.nY, b.p.nY);
-    int r = MaxG(a.p.nX + a.s.nX, b.p.nX + b.s.nX);
-    int m = MaxG(a.p.nY + a.s.nY, b.p.nY + b.s.nY);
-    new (pOut) D2UIRectStrc(l, t, r - l, m - t);
-}
-// The rectangle on the screen that holds both the panel and its child at 0x5C8.
-// 0x00000001406C80E0
-D2UIRectStrc* sub_00000001406C80E0(Panel_1406C80E0* pPanel, D2UIRectStrc* pOut)
-{
-    Rc a = PhysRect(&pPanel->tChild);
-    Rc b = PhysRect(reinterpret_cast<D2UIWidgetStrc*>(pPanel));
-    Join(pOut, a, b);
+    Vector2_1406C80E0 tAt(0.0f, 0.0f);
+    D2UIWidgetStrc* pWidget = reinterpret_cast<D2UIWidgetStrc*>(pStart);
+    while (pWidget)
+    {
+        D2UIWidgetStrc* const pOuter = pWidget->pParent;
+        const D2UIPointStrc tPlace = GetRectInlined_1406C80E0(pWidget).tPosition;
+        const Vector2_1406C80E0 tCorner = Vector2_1406C80E0(tPlace) + tAt;
+        tAt = tCorner;
+        if (pOuter)
+        {
+            const D2UIPointStrc tSize = GetRectInlined_1406C80E0(pOuter).tSize;
+            const float fScale = pOuter->fScale;
+            tAt = (Vector2_1406C80E0(tSize) * Vector2_1406C80E0(pWidget->fAnchorX, pWidget->fAnchorY) + tAt) * fScale;
+        }
+        pWidget = pOuter;
+    }
+    Point tPoint;
+    tPoint.x = static_cast<int>(roundf(tAt.fX));
+    tPoint.y = static_cast<int>(roundf(tAt.fY));
+    *pOut = tPoint;
     return pOut;
+}
+
+struct sub_0000000140189160_Node
+{
+    char unk0x00[0x30];
+    sub_0000000140189160_Node* pParent;                // +0x30
+    char unk0x38[0x48];
+    float fScale;                                      // +0x80
+};
+
+// The verified total scale, kept in this unit: a widget's own scale times its parents'.
+// 0x0000000140189160
+static __declspec(noinline) float sub_0000000140189160(sub_0000000140189160_Node* p)
+{
+    return (p->pParent ? sub_0000000140189160(p->pParent) : 1.0f) * p->fScale;
+}
+
+// The verified on-screen size getter, kept in this unit.
+// 0x00000001401891A0
+__declspec(noinline) D2UIPointStrc D2UIWidgetStrc::sub_00000001401891A0() const
+{
+    const D2UIWidgetStrc* p = this;
+    const float fTotal = (p->pParent ? sub_0000000140189160(reinterpret_cast<sub_0000000140189160_Node*>(p->pParent)) : 1.0f) * p->fScale;
+    const D2UIRectStrc tWidgetRect = GetRectInlined_1406C80E0(p);
+    const D2UIPointStrc tSize = tWidgetRect.tSize;
+    D2UIPointStrc tScaled;
+    tScaled.nX = static_cast<int>(tSize.nX * fTotal);
+    tScaled.nY = static_cast<int>(tSize.nY * fTotal);
+    return static_cast<const D2UIPointStrc&>(tScaled);
+}
+
+inline Point GetPosition_1406C80E0(D2UIWidgetStrc* pWidget)
+{
+    Point tHome;
+    return *PositionPhysical_140D096B0(reinterpret_cast<Widget*>(pWidget), &tHome);
+}
+
+inline D2UIRectStrc MakeRect_1406C80E0(const Point& tPlace, const D2UIPointStrc& tSize)
+{
+    D2UIRectStrc tRect;
+    tRect.tPosition = D2UIPointStrc(tPlace.x, tPlace.y);
+    tRect.tSize = tSize;
+    return tRect;
+}
+
+struct Panel_1406C80E0 : D2UIWidgetStrc
+{
+    char _unk0x084[0x5C8 - 0x88];
+    D2UIWidgetStrc tInner;                             // +0x5C8
+
+    D2UIRectStrc GetScreenRect();
+};
+
+// The rectangle on the screen that holds both the panel and the widget inside it.
+// 0x00000001406C80E0
+D2UIRectStrc Panel_1406C80E0::GetScreenRect()
+{
+    Point tHome;
+    const Point tPlaceA = *PositionPhysical_140D096B0(reinterpret_cast<Widget*>(&tInner), &tHome);
+    const D2UIRectStrc a = MakeRect_1406C80E0(tPlaceA, tInner.sub_00000001401891A0());
+    const Point tPlaceB = *PositionPhysical_140D096B0(reinterpret_cast<Widget*>(static_cast<D2UIWidgetStrc*>(this)), &tHome);
+    const D2UIRectStrc b = MakeRect_1406C80E0(tPlaceB, sub_00000001401891A0());
+    long long nLeft = a.tPosition.nX < b.tPosition.nX ? a.tPosition.nX : b.tPosition.nX;
+    const int nTop = a.tPosition.nY < b.tPosition.nY ? a.tPosition.nY : b.tPosition.nY;
+    long long nRight = b.tPosition.nX + b.tSize.nX < a.tPosition.nX + a.tSize.nX ? a.tPosition.nX + a.tSize.nX : b.tPosition.nX + b.tSize.nX;
+    const int nBottom = b.tPosition.nY + b.tSize.nY < a.tPosition.nY + a.tSize.nY ? a.tPosition.nY + a.tSize.nY : b.tPosition.nY + b.tSize.nY;
+    return D2UIRectStrc(nLeft, nTop, nRight - nLeft, nBottom - nTop);
 }

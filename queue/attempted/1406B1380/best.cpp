@@ -1,3 +1,4 @@
+// iblis: std:c++17
 // non-original: local class linkage exposes verified callee register contracts without changing their physical ABI.
 namespace {
 struct D2UIPointStrc {int nX,nY;D2UIPointStrc()=default;D2UIPointStrc(int x,int y):nX(x),nY(y){}};
@@ -56,7 +57,8 @@ bool Container_1406B1380::IsClipped(int nSide)
     Container_1406B1380** ppList = ppChildren;
     Point tTemp;
     Point tFirst = *PositionPhysical_140D096B0((Widget*)ppList[0], &tTemp);
-    Container_1406B1380* pLast = ppList[nChildren - 1];
+    Container_1406B1380* o_pLast = ppList[nChildren - 1];
+    Container_1406B1380*& pLast = o_pLast;
     Point tLast = *PositionPhysical_140D096B0((Widget*)pLast, &tTemp);
     D2UIPointStrc tLastSize;
     tLastSize = ((const D2UIWidgetStrc*)pLast)->sub_00000001401891A0();

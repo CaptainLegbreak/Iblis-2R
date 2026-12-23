@@ -9,5 +9,16 @@
   "distance": 1010,
   "last_problem": "Widget_1406BE180::sub_00000001406BE180: ours is 208 bytes, the original is 198",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "43 of 51 equal with an empty loop that keeps the four conversions before the call: x, y and width sit in esi, r14, edi instead of r14, edi, esi",
+  "compiles": 3,
+  "distance": 28,
+  "last_problem": "Panel_1406BE180::GetHitArea: 28 byte(s) differ, first at +0x63: ours 0f 2c f0 66 0f 6e 80 80 / original 44 0f 2c f0 66 0f 6e 80",
+  "best": true
  }
 ]

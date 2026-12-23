@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "Container_1406B1380::IsClipped: ours is 289 bytes, the original is 288",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "79 of 83 equal: in the top case the y value goes through rcx instead of rax and the position temporary's slot is 0x50 instead of 0x40",
+  "compiles": 14,
+  "distance": 6,
+  "last_problem": "Container_1406B1380::IsClipped: 6 byte(s) differ, first at +0x75: ours 50 48 8b ce e8 00 00 00 / original 40 48 8b ce e8 c2 68 fb",
+  "best": true
  }
 ]

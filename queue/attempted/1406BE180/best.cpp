@@ -1,39 +1,162 @@
-struct Point { int x, y; };
-struct Widget;
-Point* PositionPhysical_140D096B0(Widget*, Point*); // 0x140667CC0
-struct sub_0000000140189160_Node;
-float sub_0000000140189160(sub_0000000140189160_Node* pNode);   // 0x0000000140189160
+#include <math.h>
 
-struct Rect_1406BE180 { int nX, nY, nWidth, nHeight; };
-
-struct Widget_1406BE180
+namespace
 {
-    char pad00[0x30];
-    sub_0000000140189160_Node* pScaleNode;  // 0x30
-    char pad38[0x48];
-    float fScale;                           // 0x80
-    char pad84[0x578 - 0x84];
-    Rect_1406BE180 tHitRect;                // 0x578
+struct D2UIPointStrc
+{
+    int nX;                                            // +0x00
+    int nY;                                            // +0x04
 
-    Rect_1406BE180* sub_00000001406BE180(Rect_1406BE180* pOut);
+    D2UIPointStrc() = default;
+    D2UIPointStrc(int nNewX, int nNewY) : nX(nNewX), nY(nNewY) {}
 };
 
-// The widget's hit rectangle in physical pixels: the stored rectangle scaled by the node and widget scales, offset
-// by the widget's physical position.
-// 0x00000001406BE180
-Rect_1406BE180* Widget_1406BE180::sub_00000001406BE180(Rect_1406BE180* pOut)
+struct D2UIRectStrc
 {
-    float fNodeScale = pScaleNode ? sub_0000000140189160(pScaleNode) : 1.0f;
-    float fTotal = fNodeScale * fScale;
-    int nX = (int)((float)tHitRect.nX * fTotal);
-    int nY = (int)((float)tHitRect.nY * fTotal);
-    int nWidth = (int)((float)tHitRect.nWidth * fTotal);
-    int nHeight = (int)((float)tHitRect.nHeight * fTotal);
-    Point tPosition;
-    Point* pPosition = PositionPhysical_140D096B0((Widget*)this, &tPosition);
-    pOut->nWidth = nWidth;
-    pOut->nHeight = nHeight;
-    pOut->nX = pPosition->x + nX;
-    pOut->nY = pPosition->y + nY;
+    D2UIPointStrc tPosition;                           // +0x00
+    D2UIPointStrc tSize;                               // +0x08
+
+    D2UIRectStrc() = default;
+    D2UIRectStrc(int nX, int nY, int nWidth, int nHeight) : tPosition(nX, nY), tSize(nWidth, nHeight) {}
+};
+
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x30];
+    D2UIWidgetStrc* pParent;                           // +0x30
+    char _unk0x38[0x10];
+    float fAnchorX;                                    // +0x48
+    float fAnchorY;                                    // +0x4C
+    char _unk0x50[0x02];
+    bool bFitToParent;                                 // +0x52
+    char _unk0x53[0x1D];
+    D2UIRectStrc tRect;                                // +0x70
+    float fScale;                                      // +0x80
+
+    D2UIRectStrc GetRect() const;
+};
+
+// The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
+// did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
+// 0x0000000140667940
+__declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
+{
+    if (bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return tRect;
+}
+}
+
+// GetRect, as LTCG inlined it into its callers one level deep.
+inline D2UIRectStrc GetRectInlined_1406BE180(const D2UIWidgetStrc* pWidget)
+{
+    if (pWidget->bFitToParent)
+    {
+        const D2UIRectStrc tParentRect = pWidget->pParent->GetRect();
+        return D2UIRectStrc(0, 0, tParentRect.tSize.nX, tParentRect.tSize.nY);
+    }
+
+    return pWidget->tRect;
+}
+
+struct Widget;
+
+struct Vector2_1406BE180
+{
+    float fX;                                          // +0x00
+    float fY;                                          // +0x04
+
+    Vector2_1406BE180(float fNewX, float fNewY) : fX(fNewX), fY(fNewY) {}
+    explicit Vector2_1406BE180(const D2UIPointStrc& t)
+        : fX(static_cast<float>(t.nX)), fY(static_cast<float>(t.nY))
+    {
+    }
+    Vector2_1406BE180& operator+=(const Vector2_1406BE180& t) { fX += t.fX; fY += t.fY; return *this; }
+    Vector2_1406BE180& operator*=(const Vector2_1406BE180& t) { fX *= t.fX; fY *= t.fY; return *this; }
+    Vector2_1406BE180& operator*=(float f) { fX *= f; fY *= f; return *this; }
+};
+inline Vector2_1406BE180 operator+(Vector2_1406BE180 a, const Vector2_1406BE180& b) { a += b; return a; }
+inline Vector2_1406BE180 operator*(Vector2_1406BE180 a, const Vector2_1406BE180& b) { a *= b; return a; }
+inline Vector2_1406BE180 operator*(Vector2_1406BE180 a, float b) { a *= b; return a; }
+
+struct Point
+{
+    int x;                                             // +0x00
+    int y;                                             // +0x04
+};
+
+// The verified position getter, kept in this unit like GetRect.
+// 0x0000000140667CC0
+static __declspec(noinline) Point* PositionPhysical_140D096B0(Widget* pStart, Point* pOut)
+{
+    Vector2_1406BE180 tAt(0.0f, 0.0f);
+    D2UIWidgetStrc* pWidget = reinterpret_cast<D2UIWidgetStrc*>(pStart);
+    while (pWidget)
+    {
+        D2UIWidgetStrc* const pOuter = pWidget->pParent;
+        const D2UIPointStrc tPlace = GetRectInlined_1406BE180(pWidget).tPosition;
+        const Vector2_1406BE180 tCorner = Vector2_1406BE180(tPlace) + tAt;
+        tAt = tCorner;
+        if (pOuter)
+        {
+            const D2UIPointStrc tSize = GetRectInlined_1406BE180(pOuter).tSize;
+            const float fScale = pOuter->fScale;
+            tAt = (Vector2_1406BE180(tSize) * Vector2_1406BE180(pWidget->fAnchorX, pWidget->fAnchorY) + tAt) * fScale;
+        }
+        pWidget = pOuter;
+    }
+    Point tPoint;
+    tPoint.x = static_cast<int>(roundf(tAt.fX));
+    tPoint.y = static_cast<int>(roundf(tAt.fY));
+    *pOut = tPoint;
     return pOut;
+}
+
+struct sub_0000000140189160_Node
+{
+    char unk0x00[0x30];
+    sub_0000000140189160_Node* pParent;                // +0x30
+    char unk0x38[0x48];
+    float fScale;                                      // +0x80
+};
+
+// The verified total scale, kept in this unit: a widget's own scale times its parents'.
+// 0x0000000140189160
+static __declspec(noinline) float sub_0000000140189160(sub_0000000140189160_Node* p)
+{
+    return (p->pParent ? sub_0000000140189160(p->pParent) : 1.0f) * p->fScale;
+}
+
+struct Panel_1406BE180 : D2UIWidgetStrc
+{
+    char _unk0x084[0x578 - 0x88];
+    D2UIRectStrc tHitArea;                             // +0x578
+
+    D2UIRectStrc GetHitArea();
+};
+
+// Where the panel's hit area is on the screen: scaled by the parents' scales and its own, and moved to its place.
+// 0x00000001406BE180
+D2UIRectStrc Panel_1406BE180::GetHitArea()
+{
+    const float fTotal = (pParent ? sub_0000000140189160(reinterpret_cast<sub_0000000140189160_Node*>(pParent)) : 1.0f) * fScale;
+    int nX = static_cast<int>(static_cast<float>(tHitArea.tPosition.nX) * fTotal);
+    int nY = static_cast<int>(static_cast<float>(tHitArea.tPosition.nY) * fTotal);
+    const int nWide = static_cast<int>(static_cast<float>(tHitArea.tSize.nX) * fTotal);
+    const int nHigh = static_cast<int>(static_cast<float>(tHitArea.tSize.nY) * fTotal);
+    for (int nOnce = 1; nOnce; --nOnce)
+    {
+    }
+    Point tHome;
+    const Point* const pPlace = PositionPhysical_140D096B0(reinterpret_cast<Widget*>(static_cast<D2UIWidgetStrc*>(this)), &tHome);
+    D2UIRectStrc tShown;
+    tShown.tSize.nX = nWide;
+    tShown.tSize.nY = nHigh;
+    tShown.tPosition.nX = pPlace->x + nX;
+    tShown.tPosition.nY = pPlace->y + nY;
+    return tShown;
 }

@@ -20,5 +20,16 @@
   "distance": 1001,
   "last_problem": "Panel_140CD1160::GetChildRect: ours is 99 bytes, the original is 98",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "22 of 27 equal with the position getter 0x140667CC0's body in the unit: only the size temporary's stack slot (0x40) and the saved rbx (0x48) are swapped, and the index is extended into r9 instead of r8",
+  "compiles": 10,
+  "distance": 5,
+  "last_problem": "Panel_140CD1160::GetEntryRect: 5 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 48 8b / original 20 57 48 83 ec 20 48 8b",
+  "best": true
  }
 ]

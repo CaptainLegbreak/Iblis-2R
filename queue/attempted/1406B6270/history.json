@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "ScrollBar_1406B6270::GetRatio: ours is 230 bytes, the original is 228",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "69 of 73 equal: the original forms right = width + x with lea before the thumb's width is taken off, ours uses mov and add",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "ScrollBar_1406B6270::GetRatio: ours is 230 bytes, the original is 228"
  }
 ]

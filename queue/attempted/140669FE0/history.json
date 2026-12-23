@@ -9,5 +9,16 @@
   "distance": 21,
   "last_problem": "Owner_669::Get: ours is 183 bytes, the original is 170",
   "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "41 of 44 equal: only the slots of the size temporary (0x40) and the saved rbx (0x48) are swapped",
+  "compiles": 4,
+  "distance": 3,
+  "last_problem": "Panel_140669FE0::GetEntryRect: 3 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 48 8b / original 20 57 48 83 ec 20 48 8b",
+  "best": true
  }
 ]
