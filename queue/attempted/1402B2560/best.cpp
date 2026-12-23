@@ -1,6 +1,33 @@
-struct Segment{int x,y;char pad[20];};struct Object{char pad[0x10];int width,height;char pad18[0x20];Segment*segments;unsigned long long count;};
-// non-original: explicit geometric accessors model the observed dimension boundaries.
-inline int Height(Object*self,const Segment*segment,long long index){return (static_cast<unsigned long long>(index)==self->count-1?self->height:self->segments[index+1].y)-segment->y;}
-inline int Width(Object*self,const Segment*segment,long long index){return (static_cast<unsigned long long>(index)==self->count-1?self->width:self->segments[index+1].x)-segment->x;}
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct Segment { int x, y; char pad[20]; };
+struct Object { char pad[0x10]; int width, height; char pad18[0x20]; Segment* segments; unsigned long long count;
+    int Bottom(long long i) const { return (unsigned long long)i == count - 1 ? height : segments[i + 1].y; }
+    int Right(long long i) const { return (unsigned long long)i == count - 1 ? width : segments[i + 1].x; }
+    long long IndexOf(const Segment* p) const { return p - segments; }
+    Segment* begin() const { return segments; }
+};
 // 0x00000001402B2560
-void sub_00000001402B2560(Object*self,const Segment*segment,int required,int verticalOnly){auto& count=self->count;auto data=self->segments;auto index=segment-data;int height=Height(self,segment,index);if(height!=required){int delta=required-height;self->height+=delta;for(unsigned long long i=index+1;i<count;++i)self->segments[i].y+=delta;}if(!verticalOnly){int width=Width(self,segment,index);if(width!=required){int delta=required-width;self->width+=delta;for(unsigned long long i=index+1;i<count;++i)self->segments[i].x+=delta;}}}
+void sub_00000001402B2560(Object* self, const Segment* segment, int required, int verticalOnly)
+{
+    long long index = segment - self->segments;
+    int height = self->Bottom(index) - segment->y;
+    if (height != required)
+    {
+        int delta = required - height;
+        self->height += delta; { void* pUse; if (self->segments) pUse = 0; else pUse = (void*)(self->segments); if (pUse) { _ReadWriteBarrier(); } }
+        for (unsigned long long i = index + 1; i < self->count; ++i)
+            self->segments[i].y += delta;
+    }
+    if (!verticalOnly)
+    {
+        int width = self->Right(index) - segment->x;
+        if (width != required)
+        {
+            int delta = required - width;
+            self->width += delta;
+            for (unsigned long long i = index + 1; i < self->count; ++i)
+                self->segments[i].x += delta;
+        }
+    }
+}

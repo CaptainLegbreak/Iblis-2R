@@ -19,5 +19,16 @@
   "compiles": 5,
   "distance": 1016,
   "last_problem": "sub_00000001402B2560: ours is 283 bytes, the original is 267"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:18:41Z",
+  "released": "2026-12-23 05:32:39Z",
+  "reason": "Only the rdi/rsi pair is swapped: retail keeps the segment in one and the data in the other, ours the reverse, everything else equal. Climbs from 3 source shapes and a declaration-order grid do not flip it; the source carries a no-code use of self->segments.",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "sub_00000001402B2560: 6 byte(s) differ, first at +0x16: ours 79 38 4c 8b d2 4c 2b d7 / original 71 38 4c 8b d2 4c 2b d6",
+  "best": true
  }
 ]
