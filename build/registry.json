@@ -1209,7 +1209,7 @@
 "0x000000014165ACF0": {
 "name": "g_000000014165ACF0",
 "proto": "unsigned char[]",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern const unsigned char g_000000014165ACF0[256];"
 },
 "0x000000014165ADF8": {
@@ -37749,7 +37749,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 301 unit(s)",
+"source": "declarations in 302 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38160": {
@@ -39183,7 +39183,7 @@
 "0x0000000141DE7278": {
 "name": "g_0000000141DE7278",
 "proto": "void(*)(void*,int)",
-"source": "declarations in 668 unit(s)",
+"source": "declarations in 669 unit(s)",
 "text": "extern Free_0000000140953530 g_0000000141DE7278;"
 },
 "0x0000000141DE7528": {
@@ -45105,7 +45105,7 @@
 "0x0000000141E14C40": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 392 unit(s)",
+"source": "declarations in 393 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141E14C70": {
@@ -59619,7 +59619,7 @@
 "0x0000000141EBB278": {
 "name": "g_0000000141EBB278",
 "proto": "int",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "extern int g_0000000141EBB278;"
 },
 "0x0000000141EBB280": {
@@ -59631,7 +59631,7 @@
 "0x0000000141EBB498": {
 "name": "g_0000000141EBB498",
 "proto": "sub_0000000140F0CDA0_Value",
-"source": "declarations in 57 unit(s)",
+"source": "declarations in 58 unit(s)",
 "text": "extern sub_0000000140F0CDA0_Value g_0000000141EBB498;"
 },
 "0x0000000141EBB4A0": {
@@ -115441,6 +115441,12 @@
 "proto": "void(unsigned char,char const*,char*,int,void*,int,void*)",
 "source": "definition in 0x00000001402ADE20",
 "text": "void sub_00000001402ADE20(unsigned char nVersion, const char* szText, char* pRecord, int nOffset, void* pUnused, int nLine, void* pUnused2);"
+},
+"0x00000001402ADF20": {
+"name": "sub_00000001402ADF20",
+"proto": "void(unsigned char,char const*,Record_1402ADF20*,int)",
+"source": "definition in 0x00000001402ADF20",
+"text": "void sub_00000001402ADF20(unsigned char nVersion, const char* szName, Record_1402ADF20* pRecord, int nSlot);"
 },
 "0x00000001402B1FC0": {
 "name": "sub_00000001402B1FC0",
@@ -190610,6 +190616,12 @@
 "source": "definition in 0x00000001409E2F20",
 "text": "FT_Error sub_00000001409E2F20(FT_Size cffsize);"
 },
+"0x00000001409E3060": {
+"name": "sub_00000001409E3060",
+"proto": "int(CFF_SizeRec_FT*,unsigned long)",
+"source": "definition in 0x00000001409E3060",
+"text": "FT_Error sub_00000001409E3060(FT_Size size, FT_ULong strike_index);"
+},
 "0x00000001409E3380": {
 "name": "sub_00000001409E3380",
 "proto": "void(char*)",
@@ -237731,7 +237743,7 @@
 "0x0000000140FBD460": {
 "name": "sub_0000000140FBD460",
 "proto": "bool(Table_140FBD770*,int,unsigned int,Result_140FBD770*,int)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "bool sub_0000000140FBD460(Table_140FBD770* pThis, int nType, unsigned int nSize, Result_140FBD770* pResult, int nKey);"
 },
 "0x0000000140FBD770": {
@@ -241349,7 +241361,7 @@
 "0x000000014101A6C0": {
 "name": "sub_000000014101A6C0",
 "proto": "bool(Span_141027730 const<Position_141027730>*,Span_141027730 const<float>*,Key_141025660 const*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "bool sub_000000014101A6C0(const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pWeights, const Key_141025660* pValues);"
 },
 "0x000000014101A8C0": {
@@ -241943,7 +241955,7 @@
 "0x0000000141023960": {
 "name": "sub_0000000141023960",
 "proto": "bool(StridedArray_141023910*,Table_14101E270*,void*,void*,bool,Id_14101E270,void*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "bool sub_0000000141023960(StridedArray_141023910* pBuffer, Table_14101E270* pTable, void* pArg3, void* pArg4, bool bFlag, Id_14101E270 tId, void* pArg6);"
 },
 "0x0000000141023EB0": {
@@ -242008,9 +242020,9 @@
 },
 "0x00000001410260E0": {
 "name": "sub_00000001410260E0",
-"proto": "bool(StridedArray_141023910*,Samplers_14101E6F0 const*,void*,void*,int,int,int,int,Id_14101E6F0,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "bool sub_00000001410260E0(StridedArray_141023910* pOut, const Samplers_14101E6F0* pSamplers, void* pPositions, void* pRadii, int nArg5, int nMin, int nMax, int nUnused, Id_14101E6F0 nId, void* pArg10);"
+"proto": "bool(Span_141027730<int>*,Table_14101E9F0 const*,Span_141027730 const<Position_141027730>*,Span_141027730 const<float>*,unsigned int,unsigned int,unsigned int,unsigned int,Id_14101E9F0,Context_141025660*)",
+"source": "definition in 0x00000001410260E0",
+"text": "bool sub_00000001410260E0(Span_141027730<int>* pOut, const Table_14101E9F0* pTable, const Span_141027730<const Position_141027730>* pPositions, const Span_141027730<const float>* pRadii, unsigned int nRank, unsigned int nMin, unsigned int nMax, unsigned int n8, Id_14101E9F0 tId, Context_141025660* pContext);"
 },
 "0x0000000141026770": {
 "name": "sub_0000000141026770",
@@ -242291,7 +242303,7 @@
 "0x000000014102AAD0": {
 "name": "sub_000000014102AAD0",
 "proto": "void(Handles_141031CD0 const*,Position_141027730 const*,float,Search_14102AAD0*)",
-"source": "declarations in 7 unit(s)",
+"source": "declarations in 8 unit(s)",
 "text": "void sub_000000014102AAD0(const Handles_141031CD0* pHandles, const Position_141027730* pPosition, float fRadius, Search_14102AAD0* pSearch);"
 },
 "0x000000014102AF00": {

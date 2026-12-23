@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001402ADF20",
  "target": "sub_00000001402ADF20",
  "problems": [
@@ -46,5 +46,7 @@
    "last_problem": "sub_00000001402ADF20: ours is 417 bytes, the original is 410",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:45:44"
 }

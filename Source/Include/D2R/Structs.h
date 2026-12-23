@@ -2218,6 +2218,7 @@ struct CFF_FaceRec_NI_FT;
 struct CFF_FaceRec_PS_FT;
 struct CFF_FaceRec_ROS_FT;
 struct CFF_FaceRec_SI_FT;
+struct CFF_FaceRec_SS_FT;
 struct CFF_FontRecDictRec_BBox_FT;
 struct CFF_FontRecDictRec_FI_FT;
 struct CFF_FontRecDictRec_Priv_FT;
@@ -2230,6 +2231,7 @@ struct CFF_FontRec_NI_FT;
 struct CFF_FontRec_PS_FT;
 struct CFF_FontRec_ROS_FT;
 struct CFF_FontRec_SI_FT;
+struct CFF_FontRec_SS_FT;
 struct CFF_IndexRec_FT;
 struct CFF_InternalRec_FT;
 struct CFF_ParserRec_1409DD990;
@@ -2240,6 +2242,7 @@ struct CFF_SizeRec_FT;
 struct CFF_SubFontRec_;
 struct CFF_SubFontRec_FT;
 struct CFF_SubFontRec_Priv_FT;
+struct CFF_SubFontRec_SS_FT;
 struct CFF_SubFontRec_V_FT;
 struct CONDITION_VARIABLE;
 struct CRITICAL_SECTION;
@@ -19823,6 +19826,7 @@ struct Record_1402859A0;
 struct Record_140292CD0;
 struct Record_140294980;
 struct Record_1402ADBC0;
+struct Record_1402ADF20;
 struct Record_1402B49F0;
 struct Record_1402B5AA0;
 struct Record_1402B5B70;
@@ -44874,6 +44878,12 @@ struct CFF_FaceRec_SI_FT
     CFF_Font extra_data;                             // +0x3A8  0x00000001409E2F20
 };
 
+struct CFF_FaceRec_SS_FT
+{
+    char _unk0x00[0x3A8];
+    CFF_Font extra_data;                             // +0x3A8  0x00000001409E3060
+};
+
 struct CFF_FontRecDictRec_BBox_FT
 {
     char _unk0x00[0x54];
@@ -45084,6 +45094,16 @@ struct CFF_FontRec_SI_FT
     CFF_SubFont subfonts[256];                       // +0x8B8  0x00000001409E2F20
 };
 
+struct CFF_FontRec_SS_FT
+{
+    char _unk0x00[0x624];
+    FT_ULong top_units_per_em;                       // +0x624  0x00000001409E3060
+    char _unk0x628[0x288];
+    FT_UInt num_subfonts;                            // +0x8B0  0x00000001409E3060
+    char _unk0x8B4[0x4];
+    CFF_SubFont subfonts[256];                       // +0x8B8  0x00000001409E3060
+};
+
 struct CFF_InternalRec_FT
 {
     void* topfont;                                   // +0x00  0x00000001409E2CE0
@@ -45118,7 +45138,10 @@ struct CFF_PrivateRec_V_FT
 struct CFF_SizeRec_FT
 {
     CFF_FaceRec_SI_FT* face;                         // +0x00  0x00000001409E2F20
-    char _unk0x08[0x30];
+    char _unk0x08[0x14];
+    FT_Fixed x_scale;                                // +0x1C  0x00000001409E3060
+    FT_Fixed y_scale;                                // +0x20  0x00000001409E3060
+    char _unk0x24[0x14];
     FT_Size_InternalRec_SI_FT* internal;             // +0x38  0x00000001409E2F20
     FT_ULong strike_index;                           // +0x40  0x00000001409E2F20
 };
@@ -45127,6 +45150,12 @@ struct CFF_SubFontRec_Priv_FT
 {
     char _unk0x00[0xC0];
     CFF_PrivateRec_FT private_dict;                  // +0xC0  0x00000001409E2D60
+};
+
+struct CFF_SubFontRec_SS_FT
+{
+    char _unk0x00[0x44];
+    FT_ULong units_per_em;                           // +0x44  0x00000001409E3060
 };
 
 struct CFF_SubFontRec_V_FT
@@ -62539,7 +62568,9 @@ struct Table_14032B810
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x100];
+    char _unk0x00[0xB8];
+    Table_1407D2F30* pCodes;                         // +0xB8  0x00000001402ADF20
+    char _unk0xC0[0x40];
     union
     {
         Row_1400FFA10* acts;                         // +0x100  0x00000001400FFA10
@@ -62604,7 +62635,9 @@ struct D2DataTablesStrc
     };
     char _unk0x1168[0x18];
     unsigned long long nLevels;                      // +0x1180  0x000000014045D090
-    char _unk0x1188[0x60];
+    char _unk0x1188[0x20];
+    NameTable_1407D3200* pNames;                     // +0x11A8  0x00000001402ADF20
+    char _unk0x11B0[0x38];
     Record_1401B7560* pRecords_11E8;                 // +0x11E8  0x000000014006CD90
     union
     {
@@ -124235,10 +124268,10 @@ struct NameSet_1409F43B0
 struct NameTable_1407D3200
 {
     char _unk0x00[0x18];
-    unsigned long long nBucketCount;                 // +0x18  0x00000001407D3200
-    Node_1407D3200** ppBuckets;                      // +0x20  0x00000001407D3200
+    unsigned long long nBucketCount;                 // +0x18  0x00000001402ADF20
+    Node_1407D3200** ppBuckets;                      // +0x20  0x00000001402ADF20
     char _unk0x28[0x14];
-    int nDefault;                                    // +0x3C  0x00000001407D3200
+    int nDefault;                                    // +0x3C  0x00000001402ADF20
 };
 
 struct NameTable_1407D3330
@@ -127069,7 +127102,7 @@ struct Node_1407CED70
 struct Node_1407D3200
 {
     char _unk0x00[0x30];
-    int nValue;                                      // +0x30  0x00000001407D3200
+    int nValue;                                      // +0x30  0x00000001402ADF20
 };
 
 struct Node_1407D3330
@@ -156236,8 +156269,8 @@ struct Pair_140762EE0
 
 struct Pair_1407D2F30
 {
-    unsigned int nKey;                               // +0x00  0x00000001407D2F30
-    int nValue;                                      // +0x04  0x00000001407D2F30
+    unsigned int nKey;                               // +0x00  0x00000001402ADF20
+    int nValue;                                      // +0x04  0x00000001402ADF20
 };
 
 struct Pair_1408C5750
@@ -166077,6 +166110,14 @@ struct Record_140294980
 struct Record_1402ADBC0
 {
     int aValues[12];                                 // +0x00  0x000000014045D090
+};
+
+struct Record_1402ADF20
+{
+    char _unk0x00[0x1C4];
+    short aBase[8];                                  // +0x1C4  0x00000001402ADF20
+    char aKind[8];                                   // +0x1D4  0x00000001402ADF20
+    short aIndex[8];                                 // +0x1DC  0x00000001402ADF20
 };
 
 struct Record_1402B49F0
@@ -196050,8 +196091,8 @@ struct Table_1407BB5A0
 
 struct Table_1407D2F30
 {
-    Pair_1407D2F30* pEntries;                        // +0x00  0x00000001407D2F30
-    unsigned long long nCount;                       // +0x08  0x00000001407D2F30
+    Pair_1407D2F30* pEntries;                        // +0x00  0x00000001402ADF20
+    unsigned long long nCount;                       // +0x08  0x00000001402ADF20
 };
 
 struct Table_1407D6A40
