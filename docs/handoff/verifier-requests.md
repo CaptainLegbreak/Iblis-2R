@@ -174,3 +174,6 @@ How it works:
   **20:15 (2r-c104): reviewed at 860397d73d (with its second commit, _one_prologue), pass, not merged, waits for the owner.** pgo_guardtest passes. The three sources in docs/handoff/lane23/waiting are equal
   with it; 96 random byte changes in their code and unwind data were all refused; 220 recorded functions with a guard stay byte-equal.
   **20:30 (2r-c104): merged to main. Pull before you go on; 0x140C62870, 0x140840520 and 0x140840690 can be submitted.**
+- (2r-8osc, 2026-12-23) To review for build/ltcg_dropped_args.json:
+  - `0x0000000140D180E0`, argument 4 (stack, rsp+20h: the empty comparison object): none of its 3 call sites (all in 0x140D17B70) sets it. The frame of 0x140D17B70 still has its slot, so the declaration can't just leave it out.
+  - `0x0000000140D8ECF0`, arguments 1 (rdx, FMOD's channel id) and 3 (r9b, paused): its call in 0x140D5B730 sets neither; the body stores r9b in its home slot and never reads it (the slot is then used for a float), and it never reads rdx before writing it.

@@ -4706,6 +4706,12 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **`lea r9, [the compare function]` at the recursion while the body calls that function directly**: the comparison is a function pointer that link-time code generation
   resolved. The original still stores the unused argument in its home slot; 0x140781EB0 shows a labelled way to get that store, without which every stack slot moves.
 - `if (pLast > pFirst)` and not `pFirst < pLast` ahead of the insertion sort.
+- **The same key loaded again for every comparison, no reuse between two tests in a row**: the comparison takes its entries by value (0x14053E5D0, 0x1404BE5F0).
+- **Entries that are counted or owning pointers** (0x1408D4020, 0x140690840): moves in the insertion sort and the heap, raw pointer swaps in the partition. A heap loop
+  that lowers the hole before it destroys the value: `if (nHole-- == 0) break;`.
+- **Last registers wrong everywhere**: hold the pivot pointer, or the old pointer in the entry's destructor, in a one-member struct (0x1404BE5F0, 0x140690840, labelled).
+- The same library's merge sort (four calls of itself, a merge function, an insertion sort for 32 or fewer) is 0x1404CAE10.
+- **Open, all of this template**: 0x140088400, 0x140111CC0, 0x14060EED0, 0x1407B8710, 0x14083CB60, 0x140915720, 0x140B68970, 0x140D17B70, 0x140D27620, 0x1414F0690.
 
 ## Taking registers and layout from the shape of small things (2r-8osc, 2026-12-23, sixth)
 
