@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 08:51:34Z",
+  "released": "2026-12-23 09:00:00Z",
+  "reason": "near: only esi and ebp swapped (point counter and element index), so the row offset is worked out in the wrong register; model 0x141030010, try the 8-byte vector's copy forms",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "sub_00000001410310C0: ours is 1011 bytes, the original is 1013",
+  "best": true
+ }
+]
