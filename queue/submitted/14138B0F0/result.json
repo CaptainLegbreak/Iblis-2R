@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014138B0F0",
+ "target": "Object_14138B0F0::sub_000000014138B0F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FreeText, String_140035890::String_140035890, String_140035890::~String_140035890, FunctionImplBase::FunctionImplBase, FunctionImpl_14138BFF0::FunctionImpl_14138BFF0, Storage_1400781C0::Storage_1400781C0, Storage_1400781C0::Get, Storage_1400781C0::~Storage_1400781C0, Register, Hash_14138B0F0, Map_14138B0F0::Get, Guard_14138B0F0::Guard_14138B0F0, Guard_14138B0F0::~Guard_14138B0F0"
+ ],
+ "functions_verified": [
+  "0x000000014138B0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b7996e0bc32267d0cdfe884794127ead932619ceac781aac490a3b0d5e1ce1ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:05:17",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": []
+}
