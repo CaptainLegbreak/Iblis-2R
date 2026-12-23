@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Visit_14070A510::Visit: ours is 365 bytes, the original is 366",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:22:13Z",
+  "released": "2026-12-23 05:22:59Z",
+  "reason": "Second look, no closer: holding the key, the hint, the ends or the table in a one-member struct changes nothing; the key still moves to r9d and the found entry takes rdx, the other way round from the image.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Visit_14070A510::Visit: ours is 365 bytes, the original is 366"
  }
 ]
