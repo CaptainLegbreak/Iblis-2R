@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140483E10",
+ "target": "sub_0000000140483E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MinionFunction::MinionFunction, UNITS_GetUnitType, AIGENERAL_GetAiControlFromUnit, AIGENERAL_GetCurrentAiCommand, UNITS_GetMonsterData, MONSTERS_IsKind, AIGENERAL_FindMinion, AIGENERAL_SetCommand6"
+ ],
+ "functions_verified": [
+  "0x0000000140483E10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x104",
+   "callee": "0x00000001403399D0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fb3135c99a51155d14135c9d4eb4dab0a2e27ff014fbca0fa6bc211fee57a8b8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:27:41",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 2,
+ "history": []
+}
