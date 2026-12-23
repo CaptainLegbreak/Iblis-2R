@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CB8D70",
+ "target": "Object_140CB8D70::Object_140CB8D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, TreeHead_140CB8D70::TreeHead_140CB8D70, UIntHashTable_14008B260::UIntHashTable_14008B260, Middle_140CB8D70::Middle_140CB8D70"
+ ],
+ "functions_verified": [
+  "0x0000000140CB8D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e31e68fb00b57f88e7abe352a75bbd9c3b6df00c69bae88993f2ebfe39812931",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:16:40",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:35:21Z",
+   "released": "2026-12-22 12:40:49Z",
+   "reason": "9 bytes: only the return-value move is scheduled differently at the end (original stores [rbx+0x2d0] before mov rax,rbx, ours after). Constructor: base 0x14066E350, vtable set in an inline middle class, all fields in the member-init list, map ctor assigns count/size/buckets/load, two tree heads, string ctor via 0x14005CDA0. Tried the three trailing fields in init list vs body, in a tail struct, int/unsigned/float types and every store order.",
+   "compiles": 11,
+   "distance": 9,
+   "last_problem": "Object_140CB8D70::Object_140CB8D70: 9 byte(s) differ, first at +0x11f: ours 48 8b c3 89 bb d0 02 00 / original 89 bb d0 02 00 00 48 8b",
+   "best": true
+  }
+ ]
+}

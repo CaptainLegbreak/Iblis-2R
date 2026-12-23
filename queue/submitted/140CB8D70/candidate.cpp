@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // 0x0000000140CB8D70  constructor: the base object, then the lists, maps and flags of this class cleared
 struct InlineString16
 {
@@ -49,9 +51,9 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 
-    __forceinline String_140035890() { sub_000000014005CDA0(this, g_00000001415F6C40, 0); }
+    __forceinline String_140035890() { sub_000000014005CDA0(this, g_00000001415F6C40, 0); _ReadWriteBarrier(); /* non-original: only keeps the order of the stores after the call */ }
 };
-extern const char g_0000000141794DC8[];   // 0x0000000141794DC8
+extern void* g_0000000141794DC8[];   // 0x0000000141794DC8
 
 struct TreeHead_140CB8D70
 {
@@ -86,7 +88,7 @@ struct Tail_140CB8D70
 
 struct Middle_140CB8D70 : Object_14066E350
 {
-    __forceinline Middle_140CB8D70() { pVtbl = g_0000000141794DC8; }
+    __forceinline Middle_140CB8D70() { pVtbl = (const char*)g_0000000141794DC8; }
 };
 
 struct Object_140CB8D70 : Middle_140CB8D70
