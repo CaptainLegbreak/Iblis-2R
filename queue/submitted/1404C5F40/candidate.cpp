@@ -26,7 +26,7 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 // A string with a buffer of its own for up to 15 characters; the top bit of its capacity marks storage it does not own.
-struct String_140035890
+struct String_140BC5440
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -34,20 +34,20 @@ struct String_140035890
     unsigned long long bNotOwned : 1;
     char aBuffer[0x10];                     // 0x18
 
-    __forceinline String_140035890(const char* szText, unsigned long long nLength)
+    __forceinline String_140BC5440(const char* szText, unsigned long long nLength)
     {
-        sub_000000014005CDA0(this, szText, nLength);
+        sub_000000014005CDA0(reinterpret_cast<String_140035890*>(this), szText, nLength);
     }
-    __forceinline explicit String_140035890(const char* szText)
+    __forceinline explicit String_140BC5440(const char* szText)
     {
-        sub_000000014005CDA0(this, szText, *szText ? strlen(szText) : 0);
+        sub_000000014005CDA0(reinterpret_cast<String_140035890*>(this), szText, *szText ? strlen(szText) : 0);
     }
-    __forceinline String_140035890(const String_140035890& tOther)
+    __forceinline String_140BC5440(const String_140BC5440& tOther)
     {
-        sub_000000014005CDA0(this, tOther.pData, tOther.nSize);
+        sub_000000014005CDA0(reinterpret_cast<String_140035890*>(this), tOther.pData, tOther.nSize);
     }
-    String_140035890(String_140035890&& tOther);   // 0x000000014005D060
-    __forceinline ~String_140035890()
+    String_140BC5440(String_140BC5440&& tOther);   // 0x000000014005D060
+    __forceinline ~String_140BC5440()
     {
         if (!bNotOwned)
         {
@@ -56,17 +56,17 @@ struct String_140035890
         }
     }
 };
-String_140035890 sub_0000000140BC5440(unsigned long long nValue);   // 0x0000000140BC5440
+String_140BC5440 sub_0000000140BC5440(unsigned long long nValue);   // 0x0000000140BC5440
 
 // A name and its value for a presence update.
 struct Attribute_1404C5F40
 {
-    String_140035890 tName;                 // 0x00
-    String_140035890 tValue;                // 0x28
+    String_140BC5440 tName;                 // 0x00
+    String_140BC5440 tValue;                // 0x28
 
     template <unsigned long long N>
-    __forceinline Attribute_1404C5F40(const char (&szName)[N], String_140035890&& tText)
-        : tName(szName, N - 1), tValue(static_cast<String_140035890&&>(tText))
+    __forceinline Attribute_1404C5F40(const char (&szName)[N], String_140BC5440&& tText)
+        : tName(szName, N - 1), tValue(static_cast<String_140BC5440&&>(tText))
     {
     }
     template <unsigned long long N>
@@ -74,7 +74,7 @@ struct Attribute_1404C5F40
         : tName(szName, N - 1), tValue(szText)
     {
     }
-    Attribute_1404C5F40(Attribute_1404C5F40&& tOther) : tName(static_cast<String_140035890&&>(tOther.tName)), tValue(static_cast<String_140035890&&>(tOther.tValue)) {}
+    Attribute_1404C5F40(Attribute_1404C5F40&& tOther) : tName(static_cast<String_140BC5440&&>(tOther.tName)), tValue(static_cast<String_140BC5440&&>(tOther.tValue)) {}
     __forceinline Attribute_1404C5F40(const Attribute_1404C5F40& tOther) : tName(tOther.tName), tValue(tOther.tValue) {}
 };
 
@@ -173,7 +173,63 @@ static __declspec(noinline) void sub_00000001404CA750(Array_1404C5F40* pArray, u
 }
 
 void sub_000000014009A450();   // 0x000000014009A450
-void sub_000000014005EAF0(Array_1404C5F40 tArray);   // 0x000000014005EAF0
+
+
+// A buffer freed through the engine allocator unless the capacity is negative (borrowed storage).
+struct Buffer_14005EAF0
+{
+    void* pData;               // 0x00
+    long long nSize;           // 0x08
+    long long nCapacity;       // 0x10
+
+    ~Buffer_14005EAF0()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            Release(pMemory);
+        }
+    }
+};
+
+
+// A 0x50-byte element.
+struct Element_14005EAF0
+{
+    Buffer_14005EAF0 tFirst;   // 0x0
+    char aPad18[0x10];
+    Buffer_14005EAF0 tSecond;   // 0x28
+    char aPad40[0x10];
+};
+
+// The array's storage, count and capacity.
+struct Array_14005EAF0
+{
+    Element_14005EAF0* pData;   // 0x00
+    long long nSize;           // 0x08
+    long long nCapacity;       // 0x10
+};
+// 0x000000014005EAF0
+static __declspec(noinline) void sub_000000014005EAF0(Array_14005EAF0* pArray)
+{
+    for (Element_14005EAF0* pElement = pArray->pData, *pEnd = pArray->pData + pArray->nSize; pElement != pEnd; ++pElement)
+    {
+        pElement->~Element_14005EAF0();
+    }
+    if (pArray->nCapacity >= 0)
+    {
+        void* pData = pArray->pData;
+        Release(pData);
+        pArray->pData = nullptr;
+    }
+}
+
+// The helper takes the array by value and destroys that copy, so it gets the copy's address.
+typedef void (*DestroyCopy)(Array_1404C5F40 tArray);
+static __forceinline void DestroyCopy_1404C5F40(const Array_1404C5F40& tArray)
+{
+    reinterpret_cast<DestroyCopy>(&sub_000000014005EAF0)(tArray);
+}
 
 // Tells the service which character plays and whether it is online.
 // 0x00000001404C5F40
@@ -183,5 +239,5 @@ void sub_00000001404C5F40(unsigned long long nCharacterId, bool bOnline)
     tAttributes.Add("character_id", sub_0000000140BC5440(nCharacterId));
     tAttributes.Add("is_online", bOnline ? "true" : "false");
     sub_000000014009A450();
-    sub_000000014005EAF0(tAttributes);
+    DestroyCopy_1404C5F40(tAttributes);
 }

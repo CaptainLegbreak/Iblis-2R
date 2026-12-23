@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404C5F40",
+ "target": "sub_00000001404C5F40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Release, String_140BC5440::String_140BC5440, String_140BC5440::String_140BC5440, String_140BC5440::String_140BC5440, String_140BC5440::~String_140BC5440, Attribute_1404C5F40::Attribute_1404C5F40, Attribute_1404C5F40::Attribute_1404C5F40, Attribute_1404C5F40::~Attribute_1404C5F40, ??_GAttribute_1404C5F40@@QEAAPEAXI@Z, DestroyAttributes, Array_1404C5F40::begin, Array_1404C5F40::end, Array_1404C5F40::Array_1404C5F40, Array_1404C5F40::Array_1404C5F40, Array_1404C5F40::Assign, Array_1404C5F40::~Array_1404C5F40, UAttribute_1404C5F40::?$Backout_1404C5F40::?$Backout_1404C5F40, UAttribute_1404C5F40::?$Backout_1404C5F40::Add, Buffer_14005EAF0::~Buffer_14005EAF0, Element_14005EAF0::~Element_14005EAF0, ??_GElement_14005EAF0@@QEAAPEAXI@Z, DestroyCopy_1404C5F40, Add, Add, ?0$0N, ?0$09"
+ ],
+ "functions_verified": [
+  "0x000000014005EAF0",
+  "0x00000001404C5F40",
+  "0x00000001404CA750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4cbd739a9b9c8ecfe54d0cb71768f458661acbe5888a9d3310922ac3e8352d96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:00:08",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 23:36:24Z",
+   "released": "2026-12-23 00:13:01Z",
+   "reason": "everything equal but the by-value copy's loop at +0x1B0..+0x1F2: the original walks the destination + 0x28 (rbx) and reads the source at [rdi+rbx] with rdi = source - destination; ours keeps two walking pointers (3 bytes shorter)",
+   "compiles": 10,
+   "distance": 1003,
+   "last_problem": "sub_00000001404C5F40: ours is 565 bytes, the original is 667",
+   "best": true
+  }
+ ]
+}
