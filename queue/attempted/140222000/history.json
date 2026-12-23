@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:35:21Z",
+  "released": "2026-12-23 22:00:36Z",
+  "reason": "shape matches; the image keeps -1 in esi from the start (unit-id compare and class id default) and lays the cursor-item test out null / bad signature / load; ours merges them, so registers differ. See NOTES.",
+  "compiles": 8,
+  "distance": 1018,
+  "last_problem": "Panel_140222000::Drop: ours is 419 bytes, the original is 437",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:35:21Z",
+  "released": "2026-12-23 22:00:36Z",
+  "reason": "19 bytes away: the optional's assignment after 0x140287520 (image loads the found slot, compares has, stores, jne to a second has-check; ours threads past it or orders store/compare the other way) and the belt branch's slot reload order. Needs the noinline bodies of 0x140167010/0x14016E920/0x1401678B0 and the DroppedBuffer stand-in; see NOTES.",
+  "compiles": 15,
+  "distance": 1002,
+  "last_problem": "sub_000000014016BCB0: ours is 467 bytes, the original is 465",
+  "best": true
+ }
+]
