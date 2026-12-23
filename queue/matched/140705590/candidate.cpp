@@ -49,28 +49,28 @@ struct Part1_140705590
 
     __forceinline Part1_140705590(Part1_140705590&& t) : tPart(static_cast<Part_140705590&&>(t.tPart)), bD0(t.bD0) {}
 };
-struct Item_140705590
+struct Object_140705110
 {
     String_1402A5050 tText;                 // 0x00
     Part1_140705590 tB8;                            // 0xB8
 
-    Item_140705590(Item_140705590&& t) = default;
-    __forceinline ~Item_140705590() { Clear(reinterpret_cast<void**>(this) + 0); }
+    Object_140705110(Object_140705110&& t) = default;
+    __forceinline ~Object_140705110() { Clear(reinterpret_cast<void**>(this) + 0); }
 };
-Item_140705590* sub_0000000140705EF0(const Item_140705590* pFirst, const Item_140705590* pLast, Item_140705590* pTo);   // 0x0000000140705EF0
-void sub_0000000140705110(Item_140705590* pTo, Item_140705590* pFrom);   // 0x0000000140705110
+Object_140705110* sub_0000000140705EF0(const Object_140705110* pFirst, const Object_140705110* pLast, Object_140705110* pDest);   // 0x0000000140705EF0
+Object_140705110* sub_0000000140705110(Object_140705110* pThis, Object_140705110* pOther);   // 0x0000000140705110
 
 // Where new elements go: [pFirst, pAssign) holds old elements to assign over, [pAssign, pLast) is raw memory.
 struct Gap_140705590
 {
-    Item_140705590* pFirst;                           // 0x00
-    Item_140705590* pAssign;                          // 0x08
-    Item_140705590* pLast;                            // 0x10
+    Object_140705110* pFirst;                           // 0x00
+    Object_140705110* pAssign;                          // 0x08
+    Object_140705110* pLast;                            // 0x10
 };
 
 struct Vector_140705590
 {
-    Item_140705590* pData;                            // 0x00
+    Object_140705110* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
@@ -81,27 +81,27 @@ struct Vector_140705590
         void* (*const pAllocate)(IMemory_140705590*, unsigned long long, unsigned long long) = (*reinterpret_cast<MemoryTable_140705590**>(pMemory))->pAllocate;
         return pAllocate(pMemory, nBytes, nAlignment);
     }
-    static __forceinline void DestroyRange(Item_140705590* p, Item_140705590* pEnd)
+    static __forceinline void DestroyRange(Object_140705110* p, Object_140705110* pEnd)
     {
         for (; p != pEnd; ++p)
-            p->~Item_140705590();
+            p->~Object_140705110();
     }
-    static __forceinline Item_140705590* MoveRange(Item_140705590* p, Item_140705590* pEnd, Item_140705590* pTo)
+    static __forceinline Object_140705110* MoveRange(Object_140705110* p, Object_140705110* pEnd, Object_140705110* pTo)
     {
         for (; p != pEnd; ++p, ++pTo)
-            new (pTo) Item_140705590(static_cast<Item_140705590&&>(*p));
+            new (pTo) Object_140705110(static_cast<Object_140705110&&>(*p));
         return pTo;
     }
-    static __forceinline void MoveBackward(Item_140705590* pFirst, Item_140705590* pLast, Item_140705590* pTo)
+    static __forceinline void MoveBackward(Object_140705110* pFirst, Object_140705110* pLast, Object_140705110* pTo)
     {
         while (pLast != pFirst)
             sub_0000000140705110(--pTo, --pLast);
     }
-    Gap_140705590 InsertGap(Item_140705590* pWhere, unsigned long long nWanted);
+    Gap_140705590 InsertGap(Object_140705110* pWhere, unsigned long long nWanted);
 };
 
 // 0x0000000140705590
-Gap_140705590 Vector_140705590::InsertGap(Item_140705590* pWhere, unsigned long long nWanted)
+Gap_140705590 Vector_140705590::InsertGap(Object_140705110* pWhere, unsigned long long nWanted)
 {
     unsigned long long nCount = 1;
     if (nWanted != nCount)
@@ -135,9 +135,9 @@ Gap_140705590 Vector_140705590::InsertGap(Item_140705590* pWhere, unsigned long 
         const unsigned long long& nMax = nGrown >= nNew ? nGrown : nNew;
         nNew = nMax;
         nCapacity = nNew;
-        Item_140705590* const pNew = static_cast<Item_140705590*>(Allocate(nNew * sizeof(Item_140705590), 16));
-        Item_140705590* const pFirst = sub_0000000140705EF0(pData, pWhere, pNew);
-        Item_140705590* const pAfter = pFirst + nCount;
+        Object_140705110* const pNew = static_cast<Object_140705110*>(Allocate(nNew * sizeof(Object_140705110), 16));
+        Object_140705110* const pFirst = sub_0000000140705EF0(pData, pWhere, pNew);
+        Object_140705110* const pAfter = pFirst + nCount;
         sub_0000000140705EF0(pWhere, pData + nOld, pAfter);
         DestroyRange(pData, pData + nOld);
         if (!bNotOwned)

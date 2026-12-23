@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F320[];   // 0x000000014173F320
 
 struct TextBoxWidget_0000000140675C90 : EnumType_000000014014D5A0
@@ -56,15 +56,15 @@ EnumType_000000014014D5A0* sub_0000000140675C90()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "fontType"), 0x88, nullptr, { 0x28, -1, -1 } },
-        { "fontType", 5, 0xB0, (const void*)sub_0000000140665A70("EFONTTYPE"), { 4, -1, -1 } },
-        { "style", 4, 0xB4, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
-        { "altStyle", 4, 0x154, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
+        { "fontType", 5, 0xB0, (const void*)((long long)sub_0000000140665A70((const char*)("EFONTTYPE"))), { 4, -1, -1 } },
+        { "style", 4, 0xB4, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontStyle"))), { 0xA0, -1, -1 } },
+        { "altStyle", 4, 0x154, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontStyle"))), { 0xA0, -1, -1 } },
         { "fitToText", 1, 0x1F4, nullptr, { 1, -1, -1 } },
         { "useAltStyleIfDoesntFit", 1, 0x1F5, nullptr, { 1, -1, -1 } },
         { "truncateWithEllipsis", 1, 0x1F6, nullptr, { 1, -1, -1 } },
         { "keepLastLetter", 1, 0x1F8, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TextBoxWidget_0000000140675C90 s_tType("TextBoxWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static TextBoxWidget_0000000140675C90 s_tType("TextBoxWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

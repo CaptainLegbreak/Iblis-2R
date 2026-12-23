@@ -25,14 +25,15 @@ public:
     Body_1406B2570* pBody;          // 0xC0
 };
 
-void sub_00000001406B2930(Object_1406B2570* pObject);   // 0x00000001406B2930
+struct Owner_6B2930;
+void sub_00000001406B2930(Owner_6B2930* owner);   // 0x00000001406B2930
 
 // 0x00000001406B2570
 void sub_00000001406B2570(Object_1406B2570* pObject, const Vector_1406B2570* pValue)
 {
     if (!pObject->pBody)
     {
-        sub_00000001406B2930(pObject);
+        sub_00000001406B2930((Owner_6B2930*)pObject);
         if (!pObject->pBody)
         {
             return;

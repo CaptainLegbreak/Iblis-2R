@@ -19,8 +19,8 @@ struct SmallArray_140710B40
     }
 };
 
-struct SmallArray_14070EAB0;
-void sub_000000014070EED0(SmallArray_14070EAB0* pThis, const SmallArray_14070EAB0* pOther);   // 0x000000014070EED0
+struct Array_14070EED0;
+void sub_000000014070EED0(Array_14070EED0* pThis, Array_14070EED0* pOther);   // 0x000000014070EED0
 
 typedef unsigned long long size_t;
 
@@ -34,7 +34,7 @@ SmallArray_140710B40* sub_0000000140710B40(void* pAllocator, const SmallArray_14
         do
         {
             new (pDest) SmallArray_140710B40();
-            sub_000000014070EED0(reinterpret_cast<SmallArray_14070EAB0*>(pDest), reinterpret_cast<const SmallArray_14070EAB0*>((reinterpret_cast<char*>(pDest) + nDelta)));
+            sub_000000014070EED0(reinterpret_cast<Array_14070EED0*>(pDest), (Array_14070EED0*)(reinterpret_cast<const Array_14070EED0*>((reinterpret_cast<char*>(pDest) + nDelta))));
             ++pDest;
         } while (reinterpret_cast<const SmallArray_140710B40*>(reinterpret_cast<char*>(pDest) + nDelta) != pLast);
     }

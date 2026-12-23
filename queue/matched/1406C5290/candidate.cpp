@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141746838[];   // 0x0000000141746838
 
 struct DropdownListWidget_00000001406C5290 : EnumType_000000014014D5A0
@@ -56,11 +56,11 @@ EnumType_000000014014D5A0* sub_00000001406C5290()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "background"), 0xE80, nullptr, { 0x28, 0xFA, 0x3594 } },
-        { "background", 4, 0xA88, (const void*)sub_0000000140665A70("GrowableImageWidget"), { 0x3D8, -1, -1 } },
+        { "background", 4, 0xA88, (const void*)((long long)sub_0000000140665A70((const char*)("GrowableImageWidget"))), { 0x3D8, -1, -1 } },
         { "onUpdateMessage", 6, 0xE60, nullptr, { 0x20, -1, -1 } },
         { "expandUpwards", 1, 0x3590, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static DropdownListWidget_00000001406C5290 s_tType("DropdownListWidget", sub_0000000140665A70("ButtonWidget"), s_aProperties);
+    static DropdownListWidget_00000001406C5290 s_tType("DropdownListWidget", ((long long)sub_0000000140665A70((const char*)("ButtonWidget"))), s_aProperties);
     return &s_tType;
 }

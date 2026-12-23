@@ -3,7 +3,7 @@ struct Setting_00000001400A4060;
 Setting_00000001400A4060* sub_0000000140170DF0();   // 0x0000000140170DF0
 int sub_0000000140823E40(sub_0000000140823E40_Pipe* pPipe);   // 0x0000000140823E40
 // iblis: differs only passed on to 0x140823E40 here, so the setting type is not needed
-int sub_00000001400AB7F0(void* pSound);   // 0x00000001400AB7F0
+int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 void sub_000000014010F530(int, void*, void*, void*, bool);   // 0x000000014010F530
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD
@@ -70,7 +70,7 @@ void List_140673ED0::sub_0000000140673ED0()
             if (g_0000000141EBE4B7 && !g_0000000141EDADCD
                 && sub_0000000140823E40(reinterpret_cast<sub_0000000140823E40_Pipe*>(sub_0000000140170DF0())))
             {
-                int nSound = sub_00000001400AB7F0((void*)"cursor_movement_hd");
+                int nSound = sub_00000001400AB7F0((const char*)((void*)"cursor_movement_hd"));
                 if (nSound)
                     sub_000000014010F530(nSound, nullptr, nullptr, nullptr, false);
             }

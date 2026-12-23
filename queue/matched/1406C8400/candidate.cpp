@@ -7,7 +7,8 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141746B18[];   // 0x0000000141746B18
 
-void* sub_0000000140666EE0(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140666EE0
+struct Object_140666EE0;
+Object_140666EE0* sub_0000000140666EE0(Object_140666EE0* pThis, const char* szName, void* pOwner);   // 0x0000000140666EE0
 
 
 // Allocates the object from the heap, runs the base constructor with the two arguments,
@@ -18,7 +19,7 @@ void* sub_00000001406C8400(void* pOwner, void* pFirst, void* pSecond)
     void* pMemory = ((Heap_1406C8400*)g_0000000141A87F18)->Alloc(0x90, 4);
     if (pMemory)
     {
-        sub_0000000140666EE0(pMemory, pFirst, pSecond);
+        ((void*)sub_0000000140666EE0((Object_140666EE0*)pMemory, (const char*)pFirst, pSecond));
         *(void**)((char*)pMemory + 0x88) = 0;
         *(void***)pMemory = g_0000000141746B18;
         return pMemory;

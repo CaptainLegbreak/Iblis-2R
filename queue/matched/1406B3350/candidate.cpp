@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141744A60[];   // 0x0000000141744A60
 
 struct LanguageFontRemapper_00000001406B3350 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406B3350()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("LanguageFontRemapping"), { 0xC, 0x10, 0x148 } },
-        { "fontLoadingInfo", 4, 0x14C, (const void*)sub_0000000140665A70("LanguageFontLoadingInfo"), { 8, 0x18, 0x20C } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("LanguageFontRemapping"))), { 0xC, 0x10, 0x148 } },
+        { "fontLoadingInfo", 4, 0x14C, (const void*)((long long)sub_0000000140665A70((const char*)("LanguageFontLoadingInfo"))), { 8, 0x18, 0x20C } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static LanguageFontRemapper_00000001406B3350 s_tType("LanguageFontRemapper", sub_0000000140665A70("Widget"), s_aProperties);
+    static LanguageFontRemapper_00000001406B3350 s_tType("LanguageFontRemapper", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

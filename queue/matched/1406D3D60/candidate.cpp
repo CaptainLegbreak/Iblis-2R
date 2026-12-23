@@ -15,14 +15,14 @@ struct Rgb_1406D3D60
 };
 extern const Rgb_1406D3D60 g_0000000141D709D8[13];   // 0x0000000141D709D8
 
-struct Entry_1406D3D60
+struct Value_140661910
 {
     int nKey;                               // 0x00
     struct { int r, g, b, a; } tColor;       // 0x04
 };
-struct Table_1406D3D60;
-Entry_1406D3D60* sub_000000014067ACF0(Table_1406D3D60* pTable, const int* pKey);   // 0x000000014067ACF0
-Entry_1406D3D60* sub_0000000140661910(Table_1406D3D60* pTable, const int* pKey);   // 0x0000000140661910
+struct BlzIntHashTable;
+Value_140661910* sub_000000014067ACF0(BlzIntHashTable* pUnused, const int* pKey);   // 0x000000014067ACF0
+Value_140661910* sub_0000000140661910(BlzIntHashTable* pUnused, const int* pKey);   // 0x0000000140661910
 
 struct Color_1406D3D60
 {

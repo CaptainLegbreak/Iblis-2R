@@ -6,7 +6,8 @@ struct Id_1406E28E0
 };
 
 Id_1406E28E0 sub_00000001406DC9B0(void* pSource);   // 0x00000001406DC9B0
-void* sub_00000001405793A0();   // 0x00000001405793A0
+struct Object_1405793A0;
+Object_1405793A0* sub_00000001405793A0();   // 0x00000001405793A0
 void sub_00000001405C7560();   // 0x00000001405C7560
 void sub_000000014005F410();   // 0x000000014005F410
 
@@ -28,6 +29,6 @@ Binding_1406E28E0* sub_00000001406E28E0(Binding_1406E28E0* pBinding, void** ppSo
     pBinding->pfnInvoke = sub_00000001405C7560;
     *(Id_1406E28E0*)&pBinding->nStorage = tId;
     pBinding->pfnRelease = sub_000000014005F410;
-    pBinding->pContext = sub_00000001405793A0();
+    pBinding->pContext = ((void*)sub_00000001405793A0());
     return pBinding;
 }

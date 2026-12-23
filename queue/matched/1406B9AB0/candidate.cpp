@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417454C8[];   // 0x00000001417454C8
 
 struct TimerWidget_00000001406B9AB0 : EnumType_000000014014D5A0
@@ -56,11 +56,11 @@ EnumType_000000014014D5A0* sub_00000001406B9AB0()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "text"), 0x88, nullptr, { 4, -1, -1 } },
-        { "text", 4, 0x90, (const void*)sub_0000000140665A70("TextBoxWidget"), { 0x230, -1, -1 } },
+        { "text", 4, 0x90, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
         { "textVisible", 1, 0x2C0, nullptr, { 1, -1, -1 } },
         { "message", 6, 0x2C8, nullptr, { 0x20, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TimerWidget_00000001406B9AB0 s_tType("TimerWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static TimerWidget_00000001406B9AB0 s_tType("TimerWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

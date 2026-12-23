@@ -1,0 +1,36 @@
+// 0x00000001406B35F0  lane 2r-djd1
+// Deleting destructor: sets this class's vtable, runs the base destructor, then frees the object if asked.
+struct Object_1406579A0;
+struct Object_1406B35F0
+{
+    const void* pVtbl;
+};
+void sub_0000000140666FD0(Object_1406579A0* pThis);   // 0x0000000140666FD0
+void sub_000000014005F410(void*, int);   // 0x000000014005F410
+// iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
+struct IAllocator_00000001415B6610
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+// iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
+extern const char g_0000000141744AE0[];   // 0x0000000141744AE0
+
+// 0x00000001406B35F0
+Object_1406B35F0* sub_00000001406B35F0(Object_1406B35F0* pThis, unsigned int nFlags)
+{
+    pThis->pVtbl = g_0000000141744AE0;
+    sub_0000000140666FD0((Object_1406579A0*)pThis);
+    if (nFlags & 1)
+    {
+        if (!(nFlags & 4))
+            (&g_0000000141A87F18)->Free(pThis);
+        else
+            sub_000000014005F410(pThis, 0x128);
+    }
+    return pThis;
+}

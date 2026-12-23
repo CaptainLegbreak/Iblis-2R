@@ -18,7 +18,9 @@ struct sub_000000014122C650Inner
     sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
 };
 
-sub_000000014122C650Res* sub_0000000140713C40(int nMode, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget);   // 0x0000000140A6B9B0
 
 struct Message_1407182D0
@@ -40,7 +42,7 @@ unsigned char* sub_00000001407182D0(int nField, const Message_1407182D0* pMessag
     else
         pTarget = sub_0000000140A6B9B0(nSize, pTarget);
     if (pMessage->nHasBits & 1)
-        pTarget = (unsigned char*)sub_0000000140713C40(1, pMessage->pFirst, (sub_000000014122C650Res*)pTarget);
+        pTarget = (unsigned char*)((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pMessage->pFirst, (uint8*)((sub_000000014122C650Res*)pTarget)));
     sub_000000014122C650Inner* pInner = const_cast<sub_000000014122C650Inner*>(&pMessage->tInner);
     if (pInner->pNode && pInner->pNode->p8)
         return (unsigned char*)pInner->Get((sub_000000014122C650Res*)pTarget);

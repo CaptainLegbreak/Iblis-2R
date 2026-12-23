@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 
 // A property a layout file can set: where it is in the object and its type.
 struct PropertySize_1401F0850
@@ -30,7 +30,7 @@ struct Property_1401F0850
 void sub_000000014066F920()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("ControllerAction"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ControllerAction"))), { 4, -1, -1 } },
         { "requiresAlt", 1, 4, nullptr, { 1, -1, -1 } },
         { "description", 3, 8, nullptr, { 0x28, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },

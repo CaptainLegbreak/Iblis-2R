@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141746898[];   // 0x0000000141746898
 
 struct IndicatorLineWidget_00000001406C6EE0 : EnumType_000000014014D5A0
@@ -43,9 +43,9 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406C6EE0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("ImageWidget"), { 0x140, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ImageWidget"))), { 0x140, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static IndicatorLineWidget_00000001406C6EE0 s_tType("IndicatorLineWidget", sub_0000000140665A70("RectangleWidget"), s_aProperties);
+    static IndicatorLineWidget_00000001406C6EE0 s_tType("IndicatorLineWidget", ((long long)sub_0000000140665A70((const char*)("RectangleWidget"))), s_aProperties);
     return &s_tType;
 }

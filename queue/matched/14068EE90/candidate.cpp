@@ -14,9 +14,9 @@ struct Widget
     virtual TypeNode_14068EE90* GetType();      // 0x58
 };
 
-struct List_1402C9FC0;
+struct Array_1402CA6E0;
 struct Entry_1402C9FC0;
-void sub_00000001402CA6E0(List_1402C9FC0* pList, Entry_1402C9FC0* const* ppEntry);   // 0x00000001402CA6E0
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 struct UI
 {
@@ -55,7 +55,7 @@ void sub_000000014068EE90(UI* pThis)
         Widget* pNew = sub_000000014068EFF0(pUI, "FocusManager");
         if (pNew)
         {
-            sub_00000001402CA6E0(reinterpret_cast<List_1402C9FC0*>(pUI->tChildren), reinterpret_cast<Entry_1402C9FC0* const*>(&pNew));
+            sub_00000001402CA6E0(reinterpret_cast<Array_1402CA6E0*>(pUI->tChildren), *(void*const*)(reinterpret_cast<Entry_1402C9FC0* const*>(&pNew)));
             // non-original: compiler barrier, keeps the original order of the statements around it
             _ReadWriteBarrier();
             pWidget = pNew;

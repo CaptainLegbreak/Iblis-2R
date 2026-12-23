@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141745BE8[];   // 0x0000000141745BE8
 
 struct TabWidget_00000001406BDB90 : EnumType_000000014014D5A0
@@ -56,12 +56,12 @@ EnumType_000000014014D5A0* sub_00000001406BDB90()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(6, "activationRect"), 0x558, nullptr, { 0x20, -1, -1 } },
-        { "activationRect", 4, 0x578, (const void*)sub_0000000140665A70("IntRect"), { 0x10, -1, -1 } },
-        { "tooltipColor", 4, 0x588, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { "activationRect", 4, 0x578, (const void*)((long long)sub_0000000140665A70((const char*)("IntRect"))), { 0x10, -1, -1 } },
+        { "tooltipColor", 4, 0x588, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { "tooltipString", 3, 0x88, nullptr, { 0x28, -1, -1 } },
-        { "tooltipOffset", 4, 0x598, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { "tooltipOffset", 4, 0x598, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TabWidget_00000001406BDB90 s_tType("TabWidget", sub_0000000140665A70("FocusableWidget"), s_aProperties);
+    static TabWidget_00000001406BDB90 s_tType("TabWidget", ((long long)sub_0000000140665A70((const char*)("FocusableWidget"))), s_aProperties);
     return &s_tType;
 }

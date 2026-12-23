@@ -6,15 +6,15 @@ struct Member140677510
     virtual void Slot3();
 };
 
-struct Obj140677510
+struct TipWidget_140673810
 {
     char unk0x000[0x570];
     Member140677510 member;   // +0x570
 };
 
-void sub_0000000140673810(Obj140677510* pThis);   // 0x0000000140673810
+void sub_0000000140673810(TipWidget_140673810* pWidget);   // 0x0000000140673810
 
-struct CompositePanel : Obj140677510 {
+struct CompositePanel : TipWidget_140673810 {
     char gap[80];
     Member140677510 header;
     char gap2[320];

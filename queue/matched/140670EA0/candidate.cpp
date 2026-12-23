@@ -9,7 +9,7 @@ struct Entry_140670EA0
     char tValue[0x30];                      // 0x10 (a string)
 };
 
-struct Update_140670EA0
+struct Item_140671B30
 {
     int aPath[2];                           // 0x00
     int nCount;                             // 0x08
@@ -18,7 +18,7 @@ struct Update_140670EA0
     unsigned long long nLength;             // 0x18
 };
 
-inline bool SamePath_140670EA0(const Entry_140670EA0* pEntry, const Update_140670EA0* pUpdate)
+inline bool SamePath_140670EA0(const Entry_140670EA0* pEntry, const Item_140671B30* pUpdate)
 {
     if (pEntry->nCount != pUpdate->nCount)
         return false;
@@ -30,14 +30,15 @@ inline bool SamePath_140670EA0(const Entry_140670EA0* pEntry, const Update_14067
     return true;
 }
 
-struct EntryVector_140670EA0
+struct Vector_140671B30
 {
+    void PushBack(const Item_140671B30& tValue);   // 0x0000000140671B30
     Entry_140670EA0* pData;                 // 0x00
     unsigned long long nCount;              // 0x08
 
     Entry_140670EA0* begin() { return pData; }
     Entry_140670EA0* end() { return pData + nCount; }
-    Entry_140670EA0* Find(const Update_140670EA0* pUpdate)
+    Entry_140670EA0* Find(const Item_140671B30* pUpdate)
     {
         Entry_140670EA0* pEntry = begin();
         Entry_140670EA0* pEnd = end();
@@ -51,7 +52,6 @@ struct EntryVector_140670EA0
 };
 
 struct Owner_140670EA0;
-void PushBack(EntryVector_140670EA0* pVector, const Update_140670EA0* pUpdate);   // 0x0000000140671B30
 void sub_00000001406720D0(Entry_140670EA0* pBegin, Entry_140670EA0* pEnd, long long nCount, Owner_140670EA0* pOwner);   // 0x00000001406720D0
 
 struct Owner_140670EA0
@@ -61,19 +61,19 @@ struct Owner_140670EA0
     virtual void Slot08(); virtual void Slot09(); virtual void Slot10(); virtual void Slot11();
     virtual void Changed();                 // slot 12
     char aPad08[0x88 - 0x08];
-    EntryVector_140670EA0 tEntries;         // 0x88
+    Vector_140671B30 tEntries;         // 0x88
 
-    void sub_0000000140670EA0(const Update_140670EA0* pUpdate);
+    void sub_0000000140670EA0(const Item_140671B30* pUpdate);
 };
 
 // Sets the text of the entry whose path matches the update, adding the entry when there is none, then reports the change.
 // 0x0000000140670EA0
-void Owner_140670EA0::sub_0000000140670EA0(const Update_140670EA0* pUpdate)
+void Owner_140670EA0::sub_0000000140670EA0(const Item_140671B30* pUpdate)
 {
     if (pUpdate->nCount <= 0)
         return;
-    EntryVector_140670EA0* pEntriesLocal = &tEntries;
-    EntryVector_140670EA0*& pEntries = pEntriesLocal;
+    Vector_140671B30* pEntriesLocal = &tEntries;
+    Vector_140671B30*& pEntries = pEntriesLocal;
     Entry_140670EA0* pEntry = pEntries->Find(pUpdate);
     if (pEntry != pEntries->end())
     {
@@ -81,7 +81,7 @@ void Owner_140670EA0::sub_0000000140670EA0(const Update_140670EA0* pUpdate)
     }
     else
     {
-        PushBack(pEntries, pUpdate);
+        pEntries->PushBack(*(const Item_140671B30*)pUpdate);
         Entry_140670EA0* pBeginLocal = pEntries->pData;
     Entry_140670EA0*& pBegin = pBeginLocal;
         long long nBytes = (long long)(pEntries->nCount << 6);

@@ -79,8 +79,8 @@ struct EnumType_1406681E0
     virtual void Slot1();
     virtual int GetValue(const char* szName);
 };
-long long sub_0000000140665A70(const void* pDescriptor);   // 0x0000000140665A70
-int sub_00000001400AB7F0(void* pSound);   // 0x00000001400AB7F0
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
+int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x000000014010F530
 
 // Plays the sound with the given name: one of the ESOUND values, or else one from the sound table.
@@ -88,7 +88,7 @@ void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5); 
 void sub_00000001406681E0(const StringView_1401EB9D0* pName)
 {
     int nSound = 0;
-    EnumType_1406681E0* pType = (EnumType_1406681E0*)sub_0000000140665A70("ESOUND");
+    EnumType_1406681E0* pType = (EnumType_1406681E0*)((long long)sub_0000000140665A70((const char*)("ESOUND")));
     const char* szName = pName->pData;
     NameMap_140666760* pMap = sub_0000000140693DA0();
     String_140035890 tKey(szName);
@@ -98,6 +98,6 @@ void sub_00000001406681E0(const StringView_1401EB9D0* pName)
     if (pNode != sub_0000000140693DA0()->End())
         nSound = pType->GetValue(pName->pData);
     else if (pName->nSize)
-        nSound = sub_00000001400AB7F0((void*)pName->pData);
+        nSound = sub_00000001400AB7F0((const char*)((void*)pName->pData));
     sub_000000014010F530(nSound, nullptr, nullptr, nullptr, false);
 }

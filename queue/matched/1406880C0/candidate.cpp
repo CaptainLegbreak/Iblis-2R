@@ -1,9 +1,10 @@
 struct ObjectBase_1406880C0;
-void* sub_00000001406732B0(void*,void*,void*); // 0x00000001406732B0
+struct Panel_1406732B0;
+Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
 extern char g_00000001417403A8[]; // 0x00000001417403A8
 struct ObjectBase_1406880C0 {
  void* pVTable; char unk8[0x550];
- ObjectBase_1406880C0(void* pA,void* pB) { sub_00000001406732B0(this,pA,pB); pVTable=g_00000001417403A8; }
+ ObjectBase_1406880C0(void* pA,void* pB) { ((void*)sub_00000001406732B0((Panel_1406732B0*)this, (const char*)pA, pB)); pVTable=g_00000001417403A8; }
 };
 struct String_1406880C0 {
  char* pText; unsigned long long nLength,nCapacity; char text[16];

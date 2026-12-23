@@ -18,7 +18,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -105,7 +106,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -238,7 +239,11 @@ struct SubMerge_14074CC90
 {
     void MergeFrom(const void* pFrom);   // 0x000000014074CC90
 };
-void* MutableChild(void* pThis);   // 0x0000000140713A20
+struct Child_140713A20;
+struct Message_140713A20
+{
+    Child_140713A20* MutableChild();   // 0x0000000140713A20
+};
 struct Message_000000014074F2A0
 {
     void MergeFrom(const Message_000000014074F2A0& from);
@@ -369,7 +374,7 @@ void Message_000000014071C5F0::MergeFrom(const Message_000000014071C5F0& from)
         }
         if (from.has_68())
         {
-            reinterpret_cast<Message_000000014074F2A0*>(MutableChild(this))->MergeFrom(*reinterpret_cast<Message_000000014074F2A0*>(from.f_68 ? from.f_68 : reinterpret_cast<Default_141DDCD38*>(GameClientOpened_default_instance_)->f_68));
+            reinterpret_cast<Message_000000014074F2A0*>(((void*)((Message_140713A20*)this)->MutableChild()))->MergeFrom(*reinterpret_cast<Message_000000014074F2A0*>(from.f_68 ? from.f_68 : reinterpret_cast<Default_141DDCD38*>(GameClientOpened_default_instance_)->f_68));
         }
         if (from.has_70())
         {

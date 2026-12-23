@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173FB70[];   // 0x000000014173FB70
 
 struct ListWidget_000000014067EB70 : EnumType_000000014014D5A0
@@ -43,7 +43,7 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_000000014067EB70()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("ListDirection"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ListDirection"))), { 4, -1, -1 } },
         { "selectorName", 3, 0x118, nullptr, { 0x28, -1, -1 } },
         { "itemSelectionMessage", 6, 0xE0, nullptr, { 0x20, -1, -1 } },
         { "isHoverList", 1, 0x100, nullptr, { 1, -1, -1 } },
@@ -53,6 +53,6 @@ EnumType_000000014014D5A0* sub_000000014067EB70()
         { "alternativeY", 0, 0x10C, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static ListWidget_000000014067EB70 s_tType("ListWidget", sub_0000000140665A70("ScrollViewWidget"), s_aProperties);
+    static ListWidget_000000014067EB70 s_tType("ListWidget", ((long long)sub_0000000140665A70((const char*)("ScrollViewWidget"))), s_aProperties);
     return &s_tType;
 }

@@ -4,14 +4,15 @@
 #include <new>
 struct Allocator_140682150 { virtual void Slot0(); virtual void* Allocate(unsigned long long, unsigned long long); };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-void* sub_00000001406732B0(void*, void*, void*);   // 0x00000001406732B0
+struct Panel_1406732B0;
+Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
 extern const char g_0000000141745C20[];   // 0x0000000141745C20
 
 struct Base_1406BDE20
 {
     const void* pVtbl;
     char unknown8[0x558 - 8];
-    Base_1406BDE20(void* a, void* b) { sub_00000001406732B0(this, a, b); }
+    Base_1406BDE20(void* a, void* b) { ((void*)sub_00000001406732B0((Panel_1406732B0*)this, (const char*)a, b)); }
 };
 
 struct Pair_1406BDE20

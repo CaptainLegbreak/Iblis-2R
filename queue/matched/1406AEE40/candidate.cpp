@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141744808[];   // 0x0000000141744808
 
 struct RecyclingListWidget_00000001406AEE40 : EnumType_000000014014D5A0
@@ -56,7 +56,7 @@ EnumType_000000014014D5A0* sub_00000001406AEE40()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "direction"), 0x174, nullptr, { 4, -1, -1 } },
-        { "direction", 5, 0xE0, (const void*)sub_0000000140665A70("ListDirection"), { 4, -1, -1 } },
+        { "direction", 5, 0xE0, (const void*)((long long)sub_0000000140665A70((const char*)("ListDirection"))), { 4, -1, -1 } },
         { "offsetListOnNewItemAtEnd", 1, 0x1C8, nullptr, { 1, -1, -1 } },
         { "selectorName", 3, 0xF0, nullptr, { 0x28, -1, -1 } },
         { "itemSelectionMessage", 6, 0x120, nullptr, { 0x20, -1, -1 } },
@@ -65,6 +65,6 @@ EnumType_000000014014D5A0* sub_00000001406AEE40()
         { "navigationWrapsList", 1, 0x169, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static RecyclingListWidget_00000001406AEE40 s_tType("RecyclingListWidget", sub_0000000140665A70("ScrollViewWidget"), s_aProperties);
+    static RecyclingListWidget_00000001406AEE40 s_tType("RecyclingListWidget", ((long long)sub_0000000140665A70((const char*)("ScrollViewWidget"))), s_aProperties);
     return &s_tType;
 }

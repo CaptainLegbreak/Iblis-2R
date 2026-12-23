@@ -1,16 +1,16 @@
 extern "C" float roundf(float fValue);
 
-struct Object_00000001406B6580
+struct ScrollController_1406B6360
 {
     char unk0x00[0x5BC];
     int nMin;                               // 0x5BC
     int nMax;                               // 0x5C0
 };
 
-void sub_00000001406B6360(Object_00000001406B6580* pThis, int nValue, bool bFlag, bool bNotify);   // 0x00000001406B6360
+void sub_00000001406B6360(ScrollController_1406B6360* pThis, int nValue, bool bManual, bool bNotify);   // 0x00000001406B6360
 
 // 0x00000001406B6580
-void sub_00000001406B6580(Object_00000001406B6580* pThis, float fRatio, bool bFlag)
+void sub_00000001406B6580(ScrollController_1406B6360* pThis, float fRatio, bool bFlag)
 {
     int nValue;
     if (fRatio >= 1.0f)

@@ -137,7 +137,7 @@ struct Panel_1406732B0 : Object_140666EE0
     Widget_1406732B0* pPanel;               // 0x550
 };
 
-void* sub_00000001406732B0(void* pThis, void* szName, void* pOwner);   // 0x00000001406732B0
+Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
 extern const void* g_000000014173F908[];   // 0x000000014173F908
 
 struct Panel_14067E100 : Panel_1406732B0
@@ -156,7 +156,7 @@ struct Panel_14067E100 : Panel_1406732B0
 // 0x000000014067E100
 Panel_14067E100* sub_000000014067E100(Panel_14067E100* pThis, void* szName, void* pOwner)
 {
-    sub_00000001406732B0(pThis, szName, pOwner);
+    ((void*)sub_00000001406732B0((Panel_1406732B0*)pThis, (const char*)szName, pOwner));
     pThis->b558 = true;
     pThis->tPoint.nX = 0;
     pThis->tPoint.nY = 0;

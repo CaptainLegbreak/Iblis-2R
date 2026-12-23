@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141745670[];   // 0x0000000141745670
 
 struct TableWidget_00000001406BAC10 : EnumType_000000014014D5A0
@@ -43,12 +43,12 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406BAC10()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("TableColumn"), { 0xC, 4, 0xB8 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("TableColumn"))), { 0xC, 4, 0xB8 } },
         { "rowHeight", 0, 0xBC, nullptr, { 4, -1, -1 } },
-        { "cellPadding", 4, 0xC0, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
+        { "cellPadding", 4, 0xC0, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
         { "generateFocusLinks", 1, 0xD0, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TableWidget_00000001406BAC10 s_tType("TableWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static TableWidget_00000001406BAC10 s_tType("TableWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

@@ -8,8 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Hash_1405BBDA0;
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140097280
+struct UIntHashTable_14008B260;
+void sub_0000000140086D30(UIntHashTable_14008B260* pMap, unsigned long long nRequested);   // 0x0000000140097280
 
 // The allocator's Alloc slot, read before the call.
 typedef void* (*AllocFn_140708D20)(IAllocator_415AEB00* pThis, unsigned long long nSize, unsigned long long nAlign);
@@ -42,7 +42,7 @@ Map_140708D20* sub_0000000140708D20(Map_140708D20* pThis, const Map_140708D20* p
     pThis->nSize = pOther->nSize;
     pThis->ppBuckets = nullptr;
     pThis->fMaxLoadFactor = pOther->fMaxLoadFactor;
-    sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(pThis), nBucketCount);
+    sub_0000000140086D30(reinterpret_cast<UIntHashTable_14008B260*>(pThis), nBucketCount);
     if (pOther->ppBuckets)
     {
         for (unsigned long long i = 0; i < pThis->nBucketCount; ++i)

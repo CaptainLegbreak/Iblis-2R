@@ -16,8 +16,8 @@ struct Record_140710380
     Element_140710380 aStorage[4];
 };
 
-struct Array_140956050;
-void sub_000000014024D5D0(Array_140956050* pThis, Array_140956050* pRight);   // 0x000000014024D5D0
+struct Array_14024D5D0;
+void sub_000000014024D5D0(Array_14024D5D0* pThis, Array_14024D5D0* pOther);   // 0x000000014024D5D0
 struct Element_140597360;
 void sub_0000000140597360(Element_140597360* pFirst, Element_140597360* pLast);   // 0x0000000140597360
 
@@ -32,7 +32,7 @@ Record_140710380* sub_0000000140710380_MoveRange(void*, Record_140710380* pFirst
             pDest->tArray.pData = pDest->aStorage;
             pDest->tArray.nCount = 0;
             pDest->tArray.nCapacity = 0x8000000000000004ull;
-            sub_000000014024D5D0(reinterpret_cast<Array_140956050*>(&pDest->tArray), reinterpret_cast<Array_140956050*>(((unsigned long long)pDest + nOffset)));
+            sub_000000014024D5D0(reinterpret_cast<Array_14024D5D0*>(&pDest->tArray), reinterpret_cast<Array_14024D5D0*>(((unsigned long long)pDest + nOffset)));
         }
     }
     sub_0000000140597360(reinterpret_cast<Element_140597360*>(pDest), reinterpret_cast<Element_140597360*>(pDest));

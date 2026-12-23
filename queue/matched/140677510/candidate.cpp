@@ -7,16 +7,16 @@ struct Member140677510
     virtual void Slot3();
 };
 
-struct Obj140677510
+struct TipWidget_140673810
 {
     char unk0x000[0x570];
     Member140677510 member;   // +0x570
 };
 
-void sub_0000000140673810(Obj140677510* pThis);   // 0x0000000140673810
+void sub_0000000140673810(TipWidget_140673810* pWidget);   // 0x0000000140673810
 
 // 0x0000000140677510
-void sub_0000000140677510(Obj140677510* pThis)
+void sub_0000000140677510(TipWidget_140673810* pThis)
 {
     pThis->member.Slot3();
     sub_0000000140673810(pThis);

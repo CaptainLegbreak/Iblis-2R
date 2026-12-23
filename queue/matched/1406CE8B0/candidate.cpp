@@ -9,7 +9,7 @@ struct Entry_140087940
     int nTarget;    // 0x28
 };
 
-Entry_140087940* sub_00000001400893F0(int nId);   // 0x00000001400893F0
+void* sub_00000001400893F0(unsigned int nKey);   // 0x00000001400893F0
 void sub_00000001400892B0(int nId);   // 0x00000001400892B0
 extern bool g_0000000141EF6941;   // 0x0000000141EF6941
 extern bool g_0000000141EF6943;   // 0x0000000141EF6943
@@ -33,7 +33,7 @@ Handle_1406CE8B0 Table_1406CE8B0::sub_00000001406CE8B0(Handle_1406CE8B0* pHandle
     sub_00000001406548F0(this);
     sub_00000001406CE1C0();
     g_0000000141EF6943 = !g_0000000141EF6941 ? false : g_0000000141EF6943;
-    Entry_140087940* pEntry = sub_00000001400893F0(nId);
+    Entry_140087940* pEntry = ((Entry_140087940*)sub_00000001400893F0(nId));
     if (pEntry == nullptr)
     {
         tResult.nId = 0;

@@ -4,7 +4,7 @@ struct Setting_00000001400A4060;
 Setting_00000001400A4060* sub_0000000140170DF0();   // 0x0000000140170DF0
 int sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
 // iblis: differs the caller tests the int it returns
-int sub_00000001400AB7F0(void* pSound);   // 0x00000001400AB7F0
+int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x000000014010F530
 extern char g_0000000141EBE4B7; // 0x0000000141EBE4B7
 extern unsigned char g_0000000141EDADCD; // 0x0000000141EDADCD
@@ -50,7 +50,7 @@ inline void PlayCursorSound_140673DC0()
 {
     if (g_0000000141EBE4B7 && !g_0000000141EDADCD && sub_0000000140823E40(sub_0000000140170DF0()))
     {
-        int nSoundId = sub_00000001400AB7F0(const_cast<char*>("cursor_movement_hd"));
+        int nSoundId = sub_00000001400AB7F0((const char*)(const_cast<char*>("cursor_movement_hd")));
         if (nSoundId)
             sub_000000014010F530(nSoundId, nullptr, nullptr, nullptr, false);
     }

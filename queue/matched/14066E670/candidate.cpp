@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173EC00[];   // 0x000000014173EC00
 
 struct ButtonLegendScrollWidget_000000014066E670 : EnumType_000000014014D5A0
@@ -43,10 +43,10 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_000000014066E670()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("TextBoxWidget"), { 0x230, 8, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, 8, -1 } },
         { "dataUpdateTime", 2, 0x1808, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static ButtonLegendScrollWidget_000000014066E670 s_tType("ButtonLegendScrollWidget", sub_0000000140665A70("ButtonLegendWidget"), s_aProperties);
+    static ButtonLegendScrollWidget_000000014066E670 s_tType("ButtonLegendScrollWidget", ((long long)sub_0000000140665A70((const char*)("ButtonLegendWidget"))), s_aProperties);
     return &s_tType;
 }

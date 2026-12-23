@@ -14,9 +14,9 @@ struct Widget
     virtual TypeNode_14068EF40* GetType();      // 0x58
 };
 
-struct List_1402C9FC0;
+struct Array_1402CA6E0;
 struct Entry_1402C9FC0;
-void sub_00000001402CA6E0(List_1402C9FC0* pList, Entry_1402C9FC0* const* ppEntry);   // 0x00000001402CA6E0
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 struct UI_14068EF40
 {
@@ -27,7 +27,7 @@ struct UI_14068EF40
 
 struct UI;
 Widget* sub_000000014068FC60(UI* pUI, const char* szName);   // 0x000000014068FC60
-Widget* sub_000000014068EFF0(UI_14068EF40* pUI, const char* szName);   // 0x000000014068EFF0
+Widget* sub_000000014068EFF0(UI* pUI, const char* szName);   // 0x000000014068EFF0
 
 struct EnumType_000000014014D5A0;
 EnumType_000000014014D5A0* sub_000000014065B830();   // 0x000000014065B830
@@ -53,10 +53,10 @@ void sub_000000014068EF40(UI_14068EF40* pThis)
     Widget* pWidget = sub_000000014068FC60((UI*)pUI, "GlobalData");
     if (!pWidget)
     {
-        Widget* pNew = sub_000000014068EFF0(pUI, "GlobalData");
+        Widget* pNew = sub_000000014068EFF0((UI*)pUI, "GlobalData");
         if (pNew)
         {
-            sub_00000001402CA6E0(reinterpret_cast<List_1402C9FC0*>(pUI->tChildren), reinterpret_cast<Entry_1402C9FC0* const*>(&pNew));
+            sub_00000001402CA6E0(reinterpret_cast<Array_1402CA6E0*>(pUI->tChildren), *(void*const*)(reinterpret_cast<Entry_1402C9FC0* const*>(&pNew)));
             // non-original: compiler barrier, keeps the original order of the statements around it
             _ReadWriteBarrier();
             pWidget = pNew;

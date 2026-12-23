@@ -1,7 +1,10 @@
 struct Object_1406BE3F0;
 struct Array_1406C2080;
 void sub_00000001406C2080(Array_1406C2080* pArray);   // 0x00000001406C2080
-void sub_0000000140657E90(void* pObject);   // 0x0000000140657E90
+struct Widget_140657E90
+{
+    ~Widget_140657E90();   // 0x0000000140657E90
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -20,7 +23,7 @@ extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 Object_1406BE3F0* sub_00000001406BE3F0(Object_1406BE3F0* pThis, unsigned int nFlags)
 {
     sub_00000001406C2080(reinterpret_cast<Array_1406C2080*>(reinterpret_cast<char*>(pThis) + 0x290));
-    sub_0000000140657E90(pThis);
+    ((Widget_140657E90*)pThis)->~Widget_140657E90();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

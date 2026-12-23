@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141744AA8[];   // 0x0000000141744AA8
 
 struct ShowItemsParameters_00000001406B3670 : EnumType_000000014014D5A0
@@ -43,9 +43,9 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406B3670()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontStyle"))), { 0xA0, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static ShowItemsParameters_00000001406B3670 s_tType("ShowItemsParameters", sub_0000000140665A70("Widget"), s_aProperties);
+    static ShowItemsParameters_00000001406B3670 s_tType("ShowItemsParameters", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

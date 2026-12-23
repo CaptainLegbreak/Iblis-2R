@@ -11,13 +11,13 @@ struct sub_00000001406CE7E0_Object
     sub_00000001406CE7E0_Inner inner;
 };
 
-void* sub_000000014006B8F0(void* pTo, const void* pFrom); // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 extern void* g_0000000141717A20[]; // 0x0000000141717A20
 extern void* g_0000000141747168[]; // 0x0000000141747168
 
 inline void CopyInner(sub_00000001406CE7E0_Inner* pTo, const sub_00000001406CE7E0_Inner* pFrom)
 {
-    sub_000000014006B8F0(pTo->data, pFrom->data);
+    ((void*)sub_000000014006B8F0((unsigned long long*)pTo->data, (const unsigned long long*)pFrom->data));
     pTo->nA = pFrom->nA;
     pTo->nB = pFrom->nB;
 }

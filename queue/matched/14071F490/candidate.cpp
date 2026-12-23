@@ -51,7 +51,12 @@ struct UnknownFieldSet
 };
 
 struct SubMessage_14071F490;
-void sub_0000000140748E70(SubMessage_14071F490* pMessage);   // 0x0000000140748E70
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { 
+struct UserData
+{
+    void Clear();   // 0x0000000140748E70
+};
+}}}}
 
 struct Message_14071F490
 {
@@ -75,7 +80,7 @@ void Message_14071F490::Clear()
         if (aHasBits[0] & 1)
         {
             if (pSub)
-                sub_0000000140748E70(pSub);
+                ((Blizzard::Telemetry::Fenway::Client::UserData*)pSub)->Clear();
         }
     }
     memset(aHasBits, 0, sizeof(aHasBits));

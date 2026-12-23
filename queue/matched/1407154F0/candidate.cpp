@@ -218,7 +218,7 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
     return false;
 }
 
-struct Message_1407154F0;
+struct Message_140713A20;
 struct Message_1407133C0;
 struct Owner_1407133C0;
 Message_1407133C0* sub_00000001407133C0(Owner_1407133C0* pThis);   // 0x00000001407133C0
@@ -322,13 +322,12 @@ struct Owner_140713970;
 struct Message_1407176B0;
 Message_140713970* sub_0000000140713970(Owner_140713970* pThis);   // 0x0000000140713970
 bool sub_00000001407176B0(CodedInput_14122C5C0* input, Message_1407176B0* value);   // 0x00000001407176B0
-struct Sub_1407154F0_11;
+struct Child_140713A20;
 struct Message_14074D700;
-Sub_1407154F0_11* MutableChild(Message_1407154F0* pThis);   // 0x0000000140713A20
 bool sub_0000000140717910(CodedInput_14122C5C0* input, Message_14074D700* value);   // 0x0000000140717910
 struct Sub_1407154F0_12;
 struct Message_1407534C0;
-Sub_1407154F0_12* sub_0000000140713AE0(Message_1407154F0* pThis);   // 0x0000000140713AE0
+void* sub_0000000140713AE0(void* pOwner);   // 0x0000000140713AE0
 bool sub_0000000140717A30(CodedInput_14122C5C0* input, Message_1407534C0* value);   // 0x0000000140717A30
 struct Object_140713BB0;
 struct Owner_140713BB0;
@@ -337,8 +336,9 @@ Object_140713BB0* sub_0000000140713BB0(Owner_140713BB0* pThis);   // 0x000000014
 bool sub_0000000140717B50(CodedInput_14122C5C0* input, Message_140752480* value);   // 0x0000000140717B50
 
 // A generated protobuf message (2.x).
-struct Message_1407154F0
+struct Message_140713A20
 {
+    Child_140713A20* MutableChild();   // 0x0000000140713A20
     const void* pVtbl;                      // 0x00
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
@@ -353,7 +353,7 @@ struct Message_1407154F0
     Data_140713840* pField8;
     Child_1407138E0* pField9;
     Message_140713970* pField10;
-    Sub_1407154F0_11* pField11;
+    Child_140713A20* pField11;
     Sub_1407154F0_12* pField12;
     Object_140713BB0* pField13;
 
@@ -362,7 +362,7 @@ struct Message_1407154F0
 
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x00000001407154F0
-bool Message_1407154F0::MergePartialFromCodedStream(CodedInputStream* input)
+bool Message_140713A20::MergePartialFromCodedStream(CodedInputStream* input)
 {
     uint32 tag;
     for (;;)
@@ -516,7 +516,7 @@ bool Message_1407154F0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 90)
             {
             parse_f11:
-                DO_(sub_0000000140717910(input, reinterpret_cast<Message_14074D700*>(MutableChild(this))));
+                DO_(sub_0000000140717910(input, reinterpret_cast<Message_14074D700*>(this->MutableChild())));
             }
             else
             {
@@ -530,7 +530,7 @@ bool Message_1407154F0::MergePartialFromCodedStream(CodedInputStream* input)
             if (tag == 98)
             {
             parse_f12:
-                DO_(sub_0000000140717A30(input, reinterpret_cast<Message_1407534C0*>(sub_0000000140713AE0(this))));
+                DO_(sub_0000000140717A30(input, reinterpret_cast<Message_1407534C0*>(((Sub_1407154F0_12*)sub_0000000140713AE0((void*)this)))));
             }
             else
             {

@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F8D0[];   // 0x000000014173F8D0
 
 struct HoverListItemWidget_000000014067E3D0 : EnumType_000000014014D5A0
@@ -43,12 +43,12 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_000000014067E3D0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
-        { "hoveredColor", 4, 0x840, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "hoveredColor", 4, 0x840, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
         { "baseFrame", 0, 0x850, nullptr, { 4, -1, -1 } },
         { "hoveredFrame", 0, 0x854, nullptr, { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static HoverListItemWidget_000000014067E3D0 s_tType("HoverListItemWidget", sub_0000000140665A70("ListItemWidget"), s_aProperties);
+    static HoverListItemWidget_000000014067E3D0 s_tType("HoverListItemWidget", ((long long)sub_0000000140665A70((const char*)("ListItemWidget"))), s_aProperties);
     return &s_tType;
 }

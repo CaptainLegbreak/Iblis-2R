@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_00000001417469D0[];   // 0x00000001417469D0
 
 struct SettingsSliderWidget_00000001406C74A0 : EnumType_000000014014D5A0
@@ -43,14 +43,14 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406C74A0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("GridImageWidget"), { 0x148, -1, -1 } },
-        { "backgroundShading", 4, 0x710, (const void*)sub_0000000140665A70("RectangleWidget"), { 0xB0, -1, -1 } },
-        { "progressShading", 4, 0x7C0, (const void*)sub_0000000140665A70("RectangleWidget"), { 0xB0, -1, -1 } },
-        { "leftButton", 4, 0x870, (const void*)sub_0000000140665A70("RepeatButtonWidget"), { 0xA90, -1, -1 } },
-        { "rightButton", 4, 0x1300, (const void*)sub_0000000140665A70("RepeatButtonWidget"), { 0xA90, -1, -1 } },
-        { "valueText", 4, 0x1D90, (const void*)sub_0000000140665A70("TextBoxWidget"), { 0x230, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("GridImageWidget"))), { 0x148, -1, -1 } },
+        { "backgroundShading", 4, 0x710, (const void*)((long long)sub_0000000140665A70((const char*)("RectangleWidget"))), { 0xB0, -1, -1 } },
+        { "progressShading", 4, 0x7C0, (const void*)((long long)sub_0000000140665A70((const char*)("RectangleWidget"))), { 0xB0, -1, -1 } },
+        { "leftButton", 4, 0x870, (const void*)((long long)sub_0000000140665A70((const char*)("RepeatButtonWidget"))), { 0xA90, -1, -1 } },
+        { "rightButton", 4, 0x1300, (const void*)((long long)sub_0000000140665A70((const char*)("RepeatButtonWidget"))), { 0xA90, -1, -1 } },
+        { "valueText", 4, 0x1D90, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static SettingsSliderWidget_00000001406C74A0 s_tType("SettingsSliderWidget", sub_0000000140665A70("SliderWidget"), s_aProperties);
+    static SettingsSliderWidget_00000001406C74A0 s_tType("SettingsSliderWidget", ((long long)sub_0000000140665A70((const char*)("SliderWidget"))), s_aProperties);
     return &s_tType;
 }

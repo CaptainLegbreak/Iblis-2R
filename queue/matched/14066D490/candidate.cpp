@@ -19,7 +19,8 @@ struct sub_00000001401F3A40_Object {
     Link* handle;
 };
 void sub_00000001406739B0(sub_00000001401F3A40_Object*); // 0x1406739B0
-void sub_000000014065D670(Registry*, Widget*, void*); // 0x14065D670
+struct SelectionWidget_14065D670;
+void sub_000000014065D670(Registry* p,SelectionWidget_14065D670* active,SelectionWidget_14065D670* related);   // 0x000000014065D670
 
 // 0x14066D490
 void sub_000000014066D490(sub_00000001401F3A40_Object* panel)
@@ -32,6 +33,6 @@ void sub_000000014066D490(sub_00000001401F3A40_Object* panel)
     Widget* widget = handle->target;
     if (widget)
         widget->handle = handle;
-    sub_000000014065D670(&group->registry, widget, handle);
+    sub_000000014065D670(&group->registry, (SelectionWidget_14065D670*)widget, (SelectionWidget_14065D670*)handle);
     group->current = widget;
 }

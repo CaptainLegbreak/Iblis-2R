@@ -27,7 +27,10 @@ inline IAllocator* GetAllocator()
 
 void sub_0000000140069240(void* pMember);   // 0x0000000140069240
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void sub_00000001406657F0(void* pMember);   // 0x00000001406657F0
+struct Object_1406657F0
+{
+    void sub_00000001406657F0();   // 0x00000001406657F0
+};
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
 // asked to.
@@ -35,7 +38,7 @@ void sub_00000001406657F0(void* pMember);   // 0x00000001406657F0
 void* sub_0000000140666350(void* pObject, unsigned int nFlags)
 {
     sub_0000000140069240(reinterpret_cast<char*>(pObject) + 0x28);
-    sub_00000001406657F0(pObject);
+    ((Object_1406657F0*)pObject)->sub_00000001406657F0();
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

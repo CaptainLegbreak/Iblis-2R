@@ -19,7 +19,9 @@ struct Game_140683CB0
     char pQueue[0x8];
 };
 extern Game_140683CB0* g_0000000141EF6968;   // 0x0000000141EF6968
-void sub_000000014008DF30(char* pQueue, void* pItem);   // 0x000000014008DF30
+struct Result_14008DF30;
+struct TextRef_14008DF30;
+Result_14008DF30* sub_000000014008DF30(Result_14008DF30* pOut, const TextRef_14008DF30* pRef);   // 0x000000014008DF30
 
 // Queues the item on the current game under its lock (when the name is not empty), then clears the current game.
 // 0x0000000140687E90
@@ -29,7 +31,7 @@ void sub_0000000140687E90(void* pUnused, const char* pszName, void* pItem)
     if (pGame && *pszName)
     {
         AcquireSRWLockExclusive(&pGame->Lock);
-        sub_000000014008DF30(g_0000000141EF6968->pQueue, pItem);
+        sub_000000014008DF30((Result_14008DF30*)g_0000000141EF6968->pQueue, (const TextRef_14008DF30*)pItem);
         ReleaseSRWLockExclusive(&pGame->Lock);
     }
     g_0000000141EF6968 = 0;

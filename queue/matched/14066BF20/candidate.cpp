@@ -1,3 +1,5 @@
+#include <new>
+
 struct Allocator_14066BF20
 {
     virtual void Slot0();
@@ -5,7 +7,10 @@ struct Allocator_14066BF20
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_000000014171FB28[];   // 0x000000014171FB28
-void* Owner_1401F2170(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001401F2170
+struct Owner_1401F2170
+{
+    Owner_1401F2170(void* pFirst, void* pSecond);   // 0x00000001401F2170
+};
 
 // A string with a 16-byte inline buffer; the top bit of its capacity says the storage is its own buffer.
 struct String_14066BF20
@@ -37,7 +42,7 @@ struct Object_14066BF20
 
 inline Object_14066BF20* Construct_14066BF20(Object_14066BF20* pThis, void* pFirst, void* pSecond)
 {
-    Owner_1401F2170(pThis, pFirst, pSecond);
+    ((void*)new (pThis) Owner_1401F2170(pFirst, pSecond));
     pThis->pVtbl = g_000000014171FB28;
     pThis->t108.Init();
     pThis->p130 = 0;

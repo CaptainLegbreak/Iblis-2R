@@ -17,7 +17,7 @@ struct Object_140666EE0
     float f80;                              // 0x80
 };
 
-void* sub_0000000140666EE0(void* pThis, void* szName, void* pOwner);   // 0x0000000140666EE0
+Object_140666EE0* sub_0000000140666EE0(Object_140666EE0* pThis, const char* szName, void* pOwner);   // 0x0000000140666EE0
 
 struct IAllocator_140674900
 {
@@ -44,7 +44,7 @@ struct Object_140674900
 
 inline Object_140674900* Construct_140674900(Object_140674900* pThis, const char* szName, void* pOwner)
 {
-    sub_0000000140666EE0(&pThis->tBase, (void*)szName, pOwner);
+    ((void*)sub_0000000140666EE0((Object_140666EE0*)&pThis->tBase, (const char*)((void*)szName), pOwner));
     pThis->tBase.pVtbl = g_000000014173F178;
     pThis->n88 = 0;
     pThis->n8C = 0;

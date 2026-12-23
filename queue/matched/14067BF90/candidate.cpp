@@ -14,7 +14,8 @@ struct Widget {
 typedef __int64 (*FrequencyGetter)();
 extern FrequencyGetter g_0000000141D1CA38; // 0x0000000141D1CA38
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64*);
-void sub_000000014067C240(Widget*, float); // 0x000000014067C240
+struct sub_000000014066C040_Panel;
+void sub_000000014067C240(sub_000000014066C040_Panel* panel, float fTime);   // 0x000000014067C240
 
 // 0x000000014067BF90
 void sub_000000014067BF90(Widget* widget)
@@ -27,7 +28,7 @@ void sub_000000014067BF90(Widget* widget)
         unsigned __int64 now = (ticks / frequency) * 1000000000 + (ticks % frequency) * 1000000000 / frequency;
         unsigned __int64 elapsed = now - widget->timestamp;
         widget->timestamp = now;
-        sub_000000014067C240(widget, float(elapsed) / 1000000000.0f);
+        sub_000000014067C240((sub_000000014066C040_Panel*)widget, float(elapsed) / 1000000000.0f);
     }
     if (widget->active) {
         Widget** it = widget->begin;

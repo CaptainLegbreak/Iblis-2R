@@ -64,7 +64,7 @@ static __declspec(noinline) void sub_0000000140824160(Object_140824160* pObject,
     sub_00000001408241E0(pObject);
 }
 
-void sub_00000001407CC450(int nValue);   // 0x00000001407CC450
+bool sub_00000001407CC450(int nValue);   // 0x00000001407CC450
 void sub_000000014014C8E0(bool bFlag);   // 0x000000014014C8E0
 
 inline void SetEnabled(void* p, bool b) { sub_0000000140824160((Object_140824160*)p, b); }

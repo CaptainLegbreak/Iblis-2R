@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 
 // A property a layout file can set: where it is in the object and its type.
 struct PropertySize_1401F0850
@@ -30,9 +30,9 @@ struct Property_1401F0850
 void sub_00000001406B3030()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("D2_LOCALE"), { 4, -1, -1 } },
-        { "useFont", 5, 4, (const void*)sub_0000000140665A70("D2WinFontFace"), { 4, -1, -1 } },
-        { "asFont", 5, 8, (const void*)sub_0000000140665A70("D2WinFontFace"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("D2_LOCALE"))), { 4, -1, -1 } },
+        { "useFont", 5, 4, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontFace"))), { 4, -1, -1 } },
+        { "asFont", 5, 8, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontFace"))), { 4, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
     static EnumType_000000014014D5A0 s_tType("LanguageFontRemapping", 0, s_aProperties);

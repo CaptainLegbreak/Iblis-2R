@@ -1,5 +1,8 @@
-struct Inner_1405A26B0;
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc); // 0x0000000140088E90
+struct String_140088E90;
+struct String_140088E90
+{
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
+};
 
 struct Record_1406F5F60
 {
@@ -16,7 +19,7 @@ struct Record_1406F5F60
 // 0x00000001406F5F60
 Record_1406F5F60* sub_00000001406F5F60(Record_1406F5F60* pThis, Record_1406F5F60* pOther)
 {
-    MoveFrom((Inner_1405A26B0*)pThis, (Inner_1405A26B0*)pOther);
+    ((String_140088E90*)pThis)->MoveFrom(*(String_140088E90*)((String_140088E90*)pOther));
     pThis->nB8 = pOther->nB8;
     pThis->nBC = pOther->nBC;
     pThis->nC0 = pOther->nC0;

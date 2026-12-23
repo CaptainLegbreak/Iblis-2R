@@ -22,7 +22,8 @@ struct Panel : Widget {
     char second[1022];
     char third[2];
 };
-void sub_0000000140683FB0(Panel*); // 0x140683FB0
+struct Panel_140683FB0;
+void sub_0000000140683FB0(Panel_140683FB0* pThis);   // 0x0000000140683FB0
 
 // 0x140682810
 void sub_0000000140682810(Panel* panel)
@@ -31,7 +32,7 @@ void sub_0000000140682810(Panel* panel)
         panel->first[0] = 0;
         panel->second[0] = 0;
         panel->third[0] = 0;
-        sub_0000000140683FB0(panel);
+        sub_0000000140683FB0((Panel_140683FB0*)panel);
     }
     for (Widget** it = panel->begin, **last = panel->begin + panel->count; it != last; ++it) {
         Widget* child = *it;

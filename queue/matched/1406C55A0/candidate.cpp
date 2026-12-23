@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141746780[];   // 0x0000000141746780
 
 struct DropdownListContentsPanel_00000001406C55A0 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406C55A0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "scrollBarSize", 4, 0x1B8, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
-        { "scrollBarBackgroundOffset", 4, 0x1C0, (const void*)sub_0000000140665A70("IntPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "scrollBarSize", 4, 0x1B8, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "scrollBarBackgroundOffset", 4, 0x1C0, (const void*)((long long)sub_0000000140665A70((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static DropdownListContentsPanel_00000001406C55A0 s_tType("DropdownListContentsPanel", sub_0000000140665A70("Modal"), s_aProperties);
+    static DropdownListContentsPanel_00000001406C55A0 s_tType("DropdownListContentsPanel", ((long long)sub_0000000140665A70((const char*)("Modal"))), s_aProperties);
     return &s_tType;
 }

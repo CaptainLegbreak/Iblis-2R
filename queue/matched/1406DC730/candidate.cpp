@@ -36,8 +36,10 @@ struct Object_1406DC730
 };
 
 void sub_00000001406DC790(Object_1406DC730* pThis);   // 0x00000001406DC790
-void sub_00000001406E8250(void* pObject);   // 0x00000001406E8250
-void sub_00000001406DB060(void* pObject);   // 0x00000001406DB060
+struct Array_1406E8250;
+void sub_00000001406E8250(Array_1406E8250* pThis);   // 0x00000001406E8250
+struct Object_1406DB060;
+void sub_00000001406DB060(Object_1406DB060* pObject);   // 0x00000001406DB060
 
 // Destructor body: resets the object, then destroys its members in reverse order.
 // 0x00000001406DC730
@@ -45,7 +47,7 @@ void sub_00000001406DC730(Object_1406DC730* pThis)
 {
     pThis->pVtbl = g_0000000141748270;
     sub_00000001406DC790(pThis);
-    sub_00000001406E8250(pThis->aMember130);
+    sub_00000001406E8250((Array_1406E8250*)pThis->aMember130);
     pThis->tBuffer.~Buffer_1406DC730();
-    sub_00000001406DB060(pThis->aMember08);
+    sub_00000001406DB060((Object_1406DB060*)pThis->aMember08);
 }

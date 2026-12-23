@@ -5,7 +5,8 @@ struct Allocator_141A87F18
 };
 
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-void* sub_00000001406BD650(void* pMemory, void* pArg1, void* pArg2);   // 0x00000001406BD650
+struct Object_1406BD650;
+Object_1406BD650* sub_00000001406BD650(Object_1406BD650* pThis, void* pArg1, void* pArg2);   // 0x00000001406BD650
 
 // 0x00000001406BD7D0
 void* sub_00000001406BD7D0(void* pUnused, void* pArg1, void* pArg2)
@@ -13,7 +14,7 @@ void* sub_00000001406BD7D0(void* pUnused, void* pArg1, void* pArg2)
 	void* pMemory = reinterpret_cast<Allocator_141A87F18*>(g_0000000141A87F18)->Alloc(0x148, 4);
 	if (pMemory)
 	{
-		return sub_00000001406BD650(pMemory, pArg1, pArg2);
+		return ((void*)sub_00000001406BD650((Object_1406BD650*)pMemory, pArg1, pArg2));
 	}
 	return nullptr;
 }

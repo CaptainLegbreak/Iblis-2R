@@ -1,4 +1,6 @@
 // iblis: std:c++17
+#include <cstdint>
+
 #include <cstring>
 
 struct IAllocator_415AEB00
@@ -43,7 +45,7 @@ struct EnumNode_140666760
     int nValue;                     // 0x30
 };
 
-unsigned long long sub_0000000140064860(const char* pData, unsigned long long nSize);   // 0x0000000140064860
+uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 struct String_140CA9E50;
 Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
 
@@ -60,7 +62,7 @@ struct NameMap_140666760
         Node_140CA9E50** ppNode = ppBuckets;
         if (ppNode)
         {
-            unsigned long long nIndex = sub_0000000140064860(tKey.pData, tKey.nSize) & (nBucketCount - 1);
+            unsigned long long nIndex = sub_0000000140064860((const void*)tKey.pData, tKey.nSize) & (nBucketCount - 1);
             ppNode = (Node_140CA9E50**)*sub_0000000140069FB0(nIndex, &ppNode[nIndex], reinterpret_cast<const String_140CA9E50*>(&tKey));
         }
         return (EnumNode_140666760*)ppNode;

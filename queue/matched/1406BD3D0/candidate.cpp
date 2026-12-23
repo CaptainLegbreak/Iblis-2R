@@ -12,7 +12,10 @@ public:
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern void* g_0000000141745A20[];   // 0x0000000141745A20
 
-void sub_00000001406736F0(void* pObject);   // 0x00000001406736F0
+struct Panel_1406736F0
+{
+    ~Panel_1406736F0();   // 0x00000001406736F0
+};
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs the stub definition takes no parameters; this caller passes the object and its size
 
@@ -20,7 +23,7 @@ void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x00000
 void* sub_00000001406BD3D0(void* pObject, unsigned int nFlags)
 {
     *(void***)pObject = g_0000000141745A20;
-    sub_00000001406736F0(pObject);
+    ((Panel_1406736F0*)pObject)->~Panel_1406736F0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

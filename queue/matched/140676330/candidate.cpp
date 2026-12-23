@@ -67,9 +67,12 @@ struct Vtbl
 
 } // namespace
 
-struct Target_0000000140CB3B10;
+struct Panel_1406770C0;
 void sub_0000000140676EB0(D2UIWidgetStrc* pWidget);   // 0x0000000140676EB0
-void sub_00000001406770C0(Target_0000000140CB3B10* pTarget);   // 0x00000001406770C0
+struct Panel_1406770C0
+{
+    void sub_00000001406770C0();   // 0x00000001406770C0
+};
 
 // 0x0000000140676330
 void sub_0000000140676330(D2UIWidgetStrc* pWidget)
@@ -81,7 +84,7 @@ void sub_0000000140676330(D2UIWidgetStrc* pWidget)
     {
         D2UIPointStrc tNew = InlineRect_140676330(pWidget, bFits).tSize;
         pWidget->tLastSize = D2UIPointStrc(tNew.nX, tNew.nY);
-        sub_00000001406770C0(reinterpret_cast<Target_0000000140CB3B10*>(pWidget));
+        (reinterpret_cast<Panel_1406770C0*>(pWidget))->sub_00000001406770C0();
     }
     if (pWidget->bFlag50)
     {

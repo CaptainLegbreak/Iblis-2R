@@ -17,7 +17,8 @@ struct Record_140710BD0
 };
 
 void sub_000000014057ED20(Member38_14057E040* pThis, Member38_14057E040* pRight);   // 0x000000014057ED20
-void sub_000000014070FB40(void* pFirst, void* pLast);   // 0x000000014070FB40
+struct Record_14070FB40;
+void sub_000000014070FB40(Record_14070FB40* pFirst, Record_14070FB40* pLast);   // 0x000000014070FB40
 
 // 0x0000000140710BD0
 Record_140710BD0* sub_0000000140710BD0_MoveRange(void*, Record_140710BD0* pFirst, Record_140710BD0* pLast, Record_140710BD0* pDest)
@@ -33,6 +34,6 @@ Record_140710BD0* sub_0000000140710BD0_MoveRange(void*, Record_140710BD0* pFirst
             sub_000000014057ED20(&pDest->tArray, (Member38_14057E040*)((unsigned long long)pDest + nOffset));
         }
     }
-    sub_000000014070FB40(pDest, pDest);
+    sub_000000014070FB40((Record_14070FB40*)pDest, (Record_14070FB40*)pDest);
     return pDest;
 }

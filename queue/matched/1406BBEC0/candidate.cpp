@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141745740[];   // 0x0000000141745740
 
 struct NineTileImageWidget_00000001406BBEC0 : EnumType_000000014014D5A0
@@ -57,11 +57,11 @@ EnumType_000000014014D5A0* sub_00000001406BBEC0()
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "allowScissorResizing"), 0x140, nullptr, { 4, -1, -1 } },
         { "allowScissorResizing", 1, 0x144, nullptr, { 1, -1, -1 } },
-        { "padding", 4, 0x148, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
-        { "backgroundColor", 4, 0x158, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "tileFrames", 4, 0x168, (const void*)sub_0000000140665A70("NineTileFrames"), { 0x144, -1, -1 } },
+        { "padding", 4, 0x148, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
+        { "backgroundColor", 4, 0x158, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "tileFrames", 4, 0x168, (const void*)((long long)sub_0000000140665A70((const char*)("NineTileFrames"))), { 0x144, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static NineTileImageWidget_00000001406BBEC0 s_tType("NineTileImageWidget", sub_0000000140665A70("ImageWidget"), s_aProperties);
+    static NineTileImageWidget_00000001406BBEC0 s_tType("NineTileImageWidget", ((long long)sub_0000000140665A70((const char*)("ImageWidget"))), s_aProperties);
     return &s_tType;
 }

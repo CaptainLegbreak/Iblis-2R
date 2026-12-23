@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F450[];   // 0x000000014173F450
 
 struct TextBoxWithLinksWidget_00000001406771B0 : EnumType_000000014014D5A0
@@ -43,9 +43,9 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406771B0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("TextBoxWidget"), { 0x230, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("TextBoxWidget"))), { 0x230, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static TextBoxWithLinksWidget_00000001406771B0 s_tType("TextBoxWithLinksWidget", sub_0000000140665A70("FocusableWidget"), s_aProperties);
+    static TextBoxWithLinksWidget_00000001406771B0 s_tType("TextBoxWithLinksWidget", ((long long)sub_0000000140665A70((const char*)("FocusableWidget"))), s_aProperties);
     return &s_tType;
 }

@@ -69,7 +69,9 @@ struct Widget
 };
 Widget* sub_000000014068FC60(UI*, const char*);   // 0x000000014068FC60
 struct D2Object140D33A80Strc;
-void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 
 inline Widget* AsList(Widget* pWidget)
 {
@@ -124,7 +126,7 @@ void sub_0000000140682690(ImePanel_140682690* pPanel)
         {
             Widget* pList = sub_000000014068FC60(g_0000000141EF6910, "CandidateListPanel");
             if (pList)
-                pPanel->pCandidateList = AsList((Widget*)UI_FindDescendantByName((D2Object140D33A80Strc*)pList, "IMECandidateList"));
+                pPanel->pCandidateList = AsList((Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)pList), "IMECandidateList")));
         }
     }
     Widget** ppEnd = pPanel->begin + pPanel->count;

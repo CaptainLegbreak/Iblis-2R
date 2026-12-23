@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173F1D8[];   // 0x000000014173F1D8
 
 struct RectangleWidget_0000000140674730 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140674730()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
-        { "borderColor", 4, 0x98, (const void*)sub_0000000140665A70("Color"), { 0x10, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "borderColor", 4, 0x98, (const void*)((long long)sub_0000000140665A70((const char*)("Color"))), { 0x10, -1, -1 } },
         { "fitToScreen", 1, 0xA8, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static RectangleWidget_0000000140674730 s_tType("RectangleWidget", sub_0000000140665A70("Widget"), s_aProperties);
+    static RectangleWidget_0000000140674730 s_tType("RectangleWidget", ((long long)sub_0000000140665A70((const char*)("Widget"))), s_aProperties);
     return &s_tType;
 }

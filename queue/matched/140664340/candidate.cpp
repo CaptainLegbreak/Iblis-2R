@@ -1,11 +1,14 @@
 // 0x0000000140664340  lane 2r-djd1
 // Deleting destructor: sets this class's vtable, runs the base destructor, then frees the object if asked.
-struct Object_1406579A0;
+struct Object_0000000140666FD0;
 struct Object_140664340
 {
     const void* pVtbl;
 };
-void sub_0000000140666FD0(Object_1406579A0* pThis);   // 0x0000000140666FD0
+struct Object_0000000140666FD0
+{
+    ~Object_0000000140666FD0();   // 0x0000000140666FD0
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -24,7 +27,7 @@ extern const char g_000000014173E0D0[];   // 0x000000014173E0D0
 Object_140664340* sub_0000000140664340(Object_140664340* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_000000014173E0D0;
-    sub_0000000140666FD0((Object_1406579A0*)pThis);
+    ((Object_0000000140666FD0*)pThis)->~Object_0000000140666FD0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

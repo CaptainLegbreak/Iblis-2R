@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173E2D8[];   // 0x000000014173E2D8
 
 struct Widget_0000000140666BF0 : EnumType_000000014014D5A0
@@ -43,12 +43,12 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_0000000140666BF0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("ScaledIntRect"), { 0x14, -1, -1 } },
-        { "hitMargin", 4, 0x38, (const void*)sub_0000000140665A70("IntRectMargin"), { 0x10, -1, -1 } },
-        { "anchor", 4, 0x48, (const void*)sub_0000000140665A70("FloatPoint"), { 8, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("ScaledIntRect"))), { 0x14, -1, -1 } },
+        { "hitMargin", 4, 0x38, (const void*)((long long)sub_0000000140665A70((const char*)("IntRectMargin"))), { 0x10, -1, -1 } },
+        { "anchor", 4, 0x48, (const void*)((long long)sub_0000000140665A70((const char*)("FloatPoint"))), { 8, -1, -1 } },
         { "fitToParent", 1, 0x52, nullptr, { 1, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static Widget_0000000140666BF0 s_tType("Widget", sub_0000000140665A70(""), s_aProperties);
+    static Widget_0000000140666BF0 s_tType("Widget", ((long long)sub_0000000140665A70((const char*)(""))), s_aProperties);
     return &s_tType;
 }

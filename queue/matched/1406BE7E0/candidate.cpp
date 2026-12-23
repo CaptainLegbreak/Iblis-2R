@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_0000000141745E98[];   // 0x0000000141745E98
 
 struct FriendsRecyclingListWidget_00000001406BE7E0 : EnumType_000000014014D5A0
@@ -43,11 +43,11 @@ struct Property_1401F0850
 EnumType_000000014014D5A0* sub_00000001406BE7E0()
 {
     static Property_1401F0850 s_aProperties[] = {
-        { nullptr, 0, 0, (const void*)sub_0000000140665A70("FriendsListDataSource"), { 4, -1, -1 } },
+        { nullptr, 0, 0, (const void*)((long long)sub_0000000140665A70((const char*)("FriendsListDataSource"))), { 4, -1, -1 } },
         { "presenceGameIconOffset", 0, 0x204, nullptr, { 4, -1, -1 } },
         { "presenceGameIconArray", 0, 0x208, nullptr, { 4, 0x20, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static FriendsRecyclingListWidget_00000001406BE7E0 s_tType("FriendsRecyclingListWidget", sub_0000000140665A70("RecyclingListWidget"), s_aProperties);
+    static FriendsRecyclingListWidget_00000001406BE7E0 s_tType("FriendsRecyclingListWidget", ((long long)sub_0000000140665A70((const char*)("RecyclingListWidget"))), s_aProperties);
     return &s_tType;
 }

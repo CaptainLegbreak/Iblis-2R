@@ -9,12 +9,12 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Member_1406AEC20
+struct Object_14008B440
 {
     char data[1];
 };
 
-void sub_000000014008B440(Member_1406AEC20* pMember);   // 0x000000014008B440
+void sub_000000014008B440(Object_14008B440* pThis);   // 0x000000014008B440
 
 struct Elem_1406AEC20
 {
@@ -22,7 +22,7 @@ struct Elem_1406AEC20
     long long nCount;                       // 0x08
     long long nCapacity;                    // 0x10
     char unk0x18[0x18];
-    Member_1406AEC20 tMember;               // 0x30
+    Object_14008B440 tMember;               // 0x30
     char unk0x31[0x127];
 };
 
