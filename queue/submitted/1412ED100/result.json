@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412ED100",
+ "target": "detect_fast_fail",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): bracketend"
+ ],
+ "functions_verified": [
+  "0x00000001412ED100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "93cce9bcb6c1568e8fe972b68a36f37c2cab779ba31983d929adeafb59def337",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:59:53",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:11:52",
+   "released": "2026-12-19 21:16:14",
+   "reason": "PCRE JIT detect_fast_fail (8.44 source, verbatim). Same instructions as the original; only the register choice differs (original keeps the next alternative in rsi, private_data_start in r14 and the opcode in r10; plain compile picks r14/rdi/r8). Tried three source variants, no change.",
+   "compiles": 6,
+   "distance": 76,
+   "last_problem": "data $LN50: 76 byte(s) differ, first at +0x11: ours 4c 8b c7 48 8b d3 48 8b / original 4d 8b c6 48 8b d3 48 8b",
+   "best": true
+  }
+ ]
+}
