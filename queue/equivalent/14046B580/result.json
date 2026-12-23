@@ -1,0 +1,30 @@
+{
+ "va": "0x000000014046B580",
+ "target": "SKILLS_DamageImpaleWeapon",
+ "bytes": 635,
+ "instructions": 161,
+ "states": 31,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x000000014035D530",
+   "argument": 3
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "time": "2026-12-23 06:57:08Z"
+}
