@@ -4787,7 +4787,8 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   `T* p = nullptr; if (pInventory) p = Get(pInventory); return p;` called with the first call's result. A ternary or an `if` in the
   caller tests rax directly (0x1402064A0).
 - **A rbx save in the rdx home slot (`mov [rsp+10h],rbx`) in a one-argument function**: give it an unused second parameter
-  (0x1401A3BA0, 0x1402069A0 moved its saves to `[rsp+18h]`/`[rsp+20h]` the same way with forceinline flag checks).
+  (0x1401A3BA0). Which home slots the saves take also follows the body: 0x1402069A0's `[rsp+18h]`/`[rsp+20h]` came from writing its
+  item flag tests as four separate `if (ITEMS_CheckItemFlag(...)) return nullptr;` with a forceinline value-returning check.
 
 
 ## Missile getters and the server missile helpers (2r-l39k, 2026-12-23)
