@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140EECDF0",
+ "target": "View_140EECDF0::sub_0000000140EECDF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindOffsets_140EECDF0, <lambda_1a151c88d5aa76af94dc8a857ad9ad77>::operator(), <lambda_1a151c88d5aa76af94dc8a857ad9ad77>::<lambda_1a151c88d5aa76af94dc8a857ad9ad77>, Value_140EECDF0::Value_140EECDF0, Value_140EECDF0::Value_140EECDF0, Value_140EECDF0::operator=, <lambda_ff881b377d60d8f0085acec61bb4acdd>::operator(), <lambda_ff881b377d60d8f0085acec61bb4acdd>::<lambda_ff881b377d60d8f0085acec61bb4acdd>"
+ ],
+ "functions_verified": [
+  "0x0000000140EECDF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "00c35ebaa75b689a297dd14b54fb814407305d358a1727e175499833180128c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:37:31",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 00:01:35",
+   "released": "2026-12-21 00:07:32",
+   "reason": "same size; only zero-store vs sentinel-compare order differs; 5 forms tried",
+   "compiles": 11,
+   "distance": 1016,
+   "last_problem": "Record_140EECDF0::GetField+0xd: g_0000000141D38140 is marked 0x141d38140 but the original uses 0x18dc8594d",
+   "best": true
+  }
+ ]
+}
