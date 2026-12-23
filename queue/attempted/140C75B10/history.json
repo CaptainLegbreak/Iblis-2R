@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "Handler_140C75B10::OnResponse: ours is 243 bytes, the original is 240",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:29Z",
+  "reason": "Closer as C++14 with the error as a union of its two ints and a 64-bit value, tested by the ints and packed from the 64-bit value. Left: the original pushes rbx at entry and moves this into it, keeps the raw error in rax and shifts it again for the packed form; ours reuses the high half in r9. walk 200 s.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Handler_140C75B10::OnResponse: ours is 238 bytes, the original is 240",
+  "best": true
  }
 ]

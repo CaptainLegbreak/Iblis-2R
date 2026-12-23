@@ -2,8 +2,10 @@ void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunc
 
 struct Error_140C6EE40
 {
-    unsigned int nCategory;                 // 0x00
-    unsigned int nCode;                     // 0x04
+    union { struct { unsigned int nCategory; unsigned int nCode; }; unsigned long long nRaw; };
+
+    bool IsOk() const { return nCategory == 0 && nCode == 0; }
+    unsigned long long Packed() const { return ((unsigned long long)(unsigned int)nRaw << 32) | (nRaw >> 32); }
 };
 
 // The create-game message the service returns.
@@ -33,6 +35,13 @@ struct CreateGameRequest_140C75B10
     char pad48[0x8];
     bool bDone;                             // 0x50
 
+    __forceinline void OnResponse(Error_140C6EE40 tCopy, const CreateGameMessage_140C75B10& tMessage)
+    {
+        if (tCopy.IsOk())
+            OnResult(0, nullptr, tMessage.n38, tMessage.n3C);
+        else
+            OnResult(tCopy.Packed(), "[INTERNAL] GameDetail - RPC error", tMessage.n38, tMessage.n3C);
+    }
     __forceinline void OnResult(unsigned long long nError, const char* pMessage, int n38, int n3C)
     {
         pResult->nError = nError;
@@ -67,6 +76,16 @@ struct Handler_140C75B10
     CreateGameRequest_140C75B10* pRequest;      // 0x18
 
     bool IsExpired() const { return pCounter ? pCounter->nCount == 0 : true; }
+    __forceinline CreateGameRequest_140C75B10* Lock() const { return IsExpired() ? nullptr : pRequest; }
+    __forceinline void Handle(Error_140C6EE40 tCopy, const CreateGameMessage_140C75B10& tMessage)
+    {
+        if (IsExpired())
+            return;
+        if (tCopy.IsOk())
+            pRequest->OnResult(0, nullptr, tMessage.n38, tMessage.n3C);
+        else
+            pRequest->OnResult(tCopy.Packed(), "[INTERNAL] GameDetail - RPC error", tMessage.n38, tMessage.n3C);
+    }
     void OnResponse(const Error_140C6EE40& tError, const CreateGameMessage_140C75B10& tMessage);
 };
 
@@ -74,11 +93,11 @@ struct Handler_140C75B10
 // 0x0000000140C75B10
 void Handler_140C75B10::OnResponse(const Error_140C6EE40& tError, const CreateGameMessage_140C75B10& tMessage)
 {
-    Error_140C6EE40 tCopy = tError;
+    const Error_140C6EE40 tCopy = tError;
     if (IsExpired())
         return;
-    if (tCopy.nCategory == 0 && tCopy.nCode == 0)
+    if (tCopy.IsOk())
         pRequest->OnResult(0, nullptr, tMessage.n38, tMessage.n3C);
     else
-        pRequest->OnResult(((unsigned long long)tCopy.nCategory << 32) | tCopy.nCode, "[INTERNAL] GameDetail - RPC error", tMessage.n38, tMessage.n3C);
+        pRequest->OnResult(tCopy.Packed(), "[INTERNAL] GameDetail - RPC error", tMessage.n38, tMessage.n3C);
 }
