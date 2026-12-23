@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:26:39Z",
+  "released": "2026-12-23 15:37:31Z",
+  "reason": "one assert block (nQuestId >= 0) comes first after the return in the image, last in ours; all else equal, about 40 forms tried, see NOTES.md",
+  "compiles": 15,
+  "distance": 1028,
+  "last_problem": "sub_00000001404226C0: ours is 755 bytes, the original is 727",
+  "best": true
+ }
+]
