@@ -9,5 +9,16 @@
   "distance": 14,
   "last_problem": "sub_0000000141032150: 14 byte(s) differ, first at +0x5: ours 30 8b 51 68 48 8b d9 85 / original 40 8b 51 68 48 8b d9 85",
   "best": true
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:14:31Z",
+  "released": "2026-12-23 15:28:09Z",
+  "reason": "all instructions equal, only registers differ: the image keeps the weight in xmm2 and its inverse in xmm1, ours xmm1 and xmm0, and the second default value goes to the same stack slot as the first; best source lane27 work/141032150/l_l3bmu0.cpp (float products in one loop, then cast in a second)",
+  "compiles": 1,
+  "distance": 12,
+  "last_problem": "Sink_141032BD0::Finish: 12 byte(s) differ, first at +0x1f: ours 4b 28 0f 57 c0 0f 2e c8 / original 53 28 0f 57 c0 0f 2e d0",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 25,
   "last_problem": "sub_0000000141032210: ours is 197 bytes, the original is 177",
   "best": true
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:14:31Z",
+  "released": "2026-12-23 15:28:09Z",
+  "reason": "the image converts y and z first and x last and stores the three ints together from eax, edx, ecx; ours goes x, y, z and stores each at once; best source lane27 work/141032210/n_aep0.cpp",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "data __real@3f800000 would sit at 0x14d469057, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
  }
 ]
