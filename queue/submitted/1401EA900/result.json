@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EA900",
+ "target": "StashPanel_1401EA900::sub_00000001401EA900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1401EA900::empty, IsA_1401EA900, CastImage_1401EA900, CastContainer_1401EA900, SetImage_1401EA900"
+ ],
+ "functions_verified": [
+  "0x00000001401EA900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd07b762e09688127ff16d311698de460d204fe8bfa4bd5d786c80320937e31c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:53:25",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:17:24",
+   "released": "2026-12-13 08:22:07",
+   "reason": "function bounds: listed as 98 bytes but the body runs to 0x1401EAB4A",
+   "compiles": 1,
+   "distance": 1046,
+   "last_problem": "sub_00000001401EA900: ours is 52 bytes, the original is 98",
+   "best": true
+  }
+ ]
+}
