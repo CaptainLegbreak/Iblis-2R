@@ -4268,3 +4268,29 @@ Unfinished sources, scripts, more forms and next steps: `docs/handoff/lane12.md`
 - **A pet or table count checked twice** in the image is a signed test in the caller and a clamp of the byte in an inline helper (0x1404665B0).
 
 Unfinished sources, scripts, the unused-arguments table's routine and next steps: `docs/handoff/lane17.md`.
+
+## PopcornFX class registration, the rest (lane 11, 2026-12-23)
+
+43 of about 60 are submitted. What is left, and a tool that drafts them from the image: docs/handoff/lane11.md and contrib/classreg/.
+
+- **Class pointer and first member swap rdi and rsi**: the class record holds two arrays and two positions with constructors of their own, in this order:
+  `szName; szCategory; Place tTitle; Place tDescription; int nSize; int n1C; MemberList tMembers; MemberList tOther;`. That form needs no trick (0x140F9DAF0, 0x140F92E00).
+- **The join of named values** (0x140F07AF0 inlined): a method `Join(const IntSettings&)` with a local reference to its own list, `EntryArray& tMine = tEntries;`,
+  `__forceinline` in the larger functions.
+- **Settings that only carry the flag 16**: a constructor of their own that takes an enum, clears `szCaption`, then `p60`, and sets `nFlags = 16` last (0x140F92E00).
+- **A category set in the middle of the chain** is a method on the member, `->Category("X")`; it loads the class pointer again.
+- **Temporaries that should not share a stack slot**: MSVC gives them separate ones when their address goes through a cast, a loop or a holder. When the original
+  shares one slot for the values of many calls, those calls take `const int&` or `const float&` and get the constant directly. An inline wrapper by value in between costs
+  a slot each (0x140F88E00, 1,700 lines off to 0).
+- **When the compiler's inlining budget runs out**, a long chain ends in calls to functions that are inlined everywhere else: 0x140F072B0 and 0x140F07210 (join),
+  0x140F69800 (named value), 0x140F6BC30 (caption), 0x140F6BC70 (kind), 0x140F6BCB0 (flag 16), 0x140F6BE30 and 0x140F6BE80 (a number's start and lowest value),
+  0x140F07240 (apply), 0x1407EA2B0 (destructor). Write each as `static __declspec(noinline)` returning by value, with a body that is equal at its own address. As a
+  constructor, or only declared, the caller doesn't use the registers they leave alone. **Two of the small ones wrong by a few stores was all that kept the last lines of the
+  caller apart.** Take over all the bodies from 0x140F88E00.
+- **Two overloads of one operator with different addresses** in one unit confuse the marker check, which reports the wrong address. Give one of them another operator
+  (`>>` for settings of the same kind, `<<` for any others). It changes no code.
+- **`operator<<` instead of a method** fixes the order of evaluation under C++17: the left settings are finished first.
+- **Text settings** (0x90 bytes, built by 0x1407EA790): the copy constructor is `= default` with `__forceinline`, over members that have copy constructors of their own;
+  0x140F696D0 is the join, with its body in the unit. A null start value is `TextSettings(Text())`.
+- **Type names must agree with the tree**: a record that another function already names (`Object_140F7ED60`) can't be given a second name. match.py says equal and the
+  verifier refuses it (0x140F7D860).
