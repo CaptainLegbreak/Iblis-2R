@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:45:09Z",
+  "released": "2026-12-23 23:04:37Z",
+  "reason": "needs 0x1401AAD70 argument 1 (rdx) dropped, asked of the verifier 22:54; plus registers in the name block (szName rbp shrink-wrapped, -1 in rdi consumed as n); 47 diffs; see NOTES",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "sub_00000001401AB3B0: ours is 444 bytes, the original is 454",
+  "best": true
+ }
+]
