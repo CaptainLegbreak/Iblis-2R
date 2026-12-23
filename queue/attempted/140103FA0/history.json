@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:55:47Z",
+  "released": "2026-12-23 02:33:48Z",
+  "reason": "Adds five rows to a unit's grid; logic complete. The column count is one variable used throughout (ebx in the original, also for the first scan over 175 entries); the last Allocate goes through the allocator getter inlined by LTCG, with its thread-safe static, while the other two calls stay calls. Registers left: the original keeps the unit in rsi and later the new cells there, the grid in rdi, rows in ebp; ours the unit in rdi, the grid in rbx. An empty loop keeps the scan from being unrolled.",
+  "compiles": 11,
+  "distance": 1011,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xe4; moved the static guard's initialiser inline at +0x106 (65 bytes); the initialiser at +0x101 shares the unwind entry around it): sub_0000000140103FA0: ours is 472 bytes, the original is 460",
+  "best": true
+ }
+]
