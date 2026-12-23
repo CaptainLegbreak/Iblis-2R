@@ -1,0 +1,114 @@
+[
+ {
+  "time": "2026-12-23 08:10:25",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410022C0: ours is 1050 bytes, the original is 1049"
+ },
+ {
+  "time": "2026-12-23 08:10:25",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410022C0: ours is 1050 bytes, the original is 1049"
+ },
+ {
+  "time": "2026-12-23 08:10:26",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410022C0: ours is 1050 bytes, the original is 1049"
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x89",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x89",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x89",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x89",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x89",
+  "round": 9,
+  "change": "changed first ++i to i++",
+  "first_offset": "+0x89",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x89",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x89",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x89",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0x89",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (xorps -> mov)",
+  "round": 11,
+  "change": "order vStepY,vStepZ,vStepX,vPoint",
+  "first_offset": "+0x89",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (xorps -> mov)",
+  "round": 11,
+  "change": "swap vStepZ and vStepX",
+  "first_offset": "+0x89",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> push)",
+  "round": 11,
+  "change": "swap aPoints and vPoint",
+  "first_offset": "+0x3",
+  "size_diff": 4,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (xorps -> mov)",
+  "round": 11,
+  "change": "order vStepY,vStepX,vStepZ,vPoint",
+  "first_offset": "+0x89",
+  "size_diff": 1,
+  "kept": false
+ }
+]

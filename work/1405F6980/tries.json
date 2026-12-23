@@ -1,0 +1,70 @@
+[
+ {
+  "time": "2026-12-23 08:10:30",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001405F6980: 23 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 60 83 39 / original 10 57 48 83 ec 60 83 39"
+ },
+ {
+  "time": "2026-12-23 08:10:31",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001405F6980: 23 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 60 83 39 / original 10 57 48 83 ec 60 83 39"
+ },
+ {
+  "time": "2026-12-23 08:10:31",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001405F6980: 23 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 60 83 39 / original 10 57 48 83 ec 60 83 39"
+ },
+ {
+  "time": "2026-12-23 08:34:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x60 -> 0x50",
+  "round": 9,
+  "change": "removed dummy local struct T/q line in direct branch",
+  "first_offset": "+0x6",
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:34:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x60 -> 0x50",
+  "round": 9,
+  "change": "duplicated mode guard inside then branch with early return",
+  "first_offset": "+0x6",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x60 -> 0x50",
+  "round": 9,
+  "change": "changed nMode == 0 to !nMode",
+  "first_offset": "+0x6",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x60 -> 0x50",
+  "round": 9,
+  "change": "named lambda temporary tLambda and moved it into call",
+  "first_offset": "+0x6",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x60 -> 0x50",
+  "round": 9,
+  "change": "tested nMode != 0 first and swapped source branch order",
+  "first_offset": "+0x6",
+  "kept": false
+ }
+]

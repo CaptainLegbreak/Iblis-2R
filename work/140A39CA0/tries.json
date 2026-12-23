@@ -1,0 +1,114 @@
+[
+ {
+  "time": "2026-12-23 08:10:18",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Binder_140A39CA0::sub_0000000140A39CA0: ours is 683 bytes, the original is 682"
+ },
+ {
+  "time": "2026-12-23 08:10:18",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Binder_140A39CA0::sub_0000000140A39CA0: ours is 683 bytes, the original is 682"
+ },
+ {
+  "time": "2026-12-23 08:10:19",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Binder_140A39CA0::sub_0000000140A39CA0: ours is 683 bytes, the original is 682"
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x31",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "changed first int to signed int",
+  "first_offset": "+0x31",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x31",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> xor)",
+  "round": 11,
+  "change": "order nBase,nCount before pStream",
+  "first_offset": "+0x18",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (jne -> jb)",
+  "round": 11,
+  "change": "move nBase,nCount before pArena",
+  "first_offset": "+0x31",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (jne -> jb)",
+  "round": 11,
+  "change": "swap nBase and nCount",
+  "first_offset": "+0x31",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "combine nBase/nCount",
+  "round": 11,
+  "change": "combine nBase/nCount",
+  "first_offset": null,
+  "size_diff": null,
+  "kept": false
+ }
+]

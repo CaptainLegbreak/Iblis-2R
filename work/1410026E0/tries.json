@@ -1,0 +1,312 @@
+[
+ {
+  "time": "2026-12-23 08:10:27",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410026E0: ours is 440 bytes, the original is 441"
+ },
+ {
+  "time": "2026-12-23 08:10:27",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410026E0: ours is 440 bytes, the original is 441"
+ },
+ {
+  "time": "2026-12-23 08:10:28",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001410026E0: ours is 440 bytes, the original is 441"
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "changed first ++i to i++",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 11,
+  "change": "order vZ,vY,vX",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 11,
+  "change": "split vX,vY,vZ",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 11,
+  "change": "order vY,vX,vZ",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 11,
+  "change": "order vZ,vX,vY",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum0: remove vNoise temp, pass direct Noise() expression",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum1: remove vNoise temp, pass direct Noise() expression",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum0+Sum1: remove both vNoise temps",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum0: remove both vAt/vNoise temps, pass product expression directly",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum1: remove both vAt/vNoise temps, pass direct expression",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "Sum1: pass vOffset by const reference",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "split main vX/vY/vZ declarations",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "hoist first offset into named __m128 local (probe)",
+  "first_offset": "+0x11",
+  "size_diff": 15,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (movups -> movaps)",
+  "round": 12,
+  "change": "reverse Sum0/Sum1 call order",
+  "first_offset": "+0x1f",
+  "size_diff": -26,
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 12,
+  "change": "make Sum0/Sum1 return __m128 and initialize vX/vY/vZ directly",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target call order Sum0,Sum1Y,Sum1Z (line9 reads pPoint)",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "Sum0 first then Sum1Z,Sum1Y",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum0 direct Noise() product (remove vAt/vNoise)",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum0 remove only vNoise temp",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + Sum1 vOffset const ref",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + split vX/vY/vZ declarations",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + named vOut before store",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x90 -> 0xa0",
+  "round": 13,
+  "change": "target order + remove vNoise temps in both Sum0 and Sum1",
+  "first_offset": "+0x11",
+  "size_diff": -1,
+  "kept": false
+ }
+]

@@ -1,14 +1,336 @@
 [
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+  "first_problem": "sub_0000000141071DC0+0x9d: sub_0000000141074510 is marked 0x141074510 but the original uses 0xedefecec",
+  "change": "local bool b + bResult before last call"
  },
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "nested if fresh bResult"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 220 bytes, the original is 217",
+  "change": "bool from nKind comparison"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "inline Keep helper"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "inline CallWithBool(const bool&) wrapper"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0+0x9d: sub_0000000141074510 is marked 0x141074510 but the original uses 0xedefecec",
+  "change": "attempt1 + inline Keep helper"
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "removed bResult temporary and used one return b after listener call",
+  "first_offset": "+0x46",
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "used function-scope bResult initialized true",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "moved bool b declaration to function top",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "changed bool b to unsigned char and returned b != 0",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "initialized b=false and set true in !nKind branch",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from !pObject->nKind",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from nKind == 0",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 11,
+  "change": "b from pObject argument",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:52:51",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 11,
+  "change": "b from tRange memory",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from incoming field pObject->nKind (no true store)",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b directly from pObject->nKind, pass through unchanged",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "displacement value 0x18 -> 0x20",
+  "round": 12,
+  "change": "remove bool initializer entirely",
+  "first_offset": "+0xa",
+  "size_diff": 21,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return true when nKind==0; ternary handler result",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return incoming argument value pObject!=nullptr",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from memory field pObject->n00",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from tRange memory",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return true; declare b without true initializer",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return computed from nKind memory",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "b from pObject->nKind == 0 comparison",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate",
+  "round": 13,
+  "change": "verbose bool ok=true; call inside if; return ok",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "separate bool ok declaration and true assignment",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "explicit nKind != 0 condition",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "int ok = 1 instead of bool",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e86",
+  "round": 13,
+  "change": "normalize handler result with !!bool",
+  "first_offset": "+0x46",
+  "size_diff": 2,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 13,
+  "change": "explicit else branch setting ok=true",
+  "first_offset": "+0x46",
+  "size_diff": 1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "copy ok through local result before listener",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 09:04:49",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e83",
+  "round": 13,
+  "change": "store nKind condition in local check first",
+  "first_offset": "+0x46",
+  "size_diff": -1,
+  "kept": false
  }
 ]

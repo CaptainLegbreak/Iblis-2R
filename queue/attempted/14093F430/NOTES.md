@@ -1,0 +1,3 @@
+14093F430 (duplicate group g0784, 403 B; seed none): 3 compile attempts, all DIFF. Best diff: sub_14093F430: ours is 3 bytes, the original is 403. Port: no attempted seed source; minimal starter. Attempts 2 and 3 retried the same ported source with no source change.
+
+Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 3 vs 403 B (size diff -400 B), first diff +0x0 (opcode/mnemonic (mov -> ret)). A1: added comment (no codegen) -> first diff +0x0 [reverted]. A2: trailing space in first struct (no codegen) -> NOCHANGE [reverted]. A3: added comment (no codegen) -> first diff +0x0 [reverted]. A4: trailing space in first struct (no codegen) -> NOCHANGE [reverted]. A5: added comment (no codegen) -> first diff +0x0 [reverted].
