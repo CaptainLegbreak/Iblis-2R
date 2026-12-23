@@ -2229,7 +2229,7 @@
 "0x00000001416D4F40": {
 "name": "g_00000001416D4F40",
 "proto": "unsigned char[]",
-"source": "declarations in 12 unit(s)",
+"source": "declarations in 15 unit(s)",
 "text": "extern const unsigned char g_00000001416D4F40[];"
 },
 "0x00000001416D4F80": {
@@ -27837,7 +27837,7 @@
 "0x0000000141D0B4F0": {
 "name": "g_0000000141D0B4F0",
 "proto": "Version_1408129D0",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern Version_1408129D0 g_0000000141D0B4F0;"
 },
 "0x0000000141D0B570": {
@@ -35103,8 +35103,8 @@
 "0x0000000141D24608": {
 "name": "g_0000000141D24608",
 "proto": "int",
-"source": "declarations in 1 unit(s)",
-"text": "extern int g_0000000141D24608;"
+"source": "declarations in 2 unit(s)",
+"text": "extern sljit_s32 g_0000000141D24608;"
 },
 "0x0000000141D26710": {
 "name": "g_0000000141D26710",
@@ -38853,7 +38853,7 @@
 "0x0000000141E0F1C8": {
 "name": "g_0000000141E0F1C8",
 "proto": "long long",
-"source": "declarations in 4 unit(s)",
+"source": "declarations in 5 unit(s)",
 "text": "extern long long g_0000000141E0F1C8;"
 },
 "0x0000000141E0F1D0": {
@@ -232034,6 +232034,12 @@
 "source": "definition in 0x0000000140F02D50",
 "text": "void sub_0000000140F02D50(Owner_140F02D50* pThis);"
 },
+"0x0000000140F02E80": {
+"name": "sub_0000000140F02E80",
+"proto": "bool(Stream_1408165B0*,Format_140F02E80 const*,int,bool*)",
+"source": "definition in 0x0000000140F02E80",
+"text": "bool sub_0000000140F02E80(Stream_1408165B0* pStream, const Format_140F02E80* pFormat, int nUnused, bool* pBinary);"
+},
 "0x0000000140F044E0": {
 "name": "sub_0000000140F044E0",
 "proto": "char*(List_140F044E0*,Key_140F044E0*)",
@@ -236935,6 +236941,12 @@
 "proto": "SharedRef_0000000140614050()",
 "source": "definition in 0x0000000140F86460",
 "text": "SharedRef_0000000140614050 Object_140F86460::GetName();"
+},
+"0x0000000140F86510": {
+"name": "File_140F86510::sub_0000000140F86510",
+"proto": "Ref_140F86510() const",
+"source": "definition in 0x0000000140F86510",
+"text": "Ref_140F86510 File_140F86510::sub_0000000140F86510() const;"
 },
 "0x0000000140F86600": {
 "name": "sub_0000000140F86600",
@@ -281348,6 +281360,30 @@
 "source": "definition in 0x00000001412CD1D0",
 "text": "const unsigned char* sub_00000001412CD1D0(const unsigned char* code, int utf, int number);"
 },
+"0x00000001412CD3B0": {
+"name": "could_be_empty_branch",
+"proto": "int(unsigned char const*,unsigned char const*,int,compile_data*,recurse_check*)",
+"source": "definition in 0x00000001412CD3B0",
+"text": "BOOL could_be_empty_branch(const pcre_uchar *code, const pcre_uchar *endcode, BOOL utf, compile_data *cd, recurse_check *recurses);"
+},
+"0x00000001412CDDB0": {
+"name": "get_chr_property_list",
+"proto": "unsigned char const*(unsigned char const*,int,unsigned char const*,unsigned int*)",
+"source": "declarations in 1 unit(s)",
+"text": "const pcre_uchar * get_chr_property_list(const pcre_uchar *code, BOOL utf, const pcre_uint8 *fcc, pcre_uint32 *list);"
+},
+"0x00000001412CE2B0": {
+"name": "compare_opcodes",
+"proto": "int(unsigned char const*,int,compile_data const*,unsigned int const*,unsigned char const*,int*)",
+"source": "declarations in 1 unit(s)",
+"text": "BOOL compare_opcodes(const pcre_uchar *code, BOOL utf, const compile_data *cd, const pcre_uint32 *base_list, const pcre_uchar *base_end, int *rec_limit);"
+},
+"0x00000001412CF030": {
+"name": "auto_possessify",
+"proto": "void(unsigned char*,int,compile_data const*)",
+"source": "definition in 0x00000001412CF030",
+"text": "void auto_possessify(pcre_uchar *code, BOOL utf, const compile_data *cd);"
+},
 "0x00000001412CF430": {
 "name": "sub_00000001412CF430",
 "proto": "void(unsigned char*,int,int,CompileData_1412CF430*,unsigned long long)",
@@ -281372,6 +281408,12 @@
 "source": "definition in 0x00000001412D4FC0",
 "text": "BOOL is_anchored(register const pcre_uchar *code, unsigned int bracket_map, compile_data *cd, int atomcount);"
 },
+"0x00000001412D51F0": {
+"name": "is_startline",
+"proto": "int(unsigned char const*,unsigned int,compile_data*,int,int)",
+"source": "definition in 0x00000001412D51F0",
+"text": "BOOL is_startline(const pcre_uchar *code, unsigned int bracket_map, compile_data *cd, int atomcount, BOOL inassert);"
+},
 "0x00000001412D58A0": {
 "name": "sub_00000001412D58A0",
 "proto": "void*(void const*,int,int,int*,int*,void*)",
@@ -281383,6 +281425,12 @@
 "proto": "int(void const*,void const*,char const*,int,int,int,int*,int)",
 "source": "declarations in 2 unit(s)",
 "text": "int sub_00000001412E4630(const void* pCode, const void* pExtra, const char* pSubject, int nLength, int nStartOffset, int nOptions, int* pOffsets, int nOffsets);"
+},
+"0x00000001412E55A0": {
+"name": "find_minlength",
+"proto": "int(REAL_PCRE const*,unsigned char const*,unsigned char const*,int,recurse_check*,int*)",
+"source": "definition in 0x00000001412E55A0",
+"text": "int find_minlength(const REAL_PCRE *re, const pcre_uchar *code, const pcre_uchar *startcode, int options, recurse_check *recurses, int *countptr);"
 },
 "0x00000001412E6BF0": {
 "name": "sub_00000001412E6BF0",
@@ -281489,7 +281537,7 @@
 "0x00000001412E8D80": {
 "name": "sub_00000001412E8D80",
 "proto": "unsigned char*(Compiler_1412E8730*,int,int,long long,int,long long)",
-"source": "declarations in 16 unit(s)",
+"source": "declarations in 19 unit(s)",
 "text": "sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);"
 },
 "0x00000001412E9240": {
@@ -281540,6 +281588,12 @@
 "source": "definition in 0x00000001412E9B70",
 "text": "sljit_s32 sub_00000001412E9B70(Compiler_1412E8730* compiler, sljit_u8 opcode, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);"
 },
+"0x00000001412E9CC0": {
+"name": "emit_clz",
+"proto": "int(sljit_compiler*,int,int,long long,int,long long)",
+"source": "definition in 0x00000001412E9CC0",
+"text": "sljit_s32 emit_clz(struct sljit_compiler *compiler, sljit_s32 op_flags, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);"
+},
 "0x00000001412E9F00": {
 "name": "sub_00000001412E9F00",
 "proto": "int(Compiler_1412EC4A0*,int,int,long long,int,long long)",
@@ -281547,16 +281601,16 @@
 "text": "int sub_00000001412E9F00(Compiler_1412EC4A0* pCompiler, int nOp, int nDst, long long nDstw, int nSrc, long long nSrcw);"
 },
 "0x00000001412EA510": {
-"name": "sub_00000001412EA510",
-"proto": "int(Compiler_1412E8730*,unsigned char,unsigned char,unsigned char,unsigned char,int,long long,int,long long,int,long long)",
-"source": "declarations in 2 unit(s)",
-"text": "sljit_s32 sub_00000001412EA510(Compiler_1412E8730* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
+"name": "emit_cum_binary",
+"proto": "int(sljit_compiler*,unsigned char,unsigned char,unsigned char,unsigned char,int,long long,int,long long,int,long long)",
+"source": "definition in 0x00000001412EA510",
+"text": "sljit_s32 emit_cum_binary(struct sljit_compiler *compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
 },
 "0x00000001412EAAC0": {
-"name": "sub_00000001412EAAC0",
-"proto": "int(Compiler_1412EC4A0*,unsigned char,unsigned char,unsigned char,unsigned char,int,long long,int,long long,int,long long)",
-"source": "declarations in 1 unit(s)",
-"text": "sljit_s32 sub_00000001412EAAC0(Compiler_1412EC4A0* compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
+"name": "emit_non_cum_binary",
+"proto": "int(sljit_compiler*,unsigned char,unsigned char,unsigned char,unsigned char,int,long long,int,long long,int,long long)",
+"source": "definition in 0x00000001412EAAC0",
+"text": "sljit_s32 emit_non_cum_binary(struct sljit_compiler *compiler, sljit_u8 op_rm, sljit_u8 op_mr, sljit_u8 op_imm, sljit_u8 op_eax_imm, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);"
 },
 "0x00000001412EAF90": {
 "name": "sub_00000001412EAF90",

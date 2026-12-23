@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F86510",
  "target": "File_140F86510::sub_0000000140F86510",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Container_140F86510::FindOfType: ours is 224 bytes, the original is 227",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:39:52"
 }

@@ -1,12 +1,12 @@
 {
- "status": "EQUAL",
- "va": "0x00000001412CD3B0",
- "target": "could_be_empty_branch",
+ "status": "MATCHED",
+ "va": "0x00000001412D51F0",
+ "target": "is_startline",
  "problems": [
   "bodies not compared (no marker and not used by the target): first_significant_code"
  ],
  "functions_verified": [
-  "0x00000001412CD3B0"
+  "0x00000001412D51F0"
  ],
  "restored": [],
  "ltcg": [],
@@ -14,7 +14,7 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "e8b7c04b6fabd955b1156b6602b7165ea542145c05686549d0603475dd10107a",
+ "source_sha256": "888bbb87f77f7dc567c249af704359f46767fcedb91492275eeeb12e277999e7",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
@@ -23,5 +23,7 @@
  "contributor": "claude",
  "chat": "2r-l23w",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:39:52"
 }

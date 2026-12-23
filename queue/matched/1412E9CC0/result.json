@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412E9CC0",
  "target": "emit_clz",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "sub_00000001412E9CC0: ours is 577 bytes, the original is 570",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:39:52"
 }
