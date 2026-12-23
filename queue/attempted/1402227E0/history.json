@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:19:22Z",
+  "released": "2026-12-23 22:21:13Z",
+  "reason": "needs LTCG dropped args for 0x14021AC20: argument 2 (r8, proved, not yet reviewed) and argument 3 (r9): the second call site (after the first call clobbers both) sets neither r8 nor r9, only rdx and [rsp+0x20]=0. Shape in the best source: two String temporaries ORed (size>0), then inventory body-loc lookups via INVENTORY_GetGrid. Not worth more until the table has both entries.",
+  "compiles": 1,
+  "distance": 1026,
+  "last_problem": "sub_00000001402227E0: ours is 378 bytes, the original is 352",
+  "best": true
+ }
+]
