@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001403B6F70",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1403B6F70 vs matched 140468500: both attempts DIFF. 837 raw / 823 after LTCG vs 832 target (207 vs 207 ins). Exact diff: same instruction count but target prologue has push rbx after push rbp (one fewer saved reg than ours), tests r8/r9 and [r9] type before writing; ours pushes r12/r14, writes [rdx+0x124] early and places the 0x150/0xb8 stack setup later. False ElementalHit variant. Released.",
+  "released": "2026-12-23T15:28:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001403B6F70_ElementalHit: ours is 837 bytes, the original is 832"
+   },
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001403B6F70_ElementalHit: ours is 837 bytes, the original is 832"
+   }
+  ]
+ }
+]

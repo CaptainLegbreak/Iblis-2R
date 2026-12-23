@@ -1,0 +1,1 @@
+14080FE10 vs matched 140810790: both attempts DIFF. 559 vs 550 target (170 vs 168 ins). Exact diff: target passes arg5 at rsp+0x90 and writes result byte via movzx edx,byte [rcx+rbp*8+8], uses stack temp at rsp+0x78 and cmove r8,rdi; ours inlines Data/Release/Enum::FindName/FindValue/ReadValue and writes a dword from [rcx+rbp*8+8] into [r13]. False variant. Released.

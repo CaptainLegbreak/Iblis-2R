@@ -1,0 +1,1 @@
+14090A200 vs matched 1406FE770: both attempts DIFF. 602 vs 604 target (165 vs 174 ins). Exact diff: target uses element size 0xc0 (lea rcx,[rsi+rsi*2]; lea r13,[rcx*8]) and copies each entry as qwords plus a byte at +0x10; ours uses Component size 0x60 (96 bytes, four Entries of 0x18) with dword/qword Entry copies. False vector type. Released.

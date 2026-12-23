@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x000000014090AD20",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14090AD20 vs matched 14063D5F0: both attempts DIFF. 522 vs 520 target (143 vs 139 ins). Exact diff: target uses element size 0x4c (imul rdx,rdi,0x4c) and calls 0x1409024B0 for each existing element; ours uses Component size 0x28 (40 bytes) and inline movups copies of 0x20/0x10 bytes. Prologue also differs: target saves rbx/rbp/rsi at rsp+0x10/0x18/0x20, ours pushes rbx/rsi. False vector type. Released.",
+  "released": "2026-12-23T15:28:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "emplace: ours is 522 bytes, the original is 520"
+   },
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "emplace: ours is 522 bytes, the original is 520"
+   }
+  ]
+ }
+]

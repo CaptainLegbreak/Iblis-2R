@@ -1,0 +1,1 @@
+140496970 vs matched 14049FC90: both attempts DIFF. 634 raw / 627 after LTCG vs 630 target (165 vs 165 ins). Exact diff: target prologue saves rbp/rdi at rsp+0x18/0x20 and pushes r12/r15, reads [r8+0x20] and [r8+0x24] into r12d/r15d; ours pushes rbx/rdi, reads [r8+0x20] into eax, and has different early branches/call order. False AI-tactics variant. Released.

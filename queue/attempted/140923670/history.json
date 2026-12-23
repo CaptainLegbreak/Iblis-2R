@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140923670",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140923670 vs matched 140BBFFA0: both attempts DIFF. 524 vs 524 target (146 vs 156 ins). Exact diff: target starts with push rbx, hashes the key with 0xff51afd7ed558ccd and 0xc4ceb9fe1a85ec53, and probes a bucket table at [rdi] with count [rdi+8]; ours is the Text_140923670 assignment/destructor and assembly fails the cookie marker (ours 0x14198B178, target 0x1851B7F4D). False neighbour. Released.",
+  "released": "2026-12-23T15:28:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140923670+0x15: __security_cookie is marked 0x14198b178 but the original uses 0x1851b7f4d"
+   },
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140923670+0x15: __security_cookie is marked 0x14198b178 but the original uses 0x1851b7f4d"
+   }
+  ]
+ }
+]

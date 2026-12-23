@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x000000014080FE10",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14080FE10 vs matched 140810790: both attempts DIFF. 559 vs 550 target (170 vs 168 ins). Exact diff: target passes arg5 at rsp+0x90 and writes result byte via movzx edx,byte [rcx+rbp*8+8], uses stack temp at rsp+0x78 and cmove r8,rdi; ours inlines Data/Release/Enum::FindName/FindValue/ReadValue and writes a dword from [rcx+rbp*8+8] into [r13]. False variant. Released.",
+  "released": "2026-12-23T15:28:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014080FE10: ours is 559 bytes, the original is 550"
+   },
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014080FE10: ours is 559 bytes, the original is 550"
+   }
+  ]
+ }
+]

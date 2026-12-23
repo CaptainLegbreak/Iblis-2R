@@ -1,0 +1,1 @@
+140D17190 vs matched 1402EC290: both attempts DIFF. 532 vs 528 target (152 vs 143 ins). Exact diff: target zeroes the output gap [r14] immediately, scans an array of 8-byte shared pointers (tests [rbx] null, stride 8, field +0x10) and uses 0x3fffffffffffffff/0x7fffffffffffffff capacity masks; ours is the 4-byte Item InsertGap with inline copy loops. False function. Released.

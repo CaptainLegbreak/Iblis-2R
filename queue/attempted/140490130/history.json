@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x0000000140490130",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140490130 vs matched 140495020: both attempts DIFF. 520 raw / 513 after LTCG vs 514 target (137 vs 131 ins). Exact diff: target reads [r8+0x10] to rdi, [r8+0x28] to r11 and byte [r8+0x3c] to esi at entry, uses table +0x90/+0x9c and seed +0x28/+0x2c; ours reads [r8+0x20] first, uses table +0xa2/+0x96 and a different branch order. False neighbour. Released.",
+  "released": "2026-12-23T15:28:50Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140490130: ours is 520 bytes, the original is 514"
+   },
+   {
+    "time": "2026-12-23 07:28:50",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140490130: ours is 520 bytes, the original is 514"
+   }
+  ]
+ }
+]

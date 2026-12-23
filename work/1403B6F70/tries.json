@@ -1,0 +1,14 @@
+[
+ {
+  "time": "2026-12-23 07:28:50",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001403B6F70_ElementalHit: ours is 837 bytes, the original is 832"
+ },
+ {
+  "time": "2026-12-23 07:28:50",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001403B6F70_ElementalHit: ours is 837 bytes, the original is 832"
+ }
+]
