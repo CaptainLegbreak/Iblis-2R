@@ -306,7 +306,7 @@ def fix_one(text, problem, reg):
     decl = re.sub(r'\b%s\s*\(' % re.escape(e['name']), name + '(', decl, count=1)
     if '"C"' in head and '"C"' not in decl:
         decl = 'extern "C" ' + decl
-    return new_text.replace(decl_old, forward(have, decl, (new_text, new_text.index(decl_old))) + decl + '   // ' + va, 1)
+    return new_text.replace(decl_old, forward(have, decl, (new_text, new_text.index(decl_old))) + borrowed(e, decl, new_text) + decl + '   // ' + va, 1)
 
 
 def signature_text(e, cls, fname):
@@ -321,6 +321,27 @@ def signature_text(e, cls, fname):
 
 
 _SC = {}
+
+
+def borrowed(e, decl, text):
+    """The typedefs (callbacks, mostly) and enums decl names by value, copied from the unit that defines the callee."""
+    m = re.search(r'0x([0-9A-Fa-f]{9,16})', e.get('source', ''))
+    if not m:
+        return ''
+    p = os.path.join(Q, 'matched', short(va_key('0x' + m.group(1))), 'candidate.cpp')
+    if not os.path.exists(p):
+        return ''
+    src, out, have = open(p, encoding='utf-8', errors='replace').read(), '', declared_types(text)
+    params = decl[decl.index('('):] if '(' in decl else ''
+    for t in dict.fromkeys(re.findall(r'\b([A-Za-z_]\w*)\b(?!\s*[\*&(:])', decl.split('(')[0] + params)):
+        if t in NOT_TYPES or t in have or re.search(r'\b%s\b' % re.escape(t), text):
+            continue
+        d = re.search(r'^typedef\b[^;{}]*\b%s\b[^;{}]*;' % re.escape(t), src, re.M) or \
+            re.search(r'^using\s+%s\s*=[^;{}]*;' % re.escape(t), src, re.M) or \
+            re.search(r'^enum\s+(?:class\s+)?%s\b[^;{}]*\{[^{}]*\}\s*;' % re.escape(t), src, re.M)
+        if d:
+            out += forward(have, d.group(0), (text, 0)) + d.group(0) + '\n'
+    return out
 
 
 def from_scope(lines, ln):
