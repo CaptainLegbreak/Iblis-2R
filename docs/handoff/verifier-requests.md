@@ -139,3 +139,9 @@ How it works:
   0x14133ADF0, 0x1409B0960, 0x1409B76C0, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60.
 - 19:40, 2r-l24p, `question`: 0x140D25E20 is submitted again, with its uninitialised local (`nShared`, C4701), which sent it back on Dec 23. The image has it: with 0, 2 or the group's own state as a first value the
   code is another (0.89, 0.89 and 0.79 of the instructions, one of them a byte longer), because the store of that value isn't there. It is only read after `bFound`. If that isn't enough, please send it back.
+- 2r-8osc, 2026-12-23, `tool` (a proposal, nothing changed): tools/pgo.py moves two static-guard initialisers inline and leaves the other cold blocks where the unit has them. 0x140CA4000 (1,322 bytes, source in
+  queue/attempted) is then equal but for two branch targets: the blocks of its two asserts stand in the opposite order. The order follows from where the compiler puts the initialisers, not from the source: 40 ways
+  to write the asserts and the loop give the same one. With no guard, or one, the two blocks come in source order; with two out-of-line initialisers all cold blocks come reversed (second initialiser, first
+  initialiser, second assert, first assert). When the same unit makes the compiler put the initialisers inline by itself (the allocator's static written as a plain function and also used by the strings'
+  destructors), the asserts are back in source order. So after two or more initialisers moved, the remaining cold blocks should be tried in the reverse order as well. One thing speaks against it:
+  tools/pgodiag.py's profile build of this unit has the initialisers inline and the asserts still reversed.
