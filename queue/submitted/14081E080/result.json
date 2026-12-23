@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081E080",
+ "target": "sub_000000014081E080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): VanishingLoop, Lock_14081E080::Lock_14081E080, Lock_14081E080::~Lock_14081E080, JobRef_14081E080::JobRef_14081E080, JobRef_14081E080::~JobRef_14081E080"
+ ],
+ "functions_verified": [
+  "0x000000014081E080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bcdb1d7ba373186739c51c757640f5a9a4e8f738ed2eefc30268bf98f5417dc4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:25:41",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": []
+}
