@@ -16,7 +16,8 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 extern const char g_0000000141718CA8[];   // 0x0000000141718CA8
-void sub_000000014008DC40(void* pMember);   // 0x000000014008DC40
+struct TaggedSlot14008DC40;
+void sub_000000014008DC40(TaggedSlot14008DC40* pSlot);   // 0x000000014008DC40
 
 inline IAllocator* GetAllocator()
 {
@@ -48,7 +49,7 @@ void sub_0000000140C27A50(Holder_140C27A50* pHolder)
     if (pOwned)
     {
         pOwned->pVtbl = g_0000000141718CA8;
-        sub_000000014008DC40(pOwned->tMember);
+        sub_000000014008DC40((TaggedSlot14008DC40*)pOwned->tMember);
         GetAllocator()->Free(pOwned);
     }
 }

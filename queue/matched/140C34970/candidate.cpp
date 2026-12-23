@@ -12,12 +12,14 @@ struct State_140C34970
     int nState;    // 0x08
 };
 
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
-void sub_0000000140C2F990(void* pSubsystem);   // 0x0000000140C2F990
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Obj;
+void sub_0000000140C2F990(Obj* o);   // 0x0000000140C2F990
 
 // 0x0000000140C34970
 void sub_0000000140C34970(State_140C34970* pThis)
 {
-    sub_0000000140C2F990(&sub_0000000140C062C0()->tSubsystem);
+    sub_0000000140C2F990((Obj*)(&((Manager*)sub_0000000140C062C0())->tSubsystem));
     pThis->nState = pThis->nState != 4 ? 3 : 0;
 }

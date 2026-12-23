@@ -10,14 +10,14 @@ struct Array_140B1BA90
     unsigned long long* Push();
 };
 struct Rec140B1B2E0;
-void sub_0000000140B1BA90(Rec140B1B2E0* pArray, int nMinCapacity);   // 0x0000000140B1BA90
+void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
 unsigned long long sub_0000000140BCEE70(const char* pText, unsigned long long nLength, unsigned long long* pValue, bool* pOverflow);   // 0x0000000140BCEE70
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
 
 inline unsigned long long* Array_140B1BA90::Push()
 {
     if (nCount == nCapacity)
-        sub_0000000140B1BA90((Rec140B1B2E0*)this, nCount + 1);
+        sub_0000000140B1BA90((Array_140B1BA90*)((Rec140B1B2E0*)this), nCount + 1);
     unsigned long long* pSlot = &pData[nCount];
     new (pSlot) Value_140B50950();
     ++nCount;

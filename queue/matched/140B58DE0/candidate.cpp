@@ -5,12 +5,13 @@ struct Hooks_B58DE0
     void* pContext;
 };
 
-Hooks_B58DE0* sub_0000000140B2F040();   // 0x0000000140B2F040
+struct Adapter_140B2F040;
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
 
 // 0x0000000140B58DE0
 void sub_0000000140B58DE0(void* pMemory)
 {
-    Hooks_B58DE0* pHooks = sub_0000000140B2F040();
+    Hooks_B58DE0* pHooks = ((Hooks_B58DE0*)sub_0000000140B2F040());
     if (pMemory)
         pHooks->pfnRelease(pHooks->pContext, pMemory, nullptr, 0, false, nullptr, 0);
 }

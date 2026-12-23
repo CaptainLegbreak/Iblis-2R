@@ -15,7 +15,7 @@ extern "C" unsigned long long strlen(const char*);
 void* sub_000000014005EDE0(void* pString, const char* szFormat, ...);   // 0x000000014005EDE0
 
 // A string with a 16-byte inline buffer; the capacity's top bit marks storage it doesn't own.
-struct String_140C40B30
+struct String_140C408A0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -24,12 +24,12 @@ struct String_140C40B30
     char aInline[0x10];                     // 0x18
 
     template <class... A> __forceinline void Format(const char* szFormat, A... a) { sub_000000014005EDE0(this, szFormat, a...); }
-    __forceinline String_140C40B30() : pData(aInline), nSize(0)
+    __forceinline String_140C408A0() : pData(aInline), nSize(0)
     {
         *(unsigned long long*)((char*)this + 0x10) = 0x800000000000000Full;
         aInline[0] = 0;
     }
-    __forceinline ~String_140C40B30()
+    __forceinline ~String_140C408A0()
     {
         if (!bNotOwned)
         {
@@ -73,7 +73,7 @@ struct StringView_1401EB9D0
 };
 
 // Who the invite came from: two names, a kind and an id.
-struct Invite_140C40B30
+struct Invite_140C408A0
 {
     Field_140C40B30 tName;                  // 0x00
     Field_140C40B30 tTag;                   // 0x28
@@ -81,7 +81,7 @@ struct Invite_140C40B30
     unsigned long long nId;                 // 0x58
     unsigned long long nSecondId;           // 0x60
 
-    __forceinline Invite_140C40B30() : nKind(3), nId(0) {}
+    __forceinline Invite_140C408A0() : nKind(3), nId(0) {}
 };
 
 struct Message_140C40B30
@@ -141,36 +141,39 @@ struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 void* sub_000000014005EDE0(void* pString, const char* szFormat, ...);   // 0x000000014005EDE0
-struct Message_140236B00;
-struct Object_140236B00;
-void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
-struct Command_140C40B30;
-bool sub_0000000140C81110(Command_140C40B30* pCommand, String_140C40B30* pName, String_140C40B30* pRest, int nUnused);   // 0x0000000140C81110
-bool sub_0000000140C41050(const String_140C40B30* pName, Invite_140C40B30* pInvite);   // 0x0000000140C41050
+struct Key_140C12500;
+struct TextView_140C12500;
+struct Owner_140C12500
+{
+    void Queue(const Key_140C12500& tKey, const TextView_140C12500& tText);   // 0x0000000140C12500
+};
+struct Command_140C81110;
+bool sub_0000000140C81110(Command_140C81110* pCommand, String_140C408A0* pName, void* pResult, unsigned long long nIndex);   // 0x0000000140C81110
+bool sub_0000000140C41050(const String_140C408A0* pName, Invite_140C408A0* pInvite);   // 0x0000000140C41050
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 struct Friends_140C40B30
 {
     static __forceinline Friends_140C40B30* Get() { return (Friends_140C40B30*)((char*)sub_0000000140C062C0() + 0x5089B0); }
-    __forceinline void Send(const Invite_140C40B30& t) { sub_0000000140C56050(t, Slot_140C40B30()); }
-    void sub_0000000140C56050(const Invite_140C40B30& tInvite, Slot_140C40B30&& tCallback);   // 0x0000000140C56050
+    __forceinline void Send(const Invite_140C408A0& t) { sub_0000000140C56050(t, Slot_140C40B30()); }
+    void sub_0000000140C56050(const Invite_140C408A0& tInvite, Slot_140C40B30&& tCallback);   // 0x0000000140C56050
 };
 
-__forceinline void PostString_140C40B30(const String_140C40B30& tText)
+__forceinline void PostString_140C40B30(const String_140C408A0& tText)
 {
     if (tText.nSize > 0)
     {
         Message_140C40B30 tMessage;
         tMessage.nKind = 10;
-        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, (Message_140236B00*)&tMessage, (Object_140236B00*)&tText);
+        ((Owner_140C12500*)((char*)sub_0000000140C062C0() + 0x50BAC0))->Queue(*(const Key_140C12500*)((Key_140C12500*)&tMessage), *(const TextView_140C12500*)((TextView_140C12500*)&tText));
     }
 }
 
-__forceinline void Localize(String_140C40B30& t, const StringView_1401EB9D0& k, const char* a) { const char* f = (const char*)sub_00000001404C3C50(&k); sub_000000014005EDE0(&t, f, a); }
-__forceinline void Refuse(const String_140C40B30& tName)
+__forceinline void Localize(String_140C408A0& t, const StringView_1401EB9D0& k, const char* a) { const char* f = (const char*)sub_00000001404C3C50(&k); sub_000000014005EDE0(&t, f, a); }
+__forceinline void Refuse(const String_140C408A0& tName)
 {
     const char* pText = tName.pData;
-    String_140C40B30 tText;
+    String_140C408A0 tText;
     Localize(tText, "D2CommandsFriendsResponseNoPendingInviteFrom", pText);
     PostString_140C40B30(tText);
 }
@@ -178,13 +181,13 @@ __forceinline void Refuse(const String_140C40B30& tName)
 // The chat command that answers a friend invite: finds the pending invite from the name typed and answers it, or says
 // that there is none.
 // 0x0000000140C40B30
-void sub_0000000140C40B30(Command_140C40B30* pCommand)
+void sub_0000000140C40B30(Command_140C81110* pCommand)
 {
-    String_140C40B30 tName;
-    String_140C40B30 tRest;
-    if (sub_0000000140C81110(pCommand, &tName, &tRest, 0))
+    String_140C408A0 tName;
+    String_140C408A0 tRest;
+    if (sub_0000000140C81110(pCommand, &tName, (void*)&tRest, 0))
     {
-        Invite_140C40B30 tInvite;
+        Invite_140C408A0 tInvite;
         if (sub_0000000140C41050(&tRest, &tInvite))
         {
             Friends_140C40B30::Get()->Send(tInvite);

@@ -41,7 +41,7 @@ struct Buffer_140B22330
     unsigned long long nCount;
     long long nCapacity;   // negative: storage not owned
 };
-struct Object_140B22330
+struct Object_140B23EB0
 {
     const void* pVtbl;                      // 0x00
     char aUnk08[0x88];
@@ -49,7 +49,7 @@ struct Object_140B22330
     char aUnkA8[0x10];
     Buffer_140B22330 tSecond;               // 0xB8
 };
-void sub_0000000140B23EB0(Object_140B22330* pObject) noexcept;   // 0x0000000140B23EB0
+void sub_0000000140B23EB0(Object_140B23EB0* pObject) noexcept;   // 0x0000000140B23EB0
 inline void Release_140B22330(Buffer_140B22330* pBuffer)
 {
     if (pBuffer->nCapacity >= 0)
@@ -59,7 +59,7 @@ inline void Release_140B22330(Buffer_140B22330* pBuffer)
     }
 }
 // 0x0000000140B22330
-Object_140B22330* sub_0000000140B22330(Object_140B22330* pObject, unsigned int nFlags) noexcept
+Object_140B23EB0* sub_0000000140B22330(Object_140B23EB0* pObject, unsigned int nFlags) noexcept
 {
     pObject->pVtbl = g_0000000141776978;
     Release_140B22330(&pObject->tSecond);

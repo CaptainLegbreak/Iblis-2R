@@ -8,7 +8,7 @@ struct BufferWriter_140BC1810
     unsigned long long nCapacity;                   // 0x18
 };
 // A conversion spec: precision -1, type and flags set by the caller.
-struct Spec_140BC5440
+struct Spec_140BC5040
 {
     char unk0x00[0x20];
     long long nPrecision;                           // 0x20
@@ -18,7 +18,7 @@ struct Spec_140BC5440
     char unk0x30[4];
     bool b34;                                       // 0x34
 };
-void sub_0000000140BC2F80(Spec_140BC5440* pSpec, long long nValue, BufferWriter_140BC1810* pWriter);   // 0x0000000140BC2F80
+void sub_0000000140BC2F80(Spec_140BC5040* pSpec, long long nValue, BufferWriter_140BC1810* pWriter);   // 0x0000000140BC2F80
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct String_140BC5440
@@ -47,7 +47,7 @@ String_140BC5440 sub_0000000140BC5440(unsigned long long nValue)
     tWriter.pBegin = aBuffer;
     tWriter.pCursor = aBuffer;
     tWriter.nCapacity = sizeof(aBuffer);
-    Spec_140BC5440 tSpec;
+    Spec_140BC5040 tSpec;
     tSpec.nPrecision = -1;
     tSpec.cType = 'u';
     tSpec.nFlags = 6;

@@ -1,6 +1,6 @@
 // Turns an integer into a wide string: formats it as %d into a 32-character buffer through the writer, then copies it.
 extern void* g_0000000141789000[];   // 0x0000000141789000
-struct WideWriter_140BC5650
+struct WideWriter_140BC5A90
 {
     void** pVtbl;                                   // 0x00
     wchar_t* pBegin;                                   // 0x08
@@ -8,7 +8,7 @@ struct WideWriter_140BC5650
     unsigned long long nCapacity;                   // 0x18
 };
 // A conversion spec: precision -1, type and flags set by the caller.
-struct WideSpec_140BC5650
+struct WideSpec_140BC5A90
 {
     char unk0x00[0x20];
     long long nPrecision;                           // 0x20
@@ -18,7 +18,7 @@ struct WideSpec_140BC5650
     char unk0x30[4];
     bool b34;                                       // 0x34
 };
-void sub_0000000140BC3D10(WideSpec_140BC5650* pSpec, long long nValue, WideWriter_140BC5650* pWriter);   // 0x0000000140BC3D10
+void sub_0000000140BC3D10(WideSpec_140BC5A90* pSpec, unsigned long long nValue, WideWriter_140BC5A90* pWriter);   // 0x0000000140BC3D10
 struct WideString_140A2CEF0;
 void sub_0000000140A2CBF0(WideString_140A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x0000000140A2CBF0
 struct String_140BC5650
@@ -42,12 +42,12 @@ inline unsigned long long Length_140BC5650(const wchar_t* pText)
 String_140BC5650 sub_0000000140BC5650(int nValue)
 {
     wchar_t aBuffer[0x20];
-    WideWriter_140BC5650 tWriter;
+    WideWriter_140BC5A90 tWriter;
     tWriter.pVtbl = g_0000000141789000;
     tWriter.pBegin = aBuffer;
     tWriter.pCursor = aBuffer;
     tWriter.nCapacity = sizeof(aBuffer) / sizeof(aBuffer[0]);
-    WideSpec_140BC5650 tSpec;
+    WideSpec_140BC5A90 tSpec;
     tSpec.nPrecision = -1;
     tSpec.cType = L'd';
     tSpec.nFlags = 4;

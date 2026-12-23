@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern const char g_0000000141790880[];   // 0x0000000141790880
 
@@ -13,7 +14,7 @@ struct String_140C6BDB0
 {
     String_140C6BDB0(const String_140C6BDB0& other)
     {
-        sub_000000014005CDA0(this, other.pData, other.nLength);
+        sub_000000014005CDA0((String_140035890*)this, (const char*)other.pData, other.nLength);
     }
 
     char* pData;                                    // 0x00

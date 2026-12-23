@@ -1,4 +1,7 @@
-void sub_0000000140B325F0(void* pHeap, void* pMemory);   // 0x0000000140B325F0
+struct Owner_140B325F0
+{
+    void sub_0000000140B325F0(char* pMemory);   // 0x0000000140B325F0
+};
 
 struct Device_140B4C4F0
 {
@@ -32,12 +35,12 @@ void sub_0000000140B4C4F0(Job_140B4C4F0* pThis, unsigned char nResult)
     pThis->nState = 3;
     if (pThis->pBufferA)
     {
-        sub_0000000140B325F0(pThis->pDevice->tHeap, pThis->pBufferA);
+        ((Owner_140B325F0*)(pThis->pDevice->tHeap))->sub_0000000140B325F0((char*)pThis->pBufferA);
         pThis->pBufferA = 0;
     }
     if (pThis->pBufferB)
     {
-        sub_0000000140B325F0(pThis->pDevice->tHeap, pThis->pBufferB);
+        ((Owner_140B325F0*)(pThis->pDevice->tHeap))->sub_0000000140B325F0((char*)pThis->pBufferB);
         pThis->pBufferB = 0;
     }
     pThis->nResult = nResult;

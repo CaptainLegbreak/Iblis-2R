@@ -1,7 +1,8 @@
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
 struct Buffer;
-void sub_00000001400E4020(Buffer* b, int nSize);   // 0x00000001400E4020
+struct Text_1400E4020;
+void sub_00000001400E4020(Text_1400E4020* pText, unsigned int nSize);   // 0x00000001400E4020
 
 // A text buffer: 0x1400E4020 sizes it.
 struct Text_140B2E5D0
@@ -41,7 +42,7 @@ inline bool IsSpace_140B2E5D0(char c)
 // 0x0000000140B2E5D0
 bool Reader_140B2E5D0::Read(const char* pSource, unsigned int nLength)
 {
-    sub_00000001400E4020((Buffer*)&tText, nLength + 1);
+    sub_00000001400E4020((Text_1400E4020*)((Buffer*)&tText), nLength + 1);
     memcpy(tText.pData, pSource, nLength);
     tText.pData[nLength] = 0;
     char* pLine = tText.pData;

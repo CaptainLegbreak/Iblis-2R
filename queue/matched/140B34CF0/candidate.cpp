@@ -50,7 +50,10 @@ struct Request_140B34CF0
 };
 
 bool sub_0000000140B34DA0(Request_140B34CF0* pRequest);   // 0x0000000140B34DA0
-void sub_0000000140B325F0(void* pPending, void* pItem);   // 0x0000000140B325F0
+struct Owner_140B325F0
+{
+    void sub_0000000140B325F0(char* pMemory);   // 0x0000000140B325F0
+};
 void sub_0000000140BC8180(void* pPool, char* pObject);   // 0x0000000140BC8180
 
 // 0x0000000140B34CF0
@@ -63,7 +66,7 @@ void sub_0000000140B34CF0(Request_140B34CF0* pRequest)
     Guard_140B34CF0 tGuard(pOwner->GetLock());
     if (pRequest->pItem && pRequest->pItem != pRequest->pOwnItem)
     {
-        sub_0000000140B325F0(pOwner->pContext->aPending, pRequest->pItem);
+        ((Owner_140B325F0*)(pOwner->pContext->aPending))->sub_0000000140B325F0((char*)pRequest->pItem);
         pRequest->pItem = nullptr;
     }
     pRequest->tLink.Unlink();

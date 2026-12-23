@@ -5,8 +5,9 @@ extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 extern void* g_0000000141790910[];   // 0x0000000141790910
 
 #pragma pack(push, 4)
-struct Object_00000001410F4E20
+struct Message_00000001411765B0
 {
+    void MergeFrom(const Message_00000001411765B0& from);   // 0x00000001411765B0
     void** volatile pVtbl;   // volatile stands in for the compiler-written vptr store
     void* pFirst;   // 0x08
     int nCount;   // 0x10
@@ -15,11 +16,10 @@ struct Object_00000001410F4E20
 };
 #pragma pack(pop)
 
-void MergeFrom(Object_00000001410F4E20* pThis, const Object_00000001410F4E20* pOther);   // 0x00000001411765B0
 
 struct Bound_0000000140C6BE70
 {
-    Object_00000001410F4E20 tObject;   // 0x00
+    Message_00000001411765B0 tObject;   // 0x00
     void* pExtra;   // 0x28
 
     void CopyFrom(const Bound_0000000140C6BE70& other)
@@ -29,7 +29,7 @@ struct Bound_0000000140C6BE70
         tObject.pSecond = 0;
         tObject.pThird = 0;
         tObject.nCount = 0;
-        MergeFrom(&tObject, &other.tObject);
+        (&tObject)->MergeFrom(*(const Message_00000001411765B0*)(&other.tObject));
         pExtra = other.pExtra;
     }
 };

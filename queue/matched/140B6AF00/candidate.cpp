@@ -16,12 +16,12 @@ struct Owner140B6AF00
     Allocator140B6AF00* pAllocator;     // 0x00
 };
 
-struct Member140B6AF00
+struct Table_140B33910
 {
     char unk0x00[0x38];
 };
 
-void sub_0000000140B33910(Member140B6AF00* pMember);   // 0x0000000140B33910
+void sub_0000000140B33910(Table_140B33910* pTable);   // 0x0000000140B33910
 
 struct Object140B6AF00
 {
@@ -33,7 +33,7 @@ struct Object140B6AF00
     void* pEnd;                         // 0x30
     void* pCapacity;                    // 0x38
     char unk0x40[0x10];                 // 0x40
-    Member140B6AF00 tMember;            // 0x50
+    Table_140B33910 tMember;            // 0x50
     void* hHandle88;                    // 0x88
 };
 

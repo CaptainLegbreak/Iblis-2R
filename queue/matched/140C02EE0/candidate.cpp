@@ -22,7 +22,8 @@ typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc* pFileTime);
 extern D2GetSystemTimeFn g_0000000141D1CA40;   // 0x0000000141D1CA40
 
 struct Manager;
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 bool sub_0000000140C22830(void* pThis, int nArg);   // 0x0000000140C22830
 // iblis: differs the caller passes a second argument (1) that the tree's one-argument prototype leaves out
 
@@ -31,8 +32,8 @@ bool sub_0000000140C22830(void* pThis, int nArg);   // 0x0000000140C22830
 // 0x0000000140C02EE0
 int64_t sub_0000000140C02EE0()
 {
-    char* pManager = (char*)sub_0000000140C062C0();
-    if (!sub_0000000140C22830((char*)sub_0000000140C062C0() + 0x545490, 1))
+    char* pManager = (char*)((Manager*)sub_0000000140C062C0());
+    if (!sub_0000000140C22830((char*)((Manager*)sub_0000000140C062C0()) + 0x545490, 1))
         return 0;
     if (*(int64_t*)(pManager + 0x545470) == (int64_t)0x8000000000000000)
         return 0;

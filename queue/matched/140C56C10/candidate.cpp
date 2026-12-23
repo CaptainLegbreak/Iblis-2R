@@ -10,25 +10,25 @@ union sub_0000000140C56C10_HandlerSlot
     unsigned long long nTagged;   // bit 0 set: a heap handler; clear: the handler is stored here
 };
 
-struct sub_0000000140C56C10_Context
+struct Name_0000000140C569F0
 {
     unsigned char aUnknown00[0x28];
     sub_0000000140C56C10_HandlerSlot handler;
 };
 
-struct sub_0000000140C56C10_Request
+struct Request_0000000140C569F0
 {
     unsigned char aUnknown00[8];
-    sub_0000000140C56C10_Context context;
+    Name_0000000140C569F0 context;
 };
 
-void sub_0000000140C81690(sub_0000000140C56C10_Request* pRequest, const char* szFormat, int nCode, sub_0000000140C56C10_Context* pContext);   // 0x0000000140C81690
+void sub_0000000140C81690(Request_0000000140C569F0* pRequest, const char* pFormat, int nStatus, Name_0000000140C569F0* pName);   // 0x0000000140C81690
 
 // 0x0000000140C56C10
-void sub_0000000140C56C10(sub_0000000140C56C10_Request* pRequest, const int* pCode)
+void sub_0000000140C56C10(Request_0000000140C569F0* pRequest, const int* pCode)
 {
     int nCode = *pCode;
-    sub_0000000140C56C10_Context* pContext = &pRequest->context;
+    Name_0000000140C569F0* pContext = &pRequest->context;
     sub_0000000140C81690(pRequest, "Failed to reject invite from %s", nCode, pContext);
     void* pHandler = &pContext->handler;
     if ((pContext->handler.nLow & 1) != 0)

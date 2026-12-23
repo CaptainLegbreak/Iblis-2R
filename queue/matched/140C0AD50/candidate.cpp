@@ -9,18 +9,18 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 // An optional 0x220-byte value.
-struct Optional_140C0AD50
+struct Object_140C0B450
 {
     unsigned long long aValue[0x220 / 8];   // 0x000
     bool bHasValue;                         // 0x220
 };
 
-void sub_0000000140C0B450(Optional_140C0AD50* pValue);   // 0x0000000140C0B450
+void sub_0000000140C0B450(Object_140C0B450* pThis);   // 0x0000000140C0B450
 
 // A growable array; a negative capacity means the storage is not owned.
 struct Array_140C0AD50
 {
-    Optional_140C0AD50* pData;              // 0x00
+    Object_140C0B450* pData;              // 0x00
     long long nCount;                       // 0x08
     long long nCapacity;                    // 0x10
 };
@@ -29,8 +29,8 @@ struct Array_140C0AD50
 // 0x0000000140C0AD50
 void sub_0000000140C0AD50(Array_140C0AD50* pArray)
 {
-    Optional_140C0AD50* pEnd = pArray->pData + pArray->nCount;
-    for (Optional_140C0AD50* pElement = pArray->pData; pElement != pEnd; ++pElement)
+    Object_140C0B450* pEnd = pArray->pData + pArray->nCount;
+    for (Object_140C0B450* pElement = pArray->pData; pElement != pEnd; ++pElement)
     {
         if (pElement->bHasValue)
             sub_0000000140C0B450(pElement);

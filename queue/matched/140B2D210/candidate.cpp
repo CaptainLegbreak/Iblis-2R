@@ -39,12 +39,13 @@ struct Container_0000000140B2D210
     unsigned int nTable;                    // 0x48
 };
 
-void sub_0000000140B2E1E0(void* pTable, unsigned int nCount);   // 0x0000000140B2E1E0
+struct Group_140B2E1E0;
+void sub_0000000140B2E1E0(Group_140B2E1E0* pGroups, unsigned int nGroups);   // 0x0000000140B2E1E0
 
 // 0x0000000140B2D210
 void sub_0000000140B2D210(Container_0000000140B2D210* pThis)
 {
-    sub_0000000140B2E1E0(pThis->pTable, pThis->nTable);
+    sub_0000000140B2E1E0((Group_140B2E1E0*)pThis->pTable, pThis->nTable);
     pThis->pTableAllocator->Free(pThis->pTable);
     pThis->pBufferAllocator->Free(pThis->pBuffer);
     unsigned int nElements = pThis->nElements;

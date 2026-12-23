@@ -16,7 +16,7 @@ struct LazyLock_0000000140AE28B0
 
 extern LazyLock_0000000140AE28B0 g_0000000141F25E78;   // 0x0000000141F25E78
 
-bool sub_0000000140AE2830(LazyLock_0000000140AE28B0* pLock);   // 0x0000000140AE2830
+bool sub_0000000140AE2830(long volatile* pLock);   // 0x0000000140AE2830
 void sub_0000000140AE28A0(CRITICAL_SECTION* pSection);   // 0x0000000140AE28A0
 
 // 0x0000000140AE28B0
@@ -24,7 +24,7 @@ void sub_0000000140AE28B0(void* pLock)
 {
     LazyLock_0000000140AE28B0* pThis = pLock ? (LazyLock_0000000140AE28B0*)pLock : &g_0000000141F25E78;
     CRITICAL_SECTION* pSection = &pThis->tSection;
-    if (_InterlockedCompareExchange(&pThis->nState, 0, 0) != 2 && sub_0000000140AE2830(pThis))
+    if (_InterlockedCompareExchange(&pThis->nState, 0, 0) != 2 && sub_0000000140AE2830((long*)pThis))
     {
         sub_0000000140AE28A0(pSection);
         _InterlockedExchange(&pThis->nState, 2);

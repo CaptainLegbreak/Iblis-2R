@@ -23,7 +23,8 @@ struct Storage_140B6F3D0
     int nUsed;              // 0x70
 };
 
-void sub_0000000140BD0460(void* pPool);   // 0x0000000140BD0460
+struct Mapping_140BD0460;
+unsigned long sub_0000000140BD0460(Mapping_140BD0460* pThis);   // 0x0000000140BD0460
 
 // 0x0000000140B6F3D0
 void sub_0000000140B6F3D0(Storage_140B6F3D0* pStorage)
@@ -31,7 +32,7 @@ void sub_0000000140B6F3D0(Storage_140B6F3D0* pStorage)
     if (pStorage->nKind == 2)
         pStorage->pAllocator->Free(pStorage->pMemory);
     else
-        sub_0000000140BD0460(pStorage->tPool);
+        sub_0000000140BD0460((Mapping_140BD0460*)pStorage->tPool);
     pStorage->pFirst = nullptr;
     pStorage->pMemory = nullptr;
     pStorage->nCount = 0;

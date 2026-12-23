@@ -16,7 +16,7 @@ struct Element_140B305F0
     unsigned long long a[2];
 };
 
-struct Container_140B30360
+struct Array_140B302D0
 {
     void* p0;                // 0x00
     void* p8;                // 0x08
@@ -31,10 +31,10 @@ struct Array_140B305F0
     unsigned int nCapacity;                 // 0x14
 };
 
-void sub_0000000140B302D0(Container_140B30360* pItems, unsigned long long nCount);   // 0x0000000140B302D0
+void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
 
 // 0x0000000140B305F0
-Container_140B30360* sub_0000000140B305F0(Container_140B30360* pItems, Container_140B30360* pFrom)
+Array_140B302D0* sub_0000000140B305F0(Array_140B302D0* pItems, Array_140B302D0* pFrom)
 {
     Array_140B305F0* pThis = reinterpret_cast<Array_140B305F0*>(pItems);
     Array_140B305F0* pOther = reinterpret_cast<Array_140B305F0*>(pFrom);

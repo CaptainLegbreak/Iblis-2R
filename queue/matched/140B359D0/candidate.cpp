@@ -27,7 +27,10 @@ struct sub_0000000140B359D0_Object
 
 struct sub_0000000140B35BE0_Obj;
 void sub_0000000140B35BE0(sub_0000000140B35BE0_Obj* pThis);   // 0x0000000140B35BE0
-void sub_0000000140B42660(void* pPart);   // 0x0000000140B42660
+struct Archive_140B42660
+{
+    ~Archive_140B42660();   // 0x0000000140B42660
+};
 void sub_0000000140B46A30(void* pPart);   // 0x0000000140B46A30
 
 // 0x0000000140B359D0
@@ -48,6 +51,6 @@ void sub_0000000140B359D0(sub_0000000140B359D0_Object* pObject)
     pHead->pPrev = pHead;
     pHead->pNext = pHead;
 
-    sub_0000000140B42660(pObject->aPart1B8);
+    ((Archive_140B42660*)(pObject->aPart1B8))->~Archive_140B42660();
     sub_0000000140B46A30(pObject->aPart10);
 }

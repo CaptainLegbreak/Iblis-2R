@@ -13,13 +13,14 @@ struct Manager
     unsigned char aSubsystem[1];
 };
 
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 void sub_0000000140C28AF0(Subsystem* pSubsystem, const Flags* pFlags);   // 0x0000000140C28AF0
 
 // 0x0000000140C59390
 void sub_0000000140C59390(int nUnused)
 {
-    Manager* pManager = sub_0000000140C062C0();
+    Manager* pManager = ((Manager*)sub_0000000140C062C0());
     Flags flags;
     flags.bFirst = false;
     flags.bSecond = true;

@@ -41,20 +41,23 @@ struct sub_0000000140A57A90_Object
     unsigned char aValueBuffer[8];
 };
 
-void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+struct Arena_140A3AA20
+{
+    void* Allocate(unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+};
 
 // 0x0000000140A57A90
 void sub_0000000140A57A90(sub_0000000140A57A90_Object* pObject, const sub_0000000140A57A90_Table* pTable, unsigned int nIndex, unsigned int nSlot, int nOffset, unsigned int nCount, sub_0000000140A57A90_Item* const* ppItems)
 {
     const sub_0000000140A57A90_Descriptor* pDescriptor = &pTable->pDescriptors[pTable->pSlots[nIndex] + nSlot];
     const int nType = pDescriptor->nType;
-    sub_0000000140A57A90_Command* pCommand = static_cast<sub_0000000140A57A90_Command*>(Allocate(pObject->aBuffer, 0x20, 8));
+    sub_0000000140A57A90_Command* pCommand = static_cast<sub_0000000140A57A90_Command*>(((Arena_140A3AA20*)(pObject->aBuffer))->Allocate(0x20, 8));
     pCommand->nType = nType;
     pCommand->nSize = 0x20;
     pCommand->nKind = pDescriptor->nKind;
     pCommand->nOffset = pDescriptor->nBase + nOffset;
     pCommand->nCount = nCount;
-    sub_0000000140A57A90_Value* pValues = static_cast<sub_0000000140A57A90_Value*>(Allocate(pObject->aValueBuffer, nCount * sizeof(sub_0000000140A57A90_Value), 8));
+    sub_0000000140A57A90_Value* pValues = static_cast<sub_0000000140A57A90_Value*>(((Arena_140A3AA20*)(pObject->aValueBuffer))->Allocate(nCount * sizeof(sub_0000000140A57A90_Value), 8));
     pCommand->pValues = pValues;
     for (unsigned int i = 0; i < nCount; ++i)
     {

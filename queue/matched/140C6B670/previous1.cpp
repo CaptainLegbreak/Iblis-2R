@@ -1,0 +1,56 @@
+extern void* g_0000000141717548[];   // 0x0000000141717548
+extern void* g_00000001417908E0[];   // 0x00000001417908E0
+typedef unsigned long long size_t;
+
+[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
+{
+    (void)_Size;
+    return _Where;
+}
+
+void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+
+struct Payload_1413832F0
+{
+    void* aData[2];
+
+    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
+};
+
+struct Text_140C6B670
+{
+    const char* pData;              // 0x00
+    unsigned long long nSize;       // 0x08
+    char aPad10[0x18];
+};
+
+struct Bound_140C6B670
+{
+    Text_140C6B670 tFirst;                 // 0x00
+    Text_140C6B670 tSecond;                // 0x28
+    Payload_1413832F0 tPayload;     // 0x50
+
+    void CopyFrom(const Bound_140C6B670& other)
+    {
+        sub_000000014005CDA0(&tFirst, other.tFirst.pData, other.tFirst.nSize);
+        sub_000000014005CDA0(&tSecond, other.tSecond.pData, other.tSecond.nSize);
+        new (&tPayload) Payload_1413832F0(other.tPayload);
+    }
+};
+
+struct Callable_140C6B670
+{
+    void** pVtbl;                   // 0x00
+    Bound_140C6B670 tBound;                // 0x08
+};
+
+// Copies the callable (two strings and a payload) into the given storage.
+// 0x140C6B670
+Callable_140C6B670* sub_0000000140C6B670(const Callable_140C6B670* pThis, Callable_140C6B670* pWhere)
+{
+    const Bound_140C6B670* pFrom = &pThis->tBound;
+    pWhere->pVtbl = g_0000000141717548;
+    pWhere->tBound.CopyFrom(*pFrom);
+    pWhere->pVtbl = g_00000001417908E0;
+    return pWhere;
+}

@@ -43,8 +43,9 @@ inline void ErrorText_140B65F70(char* szMessage, unsigned long long nSize, const
     sub_0000000140BCEFA0(szMessage, nSize, tError.nCode);
 }
 
-struct Bucket_140B65F70
+struct Worker_140B6DA80
 {
+    int sub_0000000140B6DA80(void* pArg1, int nArg2, int nArg3, void* pArg4);   // 0x0000000140B6DA80
     char pad_0000[0x40];
     void* p0040;                        // 0x40
     char pad_0048[0x30];
@@ -133,14 +134,13 @@ struct IndexStorage_140B65F70
     void* p0050;                        // 0x50
     char pad_0058[0x58];
     Tables_140B65F70 tTables;           // 0xB0
-    Bucket_140B65F70 tBuckets[16];      // 0x1C8
+    Worker_140B6DA80 tBuckets[16];      // 0x1C8
 };
 unsigned long sub_0000000140BC75D0(char* szPath);   // 0x0000000140BC75D0
 void sub_0000000140BC6CC0(char* szOut, unsigned long long nSize, const char* szPath);   // 0x0000000140BC6CC0
 // iblis: differs this unit's own types for the same values
 void sub_0000000140BC6E70(char* szOut, unsigned long long nSize, const char* szBase, const char* szPath);   // 0x0000000140BC6E70
 int sub_0000000140B723C0(Tables_140B65F70* pTables, const char* szFolder, int nMode, SharedMemory_140B65F70* pShared);   // 0x0000000140B723C0
-unsigned int sub_0000000140B6DA80(Bucket_140B65F70* pBucket, void** phFile, int nMode, unsigned int nTable, void* p4);   // 0x0000000140B6DA80
 int sub_0000000140B67550(IndexStorage_140B65F70* pThis, void* p1, void* p2);   // 0x0000000140B67550
 void sub_0000000140B5C8C0();   // 0x0000000140B5C8C0
 
@@ -166,7 +166,7 @@ inline int OpenReadOnly_140B65F70(IndexStorage_140B65F70* pThis)
         return nResult;
     for (unsigned int i = 0; i < 16; ++i)
     {
-        nResult = sub_0000000140B6DA80(&pThis->tBuckets[i], &pThis->tTables.tTables[i].hFile, pThis->nMode, i, nullptr);
+        nResult = (&pThis->tBuckets[i])->sub_0000000140B6DA80((void*)&pThis->tTables.tTables[i].hFile, pThis->nMode, i, nullptr);
         if (nResult != 0)
         {
             sub_0000000140BD1C10("casc", 4, "<>", 0, "Failed to bind read-only mapping table `%u`", i);

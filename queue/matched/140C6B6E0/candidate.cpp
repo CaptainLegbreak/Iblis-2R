@@ -13,20 +13,20 @@ struct Request_140C6B6E0
     unsigned long long nCallback;    // 0x50
 };
 
-struct Owner_140C6B6E0
+struct Lambda_140C6B520
 {
     void* pVtbl;
     Request_140C6B6E0 tRequest;           // 0x08
 };
 
-void sub_0000000140C695D0(Owner_140C6B6E0* pThis, const char* pFormat, void* pStream, void* pUser, const int* pResult);   // 0x0000000140C695D0
+void sub_0000000140C695D0(Lambda_140C6B520* pThis, const char* szFormat, void* pMember, void* pStream, int* pCode);   // 0x0000000140C695D0
 
 // 0x0000000140C6B6E0
-void sub_0000000140C6B6E0(Owner_140C6B6E0* pThis, const int* pResult)
+void sub_0000000140C6B6E0(Lambda_140C6B520* pThis, const int* pResult)
 {
     int nResult = *pResult;
     Request_140C6B6E0* pRequest = &pThis->tRequest;
-    sub_0000000140C695D0(pThis, "Failed to accept invite from %s for stream %s", pRequest->aStream, pRequest, &nResult);
+    sub_0000000140C695D0(pThis, "Failed to accept invite from %s for stream %s", pRequest->aStream, pRequest, (int*)&nResult);
     void* pCallback = &pRequest->nCallback;
     if (*(unsigned char*)pCallback & 1)
         pCallback = (void*)(*(unsigned long long*)pCallback & ~1ULL);

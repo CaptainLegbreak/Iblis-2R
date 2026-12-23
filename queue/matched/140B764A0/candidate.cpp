@@ -1,5 +1,7 @@
 // Detaches from the owning system (unregistering the handle first), then finishes the base shutdown.
-void sub_0000000140B937E0(void* pRegistry, void* pHandle, int nFlags);   // 0x0000000140B937E0
+struct List_140B937E0;
+struct Link_140B937E0;
+void sub_0000000140B937E0(List_140B937E0* pList, Link_140B937E0* pLink, void* pContext);   // 0x0000000140B937E0
 void sub_0000000140B7A7D0(void* pObject);   // 0x0000000140B7A7D0
 
 struct sub_0000000140B764A0_Object
@@ -14,7 +16,7 @@ struct sub_0000000140B764A0_Object
 void sub_0000000140B764A0(sub_0000000140B764A0_Object* pObject)
 {
     if (pObject->pOwner)
-        sub_0000000140B937E0(pObject->pOwner + 0x478, pObject->aHandle, 0);
+        sub_0000000140B937E0((List_140B937E0*)(pObject->pOwner + 0x478), (Link_140B937E0*)pObject->aHandle, 0);
     pObject->pOwner = nullptr;
     sub_0000000140B7A7D0(pObject);
 }

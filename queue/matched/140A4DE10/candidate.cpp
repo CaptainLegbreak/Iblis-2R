@@ -4,14 +4,14 @@ struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Request_140A4DE10
+struct Batch_0000000140A50B50
 {
     char unk0x00[0x10];
     int nState;                             // 0x10
 };
-struct Command_140A4DE10
+struct Payload_140A46700
 {
-    Request_140A4DE10* pRequest;            // 0x00
+    Batch_0000000140A50B50* pRequest;            // 0x00
     unsigned long long n08;                 // 0x08
     unsigned long long n10;                 // 0x10
     unsigned long long n18;                 // 0x18
@@ -23,39 +23,39 @@ struct Command_140A4DE10
     unsigned long long n48;                 // 0x48
     unsigned long long n50;                 // 0x50
 };
-struct System_140A4DE10
+struct Queue_140A46700
 {
     char unk0x000[0x30];
     _RTL_SRWLOCK tLock;                     // 0x30
     char unk0x038[0x4D8 - 0x38];
     bool bQueued;                           // 0x4D8
 };
-struct Client_140A4DE10
+struct Context_0000000140A50B50
 {
+    void Flush(Batch_0000000140A50B50* pBatch);   // 0x0000000140A50B50
     char unk0x00[0x38];
     int nId;                                // 0x38
     char unk0x3C[0x40 - 0x3C];
-    System_140A4DE10* pSystem;              // 0x40
+    Queue_140A46700* pSystem;              // 0x40
 };
 
-void sub_0000000140A46700(System_140A4DE10* pSystem, unsigned char nType, int nId, Client_140A4DE10* pClient, Command_140A4DE10* pCommand);   // 0x0000000140A46700
-void Flush(Client_140A4DE10* pClient, Request_140A4DE10* pRequest);   // 0x0000000140A50B50
+void sub_0000000140A46700(Queue_140A46700* pQueue, unsigned char nType, int nValue, void* pContext, const Payload_140A46700& tPayload);   // 0x0000000140A46700
 
 // 0x0000000140A4DE10
-void sub_0000000140A4DE10(Client_140A4DE10* pClient, Request_140A4DE10* pRequest)
+void sub_0000000140A4DE10(Context_0000000140A50B50* pClient, Batch_0000000140A50B50* pRequest)
 {
-    System_140A4DE10* pSystem = pClient->pSystem;
+    Queue_140A46700* pSystem = pClient->pSystem;
     if (pSystem->bQueued)
     {
         int nId = pClient->nId;
-        Command_140A4DE10 tCommand = { pRequest };
+        Payload_140A46700 tCommand = { pRequest };
         pRequest->nState = 1;
-        sub_0000000140A46700(pSystem, 2, nId, pClient, &tCommand);
+        sub_0000000140A46700(pSystem, 2, nId, (void*)pClient, *(const Payload_140A46700*)(&tCommand));
     }
     else
     {
         AcquireSRWLockExclusive(&pSystem->tLock);
-        Flush(pClient, pRequest);
+        pClient->Flush(pRequest);
         ReleaseSRWLockExclusive(&pSystem->tLock);
     }
 }

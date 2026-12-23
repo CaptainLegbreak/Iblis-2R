@@ -1,11 +1,11 @@
-struct Registry_140B36D20
+struct Adapter_140B2F040
 {
     void* p0;
     void* (*pfnAlloc)(void* pContext, void* pMemory, unsigned long long nSize, unsigned long long nAlign, bool bFlag, const char* szTag, int nExtra);
     void* pContext;
 };
 
-Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
 extern const char g_0000000141777478[];   // 0x0000000141777478
 
 struct sub_0000000140B3DD20_Link
@@ -31,6 +31,6 @@ void sub_0000000140B3DD20(sub_0000000140B3DD20_Obj* pThis)
     pThis->pVtbl = g_0000000141777478;
     pLink->pPrev = pLink;
     pLink->pNext = pLink;
-    Registry_140B36D20* pRegistry = sub_0000000140B2F040();
+    Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     pRegistry->pfnAlloc(pRegistry->pContext, pThis, 0, 0, false, 0, 0);
 }

@@ -25,9 +25,11 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_0000000140C0A7A0(void* p0);   // 0x0000000140C0A7A0
-void sub_0000000140069240(void* p0);   // 0x0000000140069240
-void sub_0000000140C0A870(void* p0);   // 0x0000000140C0A870
+struct Map_140C0A870;
+void sub_0000000140C0A7A0(Map_140C0A870* pMap);   // 0x0000000140C0A7A0
+struct Map_140069240;
+void sub_0000000140069240(Map_140069240* pMap);   // 0x0000000140069240
+void sub_0000000140C0A870(Map_140C0A870* pMap);   // 0x0000000140C0A870
 void sub_0000000140095510(char* p0);   // 0x0000000140095510
 // iblis: differs this caller passes only the object (rcx); the longer declarations come from other call sites
 extern const char g_00000001418044C8[];   // 0x00000001418044C8
@@ -49,9 +51,9 @@ struct IInterface140C2CF20_40
 // 0x0000000140C2CF20
 void* sub_0000000140C2CF20(void* pObject, unsigned int nFlags)
 {
-    sub_0000000140C0A7A0(reinterpret_cast<char*>(pObject) + 0x80);
-    sub_0000000140069240(reinterpret_cast<char*>(pObject) + 0x60);
-    sub_0000000140C0A870(reinterpret_cast<char*>(pObject) + 0x40);
+    sub_0000000140C0A7A0((Map_140C0A870*)(reinterpret_cast<char*>(pObject) + 0x80));
+    sub_0000000140069240((Map_140069240*)(reinterpret_cast<char*>(pObject) + 0x60));
+    sub_0000000140C0A870((Map_140C0A870*)(reinterpret_cast<char*>(pObject) + 0x40));
     sub_0000000140095510(reinterpret_cast<char*>(pObject) + 0x20);
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001418044C8;
     (*reinterpret_cast<IInterface140C2CF20_40**>(reinterpret_cast<char*>(pObject) + 0x10))->Call(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pObject) + 0x8));

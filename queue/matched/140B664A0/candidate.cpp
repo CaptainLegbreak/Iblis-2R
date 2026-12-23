@@ -1,7 +1,8 @@
 // Picks one of 16 buckets from a 9-byte key (its bytes xored, folded, plus a salt); in some states it first offers
 // the key to 0x140B72C20, then hands it to the bucket.
-struct Bucket_140B664A0
+struct Worker_140B6DB10
 {
+    int sub_0000000140B6DB10(void* pArg1, void* pArg2);   // 0x0000000140B6DB10
     unsigned char aData[0x78];
 };
 struct Config_140B664A0
@@ -17,10 +18,10 @@ struct Owner_140B664A0
     Config_140B664A0* pConfig;              // 0x60
     unsigned char pad68[0xB0 - 0x68];
     unsigned char aFilter[0x1C8 - 0xB0];    // 0xB0
-    Bucket_140B664A0 aBuckets[16];          // 0x1C8
+    Worker_140B6DB10 aBuckets[16];          // 0x1C8
 };
-int sub_0000000140B72C20(void* pFilter, unsigned int nBucket, unsigned int nValue, Bucket_140B664A0* pBucket);   // 0x0000000140B72C20
-int sub_0000000140B6DB10(Bucket_140B664A0* pBucket, const unsigned char* pKey, void* pContext);   // 0x0000000140B6DB10
+struct Tables_140B72C20;
+int sub_0000000140B72C20(Tables_140B72C20* pThis, unsigned int nTable, unsigned int nVersion, Worker_140B6DB10* pBucket);   // 0x0000000140B72C20
 
 // 0x0000000140B664A0
 int sub_0000000140B664A0(Owner_140B664A0* pOwner, const unsigned char* pKey, unsigned char nSalt, void* pContext)
@@ -31,9 +32,9 @@ int sub_0000000140B664A0(Owner_140B664A0* pOwner, const unsigned char* pKey, uns
     if (((nState - 2) & ~3) != 0 || nState == 3)
     {
         unsigned int nValue = pOwner->pConfig->aBucketValue[nBucket];
-        int nResult = sub_0000000140B72C20(pOwner->aFilter, nBucket, nValue, &pOwner->aBuckets[nBucket]);
+        int nResult = sub_0000000140B72C20((Tables_140B72C20*)pOwner->aFilter, nBucket, nValue, &pOwner->aBuckets[nBucket]);
         if (nResult != 0)
             return nResult;
     }
-    return sub_0000000140B6DB10(&pOwner->aBuckets[nBucket], pKey, pContext);
+    return (&pOwner->aBuckets[nBucket])->sub_0000000140B6DB10((void*)pKey, pContext);
 }

@@ -34,7 +34,7 @@ struct String_140236B00
     }
 };
 
-struct Message_140236B00
+struct Key_140C12500
 {
     int nKind;                      // 0x00
     String_140236B00 tText;         // 0x08
@@ -64,8 +64,11 @@ struct Source_140236B00
 {
     Text_140C59100 sub_0000000140C1C950();   // 0x0000000140C1C950
 };
-struct Object_140236B00;
-void Queue(void* pQueue, Message_140236B00* pMessage, Object_140236B00* pObject);   // 0x0000000140C12500
+struct TextView_140C12500;
+struct Owner_140C12500
+{
+    void Queue(const Key_140C12500& tKey, const TextView_140C12500& tText);   // 0x0000000140C12500
+};
 
 // Posts a kind-10 message with the text kept at +0x516430 of the context to its queue at +0x50BAC0, when there is any.
 // 0x0000000140C59100
@@ -74,8 +77,8 @@ void sub_0000000140C59100()
     Text_140C59100 tText = ((Source_140236B00*)((char*)sub_0000000140C062C0() + 0x516430))->sub_0000000140C1C950();
     if (tText.nCount > 0)
     {
-        Message_140236B00 tMessage;
+        Key_140C12500 tMessage;
         tMessage.nKind = 10;
-        Queue((char*)sub_0000000140C062C0() + 0x50BAC0, &tMessage, reinterpret_cast<Object_140236B00*>(&tText));
+        ((Owner_140C12500*)((char*)sub_0000000140C062C0() + 0x50BAC0))->Queue(*(const Key_140C12500*)(&tMessage), *(const TextView_140C12500*)(reinterpret_cast<TextView_140C12500*>(&tText)));
     }
 }

@@ -45,7 +45,8 @@ struct Request_140B498E0
     }
 };
 
-void** sub_0000000140B2C8B0(void* pList);   // 0x0000000140B2C8B0
+struct ThreadLock_140B2C8B0;
+ThreadLock_140B2C8B0* sub_0000000140B2C8B0(ThreadLock_140B2C8B0* pLock);   // 0x0000000140B2C8B0
 bool sub_0000000140B49A00(Request_140B498E0* pRequest);   // 0x0000000140B49A00
 
 struct Ref_140B498E0
@@ -99,7 +100,7 @@ __forceinline void Step(Request_140B498E0* pRequest)
 // 0x0000000140B498E0
 void sub_0000000140B498E0(Request_140B498E0* pRequest)
 {
-    void** pSlot = sub_0000000140B2C8B0(pRequest->aLink);
+    void** pSlot = ((void**)sub_0000000140B2C8B0((ThreadLock_140B2C8B0*)pRequest->aLink));
     Ref_140B498E0 tRef(pRequest);
     Step(pRequest);
     if (pSlot)

@@ -45,10 +45,11 @@ struct Manager
     Settings_140C2BBE0 tSettings;                    // 0x50BA20
 };
 
-Manager* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140C062C0;
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 
 // 0x0000000140C02F60
 bool sub_0000000140C02F60(void* pValue)
 {
-    return sub_0000000140C062C0()->tSettings.sub_0000000140C2BBE0(String_140035890("motd", 4), pValue);
+    return ((Manager*)sub_0000000140C062C0())->tSettings.sub_0000000140C2BBE0(String_140035890("motd", 4), pValue);
 }

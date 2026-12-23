@@ -24,7 +24,10 @@ inline IAllocator* GetAllocator()
     }
     return g_pAllocator;
 }
-void sub_00000001406B68B0(void* pObject);   // 0x00000001406B68B0
+struct Object_1406B68B0
+{
+    ~Object_1406B68B0();   // 0x00000001406B68B0
+};
 
 struct Owner_140C27BA0
 {
@@ -39,7 +42,7 @@ void sub_0000000140C27BA0(Owner_140C27BA0* pOwner)
     void* pObject = pOwner->pObject;
     if (pObject)
     {
-        sub_00000001406B68B0(pObject);
+        ((Object_1406B68B0*)pObject)->~Object_1406B68B0();
         GetAllocator()->Free(pObject);
     }
 }

@@ -1,4 +1,6 @@
 // A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -26,7 +28,10 @@ inline IAllocator* GetAllocator()
 }
 
 struct SubMessage_140C60CE0;
-void* Object_1411A0670(void* pMemory);   // 0x00000001411A0670
+struct Object_1411A0670
+{
+    Object_1411A0670();   // 0x00000001411A0670
+};
 
 struct Message_140C60CE0
 {
@@ -43,7 +48,7 @@ SubMessage_140C60CE0* sub_0000000140C60CE0(Message_140C60CE0* pThis)
     if (!pThis->pSubMessage)
     {
         void* pMemory = GetAllocator()->Alloc(0x50, 0x10);
-        pThis->pSubMessage = pMemory ? static_cast<SubMessage_140C60CE0*>(Object_1411A0670(pMemory)) : nullptr;
+        pThis->pSubMessage = pMemory ? static_cast<SubMessage_140C60CE0*>(((void*)new (pMemory) Object_1411A0670())) : nullptr;
     }
     return pThis->pSubMessage;
 }

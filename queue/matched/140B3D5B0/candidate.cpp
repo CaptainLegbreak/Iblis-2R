@@ -5,14 +5,14 @@ struct Object_140B40DC0
 
 typedef void (*Callback_140B40DC0)(void* pContext, Object_140B40DC0* pObject, void* pArg1, void* pArg2, bool bFlag, void* pArg3, int nArg4);
 
-struct Hooks_140B40DC0
+struct Adapter_140B2F0D0
 {
     char _pad00[0x08];
     Callback_140B40DC0 pfnNotify;   // 0x08
     void* pContext;                 // 0x10
 };
 
-Hooks_140B40DC0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
+Adapter_140B2F0D0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 
 struct Item_140B3D5B0
 {
@@ -41,7 +41,7 @@ void sub_0000000140B3D5B0(Table_140B3D5B0* pTable)
     for (unsigned int i = 0; i < pTable->nItems; i++)
     {
         Object_140B40DC0* pData = pTable->pItems[i].pData;
-        Hooks_140B40DC0* pAlloc = sub_0000000140B2F0D0();
+        Adapter_140B2F0D0* pAlloc = sub_0000000140B2F0D0();
         if (pData)
             pAlloc->pfnNotify(pAlloc->pContext, pData, 0, 0, true, 0, 0);
     }

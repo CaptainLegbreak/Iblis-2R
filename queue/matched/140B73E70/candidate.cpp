@@ -1,4 +1,5 @@
-void sub_0000000140B69270(void* pMetrics, void* pSource, const char* szName, void* pTags, float fValue);   // 0x0000000140B69270
+struct Callback_B69270;
+void sub_0000000140B69270(Callback_B69270*p,void*,const char*text,void*,float ratio);   // 0x0000000140B69270
 
 // 0x0000000140B73E70
 void sub_0000000140B73E70(int nRetry, void* pMetrics, void* pUnused, void* pTags)
@@ -15,5 +16,5 @@ void sub_0000000140B73E70(int nRetry, void* pMetrics, void* pUnused, void* pTags
     default:
         return;
     }
-    sub_0000000140B69270(pMetrics, pMetrics, szName, pTags, 1.0f);
+    sub_0000000140B69270((Callback_B69270*)pMetrics, pMetrics, szName, pTags, 1.0f);
 }

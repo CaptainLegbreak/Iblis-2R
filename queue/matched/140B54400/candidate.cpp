@@ -1,4 +1,4 @@
-struct Registry_140B36D20
+struct Adapter_140B2F040
 {
     void* pUnused;                                                                    // 0x00
     void (*pfnRegister)(void* pContext, void* pObject, void* pFirst, void* pSecond,
@@ -6,7 +6,7 @@ struct Registry_140B36D20
     void* pContext;                                                                   // 0x10
 };
 
-Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
 
 struct Slot_140B54400
 {
@@ -24,7 +24,7 @@ struct Owner_140B54400
 static inline void Register_140B54400(Slot_140B54400* pSlot)
 {
     void* pObject = pSlot->pObject;
-    Registry_140B36D20* pRegistry = sub_0000000140B2F040();
+    Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     if (pObject)
         pRegistry->pfnRegister(pRegistry->pContext, pObject, nullptr, nullptr, false, nullptr, 0);
 }

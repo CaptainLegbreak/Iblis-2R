@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Range_0000000140A69840 { const char* pData; unsigned long long nSize; };
 struct Inner_0000000140A69840 { void* pFirst; Range_0000000140A69840* pRange; };
@@ -33,6 +34,6 @@ void* sub_0000000140A69840(Object_0000000140A69840* pObject, void* pOut)
 {
     Ref_0000000140A69840 tRef;
     Range_0000000140A69840* pRange = pObject->GetRef(&tRef)->pInner->pRange;
-    sub_000000014005CDA0(pOut, pRange->pData, pRange->nSize);
+    sub_000000014005CDA0((String_140035890*)pOut, (const char*)pRange->pData, pRange->nSize);
     return pOut;
 }

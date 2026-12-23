@@ -1,9 +1,9 @@
-struct Inner_1405A26B0
+struct String_140088E90
 {
+    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
     void* pData[0xB];
 };
 
-void MoveFrom(Inner_1405A26B0* pDst, Inner_1405A26B0* pSrc);   // 0x0000000140088E90
 
 // An optional 64-bit value: assigned, engaged or reset to follow the source.
 struct Value_140C52D70
@@ -53,7 +53,7 @@ struct Optional_140C52D70
 struct Object_140C52D70
 {
     unsigned long long nHead;                        // 0x000
-    Inner_1405A26B0 tInner;                          // 0x008
+    String_140088E90 tInner;                          // 0x008
     char _unk0x60[0xC0];
     Optional_140C52D70 tOption;                      // 0x120
 };
@@ -62,7 +62,7 @@ struct Object_140C52D70
 Object_140C52D70* sub_0000000140C52D70(Object_140C52D70* pThis, Object_140C52D70* pOther)
 {
     pThis->nHead = pOther->nHead;
-    MoveFrom(&pThis->tInner, &pOther->tInner);
+    (&pThis->tInner)->MoveFrom(*(String_140088E90*)(&pOther->tInner));
     pThis->tOption = pOther->tOption;
     return pThis;
 }

@@ -16,7 +16,8 @@ struct Request_0000000140B50BA0
     int nHandle;                            // 0xC0
 };
 
-void sub_0000000140B47850(void* pPool, int nHandle);   // 0x0000000140B47850
+struct Owner_140B47850;
+void sub_0000000140B47850(Owner_140B47850* pThis, unsigned int nKey);   // 0x0000000140B47850
 
 // Ends the request with the given state: frees its handle, marks it done and runs the completion callback.
 // 0x0000000140B50BA0
@@ -25,7 +26,7 @@ void sub_0000000140B50BA0(Request_0000000140B50BA0* pRequest, unsigned char nSta
     pRequest->nStage = 3;
     if (pRequest->nHandle)
     {
-        sub_0000000140B47850(pRequest->pOwner + 0x460, pRequest->nHandle);
+        sub_0000000140B47850((Owner_140B47850*)(pRequest->pOwner + 0x460), pRequest->nHandle);
         pRequest->nHandle = 0;
     }
     pRequest->nState = nState;

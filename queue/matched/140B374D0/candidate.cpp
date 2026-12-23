@@ -1,4 +1,7 @@
-void sub_0000000140B325F0(void* pHeap, void* pMemory);   // 0x0000000140B325F0
+struct Owner_140B325F0
+{
+    void sub_0000000140B325F0(char* pMemory);   // 0x0000000140B325F0
+};
 
 struct Context_140B374D0
 {
@@ -24,7 +27,7 @@ void sub_0000000140B374D0(Buffer_140B374D0* pBuffer)
     void* pData = pBuffer->pData;
     if (pData && pData != pBuffer->pInline)
     {
-        sub_0000000140B325F0(pBuffer->pContext->aHeap, pData);
+        ((Owner_140B325F0*)(pBuffer->pContext->aHeap))->sub_0000000140B325F0((char*)pData);
         pBuffer->pData = nullptr;
         pBuffer->nSize = 0;
     }

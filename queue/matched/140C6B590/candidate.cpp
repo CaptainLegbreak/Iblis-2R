@@ -8,7 +8,8 @@ typedef unsigned long long size_t;
     return _Where;
 }
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Payload_1413832F0
 {
@@ -32,8 +33,8 @@ struct Bound_140C6B590
 
     void CopyFrom(const Bound_140C6B590& other)
     {
-        sub_000000014005CDA0(&tFirst, other.tFirst.pData, other.tFirst.nSize);
-        sub_000000014005CDA0(&tSecond, other.tSecond.pData, other.tSecond.nSize);
+        sub_000000014005CDA0((String_140035890*)&tFirst, (const char*)other.tFirst.pData, other.tFirst.nSize);
+        sub_000000014005CDA0((String_140035890*)&tSecond, (const char*)other.tSecond.pData, other.tSecond.nSize);
         new (&tPayload) Payload_1413832F0(other.tPayload);
     }
 };

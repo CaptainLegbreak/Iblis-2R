@@ -1,4 +1,5 @@
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 
 struct Text_140A8F3D0
 {
@@ -24,6 +25,6 @@ void sub_0000000140A8F3D0(Builder_140A8F3D0* pBuilder, void* p2, void* p3, const
 {
     Text_140A8F3D0* pText = &pBuilder->tText;
     if (pText->nSize)
-        sub_000000014005F130(pText, (void*)"; ", 2);
-    sub_000000014005F130(pText, pView->pData, pView->nCount);
+        sub_000000014005F130((String_140035890*)pText, (const char*)((void*)"; "), 2);
+    sub_000000014005F130((String_140035890*)pText, (const char*)pView->pData, pView->nCount);
 }

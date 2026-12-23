@@ -22,7 +22,8 @@ struct Object140C26650
 };
 
 extern const char g_000000014178D8B0[];   // 0x000000014178D8B0
-void sub_0000000140C263E0(void* pMember);   // 0x0000000140C263E0
+struct Array_140C263E0;
+void sub_0000000140C263E0(Array_140C263E0* pArray);   // 0x0000000140C263E0
 void sub_000000014008DC40(TaggedSlot14008DC40* pSlot);   // 0x000000014008DC40
 
 // 0x0000000140C26650
@@ -31,7 +32,7 @@ void sub_0000000140C26650(void* pThis, Object140C26650* pObject)
     if (pObject)
     {
         pObject->pVtbl = g_000000014178D8B0;
-        sub_0000000140C263E0(&pObject->tMember40);
+        sub_0000000140C263E0((Array_140C263E0*)&pObject->tMember40);
         sub_000000014008DC40(&pObject->tSlot);
         GetAllocator()->Free(pObject);
     }

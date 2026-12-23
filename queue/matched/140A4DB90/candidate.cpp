@@ -12,12 +12,15 @@ struct sub_0000000140A4DB90_Object
     unsigned char aBuffer[8];
 };
 
-void* Allocate(void* pBuffer, unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+struct Arena_140A3AA20
+{
+    void* Allocate(unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+};
 
 // 0x0000000140A4DB90
 void sub_0000000140A4DB90(sub_0000000140A4DB90_Object* pObject, float fValueA, float fValueB)
 {
-    sub_0000000140A4DB90_Command* pCommand = static_cast<sub_0000000140A4DB90_Command*>(Allocate(pObject->aBuffer, 0x10, 8));
+    sub_0000000140A4DB90_Command* pCommand = static_cast<sub_0000000140A4DB90_Command*>(((Arena_140A3AA20*)(pObject->aBuffer))->Allocate(0x10, 8));
     pCommand->nType = 0x2D;
     pCommand->nSize = 0x10;
     pCommand->fValueA = fValueA;

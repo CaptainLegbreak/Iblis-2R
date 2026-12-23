@@ -10,7 +10,9 @@ typedef struct _RTL_CRITICAL_SECTION
 } CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 
-void* sub_0000000140C0B1D0(void* pQueue);   // 0x0000000140C0B1D0
+struct Node_140C0B1D0;
+struct Head_140C0B1D0;
+Node_140C0B1D0* sub_0000000140C0B1D0(Head_140C0B1D0* pHead);   // 0x0000000140C0B1D0
 void sub_000000014157AA04(void* pMemory);   // 0x000000014157AA04
 // iblis: differs frees the block it is given, as the verified free helper at 0x140AF0C60 declares it; this caller passes the block
 extern char g_000000014178BED0[];   // 0x000000014178BED0
@@ -29,7 +31,7 @@ void sub_0000000140C0AF10(Pool140C0AF10* pThis)
 {
     pThis->pVtbl = (void**)g_000000014178BED0;
     void* pEntry;
-    while ((pEntry = sub_0000000140C0B1D0(pThis->aQueue)) != 0)
+    while ((pEntry = ((void*)sub_0000000140C0B1D0((Head_140C0B1D0*)pThis->aQueue))) != 0)
         sub_000000014157AA04(((void**)pEntry)[-1]);
     DeleteCriticalSection(&pThis->cs);
     pThis->pVtbl = (void**)g_000000014173CBA8;

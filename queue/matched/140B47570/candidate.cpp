@@ -26,7 +26,8 @@ struct Owner_140B47570
     void* pLock;                    // 0x160
 };
 
-void sub_0000000140B47C90(void* pValue, double fSeconds);   // 0x0000000140B47C90
+struct Backoff_140B47C90;
+void sub_0000000140B47C90(Backoff_140B47C90* pThis, double dScale);   // 0x0000000140B47C90
 
 // Looks the key up in the hash map (murmur3 finalizer hash, chained through index lists) and returns its entry.
 inline Entry_140B47570* Find_140B47570(HashMap_140B47570* pMap, const unsigned int* pKey)
@@ -67,5 +68,5 @@ void sub_0000000140B47570(Owner_140B47570* pThis, unsigned int nKey)
     LockGuard_140B47570 tGuard(reinterpret_cast<_RTL_SRWLOCK*>(&pThis->pLock));
     Entry_140B47570* pEntry = Find_140B47570(&pThis->tMap, &nKey);
     if (pEntry)
-        sub_0000000140B47C90(pEntry->pValue, 5.0);
+        sub_0000000140B47C90((Backoff_140B47C90*)pEntry->pValue, 5.0);
 }

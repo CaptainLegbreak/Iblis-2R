@@ -1,4 +1,4 @@
-int sub_0000000140B202D0(void* pTable, void* pKey, unsigned int nFlags);   // 0x0000000140B202D0
+int sub_0000000140B202D0(void* a1, const char* pszText, void* a3);   // 0x0000000140B202D0
 
 struct Object_140B22BA0
 {
@@ -10,10 +10,10 @@ struct Object_140B22BA0
 // 0x0000000140B22BA0
 int sub_0000000140B22BA0(Object_140B22BA0* pObject, void** ppKey)
 {
-    int nResult = sub_0000000140B202D0(pObject->pTable, *ppKey, 0);
+    int nResult = sub_0000000140B202D0(pObject->pTable, (const char*)(*ppKey), 0);
     if (!nResult)
     {
-        nResult = sub_0000000140B202D0(pObject->pTable, *ppKey, 0x10000);
+        nResult = sub_0000000140B202D0(pObject->pTable, (const char*)(*ppKey), (void*)0x10000);
     }
 
     return nResult != 0;

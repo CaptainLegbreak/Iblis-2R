@@ -2,7 +2,7 @@
 
 #include <cstring>
 
-int sub_0000000140BC5FB0(void* pFirst, void* pSecond);   // 0x0000000140BC5FB0
+int sub_0000000140BC5FB0(const char* szFirst, const char* szSecond);   // 0x0000000140BC5FB0
 
 static inline const char* FindChar_0000000140B6AD80(const char* pString, char c)
 {
@@ -30,5 +30,5 @@ bool sub_0000000140B6AD80(const char* pName)
     }
     if (nDigits != 16)
         return false;
-    return sub_0000000140BC5FB0((void*)(pName + 16), (void*)".lru") == 0;
+    return sub_0000000140BC5FB0((const char*)((void*)(pName + 16)), (const char*)((void*)".lru")) == 0;
 }

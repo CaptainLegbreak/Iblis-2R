@@ -36,7 +36,8 @@ struct Object_140C06530
 };
 
 extern const char g_0000000141737BC8[];   // 0x0000000141737BC8
-void sub_0000000140C06C70(void* pMember);   // 0x0000000140C06C70
+struct Object_140C06C70;
+void sub_0000000140C06C70(Object_140C06C70* pThis);   // 0x0000000140C06C70
 
 // Frees the two allocator buffers (+0x190, then +0x160), destroys the member at +0x38 and drops the +0x18 subobject to its base vtable.
 // 0x0000000140C06530
@@ -44,6 +45,6 @@ void sub_0000000140C06530(Object_140C06530* pThis)
 {
     pThis->tFirst.~Buffer_140C06530();
     pThis->tSecond.~Buffer_140C06530();
-    sub_0000000140C06C70(pThis->tMember38);
+    sub_0000000140C06C70((Object_140C06C70*)pThis->tMember38);
     pThis->pVtbl18 = g_0000000141737BC8;
 }

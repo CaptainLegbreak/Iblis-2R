@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141790880[];   // 0x0000000141790880
 
@@ -28,16 +29,16 @@ __forceinline void CopyOptional_140C6C080(OptionalText_140C6C080* pTo, const Opt
     const bool bHasValue = pFrom->bHasValue;
     pTo->bHasValue = bHasValue;
     if (bHasValue)
-        sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+        sub_000000014005CDA0((String_140035890*)pTo->aText, (const char*)((const void*)pFrom->aText[0]), pFrom->aText[1]);
 }
 
 __forceinline void CopyBound_140C6C080(Bound_140C6C080* pTo, const Bound_140C6C080* pFrom)
 {
     pTo->nId = pFrom->nId;
-    sub_000000014005CDA0(pTo->aFirst, (const void*)pFrom->aFirst[0], pFrom->aFirst[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aFirst, (const char*)((const void*)pFrom->aFirst[0]), pFrom->aFirst[1]);
     pTo->nValue = pFrom->nValue;
     CopyOptional_140C6C080(&pTo->tOptional, &pFrom->tOptional);
-    sub_000000014005CDA0(pTo->aSecond, (const void*)pFrom->aSecond[0], pFrom->aSecond[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aSecond, (const char*)((const void*)pFrom->aSecond[0]), pFrom->aSecond[1]);
 }
 
 // Constructor from the bound values: copies the id, a text, a value, an optional text and a second text, then sets the final vtable.

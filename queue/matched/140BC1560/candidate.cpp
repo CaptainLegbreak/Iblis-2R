@@ -2,7 +2,8 @@
 typedef char* va_list;
 extern "C" void __cdecl __va_start(va_list*, ...);
 
-void sub_0000000140BC1690(void* p, const char* szFormat, va_list args);   // 0x0000000140BC1690
+struct String_140035890;
+void sub_0000000140BC1690(String_140035890* pString, const char* pFormat, void* pArgs);   // 0x0000000140BC1690
 
 struct String_0000000140BC1560
 {
@@ -23,5 +24,5 @@ String_0000000140BC1560::String_0000000140BC1560(const char* szFormat, ...)
     pData[0] = 0;
     va_list args;
     __va_start(&args, szFormat);
-    sub_0000000140BC1690(this, szFormat, args);
+    sub_0000000140BC1690((String_140035890*)this, szFormat, (void*)args);
 }

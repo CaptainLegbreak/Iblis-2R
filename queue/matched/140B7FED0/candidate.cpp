@@ -9,7 +9,8 @@ extern FreeFunc gpfn_0000000141997548;   // 0x0000000141997548
 
 char* sub_0000000140B96770(const char* szFormat, va_list_140B7FED0 args);   // 0x0000000140B96770
 // iblis: differs returns the formatted string it allocates, which this caller keeps and frees
-char* sub_0000000140B7A880(char* szString, char* szAppend);   // 0x0000000140B7A880
+struct ListNode_140B7A880;
+ListNode_140B7A880* sub_0000000140B7A880(ListNode_140B7A880* pHead, void* pData);   // 0x0000000140B7A880
 
 // 0x0000000140B7FED0
 int sub_0000000140B7FED0(char** pszString, const char* szFormat, ...)
@@ -21,7 +22,7 @@ int sub_0000000140B7FED0(char** pszString, const char* szFormat, ...)
     char* szFormatted = sub_0000000140B96770(szFormat, args);
     if (szFormatted)
     {
-        szJoined = sub_0000000140B7A880(*pszString, szFormatted);
+        szJoined = ((char*)sub_0000000140B7A880((ListNode_140B7A880*)(*pszString), (void*)szFormatted));
         if (szJoined)
             *pszString = szJoined;
         else

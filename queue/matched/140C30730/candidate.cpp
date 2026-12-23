@@ -5,7 +5,8 @@ struct String
     unsigned char a[32];
 };
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 struct Object
 {
@@ -19,6 +20,6 @@ struct Object
 String Object::GetName() const
 {
     String name;
-    sub_000000014005CDA0(&name, pName, nNameLength);
+    sub_000000014005CDA0((String_140035890*)&name, (const char*)pName, nNameLength);
     return name;
 }

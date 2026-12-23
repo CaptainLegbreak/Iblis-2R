@@ -27,13 +27,14 @@ struct Object_140B60170
 
 extern void* g_000000014177DDB8[];   // 0x000000014177DDB8
 
-void sub_0000000140B33880(void* pMember);   // 0x0000000140B33880
+struct Table_140B33880;
+void sub_0000000140B33880(Table_140B33880* pTable);   // 0x0000000140B33880
 
 // 0x0000000140B60170
 void sub_0000000140B60170(Object_140B60170* pObject)
 {
     pObject->pVtable = g_000000014177DDB8;
-    sub_0000000140B33880(&pObject->pBuffer20);
+    sub_0000000140B33880((Table_140B33880*)&pObject->pBuffer20);
     pObject->pAllocator->Free(pObject->pBuffer20);
     pObject->pAllocator->Free(pObject->pBuffer28);
     pObject->pAllocator->Free(pObject->pBuffer30);

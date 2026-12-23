@@ -35,7 +35,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Object_140C3B5D0
+struct Object_140C31B00
 {
     char aUnk000[0x118];
     void* pBuffer;                          // 0x118
@@ -43,10 +43,10 @@ struct Object_140C3B5D0
     long long nCapacity;                    // 0x128
 };
 
-void sub_0000000140C31B00(Object_140C3B5D0* pObject);   // 0x0000000140C31B00
+void sub_0000000140C31B00(Object_140C31B00* pThis);   // 0x0000000140C31B00
 
 // 0x0000000140C3B5D0
-void sub_0000000140C3B5D0(void* pThis, Object_140C3B5D0* pObject)
+void sub_0000000140C3B5D0(void* pThis, Object_140C31B00* pObject)
 {
     if (!pObject)
         return;

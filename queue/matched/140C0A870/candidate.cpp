@@ -25,7 +25,8 @@ struct Buffer_140C0A870
     }
 };
 
-void sub_0000000140C0AE40(void* pObject);   // 0x0000000140C0AE40
+struct Map_140C0AE40;
+void sub_0000000140C0AE40(Map_140C0AE40* pMap);   // 0x0000000140C0AE40
 
 // An entry member with its own out-of-line destructor.
 struct Member140C0AE40_140C0A870
@@ -34,7 +35,7 @@ struct Member140C0AE40_140C0A870
 
     ~Member140C0AE40_140C0A870()
     {
-        sub_0000000140C0AE40((void*)this);
+        sub_0000000140C0AE40((Map_140C0AE40*)((void*)this));
     }
 };
 

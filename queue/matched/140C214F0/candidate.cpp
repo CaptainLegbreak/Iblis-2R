@@ -1,6 +1,6 @@
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_000000014178D438[];   // 0x000000014178D438
-void* sub_000000014006B8F0(void* pDest, const void* pSource);   // 0x000000014006B8F0
+unsigned long long* sub_000000014006B8F0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006B8F0
 
 struct Bound_140C214F0
 {
@@ -9,7 +9,7 @@ struct Bound_140C214F0
 
     void CopyFrom(const Bound_140C214F0& other)
     {
-        sub_000000014006B8F0(aFunctor, other.aFunctor);
+        ((void*)sub_000000014006B8F0((unsigned long long*)aFunctor, (const unsigned long long*)other.aFunctor));
         pContext = other.pContext;
     }
 };

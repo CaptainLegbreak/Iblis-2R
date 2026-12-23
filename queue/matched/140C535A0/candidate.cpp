@@ -35,7 +35,7 @@ struct Owner_140C535A0
     World_140C535A0* pWorld;                // 0x08
 };
 
-int sub_0000000140BC5FB0(void* pFirst, void* pSecond);   // 0x0000000140BC5FB0
+int sub_0000000140BC5FB0(const char* szFirst, const char* szSecond);   // 0x0000000140BC5FB0
 
 // 0x0000000140C535A0
 int sub_0000000140C535A0(Owner_140C535A0* pOwner, void** ppKey, long long* pIndex)
@@ -50,7 +50,7 @@ int sub_0000000140C535A0(Owner_140C535A0* pOwner, void** ppKey, long long* pInde
         auto value = pRecord->bValid && pRecord->bEnabled;
         if (value)
         {
-            int nResult = sub_0000000140BC5FB0(pKey, pRecord->pKey);
+            int nResult = sub_0000000140BC5FB0((const char*)pKey, (const char*)pRecord->pKey);
             if (nResult >= 0)
                 nOrder = (nResult != 0) + 1;
         }

@@ -44,30 +44,30 @@ struct SharedPtr_140C20D80
 };
 
 // An optional shared pointer: storage for one, and whether it holds one.
-struct Optional_140C20D80
+struct OptionalShared_140C204C0
 {
     alignas(8) char aStorage[sizeof(SharedPtr_140C20D80)];
     bool bHas;
 
-    Optional_140C20D80(SharedPtr_140C20D80&& tValue)
+    OptionalShared_140C204C0(SharedPtr_140C20D80&& tValue)
     {
         bHas = true;
         new (aStorage) SharedPtr_140C20D80(static_cast<SharedPtr_140C20D80&&>(tValue));
     }
-    ~Optional_140C20D80()
+    ~OptionalShared_140C204C0()
     {
         if (bHas)
             ((SharedPtr_140C20D80*)aStorage)->~SharedPtr_140C20D80();
     }
-    Optional_140C20D80& operator=(SharedPtr_140C20D80&& tValue);
+    OptionalShared_140C204C0& operator=(SharedPtr_140C20D80&& tValue);
 };
 
-void sub_0000000140C204C0(Optional_140C20D80* pLeft, Optional_140C20D80* pRight);   // 0x0000000140C204C0
+void sub_0000000140C204C0(OptionalShared_140C204C0* pLeft, OptionalShared_140C204C0* pRight);   // 0x0000000140C204C0
 
 // 0x0000000140C20D80
-Optional_140C20D80& Optional_140C20D80::operator=(SharedPtr_140C20D80&& tValue)
+OptionalShared_140C204C0& OptionalShared_140C204C0::operator=(SharedPtr_140C20D80&& tValue)
 {
-    Optional_140C20D80 tTemp(static_cast<SharedPtr_140C20D80&&>(tValue));
+    OptionalShared_140C204C0 tTemp(static_cast<SharedPtr_140C20D80&&>(tValue));
     sub_0000000140C204C0(&tTemp, this);
     return *this;
 }

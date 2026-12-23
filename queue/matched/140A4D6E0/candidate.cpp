@@ -18,10 +18,13 @@ public:
 	void* pTarget;   // +0x90
 };
 
-void sub_0000000140A57B50(Recorder_140A4D6E0* pRecorder, void* pTarget, int nA, int nB, int nC, int nD, void* pE);   // 0x0000000140A57B50
+struct Writer_140A57B50;
+struct Source_140A57B50;
+struct Item_140A57B50;
+void sub_0000000140A57B50(Writer_140A57B50* pWriter, const Source_140A57B50* pSource, unsigned int nSlot, unsigned int nOffset, int nBaseAdd, unsigned int nCount, const Item_140A57B50* const* ppItems);   // 0x0000000140A57B50
 
 // 0x0000000140A4D6E0
 void Recorder_140A4D6E0::Handle(int nA, int nB, int nC, int nD, void* pE)
 {
-	sub_0000000140A57B50(this, pTarget, nA, nB, nC, nD, pE);
+	sub_0000000140A57B50((Writer_140A57B50*)this, (const Source_140A57B50*)pTarget, nA, nB, nC, nD, (const Item_140A57B50*const*)pE);
 }

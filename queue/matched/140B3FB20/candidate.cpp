@@ -1,5 +1,5 @@
 int sub_0000000140B5B6D0(void* p);   // 0x0000000140B5B6D0
-void sub_0000000140B31BB0(int n);   // 0x0000000140B31BB0
+unsigned char sub_0000000140B31BB0(unsigned int nGroup);   // 0x0000000140B31BB0
 
 struct Unk140B3FB20
 {

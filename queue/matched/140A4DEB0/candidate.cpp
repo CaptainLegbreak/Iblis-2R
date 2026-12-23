@@ -2,13 +2,13 @@
 // the queue's handler directly under its lock. Returns an empty result.
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pLock);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(void* pLock);
-struct EventQueue_140A4DEB0;
+struct Owner_140A43EE0;
 class Source_140A4DEB0;
 struct Event_140A4DEB0;
-void sub_0000000140A46700(EventQueue_140A4DEB0* pQueue, unsigned char nType, int nId, Source_140A4DEB0* pSource, Event_140A4DEB0* pEvent);   // 0x0000000140A46700
+void sub_0000000140A46700(Owner_140A43EE0* pQueue, unsigned char nType, int nId, Source_140A4DEB0* pSource, Event_140A4DEB0* pEvent);   // 0x0000000140A46700
 // iblis: differs takes the event by pointer as 0x140A4DE10 does; the definition's Payload type holds an array, which would add a stack cookie here that the original lacks
-void sub_0000000140A43EE0(EventQueue_140A4DEB0* pQueue);   // 0x0000000140A43EE0
-struct EventQueue_140A4DEB0
+void sub_0000000140A43EE0(Owner_140A43EE0* pThis);   // 0x0000000140A43EE0
+struct Owner_140A43EE0
 {
     char aUnk00[0x30];
     void* pLock;                    // 0x30 SRWLOCK
@@ -45,12 +45,12 @@ public:
 private:
     char aUnk00[0x38];
     int nId;                                // 0x38
-    EventQueue_140A4DEB0* pQueue;           // 0x40
+    Owner_140A43EE0* pQueue;           // 0x40
 };
 // 0x0000000140A4DEB0
 Result_140A4DEB0 Source_140A4DEB0::sub_0000000140A4DEB0()
 {
-    EventQueue_140A4DEB0* pEvents = pQueue;
+    Owner_140A43EE0* pEvents = pQueue;
     if (pEvents->bThreaded)
     {
         int nSourceId = nId;

@@ -30,16 +30,16 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-struct Object_140B22330;
-void sub_0000000140B23EB0(Object_140B22330* pObject) noexcept;   // 0x0000000140B23EB0
+struct Object_140B23EB0;
+void sub_0000000140B23EB0(Object_140B23EB0* pObject) noexcept;   // 0x0000000140B23EB0
 
-struct Object_140B22330
+struct Object_140B23EB0
 {
     char unk0x00[1];
 };
 
 // 0x0000000140B23E50
-Object_140B22330* sub_0000000140B23E50(Object_140B22330* pObject, unsigned int nFlags) noexcept
+Object_140B23EB0* sub_0000000140B23E50(Object_140B23EB0* pObject, unsigned int nFlags) noexcept
 {
     sub_0000000140B23EB0(pObject);
     if (nFlags & 1)

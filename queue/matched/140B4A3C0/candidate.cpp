@@ -4,7 +4,7 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLoc
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
 void sub_0000000140BD1C10(const char*,int,const char*,int,const char*,...); // 0x0000000140BD1C10
-void sub_0000000140BC60B0(void* a0, void* a1, void* a2, int a3);   // 0x0000000140BC60B0
+long long sub_0000000140BC60B0(char* szOut, unsigned long long nCapacity, const unsigned char* pSource, unsigned long long nSize);   // 0x0000000140BC60B0
 extern const char* const g_0000000141D1C640[];   // 0x0000000141D1C640
 
 struct Key_140B4A3C0
@@ -42,7 +42,7 @@ unsigned char Storage_140B4A3C0::Find(const Key_140B4A3C0* pKey, bool bFirst, bo
         if (nError)
         {
             char szKey[0x28];
-            sub_0000000140BC60B0(szKey, (void*)0x21, (void*)pKey, 16);
+            sub_0000000140BC60B0((char*)szKey, (unsigned long long)((void*)0x21), (const unsigned char*)((void*)pKey), 16);
             sub_0000000140BD1C10("tact", 4, "<>", 0, "Failed to find key %s in CDN Index. Error (%u): %s", szKey, nError, g_0000000141D1C640[nError]);
             return nError;
         }

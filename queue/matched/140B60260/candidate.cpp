@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_0000000140B60170(void* pObject);   // 0x0000000140B60170
+struct Object_140B60170;
+void sub_0000000140B60170(Object_140B60170* pObject);   // 0x0000000140B60170
 extern const char g_000000014177DDB0[];   // 0x000000014177DDB0
 
 struct Object_140B60260
@@ -43,7 +44,7 @@ Object_140B60260* sub_0000000140B60260(Object_140B60260* pObject, unsigned int n
 {
     pObject->pVtbl = g_000000014177DDB0;
     pObject->pAllocator->Free(pObject->pBuffer);
-    sub_0000000140B60170(pObject);
+    sub_0000000140B60170((Object_140B60170*)pObject);
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

@@ -23,7 +23,7 @@ struct Record140C22830
     void* pKey;
 };
 Record140C22830* sub_0000000140C21D00(void* pThis);   // 0x0000000140C21D00
-Entry140C22830* sub_0000000140C3A5C0(void* pKey);   // 0x0000000140C3A5C0
+void* sub_0000000140C3A5C0(unsigned long long nKey);   // 0x0000000140C3A5C0
 
 // Whether the looked-up entry's state is 1.
 // 0x0000000140C22830
@@ -34,7 +34,7 @@ bool sub_0000000140C22830(void* pThis)
     {
         return false;
     }
-    Entry140C22830* pEntry = sub_0000000140C3A5C0(pRecord->pKey);
+    Entry140C22830* pEntry = ((Entry140C22830*)sub_0000000140C3A5C0((unsigned long long)pRecord->pKey));
     if (!pEntry)
     {
         return false;

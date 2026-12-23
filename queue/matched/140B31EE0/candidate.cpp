@@ -26,9 +26,9 @@ struct PointerArray_140B3B4B0
 };
 
 void sub_0000000140B302D0(Array_140B302D0* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
-struct Rec140B1B2E0;
+struct Array_140B1BA90;
 // Grows the pointer array's storage to at least the count (the same record type 140B1B2E0 builds).
-void sub_0000000140B1BA90(Rec140B1B2E0* pRec, int nValue);   // 0x0000000140B1BA90
+void sub_0000000140B1BA90(Array_140B1BA90* pArray, unsigned int nMinCapacity);   // 0x0000000140B1BA90
 
 struct Range_140B31EE0
 {
@@ -64,7 +64,7 @@ struct Pointers_140B31EE0 : PointerArray_140B3B4B0
         pData = nullptr;
         nCount = 0;
         nCapacity = 0;
-        sub_0000000140B1BA90(reinterpret_cast<Rec140B1B2E0*>(static_cast<PointerArray_140B3B4B0*>(this)), 0);
+        sub_0000000140B1BA90(reinterpret_cast<Array_140B1BA90*>(static_cast<PointerArray_140B3B4B0*>(this)), 0);
     }
 };
 

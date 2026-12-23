@@ -8,7 +8,8 @@ struct RefCounted_140B37A70
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-void** sub_0000000140B2C8B0(void* pList);   // 0x0000000140B2C8B0
+struct ThreadLock_140B2C8B0;
+ThreadLock_140B2C8B0* sub_0000000140B2C8B0(ThreadLock_140B2C8B0* pLock);   // 0x0000000140B2C8B0
 void sub_0000000140B37AE0(RefCounted_140B37A70* pObject);   // 0x0000000140B37AE0
 
 struct Ref_140B37A70
@@ -31,7 +32,7 @@ struct Ref_140B37A70
 // 0x0000000140B37A70
 void sub_0000000140B37A70(RefCounted_140B37A70* pObject)
 {
-    void** pSlot = sub_0000000140B2C8B0((char*)pObject + 0x38);
+    void** pSlot = ((void**)sub_0000000140B2C8B0((ThreadLock_140B2C8B0*)((char*)pObject + 0x38)));
     Ref_140B37A70 ref(pObject);
     [&]() -> void
     {

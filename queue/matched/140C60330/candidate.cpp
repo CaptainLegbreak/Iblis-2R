@@ -12,7 +12,8 @@ struct Payload_140C2D9A0
 
     Payload_140C2D9A0(const Payload_140C2D9A0& other);   // 0x000000014005D060
 };
-void sub_0000000140C04D00(void* pTo, const void* pFrom);   // 0x0000000140C04D00
+struct Record_1406AE850;
+Record_1406AE850* sub_0000000140C04D00(Record_1406AE850* pThis, const Record_1406AE850* pOther);   // 0x0000000140C04D00
 
 struct Element_0000000140C60330
 {
@@ -30,7 +31,7 @@ Element_0000000140C60330* sub_0000000140C60330(const Element_0000000140C60330* p
     {
         new (&pDest->tPayload) Payload_140C2D9A0(pFirst->tPayload);
         pDest->nValue = pFirst->nValue;
-        sub_0000000140C04D00(pDest->aBlock, pFirst->aBlock);
+        sub_0000000140C04D00((Record_1406AE850*)pDest->aBlock, (const Record_1406AE850*)pFirst->aBlock);
         pDest->nTrailer = pFirst->nTrailer;
     }
     return pDest;

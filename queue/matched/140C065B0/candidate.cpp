@@ -26,14 +26,17 @@ extern const char g_000000014173CBA8[];   // 0x000000014173CBA8
 extern const char g_000000014175CFD0[];   // 0x000000014175CFD0
 extern const char g_000000014175FD70_Folded[];   // 0x000000014175FD70
 // iblis: differs a second class's base vtable, identical to 0x14175FD70 and folded into it by the linker
-void sub_0000000140C06D10(void* pMember);   // 0x0000000140C06D10
+struct Owner_140C06D10
+{
+    ~Owner_140C06D10();   // 0x0000000140C06D10
+};
 
 // Destroys the members in reverse order: the one at +0x80 through its destructor, the others by resetting each
 // member's vtable to its base.
 // 0x0000000140C065B0
 void sub_0000000140C065B0(Object_140C065B0* pObject)
 {
-    sub_0000000140C06D10(pObject->aLast);
+    ((Owner_140C06D10*)(pObject->aLast))->~Owner_140C06D10();
     pObject->pEighthVtbl = g_000000014178BF00;
     pObject->pSeventhVtbl = g_000000014178BE90;
     pObject->pSixthVtbl = g_0000000141737BC8;

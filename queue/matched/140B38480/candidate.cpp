@@ -24,14 +24,15 @@ struct Ref_140B38480
     ~Ref_140B38480() { if (p) p->Release(); }
 };
 
-void** sub_0000000140B2C8B0(void* pTable);   // 0x0000000140B2C8B0
+struct ThreadLock_140B2C8B0;
+ThreadLock_140B2C8B0* sub_0000000140B2C8B0(ThreadLock_140B2C8B0* pLock);   // 0x0000000140B2C8B0
 void sub_0000000140B38500(Shared_140B38480* pObject, bool bFlag);   // 0x0000000140B38500
 
 // Keeps the object alive across the inner call, then clears the slot it looked up.
 // 0x0000000140B38480
 void sub_0000000140B38480(Shared_140B38480* pObject, bool bFlag)
 {
-    void** pSlot = sub_0000000140B2C8B0(pObject->tTable);
+    void** pSlot = ((void**)sub_0000000140B2C8B0((ThreadLock_140B2C8B0*)pObject->tTable));
     Ref_140B38480 tKeep(pObject);
     sub_0000000140B38500(tKeep.p, bFlag);
     if (pSlot)

@@ -10,8 +10,8 @@ struct IAllocatorVtbl_140C38F00
 struct IAllocator_415AEB00 { IAllocatorVtbl_140C38F00* pVtbl; };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct sub_000000014098D230_Object;
-void sub_00000001400F9220(sub_000000014098D230_Object* pObject, unsigned long long nValue);   // 0x00000001400F9220
+struct U64HashTable_1400F9220;
+void sub_00000001400F9220(U64HashTable_1400F9220* pMap, unsigned long long nRequested);   // 0x00000001400F9220
 
 struct Hash_14057E9E0;
 bool sub_000000014057E9E0(Hash_14057E9E0* pHash);   // 0x000000014057E9E0
@@ -70,7 +70,7 @@ inline unsigned long long Hash_140C38F00(const unsigned long long& nKey)
 InsertResult_140C38F00 Map_140C38F00::Insert(Entry_140C38F00&& tEntry)
 {
     if (!ppBuckets)
-        sub_00000001400F9220((sub_000000014098D230_Object*)this, nBuckets);
+        sub_00000001400F9220((U64HashTable_1400F9220*)this, nBuckets);
     Node_140C38F00** ppSlot = &ppBuckets[Hash_140C38F00(tEntry.nKey) & (nBuckets - 1)];
     Node_140C38F00** ppLink = ppSlot;
     for (Node_140C38F00* p = *ppLink; p && tEntry.nKey != p->nKey; p = p->pNext)

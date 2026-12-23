@@ -1,4 +1,4 @@
-struct Registry_140B36D20;
+struct Adapter_140B2F040;
 extern char g_00000001415F6C40[];   // 0x00000001415F6C40
 
 struct Allocator_140B58E20
@@ -8,7 +8,7 @@ struct Allocator_140B58E20
     void* pUser;                                    // 0x10
 };
 
-Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
 
 // Hands the block to the current allocator with 16-byte alignment.
 // 0x0000000140B58E20

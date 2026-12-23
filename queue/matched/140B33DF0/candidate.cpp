@@ -7,7 +7,8 @@ extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* SRWL
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-void** sub_0000000140B2C8B0(void* pList);   // 0x0000000140B2C8B0
+struct ThreadLock_140B2C8B0;
+ThreadLock_140B2C8B0* sub_0000000140B2C8B0(ThreadLock_140B2C8B0* pLock);   // 0x0000000140B2C8B0
 void sub_0000000140B33FE0(void* pState, void* pResult);   // 0x0000000140B33FE0
 
 struct Lock_140B33DF0
@@ -103,7 +104,7 @@ void Tracker_140B33DF0::CancelAll()
         for (Entry_140B33DF0* pEntry = tEntries.pData, *pEnd = tEntries.pData + tEntries.nCount; pEntry != pEnd; ++pEntry)
         {
             Op_140B33DF0* pOp = pEntry->pOp;
-            void** pSlot = sub_0000000140B2C8B0(pOp->tWaiters);
+            void** pSlot = ((void**)sub_0000000140B2C8B0((ThreadLock_140B2C8B0*)pOp->tWaiters));
             OpRef_140B33DF0 tRef(pOp);
             pOp->bCancelled = true;
             pOp->Cancel();

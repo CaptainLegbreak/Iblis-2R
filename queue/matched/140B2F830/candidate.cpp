@@ -1,5 +1,5 @@
-struct Hooks_140B40DC0{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-Hooks_140B40DC0* sub_0000000140B2F0D0(); // 0x0000000140B2F0D0
+struct Adapter_140B2F0D0{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
+Adapter_140B2F0D0* sub_0000000140B2F0D0();   // 0x0000000140B2F0D0
 struct IAllocator{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};struct DefaultAllocator{const void*pVtbl;};
 extern IAllocator* g_pAllocator; // 0x0000000141F2E780
 extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8

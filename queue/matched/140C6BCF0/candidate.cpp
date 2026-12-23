@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417907F0[];   // 0x00000001417907F0
 
@@ -24,7 +25,7 @@ __forceinline void CopyOptional_140C6BCF0(OptionalText_140C6BCF0* pTo, const Opt
     const bool bHasValue = pFrom->bHasValue;
     pTo->bHasValue = bHasValue;
     if (bHasValue)
-        sub_000000014005CDA0(pTo->aText, (const void*)pFrom->aText[0], pFrom->aText[1]);
+        sub_000000014005CDA0((String_140035890*)pTo->aText, (const char*)((const void*)pFrom->aText[0]), pFrom->aText[1]);
 }
 
 // Copies the callable into pWhere: the context, a short value, the optional text, the text and a pointer.
@@ -35,7 +36,7 @@ Callable_140C6BCF0* sub_0000000140C6BCF0(const Callable_140C6BCF0* pThis, Callab
     pWhere->pContext = pThis->pContext;
     pWhere->nValue = pThis->nValue;
     CopyOptional_140C6BCF0(&pWhere->tOptional, &pThis->tOptional);
-    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    sub_000000014005CDA0((String_140035890*)pWhere->aText, (const char*)((const void*)pThis->aText[0]), pThis->aText[1]);
     pWhere->pExtra = pThis->pExtra;
     pWhere->pVtbl = g_00000001417907F0;
     return pWhere;

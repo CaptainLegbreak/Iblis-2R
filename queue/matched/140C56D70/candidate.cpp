@@ -1,4 +1,5 @@
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct Payload_14113D830
 {
     void* aData[0x10 / 8];
@@ -27,7 +28,7 @@ struct Event140C56D70
 
 __forceinline void CopyBound_140C56D70(Bound_140C56D70* pTo, const Bound_140C56D70* pFrom)
 {
-    sub_000000014005CDA0(pTo->aText0, (const void*)pFrom->aText0[0], pFrom->aText0[1]);
+    sub_000000014005CDA0((String_140035890*)pTo->aText0, (const char*)((const void*)pFrom->aText0[0]), pFrom->aText0[1]);
     new (&pTo->tPayload28) Payload_14113D830(pFrom->tPayload28);
 }
 

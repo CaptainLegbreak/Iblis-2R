@@ -19,8 +19,8 @@ struct Object_140B30360
     Container_140B30360 tItems;  // 0x18
 };
 
-void sub_0000000140B302D0(Container_140B30360* pItems, unsigned long long nCount);   // 0x0000000140B302D0
-void sub_0000000140B305F0(Container_140B30360* pItems, const Container_140B30360* pFrom);   // 0x0000000140B305F0
+void sub_0000000140B302D0(Container_140B30360* pArray, unsigned int nMinCapacity);   // 0x0000000140B302D0
+Container_140B30360* sub_0000000140B305F0(Container_140B30360* pItems, Container_140B30360* pFrom);   // 0x0000000140B305F0
 
 // 0x0000000140B30360
 Object_140B30360* sub_0000000140B30360(Object_140B30360* pThis, const Object_140B30360* pFrom)
@@ -31,6 +31,6 @@ Object_140B30360* sub_0000000140B30360(Object_140B30360* pThis, const Object_140
     pThis->tItems.p8 = 0;
     pThis->tItems.p10 = 0;
     sub_0000000140B302D0(&pThis->tItems, 0);
-    sub_0000000140B305F0(&pThis->tItems, &pFrom->tItems);
+    sub_0000000140B305F0(&pThis->tItems, (Container_140B30360*)&pFrom->tItems);
     return pThis;
 }

@@ -18,7 +18,8 @@ struct Request_0000000140B50C10
 };
 
 void sub_0000000140B35C40(void* pSet, void* pData);   // 0x0000000140B35C40
-void sub_0000000140B47850(void* pPool, int nHandle);   // 0x0000000140B47850
+struct Owner_140B47850;
+void sub_0000000140B47850(Owner_140B47850* pThis, unsigned int nKey);   // 0x0000000140B47850
 
 // Finishes the request when it is ready (state 2, callback); otherwise queues its data on the owner.
 // 0x0000000140B50C10
@@ -29,7 +30,7 @@ void sub_0000000140B50C10(Request_0000000140B50C10* pRequest)
         pRequest->nStage = 3;
         if (pRequest->nHandle)
         {
-            sub_0000000140B47850(pRequest->pOwner + 0x460, pRequest->nHandle);
+            sub_0000000140B47850((Owner_140B47850*)(pRequest->pOwner + 0x460), pRequest->nHandle);
             pRequest->nHandle = 0;
         }
         pRequest->nState = 2;

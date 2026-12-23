@@ -16,16 +16,16 @@ struct Iface140AF6BF0
     virtual int Slot12();
 };
 
-struct Obj140AF6BF0
+struct Unk140AF6AA0
 {
     char unk0x000[0x150];
     Iface140AF6BF0* pIface;   // +0x150
 };
 
-void sub_0000000140AF68D0(Obj140AF6BF0* pThis, int nValue);   // 0x0000000140AF68D0
+void sub_0000000140AF68D0(Unk140AF6AA0* pThis, int nValue);   // 0x0000000140AF68D0
 
 // 0x0000000140AF6BF0
-void sub_0000000140AF6BF0(Obj140AF6BF0* pThis)
+void sub_0000000140AF6BF0(Unk140AF6AA0* pThis)
 {
     sub_0000000140AF68D0(pThis, pThis->pIface->Slot12());
 }

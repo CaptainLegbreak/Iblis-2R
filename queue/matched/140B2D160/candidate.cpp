@@ -23,7 +23,7 @@ struct Entry_140B2D160
     char a10[0x10];
 };
 
-struct Object_140B2D160
+struct Table_140B2DCA0
 {
     char a00[0x38];
     IAllocator_415AEB00* pEntryAllocator;   // 0x38
@@ -42,11 +42,11 @@ struct Blocks_140B2DDA0;
 struct Container_0000000140B2D210;
 void sub_0000000140B2DDA0(Blocks_140B2DDA0* pList);     // 0x0000000140B2DDA0
 void sub_0000000140B2D210(Container_0000000140B2D210* pThis);     // 0x0000000140B2D210
-void sub_0000000140B2DCA0(Object_140B2D160* pThis);   // 0x0000000140B2DCA0
+void sub_0000000140B2DCA0(Table_140B2DCA0* pTable);   // 0x0000000140B2DCA0
 
 // Frees the object's members in reverse order, then hands it to the base cleanup.
 // 0x0000000140B2D160
-void sub_0000000140B2D160(Object_140B2D160* pThis)
+void sub_0000000140B2D160(Table_140B2DCA0* pThis)
 {
     sub_0000000140B2DDA0((Blocks_140B2DDA0*)pThis->tBlocks);
     pThis->tSecond.Release();

@@ -1,12 +1,12 @@
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
-struct Registry_140B36D20
+struct Adapter_140B2F040
 {
     void* p0;
     void* (*pfnAlloc)(void* pContext, void* pMemory, unsigned long long nSize, unsigned long long nAlign, bool bFlag, const char* szTag, int nExtra);
     void* pContext;
 };
-Registry_140B36D20* sub_0000000140B2F040();   // 0x0000000140B2F040
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
 extern const char g_0000000141777478[];   // 0x0000000141777478
 
 struct Allocator_140B3DC00
@@ -17,8 +17,8 @@ struct Allocator_140B3DC00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-struct Member_140B3DC00;
-void sub_0000000140B1B2C0(Member_140B3DC00* pMember);   // 0x0000000140B1B2C0
+struct Array_140B1B2C0;
+void sub_0000000140B1B2C0(Array_140B1B2C0* pArray) noexcept;   // 0x0000000140B1B2C0
 
 struct File_140B3DC00
 {
@@ -35,7 +35,7 @@ struct File_140B3DC00
 // 0x0000000140B3DC00
 void sub_0000000140B3DC00(File_140B3DC00* pThis)
 {
-    sub_0000000140B1B2C0((Member_140B3DC00*)pThis->aMember);
+    sub_0000000140B1B2C0((Array_140B1B2C0*)pThis->aMember);
     if (pThis->hFile != (void*)-1)
     {
         CloseHandle(pThis->hFile);
@@ -44,6 +44,6 @@ void sub_0000000140B3DC00(File_140B3DC00* pThis)
     if (!(*(const unsigned char*)&pThis->nTaggedAllocator & 1))
         ((Allocator_140B3DC00*)(pThis->nTaggedAllocator & ~1ull))->Free(pThis->pBuffer);
     pThis->pVtbl = g_0000000141777478;
-    Registry_140B36D20* pRegistry = sub_0000000140B2F040();
+    Adapter_140B2F040* pRegistry = sub_0000000140B2F040();
     pRegistry->pfnAlloc(pRegistry->pContext, pThis, 0, 0, false, 0, 0);
 }

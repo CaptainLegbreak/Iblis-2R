@@ -29,9 +29,9 @@ struct String_000000014005D060
     String_000000014005D060(String_000000014005D060&& other);   // 0x000000014005D060
 };
 
-struct Hash_1405BBDA0;
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
-bool sub_0000000140095600(Hash_1405BBDA0* pHash);   // 0x0000000140095600
+struct Set_140086D30;
+void sub_0000000140086D30(Set_140086D30* pMap, unsigned long long nRequested);   // 0x0000000140086D30
+bool sub_0000000140095600(Set_140086D30* pHash);   // 0x0000000140095600
 
 struct String_140CA9E50
 {
@@ -68,7 +68,7 @@ struct Map_140C03CC0
 String_140C03CC0* sub_0000000140C03CC0(Map_140C03CC0* pMap, const String_140CA9E50* pKey)
 {
     if (!pMap->ppBuckets)
-        sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(pMap), pMap->nBucketCount);
+        sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(pMap), pMap->nBucketCount);
     Node_140C03CC0** ppBuckets = pMap->ppBuckets;
     Node_140C03CC0** ppBucket = &ppBuckets[sub_0000000140064860(pKey->pData, pKey->nSize) & (pMap->nBucketCount - 1)];
     Node_140C03CC0** ppLink = reinterpret_cast<Node_140C03CC0**>(sub_0000000140069FB0(0, reinterpret_cast<Node_140CA9E50**>(ppBucket), pKey));
@@ -85,7 +85,7 @@ String_140C03CC0* sub_0000000140C03CC0(Map_140C03CC0* pMap, const String_140CA9E
         pNode->tValue.pData[0] = 0;
         *ppBucket = pNode;
         ++pMap->nSize;
-        sub_0000000140095600(reinterpret_cast<Hash_1405BBDA0*>(pMap));
+        sub_0000000140095600(reinterpret_cast<Set_140086D30*>(pMap));
         return &pNode->tValue;
     }
     return &(*ppLink)->tValue;

@@ -7,7 +7,10 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SE
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-void sub_0000000140B325F0(void* pHeap, void* pMemory);   // 0x0000000140B325F0
+struct Owner_140B325F0
+{
+    void sub_0000000140B325F0(char* pMemory);   // 0x0000000140B325F0
+};
 void sub_0000000140BC8180(void* pList, char* pObject);   // 0x0000000140BC8180
 
 struct Context_140B34B60
@@ -72,7 +75,7 @@ void sub_0000000140B34B60(Owner_140B34B60* pOwner, Request_140B34B60* pRequest, 
     void* pData = pRequest->pData;
     if (pData && pData != pRequest->pInline)
     {
-        sub_0000000140B325F0(pOwner->pContext->aHeap, pData);
+        ((Owner_140B325F0*)(pOwner->pContext->aHeap))->sub_0000000140B325F0((char*)pData);
         pRequest->pData = nullptr;
     }
     _InterlockedExchangeAdd(&pOwner->nPending, -1);

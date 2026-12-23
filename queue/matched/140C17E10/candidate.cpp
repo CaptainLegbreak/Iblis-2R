@@ -10,37 +10,37 @@ public:
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Value_140C17E10
+struct sub_0000000140C18190_Object
 {
 	unsigned char aData[8];
 };
 
-void sub_0000000140C18190(Value_140C17E10* pValue);   // 0x0000000140C18190
+void sub_0000000140C18190(sub_0000000140C18190_Object* pThis);   // 0x0000000140C18190
 
-struct TreeNode_140C17E10
+struct TreeNode_140C17F60
 {
 	void* pParent;                   // +0x00
-	TreeNode_140C17E10* pRight;      // +0x08
-	TreeNode_140C17E10* pLeft;       // +0x10
+	TreeNode_140C17F60* pRight;      // +0x08
+	TreeNode_140C17F60* pLeft;       // +0x10
 	unsigned char pad18[0x10];       // +0x18
-	Value_140C17E10 tValue;          // +0x28
+	sub_0000000140C18190_Object tValue;          // +0x28
 };
 
-struct Tree_140C17E10
+struct Tree_140C17F60
 {
-	TreeNode_140C17E10* pRoot;       // +0x00
+	TreeNode_140C17F60* pRoot;       // +0x00
 };
 
-void sub_0000000140C17F60(Tree_140C17E10* pTree, TreeNode_140C17E10* pNode);   // 0x0000000140C17F60
+void sub_0000000140C17F60(Tree_140C17F60* pTree, TreeNode_140C17F60* pNode);   // 0x0000000140C17F60
 
 // 0x0000000140C17E10
-void sub_0000000140C17E10(Tree_140C17E10* pTree)
+void sub_0000000140C17E10(Tree_140C17F60* pTree)
 {
-	TreeNode_140C17E10* pNode = pTree->pRoot;
+	TreeNode_140C17F60* pNode = pTree->pRoot;
 	while (pNode)
 	{
 		sub_0000000140C17F60(pTree, pNode->pRight);
-		TreeNode_140C17E10* pNext = pNode->pLeft;
+		TreeNode_140C17F60* pNext = pNode->pLeft;
 		sub_0000000140C18190(&pNode->tValue);
 		sub_0000000140BB4BD0()->Free(pNode);
 		pNode = pNext;

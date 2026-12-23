@@ -32,10 +32,10 @@ inline IAllocator* GetAllocator()
 
 extern const char g_00000001417769E0[];   // 0x00000001417769E0
 void sub_0000000140B1FCD0(void* pHandle) noexcept;   // 0x0000000140B1FCD0
-struct Object_140B22330;
-void sub_0000000140B23EB0(Object_140B22330* pObject) noexcept;   // 0x0000000140B23EB0
+struct Object_140B23EB0;
+void sub_0000000140B23EB0(Object_140B23EB0* pObject) noexcept;   // 0x0000000140B23EB0
 
-struct Object_140B22330
+struct Object_140B23EB0
 {
     const void* pVtbl;                      // 0x00
     char unk0x08[0x80];
@@ -43,7 +43,7 @@ struct Object_140B22330
 };
 
 // 0x0000000140B22950
-Object_140B22330* sub_0000000140B22950(Object_140B22330* pObject, unsigned int nFlags) noexcept
+Object_140B23EB0* sub_0000000140B22950(Object_140B23EB0* pObject, unsigned int nFlags) noexcept
 {
     pObject->pVtbl = g_00000001417769E0;
     sub_0000000140B1FCD0(pObject->pHandle);

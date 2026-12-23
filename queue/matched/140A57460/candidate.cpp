@@ -101,14 +101,14 @@ struct BufferNode_140A5BBC0
 };
 
 // The device's constant buffers, one per key.
-struct BufferMap_140A5BBC0
+struct UIntHashTable_140A5BD30
 {
     unsigned long long nBucketCount;            // 0x00
     BufferNode_140A5BBC0** ppBuckets;           // 0x08
     unsigned long long nSize;                   // 0x10
     float fMaxLoadFactor;                       // 0x18
 };
-void sub_0000000140A5BD30(BufferMap_140A5BBC0* pMap, unsigned long long nRequested);   // 0x0000000140A5BD30
+void sub_0000000140A5BD30(UIntHashTable_140A5BD30* pMap, unsigned long long nRequested);   // 0x0000000140A5BD30
 
 static __forceinline unsigned long long HashKey(unsigned long long nKey)
 {
@@ -131,7 +131,7 @@ inline BufferNode_140A5BBC0** FindLink_140A5BBC0(BufferNode_140A5BBC0** ppLink, 
     return ppLink;
 }
 
-static __forceinline BufferNode_140A5BBC0* FindOrInsert(BufferMap_140A5BBC0* pMap, const unsigned int& nKey)
+static __forceinline BufferNode_140A5BBC0* FindOrInsert(UIntHashTable_140A5BD30* pMap, const unsigned int& nKey)
 {
     if (!pMap->ppBuckets)
         sub_0000000140A5BD30(pMap, pMap->nBucketCount);
@@ -155,7 +155,7 @@ static __forceinline BufferNode_140A5BBC0* FindOrInsert(BufferMap_140A5BBC0* pMa
 
 // The map's operator[]. Defined here, static, so that what it does with its registers is known, as LTCG knew it.
 // 0x0000000140A5BBC0
-static __declspec(noinline) ID3D11Buffer_140A57460** sub_0000000140A5BBC0(BufferMap_140A5BBC0* pMap, const unsigned int& nKey)
+static __declspec(noinline) ID3D11Buffer_140A57460** sub_0000000140A5BBC0(UIntHashTable_140A5BD30* pMap, const unsigned int& nKey)
 {
     return &FindOrInsert(pMap, nKey)->pBuffer;
 }
@@ -167,7 +167,7 @@ struct Device_140A57460
     char unk0x60[0x80 - 0x60];
     ID3D11DeviceContext_140A57460* pContext;    // 0x80
     char unk0x88[0x4B8 - 0x88];
-    BufferMap_140A5BBC0 tConstants;             // 0x4B8
+    UIntHashTable_140A5BD30 tConstants;             // 0x4B8
 };
 
 struct UploadBuffer_140A57460

@@ -24,7 +24,8 @@ struct sub_0000000140C39650_Binding
     void* pContext;
 };
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
 // 0x0000000140C39650
 void sub_0000000140C39650(sub_0000000140C39650_Binding* pBinding, const int* pKey, const sub_0000000140C39650_TextRef* pTextRef)
@@ -32,6 +33,6 @@ void sub_0000000140C39650(sub_0000000140C39650_Binding* pBinding, const int* pKe
     void* pContext = pBinding->pContext;
     sub_0000000140C39650_Callback pfnCallback = pBinding->pfnCallback;
     sub_0000000140C39650_Text text;
-    sub_000000014005CDA0(&text, pTextRef->pData, pTextRef->nSize);
+    sub_000000014005CDA0((String_140035890*)&text, (const char*)pTextRef->pData, pTextRef->nSize);
     pfnCallback(pContext, *pKey, &text);
 }

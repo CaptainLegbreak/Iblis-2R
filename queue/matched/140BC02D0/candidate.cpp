@@ -19,17 +19,17 @@ inline bool IsEqualsub_0000000140BBF320_Guid(const sub_0000000140BBF320_Guid& tL
 extern "C" long _InterlockedExchangeAdd(volatile long* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-struct Object_140BC02D0
+struct Object_140BC0240
 {
     void* pVTable;              // +0x00
     volatile long nRefCount;    // +0x08
 };
 
-long sub_0000000140BBF1A0(Object_140BC02D0* pThis, void** ppObject);   // 0x0000000140BBF1A0
+long sub_0000000140BBF1A0(Object_140BC0240* pThis, void** ppObject);   // 0x0000000140BBF1A0
 
 // QueryInterface: three interfaces of its own, the base one through the base class.
 // 0x0000000140BC02D0
-long sub_0000000140BC02D0(Object_140BC02D0* pThis, const sub_0000000140BBF320_Guid& tIid, void** ppObject)
+long sub_0000000140BC02D0(Object_140BC0240* pThis, const sub_0000000140BBF320_Guid& tIid, void** ppObject)
 {
     if (IsEqualsub_0000000140BBF320_Guid(tIid, g_0000000141788CF8) || IsEqualsub_0000000140BBF320_Guid(tIid, g_0000000141788E00)
         || IsEqualsub_0000000140BBF320_Guid(tIid, g_0000000141788E18))
