@@ -104077,6 +104077,14 @@
 "0x000000014113AE30"
 ]
 },
+"Field_1411CB960": {
+"pData": [
+0,
+8,
+"void* pData;",
+"0x00000001412849F0"
+]
+},
 "Field_1412CB280": {
 "nSize": [
 200,
@@ -118787,6 +118795,20 @@
 16,
 "SharedRef<Service_141310C90> tService;",
 "0x0000000141310C90"
+]
+},
+"Holder_141310F70": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141310F70"
+],
+"tService": [
+8,
+16,
+"SharedRef<Service_141310F70> tService;",
+"0x0000000141310F70"
 ]
 },
 "Holder_1413112B0": {
@@ -206841,6 +206863,20 @@
 8,
 "RefCount_141313C50* pRefCount;",
 "0x0000000141310C90"
+]
+},
+"ObjectRef_141310F70": {
+"pObject": [
+0,
+8,
+"Holder_141310F70* pObject;",
+"0x0000000141310F70"
+],
+"pRefCount": [
+8,
+8,
+"RefCount_141313C50* pRefCount;",
+"0x0000000141310F70"
 ]
 },
 "ObjectRef_1413112B0": {
@@ -296797,6 +296833,14 @@
 "0x000000014134CAC0"
 ]
 },
+"RequestOwner_141284B40": {
+"pContext": [
+112,
+8,
+"void* pContext;",
+"0x0000000141284B40"
+]
+},
 "RequestTree_1411471E0": {
 "pLast": [
 16,
@@ -299203,6 +299247,40 @@
 8,
 "void* pData;",
 "0x0000000141284940"
+]
+},
+"Request_1412849F0": {
+"nKind": [
+0,
+4,
+"int nKind;",
+"0x00000001412849F0"
+],
+"pData": [
+24,
+8,
+"void* pData;",
+"0x00000001412849F0"
+]
+},
+"Request_141284B40": {
+"nKind": [
+0,
+4,
+"int nKind;",
+"0x0000000141284B40"
+],
+"pData": [
+24,
+8,
+"void* pData;",
+"0x0000000141284B40"
+],
+"pOwner": [
+8,
+8,
+"RequestOwner_141284B40* pOwner;",
+"0x0000000141284B40"
 ]
 },
 "Request_141284DD0": {
@@ -306683,6 +306761,14 @@
 "0x00000001413109A0"
 ]
 },
+"ServiceBase_141310F70": {
+"pVtbl": [
+0,
+8,
+"const void* pVtbl;",
+"0x0000000141310F70"
+]
+},
 "ServiceHost_1400672D0": {
 "service": [
 24,
@@ -307151,6 +307237,26 @@
 "0x00000001412ACE40"
 ]
 },
+"Service_1412AD3D0": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412AD3D0"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412AD3D0"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412AD3D0"
+]
+},
 "Service_1412AD7E0": {
 "tMethods": [
 48,
@@ -307175,6 +307281,26 @@
 "0x00000001412B0DE0"
 ]
 },
+"Service_1412B12A0": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412B12A0"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412B12A0"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412B12A0"
+]
+},
 "Service_1412B21D0": {
 "tMethods": [
 48,
@@ -307183,12 +307309,72 @@
 "0x00000001412B21D0"
 ]
 },
+"Service_1412B24A0": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412B24A0"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412B24A0"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412B24A0"
+]
+},
+"Service_1412B5780": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412B5780"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412B5780"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412B5780"
+]
+},
 "Service_1412B5C10": {
 "tMethods": [
 48,
 32,
 "Map_141271720 tMethods;",
 "0x00000001412B5C10"
+]
+},
+"Service_1412B7240": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412B7240"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412B7240"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412B7240"
 ]
 },
 "Service_1412B7650": {
@@ -307213,6 +307399,46 @@
 32,
 "Map_141271720 tMethods;",
 "0x00000001412C0D00"
+]
+},
+"Service_1412C0FA0": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412C0FA0"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412C0FA0"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412C0FA0"
+]
+},
+"Service_1412C13B0": {
+"nHash": [
+0,
+4,
+"unsigned int nHash;",
+"0x00000001412C13B0"
+],
+"tMethods": [
+48,
+32,
+"Map_141271720 tMethods;",
+"0x00000001412C13B0"
+],
+"tName": [
+8,
+40,
+"String_140088E90 tName;",
+"0x00000001412C13B0"
 ]
 },
 "Service_1412C2650": {

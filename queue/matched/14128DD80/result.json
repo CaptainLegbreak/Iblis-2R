@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014128DD80",
  "target": "Owner_14128DD80::mutable_field7",
  "problems": [
@@ -35,5 +35,7 @@
    "distance": null,
    "last_problem": "data $LN18+0x1d: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x14128ddda"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:29:24"
 }

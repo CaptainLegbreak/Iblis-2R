@@ -8036,6 +8036,7 @@ struct Field_140C81110;
 struct Field_140EDEE40;
 struct Field_140EECDF0;
 struct Field_14113AE30;
+struct Field_1411CB960;
 struct Field_1412CB280;
 struct Field_141372840;
 struct Field_14139E0F0;
@@ -9294,6 +9295,7 @@ struct Holder_141199EF0;
 struct Holder_14130F9E0;
 struct Holder_1413109A0;
 struct Holder_141310C90;
+struct Holder_141310F70;
 struct Holder_1413112B0;
 struct Holder_141311F30;
 struct Holder_141312560;
@@ -15389,6 +15391,7 @@ struct ObjectRef_140B20340;
 struct ObjectRef_14130F9E0;
 struct ObjectRef_1413109A0;
 struct ObjectRef_141310C90;
+struct ObjectRef_141310F70;
 struct ObjectRef_1413112B0;
 struct ObjectRef_141311F30;
 struct ObjectRef_141312560;
@@ -21074,6 +21077,7 @@ struct Request140A34900;
 struct RequestBase_140C721A0;
 struct RequestImpl_1410F79A0;
 struct RequestNode_14134CAC0;
+struct RequestOwner_141284B40;
 struct RequestSource;
 struct RequestTarget;
 struct RequestTree_1411471E0;
@@ -21215,6 +21219,8 @@ struct Request_141256210;
 struct Request_141256300;
 struct Request_141284880;
 struct Request_141284940;
+struct Request_1412849F0;
+struct Request_141284B40;
 struct Request_141284DD0;
 struct Request_141326B00;
 struct Request_141326C60;
@@ -21792,6 +21798,7 @@ struct Serializer_141148E40;
 struct Series_14097F5C0;
 struct Server_1413ABC80;
 struct ServiceBase_1413109A0;
+struct ServiceBase_141310F70;
 struct ServiceHost_1400672D0;
 struct ServiceRef_14064A980;
 struct ServiceRef_140953B10;
@@ -21845,14 +21852,21 @@ struct Service_141271390;
 struct Service_141271850;
 struct Service_1412AC760;
 struct Service_1412ACE40;
+struct Service_1412AD3D0;
 struct Service_1412AD7E0;
 struct Service_1412B09B0;
 struct Service_1412B0DE0;
+struct Service_1412B12A0;
 struct Service_1412B21D0;
+struct Service_1412B24A0;
+struct Service_1412B5780;
 struct Service_1412B5C10;
+struct Service_1412B7240;
 struct Service_1412B7650;
 struct Service_1412B8C70;
 struct Service_1412C0D00;
+struct Service_1412C0FA0;
+struct Service_1412C13B0;
 struct Service_1412C2650;
 struct Service_14130F9E0;
 struct Service_141310C90;
@@ -84672,6 +84686,11 @@ struct Field_14113AE30
     StringRef_14113AE30* pValue;                     // +0x08  0x000000014113AE30
 };
 
+struct Field_1411CB960
+{
+    void* pData;                                     // +0x00  0x00000001412849F0
+};
+
 struct Field_1412CB280
 {
     char _unk0x00[0xC8];
@@ -92313,6 +92332,12 @@ struct Holder_141310C90
 {
     const void* pVtbl;                               // +0x00  0x0000000141310C90
     char tService[0x10];                             // +0x08  0x0000000141310C90: SharedRef<Service_141310C90> tService;
+};
+
+struct Holder_141310F70
+{
+    const void* pVtbl;                               // +0x00  0x0000000141310F70
+    char tService[0x10];                             // +0x08  0x0000000141310F70: SharedRef<Service_141310F70> tService;
 };
 
 struct Holder_1413112B0
@@ -132955,6 +132980,12 @@ struct ObjectRef_141310C90
 {
     Holder_141310C90* pObject;                       // +0x00  0x0000000141310C90
     RefCount_141313C50* pRefCount;                   // +0x08  0x0000000141310C90
+};
+
+struct ObjectRef_141310F70
+{
+    Holder_141310F70* pObject;                       // +0x00  0x0000000141310F70
+    RefCount_141313C50* pRefCount;                   // +0x08  0x0000000141310F70
 };
 
 struct ObjectRef_1413112B0
@@ -174082,6 +174113,12 @@ struct RequestNode_14134CAC0
     Request_14134CAC0* pRequest;                     // +0x28  0x000000014134CAC0
 };
 
+struct RequestOwner_141284B40
+{
+    char _unk0x00[0x70];
+    void* pContext;                                  // +0x70  0x0000000141284B40
+};
+
 struct RequestTree_1411471E0
 {
     char _unk0x00[0x10];
@@ -175131,6 +175168,22 @@ struct Request_141284940
     int nKind;                                       // +0x00  0x0000000141284940
     char _unk0x04[0x14];
     void* pData;                                     // +0x18  0x0000000141284940
+};
+
+struct Request_1412849F0
+{
+    int nKind;                                       // +0x00  0x00000001412849F0
+    char _unk0x04[0x14];
+    void* pData;                                     // +0x18  0x00000001412849F0
+};
+
+struct Request_141284B40
+{
+    int nKind;                                       // +0x00  0x0000000141284B40
+    char _unk0x04[0x4];
+    RequestOwner_141284B40* pOwner;                  // +0x08  0x0000000141284B40
+    char _unk0x10[0x8];
+    void* pData;                                     // +0x18  0x0000000141284B40
 };
 
 struct Request_141284DD0
@@ -178581,6 +178634,11 @@ struct ServiceBase_1413109A0
     const void* pVtbl;                               // +0x00  0x00000001413109A0
 };
 
+struct ServiceBase_141310F70
+{
+    const void* pVtbl;                               // +0x00  0x0000000141310F70
+};
+
 struct Service_1400672D0
 {
     char _unk0x00[0x8];                           // size only, from 0x00000001400672D0
@@ -178888,6 +178946,14 @@ struct Service_1412ACE40
     Map_141271720 tMethods;                          // +0x30  0x00000001412ACE40
 };
 
+struct Service_1412AD3D0
+{
+    unsigned int nHash;                              // +0x00  0x00000001412AD3D0
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412AD3D0
+    Map_141271720 tMethods;                          // +0x30  0x00000001412AD3D0
+};
+
 struct Service_1412AD7E0
 {
     char _unk0x00[0x30];
@@ -178906,16 +178972,48 @@ struct Service_1412B0DE0
     Map_141271720 tMethods;                          // +0x30  0x00000001412B0DE0
 };
 
+struct Service_1412B12A0
+{
+    unsigned int nHash;                              // +0x00  0x00000001412B12A0
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412B12A0
+    Map_141271720 tMethods;                          // +0x30  0x00000001412B12A0
+};
+
 struct Service_1412B21D0
 {
     char _unk0x00[0x30];
     Map_141271720 tMethods;                          // +0x30  0x00000001412B21D0
 };
 
+struct Service_1412B24A0
+{
+    unsigned int nHash;                              // +0x00  0x00000001412B24A0
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412B24A0
+    Map_141271720 tMethods;                          // +0x30  0x00000001412B24A0
+};
+
+struct Service_1412B5780
+{
+    unsigned int nHash;                              // +0x00  0x00000001412B5780
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412B5780
+    Map_141271720 tMethods;                          // +0x30  0x00000001412B5780
+};
+
 struct Service_1412B5C10
 {
     char _unk0x00[0x30];
     Map_141271720 tMethods;                          // +0x30  0x00000001412B5C10
+};
+
+struct Service_1412B7240
+{
+    unsigned int nHash;                              // +0x00  0x00000001412B7240
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412B7240
+    Map_141271720 tMethods;                          // +0x30  0x00000001412B7240
 };
 
 struct Service_1412B7650
@@ -178934,6 +179032,22 @@ struct Service_1412C0D00
 {
     char _unk0x00[0x30];
     Map_141271720 tMethods;                          // +0x30  0x00000001412C0D00
+};
+
+struct Service_1412C0FA0
+{
+    unsigned int nHash;                              // +0x00  0x00000001412C0FA0
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412C0FA0
+    Map_141271720 tMethods;                          // +0x30  0x00000001412C0FA0
+};
+
+struct Service_1412C13B0
+{
+    unsigned int nHash;                              // +0x00  0x00000001412C13B0
+    char _unk0x04[0x4];
+    String_140088E90 tName;                          // +0x08  0x00000001412C13B0
+    Map_141271720 tMethods;                          // +0x30  0x00000001412C13B0
 };
 
 struct Service_1412C2650

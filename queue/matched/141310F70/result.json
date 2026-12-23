@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141310F70",
  "target": "Registry_141310F70::sub_0000000141310F70",
  "problems": [
@@ -35,5 +35,7 @@
    "last_problem": "Registry_141310F70::sub_0000000141310F70: ours is 717 bytes, the original is 828",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:29:24"
 }
