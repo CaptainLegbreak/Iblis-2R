@@ -1,3 +1,15 @@
+#define FT_BEGIN_STMNT  do {
+#define FT_END_STMNT    } while ( 0 )
+#define FT_MOVE_SIGN( x, x_unsigned, s ) \
+  FT_BEGIN_STMNT                         \
+    if ( x < 0 )                         \
+    {                                    \
+      x_unsigned = 0U - (x_unsigned);    \
+      s          = -s;                   \
+    }                                    \
+  FT_END_STMNT
+#define NEG_LONG( a )                                \
+          (FT_Long)( (FT_ULong)0 - (FT_ULong)(a) )
 typedef unsigned int FT_UInt;
 typedef unsigned long FT_ULong;
 typedef long FT_Long;
@@ -6,7 +18,31 @@ typedef int FT_Error;
 
 struct FT_FaceRec;
 void FT_Select_Metrics(FT_FaceRec* face, FT_ULong strike_index);   // 0x00000001409D7DC0
-long sub_00000001409D57E0(long a, long b, long c);   // 0x00000001409D57E0 (FT_MulDiv)
+
+typedef unsigned __int64 FT_UInt64;
+typedef signed int FT_Int;
+// 0x00000001409D57E0
+static __declspec(noinline) FT_Long sub_00000001409D57E0(FT_Long a_, FT_Long b_, FT_Long c_)
+{
+  FT_Int     s = 1;
+  FT_UInt64  a, b, c, d;
+  FT_Long    d_;
+
+  a = (FT_UInt64)a_;
+  b = (FT_UInt64)b_;
+  c = (FT_UInt64)c_;
+
+  FT_MOVE_SIGN( a_, a, s );
+  FT_MOVE_SIGN( b_, b, s );
+  FT_MOVE_SIGN( c_, c, s );
+
+  d = c > 0 ? ( a * b + ( c >> 1 ) ) / c
+            : 0x7FFFFFFFUL;
+
+  d_ = (FT_Long)d;
+
+  return s < 0 ? NEG_LONG( d_ ) : d_;
+}
 
 // FreeType PSH_Globals_FuncsRec, up to set_scale
 struct PSH_Globals_FuncsRec_SS_FT
