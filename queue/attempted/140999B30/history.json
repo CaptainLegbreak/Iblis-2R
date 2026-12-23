@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 18:53:56Z",
+  "released": "2026-12-23 19:05:27Z",
+  "reason": "particle mask, right size: only the stack order of the four copied ids and the inline owner array, and where the holders pointer is loaded",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140999B30+0xe5: sub_00000001402CA6E0 is marked 0x1402ca6e0 but the original uses 0x140999db9"
+ }
+]

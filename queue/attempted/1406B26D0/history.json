@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 18:53:56Z",
+  "released": "2026-12-23 19:05:27Z",
+  "reason": "scroll into view, 445 bytes: the original copies the view's rectangle into the same stack place as the content's, and takes the size with cmovne",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001406B26D0+0x26: D2UIWidgetStrc::GetChildrenRect is marked 0x140667990 but the original uses 0x193000f1a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look"
+ }
+]

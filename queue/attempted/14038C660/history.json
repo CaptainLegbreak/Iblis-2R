@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 18:53:56Z",
+  "released": "2026-12-23 19:05:27Z",
+  "reason": "quest dialog, 459 bytes: the original keeps nQuest*16 in r11 and reuses the zero state as the index argument",
+  "compiles": 1,
+  "distance": 1014,
+  "last_problem": "sub_000000014038C660: ours is 459 bytes, the original is 445",
+  "best": true
+ }
+]

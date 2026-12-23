@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 18:53:56Z",
+  "released": "2026-12-23 19:05:27Z",
+  "reason": "AIO thread: the original keeps the completion array's address in rdi and indexes it by a shifted rax each turn; ours folds it into rsp, so the user, context and callback registers move",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "sub_0000000140B75A10: ours is 456 bytes, the original is 443",
+  "best": true
+ }
+]
