@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C52FB0",
+ "target": "Settings_140C52FB0::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalString_14008DFC0::OptionalString_14008DFC0, OptionalString_14008DFC0::~OptionalString_14008DFC0, OptionalString_14008DFC0::operator=, _K::?$Optional_140C52FB0::?$Optional_140C52FB0, _K::?$Optional_140C52FB0::Swap, _K::?$Optional_140C52FB0::operator=, H::?$Optional_140C52FB0::?$Optional_140C52FB0, H::?$Optional_140C52FB0::Swap, H::?$Optional_140C52FB0::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C52FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c8ac713a8f6cbac4f474b7db23f3b2c89cb35e2928c74831a0f0bc8f9d04e8f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:53:16",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
