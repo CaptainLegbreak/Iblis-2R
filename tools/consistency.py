@@ -271,6 +271,7 @@ def names_csv():
     return _NAMES['rows']
 
 
+PROTOBUF_DATA = {'_descriptor_': 'Descriptor', '_reflection_': 'GeneratedMessageReflection'}
 WEAK_DATA = re.compile(r'(?:const |unsigned )*(?:char|void)(?: const)?\s*(?:\[\]|\*)?')
 
 
@@ -299,6 +300,9 @@ def build():
             if kind == 'data':                       # char[] and void* say nobody looked: a real type outranks many of them
                 for t in protos:
                     protos[t] *= 0.1 if t == 'void*' else 0.05 if WEAK_DATA.fullmatch(t) else 1
+                known = PROTOBUF_DATA.get(next((k for k in PROTOBUF_DATA if any(x['name'].endswith(k) for _, x in decls)), ''))
+                for t in protos if known else ():
+                    protos[t] *= 1000 if known in t else 1  # protoc's own variables have protoc's types
             proto = protos.most_common(1)[0][0] if protos else None
             text = next(iter(collections.Counter(x['text'] for _, x in decls if x['proto'] == proto).most_common(1)), (None,))[0]
             named = collections.Counter(x['name'] for _, x in uses if not placeholder(x['name']))
@@ -306,7 +310,7 @@ def build():
                 del named['default_instance_']               # every message has one: <Message>_default_instance_ says whose
             name = named.most_common(1)[0][0] if named else uses[0][1]['name']
             src = 'declarations in %d unit(s)' % len({u for u, _ in decls})
-        if csv_name and not placeholder(csv_name) and not defs:
+        if csv_name and not placeholder(csv_name) and not defs and (csv_name != 'default_instance_' or placeholder(name)):
             name = csv_name
         entry = dict(name=name, proto=proto, source=src, text=text)
         (data if kind == 'data' else funcs)[va] = entry

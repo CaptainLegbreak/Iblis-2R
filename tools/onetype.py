@@ -112,13 +112,22 @@ def retype(text, va, t, name):
     if a and b and a != b and re.sub(r'\b%s\b' % a, b, old) == t:
         if not re.search(r'\b%s\b' % b, text) and (may_rename(a, b) or placeholder(a) or a.endswith('Strc') is False):
             return re.sub(r'\b%s\b' % a, b, text)          # the same object under the tree's name
-    if '::' in t or '::' in old:
+    pb = re.fullmatch(r'const ::google::protobuf::(internal::)?(\w+)\*', t)
+    if '::' in old or '::' in t and not pb:
         return None
-    new_types = '' if not b or b in declared_types(text) else ('%sstruct %s;\n' % (m.group(1), b) if re.search(r'\b%s\s*\*' % b, t) or not t.endswith('[]') else None)
+    new_types = '' if pb and re.search(r'#include <google/protobuf|class %s;' % pb.group(2), text) else \
+        'namespace google { namespace protobuf { %sclass %s;%s } }\n' % ('namespace internal { ' if pb.group(1) else '', pb.group(2),
+                                                                         ' }' if pb.group(1) else '') if pb else '' if not b or b in declared_types(text) else ('%sstruct %s;\n' % (m.group(1), b) if re.search(r'\b%s\s*\*' % b, t) or not t.endswith('[]') else None)
     if new_types is None:
         return None
     if b and b not in declared_types(text) and re.search(r'^(Free|Alloc|Index|Hook|Fn|Pfn)', b):
         return None                                        # a typedef of the other units, not a struct
+    if old.endswith('*') and t.endswith('*'):              # a whole statement that sets it converts the value
+        def assign(x):
+            v = re.sub(r'^\(void\*\)(?=\w)', '', x.group(2))
+            v = v if re.fullmatch(r'[\w:.>-]+(\([^()]*\))?', v) else '(%s)' % v
+            return '%s%s\x01 = (%s)%s;' % (x.group(1), n, t, v)
+        text = re.sub(r'(?m)^([ \t]*)%s = ([^;\n=][^;\n]*);' % n, assign, text)
     code = '\n'.join(re.sub(r'//[^\n]*', '', l) for l in text.replace(m.group(0), '').split('\n'))
     if re.search(r'(?<![=!<>])\b%s\s*(?:\[[^\]]*\]\s*)?(?:[-+|&*/]?=(?!=)|\+\+|--)|(?:\+\+|--|sizeof\s*\(?\s*)%s\b' % (n, n), code):
         return None                                        # written here: a conversion would not do
@@ -140,11 +149,11 @@ def retype(text, va, t, name):
     for l in text.replace(m.group(0), mark, 1).split('\n'):
         c, sep, note = l.partition('//') if '"' not in l.split('//')[0] else (l, '', '')
         c = re.sub(r'(?<![&\w)\]])\s?&\s*%s\b(?!\s*[\[.]|->)' % n, lambda x: (' ' if x.group(0)[0] == ' ' else '') + address, c)
-        c = re.sub(r'(?<![\w.>])(?<!&)%s\b' % n, lambda _: use, c) if address not in c else c
+        c = re.sub(r'(?<![\w.>])(?<!&)(?<!&\))%s\b(?!\x01)' % n, lambda _: use, c) if address not in c else c
         # a whole argument needs no parentheses around its conversion
         c = re.sub(r'(?<=[(,=])(\s*)\((\([^()]*\)&?%s)\)(?=\s*[,);])' % n, r'\1\2', c)
         out.append(c + sep + note)
-    return '\n'.join(out).replace(mark, new_types + declare(t, n, m), 1)
+    return '\n'.join(out).replace(mark, new_types + declare(t, n, m), 1).replace('\x01', '')
 
 
 IMG = None

@@ -40570,7 +40570,7 @@
 "name": "SendWhisperResponse_default_instance_",
 "proto": "SendWhisperResponse*",
 "source": "declarations in 7 unit(s)",
-"text": "extern SendWhisperResponse* default_instance_;"
+"text": "static SendWhisperResponse* SendWhisperResponse_default_instance_;"
 },
 "0x0000000141E10180": {
 "name": "GetWhisperMessagesRequest_default_instance_",
@@ -61808,15 +61808,15 @@
 },
 "0x0000000141EF81A0": {
 "name": "GameClientClosed_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* GameClientClosed_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameClientClosed_reflection_;"
 },
 "0x0000000141EF81A8": {
 "name": "GameClientClosed_ClosingContext_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* GameClientClosed_ClosingContext_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameClientClosed_ClosingContext_reflection_;"
 },
 "0x0000000141EF81B0": {
 "name": "GameClientClosed_ClosingContext_descriptor_",
@@ -61856,9 +61856,9 @@
 },
 "0x0000000141EF81E0": {
 "name": "GameClientOpened_OpeningContext_reflection_",
-"proto": "Deletable_000000014071A130*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014071A130* GameClientOpened_OpeningContext_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameClientOpened_OpeningContext_reflection_;"
 },
 "0x0000000141EF81E8": {
 "name": "GameClientOpened_OpeningContext_descriptor_",
@@ -61868,9 +61868,9 @@
 },
 "0x0000000141EF81F0": {
 "name": "GameClientOpened_reflection_",
-"proto": "Deletable_000000014071A130*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014071A130* GameClientOpened_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameClientOpened_reflection_;"
 },
 "0x0000000141EF81F8": {
 "name": "GameClientOpened_descriptor_",
@@ -61898,15 +61898,15 @@
 },
 "0x0000000141EF8218": {
 "name": "SettingsUpdated_SettingOption_reflection_",
-"proto": "Deletable_000000014071D140*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014071D140* SettingsUpdated_SettingOption_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SettingsUpdated_SettingOption_reflection_;"
 },
 "0x0000000141EF8220": {
 "name": "SettingsUpdated_reflection_",
-"proto": "Deletable_000000014071D140*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014071D140* SettingsUpdated_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SettingsUpdated_reflection_;"
 },
 "0x0000000141EF8228": {
 "name": "g_0000000141EF8228",
@@ -61976,15 +61976,15 @@
 },
 "0x0000000141EF8280": {
 "name": "QuestUpdate_reflection_",
-"proto": "Deletable_0000000140722320*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140722320* QuestUpdate_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QuestUpdate_reflection_;"
 },
 "0x0000000141EF8288": {
 "name": "QuestUpdate_QuestProgressDetails_reflection_",
-"proto": "Deletable_0000000140722320*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140722320* QuestUpdate_QuestProgressDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QuestUpdate_QuestProgressDetails_reflection_;"
 },
 "0x0000000141EF8290": {
 "name": "QuestUpdate_QuestProgressDetails_descriptor_",
@@ -62012,15 +62012,15 @@
 },
 "0x0000000141EF82B0": {
 "name": "ActUpdated_reflection_",
-"proto": "Deletable_0000000140725C30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140725C30* ActUpdated_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ActUpdated_reflection_;"
 },
 "0x0000000141EF82B8": {
 "name": "ActUpdated_ActSessionDetails_reflection_",
-"proto": "Deletable_0000000140725C30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140725C30* ActUpdated_ActSessionDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ActUpdated_ActSessionDetails_reflection_;"
 },
 "0x0000000141EF82C0": {
 "name": "GameStarted_reflection_",
@@ -62054,15 +62054,15 @@
 },
 "0x0000000141EF82E8": {
 "name": "GameEnded_GameSessionDetails_reflection_",
-"proto": "Deletable_0000000140729980*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140729980* GameEnded_GameSessionDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameEnded_GameSessionDetails_reflection_;"
 },
 "0x0000000141EF82F0": {
 "name": "GameEnded_reflection_",
-"proto": "Deletable_0000000140729980*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140729980* GameEnded_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameEnded_reflection_;"
 },
 "0x0000000141EF82F8": {
 "name": "GameEnded_descriptor_",
@@ -62102,15 +62102,15 @@
 },
 "0x0000000141EF8328": {
 "name": "BossKilled_reflection_",
-"proto": "Deletable_000000014072CF60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014072CF60* BossKilled_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BossKilled_reflection_;"
 },
 "0x0000000141EF8330": {
 "name": "BossKilled_BossDetails_reflection_",
-"proto": "Deletable_000000014072CF60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014072CF60* BossKilled_BossDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BossKilled_BossDetails_reflection_;"
 },
 "0x0000000141EF8338": {
 "name": "BossKilled_descriptor_",
@@ -62120,9 +62120,9 @@
 },
 "0x0000000141EF8340": {
 "name": "PlayerDied_PlayerDeathDetails_reflection_",
-"proto": "Deletable_000000014072F5E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014072F5E0* PlayerDied_PlayerDeathDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayerDied_PlayerDeathDetails_reflection_;"
 },
 "0x0000000141EF8348": {
 "name": "g_0000000141EF8348",
@@ -62132,9 +62132,9 @@
 },
 "0x0000000141EF8350": {
 "name": "PlayerDied_reflection_",
-"proto": "Deletable_000000014072F5E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014072F5E0* PlayerDied_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayerDied_reflection_;"
 },
 "0x0000000141EF8358": {
 "name": "PlayerDied_PlayerDeathDetails_descriptor_",
@@ -62204,9 +62204,9 @@
 },
 "0x0000000141EF83B0": {
 "name": "KeybindingsUpdated_reflection_",
-"proto": "Deletable_0000000140737ED0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140737ED0* KeybindingsUpdated_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* KeybindingsUpdated_reflection_;"
 },
 "0x0000000141EF83B8": {
 "name": "g_0000000141EF83B8",
@@ -62222,9 +62222,9 @@
 },
 "0x0000000141EF83C8": {
 "name": "KeybindingsUpdated_KeybindingCommand_reflection_",
-"proto": "Deletable_0000000140737ED0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140737ED0* KeybindingsUpdated_KeybindingCommand_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* KeybindingsUpdated_KeybindingCommand_reflection_;"
 },
 "0x0000000141EF83D0": {
 "name": "KeybindingsUpdated_descriptor_",
@@ -62318,15 +62318,15 @@
 },
 "0x0000000141EF8448": {
 "name": "Level_reflection_",
-"proto": "Deletable_000000014073EA00*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014073EA00* Level_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Level_reflection_;"
 },
 "0x0000000141EF8450": {
 "name": "GameContext_reflection_",
-"proto": "Deletable_000000014073EA00*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014073EA00* GameContext_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameContext_reflection_;"
 },
 "0x0000000141EF8458": {
 "name": "GameContext_descriptor_",
@@ -62390,15 +62390,15 @@
 },
 "0x0000000141EF84A8": {
 "name": "ChangedInputMethod_reflection_",
-"proto": "Deletable_0000000140744FA0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140744FA0* ChangedInputMethod_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChangedInputMethod_reflection_;"
 },
 "0x0000000141EF84B0": {
 "name": "ChangedInputMethod_InputMethodUsage_reflection_",
-"proto": "Deletable_0000000140744FA0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140744FA0* ChangedInputMethod_InputMethodUsage_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChangedInputMethod_InputMethodUsage_reflection_;"
 },
 "0x0000000141EF84B8": {
 "name": "g_0000000141EF84B8",
@@ -62474,9 +62474,9 @@
 },
 "0x0000000141EF8518": {
 "name": "GlobalGameCreationSettings_reflection_",
-"proto": "Object_000000014074C390*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_000000014074C390* GlobalGameCreationSettings_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GlobalGameCreationSettings_reflection_;"
 },
 "0x0000000141EF8520": {
 "name": "g_0000000141EF8520",
@@ -62492,9 +62492,9 @@
 },
 "0x0000000141EF8530": {
 "name": "GraphicsSettings_reflection_",
-"proto": "Object_000000014074D1F0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_000000014074D1F0* GraphicsSettings_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GraphicsSettings_reflection_;"
 },
 "0x0000000141EF8538": {
 "name": "g_0000000141EF8538",
@@ -62516,9 +62516,9 @@
 },
 "0x0000000141EF8550": {
 "name": "CpuDetails_reflection_",
-"proto": "Object_000000014074FA30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_000000014074FA30* CpuDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CpuDetails_reflection_;"
 },
 "0x0000000141EF8558": {
 "name": "g_0000000141EF8558",
@@ -62528,9 +62528,9 @@
 },
 "0x0000000141EF8560": {
 "name": "AutoMapSettings_reflection_",
-"proto": "Object_0000000140750DB0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_0000000140750DB0* AutoMapSettings_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AutoMapSettings_reflection_;"
 },
 "0x0000000141EF8568": {
 "name": "AutoMapSettings_descriptor_",
@@ -62546,9 +62546,9 @@
 },
 "0x0000000141EF8578": {
 "name": "UISettings_reflection_",
-"proto": "Object_0000000140752020*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_0000000140752020* UISettings_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UISettings_reflection_;"
 },
 "0x0000000141EF8580": {
 "name": "UISettings_descriptor_",
@@ -62576,15 +62576,15 @@
 },
 "0x0000000141EF85A0": {
 "name": "OnlineGameCreationSettings_reflection_",
-"proto": "Object_0000000140752F80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_0000000140752F80* OnlineGameCreationSettings_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* OnlineGameCreationSettings_reflection_;"
 },
 "0x0000000141EF85A8": {
 "name": "MemoryDetails_reflection_",
-"proto": "Object_0000000140754380*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_0000000140754380* MemoryDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemoryDetails_reflection_;"
 },
 "0x0000000141EF85B0": {
 "name": "g_0000000141EF85B0",
@@ -62672,15 +62672,15 @@
 },
 "0x0000000141EF8620": {
 "name": "Skill_reflection_",
-"proto": "Deletable_0000000140759270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140759270* Skill_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Skill_reflection_;"
 },
 "0x0000000141EF8628": {
 "name": "SkillState_reflection_",
-"proto": "Deletable_0000000140759270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140759270* SkillState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SkillState_reflection_;"
 },
 "0x0000000141EF8630": {
 "name": "g_0000000141EF8630",
@@ -62702,9 +62702,9 @@
 },
 "0x0000000141EF8648": {
 "name": "Item_reflection_",
-"proto": "Deletable_000000014075B2E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014075B2E0* Item_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Item_reflection_;"
 },
 "0x0000000141EF8650": {
 "name": "InventoryState_descriptor_",
@@ -62726,15 +62726,15 @@
 },
 "0x0000000141EF8668": {
 "name": "InventoryState_reflection_",
-"proto": "Deletable_000000014075B2E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014075B2E0* InventoryState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* InventoryState_reflection_;"
 },
 "0x0000000141EF8670": {
 "name": "AttackerState_reflection_",
-"proto": "Deletable_000000014075D8C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014075D8C0* AttackerState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AttackerState_reflection_;"
 },
 "0x0000000141EF8678": {
 "name": "AttackerState_descriptor_",
@@ -62750,9 +62750,9 @@
 },
 "0x0000000141EF8688": {
 "name": "UniqueBonusState_reflection_",
-"proto": "Deletable_000000014075D8C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014075D8C0* UniqueBonusState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UniqueBonusState_reflection_;"
 },
 "0x0000000141EF8690": {
 "name": "UniqueBonusState_descriptor_",
@@ -62942,9 +62942,9 @@
 },
 "0x0000000141EFC120": {
 "name": "LogMessageOptions_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* LogMessageOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogMessageOptions_reflection_;"
 },
 "0x0000000141EFC128": {
 "name": "FieldOptions_reflection_",
@@ -62972,9 +62972,9 @@
 },
 "0x0000000141EFC148": {
 "name": "LogFieldOptions_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* LogFieldOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogFieldOptions_reflection_;"
 },
 "0x0000000141EFC158": {
 "name": "g_0000000141EFC158",
@@ -63866,9 +63866,9 @@
 },
 "0x0000000141F64C60": {
 "name": "CompletedRespec_reflection_",
-"proto": "Deletable_0000000140D67730*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D67730* CompletedRespec_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CompletedRespec_reflection_;"
 },
 "0x0000000141F64C68": {
 "name": "CompletedRespec_RespecDetails_descriptor_",
@@ -63890,9 +63890,9 @@
 },
 "0x0000000141F64C80": {
 "name": "CompletedRespec_RespecDetails_reflection_",
-"proto": "Deletable_0000000140D67730*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D67730* CompletedRespec_RespecDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CompletedRespec_RespecDetails_reflection_;"
 },
 "0x0000000141F64C88": {
 "name": "PlayerActivityChanged_SegmentDetails_descriptor_",
@@ -63914,15 +63914,15 @@
 },
 "0x0000000141F64CA0": {
 "name": "PlayerActivityChanged_reflection_",
-"proto": "Deletable_0000000140D697E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D697E0* PlayerActivityChanged_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayerActivityChanged_reflection_;"
 },
 "0x0000000141F64CA8": {
 "name": "PlayerActivityChanged_SegmentDetails_reflection_",
-"proto": "Deletable_0000000140D697E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D697E0* PlayerActivityChanged_SegmentDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PlayerActivityChanged_SegmentDetails_reflection_;"
 },
 "0x0000000141F64CB0": {
 "name": "ItemPickedUp_descriptor_",
@@ -64040,9 +64040,9 @@
 },
 "0x0000000141F64D48": {
 "name": "SkillPointUsed_SkillUpdateDetails_reflection_",
-"proto": "Deletable_0000000140D71550*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D71550* SkillPointUsed_SkillUpdateDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SkillPointUsed_SkillUpdateDetails_reflection_;"
 },
 "0x0000000141F64D50": {
 "name": "g_0000000141F64D50",
@@ -64058,9 +64058,9 @@
 },
 "0x0000000141F64D60": {
 "name": "SkillPointUsed_reflection_",
-"proto": "Deletable_0000000140D71550*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D71550* SkillPointUsed_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SkillPointUsed_reflection_;"
 },
 "0x0000000141F64D68": {
 "name": "LobbyActivityChanged_reflection_",
@@ -64124,9 +64124,9 @@
 },
 "0x0000000141F64DB8": {
 "name": "QuestRewardUpdate_QuestRewardDetails_reflection_",
-"proto": "Deletable_0000000140D786C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D786C0* QuestRewardUpdate_QuestRewardDetails_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QuestRewardUpdate_QuestRewardDetails_reflection_;"
 },
 "0x0000000141F64DC0": {
 "name": "QuestRewardUpdate_descriptor_",
@@ -64142,9 +64142,9 @@
 },
 "0x0000000141F64DD0": {
 "name": "QuestRewardUpdate_reflection_",
-"proto": "Deletable_0000000140D786C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140D786C0* QuestRewardUpdate_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QuestRewardUpdate_reflection_;"
 },
 "0x0000000141F64DD8": {
 "name": "g_0000000141F64DD8",
@@ -64802,15 +64802,15 @@
 },
 "0x0000000141F66538": {
 "name": "AttributeFilter_reflection_",
-"proto": "Deletable_0000000141197260*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141197260* AttributeFilter_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeFilter_reflection_;"
 },
 "0x0000000141F66540": {
 "name": "Attribute_reflection_",
-"proto": "Deletable_0000000141197260*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141197260* Attribute_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Attribute_reflection_;"
 },
 "0x0000000141F66548": {
 "name": "g_0000000141F66548",
@@ -64820,9 +64820,9 @@
 },
 "0x0000000141F66550": {
 "name": "Variant_reflection_",
-"proto": "Deletable_0000000141197260*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141197260* Variant_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Variant_reflection_;"
 },
 "0x0000000141F66558": {
 "name": "Attribute_descriptor_",
@@ -65276,21 +65276,21 @@
 },
 "0x0000000141F667B0": {
 "name": "GetSessionStateRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSessionStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSessionStateRequest_reflection_;"
 },
 "0x0000000141F667B8": {
 "name": "GetSessionStateByBenefactorResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSessionStateByBenefactorResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSessionStateByBenefactorResponse_reflection_;"
 },
 "0x0000000141F667C0": {
 "name": "GetSessionStateByBenefactorRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSessionStateByBenefactorRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSessionStateByBenefactorRequest_reflection_;"
 },
 "0x0000000141F667C8": {
 "name": "DestroySessionRequest_descriptor_",
@@ -65300,9 +65300,9 @@
 },
 "0x0000000141F667D0": {
 "name": "SessionUpdatedNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionUpdatedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionUpdatedNotification_reflection_;"
 },
 "0x0000000141F667D8": {
 "name": "GetSignedSessionStateResponse_descriptor_",
@@ -65318,21 +65318,21 @@
 },
 "0x0000000141F667E8": {
 "name": "SessionDestroyedNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionDestroyedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionDestroyedNotification_reflection_;"
 },
 "0x0000000141F667F0": {
 "name": "RefreshSessionKeyResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* RefreshSessionKeyResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RefreshSessionKeyResponse_reflection_;"
 },
 "0x0000000141F667F8": {
 "name": "RefreshSessionKeyRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* RefreshSessionKeyRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RefreshSessionKeyRequest_reflection_;"
 },
 "0x0000000141F66800": {
 "name": "GetGameSessionInfoRequest_descriptor_",
@@ -65366,33 +65366,33 @@
 },
 "0x0000000141F66828": {
 "name": "GetSignedSessionStateRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSignedSessionStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedSessionStateRequest_reflection_;"
 },
 "0x0000000141F66830": {
 "name": "MarkSessionsAliveResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* MarkSessionsAliveResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MarkSessionsAliveResponse_reflection_;"
 },
 "0x0000000141F66838": {
 "name": "UpdateSessionRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* UpdateSessionRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateSessionRequest_reflection_;"
 },
 "0x0000000141F66840": {
 "name": "GetSessionStateResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSessionStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSessionStateResponse_reflection_;"
 },
 "0x0000000141F66848": {
 "name": "GetGameSessionInfoResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetGameSessionInfoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoResponse_reflection_;"
 },
 "0x0000000141F66850": {
 "name": "CreateSessionRequest_descriptor_",
@@ -65414,21 +65414,21 @@
 },
 "0x0000000141F66868": {
 "name": "DestroySessionRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* DestroySessionRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* DestroySessionRequest_reflection_;"
 },
 "0x0000000141F66870": {
 "name": "SessionGameTimeWarningNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionGameTimeWarningNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionGameTimeWarningNotification_reflection_;"
 },
 "0x0000000141F66878": {
 "name": "CreateSessionResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* CreateSessionResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateSessionResponse_reflection_;"
 },
 "0x0000000141F66880": {
 "name": "GetGameSessionInfoResponse_descriptor_",
@@ -65456,21 +65456,21 @@
 },
 "0x0000000141F668A0": {
 "name": "SessionCreatedNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionCreatedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionCreatedNotification_reflection_;"
 },
 "0x0000000141F668A8": {
 "name": "CreateSessionRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* CreateSessionRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateSessionRequest_reflection_;"
 },
 "0x0000000141F668B0": {
 "name": "SessionQueueUpdatedNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionQueueUpdatedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueUpdatedNotification_reflection_;"
 },
 "0x0000000141F668B8": {
 "name": "SessionQueueUpdatedNotification_descriptor_",
@@ -65492,15 +65492,15 @@
 },
 "0x0000000141F668D0": {
 "name": "MarkSessionsAliveRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* MarkSessionsAliveRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MarkSessionsAliveRequest_reflection_;"
 },
 "0x0000000141F668D8": {
 "name": "SessionQueueEndNotification_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* SessionQueueEndNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueEndNotification_reflection_;"
 },
 "0x0000000141F668E0": {
 "name": "CreateSessionResponse_descriptor_",
@@ -65528,15 +65528,15 @@
 },
 "0x0000000141F66900": {
 "name": "GetSignedSessionStateResponse_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetSignedSessionStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedSessionStateResponse_reflection_;"
 },
 "0x0000000141F66908": {
 "name": "GetGameSessionInfoRequest_reflection_",
-"proto": "Message_1411B64D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411B64D0* GetGameSessionInfoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoRequest_reflection_;"
 },
 "0x0000000141F66910": {
 "name": "ProcessTaskResponse_descriptor_",
@@ -65552,15 +65552,15 @@
 },
 "0x0000000141F66920": {
 "name": "GetAllValuesForAttributeResponse_reflection_",
-"proto": "Deletable_00000001411C31E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C31E0* GetAllValuesForAttributeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAllValuesForAttributeResponse_reflection_;"
 },
 "0x0000000141F66928": {
 "name": "GetAllValuesForAttributeRequest_reflection_",
-"proto": "Deletable_00000001411C31E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C31E0* GetAllValuesForAttributeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAllValuesForAttributeRequest_reflection_;"
 },
 "0x0000000141F66930": {
 "name": "g_0000000141F66930",
@@ -65570,9 +65570,9 @@
 },
 "0x0000000141F66938": {
 "name": "ProcessTaskRequest_reflection_",
-"proto": "Deletable_00000001411C31E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C31E0* ProcessTaskRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ProcessTaskRequest_reflection_;"
 },
 "0x0000000141F66940": {
 "name": "GetAllValuesForAttributeResponse_descriptor_",
@@ -65588,15 +65588,15 @@
 },
 "0x0000000141F66950": {
 "name": "ProcessTaskResponse_reflection_",
-"proto": "Deletable_00000001411C31E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C31E0* ProcessTaskResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ProcessTaskResponse_reflection_;"
 },
 "0x0000000141F66958": {
 "name": "EntityId_reflection_",
-"proto": "Deletable_00000001411C5270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C5270* EntityId_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EntityId_reflection_;"
 },
 "0x0000000141F66960": {
 "name": "EntityId_descriptor_",
@@ -65618,9 +65618,9 @@
 },
 "0x0000000141F66978": {
 "name": "Identity_reflection_",
-"proto": "Deletable_00000001411C5270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411C5270* Identity_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Identity_reflection_;"
 },
 "0x0000000141F66980": {
 "name": "AttributeFilter_descriptor_",
@@ -65630,9 +65630,9 @@
 },
 "0x0000000141F66988": {
 "name": "AttributeFilter_reflection_",
-"proto": "Default_1411ACBE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Default_1411ACBE0* AttributeFilter_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeFilter_reflection_;"
 },
 "0x0000000141F66990": {
 "name": "g_0000000141F66990",
@@ -65642,9 +65642,9 @@
 },
 "0x0000000141F66998": {
 "name": "Attribute_reflection_",
-"proto": "Default_1411ACBE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Default_1411ACBE0* Attribute_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Attribute_reflection_;"
 },
 "0x0000000141F669A0": {
 "name": "g_0000000141F669A0",
@@ -65654,9 +65654,9 @@
 },
 "0x0000000141F669A8": {
 "name": "Variant_reflection_",
-"proto": "Default_1411ACBE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Default_1411ACBE0* Variant_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Variant_reflection_;"
 },
 "0x0000000141F669B0": {
 "name": "Attribute_descriptor_",
@@ -65672,15 +65672,15 @@
 },
 "0x0000000141F669C0": {
 "name": "LogonResult_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* LogonResult_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonResult_reflection_;"
 },
 "0x0000000141F669C8": {
 "name": "VersionInfo_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* VersionInfo_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* VersionInfo_reflection_;"
 },
 "0x0000000141F669D0": {
 "name": "VersionInfo_descriptor_",
@@ -65690,15 +65690,15 @@
 },
 "0x0000000141F669D8": {
 "name": "GenerateWebCredentialsResponse_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* GenerateWebCredentialsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GenerateWebCredentialsResponse_reflection_;"
 },
 "0x0000000141F669E0": {
 "name": "ServerStateChangeRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* ServerStateChangeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ServerStateChangeRequest_reflection_;"
 },
 "0x0000000141F669E8": {
 "name": "GenerateWebCredentialsRequest_descriptor_",
@@ -65708,9 +65708,9 @@
 },
 "0x0000000141F669F0": {
 "name": "LogonQueueUpdateRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* LogonQueueUpdateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueUpdateRequest_reflection_;"
 },
 "0x0000000141F669F8": {
 "name": "g_0000000141F669F8",
@@ -65726,9 +65726,9 @@
 },
 "0x0000000141F66A08": {
 "name": "GenerateWebCredentialsRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* GenerateWebCredentialsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GenerateWebCredentialsRequest_reflection_;"
 },
 "0x0000000141F66A10": {
 "name": "ServerStateChangeRequest_descriptor_",
@@ -65756,9 +65756,9 @@
 },
 "0x0000000141F66A30": {
 "name": "VersionInfoNotification_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* VersionInfoNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* VersionInfoNotification_reflection_;"
 },
 "0x0000000141F66A38": {
 "name": "LogonUpdateRequest_descriptor_",
@@ -65768,9 +65768,9 @@
 },
 "0x0000000141F66A40": {
 "name": "LogonUpdateRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* LogonUpdateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonUpdateRequest_reflection_;"
 },
 "0x0000000141F66A48": {
 "name": "GenerateWebCredentialsResponse_descriptor_",
@@ -65780,9 +65780,9 @@
 },
 "0x0000000141F66A50": {
 "name": "LogonRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* LogonRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonRequest_reflection_;"
 },
 "0x0000000141F66A58": {
 "name": "LogonResult_descriptor_",
@@ -65792,9 +65792,9 @@
 },
 "0x0000000141F66A60": {
 "name": "VerifyWebCredentialsRequest_reflection_",
-"proto": "Message_1411C9820*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_1411C9820* VerifyWebCredentialsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* VerifyWebCredentialsRequest_reflection_;"
 },
 "0x0000000141F66A68": {
 "name": "AcceptInvitationOptions_descriptor_",
@@ -65972,9 +65972,9 @@
 },
 "0x0000000141F66B50": {
 "name": "RecentPlayerRemovedAssignment_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* RecentPlayerRemovedAssignment_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayerRemovedAssignment_reflection_;"
 },
 "0x0000000141F66B58": {
 "name": "ClearRecentPlayersOptions_descriptor_",
@@ -65990,9 +65990,9 @@
 },
 "0x0000000141F66B68": {
 "name": "ClearRecentPlayersOptions_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* ClearRecentPlayersOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ClearRecentPlayersOptions_reflection_;"
 },
 "0x0000000141F66B70": {
 "name": "g_0000000141F66B70",
@@ -66002,9 +66002,9 @@
 },
 "0x0000000141F66B78": {
 "name": "RecentPlayer_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* RecentPlayer_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayer_reflection_;"
 },
 "0x0000000141F66B80": {
 "name": "RecentPlayersState_descriptor_",
@@ -66020,9 +66020,9 @@
 },
 "0x0000000141F66B90": {
 "name": "RecentPlayerOptions_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* RecentPlayerOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayerOptions_reflection_;"
 },
 "0x0000000141F66B98": {
 "name": "AddRecentPlayersOptions_descriptor_",
@@ -66032,15 +66032,15 @@
 },
 "0x0000000141F66BA0": {
 "name": "AddRecentPlayersOptions_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* AddRecentPlayersOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AddRecentPlayersOptions_reflection_;"
 },
 "0x0000000141F66BA8": {
 "name": "RecentPlayersState_reflection_",
-"proto": "Deletable_00000001411D92D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411D92D0* RecentPlayersState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayersState_reflection_;"
 },
 "0x0000000141F66BB0": {
 "name": "AttributeChangedNotification_descriptor_",
@@ -66524,9 +66524,9 @@
 },
 "0x0000000141F66E30": {
 "name": "SubscribeResponse_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* SubscribeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResponse_reflection_;"
 },
 "0x0000000141F66E38": {
 "name": "SubscribeResponse_descriptor_",
@@ -66536,9 +66536,9 @@
 },
 "0x0000000141F66E40": {
 "name": "GetStateResponse_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* GetStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateResponse_reflection_;"
 },
 "0x0000000141F66E48": {
 "name": "ChannelRemovedNotification_descriptor_",
@@ -66560,27 +66560,27 @@
 },
 "0x0000000141F66E60": {
 "name": "GetStateRequest_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* GetStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateRequest_reflection_;"
 },
 "0x0000000141F66E68": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F66E70": {
 "name": "ChannelRemovedNotification_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* ChannelRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelRemovedNotification_reflection_;"
 },
 "0x0000000141F66E78": {
 "name": "ReceivedInvitationRemovedNotification_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* ReceivedInvitationRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ReceivedInvitationRemovedNotification_reflection_;"
 },
 "0x0000000141F66E80": {
 "name": "SubscribeRequest_descriptor_",
@@ -66596,9 +66596,9 @@
 },
 "0x0000000141F66E90": {
 "name": "ChannelAddedNotification_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* ChannelAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelAddedNotification_reflection_;"
 },
 "0x0000000141F66E98": {
 "name": "GetStateResponse_descriptor_",
@@ -66608,15 +66608,15 @@
 },
 "0x0000000141F66EA0": {
 "name": "SubscribeRequest_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F66EA8": {
 "name": "ReceivedInvitationAddedNotification_reflection_",
-"proto": "D2Object140C60CC0Strc*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern D2Object140C60CC0Strc* ReceivedInvitationAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ReceivedInvitationAddedNotification_reflection_;"
 },
 "0x0000000141F66EB0": {
 "name": "AdvanceViewTimeNotification_descriptor_",
@@ -66638,9 +66638,9 @@
 },
 "0x0000000141F66EC8": {
 "name": "WhisperNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* WhisperNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperNotification_reflection_;"
 },
 "0x0000000141F66ED0": {
 "name": "g_0000000141F66ED0",
@@ -66650,21 +66650,21 @@
 },
 "0x0000000141F66ED8": {
 "name": "TypingIndicatorNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* TypingIndicatorNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* TypingIndicatorNotification_reflection_;"
 },
 "0x0000000141F66EE0": {
 "name": "WhisperUpdatedNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* WhisperUpdatedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperUpdatedNotification_reflection_;"
 },
 "0x0000000141F66EE8": {
 "name": "AdvanceClearTimeNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* AdvanceClearTimeNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AdvanceClearTimeNotification_reflection_;"
 },
 "0x0000000141F66EF0": {
 "name": "AdvanceClearTimeNotification_descriptor_",
@@ -66674,9 +66674,9 @@
 },
 "0x0000000141F66EF8": {
 "name": "AdvanceViewTimeNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AdvanceViewTimeNotification_reflection_;"
 },
 "0x0000000141F66F00": {
 "name": "WhisperUpdatedNotification_descriptor_",
@@ -66692,9 +66692,9 @@
 },
 "0x0000000141F66F10": {
 "name": "WhisperEchoNotification_reflection_",
-"proto": "Deletable_00000001411FEE30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001411FEE30* WhisperEchoNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperEchoNotification_reflection_;"
 },
 "0x0000000141F66F18": {
 "name": "Whisper_descriptor_",
@@ -66710,21 +66710,21 @@
 },
 "0x0000000141F66F28": {
 "name": "Whisper_reflection_",
-"proto": "Deletable_0000000141202AD0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141202AD0* Whisper_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Whisper_reflection_;"
 },
 "0x0000000141F66F30": {
 "name": "WhisperView_reflection_",
-"proto": "Deletable_0000000141202AD0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141202AD0* WhisperView_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WhisperView_reflection_;"
 },
 "0x0000000141F66F38": {
 "name": "SendOptions_reflection_",
-"proto": "Deletable_0000000141202AD0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141202AD0* SendOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendOptions_reflection_;"
 },
 "0x0000000141F66F40": {
 "name": "WhisperView_descriptor_",
@@ -66746,9 +66746,9 @@
 },
 "0x0000000141F66F58": {
 "name": "Rank_reflection_",
-"proto": "Deletable_0000000141206130*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141206130* Rank_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Rank_reflection_;"
 },
 "0x0000000141F66F60": {
 "name": "g_0000000141F66F60",
@@ -66764,9 +66764,9 @@
 },
 "0x0000000141F66F70": {
 "name": "Score_reflection_",
-"proto": "Deletable_0000000141206130*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141206130* Score_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Score_reflection_;"
 },
 "0x0000000141F66F78": {
 "name": "g_0000000141F66F78",
@@ -66800,27 +66800,27 @@
 },
 "0x0000000141F66FA0": {
 "name": "GetAccountPlatformRestrictionsRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountPlatformRestrictionsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountPlatformRestrictionsRequest_reflection_;"
 },
 "0x0000000141F66FA8": {
 "name": "GameAccountFlagUpdateRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GameAccountFlagUpdateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountFlagUpdateRequest_reflection_;"
 },
 "0x0000000141F66FB0": {
 "name": "GameAccountSessionNotification_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GameAccountSessionNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountSessionNotification_reflection_;"
 },
 "0x0000000141F66FB8": {
 "name": "GetAccountStateResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountStateResponse_reflection_;"
 },
 "0x0000000141F66FC0": {
 "name": "GetAccountInfoResponse_descriptor_",
@@ -66830,15 +66830,15 @@
 },
 "0x0000000141F66FC8": {
 "name": "ResolveAccountRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* ResolveAccountRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ResolveAccountRequest_reflection_;"
 },
 "0x0000000141F66FD0": {
 "name": "ResolveAccountResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* ResolveAccountResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ResolveAccountResponse_reflection_;"
 },
 "0x0000000141F66FD8": {
 "name": "GetGameAccountStateRequest_descriptor_",
@@ -66848,9 +66848,9 @@
 },
 "0x0000000141F66FE0": {
 "name": "GetAccountInfoRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountInfoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountInfoRequest_reflection_;"
 },
 "0x0000000141F66FE8": {
 "name": "GetGameSessionInfoRequest_descriptor_",
@@ -66866,15 +66866,15 @@
 },
 "0x0000000141F66FF8": {
 "name": "SubscriptionUpdateRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* SubscriptionUpdateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscriptionUpdateRequest_reflection_;"
 },
 "0x0000000141F67000": {
 "name": "GetGameAccountStateResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameAccountStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameAccountStateResponse_reflection_;"
 },
 "0x0000000141F67008": {
 "name": "GetCAISInfoRequest_descriptor_",
@@ -66896,9 +66896,9 @@
 },
 "0x0000000141F67020": {
 "name": "GetGameSessionInfoResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameSessionInfoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoResponse_reflection_;"
 },
 "0x0000000141F67028": {
 "name": "g_0000000141F67028",
@@ -66926,9 +66926,9 @@
 },
 "0x0000000141F67048": {
 "name": "GetGameTimeRemainingInfoResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameTimeRemainingInfoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameTimeRemainingInfoResponse_reflection_;"
 },
 "0x0000000141F67050": {
 "name": "GetGameTimeRemainingInfoResponse_descriptor_",
@@ -66944,15 +66944,15 @@
 },
 "0x0000000141F67060": {
 "name": "GetCAISInfoResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetCAISInfoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetCAISInfoResponse_reflection_;"
 },
 "0x0000000141F67068": {
 "name": "GetAccountPlatformRestrictionsResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountPlatformRestrictionsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountPlatformRestrictionsResponse_reflection_;"
 },
 "0x0000000141F67070": {
 "name": "GetAuthorizedDataRequest_descriptor_",
@@ -66968,9 +66968,9 @@
 },
 "0x0000000141F67080": {
 "name": "GameAccountStateNotification_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GameAccountStateNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountStateNotification_reflection_;"
 },
 "0x0000000141F67088": {
 "name": "GetAccountPlatformRestrictionsResponse_descriptor_",
@@ -66980,9 +66980,9 @@
 },
 "0x0000000141F67090": {
 "name": "SubscriptionUpdateResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* SubscriptionUpdateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscriptionUpdateResponse_reflection_;"
 },
 "0x0000000141F67098": {
 "name": "AccountStateNotification_descriptor_",
@@ -67022,33 +67022,33 @@
 },
 "0x0000000141F670C8": {
 "name": "GetSignedAccountStateRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetSignedAccountStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedAccountStateRequest_reflection_;"
 },
 "0x0000000141F670D0": {
 "name": "GetSignedAccountStateResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetSignedAccountStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedAccountStateResponse_reflection_;"
 },
 "0x0000000141F670D8": {
 "name": "GameAccountNotification_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GameAccountNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountNotification_reflection_;"
 },
 "0x0000000141F670E0": {
 "name": "GetAuthorizedDataRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAuthorizedDataRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAuthorizedDataRequest_reflection_;"
 },
 "0x0000000141F670E8": {
 "name": "GetAuthorizedDataResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAuthorizedDataResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAuthorizedDataResponse_reflection_;"
 },
 "0x0000000141F670F0": {
 "name": "GetLicensesResponse_descriptor_",
@@ -67058,9 +67058,9 @@
 },
 "0x0000000141F670F8": {
 "name": "GetAccountInfoResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountInfoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountInfoResponse_reflection_;"
 },
 "0x0000000141F67100": {
 "name": "GetSignedAccountStateResponse_descriptor_",
@@ -67076,15 +67076,15 @@
 },
 "0x0000000141F67110": {
 "name": "GetLicensesRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetLicensesRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetLicensesRequest_reflection_;"
 },
 "0x0000000141F67118": {
 "name": "GetLicensesResponse_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetLicensesResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetLicensesResponse_reflection_;"
 },
 "0x0000000141F67120": {
 "name": "GetAccountStateResponse_descriptor_",
@@ -67094,9 +67094,9 @@
 },
 "0x0000000141F67128": {
 "name": "GetAccountStateRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetAccountStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountStateRequest_reflection_;"
 },
 "0x0000000141F67130": {
 "name": "GameAccountNotification_descriptor_",
@@ -67106,15 +67106,15 @@
 },
 "0x0000000141F67138": {
 "name": "GetGameTimeRemainingInfoRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameTimeRemainingInfoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameTimeRemainingInfoRequest_reflection_;"
 },
 "0x0000000141F67140": {
 "name": "GetCAISInfoRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetCAISInfoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetCAISInfoRequest_reflection_;"
 },
 "0x0000000141F67148": {
 "name": "GetLicensesRequest_descriptor_",
@@ -67124,21 +67124,21 @@
 },
 "0x0000000141F67150": {
 "name": "AccountStateNotification_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* AccountStateNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AccountStateNotification_reflection_;"
 },
 "0x0000000141F67158": {
 "name": "GetGameAccountStateRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameAccountStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameAccountStateRequest_reflection_;"
 },
 "0x0000000141F67160": {
 "name": "GetGameSessionInfoRequest_reflection_",
-"proto": "Message_14120D3D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14120D3D0* GetGameSessionInfoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoRequest_reflection_;"
 },
 "0x0000000141F67168": {
 "name": "UnsubscribeRequest_descriptor_",
@@ -67148,9 +67148,9 @@
 },
 "0x0000000141F67170": {
 "name": "BatchSubscribeResponse_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* BatchSubscribeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BatchSubscribeResponse_reflection_;"
 },
 "0x0000000141F67178": {
 "name": "BatchSubscribeRequest_descriptor_",
@@ -67172,9 +67172,9 @@
 },
 "0x0000000141F67190": {
 "name": "UpdateRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* UpdateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateRequest_reflection_;"
 },
 "0x0000000141F67198": {
 "name": "g_0000000141F67198",
@@ -67190,15 +67190,15 @@
 },
 "0x0000000141F671A8": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F671B0": {
 "name": "QueryRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* QueryRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QueryRequest_reflection_;"
 },
 "0x0000000141F671B8": {
 "name": "UpdateRequest_descriptor_",
@@ -67214,15 +67214,15 @@
 },
 "0x0000000141F671C8": {
 "name": "BatchUnsubscribeRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* BatchUnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BatchUnsubscribeRequest_reflection_;"
 },
 "0x0000000141F671D0": {
 "name": "BatchSubscribeRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* BatchSubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BatchSubscribeRequest_reflection_;"
 },
 "0x0000000141F671D8": {
 "name": "QueryResponse_descriptor_",
@@ -67232,9 +67232,9 @@
 },
 "0x0000000141F671E0": {
 "name": "QueryResponse_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* QueryResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* QueryResponse_reflection_;"
 },
 "0x0000000141F671E8": {
 "name": "SubscribeRequest_descriptor_",
@@ -67244,15 +67244,15 @@
 },
 "0x0000000141F671F0": {
 "name": "SubscribeRequest_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F671F8": {
 "name": "SubscribeResult_reflection_",
-"proto": "Deletable_000000014121D1E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014121D1E0* SubscribeResult_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResult_reflection_;"
 },
 "0x0000000141F67200": {
 "name": "GetTitleIconsResponse_descriptor_",
@@ -67262,9 +67262,9 @@
 },
 "0x0000000141F67208": {
 "name": "GetTitleIconsRequest_reflection_",
-"proto": "Deletable_0000000141223990*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141223990* GetTitleIconsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetTitleIconsRequest_reflection_;"
 },
 "0x0000000141F67210": {
 "name": "GetTitleIconsRequest_descriptor_",
@@ -67286,15 +67286,15 @@
 },
 "0x0000000141F67228": {
 "name": "GetTitleIconsResponse_reflection_",
-"proto": "Deletable_0000000141223990*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141223990* GetTitleIconsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetTitleIconsResponse_reflection_;"
 },
 "0x0000000141F67230": {
 "name": "ContentHandleRequest_reflection_",
-"proto": "Deletable_0000000141223990*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141223990* ContentHandleRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ContentHandleRequest_reflection_;"
 },
 "0x0000000141F67238": {
 "name": "g_0000000141F67238",
@@ -67310,9 +67310,9 @@
 },
 "0x0000000141F67248": {
 "name": "ContentHandle_reflection_",
-"proto": "Deletable_0000000141226A80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141226A80* ContentHandle_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ContentHandle_reflection_;"
 },
 "0x0000000141F67250": {
 "name": "ContentHandle_descriptor_",
@@ -67322,21 +67322,21 @@
 },
 "0x0000000141F67258": {
 "name": "TitleIconContentHandle_reflection_",
-"proto": "Deletable_0000000141226A80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141226A80* TitleIconContentHandle_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* TitleIconContentHandle_reflection_;"
 },
 "0x0000000141F67260": {
 "name": "BlockListState_reflection_",
-"proto": "Deletable_00000001412290C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412290C0* BlockListState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockListState_reflection_;"
 },
 "0x0000000141F67268": {
 "name": "UnblockPlayerAssignment_reflection_",
-"proto": "Deletable_00000001412290C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412290C0* UnblockPlayerAssignment_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnblockPlayerAssignment_reflection_;"
 },
 "0x0000000141F67270": {
 "name": "BlockedPlayer_descriptor_",
@@ -67364,15 +67364,15 @@
 },
 "0x0000000141F67290": {
 "name": "BlockedPlayer_reflection_",
-"proto": "Deletable_00000001412290C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412290C0* BlockedPlayer_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockedPlayer_reflection_;"
 },
 "0x0000000141F67298": {
 "name": "BlockPlayerOptions_reflection_",
-"proto": "Deletable_00000001412290C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412290C0* BlockPlayerOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockPlayerOptions_reflection_;"
 },
 "0x0000000141F672A0": {
 "name": "UnblockPlayerAssignment_descriptor_",
@@ -67382,9 +67382,9 @@
 },
 "0x0000000141F672A8": {
 "name": "UnblockPlayerOptions_reflection_",
-"proto": "Deletable_00000001412290C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412290C0* UnblockPlayerOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnblockPlayerOptions_reflection_;"
 },
 "0x0000000141F672B0": {
 "name": "BlockListState_descriptor_",
@@ -67400,9 +67400,9 @@
 },
 "0x0000000141F672C0": {
 "name": "SubscribeResponse_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* SubscribeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResponse_reflection_;"
 },
 "0x0000000141F672C8": {
 "name": "UnblockPlayerRequest_descriptor_",
@@ -67418,9 +67418,9 @@
 },
 "0x0000000141F672D8": {
 "name": "GetStateResponse_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* GetStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateResponse_reflection_;"
 },
 "0x0000000141F672E0": {
 "name": "BlockPlayerRequest_descriptor_",
@@ -67442,27 +67442,27 @@
 },
 "0x0000000141F672F8": {
 "name": "BlockPlayerRequest_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* BlockPlayerRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockPlayerRequest_reflection_;"
 },
 "0x0000000141F67300": {
 "name": "GetStateRequest_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* GetStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateRequest_reflection_;"
 },
 "0x0000000141F67308": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F67310": {
 "name": "UnblockPlayerRequest_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* UnblockPlayerRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnblockPlayerRequest_reflection_;"
 },
 "0x0000000141F67318": {
 "name": "SubscribeRequest_descriptor_",
@@ -67478,9 +67478,9 @@
 },
 "0x0000000141F67328": {
 "name": "SubscribeRequest_reflection_",
-"proto": "Deletable_000000014122BDE0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014122BDE0* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F67330": {
 "name": "ChannelRole_descriptor_",
@@ -67502,15 +67502,15 @@
 },
 "0x0000000141F67348": {
 "name": "ChannelRole_reflection_",
-"proto": "Deletable_0000000141236740*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141236740* ChannelRole_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelRole_reflection_;"
 },
 "0x0000000141F67350": {
 "name": "ChannelPrivilegeSet_reflection_",
-"proto": "Deletable_0000000141236740*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141236740* ChannelPrivilegeSet_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelPrivilegeSet_reflection_;"
 },
 "0x0000000141F67358": {
 "name": "ChannelRoleSet_descriptor_",
@@ -67520,21 +67520,21 @@
 },
 "0x0000000141F67360": {
 "name": "ChannelRoleSet_reflection_",
-"proto": "Deletable_0000000141236740*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141236740* ChannelRoleSet_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelRoleSet_reflection_;"
 },
 "0x0000000141F67368": {
 "name": "RevokeInvitationRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* RevokeInvitationRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RevokeInvitationRequest_reflection_;"
 },
 "0x0000000141F67370": {
 "name": "AcceptInvitationRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* AcceptInvitationRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AcceptInvitationRequest_reflection_;"
 },
 "0x0000000141F67378": {
 "name": "UnsubscribeRequest_descriptor_",
@@ -67556,21 +67556,21 @@
 },
 "0x0000000141F67390": {
 "name": "GetSentInvitationsResponse_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetSentInvitationsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSentInvitationsResponse_reflection_;"
 },
 "0x0000000141F67398": {
 "name": "RevokeAllInvitationsRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* RevokeAllInvitationsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RevokeAllInvitationsRequest_reflection_;"
 },
 "0x0000000141F673A0": {
 "name": "GetFriendsResponse_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetFriendsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetFriendsResponse_reflection_;"
 },
 "0x0000000141F673A8": {
 "name": "RemoveFriendRequest_descriptor_",
@@ -67580,9 +67580,9 @@
 },
 "0x0000000141F673B0": {
 "name": "RemoveFriendRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* RemoveFriendRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RemoveFriendRequest_reflection_;"
 },
 "0x0000000141F673B8": {
 "name": "IsFriendRequest_descriptor_",
@@ -67592,9 +67592,9 @@
 },
 "0x0000000141F673C0": {
 "name": "ViewFriendsResponse_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* ViewFriendsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ViewFriendsResponse_reflection_;"
 },
 "0x0000000141F673C8": {
 "name": "GetReceivedInvitationsRequest_descriptor_",
@@ -67610,9 +67610,9 @@
 },
 "0x0000000141F673D8": {
 "name": "SendInvitationRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* SendInvitationRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendInvitationRequest_reflection_;"
 },
 "0x0000000141F673E0": {
 "name": "g_0000000141F673E0",
@@ -67622,15 +67622,15 @@
 },
 "0x0000000141F673E8": {
 "name": "IgnoreInvitationRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* IgnoreInvitationRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* IgnoreInvitationRequest_reflection_;"
 },
 "0x0000000141F673F0": {
 "name": "GetSentInvitationsRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetSentInvitationsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSentInvitationsRequest_reflection_;"
 },
 "0x0000000141F673F8": {
 "name": "IsFriendResponse_descriptor_",
@@ -67640,9 +67640,9 @@
 },
 "0x0000000141F67400": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F67408": {
 "name": "GetReceivedInvitationsResponse_descriptor_",
@@ -67658,9 +67658,9 @@
 },
 "0x0000000141F67418": {
 "name": "UpdateFriendStateRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* UpdateFriendStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateFriendStateRequest_reflection_;"
 },
 "0x0000000141F67420": {
 "name": "ViewFriendsResponse_descriptor_",
@@ -67676,9 +67676,9 @@
 },
 "0x0000000141F67430": {
 "name": "IsFriendResponse_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* IsFriendResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* IsFriendResponse_reflection_;"
 },
 "0x0000000141F67438": {
 "name": "RevokeInvitationRequest_descriptor_",
@@ -67700,21 +67700,21 @@
 },
 "0x0000000141F67450": {
 "name": "GetReceivedInvitationsResponse_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetReceivedInvitationsResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetReceivedInvitationsResponse_reflection_;"
 },
 "0x0000000141F67458": {
 "name": "IsFriendRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* IsFriendRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* IsFriendRequest_reflection_;"
 },
 "0x0000000141F67460": {
 "name": "GetReceivedInvitationsRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetReceivedInvitationsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetReceivedInvitationsRequest_reflection_;"
 },
 "0x0000000141F67468": {
 "name": "SubscribeRequest_descriptor_",
@@ -67724,21 +67724,21 @@
 },
 "0x0000000141F67470": {
 "name": "SubscribeRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F67478": {
 "name": "GetFriendsRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* GetFriendsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetFriendsRequest_reflection_;"
 },
 "0x0000000141F67480": {
 "name": "ViewFriendsRequest_reflection_",
-"proto": "Message_14123C360*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_14123C360* ViewFriendsRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ViewFriendsRequest_reflection_;"
 },
 "0x0000000141F67488": {
 "name": "UpdateFriendStateRequest_descriptor_",
@@ -67766,15 +67766,15 @@
 },
 "0x0000000141F674A8": {
 "name": "SentInvitationRemovedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* SentInvitationRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SentInvitationRemovedNotification_reflection_;"
 },
 "0x0000000141F674B0": {
 "name": "UpdateFriendStateNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* UpdateFriendStateNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateFriendStateNotification_reflection_;"
 },
 "0x0000000141F674B8": {
 "name": "UpdateFriendStateNotification_descriptor_",
@@ -67808,15 +67808,15 @@
 },
 "0x0000000141F674E0": {
 "name": "ReceivedInvitationRemovedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* ReceivedInvitationRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ReceivedInvitationRemovedNotification_reflection_;"
 },
 "0x0000000141F674E8": {
 "name": "FriendRemovedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* FriendRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* FriendRemovedNotification_reflection_;"
 },
 "0x0000000141F674F0": {
 "name": "ReceivedInvitationRemovedNotification_descriptor_",
@@ -67826,21 +67826,21 @@
 },
 "0x0000000141F674F8": {
 "name": "FriendAddedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* FriendAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* FriendAddedNotification_reflection_;"
 },
 "0x0000000141F67500": {
 "name": "SentInvitationAddedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* SentInvitationAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SentInvitationAddedNotification_reflection_;"
 },
 "0x0000000141F67508": {
 "name": "ReceivedInvitationAddedNotification_reflection_",
-"proto": "Deletable_00000001412451C0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412451C0* ReceivedInvitationAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ReceivedInvitationAddedNotification_reflection_;"
 },
 "0x0000000141F67510": {
 "name": "SentInvitationRemovedNotification_descriptor_",
@@ -67934,9 +67934,9 @@
 },
 "0x0000000141F67588": {
 "name": "PublishRequest_reflection_",
-"proto": "Deletable_00000001412507B0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412507B0* PublishRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* PublishRequest_reflection_;"
 },
 "0x0000000141F67590": {
 "name": "g_0000000141F64C70",
@@ -67952,9 +67952,9 @@
 },
 "0x0000000141F675A0": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "Deletable_00000001412507B0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412507B0* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F675A8": {
 "name": "SubscribeRequest_descriptor_",
@@ -67964,9 +67964,9 @@
 },
 "0x0000000141F675B0": {
 "name": "SubscribeRequest_reflection_",
-"proto": "Deletable_00000001412507B0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412507B0* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F675B8": {
 "name": "TargetIdentity_descriptor_",
@@ -67976,15 +67976,15 @@
 },
 "0x0000000141F675C0": {
 "name": "TargetIdentity_reflection_",
-"proto": "Deletable_0000000141252C90*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141252C90* TargetIdentity_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* TargetIdentity_reflection_;"
 },
 "0x0000000141F675C8": {
 "name": "Subscription_reflection_",
-"proto": "Deletable_0000000141252C90*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141252C90* Subscription_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Subscription_reflection_;"
 },
 "0x0000000141F675D0": {
 "name": "g_0000000141F64C70",
@@ -68006,15 +68006,15 @@
 },
 "0x0000000141F675E8": {
 "name": "Target_reflection_",
-"proto": "Deletable_0000000141252C90*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141252C90* Target_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Target_reflection_;"
 },
 "0x0000000141F675F0": {
 "name": "Notification_reflection_",
-"proto": "Deletable_0000000141252C90*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141252C90* Notification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Notification_reflection_;"
 },
 "0x0000000141F675F8": {
 "name": "Notification_descriptor_",
@@ -68024,9 +68024,9 @@
 },
 "0x0000000141F67600": {
 "name": "GetEventOptions_reflection_",
-"proto": "Deletable_0000000141256830*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141256830* GetEventOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetEventOptions_reflection_;"
 },
 "0x0000000141F67608": {
 "name": "ViewMarker_descriptor_",
@@ -68048,9 +68048,9 @@
 },
 "0x0000000141F67620": {
 "name": "ViewMarker_reflection_",
-"proto": "Deletable_0000000141256830*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141256830* ViewMarker_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ViewMarker_reflection_;"
 },
 "0x0000000141F67628": {
 "name": "SendWhisperResponse_descriptor_",
@@ -68060,9 +68060,9 @@
 },
 "0x0000000141F67630": {
 "name": "SendWhisperResponse_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* SendWhisperResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendWhisperResponse_reflection_;"
 },
 "0x0000000141F67638": {
 "name": "AdvanceClearTimeRequest_descriptor_",
@@ -68084,15 +68084,15 @@
 },
 "0x0000000141F67650": {
 "name": "SubscribeResponse_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* SubscribeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResponse_reflection_;"
 },
 "0x0000000141F67658": {
 "name": "GetWhisperMessagesRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* GetWhisperMessagesRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetWhisperMessagesRequest_reflection_;"
 },
 "0x0000000141F67660": {
 "name": "GetWhisperMessagesResponse_descriptor_",
@@ -68108,9 +68108,9 @@
 },
 "0x0000000141F67670": {
 "name": "SetTypingIndicatorRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* SetTypingIndicatorRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SetTypingIndicatorRequest_reflection_;"
 },
 "0x0000000141F67678": {
 "name": "SetTypingIndicatorRequest_descriptor_",
@@ -68120,9 +68120,9 @@
 },
 "0x0000000141F67680": {
 "name": "SendWhisperRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* SendWhisperRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SendWhisperRequest_reflection_;"
 },
 "0x0000000141F67688": {
 "name": "g_0000000141F64C70",
@@ -68138,15 +68138,15 @@
 },
 "0x0000000141F67698": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F676A0": {
 "name": "AdvanceClearTimeRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* AdvanceClearTimeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AdvanceClearTimeRequest_reflection_;"
 },
 "0x0000000141F676A8": {
 "name": "AdvanceViewTimeRequest_descriptor_",
@@ -68162,21 +68162,21 @@
 },
 "0x0000000141F676B8": {
 "name": "SubscribeRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F676C0": {
 "name": "GetWhisperMessagesResponse_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* GetWhisperMessagesResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetWhisperMessagesResponse_reflection_;"
 },
 "0x0000000141F676C8": {
 "name": "AdvanceViewTimeRequest_reflection_",
-"proto": "SendWhisperResponse*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern SendWhisperResponse* AdvanceViewTimeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AdvanceViewTimeRequest_reflection_;"
 },
 "0x0000000141F676D0": {
 "name": "AddRecentPlayersRequest_descriptor_",
@@ -68192,9 +68192,9 @@
 },
 "0x0000000141F676E0": {
 "name": "SubscribeResponse_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* SubscribeResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeResponse_reflection_;"
 },
 "0x0000000141F676E8": {
 "name": "SubscribeResponse_descriptor_",
@@ -68204,9 +68204,9 @@
 },
 "0x0000000141F676F0": {
 "name": "GetStateResponse_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* GetStateResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateResponse_reflection_;"
 },
 "0x0000000141F676F8": {
 "name": "g_0000000141F64C70",
@@ -68228,21 +68228,21 @@
 },
 "0x0000000141F67710": {
 "name": "GetStateRequest_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* GetStateRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GetStateRequest_reflection_;"
 },
 "0x0000000141F67718": {
 "name": "UnsubscribeRequest_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* UnsubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;"
 },
 "0x0000000141F67720": {
 "name": "ClearRecentPlayersRequest_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* ClearRecentPlayersRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ClearRecentPlayersRequest_reflection_;"
 },
 "0x0000000141F67728": {
 "name": "SubscribeRequest_descriptor_",
@@ -68258,27 +68258,27 @@
 },
 "0x0000000141F67738": {
 "name": "SubscribeRequest_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* SubscribeRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeRequest_reflection_;"
 },
 "0x0000000141F67740": {
 "name": "AddRecentPlayersRequest_reflection_",
-"proto": "Deletable_000000014125F150*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014125F150* AddRecentPlayersRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* AddRecentPlayersRequest_reflection_;"
 },
 "0x0000000141F67748": {
 "name": "MemberRoleChangedNotification_reflection_",
-"proto": "Deletable_0000000141262E60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141262E60* MemberRoleChangedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRoleChangedNotification_reflection_;"
 },
 "0x0000000141F67750": {
 "name": "MemberStateChangedNotification_reflection_",
-"proto": "Deletable_0000000141262E60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141262E60* MemberStateChangedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberStateChangedNotification_reflection_;"
 },
 "0x0000000141F67758": {
 "name": "MemberRoleChangedNotification_descriptor_",
@@ -68288,9 +68288,9 @@
 },
 "0x0000000141F67760": {
 "name": "ChannelStateChangedNotification_reflection_",
-"proto": "Deletable_0000000141262E60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141262E60* ChannelStateChangedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateChangedNotification_reflection_;"
 },
 "0x0000000141F67768": {
 "name": "g_0000000141F64C70",
@@ -68300,15 +68300,15 @@
 },
 "0x0000000141F67770": {
 "name": "MemberRemovedNotification_reflection_",
-"proto": "Deletable_0000000141262E60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141262E60* MemberRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberRemovedNotification_reflection_;"
 },
 "0x0000000141F67778": {
 "name": "MemberAddedNotification_reflection_",
-"proto": "Deletable_0000000141262E60*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141262E60* MemberAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberAddedNotification_reflection_;"
 },
 "0x0000000141F67780": {
 "name": "MemberAddedNotification_descriptor_",
@@ -68348,9 +68348,9 @@
 },
 "0x0000000141F677B0": {
 "name": "RPCMethodConfig_reflection_",
-"proto": "Deletable_0000000141266DA0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141266DA0* RPCMethodConfig_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RPCMethodConfig_reflection_;"
 },
 "0x0000000141F677B8": {
 "name": "RPCMeterConfig_descriptor_",
@@ -68360,15 +68360,15 @@
 },
 "0x0000000141F677C0": {
 "name": "RPCMeterConfig_reflection_",
-"proto": "Deletable_0000000141266DA0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141266DA0* RPCMeterConfig_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RPCMeterConfig_reflection_;"
 },
 "0x0000000141F677C8": {
 "name": "ErrorInfo_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* ErrorInfo_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ErrorInfo_reflection_;"
 },
 "0x0000000141F677D0": {
 "name": "Header_descriptor_",
@@ -68378,9 +68378,9 @@
 },
 "0x0000000141F677D8": {
 "name": "NO_RESPONSE_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* NO_RESPONSE_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* NO_RESPONSE_reflection_;"
 },
 "0x0000000141F677E0": {
 "name": "NO_RESPONSE_descriptor_",
@@ -68396,9 +68396,9 @@
 },
 "0x0000000141F677F0": {
 "name": "ProcessId_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* ProcessId_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ProcessId_reflection_;"
 },
 "0x0000000141F677F8": {
 "name": "g_0000000141F64C70",
@@ -68432,27 +68432,27 @@
 },
 "0x0000000141F67820": {
 "name": "ObjectAddress_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* ObjectAddress_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ObjectAddress_reflection_;"
 },
 "0x0000000141F67828": {
 "name": "FanoutTarget_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* FanoutTarget_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* FanoutTarget_reflection_;"
 },
 "0x0000000141F67830": {
 "name": "NoData_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* NoData_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* NoData_reflection_;"
 },
 "0x0000000141F67838": {
 "name": "Address_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* Address_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Address_reflection_;"
 },
 "0x0000000141F67840": {
 "name": "FanoutTarget_descriptor_",
@@ -68462,9 +68462,9 @@
 },
 "0x0000000141F67848": {
 "name": "Header_reflection_",
-"proto": "Deletable_000000014126A160*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014126A160* Header_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Header_reflection_;"
 },
 "0x0000000141F67850": {
 "name": "ChannelId_descriptor_",
@@ -68474,9 +68474,9 @@
 },
 "0x0000000141F67858": {
 "name": "ChannelId_reflection_",
-"proto": "Holder*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Holder* ChannelId_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelId_reflection_;"
 },
 "0x0000000141F67860": {
 "name": "g_0000000141F64C70",
@@ -68486,9 +68486,9 @@
 },
 "0x0000000141F67868": {
 "name": "BindRequest_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* BindRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BindRequest_reflection_;"
 },
 "0x0000000141F67870": {
 "name": "EchoResponse_descriptor_",
@@ -68504,9 +68504,9 @@
 },
 "0x0000000141F67880": {
 "name": "EchoRequest_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* EchoRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EchoRequest_reflection_;"
 },
 "0x0000000141F67888": {
 "name": "BoundService_descriptor_",
@@ -68516,9 +68516,9 @@
 },
 "0x0000000141F67890": {
 "name": "EchoResponse_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* EchoResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EchoResponse_reflection_;"
 },
 "0x0000000141F67898": {
 "name": "DisconnectRequest_descriptor_",
@@ -68528,9 +68528,9 @@
 },
 "0x0000000141F678A0": {
 "name": "DisconnectRequest_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* DisconnectRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* DisconnectRequest_reflection_;"
 },
 "0x0000000141F678A8": {
 "name": "ConnectRequest_descriptor_",
@@ -68552,27 +68552,27 @@
 },
 "0x0000000141F678C0": {
 "name": "ClientSdkVersionInfo_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* ClientSdkVersionInfo_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ClientSdkVersionInfo_reflection_;"
 },
 "0x0000000141F678C8": {
 "name": "BoundService_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* BoundService_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BoundService_reflection_;"
 },
 "0x0000000141F678D0": {
 "name": "DisconnectNotification_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* DisconnectNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* DisconnectNotification_reflection_;"
 },
 "0x0000000141F678D8": {
 "name": "ConnectRequest_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* ConnectRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectRequest_reflection_;"
 },
 "0x0000000141F678E0": {
 "name": "ConnectionMeteringContentHandles_descriptor_",
@@ -68588,9 +68588,9 @@
 },
 "0x0000000141F678F0": {
 "name": "BindResponse_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* BindResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BindResponse_reflection_;"
 },
 "0x0000000141F678F8": {
 "name": "EchoRequest_descriptor_",
@@ -68606,9 +68606,9 @@
 },
 "0x0000000141F67908": {
 "name": "EncryptRequest_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* EncryptRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EncryptRequest_reflection_;"
 },
 "0x0000000141F67910": {
 "name": "BindResponse_descriptor_",
@@ -68624,15 +68624,15 @@
 },
 "0x0000000141F67920": {
 "name": "ConnectionMeteringContentHandles_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* ConnectionMeteringContentHandles_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectionMeteringContentHandles_reflection_;"
 },
 "0x0000000141F67928": {
 "name": "ConnectResponse_reflection_",
-"proto": "Message_141272D20*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Message_141272D20* ConnectResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ConnectResponse_reflection_;"
 },
 "0x0000000141F67930": {
 "name": "GameAccountHandle_descriptor_",
@@ -68648,9 +68648,9 @@
 },
 "0x0000000141F67940": {
 "name": "GameAccountHandle_reflection_",
-"proto": "Object_000000014127A9E0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_000000014127A9E0* GameAccountHandle_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GameAccountHandle_reflection_;"
 },
 "0x0000000141F67948": {
 "name": "SessionConstraint_reflection_",
@@ -68810,15 +68810,15 @@
 },
 "0x0000000141F67A18": {
 "name": "WordFilters_reflection_",
-"proto": "Deletable_0000000141282EF0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141282EF0* WordFilters_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WordFilters_reflection_;"
 },
 "0x0000000141F67A20": {
 "name": "WordFilter_reflection_",
-"proto": "Deletable_0000000141282EF0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141282EF0* WordFilter_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* WordFilter_reflection_;"
 },
 "0x0000000141F67A28": {
 "name": "WordFilter_descriptor_",
@@ -68828,9 +68828,9 @@
 },
 "0x0000000141F67A30": {
 "name": "GenerateAuthTokenResponse_reflection_",
-"proto": "Deletable_0000000141286370*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141286370* GenerateAuthTokenResponse_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GenerateAuthTokenResponse_reflection_;"
 },
 "0x0000000141F67A38": {
 "name": "VerifyAuthTokenRequest_descriptor_",
@@ -68840,9 +68840,9 @@
 },
 "0x0000000141F67A40": {
 "name": "VerifyAuthTokenRequest_reflection_",
-"proto": "Deletable_0000000141286370*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141286370* VerifyAuthTokenRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* VerifyAuthTokenRequest_reflection_;"
 },
 "0x0000000141F67A48": {
 "name": "g_0000000141F64C70",
@@ -68858,9 +68858,9 @@
 },
 "0x0000000141F67A58": {
 "name": "GenerateAuthTokenRequest_reflection_",
-"proto": "Deletable_0000000141286370*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141286370* GenerateAuthTokenRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* GenerateAuthTokenRequest_reflection_;"
 },
 "0x0000000141F67A60": {
 "name": "LogonRequest_descriptor_",
@@ -68876,9 +68876,9 @@
 },
 "0x0000000141F67A70": {
 "name": "LogonRequest_reflection_",
-"proto": "Deletable_0000000141286370*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000141286370* LogonRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonRequest_reflection_;"
 },
 "0x0000000141F67A78": {
 "name": "g_0000000141F67A78",
@@ -68894,9 +68894,9 @@
 },
 "0x0000000141F67A88": {
 "name": "LogonOptions_reflection_",
-"proto": "Deletable_141288440*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_141288440* LogonOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonOptions_reflection_;"
 },
 "0x0000000141F67A90": {
 "name": "g_0000000141F64C70",
@@ -68906,15 +68906,15 @@
 },
 "0x0000000141F67A98": {
 "name": "LogonQueueState_reflection_",
-"proto": "Deletable_141288440*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_141288440* LogonQueueState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueState_reflection_;"
 },
 "0x0000000141F67AA0": {
 "name": "LogonRecord_reflection_",
-"proto": "Deletable_141288440*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_141288440* LogonRecord_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonRecord_reflection_;"
 },
 "0x0000000141F67AA8": {
 "name": "LogonOptions_descriptor_",
@@ -68942,15 +68942,15 @@
 },
 "0x0000000141F67AC8": {
 "name": "ExternalChallengeNotification_reflection_",
-"proto": "Deletable_000000014128B270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014128B270* ExternalChallengeNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ExternalChallengeNotification_reflection_;"
 },
 "0x0000000141F67AD0": {
 "name": "LogonQueueUpdateNotification_reflection_",
-"proto": "Deletable_000000014128B270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014128B270* LogonQueueUpdateNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueueUpdateNotification_reflection_;"
 },
 "0x0000000141F67AD8": {
 "name": "g_0000000141F64C70",
@@ -68960,9 +68960,9 @@
 },
 "0x0000000141F67AE0": {
 "name": "LogonCompleteNotification_reflection_",
-"proto": "Deletable_000000014128B270*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_000000014128B270* LogonCompleteNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonCompleteNotification_reflection_;"
 },
 "0x0000000141F67AE8": {
 "name": "LogonQueueUpdateNotification_descriptor_",
@@ -69104,9 +69104,9 @@
 },
 "0x0000000141F67BA0": {
 "name": "BGSMessageOptions_reflection_",
-"proto": "Deletable_1412BF2D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_1412BF2D0* BGSMessageOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSMessageOptions_reflection_;"
 },
 "0x0000000141F67BA8": {
 "name": "g_0000000141F64C70",
@@ -69320,9 +69320,9 @@
 },
 "0x0000000141F67CC0": {
 "name": "Invitation_reflection_",
-"proto": "Deletable_00000001412A4480*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A4480* Invitation_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Invitation_reflection_;"
 },
 "0x0000000141F67CC8": {
 "name": "g_0000000141F64C70",
@@ -69344,9 +69344,9 @@
 },
 "0x0000000141F67CE0": {
 "name": "InvitationParams_reflection_",
-"proto": "Deletable_00000001412A4480*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A4480* InvitationParams_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* InvitationParams_reflection_;"
 },
 "0x0000000141F67CE8": {
 "name": "MessageId_descriptor_",
@@ -69362,9 +69362,9 @@
 },
 "0x0000000141F67CF8": {
 "name": "MessageId_reflection_",
-"proto": "Object_00000001412A6370*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_00000001412A6370* MessageId_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MessageId_reflection_;"
 },
 "0x0000000141F67D00": {
 "name": "VoiceCredentials_descriptor_",
@@ -69374,9 +69374,9 @@
 },
 "0x0000000141F67D08": {
 "name": "VoiceCredentials_reflection_",
-"proto": "Object_00000001412A6D90*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_00000001412A6D90* VoiceCredentials_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* VoiceCredentials_reflection_;"
 },
 "0x0000000141F67D10": {
 "name": "g_0000000141F64C70",
@@ -69398,9 +69398,9 @@
 },
 "0x0000000141F67D28": {
 "name": "EmbedHTML_reflection_",
-"proto": "Deletable_00000001412A8600*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A8600* EmbedHTML_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EmbedHTML_reflection_;"
 },
 "0x0000000141F67D30": {
 "name": "Provider_descriptor_",
@@ -69416,21 +69416,21 @@
 },
 "0x0000000141F67D40": {
 "name": "Provider_reflection_",
-"proto": "Deletable_00000001412A8600*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A8600* Provider_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Provider_reflection_;"
 },
 "0x0000000141F67D48": {
 "name": "EmbedImage_reflection_",
-"proto": "Deletable_00000001412A8600*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A8600* EmbedImage_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EmbedImage_reflection_;"
 },
 "0x0000000141F67D50": {
 "name": "EmbedInfo_reflection_",
-"proto": "Deletable_00000001412A8600*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412A8600* EmbedInfo_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* EmbedInfo_reflection_;"
 },
 "0x0000000141F67D58": {
 "name": "EmbedHTML_descriptor_",
@@ -69452,9 +69452,9 @@
 },
 "0x0000000141F67D70": {
 "name": "Identity_reflection_",
-"proto": "Object_00000001412ABC80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_00000001412ABC80* Identity_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Identity_reflection_;"
 },
 "0x0000000141F67D78": {
 "name": "g_0000000141F64C70",
@@ -69464,9 +69464,9 @@
 },
 "0x0000000141F67D80": {
 "name": "SubscribeNotification_reflection_",
-"proto": "Deletable_00000001412AE070*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412AE070* SubscribeNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SubscribeNotification_reflection_;"
 },
 "0x0000000141F67D88": {
 "name": "SubscribeNotification_descriptor_",
@@ -69482,15 +69482,15 @@
 },
 "0x0000000141F67D98": {
 "name": "StateChangedNotification_reflection_",
-"proto": "Deletable_00000001412AE070*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412AE070* StateChangedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* StateChangedNotification_reflection_;"
 },
 "0x0000000141F67DA0": {
 "name": "BlockedPlayerRemovedNotification_reflection_",
-"proto": "Deletable_00000001412AFCC0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412AFCC0* BlockedPlayerRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockedPlayerRemovedNotification_reflection_;"
 },
 "0x0000000141F67DA8": {
 "name": "BlockedPlayerAddedNotification_descriptor_",
@@ -69500,9 +69500,9 @@
 },
 "0x0000000141F67DB0": {
 "name": "BlockedPlayerAddedNotification_reflection_",
-"proto": "Deletable_00000001412AFCC0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412AFCC0* BlockedPlayerAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BlockedPlayerAddedNotification_reflection_;"
 },
 "0x0000000141F67DB8": {
 "name": "g_0000000141F64C70",
@@ -69530,9 +69530,9 @@
 },
 "0x0000000141F67DD8": {
 "name": "RoleState_reflection_",
-"proto": "Deletable_00000001412B2F70*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B2F70* RoleState_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RoleState_reflection_;"
 },
 "0x0000000141F67DE0": {
 "name": "RoleState_descriptor_",
@@ -69542,9 +69542,9 @@
 },
 "0x0000000141F67DE8": {
 "name": "Role_reflection_",
-"proto": "Deletable_00000001412B2F70*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B2F70* Role_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* Role_reflection_;"
 },
 "0x0000000141F67DF0": {
 "name": "NotificationReceivedNotification_descriptor_",
@@ -69560,15 +69560,15 @@
 },
 "0x0000000141F67E00": {
 "name": "NotificationReceivedNotification_reflection_",
-"proto": "Object_00000001412B6780*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Object_00000001412B6780* NotificationReceivedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* NotificationReceivedNotification_reflection_;"
 },
 "0x0000000141F67E08": {
 "name": "RecentPlayersRemovedNotification_reflection_",
-"proto": "Deletable_00000001412B7F80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B7F80* RecentPlayersRemovedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayersRemovedNotification_reflection_;"
 },
 "0x0000000141F67E10": {
 "name": "g_0000000141F64C70",
@@ -69584,9 +69584,9 @@
 },
 "0x0000000141F67E20": {
 "name": "RecentPlayersAddedNotification_reflection_",
-"proto": "Deletable_00000001412B7F80*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B7F80* RecentPlayersAddedNotification_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* RecentPlayersAddedNotification_reflection_;"
 },
 "0x0000000141F67E28": {
 "name": "RecentPlayersAddedNotification_descriptor_",
@@ -69602,21 +69602,21 @@
 },
 "0x0000000141F67E38": {
 "name": "CreateChannelServerOptions_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* CreateChannelServerOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelServerOptions_reflection_;"
 },
 "0x0000000141F67E40": {
 "name": "ChannelStateOptions_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* ChannelStateOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateOptions_reflection_;"
 },
 "0x0000000141F67E48": {
 "name": "UpdateMemberStateOptions_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* UpdateMemberStateOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UpdateMemberStateOptions_reflection_;"
 },
 "0x0000000141F67E50": {
 "name": "UpdateMemberStateOptions_descriptor_",
@@ -69632,9 +69632,9 @@
 },
 "0x0000000141F67E60": {
 "name": "ChannelStateAssignment_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* ChannelStateAssignment_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelStateAssignment_reflection_;"
 },
 "0x0000000141F67E68": {
 "name": "MemberStateAssignment_descriptor_",
@@ -69644,9 +69644,9 @@
 },
 "0x0000000141F67E70": {
 "name": "MemberStateAssignment_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* MemberStateAssignment_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberStateAssignment_reflection_;"
 },
 "0x0000000141F67E78": {
 "name": "ChannelStateOptions_descriptor_",
@@ -69662,9 +69662,9 @@
 },
 "0x0000000141F67E88": {
 "name": "ActiveChannelDescription_reflection_",
-"proto": "Deletable_00000001412B9850*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412B9850* ActiveChannelDescription_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ActiveChannelDescription_reflection_;"
 },
 "0x0000000141F67E90": {
 "name": "CreateChannelServerOptions_descriptor_",
@@ -69692,21 +69692,21 @@
 },
 "0x0000000141F67EB0": {
 "name": "SDKServiceOptions_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* SDKServiceOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SDKServiceOptions_reflection_;"
 },
 "0x0000000141F67EB8": {
 "name": "BGSServiceOptions_reflection_",
-"proto": "Deletable_0000000140714120*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_0000000140714120* BGSServiceOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSServiceOptions_reflection_;"
 },
 "0x0000000141F67EC0": {
 "name": "BGSMethodOptions_reflection_",
-"proto": "Deletable_1412BF2D0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_1412BF2D0* BGSMethodOptions_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* BGSMethodOptions_reflection_;"
 },
 "0x0000000141F67EC8": {
 "name": "BGSMethodOptions_descriptor_",
@@ -69722,9 +69722,9 @@
 },
 "0x0000000141F67ED8": {
 "name": "ChallengeExternalResult_reflection_",
-"proto": "Deletable_00000001412C1B30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412C1B30* ChallengeExternalResult_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChallengeExternalResult_reflection_;"
 },
 "0x0000000141F67EE0": {
 "name": "g_0000000141F67EE0",
@@ -69740,9 +69740,9 @@
 },
 "0x0000000141F67EF0": {
 "name": "ChallengeExternalRequest_reflection_",
-"proto": "Deletable_00000001412C1B30*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412C1B30* ChallengeExternalRequest_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* ChallengeExternalRequest_reflection_;"
 },
 "0x0000000141F67EF8": {
 "name": "ChallengeExternalResult_descriptor_",
@@ -69752,9 +69752,9 @@
 },
 "0x0000000141F67F00": {
 "name": "FloatRange_reflection_",
-"proto": "Deletable_00000001412C2E70*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412C2E70* FloatRange_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* FloatRange_reflection_;"
 },
 "0x0000000141F67F08": {
 "name": "g_0000000141F67F08",
@@ -69764,9 +69764,9 @@
 },
 "0x0000000141F67F10": {
 "name": "UnsignedIntRange_reflection_",
-"proto": "Deletable_00000001412C2E70*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412C2E70* UnsignedIntRange_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsignedIntRange_reflection_;"
 },
 "0x0000000141F67F18": {
 "name": "UnsignedIntRange_descriptor_",
@@ -69782,9 +69782,9 @@
 },
 "0x0000000141F67F28": {
 "name": "SignedIntRange_reflection_",
-"proto": "Deletable_00000001412C2E70*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 3 unit(s)",
-"text": "extern Deletable_00000001412C2E70* SignedIntRange_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* SignedIntRange_reflection_;"
 },
 "0x0000000141F67F30": {
 "name": "SignedIntRange_descriptor_",
@@ -69884,15 +69884,15 @@
 },
 "0x0000000141F68410": {
 "name": "LimitedTimeEventModifier_reflection_",
-"proto": "Deletable_14141C5A0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_14141C5A0* LimitedTimeEventModifier_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventModifier_reflection_;"
 },
 "0x0000000141F68418": {
 "name": "LimitedTimeEventIntegerParam_reflection_",
-"proto": "Deletable_14141C5A0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_14141C5A0* LimitedTimeEventIntegerParam_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventIntegerParam_reflection_;"
 },
 "0x0000000141F68420": {
 "name": "g_0000000141F68420",
@@ -69902,9 +69902,9 @@
 },
 "0x0000000141F68428": {
 "name": "LimitedTimeEventStatus_reflection_",
-"proto": "Deletable_14141C5A0*",
+"proto": ":: const google :: protobuf :: internal :: GeneratedMessageReflection*",
 "source": "declarations in 2 unit(s)",
-"text": "extern Deletable_14141C5A0* LimitedTimeEventStatus_reflection_;"
+"text": "extern const ::google::protobuf::internal::GeneratedMessageReflection* LimitedTimeEventStatus_reflection_;"
 },
 "0x0000000141F68430": {
 "name": "LimitedTimeEventIntegerParam_descriptor_",
