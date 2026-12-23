@@ -17,7 +17,10 @@ struct BDF_PropertyRec_FT
 };
 
 // FreeType FT_Get_BDF_Property
-FT_Error sub_00000001409E8370(FT_Face face, const char* prop_name, BDF_PropertyRec_FT* aproperty);   // 0x00000001409E8370
+struct BDF_PropertyRec;
+struct TT_FaceRec_;
+typedef struct TT_FaceRec_* TT_Face;
+FT_Error sub_00000001409E8370(TT_Face face, const char* property_name, BDF_PropertyRec *aprop);   // 0x00000001409E8370
 
 // FreeType get_charset_id from the BDF CHARSET_REGISTRY / CHARSET_ENCODING atoms
 // 0x00000001409E5A60
@@ -26,10 +29,10 @@ FT_Error sub_00000001409E5A60(FT_Face face, const char** acharset_encoding, cons
     BDF_PropertyRec_FT encoding, registry;
     FT_Error error;
 
-    error = sub_00000001409E8370(face, "CHARSET_REGISTRY", &registry);
+    error = sub_00000001409E8370((TT_FaceRec_*)face, "CHARSET_REGISTRY", (BDF_PropertyRec*)&registry);
     if (!error)
     {
-        error = sub_00000001409E8370(face, "CHARSET_ENCODING", &encoding);
+        error = sub_00000001409E8370((TT_FaceRec_*)face, "CHARSET_ENCODING", (BDF_PropertyRec*)&encoding);
         if (!error)
         {
             if (registry.type == 1 && encoding.type == 1)

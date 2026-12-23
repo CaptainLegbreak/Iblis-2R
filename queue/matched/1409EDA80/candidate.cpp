@@ -1,9 +1,9 @@
 // FreeType tt_face_load_hhea (ttmtx.c): reads the 'hhea' or 'vhea' table header into the face and clears its
 // metrics pointers.
-struct Stream_1409ECED0;
+struct FT_StreamRec_FT;
 struct Face_1409EDA80;
 
-typedef int (*GotoTableFn_1409EDA80)(Face_1409EDA80* pFace, unsigned long nTag, Stream_1409ECED0* pStream, unsigned long* pLength);
+typedef int (*GotoTableFn_1409EDA80)(Face_1409EDA80* pFace, unsigned long nTag, FT_StreamRec_FT* pStream, unsigned long* pLength);
 
 struct HoriHeader_1409EDA80
 {
@@ -19,10 +19,15 @@ struct Face_1409EDA80
 };
 
 extern const char g_00000001416600B0[];   // 0x00000001416600B0
-int sub_00000001409D9810(Stream_1409ECED0* pStream, const void* pFields, void* pStructure);   // 0x00000001409D9810
+struct FT_Frame_Field_FT;
+typedef int FT_Error;
+struct FT_StreamRec_FT;
+typedef FT_StreamRec_FT* FT_Stream;
+typedef unsigned long (*FT_Stream_IoFunc)(FT_Stream stream, unsigned long offset, unsigned char* buffer, unsigned long count);
+FT_Error sub_00000001409D9810(FT_Stream stream, const FT_Frame_Field_FT* fields, void* structure);   // 0x00000001409D9810
 
 // 0x00000001409EDA80
-int sub_00000001409EDA80(Face_1409EDA80* pFace, Stream_1409ECED0* pStream, unsigned char bVertical)
+int sub_00000001409EDA80(Face_1409EDA80* pFace, FT_StreamRec_FT* pStream, unsigned char bVertical)
 {
     int nError;
     HoriHeader_1409EDA80* pHeader;
@@ -42,7 +47,7 @@ int sub_00000001409EDA80(Face_1409EDA80* pFace, Stream_1409ECED0* pStream, unsig
         pHeader = (HoriHeader_1409EDA80*)((char*)pFace + 0x138);
     }
 
-    if ((nError = sub_00000001409D9810(pStream, g_00000001416600B0, pHeader)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_00000001416600B0, pHeader)) != 0)
         goto Fail;
 
     pHeader->long_metrics = nullptr;

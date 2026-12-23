@@ -67,15 +67,18 @@ struct Vtbl
 
 } // namespace
 
-struct Target_0000000140CB3B10;
-void sub_0000000140D139A0(Target_0000000140CB3B10* pTarget);   // 0x0000000140D139A0
+struct Panel_1406770C0;
+void sub_0000000140D139A0(Panel_1406770C0* pThis);   // 0x0000000140D139A0
 void sub_0000000140676EB0(D2UIWidgetStrc* pWidget);   // 0x0000000140676EB0
-void sub_00000001406770C0(Target_0000000140CB3B10* pTarget);   // 0x00000001406770C0
+struct Panel_1406770C0
+{
+    void sub_00000001406770C0();   // 0x00000001406770C0
+};
 
 // 0x0000000140D13890
 void sub_0000000140D13890(D2UIWidgetStrc* pWidget)
 {
-    sub_0000000140D139A0(reinterpret_cast<Target_0000000140CB3B10*>(pWidget));
+    sub_0000000140D139A0(reinterpret_cast<Panel_1406770C0*>(pWidget));
     sub_0000000140676EB0(pWidget);
     const bool bFits = pWidget->bFitToParent;
     D2UIPointStrc tSize = InlineRect_140D13890(pWidget, bFits).tSize;
@@ -83,7 +86,7 @@ void sub_0000000140D13890(D2UIWidgetStrc* pWidget)
     {
         D2UIPointStrc tNew = InlineRect_140D13890(pWidget, bFits).tSize;
         pWidget->tLastSize = D2UIPointStrc(tNew.nX, tNew.nY);
-        sub_00000001406770C0(reinterpret_cast<Target_0000000140CB3B10*>(pWidget));
+        (reinterpret_cast<Panel_1406770C0*>(pWidget))->sub_00000001406770C0();
     }
     if (pWidget->bFlag50)
     {

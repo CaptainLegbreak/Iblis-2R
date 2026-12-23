@@ -8,7 +8,8 @@ struct Text_BD3D70
     int nLength;
 };
 
-int sub_0000000140BD2030(char* pBuffer, unsigned long long nSize, const char* szFormat, va_list_BD3D70 pArgs);   // 0x0000000140BD2030
+typedef char* sub_0000000140BD2030_Args;
+long long sub_0000000140BD2030(char* pBuffer, unsigned long long nCount, const char* pFormat, sub_0000000140BD2030_Args args);   // 0x0000000140BD2030
 
 // 0x0000000140BD3D70
 Text_BD3D70* sub_0000000140BD3D70(Text_BD3D70* pText, const char* szFormat, ...)

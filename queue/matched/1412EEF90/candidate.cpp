@@ -25,8 +25,11 @@ struct Common_1412EEF90
 };
 
 void* sub_00000001412E8100(Pool_1412E8100* pPool, unsigned long long nSize);   // 0x00000001412E8100
-void sub_00000001412EBF70(Context_1412EEEF0* pContext, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, unsigned long long nArg8);   // 0x00000001412EBF70
-void* sub_00000001412EC9F0(Context_1412EEEF0* pContext, int nType, int nSrc1, long long nSrc1w, int nSrc2, long long nSrc2w);   // 0x00000001412EC9F0
+typedef int sljit_s32;
+typedef long long sljit_sw;
+sljit_s32 sub_00000001412EBF70(Context_1412EEEF0* compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EBF70
+struct Jump_1412EC4A0;
+Jump_1412EC4A0* sub_00000001412EC9F0(Context_1412EEEF0* compiler, sljit_s32 type, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EC9F0
 Node_1412EC410* sub_00000001412EC410(Context_1412EC410* pContext);   // 0x00000001412EC410
 
 // 0x00000001412EEF90
@@ -34,7 +37,7 @@ void sub_00000001412EEF90(Common_1412EEF90* pCommon, int nSize)
 {
     Context_1412EEEF0* pContext = pCommon->pContext;
     sub_00000001412EBF70(pContext, 0x62, 2, 0, 2, 0, 0x40, (unsigned long long)(nSize * 8LL));
-    void* pJump = sub_00000001412EC9F0(pContext, 2, 2, 0, 0xb, 0);
+    void* pJump = ((void*)sub_00000001412EC9F0(pContext, 2, 2, 0, 0xb, 0));
     Context_1412EEEF0* pCompiler = pCommon->pContext;
     if (pCompiler->nError == 0)
     {

@@ -1,13 +1,14 @@
-struct Object_140A0D450
+struct TT_ExecContextRec_140A0D300
 {
     char _pad000[0x1A0];
     unsigned short nScale;          // 0x1A0
 };
 
-int sub_0000000140A0D300(Object_140A0D450* pObject);   // 0x0000000140A0D300
+typedef long FT_Long;
+FT_Long sub_0000000140A0D300(TT_ExecContextRec_140A0D300* exc);   // 0x0000000140A0D300
 
 // 0x0000000140A0D450
-long long sub_0000000140A0D450(Object_140A0D450* pObject)
+long long sub_0000000140A0D450(TT_ExecContextRec_140A0D300* pObject)
 {
     int nValue = sub_0000000140A0D300(pObject);
     long long nProduct = (long long)pObject->nScale * nValue;

@@ -1,4 +1,7 @@
-void sub_00000001409D8830(void* pItem);   // 0x00000001409D8830
+struct FT_ModuleRec_;
+typedef struct FT_ModuleRec_* FT_Module;
+typedef void (*FT_Module_Destructor)( FT_Module module );
+void sub_00000001409D8830(FT_Module module);   // 0x00000001409D8830
 
 struct List_1409D8D60
 {
@@ -27,7 +30,7 @@ int sub_00000001409D8D60(List_1409D8D60* pList, void* pItem)
                 for (; pp < ppEnd; ++pp)
                     pp[0] = pp[1];
                 *ppEnd = nullptr;
-                sub_00000001409D8830(pItem);
+                sub_00000001409D8830((FT_ModuleRec_*)pItem);
                 return 0;
             }
         }

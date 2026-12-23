@@ -9,7 +9,8 @@ struct Source_140A0D710
     int nLevel;                       // 0x318
 };
 
-int sub_00000001409D57E0(int nBase, int nAmount, int nLevel);   // 0x00000001409D57E0
+typedef signed long FT_Long;
+FT_Long sub_00000001409D57E0(FT_Long a_, FT_Long b_, FT_Long c_);   // 0x00000001409D57E0
 
 // 0x0000000140A0D710
 void sub_0000000140A0D710(Source_140A0D710* pSource, Table_140A0D710* pTable, unsigned short nIndex, int nBase)

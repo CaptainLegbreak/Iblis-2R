@@ -57,7 +57,9 @@ static inline int inflateStateCheck(z_stream_s* strm)
 }
 
 // inflateReset
-int inflateReset(z_stream_s* strm);   // 0x0000000140BD7FB0
+struct z_stream;
+typedef z_stream* z_streamp;
+int inflateReset(z_streamp strm);   // 0x0000000140BD7FB0
 
 static inline int inflateReset2(z_stream_s* strm, int windowBits)
 {
@@ -94,7 +96,7 @@ static inline int inflateReset2(z_stream_s* strm, int windowBits)
     /* update state and reset the rest of it */
     state->wrap = wrap;
     state->wbits = (unsigned)windowBits;
-    return inflateReset(strm);
+    return inflateReset((z_stream*)strm);
 }
 
 // 0x0000000140BD80B0

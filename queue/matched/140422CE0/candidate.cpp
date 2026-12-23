@@ -48,7 +48,13 @@ struct Owner_14030DF30;
 struct Unit_14030DF30;
 typedef void(*SUNIT_IterateCallback)();
 
-void SUNIT_IterateUnitsOfType(Game* pGame, int nUnitType, void* pUnit, void (*pfCallback)());   // 0x0000000140378CE0
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 void UpdatePlayer();   // 0x0000000140422450
@@ -57,7 +63,7 @@ inline void QUESTS_UnitIterate(D2QuestDataStrc* pQuestData, uint8_t nState, SUNI
 {
     pQuestData->nStatusFlags = 0;
     pQuestData->nState = nState;
-    SUNIT_IterateUnitsOfType((Game*)pQuestData->pGame, 0, nullptr, pfCallback);
+    SUNIT_IterateUnitsOfType((D2GameStrc*)((Game*)pQuestData->pGame), 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(pfCallback));
 }
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)

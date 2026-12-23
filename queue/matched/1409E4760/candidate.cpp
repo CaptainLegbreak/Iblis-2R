@@ -19,7 +19,9 @@ struct Handler_1409E4760
     void (*pfnReset)(Context_1409E4760* pContext);   // 0x48
 };
 
-void sub_00000001409E28F0(void* pState);   // 0x00000001409E28F0
+struct CFF_FontRec_;
+typedef struct CFF_FontRec_* CFF_Font;
+void sub_00000001409E28F0(CFF_Font font);   // 0x00000001409E28F0
 
 struct Context_1409E4760
 {
@@ -46,7 +48,7 @@ void sub_00000001409E4760(Context_1409E4760* pContext)
         pContext->pHooks->pfnReset(pContext);
     if (pContext->pState)
     {
-        sub_00000001409E28F0(pContext->pState);
+        sub_00000001409E28F0((CFF_FontRec_*)pContext->pState);
         if (pContext->pState)
             pAllocator->pfnFree(pAllocator, pContext->pState);
         pContext->pState = nullptr;

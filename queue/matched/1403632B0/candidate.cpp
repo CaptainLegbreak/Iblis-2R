@@ -21,13 +21,22 @@ static D2UnitStrc**sub_0000000140377260(int type,D2GameStrc*g,unsigned id){switc
 struct Game_14041B130;struct Unit_14041B130;
 void sub_0000000140361F30(Game_14041B130*,Unit_14041B130*,Unit_14041B130*); // 0x0000000140361F30
 // Callback ADDRESS only, known SynchronizeWithClient role; no callback body/ABI preservation claim.
-void sub_0000000140378EF0(Game_14041B130*,void(*)(Game_14041B130*,Unit_14041B130*,Unit_14041B130*),Unit_14041B130*); // 0x0000000140378EF0
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef void (*PLAYERCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef void (*PLAYERCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef void (*PLAYERCALLBACK)(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);
+void sub_0000000140378EF0(D2GameStrc* pGame, PLAYERCALLBACK pfnCallback, void* pArg);   // 0x0000000140378EF0
 struct HeapInit_1407D0100;
 HeapInit_1407D0100*sub_00000001407D0100(); // 0x00000001407D0100
 extern char allocator[]; // 0x0000000141D0B100
 struct Allocator {virtual void Slot0();virtual void Slot8();virtual void Slot10();virtual void Slot18();virtual void Free(void*);};
 inline PlayerData*GetPlayer(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->type==0);return u->player;}
-inline void Iterate(D2GameStrc*g,PetArg*a){sub_0000000140378EF0(reinterpret_cast<Game_14041B130*>(g),sub_0000000140361F30,reinterpret_cast<Unit_14041B130*>(a));}
+inline void Iterate(D2GameStrc*g,PetArg*a){sub_0000000140378EF0((D2GameStrc*)(reinterpret_cast<Game_14041B130*>(g)), reinterpret_cast<void(*)(D2GameStrc*,D2UnitStrc*,void*)>(sub_0000000140361F30), (void*)(reinterpret_cast<Unit_14041B130*>(a)));}
 inline D2UnitStrc*Find(D2GameStrc*g,unsigned id){auto bucket=sub_0000000140377260(1,g,id);if(!bucket)return nullptr;for(D2UnitStrc*u=*bucket;u;u=u->next)if(u->id==id)return u;return nullptr;}
 inline void RemoveList(D2PlayerPetEntryStrc*list,int kill,D2GameStrc*g,int id){
  D2PlayerPetNodeStrc*previous=nullptr;

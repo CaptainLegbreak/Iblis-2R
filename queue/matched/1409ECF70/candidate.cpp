@@ -1,7 +1,7 @@
-struct Stream_1409ECED0;
+struct FT_StreamRec_FT;
 struct Face_1409ECF70;
 
-typedef int (*GotoTableFn_1409ECF70)(Face_1409ECF70* pFace, unsigned long nTag, Stream_1409ECED0* pStream, unsigned long* pLength);
+typedef int (*GotoTableFn_1409ECF70)(Face_1409ECF70* pFace, unsigned long nTag, FT_StreamRec_FT* pStream, unsigned long* pLength);
 
 struct MaxProfile_1409ECF70
 {
@@ -32,12 +32,17 @@ struct Face_1409ECF70
 
 extern const char g_000000014165FEA8[];   // 0x000000014165FEA8
 extern const char g_000000014165FD48[];   // 0x000000014165FD48
-int sub_00000001409D9810(Stream_1409ECED0* pStream, const void* pFields, void* pStructure);   // 0x00000001409D9810
+struct FT_Frame_Field_FT;
+typedef int FT_Error;
+struct FT_StreamRec_FT;
+typedef FT_StreamRec_FT* FT_Stream;
+typedef unsigned long (*FT_Stream_IoFunc)(FT_Stream stream, unsigned long offset, unsigned char* buffer, unsigned long count);
+FT_Error sub_00000001409D9810(FT_Stream stream, const FT_Frame_Field_FT* fields, void* structure);   // 0x00000001409D9810
 
 // Loads the maximum profile table; version 1.0 adds the extra fields, with the function definitions raised to at
 // least 64 and the twilight points capped to leave room for the four phantom points.
 // 0x00000001409ECF70
-int sub_00000001409ECF70(Face_1409ECF70* pFace, Stream_1409ECED0* pStream)
+int sub_00000001409ECF70(Face_1409ECF70* pFace, FT_StreamRec_FT* pStream)
 {
     MaxProfile_1409ECF70* pMaxProfile = &pFace->tMaxProfile;
 
@@ -45,7 +50,7 @@ int sub_00000001409ECF70(Face_1409ECF70* pFace, Stream_1409ECED0* pStream)
     if (nError)
         goto Exit;
 
-    if ((nError = sub_00000001409D9810(pStream, g_000000014165FEA8, pMaxProfile)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FEA8, pMaxProfile)) != 0)
         goto Exit;
 
     pMaxProfile->nMaxPoints = 0;
@@ -64,7 +69,7 @@ int sub_00000001409ECF70(Face_1409ECF70* pFace, Stream_1409ECED0* pStream)
 
     if (pMaxProfile->nVersion >= 0x10000L)
     {
-        if ((nError = sub_00000001409D9810(pStream, g_000000014165FD48, pMaxProfile)) != 0)
+        if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FD48, pMaxProfile)) != 0)
             goto Exit;
 
         if (pMaxProfile->nMaxFunctionDefs < 64)

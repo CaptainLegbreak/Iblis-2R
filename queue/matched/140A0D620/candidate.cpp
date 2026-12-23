@@ -1,4 +1,5 @@
-int sub_00000001409D57E0(int nLevel, int nValue, int nScale);   // 0x00000001409D57E0
+typedef signed long FT_Long;
+FT_Long sub_00000001409D57E0(FT_Long a_, FT_Long b_, FT_Long c_);   // 0x00000001409D57E0
 
 struct Mode_140A0D620
 {

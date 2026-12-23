@@ -12,7 +12,8 @@ extern "C" size_t __cdecl strlen(const char* szString);
 int sub_00000001407C03C0(const char* szFile, int nLine, const char* szFormat);   // 0x00000001407C03C0
 void sub_00000001407D0440(const char* szPrefix, const char* szFormat, ...);   // 0x00000001407D0440
 void sub_00000001407D04B0();   // 0x00000001407D04B0
-int sub_0000000140BD2030(char* szBuffer, size_t nBufferSize, const char* szFormat, va_list pArgs);   // 0x0000000140BD2030
+typedef char* sub_0000000140BD2030_Args;
+long long sub_0000000140BD2030(char* pBuffer, unsigned long long nCount, const char* pFormat, sub_0000000140BD2030_Args args);   // 0x0000000140BD2030
 int SStrPrintf(char* szBuffer, unsigned __int64 nBufferSize, const char* szFormat, ...);   // 0x0000000140BD20D0
 void sub_00000001407BF670(const char* szText, const char* szMessage, int nArg3, int nArg4, int nLine, int nArg6, bool bArg7);   // 0x00000001407BF670
 

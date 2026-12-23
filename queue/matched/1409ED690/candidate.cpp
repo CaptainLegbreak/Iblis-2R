@@ -1,7 +1,7 @@
-struct Stream_1409ECED0;
+struct FT_StreamRec_FT;
 struct Face_1409ED690;
 
-typedef int (*GotoTableFn_1409ED690)(Face_1409ED690* pFace, unsigned long nTag, Stream_1409ECED0* pStream, unsigned long* pLength);
+typedef int (*GotoTableFn_1409ED690)(Face_1409ED690* pFace, unsigned long nTag, FT_StreamRec_FT* pStream, unsigned long* pLength);
 
 // TT_OS2 as FreeType lays it out on Win64 (FT_ULong is 32 bits).
 struct OS2_1409ED690
@@ -31,11 +31,16 @@ extern const char g_000000014165F830[];   // 0x000000014165F830
 extern const char g_000000014165F818[];   // 0x000000014165F818
 extern const char g_000000014165FD28[];   // 0x000000014165FD28
 extern const char g_000000014165F9C8[];   // 0x000000014165F9C8
-int sub_00000001409D9810(Stream_1409ECED0* pStream, const void* pFields, void* pStructure);   // 0x00000001409D9810
+struct FT_Frame_Field_FT;
+typedef int FT_Error;
+struct FT_StreamRec_FT;
+typedef FT_StreamRec_FT* FT_Stream;
+typedef unsigned long (*FT_Stream_IoFunc)(FT_Stream stream, unsigned long offset, unsigned char* buffer, unsigned long count);
+FT_Error sub_00000001409D9810(FT_Stream stream, const FT_Frame_Field_FT* fields, void* structure);   // 0x00000001409D9810
 
 // tt_face_load_os2: reads the OS/2 table, clearing the fields that later versions add before reading them.
 // 0x00000001409ED690
-int sub_00000001409ED690(Face_1409ED690* pFace, Stream_1409ECED0* pStream)
+int sub_00000001409ED690(Face_1409ED690* pFace, FT_StreamRec_FT* pStream)
 {
     OS2_1409ED690* os2;
     int nError = pFace->pfnGotoTable(pFace, 0x4F532F32, pStream, nullptr);
@@ -43,7 +48,7 @@ int sub_00000001409ED690(Face_1409ED690* pFace, Stream_1409ECED0* pStream)
         goto Exit;
 
     os2 = &pFace->os2;
-    if ((nError = sub_00000001409D9810(pStream, g_000000014165F830, os2)) != 0)
+    if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F830, os2)) != 0)
         goto Exit;
 
     os2->ulCodePageRange1 = 0;
@@ -58,17 +63,17 @@ int sub_00000001409ED690(Face_1409ED690* pFace, Stream_1409ECED0* pStream)
 
     if (os2->version >= 0x0001)
     {
-        if ((nError = sub_00000001409D9810(pStream, g_000000014165F818, os2)) != 0)
+        if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F818, os2)) != 0)
             goto Exit;
 
         if (os2->version >= 0x0002)
         {
-            if ((nError = sub_00000001409D9810(pStream, g_000000014165FD28, os2)) != 0)
+            if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165FD28, os2)) != 0)
                 goto Exit;
 
             if (os2->version >= 0x0005)
             {
-                if ((nError = sub_00000001409D9810(pStream, g_000000014165F9C8, os2)) != 0)
+                if ((nError = sub_00000001409D9810(pStream, (const FT_Frame_Field_FT*)g_000000014165F9C8, os2)) != 0)
                     goto Exit;
             }
         }
