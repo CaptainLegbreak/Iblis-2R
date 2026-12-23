@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014012F3B0",
+ "target": "sub_000000014012F3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_CltRemove, MissileData, SetElapsed, Remaining, MISSILE_GetDataPtr"
+ ],
+ "functions_verified": [
+  "0x000000014012F3B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4be513b4fadf74492c3b683dd24aaab13810c7e537c13ca2fe5566ce375ff53b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:45:39",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}
