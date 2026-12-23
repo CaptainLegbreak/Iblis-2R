@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 18:45:47Z",
   "reason": "2r-c9q2: looked only; find-or-append in an array of 24-byte {data, size, counted string} entries (0x1407E6080 compare, grow via 0x1407EFEA0) with inline string refcounting; needs time"
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "time": "2026-12-23 00:27:08Z",
+  "reason": "near miss 30 saved"
  }
 ]
