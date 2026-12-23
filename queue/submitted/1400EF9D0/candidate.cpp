@@ -1,9 +1,10 @@
 #include "D2Assert.h"
+#include "D2R/SkillLevel.h"
 
 struct D2DataTablesStrc
 {
     char pad0000[0x1500];
-    int* pMaxSkillLevel;                    // 0x1500
+    int* pLimit_1500;                       // 0x1500
 };
 struct D2DataTablesSlotStrc
 {
@@ -43,6 +44,34 @@ struct Game_140291B00;
 struct Entry_140291B00;
 int sub_0000000140292180(Game_140291B00* pGame, Entry_140291B00* pEntry, int nFlags);   // 0x0000000140292180
 
+inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+
+inline int SKILLS_GetSkillLevel(Unit* pUnit, Skill_1400EF9D0* pSkill, int bBonus)
+{
+    if (!pUnit || !pSkill)
+    {
+        return 0;
+    }
+
+    int nLevel = pSkill->nBaseLevel;
+    if (bBonus && pSkill->nOwnerGuid == -1)
+    {
+        nLevel += sub_0000000140292180(reinterpret_cast<Game_140291B00*>(pUnit), reinterpret_cast<Entry_140291B00*>(pSkill), 0);
+    }
+    return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->tableIndex));
+}
+
+inline int GetSkillId(const Skill_1400EF9D0* pSkill)
+{
+    if (!pSkill)
+        return 0;
+    return pSkill->pTxt->nSkillId;
+}
+
 // Refreshes the skill info: finds the unit's skill for it (an id change resets the flags and recomputes the level,
 // base plus bonus unless owned, clamped to 0 and the table's maximum). Returns 0 when the skill check fails.
 // 0x00000001400EF9D0
@@ -54,23 +83,11 @@ int sub_00000001400EF9D0(Unit* pUnit, Info_1400EF9D0* pInfo, Skill_1400EF9D0* pS
         if (!sub_00000001400EF850(pUnit, &pSkill, 0))
             return 0;
         int nOld = pInfo->nSkillId;
-        pInfo->nSkillId = pSkill ? pSkill->pTxt->nSkillId : 0;
+        pInfo->nSkillId = GetSkillId(pSkill);
         if (pInfo->nSkillId != nOld)
         {
             pInfo->nFlags = -1;
-            int nLevel = 0;
-            if (pUnit && pSkill)
-            {
-                int nBase = pSkill->nBaseLevel;
-                if (pSkill->nOwnerGuid == -1)
-                    nBase += sub_0000000140292180(reinterpret_cast<Game_140291B00*>(pUnit), reinterpret_cast<Entry_140291B00*>(pSkill), 0);
-                D2_ASSERT((unsigned char)(pUnit->tableIndex - 1) <= 2);
-                if (nBase > 0)
-                    nLevel = nBase;
-                if (nLevel >= *g_aDataTables[pUnit->tableIndex].pDataTables->pMaxSkillLevel)
-                    nLevel = *g_aDataTables[pUnit->tableIndex].pDataTables->pMaxSkillLevel;
-            }
-            pInfo->nLevel = nLevel;
+            pInfo->nLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);
         }
     }
     return 1;
