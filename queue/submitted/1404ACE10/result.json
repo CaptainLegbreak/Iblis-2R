@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404ACE10",
+ "target": "sub_00000001404ACE10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, ITEMS_RollRandomNumber, RollPercent, Attack"
+ ],
+ "functions_verified": [
+  "0x00000001404ACE10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x130",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb4a33803b1f3c64040174c7d42b84b6e41f6b5d706127f629ac4423f5b3bf16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:23:33",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": []
+}

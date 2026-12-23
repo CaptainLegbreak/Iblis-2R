@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409061D0",
+ "target": "sub_00000001409061D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::E$00::?$_Atomic_storage::load, ??B?$atomic@E@std@@QEBAEXZ, Source_1409061D0::IsReady, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001409061D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x73",
+   "callee": "0x0000000140905E20",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ba65d65c6f1e486374dd30c5c35e8f01b64b530a83ee13fb54e318319bd26d2f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:23:33",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:03:06",
+   "released": "2026-12-16 19:05:38",
+   "reason": "158/155B: unused905E20 firstarg setup MOV RCX,RDI at+73 absent afterLTCG; other bytes/frame match. Need real callee or supported droppedarg normalizer",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_00000001409061D0: ours is 158 bytes, the original is 155",
+   "best": true
+  }
+ ]
+}
