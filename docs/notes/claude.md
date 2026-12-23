@@ -719,5 +719,6 @@ the register up, and submit.py refuses the match.
   - `0x00000001403BD5F0`, argument 0 (rcx): none of its 9 call sites sets it, the verified body never uses pGame; already in ltcg_proved_args.json. Makes 0x1403C0920 EQUAL.
   - `0x0000000140377CF0`, argument 0 (rcx): none of its 3 call sites (0x14030C243, 0x1403774E4, 0x14037798A) sets it, the callee writes rcx first; already in ltcg_proved_args.json. Makes 0x1403773B0 and 0x1403777D0 EQUAL.
   - `0x00000001401174E0`, argument 2 (r8): its one call site (in 0x1401176E0) leaves it, the callee writes r8 first. Makes 0x1401176E0 EQUAL.
+  - To review: `0x000000014054D280`, argument 0 (rcx): none of its 3 call sites sets it, already in ltcg_proved_args.json; needed by 0x140572B50. `0x00000001403F4790`, argument 0 (rcx): none of its 4 call sites sets it, the callee uses its home slot as a local; needed by 0x1403F49C0.
   - To review: `0x00000001403BBD40`, argument 3 (r9): none of its 3 call sites sets it; the function is not matched yet. 0x1403BC9E0 needs it (and more).
   The best sources are in queue/attempted; they can be submitted as they stand once the entries are in.
