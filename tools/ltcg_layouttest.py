@@ -10,6 +10,10 @@
 3. 0x14016FE50: our compiler sets the dropped argument once before a branch for two calls; hoisted_setup() takes it out
    and the result says so: EQUAL.
 4. Must fail: each function with one real change.
+   Also 0x14037E960, whose loop head is padded only once the branches before it are short, and 0x1403BE620, where the
+   padding pushes the target of a short `je` out of reach, so that it gets its long form.
+7. Must fail: those two with any other padding before the loop head, with other nops in it, and with a branch longer or
+   shorter than it has to be.
 5. _lead() and _pad_bytes() on loops compiled here: every pad our compiler makes is the one they predict.
 6. hoisted_setup() on small instruction sequences: accepted when both paths reach a reviewed call; refused for a read, a
    write, an unreviewed callee, a return, an indirect jump or a loop back on one path, a load from memory, and flags the
@@ -25,6 +29,8 @@ import ltcg
 T = os.path.join(HERE, 'ltcg_tests')
 CASES = [('1413A8110', '--pThis->nCount;', 'pThis->nCount -= 2;', None),
          ('1405BE440', '++pLast;', 'pLast += 2;', None),
+         ('14037E960', 'return 0xffff;', 'return 0xfffe;', None),
+         ('1403BE620', 'sub_000000014029D1C0(pPet, 154, 0);', 'sub_000000014029D1C0(pPet, 153, 0);', None),
          ('14016FE50', '            return c;\n        return a;', '            return c;\n        return b;', 'set before a branch for the calls at')]
 fails = []
 
@@ -114,7 +120,39 @@ for name, got, want in [
     if got != want:
         fails.append('6: %s: %s' % (name, got))
 
+# 7: the two with a layout one step off, made by changing what the pass itself uses
+import match as matcher
+img = Image(settings()['image'])
+bare = ltcg._bare_pad
+for va, what, change in [
+        ('14037E960', 'no padding', dict(_bare_pad=lambda at, image: 0)),
+        ('14037E960', '16 bytes more', dict(_bare_pad=lambda at, image: bare(at, image) and bare(at, image) + 16)),
+        ('14037E960', 'one byte less', dict(_bare_pad=lambda at, image: max(0, bare(at, image) - 1))),
+        ('14037E960', 'one byte more', dict(_bare_pad=lambda at, image: bare(at, image) and bare(at, image) + 1)),
+        ('14037E960', 'other nops', dict(_bare_pad=lambda at, image: -at % 16 if bare(at, image) else 0, NOPS_FOR=lambda n: b'\x90' * n)),
+        ('14037E960', 'branches left long', dict(_reaches=lambda d: False)),
+        ('14037E960', 'branches of up to 0x60 bytes short', dict(_reaches=lambda d: -0x60 <= d <= 0x60)),
+        ('1403BE620', 'no padding', dict(_bare_pad=lambda at, image: 0, _pad_bytes=lambda at, align, lead: 0)),
+        ('1403BE620', 'branches of up to 0x60 bytes short', dict(_reaches=lambda d: -0x60 <= d <= 0x60)),
+        ('1403BE620', 'the branch out of reach left short', dict(_reaches=lambda d: -0x90 <= d <= 0x8F))]:
+    keep = {k: getattr(ltcg, k) for k in change}
+    with tempfile.TemporaryDirectory() as d:
+        src = os.path.join(d, 'candidate.cpp')
+        open(src, 'w').write(open(os.path.join(T, 'layout_%s.cpp' % va)).read())
+        try:
+            for k, f in change.items():
+                setattr(ltcg, k, f)
+            got = matcher.run_build('0x' + va, src, img, False, 'unit')['status']
+        finally:
+            for k, f in keep.items():
+                setattr(ltcg, k, f)
+        if got != 'DIFF':
+            fails.append('7: %s with %s: %s' % (va, what, got))
+        got = matcher.run_build('0x' + va, src, img, False, 'unit')['status']
+        if got != 'EQUAL':
+            fails.append('7: %s as it is: %s' % (va, got))
+
 if fails:
     print('\n'.join(fails))
     sys.exit(1)
-print('ok: 3 functions equal, 3 changed ones refused, %d loops padded as the rule says (%d left unpadded), 11 setup cases' % (seen, unpadded))
+print('ok: 5 functions equal, 5 changed ones and 10 wrong layouts refused, %d loops padded as the rule says (%d left unpadded), 11 setup cases' % (seen, unpadded))
