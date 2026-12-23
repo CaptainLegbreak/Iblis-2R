@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401AD8F0",
+ "target": "sub_00000001401AD8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetSoundRecord, ExclusiveLock::ExclusiveLock, ExclusiveLock::~ExclusiveLock, IsLooping, DetachLink, CloseLink"
+ ],
+ "functions_verified": [
+  "0x00000001401AD8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ba1ff32ff5ba86994936eefd7bf8b3499628ab1426b50dcf5e7a3cd06fe033e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:42:04",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}
