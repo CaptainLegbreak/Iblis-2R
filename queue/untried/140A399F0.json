@@ -16,5 +16,11 @@
   "contributor": "claude",
   "time": "2026-12-22 19:35:50Z",
   "reason": "claimed by mistake"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-23 00:50:16Z",
+  "reason": "not started in this batch, earlier notes still stand (queue pointer wants rsi)"
  }
 ]
