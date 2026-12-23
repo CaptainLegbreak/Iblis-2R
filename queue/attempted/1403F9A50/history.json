@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "MissilePacketBuilder_1403F9A50::operator(): ours is 1037 bytes, the original is 1018",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:00:04Z",
+  "released": "2026-12-23 22:07:23Z",
+  "reason": "one instruction short of equivalent: original keeps the unit type in ecx before the +0x30/+0x34/+0x3C getters and hoists a zero into eax; getter forms in NOTES",
+  "compiles": 118,
+  "distance": 1011,
+  "last_problem": "MissilePacketBuilder_1403F9A50::operator(): ours is 1037 bytes, the original is 1018"
  }
 ]
