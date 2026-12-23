@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048AD80",
+ "target": "sub_000000014048AD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillById, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel, AIGENERAL_GetMinionOwner"
+ ],
+ "functions_verified": [
+  "0x000000014048AD80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16f",
+   "callee": "0x000000014028FEF0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0x100",
+   "bytes": "c744242000010000"
+  },
+  {
+   "at": "+0x1c8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86fefe82bf74ad8c20916f0adaf26d2451c388c5b1457104e69a2231daa05053",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 08:13:46",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 6,
+ "history": []
+}
