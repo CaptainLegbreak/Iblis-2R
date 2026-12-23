@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:04:22Z",
+  "released": "2026-12-23 00:34:22Z",
+  "reason": "the shape is right; left: rbx and rdi swapped and a minimum that compares and picks from memory (cmp ebx,[rdi]; cmovae ebx,[rdi])",
+  "compiles": 2,
+  "distance": 1015,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x90 (51 bytes); moved the static guard's initialiser inline at +0x112 (51 bytes); padded the loop heads again for their new place): Buffer_140B2BA50::Reserve: ours is 444 bytes, the original is 429",
+  "best": true
+ }
+]

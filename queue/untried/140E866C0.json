@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "time": "2026-12-23 00:34:22Z",
+  "reason": "libvpx C code (a 16x16 inverse transform with only the first coefficient), off limits like the rest of libvpx"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:04:22Z",
+  "released": "2026-12-23 00:34:22Z",
+  "reason": "7 bytes: `mov rcx, game` comes before the store of the fifth argument in the last call; the dropped arguments of both calls are filled in to give the rest of the order",
+  "compiles": 3,
+  "distance": 1031,
+  "last_problem": "sub_000000014047ABD0: ours is 420 bytes, the original is 389",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 00:04:22Z",
+  "released": "2026-12-23 00:34:22Z",
+  "reason": "EnTT view over two pools, instruction for instruction but for the registers: the original keeps the entity in r11d and leaves two argument slots unused",
+  "compiles": 1,
+  "distance": 1013,
+  "last_problem": "View_1408B0290::Each: ours is 415 bytes, the original is 428",
+  "best": true
+ }
+]
