@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 14:37:53Z",
+  "released": "2026-12-23 15:05:47Z",
+  "reason": "size right, three moves off in the frame setter (NOTES.md); needs argument 0 of 0x1404739D0",
+  "compiles": 2,
+  "distance": 1044,
+  "last_problem": "sub_0000000140473C20: ours is 928 bytes, the original is 884",
+  "best": true
+ }
+]
