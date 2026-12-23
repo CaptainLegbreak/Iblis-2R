@@ -671,7 +671,7 @@ the register up, and submit.py refuses the match.
   callers 0x140427EB0, 0x1404280A0, 0x1404278F0 and 0x140427BC0: NOTES.md of 0x140427EB0. 0x1403873A0 and 0x140434360 are solved examples.
 - (2r-c104, 2026-12-22) Arguments that a callee only spills and whose slot is overwritten before any read: the owner accepts these entries when both the body and every call site
   were read by hand. Added so: 0x140432AB0 arg 0, 0x14010CF60 arg 1, 0x14036AF70 arg 0.
-- (2r-c104, 2026-12-22) For the owner: tools/ltcg.py's SETUP list has no `movabs`, so a 64-bit constant in a dropped argument is not removed. 0x14010B950 is complete but for that.
+- (2r-c104, 2026-12-22) tools/ltcg.py removes a `movabs` that sets up a dropped argument too (owner-approved 2026-12-22; 110 matched functions compared again, none changed).
 - (2r-c104, 2026-12-22) walk.py under the new rules (SEED 21 and 31): the closest 350 or so open functions have had 30 seconds each; the last 190 gave three matches. Another
   pass needs new rewrites rather than another seed.
 

@@ -46,7 +46,7 @@ ARG_REGS = [
     {x86.X86_REG_R8, x86.X86_REG_R8D, x86.X86_REG_R8W, x86.X86_REG_R8B},
     {x86.X86_REG_R9, x86.X86_REG_R9D, x86.X86_REG_R9W, x86.X86_REG_R9B},
 ]
-SETUP = ('lea', 'mov', 'xor', 'movzx', 'movsx', 'movsxd', 'or')
+SETUP = ('lea', 'mov', 'movabs', 'xor', 'movzx', 'movsx', 'movsxd', 'or')
 
 
 def _md():
