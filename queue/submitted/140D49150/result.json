@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D49150",
+ "target": "sub_0000000140D49150",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, AssignText, Localize, TextLabel::GetText, TooltipText::TooltipText, TooltipText::~TooltipText, UI_CastWidget, Format"
+ ],
+ "functions_verified": [
+  "0x0000000140D49150"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b48bda9b128d4249b85aa622268106b4f0a133afc08cb8ab8135a00efac327e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:53:08",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
