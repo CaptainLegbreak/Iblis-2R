@@ -1,7 +1,7 @@
 struct Pool_1412E8100;
-struct Compiler_1412E8730;
+struct Pool_1412E8080;
 void* sub_00000001412E8100(Pool_1412E8100* pPool, unsigned long long nSize);   // 0x00000001412E8100
-unsigned char* sub_00000001412E8080(Compiler_1412E8730* pCompiler, unsigned long long nSize);   // 0x00000001412E8080
+void* sub_00000001412E8080(Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
 
 struct Node_1412EC410
 {
@@ -39,7 +39,7 @@ Node_1412EC410* sub_00000001412EC410(Context_1412EC410* pContext)
     else
         pContext->pFirst = pNode;
     pContext->pLast = pNode;
-    unsigned char* pText = sub_00000001412E8080(reinterpret_cast<Compiler_1412E8730*>(pContext), 2);
+    unsigned char* pText = ((unsigned char*)sub_00000001412E8080(reinterpret_cast<Pool_1412E8080*>(pContext), 2));
     if (!pText)
         return 0;
     pText[0] = 0;

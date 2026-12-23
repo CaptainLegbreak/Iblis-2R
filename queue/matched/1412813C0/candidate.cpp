@@ -50,11 +50,11 @@ struct UnknownFieldSet
     }
 };
 
-struct Child_1412813C0;
-void Reset(Child_1412813C0* pThis);   // 0x0000000141280C90
+struct Owner_141280C90;
 
-struct Child_1412813C0
+struct Owner_141280C90
 {
+    void Reset();   // 0x0000000141280C90
     void* pVtbl;
     UnknownFieldSet tUnknown;
     unsigned int aHasBits[1];
@@ -62,7 +62,7 @@ struct Child_1412813C0
 
     void Clear()
     {
-        Reset(this);
+        this->Reset();
         memset(aHasBits, 0, sizeof(aHasBits));
         tUnknown.Clear();
     }
@@ -74,7 +74,7 @@ struct Message_1412813C0
     UnknownFieldSet tUnknown;
     unsigned int aHasBits[1];
     int nCachedSize;
-    Child_1412813C0* pChild;
+    Owner_141280C90* pChild;
     bool aFlags[3];
 
     bool HasBit(int nBit) const

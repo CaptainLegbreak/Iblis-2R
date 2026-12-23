@@ -20,7 +20,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_0000000141199900(::google::protobuf::io::CodedInputStream* input, Message_141198C10* value);   // 0x0000000141199900
-Message_141198C10* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
+struct Message_140C31730;
+Message_140C31730* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
 class Message_14129EB30;
 bool sub_000000014129EB30(::google::protobuf::io::CodedInputStream* input, Message_14129EB30* value);   // 0x000000014129EB30
 
@@ -30,7 +31,7 @@ class Object_14129CCC0 : public ::google::protobuf::Message
 public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     inline ::google::protobuf::RepeatedField< ::google::protobuf::uint32>* mutable_field2() { return &field2_; }
-    inline Message_141198C10* add_field1() { return sub_000000014111FB90(&field1_); }
+    inline Message_141198C10* add_field1() { return ((Message_141198C10*)sub_000000014111FB90(&field1_)); }
     Message_14129EB30* mutable_field4();   // 0x0000000141296E90
 
     Object_14129CCC0();

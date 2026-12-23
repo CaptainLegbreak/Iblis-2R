@@ -5,7 +5,9 @@ struct D2FileTimeStrc{unsigned long dwLowDateTime,dwHighDateTime;};
 union ULARGE_INTEGER{struct{unsigned long LowPart,HighPart;};unsigned long long QuadPart;};
 typedef void(*D2GetSystemTimeFn)(D2FileTimeStrc*);
 extern D2GetSystemTimeFn g_0000000141D1CA40; // 0x0000000141D1CA40
-void sub_00000001413269B0(void* pSource, double* pValue);   // 0x00000001413269B0
+struct Text_141326770;
+struct Value_1413269B0;
+void sub_00000001413269B0(const Text_141326770* pText, Value_1413269B0* pValue);   // 0x00000001413269B0
 inline long long Nanoseconds_141328CB0()
 {
     D2FileTimeStrc ft;
@@ -18,7 +20,7 @@ inline long long Nanoseconds_141328CB0()
 inline double ReadStart_141328CB0(void* pSource)
 {
     double dStart = 0.0;
-    sub_00000001413269B0(pSource, &dStart);
+    sub_00000001413269B0((const Text_141326770*)pSource, (Value_1413269B0*)&dStart);
     return dStart;
 }
 struct State_141328CB0
@@ -37,13 +39,14 @@ struct Owner_141328CB0
     char aUnk00[0x8];
     State_141328CB0* pState;                // 0x08
 };
-void sub_0000000141320FD0(double* pStart, void* pClock, int nRate);   // 0x0000000141320FD0
+struct Stats_141320FD0;
+void sub_0000000141320FD0(const double* pSample, Stats_141320FD0* pStats, int nMode);   // 0x0000000141320FD0
 // 0x0000000141328CB0
 void sub_0000000141328CB0(Owner_141328CB0* pThis, void* pSource)
 {
     pThis->pState->dStart = ReadStart_141328CB0(pSource);
     State_141328CB0* pState = pThis->pState;
-    sub_0000000141320FD0(&pState->dStart, pState->aClock, pState->nRate);
+    sub_0000000141320FD0((const double*)&pState->dStart, (Stats_141320FD0*)pState->aClock, pState->nRate);
     pThis->pState->nPending = -1;
     long long nanos = Nanoseconds_141328CB0();
     pThis->pState->nStartSeconds = static_cast<int>(nanos / 1000000000ll);

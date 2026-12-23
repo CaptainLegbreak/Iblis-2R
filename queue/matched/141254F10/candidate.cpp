@@ -1,5 +1,7 @@
 // A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
 // tools/pbgen.py from the fields the original reads).
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/message.h"
 #include "google/protobuf/unknown_field_set.h"
@@ -19,7 +21,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_0000000141199900(::google::protobuf::io::CodedInputStream* input, Message_141198C10* value);   // 0x0000000141199900
-Message_141198C10* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
+struct Message_140C31730;
+Message_140C31730* sub_000000014111FB90(RepeatedPtrField_14015C740* pField);   // 0x000000014111FB90
 class Message_1411C22D0;
 bool sub_00000001411C22D0(::google::protobuf::io::CodedInputStream* input, Message_1411C22D0* value);   // 0x00000001411C22D0
 
@@ -40,7 +43,7 @@ public:
       }
       return field3_;
     }
-    inline Message_141198C10* add_field4() { return sub_000000014111FB90(&field4_); }
+    inline Message_141198C10* add_field4() { return ((Message_141198C10*)sub_000000014111FB90(&field4_)); }
     Message_14118E940* mutable_field5();   // 0x0000000141252530
     Message_14118E940* mutable_field6();   // 0x000000014111E940
     inline const ::google::protobuf::string& field7() const { return *field7_; }

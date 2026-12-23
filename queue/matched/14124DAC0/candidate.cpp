@@ -275,13 +275,13 @@ struct Sub_000000014124BF90;
 struct Msg_000000014124BF90;
 Sub_000000014124BF90* sub_000000014124BF90(Msg_000000014124BF90* pThis);   // 0x000000014124BF90
 bool sub_000000014124F1A0(CodedInput_14122C5C0* input, Sub_000000014124BF90* value);   // 0x000000014124F1A0
-struct Sub_1411ACEE0_3;
+struct Message_140C31730;
 struct Message_1411AC9B0;
-struct Repeated_1411ACEE0_3
+struct Array_140A692E0
 {
     void* aWords[3];
 };
-Sub_1411ACEE0_3* sub_0000000140C31730(Repeated_1411ACEE0_3* pField);   // 0x0000000140C31730
+Message_140C31730* sub_0000000140C31730(Array_140A692E0* pField);   // 0x0000000140C31730
 bool sub_00000001411AC9B0(CodedInput_14122C5C0* input, Message_1411AC9B0* value);   // 0x00000001411AC9B0
 
 // A generated protobuf message (2.x).
@@ -294,7 +294,7 @@ struct Message_14124DAC0
     ProtoString_1413B9650* pField1;   // 0x18
     unsigned long long nField2;   // 0x20
     Sub_000000014124BF90* pField3;   // 0x28
-    Repeated_1411ACEE0_3 tField4;   // 0x30
+    Array_140A692E0 tField4;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };

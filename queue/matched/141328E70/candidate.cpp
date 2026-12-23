@@ -24,7 +24,8 @@ struct Owner_141328E70
 
 struct Text_141326770;
 void sub_00000001413268F0(const Text_141326770* pSource, int* pValue);   // 0x00000001413268F0
-void sub_0000000141320D30(int* pValue, void* pBuffer, int nCount);   // 0x0000000141320D30
+struct Stats_141320D30;
+void sub_0000000141320D30(const int* pValue, Stats_141320D30* pStats, int nMode);   // 0x0000000141320D30
 
 // FILETIME to unix seconds, as in verified 14139F5E0 (milliseconds there).
 __forceinline int NowSeconds_141328E70()
@@ -50,7 +51,7 @@ void sub_0000000141328E70(Owner_141328E70* pOwner, void* pSource)
 {
     pOwner->pState->nValue = ReadValue_141328E70(pSource);
     State_141328E70* pState = pOwner->pState;
-    sub_0000000141320D30(&pState->nValue, pState->aBuffer, pState->nCount);
+    sub_0000000141320D30((const int*)&pState->nValue, (Stats_141320D30*)pState->aBuffer, pState->nCount);
     pOwner->pState->nIndex = -1;
     pOwner->pState->nTimestamp = NowSeconds_141328E70();
 }

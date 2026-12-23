@@ -22,8 +22,10 @@ struct Owner_141328650
     State_141328650* pState;
 };
 
-void sub_0000000141327B10(void* pSource, int* pValue);   // 0x0000000141327B10
-void sub_0000000141320D30(int* pValue, void* pBuffer, int nCount);   // 0x0000000141320D30
+struct View_140D3D990;
+void sub_0000000141327B10(const View_140D3D990* pText, int* pSeconds);   // 0x0000000141327B10
+struct Stats_141320D30;
+void sub_0000000141320D30(const int* pValue, Stats_141320D30* pStats, int nMode);   // 0x0000000141320D30
 
 // FILETIME to unix seconds, as in verified 14139F5E0 (milliseconds there).
 __forceinline int NowSeconds_141328650()
@@ -40,7 +42,7 @@ __forceinline int NowSeconds_141328650()
 __forceinline int ReadValue_141328650(void* pSource)
 {
     int nValue = 0;
-    sub_0000000141327B10(pSource, &nValue);
+    sub_0000000141327B10((const View_140D3D990*)pSource, &nValue);
     return nValue;
 }
 
@@ -49,7 +51,7 @@ void sub_0000000141328650(Owner_141328650* pOwner, void* pSource)
 {
     pOwner->pState->nValue = ReadValue_141328650(pSource);
     State_141328650* pState = pOwner->pState;
-    sub_0000000141320D30(&pState->nValue, pState->aBuffer, pState->nCount);
+    sub_0000000141320D30((const int*)&pState->nValue, (Stats_141320D30*)pState->aBuffer, pState->nCount);
     pOwner->pState->nIndex = -1;
     pOwner->pState->nTimestamp = NowSeconds_141328650();
 }

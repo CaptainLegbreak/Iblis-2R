@@ -6,7 +6,9 @@ struct UnknownFields_1412A5D60
     void* pFields;                          // 0x08
 };
 
-sub_000000014122C650Res* sub_0000000140713C40(int nField, void* pValue, sub_000000014122C650Res* pTarget);   // 0x0000000140713C40
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pValue, sub_000000014122C650Res* pTarget);   // 0x0000000140711FE0
 sub_000000014122C650Res* Serialize(void* pExtensions, int nStart, int nEnd, sub_000000014122C650Res* pTarget);   // 0x0000000140AB2E30
 sub_000000014122C650Res* Get(UnknownFields_1412A5D60** ppMetadata, sub_000000014122C650Res* pTarget);   // 0x0000000140A6CCA0
@@ -29,7 +31,7 @@ sub_000000014122C650Res* sub_00000001412A5D60(Message_1412A5D60* pThis, sub_0000
 {
     if (pThis->HasBit(0))
     {
-        pTarget = sub_0000000140713C40(1, pThis->pFirst, pTarget);
+        pTarget = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pThis->pFirst, (uint8*)pTarget));
     }
     if (pThis->HasBit(1))
     {

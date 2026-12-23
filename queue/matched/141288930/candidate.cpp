@@ -26,7 +26,10 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417EDC88[];   // 0x00000001417EDC88
-void SharedDtor(void* p0);   // 0x00000001412889B0
+struct Message_1412889B0
+{
+    void SharedDtor();   // 0x00000001412889B0
+};
 void sub_0000000140A7CCF0(void* p0);   // 0x0000000140A7CCF0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
@@ -36,7 +39,7 @@ extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void* sub_0000000141288930(void* pObject, unsigned int nFlags)
 {
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417EDC88;
-    SharedDtor(pObject);
+    ((Message_1412889B0*)pObject)->SharedDtor();
     sub_0000000140A7CCF0(reinterpret_cast<char*>(pObject) + 0x8);
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014176C5F0;
     if (nFlags & 1)

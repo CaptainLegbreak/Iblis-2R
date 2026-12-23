@@ -83,7 +83,7 @@ struct ExtensionSet_14129B4B0
     char aData[0x28];
 };
 
-void sub_0000000140AAA880(ExtensionSet_14129B4B0* pThis);   // 0x0000000140AAA880
+void sub_0000000140AAA880(void* pExtensions);   // 0x0000000140AAA880
 
 struct Item_1407245B0;
 struct List_1407245B0
@@ -147,7 +147,7 @@ struct Message_14129B4B0
 // 0x000000014129B4B0
 void Message_14129B4B0::Clear()
 {
-    sub_0000000140AAA880(&tExtensions);
+    sub_0000000140AAA880((void*)&tExtensions);
     if (aHasBits[0] & 0xF3)
     {
         memset(&nValue40, 0, (char*)&nValue44 - (char*)&nValue40 + sizeof(nValue44));

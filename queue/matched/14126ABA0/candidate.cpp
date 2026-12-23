@@ -30,7 +30,7 @@ inline IAllocator* GetAllocator()
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001417EA170[];   // 0x00000001417EA170
-void sub_0000000140713320();   // 0x0000000140713320
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 // A protobuf message with a string and an int field.
 struct Msg_000000014126ABA0

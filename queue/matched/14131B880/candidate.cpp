@@ -19,7 +19,10 @@ struct Holder
     }
 };
 
-void sub_00000001413425F0(void* pObject);   // 0x00000001413425F0
+struct Service_1413425F0
+{
+    void sub_00000001413425F0();   // 0x00000001413425F0
+};
 
 struct Owner
 {
@@ -30,7 +33,7 @@ struct Owner
 // 0x000000014131B880
 void sub_000000014131B880(Owner* pOwner, Holder* pHolder)
 {
-    sub_00000001413425F0(pOwner->pObject);
+    ((Service_1413425F0*)(pOwner->pObject))->sub_00000001413425F0();
     bool bValue = true;
     pHolder->Get()->Set(&bValue);
 }

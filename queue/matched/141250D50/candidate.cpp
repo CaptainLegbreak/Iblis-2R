@@ -50,7 +50,12 @@ struct UnknownFieldSet
     }
 };
 
-void sub_00000001412542A0(void* pValue);   // 0x00000001412542A0
+namespace bgs { namespace protocol { namespace notification { namespace v1 { 
+struct Subscription
+{
+    void Clear();   // 0x00000001412542A0
+};
+}}}}
 
 struct Message_141250D50
 {
@@ -67,7 +72,7 @@ struct Message_141250D50
 void Message_141250D50::Clear()
 {
     if ((nHasBits & 1) && pValue)
-        sub_00000001412542A0(pValue);
+        ((bgs::protocol::notification::v1::Subscription*)pValue)->Clear();
     memset(&nHasBits, 0, sizeof(nHasBits));
     tUnknown.Clear();
 }

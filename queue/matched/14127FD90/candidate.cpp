@@ -64,10 +64,16 @@ struct UnknownFieldSet_14127FD90
 };
 
 struct Message_14123FC90;
-void sub_000000014123FC90(Message_14123FC90* pThis);   // 0x000000014123FC90
+struct Message_14123FC90
+{
+    void Clear();   // 0x000000014123FC90
+};
 
 struct Message_14127EE70;
-void sub_000000014127EE70(Message_14127EE70* pThis);   // 0x000000014127EE70
+struct Message_14127EE70
+{
+    void Clear();   // 0x000000014127EE70
+};
 
 struct Child1_14127FD90
 {
@@ -91,7 +97,7 @@ struct Child1_14127FD90
         {
             nValue18 = 0;
             if (HasBit(1) && pChild)
-                sub_000000014123FC90(pChild);
+                pChild->Clear();
             if (HasBit(2) && pName != g_0000000141DEAF58)
                 pName->Clear();
             nValue30 = 0;
@@ -146,7 +152,7 @@ void Message_14127FD90::Clear()
             pFirst->Clear();
         nValue20 = 0;
         if (HasBit(2) && pThird)
-            sub_000000014127EE70(pThird);
+            pThird->Clear();
         if (HasBit(3) && pFourth)
             pFourth->Clear();
     }

@@ -1,0 +1,88 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001417CB580[];   // 0x00000001417CB580
+struct ProtoString_1413B9650;
+// the shared empty string
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+// GetEmptyString(): makes sure the shared empty string exists.
+void sub_0000000140713320();   // 0x0000000140713320
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+struct UnknownFieldSet_14129F7C0
+{
+    void* pFields;
+    UnknownFieldSet_14129F7C0() : pFields(nullptr) {}
+};
+
+// A generated protobuf (2.x) message, 0x30 bytes.
+struct Message_14129F7C0
+{
+    const void* pVtbl;                         // 0x00
+    UnknownFieldSet_14129F7C0 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x10
+    int nCachedSize;                           // 0x14
+    ProtoString_1413B9650* p18;
+    ProtoString_1413B9650* p20;
+    unsigned int n28;
+    unsigned char pad2C[0x4];
+
+    Message_14129F7C0()
+        : pVtbl(g_00000001417CB580)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        sub_0000000140713320();
+        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p18 = pEmpty;
+        p20 = pEmpty;
+        n28 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+struct Owner_14129F7C0
+{
+    unsigned char pad00[0x10];
+    unsigned int nHasBits;   // 0x10
+    unsigned char pad14[0x24];
+    Message_14129F7C0* pSub;   // 0x38
+};
+
+// mutable_ getter: marks the field present and builds the sub-message on first use.
+// 0x000000014129F7C0
+Message_14129F7C0* sub_000000014129F7C0(Owner_14129F7C0* pThis)
+{
+    pThis->nHasBits |= 0x20;
+    if (pThis->pSub == 0)
+        pThis->pSub = new Message_14129F7C0;
+    return pThis->pSub;
+}

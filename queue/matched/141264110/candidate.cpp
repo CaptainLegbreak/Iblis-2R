@@ -7,12 +7,14 @@
 #include "google/protobuf/wire_format.h"
 
 class Helper_0000000140C60AA0;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+struct CodedInput_14122C5C0;
+struct Message_14118DE90;
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 class Message_1411AD4B0;
 bool sub_00000001411AD4B0(::google::protobuf::io::CodedInputStream* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
 class Message_14119F8D0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1411AE680
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -20,7 +22,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_00000001411AD700(::google::protobuf::io::CodedInputStream* input, Message_14119F8D0* value);   // 0x00000001411AD700
-Message_14119F8D0* sub_00000001411AE680(RepeatedPtrField_14015C740* pField);   // 0x00000001411AE680
+struct Message_1411AE680;
+Message_1411AE680* sub_00000001411AE680(RepeatedPtrField_1411AE680* pField);   // 0x00000001411AE680
 
 // the message whose vtable at slot 0 has 0x0000000141263FE0 (its deleting destructor)
 class Object_141263FE0 : public ::google::protobuf::Message
@@ -29,7 +32,7 @@ public:
     inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
     Helper_0000000140C60AA0* mutable_field1();   // 0x0000000140C60AA0
     Message_1411AD4B0* mutable_field3();   // 0x00000001411036F0
-    inline Message_14119F8D0* add_field4() { return sub_00000001411AE680(&field4_); }
+    inline Message_14119F8D0* add_field4() { return ((Message_14119F8D0*)sub_00000001411AE680(&field4_)); }
 
     Object_141263FE0();
 
@@ -42,7 +45,7 @@ private:
     mutable int _cached_size_;
     Helper_0000000140C60AA0* field1_;
     Message_1411AD4B0* field3_;
-    RepeatedPtrField_14015C740 field4_;
+    RepeatedPtrField_1411AE680 field4_;
 };
 
 // 0x0000000141264110
@@ -58,7 +61,7 @@ bool Object_141263FE0::MergePartialFromCodedStream(::google::protobuf::io::Coded
       // optional Helper_0000000140C60AA0 field1 = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(input, mutable_field1()));
+          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
         } else {
           goto handle_unusual;
         }

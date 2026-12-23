@@ -17,14 +17,14 @@ struct Lock_141329650
     CRITICAL_SECTION tSection;
 };
 
-struct List_14132A4D0
+struct Holder_00000001413296D0
 {
     void** pData;                           // 0x00
     unsigned long long nCount;              // 0x08
 };
 
 Lock_141329650* sub_0000000141329650();   // 0x0000000141329650
-List_14132A4D0* sub_00000001413296D0();   // 0x00000001413296D0
+Holder_00000001413296D0* sub_00000001413296D0();   // 0x00000001413296D0
 void sub_000000014132A570(void* a1, void* a2);   // 0x000000014132A570
 
 struct IAllocator_415AEB00 { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* pMemory); };
@@ -77,14 +77,14 @@ void sub_000000014132B4D0(Stream_14132B4D0* pStream)
         {
             Lock_141329650* pLock = sub_0000000141329650();
             EnterCriticalSection(&pLock->tSection);
-            List_14132A4D0* pList = sub_00000001413296D0();
+            Holder_00000001413296D0* pList = sub_00000001413296D0();
             if (pList->nCount)
                 sub_000000014132A570(pList->pData[pList->nCount - 1], pStream);
             LeaveCriticalSection(&pLock->tSection);
         }
         else
         {
-            List_14132A4D0* pList = sub_00000001413296D0();
+            Holder_00000001413296D0* pList = sub_00000001413296D0();
             if (pList->nCount)
                 sub_000000014132A570(pList->pData[pList->nCount - 1], pStream);
         }

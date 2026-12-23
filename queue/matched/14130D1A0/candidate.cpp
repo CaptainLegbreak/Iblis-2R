@@ -5,7 +5,8 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 void sub_0000000140821320();   // 0x0000000140821320
 void sub_0000000140820280();   // 0x0000000140820280
-void sub_000000014131F210(void* pMember);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 struct Held_140064BE0
 {
     virtual void Destroy(int nFlags);
@@ -57,7 +58,7 @@ struct MemberC_14130D1A0
 {
     char data[0x10];
 
-    __forceinline ~MemberC_14130D1A0() { sub_000000014131F210((void*)this); }
+    __forceinline ~MemberC_14130D1A0() { sub_000000014131F210((Owner_000000014131F210*)((void*)this)); }
 };
 struct Vector_14130D1A0
 {

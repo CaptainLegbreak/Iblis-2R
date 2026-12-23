@@ -77,7 +77,12 @@ struct List_1407245B0
 void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
 
 struct Message_1411C5D90;
-void sub_00000001411C5D90(Message_1411C5D90* pThis);   // 0x00000001411C5D90
+namespace bgs { namespace protocol { 
+struct Identity
+{
+    void Clear();   // 0x00000001411C5D90
+};
+}}
 
 struct RepeatedField_14129D920
 {
@@ -168,7 +173,7 @@ void Message_14129D920::Clear()
     if (aHasBits[0] & 3)
     {
         if (HasBit(0) && pFirst)
-            sub_00000001411C5D90(pFirst);
+            ((bgs::protocol::Identity*)pFirst)->Clear();
         if (HasBit(1) && pSecond)
             pSecond->Clear();
     }

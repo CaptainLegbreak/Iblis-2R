@@ -19,14 +19,14 @@ struct Lock_141329650
     CRITICAL_SECTION tSection;
 };
 
-struct List_14132A4D0
+struct Holder_00000001413296D0
 {
     void** pData;                           // 0x00
     unsigned long long nCount;              // 0x08
 };
 
 Lock_141329650* sub_0000000141329650();   // 0x0000000141329650
-List_14132A4D0* sub_00000001413296D0();   // 0x00000001413296D0
+Holder_00000001413296D0* sub_00000001413296D0();   // 0x00000001413296D0
 
 // Removes the entry from the shared list under its lock, searching from the back.
 // iblis: inlined from 0x14132A4D0
@@ -34,7 +34,7 @@ __forceinline void sub_000000014132A4D0(void* pEntry)
 {
     Lock_141329650* pLock = sub_0000000141329650();
     EnterCriticalSection(&pLock->tSection);
-    List_14132A4D0* pList = sub_00000001413296D0();
+    Holder_00000001413296D0* pList = sub_00000001413296D0();
     if (pList->pData[pList->nCount - 1] != pEntry)
     {
         for (void** pIt = pList->pData + pList->nCount; pIt != pList->pData; --pIt)

@@ -15,7 +15,8 @@ extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-void* sub_00000001412B3330(void* pMemory);   // 0x00000001412B3330
+struct Message_1412B3330;
+Message_1412B3330* sub_00000001412B3330(Message_1412B3330* m);   // 0x00000001412B3330
 
 // Installs the default allocator on first use (inlined into each caller).
 inline IAllocator* GetAllocator()
@@ -34,7 +35,7 @@ void* sub_00000001412B3520()
     void* pMemory = GetAllocator()->Alloc(0x88, 16);
     if (pMemory)
     {
-        return sub_00000001412B3330(pMemory);
+        return ((void*)sub_00000001412B3330((Message_1412B3330*)pMemory));
     }
     return 0;
 }

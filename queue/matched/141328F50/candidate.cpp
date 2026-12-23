@@ -12,7 +12,8 @@ struct Obj141328F50
     Owner141328F50* pOwner;   // +0x08
 };
 
-void sub_00000001407C1EE0(void* pTarget, int nValue);   // 0x00000001407C1EE0
+struct OutStream_1407C1EE0;
+OutStream_1407C1EE0* sub_00000001407C1EE0(OutStream_1407C1EE0* pStream, int nValue);   // 0x00000001407C1EE0
 
 // 0x0000000141328F50
 void sub_0000000141328F50(Obj141328F50* pThis, void* pTarget, void* pUnused, const bool* pFlag)
@@ -20,5 +21,5 @@ void sub_0000000141328F50(Obj141328F50* pThis, void* pTarget, void* pUnused, con
     int nValue = pThis->pOwner->nValue17C;
     if (*pFlag)
         nValue = pThis->pOwner->nValue178;
-    sub_00000001407C1EE0(pTarget, nValue);
+    sub_00000001407C1EE0((OutStream_1407C1EE0*)pTarget, nValue);
 }

@@ -17,7 +17,7 @@ struct LogFinisher
     while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 struct Sub_1412B02B0;
-struct Sub_14122ADB0;
+struct Sub_14122E820;
 
 struct Node_1412B02B0
 {
@@ -66,7 +66,7 @@ struct RepeatedPtrField : RepeatedPtrFieldBase
     }
 };
 
-unsigned char* sub_000000014122B140(int nField, const Sub_14122ADB0& tMessage, unsigned char* pTarget);   // 0x000000014122B140
+unsigned char* sub_000000014122B140(int nField, const Sub_14122E820& tMessage, unsigned char* pTarget);   // 0x000000014122B140
 
 unsigned char* sub_0000000140711FE0(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140711FE0
 // iblis: differs other verified callers declare their own target type
@@ -109,7 +109,7 @@ unsigned char* Message_1412B02B0::Serialize(unsigned char* pTarget)
     if (has_name())
         pTarget = sub_0000000140711FE0(1, pName, pTarget);
     for (int i = 0; i < items_size(); i++)
-        pTarget = sub_000000014122B140(2, *(const Sub_14122ADB0*)&items(i), pTarget);
+        pTarget = sub_000000014122B140(2, *(const Sub_14122E820*)&items(i), pTarget);
     if (unknown_fields().HasFields())
         return unknown_fields().Get(pTarget);
     return pTarget;

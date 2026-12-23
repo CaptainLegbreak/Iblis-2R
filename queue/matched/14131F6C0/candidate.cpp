@@ -22,7 +22,7 @@ union LargeTime_14131F6C0
     long long nQuad;
 };
 
-struct sub_000000014131F500_List
+struct Stats_141320860
 {
     void* pBegin;
     void* pEnd;
@@ -30,7 +30,7 @@ struct sub_000000014131F500_List
     void* pAllocator;
 };
 
-void sub_0000000141320860(void* pTarget, sub_000000014131F500_List* pList, int nCount);   // 0x0000000141320860
+void sub_0000000141320860(const unsigned int* pSample, Stats_141320860* pStats, int nMode);   // 0x0000000141320860
 
 struct State_14131F6C0
 {
@@ -39,7 +39,7 @@ struct State_14131F6C0
     int nStartTime;                         // 0xAC
     int nIndex;                             // 0xB0
     char unk0xB4[4];
-    sub_000000014131F500_List tList;        // 0xB8
+    Stats_141320860 tList;        // 0xB8
     char unk0xD8[0x120 - 0xD8];
     int nCount;                             // 0x120
     char unk0x124[0x17C - 0x124];
@@ -68,6 +68,6 @@ int* Handle_14131F6C0::Advance(const int* pStep)
     tTime.nLow = tFileTime.dwLowDateTime;
     // File time is in 100 ns steps from 1601; the epoch offset times 100 wraps in 64 bits, as the original computes it.
     pState->nStartTime = (int)((tTime.nQuad * 100 - (long long)(116444736000000000ull * 100)) / 1000000000);
-    sub_0000000141320860(&pState->nGeneration, &pState->tList, pState->nCount);
+    sub_0000000141320860((const unsigned int*)&pState->nGeneration, &pState->tList, pState->nCount);
     return &pState->nGeneration;
 }

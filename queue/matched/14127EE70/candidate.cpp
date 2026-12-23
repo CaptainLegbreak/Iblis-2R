@@ -51,11 +51,11 @@ struct UnknownFieldSet_14127EE70
     }
 };
 
-struct GrandChild_14127EE70;
-void Reset(GrandChild_14127EE70* pThis);   // 0x0000000141280C90
+struct Owner_141280C90;
 
-struct GrandChild_14127EE70
+struct Owner_141280C90
 {
+    void Reset();   // 0x0000000141280C90
     void* pVtbl;                            // 0x00
     UnknownFieldSet_14127EE70 tUnknown;     // 0x08
     unsigned int aHasBits[1];               // 0x10
@@ -63,7 +63,7 @@ struct GrandChild_14127EE70
 
     void Clear()
     {
-        Reset(this);
+        this->Reset();
         memset(aHasBits, 0, sizeof(aHasBits));
         tUnknown.Clear();
     }
@@ -75,7 +75,7 @@ struct Child_14127EE70
     UnknownFieldSet_14127EE70 tUnknown;     // 0x08
     unsigned int aHasBits[1];               // 0x10
     int nCachedSize;                        // 0x14
-    GrandChild_14127EE70* pGrandChild;      // 0x18
+    Owner_141280C90* pGrandChild;      // 0x18
     unsigned char aFlags20[3];              // 0x20
 
     bool HasBit(int nBit) const

@@ -29,7 +29,11 @@ struct Owner_14133E9B0
     char tQueue[8];                         // 0x268
 };
 
-void Append(void* pQueue, void* pValue);   // 0x00000001400B0BF0
+struct String_140035890;
+struct Array_14005CE20
+{
+    void Append(const String_140035890& tValue);   // 0x00000001400B0BF0
+};
 
 // Queues the value when both the local and the owner's settings enable it.
 // 0x000000014133E9B0
@@ -37,5 +41,5 @@ void sub_000000014133E9B0(Owner_14133E9B0* pOwner, void* pValue)
 {
     if (CheckedSettings_14133E9B0(pOwner->pLocalSettings)->bEnabled
         && CheckedSettings_14133E9B0(pOwner->pSettings)->bEnabled)
-        Append(pOwner->tQueue, pValue);
+        ((Array_14005CE20*)(pOwner->tQueue))->Append(*(const String_140035890*)pValue);
 }

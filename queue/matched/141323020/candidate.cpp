@@ -206,7 +206,8 @@ struct Stats_141320320
     double dMax;                        // 0x10
     double dTotal;                      // 0x18
 };
-void sub_0000000141320D30(int* pSample, void* pStats, int nMode);   // 0x0000000141320D30
+struct Stats_141320D30;
+void sub_0000000141320D30(const int* pValue, Stats_141320D30* pStats, int nMode);   // 0x0000000141320D30
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -270,7 +271,7 @@ struct Var_1413253D0 : VarBase_1413253D0
         nDefault = n;
         nValue = n;
         pVtbl = g_00000001417F7770;
-        sub_0000000141320D30(&nDefault, &tStats, nMode);
+        sub_0000000141320D30((const int*)&nDefault, (Stats_141320D30*)&tStats, nMode);
         { Bound_1413253D0 t(g_00000001417F75D8, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
         { Bound_1413253D0 t(g_00000001417F7858, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
     }

@@ -32,7 +32,8 @@ inline IAllocator* GetAllocator()
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 extern void* g_00000001417EC988[];   // 0x00000001417EC988
-void sub_0000000140713320();   // 0x0000000140713320
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct Message_141280C10
 {

@@ -1,7 +1,10 @@
 // Written by contrib/families/protobuf_mergefrom.py from the disassembly.
 
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
-void sub_0000000141243410(void* pThis, const void* pOther);   // 0x0000000141243410
+struct RepeatedPtrField_141243410
+{
+    void MergeFrom(const RepeatedPtrField_141243410& other);   // 0x0000000141243410
+};
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -18,7 +21,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
+struct String_140035890;
+String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -105,7 +109,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -167,7 +171,7 @@ void Message_0000000141246CC0::MergeFrom(const Message_0000000141246CC0& from)
 {
 #line 1053 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\friends_listener.pb.cc"
     GOOGLE_CHECK_NE(&from, this);
-    sub_0000000141243410(&this->field_20, &from.field_20);
+    ((RepeatedPtrField_141243410*)(&this->field_20))->MergeFrom(*(const RepeatedPtrField_141243410*)(&from.field_20));
     if (from.has_bits & 0xffu)
     {
         if (from.has_bits & 1u)

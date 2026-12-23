@@ -132,9 +132,9 @@ struct RepeatedPtrFieldBase
     }
 };
 
-struct Sub_141293BC0;
+struct Sub_141292CF0;
 
-unsigned char* sub_0000000141295EE0(int nField, const Sub_141293BC0* pMessage, unsigned char* pTarget);   // 0x0000000141295EE0
+unsigned char* sub_0000000141295EE0(void* pUnused, const Sub_141292CF0& tValue, unsigned char* pTarget);   // 0x0000000141295EE0
 
 struct Message_141293BC0;
 
@@ -147,7 +147,7 @@ struct Message_141293BC0
     Metadata_141293BC0 tMetadata;   // 0x08
     unsigned char nHasBits;         // 0x10
     int nCachedSize;                // 0x14
-    Sub_141293BC0* pSub;            // 0x18
+    Sub_141292CF0* pSub;            // 0x18
     RepeatedPtrFieldBase tItems;    // 0x20
 
     unsigned char* Serialize(unsigned char* pTarget);
@@ -157,7 +157,7 @@ struct Message_141293BC0
 unsigned char* Message_141293BC0::Serialize(unsigned char* pTarget)
 {
     if (nHasBits & 1)
-        pTarget = sub_0000000141295EE0(1, pSub ? pSub : g_0000000141E103B0->pSub, pTarget);
+        pTarget = sub_0000000141295EE0((void*)1, *(const Sub_141292CF0*)(pSub ? pSub : g_0000000141E103B0->pSub), pTarget);
     for (int i = 0; i < tItems.size(); i++)
         pTarget = sub_0000000140713C40(2, &tItems.Get<String_140713C40>(i), pTarget);
     if (tMetadata.HasFields())

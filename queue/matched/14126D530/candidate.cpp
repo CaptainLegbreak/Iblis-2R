@@ -7,7 +7,7 @@ struct sub_000000014126D530_List
     int nCount;
 };
 
-struct sub_000000014126D530_Object
+struct Message_14126D680
 {
     const void* pVtbl;                      // 0x00
     void* pUnk08;                           // 0x08
@@ -20,11 +20,11 @@ struct sub_000000014126D530_Object
     sub_000000014126D530_List tList90;      // 0x90
 };
 
-void sub_000000014126D680(sub_000000014126D530_Object* pObject);   // 0x000000014126D680
+void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
 
 // Constructor: sets the vtable, clears the pointer at 8 and the four lists, then finishes in 0x14126D680.
 // 0x000000014126D530
-sub_000000014126D530_Object* sub_000000014126D530(sub_000000014126D530_Object* pObject)
+Message_14126D680* sub_000000014126D530(Message_14126D680* pObject)
 {
     pObject->pVtbl = g_00000001417EA208;
     pObject->pUnk08 = nullptr;

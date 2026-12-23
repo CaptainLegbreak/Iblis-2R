@@ -219,22 +219,22 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_141265FE0;
-struct Helper_0000000140C60AA0;
+struct Message_14118DE90;
 struct Owner_0000000140C60AA0;
-Helper_0000000140C60AA0* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis);   // 0x0000000140C60AA0
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Helper_0000000140C60AA0* value);   // 0x000000014118DE90
+Message_14118DE90* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis);   // 0x0000000140C60AA0
+bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
 struct Value_1411036F0;
 struct Owner_1411036F0;
 struct Message_1411AD4B0;
 Value_1411036F0* sub_00000001411036F0(Owner_1411036F0* pThis);   // 0x00000001411036F0
 bool sub_00000001411AD4B0(CodedInput_14122C5C0* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
-struct Sub_141265FE0_5;
+struct Message_1411F8A50;
 struct Message_1411F7E80;
-struct Repeated_141265FE0_5
+struct RepeatedPtrField_1411F8A50
 {
     void* aWords[3];
 };
-Sub_141265FE0_5* sub_00000001411F8A50(Repeated_141265FE0_5* pField);   // 0x00000001411F8A50
+Message_1411F8A50* sub_00000001411F8A50(RepeatedPtrField_1411F8A50* pField);   // 0x00000001411F8A50
 bool sub_00000001411F7E80(CodedInput_14122C5C0* input, Message_1411F7E80* value);   // 0x00000001411F7E80
 
 // A generated protobuf message (2.x).
@@ -244,9 +244,9 @@ struct Message_141265FE0
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Helper_0000000140C60AA0* pField1;   // 0x18
+    Message_14118DE90* pField1;   // 0x18
     Value_1411036F0* pField3;   // 0x20
-    Repeated_141265FE0_5 tField5;   // 0x28
+    RepeatedPtrField_1411F8A50 tField5;   // 0x28
 
     bool MergePartialFromCodedStream(CodedInputStream* input);
 };

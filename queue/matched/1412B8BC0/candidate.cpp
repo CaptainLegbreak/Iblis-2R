@@ -72,8 +72,11 @@ struct RepeatedPtrField_1412B8BC0
 };
 
 // RepeatedPtrFieldBase::Reserve(): grows the element array (declared on the shared field type).
-struct RepeatedPtrField_14015C740;
-void Reserve(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
+struct Array_140A692E0;
+struct Array_140A692E0
+{
+    void Reserve(int nMinimum);   // 0x0000000140A692E0
+};
 
 // Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x00000001412B8BC0
@@ -82,7 +85,7 @@ Message_1412B8BC0* sub_00000001412B8BC0(RepeatedPtrField_1412B8BC0* pField)
     if (pField->nSize < pField->nAllocated)
         return pField->ppElements[pField->nSize++];
     if (pField->nAllocated == pField->nCapacity)
-        Reserve(reinterpret_cast<RepeatedPtrField_14015C740*>(pField), pField->nCapacity + 1);
+        (reinterpret_cast<Array_140A692E0*>(pField))->Reserve(pField->nCapacity + 1);
     Message_1412B8BC0* pMessage = new Message_1412B8BC0;
     ++pField->nAllocated;
     pField->ppElements[pField->nSize++] = pMessage;

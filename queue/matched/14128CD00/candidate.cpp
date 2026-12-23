@@ -19,7 +19,9 @@ struct sub_000000014122C650Inner
 };
 
 sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140711FE0
-sub_000000014122C650Res* sub_0000000140713C40(int nMode, void* pSource, sub_000000014122C650Res* pOut);   // 0x0000000140713C40
+struct uint8;
+struct string;
+uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
 
 struct Strc_14128CD00
 {
@@ -36,13 +38,13 @@ struct Strc_14128CD00
 sub_000000014122C650Res* Strc_14128CD00::Get(sub_000000014122C650Res* pOut)
 {
     if (static_cast<unsigned char>(nFlags) & 1)
-        pOut = sub_0000000140713C40(1, pFirst, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pFirst, (uint8*)pOut));
     bool bSecond = (nFlags >> 1) & 1;
     if (bSecond)
-        pOut = sub_0000000140713C40(2, pSecond, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(2, *(const string*)pSecond, (uint8*)pOut));
     bool bThird = (nFlags >> 2) & 1;
     if (bThird)
-        pOut = sub_0000000140713C40(3, pThird, pOut);
+        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(3, *(const string*)pThird, (uint8*)pOut));
     if (tInner.pNode && tInner.pNode->p8)
         return tInner.Get(pOut);
     return pOut;

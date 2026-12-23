@@ -30,8 +30,8 @@ struct Stats_141320320
     double dMax;                        // 0x10
     double dTotal;                      // 0x18
 };
-struct sub_000000014131F500_List;
-void sub_000000014131FEE0(void* pSample, sub_000000014131F500_List* pStats, int nMode);   // 0x000000014131FEE0
+struct Stats_14131FEE0;
+void sub_000000014131FEE0(const unsigned long long* pSample, Stats_14131FEE0* pStats, int nMode);   // 0x000000014131FEE0
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -94,7 +94,7 @@ Var_141326320::Var_141326320(const Key_140095180& tName, const Key_140095180& tH
     : VarBase_141326320(tName, tHelp, Text_141326320(g_000000014175599C, 3), Text_141326320("u64_at", 6), nF)
 {
     pVtbl = g_00000001417F73C8; new((void*)&nValue) std::atomic<unsigned long long>(n); new((void*)&nDefault) unsigned long long(n);
-    sub_000000014131FEE0((void*)&nDefault, (sub_000000014131F500_List*)&tStats, nMode);
+    sub_000000014131FEE0((const unsigned long long*)((void*)&nDefault), (Stats_14131FEE0*)&tStats, nMode);
     { Bound_141326320 t(g_00000001417F74B8, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
     { Bound_141326320 t(g_00000001417F74E8, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
 }

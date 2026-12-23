@@ -12,22 +12,22 @@ struct Settings_14133E420
     char padAC[0x179 - 0xAC];
     bool bEnabled;                          // 0x179
 };
-struct Owner_14133E420
+struct Owner_14133F590
 {
+    bool sub_000000014133F590(void* pArg, int nValue);   // 0x000000014133F590
     char pad000[0xE8];
     Settings_14133E420* pSettings;          // 0xE8
     char pad0F0[0x1E8 - 0xF0];
     void* pHandler;                         // 0x1E8
 };
 
-void sub_000000014133F590(Owner_14133E420* pOwner, void* pValue, int nFlags);   // 0x000000014133F590
 
 // 0x000000014133E420
-void sub_000000014133E420(Owner_14133E420* pOwner, void* pValue)
+void sub_000000014133E420(Owner_14133F590* pOwner, void* pValue)
 {
     Settings_14133E420* pSettings = pOwner->pSettings;
     if (pSettings && (bool)((pSettings->nFlags >> 4) & 1) && g_0000000141EBD620)
         GetCurrentThreadId();
     if (pOwner->pSettings->bEnabled && pOwner->pHandler)
-        sub_000000014133F590(pOwner, pValue, 0);
+        pOwner->sub_000000014133F590(pValue, 0);
 }

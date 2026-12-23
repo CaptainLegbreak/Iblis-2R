@@ -1,5 +1,7 @@
 // Creates a console variable of one type. While a registry exists the newest one makes it; before that the variable is
 // built here and its registration is kept for later.
+#include <new>
+
 #include "D2R/Allocator.h"
 
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
@@ -74,7 +76,7 @@ struct Shared_141320630
     }
     __forceinline void Assign(const Shared_141320630& tOther) { Shared_141320630(tOther).Swap(*this); }
 };
-struct Key_140095180
+struct Key_1413251F0
 {
     const char* data;               // 0x00
     unsigned long long size;        // 0x08
@@ -87,10 +89,14 @@ struct Block_141320630
     long nWeaks;                    // 0x0C
     CVar_141320630 tVar;            // 0x10
 };
-RefCount_141320630* Block_1413251F0(void* pBlock, const Key_140095180* pName, const Key_140095180* pHelp, const unsigned int* pValue, const int* pFlags);   // 0x00000001413251F0
+struct Flags_1413251F0;
+struct Block_1413251F0
+{
+    Block_1413251F0(const Key_1413251F0& tName, const Key_1413251F0& tHelp, const unsigned int& n, const Flags_1413251F0& nFlags);   // 0x00000001413251F0
+};
 struct Registry_1413226E0
 {
-    void sub_00000001413226E0(const Key_140095180& tName, const Key_140095180& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut);   // 0x00000001413226E0
+    void sub_00000001413226E0(const Key_1413251F0& tName, const Key_1413251F0& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut);   // 0x00000001413226E0
 };
 
 // A callable kept in place or on the heap; bit 0 set means a heap pointer.
@@ -164,11 +170,11 @@ struct Registries_141320630
         const unsigned long long nLast = *(const volatile unsigned long long*)&nCount - 1;
         return pMap[((nLast + nOffset) >> 3) & (nMapSize - 1)][(nLast + nOffset) & 7];
     }
-    void sub_0000000141320630(const Key_140095180& tName, const Key_140095180& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut);
+    void sub_0000000141320630(const Key_1413251F0& tName, const Key_1413251F0& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut);
 };
 
 // 0x0000000141320630
-void Registries_141320630::sub_0000000141320630(const Key_140095180& tName, const Key_140095180& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut)
+void Registries_141320630::sub_0000000141320630(const Key_1413251F0& tName, const Key_1413251F0& tHelp, unsigned int nValue, int nFlags, Shared_141320630& tOut)
 {
     const unsigned int nCopy = nValue;
     if (!Empty())
@@ -177,7 +183,7 @@ void Registries_141320630::sub_0000000141320630(const Key_140095180& tName, cons
         return;
     }
     void* pMemory = GetAllocator()->Allocate(0x190, 0x10);
-    Block_141320630* pBlock = !pMemory ? nullptr : (Block_141320630*)Block_1413251F0(pMemory, &tName, &tHelp, &nValue, &nFlags);
+    Block_141320630* pBlock = !pMemory ? nullptr : (Block_141320630*)((RefCount_141320630*)new (pMemory) Block_1413251F0(*(const Key_1413251F0*)(&tName), *(const Key_1413251F0*)(&tHelp), *(const unsigned int*)(&nValue), *(const Flags_1413251F0*)(&nFlags)));
     Shared_141320630 tNew(&pBlock->tVar, (RefCount_141320630*)pBlock);
     tOut.Assign(tNew);
     aPending.PushBack(Entry_140069B10(tNew, tOut));

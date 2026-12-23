@@ -63,8 +63,8 @@ struct UnknownFieldSet_1412A28E0
     }
 };
 
-struct Message_141189CB0;
-void sub_0000000141189DB0(Message_141189CB0* pThis);   // 0x0000000141189DB0
+struct Message_141189DB0;
+void sub_0000000141189DB0(Message_141189DB0* pThis);   // 0x0000000141189DB0
 
 struct Child1_1412A28E0
 {
@@ -97,7 +97,7 @@ struct Child1_1412A28E0
     }
 };
 
-struct Message_141189CB0
+struct Message_141189DB0
 {
     void* pVtbl;                            // 0x00
     UnknownFieldSet_1412A28E0 tUnknown;     // 0x08
@@ -123,7 +123,7 @@ struct Message_1412A28E0
     bool bValue26;                          // 0x26
     bool bValue27;                          // 0x27
     unsigned long long nValue28;            // 0x28
-    Message_141189CB0* pSecond;             // 0x30
+    Message_141189DB0* pSecond;             // 0x30
     int nValue38;                           // 0x38
 
     bool HasBit(int nBit) const

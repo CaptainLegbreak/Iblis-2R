@@ -26,7 +26,8 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417F8880[];   // 0x00000001417F8880
-void sub_00000001414D0360(void* pMember);   // 0x00000001414D0360
+struct IntArray_1414D0360;
+void sub_00000001414D0360(IntArray_1414D0360* pArray);   // 0x00000001414D0360
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
 // asked to.
@@ -34,8 +35,8 @@ void sub_00000001414D0360(void* pMember);   // 0x00000001414D0360
 void* sub_000000014132FD90(void* pObject, unsigned int nFlags)
 {
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417F8880;
-    sub_00000001414D0360(reinterpret_cast<char*>(pObject) + 0x30);
-    sub_00000001414D0360(reinterpret_cast<char*>(pObject) + 0x10);
+    sub_00000001414D0360((IntArray_1414D0360*)(reinterpret_cast<char*>(pObject) + 0x30));
+    sub_00000001414D0360((IntArray_1414D0360*)(reinterpret_cast<char*>(pObject) + 0x10));
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

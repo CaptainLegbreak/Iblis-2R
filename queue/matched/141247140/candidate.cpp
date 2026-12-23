@@ -4,7 +4,7 @@ struct Unknown_14074CA20
     void* p8;                               // 0x08 (non-null when there are unknown fields)
 };
 
-struct Item_141247140;
+struct Message_141248DD0;
 
 struct RepeatedPtr_141247140
 {
@@ -14,7 +14,7 @@ struct RepeatedPtr_141247140
     int nTotalSize;                         // 0x10
 
     int size() const { return nCurrentSize; }
-    Item_141247140* Get(int nIndex) const { return static_cast<Item_141247140*>(ppElements[nIndex]); }
+    Message_141248DD0* Get(int nIndex) const { return static_cast<Message_141248DD0*>(ppElements[nIndex]); }
 };
 
 struct Message_141247140
@@ -28,7 +28,7 @@ struct Message_141247140
 };
 
 unsigned VarintSize64(unsigned long long nValue);   // 0x0000000140A6BCC0
-int sub_0000000141248DD0(Item_141247140* pItem);   // 0x0000000141248DD0
+int sub_0000000141248DD0(const Message_141248DD0& value);   // 0x0000000141248DD0
 int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
 
 // Computes the serialized size (the optional string, then each repeated sub-message, then unknown fields) and caches it at +0x14.
@@ -42,7 +42,7 @@ int sub_0000000141247140(Message_141247140* pThis)
         nSize = VarintSize64(pThis->nValue) + 1;
     nSize += 1 * pThis->tItems.size();
     for (int i = 0; i < pThis->tItems.size(); ++i)
-        nSize += sub_0000000141248DD0(pThis->tItems.Get(i));
+        nSize += sub_0000000141248DD0(*(const Message_141248DD0*)(pThis->tItems.Get(i)));
     if (pThis->pUnknown && pThis->pUnknown->p8)
         nSize += Size(&pThis->pUnknown);
     pThis->nCachedSize = nSize;

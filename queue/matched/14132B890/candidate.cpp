@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014131F210(void* pMember);   // 0x000000014131F210
+struct Owner_000000014131F210;
+void sub_000000014131F210(Owner_000000014131F210* pThis);   // 0x000000014131F210
 
 struct OwnedBufferHolder_14132B890
 {
@@ -23,7 +24,7 @@ struct OwnedBufferHolder_14132B890
 // 0x000000014132B890
 void sub_000000014132B890(OwnedBufferHolder_14132B890* pHolder)
 {
-    sub_000000014131F210(pHolder->member);
+    sub_000000014131F210((Owner_000000014131F210*)pHolder->member);
     if (pHolder->nCapacity & 0x8000000000000000ull)
         return;
     void* pMemory = pHolder->pData;
