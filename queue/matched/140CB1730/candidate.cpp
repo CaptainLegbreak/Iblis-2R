@@ -18,9 +18,12 @@ struct String_14005CEC0
     unsigned long long bNotOwned : 1;
 };
 
-void sub_000000014005CEC0(String_14005CEC0* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
 
 // A formatted string: data, size and capacity, with the top bit set when the storage is not owned.
 struct Text_140CB1730
@@ -45,7 +48,7 @@ Text_140CB1730 sub_00000001401AAD70(bool bValue, const void* pArgs, int nCount, 
 
 static __forceinline void AppendText_140CB1730(String_14005CEC0* pOut, const Text_140CB1730& tText)
 {
-    sub_000000014005F130((String_140035890*)pOut, (const char*)tText.pData, tText.nSize);
+    ((String_140035890*)pOut)->append((const char*)tText.pData, tText.nSize);
 }
 
 // When the flag is set, appends its text and a line break to the output.
@@ -57,7 +60,7 @@ void sub_0000000140CB1730(void* pThis, bool bValue, String_14005CEC0* pOut)
     bool bArg = bValue;
     AppendText_140CB1730(pOut, sub_00000001401AAD70(bValue, &bArg, 1, 0, ""));
     unsigned long long nSize = pOut->nSize + 1;
-    sub_000000014005CEC0(pOut, nSize);
+    ((String_140035890*)pOut)->reserve(nSize);
     pOut->pData[pOut->nSize] = '\n';
     pOut->pData[nSize] = 0;
     pOut->nSize = nSize;

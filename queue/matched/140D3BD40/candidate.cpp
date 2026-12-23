@@ -12,7 +12,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 
 struct StringView_1401EB9D0
@@ -78,7 +81,7 @@ void sub_0000000140D3BD40(Panel_140D3BD40* pThis)
     StringView_1401EB9D0 tKey("colorcode", 9);
     const char* pColor = (const char*)sub_00000001404C3C50(&tKey);
     String_140D3BD40 tFormat(pColor, *pColor ? strlen(pColor) : 0);
-    sub_000000014005F130((String_140035890*)&tFormat, (const char*)((void*)"%u"), 2);
+    ((String_140035890*)&tFormat)->append((const char*)((void*)"%u"), 2);
     sub_000000014005EDE0(pThis->tText0, tFormat.pData, 8);
     sub_000000014005EDE0(pThis->tText1, tFormat.pData, 0);
     sub_000000014005EDE0(pThis->tText2, tFormat.pData, 3);

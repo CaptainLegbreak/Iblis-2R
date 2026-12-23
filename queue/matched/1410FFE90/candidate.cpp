@@ -9,7 +9,10 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 
 struct String_1410FFE90
 {
@@ -39,7 +42,7 @@ struct String_1410FFE90
     }
     String_1410FFE90& Append(const String_1410FFE90& t)
     {
-        sub_000000014005F130(reinterpret_cast<String_140035890*>(this), t.pData, t.nSize);
+        (reinterpret_cast<String_140035890*>(this))->append(t.pData, t.nSize);
         return *this;
     }
 };

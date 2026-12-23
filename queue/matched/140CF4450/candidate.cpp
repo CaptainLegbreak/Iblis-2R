@@ -15,7 +15,10 @@ struct Param2_140069E00
 {
     unsigned long long value;
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 unsigned long long sub_00000001400649B0(const char*, unsigned long long);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0*, const void*, unsigned long long);   // 0x00000001406577E0
@@ -114,7 +117,7 @@ void sub_0000000140CF4450(Panel_140CF3200* pPanel, const char* szName)
         sub_0000000140CF4350(pPanel);
     if (!(tPending == szName))
     {
-        sub_0000000140069E00(reinterpret_cast<String_140035890*>(&g_0000000141D22E20), szName, { TextLength(szName) });
+        (reinterpret_cast<String_140035890*>(&g_0000000141D22E20))->assign(szName, { TextLength(szName) });
         unsigned long long nAction = sub_00000001400649B0("penPanel", 0xaf64024c86022d1eull);
         unsigned long long nTarget = sub_00000001400649B0("anelManager", 0xaf640d4c86023fcfull);
         Message tMessage;

@@ -99,7 +99,10 @@ struct Entry_140C46120
     char unk0x79[0x1F];
 };
 struct String_140069E00;
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Slot_140C46120
 {
     char unk0x000[0x10];
@@ -161,7 +164,7 @@ bool Store_140C46120::sub_0000000140C46120(const Request_140C46120* pRequest, St
         if (tSlot.bHasValue && tSlot.bHasText)
         {
             bFound = true;
-            sub_0000000140069E00(pText, tSlot.pText, tSlot.nText);
+            ((String_140035890*)pText)->assign(tSlot.pText, tSlot.nText);
         }
     }
     return bFound;

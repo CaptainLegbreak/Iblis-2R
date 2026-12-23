@@ -75,11 +75,14 @@ struct String_140BC5040
     }
 };
 String_140BC5040 sub_0000000140BC5040(int nValue);   // 0x0000000140BC5040
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Panel_1406770C0;
 inline void SetText_140D0DF50(void* pString, const String_140BC5040& tText)
 {
-    sub_0000000140069E00(pString, tText.pData, tText.nSize);
+    ((String_140035890*)pString)->assign(tText.pData, tText.nSize);
 }
 void sub_0000000140676EB0(D2UIWidgetStrc* pWidget);   // 0x0000000140676EB0
 

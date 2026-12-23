@@ -80,13 +80,16 @@ struct Object_140C0CEA0
     const Settings_140C0CEA0& settings() const { return pSettings != nullptr ? *pSettings : *Message_141E0F938::default_instance_->p18; }
 };
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // Clears the string and, when there is a store, reads the value for the current settings into it.
 // 0x0000000140C0CEA0
 void sub_0000000140C0CEA0(Object_140C0CEA0* pThis, void* pString)
 {
-    sub_0000000140069E00(pString, "", 0);
+    ((String_140035890*)pString)->assign("", 0);
     if (pThis->pStore)
     {
         Guard_140C44300 tGuard(0, 2);

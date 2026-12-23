@@ -3,7 +3,10 @@
 #pragma intrinsic(memcpy, strlen)
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nRequired);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 
 // A string with a 0x27-character buffer of its own; the capacity's top bit marks that buffer.
 struct String_140CBBF10
@@ -29,14 +32,14 @@ String_140CBBF10::String_140CBBF10(const char* pText)
     {
         nLength = strlen(pText);
         nCapacity = 0x8000000000000027ULL;
-        sub_000000014005CEC0((String_140035890*)this, nLength);
+        ((String_140035890*)this)->reserve(nLength);
         if (nLength)
             memcpy(pData, pText, nLength);
     }
     else
     {
         nCapacity = 0x8000000000000027ULL;
-        sub_000000014005CEC0((String_140035890*)this, 0);
+        ((String_140035890*)this)->reserve(0);
     }
     pData[nLength] = 0;
     nSize = nLength;

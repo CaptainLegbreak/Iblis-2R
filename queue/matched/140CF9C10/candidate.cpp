@@ -3,7 +3,10 @@
 struct Target_0000000140CB3B10 { char aUnk00[0x88]; char tName[1]; };
 void sub_00000001406770C0(Target_0000000140CB3B10*);   // 0x00000001406770C0
 // iblis: differs its definition is a member function (Panel_1406770C0); the object is passed as this, in rcx
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_000000014010FAC0(void* pOwner, int nArg1, int nArg2, int nReason);   // 0x000000014010FAC0
 // The third argument is never set at any call site (LTCG dropped it, build/ltcg_dropped_args.json); its value here is a placeholder.
 extern void* g_0000000141F64C08;   // 0x0000000141F64C08
@@ -53,7 +56,7 @@ void sub_0000000140CF9C10(Panel_140CF9C10* pPanel)
     g_0000000141F64C08 = nullptr;
     if (pTarget)
     {
-        sub_0000000140069E00(pTarget->tName, "", 0);
+        ((String_140035890*)(pTarget->tName))->assign("", 0);
         sub_00000001406770C0(pTarget);
     }
     UI* pUI = g_0000000141EF6910;

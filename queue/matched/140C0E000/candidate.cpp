@@ -105,7 +105,10 @@ struct String_140C0E000
 };
 struct String_140035890;
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Request_140C0E000;
 struct Text_140C0E000;
 struct Array_140C0A610;
@@ -160,7 +163,7 @@ bool sub_0000000140C0E000(AccountStorage_140C0E000* pThis, const Text_140C0E000*
             if (pThis->pSession->tStore.sub_0000000140C46120(tInfos.pData, &tText, &tGuard))
             {
                 tGuard.Unlock();
-                sub_0000000140069E00((String_140035890*)pName, tText.pData, { tText.nSize });
+                ((String_140035890*)pName)->assign(tText.pData, { tText.nSize });
                 bFound = pName->nSize > 0;
             }
         }

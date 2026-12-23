@@ -5,7 +5,10 @@ struct String_140C38AC0
     unsigned long long nSize;               // 0x08
     char _unk0x10[0x108];                   // 0x10
 };
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Record_140C38AC0
 {
@@ -17,7 +20,7 @@ struct Record_140C38AC0
 inline void Assign_140C38AC0(String_140C38AC0* pThis, const String_140C38AC0* pOther)
 {
     if (pThis != pOther)
-        sub_0000000140069E00(pThis, pOther->pData, pOther->nSize);
+        ((String_140035890*)pThis)->assign(pOther->pData, pOther->nSize);
 }
 
 // 0x0000000140C38AC0

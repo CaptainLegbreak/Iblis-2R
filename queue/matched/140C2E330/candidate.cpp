@@ -1,4 +1,7 @@
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A string with N bytes kept in place.
 template <unsigned long long N>
@@ -12,7 +15,7 @@ struct FixedString_140C2E330
     FixedString_140C2E330& operator=(const FixedString_140C2E330& tOther)
     {
         if (this != &tOther)
-            sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+            ((String_140035890*)this)->assign(tOther.pData, tOther.nSize);
         return *this;
     }
 };

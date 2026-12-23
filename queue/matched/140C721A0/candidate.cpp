@@ -27,7 +27,10 @@ void sub_0000000140C21D80(void* pThis, int nState);   // 0x0000000140C21D80
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 extern const char g_00000001417916F8[];   // 0x00000001417916F8
 
 struct String_140C721A0
@@ -44,7 +47,7 @@ struct String_140C721A0
     }
     void Resize(unsigned long long n)
     {
-        sub_000000014005CEC0((String_140035890*)this, n);
+        ((String_140035890*)this)->reserve(n);
         pData[n] = 0;
         nSize = n;
     }

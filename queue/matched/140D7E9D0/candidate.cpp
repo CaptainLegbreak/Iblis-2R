@@ -15,7 +15,10 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -102,7 +105,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -162,7 +165,7 @@ struct Message_140718AE0;
 struct Message_140C82400;
 struct Owner_140718AE0;
 struct RepeatedPtrField_14075CFA0;
-struct sub_000000014073F6D0_Object;
+struct sub_000000014073F6D0_Msg;
 struct Message_0000000140740E30
 {
     void MergeFrom(const Message_0000000140740E30& from);   // 0x0000000140740E30
@@ -177,7 +180,7 @@ struct RepeatedPtrField_14075CFA0
 };
 Message_140718AE0* sub_0000000140718AE0(Owner_140718AE0* pThis);   // 0x0000000140718AE0
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
-sub_000000014073F6D0_Object* sub_0000000140C82400(Message_140C82400* pThis);   // 0x0000000140C82400
+sub_000000014073F6D0_Msg* sub_0000000140C82400(Message_140C82400* pThis);   // 0x0000000140C82400
 
 struct Message_0000000140D7E9D0
 {

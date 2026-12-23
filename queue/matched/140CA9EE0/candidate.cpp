@@ -5,7 +5,10 @@ struct StringView_0000000140C02510
     unsigned long long nSize;
 };
 String_140035890* sub_0000000140C02510(String_140035890*, const StringView_0000000140C02510*); // 0x0000000140C02510
-void sub_000000014005CEC0(String_140035890*, unsigned long long);                              // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 // Non-original explicit hidden-result ABI view; observed inlinecapacity49 includes50 storage bytes.
 struct String_CA9EE0
 {
@@ -42,7 +45,7 @@ String_CA9EE0* sub_0000000140CA9EE0(Owner_CA9EE0* owner, String_CA9EE0* result, 
         result->data = result->storage;
         result->data[0] = 0;
         result->capacity = 0x8000000000000031ull;
-        sub_000000014005CEC0((String_140035890*)result, 0);
+        ((String_140035890*)result)->reserve(0);
         result->data[0] = 0;
         result->size = 0;
         return result;

@@ -5,13 +5,13 @@ extern FrequencyGetter g_0000000141D1CA38;   // 0x0000000141D1CA38
 
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
     char aBuffer[16];                       // 0x18
 };
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 #include <atomic>
 extern "C" unsigned long long __cdecl strlen(const char* szText);
 #pragma intrinsic(strlen)
@@ -51,13 +51,13 @@ struct IListener_140C798F0
 
 struct View { const char* p; unsigned long long n; View(const char* sz) : p(sz), n(*sz ? strlen(sz) : 0) {} };
 struct Name_140C798F0 : String_140035890 { 
-    void Assign(const char* sz) { sub_0000000140069E00(this, sz, { *sz ? strlen(sz) : 0 }); }
-    void Set(const View& v) { sub_0000000140069E00(this, v.p, { v.n }); }
-    void Put(const char* sz, unsigned long long n) { sub_0000000140069E00(this, sz, { n }); }
-    Name_140C798F0& operator=(const char* sz) { sub_0000000140069E00(this, sz, { *sz ? strlen(sz) : 0 }); return *this; }
+    void Assign(const char* sz) { (&this->assign(sz, { *sz ? strlen(sz) : 0 })); }
+    void Set(const View& v) { (&this->assign(v.p, { v.n })); }
+    void Put(const char* sz, unsigned long long n) { (&this->assign(sz, { n })); }
+    Name_140C798F0& operator=(const char* sz) { (&this->assign(sz, { *sz ? strlen(sz) : 0 })); return *this; }
 };
-inline void Assign(String_140035890& t, const char* sz) { sub_0000000140069E00(&t, sz, { *sz ? strlen(sz) : 0 }); }
-inline void Assign(String_140035890& t, const View& v) { sub_0000000140069E00(&t, v.p, { v.n }); }
+inline void Assign(String_140035890& t, const char* sz) { (&(&t)->assign(sz, { *sz ? strlen(sz) : 0 })); }
+inline void Assign(String_140035890& t, const View& v) { (&(&t)->assign(v.p, { v.n })); }
 struct Object_140C798F0
 {
     void* p00;

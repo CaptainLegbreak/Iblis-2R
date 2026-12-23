@@ -32,6 +32,7 @@ struct StringView_1401EB9D0
 __declspec(noalias) void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
@@ -41,7 +42,6 @@ struct Param2_140069E00
 {
     unsigned long long value;
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 tLength);   // 0x0000000140069E00
 
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
@@ -91,7 +91,7 @@ void sub_0000000140D13C90(Panel_140D13C90* pPanel)
     pPanel->pTimerLabel = FindTyped_140D13C90<sub_0000000140675C90>(pPanel, "TimerLabel");
     const char* pText = Localize_140D13C90({ "LordofTerrordied", 16 });
     String_140035890* pTitle = &pPanel->tTitle;
-    sub_0000000140069E00(pTitle, pText, { Length_140D13C90(pText) });
+    pTitle->assign(pText, { Length_140D13C90(pText) });
     if (pPanel->pTimerLabel)
     {
         pPanel->pTimerLabel->Slot9(false);

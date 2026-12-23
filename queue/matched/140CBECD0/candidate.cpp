@@ -6,7 +6,10 @@ struct StringView_1401EB9D0
     unsigned long long nSize;   // 0x08
 };
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pName);   // 0x00000001404C3C50
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Control;
 void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
@@ -49,7 +52,7 @@ void sub_0000000140CBECD0(Label_140CBECD0* pLabel, int nState)
     StringView_1401EB9D0 tName = { pszName, Length_140CBECD0(pszName) };
     const char* pszText = (const char*)sub_00000001404C3C50(&tName);
     void* pText = pLabel->tText;
-    sub_0000000140069E00(pText, pszText, Length_140CBECD0(pszText));
+    ((String_140035890*)pText)->assign(pszText, Length_140CBECD0(pszText));
     if (nState == 3 && !g_0000000141D68240)
     {
         pLabel->bShown = true;

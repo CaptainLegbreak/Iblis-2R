@@ -36,7 +36,10 @@ struct Param2_140069E00
 {
     unsigned long long value;
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A class's texts in the string tables.
 struct ClassEntry_140D46090
@@ -102,7 +105,7 @@ inline TextWidget_140D46090* FindText(Widget* pRoot, const char* szName)
 inline void SetText(TextWidget_140D46090* pWidget, const char* pText)
 {
     unsigned long long nLength = *pText ? strlen(pText) : 0;
-    sub_0000000140069E00(reinterpret_cast<String_140035890*>(pWidget->aText), pText, { nLength });
+    (reinterpret_cast<String_140035890*>(pWidget->aText))->assign(pText, { nLength });
     reinterpret_cast<Panel_1406770C0*>(pWidget)->sub_00000001406770C0();
 }
 

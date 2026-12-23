@@ -19,7 +19,10 @@ struct Owner_141101190
 
 struct Owner_1410FFDD0;
 void sub_00000001410FFDD0(Owner_1410FFDD0* pOwner, int nReason);   // 0x00000001410FFDD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_00000001410FE430(Owner_141101190* pThis, void* pArg, Deletable_141101190** ppPending);   // 0x00000001410FE430
 
 inline void HandOver_141101190(Owner_141101190* pThis, void* pArg)
@@ -41,6 +44,6 @@ void sub_0000000141101190(Owner_141101190* pThis, void* pArg, const Text_1411011
         sub_00000001410FFDD0((Owner_1410FFDD0*)pThis, 0x4B);
         return;
     }
-    sub_0000000140069E00(pThis->tName, pName->pText, pName->nLength);
+    ((String_140035890*)(pThis->tName))->assign(pName->pText, pName->nLength);
     HandOver_141101190(pThis, pArg);
 }

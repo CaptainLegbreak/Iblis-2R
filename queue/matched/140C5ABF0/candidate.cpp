@@ -67,7 +67,10 @@ struct String_000000014005D060
 };
 
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount_p);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Command_140C81110;
 bool sub_0000000140C81110(Command_140C81110* pCommand, String_140C81110* pName, void* pResult, unsigned long long nIndex);   // 0x0000000140C81110
@@ -100,7 +103,7 @@ void sub_0000000140C5ABF0(Command_140C81110* pCommand)
     {
         Key_140C12500 tKey;
         tKey.nType = 7;
-        sub_0000000140069E00((String_140035890*)&tKey.sSender, sSender.pData, { sSender.nSize });
+        ((String_140035890*)&tKey.sSender)->assign(sSender.pData, { sSender.nSize });
         String_140C81110 sText(pText);
         sub_0000000140C062C0()->tChat.Queue(tKey, *reinterpret_cast<const TextView_140C12500*>(&sText));
     }

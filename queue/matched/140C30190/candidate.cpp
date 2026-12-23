@@ -35,11 +35,11 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 // Blizzard's string: the capacity's top bit is set while the text is in aBuffer.
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                                // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity;               // 0x10
@@ -65,7 +65,7 @@ struct String_140035890
     String_140035890& operator=(const String_140035890& tOther)
     {
         if (this != &tOther)
-            sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+            ((String_140035890*)this)->assign(tOther.pData, tOther.nSize);
         return *this;
     }
 };

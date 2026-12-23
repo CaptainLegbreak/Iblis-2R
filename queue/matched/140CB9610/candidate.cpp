@@ -62,7 +62,10 @@ struct Param2_140069E00
 {
     unsigned long long value;
 };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Label_140CB9610
 {
@@ -88,7 +91,7 @@ struct Owner_140CB9610 : D2UIWidgetStrc
 // 0x0000000140CB9610
 void Owner_140CB9610::Load()
 {
-    sub_0000000140069E00(reinterpret_cast<String_140035890*>(tLabel.tText), pText, { nTextLength });
+    (reinterpret_cast<String_140035890*>(tLabel.tText))->assign(pText, { nTextLength });
     tLabel.Load();
     const D2UIPointStrc tLabelSize = GetRectInlined_140CB9610(reinterpret_cast<const D2UIWidgetStrc*>(&tLabel)).tSize;
     tRect.tSize.nX = tLabelSize.nX;

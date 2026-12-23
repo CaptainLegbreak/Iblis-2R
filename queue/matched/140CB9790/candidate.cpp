@@ -9,7 +9,10 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_140088E90
@@ -55,7 +58,7 @@ __declspec(noinline) void String_140088E90::MoveFrom(String_140088E90& tOther)
         tOther.pData[0] = 0;
     }
     else
-        sub_0000000140069E00(this, tOther.pData, tOther.nSize);
+        ((String_140035890*)this)->assign(tOther.pData, tOther.nSize);
 }
 
 // 0x0000000140CB9790  sets up a skill panel entry: ids and level, the skill's values, its description and its rectangle

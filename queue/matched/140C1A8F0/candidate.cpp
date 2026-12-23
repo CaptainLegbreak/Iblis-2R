@@ -9,7 +9,10 @@ struct Text_140C1A8F0
     char aBuffer[0x10];                     // 0x18
 
 };
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Entry_140C1A8F0
 {
     int nKind;                              // 0x00
@@ -22,7 +25,7 @@ struct Entry_140C1A8F0
     {
         nKind = tOther.nKind;
         nValue = tOther.nValue;
-        sub_0000000140069E00(&tText, tOther.tText.pData, tOther.tText.nSize);
+        ((String_140035890*)(&tText))->assign(tOther.tText.pData, tOther.tText.nSize);
         return *this;
     }
 };

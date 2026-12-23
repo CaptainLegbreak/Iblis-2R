@@ -113,7 +113,10 @@ struct KeptImpl_141101610 : FunctionImplBase, Kept_141101610
 };
 
 struct String_140035890;
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nLength);   // 0x000000014005CEC0
+struct String_140035890
+{
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
+};
 struct Param2_140069E00 { unsigned long long value; };
 String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
 String_140035890* sub_000000014005F070(String_140035890* pString, unsigned long long nAt, const char* pText, unsigned long long nCount);   // 0x000000014005F070
@@ -130,7 +133,7 @@ struct Locale_141101610
     __forceinline Locale_141101610() : pData(aBuffer), nSize(0), nCapacity(16), bNotOwned(1)
     {
         aBuffer[0] = 0;
-        sub_000000014005CEC0((String_140035890*)this, 0);
+        ((String_140035890*)this)->reserve(0);
         pData[0] = 0;
         nSize = 0;
     }
@@ -209,7 +212,7 @@ void Owner_1410FFDD0::sub_0000000141101610(bool bFirst)
 {
     SetState(5);
     Locale_141101610 tLocale;
-    sub_000000014005CEC0((String_140035890*)&tLocale, 5);
+    ((String_140035890*)&tLocale)->reserve(5);
     sub_0000000140069E00((String_140035890*)&tLocale, tName.pData, Param2_140069E00{ tName.nSize });
     if (tLocale.nSize >= 4)
         sub_000000014005F070((String_140035890*)&tLocale, 2, "-", 1);

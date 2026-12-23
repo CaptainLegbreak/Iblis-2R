@@ -17,7 +17,10 @@ struct Widget {
     virtual WidgetType* type() = 0;
 };
 extern void* g_0000000141D23BA0;   // 0x0000000141D23BA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 Widget* UI_FindDescendantByName(Widget*, const char*);   // 0x0000000140667600
 WidgetType* sub_0000000140681A50(); // 0x140681A50
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
@@ -28,7 +31,7 @@ void sub_0000000140686CC0(Widget* pThis, bool bValue);   // 0x0000000140686CC0
 // 0x0000000140D48A90
 void sub_0000000140D48A90(Widget* pRoot)
 {
-    sub_0000000140069E00((char*)&g_0000000141D23BA0, "", 0);
+    ((String_140035890*)((char*)&g_0000000141D23BA0))->assign("", 0);
     Widget* pChild = UI_FindDescendantByName(pRoot, "InputText");
     if (pChild) {
         WidgetType* pExpected = sub_0000000140681A50();

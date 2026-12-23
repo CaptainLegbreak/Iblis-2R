@@ -14,7 +14,10 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890*, char const*, unsigned long long);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct IAllocator
@@ -119,7 +122,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)&message_, szText, N - 1);
+        ((String_140035890*)&message_)->append(szText, N - 1);
         return *this;
     }
 

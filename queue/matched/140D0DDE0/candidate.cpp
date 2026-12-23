@@ -39,7 +39,10 @@ struct Counter_140D0DF50
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 void sub_000000014066E0F0(Control* pControl);   // 0x000000014066E0F0
 void sub_000000014066E050(Control* pControl);   // 0x000000014066E050
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 void sub_00000001406770C0(Target_0000000140CB3B10* pTarget);   // 0x00000001406770C0
 // iblis: differs its definition is a member function (Panel_1406770C0); the object is passed as this, in rcx
 
@@ -63,7 +66,7 @@ void sub_0000000140D0DDE0(Counter_140D0DF50* pPanel, bool bActive)
     {
         pPanel->pInput->Deactivate();
         Target_0000000140CB3B10* pTarget = pPanel->pTarget;
-        sub_0000000140069E00(pTarget->tText, "", 0);
+        ((String_140035890*)(pTarget->tText))->assign("", 0);
         sub_00000001406770C0(pTarget);
         Control* pButton = pPanel->pButton;
         if (pButton && g_0000000141EBE4B7)

@@ -28,7 +28,10 @@ struct Payload_140C2D9A0
     }
 };
 bool sub_0000000141160780(void* pSource, Payload_140C2D9A0* pText);   // 0x0000000141160780
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 struct Element_14057E580;
 struct Deque_14057E580;
 Element_14057E580* sub_000000014057E580(Deque_14057E580* pThis);   // 0x000000014057E580
@@ -52,7 +55,7 @@ void sub_00000001411488B0(Object_1411488B0* pThis)
 {
     Payload_140C2D9A0 tText;
     if (sub_0000000141160780(pThis->tSource, &tText))
-        sub_0000000140069E00(pThis->pText, tText.pData, tText.nSize);
+        ((String_140035890*)(pThis->pText))->assign(tText.pData, tText.nSize);
     Queue_1411488B0* pQueue = pThis->pQueue;
     AcquireSRWLockExclusive(pQueue->tLock);
     *reinterpret_cast<int*>(sub_000000014057E580(reinterpret_cast<Deque_14057E580*>(pThis->pQueue))) = pThis->nValue;

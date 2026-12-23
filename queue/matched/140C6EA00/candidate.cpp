@@ -1,5 +1,8 @@
 void sub_0000000140BD1C10(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140BD1C10
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Text_140C6EA00
 {
@@ -79,8 +82,8 @@ void FriendInfoRequest_140C6EA00::OnResult(long long nError, void* p, FriendInfo
     if (pInfo && !nError)
     {
         pInfo->nAccountId = pMessage->nAccountId;
-        sub_0000000140069E00(pInfo->tBattleTag, pMessage->pBattleTag->pData, pMessage->pBattleTag->nSize);
-        sub_0000000140069E00(pInfo->tName, pMessage->pName->pData, pMessage->pName->nSize);
+        ((String_140035890*)(pInfo->tBattleTag))->assign(pMessage->pBattleTag->pData, pMessage->pBattleTag->nSize);
+        ((String_140035890*)(pInfo->tName))->assign(pMessage->pName->pData, pMessage->pName->nSize);
         pInfo->n88 = pMessage->n50;
         pInfo->n8C = pMessage->n54;
         pInfo->b90 = pMessage->b5C;
@@ -88,7 +91,7 @@ void FriendInfoRequest_140C6EA00::OnResult(long long nError, void* p, FriendInfo
         pInfo->b98 = pMessage->b5D;
         pInfo->nState = ConvertState_140C6EA00(pMessage->nState);
         pInfo->b9A = pMessage->b5E;
-        sub_0000000140069E00(pInfo->tNote, pMessage->pNote->pData, pMessage->pNote->nSize);
+        ((String_140035890*)(pInfo->tNote))->assign(pMessage->pNote->pData, pMessage->pNote->nSize);
     }
     else
     {

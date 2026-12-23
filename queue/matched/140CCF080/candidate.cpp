@@ -59,7 +59,10 @@ struct Entry_0000000140667550;
 struct Object_0000000140667550;
 Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 int sub_00000001401501D0(bool bFlag, int nId, int nInstance);    // 0x00000001401501D0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 inline Panel_1406770C0* CastText_140CCF080(Panel_1406770C0* pWidget)
 {
@@ -87,7 +90,7 @@ void sub_0000000140CCF080(void* pUnused, D2Object140D33A80Strc* pWidget, bool bF
     {
         String_140D139A0 tName;
         String_140D139A0* pName = sub_00000001400D7BD0(&tName, nKey);
-        sub_0000000140069E00(pText->aText, pName->pText, pName->nLength);
+        ((String_140035890*)(pText->aText))->assign(pName->pText, pName->nLength);
         pText->sub_00000001406770C0();
     }
 }

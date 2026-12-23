@@ -50,7 +50,10 @@ struct Message_140C75C00
 };
 
 // assigns from text and length
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // set_ of a string field: marks it present, gives it its own string on first use, then copies the value in.
 // 0x0000000140C75C00
@@ -63,5 +66,5 @@ void sub_0000000140C75C00(Message_140C75C00* pThis, const ProtoString_1413B9650*
     }
     ProtoString_1413B9650* pString = pThis->pString;
     if (pString != pValue)
-        sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+        ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
 }

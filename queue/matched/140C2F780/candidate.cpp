@@ -31,6 +31,7 @@ struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     String_140035890(const char* pText, unsigned long long nLength) { sub_000000014005CDA0(this, pText, nLength); }
     ~String_140035890()
     {
@@ -46,7 +47,6 @@ struct String_140035890
     unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
     char aBuffer[16];               // 0x18
 };
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 struct Owner_140C2F780
 {
@@ -72,7 +72,7 @@ void sub_0000000140C2F780(Record_140C2F780* pRecord)
     Owner_140C2F780* pOwner = pRecord->pOwner;
     {
         String_140035890 tEmpty("", 0);
-        sub_0000000140069E00(pOwner->tText, tEmpty.pData, tEmpty.nSize);
+        ((String_140035890*)(pOwner->tText))->assign(tEmpty.pData, tEmpty.nSize);
     }
     pRecord->nState = 0;
 }

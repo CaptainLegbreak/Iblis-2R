@@ -10,10 +10,10 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct String_140035890;
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 
 struct String_140035890
 {
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
@@ -57,7 +57,7 @@ void sub_0000000140C2F860(State_140C2F860* pState, const int* pError)
     {
         String_140035890 tEmpty;
         sub_000000014005CDA0(&tEmpty, "", 0);
-        sub_0000000140069E00(pOwner->sText, tEmpty.pData, tEmpty.nSize);
+        ((String_140035890*)(pOwner->sText))->assign(tEmpty.pData, tEmpty.nSize);
     }
     pState->nState = *pError ? 6 : 0;
 }

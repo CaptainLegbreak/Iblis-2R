@@ -75,7 +75,10 @@ struct String
     }
 };
 void* sub_00000001404C3C50(const StringView_1401EB9D0* pKey);   // 0x00000001404C3C50
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 inline unsigned long long LengthOf(const char* pText) { return *pText ? strlen(pText) : 0; }
 
@@ -100,7 +103,7 @@ inline void SetExitName(Panel_140CB45E0* pPanel, const StringView_1401EB9D0& tKe
 {
     const char* const pText = (const char*)sub_00000001404C3C50(&tKey);
     const String tText(pText, LengthOf(pText));
-    sub_0000000140069E00(pPanel->aExitName, tText.pData, tText.nSize);
+    ((String_140035890*)(pPanel->aExitName))->assign(tText.pData, tText.nSize);
 }
 
 // Looks up the panel's child widgets by name, then sets the name of its way out.

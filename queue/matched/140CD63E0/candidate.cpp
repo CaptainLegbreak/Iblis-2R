@@ -17,7 +17,10 @@ void* UI_FindDescendantByName(D2Object140D33A80Strc*, const char*); // 0x1406675
 Widget* UI_FindDescendantByName(Widget*, const char*); // 0x140667600
 WidgetClass140D0AD30* sub_0000000140672D80();   // 0x0000000140672D80
 // iblis: differs returns the class descriptor this cast checks against
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // A text widget: its text at +0x88.
 struct TextWidget_140CD63E0 : Widget
@@ -61,7 +64,7 @@ static __forceinline void CopyTooltip_140CD63E0(Panel_140CD63E0* pPanel, const c
     {
         TextWidget_140CD63E0* pTooltip = AsText_140CD63E0(UI_FindDescendantByName(pStats, "Tooltip"));
         if (pTooltip)
-            sub_0000000140069E00(pString, pTooltip->pText, pTooltip->nLength);
+            ((String_140035890*)pString)->assign(pTooltip->pText, pTooltip->nLength);
     }
 }
 

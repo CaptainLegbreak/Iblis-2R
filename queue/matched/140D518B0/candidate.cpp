@@ -13,7 +13,10 @@ void sub_000000014065D120(Owner_14065D120* pScreen, IObject_14065D120* pObject);
 void sub_0000000140C04170();   // 0x0000000140C04170
 struct SharedPtr_1404D4910;
 void sub_00000001404D4910(SharedPtr_1404D4910* pThis);   // 0x00000001404D4910
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Child_140D518B0
 {
@@ -48,5 +51,5 @@ void sub_0000000140D518B0(Object_140D518B0* pThis)
     }
     sub_0000000140C04170();
     sub_00000001404D4910((SharedPtr_1404D4910*)pThis->tShared);
-    sub_0000000140069E00(pThis->tName, "", 0);
+    ((String_140035890*)(pThis->tName))->assign("", 0);
 }

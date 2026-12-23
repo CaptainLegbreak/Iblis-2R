@@ -2,7 +2,10 @@ extern "C" int rand();
 
 struct String_140035890;
 struct Param2_140069E00 { unsigned long long value; };
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_140D488D0
 {
@@ -23,7 +26,7 @@ struct String_140D488D0
     String_140D488D0(const String_140D488D0& tOther);
     String_140D488D0& operator=(const String_140D488D0& tOther)
     {
-        sub_0000000140069E00(reinterpret_cast<String_140035890*>(this), tOther.pData, { tOther.nSize });
+        (reinterpret_cast<String_140035890*>(this))->assign(tOther.pData, { tOther.nSize });
         return *this;
     }
 };

@@ -15,7 +15,11 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct ProtobufMessage_ProtoMerge
@@ -102,7 +106,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -185,7 +189,6 @@ struct ProtoString_1413B9650
     }
 };
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct Default_141E0F908
@@ -266,7 +269,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_30;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_3C(unsigned int value) { has_bits |= 0x8u; f_3C = value; }
@@ -280,7 +283,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_40;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_48(ProtoString_1413B9650* pValue)
@@ -293,7 +296,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_48;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_50(unsigned char value) { has_bits |= 0x40u; f_50 = value; }
@@ -310,7 +313,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_58;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_53(unsigned char value) { has_bits |= 0x800u; f_53 = value; }
@@ -327,7 +330,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_68;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_70(ProtoString_1413B9650* pValue)
@@ -340,7 +343,7 @@ struct Message_000000014117E590
         ProtoString_1413B9650* pString = f_70;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
     void set_66(unsigned char value) { has_bits |= 0x20000u; f_66 = value; }

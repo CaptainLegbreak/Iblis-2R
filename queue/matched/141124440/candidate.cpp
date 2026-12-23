@@ -229,7 +229,10 @@ struct Text_141124440
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Channel_141124440
 {
@@ -264,7 +267,7 @@ void sub_0000000141261B30(unsigned int nConnection, const String_14120A9B0& sTar
 void Client_141124440::Start(const Header_141124440& tHeader, const Text_141124440& tText)
 {
     tAddress.CopyFrom(tHeader.pAddress ? *tHeader.pAddress : *((Header_141124440*)Identity_default_instance_)->pAddress);
-    sub_0000000140069E00(aText, tText.pData, tText.nSize);
+    ((String_140035890*)aText)->assign(tText.pData, tText.nSize);
     IMessage_141261B30 tMessage;
     Payload_1413832F0 tHandler(Binder_141124440(&sub_00000001411245F0, this, tMessage));
     sub_0000000141261B30(pConnection->pSession->pChannel->nService, *(const String_14120A9B0*)aText, (const IMessage_141261B30*)&tMessage, *(const Payload_1413832F0*)(&tHandler));

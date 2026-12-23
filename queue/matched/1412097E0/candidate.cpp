@@ -9,7 +9,10 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct String_1412097E0
 {
@@ -86,6 +89,6 @@ void Request_1412097E0::OnResponse(Response_1412097E0* pResponse)
     Status_1412097E0 tStatus(pData->nCode);
     bool bHasMessage = (pData->dwFlags >> 18) & 1;
     if (bHasMessage)
-        sub_0000000140069E00(&tStatus.tMessage, pData->pMessage->pText, pData->pMessage->nLength);
+        ((String_140035890*)(&tStatus.tMessage))->assign(pData->pMessage->pText, pData->pMessage->nLength);
     tCallback.Get()->Invoke(&tStatus);
 }

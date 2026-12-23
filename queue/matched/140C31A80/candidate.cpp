@@ -1,11 +1,11 @@
 struct String_140035890
 {
+    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;           // 0x10  top bit: pData is the local buffer
     unsigned long long bInline : 1;
 };
-void sub_000000014005CEC0(String_140035890* pString, unsigned long long nCapacity);   // 0x000000014005CEC0
 
 struct Slot_140C31A80
 {
@@ -31,7 +31,7 @@ Object_140C31A80* sub_0000000140C31A80(Object_140C31A80* pThis)
     pThis->tName.bInline = 1;
     pThis->tName.pData[0] = '\0';
     pThis->tName.nCapacity |= 0x3F;
-    sub_000000014005CEC0(&pThis->tName, 0);
+    (&pThis->tName)->reserve(0);
     pThis->tName.pData[0] = '\0';
     pThis->tName.nSize = 0;
     pThis->aSlots[0].nScale = 1;

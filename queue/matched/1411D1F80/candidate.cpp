@@ -14,7 +14,11 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
@@ -102,7 +106,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((String_140035890*)((void*)&message_), (const char*)((void*)szText), (__int64)(N - 1));
+        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -170,13 +174,13 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-struct ProtoString_1413B9650
+struct String_141110C30
 {
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aInline[0x10];
-    ProtoString_1413B9650()
+    String_141110C30()
     {
         nSize = 0;
         pData = aInline;
@@ -184,18 +188,17 @@ struct ProtoString_1413B9650
         aInline[0] = 0;
     }
 };
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+extern String_141110C30* g_0000000141DEAF58;   // 0x0000000141DEAF58
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
 struct Message_141110C30;
-void sub_0000000141110C30(Message_141110C30* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000141110C30
+void sub_0000000141110C30(Message_141110C30* pThis, String_141110C30* pValue);   // 0x0000000141110C30
 struct Message_141110CF0;
-void sub_0000000141110CF0(Message_141110CF0* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000141110CF0
+void sub_0000000141110CF0(Message_141110CF0* pThis, const String_141110C30* pValue);   // 0x0000000141110CF0
 struct Message_141110E40;
-void sub_0000000141110E40(Message_141110E40* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000141110E40
+void sub_0000000141110E40(Message_141110E40* pThis, const String_141110C30* pValue);   // 0x0000000141110E40
 struct Message_141110F90;
-void sub_0000000141110F90(Message_141110F90* pThis, const ProtoString_1413B9650* pValue);   // 0x0000000141110F90
+void sub_0000000141110F90(Message_141110F90* pThis, const String_141110C30* pValue);   // 0x0000000141110F90
 
 struct Message_00000001411D1F80
 {
@@ -203,22 +206,22 @@ struct Message_00000001411D1F80
     void* metadata;                             // 0x08
     unsigned int has_bits;                      // 0x10
     int cached_size;                            // 0x14
-    ProtoString_1413B9650* f_18;                // 0x18
-    ProtoString_1413B9650* value;               // 0x20, a oneof of four strings
+    String_141110C30* f_18;                // 0x18
+    String_141110C30* value;               // 0x20, a oneof of four strings
     int value_case;                             // 0x28
 
     bool has_18() const { return (has_bits & 0x1u) != 0; }
-    void set_18(ProtoString_1413B9650* pValue)
+    void set_18(String_141110C30* pValue)
     {
         has_bits |= 0x1u;
         if (f_18 == g_0000000141DEAF58)
         {
-            f_18 = new (GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10)) ProtoString_1413B9650();
+            f_18 = new (GetAllocator()->Allocate(sizeof(String_141110C30), 0x10)) String_141110C30();
         }
-        ProtoString_1413B9650* pString = f_18;
+        String_141110C30* pString = f_18;
         if (pString != pValue)
         {
-            sub_0000000140069E00(pString, pValue->pData, pValue->nSize);
+            ((String_140035890*)pString)->assign(pValue->pData, pValue->nSize);
         }
     }
 
@@ -234,7 +237,7 @@ void Message_00000001411D1F80::MergeFrom(const Message_00000001411D1F80& from)
     switch (from.value_case)
     {
     case 10:
-        sub_0000000141110C30((Message_141110C30*)this, from.value);
+        sub_0000000141110C30((Message_141110C30*)this, (String_141110C30*)from.value);
         break;
     case 11:
         sub_0000000141110CF0((Message_141110CF0*)this, from.value);

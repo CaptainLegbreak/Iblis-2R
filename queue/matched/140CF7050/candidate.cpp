@@ -27,7 +27,10 @@ struct LootFilterAllocator
 LootFilterCheckResult* sub_0000000140325F80_CheckName(LootFilterCheckResult* pResult, LootFilterString tName);   // 0x0000000140325F80
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 struct Control;
 void sub_000000014066E0F0(Control* pControl);   // 0x000000014066E0F0
@@ -72,7 +75,7 @@ void sub_0000000140CF7050(Screen_140CF7050* pThis)
     {
         pError->bShown = true;
         sub_000000014066E050(reinterpret_cast<Control*>(pError));
-        sub_0000000140069E00(pThis->pError->tText, tResult.pData, tResult.nLength);
+        ((String_140035890*)(pThis->pError->tText))->assign(tResult.pData, tResult.nLength);
     }
     if (tResult.bError && tResult.nCapacity >= 0)
     {
