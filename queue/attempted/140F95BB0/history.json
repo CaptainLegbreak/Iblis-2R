@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:09:05Z",
+  "released": "2026-12-23 08:53:06Z",
+  "reason": "22 lines off: in nine list members the lea of the type record's address stands one line too early; source handoff/lane11-files/classinfo/140F95BB0-close.cpp",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140F95BB0+0x179: g_00000001417320E0 is marked 0x1417320e0 but the original uses 0x16e86a52d. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

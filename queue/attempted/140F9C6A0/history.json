@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:09:05Z",
+  "released": "2026-12-23 08:53:06Z",
+  "reason": "28 lines off: the original has one more unused 8-byte stack slot at the bottom of the frame and loads -1 at its first use, ours at the top; source and the forms tried are in handoff/lane11.md",
+  "compiles": 1,
+  "distance": 30,
+  "last_problem": "data ??_C@_0BP@HIMCANEH@CParticleNodeSamplerData_Audio@: 30 byte(s) differ, first at +0x0: ours 43 50 61 72 74 69 63 6c / original 24 50 83 f8 02 0f 85 1d",
+  "best": true
+ }
+]

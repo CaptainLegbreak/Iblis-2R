@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l11q",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:09:05Z",
+  "released": "2026-12-23 08:53:06Z",
+  "reason": "every member right; the original stops inlining the settings destructor for the last six objects (1407E3010, then 1407EA2B0 five times), ours never does or picks others; source handoff/lane11-files/classinfo/140F00BB0-close.cpp",
+  "compiles": 1,
+  "distance": 1172,
+  "last_problem": "sub_0000000140F00BB0: ours is 7550 bytes, the original is 7378",
+  "best": true
+ }
+]
