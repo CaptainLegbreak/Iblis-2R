@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140329340",
+ "target": "D2GAME_ITEMS_AssignSpecial",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_SetItemFlag, ITEMS_AssignSuffix, ITEMS_FindBookRecordIndex"
+ ],
+ "functions_verified": [
+  "0x0000000140329340"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2f",
+   "callee": "0x0000000140328820",
+   "name": "sub_0000000140328820",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x204",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "782d478d0ad08500345c59db0ed395e2c147bc5d91806231971ec1d25d440e00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:41:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l35k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:50:24Z",
+   "released": "2026-12-23 22:01:37Z",
+   "reason": "EQUAL (logged match.py): submit as is once 0x140328820 argument 0 is in build/ltcg_dropped_args.json; requested in verifier-requests.md 22:10. See NOTES.md",
+   "compiles": 21,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): ITEMS_SetItemFlag, ITEMS_AssignSuffix, ITEMS_FindBookRecordIndex",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}

@@ -1,0 +1,95 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404456E0",
+ "target": "SKILLS_SrvDo025_Enchant",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_GetTargetUnit"
+ ],
+ "functions_verified": [
+  "0x00000001404456E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xe3",
+   "callee": "0x0000000140379E10",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x230",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x256",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46a6ce4e405ae09e0c3c3d23e5b9eccfaa73af4d0a0fc57c0d7d11925f067a36",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:41:13",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:13:42",
+   "released": "2026-12-18 20:17:19",
+   "reason": "Current canonical unconditional Gfx setter fixes legacy extra third slot;666norm/native666 but87 target/curse publication bytes. Explicit path664norm changes CFG;3source probes, full APIs/asserts retained.",
+   "compiles": 3,
+   "distance": 1026,
+   "last_problem": "SKILLS_SrvDo025_Enchant: ours is 692 bytes, the original is 666",
+   "best": true
+  },
+  {
+   "chat": "2r-vt24",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 22:46:55",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "argument 0 of 0x140379E10 is never read and what the original passed isn't known: pass nullptr with a line that says so. It stays EQUAL (checked), so submit it again as it is otherwise",
+   "reason": "verifier (claude) sent it back: argument 0 of 0x140379E10 is never read and what the original passed isn't known: pass nullptr with a line that says so. It stays EQUAL (checked), so submit it again as it is otherwise"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}

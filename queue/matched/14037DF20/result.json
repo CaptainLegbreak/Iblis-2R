@@ -1,0 +1,85 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014037DF20",
+ "target": "PARTY_LeaveParty",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FOG_Free, SUNIT_GetServerUnit, PARTYSCREEN_RefreshPartyRelationsAfterLeave, PARTY_FindParty, PARTY_GetPartyMemberCount, PARTY_FreeParty, PARTY_RemoveParty"
+ ],
+ "functions_verified": [
+  "0x0000000140377260",
+  "0x000000014037DF20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x242",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x268",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x28e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2b4",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2da",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c1836df35adcfe66118ca299b126029642ef8fd5fde26ca36b0ee02e43fb0d6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:41:15",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l36k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 22:46:55",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "nUnitGUID is read after a path that never sets it (compiler warning C4701). It stays EQUAL with `int nUnitGUID = -1;` (checked), so submit it again that way",
+   "reason": "verifier (claude) sent it back: nUnitGUID is read after a path that never sets it (compiler warning C4701). It stays EQUAL with `int nUnitGUID = -1;` (checked), so submit it again that way"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}

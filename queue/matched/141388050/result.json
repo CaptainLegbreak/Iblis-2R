@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141388050",
+ "target": "Watcher::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LookupKey::LookupKey, LookupKey::Free, Properties::Find, Properties::FindNode"
+ ],
+ "functions_verified": [
+  "0x0000000141388050"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x92",
+   "callee": "0x0000000140069FB0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "69c103204579a86ff662f7b99a6ec1dfe038c626c8995d2e2f1735f5f545e826",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 15:48:12",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}

@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141341930",
+ "target": "DebugLogger::DebugLogger",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_integral::fetch_add, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::~Value_1413A0190, ConfigVar_1413A0190::Get, ConfigVar_1413A0190::ConfigVar_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, ??B?$Atomic@_J@@QEBA_JXZ, GetAllocator, Object::Object, Logger::Listen, Logger::Logger, Logger::~Logger, ConsoleLoggerBase::ConsoleLoggerBase, ConsoleLoggerBase::~ConsoleLoggerBase, ConsoleLogger::ConsoleLogger, ConsoleLogger::~ConsoleLogger, Counts::Counts, Counts::Release, ConsoleCounts::ConsoleCounts, FileCounts::FileCounts, ConsoleHolder::ConsoleHolder, FileHolder::FileHolder, DebugLoggerBase::DebugLoggerBase, DebugLoggerBase::~DebugLoggerBase, UConsoleHolder::?$Shared::?$Shared, UConsoleHolder::?$Shared::Set, UFileHolder::?$Shared::?$Shared, UFileHolder::?$Shared::Set, Make, Make, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141341930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x20 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4576ea82f3be963b414cc171af07adc21e9e08c4d659ca9356a329a5d2033b7b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 23:21:22",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 20:39:02Z",
+   "released": "2026-12-23 20:52:18Z",
+   "reason": "EQUAL (2,148 of 2,148) with the home-slot change on branch cx7a-homeslot-load (asked in docs/handoff/verifier-requests.md): rbx is saved in another home slot, and tools/homeslot.py refused that because the function also loads a local into rbx. Once it is merged, submit this source as it stands.",
+   "compiles": 16,
+   "distance": 0,
+   "last_problem": "DebugLogger::DebugLogger: 2 byte(s) differ, first at +0x4: ours 20 55 56 57 41 54 41 55 / original 10 55 56 57 41 54 41 55",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}

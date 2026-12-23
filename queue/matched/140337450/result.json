@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140337450",
+ "target": "sub_0000000140337450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_14023D3A0::begin, Vector_14023D3A0::end, CLIENTS_GetPlayerFromClient, DUNGEON_GetRoomCoordinates, DUNGEON_GetLevelIdFromRoom, D2GAME_SendPacket, D2GAME_PACKETS_SendPacket0x07, DUNGEON_CheckClients, DUNGEON_AddClientToRoom, UNITS_GetNextInRoom"
+ ],
+ "functions_verified": [
+  "0x0000000140337450"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x22a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x250",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x276",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x29c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2c2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "47072309efe0f25a09704257f9d15ac60705a96843baa8eaf712620d6b9be234",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 15:18:50",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 23:48:50"
+}
