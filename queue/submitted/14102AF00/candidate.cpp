@@ -1,6 +1,6 @@
 // iblis: fp:fast
-// Finds the point nearest to a position inside a radius: walks the grid cells the radius touches, looks each up in the
-// hash of cells and compares its points.
+// Finds the point nearest to a position inside a radius and outside a minimum distance: walks the grid cells the radius touches, looks each
+// up in the hash of cells and compares its points.
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
@@ -32,9 +32,20 @@ struct CellSlot_14102AF00
     int nCell;                              // 0x0C
 };
 
+struct Index_14102AF00
+{
+    int nValue;
+};
+
+struct Point_14102AF00
+{
+    float aPosition[3];                     // 0x00
+    Index_14102AF00 tIndex;                 // 0x0C
+};
+
 struct Cell_14102AF00
 {
-    const __m128* pPoints;                  // 0x00  the index of each point is its fourth component
+    const Point_14102AF00* pPoints;         // 0x00
     unsigned int nPoints;                   // 0x08
 };
 
@@ -61,9 +72,9 @@ struct Nearest_14102AF00
 {
     float fMinimumSq;                       // 0x00
     char unk0x04[0x4];
-    float fDistanceSq;                      // 0x08
-    int nPoint;                             // 0x0C
-    bool bCloser;                           // 0x10  a point came more than a quarter closer
+    float fDistanceSq;
+    Index_14102AF00 tPoint;
+    bool bCloser;                           // a point came more than a quarter closer
 };
 
 __forceinline unsigned int FloatBits_14102AF00(float f)
@@ -117,9 +128,15 @@ __forceinline __m128 Mask3_14102AF00()
     return s_tMask.v;
 }
 
+__forceinline __m128 Mask1_14102AF00()
+{
+    static const union { unsigned int a[4]; __m128 v; } s_tMask = { { 0xFFFFFFFF, 0, 0, 0 } };
+    return s_tMask.v;
+}
+
 __forceinline __m128 Load3_14102AF00(const Vector3_140932EE0* p)
 {
-    return _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)p), _mm_and_ps(_mm_load_ss(&p->aValues[2]), Mask3_14102AF00()));
+    return _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)p), _mm_and_ps(_mm_load_ss(&p->aValues[2]), Mask1_14102AF00()));
 }
 
 __forceinline __m128i Floor_14102AF00(__m128 v)
@@ -136,26 +153,25 @@ __forceinline unsigned int Hash_14102AF00(CellKey_14102AF00 tKey)
 __forceinline int PointGrid_14102AF00::FindCell(const CellKey_14102AF00& tKey, unsigned int nMask) const
 {
     unsigned int nHash = Hash_14102AF00(tKey);
+    nHash &= nMask;
     unsigned int nStep = 0;
-    for (;;)
+    const CellSlot_14102AF00* pSlot = &pSlots[nHash];
+    while (!(pSlot->tKey == tKey))
     {
-        nHash &= nMask;
-        const CellSlot_14102AF00* pSlot = &pSlots[nHash];
-        if (pSlot->tKey == tKey)
-            return pSlot->nCell;
         if (pSlot->nCell < 0)
             return -1;
         ++nStep;
         nHash += nStep;
+        nHash &= nMask;
+        pSlot = &pSlots[nHash];
     }
+    return pSlot->nCell;
 }
 
 struct CellBound_14102AF00
 {
-    int x;
-    int y;
-    int z;
-    int w;
+    int a[4];
+    __forceinline int operator[](int i) const { return a[i]; }
 };
 
 struct CellRange_14102AF00
@@ -163,7 +179,6 @@ struct CellRange_14102AF00
     CellKey_14102AF00 tKey;                 // 0x00
     int nUnused;                            // 0x0C
     CellBound_14102AF00 tLow;               // 0x10
-    CellBound_14102AF00 tHigh;              // 0x20
 };
 
 struct Float4
@@ -180,6 +195,28 @@ __forceinline Float4 operator+(const Float4& a, const Float4& b) { return Float4
 __forceinline Float4 operator-(const Float4& a, const Float4& b) { return Float4(_mm_sub_ps(a.m, b.m)); }
 __forceinline Float4 operator*(const Float4& a, const Float4& b) { return Float4(_mm_mul_ps(a.m, b.m)); }
 __forceinline Float4 LoadFloat4(const float* p) { return Float4(_mm_loadu_ps(p)); }
+struct Float1
+{
+    __m128 m;
+
+    __forceinline Float1() {}
+    __forceinline Float1(__m128 v) : m(v) {}
+    __forceinline explicit Float1(float f) : m(_mm_set_ss(f)) {}
+};
+__forceinline bool operator<(const Float1& a, const Float1& b) { return _mm_ucomilt_ss(a.m, b.m) != 0; }
+__forceinline bool operator<=(const Float1& a, const Float1& b) { return _mm_ucomile_ss(a.m, b.m) != 0; }
+__forceinline bool operator>(const Float1& a, const Float1& b) { return _mm_ucomigt_ss(a.m, b.m) != 0; }
+__forceinline bool operator>=(const Float1& a, const Float1& b) { return _mm_ucomige_ss(a.m, b.m) != 0; }
+__forceinline Float1 operator*(const Float1& a, const Float1& b) { return Float1(_mm_mul_ss(a.m, b.m)); }
+__forceinline Float1 operator+(const Float1& a, const Float1& b) { return Float1(_mm_add_ss(a.m, b.m)); }
+__forceinline Float1 LoadFloat1(const float* p) { return Float1(_mm_load_ss(p)); }
+__forceinline void Store(float* p, const Float1& v) { _mm_store_ss(p, v.m); }
+__forceinline Float1 LengthSq(const Float4& a)
+{
+    const Float4 v = a * a;
+    return Float1(v.m) + Float1(_mm_shuffle_ps(v.m, v.m, 0x55)) + Float1(_mm_movehl_ps(v.m, v.m));
+}
+__forceinline Float4 LoadPoint(const Point_14102AF00* p) { return Float4(_mm_and_ps(_mm_loadu_ps(p->aPosition), Mask3_14102AF00())); }
 struct Int4
 {
     __m128i m;
@@ -197,51 +234,47 @@ __forceinline Int4 ToCell(const PointGrid_14102AF00* pGrid, const Float4& v) { r
 // 0x000000014102AF00
 void sub_000000014102AF00(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Nearest_14102AF00* pNearest)
 {
-    if (pGrid->nPoints == 0 || !sub_0000000140932EE0(pPosition) || !IsFinite_14102AF00(fRadius) || fRadius == 0.0f)
-        return;
-    const unsigned int nMask = pGrid->nSlots - 1;
-    const float fScale = pGrid->fInverseCellSize;
-    const Float4 vScale(fScale);
-    const Float4 vPosition(Load3_14102AF00(pPosition));
-    const Float4 vCell = vScale * vPosition;
-    const Float4 vRadius = Float4(fRadius) * vScale;
-    CellRange_14102AF00 tRange;
-    const Float4 vLow = Clamp(pGrid, vCell - vRadius);
-    const Float4 vHigh = Clamp(pGrid, vRadius + vCell);
-    Store(&tRange.tLow, FloorToInt(vLow));
-    Store(&tRange.tHigh, FloorToInt(vHigh));
-    for (tRange.tKey.z = tRange.tLow.z; tRange.tKey.z <= tRange.tHigh.z && tRange.tKey.z >= tRange.tLow.z; ++tRange.tKey.z)
+    if (pGrid->nPoints != 0 && sub_0000000140932EE0(pPosition) && IsFinite_14102AF00(fRadius) && fRadius != 0.0f)
     {
-        for (tRange.tKey.y = tRange.tLow.y; tRange.tKey.y <= tRange.tHigh.y && tRange.tKey.y >= tRange.tLow.y; ++tRange.tKey.y)
+        const unsigned int nMask = pGrid->nSlots - 1;
+        const Float4 vPosition(Load3_14102AF00(pPosition));
+        const Float4 vCell = Float4(_mm_load1_ps(&pGrid->fInverseCellSize)) * vPosition;
+        const Float4 vRadius(pGrid->fInverseCellSize * fRadius);
+        CellRange_14102AF00 tRange;
+        CellBound_14102AF00 tHigh;
+        const Float4 vLow = Clamp(pGrid, vCell - vRadius);
+        const Float4 vHigh = Clamp(pGrid, vRadius + vCell);
+        Store(&tRange.tLow, FloorToInt(vLow));
+        Store(&tHigh, FloorToInt(vHigh));
+        for (tRange.tKey.z = tRange.tLow[2]; tRange.tKey.z <= tHigh[2] && tRange.tKey.z >= tRange.tLow[2]; ++tRange.tKey.z)
         {
-            for (tRange.tKey.x = tRange.tLow.x; tRange.tKey.x <= tRange.tHigh.x && tRange.tKey.x >= tRange.tLow.x; ++tRange.tKey.x)
+            for (tRange.tKey.y = tRange.tLow[1]; tRange.tKey.y <= tHigh[1] && tRange.tKey.y >= tRange.tLow[1]; ++tRange.tKey.y)
             {
-                int nCell = pGrid->FindCell(tRange.tKey, nMask);
-                if (nCell < 0)
-                    continue;
-                const Cell_14102AF00& tCell = pGrid->pCells[(unsigned int)nCell];
-                __m128 vBest = _mm_load_ss(&pNearest->fDistanceSq);
-                const __m128 vMinimum2 = _mm_load_ss(&pNearest->fMinimumSq);
-                const __m128* pPoint = tCell.pPoints;
-                const unsigned int nPoints = tCell.nPoints;
-                int nBest = pNearest->nPoint;
-                for (unsigned int i = 0; i < nPoints; ++i, ++pPoint)
+                for (tRange.tKey.x = tRange.tLow[0]; tRange.tKey.x <= tHigh[0] && tRange.tKey.x >= tRange.tLow[0]; ++tRange.tKey.x)
                 {
-                    __m128 v = _mm_sub_ps(_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_14102AF00()), vPosition.m);
-                    v = _mm_mul_ps(v, v);
-                    __m128 vDistance = _mm_add_ss(_mm_add_ss(v, _mm_shuffle_ps(v, v, 0x55)), _mm_movehl_ps(v, v));
-                    const bool bNearer = _mm_ucomigt_ss(vBest, vDistance) != 0;
-                    const bool bOutside = _mm_ucomige_ss(vDistance, vMinimum2) != 0;
-                    if (bNearer & bOutside)
+                    int nCell = pGrid->FindCell(tRange.tKey, nMask);
+                    if (nCell < 0)
+                        continue;
+                    const Cell_14102AF00& tCell = pGrid->pCells[(unsigned int)nCell];
+                    Float1 vBest = LoadFloat1(&pNearest->fDistanceSq);
+                    const Float1 vMinimum = LoadFloat1(&pNearest->fMinimumSq);
+                    const Point_14102AF00* pPoint = tCell.pPoints;
+                    const unsigned int nPoints = tCell.nPoints;
+                    Index_14102AF00 tBest = pNearest->tPoint;
+                    for (unsigned int i = 0; i < nPoints; ++i, ++pPoint)
                     {
-                        if (_mm_ucomigt_ss(_mm_mul_ss(vBest, _mm_set_ss(0.75f)), vDistance))
-                            pNearest->bCloser = true;
-                        nBest = ((const int*)pPoint)[3];
-                        vBest = vDistance;
+                        const Float1 vDistance = LengthSq(LoadPoint(pPoint) - vPosition);
+                        if ((vDistance < vBest) & (vMinimum <= vDistance))
+                        {
+                            if (vBest * Float1(0.75f) > vDistance)
+                                pNearest->bCloser = true;
+                            tBest = pPoint->tIndex;
+                            vBest = vDistance;
+                        }
                     }
+                    Store(&pNearest->fDistanceSq, vBest);
+                    pNearest->tPoint = tBest;
                 }
-                _mm_store_ss(&pNearest->fDistanceSq, vBest);
-                pNearest->nPoint = nBest;
             }
         }
     }
