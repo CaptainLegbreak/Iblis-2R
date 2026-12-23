@@ -13,7 +13,6 @@
 
 // non-original: these stand in for inlined checks and loops that the compiler proves away; only their effect on the layout stays.
 static __forceinline int VanishingLoop(int n) { int r = 0; for (int i = 0; i < n; ++i) r += i; return r; }
-static __forceinline void VanishingCheck(bool bOk) { if (!bOk) *reinterpret_cast<volatile char*>(3) = 0; }
 class Message_1412B3B10 : public ::google::protobuf::Message
 {
 public:
@@ -75,11 +74,11 @@ void Message_1412B3B10::SerializeWithCachedSizes(
   // repeated string field_20 = 3;
   for (int i = 0; i < this->field_20_size(); ++i) {
     VanishingLoop(2);
-    VanishingCheck(VanishingLoop(0) == 0);
+    if (VanishingLoop(1) != 0) VanishingLoop(1);
     ::google::protobuf::internal::WireFormatLite::WriteString(
       3, this->field_20(i), output);
-    VanishingCheck(VanishingLoop(0) == 0);
-    VanishingCheck(VanishingLoop(1) == 0);
+    VanishingLoop(1); VanishingLoop(1);
+    VanishingLoop(1);
   }
 
   // repeated uint32 field_38 = 4 [packed = true];
@@ -107,7 +106,7 @@ void Message_1412B3B10::SerializeWithCachedSizes(
 
   // optional uint32 field_84 = 7;
   if (has_field_84()) {
-    VanishingCheck(VanishingLoop(1) == 0);
+    VanishingLoop(0);
     ::google::protobuf::internal::WireFormatLite::WriteUInt32(
       7, this->field_84(), output);
   }

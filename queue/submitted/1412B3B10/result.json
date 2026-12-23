@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412B3B10",
+ "target": "Message_1412B3B10::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::UnknownFieldSet::empty, google::protobuf::VUnknownField::?$BlzVector::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteBool, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, VanishingLoop, Message_1412B3B10::has_field_4c, Message_1412B3B10::field_4c, Message_1412B3B10::has_field_18, Message_1412B3B10::field_18, Message_1412B3B10::field_20_size, Message_1412B3B10::field_20, Message_1412B3B10::field_38_size, Message_1412B3B10::field_38, Message_1412B3B10::has_field_50, Message_1412B3B10::field_50, Message_1412B3B10::has_field_51, Message_1412B3B10::field_51, Message_1412B3B10::has_field_84, Message_1412B3B10::field_84, Message_1412B3B10::field_58_size, Message_1412B3B10::field_58, Message_1412B3B10::field_70_size, Message_1412B3B10::field_70, Message_1412B3B10::unknown_fields, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001412B3B10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bffa2cc235dc056e6fceaf2e08a02d5ec1629df2df5232ccdfc6a90aa30c67f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:32:31",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:57:57Z",
+   "released": "2026-12-22 01:58:39Z",
+   "reason": "tools/pbserialize.py draft, no mode EQUAL, nothing tried by hand: Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:45:01Z",
+   "released": "2026-12-22 02:46:48Z",
+   "reason": "generated drafts: serialize: DIFF Message_1412B3FB0::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff ; array: NODRAFT no caller of 0x1412B3B10 shows what its message is; plain: NODRAFT no cached size; serialize-own: DIFF Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff ; array-helpers: NODRAFT no caller of 0x1412B3B10 shows what its message is; array-ipra: NODRAFT no caller of 0x1412B3B10 shows what its message is; array-own:",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff"
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:16:22Z",
+   "released": "2026-12-22 03:16:39Z",
+   "reason": "generated drafts: serialize: DIFF Message_1412B3FB0::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff ; array: NODRAFT no caller of 0x1412B3B10 shows what its message is; plain: NODRAFT no cached size; serialize-own: DIFF Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff ; array-helpers: NODRAFT no caller of 0x1412B3B10 shows what its message is; array-ipra: NODRAFT no caller of 0x1412B3B10 shows what its message is; array-own:",
+   "compiles": 4,
+   "distance": 2,
+   "last_problem": "Message_1412B3B10::SerializeWithCachedSizes: 2 byte(s) differ, first at +0xb9: ours 03 e8 00 00 00 00 41 ff / original 18 e8 61 7e 7b ff 41 ff"
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 00:44:39",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because it has a volatile write behind a check that never passes. Such a write isn't allowed anywhere, a copied-in callee included, since it only steers the compiler. Resubmit once it is equal without that write.",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}
