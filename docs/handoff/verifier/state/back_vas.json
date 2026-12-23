@@ -232,12 +232,12 @@
   "the bytes match, so keep this source. It goes back only because its own inline helper has a hand-written volatile read (`*(int volatile*)pMax`), which only steers the compiler. That isn't allowed in the target or its own helpers. Resubmit once it is equal without it."
  ],
  "14045B2A0": [
-  "c52e3a399bda10eabd8e0f7080da1e9214ab54bc28a88d8758342d7a3174d107",
-  "the bytes match, but the `_ReadWriteBarrier()` in the copied-in 0x140377340 isn't needed: this source is equal without it. Take it out and resubmit."
+  "8473a75974e80219bbfba204b5cfba712dd6e228c296a60a57fb229f3789bbbf",
+  "the bytes match, but the `_ReadWriteBarrier()` in the copied-in 0x140377340 isn't needed: I compiled this source without it and it is still equal. Take it out, with its extern line and pragma, and resubmit."
  ],
  "14045AF00": [
-  "ef035175b79036a7d15b2e29fe26ac7c7440fcaae94986197b565425edcfd9cb",
-  "the bytes match, so keep this source. It goes back only because the `_ReadWriteBarrier()` in the copied-in 0x140377340 has no label. Write beside it that it is non-original and give the address in 0x14045AF00 where the original reads the same memory a second time after the call, then resubmit. If the original has no such second read, the barrier can't stay."
+  "d5744d47ae073e499bf3ac1a21a292075c153384d42b346af4c260e40a748e98",
+  "the bytes match, so keep this source. It goes back only because `_ReadWriteBarrier()` in the copied-in 0x140377340 still has no label. Put this beside it: non-original; the original reads the word at +0xA2 again at 0x14045AFDB, after the call at 0x14045AFC3 (first read at 0x14045AF90). Then resubmit; the barrier may stay."
  ],
  "1401286F0": [
   "10546c1495f4635f2758ade5510e5fbe9a97eaaa84480ae7837cd76943f0ed12",
@@ -262,5 +262,49 @@
  "1413ABEE0": [
   "fff6b98cd3901f039dd33f4759703ace095c70b022d4dc28a58d219452c51ffa",
   "the bytes match, so keep this source. It goes back only because of the `_ReadWriteBarrier()` in the target itself: it only steers the compiler, and a barrier is allowed only in a copied-in callee, labelled, where the original really reads the memory again. The atomic counter is fine. Resubmit once it is equal without the barrier."
+ ],
+ "14010FD50": [
+  "aa94a864bb01222df119b30468937ba088ff2ddc58176d5e21d9670698ff1bf2",
+  "the bytes match, so keep this source. It goes back only because the label beside `_ReadWriteBarrier()` in the copied-in 0x14010FEE0 has to give the address of the second read. Add it: the original reads pEntry->pKey again at 0x14010FDF1, after the call at 0x14010FDE8. Then resubmit; the barrier may stay."
+ ],
+ "14039E800": [
+  "e3cef0611941c649e096f300fea0220ee2f24434b95ef969f43c5962b878a12d",
+  "the bytes match, so keep this source. It goes back only because its own inline helper GetSkillLevel has two hand-written volatile reads (`*pLevel` and `*(const volatile int*)pMax`), which only steer the compiler. The one read the owner allowed is SKILLS_CapSkillLevel in Source/Include/D2R/SkillLevel.h, for the level limit only. Use that header for the limit, read the skill's level without volatile, and resubmit once it is equal."
+ ],
+ "140B33F10": [
+  "4be57a69f429698623ba38d273281a75f75251812704c2c875824b4da9955147",
+  "the bytes match, so keep this source. It goes back only because of `_ReadWriteBarrier()` in its own handle destructor. That isn't allowed in the target or in a helper written for it, labelled or not, because it only steers the compiler. Resubmit once it is equal without it."
+ ],
+ "14132A1B0": [
+  "4e38b1bd5702cb306d2a9c3b910f9771474444234a3bbe4235515311cf8e786b",
+  "the bytes match, so keep this source. It goes back only because of `_ReadWriteBarrier()` in the target and in its own helper CheckThread_14132A1B0. That isn't allowed in the target or in a helper written for it, labelled or not, because it only steers the compiler. Resubmit once it is equal without it."
+ ],
+ "140D44A00": [
+  "b857250d8168fc994e7c534a64f6d9ffdaf0d3b73264b51ea1d78b25f4ee17e6",
+  "the bytes match, so keep this source. It goes back only for one comment: an atomic load needs the address where the game writes that field with a locked instruction. I found it: 0x1407C173E (xchg byte ptr [job+0x2A], in 0x1407C1620), and that function releases the same object the same way (word count at +0x28, pool allocator at +0x1A8). Write that address beside nState and resubmit; the atomic loads may stay."
+ ],
+ "140E2D270": [
+  "6113eb8cf01ca08d1bd9ef2a58459df8e78b61be6bd437d347dab5bf296452d1",
+  "library code, not a target: lane 25 checked the mark and it is right (Granny: a variadic printf wrapper, called only by its number formatter 0x140E2C940)."
+ ],
+ "1411339F0": [
+  "8fa2643d9bd8f4a919dc8b2c7e5bc5eb69cb559e4c71828cfb8ad5618bc7f42c",
+  "library code, not a target: lane 25 checked the mark and it is right (Battle.net SDK: its only use is in 0x141133A10, behind filesystem::LoadFile)."
+ ],
+ "14116A1E0": [
+  "ac9a92e5d893e5c2c4ad647f3b5032c391d090ba8bca601bb15f7f73fcdf5dc2",
+  "library code, not a target: lane 25 checked the mark and it is right (Battle.net SDK: it stands only in the websocket vtable at 0x1417C8560)."
+ ],
+ "141466E80": [
+  "d9355e4983339fc9867c5fe6df6c8cdc58ecebf51438ad76c2d5f7f0ce802f76",
+  "library code, not a target: lane 25 checked the mark and it is right (Botan: called only by tune_pbkdf2, 0x141466EE0)."
+ ],
+ "14149ABD0": [
+  "b7eabfbe61ca7695fb37e61925b30259fac9450887f860472fa572c529488651",
+  "library code, not a target: lane 25 checked the mark and it is right (Botan: RandomNumberGenerator::randomize_with_input, in Null_RNG's vtable)."
+ ],
+ "14153D030": [
+  "6e9957265f7e7dc7334d2cc7d8de742adf01173dc1b58ec5bc5ccae1b2afa463",
+  "library code, not a target: lane 25 checked the mark and it is right (NVIDIA NGX: installed only by 0x14153D060)."
  ]
 }

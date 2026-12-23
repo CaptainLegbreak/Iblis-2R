@@ -98,6 +98,19 @@ with multiprocessing.get_context('fork').Pool(4) as pool:
     pre = dict(pool.imap_unordered(check, below))
 STEER = re.compile(r'_ReadWriteBarrier\(\);|_ReadBarrier\(\);|_WriteBarrier\(\);|\*\s*\(\s*(?:const\s+)?[\w: ]*volatile\b[^)]*\*\s*\)|\*\s*(?:reinterpret_cast|const_cast)<[^>]*volatile[^>]*>|const_cast<volatile|\bvolatile \w+ \w+;')
 SELFSTORE = re.compile(r'(?<![\w.>:])(\*?\(?[A-Za-z_][\w.\[\]]*(?:->[\w.\[\]]+)*\)?)\s*=\s*\1\s*[;,)]')     # coordinator, 00:05 UTC Dec 23: no self-store in the target or its own inline helper
+def other_volatile(src):
+    """Lines with a volatile that no _Interlocked* of the unit works on (0x1405AD0C0's `void* volatile pD8;`, 0x1410F1760's `*(const void* volatile*)&pVtbl = `)."""
+    c = re.sub(r'//.*', '', src); c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
+    c = re.sub(r'\b_Interlocked\w+\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*(?=;)', lambda m: re.sub(r'\bvolatile\b', '', m.group(0)), c)       # prototypes and plain calls
+    c = re.sub(r'\b_Interlocked\w+\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)', lambda m: re.sub(r'\bvolatile\b', '', m.group(0)), c)
+    out = []
+    for l in c.split('\n'):
+        if not re.search(r'\bvolatile\b', l): continue
+        m = re.match(r'\s*(?:extern\s+|mutable\s+|static\s+)*(?:volatile\s+[\w: ]+?|[\w: ]+?\s+volatile)\s+(\w+)\s*(?:\[\w*\])?;', l)
+        if m and re.search(r'\b_Interlocked\w+\s*\([^;]*\b%s\b' % m.group(1), c): continue
+        if m and re.fullmatch(r'n?(Strong|Weak)?(Refs?|Uses|Weaks|RefCount)', m.group(1)): continue     # a reference count: the game counts them with lock xadd
+        out.append(l.strip())
+    return out
 STEEROK = json.load(open('/home/claude/steer_ok.json')) if os.path.exists('/home/claude/steer_ok.json') else {}
 HSOK = json.load(open('/home/claude/hs_ok.json')) if os.path.exists('/home/claude/hs_ok.json') else {}
 HOLDVAS = json.load(open('/home/claude/hold_vas.json')) if os.path.exists('/home/claude/hold_vas.json') else {}
@@ -115,7 +128,8 @@ for e, r in pre.items():
     if STATE.get(int(e, 16)) in ('middleware', 'protected', 'missing'):
         why[e] = why.get(e, '') + ' not a target: ' + STATE[int(e, 16)]     # library, protected or missing code ('stub' is a located game function with a placeholder name: a target, as in workqueue.NOT_TARGETS)
     # 0x14061D580: coordinator, 05:17 UTC Dec 23, this one function only: it repeats the recorded declaration of 0x14076F9C0 and is equal without it
-    if not (e == '14061D580' and STEEROK.get(e) == SHA[e]) and '__restrict' in re.sub(r'//.*', '', open(os.path.join(sub, e, 'candidate.cpp'), errors='replace').read()):     # in the code, not in a comment
+    # coordinator, 09:23 UTC Dec 23: also with a full call-site proof that I checked myself (then its sha256 is in steer_ok.json)
+    if STEEROK.get(e) != SHA[e] and '__restrict' in re.sub(r'//.*', '', open(os.path.join(sub, e, 'candidate.cpp'), errors='replace').read()):     # in the code, not in a comment
         why[e] = why.get(e, '') + ' __restrict'     # no evidence the original had it: the coordinator decides
     if r.get('lint'):
         why[e] = why.get(e, '') + ' source-lint:' + ','.join(r['lint'])
@@ -134,6 +148,8 @@ for e, r in pre.items():
         if not re.search(r'(?<!volatile long )\b%s\b' % _n, re.sub(r'_Interlocked\w+\(&%s\b' % _n, '', _steer)):
             _steer = re.sub(r'\bextern volatile long %s;' % _n, '', _steer)
     # a steering loop with nothing volatile isn't covered by the ruling (coordinator, 23:2x UTC Dec 22): held only where the source has a volatile anywhere
+    if other_volatile(_src) and STEEROK.get(e) != SHA[e]:
+        why[e] = why.get(e, '') + ' waits for: my look at its volatile (%s)' % other_volatile(_src)[0][:80]
     if (STEER.search(_steer) or 'VanishingLoop(' in _src and re.search(r'\bvolatile\b', re.sub(r'//.*', '', _src))) and STEEROK.get(e) != SHA[e]:
         why[e] = why.get(e, '') + ' waits for: my look at its barrier or volatile access'
     # coordinator, 00:12 UTC Dec 23: an atomic load only where a locked write to the same field is proven. Proven: +0x50819C (xchg at 0x140C38AA5, 0x140C37D25,
