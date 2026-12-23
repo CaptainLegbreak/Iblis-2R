@@ -4895,3 +4895,17 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   on re-reads of pItemData).
 - **A switch that tail-merges the default** but keeps a jump-table slot of its own for some cases: list those cases on the default's body
   (`case 24: case 25: case 26:` in 0x140329090; read the slots from the byte index table).
+
+## Item quality roll, unit search, hit sounds, monster penalty (2r-c104, 2026-12-23)
+
+- **A limited roll whose seed step sits before the power-of-two test, with the stores after it** (`imul rcx, rax, 6AC690C5h; ...; test r8d, eax; je; div; jmp; and edx, ecx; mov rax, rcx; shr rax, 20h`):
+  store the high half first, copy the limit into a `const int nCount` (signed: unsigned gives `lea edx` early), and put the null assert in a second inline function around it (0x14032EF50, five rolls).
+- **`cmp r8d, [m]; cmovle r8d, [m]`** (the limit read twice): `n = Max(n, p->nMin)` with `inline int Max(const int& a, const int& b)`, returning by value. By value or returning a reference loads it once.
+- **A flag kept in the register that held zero** (`mov r13d, 1`, no copy on the other path): the last statement decided it. `return Roll() < 128 ? 2 : 1;` turned into `setb` and moved the flag
+  to r10; `if (Roll() < 128) return 2; return 1;` gave the original's registers in the whole function.
+- **`mov eax, 161h; mov ecx, 164h; cmovne` where ours has `lea ecx, [rax+3]`**: the arms of several such selects were merged at the end of a switch. Write the last select the other way round
+  (`if (!*p) low else high` against `*p ? high : low`) and they stay apart (0x1401411C0).
+- **The same test of an argument in two cases** (`test esi, esi; je L; cmp esi, 1; jne M; L: test ebp, ebp`, the argument in ebp): write it twice, `if (a == 0 && !b) break; if (a == 1 && !b) break;`.
+  The compiler merges the two, but only after it has handed out the registers.
+- **`test dword ptr [rbx], 200h` where ours loads the flags and uses `bt`** (0x1402E01F0): the inlined town test before it. Its `switch` needs a `default: return 0;` after an early return for a null room.
+- **A getter through a data table, `return 0` first in one use and last in another** (0x1403D5290): test the index against the table's count in the getter itself, then call the record function, which tests it again.
