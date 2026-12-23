@@ -1,0 +1,8 @@
+[
+ {
+  "time": "2026-12-23 06:34:20",
+  "status": "EQUAL",
+  "distance": null,
+  "first_problem": "bodies not compared (no marker and not used by the target): operator new[], GetAllocator_1407DB8D0, Free_1407DB8D0"
+ }
+]

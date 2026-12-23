@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x00000001404AD9E0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "Matched-neighbour pair 1404AD9E0 vs 1404ACE10: ours 347 bytes, target 338; after LTCG dropped-arg strip 340 vs 338 (2 bytes over, else-branch assert/seed scheduling). Not EQUAL.",
+  "released": "2026-12-23T14:34:20Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 06:34:20",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001404AD9E0: ours is 347 bytes, the original is 338"
+   }
+  ]
+ }
+]

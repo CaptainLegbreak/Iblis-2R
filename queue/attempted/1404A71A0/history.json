@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x00000001404A71A0",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "Matched-neighbour pair 1404A71A0 vs 1404ACE10: ours 352 bytes, target 359; after LTCG dropped-arg strip 345 vs 359. Target shares seed advance across bCombat branch; ours duplicates it. Not EQUAL.",
+  "released": "2026-12-23T14:34:20Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 06:34:20",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001404A71A0: ours is 352 bytes, the original is 359"
+   }
+  ]
+ }
+]
