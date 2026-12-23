@@ -1,4 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-18 14:49:18
-
-New supported ACT5Q1 Larzuk scroll source positively corroborated by NPC511/messages20077/20090, quest flags, GUID list and callback flow. Complete real QuestRecord bit tests/set helper semantics, verified428DC0 GUID32-entry bounded uniqueness helper, unchangedopaqueQuestStateDebug canonical2args. Three official sourceprobes: baseline498raw491normalized/native482; full-width masktest+unsignedGUID500/493; verifiedsignedconstmask/bytefirsttest500/493. Baseline strongest preserved. Native keeps questflagsR14/maskbaseRSI, oursflagsRSI/masksR14; maskedbyteoperand phase differs, GUIDnullsentinel branching also differs. No fabricatedclobbers/args/padding, no broadRAgrammar. Fullsource/callbackrefs/receipts saved; noEQUALclaimed. Stockpinnedimage andtools, nosettings/flags/resetcredits.
