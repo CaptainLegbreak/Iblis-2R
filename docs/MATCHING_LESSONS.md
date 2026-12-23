@@ -3505,6 +3505,9 @@ it reads it). The sources kept in queue/attempted match as they stand once the e
 - 0x0000000140998000, argument 1 (rdx): its two call sites, in 0x140994D00 (a tail call) and 0x140995A00, set rcx and r8, never rdx.
 - 0x000000014143E820, argument 0 (rcx): its three call sites, in 0x14143E200 (twice) and 0x14143E4C0, set rdx, never rcx.
 - 0x0000000141148CC0, argument 0 (rcx): its two call sites, both in 0x141148B70, set rdx, never rcx.
+- 0x00000001403F1C10, argument 3 (r9): its one call site, in 0x1403F1DF0 (+0xCC), sets rcx, rdx, r8 and [rsp+0x20], never r9;
+  the verified body (queue/matched/1403F1C10) never reads its fourth parameter. Solves 0x1403F1DF0 (only `xor r9d,r9d` differs;
+  source in queue/attempted) (2r-l39k).
 - 0x00000001402E9510, argument 0 (rcx): its one call site, in 0x1402E9700 (+0x18F), sets rdx, never rcx; the callee writes ecx at +0x31
   before reading it (the old pMemPool). Solves 0x1402E9700 (bytes equal, source in queue/attempted) (2r-l38k).
 - 0x00000001402E92F0 and 0x00000001402E9390, argument 0 (rcx): none of their call sites sets rcx (0x1402E92F0: five in 0x1402E9390, two
@@ -4806,6 +4809,22 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - Ring/fan helpers that fill a D2MissileStrc: compute owner, skill and level into locals before the memset when the original does
   (0x1403FA980). The verified tree names: unit +0xE8 nOwnerType, +0xEC nOwnerId, +0x128 secondaryFlags, +0x12C dwOwnerGUID (the cast id),
   D2MissileStrc +0x68 castId, +0x70 nInitFunc, g_ringX/g_ringY at 0x14171C7E0/0x14171C400.
+
+- **Missile "center" helpers that predate the getter lesson** (SrvDo10 BlizzardCenter 0x1403F2DC0, SrvDo25 EruptionCenter
+  0x1403F51D0): the old best sources were 7 and 4 bytes off. Two changes made both EQUAL: the class id getter returning
+  `!u ? 0xFFFFFFFF : (unsigned)u->classId` (gives `mov edx,-1`; `if(!u) return -1;` gives `lea edx,[rbx-1]`), and the
+  early-return skill/level getters above. 0x1403F2DC0 really tests `!row && row->sub < 0` (the original reads row+0x3A when
+  row is null). Try the same two changes on other released missile helpers that stop at a `lea edx,[reg-1]`.
+- **Area-damage missile hits are one family**: 0x1403F8DA0 (matched) is a working template for 0x1403F8460 (types, damage
+  block, callback storage, `ApplyArea(..., OptionalArea())`). 0x1403EFEE0's second argument is dropped: pass `nullptr`.
+  OR the result word before the hit flags where the original does. Drop declarations the unit does not call (an unused
+  `SetStat` marker clashed with STATLIST_SetUnitStat).
+- **A D2MissileStrc of 0x98 bytes** in the unit-search callback 0x1403FBF30 (sibling of 0x1403FB900): `= {}` on an 0xA0
+  block calls memset; 0x98 gives the original's nine movups plus one qword. Set `dwFlags = 0x20` before taking the
+  owner into a local, or the flag store moves.
+- **Home-slot order fixed by a local copy of a parameter** (0x140402C60): `D2GameStrc* pLocalGame = pGame;` moved a
+  local into rcx's home where the original has it. The target helper there is `path ? path->pTargetUnit : nullptr` with
+  the `t == u` test outside, in its two uses.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
