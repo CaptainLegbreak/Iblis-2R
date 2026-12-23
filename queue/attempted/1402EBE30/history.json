@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:32:27Z",
+  "released": "2026-12-23 21:46:13Z",
+  "reason": "array-of-small-arrays resize: loops and stores equal; register allocation and frame differ (original pushes r12, this in r14, zero in rsi, shrink path shares the epilogue; ours this in rsi and returns early); see NOTES",
+  "compiles": 10,
+  "distance": 1001,
+  "last_problem": "sub_00000001402EBE30: ours is 581 bytes, the original is 582",
+  "best": true
+ }
+]
