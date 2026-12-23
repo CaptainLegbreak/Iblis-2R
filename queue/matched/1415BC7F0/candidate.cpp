@@ -7,7 +7,6 @@ struct Element_14085FB10
 };
 
 extern Element_14085FB10 g_0000000141E50510;   // 0x0000000141E50510
-// iblis: differs this at-exit destructor shows the static is one Element_14085FB10, which the other unit only reads as bytes
 
 // 0x00000001415BC7F0
 void sub_00000001415BC7F0()

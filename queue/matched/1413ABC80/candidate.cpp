@@ -38,7 +38,6 @@ struct Category_1413ABC80
     Sink_1413ABC80* pSink;                 // 0x28
 };
 extern char g_0000000141EBD570[];   // 0x0000000141EBD570
-// iblis: differs the others only pass its address
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620

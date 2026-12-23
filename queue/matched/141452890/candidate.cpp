@@ -1,7 +1,6 @@
 // Copy-constructs an object: root vtable and the name, the base vtable, a copy of the member at +0x10, then the
 // derived vtable.
 extern void* g_0000000141754148[];   // 0x0000000141754148
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 extern void* g_0000000141813648[];   // 0x0000000141813648
 extern void* g_0000000141814318[];   // 0x0000000141814318
 

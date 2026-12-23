@@ -10,12 +10,13 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern long* g_0000000141E169E8;   // 0x0000000141E169E8
+struct sub_0000000140036170_StringData;
+extern sub_0000000140036170_StringData* g_0000000141E169E8;   // 0x0000000141E169E8
 
 // 0x00000001415B4CA0
 void sub_00000001415B4CA0()
 {
-    long* pBlock = g_0000000141E169E8;
+    long* pBlock = (long*)g_0000000141E169E8;
     if (_InterlockedDecrement(pBlock) <= 0)
     {
         sub_0000000140BB4BD0()->Free(pBlock);

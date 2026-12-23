@@ -38,7 +38,6 @@ struct IProvider
 };
 
 extern IProvider* SessionUpdateRequest_default_instance_;   // 0x0000000141E10678
-// iblis: differs default instance pointer; field read needs this message type
 
 // 0x00000001413CDD30
 void IProvider::SerializeWithCachedSizes(void* pOutput)

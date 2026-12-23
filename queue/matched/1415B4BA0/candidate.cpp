@@ -12,12 +12,13 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern "C" long _InterlockedDecrement(volatile long* pAddend);
 #pragma intrinsic(_InterlockedDecrement)
 
-extern volatile long* g_0000000141E16960;   // 0x0000000141E16960
+struct sub_0000000140035F50_StringData;
+extern sub_0000000140035F50_StringData* g_0000000141E16960;   // 0x0000000141E16960
 
 // 0x00000001415B4BA0
 void sub_00000001415B4BA0()
 {
-    volatile long* pBlock = g_0000000141E16960;
+    volatile long* pBlock = (volatile long*)g_0000000141E16960;
     if (_InterlockedDecrement(pBlock) <= 0)
         sub_0000000140BB4BD0()->Free((void*)pBlock);
 }

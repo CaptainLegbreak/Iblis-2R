@@ -13,7 +13,6 @@ struct RefCount_00000001415B30B0
 
 struct Control;
 extern Control* g_0000000141E15440;   // 0x0000000141E15440
-// iblis: differs the controller in another unit holds this same slot through its own Control type
 
 // Releases a global shared pointer's reference at exit.
 // 0x00000001415B30B0

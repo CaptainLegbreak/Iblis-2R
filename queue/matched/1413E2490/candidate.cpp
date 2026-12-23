@@ -80,7 +80,6 @@ extern void* g_0000000141807680[];   // 0x0000000141807680
 extern void* g_0000000141807A10[];   // 0x0000000141807A10
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_0000000141807B60[];   // 0x0000000141807B60
-// iblis: differs it is a function object table, an array of function pointers
 
 // The function object that calls the caller's handler.
 struct Handler_1413B5280

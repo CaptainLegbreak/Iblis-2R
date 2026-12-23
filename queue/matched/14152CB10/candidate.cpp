@@ -54,7 +54,8 @@ struct Owned_14152CB10
 {
     virtual void Destroy(unsigned int nFlags);
 };
-extern void* Envelope_default_instance_;   // 0x0000000141E113D8
+struct Object_000000014152C050;
+extern Object_000000014152C050* Envelope_default_instance_;   // 0x0000000141E113D8
 
 struct Message_14152CB10
 {
@@ -78,7 +79,7 @@ Message_14152CB10* sub_000000014152CB10(Message_14152CB10* pThis, unsigned int n
     DestroyString_14152CB10(pThis->p40);
     DestroyString_14152CB10(pThis->p48);
     DestroyString_14152CB10(pThis->p50);
-    if (pThis != reinterpret_cast<Message_14152CB10*>(Envelope_default_instance_))
+    if (pThis != reinterpret_cast<Message_14152CB10*>((void*)Envelope_default_instance_))
     {
         if (pThis->p38)
             pThis->p38->Destroy(1);

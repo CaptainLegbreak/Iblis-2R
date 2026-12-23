@@ -58,7 +58,8 @@ struct ProtoString_1413B9650
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001418062C0[];   // 0x00000001418062C0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* SessionInfo_default_instance_;   // 0x0000000141E106B8
+struct Message_1413C50E0;
+extern Message_1413C50E0* SessionInfo_default_instance_;   // 0x0000000141E106B8
 
 struct Owned_1413C7760
 {
@@ -99,7 +100,7 @@ struct Message_1413C7760 : Base_1413C7760
             delete pString38;
         if (pString48 != g_0000000141DEAF58)
             delete pString48;
-        if (this != SessionInfo_default_instance_)
+        if (this != (void*)SessionInfo_default_instance_)
         {
             if (pOwned58)
                 pOwned58->DeletingDestructor(1);

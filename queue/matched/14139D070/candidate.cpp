@@ -12,7 +12,6 @@ struct _Mbstatet_14139D070
 };
 
 extern unsigned long long g_0000000141F71B00;   // 0x0000000141F71B00
-// iblis: differs it is the filebuf initial state, an _Mbstatet (8 bytes) copied whole into _State
 
 struct FileBuf_14139D070
 {

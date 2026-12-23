@@ -15,7 +15,6 @@ struct ProtoString_1413B9650
 };
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs the shared empty string is read here through this unit's own string view
 
 // Clears a string field unless it still points at the shared empty default.
 inline void ClearField_1413D5CE0(ProtoString_1413B9650* pField, const ProtoString_1413B9650* pDefault)

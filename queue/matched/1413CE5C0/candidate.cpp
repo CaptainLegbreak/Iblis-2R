@@ -168,7 +168,6 @@ struct Default_141E10670
 };
 struct IProvider;
 extern IProvider* CookieUpdateRequest_default_instance_;   // 0x0000000141E10670
-// iblis: differs typed view of the global message; the verified declarations use IProvider*
 struct Message_00000001413C6580
 {
     void MergeFrom(const void* pFrom);   // 0x00000001413C6580

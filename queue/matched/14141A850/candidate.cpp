@@ -5,7 +5,6 @@ struct IProvider
 };
 
 extern IProvider* g_0000000141E109D0;          // 0x0000000141E109D0
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 
 // 0x000000014141A850
 void sub_000000014141A850()

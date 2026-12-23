@@ -23,7 +23,6 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417FF078[];   // 0x00000001417FF078
-// iblis: differs this unit's own view of the types; same registers and sizes
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58

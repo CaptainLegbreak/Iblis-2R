@@ -72,7 +72,6 @@ struct SubMessage_1413E26C0
 };
 class IProvider;
 extern IProvider* GameMatchmakeResponse_default_instance_;   // 0x0000000141E10708
-// iblis: differs it is the message's default instance
 
 // The generated response message.
 class IProvider : public MessageLite_1413E26C0   // vtable 0x0000000141807290

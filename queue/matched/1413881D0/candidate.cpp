@@ -14,7 +14,6 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 extern void* g_0000000141800E00[];   // 0x0000000141800E00
-// iblis: differs this unit declares it on its own view of the same types
 
 struct Session_141386F30;
 void sub_0000000141386F30(Session_141386F30* pThis);   // 0x0000000141386F30

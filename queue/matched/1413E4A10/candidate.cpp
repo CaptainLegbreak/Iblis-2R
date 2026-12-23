@@ -168,7 +168,6 @@ struct Default_141E10798
 };
 struct IObject;
 extern IObject* SetLimitedTimeEventStatusRequest_default_instance_;   // 0x0000000141E10798
-// iblis: differs typed view of the global message; the verified declarations use IObject*
 struct SubMerge_14141D0A0
 {
     void MergeFrom(const void* pFrom);   // 0x000000014141D0A0

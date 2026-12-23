@@ -17,7 +17,6 @@ struct DefaultAllocator
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-// iblis: differs the project allocator header needs <new>, replaced by a local one-field type
 extern IAllocator_415AEB00* g_0000000141F2E780;   // 0x0000000141F2E780
 // iblis: differs matches sub_0000000140BB4BD0 allocator type without the project header
 
@@ -63,7 +62,6 @@ struct SubMessage_1413CB8F0
 };
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs the shared empty string, typed as this unit's string so it can be compared and deleted
 
 struct Array_140724520
 {
@@ -82,7 +80,6 @@ struct Array_140746DE0
 
 struct IProvider;
 extern IProvider* AuthSessionResponse_default_instance_;   // 0x0000000141E106B0
-// iblis: differs the message's default instance, compared against this to skip the sub-message delete
 
 struct IProvider
 {

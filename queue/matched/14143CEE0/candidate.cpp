@@ -13,7 +13,6 @@ struct Library_14143CEE0
 };
 
 extern HINSTANCE__* g_0000000142622188;   // 0x0000000142622188
-// iblis: differs the slot as a whole (handle and the pointer after it), cleared with one 16-byte store
 
 void sub_00000001415DB390();   // 0x00000001415DB390
 // iblis: differs the static's destructor (FreeLibrary on the handle); LTCG folded its this pointer to the global

@@ -10,7 +10,6 @@ struct NameMap_1414CF760 : std::map<std::string, void*>
 
 struct Tree_1415DBB80;
 extern Tree_1415DBB80 g_0000000141EBDAC8;   // 0x0000000141EBDAC8
-// iblis: differs the std::map itself (Tree_1415DBB80 elsewhere is a hand-written view of the same object); _Find_lower_bound needs the real class
 
 struct Owner_1414CF760
 {

@@ -21,17 +21,18 @@ struct Array_1415B17B0
 };
 
 void sub_00000001401ADEB0(Element_1415B17B0* pBegin, Element_1415B17B0* pEnd);   // 0x00000001401ADEB0
-extern Array_1415B17B0 g_00000001419EBAE0;   // 0x00000001419EBAE0
+struct Entry_00000001419EBAE0;
+extern Entry_00000001419EBAE0* g_00000001419EBAE0;   // 0x00000001419EBAE0
 
 // At-exit destructor of a global array.
 // 0x00000001415B17B0
 void sub_00000001415B17B0()
 {
-    sub_00000001401ADEB0(g_00000001419EBAE0.pData, g_00000001419EBAE0.pData + g_00000001419EBAE0.nCount);
-    if (!(g_00000001419EBAE0.nCapacity & 0x8000000000000000ull))
+    sub_00000001401ADEB0((*(Array_1415B17B0*)&g_00000001419EBAE0).pData, (*(Array_1415B17B0*)&g_00000001419EBAE0).pData + (*(Array_1415B17B0*)&g_00000001419EBAE0).nCount);
+    if (!((*(Array_1415B17B0*)&g_00000001419EBAE0).nCapacity & 0x8000000000000000ull))
     {
-        void* pMemory = g_00000001419EBAE0.pData;
+        void* pMemory = (*(Array_1415B17B0*)&g_00000001419EBAE0).pData;
         sub_0000000140BB4BD0()->Free(pMemory);
-        g_00000001419EBAE0.pData = nullptr;
+        (*(Array_1415B17B0*)&g_00000001419EBAE0).pData = nullptr;
     }
 }

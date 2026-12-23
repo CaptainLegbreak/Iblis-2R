@@ -37,7 +37,6 @@ struct Category_1413950E0
     Sink_1413950E0* pSink;                 // 0x28
 };
 extern char g_0000000141EBD570[];   // 0x0000000141EBD570
-// iblis: differs the others only pass its address
 extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 bool sub_0000000141329AE0();   // 0x0000000141329AE0
 bool sub_0000000141329A30(int nLevel);   // 0x0000000141329A30

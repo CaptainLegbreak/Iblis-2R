@@ -6,7 +6,6 @@ struct ProtoString_1413B9650
     void Clear() { pData[0] = 0; nSize = 0; }
 };
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_00000001407245B0(void* pField);   // 0x00000001407245B0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 

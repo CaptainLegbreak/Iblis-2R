@@ -45,24 +45,23 @@ struct Tree_1400B0C90
     void Erase(Node_1400B0C90* pNode);   // 0x00000001400B0C90
 };
 extern void* g_141F79C60;   // 0x0000000141F79C60
-extern Buffer g_141F79CC0;   // 0x0000000141F79CC0
-// iblis: differs this unit frees the whole buffer object, not only its data pointer
+extern Buffer g_0000000141F79CC0;   // 0x0000000141F79CC0
 extern char g_141F79BD8[];   // 0x0000000141F79BD8
 // iblis: differs the array object as a whole, passed by address
 extern char g_141F79BF8[];   // 0x0000000141F79BF8
 // iblis: differs the array object as a whole, passed by address
 extern char g_141F79C18[];   // 0x0000000141F79C18
 // iblis: differs the array object as a whole, passed by address
-extern char g_141F79C40[];   // 0x0000000141F79C40
-// iblis: differs the array object as a whole, passed by address
+struct BlockA;
+extern BlockA g_0000000141F79C40;   // 0x0000000141F79C40
 
 // At-exit destructor of a global: a buffer, a tree, then four members in reverse order.
 // 0x00000001415AE9B0
 void sub_00000001415AE9B0()
 {
-    FreeBuffer(g_141F79CC0);
+    FreeBuffer(g_0000000141F79CC0);
     reinterpret_cast<Tree_1400B0C90&>(g_141F79C60).Erase(static_cast<Node_1400B0C90*>(g_141F79C60));
-    sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>(g_141F79C40));
+    sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>((char*)&g_0000000141F79C40));
     sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>(g_141F79C18));
     sub_000000014005CC30(reinterpret_cast<Array_14005CC30*>(g_141F79BF8));
     sub_00000001400B0AD0(reinterpret_cast<Array_1400B0AD0*>(g_141F79BD8));

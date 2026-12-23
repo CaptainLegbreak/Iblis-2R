@@ -10,13 +10,14 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_00000001419F50B8;   // 0x00000001419F50B8
-extern void* g_00000001419F50A8;   // 0x00000001419F50A8
+struct String_140035890;
+extern String_140035890 g_00000001419F50A8;   // 0x00000001419F50A8
 
 // 0x00000001415B40E0
 void sub_00000001415B40E0()
 {
     if (g_00000001419F50B8 & 0x8000000000000000ull)
         return;
-    void* pMemory = g_00000001419F50A8;
+    void* pMemory = (*(void**)&g_00000001419F50A8);
     sub_0000000140BB4BD0()->Free(pMemory);
 }

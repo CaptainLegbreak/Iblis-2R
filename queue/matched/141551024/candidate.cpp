@@ -2,7 +2,6 @@
 void operator delete(void* pMemory, unsigned long long nSize); // 0x00000001405B4DA0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 extern void* g_00000001415E5B60[];   // 0x00000001415E5B60
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 
 struct Unk141551024 { void** pVtbl; };
 

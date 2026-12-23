@@ -54,7 +54,6 @@ struct IObject
 };
 
 extern IObject* SetLimitedTimeEventStatusRequest_default_instance_;   // 0x0000000141E10798
-// iblis: differs default instance pointer; this message's type is needed for the comparison
 
 // Scalar deleting destructor (lite message): deletes the sub-message unless this is the default instance,
 // frees the unknown-field string, falls back to MessageLite's vtable and frees the object when asked.

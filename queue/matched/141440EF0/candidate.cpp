@@ -1,5 +1,4 @@
 extern void* g_0000000141754148[];   // 0x0000000141754148
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_00000001407C3A90(void* pMemory, unsigned long long nSize);   // 0x00000001407C3A90
 struct String_141440EF0
 {

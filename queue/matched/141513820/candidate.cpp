@@ -44,7 +44,6 @@ struct Deletable_00000001415115F0
     }
 };
 extern Deletable_00000001415115F0* Context_ProgramInfo_SdkInfo_default_instance_;   // 0x0000000141E11310
-// iblis: differs read here as this message type to reach its default field 3
 
 // SerializeWithCachedSizes (lite): fields 1 and 2 (strings), field 3 (message, the default instance's when unset),
 // then the unknown-field bytes.

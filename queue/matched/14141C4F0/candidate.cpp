@@ -10,11 +10,8 @@ struct Owned_140718EE0
 };
 
 extern Deletable_14141C5A0* g_0000000141E109F0;   // 0x0000000141E109F0
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_14141C5A0* g_0000000141E109E8;   // 0x0000000141E109E8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_14141C5A0* g_0000000141E109F8;   // 0x0000000141E109F8
-// iblis: differs the same default instance; the other unit names it by its own message type
 extern void* LimitedTimeEventStatus_descriptor_;   // 0x0000000141F68438
 extern void* LimitedTimeEventModifier_descriptor_;   // 0x0000000141F68400
 extern void* LimitedTimeEventIntegerParam_descriptor_;   // 0x0000000141F68430

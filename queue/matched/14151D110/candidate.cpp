@@ -35,7 +35,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-extern const char g_0000000141820E88[];   // 0x0000000141820E88
+extern void* g_0000000141820E88[];   // 0x0000000141820E88
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct Buffer_14142B700
@@ -65,7 +65,7 @@ struct Message_14151D1B0
 // 0x000000014151D110
 Message_14151D1B0* sub_000000014151D110(Message_14151D1B0* pThis, unsigned int nFlags)
 {
-    pThis->pVtbl = g_0000000141820E88;
+    pThis->pVtbl = (const char*)g_0000000141820E88;
     pThis->SharedDtor();
     pThis->tBuffer.~Buffer_14142B700();
     pThis->pVtbl = g_000000014176C5F0;

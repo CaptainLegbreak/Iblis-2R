@@ -8,7 +8,6 @@ struct ProtoString_1413B9650
 };
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// iblis: differs legacy source spelling; ABI-identical to the verified type
 
 struct Message_1413D2B90
 {

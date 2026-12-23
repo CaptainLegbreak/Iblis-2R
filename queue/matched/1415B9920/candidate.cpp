@@ -24,12 +24,13 @@ inline IAllocator* GetAllocator()
     }
     return g_pAllocator;
 }
-extern void* g_0000000142067AE0;   // 0x0000000142067AE0
+struct Holder1400662E0;
+extern Holder1400662E0 g_0000000142067AE0;   // 0x0000000142067AE0
 
 // 0x00000001415B9920
 void sub_00000001415B9920()
 {
-    void* pMemory = g_0000000142067AE0;
+    void* pMemory = (*(void**)&g_0000000142067AE0);
     if (!pMemory)
         return;
     GetAllocator()->Free(pMemory);

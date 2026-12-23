@@ -18,8 +18,7 @@ extern Message_1413C50E0* g_0000000141E106A0;   // 0x0000000141E106A0
 extern Message_1413C50E0* g_0000000141E106A8;   // 0x0000000141E106A8
 extern Message_1413C50E0* g_0000000141E106B0;   // 0x0000000141E106B0
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern Message_1413C50E0* g_0000000141E106B8;   // 0x0000000141E106B8
-// iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
+extern Message_1413C50E0* SessionInfo_default_instance_;   // 0x0000000141E106B8
 extern Message_1413C50E0* g_0000000141E106C0;   // 0x0000000141E106C0
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 extern Message_1413C50E0* g_0000000141E106C8;   // 0x0000000141E106C8
@@ -48,8 +47,8 @@ void sub_00000001413C50E0()
         g_0000000141E106E8->DeletingDestructor(1);
     if (g_0000000141E106A8)
         g_0000000141E106A8->DeletingDestructor(1);
-    if (g_0000000141E106B8)
-        g_0000000141E106B8->DeletingDestructor(1);
+    if (SessionInfo_default_instance_)
+        SessionInfo_default_instance_->DeletingDestructor(1);
     if (g_0000000141E106C0)
         g_0000000141E106C0->DeletingDestructor(1);
     if (g_0000000141E10698)

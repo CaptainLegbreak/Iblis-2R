@@ -40,5 +40,17 @@
   }
  ],
  "verifier": "legbreak",
- "verified": "2026-12-19 04:30:28"
+ "verified": "2026-12-19 04:30:28",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

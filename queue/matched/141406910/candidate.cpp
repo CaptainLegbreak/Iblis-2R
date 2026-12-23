@@ -5,41 +5,24 @@ struct IProvider
 };
 
 extern IProvider* g_0000000141E108C8;   // 0x0000000141E108C8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10908;   // 0x0000000141E10908
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108B8;   // 0x0000000141E108B8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108B0;   // 0x0000000141E108B0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108F0;   // 0x0000000141E108F0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10900;   // 0x0000000141E10900
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10930;   // 0x0000000141E10930
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108D0;   // 0x0000000141E108D0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10910;   // 0x0000000141E10910
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108D8;   // 0x0000000141E108D8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108E8;   // 0x0000000141E108E8
 // iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10918;   // 0x0000000141E10918
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* NewInviteRequest_default_instance_;   // 0x0000000141E108A8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108F8;   // 0x0000000141E108F8
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10920;   // 0x0000000141E10920
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E10928;   // 0x0000000141E10928
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108C0;   // 0x0000000141E108C0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 extern IProvider* g_0000000141E108E0;   // 0x0000000141E108E0
-// iblis: differs deleted here through its virtual destructor; the other unit only handles the pointer
 
 // 0x0000000141406910
 void sub_0000000141406910()

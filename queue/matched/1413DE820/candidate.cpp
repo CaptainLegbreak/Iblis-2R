@@ -30,7 +30,6 @@ struct IProvider
     IMessage_1413DE820* pChild;  // 0x38
 };
 extern IProvider* GameMatchmakeResponse_default_instance_;   // 0x0000000141E10708
-// iblis: differs the default instance of this message, read for its child when the object has none
 
 // 0x00000001413DE820
 void sub_00000001413DE820(IProvider* pRecord, void* pTarget)

@@ -19,18 +19,17 @@ struct sub_0000000140BC7BB0_Object
 };
 
 void sub_0000000140BC7C80(sub_0000000140BC7BB0_Object* pObject);   // 0x0000000140BC7C80
-extern char g_0000000141E16AB0[];   // 0x0000000141E16AB0
-// iblis: differs the other units only take its address; this one reads its members
+extern sub_0000000140BC7BB0_Object g_0000000141E16AB0;   // 0x0000000141E16AB0
 
 // 0x00000001415B54E0
 void sub_00000001415B54E0()
 {
-    (*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).nState = 0;
-    sub_0000000140BC7C80((sub_0000000140BC7BB0_Object*)g_0000000141E16AB0);
-    if ((*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).pMemory)
+    (*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).nState = 0;
+    sub_0000000140BC7C80((sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0));
+    if ((*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).pMemory)
     {
-        (*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).pAllocator->Free((*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).pMemory);
-        (*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).pMemory = nullptr;
+        (*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).pAllocator->Free((*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).pMemory);
+        (*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).pMemory = nullptr;
     }
-    (*(sub_0000000140BC7BB0_Object*)g_0000000141E16AB0).nCount = 0;
+    (*(sub_0000000140BC7BB0_Object*)((char*)&g_0000000141E16AB0)).nCount = 0;
 }

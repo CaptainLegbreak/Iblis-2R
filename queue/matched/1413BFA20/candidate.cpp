@@ -57,7 +57,6 @@ struct Deletable_00000001413BE6B0 : Base_1413BFA20
     ~Deletable_00000001413BE6B0();
 };
 extern Deletable_00000001413BE6B0* TerrorZonesEnabledPerGameMode_default_instance_;   // 0x0000000141E10618
-// iblis: differs the default instance, compared against this message
 
 inline Deletable_00000001413BE6B0::~Deletable_00000001413BE6B0()
 {

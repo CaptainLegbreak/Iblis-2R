@@ -2,7 +2,6 @@ extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
 extern void* g_0000000141820E88[];   // 0x0000000141820E88
-// iblis: differs ABI-identical to the verified char vtable data
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs returns ProtoString pointer, discarded here
 struct ProtoString_1413B9650;

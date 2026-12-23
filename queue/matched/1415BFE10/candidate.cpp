@@ -11,7 +11,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E54118;   // 0x0000000141E54118
 extern char g_0000000141E54108[];   // 0x0000000141E54108
-// iblis: differs the buffer's data pointer is read here; another unit only takes the object's address (char[])
 
 // 0x00000001415BFE10
 void sub_00000001415BFE10()

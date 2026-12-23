@@ -1,5 +1,5 @@
 extern const char g_00000001415E7668[];   // 0x00000001415E7668
-extern const char g_00000001415E5B60[];   // 0x00000001415E5B60
+extern void* g_00000001415E5B60[];   // 0x00000001415E5B60
 void sub_000000014157AA04(void* pMemory);   // 0x000000014157AA04
 // iblis: differs the runtime free, called with the buffer here
 void operator delete(void* pMemory, unsigned long long nSize);   // 0x00000001405B4DA0
@@ -23,7 +23,7 @@ sub_0000000141551200_Obj* sub_0000000141551200(sub_0000000141551200_Obj* pThis, 
     sub_000000014157AA04(pThis->pA);
     sub_000000014157AA04(pThis->pB);
     sub_000000014157AA04(pThis->pC);
-    pThis->pVtbl = g_00000001415E5B60;
+    pThis->pVtbl = (const char*)g_00000001415E5B60;
     if (nFlags & 1)
         operator delete(pThis, 0x30);
     return pThis;

@@ -131,7 +131,6 @@ private:
 };
 
 extern JsonValue_14136C180 g_0000000141EBE588;   // 0x0000000141EBE588
-// iblis: differs JsonCpp 0.5.0 declares it with these types; the ABI is the same
 
 // 0x00000001415371C0
 const JsonValue_14136C180 & JsonValue_14136C180::operator[](UInt index) const

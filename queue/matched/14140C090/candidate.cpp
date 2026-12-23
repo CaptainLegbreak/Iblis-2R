@@ -51,7 +51,6 @@ struct IProvider
 };
 
 extern IProvider* NewInviteRequest_default_instance_;   // 0x0000000141E108A8
-// iblis: differs default instance pointer; field read needs this message type
 
 // Writes field 1 as a 64-bit varint, field 2 as a nested message and field 3 as a 32-bit varint when present, then
 // the unknown fields.
