@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D555D0",
+ "target": "sub_0000000140D555D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsA_140D555D0, Cast_140D555D0"
+ ],
+ "functions_verified": [
+  "0x0000000140D555D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8675e80f32d287c1b786987ce358910ef48680f455d7cdd23be28bd260f66e55",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:47:57",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:36:34Z",
+   "released": "2026-12-22 04:51:43Z",
+   "reason": "Releases every item except the last one whose type chain (vfunc 0x58, parent at +0x10) reaches sub_140D3F7E0's type and whose state at +0x558 is 2 or 3; that one is released after the loop. Logic right; best 178 vs 180. Image has two release paths (type miss reloads *it, state miss uses the cached item) with a jbe to the keep path; ours merges them into one. Tried value/reference item, nested ifs, continue form, cached end. 6 compiles.",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140D555D0: ours is 172 bytes, the original is 180",
+   "best": true
+  }
+ ]
+}

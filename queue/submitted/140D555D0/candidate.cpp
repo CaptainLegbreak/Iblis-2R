@@ -32,17 +32,19 @@ struct Owner_140D555D0
     unsigned long long nItems;  // 0x60
 };
 
-inline bool IsKindOf_140D555D0(Item_140D555D0* pItem)
+inline bool IsA_140D555D0(TypeNode_140D555D0* pType, TypeNode_140D555D0* pWanted)
 {
-    if (!pItem)
-        return false;
-    TypeNode_140D555D0* pWanted = reinterpret_cast<TypeNode_140D555D0*>(sub_0000000140D3F7E0());
-    for (TypeNode_140D555D0* pType = pItem->GetType(); pType; pType = pType->pParent)
-    {
+    for (; pType; pType = pType->pParent)
         if (pType == pWanted)
             return true;
-    }
     return false;
+}
+inline Item_140D555D0* Cast_140D555D0(Item_140D555D0* pItem)
+{
+    if (!pItem)
+        return nullptr;
+    TypeNode_140D555D0* pWanted = reinterpret_cast<TypeNode_140D555D0*>(sub_0000000140D3F7E0());
+    return IsA_140D555D0(pItem->GetType(), pWanted) ? pItem : nullptr;
 }
 
 // 0x0000000140D555D0
@@ -52,11 +54,16 @@ void sub_0000000140D555D0(Owner_140D555D0* pThis)
     Item_140D555D0** ppEnd = pThis->ppItems + pThis->nItems;
     for (Item_140D555D0** ppItem = pThis->ppItems; ppItem != ppEnd; ++ppItem)
     {
-        Item_140D555D0*& rItem = *ppItem;
-        if (IsKindOf_140D555D0(rItem) && (unsigned)(rItem->nState - 2) <= 1)
-            pKept = rItem;
+        Item_140D555D0* pItem = Cast_140D555D0(*ppItem);
+        if (pItem)
+        {
+            if (pItem->nState == 2 || pItem->nState == 3)
+                pKept = pItem;
+            else
+                pItem->Release();
+        }
         else
-            rItem->Release();
+            (*ppItem)->Release();
     }
     if (pKept)
         pKept->Release();
