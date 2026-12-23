@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-n5kt",
+  "contributor": "claude",
+  "time": "2026-12-23 09:07:20Z",
+  "reason": "not started. Same shape as 0x140FA92E0 and 0x140F83390 (both submitted, use them as the template): loads through 0x1410D9360, callbacks through 0x14109A160, resource parts as in 0x141099CC0. See docs/handoff/lane15.md"
+ }
+]
