@@ -24,7 +24,7 @@ struct String_140035890
     ~String_140035890();   // 0x0000000140064A00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-__declspec(noalias) unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
+unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
 
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -35,20 +35,18 @@ __forceinline String_140035890::String_140035890(const String_140035890& tOther)
     sub_000000014005CDA0(this, tOther.pData, tOther.nSize);
 }
 
-struct StringView
+// non-original: the constant references only steer which registers the compiler hands out.
+inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-};
-inline int Compare(StringView tFirst, StringView tSecond)
-{
-    int nResult = 0;
-    const unsigned long long nCount = tSecond.nSize < tFirst.nSize ? tSecond.nSize : tFirst.nSize;
-    if (nCount)
-        nResult = memcmp(tFirst.pData, tSecond.pData, nCount);
-    if (nResult == 0)
-        nResult = static_cast<int>(tFirst.nSize) - static_cast<int>(tSecond.nSize);
-    return nResult;
+    const char* const& pRightText = pRight;
+    unsigned long long nCompare = nRight >= nLeft ? nLeft : nRight;
+    if (nCompare)
+    {
+        int nResult = memcmp(pLeft, pRightText, nCompare);
+        if (nResult)
+            return nResult;
+    }
+    return (int)(nLeft - nRight);
 }
 
 struct Entry_1404E00F0
@@ -59,6 +57,7 @@ struct Entry_1404E00F0
 
 struct BlzHashTable;
 void sub_1404E1FB0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001404E1FB0
+extern void* g_0000000141F96290;   // 0x0000000141F96290
 
 // A chained hash map from names to values.
 struct Map_1404E00F0
@@ -76,53 +75,89 @@ struct Map_1404E00F0
     unsigned long long nSize;               // 0x10
     float fMaxLoadFactor;                   // 0x18
 
-    Map_1404E00F0(std::initializer_list<Entry_1404E00F0> tEntries) : nBucketCount(8), ppBuckets(nullptr), nSize(0), fMaxLoadFactor(1.0f)
+    static __forceinline Node** FindLink(Node** ppBucket, const String_140035890& tKey)
     {
-        for (const Entry_1404E00F0& tEntry : tEntries)
-            Insert(tEntry);
-    }
-    ~Map_1404E00F0();   // 0x0000000140069240
-
-    __forceinline Node** Find(const String_140035890& tKey)
-    {
-        const unsigned long long nHash = sub_0000000140064860(tKey.pData, tKey.nSize);
-        if (!ppBuckets)
-            Rehash(nBucketCount);
-        Node** ppNode = &ppBuckets[nHash & (nBucketCount - 1)];
-        const StringView tView = { tKey.pData, tKey.nSize };
-        for (Node* pNode = *ppNode; pNode; pNode = pNode->pNext)
+        Node* pNode = *ppBucket;
+        if (pNode)
         {
-            if (Compare(tView, StringView{ pNode->tEntry.tKey.pData, pNode->tEntry.tKey.nSize }) == 0)
-                break;
-            ppNode = &pNode->pNext;
+            const unsigned long long nLength = tKey.nSize;
+            const char* pData = tKey.pData;
+            do
+            {
+                if (CompareText(pData, nLength, pNode->tEntry.tKey.pData, pNode->tEntry.tKey.nSize) == 0)
+                    break;
+                ppBucket = &pNode->pNext;
+                pNode = pNode->pNext;
+            } while (pNode);
         }
-        return ppNode;
+        return ppBucket;
     }
-    __forceinline void Insert(const Entry_1404E00F0& tEntry)
+    static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlign)
     {
-        Node** ppNode = Find(tEntry.tKey);
-        if (*ppNode)
-            return;
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long)>(pAllocator))[1];
-        Node* pNode = new (pfnAlloc(pAllocator, sizeof(Node), 16)) Node(tEntry);
-        *ppNode = pNode;
-        ++nSize;
-        if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
-            Rehash(nBucketCount * 2);
+        return pfnAlloc(pAllocator, nBytes, nAlign);
     }
-    __forceinline void Rehash(unsigned long long nBuckets) { sub_1404E1FB0(nullptr, nBuckets); }
+    __forceinline Map_1404E00F0(std::initializer_list<Entry_1404E00F0> tEntries)
+    {
+        fMaxLoadFactor = 1.0f;
+        nBucketCount = 8;
+        nSize = 0;
+        ppBuckets = nullptr;
+        unsigned long long nBuckets = nBucketCount;
+
+        for (const Entry_1404E00F0& tEntry : tEntries)
+        {
+            const unsigned long long nHash = sub_0000000140064860(tEntry.tKey.pData, tEntry.tKey.nSize);
+            if (!g_0000000141F96290)
+            {
+                sub_1404E1FB0(nullptr, nBuckets);
+                nBuckets = nBucketCount;
+            }
+            Node** ppNode = FindLink(&ppBuckets[nHash & (nBuckets - 1)], tEntry.tKey);
+            if (*ppNode)
+                continue;
+            Node* pNode = new (Allocate(sizeof(Node), 16)) Node(tEntry);
+            *ppNode = pNode;
+            ++nSize;
+            if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
+                sub_1404E1FB0(nullptr, nBucketCount + nBucketCount);
+            nBuckets = nBucketCount;
+        }
+    }
 };
 
-// The armour weights' values by name, built on first use.
+extern "C" __declspec(thread) int _Init_thread_epoch;
+// non-original: a function-local static's guard, spelled out. Under its plain name the compiler takes the header call for the
+// start of a block that hardly ever runs and lays the block out at the end, in pieces; the retail build's profile kept it in place.
+namespace crt
+{
+void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
+void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+}
+extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
+void sub_00000001415B41E0();   // 0x00000001415B41E0
+extern int g_0000000141F9627C;   // 0x0000000141F9627C
+extern char g_0000000141F96288[];   // 0x0000000141F96288
+
+// The values by name, built on first use: Undefined, Light, Medium, Heavy.
 // 0x00000001404E00F0
 Map_1404E00F0* sub_00000001404E00F0()
 {
-    static Map_1404E00F0 s_tMap = {
-        { "Undefined", 0 },
-        { "Light", 1 },
-        { "Medium", 2 },
-        { "Heavy", 3 },
-    };
-    return &s_tMap;
+    if (g_0000000141F9627C > _Init_thread_epoch)
+    {
+        crt::_Init_thread_header(&g_0000000141F9627C);
+        if (g_0000000141F9627C == -1)
+        {
+            new (g_0000000141F96288) Map_1404E00F0({
+                { "Undefined", 0 },
+                { "Light", 1 },
+                { "Medium", 2 },
+                { "Heavy", 3 },
+            });
+            atexit(sub_00000001415B41E0);
+            crt::_Init_thread_footer(&g_0000000141F9627C);
+        }
+    }
+    return (Map_1404E00F0*)g_0000000141F96288;
 }
