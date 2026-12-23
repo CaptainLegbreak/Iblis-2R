@@ -63,14 +63,22 @@ struct Function_1410E9350
     __forceinline Callback_1410E9350* Get() { return (*(const unsigned char*)&nValue & 1) ? (Callback_1410E9350*)(nValue & ~1ull) : (Callback_1410E9350*)this; }
     __forceinline void operator()(const Result_1410E9350& tResult) { Get()->Invoke(tResult); }
 };
+struct String2_1410E9350
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+
+    __forceinline void SetSize(unsigned long long n) { pData[n] = 0; nSize = n; }
+    __forceinline unsigned long long Size() const { return nSize; }
+    __forceinline const char* Data() const { return pData; }
+};
 struct Stream_1410E9350
 {
     char unk0x00[0x38];
     char* pBegin;                           // 0x38
     char* pEnd;                             // 0x40
     char unk0x48[8];
-    char* pData;                            // 0x50
-    unsigned long long nSize;               // 0x58
+    String2_1410E9350 tText;                // 0x50
 };
 struct Request_1410E9350
 {
@@ -87,6 +95,9 @@ struct Request_1410E9350
 };
 void* sub_0000000141133A10(Stream_1410E9350* pStream, void* pUnused, Text_1410E9350* pOut);   // 0x0000000141133A10
 bool sub_0000000141133600(const char* szPath, const char* pData, unsigned long long nSize);   // 0x0000000141133600
+// iblis: differs the callers pass a text and its length here, both read from a string
+__forceinline bool Save_1410E9350(const char* szPath, const String2_1410E9350& tText) { return sub_0000000141133600(szPath, tText.pData, tText.nSize); }
+
 // iblis: differs the callers pass a text and its length here, both read from a string
 
 // 0x00000001410E9350
@@ -110,13 +121,10 @@ void sub_00000001410E9350(void* pUnused, int nError, const Progress_1410E9350* p
     else
     {
         const unsigned long long nReceived = pRequest->tStream.pEnd - pRequest->tStream.pBegin;
-        if (nReceived > pRequest->tStream.nSize)
-        {
-            pRequest->tStream.pData[nReceived] = 0;
-            pRequest->tStream.nSize = nReceived;
-        }
-        _ReadWriteBarrier();
-        if (!sub_0000000141133600(pRequest->pPath, pRequest->tStream.pData, pRequest->tStream.nSize))
+        if (nReceived > pRequest->tStream.tText.Size())
+            pRequest->tStream.tText.SetSize(nReceived);
+        
+        if (!Save_1410E9350(pRequest->pPath, pRequest->tStream.tText))
             nError = 0x36B3;
     }
     tResult.nError = nError;
