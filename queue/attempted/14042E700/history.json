@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:48:06Z",
+  "released": "2026-12-23 21:51:32Z",
+  "reason": "shape equal: the original keeps pUnit in rdx across the call to 0x140377340 (LTCG interprocedural allocation; a static noinline copy of the callee did not reproduce it), plus nLevel/loop counter in ebp/r14 swapped and the item code re-read from the stack copy. See NOTES.md",
+  "compiles": 9,
+  "distance": 1006,
+  "last_problem": "MONSTERSPAWN_EquipAncientBarbarians: ours is 486 bytes, the original is 474",
+  "best": true
+ }
+]
