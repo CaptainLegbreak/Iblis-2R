@@ -1,10 +1,27 @@
 // rapidjson GenericReader::ParseValue for a bounded string cursor and a GenericDocument handler: dispatches on the
 // next character; null, true and false are parsed here and pushed as values, the rest go to their own parsers.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
-struct Cursor_1404C5F20 { const unsigned char* pCur; void* p8; const unsigned char* pEnd; };
+// rapidjson's MemoryStream.
+struct Cursor_1404C5F20
+{
+    const unsigned char* pCur;
+    void* p8;
+    const unsigned char* pEnd;
+
+    __forceinline char Peek() const { return pCur == pEnd ? '\0' : (char)*pCur; }
+    __forceinline char Take() { return pCur == pEnd ? '\0' : (char)*pCur++; }
+    __forceinline unsigned long long Tell() const { return pCur - (const unsigned char*)p8; }
+};
+// rapidjson's EncodedInputStream over it.
+struct Input_1404CB9B0
+{
+    Cursor_1404C5F20& tIs;
+
+    __forceinline char Peek() const { return tIs.Peek(); }
+    __forceinline char Take() { return tIs.Take(); }
+    __forceinline unsigned long long Tell() const { return tIs.Tell(); }
+};
 
 struct Header_1404CCE80
 {
@@ -36,23 +53,30 @@ bool sub_00000001404CCE80(Stack_1404CCE80* pStack, unsigned int nCount);   // 0x
 struct Stack_1404CD0E0;
 void sub_00000001404CD4F0(Stack_1404CD0E0* pStack);   // 0x00000001404CD4F0
 
+// rapidjson's ParseResult.
+struct Result_1404CC210
+{
+    int nCode;                      // 0x00
+    unsigned long long nOffset;     // 0x08
+
+    void Set(int nNewCode, unsigned long long nNewOffset) { nCode = nNewCode; nOffset = nNewOffset; }
+};
 struct Reader_1404CC210
 {
     char _unk0x00[0x30];
-    int nErrorCode;                 // 0x30
-    unsigned long long nErrorOffset;// 0x38
+    Result_1404CC210 tResult;       // 0x30
 
     void sub_00000001404CBED0(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler, bool bIsKey);   // 0x00000001404CBED0
     void sub_00000001404CB9B0(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);
-    void ParseNull(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);
-    void ParseTrue(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);
-    void ParseFalse(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);
+    void ParseNull(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler);
+    void ParseTrue(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler);
+    void ParseFalse(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler);
     void sub_00000001404CC210(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);   // 0x00000001404CC210
     void sub_00000001404CC4D0(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);   // 0x00000001404CC4D0
     void sub_00000001404CC6C0(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler);   // 0x00000001404CC6C0
 
-    bool HasParseError() const { return nErrorCode != 0; }
-    void SetError(int nCode, unsigned long long nOffset) { nErrorCode = nCode; nErrorOffset = nOffset; }
+    bool HasParseError() const { return tResult.nCode != 0; }
+    void SetError(int nCode, unsigned long long nOffset) { tResult.Set(nCode, nOffset); }
 };
 
 static __forceinline Header_1404CCE80* Push_1404CB9B0(decltype(Stack_1404CCE80::tStack)* pStack)
@@ -63,52 +87,34 @@ static __forceinline Header_1404CCE80* Push_1404CB9B0(decltype(Stack_1404CCE80::
     pStack->pTop += sizeof(Header_1404CCE80);
     return pValue;
 }
-static __forceinline void Take_1404CB9B0(Cursor_1404C5F20** ppIs)
+static __forceinline bool Consume_1404CB9B0(Input_1404CB9B0& tIs, char cExpect)
 {
-    Cursor_1404C5F20* p = *ppIs;
-    if (p->pCur != p->pEnd)
-        ++p->pCur;
-}
-static __forceinline char Peek_1404CB9B0(Cursor_1404C5F20** ppIs)
-{
-    Cursor_1404C5F20* p = *ppIs;
-    return p->pCur == p->pEnd ? '\0' : (char)*p->pCur;
-}
-static __forceinline unsigned long long Tell_1404CB9B0(Cursor_1404C5F20** ppIs)
-{
-    Cursor_1404C5F20* p = *ppIs;
-    return p->pCur - (const unsigned char*)p->p8;
-}
-static __forceinline bool Consume_1404CB9B0(Cursor_1404C5F20** ppIs, char cExpect)
-{
-    if (Peek_1404CB9B0(ppIs) == cExpect)
+    if (tIs.Peek() == cExpect)
     {
-        Take_1404CB9B0(ppIs);
+        tIs.Take();
         return true;
     }
-    return false;
+    else
+        return false;
 }
 
-__forceinline void Reader_1404CC210::ParseNull(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler)
+__forceinline void Reader_1404CC210::ParseNull(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler)
 {
-    Take_1404CB9B0(ppIs);
-    if (Consume_1404CB9B0(ppIs, 'u') && Consume_1404CB9B0(ppIs, 'l') && Consume_1404CB9B0(ppIs, 'l'))
+    tIs.Take();
+    if (Consume_1404CB9B0(tIs, 'u') && Consume_1404CB9B0(tIs, 'l') && Consume_1404CB9B0(tIs, 'l'))
     {
         Header_1404CCE80* pValue = Push_1404CB9B0(&pHandler->tStack);
         memset(pValue, 0, sizeof(Header_1404CCE80));
     }
     else
     {
-        unsigned long long nOffset = Tell_1404CB9B0(ppIs);
-        nErrorCode = 3;
-        _ReadWriteBarrier();   // the original stores the code before the offset
-        nErrorOffset = nOffset;
+        SetError(3, tIs.Tell());
     }
 }
-__forceinline void Reader_1404CC210::ParseTrue(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler)
+__forceinline void Reader_1404CC210::ParseTrue(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler)
 {
-    Take_1404CB9B0(ppIs);
-    if (Consume_1404CB9B0(ppIs, 'r') && Consume_1404CB9B0(ppIs, 'u') && Consume_1404CB9B0(ppIs, 'e'))
+    tIs.Take();
+    if (Consume_1404CB9B0(tIs, 'r') && Consume_1404CB9B0(tIs, 'u') && Consume_1404CB9B0(tIs, 'e'))
     {
         Header_1404CCE80* pValue = Push_1404CB9B0(&pHandler->tStack);
         memset(pValue, 0, sizeof(Header_1404CCE80));
@@ -116,16 +122,13 @@ __forceinline void Reader_1404CC210::ParseTrue(Cursor_1404C5F20** ppIs, Stack_14
     }
     else
     {
-        unsigned long long nOffset = Tell_1404CB9B0(ppIs);
-        nErrorCode = 3;
-        _ReadWriteBarrier();   // the original stores the code before the offset
-        nErrorOffset = nOffset;
+        SetError(3, tIs.Tell());
     }
 }
-__forceinline void Reader_1404CC210::ParseFalse(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler)
+__forceinline void Reader_1404CC210::ParseFalse(Input_1404CB9B0& tIs, Stack_1404CCE80* pHandler)
 {
-    Take_1404CB9B0(ppIs);
-    if (Consume_1404CB9B0(ppIs, 'a') && Consume_1404CB9B0(ppIs, 'l') && Consume_1404CB9B0(ppIs, 's') && Consume_1404CB9B0(ppIs, 'e'))
+    tIs.Take();
+    if (Consume_1404CB9B0(tIs, 'a') && Consume_1404CB9B0(tIs, 'l') && Consume_1404CB9B0(tIs, 's') && Consume_1404CB9B0(tIs, 'e'))
     {
         Header_1404CCE80* pValue = Push_1404CB9B0(&pHandler->tStack);
         memset(pValue, 0, sizeof(Header_1404CCE80));
@@ -133,21 +136,18 @@ __forceinline void Reader_1404CC210::ParseFalse(Cursor_1404C5F20** ppIs, Stack_1
     }
     else
     {
-        unsigned long long nOffset = Tell_1404CB9B0(ppIs);
-        nErrorCode = 3;
-        _ReadWriteBarrier();   // the original stores the code before the offset
-        nErrorOffset = nOffset;
+        SetError(3, tIs.Tell());
     }
 }
 
 // 0x00000001404CB9B0
 void Reader_1404CC210::sub_00000001404CB9B0(Cursor_1404C5F20** ppIs, Stack_1404CCE80* pHandler)
 {
-    switch (Peek_1404CB9B0(ppIs))
+    switch (((Input_1404CB9B0*)ppIs)->Peek())
     {
-    case 'n': ParseNull(ppIs, pHandler); break;
-    case 't': ParseTrue(ppIs, pHandler); break;
-    case 'f': ParseFalse(ppIs, pHandler); break;
+    case 'n': ParseNull(*(Input_1404CB9B0*)ppIs, pHandler); break;
+    case 't': ParseTrue(*(Input_1404CB9B0*)ppIs, pHandler); break;
+    case 'f': ParseFalse(*(Input_1404CB9B0*)ppIs, pHandler); break;
     case '"': sub_00000001404CBED0(ppIs, pHandler, false); break;
     case '{': sub_00000001404CC210(ppIs, pHandler); break;
     case '[': sub_00000001404CC4D0(ppIs, pHandler); break;
