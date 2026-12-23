@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:01:03Z",
+  "released": "2026-12-23 22:20:27Z",
+  "reason": "DIFF (970 vs 972): DRLGPRESET_BuildArea; same instructions in the same order, but the grid and spill slots sit 0x20 bytes higher in the frame and two registers swap in the single-room branch; noalias on 0x1402EA720 is the key fact; see NOTES",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "DRLGPRESET_BuildArea: ours is 970 bytes, the original is 972",
+  "best": true
+ }
+]
