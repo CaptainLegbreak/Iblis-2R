@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
 	return g_pAllocator;
 }
 
-extern char g_00000001417E9970[];   // 0x00000001417E9970
+extern const char g_00000001417E9970[];   // 0x00000001417E9970
 
 struct ObjectStrc_141268920
 {
@@ -43,7 +43,7 @@ struct ObjectStrc_141268920
 
 	ObjectStrc_141268920()
 	{
-		pVtbl = g_00000001417E9970;
+		pVtbl = (char*)g_00000001417E9970;
 		pUnk08 = nullptr;
 		pUnk18 = nullptr;
 		pUnk20 = nullptr;

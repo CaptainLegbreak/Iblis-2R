@@ -79,7 +79,7 @@ struct Deletable_00000001412A8600
 {
     virtual void Destroy(unsigned int nFlags);
 };
-extern Deletable_00000001412A8600* default_instance_;   // 0x0000000141E104A0
+extern Deletable_00000001412A8600* EmbedInfo_default_instance_;   // 0x0000000141E104A0
 
 // 0x00000001412A9F80
 Object_1412A9F80::~Object_1412A9F80()
@@ -88,7 +88,7 @@ Object_1412A9F80::~Object_1412A9F80()
     DestroyString(p20);
     DestroyString(p28);
     DestroyString(p40);
-    if (this != reinterpret_cast<Object_1412A9F80*>(default_instance_))
+    if (this != reinterpret_cast<Object_1412A9F80*>(EmbedInfo_default_instance_))
     {
         if (p30)
             p30->Destroy(1);

@@ -158,8 +158,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x0000
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();   // 0x000000014124C8F0
 extern const char g_00000001417F3CE0[];   // 0x00000001417F3CE0
 void sub_00000001412B6730();   // 0x00000001412B6730
-extern const char g_00000001417F3F48[];   // 0x00000001417F3F48
-extern void* g_0000000141DDCE70;   // 0x0000000141E104F8
+extern void* g_00000001417F3F48[];   // 0x00000001417F3F48
+extern void* g_0000000141E104F8;   // 0x0000000141E104F8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412B6780();   // 0x00000001412B6780
 
@@ -184,7 +184,7 @@ struct Object1_1412B67C0
     char pad2C[0x4];
     Object1_1412B67C0()
     {
-        pVtbl = g_00000001417F3F48;
+        pVtbl = (const char*)g_00000001417F3F48;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -211,6 +211,6 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification
     protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
     sub_0000000140A808C0(g_00000001417F3CE0, 547);
     InternalRegisterGeneratedFile("bgs/low/pb/client/api/client/v2/notification_listener.proto", (void (*)(void*, void*))&sub_00000001412B6730);
-    g_0000000141DDCE70 = (void*)new Object1_1412B67C0;
+    g_0000000141E104F8 = (void*)new Object1_1412B67C0;
     sub_0000000140A6C280(&sub_00000001412B6780);
 }

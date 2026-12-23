@@ -11,7 +11,7 @@ struct Owned_1412317D0
 extern char g_00000001417DB498[];   // 0x00000001417DB498
 // The message type's default instance, which owns nothing.
 struct Request_14110F080;
-extern Request_14110F080* default_instance_;   // 0x0000000141E0FDD0
+extern Request_14110F080* ChannelAddedNotification_default_instance_;   // 0x0000000141E0FDD0
 
 // The reply message, built empty on the stack.
 struct Request_14110F080
@@ -33,7 +33,7 @@ struct Request_14110F080
     ~Request_14110F080()
     {
         pVtbl = g_00000001417DB498;
-        if (this != default_instance_)
+        if (this != ChannelAddedNotification_default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);

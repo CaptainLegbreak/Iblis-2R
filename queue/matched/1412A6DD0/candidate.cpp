@@ -159,7 +159,7 @@ void sub_00000001412A6D40();   // 0x00000001412A6D40
 extern const char g_00000001417F1B20[];   // 0x00000001417F1B20
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141DDCE70;   // 0x0000000141E10498
+extern void* g_0000000141E10498;   // 0x0000000141E10498
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412A6D90();   // 0x00000001412A6D90
 
@@ -212,6 +212,6 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fvoice_types_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_00000001417F18F0, 516);
     InternalRegisterGeneratedFile("bgs/low/pb/client/voice_types.proto", (void (*)(void*, void*))&sub_00000001412A6D40);
-    g_0000000141DDCE70 = (void*)new Object1_1412A6DD0;
+    g_0000000141E10498 = (void*)new Object1_1412A6DD0;
     sub_0000000140A6C280(&sub_00000001412A6D90);
 }

@@ -168,7 +168,7 @@ extern char g_00000001417E16E0[];   // 0x00000001417E16E0
 extern Deletable_00000001412290C0* g_0000000141E0FFC0;   // 0x0000000141E0FFC0
 extern char g_00000001417E1940[];   // 0x00000001417E1940
 extern Deletable_00000001412290C0* g_0000000141E0FFC8;   // 0x0000000141E0FFC8
-extern const char g_00000001417E18A8[];   // 0x00000001417E18A8
+extern void* g_00000001417E18A8[];   // 0x00000001417E18A8
 extern Deletable_00000001412290C0* g_0000000141E0FFB8;   // 0x0000000141E0FFB8
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_00000001412290C0();   // 0x00000001412290C0
@@ -274,7 +274,7 @@ struct Object5_1412291B0
     char pad2C[0x4];
     Object5_1412291B0()
     {
-        pVtbl = g_00000001417E18A8;
+        pVtbl = (const char*)g_00000001417E18A8;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;

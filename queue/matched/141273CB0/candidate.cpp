@@ -23,7 +23,7 @@ unsigned char* sub_0000000140713C40(int nField, void* pValue, unsigned char* pTa
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
 struct Message_141273CB0;
-extern Message_141273CB0* g_0000000141E102B8;   // 0x0000000141E102B8
+extern void* ClientSdkVersionInfo_default_instance_;   // 0x0000000141E102B8
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141273CB0
@@ -43,12 +43,12 @@ struct Message_141273CB0
 
     const IMessage& second() const
     {
-        return pSecond ? *pSecond : *g_0000000141E102B8->pSecond;
+        return pSecond ? *pSecond : *((Message_141273CB0*)ClientSdkVersionInfo_default_instance_)->pSecond;
     }
 
     const IMessage& third() const
     {
-        return pThird ? *pThird : *g_0000000141E102B8->pThird;
+        return pThird ? *pThird : *((Message_141273CB0*)ClientSdkVersionInfo_default_instance_)->pThird;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

@@ -17,11 +17,11 @@ struct Array_140724520
     int nTotal;                             // 0x10
 };
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
-extern char g_00000001417F2AE0[];   // 0x00000001417F2AE0
+extern const char g_00000001417F2AE0[];   // 0x00000001417F2AE0
 // The message type's default instance, which owns nothing.
 struct Reply_141223350;
 struct Deletable_00000001412AE070;
-extern Deletable_00000001412AE070* default_instance_;   // 0x0000000141E104C8
+extern Deletable_00000001412AE070* SubscribeNotification_default_instance_;   // 0x0000000141E104C8
 
 // The reply message, built empty on the stack.
 struct Reply_141223350
@@ -34,7 +34,7 @@ struct Reply_141223350
     Array_140724520 tItems;   // 0x20
     int n38;   // 0x38
 
-    Reply_141223350() : pVtbl(g_00000001417F2AE0), pMetadata(nullptr)
+    Reply_141223350() : pVtbl((char*)g_00000001417F2AE0), pMetadata(nullptr)
     {
         tItems.ppData = nullptr;
         tItems.nSize = 0;
@@ -47,8 +47,8 @@ struct Reply_141223350
     }
     ~Reply_141223350()
     {
-        pVtbl = g_00000001417F2AE0;
-        if (this != (*(Reply_141223350**)&default_instance_))
+        pVtbl = (char*)g_00000001417F2AE0;
+        if (this != (*(Reply_141223350**)&SubscribeNotification_default_instance_))
         {
             if (pFirst)
                 pFirst->Destroy(1);

@@ -24,7 +24,7 @@ template<class T> struct Atomic
     __forceinline T const volatile* operator&() const { return &tValue; }
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern Atomic<long long> g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 // iblis: differs the same global, seen through the types this unit names
 
 struct IAllocator_415AEB00
@@ -69,7 +69,7 @@ void Map_14132A1F0::sub_000000014132A1F0(unsigned long long nKey)
 {
     Map_14132A1F0* pThis = this;
     unsigned long long nWanted = nKey;
-    if (g_0000000141EBD620 && g_0000000141EBD620 != GetCurrentThreadId())
+    if ((*(Atomic<long long>*)&g_0000000141EBD620) && (*(Atomic<long long>*)&g_0000000141EBD620) != GetCurrentThreadId())
     {
     }
     if (!pThis->pBuckets)

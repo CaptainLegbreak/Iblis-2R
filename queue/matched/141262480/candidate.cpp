@@ -60,7 +60,7 @@ struct Deletable_141262480
 
 extern const char g_00000001417E8828[];   // 0x00000001417E8828
 class Deletable_000000014125F150;
-extern Deletable_000000014125F150* default_instance_;   // 0x0000000141E101C0
+extern Deletable_000000014125F150* SubscribeResponse_default_instance_;   // 0x0000000141E101C0
 
 // the reply message: one optional sub-message
 struct Response_141262480
@@ -82,7 +82,7 @@ struct Response_141262480
     __forceinline ~Response_141262480()
     {
         pVtbl = g_00000001417E8828;
-        if (this != (Response_141262480*)default_instance_)
+        if (this != (Response_141262480*)SubscribeResponse_default_instance_)
             delete pField1;
         sub_0000000140A7CCF0(&pUnknown);
     }

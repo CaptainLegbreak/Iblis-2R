@@ -13,7 +13,7 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_00000001417E5738[];   // 0x00000001417E5738
+extern const char g_00000001417E5738[];   // 0x00000001417E5738
 
 // Installs the default allocator on first use.
 inline IAllocator* GetAllocator()
@@ -36,7 +36,7 @@ struct Object_14124CE40
 
     Object_14124CE40()
     {
-        pVtbl = g_00000001417E5738;
+        pVtbl = (char*)g_00000001417E5738;
         n08 = 0;
         n10 = 0;
         n18 = 0;

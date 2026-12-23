@@ -94,12 +94,12 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub2_141251B50& tMes
     return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
-struct Message_141251B50;
+struct Deletable_00000001412507B0;
 
-extern Message_141251B50* g_0000000141E10130;   // 0x0000000141E10130
+extern Deletable_00000001412507B0* PublishRequest_default_instance_;   // 0x0000000141E10130
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141251B50
+struct Deletable_00000001412507B0
 {
     void* pVtbl;
     Metadata_141251B50 tMetadata;   // 0x08
@@ -115,17 +115,17 @@ struct Message_141251B50
 
     const Sub2_141251B50& sub2() const
     {
-        return pSub2 ? *pSub2 : *g_0000000141E10130->pSub2;
+        return pSub2 ? *pSub2 : *PublishRequest_default_instance_->pSub2;
     }
 
     unsigned char* SerializeWithCachedSizesToArray(unsigned char* pTarget);
 };
 
 // 0x0000000141251B50
-unsigned char* Message_141251B50::SerializeWithCachedSizesToArray(unsigned char* pTarget)
+unsigned char* Deletable_00000001412507B0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_0000000141252360(1, pSub1 ? pSub1 : g_0000000141E10130->pSub1, pTarget);
+        pTarget = sub_0000000141252360(1, pSub1 ? pSub1 : PublishRequest_default_instance_->pSub1, pTarget);
     if (HasBit(1))
         pTarget = WriteMessageToArray(2, sub2(), pTarget);
     if (tMetadata.HasFields())

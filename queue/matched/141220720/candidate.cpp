@@ -50,7 +50,7 @@ struct ScalarArray_141220720
     }
 };
 
-struct Message_141220720
+struct Message141221330
 {
     const void* pVtbl;                      // 0x00
     char aMetadata[0x10];                   // 0x08
@@ -60,16 +60,16 @@ struct Message_141220720
     char pad40[8];
     char aField48[0x10];                    // 0x48
 };
-extern Message_141220720* g_0000000141E0FF50;   // 0x0000000141E0FF50
+extern Message141221330* BatchSubscribeRequest_default_instance_;   // 0x0000000141E0FF50
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 
 // Destructor of a generated message: deletes the owned submessage unless this is the default instance, then destroys
 // the repeated fields (two through 0x140724520, one scalar array freed to the default allocator) and the metadata.
 // 0x0000000141220720
-void sub_0000000141220720(Message_141220720* pMessage)
+void sub_0000000141220720(Message141221330* pMessage)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pMessage != g_0000000141E0FF50)
+    if (pMessage != BatchSubscribeRequest_default_instance_)
     {
         pMessage->pVtbl = g_00000001417E06F0;
         if (pMessage->pOwned)

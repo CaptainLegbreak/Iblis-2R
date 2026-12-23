@@ -4,10 +4,10 @@ struct Owned_1411F2660
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-struct Message1411F2EC0;
+struct Message_1411F5DD0;
 extern void* g_00000001417DA178[];   // 0x00000001417DA178
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Message1411F2EC0* AttributeChangedNotification_default_instance_;   // 0x0000000141E0FCE8
+extern Message_1411F5DD0* AttributeChangedNotification_default_instance_;   // 0x0000000141E0FCE8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520

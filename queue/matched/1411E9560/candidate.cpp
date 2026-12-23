@@ -17,7 +17,7 @@ struct Message_1411E92B0
     Sub2_1411E9560* pSecond;                // 0x20
 };
 
-extern Message_1411E92B0* LeaveRequest_default_instance_;   // 0x0000000141E0FD28
+extern Message_1411E92B0* const LeaveRequest_default_instance_;   // 0x0000000141E0FD28
 int MessageSize_14118E1C0(void* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(void* pMessage);   // 0x00000001411ADC60
 int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
@@ -30,7 +30,7 @@ int sub_00000001411E9560(Message_1411E92B0* pThis)
     unsigned int nBits = pThis->nHasBits;
     if (static_cast<unsigned char>(nBits))
     {
-        Message_1411E92B0* pDefault = LeaveRequest_default_instance_;
+        Message_1411E92B0* pDefault = (*(Message_1411E92B0**)&LeaveRequest_default_instance_);
         if (nBits & 1)
             nSize = MessageSize_14118E1C0((void*)(pThis->pFirst ? pThis->pFirst : pDefault->pFirst)) + 1;
         bool bSecond = (pThis->nHasBits >> 1) & 1;

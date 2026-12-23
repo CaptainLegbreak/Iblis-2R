@@ -48,7 +48,7 @@ extern void* Filter_reflection_;   // 0x0000000141F67548
 extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* SendNotificationOptions_reflection_;   // 0x0000000141F67518
-extern Deletable_0000000140714120* g_0000000141E10118;   // 0x0000000141E10118
+extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* Notification_reflection_;   // 0x0000000141F67558
 
@@ -65,6 +65,6 @@ void sub_000000014124C7F0()
     delete (Deletable_0000000140714120*)Filter_reflection_;
     delete g_0000000141E10108;
     delete (Deletable_0000000140714120*)SendNotificationOptions_reflection_;
-    delete g_0000000141E10118;
+    delete Notification_default_instance_;
     delete (Deletable_0000000140714120*)Notification_reflection_;
 }

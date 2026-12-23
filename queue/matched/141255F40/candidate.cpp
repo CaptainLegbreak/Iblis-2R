@@ -12,7 +12,7 @@ extern char g_00000001417DC3E8[];   // 0x00000001417DC3E8
 // The message type's default instance, which owns nothing.
 struct Reply_141255F40;
 struct Deletable_00000001411FEE30;
-extern Deletable_00000001411FEE30* default_instance_;   // 0x0000000141E0FE00
+extern Deletable_00000001411FEE30* WhisperUpdatedNotification_default_instance_;   // 0x0000000141E0FE00
 
 // The reply message, built empty on the stack.
 struct Reply_141255F40
@@ -34,7 +34,7 @@ struct Reply_141255F40
     ~Reply_141255F40()
     {
         pVtbl = g_00000001417DC3E8;
-        if (this != (*(Reply_141255F40**)&default_instance_))
+        if (this != (*(Reply_141255F40**)&WhisperUpdatedNotification_default_instance_))
         {
             if (pFirst)
                 pFirst->Destroy(1);

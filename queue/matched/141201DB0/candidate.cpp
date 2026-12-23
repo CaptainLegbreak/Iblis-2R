@@ -3,7 +3,7 @@ struct Owned
 {
     virtual void Destroy(unsigned int nFlags);
 };
-struct Message
+struct Deletable_00000001411FEE30
 {
     const void* pVtbl;
     void* pMetadata;
@@ -12,15 +12,15 @@ struct Message
     Owned* pSecond;
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
-extern Message* g_0000000141E0FE28;   // 0x0000000141E0FE28
+extern Deletable_00000001411FEE30* AdvanceClearTimeNotification_default_instance_;   // 0x0000000141E0FE28
 // iblis: differs the default instance of this message; only compared by address here
 extern char g_00000001417DC480[];   // 0x00000001417DC480
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x0000000141201DB0
-void sub_0000000141201DB0(Message* pThis)
+void sub_0000000141201DB0(Deletable_00000001411FEE30* pThis)
 {
-    if (pThis == g_0000000141E0FE28)
+    if (pThis == AdvanceClearTimeNotification_default_instance_)
         pThis->pVtbl = g_00000001417DC480;
     else
     {
@@ -31,5 +31,5 @@ void sub_0000000141201DB0(Message* pThis)
             pThis->pSecond->Destroy(1);
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

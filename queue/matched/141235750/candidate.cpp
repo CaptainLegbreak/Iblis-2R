@@ -10,7 +10,7 @@ struct Owned_141235750
 
 extern void* g_00000001417DA768[];   // 0x00000001417DA768
 // The message type's default instance, which owns nothing.
-extern void* default_instance_;   // 0x0000000141E0FCC8
+extern void* PrivacyLevelChangedNotification_default_instance_;   // 0x0000000141E0FCC8
 
 // The reply message, built empty on the stack.
 struct Reply_141235750
@@ -34,7 +34,7 @@ struct Reply_141235750
     ~Reply_141235750()
     {
         pVtbl = g_00000001417DA768;
-        if (this != default_instance_)
+        if (this != PrivacyLevelChangedNotification_default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);

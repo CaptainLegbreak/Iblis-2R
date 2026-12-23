@@ -39,8 +39,8 @@ struct SubMessage_141277C20
 {
     virtual void* Delete(unsigned int nFlags);
 };
-struct Defaults_141278670;
-extern Defaults_141278670* default_instance_;   // 0x0000000141E10290
+struct Message_141278330;
+extern Message_141278330* default_instance_;   // 0x0000000141E10290
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // The base message: its destructor leaves the base vtable.

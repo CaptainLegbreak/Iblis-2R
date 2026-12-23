@@ -60,7 +60,7 @@ struct Deletable_141209FB0
 
 extern const char g_00000001417DEF48[];   // 0x00000001417DEF48
 struct Message;
-extern Message* default_instance_;   // 0x0000000141E0FF40
+extern Message* GetAccountStateResponse_default_instance_;   // 0x0000000141E0FF40
 
 // the reply message: two optional sub-messages
 struct Response_141209FB0
@@ -84,7 +84,7 @@ struct Response_141209FB0
     __forceinline ~Response_141209FB0()
     {
         pVtbl = g_00000001417DEF48;
-        if (this != (Response_141209FB0*)default_instance_)
+        if (this != (Response_141209FB0*)GetAccountStateResponse_default_instance_)
         {
             delete pField1;
             delete pField2;

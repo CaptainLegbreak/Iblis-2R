@@ -259,7 +259,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fgame_account
 // the message's descriptor, reflection, default instance and field offsets
 extern void* GameAccountHandle_descriptor_;   // 0x0000000141F67930
 extern void* GameAccountHandle_reflection_;   // 0x0000000141F67940
-extern void* g_0000000141DDCE70;   // 0x0000000141E102D8
+extern void* g_0000000141E102D8;   // 0x0000000141E102D8
 extern const int g_00000001417CE558[];   // 0x00000001417CE558
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -272,6 +272,6 @@ void sub_000000014127A6A0()
     GOOGLE_CHECK(file != NULL);
     GameAccountHandle_descriptor_ = (void*)file->message_type(0);
     GameAccountHandle_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)GameAccountHandle_descriptor_, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)GameAccountHandle_descriptor_, (Message_140712050* const&)g_0000000141E102D8, (const int*)g_00000001417CE558, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

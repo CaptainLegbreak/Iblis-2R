@@ -15,7 +15,7 @@ struct Message_1411EA460
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 extern Message_1411EA460* SetMemberAttributeRequest_default_instance_;   // 0x0000000141E0FD40
 extern char g_00000001417D93A0[];   // 0x00000001417D93A0
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x00000001411EA460
 void sub_00000001411EA460(Message_1411EA460* pThis)
@@ -33,5 +33,5 @@ void sub_00000001411EA460(Message_1411EA460* pThis)
             pThis->pThird->Destroy(1);
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

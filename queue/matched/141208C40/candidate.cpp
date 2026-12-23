@@ -159,7 +159,7 @@ void sub_0000000141208BB0();   // 0x0000000141208BB0
 extern const char g_00000001417DD020[];   // 0x00000001417DD020
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141DDCE70;   // 0x0000000141E0FE58
+extern void* g_0000000141E0FE58;   // 0x0000000141E0FE58
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
 void sub_0000000141208C00();   // 0x0000000141208C00
 
@@ -213,6 +213,6 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fsemantic_version_2eproto()
     GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
     sub_0000000140A808C0(g_00000001417DCF40, 168);
     InternalRegisterGeneratedFile("bgs/low/pb/client/semantic_version.proto", (void (*)(void*, void*))&sub_0000000141208BB0);
-    g_0000000141DDCE70 = (void*)new Object1_141208C40;
+    g_0000000141E0FE58 = (void*)new Object1_141208C40;
     sub_0000000140A6C280(&sub_0000000141208C00);
 }

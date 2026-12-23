@@ -192,14 +192,14 @@ extern const char g_00000001417E42D0[];   // 0x00000001417E42D0
 static void* g_0000000141E10040;   // 0x0000000141E10040
 extern const char g_00000001417E4368[];   // 0x00000001417E4368
 static void* g_0000000141E100B8;   // 0x0000000141E100B8
-extern const char g_00000001417E3BB0[];   // 0x00000001417E3BB0
+extern void* g_00000001417E3BB0[];   // 0x00000001417E3BB0
 static void* g_0000000141E10068;   // 0x0000000141E10068
 extern const char g_00000001417E4108[];   // 0x00000001417E4108
 static void* g_0000000141E10090;   // 0x0000000141E10090
-extern const char g_00000001417E4238[];   // 0x00000001417E4238
+extern void* g_00000001417E4238[];   // 0x00000001417E4238
 static void* g_0000000141E100C0;   // 0x0000000141E100C0
 extern const char g_00000001417E3E10[];   // 0x00000001417E3E10
-extern const char g_00000001417E4400[];   // 0x00000001417E4400
+extern void* g_00000001417E4400[];   // 0x00000001417E4400
 static void* g_0000000141E10050;   // 0x0000000141E10050
 extern char g_00000001417E3D78[];   // 0x00000001417E3D78
 static void* g_0000000141E10070;   // 0x0000000141E10070
@@ -302,7 +302,7 @@ struct Object4_14123C6C0
     void* p30;
     Object4_14123C6C0()
     {
-        pVtbl = g_00000001417E3BB0;
+        pVtbl = (const char*)g_00000001417E3BB0;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -345,7 +345,7 @@ struct Object6_14123C6C0
     void* p30;
     Object6_14123C6C0()
     {
-        pVtbl = g_00000001417E4238;
+        pVtbl = (const char*)g_00000001417E4238;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -390,7 +390,7 @@ struct Object8_14123C6C0
     void* p30;
     Object8_14123C6C0()
     {
-        pVtbl = g_00000001417E4400;
+        pVtbl = (const char*)g_00000001417E4400;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;

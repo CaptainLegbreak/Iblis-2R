@@ -53,7 +53,7 @@ struct Error_14124B770
     __forceinline Error_14124B770(const Error_14124B770& tOther) : nCode(tOther.nCode), sDetail(tOther.sDetail) {}
 };
 
-extern const char g_00000001417E3BB0[];   // 0x00000001417E3BB0
+extern void* g_00000001417E3BB0[];   // 0x00000001417E3BB0
 struct Metadata_14124B770
 {
     void* pUnknown;
@@ -88,14 +88,14 @@ struct Response_14124B770
 
     __forceinline Response_14124B770()
     {
-        pVtbl = g_00000001417E3BB0;
+        pVtbl = (const char*)g_00000001417E3BB0;
         nCachedSize = 0;
         nField2 = 0;
         aHasBits[0] = 0;
     }
     __forceinline ~Response_14124B770()
     {
-        pVtbl = g_00000001417E3BB0;
+        pVtbl = (const char*)g_00000001417E3BB0;
     }
 };
 

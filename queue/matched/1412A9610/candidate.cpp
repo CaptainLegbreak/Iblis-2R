@@ -2,7 +2,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern char g_00000001417D4300[];   // 0x00000001417F1FC8
+extern const char g_00000001417F1FC8[];   // 0x00000001417F1FC8
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct IAllocator
@@ -21,7 +21,7 @@ inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 
 struct Msg_00000001411CF010
 {
-    Msg_00000001411CF010() : pVtbl(g_00000001417D4300), pMetadata(0)
+    Msg_00000001411CF010() : pVtbl((char*)g_00000001417F1FC8), pMetadata(0)
     {
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

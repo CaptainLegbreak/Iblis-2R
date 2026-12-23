@@ -174,11 +174,11 @@ inline unsigned char* WriteMessageToArray(int nField, const SubMessage_14123EC60
     return tMessage.Serialize(pTarget);
 }
 
-struct Message_14123EC60;
-extern Message_14123EC60* g_0000000141E10038;   // 0x0000000141E10038
+struct Message_14123EB70;
+extern Message_14123EB70* GetFriendsRequest_default_instance_;   // 0x0000000141E10038
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_14123EC60
+struct Message_14123EB70
 {
     void* pVtbl;                        // 0x00
     Metadata_14123EC60 tMetadata;       // 0x08
@@ -196,10 +196,10 @@ struct Message_14123EC60
 };
 
 // 0x000000014123EC60
-unsigned char* Message_14123EC60::Serialize(unsigned char* pTarget)
+unsigned char* Message_14123EB70::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = WriteMessageToArray(1, pSub ? *pSub : *g_0000000141E10038->pSub, pTarget);
+        pTarget = WriteMessageToArray(1, pSub ? *pSub : *GetFriendsRequest_default_instance_->pSub, pTarget);
     if (HasBit(1))
         pTarget = sub_0000000140711FE0(2, nValue, pTarget);
     if (tMetadata.HasFields())

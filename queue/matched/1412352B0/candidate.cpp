@@ -116,7 +116,8 @@ struct Sessions_1412352B0
     virtual void Slot1();
     virtual Session_1412352B0* Find(unsigned int nId);
 };
-extern Sessions_1412352B0* g_0000000141EBC5B8;   // 0x0000000141EBC5B8
+struct EventSinkHolder;
+extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
 // iblis: differs this unit calls the object the holder points to, with its session lookup in slot 2
 void sub_000000014114D8B0(Target_1410F8740* pTarget, unsigned long long nId, void* pUnused, void* pData);   // 0x000000014114D8B0
 
@@ -124,7 +125,7 @@ void sub_000000014114D8B0(Target_1410F8740* pTarget, unsigned long long nId, voi
 // 0x00000001412352B0
 void sub_00000001412352B0(unsigned int nSession, const Function_1412352B0& tHandler)
 {
-    Session_1412352B0* pSession = g_0000000141EBC5B8->Find(nSession);
+    Session_1412352B0* pSession = (*(Sessions_1412352B0**)&g_0000000141EBC5B8)->Find(nSession);
     if (!pSession)
         return;
     Target_1410F8740* pDispatcher = pSession->GetDispatcher();

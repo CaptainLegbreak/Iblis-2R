@@ -15,7 +15,7 @@ extern Deletable_0000000140714120* g_0000000141E10110;   // 0x0000000141E10110
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern Deletable_0000000140714120* g_0000000141E10108;   // 0x0000000141E10108
 // iblis: differs the same default instance; the other unit names it by its own message type
-extern Deletable_0000000140714120* g_0000000141E10118;   // 0x0000000141E10118
+extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
 // iblis: differs the same default instance; the other unit names it by its own message type
 extern void* UserDescription_descriptor_;   // 0x0000000141F67538
 extern void* Filter_descriptor_;   // 0x0000000141F67550
@@ -58,11 +58,11 @@ void* sub_000000014124C700(void* p1, void* p2)
     void* pThirdName = SendNotificationOptions_descriptor_;
     pRegistry = sub_0000000140A69D80();
     sub_0000000140A6A0B0(pRegistry, pThirdName, reinterpret_cast<Owned_140718EE0*>(pThird));
-    Deletable_0000000140714120* pFourth = g_0000000141E10118;
+    Deletable_0000000140714120* pFourth = Notification_default_instance_;
     if (!pFourth)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_types_2eproto();
-        pFourth = g_0000000141E10118;
+        pFourth = Notification_default_instance_;
     }
     void* pFourthName = Notification_descriptor_;
     pRegistry = sub_0000000140A69D80();

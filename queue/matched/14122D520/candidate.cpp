@@ -23,7 +23,7 @@ unsigned char* sub_000000014122E820(Deletable_00000001412507B0* pThis, Deletable
 // iblis: differs the real callee takes (field number, message, target); this call site leaves the first unset
 
 struct Message_14122D520;
-extern Message_14122D520* g_0000000141E10010;   // 0x0000000141E10010
+extern Message_14122D520* GetStateResponse_default_instance_;   // 0x0000000141E10010
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_14122D520
@@ -35,7 +35,7 @@ struct Message_14122D520
 
     Deletable_00000001412507B0* sub() const
     {
-        return pSub ? pSub : g_0000000141E10010->pSub;
+        return pSub ? pSub : GetStateResponse_default_instance_->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

@@ -143,11 +143,11 @@ inline unsigned char* WriteBoolToArray(int nField, bool bValue, unsigned char* p
     return pTarget;
 }
 
-struct Message_141216AE0;
-extern Message_141216AE0* g_0000000141E0FEA0;   // 0x0000000141E0FEA0
+struct Object;
+extern Object* g_0000000141E0FEA0;   // 0x0000000141E0FEA0
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141216AE0
+struct Object
 {
     void* pVtbl;                        // 0x00
     Metadata_141216AE0 tMetadata;       // 0x08
@@ -167,7 +167,7 @@ struct Message_141216AE0
 };
 
 // 0x0000000141216AE0
-unsigned char* Message_141216AE0::Serialize(unsigned char* pTarget)
+unsigned char* Object::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_000000014118EFD0(1, pSub ? *pSub : *g_0000000141E0FEA0->pSub, pTarget);

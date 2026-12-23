@@ -11,7 +11,7 @@ struct Owned_1412314D0
 extern char g_00000001417DB530[];   // 0x00000001417DB530
 // The message type's default instance, which owns nothing.
 struct Message;
-extern Message* default_instance_;   // 0x0000000141E0FDD8
+extern Message* ReceivedInvitationRemovedNotification_default_instance_;   // 0x0000000141E0FDD8
 
 // The reply message, built empty on the stack.
 struct Message
@@ -35,7 +35,7 @@ struct Message
     ~Message()
     {
         pVtbl = g_00000001417DB530;
-        if (this != default_instance_)
+        if (this != ReceivedInvitationRemovedNotification_default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);

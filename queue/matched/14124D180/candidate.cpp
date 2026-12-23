@@ -27,7 +27,7 @@ inline IAllocator* GetAllocator()
 
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern char g_00000001417E5900[];   // 0x00000001417E5900
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 struct Value_14124D180
 {
@@ -57,7 +57,7 @@ Message_14124D180* sub_000000014124D180(Message_14124D180* pThis, unsigned nFlag
         pThis->nCase = 0;
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

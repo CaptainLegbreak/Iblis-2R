@@ -20,7 +20,7 @@ struct Owned_141235BE0
 extern void* g_00000001417DA0E0[];   // 0x00000001417DA0E0
 // The message type's default instance, which owns nothing.
 struct Message_1411F5DD0;
-extern Message_1411F5DD0* default_instance_;   // 0x0000000141E0FCD8
+extern Message_1411F5DD0* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E0FCD8
 
 // The reply message, built empty on the stack.
 struct Message_1411F5DD0
@@ -45,7 +45,7 @@ struct Message_1411F5DD0
     ~Message_1411F5DD0()
     {
         pVtbl = g_00000001417DA0E0;
-        if (this != default_instance_)
+        if (this != MemberRoleChangedNotification_default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);

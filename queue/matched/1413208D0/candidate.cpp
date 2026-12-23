@@ -89,7 +89,7 @@ struct VarOf_1413208D0
 
     VarOf_1413208D0(const Key_140095180& tName, const Key_140095180& tHelp, unsigned long long nValue, int nFlags);   // 0x0000000141326320
 };
-extern void* const g_00000001417F7198[];   // 0x00000001417F7198
+extern void* g_00000001417F7198[];   // 0x00000001417F7198
 // The reference counts, set by the base's constructor; the derived class's table goes in after them.
 struct BlockBase_1413208D0
 {
@@ -97,7 +97,7 @@ struct BlockBase_1413208D0
     long nUses;                     // 0x08
     long nWeaks;                    // 0x0C
 
-    BlockBase_1413208D0() : nUses(1), nWeaks(1) { pVtbl = g_00000001417F7198; }
+    BlockBase_1413208D0() : nUses(1), nWeaks(1) { pVtbl = (void* const*)g_00000001417F7198; }
 };
 struct Block_1413208D0 : BlockBase_1413208D0
 {

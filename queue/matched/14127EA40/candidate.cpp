@@ -228,11 +228,11 @@ static unsigned char* sub_0000000141282760(int nField, const Item_141282760& tMe
     return tMessage.Serialize(pTarget);
 }
 
-struct Message_14127EA40;
-extern Message_14127EA40* default_instance_;   // 0x0000000141E10310
+struct Message;
+extern Message* default_instance_;   // 0x0000000141E10310
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_14127EA40
+struct Message
 {
     void* pVtbl;
     Metadata_141282760 tMetadata;       // 0x08
@@ -257,7 +257,7 @@ struct Message_14127EA40
 };
 
 // 0x000000014127EA40
-unsigned char* Message_14127EA40::Serialize(unsigned char* pTarget)
+unsigned char* Message::Serialize(unsigned char* pTarget)
 {
     if (HasBit(0))
         pTarget = sub_0000000140711FE0(1, nValue, pTarget);

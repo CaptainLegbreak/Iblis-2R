@@ -25,7 +25,7 @@ unsigned char* sub_0000000140713C40(int nField, void* pValue, unsigned char* pTa
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
 struct Message_141201440;
-extern Message_141201440* g_0000000141E0FEF8;   // 0x0000000141E0FEF8
+extern void* GetGameTimeRemainingInfoRequest_default_instance_;   // 0x0000000141E0FEF8
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141201440
@@ -45,12 +45,12 @@ struct Message_141201440
 
     const IMessage& first() const
     {
-        return pFirst ? *pFirst : *g_0000000141E0FEF8->pFirst;
+        return pFirst ? *pFirst : *((Message_141201440*)GetGameTimeRemainingInfoRequest_default_instance_)->pFirst;
     }
 
     const IMessage& second() const
     {
-        return pSecond ? *pSecond : *g_0000000141E0FEF8->pSecond;
+        return pSecond ? *pSecond : *((Message_141201440*)GetGameTimeRemainingInfoRequest_default_instance_)->pSecond;
     }
 
     unsigned char* sub_00000001412151E0(unsigned char* pTarget);

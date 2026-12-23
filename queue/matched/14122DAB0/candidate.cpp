@@ -171,11 +171,11 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub_14122DAB0& tValu
     return tValue.Serialize(pTarget);
 }
 
-struct Message_14122DAB0;
-extern Message_14122DAB0* g_0000000141E10008;   // 0x0000000141E10008
+struct Deletable_000000014122BDE0;
+extern Deletable_000000014122BDE0* BlockPlayerRequest_default_instance_;   // 0x0000000141E10008
 // iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
-struct Message_14122DAB0
+struct Deletable_000000014122BDE0
 {
     void* pVtbl;
     Metadata_14122DAB0 tMetadata;   // 0x08
@@ -184,14 +184,14 @@ struct Message_14122DAB0
 
     const Sub_14122DAB0& sub() const
     {
-        return pSub ? *pSub : *g_0000000141E10008->pSub;
+        return pSub ? *pSub : *BlockPlayerRequest_default_instance_->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
 // 0x000000014122DAB0
-unsigned char* Message_14122DAB0::Serialize(unsigned char* pTarget)
+unsigned char* Deletable_000000014122BDE0::Serialize(unsigned char* pTarget)
 {
     if (nHasBits & 1)
         pTarget = WriteMessageToArray(2, sub(), pTarget);

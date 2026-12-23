@@ -191,7 +191,7 @@ struct Message_141241EA0
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
-extern Message_141241EA0* g_0000000141E100A8;   // 0x0000000141E100A8
+extern void* AcceptInvitationRequest_default_instance_;   // 0x0000000141E100A8
 // iblis: differs this is the message's default instance; the field reads need its type
 
 // 0x0000000141241EA0
@@ -200,7 +200,7 @@ unsigned char* Message_141241EA0::Serialize(unsigned char* pTarget)
     if (nFirstByte & 1)
         pTarget = sub_0000000140711FE0(1, nFirst, pTarget);
     if (HasBit(1))
-        pTarget = WriteMessageNoVirtualToArray(2, pSecond ? pSecond : g_0000000141E100A8->pSecond, pTarget);
+        pTarget = WriteMessageNoVirtualToArray(2, pSecond ? pSecond : ((Message_141241EA0*)AcceptInvitationRequest_default_instance_)->pSecond, pTarget);
     if (tMetadata.HasFields())
         return tMetadata.Get(pTarget);
     return pTarget;

@@ -40,7 +40,7 @@ struct Object_0000000141224560
 };
 
 extern void* g_00000001417E1048[];   // 0x00000001417E1048
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x0000000141224560
@@ -52,5 +52,5 @@ void sub_0000000141224560(Object_0000000141224560* pThis)
     if (pBuffer)
         pAllocator->Free(pBuffer);
     sub_0000000140A7CCF0(&pThis->tMember08);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

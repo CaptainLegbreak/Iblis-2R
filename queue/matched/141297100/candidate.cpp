@@ -283,7 +283,7 @@ extern void* ChannelInfo_default_instance_;   // 0x0000000141E10440
 extern const int g_000000014174A138[];   // 0x000000014174A138
 extern void* ChannelInfo_reflection_;   // 0x0000000141F67C28
 extern void* ChannelState_descriptor_;   // 0x0000000141F67BF8
-extern void* g_141E10420;   // 0x0000000141E10420
+extern void* g_0000000141E10420;   // 0x0000000141E10420
 extern const int g_00000001417F0270[];   // 0x00000001417F0270
 extern void* ChannelState_reflection_;   // 0x0000000141F67C08
 extern void* MemberAccountInfo_descriptor_;   // 0x0000000141F67BE0
@@ -345,7 +345,7 @@ void sub_0000000141297100()
     ChannelInfo_reflection_ = pReflection7;
     ChannelState_descriptor_ = pDescriptor7;
     GeneratedMessageReflection_140712050* pReflection9 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)ChannelState_descriptor_, (Message_140712050* const&)g_141E10420, (const int*)g_00000001417F0270, 0x38, 0x30, 8,
+        (const Descriptor_140712050* const&)ChannelState_descriptor_, (Message_140712050* const&)g_0000000141E10420, (const int*)g_00000001417F0270, 0x38, 0x30, 8,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x98);
     void* pDescriptor9 = (void*)file->message_type(5);
     ChannelState_reflection_ = pReflection9;

@@ -79,7 +79,7 @@ struct Deletable_0000000141206130
 {
     virtual void Destroy(unsigned int nFlags);
 };
-extern Deletable_0000000141206130* default_instance_;   // 0x0000000141E0FE50
+extern Deletable_0000000141206130* Rank_default_instance_;   // 0x0000000141E0FE50
 
 // 0x0000000141206E10
 Object_141206E10::~Object_141206E10()
@@ -88,7 +88,7 @@ Object_141206E10::~Object_141206E10()
     DestroyString(p28);
     DestroyString(p30);
     DestroyString(p50);
-    if (this != reinterpret_cast<Object_141206E10*>(default_instance_))
+    if (this != reinterpret_cast<Object_141206E10*>(Rank_default_instance_))
     {
         if (p18)
             p18->Destroy(1);

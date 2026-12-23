@@ -1,11 +1,11 @@
-class Object_0000000141270880
+class Holder
 {
 public:
-    virtual ~Object_0000000141270880();
+    virtual ~Holder();
 };
-extern Object_0000000141270880* g_0000000141E10270;   // 0x0000000141E10270
+extern Holder* g_0000000141E10270;   // 0x0000000141E10270
 // iblis: differs this unit deletes the object through its virtual destructor, so it needs the class type
-extern Object_0000000141270880* g_0000000141F67858;   // 0x0000000141F67858
+extern Holder* g_0000000141F67858;   // 0x0000000141F67858
 // iblis: differs this unit deletes the object through its virtual destructor, so it needs the class type
 
 // 0x0000000141270880

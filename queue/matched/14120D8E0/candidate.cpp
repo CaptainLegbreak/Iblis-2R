@@ -381,13 +381,13 @@ void sub_000000014120CE00(void* p1, void* p2);   // 0x000000014120CE00
 extern const char g_00000001417DFA90[];   // 0x00000001417DFA90
 extern const char g_00000001417DF408[];   // 0x00000001417DF408
 extern const char g_00000001417DEEB0[];   // 0x00000001417DEEB0
-extern const char g_00000001417DF4A0[];   // 0x00000001417DF4A0
+extern void* g_00000001417DF4A0[];   // 0x00000001417DF4A0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static void* g_0000000141E0FED0;   // 0x0000000141E0FED0
-extern const char g_00000001417DF5D0[];   // 0x00000001417DF5D0
+extern void* g_00000001417DF5D0[];   // 0x00000001417DF5D0
 static void* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
 extern void* g_00000001417DECE8[];   // 0x00000001417DECE8
-extern char g_00000001417DEF48[];   // 0x00000001417DEF48
+extern const char g_00000001417DEF48[];   // 0x00000001417DEF48
 extern const char g_00000001417DEAF0[];   // 0x00000001417DEAF0
 extern const char g_00000001417DF110[];   // 0x00000001417DF110
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
@@ -396,7 +396,7 @@ static void* g_0000000141E0FF00;   // 0x0000000141E0FF00
 extern char g_00000001417DFB28[];   // 0x00000001417DFB28
 extern const char g_00000001417DF370[];   // 0x00000001417DF370
 extern const char g_00000001417DF9F8[];   // 0x00000001417DF9F8
-extern const char g_00000001417DEE18[];   // 0x00000001417DEE18
+extern void* g_00000001417DEE18[];   // 0x00000001417DEE18
 static void* g_0000000141E0FE98;   // 0x0000000141E0FE98
 extern const char g_00000001417DF240[];   // 0x00000001417DF240
 extern const char g_00000001417DED80[];   // 0x00000001417DED80
@@ -405,7 +405,7 @@ extern const char g_00000001417DF830[];   // 0x00000001417DF830
 extern const char g_00000001417DF960[];   // 0x00000001417DF960
 extern const char g_00000001417DF668[];   // 0x00000001417DF668
 extern const char g_00000001417DEFE0[];   // 0x00000001417DEFE0
-extern const char g_00000001417DF2D8[];   // 0x00000001417DF2D8
+extern void* g_00000001417DF2D8[];   // 0x00000001417DF2D8
 static void* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
 extern const char g_00000001417DEA58[];   // 0x00000001417DEA58
 extern const char g_00000001417DF798[];   // 0x00000001417DF798
@@ -511,7 +511,7 @@ struct Object4_14120D8E0
     char pad2C[0x4];
     Object4_14120D8E0()
     {
-        pVtbl = g_00000001417DF4A0;
+        pVtbl = (const char*)g_00000001417DF4A0;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -534,7 +534,7 @@ struct Object5_14120D8E0
     char pad2C[0x4];
     Object5_14120D8E0()
     {
-        pVtbl = g_00000001417DF5D0;
+        pVtbl = (const char*)g_00000001417DF5D0;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -579,7 +579,7 @@ struct Object7_14120D8E0
     void* p20;
     Object7_14120D8E0()
     {
-        pVtbl = g_00000001417DEF48;
+        pVtbl = (char*)g_00000001417DEF48;
         p08 = nullptr;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -703,7 +703,7 @@ struct Object13_14120D8E0
     char pad2C[0x4];
     Object13_14120D8E0()
     {
-        pVtbl = g_00000001417DEE18;
+        pVtbl = (const char*)g_00000001417DEE18;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -869,7 +869,7 @@ struct Object21_14120D8E0
     char pad2C[0x4];
     Object21_14120D8E0()
     {
-        pVtbl = g_00000001417DF2D8;
+        pVtbl = (const char*)g_00000001417DF2D8;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;

@@ -21,7 +21,7 @@ void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 extern Message_14121EDE0* g_0000000141E0FF58;   // 0x0000000141E0FF58
 // iblis: differs the default instance of this message; only compared by address here
 extern char g_00000001417E0658[];   // 0x00000001417E0658
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x000000014121EDE0
 void sub_000000014121EDE0(Message_14121EDE0* pThis)
@@ -38,5 +38,5 @@ void sub_000000014121EDE0(Message_14121EDE0* pThis)
     }
     sub_0000000140724520((Array_140724520*)pThis->aRepeated);
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

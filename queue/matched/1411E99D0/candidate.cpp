@@ -14,17 +14,17 @@ struct Message_1411E99D0
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 extern Message_1411E99D0* KickRequest_default_instance_;   // 0x0000000141E0FDA0
-extern char g_00000001417D9AD8[];   // 0x00000001417D9AD8
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern void* g_00000001417D9AD8[];   // 0x00000001417D9AD8
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x00000001411E99D0
 void sub_00000001411E99D0(Message_1411E99D0* pThis)
 {
     if (pThis == KickRequest_default_instance_)
-        pThis->pVtbl = g_00000001417D9AD8;
+        pThis->pVtbl = (char*)g_00000001417D9AD8;
     else
     {
-        pThis->pVtbl = g_00000001417D9AD8;
+        pThis->pVtbl = (char*)g_00000001417D9AD8;
         if (pThis->pFirst)
             pThis->pFirst->Destroy(1);
         if (pThis->pSecond)
@@ -33,5 +33,5 @@ void sub_00000001411E99D0(Message_1411E99D0* pThis)
             pThis->pThird->Destroy(1);
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

@@ -95,7 +95,7 @@ unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned cha
 unsigned char* sub_00000001411ADA60(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411ADA60
 
 struct Message_1411EECD0;
-extern Message_1411EECD0* g_0000000141E0FD00;   // 0x0000000141E0FD00
+extern Message_1411EECD0* GetJoinVoiceTokenRequest_default_instance_;   // 0x0000000141E0FD00
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_1411EECD0
@@ -115,12 +115,12 @@ struct Message_1411EECD0
 
     IMessage* first() const
     {
-        return pFirst ? pFirst : g_0000000141E0FD00->pFirst;
+        return pFirst ? pFirst : GetJoinVoiceTokenRequest_default_instance_->pFirst;
     }
 
     IMessage* second() const
     {
-        return pSecond ? pSecond : g_0000000141E0FD00->pSecond;
+        return pSecond ? pSecond : GetJoinVoiceTokenRequest_default_instance_->pSecond;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

@@ -24,7 +24,8 @@ unsigned char* sub_0000000140A6C790(int nField, unsigned long long pValue, unsig
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
 struct Message_1411ECCF0;
-extern Message_1411ECCF0* g_0000000141E0FD38;   // 0x0000000141E0FD38
+struct Message_1411EC8A0;
+extern Message_1411EC8A0* const AcceptInvitationRequest_default_instance_;   // 0x0000000141E0FD38
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_1411ECCF0
@@ -44,12 +45,12 @@ struct Message_1411ECCF0
 
     const IMessage& first() const
     {
-        return pFirst ? *pFirst : *g_0000000141E0FD38->pFirst;
+        return pFirst ? *pFirst : *(*(Message_1411ECCF0**)&AcceptInvitationRequest_default_instance_)->pFirst;
     }
 
     const IMessage& second() const
     {
-        return pSecond ? *pSecond : *g_0000000141E0FD38->pSecond;
+        return pSecond ? *pSecond : *(*(Message_1411ECCF0**)&AcceptInvitationRequest_default_instance_)->pSecond;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

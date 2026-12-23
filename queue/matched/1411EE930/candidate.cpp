@@ -28,7 +28,8 @@ struct Message_1411EE930 : Base_1411EE930
     ~Message_1411EE930();
 };
 
-extern Message_1411EE930* const GetJoinVoiceTokenRequest_default_instance_;   // 0x0000000141E0FD00
+struct Message_1411EECD0;
+extern Message_1411EECD0* GetJoinVoiceTokenRequest_default_instance_;   // 0x0000000141E0FD00
 
 // Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
 // 0x00000001411EE930
@@ -39,7 +40,7 @@ void sub_00000001411EE930(Message_1411EE930* pMessage)
 
 inline Message_1411EE930::~Message_1411EE930()
 {
-    if (this == GetJoinVoiceTokenRequest_default_instance_)
+    if (this == (*(Message_1411EE930* const*)&GetJoinVoiceTokenRequest_default_instance_))
         pVtbl = g_00000001417DA638;
     else
     {

@@ -12,7 +12,7 @@ struct Metadata_1411FB740
     unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
 };
 
-struct Message_1411FB740
+struct Deletable_0000000140714120
 {
     void* pVtbl;
     Metadata_1411FB740 tMetadata;   // 0x08
@@ -20,14 +20,14 @@ struct Message_1411FB740
     Sub_1411FB740* pSub;   // 0x18
 };
 
-extern Message_1411FB740* g_0000000141E0FDF8;   // 0x0000000141E0FDF8
+extern Deletable_0000000140714120* g_0000000141E0FDF8;   // 0x0000000141E0FDF8
 // iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
-unsigned char* sub_00000001411FE2A0(Message_1411FB740* pUnused, Sub_1411FB740* pMessage, unsigned char* pTarget);   // 0x00000001411FE2A0
+unsigned char* sub_00000001411FE2A0(Deletable_0000000140714120* pUnused, Sub_1411FB740* pMessage, unsigned char* pTarget);   // 0x00000001411FE2A0
 // iblis: differs non-original: LTCG folded the constant field number 1 into the callee, so the caller sets no rcx
 
 // 0x00000001411FB740
-unsigned char* sub_00000001411FB740(Message_1411FB740* pThis, unsigned char* pTarget)
+unsigned char* sub_00000001411FB740(Deletable_0000000140714120* pThis, unsigned char* pTarget)
 {
     unsigned char* pOut = pTarget;
     if (pThis->nHasBits & 1)

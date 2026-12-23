@@ -129,11 +129,11 @@ inline unsigned char* WriteMessageToArray(int nField, const Sub_1411EF6E0& tMess
     return tMessage.SerializeWithCachedSizesToArray(pTarget);
 }
 
-struct Message_1411EF6E0;
-extern Message_1411EF6E0* g_0000000141E0FCB0;   // 0x0000000141E0FCB0
+struct Message;
+extern Message* g_0000000141E0FCB0;   // 0x0000000141E0FCB0
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_1411EF6E0
+struct Message
 {
     void* pVtbl;
     Metadata_1411EF6E0 tMetadata;   // 0x08
@@ -151,7 +151,7 @@ struct Message_1411EF6E0
 };
 
 // 0x00000001411EF6E0
-unsigned char* Message_1411EF6E0::SerializeWithCachedSizesToArray(unsigned char* pTarget)
+unsigned char* Message::SerializeWithCachedSizesToArray(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140713C40(1, pString, pTarget);

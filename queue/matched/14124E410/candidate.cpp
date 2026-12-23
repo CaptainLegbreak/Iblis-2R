@@ -58,18 +58,18 @@ struct SubMessage_14124E410
     virtual void* DeletingDestructor(unsigned int nFlags);
 };
 
-struct Message_14124E410;
-extern Message_14124E410* Notification_default_instance_;   // 0x0000000141E10118
+struct Deletable_0000000140714120;
+extern Deletable_0000000140714120* Notification_default_instance_;   // 0x0000000141E10118
 
 // A generated message with a string field, two sub-messages and a repeated field.
-struct Message_14124E410 : Base_1407146B0
+struct Deletable_0000000140714120 : Base_1407146B0
 {
     ProtoString_1413B9650* pString18;           // 0x18
     SubMessage_14124E410* pMessage20;           // 0x20
     SubMessage_14124E410* pMessage28;           // 0x28
     char aRepeated30[0x18];                     // 0x30
 
-    ~Message_14124E410()
+    ~Deletable_0000000140714120()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the first string check
         if (pString18 != g_0000000141DEAF58)
@@ -92,7 +92,7 @@ struct Message_14124E410 : Base_1407146B0
 };
 
 // 0x000000014124E410
-void sub_000000014124E410(Message_14124E410* pMessage)
+void sub_000000014124E410(Deletable_0000000140714120* pMessage)
 {
-    pMessage->~Message_14124E410();
+    pMessage->~Deletable_0000000140714120();
 }

@@ -25,7 +25,7 @@ template<class T> struct Atomic
     __forceinline T const volatile* operator&() const { return &tValue; }
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern Atomic<long long> g_0000000141EBD620;   // 0x0000000141EBD620
+extern volatile long long g_0000000141EBD620;   // 0x0000000141EBD620
 // iblis: differs the same global, seen through the types this unit names
 
 struct Array_14051DA60
@@ -86,7 +86,7 @@ struct Object_14130CE80
 // 0x000000014130CE80
 void sub_000000014130CE80(Object_14130CE80* pThis, void* pItem)
 {
-    if (g_0000000141EBD620)
+    if ((*(Atomic<long long>*)&g_0000000141EBD620))
         GetCurrentThreadId();
     pThis->pFirst->Slot3();
     pThis->pSecond->Slot8();

@@ -11,7 +11,7 @@ struct Object_14131BF80
     void* p30;   // 0x30
 };
 
-extern Object_14131BF80 g_0000000142621FC0;   // 0x0000000142621FC0
+extern char g_0000000142621FC0[];   // 0x0000000142621FC0
 // iblis: differs this unit builds the object there; the other unit only takes its address
 
 void sub_00000001415DAC60();   // 0x00000001415DAC60
@@ -21,13 +21,13 @@ struct Initializer_14131BF80
 {
     Initializer_14131BF80()
     {
-        g_0000000142621FC0.p00 = nullptr;
-        g_0000000142621FC0.p08 = nullptr;
-        g_0000000142621FC0.p10 = nullptr;
-        g_0000000142621FC0.p18 = nullptr;
-        g_0000000142621FC0.p20 = nullptr;
-        g_0000000142621FC0.p28 = nullptr;
-        g_0000000142621FC0.p30 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p00 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p08 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p10 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p18 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p20 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p28 = nullptr;
+        (*(Object_14131BF80*)g_0000000142621FC0).p30 = nullptr;
         atexit(sub_00000001415DAC60);
     }
 };
@@ -37,5 +37,5 @@ struct Initializer_14131BF80
 Object_14131BF80* sub_000000014131BF80()
 {
     static Initializer_14131BF80 s_tInit;
-    return &g_0000000142621FC0;
+    return ((Object_14131BF80*)g_0000000142621FC0);
 }

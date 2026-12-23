@@ -25,7 +25,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_0000000141809EE0[];   // 0x0000000141809EE0
+extern char g_0000000141809EE0[];   // 0x0000000141809EE0
 
 struct IOwner_14131B700
 {

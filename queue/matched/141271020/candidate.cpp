@@ -106,11 +106,11 @@ static unsigned char* sub_0000000140A6C720(int nField, unsigned int nValue, unsi
 unsigned char* sub_00000001411AC7D0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001411AC7D0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
-struct Message_141271020;
-extern Message_141271020* default_instance_;   // 0x0000000141E10270
+struct Holder;
+extern Holder* g_0000000141E10270;   // 0x0000000141E10270
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141271020
+struct Holder
 {
     void* pVtbl;                                                // 0x00
     Metadata_141271020 tMetadata;                               // 0x08
@@ -128,14 +128,14 @@ struct Message_141271020
 
     const IMessage& second() const
     {
-        return pSecond ? *pSecond : *default_instance_->pSecond;
+        return pSecond ? *pSecond : *g_0000000141E10270->pSecond;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
 // 0x0000000141271020
-unsigned char* Message_141271020::Serialize(unsigned char* pTarget)
+unsigned char* Holder::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_0000000140719C70(1, nFirst, pTarget);

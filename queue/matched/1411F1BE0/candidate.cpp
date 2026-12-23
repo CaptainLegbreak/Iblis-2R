@@ -4,10 +4,10 @@ struct Owned_1411F1BE0
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-struct Message_1411F1BE0;
+struct Message_1411F5DD0;
 extern void* g_00000001417DA0E0[];   // 0x00000001417DA0E0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Message_1411F1BE0* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E0FCD8
+extern Message_1411F5DD0* MemberRoleChangedNotification_default_instance_;   // 0x0000000141E0FCD8
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
@@ -46,7 +46,7 @@ struct Base_1411F1BE0
 };
 
 // A generated message with 3 owned submessage(s).
-struct Message_1411F1BE0 : Base_1411F1BE0
+struct Message_1411F5DD0 : Base_1411F1BE0
 {
     Member08_1411F1BE0 tMember08;   // 0x8
     char aPad10[0x8];
@@ -60,7 +60,7 @@ struct Message_1411F1BE0 : Base_1411F1BE0
 
 // The complete destructor, written out: the submessages, then the members and the base.
 // 0x00000001411F1BE0
-void sub_00000001411F1BE0(Message_1411F1BE0* pMessage)
+void sub_00000001411F1BE0(Message_1411F5DD0* pMessage)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
     if ((void*)pMessage != (void*)MemberRoleChangedNotification_default_instance_)

@@ -22,7 +22,7 @@ struct Metadata_141250F70
 unsigned char* sub_0000000141252010(Deletable_00000001412507B0* pThis, Deletable_00000001412507B0* pField, unsigned char* pTarget);   // 0x0000000141252010
 
 struct Message_141250F70;
-extern Message_141250F70* g_0000000141E10138;   // 0x0000000141E10138
+extern Deletable_00000001412507B0* SubscribeRequest_default_instance_;   // 0x0000000141E10138
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141250F70
@@ -34,7 +34,7 @@ struct Message_141250F70
 
     Deletable_00000001412507B0* sub() const
     {
-        return pSub ? pSub : g_0000000141E10138->pSub;
+        return pSub ? pSub : ((Message_141250F70*)SubscribeRequest_default_instance_)->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

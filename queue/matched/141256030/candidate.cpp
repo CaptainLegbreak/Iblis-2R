@@ -11,7 +11,7 @@ struct Owned_141256030
 extern char g_00000001417DC220[];   // 0x00000001417DC220
 // The message type's default instance, which owns nothing.
 struct Deletable_00000001411FEE30;
-extern Deletable_00000001411FEE30* default_instance_;   // 0x0000000141E0FE18
+extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_default_instance_;   // 0x0000000141E0FE18
 
 // The reply message, built empty on the stack.
 struct Deletable_00000001411FEE30
@@ -33,7 +33,7 @@ struct Deletable_00000001411FEE30
     ~Deletable_00000001411FEE30()
     {
         pVtbl = g_00000001417DC220;
-        if (this != default_instance_)
+        if (this != AdvanceViewTimeNotification_default_instance_)
         {
             if (pFirst)
                 pFirst->Destroy(1);

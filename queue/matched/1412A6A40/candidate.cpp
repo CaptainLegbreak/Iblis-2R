@@ -264,8 +264,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fvoice_types_2eproto();   // 0x00
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* VoiceCredentials_descriptor_;   // 0x0000000141F67D00
 extern void* VoiceCredentials_reflection_;   // 0x0000000141F67D08
-extern void* g_0000000141DDCE70;   // 0x0000000141E10498
-extern int g_000000014174ED38[];   // 0x000000014174ED38
+extern void* g_0000000141E10498;   // 0x0000000141E10498
+extern const int g_000000014174ED38[];   // 0x000000014174ED38
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
 // 0x00000001412A6A40
@@ -279,7 +279,7 @@ void sub_00000001412A6A40()
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         VoiceCredentials_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)VoiceCredentials_descriptor_, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_000000014174ED38, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)VoiceCredentials_descriptor_, (Message_140712050* const&)g_0000000141E10498, (const int*)((int*)g_000000014174ED38), 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x38);
     else
         VoiceCredentials_reflection_ = nullptr;

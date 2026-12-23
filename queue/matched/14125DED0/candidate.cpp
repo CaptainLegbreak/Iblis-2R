@@ -59,8 +59,8 @@ struct Deletable_14125DED0
 };
 
 extern const char g_00000001417E7B88[];   // 0x00000001417E7B88
-class Message;
-extern Message* default_instance_;   // 0x0000000141E10178
+class SendWhisperResponse;
+extern SendWhisperResponse* default_instance_;   // 0x0000000141E10178
 
 // the reply message: one optional sub-message
 struct Response_14125DED0

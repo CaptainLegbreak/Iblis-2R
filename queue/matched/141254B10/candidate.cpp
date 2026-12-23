@@ -50,7 +50,7 @@ inline void DestroyString_141254B10(ProtoString_1413B9650* text)
 
 struct Message;
 struct Deletable_0000000141252C90;
-extern Deletable_0000000141252C90* default_instance_;   // 0x0000000141E10148
+extern Deletable_0000000141252C90* Notification_default_instance_;   // 0x0000000141E10148
 
 struct Owned_141254B10
 {
@@ -81,7 +81,7 @@ void Object_141254B10::SharedDtor()
     DestroyString_141254B10(p28);
     DestroyString_141254B10(p58);
     DestroyString_141254B10(p60);
-    if (this != reinterpret_cast<Object_141254B10*>(default_instance_))
+    if (this != reinterpret_cast<Object_141254B10*>(Notification_default_instance_))
     {
         if (p18)
             p18->Destroy(1);

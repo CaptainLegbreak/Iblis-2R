@@ -1,4 +1,4 @@
-extern const char g_00000001417F90F0[];   // 0x00000001417F90F0
+extern void* g_00000001417F90F0[];   // 0x00000001417F90F0
 
 struct Value_0000000141339E30
 {
@@ -30,7 +30,7 @@ void sub_0000000141339E30(Sink_0000000141339E30* pSink, void* pData, void* pThir
     if (pData)
     {
         value.pData = pData;
-        value.pType = g_00000001417F90F0;
+        value.pType = (const char*)g_00000001417F90F0;
     }
     pfnWrite(pSink, &value, pThird, pFourth, pFifth);
 }

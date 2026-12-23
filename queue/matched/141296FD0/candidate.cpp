@@ -22,7 +22,7 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern const char g_00000001417F0010[];   // 0x00000001417F0010
+extern void* g_00000001417F0010[];   // 0x00000001417F0010
 
 // A generated message, 0x58 bytes, every field zeroed by its constructor.
 struct SubMessage_141296FD0
@@ -42,7 +42,7 @@ struct SubMessage_141296FD0
 
     SubMessage_141296FD0()
     {
-        pVtbl = g_00000001417F0010;
+        pVtbl = (const char*)g_00000001417F0010;
         n08 = 0;
         n18 = 0;
         n20 = 0;

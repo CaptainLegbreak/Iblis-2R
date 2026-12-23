@@ -19,7 +19,7 @@ struct Metadata_1411E1D40
     int Size();   // 0x0000000140A6CFB0
 };
 
-struct Message_1411E1D40
+struct Message
 {
     void* pVtbl;                            // 0x00
     Metadata_1411E1D40 tMetadata;           // 0x08
@@ -29,19 +29,19 @@ struct Message_1411E1D40
     IMessage* pSecond;                      // 0x20
 };
 
-extern Message_1411E1D40* g_0000000141E0FD08;   // 0x0000000141E0FD08
+extern Message* SubscribeRequest_default_instance_;   // 0x0000000141E0FD08
 // iblis: differs this is the message's default instance; the field reads need its type
 
 int MessageSize_14118E1C0(void* pMessage);   // 0x000000014118E1C0
 int sub_00000001411ADC60(void* pMessage);   // 0x00000001411ADC60
 
 // 0x00000001411E5140
-int sub_00000001411E5140(Message_1411E1D40* pThis)
+int sub_00000001411E5140(Message* pThis)
 {
     int nTotal = 0;
     if (pThis->nHasBits & 0xFF)
     {
-        Message_1411E1D40* pDefault = g_0000000141E0FD08;
+        Message* pDefault = SubscribeRequest_default_instance_;
         if (pThis->nHasBits & 1)
         {
             IMessage* pMessage = pThis->pFirst ? pThis->pFirst : pDefault->pFirst;

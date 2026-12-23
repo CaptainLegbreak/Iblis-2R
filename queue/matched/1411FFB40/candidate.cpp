@@ -98,7 +98,7 @@ inline unsigned char* WriteMessageNoVirtualToArray(int nField, Child_1411FFB40* 
     return SerializeWithCachedSizesToArray(pValue, pTarget);
 }
 
-struct Message_1411FFB40
+struct Deletable_00000001411FEE30
 {
     void* pVtbl;                                                // 0x00
     Metadata_1411FFB40 tMetadata;                               // 0x08
@@ -116,16 +116,16 @@ struct Message_1411FFB40
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
-extern Message_1411FFB40* g_0000000141E0FE10;   // 0x0000000141E0FE10
+extern Deletable_00000001411FEE30* WhisperNotification_default_instance_;   // 0x0000000141E0FE10
 // iblis: differs this is the message's default instance; the field reads need its type
 
 // 0x00000001411FFB40
-unsigned char* Message_1411FFB40::Serialize(unsigned char* pTarget)
+unsigned char* Deletable_00000001411FEE30::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_000000014118E480(1, pFirst ? pFirst : g_0000000141E0FE10->pFirst, pTarget);
+        pTarget = sub_000000014118E480(1, pFirst ? pFirst : WhisperNotification_default_instance_->pFirst, pTarget);
     if (HasBit(1))
-        pTarget = WriteMessageNoVirtualToArray(2, pSecond ? pSecond : g_0000000141E0FE10->pSecond, pTarget);
+        pTarget = WriteMessageNoVirtualToArray(2, pSecond ? pSecond : WhisperNotification_default_instance_->pSecond, pTarget);
     if (HasBit(2))
         pTarget = sub_0000000140713C40(3, pThird, pTarget);
     if (tMetadata.HasFields())

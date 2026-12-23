@@ -40,7 +40,7 @@ struct SubMessage_1412868C0
     virtual void* Delete(unsigned int nFlags);
 };
 struct Deletable_0000000141286370;
-extern Deletable_0000000141286370* default_instance_;   // 0x0000000141E10350
+extern Deletable_0000000141286370* LogonRequest_default_instance_;   // 0x0000000141E10350
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // The base message: its destructor leaves the base vtable.
@@ -71,7 +71,7 @@ struct Message_1412868C0 : Base_1412868C0
             delete p18;
         if (p28 != g_0000000141DEAF58)
             delete p28;
-        if ((void*)this != (void*)default_instance_)
+        if ((void*)this != (void*)LogonRequest_default_instance_)
         {
             if (p30)
                 p30->Delete(1);

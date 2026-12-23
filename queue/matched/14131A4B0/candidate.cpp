@@ -77,9 +77,9 @@ struct Handle_14131A4B0
     }
 };
 
-extern const char g_0000000141717548[];   // 0x0000000141717548
+extern void* g_0000000141717548[];   // 0x0000000141717548
 // iblis: differs this unit's own view of the types; same registers and sizes
-extern const char g_00000001417F7000[];   // 0x00000001417F7000
+extern void* g_00000001417F7000[];   // 0x00000001417F7000
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Base_14131A4B0
@@ -87,14 +87,14 @@ struct Base_14131A4B0
     const void* pVtbl;               // 0x00
     Handle_14131A4B0 tHandle;        // 0x08
 
-    Base_14131A4B0(const Handle_14131A4B0& tOther) : pVtbl(g_0000000141717548), tHandle(tOther) {}
+    Base_14131A4B0(const Handle_14131A4B0& tOther) : pVtbl((const char*)g_0000000141717548), tHandle(tOther) {}
 };
 
 struct Object_14131A4B0 : Base_14131A4B0
 {
     Object_14131A4B0(Handle_14131A4B0 tOther) : Base_14131A4B0(tOther)
     {
-        pVtbl = g_00000001417F7000;
+        pVtbl = (const char*)g_00000001417F7000;
     }
 };
 

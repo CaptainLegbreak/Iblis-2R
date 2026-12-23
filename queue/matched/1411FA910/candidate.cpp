@@ -12,7 +12,7 @@ struct Metadata_1411FA910
     unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
 };
 
-struct Message_1411FA910
+struct D2Object140C60CC0Strc
 {
     void* pVtbl;
     Metadata_1411FA910 tMetadata;   // 0x08
@@ -20,19 +20,19 @@ struct Message_1411FA910
     Sub_1411FA910* pSub;   // 0x18
 };
 
-extern Message_1411FA910* g_0000000141E0FDB8;   // 0x0000000141E0FDB8
+extern D2Object140C60CC0Strc* SubscribeResponse_default_instance_;   // 0x0000000141E0FDB8
 // iblis: differs this unit reads the default instance's sub-message pointer at 0x18
 
-unsigned char* sub_00000001411FE2A0(Message_1411FA910* pUnused, Sub_1411FA910* pMessage, unsigned char* pTarget);   // 0x00000001411FE2A0
+unsigned char* sub_00000001411FE2A0(D2Object140C60CC0Strc* pUnused, Sub_1411FA910* pMessage, unsigned char* pTarget);   // 0x00000001411FE2A0
 // iblis: differs non-original: LTCG folded the constant field number 1 into the callee, so the caller sets no rcx
 
 // 0x00000001411FA910
-unsigned char* sub_00000001411FA910(Message_1411FA910* pThis, unsigned char* pTarget)
+unsigned char* sub_00000001411FA910(D2Object140C60CC0Strc* pThis, unsigned char* pTarget)
 {
     unsigned char* pOut = pTarget;
     if (pThis->nHasBits & 1)
     {
-        Sub_1411FA910* pMessage = pThis->pSub ? pThis->pSub : g_0000000141E0FDB8->pSub;
+        Sub_1411FA910* pMessage = pThis->pSub ? pThis->pSub : SubscribeResponse_default_instance_->pSub;
         pOut = sub_00000001411FE2A0(pThis, pMessage, pOut);
     }
     if (pThis->tMetadata.pNode && pThis->tMetadata.pNode->p8)

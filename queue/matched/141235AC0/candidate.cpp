@@ -8,7 +8,7 @@ struct Owned_141235AC0
     virtual void Destroy(unsigned int nFlags);
 };
 
-extern char g_00000001417DA6D0[];   // 0x00000001417DA6D0
+extern const char g_00000001417DA6D0[];   // 0x00000001417DA6D0
 // The message type's default instance, which owns nothing.
 struct Message1411F45D0;
 extern Message1411F45D0* default_instance_;   // 0x0000000141E0FCE0
@@ -25,7 +25,7 @@ struct Message1411F45D0
     Owned_141235AC0* pThird;                // 0x28
     Owned_141235AC0* pFourth;               // 0x30
 
-    Message1411F45D0() : pVtbl(g_00000001417DA6D0), pMetadata(nullptr), aHasBits(), nCachedSize(0)
+    Message1411F45D0() : pVtbl((char*)g_00000001417DA6D0), pMetadata(nullptr), aHasBits(), nCachedSize(0)
     {
         pFirst = nullptr;
         pSecond = nullptr;
@@ -34,7 +34,7 @@ struct Message1411F45D0
     }
     ~Message1411F45D0()
     {
-        pVtbl = g_00000001417DA6D0;
+        pVtbl = (char*)g_00000001417DA6D0;
         if (this != default_instance_)
         {
             if (pFirst)

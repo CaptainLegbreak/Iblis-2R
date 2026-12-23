@@ -167,7 +167,8 @@ struct Message_000000014122A2E0
 };
 static const char* const s_marker_000000014122A2E0 = "Message_000000014122A2E0::MergeFrom(";   // 0x000000014122A2E0
 
-extern void* default_instance_;   // 0x0000000141E10008
+struct Deletable_000000014122BDE0;
+extern Deletable_000000014122BDE0* BlockPlayerRequest_default_instance_;   // 0x0000000141E10008
 // iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141E10008
@@ -198,7 +199,7 @@ void Message_000000014122DD80::MergeFrom(const Message_000000014122DD80& from)
         _ReadWriteBarrier();
         if (nBits & 1u)
         {
-            reinterpret_cast<Message_000000014122A2E0*>(reinterpret_cast<Owner_1410F7FE0*>(this)->GetObject())->MergeFrom(*reinterpret_cast<Message_000000014122A2E0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141E10008*>(default_instance_)->f_18));
+            reinterpret_cast<Message_000000014122A2E0*>(reinterpret_cast<Owner_1410F7FE0*>(this)->GetObject())->MergeFrom(*reinterpret_cast<Message_000000014122A2E0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141E10008*>((void*)BlockPlayerRequest_default_instance_)->f_18));
         }
     }
     sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);

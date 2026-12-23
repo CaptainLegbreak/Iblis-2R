@@ -197,11 +197,11 @@ extern void* g_00000001417E05C0[];   // 0x00000001417E05C0
 extern const char g_00000001417E0788[];   // 0x00000001417E0788
 extern char g_00000001417E0658[];   // 0x00000001417E0658
 extern char g_00000001417E0978[];   // 0x00000001417E0978
-extern const char g_00000001417E08D0[];   // 0x00000001417E08D0
+extern void* g_00000001417E08D0[];   // 0x00000001417E08D0
 extern void* g_0000000141E0FF80;   // 0x0000000141E0FF80
 extern void* g_00000001417E06F0[];   // 0x00000001417E06F0
 extern const char g_00000001417E0820[];   // 0x00000001417E0820
-extern const char g_00000001417E0A28[];   // 0x00000001417E0A28
+extern void* g_00000001417E0A28[];   // 0x00000001417E0A28
 extern void* g_0000000141E0FF78;   // 0x0000000141E0FF78
 extern void* g_00000001417E0AC0[];   // 0x00000001417E0AC0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
@@ -343,7 +343,7 @@ struct Object5_14121D380
     char pad2C[0x4];
     Object5_14121D380()
     {
-        pVtbl = g_00000001417E08D0;
+        pVtbl = (const char*)g_00000001417E08D0;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
@@ -425,7 +425,7 @@ struct Object8_14121D380
     char pad2C[0x4];
     Object8_14121D380()
     {
-        pVtbl = g_00000001417E0A28;
+        pVtbl = (const char*)g_00000001417E0A28;
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;

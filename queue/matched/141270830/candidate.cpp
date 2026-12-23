@@ -4,7 +4,8 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fchannel_id_2
 void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Owned_140718EE0;
 void* sub_0000000140A6A0B0(void* pManager, void* pKey, Owned_140718EE0* pValue);   // 0x0000000140A6A0B0
-extern void* g_0000000141E10270;   // 0x0000000141E10270
+struct Holder;
+extern Holder* g_0000000141E10270;   // 0x0000000141E10270
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* ChannelId_descriptor_;   // 0x0000000141F67850
 
@@ -12,11 +13,11 @@ extern void* ChannelId_descriptor_;   // 0x0000000141F67850
 void sub_0000000141270830(void* p1, void* p2)
 {
     sub_00000001412707A0(p1, p2);
-    void* pValue = g_0000000141E10270;
+    void* pValue = (void*)g_0000000141E10270;
     if (!pValue)
     {
         protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fchannel_id_2eproto();
-        pValue = g_0000000141E10270;
+        pValue = (void*)g_0000000141E10270;
     }
     void* pKey = ChannelId_descriptor_;
     void* pManager = sub_0000000140A69D80();

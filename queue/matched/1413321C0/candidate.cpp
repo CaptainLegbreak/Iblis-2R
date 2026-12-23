@@ -52,7 +52,7 @@ inline void Release_1413321C0(Buffer_1413321C0* pBuffer)
 }
 
 extern const char g_0000000141718768[];   // 0x0000000141718768
-extern const char g_00000001418044C8[];   // 0x00000001418044C8
+extern char g_00000001418044C8[];   // 0x00000001418044C8
 extern const char g_000000014175FD70[];   // 0x000000014175FD70
 struct Owner_1413321C0
 {

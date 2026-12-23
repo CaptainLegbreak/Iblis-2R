@@ -22,11 +22,11 @@ unsigned char* sub_000000014118E480(int nField, IMessage* pMessage, unsigned cha
 unsigned char* sub_0000000140711FE0(int nField, void* pValue, unsigned char* pTarget);   // 0x0000000140711FE0
 // iblis: differs protobuf field writer: the target is the output byte pointer
 
-struct Message_141201440;
-extern Message_141201440* g_0000000141E0FE18;   // 0x0000000141E0FE18
+struct Deletable_00000001411FEE30;
+extern Deletable_00000001411FEE30* AdvanceViewTimeNotification_default_instance_;   // 0x0000000141E0FE18
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141201440
+struct Deletable_00000001411FEE30
 {
     void* pVtbl;                // 0x00
     Metadata_141201440 tMetadata;   // 0x08
@@ -43,19 +43,19 @@ struct Message_141201440
 
     const IMessage& first() const
     {
-        return pFirst ? *pFirst : *g_0000000141E0FE18->pFirst;
+        return pFirst ? *pFirst : *AdvanceViewTimeNotification_default_instance_->pFirst;
     }
 
     const IMessage& second() const
     {
-        return pSecond ? *pSecond : *g_0000000141E0FE18->pSecond;
+        return pSecond ? *pSecond : *AdvanceViewTimeNotification_default_instance_->pSecond;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);
 };
 
 // 0x0000000141201440
-unsigned char* Message_141201440::Serialize(unsigned char* pTarget)
+unsigned char* Deletable_00000001411FEE30::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
         pTarget = sub_000000014118E480(1, const_cast<IMessage*>(&first()), pTarget);

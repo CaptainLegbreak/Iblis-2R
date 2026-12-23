@@ -29,7 +29,7 @@ struct Deletable_1412BF2D0
     virtual ~Deletable_1412BF2D0();
 };
 
-extern Deletable_1412BF2D0* g_0000000141E10560;   // 0x0000000141E103F8
+extern Deletable_1412BF2D0* g_0000000141E103F8;   // 0x0000000141E103F8
 extern Deletable_1412BF2D0* g_0000000141F67EC0;   // 0x0000000141F67BA0
 // iblis: differs the body deletes it through slot 0 with 1, so it points to an object with a virtual destructor
 extern void* g_0000000141E10568;   // 0x0000000141E103F0
@@ -38,7 +38,7 @@ extern void* g_0000000141E10568;   // 0x0000000141E103F0
 // 0x00000001412966F0
 void sub_00000001412966F0()
 {
-    delete g_0000000141E10560;
+    delete g_0000000141E103F8;
     delete g_0000000141F67EC0;
     IAllocator* pAllocator = GetAllocator();
     if (g_0000000141E10568)

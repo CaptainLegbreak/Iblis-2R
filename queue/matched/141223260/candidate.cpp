@@ -17,11 +17,11 @@ struct Array_140724520
     int nTotal;                             // 0x10
 };
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
-extern char g_00000001417F2A48[];   // 0x00000001417F2A48
+extern const char g_00000001417F2A48[];   // 0x00000001417F2A48
 // The message type's default instance, which owns nothing.
 struct Reply_141223260;
 struct Deletable_00000001412AE070;
-extern Deletable_00000001412AE070* default_instance_;   // 0x0000000141E104D0
+extern Deletable_00000001412AE070* StateChangedNotification_default_instance_;   // 0x0000000141E104D0
 
 // The reply message, built empty on the stack.
 struct Reply_141223260
@@ -34,7 +34,7 @@ struct Reply_141223260
     Array_140724520 tItems;   // 0x20
     int n38;   // 0x38
 
-    Reply_141223260() : pVtbl(g_00000001417F2A48), pMetadata(nullptr)
+    Reply_141223260() : pVtbl((char*)g_00000001417F2A48), pMetadata(nullptr)
     {
         tItems.ppData = nullptr;
         tItems.nSize = 0;
@@ -47,8 +47,8 @@ struct Reply_141223260
     }
     ~Reply_141223260()
     {
-        pVtbl = g_00000001417F2A48;
-        if (this != (*(Reply_141223260**)&default_instance_))
+        pVtbl = (char*)g_00000001417F2A48;
+        if (this != (*(Reply_141223260**)&StateChangedNotification_default_instance_))
         {
             if (pFirst)
                 pFirst->Destroy(1);

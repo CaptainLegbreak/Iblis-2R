@@ -29,7 +29,7 @@ struct ProtoString_1413B9650;
 ProtoString_1413B9650* sub_0000000140713320(); // 0x0000000140713320
 // iblis: differs verified initializer returns the default pointer; this caller discards it.
 extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
-extern const char g_1417E57D0[]; // 0x1417E57D0
+extern const char g_00000001417E57D0[]; // 0x1417E57D0
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 struct UnknownFieldSet_14124D900
 {
@@ -54,7 +54,7 @@ struct Message_14124D900
     void* p20;
     void* p28;
     Repeated_14124D900_30 tRepeated30;
-    Message_14124D900() : pVtbl(g_1417E57D0) { SharedCtor(); }
+    Message_14124D900() : pVtbl(g_00000001417E57D0) { SharedCtor(); }
     void SharedCtor()
     {
         sub_0000000140713320();

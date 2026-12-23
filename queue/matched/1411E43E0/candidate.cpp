@@ -1,7 +1,7 @@
 struct Message;
 extern Message* FindChannelRequest_default_instance_;   // 0x0000000141E0FD48
-extern char g_00000001417D9270[];   // 0x00000001417D9270
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_00000001417D9270[];   // 0x00000001417D9270
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 struct SubMessage
@@ -21,12 +21,12 @@ struct GeneratedMessage
 // 0x00000001411E43E0
 void sub_00000001411E43E0(GeneratedMessage* __restrict pThis)
 {
-    pThis->pVtbl = g_00000001417D9270;
+    pThis->pVtbl = (char*)g_00000001417D9270;
     if ((void*)pThis != (void*)FindChannelRequest_default_instance_)
     {
         delete pThis->pFirst;
         delete pThis->pSecond;
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

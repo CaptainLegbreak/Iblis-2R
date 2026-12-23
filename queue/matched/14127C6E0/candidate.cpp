@@ -207,7 +207,7 @@ extern const char g_00000001417EC7C0[];   // 0x00000001417EC7C0
 extern char g_00000001417ECAC8[];   // 0x00000001417ECAC8
 static void* g_141E10330;   // 0x0000000141E10330
 extern const char g_00000001417ECCD0[];   // 0x00000001417ECCD0
-extern const char g_00000001417EC988[];   // 0x00000001417EC988
+extern void* g_00000001417EC988[];   // 0x00000001417EC988
 static void* g_141E102F8;   // 0x0000000141E102F8
 static void* g_0000000141F67950;   // 0x0000000141F67950
 extern const char g_00000001417ECB80[];   // 0x00000001417ECB80
@@ -374,7 +374,7 @@ struct Object8_14127C6E0
     char pad24[0x4];
     Object8_14127C6E0()
     {
-        pVtbl = g_00000001417EC988;
+        pVtbl = (const char*)g_00000001417EC988;
         p08 = nullptr;
         sub_0000000140713320();
         nCachedSize = 0;

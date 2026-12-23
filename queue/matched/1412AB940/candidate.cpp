@@ -267,7 +267,7 @@ struct Message_141E104C0
 {
     static void* default_instance_;   // 0x0000000141E104C0
 };
-extern int g_000000014174A138[];   // 0x000000014174A138
+extern const int g_000000014174A138[];   // 0x000000014174A138
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
 // 0x00000001412AB940
@@ -279,6 +279,6 @@ void sub_00000001412AB940()
     GOOGLE_CHECK(file != NULL);
     Identity_descriptor_ = (void*)file->message_type(0);
     Identity_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)Identity_descriptor_, (Message_140712050* const&)Message_141E104C0::default_instance_, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)Identity_descriptor_, (Message_140712050* const&)Message_141E104C0::default_instance_, (const int*)((int*)g_000000014174A138), 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
 }

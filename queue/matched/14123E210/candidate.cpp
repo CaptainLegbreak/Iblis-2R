@@ -1,4 +1,4 @@
-extern const char g_00000001417E3BB0[];   // 0x00000001417E4238
+extern void* g_00000001417E4238[];   // 0x00000001417E4238
 
 // Allocates a message object from the default allocator and constructs it empty.
 struct IAllocator
@@ -16,7 +16,7 @@ struct DefaultAllocator
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
 struct Object_14123D900
 {
-    Object_14123D900() : pVtbl(g_00000001417E3BB0), p08(0)
+    Object_14123D900() : pVtbl((const char*)g_00000001417E4238), p08(0)
     {
         p18 = 0;
         p20 = 0;

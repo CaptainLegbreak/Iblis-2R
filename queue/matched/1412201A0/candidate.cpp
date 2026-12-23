@@ -26,7 +26,7 @@ struct Message_1412201A0
     }
 };
 struct Message;
-extern Message* default_instance_;   // 0x0000000141E0FF60
+extern Message* QueryRequest_default_instance_;   // 0x0000000141E0FF60
 
 // 0x00000001412201A0
 bool sub_00000001412201A0(Message_1412201A0* pMessage)
@@ -35,7 +35,7 @@ bool sub_00000001412201A0(Message_1412201A0* pMessage)
         return false;
     if (pMessage->HasBit(0))
     {
-        IMessage_1412201A0* pFirst = pMessage->pFirst ? pMessage->pFirst : reinterpret_cast<Message_1412201A0*>(default_instance_)->pFirst;
+        IMessage_1412201A0* pFirst = pMessage->pFirst ? pMessage->pFirst : reinterpret_cast<Message_1412201A0*>(QueryRequest_default_instance_)->pFirst;
         if (!pFirst->IsInitialized())
         {
             return false;
@@ -50,7 +50,7 @@ bool sub_00000001412201A0(Message_1412201A0* pMessage)
     }
     if (pMessage->HasBit(2))
     {
-        IMessage_1412201A0* pOther = pMessage->pOther ? pMessage->pOther : reinterpret_cast<Message_1412201A0*>(default_instance_)->pOther;
+        IMessage_1412201A0* pOther = pMessage->pOther ? pMessage->pOther : reinterpret_cast<Message_1412201A0*>(QueryRequest_default_instance_)->pOther;
         if (!pOther->IsInitialized())
         {
             return false;

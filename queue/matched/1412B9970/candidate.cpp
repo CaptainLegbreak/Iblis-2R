@@ -212,8 +212,8 @@ extern const char g_00000001417F4FD0[];   // 0x00000001417F4FD0
 ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_00000001412B9850* ChannelStateAssignment_default_instance_;   // 0x0000000141E10510
-extern const char g_00000001417F5080[];   // 0x00000001417F5080
-extern const char g_00000001417F4D70[];   // 0x00000001417F4D70
+extern void* g_00000001417F5080[];   // 0x00000001417F5080
+extern void* g_00000001417F4D70[];   // 0x00000001417F4D70
 extern const char g_00000001417F4F38[];   // 0x00000001417F4F38
 static void* UniqueChannelType_default_instance_;   // 0x0000000141E0FA00
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
@@ -299,7 +299,7 @@ struct Object4_1412B9970
     char pad34[0x4];
     Object4_1412B9970()
     {
-        pVtbl = g_00000001417F5080;
+        pVtbl = (const char*)g_00000001417F5080;
         p08 = nullptr;
         p20 = nullptr;
         p28 = nullptr;
@@ -324,7 +324,7 @@ struct Object5_1412B9970
     char pad34[0x4];
     Object5_1412B9970()
     {
-        pVtbl = g_00000001417F4D70;
+        pVtbl = (const char*)g_00000001417F4D70;
         p08 = nullptr;
         p20 = nullptr;
         p28 = nullptr;

@@ -26,7 +26,7 @@ inline IAllocator* GetAllocator()
 }
 
 inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417E18A8[];   // 0x00000001417E18A8
+extern void* g_00000001417E18A8[];   // 0x00000001417E18A8
 
 struct SubMessage_14122B450
 {
@@ -40,7 +40,7 @@ struct SubMessage_14122B450
 
     SubMessage_14122B450()
     {
-        pVtbl = g_00000001417E18A8;
+        pVtbl = (const char*)g_00000001417E18A8;
         pMetadata = nullptr;
         pA = nullptr;
         pB = nullptr;

@@ -21,7 +21,7 @@ struct sub_000000014122C650Inner
 
 struct Value_1411B9F50;
 
-struct Message
+struct Deletable_000000014126A160
 {
     const void* pVtbl;                      // 0x00
     sub_000000014122C650Inner tInner;       // 0x08
@@ -31,17 +31,17 @@ struct Message
     void* pSecond;                          // 0x20
 };
 
-extern Message* g_0000000141E10268;   // 0x0000000141E10268
+extern Deletable_000000014126A160* ObjectAddress_default_instance_;   // 0x0000000141E10268
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_00000001411AC7D0(int nField, Value_1411B9F50* pValue, sub_000000014122C650Res* pOut);   // 0x00000001411AC7D0
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 sub_000000014122C650Res* sub_0000000140711FE0(int nField, void* pValue, sub_000000014122C650Res* pOut);   // 0x0000000140711FE0
 
 // 0x000000014126B7F0
-sub_000000014122C650Res* sub_000000014126B7F0(Message* pThis, sub_000000014122C650Res* pOut)
+sub_000000014122C650Res* sub_000000014126B7F0(Deletable_000000014126A160* pThis, sub_000000014122C650Res* pOut)
 {
     if (pThis->nFirstByte & 1)
-        pOut = sub_00000001411AC7D0(1, pThis->pFirst ? pThis->pFirst : g_0000000141E10268->pFirst, pOut);
+        pOut = sub_00000001411AC7D0(1, pThis->pFirst ? pThis->pFirst : ObjectAddress_default_instance_->pFirst, pOut);
     if ((unsigned char)(pThis->nHasBits >> 1) & 1)
         pOut = sub_0000000140711FE0(2, pThis->pSecond, pOut);
     if (pThis->tInner.pNode && pThis->tInner.pNode->p8)

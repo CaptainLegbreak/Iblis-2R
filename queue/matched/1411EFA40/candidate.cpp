@@ -5,7 +5,7 @@ struct Owned_1411EFA40
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-struct Message_1411EFA40
+struct Message_141E0FC98
 {
     const void* pVtbl;                  // 0x00
     char aMembers[0x10];                // 0x08
@@ -17,12 +17,12 @@ struct Message_1411EFA40
 
 extern const char g_00000001417D9D38[];   // 0x00000001417D9D38
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern Message_1411EFA40* g_0000000141E0FC98;   // 0x0000000141E0FC98
+extern Message_141E0FC98* g_0000000141E0FC98;   // 0x0000000141E0FC98
 // iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
 // 0x00000001411EFA40
-void sub_00000001411EFA40(Message_1411EFA40* pThis)
+void sub_00000001411EFA40(Message_141E0FC98* pThis)
 {
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
     if (pThis != g_0000000141E0FC98)

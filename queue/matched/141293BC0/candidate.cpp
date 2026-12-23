@@ -136,12 +136,12 @@ struct Sub_141292CF0;
 
 unsigned char* sub_0000000141295EE0(void* pUnused, const Sub_141292CF0& tValue, unsigned char* pTarget);   // 0x0000000141295EE0
 
-struct Message_141293BC0;
+struct Object;
 
-extern Message_141293BC0* g_0000000141E103B0;   // 0x0000000141E103B0
+extern Object* g_0000000141E103B0;   // 0x0000000141E103B0
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_141293BC0
+struct Object
 {
     void* pVtbl;
     Metadata_141293BC0 tMetadata;   // 0x08
@@ -154,7 +154,7 @@ struct Message_141293BC0
 };
 
 // 0x0000000141293BC0
-unsigned char* Message_141293BC0::Serialize(unsigned char* pTarget)
+unsigned char* Object::Serialize(unsigned char* pTarget)
 {
     if (nHasBits & 1)
         pTarget = sub_0000000141295EE0((void*)1, *(const Sub_141292CF0*)(pSub ? pSub : g_0000000141E103B0->pSub), pTarget);

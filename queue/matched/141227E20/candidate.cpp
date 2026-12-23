@@ -88,7 +88,7 @@ struct IMessage;
 unsigned char* sub_0000000141228220(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x0000000141228220
 
 struct Message_141227E20;
-extern Message_141227E20* g_0000000141E0FFA8;   // 0x0000000141E0FFA8
+extern Message_141227E20* TitleIconContentHandle_default_instance_;   // 0x0000000141E0FFA8
 // iblis: differs this is the message's default instance; the field reads need its type
 
 struct Message_141227E20
@@ -107,7 +107,7 @@ struct Message_141227E20
 
     IMessage* sub() const
     {
-        return pSub ? pSub : g_0000000141E0FFA8->pSub;
+        return pSub ? pSub : TitleIconContentHandle_default_instance_->pSub;
     }
 
     unsigned char* Serialize(unsigned char* pTarget);

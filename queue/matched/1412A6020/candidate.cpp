@@ -264,7 +264,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto();   // 0x
 // the messages' descriptors, reflections, default instances and field offsets
 extern void* MessageId_descriptor_;   // 0x0000000141F67CE8
 extern void* MessageId_reflection_;   // 0x0000000141F67CF8
-extern void* g_0000000141DDCE70;   // 0x0000000141E10490
+extern void* g_0000000141E10490;   // 0x0000000141E10490
 extern const int g_000000014174A138[];   // 0x000000014174A138
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
@@ -279,7 +279,7 @@ void sub_00000001412A6020()
     void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));
     if (pMemory)
         MessageId_reflection_ = new (pMemory) GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)MessageId_descriptor_, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_000000014174A138, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)MessageId_descriptor_, (Message_140712050* const&)g_0000000141E10490, (const int*)g_000000014174A138, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x28);
     else
         MessageId_reflection_ = nullptr;

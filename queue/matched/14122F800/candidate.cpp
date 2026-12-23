@@ -271,7 +271,7 @@ struct IConnection_14122F800
 };
 struct IMessage_14122F800;
 
-extern void* g_00000001417EA208[];   // 0x00000001417EA208
+extern const char g_00000001417EA208[];   // 0x00000001417EA208
 // iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
@@ -302,7 +302,7 @@ struct Message_14126D680
     RepeatedField_14122F800 tField90;               // 0x90
     char unk0xA8[0x28];
 
-    __forceinline Message_14126D680() : pVtbl(g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
+    __forceinline Message_14126D680() : pVtbl((void**)g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
     ~Message_14126D680();   // 0x000000014126D6F0
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
@@ -320,7 +320,7 @@ struct EventSinkHolder
     IRpcClient_14122F800* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
+extern char g_0000000141EBC6B0[];   // 0x0000000141EBC6B0
 // iblis: differs the static-object constructors see it as bytes
 
 // Calls method 13 of the service: sends the request to nConnection and keeps the callback for the response. Without a
@@ -350,7 +350,7 @@ void sub_000000014122F800(unsigned int nConnection, const String_14120A9B0& sTar
     unsigned int nToken = sub_000000014114D710(pResponses, reinterpret_cast<ResponseHandler_14120A9B0*>(pHandler));
     Message_14126D680 tHeader;
     tHeader.SetToken(nToken);
-    if (Compare_14122F800(sTarget, g_0000000141EBC6B0) != 0)
+    if (Compare_14122F800(sTarget, (*(String_14120A9B0*)g_0000000141EBC6B0)) != 0)
         sub_0000000141164D00(&tHeader, sTarget);
     g_0000000141EBC5B8.pSink->Send(0x90F1F83D, 13, nTo, &tHeader, pRequest);
 }

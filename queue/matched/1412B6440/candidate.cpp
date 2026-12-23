@@ -259,7 +259,7 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification
 // the message's descriptor, reflection, default instance and field offsets
 extern void* NotificationReceivedNotification_descriptor_;   // 0x0000000141F67DF0
 extern void* NotificationReceivedNotification_reflection_;   // 0x0000000141F67E00
-extern void* g_0000000141DDCE70;   // 0x0000000141E104F8
+extern void* g_0000000141E104F8;   // 0x0000000141E104F8
 extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -272,6 +272,6 @@ void sub_00000001412B6440()
     GOOGLE_CHECK(file != NULL);
     NotificationReceivedNotification_descriptor_ = (void*)file->message_type(0);
     NotificationReceivedNotification_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)NotificationReceivedNotification_descriptor_, (Message_140712050* const&)g_0000000141DDCE70, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)NotificationReceivedNotification_descriptor_, (Message_140712050* const&)g_0000000141E104F8, (const int*)g_0000000141749CD4, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x30);
 }

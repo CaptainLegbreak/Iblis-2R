@@ -14,7 +14,7 @@ struct Message
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 extern Message* ReceivedInvitationRemovedNotification_default_instance_;   // 0x0000000141E0FDD8
 extern char g_00000001417DB530[];   // 0x00000001417DB530
-extern char g_000000014176C5F0[];   // 0x000000014176C5F0
+extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // 0x00000001411FD700
 void sub_00000001411FD700(Message* pThis)
@@ -30,5 +30,5 @@ void sub_00000001411FD700(Message* pThis)
             pThis->pSecond->Destroy(1);
     }
     sub_0000000140A7CCF0(&pThis->pMetadata);
-    pThis->pVtbl = g_000000014176C5F0;
+    pThis->pVtbl = (char*)g_000000014176C5F0;
 }

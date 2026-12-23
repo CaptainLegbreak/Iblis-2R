@@ -170,7 +170,8 @@ struct Message_00000001411C5AE0
 };
 static const char* const s_marker_00000001411C5AE0 = "Message_00000001411C5AE0::MergeFrom(";   // 0x00000001411C5AE0
 
-extern void* default_instance_;   // 0x0000000141E0FF70
+struct Message141222990;
+extern Message141222990* BatchUnsubscribeRequest_default_instance_;   // 0x0000000141E0FF70
 // iblis: differs the shared default-instance global is viewed as the +0x18 pointer field for this MergeFrom
 
 struct Default_0000000141E0FF70
@@ -204,7 +205,7 @@ void Message_00000001412227F0::MergeFrom(const Message_00000001412227F0& from)
     {
         if (from.has_18())
         {
-            reinterpret_cast<Message_00000001411C5AE0*>(sub_00000001410E8580(this))->MergeFrom(*reinterpret_cast<Message_00000001411C5AE0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141E0FF70*>(default_instance_)->f_18));
+            reinterpret_cast<Message_00000001411C5AE0*>(sub_00000001410E8580(this))->MergeFrom(*reinterpret_cast<Message_00000001411C5AE0*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141E0FF70*>((void*)BatchUnsubscribeRequest_default_instance_)->f_18));
         }
         if (from.has_38())
         {
