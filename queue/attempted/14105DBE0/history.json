@@ -1,18 +1,22 @@
-[
- {
-  "va": "0x000000014105DBE0",
-  "chat": "2r-twin2",
-  "contributor": "claude",
-  "reason": "14105DBE0 not matched: candidate is 1101 bytes / 248 instructions like the target (same size/count), differing in compiler register picks/prologue frame layout (push r15 vs spilled pTrack, hoisted zero) and pEnc derivation; scalar-tail auto-unroll blocks zero hoist variants.",
-  "released": "2026-12-23T13:20:38Z",
-  "attempts": 1,
-  "tries": [
-   {
-    "time": "2026-12-23 05:20:38",
-    "status": "DIFF",
-    "distance": null,
-    "first_problem": "sub_000000014105DBE0: 1101 bytes / 248 instructions; prologue differs (ours push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520), matcher stops at __security_cookie relocation offset"
-   }
-  ]
- }
-]
+{
+ "va": "0x000000014105DBE0",
+ "chat": "2r-twin2",
+ "contributor": "claude",
+ "reason": "14105DBE0 not matched: 1101 bytes / 248 instructions like target, prologue/register allocation differs (push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520); r15/zero/pEnc variants grow size or do not force r15.",
+ "released": "2026-12-23T14:05:00Z",
+ "attempts": 2,
+ "tries": [
+  {
+   "time": "2026-12-23 05:20:38",
+   "status": "DIFF",
+   "distance": null,
+   "first_problem": "sub_000000014105DBE0: 1101 bytes / 248 instructions; prologue differs (ours push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520), matcher stops at __security_cookie relocation offset"
+  },
+  {
+   "time": "2026-12-23 06:05:00",
+   "status": "DIFF",
+   "distance": null,
+   "first_problem": "sub_000000014105DBE0: 1101 bytes / 248 instructions; prologue differs (ours push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520), matcher stops at __security_cookie relocation offset; r15/zero/pEnc variants reverted (size grew or did not force r15)"
+  }
+ ]
+}

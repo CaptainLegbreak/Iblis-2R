@@ -4,5 +4,11 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "sub_000000014105DBE0: 1101 bytes / 248 instructions; prologue differs (ours push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520), matcher stops at __security_cookie relocation offset"
+ },
+ {
+  "time": "2026-12-23 06:05:00",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_000000014105DBE0: 1101 bytes / 248 instructions; prologue differs (ours push rbx,r13 frame 0x528 vs target push rbx,r13,r15 frame 0x520), matcher stops at __security_cookie relocation offset; r15/zero/pEnc variants reverted (size grew or did not force r15)"
  }
 ]
