@@ -1,16 +1,18 @@
-{
- "va": "0x0000000140324790",
- "chat": "2r-twin2",
- "contributor": "claude",
- "reason": "140324790 not matched: first reconstruction is 805 bytes vs 844; guarded static charset-table init, allocator/fill and helper call shapes not exact.",
- "released": "2026-12-23T13:26:37Z",
- "attempts": 1,
- "tries": [
-  {
-   "time": "2026-12-23 05:26:37",
-   "status": "DIFF",
-   "distance": null,
-   "first_problem": "sub_0000000140324790: ours is 805 bytes, the original is 844"
-  }
- ]
-}
+[
+ {
+  "va": "0x0000000140324790",
+  "chat": "2r-twin2",
+  "contributor": "claude",
+  "reason": "140324790 not matched: first reconstruction is 805 bytes vs 844; guarded static charset-table init, allocator/fill and helper call shapes not exact.",
+  "released": "2026-12-23T13:26:37Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 05:26:37",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140324790: ours is 805 bytes, the original is 844"
+   }
+  ]
+ }
+]

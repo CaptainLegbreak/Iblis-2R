@@ -1,38 +1,40 @@
-{
- "va": "0x0000000140B64BB0",
- "chat": "2r-twin2",
- "contributor": "claude",
- "reason": "MSVC register allocation: every source shape that gives the target 0x60 frame (tmp at rsp+0x50, slot at rsp+0x80) and 455 bytes assigns this to rbx and pObj to rbp, producing 94 differing bytes; the target assignment (this rdi, pObj rbx, start rbp, count rsi) only appears with an address-taken found local or an extra pObj null check, which adds instructions absent from the target.",
- "released": "2026-12-23 11:11:27Z",
- "attempts": 4,
- "tries": [
-  {
-   "time": "2026-12-23 03:10:19",
-   "scratch": true,
-   "status": "DIFF",
-   "distance": null,
-   "first_problem": "sub_0000000140B64BB0+0xdd: sub_0000000140B6A0B0 has no address marker; the original uses 0x140b6a0b0. Declare it with a trailing \"// 0x0000000140b6a0b0\""
-  },
-  {
-   "time": "2026-12-23 03:10:31",
-   "scratch": true,
-   "status": "DIFF",
-   "distance": null,
-   "first_problem": "sub_0000000140B64BB0+0xdd: sub_0000000140B6A0B0 has no address marker; the original uses 0x140b6a0b0. Declare it with a trailing \"// 0x0000000140b6a0b0\""
-  },
-  {
-   "time": "2026-12-23 03:10:56",
-   "scratch": true,
-   "status": "DIFF",
-   "distance": 94,
-   "first_problem": "sub_0000000140B64BB0: 94 byte(s) differ, first at +0x2: ours 5c 24 20 56 57 41 57 48 / original 6c 24 20 56 57 41 57 48"
-  },
-  {
-   "time": "2026-12-23 03:11:09",
-   "scratch": true,
-   "status": "DIFF",
-   "distance": 1066,
-   "first_problem": "sub_0000000140B64BB0: ours is 389 bytes, the original is 455"
-  }
- ]
-}
+[
+ {
+  "va": "0x0000000140B64BB0",
+  "chat": "2r-twin2",
+  "contributor": "claude",
+  "reason": "MSVC register allocation: every source shape that gives the target 0x60 frame (tmp at rsp+0x50, slot at rsp+0x80) and 455 bytes assigns this to rbx and pObj to rbp, producing 94 differing bytes; the target assignment (this rdi, pObj rbx, start rbp, count rsi) only appears with an address-taken found local or an extra pObj null check, which adds instructions absent from the target.",
+  "released": "2026-12-23 11:11:27Z",
+  "attempts": 4,
+  "tries": [
+   {
+    "time": "2026-12-23 03:10:19",
+    "scratch": true,
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140B64BB0+0xdd: sub_0000000140B6A0B0 has no address marker; the original uses 0x140b6a0b0. Declare it with a trailing \"// 0x0000000140b6a0b0\""
+   },
+   {
+    "time": "2026-12-23 03:10:31",
+    "scratch": true,
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140B64BB0+0xdd: sub_0000000140B6A0B0 has no address marker; the original uses 0x140b6a0b0. Declare it with a trailing \"// 0x0000000140b6a0b0\""
+   },
+   {
+    "time": "2026-12-23 03:10:56",
+    "scratch": true,
+    "status": "DIFF",
+    "distance": 94,
+    "first_problem": "sub_0000000140B64BB0: 94 byte(s) differ, first at +0x2: ours 5c 24 20 56 57 41 57 48 / original 6c 24 20 56 57 41 57 48"
+   },
+   {
+    "time": "2026-12-23 03:11:09",
+    "scratch": true,
+    "status": "DIFF",
+    "distance": 1066,
+    "first_problem": "sub_0000000140B64BB0: ours is 389 bytes, the original is 455"
+   }
+  ]
+ }
+]
