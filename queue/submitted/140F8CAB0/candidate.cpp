@@ -1,3 +1,4 @@
+// iblis: std:c++17
 #include <emmintrin.h>
 typedef void* (*Alloc_141DE7268)(unsigned long long nSize, unsigned long long nAlignment, int nFlags);
 extern Alloc_141DE7268 g_0000000141DE7268;   // 0x0000000141DE7268
@@ -95,7 +96,8 @@ static __declspec(noinline) void sub_00000001407EED70(Settings_1407EED70* pThis,
 struct Guid
 {
     int nValue;                         // 0x00
-    Guid() : nValue(-1) {}
+    Guid() {}
+    explicit Guid(int nValueIn) : nValue(nValueIn) {}
 };
 
 // One reflected member. Its fluent operators add the next member to the same class and return it.
@@ -110,9 +112,9 @@ struct MemberInfo
     const char* szName;                 // 0x30
     const char* szCategory;             // 0x38
 
-    MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), szName(szNameIn),
-          szCategory(pClassIn ? pClassIn->szCategory : 0)
+    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
+        : pVtbl(g_00000001417320E0), nKind(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+          szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }
 
@@ -124,7 +126,7 @@ struct MemberInfo
     }
 
     template <class T>
-    MemberInfo* Add(const char* szName, void* pValue)
+    __forceinline MemberInfo* Add(const char* szName, void* pValue)
     {
         void* pMemory = AllocateObject(sizeof(T), 8);
         MemberInfo* pMember = pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
@@ -135,7 +137,7 @@ struct MemberInfo
 
 // Adds a class's first member.
 template <class T>
-inline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* pValue)
+__forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* pValue)
 {
     void* pMemory = AllocateObject(sizeof(T), 8);
     MemberInfo* pMember = pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
@@ -162,7 +164,7 @@ struct Storage
 {
     void* pData;                        // 0x00
     ListSizes tSizes;                   // 0x08
-    Storage() : pData(0) {}
+    __forceinline Storage() : pData(0) {}
 };
 
 struct Slot
@@ -187,27 +189,27 @@ struct Traits88
     Storage tList;                      // 0x78
     Storage tStorage;                   // 0x88
 
-    Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
+    __forceinline Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
 };
 
 extern const char g_0000000141755E28[];   // 0x0000000141755E28
 extern long long g_0000000141E0EFD0;   // 0x0000000141E0EFD0
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
-struct ConstantsMemberBase : MemberInfo
+struct Member1Base : MemberInfo
 {
-    ConstantsMemberBase(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
+    __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
         : MemberInfo((int)0x80000013, pClass, szName, pValue, pTraits)
     {
         pVtbl = g_0000000141755E28;
     }
 };
 
-struct ConstantsMember : ConstantsMemberBase
+struct Member1 : Member1Base
 {
     Traits88 tTraits;                    // 0x40
 
-    ConstantsMember(ClassInfo* pClass, const char* szName, void* pValue)
-        : ConstantsMemberBase(pClass, szName, pValue, &tTraits)
+    __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
+        : Member1Base(pClass, szName, pValue, &tTraits)
     {
         tTraits.p48 = &g_0000000141E0EFD0;
     }
@@ -220,6 +222,8 @@ struct Handler
 {
     void* pObject;                      // 0x00
     void* pfnCall;                      // 0x08
+    Handler() {}
+    Handler(const Handler& tOther) { pfnCall = tOther.pfnCall; pObject = tOther.pObject; }
     void Set(void* p, void* pfn) { pfnCall = pfn; pObject = pfn ? p : 0; }
 };
 
@@ -237,32 +241,86 @@ struct Settings
     const char* szCaption;              // 0x58
     void* p60;                          // 0x60
 
-    explicit Settings(const char* szCaptionIn) : nFlags(0), p48(0), n50(0), szCaption(szCaptionIn), p60(0)
+    Settings() : nFlags(0)
     {
-        const __m128i tNone08 = {};
-        _mm_storeu_si128((__m128i*)&tHandler08, tNone08);
-        const __m128i tNone18 = {};
-        _mm_storeu_si128((__m128i*)&tHandler18, tNone18);
-        const __m128i tNone28 = {};
-        _mm_storeu_si128((__m128i*)&tHandler28, tNone28);
-        const __m128i tNone38 = {};
-        _mm_storeu_si128((__m128i*)&tHandler38, tNone38);
-    }
-
-    // The settings of a handler, copied and then joined with others.
-    Settings(const Settings& tOther, void* pfnCall, void* pObject) : nFlags(0)
-    {
-        tHandler08.Set(pObject, pfnCall);
-        tHandler18.Set(0, 0);
-        tHandler28.Set(0, 0);
-        tHandler38.Set(0, 0);
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
         p48 = 0;
         n50 = 0;
-        const __m128i tNone58 = {};
-        _mm_storeu_si128((__m128i*)&szCaption, tNone58);
-        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+        szCaption = 0;
+        p60 = 0;
     }
 
+    explicit Settings(const char* szCaptionIn) : nFlags(0)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = 0;
+        szCaption = szCaptionIn;
+        p60 = 0;
+    }
+
+    // Tells pfnCall of the changes; the object it is called on is none.
+    explicit Settings(void* pfnCall) : nFlags(0)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = 0;
+        szCaption = 0;
+        p60 = 0;
+        tHandler08.Set(sub_00000001403264A0(0), pfnCall);
+    }
+
+    explicit Settings(int n) : nFlags(8)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = n;
+        szCaption = 0;
+        p60 = 0;
+    }
+
+    Settings(const Settings& tOther)
+        : nFlags(tOther.nFlags), tHandler08(tOther.tHandler08), tHandler18(tOther.tHandler18), tHandler28(tOther.tHandler28),
+          tHandler38(tOther.tHandler38), p48(tOther.p48), n50(tOther.n50), szCaption(tOther.szCaption), p60(tOther.p60)
+    {
+    }
+
+
+    // These settings joined with others, as a new object.
+    Settings With(const Settings& tOther) const
+    {
+        Settings tResult(*this);
+        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        return tResult;
+    }
 };
 
 // Registers the class with its reflected members.
@@ -272,8 +330,8 @@ ClassInfo* sub_0000000140F8CAB0(char* pObject)
     ClassInfo* pClass = NewClassInfo();
     pClass->szName = "CProjectSettingsConstants";
     pClass->nSize = 0x78;
-    MemberInfo* pLast = AddFirst<ConstantsMember>(pClass, "Constants", pObject + 0x58);
-    pLast = pLast->Apply(Settings(Settings("Project constants"), (void*)sub_0000000140F8CE00, sub_00000001403264A0(0)));
+    MemberInfo* pLast = AddFirst<Member1>(pClass, "Constants", pObject + 0x58);
+    pLast = pLast->Apply(Settings((void*)sub_0000000140F8CE00).With(Settings("Project constants")));
     pClass->Finish(pObject);
     return pClass;
 }
