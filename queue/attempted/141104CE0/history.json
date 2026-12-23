@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:05:52Z",
+  "released": "2026-12-23 05:16:41Z",
+  "reason": "near: one stack slot (the last callable's capture sits above the info record instead of below)",
+  "compiles": 1,
+  "distance": 1042,
+  "last_problem": "Owner_141104CE0::sub_0000000141104CE0: ours is 5149 bytes, the original is 5107",
+  "best": true
+ }
+]
