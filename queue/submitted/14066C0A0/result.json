@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014066C0A0",
+ "target": "sub_000000014066C0A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ButtonWidget_000000014066C0A0::ButtonWidget_000000014066C0A0"
+ ],
+ "functions_verified": [
+  "0x000000014066C0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b5bcf5690d2317ee6fc6c29a99b0f0e19d41cd910e416ae56380d847a48c296c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:14:21",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": []
+}
