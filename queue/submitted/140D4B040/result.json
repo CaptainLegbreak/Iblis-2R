@@ -1,0 +1,35 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D4B040",
+ "target": "sub_0000000140D4B040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, String_140035890::String_140035890, String_140035890::~String_140035890, Tagged14005F1C0::Get, Validators_1403240D0::Validators_1403240D0, Validators_1403240D0::~Validators_1403240D0, GetValidators, IsValidName, SetDisabled, UpdateChildren"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140D4B040",
+  "0x00000001415B36C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x68",
+  "gave the guard read at +0x77 the registers of the original",
+  "moved the static guard's initialiser inline at +0x89 (54 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d9da13fb6bcc3a4b3ddc6a5ecb1c5da76868c616909974581d6b8a683ce932d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:23:05",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
