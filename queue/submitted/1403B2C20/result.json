@@ -1,0 +1,56 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B2C20",
+ "target": "sub_00000001403B2C20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel"
+ ],
+ "functions_verified": [
+  "0x00000001403B2C20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x106",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x12c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b16bda97c6079da70a1c48cc72ad964ee9cf4465af74ab99d8ae0a55765b088b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:59:02",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:20:48Z",
+   "released": "2026-12-22 12:24:25Z",
+   "reason": "register assignment",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_00000001403B2C20: ours is 320 bytes, the original is 316",
+   "best": true
+  }
+ ]
+}
