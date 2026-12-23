@@ -4739,3 +4739,13 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   (0x1413328C0, `LookupKey`).
 - **A stack slot that a call's result shares with a later temporary**: the callee's body was known to the link. Define it in the unit, static and noinline (0x140F00BB0; open for 0x1414FF840, which needs 0x1414F8C80).
 - A constructor whose arguments go through `Make(const Args&...)` evaluates them in the other order than one with `Make(Args...)` (0x141341930).
+- (2r-l31k, 2026-12-23) **Client missile functions (D2Client/UNIT, 0x140117000..0x140130000) start with the class-id lookup**
+  `test rcx, rcx; jne; xor r14b, r14b; mov edx, 0xffffffff; jmp`: write `unsigned char v; unsigned id; if (!p) { v = 0; id = ~0u; }
+  else { v = p->nDataSet; id = p->dwClassId; }` and pass `(int)id` (0x1401249A0, 0x14012EA30, 0x14012ED00, 0x14012F3B0). A ternary
+  puts the non-null case first; `int` with `-1` gives `lea edx, [rcx-1]`. Exception: where the original loads `mov ebp, 0xffffffff`
+  before the test and passes `mov edx, ebp`, the -1 is reused later (a castId default `p ? p->dwOwnerGUID : -1`): use `int` and -1 there
+  (0x14012F070, 0x1401276C0). The callbacks that take (pMissile, pTarget) need the unused second parameter, or the spills land in the
+  wrong home slots. Getters as early returns (`if (!u || u->dwUnitType != 3) return 0; d = u->pMissileData; if (!d) return 0;`),
+  `SetElapsed(u, Remaining(u))` through a `MissileData(u)` helper, and no `#pragma function(ceilf)` (it stops the jump threading)
+  matched 0x14011F9C0 and 0x1401194D0 from older releases. 0x140130B20's body is inlined at the first failure of the split-missile
+  functions and called at the later ones (0x14012EA30).
