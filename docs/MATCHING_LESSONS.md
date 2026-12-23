@@ -4347,8 +4347,14 @@ Handoff with sources: `docs/handoff/lane14.md`.
 - **A callable whose first word is a tag and whose rest is cleared with it:** `unsigned long long aWords[5]; F() : aWords{} { aWords[0] = 1; }`.
 - **Two zero registers where ours clears with one:** write four pointer members, not an `__m128i`.
 - **`mov r9,[rcx+8]; call r9`:** the function pointer is read from the vtable by hand and then called, not a virtual call.
-- **The thread's slot is read through `_tls_index` and the tool can't fold it** (guard in a loop, or the load moved): the compiler switch /GA gives the image's form directly. It's under review
-  and not on main: `docs/handoff/lane14/application-switch/README.md`. Don't submit anything that needs it before it's accepted.
+- **The thread's slot is read through `_tls_index` and the tool can't fold it** (guard in a loop, or the load moved): `// iblis: tls:exe` on a line of its own compiles the
+  unit with /GA, which gives the image's form directly (0x140132DA0, 0x1400E3490). Only where the unit isn't equal without it: `match.py` checks that in the logged run.
+  - Seven functions in the image read `_tls_index`: five of Microsoft's prebuilt runtime, and 0x1415388F0 and 0x141538DB0, which call through control flow guard's check
+    and so come from an object built with other switches. No other game function reads it, so the line fits any of them.
+  - It isn't a project flag. The link probably folded the index late, after the instructions were ordered: in 12 of 1,315 recorded functions that order shows: with /GA the
+    compiler puts a store ahead of the epoch's offset (0x1406707C0) or picks other registers (0x14053B590). Those stay without the line, and `tools/pgo.py` and
+    `tools/tlssched.py` handle them. A message there that `_Init_thread_epoch` is at a wrong address only means that two instructions are in the other order.
+  - With the line `tools/pgo.py` still moves the initialiser inline, and nothing else: there is no index left to fold (`tools/tls_test.py`).
 
 ## Reload functions down to the last register (2r-n5kt, 2026-12-23)
 

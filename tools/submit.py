@@ -70,6 +70,9 @@ def check(va, queue=None, funcs=None):
         return None, ('%s matches only with dropped arguments nobody has reviewed: %s. Report them (callee, argument counted '
                       'from 0, and this function) for the verifier\'s check; submit once they are in '
                       'build/ltcg_dropped_args.json' % (va, ', '.join('argument %d of %s' % (p, k) for k, p in open_entries)))
+    if last.get('tls') and last.get('tls_unneeded') is not False:
+        return None, ('%s is equal without the line "// iblis: tls:%s" too, or that wasn\'t checked: remove the line and run '
+                      'tools/match.py %s again' % (va, last['tls'], va))
     held = (queue_state() if queue is None else queue).get(va, (None, {}))
     if held[0] in ('submitted', 'matched'):
         return None, '%s is already %s' % (va, held[0])
