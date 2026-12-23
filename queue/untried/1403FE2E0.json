@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:49:24Z",
+  "reason": "area hit with a vector insert and two open callees (0x1403AD930, 0x1403EFEE0)"
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:49:24Z",
+  "reason": "memcpy of a path block and two open callees (0x14026CC80, 0x1403DEA40)"
+ }
+]
