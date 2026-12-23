@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410BEAA0",
+ "target": "sub_00000001410BEAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Dims_1410BE640::Count, Alloc_1410BE640, Init_1410BE640, <lambda_b1fb2b2f95193c5d7eb577464a7c8358>::operator(), <lambda_b1fb2b2f95193c5d7eb577464a7c8358>::<lambda_b1fb2b2f95193c5d7eb577464a7c8358>"
+ ],
+ "functions_verified": [
+  "0x00000001410BEAA0",
+  "0x00000001410DB760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4bb2dcb899e23aa569d3da1a95f5b64f5262ad606744fddd8ca8697b68051ac8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:50:49",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:15:46Z",
+   "released": "2026-12-22 19:17:55Z",
+   "reason": "376 vs 380 bytes: load order of the size product, r10 for argument 6, and the null path's place",
+   "compiles": 58,
+   "distance": 1002,
+   "last_problem": "sub_00000001410BEAA0: ours is 376 bytes, the original is 380",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:29:27Z",
+   "released": "2026-12-23 00:17:03Z",
+   "reason": "380 of 380 bytes, 27 differ, all one thing: before both calls of 1410BE920 the original loads argument 6 into r10 and argument 5 into eax before it stores either; ours loads and stores each through rax. Solved on the way: one null check on the raw block pointer (allocate, if null return empty, then construct) keeps the null branch inline; the element count as n = a[0]; for (i = 0; i < 2; ++i) n *= a[2 - i]; used in two calls gives the hoisted product; a lambda around the body gives the epilogue's restore order. Tried for the arguments: struct, union, float and enum types, by reference, variadic, forceinline wrappers, volatile, barriers, the callee's body in the unit, noexcept, extra parameters. Same pattern in 1410BF060, 1410BF600, 1410BFC40 and 1410BFFD0.",
+   "compiles": 133,
+   "distance": 27,
+   "last_problem": "sub_00000001410BEAA0: 27 byte(s) differ, first at +0x48: ours 48 8b 44 24 78 41 b9 04 / original 4c 8b 54 24 78 41 b9 04",
+   "best": true
+  }
+ ]
+}

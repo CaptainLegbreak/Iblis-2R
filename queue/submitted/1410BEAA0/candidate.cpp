@@ -16,7 +16,24 @@ void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 extern const char g_0000000141756F50[];   // 0x0000000141756F50
-void sub_00000001410DB760(const unsigned char* pSrc, unsigned char* pDst, unsigned int nSize);   // 0x00000001410DB760
+// Maps pixels through a 256-entry table: the first three bytes of each 4-byte pixel go through the table, the fourth
+// (alpha) is copied as is.
+extern unsigned char g_0000000141E0F400[256];   // 0x0000000141E0F400
+
+// 0x00000001410DB760
+static __declspec(noinline) void sub_00000001410DB760(const unsigned char* pSrc, unsigned char* pDst, unsigned int nSize)
+{
+    unsigned char* pEnd = pDst + nSize;
+    for (unsigned char* p = pDst; p < pEnd; p += 4)
+    {
+        const unsigned char* s = pSrc + (p - pDst);
+        p[0] = g_0000000141E0F400[s[0]];
+        p[1] = g_0000000141E0F400[s[1]];
+        p[2] = g_0000000141E0F400[s[2]];
+        p[3] = s[3];
+    }
+}
+
 
 // A reference-counted block with its payload stored inline after the header, aligned to 16 bytes.
 struct Block_1410BE640
@@ -39,13 +56,10 @@ struct Dims_1410BE640
 
     int At(int i) const { return aSize[i]; }
     int Count() const { int n = aSize[0]; for (int i = 0; i < 2; ++i) n *= aSize[2 - i]; return n; }
-    int CountC() const { return aSize[0] * aSize[1] * aSize[2]; }
-    int CountB() const { return aSize[0] * (aSize[1] * aSize[2]); }
 };
 
-struct A5 { int v; };
-struct A6 { void* v; };
 Ref_1410BE640* sub_00000001410BE920(Ref_1410BE640* pResult, const Ref_1410BE640& rSource, const Dims_1410BE640* pDims, int nPixelBytes, int nArg5, void* pArg6);   // 0x00000001410BE920
+// iblis: differs its own body never reads the pixel size and the two values after it, but this caller sets them
 
 inline Block_1410BE640* Alloc_1410BE640(unsigned int nSize)
 {
@@ -61,13 +75,10 @@ inline Block_1410BE640* Init_1410BE640(Block_1410BE640* pBlock, unsigned int nSi
     return pBlock;
 }
 
-struct Holder_1410BE640 { Block_1410BE640* p; bool operator!() const { return p == nullptr; } };
-inline bool Valid(Block_1410BE640* p) { return p ? true : false; }
 // 0x00000001410BEAA0
 Ref_1410BE640* sub_00000001410BEAA0(Ref_1410BE640* pResult, const Ref_1410BE640& rSource, const Dims_1410BE640* pDims, void* pUnused, int nArg5, void* pArg6)
 {
     const long nRefs = rSource.pBlock->nRefs;
-    
     if (nRefs == 1)
     {
         sub_00000001410DB760(rSource.pBlock->pPayload, rSource.pBlock->pPayload, (unsigned int)(pDims->Count() * sizeof(float)));
@@ -100,7 +111,6 @@ Ref_1410BE640* sub_00000001410BEAA0(Ref_1410BE640* pResult, const Ref_1410BE640&
                 sub_00000001407E3030(pBlock, 0);
         }
     }
-L_done:
     return pResult;
     }();
 }
