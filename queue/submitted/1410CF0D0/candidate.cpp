@@ -1,5 +1,3 @@
-#include <xmmintrin.h>
-
 struct Vector2_1410CD970
 {
     float x;
@@ -16,12 +14,8 @@ inline Vector2_1410CD970 operator*(const Vector2_1410CD970& a, float f) { Vector
 struct Vector4_1410CF0D0
 {
     float a[4];
-
     Vector4_1410CF0D0();   // 0x00000001403264A0
-    Vector4_1410CF0D0(float fX, float fY, float fZ, float fW) { __m128 v; v.m128_f32[0] = fX; v.m128_f32[1] = fY; v.m128_f32[2] = fZ; v.m128_f32[3] = fW; _mm_storeu_ps((float*)this, v); }
-    Vector4_1410CF0D0(const Vector2_1410CD970& p, const Vector2_1410CD970& q) { __m128 v; v.m128_f32[0] = p.x; v.m128_f32[1] = p.y; v.m128_f32[2] = q.x; v.m128_f32[3] = q.y; _mm_storeu_ps(a, v); }
-    void Set(float fX, float fY, float fZ, float fW) { __m128 v; v.m128_f32[0] = fX; v.m128_f32[1] = fY; v.m128_f32[2] = fZ; v.m128_f32[3] = fW; _mm_storeu_ps((float*)this, v); }
-    
+    Vector4_1410CF0D0(float fX, float fY, float fZ, float fW) { a[0] = fX; a[1] = fY; a[2] = fZ; a[3] = fW; }
 };
 
 // An axis-aligned box: its centre twice (x, y, x, y) and its half extents twice.
