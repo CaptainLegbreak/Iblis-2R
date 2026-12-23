@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:48:41Z",
+  "released": "2026-12-23 06:40:30Z",
+  "reason": "one place left, +0x5E..+0x75: the flag 'difficulty is chosen' (r14b) is written as a constant (test rcx; je; mov r14b,1; jmp; xor r14b,r14b) in the original; ours either folds the flag into the pointer (r15 kept instead) or computes it (setne)",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_0000000140D36470: ours is 879 bytes, the original is 863",
+  "best": true
+ }
+]
