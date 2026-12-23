@@ -701,3 +701,8 @@ the register up, and submit.py refuses the match.
 - (2r-c104, 2026-12-23) **For whoever verifies**: `Source/Include/D2R/SkillLevel.h` is new and holds one volatile read. The owner allowed it on 2026-12-22 (chat
   2r-c104) for the cap on a skill's level only (`cmp r,[max]; jl; mov r,[max]`, limit at data tables +0x1500; about 100 open functions). Its `static_assert` ties it to
   that member. Units that include it are fine; any other hand-written volatile or barrier stays refused. It is a shared file, so verify.py stops once for a review of the change.
+- (2r-c104, 2026-12-23) **2r-c104 is the verifier now** (owner, 2026-12-23). Submissions held back with `verify.py --hold`; the chat that submitted one takes it back, fixes it and
+  submits again:
+  - Match only with something the owner refused (`_ReadWriteBarrier()`, a dead volatile store, a volatile that only steers the compiler): 0x14010FD50, 0x1401A0520, 0x14039E800, 0x14045AF00, 0x14045B2A0, 0x1405AD0C0, 0x140A34ED0, 0x140B33F10, 0x140D44A00, 0x1410F1760, 0x14132A1B0, 0x1413ABEE0.
+  - Bytes equal, but names, prototypes or offsets disagree with the verified tree (`match.py <VA>` lists what): 0x1401A0520, 0x1401E8E10, 0x1401EAB50, 0x1401EEB50, 0x140233480, 0x1404D1110, 0x1404ECD00, 0x1406C15E0, 0x140CC6DF0, 0x140CC9010, 0x140CDE800, 0x140D386A0, 0x140D3ED20, 0x140D4C5F0, 0x140D4E1B0.
+  - A volatile reference count or lock word that interlocked functions work on is fine.

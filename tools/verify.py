@@ -29,6 +29,8 @@ ap.add_argument('--newest', action='store_true', help='newest VA first (a second
 ap.add_argument('--skip-headers', action='store_true', help='leave Structs.h and build/members.json as they are (regenerating them '
                 'reprobes every verified unit, slow on a machine without the probe cache); another verifier run regenerates them')
 ap.add_argument('--jobs', type=int, default=1, help='compile this many submissions at once')
+ap.add_argument('--hold', nargs='+', default=[], metavar='VA', help='leave these submissions in the queue unjudged this run (say why '
+                'in docs/notes): ones that only match with something the owner refused, or whose chat still has names to fix')
 a = ap.parse_args()
 
 _cfg = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
@@ -67,6 +69,8 @@ s = settings()
 img = Image(s['image'])
 sub = os.path.join(Q, 'submitted')
 todo = [va_key(a.va)] if a.va else sorted(va_key(f) for f in (os.listdir(sub) if os.path.isdir(sub) else []) if os.path.isdir(os.path.join(sub, f)))
+held = {va_key(v) for v in a.hold}
+todo = [v for v in todo if v not in held]
 if not todo:
     if before is None or a.accept_shared_changes:
         json.dump(dict(verifier=s['name'], time=time.strftime('%Y-%m-%d %H:%M:%S'), files=now), open(STATE, 'w'), indent=1)
