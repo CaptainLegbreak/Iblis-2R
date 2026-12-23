@@ -26,6 +26,8 @@ How it works:
 - 19:18, 2r-l25r, `argument`: 0x14132B5D0 argument 1, for 0x1413AB650. It is a tracing channel's write (channel, data, size) with the writing compiled out. The body never touches rdx. None of the six calls sets
   rdx for it: 0x141354F7A, 0x141355120, 0x1413552CD, 0x1413A19C9 and 0x1413AF9CE set r8 and rcx right after a call of 0x14132B4D0, and 0x1413AB794 sets only r8 and rcx after a call of 0x1413A9BB0. No jumps, address uses or
   pointers to it. Not recorded yet: its definition has to declare the argument.
+- 19:55, 2r-l25r, `argument`: 0x14081BDD0 argument 1, for 0x141340DE0 (my source is byte-equal but for the `xor edx, edx`). The recorded definition declares it (`pUnused`) and never reads it. The only two calls are
+  0x141340E26 in 0x141340DE0 and 0x141348473 in 0x1413483B0; both set rcx and r8 right before the call and leave rdx. No jumps, address uses or pointers to it.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
