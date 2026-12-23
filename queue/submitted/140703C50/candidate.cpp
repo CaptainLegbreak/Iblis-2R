@@ -1,4 +1,6 @@
 // iblis: std:c++17
+// non-original: a member held in a one-field class; it only changes how the compiler numbers the loads
+template<class T> struct Held { T v; Held() = default; __forceinline Held(T x) : v(x) {} __forceinline operator T&() { return v; } __forceinline operator const T&() const { return v; } __forceinline T operator->() const { return v; } };
 extern "C" long _InterlockedExchangeAdd(long volatile* pDest, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
 extern "C" void _ReadWriteBarrier();
@@ -56,10 +58,10 @@ public:
     virtual void Slot0();
     virtual void SwapAndPop(unsigned long long nPos);   // +0x08
 
-    unsigned int** ppSparse;                // 0x08
+    Held<unsigned int**> ppSparse;                // 0x08
     char pad10[0x20 - 0x10];
     unsigned int* pPackedBegin;             // 0x20
-    unsigned int* pPackedEnd;               // 0x28
+    Held<unsigned int*> pPackedEnd;               // 0x28
     char pad30[0x38 - 0x30];
     Shared_140703C50* pInstances;           // 0x38
     char pad40[0x68 - 0x40];
