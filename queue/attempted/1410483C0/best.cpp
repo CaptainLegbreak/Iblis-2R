@@ -10,6 +10,18 @@ extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
+// The free hook when one is installed, the default release otherwise.
+// 0x00000001407E3010
+inline void FreeMemory(void* pMemory, int nFlags = 0)
+{
+    if (!pMemory)
+        return;
+    if (g_0000000141DE7278)
+        g_0000000141DE7278(pMemory, nFlags);
+    else
+        sub_00000001407E3030(pMemory, nFlags);
+}
+
 // The allocation hook when one is installed, the default allocator otherwise.
 inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignment, int nFlags = 0)
 {
@@ -123,6 +135,22 @@ struct MemberInfo
     {
     }
 
+    // The same for a member whose settings come right after it.
+    __forceinline MemberInfo(ClassInfo* pClassIn, const char* szNameIn, int nKindIn, bool bList, void* pValueIn)
+    {
+        pVtbl = g_00000001417320E0;
+        pValue = pValueIn;
+        if (bList)
+            nKind = nKindIn | 0x80000000;
+        else
+            nKind = nKindIn;
+        szName = szNameIn;
+        pTraits = this + 1;
+        pClass = pClassIn;
+        tIndex.nValue = -1;
+        szCategory = pClassIn ? pClassIn->szCategory : 0;
+    }
+
     // The same for a member that follows another.
     __forceinline MemberInfo(int nKindIn, bool bList, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
     {
@@ -180,12 +208,17 @@ struct IntMember : MemberInfo
     IntMember(ClassInfo* pClass, const char* szName, void* pValue);   // 0x00000001407EA550
 };
 
+template <class T>
+__forceinline MemberInfo* Create(ClassInfo* const& pClass, const char* const& szName, void* const& pValue)
+{
+    void* pMemory = AllocateObject(sizeof(T), 8);
+    return pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+}
 // Adds a class's first member.
 template <class T>
 __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* pValue)
 {
-    void* pMemory = AllocateObject(sizeof(T), 8);
-    MemberInfo* pMember = pMemory ? new (pMemory) T(pClass, szName, pValue) : 0;
+    MemberInfo* pMember = Create<T>(pClass, szName, pValue);
     pClass->AddMember(pMember);
     return pMember;
 }
@@ -208,8 +241,9 @@ struct ListSizes
 struct Storage
 {
     void* pData;                        // 0x00
-    ListSizes tSizes;                   // 0x08
-    __forceinline Storage() : pData(0) {}
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+    __forceinline Storage() : pData(0), nSize(0), nCapacity(0) {}
 };
 
 struct Slot
@@ -243,7 +277,7 @@ extern long long g_0000000141E0F1D0;   // 0x0000000141E0F1D0
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo((int)0x80000013, pClass, szName, pValue, pTraits)
+        : MemberInfo(pClass, szName, 0x13, true, pValue)
     {
         pVtbl = g_0000000141755E28;
     }
@@ -337,33 +371,68 @@ struct Settings
 };
 
 // Values paired with the names an editor shows for them.
+struct Later {};
 struct Entry
 {
-    void* aValues[2];                   // 0x00
-};
+    const char* szName;                 // 0x00
+    int nValue;                         // 0x08
 
-struct EntryArray
+    Entry(const char* szNameIn, int nValueIn) : szName(szNameIn), nValue(nValueIn) {}
+};
+struct Array_140816520;
+bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
+struct EntryStore
 {
     Entry* pData;                       // 0x00
     unsigned int nSize;                 // 0x08
     unsigned int nCapacity;             // 0x0C
 
-    EntryArray() : pData(0), nSize(0), nCapacity(0) {}
-    __forceinline ~EntryArray()
+    explicit EntryStore(Later) {}
+    EntryStore() : pData(0), nSize(0), nCapacity(0) {}
+    // How much room to make for n elements.
+    static unsigned int Grown(unsigned int n)
+    {
+        if (n == 0)
+            return n + 8;
+        return n + 8 + (n >> 1);
+    }
+    int PushBack(const Entry& tEntry)
+    {
+        unsigned int nIndex = nSize;
+        if (nIndex >= nCapacity)
+        {
+            unsigned int nNeeded = nIndex + 1;
+            unsigned int nNew = Grown(nNeeded);
+            if (nNew < nNeeded)
+                return -1;
+            if (!sub_0000000140816520((Array_140816520*)this, nNew))
+                return -1;
+        }
+        nSize = nIndex + 1;
+        void* pSlot = &pData[nIndex];
+        if (pSlot)
+            new (pSlot) Entry(tEntry);
+        return nIndex;
+    }
+};
+
+// The same, freed with its owner.
+struct EntryArray : EntryStore
+{
+    EntryArray() {}
+    explicit EntryArray(Later t) : EntryStore(t) {}
+    ~EntryArray()
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
-            else
-                sub_00000001407E3030(pData, 0);
+            FreeMemory(pData);
             pData = 0;
         }
     }
 };
 
 // The settings of a number member: its smallest and largest value and the step an editor changes it by.
-struct alignas(16) NumberSettings : Settings
+struct NumberSettings : Settings
 {
     int aLimits[3];                   // 0x68
     EntryArray tEntries;                // 0x78
@@ -375,9 +444,8 @@ struct alignas(16) NumberSettings : Settings
     }
 };
 
-__forceinline MemberInfo* MemberInfo::ApplyHere(const NumberSettings& tOther)
+__forceinline void Join(NumberSettings* pOwn, const NumberSettings& tOther)
 {
-    NumberSettings* pOwn = (NumberSettings*)((char*)this + 0x40);
     if (tOther.nFlags & 4)
         pOwn->aLimits[2] = tOther.aLimits[2];
     if (tOther.nFlags & 1)
@@ -385,6 +453,11 @@ __forceinline MemberInfo* MemberInfo::ApplyHere(const NumberSettings& tOther)
     if (tOther.nFlags & 2)
         pOwn->aLimits[1] = tOther.aLimits[1];
     sub_00000001407EED70((Settings_1407EED70*)pOwn, (const Settings_1407EED70*)&tOther);
+}
+
+__forceinline MemberInfo* MemberInfo::ApplyHere(const NumberSettings& tOther)
+{
+    Join((NumberSettings*)((char*)this + 0x40), tOther);
     return this;
 }
 

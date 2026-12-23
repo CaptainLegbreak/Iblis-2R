@@ -9,5 +9,16 @@
   "distance": 1018,
   "last_problem": "sub_00000001410483C0: ours is 1638 bytes, the original is 1656",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:39:02Z",
+  "released": "2026-12-23 21:05:52Z",
+  "reason": "Same length (1,656), 83 bytes differ. The list member's record needs Storage with three plain members (pData, nSize, nCapacity): that puts its address in r13 as in the original. Left: one spill of r13 comes two instructions early beside the list member's name, and in the settings joined in place (CoordinateFrame) ours writes the flag 4 first, the original last. 45 orders of the constructors, helpers with a null test, empty loops and a 300 s search didn't move either.",
+  "compiles": 9,
+  "distance": 83,
+  "last_problem": "sub_00000001410483C0: 83 byte(s) differ, first at +0x149: ours 4c 89 ac 24 f8 02 00 00 / original c7 46 08 13 00 00 80 48",
+  "best": true
  }
 ]
