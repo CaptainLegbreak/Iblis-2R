@@ -1,0 +1,69 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014038EB80",
+ "target": "ACT5Q5_Callback03_ChangedLevel",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cycle, SUNIT_GetServerUnit, QUESTRECORD_GetQuestState_14038EB80"
+ ],
+ "functions_verified": [
+  "0x000000014036AF00",
+  "0x0000000140377260",
+  "0x000000014038EB80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d3e7821ab51c62e9ce618253afbb273872c0b6fba6ac50f03677ece49cc21c6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:19:14",
+ "contributor": "claude",
+ "chat": "2r-l24p",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 21:58:06",
+   "released": "2026-12-17 21:59:43",
+   "reason": "Normalized454/native451 after two grounded probes and actual helper108/112B independently EQUAL. Strict transitive dependency gate: verified StateDebug367AF0 calls protected-review33F500; did not import/investigate it. Source/evidence preserved.",
+   "compiles": 2,
+   "distance": 1017,
+   "last_problem": "ACT5Q5_Callback03_ChangedLevel: ours is 468 bytes, the original is 451",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:25:22",
+   "released": "2026-12-20 02:37:47",
+   "reason": "source correct (inline QUESTRECORD_GetQuestState reads nQuestFilter before its assert); remaining diff is a tool limit: stripping the 2 assert lea rdx doesn't re-shrink our near jumps, so the loop-alignment nop (+0x13c) lands differently. See NOTES",
+   "compiles": 7,
+   "distance": 1014,
+   "last_problem": "ACT5Q5_Callback03_ChangedLevel: ours is 465 bytes, the original is 451",
+   "best": true
+  }
+ ]
+}

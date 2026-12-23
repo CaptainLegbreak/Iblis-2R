@@ -49,14 +49,14 @@ struct D2QuestDataStrc
     char _unk0x10[0x1];
     unsigned char bNotIntro;                         // +0x11
     char _unk0x12[0x1];
-    unsigned char fLastState;                        // +0x13
-    unsigned char fState;                            // +0x14
+    unsigned char nState;                        // +0x13
+    unsigned char nInitNo;                            // +0x14
     char _unk0x15[0x7];
     unsigned char nStatusFlags;                      // +0x1C
     char _unk0x1D[0x3];
     D2Act5Quest5Strc tQuestDataEx;                   // +0x20
     char _unk0x84[0x26C];
-    int nQuestFilter;                                // +0x2F0
+    int nQuest;                                    // +0x2F0
 };
 
 typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
@@ -68,8 +68,10 @@ D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); //
 void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x0000000140367AF0
 
 int Status(D2GameStrc*,D2UnitStrc*,void*); // 0x000000014038D2D0
+// iblis: differs called back through QUESTUNITITERATE, which passes a third argument; the recorded function doesn't read it
 int Update(D2GameStrc*,D2UnitStrc*,void*); // 0x000000014038D8F0
-inline void Cycle(D2QuestDataStrc* q,unsigned char state){q->fLastState=state;SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,Status);}
+// iblis: differs called back through QUESTUNITITERATE, which passes a third argument; the recorded function doesn't read it
+inline void Cycle(D2QuestDataStrc* q,unsigned char state){q->nState=state;SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,Status);}
 // Returns the head of the unit hash bucket for a unit type and GUID (128 buckets per type), or null for an unknown
 // type. The game keeps the lists in the order players, monsters, objects, items, missiles.
 struct D2UnitStrc;
@@ -165,18 +167,18 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             return;
         }
 
-        if (pQuestData->fState == 2)
+        if (pQuestData->nInitNo == 2)
         {
             D2UnitStrc* pPlayer = pQuestArg->pPlayer;
             D2GameStrc* pGame = pQuestArg->pGame;
             unsigned char** pQuestFlags = (unsigned char**)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
-            if (QUESTRECORD_GetQuestState_14038EB80(pQuestFlags, pQuestData->nQuestFilter, 0))
+            if (QUESTRECORD_GetQuestState_14038EB80(pQuestFlags, pQuestData->nQuest, 0))
             {
                 return;
             }
 
             QUESTS_StateDebug(pQuestData,3);
-            if (pQuestData->fLastState != 1)
+            if (pQuestData->nState != 1)
             {
                 pQuestData->nStatusFlags = 0;
                 Cycle(pQuestData,1);
@@ -189,14 +191,14 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     if (nNewLevel == 120)
     {
         unsigned char bUpdate = 0;
-        if (pQuestData->fLastState < 2 && pQuestData->fState > 2)
+        if (pQuestData->nState < 2 && pQuestData->nInitNo > 2)
         {
             pQuestData->nStatusFlags = 0;
             Cycle(pQuestData,2);
             bUpdate = 1;
         }
 
-        if (pQuestData->fState < 3)
+        if (pQuestData->nInitNo < 3)
         {
             QUESTS_StateDebug(pQuestData,3);
             bUpdate = 1;
