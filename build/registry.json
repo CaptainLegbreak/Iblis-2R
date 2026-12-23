@@ -36027,7 +36027,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 316 unit(s)",
+"source": "declarations in 323 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38150": {
@@ -75837,7 +75837,7 @@
 "0x0000000142068548": {
 "name": "g_0000000142068548",
 "proto": "float",
-"source": "declarations in 46 unit(s)",
+"source": "declarations in 47 unit(s)",
 "text": "extern float g_0000000142068548;"
 },
 "0x0000000142068590": {
@@ -123653,7 +123653,7 @@
 "0x00000001403C8020": {
 "name": "sub_00000001403C8020",
 "proto": "int(D2GameStrc*,Unit*,Unit*,Event_1403C7F40*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "int sub_00000001403C8020(D2GameStrc* pGame, Unit* pUnit, Unit* pTarget, Event_1403C7F40* pEvent);"
 },
 "0x00000001403C83D0": {
@@ -129163,6 +129163,12 @@
 "proto": "int(D2AuraCallbackStrc*,D2UnitStrc*)",
 "source": "definition in 0x0000000140457B80",
 "text": "int sub_0000000140457B80(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pTarget);"
+},
+"0x0000000140459340": {
+"name": "sub_0000000140459340",
+"proto": "int(SkillAndLevel const*,D2GameStrc*,int,Unit*,Unit*,void*,unsigned int,int,int,void*,int(*)(D2GameStrc*,int,Unit*,Unit*,void*,unsigned int,int,int,void*))",
+"source": "definition in 0x0000000140459340",
+"text": "int sub_0000000140459340(const SkillAndLevel* pSkill, D2GameStrc* pGame, int nType, Unit* pUnit, Unit* pTarget, void* pContext, unsigned int nStat, int nArg7, int nArg8, void* pArg9, EventCallback pfCallback);"
 },
 "0x0000000140459500": {
 "name": "sub_0000000140459500",
@@ -243940,33 +243946,39 @@
 },
 "0x000000014102BC70": {
 "name": "sub_000000014102BC70",
-"proto": "void(Shape_14101F060 const*,Position_14101F060 const*,float,Nearest_14101F060*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102BC70(const Shape_14101F060* pShape, const Position_14101F060* pPoint, float fRadius, Nearest_14101F060* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Point_141032800*)",
+"source": "definition in 0x000000014102BC70",
+"text": "void sub_000000014102BC70(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Point_141032800* pSink);"
 },
 "0x000000014102C0E0": {
 "name": "sub_000000014102C0E0",
-"proto": "void(Shape_14101F220 const*,Position_14101F220 const*,float,Nearest_14101F220*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102C0E0(const Shape_14101F220* pShape, const Position_14101F220* pPoint, float fRadius, Nearest_14101F220* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Object_141032740*)",
+"source": "definition in 0x000000014102C0E0",
+"text": "void sub_000000014102C0E0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Object_141032740* pSink);"
 },
 "0x000000014102C560": {
 "name": "sub_000000014102C560",
-"proto": "void(Shape_14101F3E0 const*,Position_14101F3E0 const*,float,Nearest_14101F3E0*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102C560(const Shape_14101F3E0* pShape, const Position_14101F3E0* pPoint, float fRadius, Nearest_14101F3E0* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Average_14102C560*)",
+"source": "definition in 0x000000014102C560",
+"text": "void sub_000000014102C560(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Average_14102C560* pSink);"
 },
 "0x000000014102C9C0": {
 "name": "sub_000000014102C9C0",
-"proto": "void(Shape_14101F590 const*,Position_14101F590 const*,float,Nearest_14101F590*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102C9C0(const Shape_14101F590* pShape, const Position_14101F590* pPoint, float fRadius, Nearest_14101F590* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Object_1410326D0*)",
+"source": "definition in 0x000000014102C9C0",
+"text": "void sub_000000014102C9C0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Object_1410326D0* pSink);"
 },
 "0x000000014102CDD0": {
 "name": "sub_000000014102CDD0",
-"proto": "void(Shape_14101F750 const*,Position_14101F750 const*,float,Nearest_14101F750*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102CDD0(const Shape_14101F750* pShape, const Position_14101F750* pPoint, float fRadius, Nearest_14101F750* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Object_141032640*)",
+"source": "definition in 0x000000014102CDD0",
+"text": "void sub_000000014102CDD0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Object_141032640* pSink);"
+},
+"0x000000014102D200": {
+"name": "sub_000000014102D200",
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Object_1410325A0*)",
+"source": "definition in 0x000000014102D200",
+"text": "void sub_000000014102D200(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Object_1410325A0* pSink);"
 },
 "0x000000014102D640": {
 "name": "sub_000000014102D640",
@@ -243976,9 +243988,9 @@
 },
 "0x000000014102DAD0": {
 "name": "sub_000000014102DAD0",
-"proto": "void(Shape_141020650 const*,Position_141020650 const*,float,Nearest_141020650*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102DAD0(const Shape_141020650* pShape, const Position_141020650* pPoint, float fRadius, Nearest_141020650* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Bounds_14102DAD0*)",
+"source": "definition in 0x000000014102DAD0",
+"text": "void sub_000000014102DAD0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Bounds_14102DAD0* pSink);"
 },
 "0x000000014102DF70": {
 "name": "sub_000000014102DF70",
@@ -244147,6 +244159,24 @@
 "proto": "void(Object_141032520*)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141032520(Object_141032520* pObject);"
+},
+"0x00000001410325A0": {
+"name": "sub_00000001410325A0",
+"proto": "void(Object_1410325A0*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001410325A0(Object_1410325A0* pObject);"
+},
+"0x0000000141032640": {
+"name": "sub_0000000141032640",
+"proto": "void(Object_141032640*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_0000000141032640(Object_141032640* pObject);"
+},
+"0x00000001410326D0": {
+"name": "sub_00000001410326D0",
+"proto": "void(Object_1410326D0*)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_00000001410326D0(Object_1410326D0* pObject);"
 },
 "0x0000000141032740": {
 "name": "sub_0000000141032740",
