@@ -41,5 +41,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-19 01:57:54"
+ "verified": "2026-12-19 01:57:54",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:43:51Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }
