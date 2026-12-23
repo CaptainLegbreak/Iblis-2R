@@ -1,0 +1,49 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402CA5D0",
+ "target": "sub_00000001402CA5D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard::Guard, Guard::~Guard, Alloc"
+ ],
+ "functions_verified": [
+  "0x00000001402CA5D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bd051dadcadefcf79c0a5f3f94f490c0133d2f1a18000f769528efe8d8ff2031",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:45:32",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 07:15:16",
+   "released": "2026-12-17 07:19:48",
+   "reason": "167B/6diff scalar stack-load/store temp ECX vsnativeEAX. Plainmemset160 DSEs fullzero; labelled equivalent floatvector initialization restores167. Integerstoreprefix170, member Initialize boundary inert. Four successfulcompiles plus corrected helperidentifier error.",
+   "compiles": 5,
+   "distance": 6,
+   "last_problem": "sub_00000001402CA5D0: 6 byte(s) differ, first at +0x47: ours 4c 24 50 0f 57 c0 0f 11 / original 44 24 50 0f 57 c0 0f 11",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 23:02:51",
+   "released": "2026-12-19 23:06:36",
+   "reason": "FreshactualD2ItemsWorldPreset48 header/naturalpadding+realstandardplacementvalueinit both160/native167; fullmemberdefaults inert. Nativefullzero snapshot DSE remains. No vector/extrauses/paddingfield/temporary-register replay; no helperparity,2newfaithfulbodies.",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_00000001402CA5D0: ours is 160 bytes, the original is 167"
+  }
+ ]
+}
