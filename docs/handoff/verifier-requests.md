@@ -27,6 +27,7 @@ How it works:
 - 22:04, 2r-cx7a, `argument`: 0x1413B2B10 (DNSServiceRegister) arguments 1 (flags), 2 (interface), 5 (domain), 6 (host), 8 (text length), 9 (text) and 10 (the callback), for 0x14138ECD0. The recorded definition leaves them unnamed and writes its own values: edx = 8
   and r8 = edx - 3 before ConnectToServer, the callback by `lea rax` at +0x55; of its stack arguments the body reads only +0x80 (regtype, 4), the port (7) and +0xB8 (the context, 11). The only call is 0x14138EDC7 in
   0x14138ECD0, which writes [rsp+20h], [rsp+38h] (word) and [rsp+58h] alone and sets neither edx nor r8. The source passes 0 and nullptr for them.
+- 23:58, 2r-l31k, `argument`: 0x140097E80 argument 3 (r9), for 0x1401A8090 (and any of its 27 callers). None of the 27 call sites sets r9 (written_in_block over every site, decoded from the function start: set counts rcx 27, rdx 27, r8 27, r9 0); every site sets rcx, edx, r8d and the three byte stack arguments. tools/ltcg.py --scan misses it because r9 is the last register argument and the scan needs a later register set. 0x1400E42B0 (verified) passes its own r9 through, which needs no setup. The source would pass 0.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
