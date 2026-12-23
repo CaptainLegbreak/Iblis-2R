@@ -1,0 +1,66 @@
+extern "C" unsigned long long __cdecl strlen(const char* szText);
+#pragma intrinsic(strlen)
+extern "C" int __cdecl memcmp(const void* pA, const void* pB, unsigned long long nSize);
+
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+
+struct String_140035890
+{
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];               // 0x18
+};
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+
+struct Text_1401ABD70 : String_140035890
+{
+    Text_1401ABD70(const char* pText, unsigned long long nLength) { sub_000000014005CDA0(this, pText, nLength); }
+    ~Text_1401ABD70()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* p = pData;
+            sub_0000000140BB4BD0()->Free(p);
+        }
+    }
+};
+
+inline int Compare_1401ABD70(const char* pA, unsigned long long nA, const char* pB, unsigned long long nB)
+{
+    unsigned long long n = nB >= nA ? nA : nB;
+    if (n != 0)
+    {
+        int nResult = memcmp(pA, pB, n);
+        if (nResult != 0)
+            return nResult;
+    }
+    return (int)(nA - nB);
+}
+
+inline unsigned long long Length_1401ABD70(const char* szText)
+{
+    return *szText ? strlen(szText) : 0;
+}
+const char* sub_0000000140C03BA0();   // 0x0000000140C03BA0
+
+inline bool Equals_1401AB8F0(const String_140035890& tText, const char* szValue)
+{
+    return Compare_1401ABD70(tText.pData, tText.nSize, szValue, Length_1401ABD70(szValue)) == 0;
+}
+
+// True when the setting 0x140C03BA0 is present and reads "true" or "false".
+// 0x00000001401AB8F0
+bool sub_00000001401AB8F0()
+{
+    const char* szValue = sub_0000000140C03BA0();
+    return szValue && (Equals_1401AB8F0(Text_1401ABD70("true", 4), szValue) || Equals_1401AB8F0(Text_1401ABD70("false", 5), szValue));
+}
