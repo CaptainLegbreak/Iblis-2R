@@ -14,7 +14,7 @@ adjustments (LTCG's dropped arguments, home slots, the profile build's guards) g
 code, and are counted apart.
 Compiled units are kept in work/_build and compiled again only when their source, a header or the flags change.
 The output is game code: it never goes into the repository."""
-import argparse, collections, hashlib, json, os, pickle, shutil, struct, sys, tempfile, time
+import argparse, collections, copy, hashlib, json, os, pickle, shutil, struct, sys, tempfile, time
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -84,10 +84,12 @@ class Linker(Comparer):
         if not _KNOWN:                # the tables Comparer reads are the same for every unit
             match.functions = cached_functions
             c = Comparer(img, obj, defs, refs)
-            _KNOWN.append((c.known, c.tls_start, c.starts, {v.split('!')[1]: k + BASE for k, v in img.imports().items()}))
+            _KNOWN.append((dict(vars(c)), {v.split('!')[1]: k + BASE for k, v in img.imports().items()}))
+        # a fresh Comparer without reading its tables again: its empty containers new, its tables shared
+        for k, v in _KNOWN[0][0].items():
+            setattr(self, k, copy.copy(v) if isinstance(v, (dict, list, set)) and not v else v)
         self.img, self.obj, self.defs, self.refs = img, obj, defs, refs
-        self.known, self.tls_start, self.starts, self.slots = _KNOWN[0]
-        self._names, self.done, self.import_bindings, self.notes, self.problems, self.restored = None, {}, {}, [], [], []
+        self.slots = _KNOWN[0][1]
         self.pieces = []          # (address, bytes, what) to write
         self.from_marker = self.own = 0
         self.wrote = set()
@@ -237,8 +239,8 @@ def one(names):
                 try:
                     r = link(n, p, objs[p]) if objs.get(p) else dict(va=n, state='nocompile')
                 except Exception as e:
-                    r = dict(va=n, state='tolerance', why='%s: %s' % (type(e).__name__, str(e)[:120]))
-                r['key'] = key
+                    r = dict(va=n, state='tolerance', error=True, why='%s: %s' % (type(e).__name__, str(e)[:120]))
+                r['key'] = key if not r.get('error') else ''
                 os.makedirs(os.path.dirname(c), exist_ok=True)
                 with open(c + '.%d' % os.getpid(), 'wb') as f:
                     pickle.dump(r, f)
