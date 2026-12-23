@@ -1,8 +1,6 @@
 // iblis: std:c++17
 // Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
 // Returns the service.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -162,19 +160,59 @@ template <class T> struct SharedRef
     }
 };
 
-struct Service_141310F70
+extern const char g_00000001417FAFD0[];   // 0x00000001417FAFD0
+extern const char g_00000001417FB028[];   // 0x00000001417FB028
+// A handle that its own constructor fills in.
+struct Handle_141310F70
+{
+    void* p00;                    // 0x00
+    void* p08;                    // 0x08
+
+    Handle_141310F70();   // 0x0000000141359DA0
+};
+struct ServiceBase_141310F70
 {
     const void* pVtbl;            // 0x00
-    char a08[0x90];
+    Handle_141310F70 tHandle;   // 0x08
 
-    Service_141310F70();   // 0x0000000141359DA0
+    __forceinline ServiceBase_141310F70() : pVtbl(g_00000001417FAFD0) {}
+};
+// Text with its own storage; the top bit of the capacity says that it is not owned.
+struct Name_141310F70
+{
+    char* pData;                  // 0x00
+    unsigned long long nSize;     // 0x08
+    unsigned long long nCapacity; // 0x10
+    char aBuffer[16];             // 0x18
+
+    __forceinline Name_141310F70()
+    {
+        pData = aBuffer;
+        nSize = 0;
+        nCapacity = 0x800000000000000FULL;
+        pData[0] = 0;
+    }
+};
+struct ServiceMid_141310F70 : ServiceBase_141310F70
+{
+    __forceinline ServiceMid_141310F70() { pVtbl = g_00000001417FB028; }
+};
+struct Service_141310F70 : ServiceMid_141310F70
+{
+    bool b18;                     // 0x18
+    int n1C;                      // 0x1C
+    Name_141310F70 t20;        // 0x20
+    Name_141310F70 t48;        // 0x48
+    Name_141310F70 t70;        // 0x70
+
+    __forceinline Service_141310F70() : b18(false), n1C(0) { }
 };
 // The service's control block; its Destroy calls the service's own.
 struct ServiceCount_141310F70 : RefCount_141313C50
 {
     union { Service_141310F70 tObject; };         // 0x10
 
-    ServiceCount_141310F70() : tObject() {}
+    __forceinline ServiceCount_141310F70() : tObject() {}
     void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
     void Destroy() override;   // 0x0000000140087420
     void DeleteThis() override;   // 0x0000000140087400
@@ -273,16 +311,8 @@ struct Registry_141310F70
 Service_141310F70* Registry_141310F70::sub_0000000141310F70()
 {
     SharedRef<Holder_141310F70> tHolder = MakeShared<Holder_141310F70>();
-    tHolder.pObject->tService = MakeShared<Service_141310F70, ServiceCount_141310F70>();
-    {
-        // Non-original, no code: one more use of the constant zero, which settles the register it gets.
-        bool bNone = false;
-        if (tHolder.pRefCount)
-            bNone = tHolder.pObject != nullptr;
-        if (bNone) { _ReadWriteBarrier(); }
-        // Non-original, no code: one more use of the holder, for the order the registers are given out in.
-        if (tHolder.pObject) { _ReadWriteBarrier(); }
-    }
+    Holder_141310F70* pHolder = tHolder.pObject;
+    pHolder->tService = MakeShared<Service_141310F70, ServiceCount_141310F70>();
     tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
     return tHolder.pObject->tService.pObject;
 }
