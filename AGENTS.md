@@ -193,6 +193,9 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   `Source/Include/D2Assert.h` and write `D2_ASSERT(expr);` where those calls are. No `#line`. Most sites have no
   `lea rdx, ""` (LTCG dropped the unused message argument): `match.py` removes that setup itself and says so
   (`LTCG: removed ...`, `build/ltcg_dropped_args.json`); keep the full macro.
+- **A constant 0 for an argument the callee never reads** (reviewed table only): write the 0. `match.py` compiles the unit once more with a number in
+  its place that leaves no trace when its setup is removed, and says so (`LTCG: compiled with 0x2b7e1516 in place of ...`, or a small number, `tools/standin.py`).
+  Don't put a made-up constant in the source to get the order right.
 - **Link-time code generation.** The retail build was compiled with /GL and linked with /LTCG (3,238 LTCG objects in
   its Rich header). `match.py` judges the unit compiled on its own; `match.py --ltcg`
   also shows what /GL and the linker's code generation make of it, as a diagnostic (such a match is not accepted: the

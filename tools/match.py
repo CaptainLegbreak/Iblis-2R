@@ -531,7 +531,8 @@ def equal_without_tls(va, src, img, build):
                 os.remove(x)
 
 
-def run_build(va, src, img, log, build):
+def run_build(va, src, img, log, build, copy=None):
+    """The unit `src` compiled and compared. With `copy`, (an object, records) from tools/standin.py, that object is compared."""
     va = va_key(va)
     err = dry_check(src, va)
     if err:
@@ -541,12 +542,15 @@ def run_build(va, src, img, log, build):
     target = [k for k, v in defs.items() if va_key(v) == va][0]
     wd = os.path.dirname(os.path.abspath(src))
     obj_path = os.path.join(wd, os.path.splitext(os.path.basename(src))[0] + '.obj')
-    if os.path.exists(obj_path):
-        os.remove(obj_path)
-    ok, out = compile_unit(src, obj_path) if build == 'unit' else compile_ltcg(src, obj_path)
-    if not ok:
-        return dict(status='COMPILE_ERROR', problems=[l for l in out.splitlines() if 'error' in l.lower()][:10] or [out[-800:]])
-    obj = Obj(obj_path)
+    if copy:
+        obj = copy[0]
+    else:
+        if os.path.exists(obj_path):
+            os.remove(obj_path)
+        ok, out = compile_unit(src, obj_path) if build == 'unit' else compile_ltcg(src, obj_path)
+        if not ok:
+            return dict(status='COMPILE_ERROR', problems=[l for l in out.splitlines() if 'error' in l.lower()][:10] or [out[-800:]])
+        obj = Obj(obj_path)
     refused = tls_refusal(src, obj)
     if refused:
         return dict(status='REJECTED', problems=[refused])
@@ -729,7 +733,7 @@ def run_build(va, src, img, log, build):
     # a dropped argument that travels on the stack: the retail compiler scheduled the call without its store, so the unit
     # is compiled once more without that parameter (reviewed table only, tools/stackargs.py)
     import stackargs
-    if status == 'DIFF' and build == 'unit' and stackargs.ENABLED:
+    if status == 'DIFF' and build == 'unit' and stackargs.ENABLED and not copy:
         import ltcg
         try:
             o2, s2, recs = stackargs.attempt(src, unit_obj, unit_sym, c.marker_for)
@@ -756,6 +760,28 @@ def run_build(va, src, img, log, build):
                             '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in more)))
                 except Mismatch as e7:
                     problems.append('compiled without %d dropped stack argument(s): %s' % (len(recs), e7))
+    # a constant 0 passed for an argument in a register that LTCG dropped: our compiler's early `xor` moves what is around it,
+    # so the unit is compiled once more with a number there that leaves no trace (reviewed table only, tools/standin.py)
+    import standin
+    # the zeros and what they move come to a few bytes: a source further off than 64 isn't worth the three compiles
+    if status == 'DIFF' and build == 'unit' and standin.ENABLED and not copy and \
+            abs(standin.size(unit_obj, unit_sym) - functions().get(va, {}).get('size', 0)) <= 64:
+        for number in standin.numbers(img.read(int(va, 16) - BASE, functions().get(va, {}).get('size', 0))):
+            try:
+                o2, zeros = standin.attempt(src, unit_obj, unit_sym, c.marker_for, number)
+            except standin.Refused as e:
+                problems.append('with a stand-in for the zeros passed for dropped arguments: not tried, %s' % e)
+                break
+            if o2 is None:
+                break
+            res = run_build(va, src, img, False, build, (o2, zeros))
+            if res['status'] in ('EQUAL', 'INCONSISTENT'):
+                if log:
+                    save_attempt(va, res)
+                return res
+            # the length without the removal says little: the line after the removal does
+            why = [x for x in res['problems'] if 'dropped-argument setup(s) removed' in x] or res['problems'] or [res['status']]
+            problems.append('with the stand-in %#x for the zeros passed for dropped arguments: %s' % (number, why[0]))
     # other marked definitions in the file are compared at their own addresses
     for k, v in defs.items():
         if va_key(v) == va:
@@ -822,6 +848,9 @@ def run_build(va, src, img, log, build):
     if restored:
         c.notes.append('  restored %d D2RLoader-patched range(s): %s' % (len(restored), ', '.join(
             '%s %s (%d B)' % (r['va'], r['kind'], r['length']) for r in restored)))
+    if copy and status == 'EQUAL':
+        c.notes.append('  LTCG: compiled with %#x in place of the 0 passed for %s, and its setup removed' % (copy[1][0]['number'], ', '.join(
+            'arg %d of %s (%d call%s)' % (r['argument'], r['name'], r['zeros'], 's' * (r['zeros'] > 1)) for r in copy[1])))
     if status == 'EQUAL' and unit_opt_label(src):
         c.notes.append('  compiled for size: /O%s from "// iblis: opt:%s" (label opt=O%s)' % (unit_opt_label(src), unit_opt_label(src), unit_opt_label(src)))
     if status == 'EQUAL' and unit_tls_label(src):
@@ -833,7 +862,7 @@ def run_build(va, src, img, log, build):
     if status in ('EQUAL', 'INCONSISTENT'):
         ACCEPTED.update(va=va, obj=obj, sym=obj.symbols[tsym[0]['idx']])
     res = dict(status=status, va=va, target=target, problems=problems, compared=c.notes, functions_verified=verified,
-               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], ltcg_unreviewed=ltcg_unreviewed, pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [],
+               restored=restored, ltcg=ltcg_removed if status == 'EQUAL' else [], ltcg_unreviewed=ltcg_unreviewed, pgo=pgo_changes if status == 'EQUAL' else [], homeslot=homeslot_changes if status == 'EQUAL' else [], standin=copy[1] if copy and status == 'EQUAL' else [],
                imports={k: va_key(v) for k, v in sorted(c.import_bindings.items())} if status == 'EQUAL' else {},
                source_sha256=sha256(src), cl=CFG['toolchain']['cl_version_used'], build=build, std=unit_standard(src) or 'c++14', opt=('O' + unit_opt_label(src)) if unit_opt_label(src) else None, tls=unit_tls_label(src), tls_unneeded=tls_unneeded, time=time.strftime('%Y-%m-%d %H:%M:%S'))
     if log:

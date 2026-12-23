@@ -432,6 +432,20 @@ def _is_nop(ins):
     return ins.mnemonic == 'nop' or (ins.mnemonic == 'xchg' and ins.op_str in ('ax, ax', 'eax, eax'))
 
 
+class _Data:
+    """One entry or byte of a jump table, with what strip() asks of an instruction."""
+    mnemonic, op_str, operands, imm_offset, disp_offset = 'db', '', (), 0, 0
+
+    def __init__(self, address, data):
+        self.address, self.bytes, self.size = address, bytes(data), len(data)
+
+    def group(self, _):
+        return False
+
+    def regs_access(self):
+        return (), ()
+
+
 def strip(obj, fsym, marker_for, drops, hoisted=False):
     """A copy of `obj` with our setup of each dropped argument removed from the function `fsym`. `marker_for(sym)` gives
     a callee symbol's address; `drops` is table(). With `hoisted`, also the setups hoisted_setup() accepts, each record
@@ -444,9 +458,19 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
     # the whole section (with /Gy it is this function, its jump tables and nothing else that is code)
     later = [s['value'] for s in obj.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20 and s['value'] > fsym['value']]
     end = min(later) if later else len(data)
-    insns = list(md.disasm(data[fsym['value']:end], fsym['value']))
-    if not insns or insns[-1].address + insns[-1].size != end:
+    # the function's jump tables follow its code, and their bytes aren't instructions, even where they happen to decode as some: they
+    # are kept as data. A table begins at the first label the code refers to by its offset from the image base further down
+    tables = [obj.symbols[idx]['value'] for off, idx, kind in sec['relocs'] if kind == 'ADDR32NB'
+              and obj.symbols[idx]['sec'] == fsym['sec'] and fsym['value'] <= off < obj.symbols[idx]['value'] < end]
+    code = min(tables) if tables else end
+    insns = list(md.disasm(data[fsym['value']:code], fsym['value']))
+    if not insns or insns[-1].address + insns[-1].size != code:
         return None, []
+    entries = {off for off, idx, kind in sec['relocs'] if kind == 'ADDR32NB' and code <= off < end}
+    at = code
+    while at < end:
+        insns.append(_Data(at, data[at:at + (4 if at in entries else 1)]))
+        at += insns[-1].size
     targets = set()
     for ins in insns:
         if ins.group(capstone.CS_GRP_JUMP) and ins.operands and ins.operands[0].type == x86.X86_OP_IMM \
@@ -729,6 +753,16 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                     or ins.operands[0].type != x86.X86_OP_IMM:
                 continue
             nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
+            o = slot_at[old_slot[old]] - fsym['value']
+            # the padding of a loop this branch passes can only be seen in the image once the branch has its long form
+            # (0x14044EB20): where the image has that form here, with every byte before it equal, it is used
+            b0 = ins.bytes[0]
+            grown = want is not None and old not in short and is_short(ins) and _reaches(nd) and not _reaches(nd + 15) \
+                and want[o:o + (1 if b0 == 0xEB else 2)] == (b'\xe9' if b0 == 0xEB else bytes([0x0F, b0 + 0x10]))
+            if grown:
+                long.add(old)
+                changed = True
+                break
             if not _reaches(nd):
                 if old in short:
                     return None, []
