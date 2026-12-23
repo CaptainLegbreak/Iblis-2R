@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:20:18Z",
+  "released": "2026-12-23 20:18:09Z",
+  "reason": "676 against 692. Every member and call is right; left are the registers (this rbp and the description r14 in the original, the other way round here), a frame 10h bigger and a null test of the new object in the error path that ours folds away. All three are what 0x140A37420's notes say of this library: the original's register allocation still saw an unwind region that the link dropped later. The members set by {} (n520) are a struct of two ints: value-initialized, they are zeroed from eax of their own.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Factory_140A3B5A0::CreateState: ours is 676 bytes, the original is 692",
+  "best": true
+ }
+]
