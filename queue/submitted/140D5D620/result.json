@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5D620",
+ "target": "sub_0000000140D5D620",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::compare_exchange_weak, std::J::?$atomic::?$atomic, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::~RefCount, RefCount::AddUseIfAlive, RefCount::Release, RefCount::RefCount, Inner::Inner, InnerCount::InnerCount, InnerCount::~InnerCount, UInner::?$SharedPtr::?$SharedPtr, UInner::?$SharedPtr::~?$SharedPtr, UInner::?$SharedPtr::Set, Outer::Outer, Outer::~Outer, OuterCount::Storage::Storage, OuterCount::Storage::~Storage, OuterCount::OuterCount, OuterCount::~OuterCount, NewObject, UOuter::?$SharedPtr::?$SharedPtr, UOuter::?$SharedPtr::?$SharedPtr, UOuter::?$SharedPtr::~?$SharedPtr, UOuter::?$SharedPtr::operator=, UOuter::?$SharedPtr::operator=, NewObject, NewObject, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001400784A0",
+  "0x000000014064AC10",
+  "0x0000000140D5D620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d852c2b6f9996f06a61d68d8432fb35f488c562d0990fd4dcf6561e82ce9e4e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:06:13",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
