@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-23 20:18:14Z",
+  "reason": "pm_dx11/pm_dx12 library: not started, its constructors depend on the dropped unwind regions (0x140A37420, 0x140A3B5A0)"
+ }
+]
