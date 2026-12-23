@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:34:57Z",
+  "released": "2026-12-23 19:44:49Z",
+  "reason": "two home slots swapped",
+  "compiles": 7,
+  "distance": 1045,
+  "last_problem": "sub_0000000140437FF0: ours is 538 bytes, the original is 493",
+  "best": true
+ }
+]
