@@ -9,7 +9,8 @@ struct GlobalAllocator_140981BF0
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 
 struct Object_140981BF0;
-void sub_000000014098D5A0(void* pObject);   // 0x000000014098D5A0
+struct Owner_98D5A0;
+void sub_000000014098D5A0(Owner_98D5A0*owner);   // 0x000000014098D5A0
 
 struct PtrArray_140981BF0
 {
@@ -26,7 +27,7 @@ void sub_0000000140981BF0(PtrArray_140981BF0* pArray)
     for (Object_140981BF0** ppIter = pArray->pData; ppIter != ppEnd; ++ppIter)
     {
         if (*ppIter)
-            sub_000000014098D5A0(*ppIter);
+            sub_000000014098D5A0((Owner_98D5A0*)(*ppIter));
     }
     if (pArray->nCapacity >= 0)
     {

@@ -5,12 +5,15 @@ struct Node_A4BAC0
     void* pData;
 };
 
-Node_A4BAC0* Allocate(void* pPool, unsigned long long nSize, unsigned long long nAlign);   // 0x0000000140A3AA20
+struct Arena_140A3AA20
+{
+    void* Allocate(unsigned int nSize, unsigned int nAlign);   // 0x0000000140A3AA20
+};
 
 // 0x0000000140A4BAC0
 void sub_0000000140A4BAC0(char* pThis, void* pData)
 {
-    Node_A4BAC0* pNode = Allocate(pThis + 0x40, 0x10, 8);
+    Node_A4BAC0* pNode = ((Node_A4BAC0*)((Arena_140A3AA20*)(pThis + 0x40))->Allocate(0x10, 8));
     pNode->nType = 0xF;
     pNode->nSize = 0x10;
     pNode->pData = pData;

@@ -29,7 +29,10 @@ struct Resources_1409C1660
 void sub_00000001409C1660(Resources_1409C1660* pResources);   // 0x00000001409C1660
 
 struct Object_1409C94B0;
-void sub_00000001409CA400(Object_1409C94B0* pThis);   // 0x00000001409CA400
+struct Object_1409C94B0
+{
+    ~Object_1409C94B0();   // 0x00000001409CA400
+};
 
 // The common part of the render passes; its destructor is 0x1409CA400.
 struct Pass_1409C5A30
@@ -37,7 +40,7 @@ struct Pass_1409C5A30
     const void* pVtbl;                      // 0x000
     char pad008[0x1C0 - 0x08];
 
-    __forceinline ~Pass_1409C5A30() { sub_00000001409CA400((Object_1409C94B0*)this); }
+    __forceinline ~Pass_1409C5A30() { ((Object_1409C94B0*)this)->~Object_1409C94B0(); }
 };
 
 static __forceinline void ReleaseResource(void*& pResource)

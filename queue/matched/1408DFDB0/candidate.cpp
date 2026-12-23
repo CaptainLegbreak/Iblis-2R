@@ -1,6 +1,8 @@
 void* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs returns the object that 0x14087BF90 releases the entry into
-void sub_000000014087BF90(void* pTarget, void* pData);   // 0x000000014087BF90
+struct Owner_14087BF90;
+struct Item_14087BF90;
+void sub_000000014087BF90(Owner_14087BF90* pOwner, Item_14087BF90* pItem);   // 0x000000014087BF90
 
 struct PointerArray_1408DFDB0
 {
@@ -18,7 +20,7 @@ void sub_00000001408DFDB0(PointerArray_1408DFDB0* pArray)
         if (*ppEntry)
         {
             void* pTarget = sub_000000014085BA30();
-            sub_000000014087BF90(pTarget, *ppEntry);
+            sub_000000014087BF90((Owner_14087BF90*)pTarget, (Item_14087BF90*)(*ppEntry));
         }
     }
     pArray->nCount = 0;

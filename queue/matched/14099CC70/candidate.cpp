@@ -1,7 +1,9 @@
 // 0x000000014099CC70  run a pass over every element with a scratch pool, with the "before" and "after"
 // callbacks called around it
-struct Element_14099CC70
+struct Context_14099C860;
+struct Object_14099C860
 {
+    void Run(Context_14099C860** ppContext, void* pName);   // 0x000000014099C860
     char pad0x00[0x88];
 };
 
@@ -63,11 +65,10 @@ struct Pool_1409560C0
     Pool_1409560C0();   // 0x00000001409560C0
 };
 
-void Run(Element_14099CC70* pElement, Context_14099CC70* pContext, Pool_1409560C0* pPool);   // 0x000000014099C860
 
 struct Owner_14099CC70
 {
-    Element_14099CC70* pData;           // 0x00
+    Object_14099C860* pData;           // 0x00
     unsigned long long nCount;          // 0x08
     char pad0x10[0x348 - 0x10];
     Callable_14099CC70 tBefore;         // 0x348
@@ -79,10 +80,10 @@ void sub_000000014099CC70(Owner_14099CC70* pOwner, Context_14099CC70* pContext)
 {
     if (pOwner->tBefore.Target())
         pOwner->tBefore.Invoke(*pContext);
-    for (Element_14099CC70* pElement = pOwner->pData, *pEnd = pElement + pOwner->nCount; pElement != pEnd; ++pElement)
+    for (Object_14099C860* pElement = pOwner->pData, *pEnd = pElement + pOwner->nCount; pElement != pEnd; ++pElement)
     {
         Pool_1409560C0 tPool;
-        Run(pElement, pContext, &tPool);
+        pElement->Run((Context_14099C860**)pContext, (void*)&tPool);
     }
     if (pOwner->tAfter.Target())
         pOwner->tAfter.Invoke(*pContext);

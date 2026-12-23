@@ -25,7 +25,11 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void Erase(void* p0, void* p1);   // 0x0000000140A2CE50
+struct Node_140A2CE50;
+struct Tree_140A2CE50
+{
+    void Erase(Node_140A2CE50* pNode);   // 0x0000000140A2CE50
+};
 extern const char g_00000001417320E0[];   // 0x00000001417320E0
 
 // Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
@@ -33,7 +37,7 @@ extern const char g_00000001417320E0[];   // 0x00000001417320E0
 // 0x0000000140A201C0
 void* sub_0000000140A201C0(void* pObject, unsigned int nFlags)
 {
-    Erase(reinterpret_cast<char*>(pObject) + 0x50, *reinterpret_cast<void**>(reinterpret_cast<char*>(pObject) + 0x50));
+    ((Tree_140A2CE50*)(reinterpret_cast<char*>(pObject) + 0x50))->Erase((Node_140A2CE50*)(*reinterpret_cast<void**>(reinterpret_cast<char*>(pObject) + 0x50)));
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject) + 0x20) = g_00000001417320E0;
     *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_00000001417320E0;
     if (nFlags & 1)

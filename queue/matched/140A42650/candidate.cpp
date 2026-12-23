@@ -15,7 +15,8 @@ struct Owner
     Listener* pListener;
 };
 
-void sub_0000000140A566E0(void* pItem);   // 0x0000000140A566E0
+struct Owner_140A566E0;
+void sub_0000000140A566E0(Owner_140A566E0* pThis);   // 0x0000000140A566E0
 
 // 0x0000000140A42650
 void sub_0000000140A42650(Owner* pThis, void* pItem)
@@ -23,7 +24,7 @@ void sub_0000000140A42650(Owner* pThis, void* pItem)
     if (pItem)
     {
         Listener* pListener = pThis->pListener;
-        sub_0000000140A566E0(pItem);
+        sub_0000000140A566E0((Owner_140A566E0*)pItem);
         pListener->OnItem(pItem);
     }
 }

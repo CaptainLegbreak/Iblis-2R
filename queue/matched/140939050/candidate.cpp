@@ -24,7 +24,10 @@ struct Object_14093CBB0;
 void sub_000000014093CBB0(Object_14093CBB0* pObject);   // 0x000000014093CBB0
 void sub_00000001407E8880(void* pThis);   // 0x00000001407E8880
 struct Object_1409D1610;
-void sub_00000001409D1610(Object_1409D1610* pThis);   // 0x00000001409D1610
+struct Object_1409D1610
+{
+    ~Object_1409D1610();   // 0x00000001409D1610
+};
 
 extern const char g_000000014175D8A8[];   // 0x000000014175D8A8
 extern const char g_000000014175D7A8[];   // 0x000000014175D7A8
@@ -72,6 +75,6 @@ Object_14093C7B0::~Object_14093C7B0()
         Free_140937710(pBuffer4C0);
         pBuffer4C0 = 0;
     }
-    sub_00000001409D1610((Object_1409D1610*)&pBaseVtbl);
+    ((Object_1409D1610*)&pBaseVtbl)->~Object_1409D1610();
     pVtbl = g_000000014175CFD0;
 }

@@ -97,8 +97,8 @@ struct Value_1409CF150 : ValueBase_1409CF150
     Value_1409CF150(const Value_1409CF150& other) : ValueBase_1409CF150(other), t148(other.t148) {}
 };
 
-struct Object_0000000140933210;
-void sub_0000000140933210(void* pContext, Object_0000000140933210* pObject);   // 0x0000000140933210
+struct Object_140933210;
+void sub_0000000140933210(void* pUnused, Object_140933210* pObject);   // 0x0000000140933210
 
 struct MapNode_1409CF150
 {
@@ -195,7 +195,7 @@ Found:
         return pResult;
     }
 Exists:
-    sub_0000000140933210(nullptr, reinterpret_cast<Object_0000000140933210*>(pNew));
+    sub_0000000140933210(nullptr, reinterpret_cast<Object_140933210*>(pNew));
     pResult->pNode = pExisting;
     pResult->bInserted = false;
     return pResult;

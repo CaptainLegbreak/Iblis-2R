@@ -13,12 +13,12 @@ struct Object_0000000140A2C020
     Inner_0000000140A2C020* pInner;   // 0x30
 };
 
-void sub_0000000140A377A0(Object_0000000140A2C020* pThis);   // 0x0000000140A377A0
+void sub_0000000140A377A0(char* pThis);   // 0x0000000140A377A0
 
 // 0x0000000140A2C020
 void sub_0000000140A2C020(void* pBase, int nA, int nB, int nC)
 {
     Object_0000000140A2C020* pThis = (Object_0000000140A2C020*)((char*)pBase - 0x20);
-    sub_0000000140A377A0(pThis);
+    sub_0000000140A377A0((char*)pThis);
     pThis->pInner->Handle(nA, nB, nC);
 }

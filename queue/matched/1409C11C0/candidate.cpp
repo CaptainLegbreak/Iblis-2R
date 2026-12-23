@@ -100,8 +100,8 @@ struct Value_1409C11C0 : ValueBase_1409C11C0
     }
 };
 
-struct Object_0000000140933190;
-void sub_0000000140933190(void* pContext, Object_0000000140933190* pObject);   // 0x0000000140933190
+struct Object_140933190;
+void sub_0000000140933190(void* pUnused, Object_140933190* pObject);   // 0x0000000140933190
 
 struct MapNode_1409C11C0
 {
@@ -198,7 +198,7 @@ Found:
         return pResult;
     }
 Exists:
-    sub_0000000140933190(nullptr, reinterpret_cast<Object_0000000140933190*>(pNew));
+    sub_0000000140933190(nullptr, reinterpret_cast<Object_140933190*>(pNew));
     pResult->pNode = pExisting;
     pResult->bInserted = false;
     return pResult;

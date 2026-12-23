@@ -22,8 +22,8 @@ struct Table_1409C15A0
 };
 
 struct Entry_1402C9FC0;
-struct List_1402C9FC0;
-void sub_00000001402CA6E0(List_1402C9FC0* pList, Entry_1402C9FC0* const* ppEntry);   // 0x00000001402CA6E0
+struct Array_1402CA6E0;
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 struct Instance_1415BB0D0;
 Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
@@ -71,7 +71,7 @@ struct Pools_1409C58D0 : Base_1409CA100
         for (int j = 0; j < 4; ++j) {
             Interface_141D0B640* pService = g_0000000141D0B640;
             pService->CreateHandle(reinterpret_cast<char*>(sub_000000014085BA30()) + 0x1E0, &pHandle);
-            sub_00000001402CA6E0(reinterpret_cast<List_1402C9FC0*>(&aPools[nIndex]), &pHandle);
+            sub_00000001402CA6E0(reinterpret_cast<Array_1402CA6E0*>(&aPools[nIndex]), *(void*const*)(&pHandle));
         }
     }
 };

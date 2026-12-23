@@ -1,5 +1,5 @@
-struct Object_0000000140933210;
-void sub_0000000140933210(void* pContext, Object_0000000140933210* pObject);   // 0x0000000140933210
+struct Object_140933210;
+void sub_0000000140933210(void* pUnused, Object_140933210* pObject);   // 0x0000000140933210
 
 struct RBNode_140820CD0
 {
@@ -116,7 +116,7 @@ RBNode_140820CD0* sub_00000001409CEFA0(RBTree_1409CEFA0* pTree, RBNode_140820CD0
     }
     if (pZ->nColor == 1)
         sub_0000000140820CD0(&pTree->pRoot, pX, pXParent);
-    sub_0000000140933210(nullptr, reinterpret_cast<Object_0000000140933210*>(pZ));
+    sub_0000000140933210(nullptr, reinterpret_cast<Object_140933210*>(pZ));
     --pTree->nCount;
     return pNext;
 }

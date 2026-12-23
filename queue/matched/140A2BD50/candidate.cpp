@@ -17,18 +17,18 @@ public:
     virtual void Set(int nA, int nB, int nC, int nD, int nE);   // +0x68
 };
 
-struct sub_0000000140A2BD50_Base
+struct Owner_140A38590
 {
     char aUnk00[0x30];
     sub_0000000140A2BD50_Device* pDevice;   // 0x30
 };
 
-void sub_0000000140A38590(sub_0000000140A2BD50_Base* pBase);   // 0x0000000140A38590
+void sub_0000000140A38590(Owner_140A38590* pOwner);   // 0x0000000140A38590
 
 // 0x0000000140A2BD50
 void sub_0000000140A2BD50(char* pInterface, sub_0000000140A2BD50_Rect* pRect)
 {
-    sub_0000000140A2BD50_Base* pThis = reinterpret_cast<sub_0000000140A2BD50_Base*>(pInterface - 0x20);
+    Owner_140A38590* pThis = reinterpret_cast<Owner_140A38590*>(pInterface - 0x20);
     sub_0000000140A38590(pThis);
     pThis->pDevice->Set(pRect->nA, pRect->nB, pRect->nC, pRect->nD, pRect->nE);
 }

@@ -8,12 +8,12 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Entry_140A3D6F0
+struct Element_140A565B0
 {
     char aData[0x28];
 };
 
-void sub_0000000140A565B0(Entry_140A3D6F0* pBegin, Entry_140A3D6F0* pEnd);   // 0x0000000140A565B0
+void sub_0000000140A565B0(Element_140A565B0* pBegin, Element_140A565B0* pEnd);   // 0x0000000140A565B0
 
 struct Buffer_140A3D6F0
 {
@@ -38,7 +38,7 @@ void sub_0000000140A3D6F0(Object_140A3D6F0* pObject)
         sub_0000000140BB4BD0()->Free(pMemory);
         pObject->tExtra.pData = 0;
     }
-    Entry_140A3D6F0* pEntries = static_cast<Entry_140A3D6F0*>(pObject->tEntries.pData);
+    Element_140A565B0* pEntries = static_cast<Element_140A565B0*>(pObject->tEntries.pData);
     sub_0000000140A565B0(pEntries, pEntries + pObject->tEntries.nCount);
     if (pObject->tEntries.nCapacity >= 0)
     {

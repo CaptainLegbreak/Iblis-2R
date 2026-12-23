@@ -1,16 +1,16 @@
 // Move constructor: copies the plain fields, starts the array at +0x28 empty and moves the other's array into it,
 // then copies the trailing flag byte.
-struct Array_140956050;
-void sub_000000014024D5D0(Array_140956050* pThis, Array_140956050* pOther);   // 0x000000014024D5D0
+struct Array_14024D5D0;
+void sub_000000014024D5D0(Array_14024D5D0* pThis, Array_14024D5D0* pOther);   // 0x000000014024D5D0
 
-struct Array_140956050
+struct Array_14024D5D0
 {
     void* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bInline : 1;
 
-    void ConstructFrom(Array_140956050* pOther)
+    void ConstructFrom(Array_14024D5D0* pOther)
     {
         pData = nullptr;
         nSize = 0;
@@ -29,7 +29,7 @@ struct Obj_140956050
     int n18;                                // 0x18
     int n1C;                                // 0x1C
     bool b20;                               // 0x20
-    Array_140956050 tArray;                 // 0x28
+    Array_14024D5D0 tArray;                 // 0x28
     bool b40;                               // 0x40
 };
 

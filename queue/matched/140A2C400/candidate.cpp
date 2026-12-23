@@ -13,16 +13,16 @@ struct Rect_140A2C400
     int nBottom;
 };
 
-struct View_140A2C400
+struct Owner_140A38AC0
 {
     char pad0[0x30];
     Renderer_140A2C400* pRenderer;   // 0x30
 };
 
-void sub_0000000140A38AC0(View_140A2C400* pView);   // 0x0000000140A38AC0
+void sub_0000000140A38AC0(Owner_140A38AC0* pOwner);   // 0x0000000140A38AC0
 
 // 0x0000000140A2C400
-int sub_0000000140A2C400(View_140A2C400* pView, Rect_140A2C400* pRect)
+int sub_0000000140A2C400(Owner_140A38AC0* pView, Rect_140A2C400* pRect)
 {
     sub_0000000140A38AC0(pView);
     Renderer_140A2C400* pRenderer = pView->pRenderer;

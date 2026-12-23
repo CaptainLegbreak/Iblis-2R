@@ -1,4 +1,4 @@
-struct Chunk_140A16EB0
+struct Node_140A17580
 {
     void* p00;                          // 0x00
     void* p08;                          // 0x08
@@ -10,14 +10,15 @@ struct Chunk_140A16EB0
     void* pTag;                         // 0x38
 };
 
-struct Pool_140A16EB0
+struct Pool_140A17580
 {
+    Node_140A17580* NewNode(Node_140A17580** ppFirstFree, Node_140A17580** ppLastFree, void* pOwner);   // 0x0000000140A17580
     virtual void Slot0();
     virtual bool AllocateBlock(void** ppMemory, void** ppTag, unsigned long long nElements);
 
     char aPad08[0x58 - 0x08];
-    Chunk_140A16EB0* pHead;             // 0x58
-    Chunk_140A16EB0* pTail;             // 0x60
+    Node_140A17580* pHead;             // 0x58
+    Node_140A17580* pTail;             // 0x60
     char aPad68[0x78 - 0x68];
     unsigned int nElementSize;          // 0x78
     unsigned int nMinElements;          // 0x7C
@@ -27,12 +28,11 @@ struct Pool_140A16EB0
     int nFailures;                      // 0xA8
 };
 
-Chunk_140A16EB0* NewNode(Pool_140A16EB0* pPool, Chunk_140A16EB0** ppHead, Chunk_140A16EB0** ppTail, void* pMemory);   // 0x0000000140A17580
 
 // Adds a chunk big enough for nBytes (at least the pool's minimum element count) and returns it, or null when the
 // block could not be had.
 // 0x0000000140A16EB0
-Chunk_140A16EB0* sub_0000000140A16EB0(Pool_140A16EB0* pPool, unsigned long long nBytes)
+Node_140A17580* sub_0000000140A16EB0(Pool_140A17580* pPool, unsigned long long nBytes)
 {
     unsigned long long nElements = nBytes / pPool->nElementSize;
     if (nElements * pPool->nElementSize < nBytes)
@@ -47,7 +47,7 @@ Chunk_140A16EB0* sub_0000000140A16EB0(Pool_140A16EB0* pPool, unsigned long long 
         ++pPool->nFailures;
         return nullptr;
     }
-    Chunk_140A16EB0* pChunk = NewNode(pPool, &pPool->pHead, &pPool->pTail, pMemory);
+    Node_140A17580* pChunk = pPool->NewNode(&pPool->pHead, &pPool->pTail, pMemory);
     pChunk->p08 = nullptr;
     pChunk->p10 = nullptr;
     pChunk->nElements = nMin;

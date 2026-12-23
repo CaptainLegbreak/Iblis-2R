@@ -6,18 +6,18 @@ struct sub_00000001408C5E00_Block
     unsigned long long aWords[8];
 };
 
-struct sub_00000001408C5E00_Tail
+struct sub_00000001408C5CF0_Tail
 {
     char aData[8];
 };
 
-void WideString_00000001408C1080(sub_00000001408C5E00_Tail* pDest, const sub_00000001408C5E00_Tail* pSource);   // 0x00000001408C1080
+void WideString_00000001408C1080(sub_00000001408C5CF0_Tail* pDest, const sub_00000001408C5CF0_Tail* pSource);   // 0x00000001408C1080
 
 struct sub_00000001408C5E00_Object
 {
     void* pVtbl;                          // 0x00
     sub_00000001408C5E00_Block tBlock;        // 0x08
-    sub_00000001408C5E00_Tail tTail;          // 0x48
+    sub_00000001408C5CF0_Tail tTail;          // 0x48
 };
 
 // 0x00000001408C5E00

@@ -34,12 +34,12 @@ struct Owner_140A0D590
     FT_Long* pValues;           // 0x228
 };
 
-struct Object_140A0D450;
-int sub_0000000140A0D300(Object_140A0D450* pObject);   // 0x0000000140A0D300
+struct TT_ExecContextRec_140A0D300;
+FT_Long sub_0000000140A0D300(TT_ExecContextRec_140A0D300* exc);   // 0x0000000140A0D300
 
 // 0x0000000140A0D590
 void sub_0000000140A0D590(Owner_140A0D590* pThis, unsigned int nIndex, FT_Long nDelta)
 {
-    FT_Long nScale = sub_0000000140A0D300(reinterpret_cast<Object_140A0D450*>(pThis));
+    FT_Long nScale = sub_0000000140A0D300(reinterpret_cast<TT_ExecContextRec_140A0D300*>(pThis));
     pThis->pValues[nIndex] += FT_DivFix_140A0D590(nDelta, nScale);
 }

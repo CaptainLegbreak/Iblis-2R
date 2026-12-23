@@ -1,4 +1,5 @@
-void sub_0000000140A15F10(void* a1, int a2, void* a3);   // 0x0000000140A15F10
+struct Registry_140A15F10;
+void sub_0000000140A15F10(Registry_140A15F10* pThis,int nId,void* pPayload);   // 0x0000000140A15F10
 
 struct List_00000001409C4B30
 {
@@ -29,7 +30,7 @@ void sub_00000001409C4B30(Owner_00000001409C4B30* pOwner, Context_00000001409C4B
         for (void** p = list.pData, ** pEnd = list.pData + list.nCount; p != pEnd; ++p)
         {
             if (*p)
-                sub_0000000140A15F10(pContext->registry, 0xB, *p);
+                sub_0000000140A15F10((Registry_140A15F10*)pContext->registry, 0xB, *p);
         }
         list.nCount = 0;
     }

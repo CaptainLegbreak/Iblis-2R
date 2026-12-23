@@ -9,11 +9,11 @@ typedef void (*FreeHook_140953D80)(void* pObject, int nFlags);
 extern FreeHook_140953D80 g_0000000141DE7278;         // 0x0000000141DE7278
 void sub_00000001407E3030(void**);   // 0x00000001407E3030
 
-struct Service_140953D80;
-int* sub_0000000140F058C0(Service_140953D80* pService, int* pIndex, const void* pKey);       // 0x0000000140F058C0
-bool sub_0000000140F059B0(Service_140953D80* pService, int nIndex, int nMode, void* pExtra); // 0x0000000140F059B0
+struct Service_140953B10;
+int* sub_0000000140F058C0(Service_140953B10* pService, int* pIndex, const void* pKey);   // 0x0000000140F058C0
+bool sub_0000000140F059B0(Service_140953B10* pService, int nIndex, int nMode, void* pExtra); // 0x0000000140F059B0
 
-struct Service_140953D80
+struct Service_140953B10
 {
     virtual void Destruct(int nFlags);
     long volatile nRefs; // 0x08
@@ -21,8 +21,8 @@ struct Service_140953D80
 
 struct ServiceRef_140953D80
 {
-    Service_140953D80* p;
-    ServiceRef_140953D80(Service_140953D80* pService)
+    Service_140953B10* p;
+    ServiceRef_140953D80(Service_140953B10* pService)
         : p(pService)
     {
         if (p)
@@ -50,7 +50,7 @@ struct Key_140953D80
 struct Owner_140953D80
 {
     char pad0x00[0x18];
-    Service_140953D80* pService; // 0x18
+    Service_140953B10* pService; // 0x18
 };
 
 struct Owner_140953080;

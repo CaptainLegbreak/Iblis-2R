@@ -38,7 +38,9 @@ void sub_000000014088B570(void* pUnused, Object_14088B570* pObject);   // 0x0000
 struct Obj_140991170;
 struct Source_140991170;
 void sub_0000000140991170(Obj_140991170* pThis, Source_140991170* pSource);   // 0x0000000140991170
-void sub_0000000140991260(void* pThis, void* pContext);   // 0x0000000140991260
+struct Object_140991260;
+struct Context_140991260;
+void sub_0000000140991260(Object_140991260* pThis, Context_140991260* pContext);   // 0x0000000140991260
 
 struct Object_1409913C0
 {
@@ -60,7 +62,7 @@ void sub_00000001409913C0(Object_1409913C0* pThis, Source_140991170* pSource)
     if (pOld)
         sub_000000014088B570(pThis, pOld);
     sub_0000000140991170((Obj_140991170*)pThis, pSource);
-    sub_0000000140991260(pThis, pSource);
+    sub_0000000140991260((Object_140991260*)pThis, (Context_140991260*)pSource);
     pThis->t40.Reset();
     pThis->t30.Reset();
     pThis->t20.Reset();

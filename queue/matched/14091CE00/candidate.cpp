@@ -186,7 +186,8 @@ struct Loader_1407B9990
     // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
     __declspec(noalias) Loaded_1407B9E10 Load(const Request_14091CE00& tRequest, int nMode);   // 0x00000001407B9E10
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
 
 struct Resource_14091CE00
 {
@@ -202,6 +203,6 @@ void sub_000000014091CE00(Resource_14091CE00* pThis)
     Request_14091CE00 tRequest(pThis->sPath);
     tRequest.tOnLoaded.Set(Lambda_14091CE00(pThis->sPath));
     _InterlockedExchange8(&pThis->nState, 2);
-    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->Load(tRequest, 1);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990()))->Load(tRequest, 1);
     Handle_14091CE00 tResource(tLoaded.tResource);
 }

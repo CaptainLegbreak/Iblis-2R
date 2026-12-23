@@ -13,15 +13,15 @@ struct Options_140A30A60
     int nIndex;
 };
 
-struct Request_140A30A60
+struct OverrideRecord_140A60560
 {
     Key_140A30A60 tKey;
     Options_140A30A60 tOptions;
 };
 
-inline Request_140A30A60 MakeRequest(void* pHandle, unsigned char bKind, bool bFirst, bool bSecond, int nIndex)
+inline OverrideRecord_140A60560 MakeRequest(void* pHandle, unsigned char bKind, bool bFirst, bool bSecond, int nIndex)
 {
-    Request_140A30A60 tRequest;
+    OverrideRecord_140A60560 tRequest;
     tRequest.tKey.pHandle = pHandle;
     tRequest.tKey.nVersion = 0;
     tRequest.tOptions.bKind = bKind;
@@ -37,7 +37,7 @@ public:
     char aPad0[0x18];
 };
 
-void sub_0000000140A60560(Queue_140A30A60* pQueue, const Request_140A30A60* pRequest);   // 0x0000000140A60560
+void sub_0000000140A60560(Queue_140A30A60* pVector, const OverrideRecord_140A60560* pChange);   // 0x0000000140A60560
 
 class Owner_140A30AB0
 {
@@ -51,6 +51,6 @@ public:
 // 0x0000000140A30AB0
 void Owner_140A30AB0::Enqueue(void* pHandle, bool bFirst, bool bSecond, int nIndex)
 {
-    Request_140A30A60 tRequest = MakeRequest(pHandle, 4, bFirst, bSecond, nIndex);
+    OverrideRecord_140A60560 tRequest = MakeRequest(pHandle, 4, bFirst, bSecond, nIndex);
     sub_0000000140A60560(&tQueue, &tRequest);
 }

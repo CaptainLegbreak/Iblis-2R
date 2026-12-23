@@ -23,8 +23,12 @@ struct List_0000000140931D70
     Node_0000000140931D70* pHead;           // 0x00
 };
 
-void sub_0000000140932B30(List_0000000140931D70* pList, void* pKey);   // 0x0000000140932B30
-void sub_00000001409B4C60(void* pValue);   // 0x00000001409B4C60
+struct sub_0000000140932B30_Node;
+void sub_0000000140932B30(void* pTree, sub_0000000140932B30_Node* pNode);   // 0x0000000140932B30
+struct Object_1409B4C60
+{
+    ~Object_1409B4C60();   // 0x00000001409B4C60
+};
 
 // Frees every node of the list: unlinks its key, destroys its value and returns the node to the allocator.
 // 0x0000000140931D70
@@ -33,9 +37,9 @@ void sub_0000000140931D70(List_0000000140931D70* pList)
     Node_0000000140931D70* pNode = pList->pHead;
     while (pNode)
     {
-        sub_0000000140932B30(pList, pNode->pKey);
+        sub_0000000140932B30((void*)pList, (sub_0000000140932B30_Node*)pNode->pKey);
         Node_0000000140931D70* pNext = pNode->pNext;
-        sub_00000001409B4C60(pNode->tValue);
+        ((Object_1409B4C60*)(pNode->tValue))->~Object_1409B4C60();
         sub_0000000140BB4BD0()->Free(pNode);
         pNode = pNext;
     }

@@ -9,11 +9,13 @@ struct PassOwner
 };
 
 void sub_00000001409A1400(PassOwner* pOwner, PassContext* pContext, void* pPassData);   // 0x00000001409A1400
-void sub_00000001409A1C20(PassOwner* pOwner, PassContext* pContext);                    // 0x00000001409A1C20
+struct Owner_1409A1C20;
+struct Context_1409A1C20;
+void sub_00000001409A1C20(Owner_1409A1C20* pOwner, Context_1409A1C20* pContext);   // 0x00000001409A1C20
 
 // 0x00000001409A13C0
 void sub_00000001409A13C0(PassOwner* pOwner, PassContext* pContext)
 {
     sub_00000001409A1400(pOwner, pContext, pOwner->pPassData);
-    sub_00000001409A1C20(pOwner, pContext);
+    sub_00000001409A1C20((Owner_1409A1C20*)pOwner, (Context_1409A1C20*)pContext);
 }

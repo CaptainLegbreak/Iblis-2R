@@ -14,8 +14,12 @@ public:
 };
 
 struct Handle_14099E1F0;
-void sub_000000014099CB80(void* pHandle, void* pData);   // 0x000000014099CB80
-void sub_000000014088BA30(void* pHandle, int nFlags);   // 0x000000014088BA30
+struct Owner_99CB80
+{
+    void sub_000000014099CB80(void*context);   // 0x000000014099CB80
+};
+struct Object_88BA30;
+Object_88BA30*sub_000000014088BA30(Object_88BA30*p,unsigned int flags);   // 0x000000014088BA30
 
 struct Source_14099E1F0
 {
@@ -41,11 +45,11 @@ void sub_000000014099E1F0(Obj_14099E1F0* pThis, Source_14099E1F0* pSource)
     pThis->p10 = 0;
     if (pThis->pHandle)
     {
-        sub_000000014099CB80(pThis->pHandle, pSource->tData);
+        ((Owner_99CB80*)(pThis->pHandle))->sub_000000014099CB80(pSource->tData);
         Handle_14099E1F0* pHandle = pThis->pHandle;
         pThis->pHandle = 0;
         if (pHandle)
-            sub_000000014088BA30(pHandle, 1);
+            sub_000000014088BA30((Object_88BA30*)pHandle, 1);
     }
     RefCount_14099E1F0* pRep = pThis->pRep;
     pThis->pObject = 0;

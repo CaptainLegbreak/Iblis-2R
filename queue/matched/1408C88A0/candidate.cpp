@@ -12,7 +12,8 @@ struct Holder_1408C88A0
 };
 
 int sub_00000001408CC900();   // 0x00000001408CC900
-void sub_00000001401B4F60(void* pObject, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001401B4F60
+struct D2EventDispatcher;
+void sub_00000001401B4F60(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001401B4F60
 
 // 0x00000001408C88A0
 void sub_00000001408C88A0(Holder_1408C88A0* pHolder, void* pArg1, void* pArg2, void* pArg3)
@@ -26,5 +27,5 @@ void sub_00000001408C88A0(Holder_1408C88A0* pHolder, void* pArg1, void* pArg2, v
         void* (*pfnHandler)(int, Holder_1408C88A0*, void*) = pHolder->pfnHandler;
         pObject = pfnHandler(4, pHolder, nullptr);
     }
-    sub_00000001401B4F60(pObject, pArg1, pArg2, pArg3);
+    sub_00000001401B4F60((D2EventDispatcher*)pObject, pArg1, (const int*)pArg2, (const int*)pArg3);
 }

@@ -17,9 +17,9 @@ DamageAllocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 uint64_t sub_0000000140064860(const void* key, uint64_t len);   // 0x0000000140064860
 
-struct Hash_1405BBDA0;
-void sub_0000000140086D30(Hash_1405BBDA0* pHash, unsigned long long nBuckets);   // 0x0000000140086D30
-bool sub_0000000140086120(Hash_1405BBDA0* pHash);   // 0x0000000140086120
+struct Set_140086D30;
+void sub_0000000140086D30(Set_140086D30* pMap, unsigned long long nRequested);   // 0x0000000140086D30
+bool sub_0000000140086120(Set_140086D30* pHash);   // 0x0000000140086120
 
 struct String_140CA9E50
 {
@@ -60,7 +60,7 @@ Value_140912FF0* sub_0000000140912FF0(Map_140912FF0* pMap, const String_140CA9E5
     Node_140912FF0** ppBuckets = pMap->ppBuckets;
     if (!ppBuckets)
     {
-        sub_0000000140086D30(reinterpret_cast<Hash_1405BBDA0*>(pMap), pMap->nBucketCount);
+        sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(pMap), pMap->nBucketCount);
         ppBuckets = pMap->ppBuckets;
     }
     Node_140912FF0** ppBucket = &ppBuckets[sub_0000000140064860(pKey->pData, pKey->nSize) & (pMap->nBucketCount - 1)];
@@ -76,7 +76,7 @@ Value_140912FF0* sub_0000000140912FF0(Map_140912FF0* pMap, const String_140CA9E5
         pNode->tValue.n8 = 0;
         *ppBucket = pNode;
         ++pMap->nSize;
-        sub_0000000140086120(reinterpret_cast<Hash_1405BBDA0*>(pMap));
+        sub_0000000140086120(reinterpret_cast<Set_140086D30*>(pMap));
         return &pNode->tValue;
     }
     return &pFound->tValue;

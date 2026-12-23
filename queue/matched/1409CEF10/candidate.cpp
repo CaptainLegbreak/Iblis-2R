@@ -2,17 +2,17 @@ struct _RTL_SRW141E53358 { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRW141E53358* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRW141E53358* pLock);
 
-struct sub_0000000140045390_Link
+struct RBTree_1409CEFA0
 {
-    sub_0000000140045390_Link* pNext;
-    sub_0000000140045390_Link* pFirst;
-    sub_0000000140045390_Link* pLast;
+    RBTree_1409CEFA0* pNext;
+    RBTree_1409CEFA0* pFirst;
+    RBTree_1409CEFA0* pLast;
 };
 
 struct sub_0000000140045390_LockedList
 {
     _RTL_SRW141E53358 lock;
-    sub_0000000140045390_Link head;
+    RBTree_1409CEFA0 head;
     bool bFlag;
     void* pUnknown28;
 };
@@ -24,22 +24,23 @@ extern Global_1415BDFD0 g_0000000141E53360;   // 0x0000000141E53360
 
 struct Node_1409CEF10
 {
-    sub_0000000140045390_Link tLink;            // 0x00
+    RBTree_1409CEFA0 tLink;            // 0x00
     char aUnk18[8];                             // 0x18
     unsigned long long nKey;                    // 0x20
     char aUnk28[0x140];                         // 0x28
     int nRefs;                                  // 0x168
 };
 
-void sub_00000001409CEFA0(sub_0000000140045390_Link* pHead, sub_0000000140045390_Link* pNode);   // 0x00000001409CEFA0
+struct RBNode_140820CD0;
+RBNode_140820CD0* sub_00000001409CEFA0(RBTree_1409CEFA0* pTree, RBNode_140820CD0* pZ);   // 0x00000001409CEFA0
 
-struct Iterator_1409CEF10 { sub_0000000140045390_Link* pNode; };
+struct Iterator_1409CEF10 { RBTree_1409CEFA0* pNode; };
 
 inline Iterator_1409CEF10 Find_1409CEF10(unsigned long long nKey)
 {
-    sub_0000000140045390_Link* pHead = (sub_0000000140045390_Link*)&g_0000000141E53360;
-    sub_0000000140045390_Link* pResult = pHead;
-    sub_0000000140045390_Link* pNode = pHead->pNext;
+    RBTree_1409CEFA0* pHead = (RBTree_1409CEFA0*)&g_0000000141E53360;
+    RBTree_1409CEFA0* pResult = pHead;
+    RBTree_1409CEFA0* pNode = pHead->pNext;
     while (pNode)
     {
         if (!(((Node_1409CEF10*)pNode)->nKey < nKey))
@@ -66,11 +67,11 @@ void sub_00000001409CEF10(void* pOwner, unsigned long long nKey)
     if (nKey)
     {
         Iterator_1409CEF10 it = Find_1409CEF10(nKey);
-        sub_0000000140045390_Link* pFound = it.pNode;
+        RBTree_1409CEFA0* pFound = it.pNode;
         if (pFound != &g_0000000141E53358.head)
         {
             if (--((Node_1409CEF10*)pFound)->nRefs == 0)
-                sub_00000001409CEFA0((sub_0000000140045390_Link*)&g_0000000141E53360, pFound);
+                sub_00000001409CEFA0((RBTree_1409CEFA0*)&g_0000000141E53360, (RBNode_140820CD0*)pFound);
         }
     }
     ReleaseSRWLockExclusive(&g_0000000141E53358.lock);

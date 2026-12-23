@@ -36,7 +36,8 @@ struct Allocator_140A2A350
 struct Device_140A2B9F0;
 struct Set_140A2B9F0;
 void sub_0000000140A2B9F0(Device_140A2B9F0* pDevice, Set_140A2B9F0* pSet);   // 0x0000000140A2B9F0
-void sub_0000000140A185A0(void* pUnused, void* pEntry);   // 0x0000000140A185A0
+struct Resources_140A185A0;
+void sub_0000000140A185A0(void* pThis, Resources_140A185A0* pResources);   // 0x0000000140A185A0
 
 struct Device_140A2A350
 {
@@ -72,7 +73,7 @@ void sub_0000000140A2A350(Device_140A2A350* pDevice, Set_140A2A350* pSet)
     }
     else
     {
-        sub_0000000140A185A0(nullptr, pSet->aResources);
+        sub_0000000140A185A0(nullptr, (Resources_140A185A0*)pSet->aResources);
     }
     Allocator_140A2A350* pAllocator = pDevice->pAllocator;
     pSet->~Set_140A2A350();

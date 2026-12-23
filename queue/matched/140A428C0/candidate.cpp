@@ -5,7 +5,7 @@ struct Attached_0000000140A428C0
     virtual void Release();
 };
 
-struct Item_0000000140A428C0
+struct Object_140A3D6F0
 {
     void* pUnk0x00;
     Attached_0000000140A428C0* pAttached;   // 0x08
@@ -14,7 +14,7 @@ struct Item_0000000140A428C0
 struct Pool_0000000140A428C0
 {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
-    virtual void Return(Item_0000000140A428C0* pItem);
+    virtual void Return(Object_140A3D6F0* pItem);
 };
 
 struct Owner_0000000140A428C0
@@ -23,10 +23,10 @@ struct Owner_0000000140A428C0
     Pool_0000000140A428C0* pPool;   // 0x10
 };
 
-void sub_0000000140A3D6F0(Item_0000000140A428C0* pItem);   // 0x0000000140A3D6F0
+void sub_0000000140A3D6F0(Object_140A3D6F0* pObject);   // 0x0000000140A3D6F0
 
 // 0x0000000140A428C0
-void sub_0000000140A428C0(Owner_0000000140A428C0* pThis, Item_0000000140A428C0* pItem)
+void sub_0000000140A428C0(Owner_0000000140A428C0* pThis, Object_140A3D6F0* pItem)
 {
     if (!pItem)
     {

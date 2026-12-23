@@ -10,7 +10,10 @@ struct Context_140A21350
 };
 
 void Resources_140A5EC40(Context_140A21350* pContext);   // 0x0000000140A5EC40
-void sub_0000000140A5ED40(void* p0);   // 0x0000000140A5ED40
+struct Resources_140A5ED40
+{
+    void sub_0000000140A5ED40();   // 0x0000000140A5ED40
+};
 
 struct Result_140A5CD40
 {
@@ -31,6 +34,6 @@ void sub_0000000140A21350(Handler_140A21350* pThis, Event_140A21350* pEvent, voi
         Context_140A21350 tContext;
         Resources_140A5EC40(&tContext);
         pThis->sub_0000000140A5CD40(pEvent, pArg, &tContext);
-        sub_0000000140A5ED40(&tContext);
+        ((Resources_140A5ED40*)(&tContext))->sub_0000000140A5ED40();
     }
 }

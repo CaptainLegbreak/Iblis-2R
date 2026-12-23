@@ -239,7 +239,8 @@ struct Loader_1407B9990
     __declspec(noalias) Loaded_1407B9E10 Load(const Request_1409541D0& tRequest, int nMode);   // 0x00000001407B9E10
     __forceinline Loaded_1407B9E10 LoadLater(const Request_1409541D0& tRequest) { return Load(tRequest, 1); }
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
 
 // Starts loading an object's file unless that was done before; the owner is kept alive until the callback has run.
 // 0x00000001409541D0
@@ -257,6 +258,6 @@ void sub_00000001409541D0(Texture_1409541D0 pTexture, Owner_1409541D0 pOwner)
         return;
     Request_1409541D0 tRequest(pTexture.p->sPath);
     tRequest.tOnLoaded.Set(Lambda_1409541D0(pTexture.p->sPath, pOwner));
-    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->LoadLater(tRequest);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990()))->LoadLater(tRequest);
     Handle_1409541D0 tResource(tLoaded.tResource);
 }

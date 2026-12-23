@@ -2,8 +2,8 @@
 #include <new>
 
 
-struct SmallArray_140839220;
-void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);   // 0x000000014057EA60
+struct Array_14057EA60;
+void sub_000000014057EA60(Array_14057EA60* pThis, Array_14057EA60* pOther);   // 0x000000014057EA60
 
 struct Vector_140979C80
 {
@@ -13,7 +13,7 @@ struct Vector_140979C80
 
     Vector_140979C80(const Vector_140979C80& tOther) : pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
     {
-        sub_000000014057EA60(reinterpret_cast<SmallArray_140839220*>(this), reinterpret_cast<const SmallArray_140839220*>(&tOther));
+        sub_000000014057EA60(reinterpret_cast<Array_14057EA60*>(this), (Array_14057EA60*)(reinterpret_cast<const Array_14057EA60*>(&tOther)));
     }
 };
 

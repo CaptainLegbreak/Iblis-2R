@@ -32,7 +32,8 @@ struct Owner_0000000140A2DFB0
     ErrorInfo_0000000140A2DFB0 sub_0000000140A15620(int nCode, const char* szWhere, ErrorInfo_0000000140A2DFB0 tInfo, const char* szWhat);   // 0x0000000140A15620
 };
 
-void sub_0000000140A1EBD0(void* pState);   // 0x0000000140A1EBD0
+struct Slot_140A1EBD0;
+long sub_0000000140A1EBD0(Slot_140A1EBD0* pSlot);   // 0x0000000140A1EBD0
 void sub_0000000140A37810(char* pOuter);   // 0x0000000140A37810
 
 // The object around an interface pointer (null stays null, as a checked downcast has it).
@@ -57,7 +58,7 @@ ErrorInfo_0000000140A2DFB0 CopyCmdListImpl_0000000140A2DFB0::End()
     if (pPending)
         sub_0000000140A37810((char*)Outer(this));
     bRecording = false;
-    sub_0000000140A1EBD0(pState);
+    sub_0000000140A1EBD0((Slot_140A1EBD0*)pState);
     int hResult = pList->Close();
     if (hResult < 0)
     {

@@ -1,0 +1,9 @@
+void sub_0000000140991170(void* pThis);   // 0x0000000140991170
+void sub_0000000140991260(void* pThis, void* pArg);   // 0x0000000140991260
+
+// 0x0000000140992410
+void sub_0000000140992410(void* pThis, void* pArg)
+{
+    sub_0000000140991170(pThis);
+    sub_0000000140991260(pThis, pArg);
+}

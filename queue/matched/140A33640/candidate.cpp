@@ -36,7 +36,7 @@ struct Object_140A33640
 };
 
 void sub_0000000140A38BA0(void* pObject);   // 0x0000000140A38BA0
-void* sub_0000000140A36970(unsigned char nType, void* pArg, Region_140A33640* pRegion);   // 0x0000000140A36970
+int* sub_0000000140A36970(unsigned char nKind, int* pOperands, int* pReversed);   // 0x0000000140A36970
 
 // Flushes anything pending, then builds the region and hands the copy to the device.
 // 0x0000000140A33640
@@ -48,6 +48,6 @@ void sub_0000000140A33640(Object_140A33640* pObject, Desc_140A33640* pDesc, void
     }
 
     Region_140A33640 tRegion;
-    void* pRegion = sub_0000000140A36970(pDesc->nType, pArg, &tRegion);
+    void* pRegion = ((void*)sub_0000000140A36970(pDesc->nType, (int*)pArg, (int*)&tRegion));
     pObject->pDevice->pVtbl->pfnCopy(pObject->pDevice, pDesc->pDest, pDesc->pSource, pDesc->pData, pRegion, 0, 0);
 }

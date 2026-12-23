@@ -1,11 +1,11 @@
 // Reserves one more slot in the block pool: counts the request, grows the pool (doubling, at least one) when the
 // count passes the capacity, then hands out the current block and the next index in it.
-struct Pool_1408FDF90;
-void Close(Pool_1408FDF90* pPool);   // 0x00000001408FE020
-void Create(Pool_1408FDF90* pPool, unsigned int nCapacity);   // 0x00000001408FE1D0
+struct Object_1408FE1D0;
 
-struct Pool_1408FDF90
+struct Object_1408FE1D0
 {
+    void Create(unsigned int nCount);   // 0x00000001408FE1D0
+    void Close();   // 0x00000001408FE020
     char pad00[0x10];
     void* pBlock;                           // 0x10
     char pad18[0x20 - 0x18];
@@ -15,7 +15,7 @@ struct Pool_1408FDF90
 };
 
 // 0x00000001408FDF90
-void sub_00000001408FDF90(Pool_1408FDF90* pThis, void** ppBlock, unsigned int* pIndex)
+void sub_00000001408FDF90(Object_1408FE1D0* pThis, void** ppBlock, unsigned int* pIndex)
 {
     ++pThis->nRequests;
     unsigned int nCapacity = pThis->nCapacity;
@@ -25,9 +25,9 @@ void sub_00000001408FDF90(Pool_1408FDF90* pThis, void** ppBlock, unsigned int* p
         if (nNewCapacity > nCapacity)
         {
             if (nCapacity)
-                Close(pThis);
+                pThis->Close();
             pThis->nCapacity = nNewCapacity;
-            Create(pThis, nNewCapacity);
+            pThis->Create(nNewCapacity);
             pThis->nNext = 0;
         }
     }

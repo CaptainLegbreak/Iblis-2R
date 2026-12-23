@@ -2,8 +2,8 @@
 #include <new>
 
 
-struct SmallVector_14059E590;
-void sub_00000001401EBDB0(SmallVector_14059E590* pThis, SmallVector_14059E590* pOther);   // 0x00000001401EBDB0
+struct Array_1401EBDB0;
+void sub_00000001401EBDB0(Array_1401EBDB0* pThis, Array_1401EBDB0* pOther);   // 0x00000001401EBDB0
 
 struct Vector_1409AC360
 {
@@ -13,7 +13,7 @@ struct Vector_1409AC360
 
     Vector_1409AC360(const Vector_1409AC360& tOther) : pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
     {
-        sub_00000001401EBDB0(reinterpret_cast<SmallVector_14059E590*>(this), reinterpret_cast<SmallVector_14059E590*>(const_cast<Vector_1409AC360*>(&tOther)));
+        sub_00000001401EBDB0(reinterpret_cast<Array_1401EBDB0*>(this), reinterpret_cast<Array_1401EBDB0*>(const_cast<Vector_1409AC360*>(&tOther)));
     }
 };
 

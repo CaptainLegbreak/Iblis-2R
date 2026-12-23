@@ -31,7 +31,8 @@ struct Owner_0000000140A33310
     ErrorInfo_0000000140A33310 sub_0000000140A15620(int nCode, const char* szWhere, ErrorInfo_0000000140A33310 tInfo, const char* szWhat);   // 0x0000000140A15620
 };
 
-void sub_0000000140A1EBD0(void* pState);   // 0x0000000140A1EBD0
+struct Slot_140A1EBD0;
+long sub_0000000140A1EBD0(Slot_140A1EBD0* pSlot);   // 0x0000000140A1EBD0
 
 struct CopyCmdListImpl_0000000140A33310
 {
@@ -49,7 +50,7 @@ struct CopyCmdListImpl_0000000140A33310
 ErrorInfo_0000000140A33310 CopyCmdListImpl_0000000140A33310::End()
 {
     bRecording = false;
-    sub_0000000140A1EBD0(pState);
+    sub_0000000140A1EBD0((Slot_140A1EBD0*)pState);
     int hResult = pList->Close();
     if (hResult < 0)
     {

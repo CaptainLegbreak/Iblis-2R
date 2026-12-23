@@ -5,18 +5,19 @@ struct Payload_1402A5F60
     Payload_1402A5F60(const Payload_1402A5F60& other);   // 0x0000000140111C30
 };
 
-struct Inner_1408C5930
+struct String_1404D4AF0
 {
     unsigned char aData[0x98];
 };
 
-void sub_00000001404D4AF0(Inner_1408C5930* pDst, const Inner_1408C5930* pSrc);   // 0x00000001404D4AF0
+struct StringView_1404D4AF0;
+String_1404D4AF0* sub_00000001404D4AF0(String_1404D4AF0* pString, const StringView_1404D4AF0* pSource);   // 0x00000001404D4AF0
 
 struct InnerCopy_1408C5930
 {
-    Inner_1408C5930 tInner;
+    String_1404D4AF0 tInner;
 
-    InnerCopy_1408C5930(const InnerCopy_1408C5930& other) { sub_00000001404D4AF0(&tInner, &other.tInner); }
+    InnerCopy_1408C5930(const InnerCopy_1408C5930& other) { sub_00000001404D4AF0(&tInner, (const StringView_1404D4AF0*)&other.tInner); }
 };
 
 struct Object_1408C59C0

@@ -16,8 +16,9 @@ struct Inner_140A439B0
     void* pTable;                       // 0x28
 };
 
-struct Owner_140A439B0
+struct Worker_0000000140A47090
 {
+    void WaitAll();   // 0x0000000140A47090
     unsigned char aUnknown00[0x20];
     Inner_140A439B0* pInner;            // 0x20
     unsigned char aUnknown28[8];
@@ -32,14 +33,13 @@ struct Request_140A439B0
     unsigned char aKey[8];              // 0x08
 };
 
-void WaitAll(Owner_140A439B0* pOwner);   // 0x0000000140A47090
 bool sub_0000000140A18970(void* pTable, void* pKey);   // 0x0000000140A18970
 
 // 0x0000000140A439B0
-bool sub_0000000140A439B0(Owner_140A439B0* pOwner, Request_140A439B0* pRequest)
+bool sub_0000000140A439B0(Worker_0000000140A47090* pOwner, Request_140A439B0* pRequest)
 {
     if (pOwner->bPending)
-        WaitAll(pOwner);
+        pOwner->WaitAll();
     LockGuard_140A439B0 tGuard(&pOwner->lock);
     return sub_0000000140A18970(pOwner->pInner->pTable, pRequest->aKey);
 }

@@ -28,11 +28,14 @@ struct Queue_140953620
     unsigned char bStopped;      // 0x40
 };
 
-struct Holder_140953740;
-void Disconnect(Holder_140953740* pList);   // 0x00000001409538C0
+struct Connection_1409538C0;
+struct Connection_1409538C0
+{
+    void Disconnect();   // 0x00000001409538C0
+};
 struct Owner_00000001409535A0;
 void sub_00000001409535A0(Owner_00000001409535A0* pQueue);   // 0x00000001409535A0
-Holder_140953740* sub_0000000140953740(Holder_140953740* pList, void** ppItem);   // 0x0000000140953740
+Connection_1409538C0* sub_0000000140953740(Connection_1409538C0* pList, void** ppItem);   // 0x0000000140953740
 // iblis: differs the reference is passed by the address of a temporary, as the ABI does for a by-value class
 
 // The parameters named u<n>_ are never read: they are inferred from the register choice alone.
@@ -40,7 +43,7 @@ Holder_140953740* sub_0000000140953740(Holder_140953740* pList, void** ppItem); 
 void sub_0000000140953620(Queue_140953620* pQueue, long long u1_)
 {
     List_140953620* pList = reinterpret_cast<List_140953620*>(pQueue->aList);
-    Disconnect((Holder_140953740*)pList);
+    ((Connection_1409538C0*)pList)->Disconnect();
     sub_00000001409535A0((Owner_00000001409535A0*)pQueue);
     if (!pQueue->bStopped)
     {
@@ -58,6 +61,6 @@ void sub_0000000140953620(Queue_140953620* pQueue, long long u1_)
                 sub_00000001407E3030(pShared, 0);
         }
         void* pItem = 0;
-        sub_0000000140953740((Holder_140953740*)pList, &pItem);
+        sub_0000000140953740((Connection_1409538C0*)pList, &pItem);
     }
 }

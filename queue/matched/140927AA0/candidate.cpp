@@ -1,5 +1,5 @@
-struct Arg_140927AA0;
-unsigned int sub_0000000140922260(Arg_140927AA0* pArg);   // 0x0000000140922260
+struct sub_0000000140922260_Weak;
+int sub_0000000140922260(sub_0000000140922260_Weak* pWeak);   // 0x0000000140922260
 
 static inline unsigned long long Hash_140927AA0(unsigned int nKey)
 {
@@ -15,7 +15,7 @@ static inline unsigned long long Hash_140927AA0(unsigned int nKey)
 struct Callable_140927AA0
 {
     virtual void Destroy(unsigned int nFlags);
-    virtual void Invoke(Arg_140927AA0* pArg, const int& nValue);
+    virtual void Invoke(sub_0000000140922260_Weak* pArg, const int& nValue);
 };
 
 // A tagged small-buffer slot: the callable is inline, or on the heap when bit 0 is set.
@@ -62,12 +62,12 @@ struct Dispatcher_140927AA0
     char pad00[0x60];
     Table_140927AA0 tHandlers;              // 0x60
 
-    void sub_0000000140927AA0(Arg_140927AA0* pArg, int nValue);
+    void sub_0000000140927AA0(sub_0000000140922260_Weak* pArg, int nValue);
 };
 
 // Looks up the handler registered for the argument's key and, if there is one, calls it with the argument and the value.
 // 0x0000000140927AA0
-void Dispatcher_140927AA0::sub_0000000140927AA0(Arg_140927AA0* pArg, int nValue)
+void Dispatcher_140927AA0::sub_0000000140927AA0(sub_0000000140922260_Weak* pArg, int nValue)
 {
     unsigned int nKey = sub_0000000140922260(pArg);
     Node_140927AA0* pNode = tHandlers.Find(nKey);

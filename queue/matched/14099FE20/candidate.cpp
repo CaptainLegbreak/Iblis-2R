@@ -25,7 +25,7 @@ extern Element_14099FB00* g_0000000141E527A8;   // 0x0000000141E527A8
 extern unsigned long long g_0000000141E527B0;   // 0x0000000141E527B0
 extern long long g_0000000141E527B8;   // 0x0000000141E527B8
 
-Element_14099FB00* sub_000000014099FF30(void* pThis, unsigned long long nCapacity);   // 0x000000014099FF30
+void* sub_000000014099FF30(void* pTable, unsigned long long nMinimum);   // 0x000000014099FF30
 __declspec(noinline) static Element_14099FB00* sub_000000014099FFA0(Element_14099FB00* pBegin, Element_14099FB00* pEnd, Element_14099FB00* pDest);
 
 // Copies [pBegin, pEnd) to pDest; returns the end of the copy.
@@ -46,7 +46,7 @@ void sub_000000014099FE20(void* pThis, unsigned long long nCapacity)
 {
     if (nCapacity <= (unsigned long long)(g_0000000141E527B8 & 0x7FFFFFFFFFFFFFFF))
         return;
-    Element_14099FB00* pNew = sub_000000014099FF30(pThis, nCapacity);
+    Element_14099FB00* pNew = ((Element_14099FB00*)sub_000000014099FF30(pThis, nCapacity));
     sub_000000014099FFA0(g_0000000141E527A8, g_0000000141E527A8 + g_0000000141E527B0, pNew);
     if (g_0000000141E527B8 >= 0 && g_0000000141E527A8)
         reinterpret_cast<GlobalAllocator_14099FB00*>(&g_0000000141D0CEA0)->Free(g_0000000141E527A8);

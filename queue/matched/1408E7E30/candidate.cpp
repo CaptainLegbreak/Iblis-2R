@@ -15,7 +15,7 @@ struct RBNode_1408E80D0
     RBNode_1408E80D0* pRight;       // 0x10
     char nColor;                    // 0x18 (0 red, 1 black)
 };
-void sub_00000001408E80D0(RBNode_1408E80D0** ppRoot, RBNode_1408E80D0* pNode, RBNode_1408E80D0* pParent);   // 0x00000001408E80D0
+void sub_00000001408E80D0(void* pTree, RBNode_1408E80D0* pNode, RBNode_1408E80D0* pParent);   // 0x00000001408E80D0
 
 struct RBTree_1408E7E30
 {
@@ -165,7 +165,7 @@ RBNode_1408E80D0* sub_00000001408E7E30(void* pUnused, RBNode_1408E80D0* pZ)
         }
     }
     if (pZ->nColor == 1)
-        sub_00000001408E80D0(&pTree->pRoot, pX, pXParent);
+        sub_00000001408E80D0((void*)&pTree->pRoot, pX, pXParent);
     ((Node_1408E7E30*)pZ)->tEntry.~Entry_1408E7E30();
     sub_0000000140BB4BD0()->Free(pZ);
     --pTree->nCount;

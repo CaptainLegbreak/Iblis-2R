@@ -27,7 +27,7 @@ struct Stream_14094D340
     Iterator_14094D340<T> End() const { return Iterator_14094D340<T>((T*)((char*)pData + nCount * nStride), nStride); }
 };
 
-struct Tasks_14094D340;
+struct Tasks_14094B8A0;
 struct Vector3_14094D340
 {
     float x;
@@ -35,17 +35,17 @@ struct Vector3_14094D340
     float z;
 };
 // Generates the indices of a batch; where they must be sorted for the view it needs scratch memory.
-struct IndexJob_14094D340
+struct IndexJob_14094B8A0
 {
     int nSortMode;                          // 0x00 (0 never, 1 always, below 0 as the batch says)
     Vector3_14094D340 vAxis;                      // 0x04
     Stream_14094D340<void> tOutput;               // 0x10
     char aUnknown20[0x150];
 
-    bool IsSorted(const Tasks_14094D340& tTasks) const;
-    unsigned int GetScratchSize(const Tasks_14094D340& tTasks) const;
+    bool IsSorted(const Tasks_14094B8A0& tTasks) const;
+    unsigned int GetScratchSize(const Tasks_14094B8A0& tTasks) const;
 };
-bool sub_0000000140EE2070(IndexJob_14094D340* pJob, Tasks_14094D340* pTasks, void* pScratch, unsigned int nScratchSize);   // 0x0000000140EE2070
+bool sub_0000000140EE2070(IndexJob_14094B8A0* pJob, Tasks_14094B8A0* pTasks, void* pScratch, unsigned int nScratchSize);   // 0x0000000140EE2070
 
 struct Task_14094D340
 {
@@ -53,7 +53,7 @@ struct Task_14094D340
     void (*pfnRun)(void*);                  // 0x08
 };
 // The jobs to run for a batch.
-struct Tasks_14094D340
+struct Tasks_14094B8A0
 {
     char aList[0x89];                       // 0x000
     bool bSegments;                         // 0x089
@@ -71,20 +71,20 @@ struct Tasks_14094D340
         sub_000000014094E5A0((Array_14094E5A0*)this, (const Delegate_14094E5A0*)&tTask);
     }
 };
-void sub_0000000140EE0120(Tasks_14094D340* pTasks, void* pSync, bool bWait);   // 0x0000000140EE0120
+void sub_0000000140EE0120(Tasks_14094B8A0* pTasks, void* pSync, bool bWait);   // 0x0000000140EE0120
 
 template <unsigned int N>
 inline unsigned int Align(unsigned int n)
 {
     return (n + (N - 1)) & ~(N - 1);
 }
-inline bool IndexJob_14094D340::IsSorted(const Tasks_14094D340& tTasks) const
+inline bool IndexJob_14094B8A0::IsSorted(const Tasks_14094B8A0& tTasks) const
 {
     if (nSortMode >= 0)
         return nSortMode != 0;
     return tTasks.bSorted;
 }
-inline unsigned int IndexJob_14094D340::GetScratchSize(const Tasks_14094D340& tTasks) const
+inline unsigned int IndexJob_14094B8A0::GetScratchSize(const Tasks_14094B8A0& tTasks) const
 {
     if (IsSorted(tTasks))
     {
@@ -173,7 +173,7 @@ void sub_0000000140EE2BA0(void* pJob);   // 0x0000000140EE2BA0
 struct ViewJobs_14094D340
 {
     unsigned int nView;                     // 0x000
-    IndexJob_14094D340 tIndices;                  // 0x008
+    IndexJob_14094B8A0 tIndices;                  // 0x008
     GeometryJob_14094D340 tGeometry;              // 0x178
 };
 struct ViewNeeds_14094D340
@@ -244,12 +244,12 @@ struct Batch_14094D340
     char aUnknown46D[0x6B];
     bool bSortable;                         // 0x4D8
     char aUnknown4D9[0xF];
-    Tasks_14094D340 tTasks;                       // 0x4E8
+    Tasks_14094B8A0 tTasks;                       // 0x4E8
     char aUnknown620[0x110];
     ViewJobs_14094D340* pViewJobs;                // 0x730
     unsigned int nViewJobs;                 // 0x738
     char aUnknown73C[0x4];
-    IndexJob_14094D340 tIndices;                  // 0x740
+    IndexJob_14094B8A0 tIndices;                  // 0x740
     GeometryJob_14094D340 tGeometry;              // 0x8B0
     TexcoordJob_14094D340 tTexcoords;             // 0x928
     FieldJob_14094D340 tFields;                   // 0x960

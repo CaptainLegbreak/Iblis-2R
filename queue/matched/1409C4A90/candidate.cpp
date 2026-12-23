@@ -7,9 +7,9 @@ struct Instance_1415BB0D0
 
 Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
 
-struct List_1402C9FC0;
+struct Array_1402CA6E0;
 struct Entry_1402C9FC0;
-void sub_00000001402CA6E0(List_1402C9FC0* pList, Entry_1402C9FC0* const* ppEntry);   // 0x00000001402CA6E0
+void sub_00000001402CA6E0(Array_1402CA6E0* pArray, void* const& pValue);   // 0x00000001402CA6E0
 
 struct Device_1409C4A90
 {
@@ -48,7 +48,7 @@ struct Pools_1409C4A90
             void* pResult;
             Entry_1402C9FC0* pEntry;
             pDevice->Create(&pResult, sub_000000014085BA30()->tTemplate, &pEntry);
-            sub_00000001402CA6E0((List_1402C9FC0*)&aPools[nPool], &pEntry);
+            sub_00000001402CA6E0((Array_1402CA6E0*)&aPools[nPool], *(void*const*)(&pEntry));
         }
     }
 };
@@ -65,7 +65,7 @@ void sub_00000001409C4A90(Pools_1409C4A90* pPools, Context_1409C4A90* pContext)
             void* pResult;
             Entry_1402C9FC0* pEntry;
             pDevice->Create(&pResult, sub_000000014085BA30()->tTemplate, &pEntry);
-            sub_00000001402CA6E0((List_1402C9FC0*)&pPools->aPools[i], &pEntry);
+            sub_00000001402CA6E0((Array_1402CA6E0*)&pPools->aPools[i], *(void*const*)(&pEntry));
         }
     }
 }

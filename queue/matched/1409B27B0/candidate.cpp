@@ -2,17 +2,17 @@ struct _RTL_SRW141E53128 { void* Ptr; };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRW141E53128* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRW141E53128* pLock);
 
-struct sub_0000000140044A80_Link
+struct RBTree_141147DC0
 {
-    sub_0000000140044A80_Link* pNext;
-    sub_0000000140044A80_Link* pFirst;
-    sub_0000000140044A80_Link* pLast;
+    RBTree_141147DC0* pNext;
+    RBTree_141147DC0* pFirst;
+    RBTree_141147DC0* pLast;
 };
 
 struct sub_0000000140044A80_LockedList
 {
     _RTL_SRW141E53128 lock;
-    sub_0000000140044A80_Link head;
+    RBTree_141147DC0 head;
     bool bFlag;
     void* pUnknown28;
 };
@@ -23,22 +23,23 @@ extern char g_0000000141E53130[];   // 0x0000000141E53130
 
 struct Node_1409B27B0
 {
-    sub_0000000140044A80_Link tLink;            // 0x00
+    RBTree_141147DC0 tLink;            // 0x00
     char aUnk18[8];                             // 0x18
     unsigned long long nKey;                    // 0x20
     char aUnk28[0x140];                         // 0x28
     int nRefs;                                  // 0x168
 };
 
-void sub_00000001409B2B90(sub_0000000140044A80_Link* pHead, sub_0000000140044A80_Link* pNode);   // 0x00000001409B2B90
+struct RBNode_140820CD0;
+RBNode_140820CD0* sub_00000001409B2B90(RBTree_141147DC0* pTree, RBNode_140820CD0* pZ);   // 0x00000001409B2B90
 
-struct Iterator_1409B27B0 { sub_0000000140044A80_Link* pNode; };
+struct Iterator_1409B27B0 { RBTree_141147DC0* pNode; };
 
 inline Iterator_1409B27B0 Find_1409B27B0(unsigned long long nKey)
 {
-    sub_0000000140044A80_Link* pHead = (sub_0000000140044A80_Link*)g_0000000141E53130;
-    sub_0000000140044A80_Link* pResult = pHead;
-    sub_0000000140044A80_Link* pNode = pHead->pNext;
+    RBTree_141147DC0* pHead = (RBTree_141147DC0*)g_0000000141E53130;
+    RBTree_141147DC0* pResult = pHead;
+    RBTree_141147DC0* pNode = pHead->pNext;
     while (pNode)
     {
         if (!(((Node_1409B27B0*)pNode)->nKey < nKey))
@@ -65,11 +66,11 @@ void sub_00000001409B27B0(void* pOwner, unsigned long long nKey)
     if (nKey)
     {
         Iterator_1409B27B0 it = Find_1409B27B0(nKey);
-        sub_0000000140044A80_Link* pFound = it.pNode;
+        RBTree_141147DC0* pFound = it.pNode;
         if (pFound != &g_0000000141E53128.head)
         {
             if (--((Node_1409B27B0*)pFound)->nRefs == 0)
-                sub_00000001409B2B90((sub_0000000140044A80_Link*)g_0000000141E53130, pFound);
+                sub_00000001409B2B90((RBTree_141147DC0*)g_0000000141E53130, (RBNode_140820CD0*)pFound);
         }
     }
     ReleaseSRWLockExclusive(&g_0000000141E53128.lock);

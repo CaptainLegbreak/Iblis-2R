@@ -7,18 +7,18 @@ struct Inner_0000000140A2C070
     virtual void Handle(int nA, int nB, int nC);
 };
 
-struct Object_0000000140A2C070
+struct Owner_140A38600
 {
     char unk0x00[0x30];
     Inner_0000000140A2C070* pInner;   // 0x30
 };
 
-void sub_0000000140A38600(Object_0000000140A2C070* pThis);   // 0x0000000140A38600
+void sub_0000000140A38600(Owner_140A38600* pOwner);   // 0x0000000140A38600
 
 // 0x0000000140A2C070
 void sub_0000000140A2C070(void* pBase, int nA, int nB, int nC)
 {
-    Object_0000000140A2C070* pThis = (Object_0000000140A2C070*)((char*)pBase - 0x20);
+    Owner_140A38600* pThis = (Owner_140A38600*)((char*)pBase - 0x20);
     sub_0000000140A38600(pThis);
     pThis->pInner->Handle(nA, nB, nC);
 }

@@ -12,11 +12,15 @@ struct Unk14098F1B0
     char a418[1];                           // 0x418
 };
 
-void sub_0000000140980580(void* pTarget, void* pSource);   // 0x0000000140980580
+struct Owner_1409809B0;
+struct Target_140980580
+{
+    void sub_0000000140980580(Owner_1409809B0* pOwner);   // 0x0000000140980580
+};
 
 // 0x000000014098F1B0
 void sub_000000014098F1B0(Unk14098F1B0* pThis, Unk14098F1B0Arg* pArg)
 {
     if (pThis->p3F0)
-        sub_0000000140980580(pThis->a418, pArg->a348);
+        ((Target_140980580*)(pThis->a418))->sub_0000000140980580((Owner_1409809B0*)pArg->a348);
 }

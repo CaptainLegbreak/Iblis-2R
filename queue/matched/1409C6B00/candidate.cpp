@@ -13,7 +13,10 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 struct Object_1409C94B0;
-void sub_00000001409CA400(Object_1409C94B0* pThis);   // 0x00000001409CA400
+struct Object_1409C94B0
+{
+    ~Object_1409C94B0();   // 0x00000001409CA400
+};
 extern const char g_00000001417617F8[];   // 0x00000001417617F8
 
 struct Object_1409C6B00
@@ -45,5 +48,5 @@ void sub_00000001409C6B00(Object_1409C6B00* pThis)
         sub_0000000140BB4BD0()->Free(pOwned);
         pThis->pOwned = 0;
     }
-    sub_00000001409CA400(reinterpret_cast<Object_1409C94B0*>(pThis));
+    (reinterpret_cast<Object_1409C94B0*>(pThis))->~Object_1409C94B0();
 }

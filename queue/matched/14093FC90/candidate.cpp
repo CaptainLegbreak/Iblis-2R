@@ -15,20 +15,21 @@ class Owner_14093FC90;
 
 void sub_0000000140944680(Owner_14093FC90* pOwner, Node_14093FC90* pNode);   // 0x0000000140944680
 
-struct Entry_14093FC90
+struct Delegate_140944480
 {
     Owner_14093FC90* pOwner;
     void (*pfnAttach)(Owner_14093FC90* pOwner, Node_14093FC90* pNode);
 };
 
-void sub_0000000140944480(void* pList, Entry_14093FC90* pEntry);   // 0x0000000140944480
+struct Event_140944480;
+Event_140944480* sub_0000000140944480(Event_140944480* pThis, const Delegate_140944480* pHandler);   // 0x0000000140944480
 
 // 0x000000014093FC90
 void sub_000000014093FC90(Owner_14093FC90* pOwner, Host_14093FC90* pHost)
 {
     sub_0000000140944680(pOwner, pHost->pNode);
-    Entry_14093FC90 tEntry;
+    Delegate_140944480 tEntry;
     tEntry.pfnAttach = sub_0000000140944680;
     tEntry.pOwner = pOwner;
-    sub_0000000140944480(pHost->pNode->aList, &tEntry);
+    sub_0000000140944480((Event_140944480*)pHost->pNode->aList, (const Delegate_140944480*)&tEntry);
 }

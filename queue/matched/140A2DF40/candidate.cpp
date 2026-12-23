@@ -32,7 +32,8 @@ struct Source_140A2DF40
     void* pTarget;   // 0x08
 };
 
-void sub_0000000140A1EB40(void* pObject);   // 0x0000000140A1EB40
+struct Handle_0000000140A1EB40;
+long sub_0000000140A1EB40(Handle_0000000140A1EB40* pThis);   // 0x0000000140A1EB40
 
 struct State_140A2DF40
 {
@@ -51,7 +52,7 @@ void sub_0000000140A2DF40(State_140A2DF40* pState, Source_140A2DF40* pSource)
 {
     pState->pSink->Attach(pSource->pTarget, nullptr);
     pState->bActive = true;
-    sub_0000000140A1EB40(pState->p38);
+    sub_0000000140A1EB40((Handle_0000000140A1EB40*)pState->p38);
     Owner_140A2DF40* pOwner = pState->pOwner;
     Pair_140A2DF40 tPair;
     tPair.pFirst = pOwner->pAC0;

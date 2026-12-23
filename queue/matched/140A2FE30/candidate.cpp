@@ -1,5 +1,5 @@
 // Forwards an item to the renderer, then refreshes its attached resource.
-struct Resource_140A2FE30
+struct Resource_140A2F2A0
 {
     void* pVtable;
     void* pData;
@@ -10,7 +10,7 @@ struct Item_140A2FE30
     char aPad0[0x18];
     void* pHandle;
     char aPad20[0x8];
-    Resource_140A2FE30* pResource;
+    Resource_140A2F2A0* pResource;
 };
 
 class Renderer_140A2FE30
@@ -56,7 +56,7 @@ public:
     virtual void Submit(void* pContext, void* pHandle);
 };
 
-void sub_0000000140A1EA30(void* pCache, Resource_140A2FE30* pResource);   // 0x0000000140A1EA30
+void sub_0000000140A1EA30(void* pTracker, Resource_140A2F2A0* pRef);   // 0x0000000140A1EA30
 
 class Owner_140A2FE30
 {
@@ -75,7 +75,7 @@ void Owner_140A2FE30::Draw(void* pContext, Item_140A2FE30* pItem)
     if (!pItem)
         return;
     pRenderer->Submit(pContext, pItem->pHandle);
-    Resource_140A2FE30* pResource = pItem->pResource;
+    Resource_140A2F2A0* pResource = pItem->pResource;
     if (pResource && pResource->pData)
         sub_0000000140A1EA30(pCache, pResource);
 }

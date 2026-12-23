@@ -8,32 +8,32 @@ struct D2Interface14092C060Strc
 };
 extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
 
-struct Element_1409539B0
+struct Entry_140953FE0
 {
     char aData[0x20];
 };
 
-struct Vector_1409539B0
+struct Array_140953A70
 {
-    Element_1409539B0* pData;           // 0x00
+    Entry_140953FE0* pData;           // 0x00
     unsigned long long nSize;           // 0x08
     unsigned long long nCapacity;       // 0x10, top bit: the storage is not owned
 };
 
-void sub_0000000140953A70(Vector_1409539B0* pThis, Element_1409539B0* pNew);   // 0x0000000140953A70
+void sub_0000000140953A70(Array_140953A70* pArray, Entry_140953FE0* pDest);   // 0x0000000140953A70
 
 // Shrinks owned storage to the current size (frees it when empty).
 // 0x00000001409539B0
-void sub_00000001409539B0(Vector_1409539B0* pThis)
+void sub_00000001409539B0(Array_140953A70* pThis)
 {
     if (pThis->nSize < (pThis->nCapacity & 0x7FFFFFFFFFFFFFFF) && (long long)pThis->nCapacity >= 0)
     {
         if (pThis->nSize != 0)
         {
-            unsigned long long nBytes = pThis->nSize * sizeof(Element_1409539B0);
+            unsigned long long nBytes = pThis->nSize * sizeof(Entry_140953FE0);
             if (nBytes == 0)
                 return;
-            Element_1409539B0* pNew = static_cast<Element_1409539B0*>(g_0000000141F25B80->Allocate(nBytes, 8));
+            Entry_140953FE0* pNew = static_cast<Entry_140953FE0*>(g_0000000141F25B80->Allocate(nBytes, 8));
             if (pNew)
             {
                 sub_0000000140953A70(pThis, pNew);

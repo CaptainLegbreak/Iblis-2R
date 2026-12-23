@@ -3,15 +3,15 @@ struct Block_14093C0B0
     float aValues[6];
 };
 
-struct State_14093C0B0;
-void Clear(State_14093C0B0* pState);   // 0x00000001409336B0
+struct Array_1409336B0;
 void sub_00000001409CBB60(char* pBase);   // 0x00000001409CBB60
 
 __declspec(align(16))
 extern Block_14093C0B0 g_0000000141F96560;   // 0x0000000141F96560
 
-struct State_14093C0B0
+struct Array_1409336B0
 {
+    void Clear();   // 0x00000001409336B0
     char pad0[1];
 };
 
@@ -22,7 +22,7 @@ struct Owner_140939A20
     char pad9[0x520 - 9];
     int nCount;              // 0x520
     char padCount[0x528 - 0x524];
-    State_14093C0B0 tState;  // 0x528
+    Array_1409336B0 tState;  // 0x528
     char padState[0x5B4 - 0x529];
     int nIndex;              // 0x5B4
     Block_14093C0B0 tBlock;  // 0x5B8
@@ -42,6 +42,6 @@ void sub_0000000140939A20(Owner_140939A20* pOwner)
     pOwner->nIndex = 0;
     pOwner->tBlock = g_0000000141F96560;
     pOwner->nCount = 0;
-    Clear(&pOwner->tState);
+    (&pOwner->tState)->Clear();
     pOwner->bFlag = false;
 }

@@ -19,7 +19,10 @@ struct Owner_14099B9F0
     char tList348[8];   // 0x348
 };
 
-void sub_000000014099CB80(void* pObject, void* pList);   // 0x000000014099CB80
+struct Owner_99CB80
+{
+    void sub_000000014099CB80(void*context);   // 0x000000014099CB80
+};
 
 struct Handle_14099B9F0
 {
@@ -34,7 +37,7 @@ void sub_000000014099B9F0(Handle_14099B9F0* pThis, Owner_14099B9F0* pOwner)
 {
     if (!pThis->pObject)
         return;
-    sub_000000014099CB80(pThis->pObject, pOwner->tList348);
+    ((Owner_99CB80*)(pThis->pObject))->sub_000000014099CB80(pOwner->tList348);
     RefCount_0000000140847080* pRefCount = pThis->pRefCount;
     pThis->pObject = nullptr;
     pThis->pRefCount = nullptr;

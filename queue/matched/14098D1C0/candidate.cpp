@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_000000014088B500(void* pMember);   // 0x000000014088B500
+struct List_14088B500;
+void sub_000000014088B500(List_14088B500* pList);   // 0x000000014088B500
 void Member_140079D20(char* pMember);   // 0x0000000140085E30
 // iblis: differs the destructor takes only its object; the four-argument declarations come from other call sites
 
@@ -34,7 +35,7 @@ void Member_140079D20(char* pMember);   // 0x0000000140085E30
 // 0x000000014098D1C0
 void* sub_000000014098D1C0(void* pObject, unsigned int nFlags)
 {
-    sub_000000014088B500(reinterpret_cast<char*>(pObject) + 0x30);
+    sub_000000014088B500((List_14088B500*)(reinterpret_cast<char*>(pObject) + 0x30));
     Member_140079D20(reinterpret_cast<char*>(pObject) + 0x10);
     if (nFlags & 1)
     {

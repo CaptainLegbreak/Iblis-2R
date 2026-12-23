@@ -27,7 +27,10 @@ inline IAllocator* GetAllocator()
 
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-void Add(void* pTable, void* pEntry);   // 0x00000001409010A0
+struct Owner_1409010A0
+{
+    void Add(void* pItem);   // 0x00000001409010A0
+};
 
 extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
@@ -51,9 +54,9 @@ void sub_0000000140932BA0(void* pContext, Object_140932BA0* pObject)
     if (!pObject)
         return;
     sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 2, pObject->pPayload);
-    Add(g_0000000141D0B978, pObject->pFirst);
-    Add(g_0000000141D0B978, pObject->pSecond);
-    Add(g_0000000141D0B978, pObject->pThird);
+    ((Owner_1409010A0*)g_0000000141D0B978)->Add(pObject->pFirst);
+    ((Owner_1409010A0*)g_0000000141D0B978)->Add(pObject->pSecond);
+    ((Owner_1409010A0*)g_0000000141D0B978)->Add(pObject->pThird);
     if (g_0000000141DEAF30)
     {
         sub_0000000140A15F10((Registry_140A15F10*)g_0000000141D0C9E8, 0, g_0000000141DEAF30);

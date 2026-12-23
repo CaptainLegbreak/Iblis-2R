@@ -20,8 +20,8 @@ struct String_140088E90
     void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
 };
 
-struct Array_140956050;
-void Assign(Array_140956050* pThis, Array_140956050* pOther);   // 0x000000014024D5D0
+struct Array_14024D5D0;
+void Assign(Array_14024D5D0* pThis, Array_14024D5D0* pOther);   // 0x000000014024D5D0
 
 // An owned array: freed (when owned) and then given the other's storage.
 struct Array_1408FF7A0
@@ -40,7 +40,7 @@ struct Array_1408FF7A0
                 sub_0000000140BB4BD0()->Free(pMemory);
                 pData = nullptr;
             }
-            Assign((Array_140956050*)this, (Array_140956050*)&tOther);
+            Assign((Array_14024D5D0*)this, (Array_14024D5D0*)&tOther);
         }
         return *this;
     }

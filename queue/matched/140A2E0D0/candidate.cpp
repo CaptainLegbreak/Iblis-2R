@@ -5,7 +5,7 @@ struct Region_140A33640
     unsigned char aData[0x10];
 };
 
-void* sub_0000000140A36970(unsigned char nType, void* pArg, Region_140A33640* pRegion);   // 0x0000000140A36970
+int* sub_0000000140A36970(unsigned char nKind, int* pOperands, int* pReversed);   // 0x0000000140A36970
 
 struct Resource_140A2F2A0
 {
@@ -66,7 +66,7 @@ void Inner_140A2E0D0::Upload(Desc_140A2E0D0* pDesc, void* pSource)
     if (pPending)
         sub_0000000140A37810((char*)this - 0x20);
     Region_140A33640 tRegion;
-    void* pData = sub_0000000140A36970(pDesc->nFormat, pSource, &tRegion);
+    void* pData = ((void*)sub_0000000140A36970(pDesc->nFormat, (int*)pSource, (int*)&tRegion));
     pDevice->Update(pDesc->pTarget, pDesc->pSecond, pDesc->pFirst, pData, 0, nullptr);
     Resource_140A2F2A0* pExtra = pDesc->pExtra;
     if (pExtra && pExtra->pData)

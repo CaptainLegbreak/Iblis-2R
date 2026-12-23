@@ -18,12 +18,14 @@ struct Unk1409DB0C0
     int n20;                                // 0x20
 };
 
-void sub_00000001409D92D0(void* pSource, Unk1409DB0C0Out* pOut);   // 0x00000001409D92D0
+struct Polygon_1409D92D0;
+struct Rect_1409D92D0;
+void sub_00000001409D92D0(const Polygon_1409D92D0* pPolygon, Rect_1409D92D0* pRect);   // 0x00000001409D92D0
 
 // 0x00000001409DB0C0
 void sub_00000001409DB0C0(Unk1409DB0C0* pThis, Unk1409DB0C0Arg* pArg, Unk1409DB0C0Out* pOut)
 {
     *pOut = {};
     if (pArg->n60 == pThis->n20)
-        sub_00000001409D92D0(pArg->a98, pOut);
+        sub_00000001409D92D0((const Polygon_1409D92D0*)pArg->a98, (Rect_1409D92D0*)pOut);
 }

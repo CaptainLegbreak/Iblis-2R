@@ -19,9 +19,9 @@ struct Counted_00000001409535A0
 };
 
 __forceinline void Add(Counted_00000001409535A0* p) { if (p) _InterlockedIncrement(&p->nUses); }
-struct Manager_1409535A0;
+struct Table_14092DD10;
 extern void* g_00000001419ADDE0;   // 0x00000001419ADDE0
-void sub_000000014092DD10(Manager_1409535A0* pManager, int nId);   // 0x000000014092DD10
+void sub_000000014092DD10(Table_14092DD10* pThis, unsigned int nKey);   // 0x000000014092DD10
 
 struct Owner_00000001409535A0
 {
@@ -37,7 +37,7 @@ void sub_00000001409535A0(Owner_00000001409535A0* pThis)
 {
     if (pThis->p38 == nullptr)
         return;
-    Manager_1409535A0* pManager = (*(Manager_1409535A0**)&g_00000001419ADDE0);
+    Table_14092DD10* pManager = (*(Table_14092DD10**)&g_00000001419ADDE0);
     Counted_00000001409535A0* pTarget_ = pThis->pTarget; Counted_00000001409535A0*& pTarget = pTarget_; if (pTarget) _InterlockedIncrement(&pTarget->nUses); sub_000000014092DD10(pManager, pTarget->nId);
     if (_InterlockedExchangeAdd(&pTarget->nUses, -1) == 1)
     {

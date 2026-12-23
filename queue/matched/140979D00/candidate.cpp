@@ -3,7 +3,8 @@
 
 
 struct D2TxtRowVector;
-void D2TxtRowVector_MoveFrom(D2TxtRowVector* pThis, D2TxtRowVector* pOther);   // 0x0000000140267810
+struct Array_140267810;
+void D2TxtRowVector_MoveFrom(Array_140267810* pThis, Array_140267810* pOther);   // 0x0000000140267810
 
 struct Vector_140979D00
 {
@@ -13,7 +14,7 @@ struct Vector_140979D00
 
     Vector_140979D00(const Vector_140979D00& tOther) : pFirst(nullptr), pLast(nullptr), pEnd(nullptr)
     {
-        D2TxtRowVector_MoveFrom(reinterpret_cast<D2TxtRowVector*>(this), reinterpret_cast<D2TxtRowVector*>(const_cast<Vector_140979D00*>(&tOther)));
+        D2TxtRowVector_MoveFrom((Array_140267810*)(reinterpret_cast<D2TxtRowVector*>(this)), (Array_140267810*)(reinterpret_cast<D2TxtRowVector*>(const_cast<Vector_140979D00*>(&tOther))));
     }
 };
 

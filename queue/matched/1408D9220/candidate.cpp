@@ -1,7 +1,7 @@
 // a vertex layout by its description's hash, made the first time it is asked for
 
 // What the vertex buffers hold: a stride, a step rate and the attributes.
-struct Description_1408D9220
+struct Key_140A617B0
 {
     unsigned int nStride;                   // 0x00
     unsigned char nStepRate;                // 0x04
@@ -135,11 +135,11 @@ struct Interface_141D0B640
     virtual void Slot116();
     virtual void Slot117();
     virtual void Slot118();
-    virtual Result_1408D9220 Create(const Description_1408D9220* pDescription, void** ppObject);   // 0x3B8
+    virtual Result_1408D9220 Create(const Key_140A617B0* pDescription, void** ppObject);   // 0x3B8
 };
 extern Interface_141D0B640* g_0000000141D0B640;   // 0x0000000141D0B640
 
-unsigned long long sub_0000000140A617B0(const Description_1408D9220* pDescription);   // 0x0000000140A617B0
+unsigned long long sub_0000000140A617B0(const Key_140A617B0& tKey);   // 0x0000000140A617B0
 void sub_0000000140BD1C10(const char* szFile, int nLine, const char* szFunction, int nLevel, const char* szFormat, ...);   // 0x0000000140BD1C10
 
 inline void* operator new(unsigned long long, void* p) { return p; }
@@ -238,10 +238,10 @@ extern Entries_1408D9220 g_0000000141E4EB40;   // 0x0000000141E4EB40
 // iblis: differs the pointer the other unit frees is the first member of this array
 
 // 0x00000001408D9220
-void* sub_00000001408D9220(const Description_1408D9220* pDescription)
+void* sub_00000001408D9220(const Key_140A617B0* pDescription)
 {
     void* pObject = nullptr;
-    const unsigned long long nHash = sub_0000000140A617B0(pDescription);
+    const unsigned long long nHash = sub_0000000140A617B0(*(const Key_140A617B0*)pDescription);
     Entry_1408D9220* const pEntry = g_0000000141E4EB40.Find(nHash);
     if (pEntry == g_0000000141E4EB40.pData + g_0000000141E4EB40.nSize)
     {

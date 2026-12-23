@@ -11,10 +11,10 @@ typedef struct _RTL_CRITICAL_SECTION
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 
-struct Node140A17520
+struct Block_140A17470
 {
     char unk0x00[0x10];
-    Node140A17520* pNext;   // 0x10
+    Block_140A17470* pNext;   // 0x10
     char unk0x18[0x18];
     void* p30;              // 0x30
 };
@@ -23,7 +23,7 @@ struct Unk140A17520
 {
     char unk0x00[0x08];
     CRITICAL_SECTION cs;    // 0x08
-    Node140A17520* pFirst;  // 0x30 placeholder
+    Block_140A17470* pFirst;  // 0x30 placeholder
 };
 
 struct Lock140A17520
@@ -33,18 +33,21 @@ struct Lock140A17520
     ~Lock140A17520() { LeaveCriticalSection(m_pLock); }
 };
 
-void FreeBlock(void* pThis, Node140A17520* pNode); // 0x0000000140A17470
+struct Pool_140A17470
+{
+    void FreeBlock(Block_140A17470* pBlock);   // 0x0000000140A17470
+};
 
 // 0x0000000140A17520
 void sub_0000000140A17520(char* pThis)
 {
     Lock140A17520 lock((CRITICAL_SECTION*)(pThis + 8));
-    Node140A17520* pNode = *(Node140A17520**)(pThis + 0x48);
+    Block_140A17470* pNode = *(Block_140A17470**)(pThis + 0x48);
     while (pNode)
     {
-        Node140A17520* pNext = pNode->pNext;
+        Block_140A17470* pNext = pNode->pNext;
         if (!pNode->p30)
-            FreeBlock(pThis, pNode);
+            ((Pool_140A17470*)pThis)->FreeBlock(pNode);
         pNode = pNext;
     }
 }

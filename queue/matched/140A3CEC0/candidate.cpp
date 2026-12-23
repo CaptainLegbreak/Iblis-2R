@@ -42,7 +42,8 @@ struct Object_140A3CEC0
 };
 
 extern const char g_0000000141769DA8[];   // 0x0000000141769DA8
-void sub_0000000140A3D640(void* pThis);   // 0x0000000140A3D640
+struct Object_140A3D640;
+void sub_0000000140A3D640(Object_140A3D640* self);   // 0x0000000140A3D640
 
 // Scalar deleting destructor (compiler-made in the original): releases both owned objects, runs the base destructor, then frees the object when asked to.
 // 0x0000000140A3CEC0
@@ -59,7 +60,7 @@ Object_140A3CEC0* sub_0000000140A3CEC0(Object_140A3CEC0* pThis, unsigned int nFl
         pThis->pOwned30->Release();
         pThis->pOwned30 = nullptr;
     }
-    sub_0000000140A3D640(pThis);
+    sub_0000000140A3D640((Object_140A3D640*)pThis);
     if (nFlags & 1)
         GetAllocator()->Free(pThis);
     return pThis;

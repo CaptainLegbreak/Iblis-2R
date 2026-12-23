@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001408FF660(void* pFirst, void* pLast);   // 0x00000001408FF660
+struct Element_1408FF660;
+void sub_00000001408FF660(Element_1408FF660* pFirst, Element_1408FF660* pLast);   // 0x00000001408FF660
 
 struct sub_00000001408FF140_Entry
 {
@@ -25,7 +26,7 @@ struct sub_00000001408FF140_Array
 // 0x00000001408FF140
 void sub_00000001408FF140(sub_00000001408FF140_Array* pArray)
 {
-    sub_00000001408FF660(pArray->pData, pArray->pData + pArray->nCount);
+    sub_00000001408FF660((Element_1408FF660*)pArray->pData, (Element_1408FF660*)(pArray->pData + pArray->nCount));
     if (pArray->nCapacity >= 0)
     {
         void* pMemory = pArray->pData;

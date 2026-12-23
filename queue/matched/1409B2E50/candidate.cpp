@@ -1,7 +1,7 @@
 // Move constructor: copies the first word, move-constructs the small array, takes the owned pointer from the
 // source (left empty), then move-constructs the trailing member.
-struct SmallArray_140839220;
-void sub_000000014057EA60(SmallArray_140839220* pThis, const SmallArray_140839220* pOther);   // 0x000000014057EA60
+struct Array_14057EA60;
+void sub_000000014057EA60(Array_14057EA60* pThis, Array_14057EA60* pOther);   // 0x000000014057EA60
 
 struct Member_1409D5430
 {
@@ -41,7 +41,7 @@ struct Object_00000001409B2E50
 Object_00000001409B2E50::Object_00000001409B2E50(Object_00000001409B2E50* pFrom)
     : p00(pFrom->p00)
 {
-    sub_000000014057EA60(reinterpret_cast<SmallArray_140839220*>(&tArray), reinterpret_cast<const SmallArray_140839220*>(&pFrom->tArray));
+    sub_000000014057EA60(reinterpret_cast<Array_14057EA60*>(&tArray), (Array_14057EA60*)(reinterpret_cast<const Array_14057EA60*>(&pFrom->tArray)));
     pOwned = 0;
     pOwned = pFrom->pOwned;
     pFrom->pOwned = 0;

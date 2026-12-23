@@ -48,8 +48,8 @@ struct System_140A48820
     bool bQueued;                           // 0x4D8
 };
 
-struct EventQueue_140A4DEB0;
-void sub_0000000140A43EE0(EventQueue_140A4DEB0* pThis);   // 0x0000000140A43EE0
+struct Owner_140A43EE0;
+void sub_0000000140A43EE0(Owner_140A43EE0* pThis);   // 0x0000000140A43EE0
 struct Queue_140A46700;
 struct Payload_140A46700;
 void sub_0000000140A46700(Queue_140A46700* pQueue, unsigned char nType, int nValue, void* pContext, const Payload_140A46700& tPayload);   // 0x0000000140A46700
@@ -90,7 +90,7 @@ ErrorInfo_140A19500 Client_140A48820::Present(Frame_140A48820* pFrame)
         return tResult;
     }
     AcquireSRWLockExclusive(&pSystem->tLock);
-    sub_0000000140A43EE0(reinterpret_cast<EventQueue_140A4DEB0*>(this->pSystem));
+    sub_0000000140A43EE0(reinterpret_cast<Owner_140A43EE0*>(this->pSystem));
     ReleaseSRWLockExclusive(&pSystem->tLock);
     tLastResult = this->pSystem->pRenderer->pInstance->Present(reinterpret_cast<PresentInfo_140A19500*>(pFrame->tPresentInfo));
     if (!tLastResult.nCode)

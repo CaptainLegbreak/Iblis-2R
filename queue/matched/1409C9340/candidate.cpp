@@ -1,5 +1,5 @@
-struct Member20_14057E040;
-Member20_14057E040* sub_0000000140097000(Member20_14057E040* pThis, Member20_14057E040* pRight);   // 0x0000000140097000
+struct SharedPtr_140097000;
+SharedPtr_140097000* sub_0000000140097000(SharedPtr_140097000* pThis, SharedPtr_140097000* pOther);   // 0x0000000140097000
 void sub_000000014094EC60(void* pOwned);   // 0x000000014094EC60
 // iblis: differs called here with the owned object in rcx; the other unit only forwards to it with no arguments
 void sub_000000014094F860(void* pOwned);   // 0x000000014094F860
@@ -60,7 +60,7 @@ struct Member_1409C9340
     long long a[2];
     Member_1409C9340& operator=(Member_1409C9340& tRight)
     {
-        sub_0000000140097000(reinterpret_cast<Member20_14057E040*>(this), reinterpret_cast<Member20_14057E040*>(&tRight));
+        sub_0000000140097000(reinterpret_cast<SharedPtr_140097000*>(this), reinterpret_cast<SharedPtr_140097000*>(&tRight));
         return *this;
     }
 };

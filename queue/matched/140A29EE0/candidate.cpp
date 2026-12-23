@@ -13,7 +13,8 @@ struct Owner_140A29EE0
     Manager_140A29EE0* pManager;    // 0x10
 };
 
-void sub_0000000140A312B0(void* pItem);   // 0x0000000140A312B0
+struct Object_140A312B0;
+void sub_0000000140A312B0(Object_140A312B0* pThis);   // 0x0000000140A312B0
 
 // 0x0000000140A29EE0
 void sub_0000000140A29EE0(Owner_140A29EE0* pOwner, void* pItem)
@@ -21,7 +22,7 @@ void sub_0000000140A29EE0(Owner_140A29EE0* pOwner, void* pItem)
     if (pItem)
     {
         Manager_140A29EE0* pManager = pOwner->pManager;
-        sub_0000000140A312B0(pItem);
+        sub_0000000140A312B0((Object_140A312B0*)pItem);
         pManager->Slot4(pItem);
     }
 }

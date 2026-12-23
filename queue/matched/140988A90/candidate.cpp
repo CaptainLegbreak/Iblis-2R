@@ -1,4 +1,8 @@
-void sub_0000000140980580(void* pTarget, void* pSource);   // 0x0000000140980580
+struct Owner_1409809B0;
+struct Target_140980580
+{
+    void sub_0000000140980580(Owner_1409809B0* pOwner);   // 0x0000000140980580
+};
 
 struct Slot_140988A90
 {
@@ -25,9 +29,9 @@ struct Source_140988A90
 void sub_0000000140988A90(Panel_140988A90* pPanel, Source_140988A90* pSource)
 {
     void* pSettings = pSource->aSettings;
-    sub_0000000140980580(&pPanel->tFirst, pSettings);
-    sub_0000000140980580(&pPanel->tSecond, pSettings);
-    sub_0000000140980580(&pPanel->tThird, pSettings);
+    ((Target_140980580*)(&pPanel->tFirst))->sub_0000000140980580((Owner_1409809B0*)pSettings);
+    ((Target_140980580*)(&pPanel->tSecond))->sub_0000000140980580((Owner_1409809B0*)pSettings);
+    ((Target_140980580*)(&pPanel->tThird))->sub_0000000140980580((Owner_1409809B0*)pSettings);
     for (int i = 0; i < 4u; ++i)
-        sub_0000000140980580(&pPanel->aRest[i], pSettings);
+        ((Target_140980580*)(&pPanel->aRest[i]))->sub_0000000140980580((Owner_1409809B0*)pSettings);
 }

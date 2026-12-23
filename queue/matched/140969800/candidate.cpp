@@ -1,7 +1,7 @@
 // 0x0000000140969800  appends an 8-byte value to the array at +0xA0 (safe when the value lives in the array
 // itself) and returns the owner
 
-struct Array_140969800
+struct Array_000000014091ACE0
 {
     void** pData;                               // 0x00
     unsigned long long nCount;                  // 0x08
@@ -9,9 +9,9 @@ struct Array_140969800
     unsigned long long bFlag : 1;
 };
 
-void sub_0000000140979010(Array_140969800* pArray, unsigned long long nRequired);   // 0x0000000140979010
+void sub_0000000140979010(Array_000000014091ACE0* self,unsigned long long count);   // 0x0000000140979010
 
-inline void PushBack_140969800(Array_140969800* pArray, void* const& rValue)
+inline void PushBack_140969800(Array_000000014091ACE0* pArray, void* const& rValue)
 {
     unsigned long long nIndex = &rValue - pArray->pData;
     if (pArray->nCount == pArray->nCapacity)
@@ -27,7 +27,7 @@ inline void PushBack_140969800(Array_140969800* pArray, void* const& rValue)
 struct Owner_140969800
 {
     char aPad0[0xA0];
-    Array_140969800 tArray;                     // 0xA0
+    Array_000000014091ACE0 tArray;                     // 0xA0
 };
 
 // 0x0000000140969800

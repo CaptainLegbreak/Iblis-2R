@@ -1,4 +1,5 @@
-void sub_0000000140A15F10(void* a1, int a2, void* a3);   // 0x0000000140A15F10
+struct Registry_140A15F10;
+void sub_0000000140A15F10(Registry_140A15F10* pThis,int nId,void* pPayload);   // 0x0000000140A15F10
 
 struct Owner_1409809B0
 {
@@ -21,11 +22,11 @@ void sub_00000001409809B0(Handles_1409809B0* pThis, Owner_1409809B0* pOwner)
 {
     void* pPool = pOwner->tPool;
     if (pThis->pFirst)
-        sub_0000000140A15F10(pPool, 0x11, pThis->pFirst);
+        sub_0000000140A15F10((Registry_140A15F10*)pPool, 0x11, pThis->pFirst);
     if (pThis->pSecond)
-        sub_0000000140A15F10(pPool, 0x19, pThis->pSecond);
+        sub_0000000140A15F10((Registry_140A15F10*)pPool, 0x19, pThis->pSecond);
     if (pThis->pThird)
-        sub_0000000140A15F10(pPool, 0x14, pThis->pThird);
+        sub_0000000140A15F10((Registry_140A15F10*)pPool, 0x14, pThis->pThird);
     pThis->pFirst = 0;
     pThis->pSecond = 0;
     pThis->pThird = 0;

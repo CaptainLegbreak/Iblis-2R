@@ -30,6 +30,7 @@ inline IAllocator* GetAllocator()
 extern const char g_00000001417698E0[]; // 0x00000001417698E0
 struct Release_140A3CE20{virtual void Slot0();virtual void Slot1();virtual void Release();};
 struct Object_140A3CE20{const void* pVtbl;char unk8[0x20];void* p28;Release_140A3CE20* p30;char unk38[0x20];Release_140A3CE20* p58;};
-void sub_0000000140A3D640(void*); // 0x0000000140A3D640
+struct Object_140A3D640;
+void sub_0000000140A3D640(Object_140A3D640* self);   // 0x0000000140A3D640
 // 0x0000000140A3CE20
-Object_140A3CE20* sub_0000000140A3CE20(Object_140A3CE20* pThis,unsigned int nFlags){pThis->pVtbl=g_00000001417698E0;if(pThis->p58){pThis->p58->Release();pThis->p58=nullptr;}if(pThis->p30){pThis->p30->Release();pThis->p30=nullptr;}pThis->p28=nullptr;sub_0000000140A3D640(pThis);if(nFlags&1)GetAllocator()->Free(pThis);return pThis;}
+Object_140A3CE20* sub_0000000140A3CE20(Object_140A3CE20* pThis,unsigned int nFlags){pThis->pVtbl=g_00000001417698E0;if(pThis->p58){pThis->p58->Release();pThis->p58=nullptr;}if(pThis->p30){pThis->p30->Release();pThis->p30=nullptr;}pThis->p28=nullptr;sub_0000000140A3D640((Object_140A3D640*)pThis);if(nFlags&1)GetAllocator()->Free(pThis);return pThis;}

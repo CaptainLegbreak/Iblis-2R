@@ -44,7 +44,7 @@ struct Node_14092DC40
     Source_14092DC40* pSource;      // 0x38
 };
 
-struct Slot_14092DC40
+struct Component_1405FC4D0
 {
     Node_14092DC40* pNode;          // 0x00
     char pad08[0x18];
@@ -58,7 +58,8 @@ bool sub_000000014058CBB0(Registry_14058CBB0* pThis, unsigned int nEntity);   //
 Component_14055C660* sub_000000014055C660(Registry_14053B080* pRegistry, Entity nEntity);   // 0x000000014055C660
 Instance_1415BB0D0* sub_000000014085BA30();   // 0x000000014085BA30
 Node_14092DC40* sub_000000014087C060(Instance_1415BB0D0* pInstance, void* pKey, Ref_14092DC40 tShared);   // 0x000000014087C060
-Slot_14092DC40* sub_00000001405FC4D0(void* pRegistry, unsigned int nEntity);   // 0x00000001405FC4D0
+struct Registry_140548960;
+Component_1405FC4D0* sub_00000001405FC4D0(Registry_140548960* pRegistry, unsigned int nEntity);   // 0x00000001405FC4D0
 
 // 0x000000014092DC40
 Node_14092DC40* sub_000000014092DC40(void* pUnused, void* pKey, unsigned int nEntity)
@@ -77,7 +78,7 @@ Node_14092DC40* sub_000000014092DC40(void* pUnused, void* pKey, unsigned int nEn
         if (pNode)
         {
             pNode->pSource = pComponent->pSource;
-            Slot_14092DC40* pSlot = sub_00000001405FC4D0(pRegistry, nEntity);
+            Component_1405FC4D0* pSlot = sub_00000001405FC4D0((Registry_140548960*)pRegistry, nEntity);
             pSlot->pNode = pNode;
             pSlot->n20 = 0;
             pSlot->b28 = true;

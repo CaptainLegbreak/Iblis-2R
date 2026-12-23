@@ -37,7 +37,8 @@ struct Object_140A42D60 : Owner_0000000140A47F50
     Sink_140A42D60* pSink;                  // 0x10
 };
 
-void sub_0000000140A185A0(void* pUnused, void* pEntry);   // 0x0000000140A185A0
+struct Resources_140A185A0;
+void sub_0000000140A185A0(void* pThis, Resources_140A185A0* pResources);   // 0x0000000140A185A0
 
 // Releases the item's four resources, passes the entry at +8 to 0x140A185A0, then adds the item to the sink.
 // 0x0000000140A42D60
@@ -46,6 +47,6 @@ void sub_0000000140A42D60(Object_140A42D60* pObject, Target_0000000140A47F50* pI
     if (pItem == nullptr)
         return;
     pObject->ReleaseResources(pItem);
-    sub_0000000140A185A0(pObject, (char*)pItem + 8);
+    sub_0000000140A185A0(pObject, (Resources_140A185A0*)((char*)pItem + 8));
     pObject->pSink->Add(pItem);
 }

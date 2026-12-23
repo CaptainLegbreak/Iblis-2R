@@ -8,7 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014098D5A0(void* pData);   // 0x000000014098D5A0
+struct Owner_98D5A0;
+void sub_000000014098D5A0(Owner_98D5A0*owner);   // 0x000000014098D5A0
 
 // An owning pointer: destroys what it points at, if anything.
 struct Item4098D5A0_140979B70
@@ -19,7 +20,7 @@ struct Item4098D5A0_140979B70
     {
         if (pObject)
         {
-            sub_000000014098D5A0((void*)pObject);
+            sub_000000014098D5A0((Owner_98D5A0*)((void*)pObject));
         }
     }
 };

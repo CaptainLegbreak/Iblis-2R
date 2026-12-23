@@ -32,15 +32,16 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
 extern "C" void _mm_mfence(void);
 extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
 
-struct sub_0000000140F14C40_Guard;
-void SpinGuard_140F0F260(sub_0000000140F14C40_Guard* pGuard, void* pMutex);   // 0x000000014093E9A0
+struct Guard_14093E9A0;
+struct SharedLock_14093E9A0;
+Guard_14093E9A0* SpinGuard_140F0F260(Guard_14093E9A0* pThis,SharedLock_14093E9A0* pLock);   // 0x000000014093E9A0
 
 // Holds a spin lock while it lives.
 struct SpinGuard_1409537C0
 {
     long volatile* pLock;
 
-    __forceinline explicit SpinGuard_1409537C0(long volatile* p) { SpinGuard_140F0F260(reinterpret_cast<sub_0000000140F14C40_Guard*>(this), (void*)p); }
+    __forceinline explicit SpinGuard_1409537C0(long volatile* p) { SpinGuard_140F0F260(reinterpret_cast<Guard_14093E9A0*>(this), (SharedLock_14093E9A0*)((void*)p)); }
     __forceinline ~SpinGuard_1409537C0()
     {
         _mm_mfence();
@@ -119,8 +120,11 @@ struct Event_1409537C0
     }
 };
 
-struct Holder_140953740;
-void Disconnect(Holder_140953740* pThis);   // 0x00000001409538C0
+struct Connection_1409538C0;
+struct Connection_1409538C0
+{
+    void Disconnect();   // 0x00000001409538C0
+};
 void sub_0000000140953620(void* pObject);   // 0x0000000140953620
 
 struct Holder_1409537C0
@@ -134,7 +138,7 @@ struct Holder_1409537C0
 // 0x00000001409537C0
 void sub_00000001409537C0(Holder_1409537C0* pThis)
 {
-    Disconnect(reinterpret_cast<Holder_140953740*>(pThis));
+    (reinterpret_cast<Connection_1409538C0*>(pThis))->Disconnect();
     auto& tHandlerRef = pThis->tHandler;
     tHandlerRef = Delegate_1409537C0(pThis->pOwner, sub_0000000140953620);
     pThis->pEvent->Add(tHandlerRef);

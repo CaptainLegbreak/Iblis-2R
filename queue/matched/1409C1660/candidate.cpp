@@ -1,6 +1,9 @@
 struct Registry_140A15F10;
 void sub_0000000140A15F10(Registry_140A15F10* pThis, int nId, void* pPayload);   // 0x0000000140A15F10
-void Add(void* pTable, void* pEntry);   // 0x00000001409010A0
+struct Owner_1409010A0
+{
+    void Add(void* pItem);   // 0x00000001409010A0
+};
 extern char g_0000000141D0B978[];   // 0x0000000141D0B978
 extern char g_0000000141D0C9E8[];   // 0x0000000141D0C9E8
 extern void* g_0000000141DEAF30;   // 0x0000000141DEAF30
@@ -35,7 +38,7 @@ void sub_00000001409C1660(Resources_1409C1660* pResources)
     {
         if (pResources->aTables[i])
         {
-            Add(g_0000000141D0B978, pResources->aTables[i]);
+            ((Owner_1409010A0*)g_0000000141D0B978)->Add(pResources->aTables[i]);
             pResources->aTables[i] = nullptr;
         }
         if (pResources->aPayloads[i])

@@ -25,7 +25,10 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void sub_00000001407FFE20(void* pObject);   // 0x00000001407FFE20
+struct Buffers_1407FFE20
+{
+    ~Buffers_1407FFE20();   // 0x00000001407FFE20
+};
 
 // 0x0000000140931D10
 void sub_0000000140931D10(char** ppObject)
@@ -33,7 +36,7 @@ void sub_0000000140931D10(char** ppObject)
 	char* pObject = *ppObject;
 	if (pObject)
 	{
-		sub_00000001407FFE20(pObject + 8);
+		((Buffers_1407FFE20*)(pObject + 8))->~Buffers_1407FFE20();
 		GetAllocator()->Free(pObject);
 	}
 }

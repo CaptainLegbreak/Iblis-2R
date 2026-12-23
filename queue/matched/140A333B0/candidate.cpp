@@ -60,13 +60,13 @@ struct Object_140A333B0
     Buffer_140A333B0 tSecondBuffer;         // 0x1B0
 };
 
-struct sub_0000000140A29E80_Node;
-void sub_0000000140A389F0(sub_0000000140A29E80_Node* pNode);   // 0x0000000140A389F0
+struct Object_140A389F0;
+void sub_0000000140A389F0(Object_140A389F0* pThis);   // 0x0000000140A389F0
 
 // Destructor: runs the teardown, frees both owned buffers, takes both keys out of their indexes, then runs the base
 // destructor.
 // 0x0000000140A333B0
-void sub_0000000140A333B0(sub_0000000140A29E80_Node* pNode)
+void sub_0000000140A333B0(Object_140A389F0* pNode)
 {
     Object_140A333B0* pObject = reinterpret_cast<Object_140A333B0*>(pNode);
     pObject->pVtbl = g_0000000141766DE0;

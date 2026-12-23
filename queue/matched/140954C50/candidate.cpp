@@ -31,14 +31,17 @@ struct Object
     const void* pVtbl;
     char aMembers[0x40];
 };
-void sub_0000000140954780(void* pMember);   // 0x0000000140954780
+struct Object_140954780
+{
+    ~Object_140954780();   // 0x0000000140954780
+};
 
 // Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
 // of the flags is set.
 // 0x0000000140954C50
 Object* sub_0000000140954C50(Object* pObject, unsigned int nFlags)
 {
-    sub_0000000140954780(&pObject->aMembers[0x0]);
+    ((Object_140954780*)(&pObject->aMembers[0x0]))->~Object_140954780();
     if (nFlags & 1)
     {
         IAllocator* pAllocator = GetAllocator();

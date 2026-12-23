@@ -17,8 +17,8 @@ struct Record_1408C9850
     bool bFlag;                            // 0x288
 };
 
-struct Object_1405A27B0;
-void sub_00000001405A37A0(Object_1405A27B0* pThis, const Object_1405A27B0* pOther);   // 0x00000001405A37A0
+struct Array_1405A37A0;
+void sub_00000001405A37A0(Array_1405A37A0* pThis, Array_1405A37A0* pOther);   // 0x00000001405A37A0
 struct Entry_1405B70D0;
 void sub_00000001405B70D0(Entry_1405B70D0* pFirst, Entry_1405B70D0* pLast);   // 0x00000001405B70D0
 
@@ -33,7 +33,7 @@ Record_1408C9850* sub_00000001408C9850_MoveRange(void*, Record_1408C9850* pFirst
             pDest->tArray.pData = pDest->aStorage;
             pDest->tArray.nCount = 0;
             pDest->tArray.nCapacity = 0x8000000000000002ull;
-            sub_00000001405A37A0(reinterpret_cast<Object_1405A27B0*>(&pDest->tArray), reinterpret_cast<Object_1405A27B0*>(((unsigned long long)pDest + nOffset)));
+            sub_00000001405A37A0(reinterpret_cast<Array_1405A37A0*>(&pDest->tArray), (Array_1405A37A0*)(reinterpret_cast<Array_1405A37A0*>(((unsigned long long)pDest + nOffset))));
             pDest->bFlag = reinterpret_cast<Record_1408C9850*>((unsigned long long)pDest + nOffset)->bFlag;
         }
     }

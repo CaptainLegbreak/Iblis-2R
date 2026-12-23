@@ -27,7 +27,8 @@ inline IAllocator* GetAllocator()
 
 struct DynArray;
 void sub_000000014005CC30(DynArray* pArray);   // 0x000000014005CC30
-void sub_00000001407FFEF0(void* pObject);   // 0x00000001407FFEF0
+struct Object_1407FFEF0;
+void sub_00000001407FFEF0(Object_1407FFEF0* pThis);   // 0x00000001407FFEF0
 extern const char g_00000001417612E0[];   // 0x00000001417612E0
 
 struct Object_1409B59E0
@@ -44,7 +45,7 @@ Object_1409B59E0* sub_00000001409B59E0(Object_1409B59E0* pObject, unsigned int n
 {
     pObject->pVtbl = g_00000001417612E0;
     sub_000000014005CC30(reinterpret_cast<DynArray*>(pObject->tArray));
-    sub_00000001407FFEF0(pObject);
+    sub_00000001407FFEF0((Object_1407FFEF0*)pObject);
     if (nFlags & 1)
     {
         GetAllocator()->Free(pObject);

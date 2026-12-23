@@ -7,8 +7,11 @@ struct Retained{Shared* p;Retained(const Retained& s):p(s.p){if(p)_InterlockedIn
 struct Record{unsigned long long word;char child[0x128];};
 struct Options{Record* data;long long count;unsigned long long capacity;bool enabled;char gap19[7];unsigned kind;Options(const Options&); // 0x00000001409B3690
 };
-void sub_00000001409B1CF0(void*); // 0x00000001409B1CF0
-struct Snapshot{void* owner;Object_1409B28A0 values;Retained held;Options options;~Snapshot(){sub_00000001409B1CF0(this);}
+struct Object_1409B1CF0
+{
+    ~Object_1409B1CF0();   // 0x00000001409B1CF0
+};
+struct Snapshot{void* owner;Object_1409B28A0 values;Retained held;Options options;~Snapshot(){((Object_1409B1CF0*)this)->~Object_1409B1CF0();}
 };
 struct Owner{void* vptr;Snapshot state;};
 void sub_00000001409AB2F0(void*,const char*,Object_1409B28A0*,Options*); // 0x00000001409AB2F0

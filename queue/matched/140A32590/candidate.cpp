@@ -1,4 +1,4 @@
-struct sub_0000000140A32590_Ref
+struct Resource_140A2F2A0
 {
     void* pUnk00;
     void* pTarget;                          // 0x08
@@ -9,7 +9,7 @@ struct sub_0000000140A32590_Item
     char aUnk00[0x18];
     void* pResource;                        // 0x18
     char aUnk20[8];
-    sub_0000000140A32590_Ref* pRef;         // 0x28
+    Resource_140A2F2A0* pRef;         // 0x28
 };
 
 class sub_0000000140A32590_Device
@@ -36,7 +36,7 @@ struct sub_0000000140A32590_Context
     void* pTracker;                         // 0x38
 };
 
-void sub_0000000140A1EA30(void* pTracker, sub_0000000140A32590_Ref* pRef);   // 0x0000000140A1EA30
+void sub_0000000140A1EA30(void* pTracker, Resource_140A2F2A0* pRef);   // 0x0000000140A1EA30
 
 // 0x0000000140A32590
 void sub_0000000140A32590(sub_0000000140A32590_Context* pThis, void* pSlot, sub_0000000140A32590_Item* pItem)
@@ -44,7 +44,7 @@ void sub_0000000140A32590(sub_0000000140A32590_Context* pThis, void* pSlot, sub_
     if (!pItem)
         return;
     pThis->pDevice->Bind(pSlot, pItem->pResource);
-    sub_0000000140A32590_Ref* pRef = pItem->pRef;
+    Resource_140A2F2A0* pRef = pItem->pRef;
     if (pRef && pRef->pTarget)
         sub_0000000140A1EA30(pThis->pTracker, pRef);
 }

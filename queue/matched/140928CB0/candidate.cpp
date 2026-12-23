@@ -1,7 +1,8 @@
-void sub_0000000140928530(void* p1, float f2);   // 0x0000000140928530
+struct Progress_140928C60;
+void sub_0000000140928530(Progress_140928C60* pProgress, float fRatio);   // 0x0000000140928530
 
 // 0x0000000140928CB0
 void sub_0000000140928CB0(void* pThis, void* p2)
 {
-    sub_0000000140928530(p2, 1.0f);
+    sub_0000000140928530((Progress_140928C60*)p2, 1.0f);
 }
