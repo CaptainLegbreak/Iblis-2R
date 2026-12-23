@@ -3630,6 +3630,24 @@
    "sites": 1,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): the image's body reads rdx on no path before writing it, calls and tail calls followed; the only call site does not set it; no tail calls or address-taken uses"
+  },
+  "0x00000001405AD0C0": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "never set at any of the ten direct call sites (at 0x14058B72E and 0x14087C09E r9 still holds the caller's own argument) and not read in the body: r9 is not used before the first call; no address taken"
+  },
+  "0x0000000140835860": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "not set for the call at either of the two direct call sites (at 0x14083A3BC rcx is left over from copying a field) and not read in the body: rcx is overwritten before its first use; no address taken"
   }
  }
 }
