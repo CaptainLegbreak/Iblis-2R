@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A5D50",
+ "target": "sub_00000001413A5D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1413A5D50, Callback_1413A5D50::Get, Callback_1413A5D50::~Callback_1413A5D50, Value178_1413A5D50::~Value178_1413A5D50, ??_GValue178_1413A5D50@@QEAAPEAXI@Z, Route_1413A5D50::~Route_1413A5D50, ??_GRoute_1413A5D50@@QEAAPEAXI@Z, Protocol_1413A5D50::~Protocol_1413A5D50, ??_GProtocol_1413A5D50@@QEAAPEAXI@Z, URoute_1413A5D50::?$Map_1413A5D50::Clear, UValue178_1413A5D50::?$Map_1413A5D50::Clear, UProtocol_1413A5D50::?$Map_1413A5D50::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001413A5D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca5cfb3d6611973c2d0543dc33280c43320a5b2fca4a06518c1f7b52f0c3afe7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:53:24",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": []
+}
