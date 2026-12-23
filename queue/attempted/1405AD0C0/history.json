@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 09:37:55",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but the volatile only steers the order of stores, which the owner has ruled out (2026-12-23): resubmit once it is equal without it",
+  "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match, but the volatile only steers the order of stores, which the owner has ruled out (2026-12-23): resubmit once it is equal without it"
+ }
+]
