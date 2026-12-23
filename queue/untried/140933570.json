@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "time": "2026-12-23 05:10:57Z",
+  "reason": "reads 0x141D38140, lane 16's; 0x140933480 is its solved twin (first field a pointer reset, then three fields set differently)"
+ }
+]

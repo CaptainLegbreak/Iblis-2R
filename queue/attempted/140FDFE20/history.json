@@ -9,5 +9,15 @@
   "distance": 1174,
   "last_problem": "sub_0000000140FDFE20+0x79: g_00000001417BA0B0 is marked 0x1417ba0b0 but the original uses 0x1468b46c9",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:54:28Z",
+  "released": "2026-12-23 05:10:57Z",
+  "reason": "one store: [r8+28] stands after the vtable store instead of before the second int; std::atomic counts, 560 forms and a walk don't move it (lane12/wip)",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140FDFE20+0x79: g_00000001417BA0B0 is marked 0x1417ba0b0 but the original uses 0x1468b46c9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]

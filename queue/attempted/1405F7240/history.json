@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "sub_00000001405F7240: ours is 903 bytes, the original is 904",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:54:28Z",
+  "released": "2026-12-23 05:10:57Z",
+  "reason": "equal with the block's weak count declared volatile (never read here, two separate stores in the image); waits for a ruling; source in lane12/wip/1405F7240.waits-ruling.cpp",
+  "compiles": 9,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::RefCount, RefCount::IncrementIfNonZero, RefCount::AddWeak, RefC"
  }
 ]

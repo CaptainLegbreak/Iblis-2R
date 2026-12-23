@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140FD4420: ours is 195 bytes, the original is 200",
   "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:54:28Z",
+  "released": "2026-12-23 05:10:57Z",
+  "reason": "owner is reloaded after the last store in the original; ours keeps it in a register or loads it early (768 forms)",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "p is not defined in the object (inlined away? make it non-static)"
  }
 ]
