@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "Animation_140F85A70::sub_0000000140F85A70: ours is 1637 bytes, the original is 1651",
   "best": true
+ },
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-23 13:59:33Z",
+  "released": "2026-12-23 14:25:53Z",
+  "reason": "0.961 equal, logic complete. Left: registers of the inlined length of .pkan at +0x136 (image r10/r9/r8d, ours r9/r8/ecx) and the names' count at +0x30e, kept in r9d by the image and read again by ours at +0x371. Forms found and tried: NOTES.md",
+  "compiles": 5,
+  "distance": 1010,
+  "last_problem": "Animation_140F85A70::sub_0000000140F85A70: ours is 1641 bytes, the original is 1651",
+  "best": true
  }
 ]

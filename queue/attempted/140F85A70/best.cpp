@@ -80,10 +80,10 @@ extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nM
 static inline int StringLength_140F85A70(const char* pText)
 {
     const __m128i* pBlock = (const __m128i*)((unsigned long long)pText & ~15ull);
+    unsigned long nIndex;
     unsigned long long nShift = (unsigned long long)pText & 15;
     __m128i vZero = _mm_setzero_si128();
     unsigned int nMask = ((unsigned int)_mm_movemask_epi8(_mm_cmpeq_epi8(vZero, *pBlock)) >> (int)nShift) << (int)nShift;
-    unsigned long nIndex;
     if (!_BitScanForward(&nIndex, nMask))
     {
         do
@@ -111,6 +111,7 @@ struct TextRef_140F85A70
     TextData_140F85A70* pShared;            // 0x00
 
     __forceinline TextRef_140F85A70() : pShared(nullptr) {}
+    __forceinline TextRef_140F85A70(TextData_140F85A70* p, int) : pShared(p) { if (pShared) pShared->AddRef(); }
     __forceinline TextRef_140F85A70(const TextRef_140F85A70& t) : pShared(t.pShared)
     {
         if (t.pShared)
@@ -124,10 +125,9 @@ struct TextRef_140F85A70
     }
     __forceinline void Acquire(const TextRef_140F85A70& t)
     {
-        TextData_140F85A70* const p = t.pShared;
-        if (p)
-            p->AddRef();
-        pShared = p;
+        if (t.pShared)
+            t.pShared->AddRef();
+        pShared = t.pShared;
     }
     __forceinline void Clear() { sub_000000014061D0E0((SharedRef_0000000140614050*)this, nullptr); }
     __forceinline void Swap(TextRef_140F85A70& t) { TextData_140F85A70* const p = pShared; pShared = t.pShared; t.pShared = p; }
@@ -137,13 +137,18 @@ struct Text_140F85A70
     TextRef_140F85A70 tRef;                 // 0x00
 
     __forceinline Text_140F85A70() {}
+    __forceinline Text_140F85A70(const struct String_1407FC910& t);
     __forceinline Text_140F85A70(const Text_140F85A70& t, int) { tRef.Acquire(t.tRef); }
     __forceinline Text_140F85A70(const Text_140F85A70& t) : tRef(t.tRef) {}
+    __forceinline Text_140F85A70 Copy() const { return *this; }
+    __forceinline Text_140F85A70 Copy2() const { Text_140F85A70 c(*this); return c; }
     __forceinline Text_140F85A70(Text_140F85A70&& t) { tRef.Swap(t.tRef); t.tRef.Clear(); }
     __forceinline Text_140F85A70& operator=(Text_140F85A70&& t) { tRef.Swap(t.tRef); t.tRef.Clear(); return *this; }
     __forceinline const char* Data() const { return tRef.pShared ? tRef.pShared->Data() : nullptr; }
     __forceinline unsigned int Length() const { return tRef.pShared ? tRef.pShared->nLength & 0x3FFFFFFF : 0; }
     __forceinline bool IsEmpty() const { const char* sz = Data(); return !sz || !*sz; }
+    __forceinline bool HasText() const { const char* sz = Data(); return sz && *sz; }
+    __forceinline bool HasText2() const { if (!tRef.pShared) return false; const char* sz = tRef.pShared->Data(); return sz && *sz; }
     __forceinline char* Writable()
     {
         if (tRef.pShared == nullptr)
@@ -166,13 +171,16 @@ struct String_1407FC910
     const Text_140F85A70& Text() const { return *(const Text_140F85A70*)this; }
     TextData_140F85A70* pShared;            // 0x00
 
-    __forceinline String_1407FC910(const Text_140F85A70& t) : pShared(t.tRef.pShared)
-    {
-        if (pShared)
-            pShared->AddRef();
-    }
+    __forceinline String_1407FC910(const Text_140F85A70& t) { TextData_140F85A70* const p = t.tRef.pShared; pShared = p; if (p) p->AddRef(); }
+    __forceinline const char* Data() const { return pShared ? pShared->Data() : nullptr; }
+    __forceinline const char* Data2() const { if (!pShared) return nullptr; return pShared->Data(); }
+    __forceinline bool HasText() const { const char* const sz = Data(); return sz && *sz; }
+    __forceinline bool HasText2() const { const char* const sz = Data2(); return sz && *sz; }
+    __forceinline bool IsEmpty2() const { const char* const sz = Data2(); return !sz || !*sz; }
+    __forceinline bool IsEmpty3() const { if (!pShared) return true; const char* const sz = pShared->Data(); return !sz || !*sz; }
     __forceinline ~String_1407FC910() { if (pShared) pShared->Release(); }
 };
+__forceinline Text_140F85A70::Text_140F85A70(const String_1407FC910& t) : tRef(t.pShared, 0) {}
 // Part of a text.
 struct Slice_140F85A70
 {
@@ -180,7 +188,8 @@ struct Slice_140F85A70
     unsigned long long nStart;              // 0x08
     unsigned int nLength;                   // 0x10
 
-    __forceinline Slice_140F85A70(const Text_140F85A70& t) { tText.tRef.Acquire(t.tRef); nStart = 0; nLength = t.Length(); }
+    __forceinline Slice_140F85A70(const Text_140F85A70& t) { TextData_140F85A70* c; TextData_140F85A70* r = t.tRef.pShared; c = r; if (r) { r->AddRef(); r = t.tRef.pShared; } tText.tRef.pShared = c; nStart = 0; nLength = r ? r->nLength & 0x3FFFFFFF : 0; }
+    __forceinline void Set(unsigned long long nFrom, unsigned int n) { nStart = nFrom; nLength = n; }
     __forceinline Slice_140F85A70(Slice_140F85A70&& t) : tText((Text_140F85A70&&)t.tText), nStart(t.nStart), nLength(t.nLength) {}
 };
 // Cuts a path's extension off.
@@ -297,19 +306,21 @@ struct Ref_140F86510
             pOld->Release();
         }
     }
+    __forceinline static void Drop(Object_140F86510*& r) { if (Object_140F86510* const o = r) { r = nullptr; o->Release(); } }
+    __forceinline void Clear3() { Object_140F86510* const o = p; if (o) { p = nullptr; if (o->nRefs-- == 1) o->Free(); } }
+    __forceinline void Reset() { Object_140F86510* const o = p; p = nullptr; o->Release(); }
+    __forceinline void Assign2(Object_140F86510* q) { if (p != q) { Object_140F86510* const o = p; p = q; if (q) ++q->nRefs; if (o) o->Release(); } }
+    __forceinline void Assign3(Object_140F86510* q) { if (p == q) return; if (q) ++q->nRefs; Object_140F86510* const o = p; p = q; if (o) o->Release(); }
+    __forceinline void Assign4(Object_140F86510* q) { if (p == q) return; Ref_140F86510 n; n.p = q; if (q) ++q->nRefs; SwapPointers(p, n.p); }
+    __forceinline void Set(Object_140F86510* q) { p = q; }
+    __forceinline void Swap4(Ref_140F86510& t) { Object_140F86510* const n = t.p; Object_140F86510* const o = p; p = n; t.p = o; }
     __forceinline Ref_140F86510 Take() { Ref_140F86510 r; r.p = p; p = nullptr; return r; }
     __forceinline void ClearOld(Object_140F86510* pOld) { if (pOld) { p = nullptr; pOld->Release(); } }
     __forceinline void Swap2(Ref_140F86510& t) { Object_140F86510* const a = p; Object_140F86510* const b = t.p; p = b; t.p = a; }
     __forceinline void Swap(Ref_140F86510& t) { Object_140F86510* const pNew = t.p; t.p = p; p = pNew; }
     __forceinline Ref_140F86510& operator=(Ref_140F86510&& t)
     {
-SwapPointers(p, t.p);
-        if (t.p)
-        {
-            Object_140F86510* const pOld = t.p;
-            t.p = nullptr;
-            pOld->Release();
-        }
+{ Ref_140F86510 n; n.p = p; p = t.p; t.p = n.p; n.p = nullptr; } { Object_140F86510* const o = t.p; if (o) { t.p = nullptr; o->Release(); } }
         return *this;
     }
 };
@@ -324,11 +335,21 @@ struct Ref_140F85A70
 
     __forceinline Ref_140F85A70() : pShared(nullptr) {}
     __forceinline Ref_140F85A70(T* p) : pShared(p) { if (pShared) pShared->AddRef(); }
-    __forceinline Ref_140F85A70(const Ref_140F85A70& t) : pShared(t.pShared) { if (pShared) t.pShared->AddRef(); }
+    __forceinline Ref_140F85A70(const Ref_140F85A70& t) : pShared(t.pShared) { if (pShared) pShared->AddRef(); }
     __forceinline Ref_140F85A70(Ref_140F85A70&& t) : pShared(t.pShared) { t.pShared = nullptr; }
     __forceinline ~Ref_140F85A70() { if (pShared) pShared->Release(); }
     __forceinline Ref_140F85A70& operator=(T* p) { Assign(p); return *this; }
     __forceinline Ref_140F85A70& operator=(Ref_140F85A70&& t) { T* const pOld = pShared; pShared = t.pShared; t.pShared = pOld; return *this; }
+    __forceinline void Swap(Ref_140F85A70& t) { T* const pOld = pShared; pShared = t.pShared; t.pShared = pOld; }
+    __forceinline void Set(T* p) { if (p) p->AddRef(); T* const pOld = pShared; pShared = p; if (pOld) pOld->Release(); }
+    __forceinline bool SetIf(T* q) { if (!q) return false; pShared = q; q->AddRef(); return true; }
+    __forceinline bool SetIf2(T* q) { if (q) { pShared = q; q->AddRef(); return true; } return false; }
+    __forceinline T* SetIf3(T* q) { if (q) { pShared = q; q->AddRef(); } return q; }
+    __forceinline void SetNew(T* q) { pShared = q; q->AddRef(); }
+    __forceinline void SetNew2(T* q) { pShared = q; if (q) q->AddRef(); }
+    __forceinline Ref_140F85A70(T* q, int) : pShared(nullptr) { if (q) { pShared = q; q->AddRef(); } }
+    __forceinline Ref_140F85A70(T* q, int, int) { pShared = nullptr; if (q) { q->AddRef(); pShared = q; } }
+    __forceinline void Set2(T* p) { if (pShared) pShared->Release(); pShared = p; if (pShared) pShared->AddRef(); }
     __forceinline void Assign(T* p)
     {
         if (pShared == p)
@@ -400,12 +421,18 @@ struct Animation_140F85A70
     }
     __forceinline Ref_140F85A70<Instance_140F85A70> GetRef2() const { return tInstance.pShared ? tInstance : Ref_140F85A70<Instance_140F85A70>(New()); }
     __forceinline Ref_140F85A70<Instance_140F85A70> GetRef3() const { return tInstance.pShared ? tInstance.pShared : New(); }
+    __forceinline Instance_140F85A70* GetInstance2() const { Instance_140F85A70* const q = tInstance.pShared; return q ? q : New(); }
     __forceinline Instance_140F85A70* GetInstance()
     {
         if (tInstance.pShared)
             return tInstance.pShared;
         return New();
     }
+    __forceinline Ref_140F85A70<Instance_140F85A70> MakeRef() { Ref_140F85A70<Instance_140F85A70> r; r.pShared = tInstance.pShared; Instance_140F85A70* const p = r.pShared ? r.pShared : New(); if (p) { r.pShared = p; p->AddRef(); } return r; }
+    __forceinline Ref_140F85A70<Instance_140F85A70> MakeRef2() { Instance_140F85A70* p = tInstance.pShared; if (!p) p = New(); return Ref_140F85A70<Instance_140F85A70>(p, 0); }
+    __forceinline void MakeRef3(Ref_140F85A70<Instance_140F85A70>& r) { r.pShared = tInstance.pShared; Instance_140F85A70* const p = r.pShared ? r.pShared : New(); if (p) { r.pShared = p; p->AddRef(); } }
+    __forceinline void Fill(Instance_140F85A70& t) { t.p28 = a1D8; t.p30 = a218; t.sub_0000000140F84700(tData.p); }
+    __forceinline void Fill(Ref_140F85A70<Instance_140F85A70>& t) { t.pShared->p28 = a1D8; t.pShared->p30 = a218; t.pShared->sub_0000000140F84700(tData.p); }
     bool sub_0000000140F85A70();
 };
 
@@ -425,7 +452,7 @@ bool Animation_140F85A70::sub_0000000140F85A70()
         int nAlign = 0x10000;
         sub_0000000140F3B860(pRegistry, (Ref_0000000140F9C180*)&tFile, &bFlag, &nAlign);
         {
-            Text_140F85A70 tCopy(*tFile.Text());
+            Text_140F85A70 tCopy(tFile);
             CutExtension(tCopy);
             *tFile.Text() = tCopy + ".pkan";
         }
@@ -440,7 +467,9 @@ bool Animation_140F85A70::sub_0000000140F85A70()
         }
     }
     {
-        const Ref_140F85A70<Instance_140F85A70> tNew(GetRef());
+        Ref_140F85A70<Instance_140F85A70> tNew(tInstance);
+        if (!tNew.pShared)
+            tNew.Assign(New());
         if (tNew.pShared)
         {
             tNew.pShared->p28 = a1D8;
