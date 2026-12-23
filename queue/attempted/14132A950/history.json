@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:20:18Z",
+  "released": "2026-12-23 19:59:37Z",
+  "reason": "Registers of one array lookup only (12 bytes): the level is in eax and its index in rcx in the original, ecx and rax here, so the stream's address is loaded after the text pointer there. Everything else is equal. Tried 60 forms of the getter, the lookup and the write (reference, view, helper, struct around the array), walk 200 s. tools/equiv.py won't take it because the unit reads the volatile global 0x141EBD620.",
+  "compiles": 6,
+  "distance": 12,
+  "last_problem": "sub_000000014132A950: 12 byte(s) differ, first at +0x28b: ours 88 79 01 00 00 48 8d 04 / original 80 79 01 00 00 48 8d 0c",
+  "best": true
+ }
+]
