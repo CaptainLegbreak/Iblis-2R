@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 15:24:19Z",
+  "released": "2026-12-23 15:33:21Z",
+  "reason": "one register: at +0x20B the image zero-extends the direction into eax before the table 0x141728C80, ours into ecx (four instructions); everything else is equal, see NOTES.md",
+  "compiles": 5,
+  "distance": 1028,
+  "last_problem": "sub_000000014047CA20: ours is 1010 bytes, the original is 982",
+  "best": true
+ }
+]
