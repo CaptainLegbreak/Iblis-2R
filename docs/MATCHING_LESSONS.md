@@ -3978,6 +3978,14 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   `mov t,[max]; cmp r,t; cmovl t,r`. The retail build's profile said the limit is never reached, so it kept a jump and read the limit again. About 60 other
   sources (loops, asserts, struct and pointer forms, memcpy, a switch, dead calls in the branch) all end in the same cmov; only a volatile second read keeps the
   jump, and that is refused. Don't spend compiles on this step: finish the rest of the function and release it with this reason until the owner decides.
+- **Arguments a callee never reads, set in ours and not in the original**: check them, list them in `build/ltcg_dropped_args.json`, and pass `nullptr` or 0 (with a
+  comment). Passing the real values keeps them alive and turns the saved registers round (0x140292F40, 0x140293180 with 0x140292E00).
+- **A value held in r8 across a call** (0x14031CD70): the callee's verified body in the unit as `static __declspec(noinline)`.
+- **Two calls ours merges into one** (the item's stat or the unit's): put the choice in an inline helper with two `return`s (0x140292F40).
+- **Constants 1 and 100 kept in registers and compared with `cmovl`**: `Max(a, b)` and `Min(a, b)` as templates taking and returning `const T&` (0x1403C8020).
+- **`and [mem]; or [mem]` where the original changes a flags word in a register**: an empty loop in the branch that sets the flag (0x14045FFB0).
+- **Reducing what a random search found**: take its changes back one group at a time (difflib opcodes) until only the needed ones are left. Of 17 changes in
+  0x14045FFB0 two were needed: the empty loop and the order of two declarations.
 - **Adding a unique modifier** (0x14045F050): the count is declared in the `for`, the pointer before it; the getter tests the data pointer in an `if`.
 
 ## 2026-12-22, chat 2r-8osc: temporaries bound to a reference, and what 0x14066E050 / 0x14066E0F0 opened
