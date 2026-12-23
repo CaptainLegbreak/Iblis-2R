@@ -10,12 +10,12 @@
 #pragma once
 #include <cstddef>
 
-// T is the unit's own view of the data tables: a struct with pExperienceTxt at 0x1500, whose first int is the limit.
+// T is the unit's own view of the data tables: a struct with pLimit_1500 at 0x1500, whose first int is the limit.
 template <class T>
 __forceinline int SKILLS_CapSkillLevel(int nLevel, const T* pDataTables)
 {
-    static_assert(offsetof(T, pExperienceTxt) == 0x1500, "only for the experience table's level limit");
-    const int* pMaxLevel = reinterpret_cast<const int*>(pDataTables->pExperienceTxt);
+    static_assert(offsetof(T, pLimit_1500) == 0x1500, "only for the experience table's level limit");
+    const int* pMaxLevel = reinterpret_cast<const int*>(pDataTables->pLimit_1500);
     int nResult = nLevel > 0 ? nLevel : 0;
     if (nResult >= *pMaxLevel)
     {
