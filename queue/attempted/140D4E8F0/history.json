@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 03:56:10Z",
+  "released": "2026-12-23 04:25:45Z",
+  "reason": "the UI global is loaded where it is used in each half of the loop in the original (+0xB9, +0xED); ours keeps it in rdx across the loop, and there is no second pointer (rbp = the option itself beside rbx = option+0x10)",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140D4E8F0: ours is 383 bytes, the original is 405",
+  "best": true
+ }
+]
