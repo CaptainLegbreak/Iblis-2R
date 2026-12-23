@@ -852,3 +852,57 @@ def _merge_unwind(o2, fsym, notes, moved):
                 sx['relocs'] = [r for r in sx['relocs'] if not off <= r[0] < off + 12]
                 notes.append('the initialiser at +%#x shares the unwind entry around it' % (b - fsym['value']))
                 break
+    _one_prologue(o2, fsym, notes, moved)
+
+
+def _one_prologue(o2, fsym, notes, moved):
+    """Join the root's unwind entry and the one chained to it, once nothing stands behind the saves any more. Saves made
+    after an early test (shrink-wrapped) get an entry of their own only if code without them follows; here that was
+    the static's initialiser at the end of the function, and it has moved in front of them (0x14019C740). The compiler
+    then writes one entry whose prologue reaches to the last save. The joined entry is compared byte for byte, offsets
+    included, like any other."""
+    sec = o2.sections[fsym['sec'] - 1]
+    end = min([s['value'] for s in o2.symbols.values() if s['sec'] == fsym['sec'] and s['type'] == 0x20
+               and s['value'] > fsym['value']] or [len(sec['data'])])
+    ents = []
+    for sx in o2.sections:
+        if sx['name'] != '.pdata':
+            continue
+        at = {off: idx for off, idx, _k in sx['relocs']}
+        for off in sorted(at):
+            t = o2.symbols[at[off]]
+            if off % 12 or t['sec'] != fsym['sec'] or off + 4 not in at or off + 8 not in at:
+                continue
+            e, x = o2.symbols[at[off + 4]], o2.symbols[at[off + 8]]
+            b = t['value'] + struct.unpack_from('<i', sx['data'], off)[0]
+            if fsym['value'] <= b < end:
+                ents.append((b, e['value'] + struct.unpack_from('<i', sx['data'], off + 4)[0], sx, off, x,
+                             x['value'] + struct.unpack_from('<i', sx['data'], off + 8)[0]))
+    ents.sort(key=lambda e: e[0])
+    if len(ents) != 2 or not any(fsym['value'] < m < ents[1][0] for m in moved):
+        return
+    (b, e, sx, off, x, a), (b2, e2, sx2, off2, x2, a2) = ents
+    xs, xs2 = o2.sections[x['sec'] - 1], o2.sections[x2['sec'] - 1]
+    d, d2 = xs['data'], xs2['data']
+    if e2 in moved:
+        e2 = end        # it ended where the initialiser stood, the function's last block
+    if b != fsym['value'] or e != b2 or e2 != end or d[a] >> 3 or d2[a2] >> 3 != 4 or d2[a2 + 3]:
+        return
+    if b2 - b + d2[a2 + 1] > 255:
+        return
+    codes, k = bytearray(d2[a2 + 4:a2 + 4 + 2 * d2[a2 + 2]]), 0
+    while k < d2[a2 + 2]:
+        op, arg = codes[2 * k + 1] & 15, codes[2 * k + 1] >> 4
+        codes[2 * k] += b2 - b
+        k += {1: 3 if arg else 2, 4: 2, 5: 3, 8: 2, 9: 3}.get(op, 1)
+    codes += d[a + 4:a + 4 + 2 * d[a + 2]]
+    n = len(codes) // 2
+    one = bytes([d[a], b2 - b + d2[a2 + 1], n, d[a + 3]]) + bytes(codes) + bytes(2 * (n & 1))
+    at = len(d) + (-len(d) & 3)
+    xs['data'] = d + bytes(at - len(d)) + one
+    p = bytearray(sx['data'])
+    struct.pack_into('<i', p, off + 4, struct.unpack_from('<i', p, off + 4)[0] + end - e)
+    struct.pack_into('<i', p, off + 8, at - x['value'])
+    sx['data'] = bytes(p)
+    sx2['relocs'] = [r for r in sx2['relocs'] if not off2 <= r[0] < off2 + 12]
+    notes.append('one unwind entry: nothing follows the saves at +%#x any more' % (b2 - b))
