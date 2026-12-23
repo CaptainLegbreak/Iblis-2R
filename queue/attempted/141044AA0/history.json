@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:40:10Z",
+  "released": "2026-12-23 06:16:16Z",
+  "reason": "ours 459 bytes, original 471. Turning points of four cubics: the arithmetic and its order are right. What moved it: a one-member struct F4 {__m128 v;} for every value, operators taking const F4&, and the all-ones constant made as __m128i and read through a union, held in one local (the original loads it once, movdqa, and reuses it). Left: the original loads the finite mask (0x1416CEA90) and the zero as its first instructions, keeps the 3.0 as mulps const,c after the other loads, computes the slope c into xmm10, copies rcx to r11 and uses rcx for pFirst (as if the body were inlined from a function with its own parameters), and stores the four result ints after pSecond; ours stores them between the two. Passing mask and zero as parameters made it worse. asmclimb.py's fp:fast hit writes through tEnd: wrong, not used.",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_0000000141044AA0: ours is 459 bytes, the original is 471",
+  "best": true
+ }
+]
