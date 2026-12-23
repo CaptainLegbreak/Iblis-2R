@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:51:43Z",
+  "released": "2026-12-23 22:05:19Z",
+  "reason": "equal but for unreviewed LTCG dropped arguments: 0x1403D3890 args 0,1 and 0x1403D4B30 arg 1 are never set in the original (equiv: 3 extra mov reg,reg in ours, nothing else). Needs those callees added to the dropped-args table, then best.cpp should match. Notes in work/1403DB9C0/NOTES.md",
+  "compiles": 22,
+  "distance": 1001,
+  "last_problem": "sub_00000001403DB9C0: ours is 478 bytes, the original is 476",
+  "best": true
+ }
+]
