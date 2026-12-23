@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:27:45Z",
+  "released": "2026-12-23 00:38:03Z",
+  "reason": "the second D2_ASSERT(pUnit) is folded away in ours; everything else follows from it, see NOTES.md",
+  "compiles": 9,
+  "distance": 1009,
+  "last_problem": "sub_0000000140427EB0: ours is 498 bytes, the original is 489",
+  "best": true
+ }
+]
