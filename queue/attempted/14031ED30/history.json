@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:26:43Z",
+  "released": "2026-12-23 22:29:43Z",
+  "reason": "Lambda operator(); the image keeps three separate state-table asserts and other registers; see NOTES.md for the logic and tries",
+  "compiles": 11,
+  "distance": 1021,
+  "last_problem": "Lambda_14031ED30::operator(): ours is 457 bytes, the original is 495",
+  "best": true
+ }
+]
