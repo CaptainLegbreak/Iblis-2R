@@ -1,0 +1,1 @@
+1409A02F0 (duplicate group g0800, 641 B; seed 1409A0060): 3 compile attempts, all DIFF. Best diff: Dummy_1409A02F0::InsertGap: ours is 642 bytes, the original is 641. Port: ported seed 1409A0060; 4 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.

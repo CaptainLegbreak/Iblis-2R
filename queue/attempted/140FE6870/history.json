@@ -1,0 +1,30 @@
+[
+ {
+  "va": "0x0000000140FE6870",
+  "chat": "2r-dup",
+  "contributor": "buffy",
+  "reason": "140FE6870 (duplicate group g1218, 980 B; seed 140FE6070): 3 compile attempts, all DIFF. Best diff: sub_0000000140FE6870: ours is 978 bytes, the original is 980. Port: ported seed 140FE6070; 1 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.",
+  "released": "2026-12-23T16:10:21Z",
+  "attempts": 3,
+  "tries": [
+   {
+    "time": "2026-12-23 08:10:19",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140FE6870: ours is 978 bytes, the original is 980"
+   },
+   {
+    "time": "2026-12-23 08:10:20",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140FE6870: ours is 978 bytes, the original is 980"
+   },
+   {
+    "time": "2026-12-23 08:10:21",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140FE6870: ours is 978 bytes, the original is 980"
+   }
+  ]
+ }
+]

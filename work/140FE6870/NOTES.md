@@ -1,0 +1,1 @@
+140FE6870 (duplicate group g1218, 980 B; seed 140FE6070): 3 compile attempts, all DIFF. Best diff: sub_0000000140FE6870: ours is 978 bytes, the original is 980. Port: ported seed 140FE6070; 1 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.

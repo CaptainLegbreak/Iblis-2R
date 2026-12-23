@@ -1,14 +1,44 @@
 [
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+  "first_problem": "sub_0000000141071DC0+0x9d: sub_0000000141074510 is marked 0x141074510 but the original uses 0xedefecec",
+  "change": "local bool b + bResult before last call"
  },
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217"
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "nested if fresh bResult"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 220 bytes, the original is 217",
+  "change": "bool from nKind comparison"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "inline Keep helper"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0: ours is 216 bytes, the original is 217",
+  "change": "inline CallWithBool(const bool&) wrapper"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000141071DC0+0x9d: sub_0000000141074510 is marked 0x141074510 but the original uses 0xedefecec",
+  "change": "attempt1 + inline Keep helper"
  }
 ]

@@ -1,0 +1,1 @@
+14093F430 (duplicate group g0784, 403 B; seed none): 3 compile attempts, all DIFF. Best diff: sub_14093F430: ours is 3 bytes, the original is 403. Port: no attempted seed source; minimal starter. Attempts 2 and 3 retried the same ported source with no source change.

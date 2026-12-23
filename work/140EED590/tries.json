@@ -1,14 +1,44 @@
 [
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 828 bytes, the original is 827"
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 828 bytes, the original is 827",
+  "change": "baseline port"
  },
  {
-  "time": "2026-12-23 07:59:54",
+  "time": "2026-12-23 08:13:42",
   "status": "DIFF",
   "distance": null,
-  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 828 bytes, the original is 827"
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 815 bytes, the original is 827",
+  "change": "Make_140EED590 helper"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 828 bytes, the original is 827",
+  "change": "remove pTheSection local"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 830 bytes, the original is 827",
+  "change": "plain ternary min"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 828 bytes, the original is 827",
+  "change": "remove tOut local"
+ },
+ {
+  "time": "2026-12-23 08:13:42",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "Builder_140EED590::sub_0000000140EED590: ours is 815 bytes, the original is 827",
+  "change": "Make helper + remove pTheSection"
  }
 ]

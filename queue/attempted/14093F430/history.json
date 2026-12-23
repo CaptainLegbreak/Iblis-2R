@@ -1,0 +1,30 @@
+[
+ {
+  "va": "0x000000014093F430",
+  "chat": "2r-dup",
+  "contributor": "buffy",
+  "reason": "14093F430 (duplicate group g0784, 403 B; seed none): 3 compile attempts, all DIFF. Best diff: sub_14093F430: ours is 3 bytes, the original is 403. Port: no attempted seed source; minimal starter. Attempts 2 and 3 retried the same ported source with no source change.",
+  "released": "2026-12-23T16:10:29Z",
+  "attempts": 3,
+  "tries": [
+   {
+    "time": "2026-12-23 08:10:28",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_14093F430: ours is 3 bytes, the original is 403"
+   },
+   {
+    "time": "2026-12-23 08:10:29",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_14093F430: ours is 3 bytes, the original is 403"
+   },
+   {
+    "time": "2026-12-23 08:10:29",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_14093F430: ours is 3 bytes, the original is 403"
+   }
+  ]
+ }
+]
