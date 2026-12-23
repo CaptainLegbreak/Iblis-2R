@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412EAAC0",
+ "target": "emit_non_cum_binary",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412E9730",
+  "0x00000001412EAAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "353aee036d9ebf832e5266929afd47262251f4a613f295c8d9b13a1ead9f90c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:39:30",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:22:13",
+   "released": "2026-12-19 21:27:10",
+   "reason": "sljit emit_cum_binary (8.3x argument list: op_rm, op_mr, op_imm, op_eax_imm as bytes; 8.4x BINARY_IMM macro that picks TMP_REG2 when the operand is TMP_REG1). Logic matches; ours is 214 bytes longer because the original shares one emit_do_imm32 call (0x1412E8CF0) between the dst==src1 and dst==src2 EAX-immediate paths and keeps op_imm in r12, where a plain compile emits both paths and spills op_imm.",
+   "compiles": 2,
+   "distance": 1214,
+   "last_problem": "sub_00000001412EAAC0: ours is 1437 bytes, the original is 1223",
+   "best": true
+  }
+ ]
+}

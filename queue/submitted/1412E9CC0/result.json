@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412E9CC0",
+ "target": "emit_clz",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): get_cpu_features"
+ ],
+ "functions_verified": [
+  "0x00000001412E9730",
+  "0x00000001412E9CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2a31ab468757d6e5ce7e3e3713dcd0e6d7c44e7ea5610a0f9b59ad9794e56ec0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:39:29",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:50:08",
+   "released": "2026-12-19 21:55:57",
+   "reason": "sljit emit_clz (8.44 body with the 8.38 src-immediate prelude, emit_mov inlined, cpu_has_cmov at 0x141D24608): 574 vs 570. The image computes !(op_flags & SLJIT_I32_OP) once into esi (shr 8/not/and 1) and builds 127/63 and 63/31 from it with shl+or; ours recomputes it per use and swaps esi/ebp for op_flags/dst. Tried a local flag (int/unsigned/bool, top or after bsr), reversed ternaries, unsigned op_flags, explicit shift-or forms: 574-592 bytes. Candidate left in work/1412E9CC0.",
+   "compiles": 10,
+   "distance": 1004,
+   "last_problem": "sub_00000001412E9CC0: ours is 577 bytes, the original is 570",
+   "best": true
+  }
+ ]
+}
