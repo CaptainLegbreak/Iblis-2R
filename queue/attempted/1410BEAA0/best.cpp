@@ -37,60 +37,70 @@ struct Dims_1410BE640
 {
     int aSize[3];    // 0x00
 
-    int Count() const { int n = aSize[0]; for (int i = 1; i < 3; ++i) n *= aSize[i]; return n; }
+    int At(int i) const { return aSize[i]; }
+    int Count() const { int n = aSize[0]; for (int i = 0; i < 2; ++i) n *= aSize[2 - i]; return n; }
+    int CountC() const { return aSize[0] * aSize[1] * aSize[2]; }
+    int CountB() const { return aSize[0] * (aSize[1] * aSize[2]); }
 };
 
+struct A5 { int v; };
+struct A6 { void* v; };
 Ref_1410BE640* sub_00000001410BE920(Ref_1410BE640* pResult, const Ref_1410BE640& rSource, const Dims_1410BE640* pDims, int nPixelBytes, int nArg5, void* pArg6);   // 0x00000001410BE920
 
-inline Block_1410BE640* MakeBlock_1410BE640(unsigned int nSize)
+inline Block_1410BE640* Alloc_1410BE640(unsigned int nSize)
 {
-    Block_1410BE640* pBlock;
-    if (g_0000000141DE7268)
-        pBlock = (Block_1410BE640*)g_0000000141DE7268(nSize + 0x2F, 8, 0);
-    else
-        pBlock = (Block_1410BE640*)sub_00000001407E2F70(nSize + 0x2F, 8, 0);
-    if (!pBlock)
-        return nullptr;
-    {
-        pBlock->nRefs = 0;
-        pBlock->nWeaks = 0;
-        pBlock->nSize = nSize;
-        *(const void**)pBlock = g_0000000141756F50;
-        pBlock->pPayload = (unsigned char*)(((unsigned long long)pBlock + 0x2F) & ~0xFull);
-    }
+    return (Block_1410BE640*)(g_0000000141DE7268 ? g_0000000141DE7268(nSize + 0x2F, 8, 0) : sub_00000001407E2F70(nSize + 0x2F, 8, 0));
+}
+inline Block_1410BE640* Init_1410BE640(Block_1410BE640* pBlock, unsigned int nSize)
+{
+    pBlock->nRefs = 0;
+    pBlock->nWeaks = 0;
+    pBlock->nSize = nSize;
+    *(const void**)pBlock = g_0000000141756F50;
+    pBlock->pPayload = (unsigned char*)(((unsigned long long)pBlock + 0x2F) & ~0xFull);
     return pBlock;
 }
 
+struct Holder_1410BE640 { Block_1410BE640* p; bool operator!() const { return p == nullptr; } };
+inline bool Valid(Block_1410BE640* p) { return p ? true : false; }
 // 0x00000001410BEAA0
 Ref_1410BE640* sub_00000001410BEAA0(Ref_1410BE640* pResult, const Ref_1410BE640& rSource, const Dims_1410BE640* pDims, void* pUnused, int nArg5, void* pArg6)
 {
-    const bool bUnique = rSource.pBlock->nRefs == 1; const int nCount = pDims->Count();
-    if (bUnique)
+    const long nRefs = rSource.pBlock->nRefs;
+    
+    if (nRefs == 1)
     {
-        sub_00000001410DB760(rSource.pBlock->pPayload, rSource.pBlock->pPayload, nCount * 4);
+        sub_00000001410DB760(rSource.pBlock->pPayload, rSource.pBlock->pPayload, (unsigned int)(pDims->Count() * sizeof(float)));
         sub_00000001410BE920(pResult, rSource, pDims, 4, nArg5, pArg6);
         return pResult;
     }
-    Block_1410BE640* pBlock = MakeBlock_1410BE640(nCount * 4);
+    // non-original: a lambda around the code; the original probably inlined a helper here
+    return [&]() -> Ref_1410BE640*
+    {
+    const unsigned int nSize = pDims->Count() * 4;
+    Block_1410BE640* pBlock = Alloc_1410BE640(nSize);
     if (!pBlock)
     {
         pResult->pBlock = nullptr;
+        return pResult;
     }
-    else
     {
-    Ref_1410BE640 tNew;
-    tNew.pBlock = pBlock;
-    _InterlockedIncrement(&pBlock->nRefs);
-    sub_00000001410DB760(rSource.pBlock->pPayload, pBlock->pPayload, pDims->Count() * 4);
-    sub_00000001410BE920(pResult, tNew, pDims, 4, nArg5, pArg6);
-    if (_InterlockedExchangeAdd(&pBlock->nRefs, -1) == 1)
-    {
-        pBlock->Destroy(0);
-        if (g_0000000141DE7278)
-            g_0000000141DE7278(pBlock, 0);
-        else
-            sub_00000001407E3030(pBlock, 0);
+        Init_1410BE640(pBlock, nSize);
+        Ref_1410BE640 tNew;
+        tNew.pBlock = pBlock;
+        _InterlockedIncrement(&pBlock->nRefs);
+        sub_00000001410DB760(rSource.pBlock->pPayload, pBlock->pPayload, pDims->Count() * 4);
+        sub_00000001410BE920(pResult, tNew, pDims, 4, nArg5, pArg6);
+        if (_InterlockedExchangeAdd(&pBlock->nRefs, -1) == 1)
+        {
+            pBlock->Destroy(0);
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(pBlock, 0);
+            else
+                sub_00000001407E3030(pBlock, 0);
+        }
     }
-    }
+L_done:
     return pResult;
+    }();
 }

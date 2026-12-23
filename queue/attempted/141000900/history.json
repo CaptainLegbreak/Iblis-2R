@@ -19,5 +19,15 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:29:27Z",
+  "released": "2026-12-23 00:17:03Z",
+  "reason": "480 of 480 bytes, 12 differ; about 400 shapes of the closest source tried with automut and by hand (2r-5d28's notes still hold), nothing closer.",
+  "compiles": 1,
+  "distance": 12,
+  "last_problem": "data __xmm@00000000414cb021423f697941fb53f8: 12 byte(s) differ, first at +0x0: ours f8 53 fb 41 79 69 3f 42 / original 00 00 00 00 00 00 00 00"
  }
 ]
