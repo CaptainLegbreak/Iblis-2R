@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140272F20",
+ "target": "sub_0000000140272F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IntVector_140272F20::begin, IntVector_140272F20::end, IntVector_140272F20::Reserve, IntVector_140272F20::PushBack, Contains, ITEMS_HasInventoryValue, ITEMS_HasInventory, Keep, ITEMS_GetItemType, ITEMS_CheckTypeFlag, INVENTORY_GetFirstItem, ItemLink, INVENTORY_GetNextItem"
+ ],
+ "functions_verified": [
+  "0x0000000140272F20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8c4b805c83a0ed8ef98c0a738a84131a15d0ca8a5dcb95598f694e693b5c36f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:06:54",
+ "contributor": "claude",
+ "chat": "2r-l24p",
+ "attempts": 1,
+ "history": []
+}
