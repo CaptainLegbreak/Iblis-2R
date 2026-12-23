@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140386650",
  "target": "ACT5Q1_Callback11_ScrollMessage",
  "problems": [
@@ -44,5 +44,7 @@
    "last_problem": "ACT5Q1_Callback11_ScrollMessage: ours is 500 bytes, the original is 482",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:07:58"
 }
