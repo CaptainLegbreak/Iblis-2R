@@ -11,7 +11,7 @@ struct D2StatListStrc
     char unk0x000[0x1C];
     int dwFlags;                            // 0x01C
     char unk0x020[0xB10];
-    unsigned int aStateFlags[8];            // 0xB30
+    unsigned int aStates[8];            // 0xB30
 };
 struct D2DynamicPathStrc
 {
@@ -109,7 +109,7 @@ inline bool STATES_CheckState(D2UnitStrc* pUnit, int nState)
     D2StatListStrc* stats = pUnit->stats;
     if (!stats || stats->dwFlags >= 0)
         return false;
-    return (stats->aStateFlags[nState >> 5] & g_dwBitMasks[nState & 31]) != 0;
+    return (stats->aStates[nState >> 5] & g_dwBitMasks[nState & 31]) != 0;
 }
 
 inline unsigned short PATH_GetCollisionMask(D2DynamicPathStrc* pPath)
