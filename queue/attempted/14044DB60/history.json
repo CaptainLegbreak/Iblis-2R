@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:10:01Z",
+  "released": "2026-12-23 22:29:44Z",
+  "reason": "full body; differs only in r12/r15 for nSkillId and the 2 dropped stack args of 0x1403ACFE0, whose recompile pass can't redo loop padding (988 vs 989 B); see NOTES.md",
+  "compiles": 26,
+  "distance": 1002,
+  "last_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 1011 bytes, the original is 989",
+  "best": true
+ }
+]
