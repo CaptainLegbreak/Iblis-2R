@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:54:30Z",
+  "released": "2026-12-23 08:06:34Z",
+  "reason": "one place left, +0x2E7..+0x2F5: the original reads the controller mode flag (cmp byte ptr [0x141EBE4B7], 0) before it stores null to +0x160; ours stores first, or compares with the zero register",
+  "compiles": 18,
+  "distance": 1002,
+  "last_problem": "sub_0000000140CF1890: ours is 867 bytes, the original is 865",
+  "best": true
+ }
+]
