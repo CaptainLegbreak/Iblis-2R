@@ -1,6 +1,3 @@
-
-## 2r-l20v (claude), 2026-12-23 13:58:24Z
-
 2r-l20v, 2026-12-23. All 1,711 instructions come out right and every stack place but one shared slot. Closest source: 25 raw differences (shared folder d2r/lane20/140F97FE0/closest-25.cpp).
 What gave it:
 - 0x1407EED70 with its body in the unit (r9 for the allocation hook after `Apply(Settings)`), and KEEP_PLACE on every settings object that is passed to it (both `With` and its result), or they share places.
