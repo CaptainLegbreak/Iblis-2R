@@ -49,25 +49,27 @@ inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* 
     return (int)(nLeft - nRight);
 }
 
-struct Entry_1404E00F0
+struct Entry_1404D63E0
 {
     String_140035890 tKey;                  // 0x00
     int nValue;                             // 0x28
 };
 
 struct BlzHashTable;
-void sub_1404E1FB0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001404E1FB0
-extern void* g_0000000141F96290;   // 0x0000000141F96290
+void sub_1404D7D60(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001404D7D60
+// non-original: the map's ppBuckets (+0x08 of g_0000000141F95B40) under a second name, read only. The original reads it twice:
+// it is compared with zero at 0x00000001404D673C and loaded again at 0x00000001404D6758; under one name our compiler reads it once.
+extern void* g_0000000141F95B48;   // 0x0000000141F95B48
 
 // A chained hash map from names to values.
-struct Map_1404E00F0
+struct Map_1404D63E0
 {
     struct Node
     {
         Node* pNext;                        // 0x00
-        Entry_1404E00F0 tEntry;             // 0x08
+        Entry_1404D63E0 tEntry;             // 0x08
 
-        __forceinline Node(const Entry_1404E00F0& t) : pNext(nullptr), tEntry(t) {}
+        __forceinline Node(const Entry_1404D63E0& t) : pNext(nullptr), tEntry(t) {}
     };
 
     unsigned long long nBucketCount;        // 0x00
@@ -98,7 +100,7 @@ struct Map_1404E00F0
         void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long)>(pAllocator))[1];
         return pfnAlloc(pAllocator, nBytes, nAlign);
     }
-    __forceinline Map_1404E00F0(std::initializer_list<Entry_1404E00F0> tEntries)
+    __forceinline Map_1404D63E0(std::initializer_list<Entry_1404D63E0> tEntries)
     {
         fMaxLoadFactor = 1.0f;
         nBucketCount = 8;
@@ -106,12 +108,12 @@ struct Map_1404E00F0
         ppBuckets = nullptr;
         unsigned long long nBuckets = nBucketCount;
 
-        for (const Entry_1404E00F0& tEntry : tEntries)
+        for (const Entry_1404D63E0& tEntry : tEntries)
         {
             const unsigned long long nHash = sub_0000000140064860(tEntry.tKey.pData, tEntry.tKey.nSize);
-            if (!g_0000000141F96290)
+            if (!g_0000000141F95B48)
             {
-                sub_1404E1FB0(nullptr, nBuckets);
+                sub_1404D7D60(nullptr, nBuckets);
                 nBuckets = nBucketCount;
             }
             Node** ppNode = FindLink(&ppBuckets[nHash & (nBuckets - 1)], tEntry.tKey);
@@ -121,43 +123,63 @@ struct Map_1404E00F0
             *ppNode = pNode;
             ++nSize;
             if (static_cast<float>(nSize) / static_cast<float>(nBucketCount) > fMaxLoadFactor)
-                sub_1404E1FB0(nullptr, nBucketCount + nBucketCount);
+                sub_1404D7D60(nullptr, nBucketCount + nBucketCount);
             nBuckets = nBucketCount;
         }
     }
 };
 
 extern "C" __declspec(thread) int _Init_thread_epoch;
-// non-original: a function-local static's guard, spelled out. Under its plain name the compiler takes the header call for the
-// start of a block that hardly ever runs and lays the block out at the end, in pieces; the retail build's profile kept it in place.
+// non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
+// isn't equal: the compiler takes the block behind a guard for one that hardly ever runs and lays it out at the end, in
+// pieces, where the retail build's profile kept it in place. It knows the block by the header's plain name, so the two helpers
+// stand in a namespace here. The object's destructor runs from the function handed to atexit, 0x00000001415B3DD0, which only
+// stands here by its address and is matched as a function of its own.
 namespace crt
 {
 void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
 void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
 }
 extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
-void sub_00000001415B41E0();   // 0x00000001415B41E0
-extern int g_0000000141F9627C;   // 0x0000000141F9627C
-extern char g_0000000141F96288[];   // 0x0000000141F96288
+void sub_00000001415B3DD0();   // 0x00000001415B3DD0
+extern int g_0000000141F95BE8;   // 0x0000000141F95BE8
+extern char g_0000000141F95B40[];   // 0x0000000141F95B40
 
-// The values by name, built on first use: Undefined, Light, Medium, Heavy.
-// 0x00000001404E00F0
-Map_1404E00F0* sub_00000001404E00F0()
+// The values by name, built on first use: whit, lgry, dgry, blacand so on
+// 0x00000001404D63E0
+Map_1404D63E0* sub_00000001404D63E0()
 {
-    if (g_0000000141F9627C > _Init_thread_epoch)
+    if (g_0000000141F95BE8 > _Init_thread_epoch)
     {
-        crt::_Init_thread_header(&g_0000000141F9627C);
-        if (g_0000000141F9627C == -1)
+        crt::_Init_thread_header(&g_0000000141F95BE8);
+        if (g_0000000141F95BE8 == -1)
         {
-            new (g_0000000141F96288) Map_1404E00F0({
-                { "Undefined", 0 },
-                { "Light", 1 },
-                { "Medium", 2 },
-                { "Heavy", 3 },
+            new (g_0000000141F95B40) Map_1404D63E0({
+                { "whit", 0 },
+                { "lgry", 1 },
+                { "dgry", 2 },
+                { "blac", 3 },
+                { "lblu", 4 },
+                { "dblu", 5 },
+                { "cblu", 6 },
+                { "lred", 7 },
+                { "dred", 8 },
+                { "cred", 9 },
+                { "lgrn", 10 },
+                { "dgrn", 11 },
+                { "cgrn", 12 },
+                { "lyel", 13 },
+                { "dyel", 14 },
+                { "lgld", 15 },
+                { "dgld", 16 },
+                { "lpur", 17 },
+                { "dpur", 18 },
+                { "oran", 19 },
+                { "bwht", 20 },
             });
-            atexit(sub_00000001415B41E0);
-            crt::_Init_thread_footer(&g_0000000141F9627C);
+            atexit(sub_00000001415B3DD0);
+            crt::_Init_thread_footer(&g_0000000141F95BE8);
         }
     }
-    return (Map_1404E00F0*)g_0000000141F96288;
+    return (Map_1404D63E0*)g_0000000141F95B40;
 }
