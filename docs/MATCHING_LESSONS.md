@@ -4876,3 +4876,22 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   later `if (pUnit) nClassId = pUnit->dwClassId;` assigns before its own use (0x1403AB7C0).
 - **`cmovb ebx, eax` / `movzx eax, bl` for a clamped table index**: `const unsigned char n = x >= 5 ? 0 : x;`. `x < 5 ? x : 0` gives
   the inverted `cmovae` (0x1403AB7C0).
+
+### Game items lane notes (2r-l35k, 2026-12-23)
+
+- **`lea eax,[n-1]; test n,eax` and later `lea edx,[n-1]; and edx,seed` in a limited seed roll** (the image computes `n - 1` twice,
+  ours keeps it in one register): write the test as `(static_cast<unsigned int>(nMax) - 1) & nMax` and the mask as `& (nMax - 1)`;
+  the two differ in type, so the compiler does not share them (0x1403CB820, 0x140327220).
+- **Saves of rsi/r14 only inside the loop's guard**: an explicit `if (nCount) { ... do { ... } while (++i < nCount); }` with the
+  write pointer and its counter declared inside the `if` (0x1403CB820).
+- **A parameter kept in its own register across a loop of calls, another copied, and rbx saved in r9's home slot**: the permuter
+  found `int nA4 = a4; int& rA4 = nA4;` passed on, with the callee's next parameter declared as a one-int class (label both
+  non-original, 0x140327220).
+- **Coordinates copied whole, the else branch from the register** (`mov rbx,[r8]; ... mov [rsp+50h],rbx` with the original also stored
+  at [rsp+60h]): `const D2CoordStrc tCoords2 = *pCoords; D2CoordStrc tOriginal = tCoords2;`, test and copy from `tCoords2`, pass
+  `&tOriginal` (0x14032C4B0).
+- **A storage callee that leaves rdx and r10 alone** (0x140321250): put its verified body in the unit as `static __declspec(noinline)`
+  in a namespace, as for 0x14066E050; callers then keep the position in rdx and the storage in r10 across it (0x140322690, still DIFF
+  on re-reads of pItemData).
+- **A switch that tail-merges the default** but keeps a jump-table slot of its own for some cases: list those cases on the default's body
+  (`case 24: case 25: case 26:` in 0x140329090; read the slots from the byte index table).
