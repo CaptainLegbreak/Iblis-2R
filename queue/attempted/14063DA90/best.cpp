@@ -57,8 +57,10 @@ struct Backout_14063DA90
 };
 
 // 0x000000014063DA90
-Record_14063DA90* sub_000000014063DA90(void* pAllocator, Record_14063DA90* pFirst, Record_14063DA90* pLast, Record_14063DA90* pDest)
+Record_14063DA90* sub_000000014063DA90(void* pAllocator, Record_14063DA90* pFirst_p, Record_14063DA90* pLast, Record_14063DA90* pDest_p)
 {
+    Record_14063DA90* pFirst = pFirst_p;
+    Record_14063DA90* pDest = pDest_p;
     for (; pFirst != pLast; ++pFirst, ++pDest)
         new (pDest) Record_14063DA90(*pFirst);
     sub_000000014063C440((Element_14063C440*)pDest, (Element_14063C440*)pDest);

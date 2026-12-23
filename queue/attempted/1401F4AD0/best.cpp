@@ -27,8 +27,9 @@ void sub_0000000140168170(D2UnitStrc* pItem, int nValue, bool bFlag, int nContro
 // Applies the local player's action on an item: a quality-4 item also passes on the id stored under the controlled
 // unit key (when there is one).
 // 0x00000001401F4AD0
-void sub_00000001401F4AD0(void* pUnused, D2UnitStrc* pItem)
+void sub_00000001401F4AD0(void* pUnused_p, D2UnitStrc* pItem)
 {
+    void* pUnused = pUnused_p;
     int nControlled;
     unsigned char nQuality;
     if (pItem && pItem->dwUnitType == 4)

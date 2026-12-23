@@ -14,5 +14,7 @@ inline unsigned Mask(D2UnitStrc*u){return ExportMask(Dynamic(u));}
 inline unsigned Random(Seed*s){unsigned long long n=s->high+0x6AC690C5ull*s->low;s->high=(unsigned)(n>>32);s->low=(unsigned)n;return(unsigned)n;}
 // FullprimarySkillItem182 FindTargetPosition, complete owncaller46AA40 case2 proves role. Actualclassicfourinputs retained; game/skill/level genuinelyunused in fullsource. Defined Win64 address-value guard models observed seed-address-null test without null-derived C++ member arithmetic. AllknownopaqueRoom/pattern/collision/settarget APIs unchanged.
 // 0x14046A890
-int sub_000000014046A890(void*game,D2UnitStrc*u,int skill,int level){auto room=UNITS_GetRoom(u);if(!room)return 0;int baseX=X(u),baseY=Y(u);auto address=reinterpret_cast<unsigned long long>(u)+0x28;if(!address)return 0;auto seed=reinterpret_cast<Seed*>(address);int pattern=sub_000000014026CF30(u);int mask=Mask(u);for(int i=0;i<10;++i){int x=(int)((unsigned)baseX+Random(seed)%40u-20u);int y=(int)((unsigned)baseY+Random(seed)%40u-20u);if(!sub_00000001402ABE20(room,x,y,pattern,mask)){sub_000000014027DA00(u,(unsigned short)x,(unsigned short)y);return 1;}}return 0;}
+int sub_000000014046A890(void*game_p,D2UnitStrc*u,int skill,int level_p){
+    void* game = game_p;
+    int level = level_p;auto room=UNITS_GetRoom(u);if(!room)return 0;int baseX=X(u),baseY=Y(u);auto address=reinterpret_cast<unsigned long long>(u)+0x28;if(!address)return 0;auto seed=reinterpret_cast<Seed*>(address);int pattern=sub_000000014026CF30(u);int mask=Mask(u);for(int i=0;i<10;++i){int x=(int)((unsigned)baseX+Random(seed)%40u-20u);int y=(int)((unsigned)baseY+Random(seed)%40u-20u);if(!sub_00000001402ABE20(room,x,y,pattern,mask)){sub_000000014027DA00(u,(unsigned short)x,(unsigned short)y);return 1;}}return 0;}
 
