@@ -1,3 +1,4 @@
+// iblis: tls:exe
 // Changes how many values each element of the owner's object carries: when the object's width differs from the
 // owner's, its value rows (and its key rows, two per value row) are copied into new arrays of the new width and
 // handed back to the owner, then the object's listeners are told.
@@ -94,15 +95,17 @@ struct Owner_140F7C180
     const float* pOldKeys;                  // 0x198
 };
 
-struct Name_140F7CAA0
+struct View_140F673E0
 {
     const char* pText;                      // 0x00
     unsigned int nLength;                   // 0x08
 };
-unsigned sub_0000000140F7A0E0(const Name_140F7CAA0* pName);   // 0x0000000140F7A0E0
+struct Object_140F7C5B0;
+struct Object_140F7C4C0;
+unsigned sub_0000000140F7A0E0(const View_140F673E0* pName);   // 0x0000000140F7A0E0
 void sub_00000001407FAC30(Array_140F7C180* pTarget, const Array_140F7C180* pSource);   // 0x00000001407FAC30
-void sub_00000001407F65C0(Owner_140F7C180* pOwner, void* pField, const Array_140F7C180* pValue);   // 0x00000001407F65C0
-bool sub_0000000140F7C4C0(Owner_140F7C180* pOwner);   // 0x0000000140F7C4C0
+void sub_00000001407F65C0(Object_140F7C5B0* pObject, void* pField, int* pValue);   // 0x00000001407F65C0
+bool sub_0000000140F7C4C0(Object_140F7C4C0* pThis);   // 0x0000000140F7C4C0
 
 // 0x0000000140F7CAA0
 void sub_0000000140F7CAA0(Owner_140F7C180* pOwner, const Array_140F7C180* pTimes, const Array_140F7C180* pValues, const Array_140F7C180* pKeys)
@@ -111,26 +114,26 @@ void sub_0000000140F7CAA0(Owner_140F7C180* pOwner, const Array_140F7C180* pTimes
     {
         Array_140F7C180 tCopy;
         sub_00000001407FAC30(&tCopy, pTimes);
-        static unsigned s_nIndex = [] { Name_140F7CAA0 tName; tName.nLength = 5; tName.pText = "Times"; return sub_0000000140F7A0E0(&tName); }();
+        static unsigned s_nIndex = [] { View_140F673E0 tName; tName.nLength = 5; tName.pText = "Times"; return sub_0000000140F7A0E0(&tName); }();
         unsigned nIndex = s_nIndex;
-        sub_00000001407F65C0(pOwner, pOwner->GetClass()->ppFields[nIndex], &tCopy);
+        sub_00000001407F65C0(reinterpret_cast<Object_140F7C5B0*>(pOwner), pOwner->GetClass()->ppFields[nIndex], reinterpret_cast<int*>(&tCopy));
     }
     if (pOwner->pOldValues != pValues->pData)
     {
         Array_140F7C180 tCopy;
         sub_00000001407FAC30(&tCopy, pValues);
-        static unsigned s_nIndex = [] { Name_140F7CAA0 tName; tName.nLength = 11; tName.pText = "FloatValues"; return sub_0000000140F7A0E0(&tName); }();
+        static unsigned s_nIndex = [] { View_140F673E0 tName; tName.nLength = 11; tName.pText = "FloatValues"; return sub_0000000140F7A0E0(&tName); }();
         unsigned nIndex = s_nIndex;
-        sub_00000001407F65C0(pOwner, pOwner->GetClass()->ppFields[nIndex], &tCopy);
+        sub_00000001407F65C0(reinterpret_cast<Object_140F7C5B0*>(pOwner), pOwner->GetClass()->ppFields[nIndex], reinterpret_cast<int*>(&tCopy));
     }
     if (pOwner->pOldKeys != pKeys->pData)
     {
         Array_140F7C180 tCopy;
         sub_00000001407FAC30(&tCopy, pKeys);
-        static unsigned s_nIndex = [] { Name_140F7CAA0 tName; tName.nLength = 13; tName.pText = "FloatTangents"; return sub_0000000140F7A0E0(&tName); }();
+        static unsigned s_nIndex = [] { View_140F673E0 tName; tName.nLength = 13; tName.pText = "FloatTangents"; return sub_0000000140F7A0E0(&tName); }();
         unsigned nIndex = s_nIndex;
-        sub_00000001407F65C0(pOwner, pOwner->GetClass()->ppFields[nIndex], &tCopy);
+        sub_00000001407F65C0(reinterpret_cast<Object_140F7C5B0*>(pOwner), pOwner->GetClass()->ppFields[nIndex], reinterpret_cast<int*>(&tCopy));
     }
-    sub_0000000140F7C4C0(pOwner);
+    sub_0000000140F7C4C0(reinterpret_cast<Object_140F7C4C0*>(pOwner));
 }
 

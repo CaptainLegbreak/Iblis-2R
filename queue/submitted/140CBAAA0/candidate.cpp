@@ -1,14 +1,14 @@
+// iblis: tls:exe
 extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
-class Heap_140CBAAA0
+struct IAllocator_00000001415B6610
 {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
 void sub_000000014066E3D0(void* pThis);   // 0x000000014066E3D0
@@ -59,7 +59,7 @@ void* sub_0000000140CBAAA0(Panel_140CBAAA0* pThis, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_140CBAAA0*)g_0000000141A87F18)->Free(pThis);
+            (&g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x170);
     }
