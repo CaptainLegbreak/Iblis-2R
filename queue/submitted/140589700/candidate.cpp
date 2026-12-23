@@ -16,11 +16,21 @@ struct IAllocator_14053D7B0
 };
 IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
-struct P_140589700 { unsigned int n; float f; P_140589700(unsigned int a, float b) : n(a), f(b) {} };
 struct Component_140589700
 {
-    P_140589700 a{ 0x811C9DC5, 1.0f };
-    P_140589700 b{ 0x811C9DC5, 0.0f };
+    struct Data
+    {
+        unsigned int nFirst; float fFirst; unsigned int nSecond; float fSecond;
+        // The order of these four settles the order of the stores.
+        Data()
+        {
+            fFirst = 1.0f;
+            nFirst = 0x811C9DC5;    // the hash of an empty name
+            nSecond = 0x811C9DC5;
+            fSecond = 0.0f;
+        }
+    };
+    Data tData;
 };
 
 // The standard allocator with the game's memory behind it.
