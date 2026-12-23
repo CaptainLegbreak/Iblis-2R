@@ -657,3 +657,7 @@ the register up, and submit.py refuses the match.
   - 0x000000014041EFA0, argument 4 (stack rsp+20h): neither call site (0x14041CFAA, 0x14041CFD3, both in 0x14041CF60) stores it, though the frame has room for it; it is std::copy_if's
     empty predicate, which the verified body never reads. Makes 0x14041CF60 EQUAL: checked with a local entry, not committed.
   - 0x000000014039C790, argument 1 (rdx): already in ltcg_proved_args.json; 0x140401460 needs it (not EQUAL yet).
+- (2r-cx7a, 2026-12-22) 0x14054CE30: the best source has a wrong constant, 0.5f where the image has -1.0f (0x141822B64): the value is
+  clamp(min((n+1)/2, max) / max * (odd ? -1 : 1), -1, 1). The judge had not reached the constant yet. The release note says 0.5 too.
+- (2r-cx7a, 2026-12-22) 0x140620F50: 0x14063BBF0's body can't stand in another unit, because the judge applies dropped arguments to the target
+  only and not to a copied-in helper (xor ecx,ecx before 0x14063C640). A tool question; noalias on the declaration went round it.

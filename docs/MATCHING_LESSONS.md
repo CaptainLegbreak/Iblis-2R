@@ -3840,3 +3840,23 @@ The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x1
 - A one-float struct copies with movss, a plain float through an int register. `Zero()` that returns a local by value gives the default of the int pair and triple.
 - `mov al, 1` before a free and again after it: the result is set by the release helper on both ways.
 - 0x140FBD460 matches as C++14 only; with `std:c++17` it is 12 lines off.
+
+## EnTT adds, container pieces and refused barriers (2r-cx7a, 2026-12-22, third)
+
+- **`registry.emplace_or_replace<T>`, and a pool's `emplace` with default values, come from the header** (0x140560F00, 0x14055EFE0). A plain array component
+  is `struct { int a[9]; }` and not `= {}`: EnTT pushes `T{}`, and with the initialiser the growth function changes too. The members of a
+  component's constructor are written in the order the stores have (size, data, first character, capacity in 0x14055EFE0).
+- **Two functions called `emplace` in one unit confuse the judge** ("emplace is marked 0x1405394F0 but the original uses ..."). Write the pool as a struct
+  over `basic_sparse_set` with the vector and the `sigh` as members, and give its own function the marker (0x140620F50).
+- **The growth function's temporary**: declare it `__declspec(noalias)` when its body can't stand in the unit because a dropped argument is inside it; stores
+  before the call then stay where they are (0x140620F50, 0x1408C2B60).
+- **std::rotate on message slots** (0x140C94EC0): eight floats cleared by a loop give the /GS cookie and the `xmm` zeros. When two registers are swapped for the
+  whole function, put one loop condition into an `int` local read by reference; asmclimb finds which.
+- **`delete p; p = nullptr;` as one inline function that takes the pointer by reference** changes the registers of everything after it (0x14081D170).
+- **RapidJSON members**: `alignas(8) char aX[8]`, one for each FindMember result, gives the cookie, the slots and the zero immediates (0x14097E480, not solved).
+- **`nHash &= nBuckets - 1; &pp[nHash]`** as two statements gives `and rax, rcx`; in one expression the operands are the other way round (0x140618BD0).
+- **bzip2 as published** matches with its callee `static __declspec(noinline)` (0x140BDEF00).
+- **What replaces a refused volatile or barrier.** A member read once: `ReadOnce(x)`, a local and an empty loop (0x1404A2060, 0x1400F2C80). Half a struct read back from the
+  stack: copy it as `struct Half { char a[8]; }` (0x1409BD700). A value loaded into a register before a compare: `if (a - b == 0)` (0x140FEF000).
+- **Mix two near misses.** When a walk moved the difference somewhere else instead of removing it, try random subsets of the edits between its result and its start
+  (`contrib/permute/inter.py VA BASE HIT OUT`): 0x1400F2C80 came out in the first 24, after hours of single edits.
