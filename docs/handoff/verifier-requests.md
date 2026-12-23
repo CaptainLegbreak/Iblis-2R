@@ -123,3 +123,9 @@ How it works:
   Made-up constants among them, waiting for the owner: equal with 0: 0x1402D09B0, 0x14045FD40, 0x1404668A0, 0x140467800, 0x1404757E0, 0x140475F50; not equal with 0: 0x1404665B0, 0x140944DC0, 0x140946BB0.
   The other constants are protobuf tag sizes or field numbers and stay.
   **18:50 (2r-c104): done, the owner said yes.** The six pass nullptr now, the three are reopened. The sources that pass a variable stay as they are.
+- 19:20, 2r-l24p, `tool`: 57c6cbcd3c on lane24-joint-slots (on 8c039c74fa). tools/homeslot.py: saved registers and locals of the home slots may move together, by one one-to-one renaming of whole
+  slots, with everything else equal; also through rbp, through r11 in an epilogue (lane 21's draft, covered here with its test) and through a copy of rsp. One new allowance to look at: a local in the home of an
+  unused fifth argument (the PopcornFX factories), only when the source declares that parameter and the original writes the slot before it reads it or gives its address to a call. It runs only where the older
+  rules refuse. Tests: homeslot_jointtest.py (17 cases that must be refused), homeslot_r11test.py, and homeslot_slottest.py, where two cases change from refused to equal (the test runs both functions). All
+  478 recorded functions with a home-slot note stay byte-equal; 180 random byte changes to four functions in the image were refused. Frees ten functions, 4,641 bytes: 0x140FE21B0, 0x140E07A80, 0x140D63A60,
+  0x14133ADF0, 0x1409B0960, 0x1409B76C0, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60.
