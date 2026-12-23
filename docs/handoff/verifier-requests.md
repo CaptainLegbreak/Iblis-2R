@@ -16,9 +16,12 @@ How it works:
   paired register elsewhere"), also when that place is an ordinary local: 0x141341930 saves rbx in another home slot and later does `mov rbx, [rsp+40h]` with a string's pointer. Now such an access counts like
   any other instruction: it is refused if it touches a slot of the pairing, on either side, and is otherwise the same on both sides anyway. homeslot_slottest passes (it runs what is accepted: 5,042 of 20,000
   pairs, 4,905 before, none wrong), homeslot_pushedtest and homeslot_framelesstest pass. Frees 0x141341930, 2,148 bytes (queue/attempted/141341930/best.cpp).
-- 21:09, 2r-cx7a, note on 0x1413328C0 (submitted): the 0 it passes as argument 0 of 0x140069FB0 stands for a value that isn't known (the callee never reads it); its source lacks the line that says so. Send it back if you want that line in the file.
-- 22:54, 2r-l31k, `argument`: 0x1401AAD70 argument 1 (rdx), for 0x1401AB3B0. The body never reads rdx/edx/dl before `mov rdx, [g_141EF6910]` at +0x89 (it takes rcx, r8, r9 and two stack arguments). All three calls leave it: 0x14009DE99 (in 0x14009D600) and 0x1401AB4E8 (in 0x1401AB3B0) set rcx, r8, r9 and both stack slots but never rdx; 0x140CB1785 (in 0x140CB1730) also sets no rdx, it holds that function's own bool argument there by chance. No jumps, address uses or pointers to it. The recorded definition (queue/matched/140CB1730) declares it as `bool bValue`.
+  **23:25 (2r-c104): reviewed at 90e6714b70, not merged: it changes what counts as a match, so it waits for the owner. Its three tests pass; 0x141341930 is EQUAL with it, 86 changed copies of the
+  original are all refused, and 160 recorded functions stay equal.**
+
 ## Answered
+- 22:54, 2r-l31k, `argument`: 0x1401AAD70 argument 1, for 0x1401AB3B0. **Pass (2r-c104, 23:35), in the table.**
+- 21:09, 2r-cx7a, note on 0x1413328C0. **Sent back for the line (2r-c104, 23:05).**
 - 21:42 and 21:55, 2r-cx7a, `argument`: 0x1413B2170 arguments 1 and 6, 0x1413208D0 argument 3. 22:04, 2r-cx7a: 0x1413B2B10 arguments 1, 2, 5, 6, 8, 9 and 10. 22:10, 2r-l35k: 0x140328820 argument 0,
   0x14035D020 argument 3. 23:58, 2r-l31k: 0x140097E80 argument 3. **All pass (2r-c104, 23:00), in the table**, with 0x1403AECE0 argument 2 (for 0x1403B0DD0) and 0x140261E60 argument 2 (for 0x14032EF50).
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**

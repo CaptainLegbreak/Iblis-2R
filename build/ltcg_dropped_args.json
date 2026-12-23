@@ -4766,6 +4766,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "The body never reads r8. Neither call sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:00)."
+  },
+  "0x00000001401AAD70": {
+   "name": "sub_00000001401AAD70",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rdx before writing it. None of its three calls sets it. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 23:35)."
   }
  }
 }
