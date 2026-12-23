@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001405C7F80",
+ "target": "Allocator_1405C7F80::Construct",
+ "bytes": 404,
+ "instructions": 102,
+ "states": 18,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "time": "2026-12-23 10:42:15Z"
+}
