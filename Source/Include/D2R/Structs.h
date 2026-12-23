@@ -11621,6 +11621,7 @@ struct Manager_140B62170;
 struct Manager_140C00E40;
 struct Manager_140C00F20;
 struct Manager_140C02A10;
+struct Manager_140C02C50;
 struct Manager_140C89000;
 struct Manager_140C893A0;
 struct Manager_140C895C0;
@@ -21644,6 +21645,7 @@ struct Service_140953BE0;
 struct Service_140953CB0;
 struct Service_140953D80;
 struct Service_140953E50;
+struct Service_140C02C50;
 struct Service_140C43270;
 struct Service_1410F59F0;
 struct Service_1410F8900;
@@ -24115,6 +24117,7 @@ struct Store_140B4DE70;
 struct Store_140B4E0C0;
 struct Store_140C0CEA0;
 struct Store_140C43270;
+struct Store_140C45F90;
 struct Store_140DD3CB0;
 struct Store_140EF58E0;
 struct Store_140EF5A10;
@@ -104245,6 +104248,12 @@ struct Manager_140C02A10
     char tRequests[0x8];                             // +0x550198  0x0000000140C02A10
 };
 
+struct Manager_140C02C50
+{
+    char _unk0x00[0x50B4A8];
+    Service_140C02C50* pSession;                     // +0x50B4A8  0x0000000140C02C50
+};
+
 struct Manager_140C89000
 {
     char _unk0x00[0x170];
@@ -176580,6 +176589,17 @@ struct Service_0000000140AF3720
 {
     char _unk0x00[0x38];
     ServiceTable_0000000140AF3720* pTable;           // +0x38  0x0000000140AF3720
+};
+
+struct Store_140C45F90
+{
+    char _unk0x00[0x1];                           // size only, from 0x0000000140C02C50
+};
+
+struct Service_140C02C50
+{
+    char _unk0x00[0xF0];
+    Store_140C45F90 tStore;                          // +0xF0  0x0000000140C02C50
 };
 
 struct Service_140C43270

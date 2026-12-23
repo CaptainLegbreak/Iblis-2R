@@ -12,6 +12,12 @@
 "source": "declarations in 0 unit(s)",
 "text": null
 },
+"0x00000001400000F0": {
+"name": "tStore",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x0000000140002DB8": {
 "name": "pGame",
 "proto": null,
@@ -9783,7 +9789,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2072 unit(s)",
+"source": "declarations in 2074 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -15633,7 +15639,7 @@
 "0x00000001417CBD98": {
 "name": "g_00000001417CBD98",
 "proto": "void*[]",
-"source": "declarations in 61 unit(s)",
+"source": "declarations in 62 unit(s)",
 "text": "extern void* g_00000001417CBD98[];"
 },
 "0x00000001417CBE30": {
@@ -65163,13 +65169,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2099 unit(s)",
+"source": "declarations in 2101 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2099 unit(s)",
+"source": "declarations in 2101 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -171938,11 +171944,17 @@
 "source": "definition in 0x000000014081D490",
 "text": "Connection_14081D490::Connection_14081D490(SOCKET hNewSocket, void* pFirst, void* pSecond);"
 },
+"0x000000014081D5F0": {
+"name": "sub_000000014081D5F0",
+"proto": "Object_14081D5F0*(void*,void*)",
+"source": "definition in 0x000000014081D5F0",
+"text": "Object_14081D5F0* sub_000000014081D5F0(void* pFirst, void* pSecond);"
+},
 "0x000000014081D670": {
 "name": "sub_000000014081D670",
-"proto": "void*(SecondBase_1413414C0*,Shared_1413403D0*)",
-"source": "declarations in 1 unit(s)",
-"text": "void* sub_000000014081D670(SecondBase_1413414C0* pBase, Shared_1413403D0* pShared);"
+"proto": "Object_14081D670*(void*,void*)",
+"source": "definition in 0x000000014081D670",
+"text": "Object_14081D670* sub_000000014081D670(void* pArg0, void* pArg1);"
 },
 "0x000000014081D6F0": {
 "name": "sub_000000014081D6F0",
@@ -207901,6 +207913,12 @@
 "proto": null,
 "source": "declarations in 1 unit(s)",
 "text": null
+},
+"0x0000000140C02C50": {
+"name": "sub_0000000140C02C50",
+"proto": "bool(unsigned long long,Text_140C45F90*)",
+"source": "definition in 0x0000000140C02C50",
+"text": "bool sub_0000000140C02C50(unsigned long long nId, Text_140C45F90* pName);"
 },
 "0x0000000140C02D80": {
 "name": "sub_0000000140C02D80",
