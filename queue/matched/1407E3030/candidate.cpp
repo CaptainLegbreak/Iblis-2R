@@ -4,7 +4,7 @@ typedef void (*SysFree_1407E6270)(void* pBlock);
 extern SysFree_1407E6270 gpfn_00000001419972F8;   // 0x00000001419972F8
 
 // 0x00000001407E3030
-void sub_00000001407E3030(void** ppBlock)
+void sub_00000001407E3030(void* pMemory, int nFlags)
 {
-    return gpfn_00000001419972F8(ppBlock[-1]);
+    return gpfn_00000001419972F8(((void**)pMemory)[-1]);
 }
