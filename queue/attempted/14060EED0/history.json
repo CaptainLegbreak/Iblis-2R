@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:35:10Z",
+  "released": "2026-12-23 22:22:24Z",
+  "reason": "register/spill choice of the right-equal pointer (rbx in the original, spilled in ours) from +0x71; types and cookie solved",
+  "compiles": 14,
+  "distance": 1002,
+  "last_problem": "sub_000000014060EED0: ours is 1147 bytes, the original is 1145",
+  "best": true
+ }
+]

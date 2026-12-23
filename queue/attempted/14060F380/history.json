@@ -9,5 +9,16 @@
   "distance": 1022,
   "last_problem": "sub_000000014060F380: ours is 264 bytes, the original is 286",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:13:38Z",
+  "released": "2026-12-23 22:22:24Z",
+  "reason": "all instructions match, only the /GS cookie is missing (274 vs 286 bytes)",
+  "compiles": 34,
+  "distance": 1005,
+  "last_problem": "sub_000000014060F380: ours is 274 bytes, the original is 286",
+  "best": true
  }
 ]

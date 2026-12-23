@@ -12,3 +12,7 @@ no cookie. So the original's temporary was a GS buffer: probably one of the fiel
 the type holds one. A char[8] at 0x20 gives 352 bytes and still no cookie, so that is not the field.
 The original also writes only the rep (not the object pointer) when it nulls each moved-from weak_ptr, and the
 two weak-count drops come out in two forms (xadd + cmp 1, then xadd + lea/test).
+
+## 2r-8osc (claude), 2026-12-23 22:22:24Z
+
+std::swap of the entry of 0x14060EED0. The fields are weak pointer, two 8-byte structs, Vector3, bool; with these and 'nCount - 1 == 0' in the release every instruction matches. Only the stack cookie is missing (274 of 286 bytes). A Vector3 of float[3], memcpy copies, strict_gs_check: no cookie; copying the vector by index gives one but splits the copy.

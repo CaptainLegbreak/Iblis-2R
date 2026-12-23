@@ -21,9 +21,9 @@ struct String_140088E90
             pData = tOther.pData;
             nSize = tOther.nSize;
             nCapacity = tOther.nCapacity & 0x7FFFFFFFFFFFFFFFull;
-            tOther.pData = tOther.aBuffer;
             tOther.nSize = 0;
             tOther.nCapacity = 0x800000000000000Full;
+            tOther.pData = tOther.aBuffer;
             *tOther.pData = 0;
         }
         else
@@ -43,9 +43,15 @@ void sub_0000000140088C40(String_140088C40* pLeft, String_140088C40* pRight);   
 inline void Swap(String_140088E90& tLeft, String_140088E90& tRight) { sub_0000000140088C40(reinterpret_cast<String_140088C40*>(&tLeft), reinterpret_cast<String_140088C40*>(&tRight)); }
 inline int Compare(const String_140088E90& tLeft, const String_140088E90& tRight)
 {
-    const unsigned long long nShorter = std::min(tLeft.nSize, tRight.nSize);
-    int nResult;
-    if (nShorter == 0 || (nResult = memcmp(tLeft.pData, tRight.pData, nShorter)) == 0)
+    const unsigned long long nRightSize = tRight.nSize;
+    const char* const pRight = tRight.pData;
+    const char* const pLeft = tLeft.pData;
+    const unsigned long long nLeftSize = tLeft.nSize;
+    const unsigned long long nShorter = nRightSize >= nLeftSize ? nLeftSize : nRightSize;
+    int nResult = 0;
+    if (nShorter != 0)
+        nResult = memcmp(pLeft, pRight, nShorter);
+    if (nResult == 0)
         nResult = static_cast<int>(tLeft.nSize) - static_cast<int>(tRight.nSize);
     return nResult;
 }

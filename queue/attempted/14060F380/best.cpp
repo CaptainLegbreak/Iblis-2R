@@ -1,7 +1,8 @@
+#include <string.h>
 // std::swap for an entry that holds a weak reference and five plain fields: move-constructs a temporary, then
 // move-assigns both ways (each weak_ptr move-assignment drops the weak count it replaces).
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-#pragma intrinsic(_InterlockedDecrement)
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
 struct RefCount_14060F380
 {
@@ -14,7 +15,8 @@ struct RefCount_14060F380
 
     void DecrementWeak()
     {
-        if (_InterlockedDecrement(&nWeaks) == 0)
+        const long nCount = _InterlockedExchangeAdd(&nWeaks, -1);
+        if (nCount - 1 == 0)
             DeleteThis();
     }
 };
@@ -26,7 +28,6 @@ template <class T> struct WeakPtr_14060F380
 
     WeakPtr_14060F380(WeakPtr_14060F380&& tOther) : pObject(tOther.pObject), pRep(tOther.pRep)
     {
-        tOther.pObject = nullptr;
         tOther.pRep = nullptr;
     }
     ~WeakPtr_14060F380()
@@ -50,13 +51,20 @@ template <class T> struct WeakPtr_14060F380
     }
 };
 
+struct Two { int a, b; };
+struct Vector3
+{
+    float a[3];
+
+    Vector3(const Vector3& t) { memcpy(a, t.a, sizeof(*this)); }
+    Vector3& operator=(const Vector3& t) { memcpy(a, t.a, sizeof(*this)); return *this; }
+};
 struct Entry_14060F380
 {
     WeakPtr_14060F380<void> tTarget;        // 0x00
-    long long n10;                          // 0x10
-    long long n18;                          // 0x18
-    double f20;                             // 0x20
-    int n28;                                // 0x28
+    Two t10;                                // 0x10
+    Two t18;                                // 0x18
+    Vector3 t20;                            // 0x20
     bool b2C;                               // 0x2C
 
     Entry_14060F380(Entry_14060F380&&) = default;

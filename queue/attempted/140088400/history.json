@@ -9,5 +9,16 @@
   "distance": 1005,
   "last_problem": "sub_0000000140088400+0x16b: memcmp is marked 0x1415713e0 but the original uses 0xc509d3fd. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:35:10Z",
+  "released": "2026-12-23 22:22:24Z",
+  "reason": "original keeps the pivot's text pointer in r14 across both scan loops, ours reloads it; see notes",
+  "compiles": 631,
+  "distance": 1002,
+  "last_problem": "sub_0000000140088400+0x16b: memcmp is marked 0x1415713e0 but the original uses 0xc509d3fd. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
  }
 ]
