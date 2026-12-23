@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401AC580",
+ "target": "sub_00000001401AC580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsLowerPriority, OutranksLink"
+ ],
+ "functions_verified": [
+  "0x00000001401AC580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4ff19e835d9be3c556890f0c164d026d6e2c11ea7144e748663c2c04885b775f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:37:00",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": []
+}
