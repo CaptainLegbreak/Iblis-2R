@@ -79,5 +79,15 @@
   "compiles": 8,
   "distance": 2,
   "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:24:40Z",
+  "released": "2026-12-23 13:54:24Z",
+  "reason": "one register: the original keeps the jump table base in rsi, every draft rbp; internal linkage of the allocator pointer (which closed five other parsers) changes nothing here",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
  }
 ]
