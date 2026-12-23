@@ -2841,6 +2841,11 @@ Others from the same day:
   small guarded readers (0x1404B5B50, 0x1404B5C70).
 - **The same roll in both branches is hoisted**: with the assert in front and the seed roll written inside each branch, the compiler moves the
   common part above the test and leaves each `% 100` in its branch (0x140496850, 5 bytes left: the high word is loaded too late).
+  How much is shared depends on the source (2r-l19c): the roll must be written on the unit's own fields (`pUnit->pSeed.nLowSeed`) in an inline function that takes the
+  unit, not through a helper that takes the seed. Without an assert in it everything up to the `mul` is shared (0x1404AF4E0, 0x1404A0EE0), with `D2_ASSERT(pUnit)` in it
+  less (0x140495580). The combat flag must be a local: as `p->bCombat` in the `if` it is folded into the compare and the stores move above it.
+- **`x % 10 + 20` that isn't folded**: `int nRange = 10; int nBase = nRange * 2;` (monster AI, 2r-l19c).
+- **Coordinates loaded before the room is asked for**: an inline wrapper that takes nX and nY by value (0x1404AA170).
 - **An index loaded with `movzx` once and used in every branch without a copy** is a 64-bit local (`unsigned long long n = p->nByte`, 0x140496850).
 - **`add eax,-2; cmp eax,1; ja`** is `n >= 2 && n <= 3` (0x140B4DE70). There, too, an argument register that seems unset is the caller's own parameter.
 - **A cookie the original lacks** often comes from a char array in a local struct: use integer fields for the padding (0x140496850).
