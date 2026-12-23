@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:51:07Z",
   "reason": "2r-c9q2: not compiled this pass (1408B6500 is the 0x2D0 sibling of the swap 0x1408B6140: same scalar scheduling; the others are vector insert/erase with iterator division, not swaps)."
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "time": "2026-12-23 10:06:10Z",
+  "reason": "vector growth caller of 0x1401B4B70, belongs to lane 23's group"
  }
 ]
