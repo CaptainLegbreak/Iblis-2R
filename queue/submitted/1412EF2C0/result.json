@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412EF2C0",
+ "target": "do_search_mark",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412EF2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b56cc45b03016173f7063322c7e95fa3613505cbac31d8377a6e46a0ce390335",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:39:57",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:32:06",
+   "released": "2026-12-13 23:35:12",
+   "reason": "Close or runtime internals; see NOTES.md",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "sub_00000001412EF2C0: ours ends after 76 bytes, but the original continues (next byte c3)"
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:29:12",
+   "released": "2026-12-19 22:29:56",
+   "reason": "This is pcre_jit_compile do_search_mark (switch on current[1]: then_trap 1 skip, mark 0 strcmp name). The switch form and the do-while form both give the same 76 bytes as before: our compiler aligns the inlined strcmp loop and ends the outer loop with jmp, while the image aligns the outer loop head and ends with jne.",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001412EF2C0: ours ends after 76 bytes, but the original continues (next byte c3)"
+  }
+ ]
+}

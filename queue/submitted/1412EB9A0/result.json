@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412EB9A0",
+ "target": "emit_shift",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_unaligned_store_s16, sljit_unaligned_store_s32"
+ ],
+ "functions_verified": [
+  "0x00000001412E8D80",
+  "0x00000001412E9730",
+  "0x00000001412EB9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "20ccbde8dbd9de29a9bc5039214a589ed861ce1cf729a7a9c7c69f7da6323fb2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:39:56",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:22:13",
+   "released": "2026-12-19 21:36:17",
+   "reason": "sljit emit_shift (8.38 FAST_IS_REG form). Some emit_mov calls are inlined (the PREF save/restore moves); best variant is same size (982) but the compiler merges the shift tails differently and picks ebp/esi the other way round; 64 inline/call combinations tried, none exact.",
+   "compiles": 78,
+   "distance": 1001,
+   "last_problem": "sub_00000001412EB9A0: ours is 971 bytes, the original is 982",
+   "best": true
+  }
+ ]
+}
