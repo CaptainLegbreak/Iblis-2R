@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407E6080",
+ "target": "sub_00000001407E6080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1407E6080::Length, Text_1407E6080::Data, Text_1407E6080::Empty2, Text_1407E6080::Empty, TextView_1407E6080::Empty"
+ ],
+ "functions_verified": [
+  "0x00000001407E6080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "951c04babe1182a7c59072f4211b0d402e5619f8882cd8c6cbbd43b44cd64763",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:27:36",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 06:23:32",
+   "released": "2026-12-17 06:25:58",
+   "reason": "162 vs 163: logic and layout match; ours keeps the length word at +0x10 in r10d while the original re-reads it three times (bitfield, union and accessor forms tried)",
+   "compiles": 18,
+   "distance": 1001,
+   "last_problem": "sub_00000001407E6080: ours is 162 bytes, the original is 163",
+   "best": true
+  }
+ ]
+}
