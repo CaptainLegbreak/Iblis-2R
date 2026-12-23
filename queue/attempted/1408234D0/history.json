@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:39:13Z",
+  "released": "2026-12-23 14:52:33Z",
+  "reason": "17 lines off at 435 against 434 bytes: in the copy loop over 0x38-byte entries ours moves the write pointer up right after the first store, the original at the end; and the store of -1 at +0x80 comes two instructions late. About 380 forms tried.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Queue_1408234D0::sub_00000001408234D0: ours is 435 bytes, the original is 434",
+  "best": true
+ }
+]

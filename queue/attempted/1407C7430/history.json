@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:39:13Z",
+  "released": "2026-12-23 14:52:33Z",
+  "reason": "1 line off at the same size (413). RapidJSON GenericDocument::Parse written from the published headers: after the stack's lock is released the original stores stack_ = 0 before taking the reader's address for its destructor call, ours one instruction later. 0x1404CB2C0 has the same tail. About 500 forms tried (store order, scope guard or by hand, destructor form, exception settings, callee bodies copied in).",
+  "compiles": 1,
+  "distance": 6,
+  "last_problem": "rapidjson::GenericDocument::sub_00000001407C7430: 6 byte(s) differ, first at +0x16d: ours 8d 4d 07 48 89 77 30 48 / original 89 77 30 48 8d 4d 07 48",
+  "best": true
+ }
+]

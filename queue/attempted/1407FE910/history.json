@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 14:39:13Z",
+  "released": "2026-12-23 14:52:33Z",
+  "reason": "same size (432), only registers: the original keeps the ends of the 2nd, 3rd and 4th number in rbx, rdi, rsi, ours in rdi, rsi, rbx. About 220 forms tried (nested or early return, one cursor, span class, arrays of one, callee body copied in).",
+  "compiles": 1,
+  "distance": 24,
+  "last_problem": "sub_00000001407FE910: 24 byte(s) differ, first at +0x69: ours fd f6 04 41 80 74 0d 0f / original dd f6 04 41 80 74 0d 0f",
+  "best": true
+ }
+]

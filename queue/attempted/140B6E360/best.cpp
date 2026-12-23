@@ -1,0 +1,127 @@
+struct Pool_140B6E360
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+
+// Where a readable stretch of the data begins (+1) or ends (-1).
+struct Mark_140B6E360
+{
+    const char* p;                          // 0x00
+    int nDepth;                             // 0x08
+
+    Mark_140B6E360();                       // 0x00000001403340B0
+};
+// iblis: differs the mark's constructor; its own definition names the three words it clears
+
+struct Data_140B6E360
+{
+    const char* p;                          // 0x00
+    unsigned int nSize;                     // 0x08
+
+    __forceinline Data_140B6E360() : p(nullptr), nSize(0) {}
+};
+
+struct KeyState_140B73FC0
+{
+    Pool_140B6E360* pPool;                  // 0x00
+    void* p08;                              // 0x08
+    bool bFound;                            // 0x10
+    unsigned long long aData[2];            // 0x18
+    Mark_140B6E360 aInline[16];             // 0x28
+    Mark_140B6E360* pMarks;                 // 0x128
+    unsigned int nMarks;                    // 0x130
+    unsigned int nCapacity;                 // 0x134
+
+    __forceinline KeyState_140B73FC0(Pool_140B6E360* a, void* b) : pPool(a), p08(b), bFound(false), aData(), pMarks(aInline), nMarks(0), nCapacity(16) {}
+    __forceinline ~KeyState_140B73FC0()
+    {
+        if (pMarks != aInline && pMarks)
+            pPool->Free((char*)pMarks - 8);
+    }
+    const char* Text() const { return (const char*)aData[0]; }
+    unsigned int Size() const { return (unsigned int)aData[1]; }
+};
+struct Key_140B6E250
+{
+    unsigned char aKey[9];                  // 0x00
+};
+struct Index_140B6E250
+{
+    Pool_140B6E360* pPool;                  // 0x00
+    void* p08;                              // 0x08
+
+    void sub_0000000140B6FC70(const Key_140B6E250* pKey, KeyState_140B73FC0* pState, unsigned int* pPage, unsigned int* pSlot);   // 0x0000000140B6FC70
+};
+struct Range_140B6E360
+{
+    unsigned long long nOffset;             // 0x00
+    unsigned int nSize;                     // 0x08, all ones for the rest
+};
+struct Piece_140B6E360
+{
+    const char* p;                          // 0x00
+    unsigned int nSize;                     // 0x08
+};
+struct Whole_140B6E360
+{
+    unsigned long long aData[2];
+};
+
+static __forceinline int Check(const KeyState_140B73FC0& tState, const Piece_140B6E360* pPiece)
+{
+    const char* p = pPiece->p;
+    const char* pEnd = p + pPiece->nSize;
+    int nDepth = 0;
+    const Mark_140B6E360* pLast = tState.pMarks + tState.nMarks;
+    for (const Mark_140B6E360* pMark = tState.pMarks; pMark != pLast; ++pMark)
+    {
+        if (pMark->p > p)
+        {
+            if (nDepth > 0 && pMark->p >= pEnd)
+                return 0;
+            return 3;
+        }
+        nDepth += pMark->nDepth;
+    }
+    return 3;
+}
+
+static __forceinline bool Clip(const Range_140B6E360* pRange, const char* pData, unsigned int nTotal, Piece_140B6E360* pPiece)
+{
+    const unsigned long long nOffset = pRange->nOffset;
+    if (nOffset > nTotal)
+        return false;
+    unsigned int nSize = pRange->nSize;
+    if (nSize == 0xFFFFFFFF)
+        nSize = nTotal - (unsigned int)nOffset;
+    if (nSize + nOffset > nTotal)
+        return false;
+    pPiece->nSize = nSize;
+    pPiece->p = pData + nOffset;
+    return true;
+}
+
+// Finds a key's data and the part of it that a range asks for, and checks that the part is readable.
+// 0x0000000140B6E360
+unsigned int sub_0000000140B6E360(Index_140B6E250* pIndex, const Key_140B6E250* pKey, const Range_140B6E360* pRange, Piece_140B6E360* pPiece, Whole_140B6E360* pWhole)
+{
+    KeyState_140B73FC0 tState(pIndex->pPool, pIndex->p08);
+    pIndex->sub_0000000140B6FC70(pKey, &tState, nullptr, nullptr);
+    if (!tState.bFound)
+        return 2;
+    if (!Clip(pRange, tState.Text(), tState.Size(), pPiece))
+        return 4;
+    if (pPiece->nSize != 0)
+    {
+        const int nResult = Check(tState, pPiece);
+        if (nResult != 0)
+            return nResult;
+    }
+    if (pWhole)
+        *pWhole = *(const Whole_140B6E360*)tState.aData;
+    return 0;
+}
