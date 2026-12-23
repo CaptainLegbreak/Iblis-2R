@@ -5391,6 +5391,7 @@ struct D2UnitDataStrc;
 struct D2UnitDataStrc_14037EA50;
 struct D2UnitEvent;
 struct D2UnitGfxDataStrc;
+struct D2UnitIdArrayStrc;
 struct D2UnitSearchStrc_140310830;
 struct D2UnitStaticPathStrc;
 struct D2UnitStrc;
@@ -63182,6 +63183,11 @@ struct D2ActiveRoomStrc
     D2UnitStrc* pUnitFirst;                          // +0xA8  0x00000001401346B0
 };
 
+struct D2UnitIdArrayStrc
+{
+    char _unk0x00[0x18];                           // size only, from 0x0000000140453320
+};
+
 struct Vector_0000000140442900
 {
     char _unk0x00[0x8];
@@ -63215,8 +63221,9 @@ struct D2AiControlStrc
     int dwOwnerTypeEx;                               // +0x6C  0x000000014033A0A0
     D2MinionListStrc* pMinionList;                   // +0x70  0x000000014033A0A0
     D2PathNodesStrc* pMapAI;                         // +0x78  0x000000014037C620
-    char _unk0x80[0x10];
-    int nMinions;                                    // +0x90  0x0000000140399A60
+    char _unk0x80[0x8];
+    D2UnitIdArrayStrc aMinions;                      // +0x88  0x0000000140453320
+    // overlapping member at 0x90: int nMinions; (from 0x0000000140399A60)
 };
 
 struct D2AiControlStrc_1404AB640
@@ -63941,6 +63948,7 @@ struct D2DataTablesStrc
         int nRecords_11E8;                           // +0x11F0  0x00000001402CF810
         unsigned long long nRecords_11F0;            // +0x11F0  0x000000014006CD90
         int nSkillCount;                             // +0x11F0  0x0000000140474FF0
+        unsigned long long nSkillsTxtCount;          // +0x11F0  0x0000000140453320
     };
     char _unk0x11F8[0x70];
     int nRecords_1268;                               // +0x1268  0x00000001400FBE10
@@ -65666,8 +65674,12 @@ struct D2MonsterDataStrc
         unsigned short wValue;                       // +0x38  0x00000001400CE4B0
     };
     D2PathInfoStrc* pPathInfo;                       // +0x40  0x00000001404846F0
-    int nOwnerUnitId;                                // +0x48  0x000000014045F050
-    int nOwnerKind;                                  // +0x4C  0x000000014045F050
+    union
+    {
+        int nOwnerUnitId;                            // +0x48  0x000000014045F050
+        void* pField48;                              // +0x48  0x0000000140453320
+    };
+    // overlapping member at 0x4C: int nOwnerKind; (from 0x000000014045F050)
     char _unk0x50[0x4];
     int nOwnerId;                                    // +0x54  0x00000001401BA680
     char _unk0x58[0x10];

@@ -59650,6 +59650,12 @@
 ]
 },
 "D2AiControlStrc": {
+"aMinions": [
+136,
+24,
+"D2UnitIdArrayStrc aMinions;",
+"0x0000000140453320"
+],
 "bReady": [
 24,
 1,
@@ -61499,6 +61505,12 @@
 4,
 "int nSkillCount;",
 "0x0000000140474FF0"
+],
+"nSkillsTxtCount": [
+4592,
+8,
+"unsigned long long nSkillsTxtCount;",
+"0x0000000140453320"
 ],
 "nSkillsTxtRecordCount": [
 4448,
@@ -65829,6 +65841,12 @@
 8,
 "D2AiControlStrc* pAiControl;",
 "0x000000014033A0A0"
+],
+"pField48": [
+72,
+8,
+"void* pField48;",
+"0x0000000140453320"
 ],
 "pOwnerRef": [
 56,
