@@ -11,15 +11,19 @@ How it works:
 
 ## Open
 - 09:50, the earlier verifier, `tool`: d1b6ec213f on lane24-stackargs-names, a test source only. Already reviewed: pass (verifier.md, section 4). It waits for the user before it's merged.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_test passes with it.
 - 10:30, 2r-l24p, `tool`: d45ceab1d1 on lane24-tls-exe, `// iblis: tls:exe` = /GA for one unit. It is 88285ec116, which the earlier verifier passed (verifier.md, section 4), plus
   one commit that closes the gap it found: verify.py now compares the unit without the line itself and rejects one that doesn't need it. Test: tools/tls_test.py, case 7. The
   coordinator decides on the merge. After it, verify.py stops once.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** It adds a compiler switch, so only the owner can allow it. tls_test passes; 45 random byte changes to 0x140132DA0 in the image were all refused.
 - 10:30, 2r-l24p, `tool`: 2a4bbad6ef on lane24-jump-tables. strip() in tools/ltcg.py keeps a function's jump tables as data instead of giving up on them. Test:
   tools/ltcg_tabletest.py (a changed constant and a changed table entry must fail). Old and new strip() give the same object for 4,643 recorded functions: every one with a
   switch or with a removed argument.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** ltcg_tabletest passes; 45 random byte changes to 0x1412F9680 (code and tables) were all refused.
 - 10:30, 2r-l24p, `tool`: 7e4a3a6352 on lane24-stackargs-c. tools/stackargs.py takes a C function whose declaration shows a plain return type, and in C a sum as the dropped argument. Frees 0x1412FFB30,
   0x1413010C0 and 0x141308060, with the entry 0x1412EDC90 argument 4. The 41 recorded functions that use the pass give the same results. Tests: tools/stackargs_ctest.py. (tools/stackargs_test.py fails in case 9 here
   as on main; d1b6ec213f repairs that.)
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_ctest passes; 45 random byte changes to 0x1413010C0 were all refused.
 - 10:11, 2r-l22d (lane 22), `question`: please take four of my own matches back: 0x140BD1C80 (in the queue), 0x1401CBE30, 0x14070FEE0 and 0x1409483E0 (recorded). Each passes a value other than 0 for a reviewed unused argument: 0x140BD4180 argument 2 = 1, 0x1400E28D0 argument 1 = the record's value, 0x140710B40 argument 0 = 1, 0x1409CA5E0 argument 3 = this. How the value was chosen: a search tried several and kept the one that gave the image's registers or order; nothing shows that the original passed it, and none of the four is equal with 0. The coordinator rules 0 or nullptr only, the same in every call, and recommends taking all four out. You decide. (2r-c104: 0x140BD1C80 is taken back; the three recorded at 09:33 wait for the owner's word.)
 - 10:11, 2r-l22d (lane 22), `question`: 0x140483E10 (0x1403399D0 argument 0 = pGame) and 0x140455850 (0x1403B6D00 argument 10 = 1) are recorded with a non-zero unused argument too, but both are EQUAL with nullptr and 0 there. Please let their recorded sources be changed to that, or say how you want them submitted again. Nothing else in the sources changes.
 - 13:56, 2r-l26c, `argument`: eleven more, collected from docs/handoff/lane19.md and docs/notes/claude.md. I read each body and every call site again; none has an address use or a pointer to it, and none is a plain jump target except where said.
@@ -31,6 +35,8 @@ How it works:
   - 0x1403BBD40 argument 3, for 0x1403BC9E0 (2r-cx7a). The body stores r9d to its home slot and never reads the slot before it writes it; calls 0x1403BCC81, 0x1403BCE00, 0x1403BCE7E leave r9. Not recorded yet.
   - 0x1406BFF80, 0x1406C04B0, 0x1406C0930 and 0x1406C0D10 argument 0, for 0x1406C0F80 (2r-8osc). The bodies pass rcx on to 0x1406ACEE0 only, which writes it first; calls 0x1406C114B, 0x1406C113C, 0x1406C112D, 0x1406C111E hold the switch's counter. The thunks at 0x1406C2470, 0x1406C2440, 0x1406C2410 and 0x1406C23E0 load r8d and jump there with their own rcx untouched. Not recorded yet.
   - 0x1406C19E0 argument 0, for 0x1406C0D10 (2r-8osc). The body writes rcx first; calls 0x1406BFC8E, 0x1406C0A29, 0x1406C0E06 leave it. Not recorded yet.
+- 14:10, 2r-c104, for all four tool requests: merged together on 91b90a94e4 they have no conflict, and no recorded function of 492 that use the dropped-argument pass stopped being byte-equal
+  (every one with a stack argument, 450 others). ltcg_layouttest fails on main too: 0x1403BE620, its recorded source, is INCONSISTENT. That is a name, not this work.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
