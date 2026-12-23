@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413A6AB0",
+ "target": "sub_00000001413A6AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsAsciiAlpha, IsPathChar, parse_url_char, http_parse_host_char, http_method_str, http_parser_url_init, http_parser_parse_url, LocalString_1413A6AB0::LocalString_1413A6AB0, LocalString_1413A6AB0::LocalString_1413A6AB0, LocalString_1413A6AB0::LocalString_1413A6AB0, LocalString_1413A6AB0::~LocalString_1413A6AB0, LocalString_1413A6AB0::begin, LocalString_1413A6AB0::end, LocalString_1413A6AB0::erase"
+ ],
+ "functions_verified": [
+  "0x00000001413A6AB0",
+  "0x000000014152D980",
+  "0x0000000141530080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8ab2e38db929894d5246c30fb2af9e8dfb995ebde879a8cf62c313e8a6b6c3eb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:34:11",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 3,
+ "history": []
+}
