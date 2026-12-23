@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:58:31Z",
+  "released": "2026-12-23 14:36:51Z",
+  "reason": "all blocks right, registers left: the image moves the target from rbx to r14 half-way, ours has it in r14 throughout (NOTES.md)",
+  "compiles": 6,
+  "distance": 1018,
+  "last_problem": "sub_000000014045D220: ours is 1529 bytes, the original is 1484",
+  "best": true
+ }
+]
