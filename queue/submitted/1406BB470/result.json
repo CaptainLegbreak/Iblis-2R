@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406BB470",
+ "target": "List_1406BB470::SetOpen",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x22f009ed::D2UIPointStrc::D2UIPointStrc, ?A0x22f009ed::D2UIRectStrc::D2UIRectStrc, GetRectInlined_1406BB470, AsNode_1406BB470, List_1406BB470::GetChild"
+ ],
+ "functions_verified": [
+  "0x0000000140657860",
+  "0x0000000140667940",
+  "0x00000001406BB470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e637049cb1b047c39e1baa071baf66b478b0cc88bdaff124165c4f68fb422367",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:28:22",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": []
+}
