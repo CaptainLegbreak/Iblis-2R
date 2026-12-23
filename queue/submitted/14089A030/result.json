@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014089A030",
+ "target": "sub_000000014089A030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, Registry_14089A030::View, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_view::each, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::end, UComponent_14089A030::?$vector::operator[], Call, AEAUComponent_14089A030::?$tuple::?$tuple, AEAUComponent_14089A030::?$tuple::?$tuple, entt::W4entity::?$tuple::?$tuple, entt::W4entity::?$tuple::?$tuple, move, Each_14089A030, entt::W4entity::?$basic_view::iterable_view::iterable_view, entt::W4entity::?$basic_view::iterable_view::begin, entt::W4entity::?$basic_view::iterable_view::end, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator++, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator==, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::operator!=, UComponent_14089A030::V?$storage_iterator::?$tuple::?$tuple, UComponent_14089A030::?$storage_iterator::?$storage_iterator, UComponent_14089A030::?$storage_iterator::operator++, UComponent_14089A030::?$storage_iterator::operator->, UComponent_14089A030::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$tuple::?$tuple, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$iterable_view_iterator::?$iterable_view_iterator, get, get, get, get, ?0W4entity, ?0$$V, get, forward, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0U_Exact_args_t, forward, ?0AEBW4entity, forward, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEAUComponent_14089A030, ?0U_Exact_args_t, ?0AEAVsparse_set_iterator, ?0AEAV?$storage_iterator"
+ ],
+ "functions_verified": [
+  "0x000000014089A030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56ab9a7cb37eaef6f3494a0de1b3e1b65bb64e7c396241804e24377814533d9c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:02:14",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 08:14:34Z",
+   "released": "2026-12-22 08:22:35Z",
+   "reason": "std::apply kept out of line; order of three instructions at the loop head left; see NOTES",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_000000014089A030: ours is 354 bytes, the original is 358",
+   "best": true
+  }
+ ]
+}

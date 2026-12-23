@@ -2,7 +2,6 @@
 // its component, last first.
 // iblis: std:c++17
 #include "entt/entt.hpp"
-#include <tuple>
 
 struct Component_14089A030
 {
@@ -28,19 +27,34 @@ struct Loader_14089A030
 };
 
 // The functor each() calls: the loader, and where its search goes on.
-struct Visitor_14089A030
+struct Visit_14089A030
 {
     Loader_14089A030* pLoader;                  // 0x00
     Entry_14089A030** ppNext;                   // 0x08
-
-    void Visit(const std::tuple<entt::entity, Component_14089A030&>& tEach) const;   // 0x00000001408C2B60
 };
+
+// std::apply(tVisit, tPack), which stayed out of line with the functor's body inside it.
+struct Visit_1408C2B60
+{
+    void Visit(std::tuple<entt::entity, Component_14089A030&> tItem) const;   // 0x00000001408C2B60
+    // iblis: differs the pair is passed by value: the same pointer in rdx, made before the pair is filled in
+};
+
+// Hands the pair on by value.
+inline void Call(const Visit_14089A030& tVisit, std::tuple<entt::entity, Component_14089A030&> tPack)
+{
+    reinterpret_cast<const Visit_1408C2B60&>(tVisit).Visit(std::move(tPack));
+}
+// basic_view::each, with that call named.
+inline void Each_14089A030(const View_14089A030& view, Visit_14089A030 tVisit)
+{
+    for (const auto tPack : view.each())
+        Call(tVisit, tPack);
+}
 
 // 0x000000014089A030
 void sub_000000014089A030(Loader_14089A030* pLoader)
 {
     Entry_14089A030* pNext = pLoader->pEntries;
-    const Visitor_14089A030 tVisitor{ pLoader, &pNext };
-    for (auto tEach : pLoader->pRegistry->View().each())
-        tVisitor.Visit(tEach);
+    Each_14089A030(pLoader->pRegistry->View(), Visit_14089A030{ pLoader, &pNext });
 }
