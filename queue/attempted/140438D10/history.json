@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:45:00Z",
+  "released": "2026-12-23 19:54:51Z",
+  "reason": "home slots of two locals and rbx",
+  "compiles": 5,
+  "distance": 1049,
+  "last_problem": "sub_0000000140438D10: ours is 1041 bytes, the original is 992",
+  "best": true
+ }
+]
