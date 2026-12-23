@@ -4307,6 +4307,21 @@ Unfinished sources, scripts, the unused-arguments table's routine and next steps
 - **Type names must agree with the tree**: a record that another function already names (`Object_140F7ED60`) can't be given a second name. match.py says equal and the
   verifier refuses it (0x140F7D860).
 
+Later the same day (2r-cx7a): 0x140F78250, 0x140F741B0 (9,586 bytes) and 0x140F00BB0 (7,378 bytes) are equal and submitted. What was still missing:
+
+- **One vtable symbol per member class.** Every member class is a type of its own whose vtable the linker folded with others: `g_X`, `g_X_Second`, `g_X_Third` for one address. That includes the
+  enum members (one class per enum): with one class for all four, the compiler keeps the vtable's address in a register (0x140F741B0).
+- **The settings destructor is called for the first few objects and inlined for all others**: the original's inlining budget ran out at the end of the function. Ours decides all or none. Put the
+  fields into a base without a destructor (`IntSettingsData`) and derive one type per way of freeing: `IntSettings` (inline), `HelperFreedSettings` (calls 0x1407E3010), `CalledSettings`
+  (`~CalledSettings();   // 0x00000001407EA2B0`). The objects freed last are the ones made first; match them by stack slot. A template `With<Result>()` returns the type that is needed.
+- **A stack cookie, and the parameter copied to a slot of its own**: the settings hold their limits as an array (`int aLimits[3]`, or a struct with `int aValues[2]`), not as single ints.
+- **`mov [+8], kind; lea traits; mov [+30h], name`, where ours has the name first**: a base constructor without the traits parameter, all in the body: vtable, value,
+  `if (bList) nKind = nKindIn | 0x80000000; else nKind = nKindIn;`, name, `pTraits = this + 1;`, class, index, category. Only for the member that differs; others keep the usual form.
+- **`mov [+78h], 0` before the vtable's `lea`**: the start text is a small class (`StartText`, as in 0x140F95BB0), not a `void*`.
+- **`mov r9, rax; call 0x140F6BE80; mov rdx, r9`**: the bodies of 0x140F6BE80 and 0x140F6BE30 in the unit, `static __declspec(noinline)`, returning the pointer they got. With both defined,
+  the float values also share one stack slot; with one of them only declared, they take two.
+- **An inlined constructor that ours calls near the end** (`lea rdx, "CPU"; mov r8d, 1; call`): `__forceinline` on the settings constructor and on PushBack.
+
 ## The Codex pairs of d2game/unit: 15 of 21 in one evening (2r-cx7a, 2026-12-23, seventh)
 
 Most of these matched within three rounds once the source was written from the Codex body with D2R's own helpers. What moved the rest:
@@ -4652,3 +4667,22 @@ More from the same evening:
 - **A coin toss used as a parameter** (`SetAiParam(pUnit, 2, 0, (roll & 1) + 6)`): the toss is a local of its own before the call (0x1404A83D0, equal).
 - The stored `best.cpp` of 0x14049D430 and 0x140457CE0 is the one the judge measured closest, so it differs in a few helpers from what their NOTES.md call the candidate. In 0x14049D430
   the helpers RA to RH are leftovers of a search and unused: drop them, and use `AI_RollPercentage(pUnit)` for the roll against wAiParam[1] in the open block.
+
+## Console commands, string streams, containers (2r-cx7a, 2026-12-23, eighth)
+
+- **Walking a hash map** (0x14131D7B0 and its family): `begin()` is `if (!ppBuckets) return end(); Iterator<Node> t(ppBuckets, ppBuckets + nBuckets); return t;`, the constructor ends with
+  `if (!pNode) ++*this;`, and `operator++` is `if (pNode) pNode = pNode->pNext; if (!pNode) SkipEmpty();`. Where the node is read first, `if (pNode > (Node*)nullptr)` keeps the test.
+- **The library's string stream on the stack** (virtual base): a `__declspec(novtable)` class that stores its own vtable through an inline `SetVtable()` in the buffer's initializer. A union around
+  the stream takes it out of the /GS buffer class and so changes the order on the stack: needed in 0x14131D280, wrong in 0x1410E7930.
+- **Releasing a shared pointer**: `nUses.fetch_add(-1) == 1`, then `nWeaks.fetch_add(-1) + -1 == 0`, with `std::atomic<long>` counters: the second gives `lea eax, [r-1]; test eax, eax`.
+- **A struct of 12 bytes passed by value** (`#pragma pack(push, 4)`, a pointer-sized number and an int) is built in its argument slot (0x14131D280).
+- **Fields of an array kept in registers across the String constructor or an array's destructor**: `__declspec(noalias)` on their declarations (0x14131CDE0).
+- **`shr eax, 2; test al, 1`**: `(bool)((nFlags >> 2) & 1)`.
+- **Copying a range into new memory**: `CopyRange<T>(first, last, dest)` with `new (pDest) T(*pFirst)`, called from an `Assign(first, last)` member; reference counts through a helper that tests
+  for null (0x1408FA3A0, 0x1405C5D20).
+- **A pair read again from memory after it was built**: a small array of pointers to it (`apPairs[2]`) that the lookup takes (0x14003A100).
+- **A deleting destructor of a class with many members** (`// 0x<VA> thunk vdtor:<Class>`): one small member type per destroyed member, and a local copy of the pointer in the unique pointer's
+  destructor (0x1410FDC20).
+- **A pool picked by size**: an inline member with an early `return` per size (0x14081DE20). A table of slots behind a class with `operator[](unsigned int)` (0x1401CA540).
+- `class id == n` with an unsigned id, `const int n = Remaining(pUnit);` before the compare, and the getter that tests the unit type, then its data, in two separate `if`s settled the last
+  registers in 0x140124770 and 0x1401189B0. Try C++14 and C++17 for each source.

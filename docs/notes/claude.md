@@ -728,3 +728,10 @@ the register up, and submit.py refuses the match.
   3 on the original's. Two causes: the original's root entry also covers the late save of r15 (its codes list it at +0x91), and tools/pgo.py's _merge_unwind keeps the moved initialiser's entry because
   its codes list the same three saves in another order. A tool question, like 0x1401F0DC0.
 
+
+- 2026-12-23 (chat 2r-cx7a): the owner allowed this chat to take more than 7 functions at a time (its message of 10:07 PST). It uses its own copy of claim.py for that;
+  `claim_size` stays 7 for everyone else.
+- 2026-12-23 (chat 2r-cx7a), console commands (the family of 0x14131D7B0, classes in queue/matched/14131D280 and 14131CDE0): submitted 14131D280, 14131CDE0, 14131D7B0, 14131DAA0, 14132AD80,
+  14132B070, 1410E7930. One instruction out of place: 14131DDA0 (its answer opens 14131E350). Close: 14132A950. Open and of the same kind: 1413328C0, 14133A270, 141341930, 14136B350,
+  14143CF50, 14143D4A0, 1414FF840, 14150B990, 14150F890, 14113FCA0, 141342200, 141328790. Start from the classes of the two sources above.
+- 2026-12-23 (chat 2r-cx7a), for the chat on 0x140F54B60 and 0x140FAB830: 0x140F741B0 and 0x140F00BB0 are equal; docs/MATCHING_LESSONS.md ("PopcornFX class registration, the rest", second list) says what it took.
