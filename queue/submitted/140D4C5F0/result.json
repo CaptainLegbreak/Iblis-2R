@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D4C5F0",
+ "target": "sub_0000000140D4C5F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, String_140035890::String_140035890, String_140035890::~String_140035890, AssignText, Localize, Widget::SetTooltip, UI_CastWidget, SetDisabled, UpdateChildren, GetServerTime, HasPassed"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140D4C5F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "504c2b0e86c8e9d91beaa31c87afe95343787a25df8c6917dc271941dd42b1ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 01:35:19",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:21:58",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

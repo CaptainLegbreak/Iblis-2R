@@ -1,5 +1,6 @@
 // iblis: std:c++17
 // The link knew which registers these two leave alone.
+#include "D2R/Allocator.h"
 #include <cstring>
 #include <emmintrin.h>
 namespace Known_14066E050
@@ -202,10 +203,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -219,6 +224,13 @@ struct StringView
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
+
+    explicit StringView(const char* p)
+    {
+        pData = p;
+        const unsigned long long nLength = *p ? strlen(p) : 0;
+        nSize = nLength;
+    }
 };
 const char* sub_00000001404C3C50(const StringView* pName);   // 0x00000001404C3C50
 // iblis: differs the same object under the type this unit uses
@@ -235,7 +247,7 @@ struct Widget
 {
     virtual void Slot0();
     virtual void Slot1();
-    virtual void Update();                  // +0x10
+    virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
     virtual void Slot5();
@@ -252,29 +264,65 @@ struct Widget
     unsigned long long nChildren;           // 0x060
     char unk0x68[0x512];
     bool bDisabled;                         // 0x57A
-    char unk0x57B[0x48D];
-    String_140035890 tTooltip;              // 0xA08
-
-    void SetTooltip(const String_140035890& tText) { sub_0000000140069E00(&tTooltip, tText.pData, tText.nSize); }
 };
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
-WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
-extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
-// iblis: differs the count of characters is compared as 64 bits here
-extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
-// iblis: differs a time of 64 bits here
-extern unsigned long long g_0000000141D706B8;   // 0x0000000141D706B8
-unsigned int sub_0000000140C051E0();   // 0x0000000140C051E0
-// iblis: differs the callers widen the result without a sign
-struct Account_140D4C5F0
+struct TextBoxWidget
 {
-    unsigned char bOnline : 1;              // 0x00
-    char unk0x01[0xA7];
+    char unk0x00[0x88];
+    String_140035890 tText;                 // 0x88
+
+    void sub_00000001406770C0();   // 0x00000001406770C0
 };
-extern Account_140D4C5F0 g_0000000141E29C80[4];   // 0x0000000141E29C80
-// iblis: differs the array has one record of 0xA8 bytes per player
-extern unsigned int g_PlayerIndex;   // 0x0000000141EBE5EC
+WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
+unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+struct Event_140233DF0
+{
+    unsigned long long nManager;            // 0x00
+    unsigned long long nEvent;              // 0x08
+    void* pData;                            // 0x10
+    bool bFlag;                             // 0x18
+};
+void sub_000000014067BB50(Widget* pObject, unsigned char nMode);   // 0x000000014067BB50
 // iblis: differs the same object under the type this unit uses
+struct List_1406C15E0
+{
+    char unk0x00[8];
+    int nCount;                             // 0x08
+};
+struct Friends_1406C15E0
+{
+    List_1406C15E0* pFriends;               // 0x0000
+    char unk0x0008[8];
+    int nInvitations;                       // 0x0010
+    char unk0x0014[0x14];
+    int nGameInvitations;                   // 0x0028
+    char unk0x002C[0x15B8 - 0x2C];
+    List_1406C15E0* pRecent;                // 0x15B8
+    List_1406C15E0* pBlocked;               // 0x15C0
+};
+Friends_1406C15E0* sub_00000001406ACEE0();   // 0x00000001406ACEE0
+// iblis: differs the same object under the type this unit uses
+struct MessageButton_1406C15E0
+{
+    char unk0x000[0x558];
+    unsigned long long nManager;            // 0x558
+    unsigned long long nEvent;              // 0x560
+    void* pData;                            // 0x568
+    bool bFlag;                             // 0x570
+    char unk0x571[9];
+    bool bDisabled;                         // 0x57A
+};
+struct Panel_1406C15E0
+{
+    char unk0x000[0x288];
+    bool bFriends;                          // 0x288
+    bool bInvitations;                      // 0x289
+    bool bGameInvitations;                  // 0x28A
+    bool bRecent;                           // 0x28B
+    bool bBlocked;                          // 0x28C
+};
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
 {
@@ -299,56 +347,91 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline void UpdateChildren(Widget* pThis)
+inline bool HasAny(const List_1406C15E0* pList)
 {
-    if (!pThis->bVisible)
-        return;
-    Widget** const ppEnd = pThis->ppChildren + pThis->nChildren;
-    for (Widget** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
-    {
-        if ((*ppChild)->bVisible)
-            (*ppChild)->Update();
-    }
+    return pList ? pList->nCount > 0 : false;
+}
+inline void SetText(TextBoxWidget* pTextBox, const char* szText)
+{
+    AssignText(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
+    pTextBox->sub_00000001406770C0();
 }
 
-inline unsigned long long GetServerTime()
+// Sets up the button that folds one of the friends list's parts: its title, what it sends, and whether it is open.
+// 0x00000001406C15E0
+void sub_00000001406C15E0(Panel_1406C15E0* pThis, MessageButton_1406C15E0* pButton, int nPart)
 {
-    return g_0000000141D706B8 ? sub_0000000140C051E0() + g_0000000141D706B8 : 0;
-}
-
-inline bool HasPassed(unsigned long long nTime)
-{
-    return nTime < GetServerTime();
-}
-
-// Lets the player choose offline or online play, or says why he can't.
-// 0x0000000140D4C5F0
-void sub_0000000140D4C5F0(Widget* pThis)
-{
-    if (Widget* pOffline = UI_CastWidget(UI_FindDescendantByName(pThis, "Offline"), sub_000000014066C0A0))
+    struct Hash { unsigned long long nValue; };
+    struct Flag { bool bValue; };
+    bool bOpen = false;
+    const char* szTitle = nullptr;
+    Hash tManager;
+    tManager.nValue = 0;
+    unsigned long long& nManager = tManager.nValue;
+    Hash tEvent;
+    tEvent.nValue = 0;
+    unsigned long long& nEvent = tEvent.nValue;
+    bool bAny = true;
+    switch (nPart)
     {
-        if (g_0000000141E15820 >= 30)
-        {
-            pOffline->SetTooltip(String_140035890(Localize({ "StrConsoleCharacterLimitTooltip", 31 })));
-            SetDisabled(pOffline, true);
-        }
-        else
-            SetDisabled(pOffline, false);
+    case 0:
+        bAny = HasAny(sub_00000001406ACEE0()->pFriends);
+        bOpen = bAny ? pThis->bFriends : false;
+        pThis->bFriends = bOpen;
+        szTitle = "FriendsDropdownTitle";
+        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
+        nEvent = sub_00000001400649B0("oggleFriendsList", 0xaf64094c86023903ull);
+        break;
+    case 1:
+        bAny = sub_00000001406ACEE0()->nInvitations > 0;
+        bOpen = bAny ? pThis->bInvitations : false;
+        pThis->bInvitations = bOpen;
+        szTitle = "InvitationsDropdownTitle";
+        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
+        nEvent = sub_00000001400649B0("oggleInviteList", 0xaf64094c86023903ull);
+        break;
+    case 2:
+        bAny = sub_00000001406ACEE0()->nGameInvitations > 0;
+        bOpen = bAny ? pThis->bGameInvitations : false;
+        pThis->bGameInvitations = bOpen;
+        szTitle = "GameInvitationsDropdownTitle";
+        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
+        nEvent = sub_00000001400649B0("oggleGameInviteList", 0xaf64094c86023903ull);
+        break;
+    case 3:
+        bAny = HasAny(sub_00000001406ACEE0()->pRecent);
+        bOpen = bAny ? pThis->bRecent : false;
+        pThis->bRecent = bOpen;
+        szTitle = "RecentlyPlayedWith";
+        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
+        nEvent = sub_00000001400649B0("oggleRecentlyPlayedWithList", 0xaf64094c86023903ull);
+        break;
+    case 4:
+        bAny = HasAny(sub_00000001406ACEE0()->pBlocked);
+        bOpen = bAny ? pThis->bBlocked : false;
+        pThis->bBlocked = bOpen;
+        szTitle = "Blocked";
+        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
+        nEvent = sub_00000001400649B0("oggleBlockedList", 0xaf64094c86023903ull);
+        break;
     }
-    if (Widget* pOnline = UI_CastWidget(UI_FindDescendantByName(pThis, "Online"), sub_000000014066C0A0))
+    Widget* pTitle = UI_CastWidget(UI_FindDescendantByName(reinterpret_cast<Widget*>(pButton), "ToggleButtonText"), sub_0000000140675C90);
+    if (szTitle && pTitle)
     {
-        if (!g_0000000141E29C80[g_PlayerIndex].bOnline)
-        {
-            pOnline->SetTooltip(String_140035890(Localize({ "FrontEndMenuButtonOfflineTooltip", 32 })));
-            SetDisabled(pOnline, true);
-        }
-        else if (GetServerTime() && !HasPassed(g_0000000141E157E0))
-        {
-            pOnline->SetTooltip(String_140035890(Localize({ "StrConsoleCharacterLimitTooltip", 31 })));
-            SetDisabled(pOnline, true);
-        }
-        else
-            SetDisabled(pOnline, false);
+        SetText(reinterpret_cast<TextBoxWidget*>(pTitle), Localize(StringView(szTitle)));
     }
-    UpdateChildren(pThis);
+    sub_000000014067BB50(reinterpret_cast<Widget*>(pButton), bOpen);
+    MessageButton_1406C15E0* pCopy = pButton;
+    MessageButton_1406C15E0*& pTarget = pCopy;
+    pTarget->nManager = nManager;
+    pTarget->nEvent = nEvent;
+    void* pOld = pTarget->pData;
+    pTarget->pData = nullptr;
+    if (pOld)
+        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pOld);
+    pButton->bFlag = true;
+    if (bAny)
+        SetDisabled(reinterpret_cast<Widget*>(pButton), false);
+    else
+        SetDisabled(reinterpret_cast<Widget*>(pButton), true);
 }

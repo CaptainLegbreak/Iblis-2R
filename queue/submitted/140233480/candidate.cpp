@@ -261,10 +261,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -453,7 +457,7 @@ inline void UpdateChildren(Widget* pThis)
 
 inline void SetText(TextBoxWidget* pTextBox, const char* szText)
 {
-    sub_0000000140069E00(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
+    AssignText(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
     pTextBox->sub_00000001406770C0();
 }
 inline Unit_00000001400E7DA0* FindPlayer(unsigned int nId)
@@ -486,7 +490,7 @@ inline StringView GetTraderName()
 }
 inline void SetText(TextBoxWidget* pTextBox, const String_140035890& tText)
 {
-    sub_0000000140069E00(&pTextBox->tText, tText.pData, tText.nSize);
+    AssignText(&pTextBox->tText, tText.pData, tText.nSize);
     pTextBox->sub_00000001406770C0();
 }
 inline bool IsSet(unsigned long long nKey)

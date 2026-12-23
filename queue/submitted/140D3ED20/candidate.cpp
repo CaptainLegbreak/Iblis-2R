@@ -1,6 +1,5 @@
 // iblis: std:c++17
 // The link knew which registers these two leave alone.
-#include "D2R/Allocator.h"
 #include <cstring>
 #include <emmintrin.h>
 namespace Known_14066E050
@@ -203,10 +202,14 @@ struct String_140035890
             sub_0000000140BB4BD0()->Free(pOld);
         }
     }
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 };
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs the same object under the type this unit uses
+// non-original name: assigns the text to the string at pString.
+__forceinline void AssignText(void* pString, const char* pText, unsigned long long nLength)
+{
+    static_cast<String_140035890*>(pString)->assign(pText, nLength);
+}
 void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
 __forceinline String_140035890::String_140035890(const char* szText)
 {
@@ -220,13 +223,6 @@ struct StringView
 {
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
-
-    explicit StringView(const char* p)
-    {
-        pData = p;
-        const unsigned long long nLength = *p ? strlen(p) : 0;
-        nSize = nLength;
-    }
 };
 const char* sub_00000001404C3C50(const StringView* pName);   // 0x00000001404C3C50
 // iblis: differs the same object under the type this unit uses
@@ -269,55 +265,30 @@ struct TextBoxWidget
 
     void sub_00000001406770C0();   // 0x00000001406770C0
 };
-WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
-unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
-struct IAllocator_00000001415B6610;
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-struct Event_140233DF0
-{
-    unsigned long long nManager;            // 0x00
-    unsigned long long nEvent;              // 0x08
-    void* pData;                            // 0x10
-    bool bFlag;                             // 0x18
-};
+WidgetType* sub_000000014066C0A0();   // 0x000000014066C0A0
+WidgetType* sub_000000014067B4F0();   // 0x000000014067B4F0
+Widget* sub_0000000140667550(Widget* pObject, const char* szName);   // 0x0000000140667550
+// iblis: differs the same object under the type this unit uses
+bool sub_00000001407CC970(const char* szName, char* szBuffer, unsigned int nBufferSize);   // 0x00000001407CC970
+bool sub_00000001407CCAD0(const char* szName, const char* szValue);   // 0x00000001407CCAD0
+int sub_00000001400A3C50(const char* const pBuffer, const char* const pFormat, ...);   // 0x00000001400A3C50
+int sub_00000001400E7D40(char* pBuffer, const char* pFormat, ...);   // 0x00000001400E7D40
+String_140035890 sub_0000000140BC5040(int nValue);   // 0x0000000140BC5040
+// iblis: differs the same object under the type this unit uses
+String_140035890* sub_000000014005F070(String_140035890* pString, unsigned long long nAt, const char* pText, unsigned long long nCount);   // 0x000000014005F070
 void sub_000000014067BB50(Widget* pObject, unsigned char nMode);   // 0x000000014067BB50
 // iblis: differs the same object under the type this unit uses
-struct List_1406C15E0
+extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
+extern bool g_0000000141DEB84B;   // 0x0000000141DEB84B
+struct Button_140D3ED20
 {
-    char unk0x00[8];
-    int nCount;                             // 0x08
+    char unk0x000[0x718];
+    TextBoxWidget tLabel;                   // 0x718
 };
-struct Friends_1406C15E0
+struct Panel_140D3ED20
 {
-    List_1406C15E0* pFriends;               // 0x0000
-    char unk0x0008[8];
-    int nInvitations;                       // 0x0010
-    char unk0x0014[0x14];
-    int nGameInvitations;                   // 0x0028
-    char unk0x002C[0x15B8 - 0x2C];
-    List_1406C15E0* pRecent;                // 0x15B8
-    List_1406C15E0* pBlocked;               // 0x15C0
-};
-Friends_1406C15E0* sub_00000001406ACEE0();   // 0x00000001406ACEE0
-// iblis: differs the same object under the type this unit uses
-struct MessageButton_1406C15E0
-{
-    char unk0x000[0x558];
-    unsigned long long nManager;            // 0x558
-    unsigned long long nEvent;              // 0x560
-    void* pData;                            // 0x568
-    bool bFlag;                             // 0x570
-    char unk0x571[9];
-    bool bDisabled;                         // 0x57A
-};
-struct Panel_1406C15E0
-{
-    char unk0x000[0x288];
-    bool bFriends;                          // 0x288
-    bool bInvitations;                      // 0x289
-    bool bGameInvitations;                  // 0x28A
-    bool bRecent;                           // 0x28B
-    bool bBlocked;                          // 0x28C
+    char unk0x000[0x2D8];
+    Widget* pLegacy;                        // 0x2D8
 };
 
 inline Widget* UI_CastWidget(Widget* pWidget, WidgetType* (*pfnType)())
@@ -343,91 +314,70 @@ inline void SetDisabled(Widget* pButton, bool bDisabled)
         Known_14066E0F0::sub_000000014066E0F0((Known_14066E0F0::Control*)(pButton));
 }
 
-inline bool HasAny(const List_1406C15E0* pList)
+inline int GetGateway(int nAddress)
 {
-    return pList ? pList->nCount > 0 : false;
+    if (nAddress & 0x01)
+        return 7;
+    if (nAddress & 0x80)
+        return 6;
+    if (nAddress & 0x10)
+        return 5;
+    if (nAddress & 0x08)
+        return 4;
+    if (nAddress & 0x40)
+        return 3;
+    if (nAddress & 0x04)
+        return 2;
+    return 1;
 }
-inline void SetText(TextBoxWidget* pTextBox, const char* szText)
+inline String_140035890&& Insert(String_140035890&& tText, const char* pText, unsigned long long nText)
 {
-    sub_0000000140069E00(&pTextBox->tText, szText, *szText ? strlen(szText) : 0);
-    pTextBox->sub_00000001406770C0();
+    return static_cast<String_140035890&&>(*sub_000000014005F070(&tText, 0, pText, nText));
+}
+inline Widget* FindOption(Panel_140D3ED20* pThis, const String_140035890& tName)
+{
+    return UI_CastWidget(sub_0000000140667550(reinterpret_cast<Widget*>(pThis), tName.pData), sub_000000014066C0A0);
 }
 
-// Sets up the button that folds one of the friends list's parts: its title, what it sends, and whether it is open.
-// 0x00000001406C15E0
-void sub_00000001406C15E0(Panel_1406C15E0* pThis, MessageButton_1406C15E0* pButton, int nPart)
+inline int ReadGateway()
 {
-    struct Hash { unsigned long long nValue; };
-    struct Flag { bool bValue; };
-    bool bOpen = false;
-    const char* szTitle = nullptr;
-    Hash tManager;
-    tManager.nValue = 0;
-    unsigned long long& nManager = tManager.nValue;
-    Hash tEvent;
-    tEvent.nValue = 0;
-    unsigned long long& nEvent = tEvent.nValue;
-    bool bAny = true;
-    switch (nPart)
+    char szAddress[100];
+    if (sub_00000001407CC970("Aux Battle.net", szAddress, sizeof(szAddress)))
     {
-    case 0:
-        bAny = HasAny(sub_00000001406ACEE0()->pFriends);
-        bOpen = bAny ? pThis->bFriends : false;
-        pThis->bFriends = bOpen;
-        szTitle = "FriendsDropdownTitle";
-        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
-        nEvent = sub_00000001400649B0("oggleFriendsList", 0xaf64094c86023903ull);
-        break;
-    case 1:
-        bAny = sub_00000001406ACEE0()->nInvitations > 0;
-        bOpen = bAny ? pThis->bInvitations : false;
-        pThis->bInvitations = bOpen;
-        szTitle = "InvitationsDropdownTitle";
-        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
-        nEvent = sub_00000001400649B0("oggleInviteList", 0xaf64094c86023903ull);
-        break;
-    case 2:
-        bAny = sub_00000001406ACEE0()->nGameInvitations > 0;
-        bOpen = bAny ? pThis->bGameInvitations : false;
-        pThis->bGameInvitations = bOpen;
-        szTitle = "GameInvitationsDropdownTitle";
-        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
-        nEvent = sub_00000001400649B0("oggleGameInviteList", 0xaf64094c86023903ull);
-        break;
-    case 3:
-        bAny = HasAny(sub_00000001406ACEE0()->pRecent);
-        bOpen = bAny ? pThis->bRecent : false;
-        pThis->bRecent = bOpen;
-        szTitle = "RecentlyPlayedWith";
-        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
-        nEvent = sub_00000001400649B0("oggleRecentlyPlayedWithList", 0xaf64094c86023903ull);
-        break;
-    case 4:
-        bAny = HasAny(sub_00000001406ACEE0()->pBlocked);
-        bOpen = bAny ? pThis->bBlocked : false;
-        pThis->bBlocked = bOpen;
-        szTitle = "Blocked";
-        nManager = sub_00000001400649B0("riendsListMessage", 0xaf63fb4c86022139ull);
-        nEvent = sub_00000001400649B0("oggleBlockedList", 0xaf64094c86023903ull);
-        break;
+        int d = 0x22;
+        int c = 0x22;
+        int b = 0x22;
+        int a = 0x22;
+        sub_00000001400A3C50(szAddress, "%d.%d.%d.%d", &a, &b, &c, &d);
+        return GetGateway(d);
     }
-    Widget* pTitle = UI_CastWidget(UI_FindDescendantByName(reinterpret_cast<Widget*>(pButton), "ToggleButtonText"), sub_0000000140675C90);
-    if (szTitle && pTitle)
-    {
-        SetText(reinterpret_cast<TextBoxWidget*>(pTitle), Localize(StringView(szTitle)));
-    }
-    sub_000000014067BB50(reinterpret_cast<Widget*>(pButton), bOpen);
-    MessageButton_1406C15E0* pCopy = pButton;
-    MessageButton_1406C15E0*& pTarget = pCopy;
-    pTarget->nManager = nManager;
-    pTarget->nEvent = nEvent;
-    void* pOld = pTarget->pData;
-    pTarget->pData = nullptr;
-    if (pOld)
-        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pOld);
-    pButton->bFlag = true;
-    if (bAny)
-        SetDisabled(reinterpret_cast<Widget*>(pButton), false);
     else
-        SetDisabled(reinterpret_cast<Widget*>(pButton), true);
+    {
+        sub_00000001400E7D40(szAddress, "%d.%d.%d.%d", 0xD8, 0x94, 0xF6, 0x22);
+        sub_00000001407CCAD0("Aux Battle.net", szAddress);
+        return 1;
+    }
+}
+inline void ClearText(Widget* pButton)
+{
+    TextBoxWidget& tLabel = reinterpret_cast<Button_140D3ED20*>(pButton)->tLabel;
+    AssignText(&tLabel.tText, g_00000001415F6C40, 0);
+    tLabel.sub_00000001406770C0();
+}
+
+// Takes the options away that the gateway in the registry does not offer.
+// 0x0000000140D3ED20
+void sub_0000000140D3ED20(Panel_140D3ED20* pThis)
+{
+    const int nFirst = ReadGateway();
+    for (int i = nFirst; i < 7; ++i)
+    {
+        SetDisabled(FindOption(pThis, Insert(sub_0000000140BC5040(i), "Option", 6)), true);
+        ClearText(FindOption(pThis, Insert(sub_0000000140BC5040(i), "Option", 6)));
+    }
+    Widget* pLegacy = UI_CastWidget(UI_FindDescendantByName(reinterpret_cast<Widget*>(pThis), "LegacyCheckbox"), sub_000000014067B4F0);
+    const bool bOn = g_0000000141DEB84B;
+    pThis->pLegacy = pLegacy;
+    if (pLegacy)
+        sub_000000014067BB50(pLegacy, bOn);
 }

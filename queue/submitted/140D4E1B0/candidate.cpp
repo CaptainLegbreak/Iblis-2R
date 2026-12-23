@@ -208,7 +208,8 @@ struct Widget
 #pragma pack(pop)
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Event_140233DF0
 {
     unsigned long long nManager;            // 0x00
@@ -313,14 +314,14 @@ inline void SendTo(UI* pManager, Event_140233DF0* pMessage)
     if (pManager)
         pManager->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pMessage->pData);
 }
 inline void Send(Event_140233DF0* pMessage)
 {
     if (g_0000000141EF6910)
         g_0000000141EF6910->Send(pMessage);
     if (pMessage->pData)
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pMessage->pData);
+        reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pMessage->pData);
 }
 inline long long GetSeason()
 {
