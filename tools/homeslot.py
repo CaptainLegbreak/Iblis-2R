@@ -24,6 +24,10 @@ A local or temporary the compiler keeps in a home slot moves the same way (0x140
 ours in rdx's). When the differing instructions are not saves or restores, normalise() accepts them instead if every
 rsp access to a home slot, on every instruction of the function, follows one one-to-one renaming of whole slots (the
 offset inside a slot unchanged; an access that reaches into a second slot renames that one too, to the next one), no slot that moves holds a callee-saved register, and nothing else differs. Home slots hold nothing at entry, so such a renaming cannot change what the function does.
+A slot holds a callee-saved register when an unwind record of either side, chained parts included, says so, or when either
+side stores a callee-saved register there that its own records don't list as pushed. A pushed register's caller value is on
+the stack already, so a `mov [rsp+d], rbx` after that is an ordinary local (0x1407E32A0). If a record is missing or not
+understood, every store of a callee-saved register counts.
 
 A function with no frame at all has its home slots at [rsp+8] to [rsp+0x20] throughout, and the same checks apply to it with
 a frame of 0. On both sides it must never move or copy rsp, make no call, reach the stack only through [rsp+d] above the
@@ -173,11 +177,65 @@ def _frameless(obj, fsym, start, end, img, va, ours, orig):
     return seen == 1
 
 
-def _locals(ours, orig, od, rd, containing):
-    """The slot renaming {our slot: original's} when only locals in home slots moved, or (None, reason)."""
+def _our_records(obj, fsym, start, end):
+    """Our object's raw unwind records for the function, the root first, or None if they don't cover it end to end."""
+    parts = []
+    for s in obj.sections:
+        if s['name'] != '.pdata':
+            continue
+        rel = {r[0]: obj.symbols[r[1]] for r in s['relocs']}
+        for off in range(0, len(s['data']) - 11, 12):
+            t = [rel.get(off + k) for k in (0, 4, 8)]
+            if None in t or t[0]['sec'] != fsym['sec']:
+                continue
+            at = [x['value'] + struct.unpack_from('<i', s['data'], off + 4 * k)[0] for k, x in enumerate(t)]
+            if start <= at[0] < end:
+                if t[1]['sec'] != fsym['sec'] or t[2]['sec'] < 1:
+                    return None
+                parts.append((at[0], at[1], obj.sections[t[2]['sec'] - 1]['data'][at[2]:]))
+    parts.sort(key=lambda p: p[0])
+    if [p[0] for p in parts] + [end] != [start] + [p[1] for p in parts]:
+        return None
+    return [p[2] for p in parts]
+
+
+def _saves(records, frame):
+    """({registers pushed}, {slots a register is saved in}) from a function's raw unwind records, the root first, with
+    `frame` bytes below the return address. None if there is no record or anything in one is not understood."""
+    pushed, slots, depth = set(), set(), 0
+    for k, u in enumerate(records or ()):
+        if len(u) < 4 or u[0] & 7 != 1 or bool(u[0] >> 3 & 4) != (k > 0) or len(u) < 4 + 2 * u[2]:
+            return None   # version 1 only; the root has no parent and every other record has one
+        i = 0
+        while i < u[2]:
+            op, info = u[5 + 2 * i] & 15, u[5 + 2 * i] >> 4
+            size = {0: 1, 1: 3 if info else 2, 2: 1, 3: 1, 4: 2, 5: 3, 8: 2, 9: 3}.get(op)
+            if size is None or i + size > u[2] or (k and op < 4):   # a chained part only saves registers
+                return None
+            at = 6 + 2 * i
+            word = struct.unpack_from('<H', u, at)[0] if size == 2 else struct.unpack_from('<I', u, at)[0] if size == 3 else 0
+            if op == 0:
+                pushed.add(info)
+                depth += 8
+            elif op == 1:
+                depth += word if info else 8 * word
+            elif op == 2:
+                depth += 8 * info + 8
+            elif op != 3:
+                first = (word * {4: 8, 5: 1, 8: 16, 9: 1}[op] - frame) // 8
+                slots.update((first, first + 1) if op > 5 else (first,))
+            i += size
+    return (pushed, slots) if records and depth == frame else None
+
+
+def _locals(ours, orig, od, rd, containing, known=(None, None)):
+    """The slot renaming {our slot: original's} when only locals in home slots moved, or (None, reason). `known` is what
+    _saves() says for each side."""
     ren = {}
-    saves = [{(_rsp_mem(i) - d) // 8 for i, d in zip(insns, depth) if _save_restore(i) and i.operands[0].type == x86.X86_OP_MEM}
-             for insns, depth in ((ours, od), (orig, rd))]
+    named, pushed = (known[0][1] | known[1][1], (known[0][0], known[1][0])) if all(known) else (set(), ((), ()))
+    saves = [named | {(_rsp_mem(i) - d) // 8 for i, d in zip(insns, depth) if _save_restore(i) and i.operands[0].type == x86.X86_OP_MEM
+                      and CALLEE_SAVED[_save_restore(i)[0]] not in push}
+             for insns, depth, push in ((ours, od, pushed[0]), (orig, rd, pushed[1]))]
     for k, (a, b) in enumerate(zip(ours, orig)):
         da, db = _rsp_mem(a), _rsp_mem(b)
         if (da is None) != (db is None):
@@ -253,7 +311,8 @@ def normalise(obj, fsym, img, va):
         while a not in at:
             a -= 1
         containing.setdefault(at[a], []).append(i)
-    ren, why = _locals(ours, orig, od, rd, containing)
+    records = [img.read(c[2], 4 + 2 * img.read(c[2], 4)[2]) for c in chain]
+    ren, why = _locals(ours, orig, od, rd, containing, (_saves(_our_records(obj, fsym, start, end), oframe), _saves(records, oframe)))
     if ren is None and any(not (_save_restore(ours[k]) and _save_restore(orig[k])) for k in containing):
         return None, [why]
     if ren is not None:
