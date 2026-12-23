@@ -114,7 +114,7 @@ struct D2UnitStrc
     char p040[0x48];
     D2StatListStrc* stats;                  // 0x088
     char p090[0x48];
-    D2GameStrc* pGame;                      // 0x0D8
+    void* pUnkD8;                          // 0x0D8
     char p0E0[0x44];
     unsigned int dwFlagEx;                  // 0x124
     unsigned int secondaryFlags;            // 0x128
@@ -577,23 +577,25 @@ static D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg
 struct Record_14025BCE0
 {
     char p000[0x12E];
-    short nType;                            // 0x12E
+    short wType;                        // 0x12E
 };
 struct ItemTypeRecord
 {
     char p00[0xA];
-    unsigned char nBodyLoc1;                // 0x0A
-    unsigned char nBodyLoc2;                // 0x0B
+    unsigned char bodyLoc1;                // 0x0A
+    unsigned char bodyLoc2;                // 0x0B
 };
 Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
 ItemTypeRecord* sub_000000014026DAD0(unsigned char nVersion, int nId);   // 0x000000014026DAD0
 void sub_0000000140392AF0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140392AF0
+// iblis: differs the same objects under the type names this unit uses
 void sub_000000014027E980(D2UnitStrc* pUnit);   // 0x000000014027E980
 void sub_00000001402AA400(D2UnitStrc* pUnit);   // 0x00000001402AA400
 void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
 int sub_000000014045A550(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel);   // 0x000000014045A550
 bool sub_000000014031C3A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char nBodyLoc);   // 0x000000014031C3A0
 void sub_000000014045E530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pPet, int nSkill, int nLevel, int nOwnerGUID);   // 0x000000014045E530
+// iblis: differs the same objects under the type names this unit uses
 void sub_000000014035CBC0(D2ClientStrc* pClient, D2UnitStrc* pUnit);   // 0x000000014035CBC0
 
 inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
@@ -616,15 +618,30 @@ inline D2ClientStrc* GetClient(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-inline unsigned char GetBodyLoc(D2UnitStrc* pItem)
+inline ItemTypeRecord* GetItemTypeRecord(D2UnitStrc* pItem)
 {
     if (!pItem || pItem->dwUnitType != 4)
-        return 0;
+        return nullptr;
     Record_14025BCE0* pItemsTxt = sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId);
-    ItemTypeRecord* pItemType = sub_000000014026DAD0(pItem->tableIndex, pItemsTxt ? pItemsTxt->nType : -1);
-    if (!pItemType)
-        return 0;
-    return pItemType->nBodyLoc1;
+    unsigned int nType = -1;
+    if (pItemsTxt)
+        nType = pItemsTxt->wType;
+    return sub_000000014026DAD0(pItem->tableIndex, nType);
+}
+
+inline void GetBodyLocs(D2UnitStrc* pItem, unsigned char* pBodyLoc1, unsigned char* pBodyLoc2)
+{
+    ItemTypeRecord* pItemType = GetItemTypeRecord(pItem);
+    if (pItemType)
+    {
+        *pBodyLoc1 = pItemType->bodyLoc1;
+        *pBodyLoc2 = pItemType->bodyLoc2;
+    }
+    else
+    {
+        *pBodyLoc1 = 0;
+        *pBodyLoc2 = 0;
+    }
 }
 
 // SKILLS_SrvDo057_IronGolem (1.14d 0x005C5250, body from Iblis-Codex): turns the targeted item into the caster's iron golem.
@@ -643,28 +660,30 @@ int sub_000000014045EA70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     if (nMonster < 0)
         return 0;
     unsigned char nPetType = pSkillsTxt->nPetType;
-    if (nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount)
+    if (nPetType < 0 || nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeCount)
         nPetType = 0;
     D2SummonArgStrc tArg;
     tArg.dwFlags = 1;
+    tArg.n12 = 0;
+    tArg.n2C = 0;
     tArg.pOwner = pUnit;
     tArg.nMonster = nMonster;
-    tArg.n12 = 0;
     tArg.nAiState = 0;
     tArg.nMode = nMode;
     tArg.nPetType = nPetType;
-    tArg.n2C = 0;
     tArg.nX = GetX(pUnit);
     tArg.nY = GetY(pUnit);
     tArg.nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
     D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
-    const unsigned char nBodyLoc = GetBodyLoc(pTarget);
+    unsigned char nBodyLoc;
+    unsigned char nBodyLoc2;
+    GetBodyLocs(pTarget, &nBodyLoc, &nBodyLoc2);
     tArg.nX = GetX(pTarget);
     tArg.nY = GetY(pTarget);
     D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
     if (!pPet)
         return 0;
-    sub_0000000140392AF0(pTarget->pGame, pTarget);
+    sub_0000000140392AF0((D2GameStrc*)pTarget->pUnkD8, pTarget);
     sub_000000014027E980(pTarget);
     sub_00000001402AA400(pTarget);
     D2_ASSERT(sub_000000014031C3A0(pGame, pPet, pTarget, nBodyLoc));
