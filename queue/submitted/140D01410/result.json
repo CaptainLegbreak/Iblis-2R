@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D01410",
+ "target": "sub_0000000140D01410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, OptionalInt_140CD1830::OptionalInt_140CD1830, UI_CastWidget, SetDisabled, SetFrames, ShowImage, SetImageFrame, QUESTRECORD_SetQuestState"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140D01410"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x26c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ad110d6528189913a970dc563e8bebdf41d18e134b6a4a4329278444bc17504",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 21:15:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
