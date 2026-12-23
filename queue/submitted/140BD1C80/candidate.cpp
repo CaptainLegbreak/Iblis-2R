@@ -23,7 +23,9 @@ _RTL_SRWLOCK* sub_0000000140BD1C80()
         InitializeSRWLock(&g_0000000142093780);
         g_0000000142093788 = 0;
         g_0000000142093790 = 0;
-        SRegLoadValue(0, "No Minidumps", 0, &g_0000000141F2E79C);
+        // the callee reads neither its first nor its third argument and the image sets neither: the values passed here aren't
+        // known (one that isn't 0 gives the image's order of the two stores)
+        SRegLoadValue(0, "No Minidumps", 1, &g_0000000141F2E79C);
         atexit(sub_00000001415BE6A0);
     }
     return &g_0000000142093780;
