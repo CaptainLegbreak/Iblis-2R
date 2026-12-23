@@ -12,7 +12,10 @@ Narrow on purpose. The pass refuses unless all of this holds:
 - the parameter is a stack argument in the reviewed table, never one only ltcg_prove.py proved;
 - the callee is only declared in the unit and called by its name: no body, no pointer to it, no default arguments, no
   macro, and every list of the name has the same number of entries;
-- the argument in the source is a constant or a plain variable, so nothing it would do is lost;
+- the argument in the source is a constant or a plain variable, in C also a sum, difference or product of such, so
+  nothing it would do is lost;
+- a callee with a C name, which doesn't say what it returns, has a declaration that shows a plain return type (c_returns), so that no hidden
+  pointer counts as an argument;
 - for every call of that callee in the function, each later stack argument is one store in the same block, and moving
   it up by 8 keeps its encoding's length.
 The original also keeps the stack room of all the arguments, unused ones included, where our copy only makes room for the
@@ -43,6 +46,17 @@ ENABLED = True
 NOT_CODE = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
 # an argument that does nothing when it isn't evaluated: a literal, a name, null, or a cast of one
 PLAIN = re.compile(r'^(?:\(\s*[A-Za-z_][\w\s\*]*\)\s*)*[-~]?\s*\w(?:[\w\.]|->)*$')
+
+# in C, where no operator is a function: names, numbers and members joined by + - *, with brackets, but no call, no assignment, no ++ or --
+SUM = re.compile(r'^(?:[\w.\s()+*]|->|-)+$')
+CALL = re.compile(r'[\w)\]]\s*\(|\+\+|--')
+
+
+def plain(arg, macros=None):
+    """Is `arg` an argument that does nothing when it isn't evaluated? `macros`: in a unit compiled as C, the names it defines, which
+    could stand for a call."""
+    return bool(PLAIN.match(arg)) or macros is not None and bool(SUM.match(arg)) and not CALL.search(arg) \
+        and not set(re.findall(r'[A-Za-z_]\w*', arg)) & macros
 
 
 class Refused(Exception):
@@ -78,10 +92,30 @@ def split_list(code, start):
     raise Refused('an unclosed list')
 
 
-def variant(text, name, params):
+RETURNS = re.compile(r'(?:extern\s+|static\s+|__cdecl\s+|__declspec\s*\(\s*\w+\s*\)\s*)*(?:void|(?:const\s+)?(?:(?:un)?signed\s+)?(?:char|short|int|long|long\s+long|__int64)|[\w\s*]+\*)(?:\s*__cdecl)?\s*$')
+
+
+def c_returns(code, name):
+    """Does every declaration of `name` at file scope show that it returns nothing, a plain number or a pointer? (`code` is
+    blank()ed.) A typedef's name could be a struct's, so it doesn't count."""
+    depth, at, found = 0, 0, []
+    for m in re.finditer(r'^[ \t]*#(?:[^\n]*\\\n)*[^\n]*|[{};]|\b%s\b(?=\s*\()' % re.escape(name), code, re.M):
+        t = m.group(0)
+        if t in '{}':
+            depth += 1 if t == '{' else -1
+        elif t == name:
+            if not depth:
+                found.append(bool(RETURNS.match(code[at:m.start()].strip() + ' ')))
+            continue
+        at = m.end()
+    return bool(found) and all(found)
+
+
+def variant(text, name, params, c=False):
     """(the unit's source with parameters `params` (counted from 0) of the callee `name` left out of its declaration and of
-    every call, the number of parameters it had). Raises Refused where that is not a plain edit."""
+    every call, the number of parameters it had). `c`: the unit is compiled as C. Raises Refused where that is not a plain edit."""
     code = blank(text)
+    macros = set(re.findall(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', code, re.M)) if c else None
     edits, counts, declared, called = [], set(), 0, 0
     for m in re.finditer(r'\b%s\b' % re.escape(name), code):
         rest = re.match(r'\s*\(', code[m.end():])
@@ -111,7 +145,7 @@ def variant(text, name, params):
         else:
             called += 1
             for p in params:
-                if not PLAIN.match(entries[p]):
+                if not plain(entries[p], macros):
                     raise Refused('argument %d of %s is "%s": more than a constant or a name' % (p, name, entries[p]))
         a, b = items[0][0], items[-1][1]
         kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)
@@ -467,7 +501,7 @@ def shift(obj, fsym, marker_for, callee, params, count):
     return new, notes
 
 
-def wanted(obj, fsym, marker_for):
+def wanted(obj, fsym, marker_for, text=''):
     """{callee: (the name the unit calls it by, its reviewed dropped stack parameters)} for the callees `fsym` calls."""
     rev = ltcg.reviewed()
     out = {}
@@ -480,7 +514,10 @@ def wanted(obj, fsym, marker_for):
         name = undecorate_base(sym['name'])
         # a member's `this` and a returned struct's hidden pointer count as arguments but aren't in the source's list
         # (?A to ?D: plain, const, volatile, both); an extern "C" name doesn't say what is returned
-        if '::' in name or not sym['name'].startswith('?') or re.search(r'@@Y.\?[ABCD][UVT]', sym['name']):
+        if re.match(r'\w+$', sym['name']):
+            if not c_returns(blank(text), name):
+                raise Refused('no declaration of %s shows a plain return type' % name)
+        elif '::' in name or not sym['name'].startswith('?') or re.search(r'@@Y.\?[ABCD][UVT]', sym['name']):
             raise Refused("the source's list of %s may not count its arguments" % name)
         if out.setdefault(callee, (name, sorted(params)))[0] != name:
             raise Refused('two names for %s' % va_key(callee))
@@ -491,12 +528,12 @@ def attempt(src, obj, fsym, marker_for):
     """The object of the unit compiled without the dropped stack parameters of the callees `fsym` calls, their later stack
     arguments moved back up, and one record per callee and parameter for the result: (obj, its symbol of the function,
     records), or (None, None, []) when there is nothing to do."""
-    todo = wanted(obj, fsym, marker_for)
+    text, counts = open(src, errors='replace').read(), {}
+    todo = wanted(obj, fsym, marker_for, text)
     if not todo:
         return None, None, []
-    text, counts = open(src, errors='replace').read(), {}
     for callee, (name, params) in todo.items():
-        text, counts[callee] = variant(text, name, params)
+        text, counts[callee] = variant(text, name, params, unit_language(src) == 'c')
     base = os.path.splitext(os.path.basename(src))[0]
     # beside the source, so its includes and options are found as they are for the source itself
     p = os.path.join(os.path.dirname(os.path.abspath(src)), '%s.stackargs.%d' % (base, os.getpid()))
