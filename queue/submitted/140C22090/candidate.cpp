@@ -111,6 +111,7 @@ struct Library_140C22090
 // 0x0000000140C22090
 bool Library_140C22090::CheckFlags()
 {
+    bool bFound = false;
     Asset_140C22090* pEnd = pAssets + nAssets;
     for (Asset_140C22090* p = pAssets; p != pEnd; ++p)
     {
@@ -118,7 +119,9 @@ bool Library_140C22090::CheckFlags()
         if (p->nDataSize > 0x32)
         {
             Document_1404CB2C0 tDocument;
-            MemoryStream tMemory(p->pData, p->nDataSize);
+            const char* const pText = p->pData;
+            const unsigned long long nText = p->nDataSize;
+            MemoryStream tMemory(pText, nText);
             EncodedInputStream tInput(tMemory);
             tDocument.ParseStream(tInput);
             if (!tDocument.HasParseError())
@@ -134,8 +137,9 @@ bool Library_140C22090::CheckFlags()
         if (nFlags & 0x40)
         {
             bABD1 = true;
-            return true;
+            bFound = true;
+            break;
         }
     }
-    return false;
+    return bFound;
 }

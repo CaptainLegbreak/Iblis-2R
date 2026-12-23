@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C22090",
+ "target": "Library_140C22090::CheckFlags",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsUint, MemberIterator_140069470::MemberIterator_140069470, MemberIterator_140069470::operator!=, MemberIterator_140069470::operator->, Object_140069470::GetMembers, Object_140069470::MemberEnd, MemoryStream::MemoryStream, MemoryStream::Peek, MemoryStream::Take, EncodedInputStream::EncodedInputStream, Document_1404CB2C0::~Document_1404CB2C0, Document_1404CB2C0::HasParseError"
+ ],
+ "functions_verified": [
+  "0x0000000140C22090"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5aa4c47a473d79893ed1bcdf42759eace688085d56beae2e09aa86a36c465004",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:36:39",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:13:20Z",
+   "released": "2026-12-22 19:28:11Z",
+   "reason": "the original saves rdi/r14/r15 after the empty check instead of in the prologue; forms tried are in NOTES.md",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "Library_140C22090::CheckFlags: ours is 434 bytes, the original is 444",
+   "best": true
+  }
+ ]
+}

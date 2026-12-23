@@ -39,8 +39,10 @@ struct Widget_14066E520
 #pragma pack(pop)
 
 struct Screen_14066E520;
-Widget_14066E520* sub_0000000140667600(Screen_14066E520* pScreen, const char* pName);   // 0x0000000140667600
+struct Widget;
+Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType_14066E520* sub_0000000140672D80();   // 0x0000000140672D80
+// iblis: differs the verified file declares it void, but the caller compares the type it returns
 
 struct Slot_14066E520
 {
@@ -56,36 +58,50 @@ struct Screen_14066E520
     int nSlots;                             // 0x158
 };
 
+// The widget as the wanted type, or null when it is of another type.
+inline Widget_14066E520* Cast_14066E520(Widget_14066E520* pWidget)
+{
+    if (!pWidget)
+        return nullptr;
+    WidgetType_14066E520* const pWanted = sub_0000000140672D80();
+    for (WidgetType_14066E520* pType = pWidget->Type(); pType; pType = pType->pParent)
+    {
+        if (pType == pWanted)
+            return pWidget;
+    }
+    return nullptr;
+}
+
+inline bool CanTake_14066E520(Widget_14066E520* pWidget)
+{
+    if (!pWidget->bEnabled)
+        return false;
+    if (pWidget->pNode && !sub_000000014065BDA0(pWidget->pNode))
+        return false;
+    return pWidget->Accepts(pWidget->nValue);
+}
+
+// Whether slot i of the screen names such a widget; pFound is set when it does.
+inline bool At_14066E520(Screen_14066E520* pThis, int i, Widget_14066E520*& pFound)
+{
+    Widget_14066E520* const pWidget =
+        Cast_14066E520(reinterpret_cast<Widget_14066E520*>(UI_FindDescendantByName(reinterpret_cast<Widget*>(pThis), pThis->aSlots[i].pName)));
+    if (!pWidget || !CanTake_14066E520(pWidget))
+        return false;
+    pFound = pWidget;
+    return true;
+}
+
 // The first named widget of the screen that is of the wanted type, enabled, whose node chain allows it, and that
 // accepts its own value; null when none does.
 // 0x000000014066E520
 Widget_14066E520* sub_000000014066E520(Screen_14066E520* pThis)
 {
-    int i = 0;
-    if (pThis->nSlots <= 0)
-        return nullptr;
-    Slot_14066E520* pSlot = pThis->aSlots;
-    do
+    Widget_14066E520* pFound = nullptr;
+    for (int i = 0; i < pThis->nSlots; ++i)
     {
-        Widget_14066E520* pWidget = sub_0000000140667600(pThis, pSlot->pName);
-        if (!pWidget)
-            goto next;
-        WidgetType_14066E520* pWanted = sub_0000000140672D80();
-        WidgetType_14066E520* pType = pWidget->Type();
-        for (; pType; pType = pType->pParent)
-        {
-            if (pType == pWanted)
-                break;
-        }
-        if (!pType)
-            goto next;
-        if (!pWidget->bEnabled)
-            goto next;
-        if (pWidget->pNode && !sub_000000014065BDA0(pWidget->pNode))
-            goto next;
-        if (pWidget->Accepts(pWidget->nValue))
-            return pWidget;
-    next:;
-    } while (++pSlot, ++i < pThis->nSlots);
-    return nullptr;
+        if (At_14066E520(pThis, i, pFound))
+            break;
+    }
+    return pFound;
 }
