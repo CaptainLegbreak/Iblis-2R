@@ -3809,6 +3809,15 @@
    "sites": 24,
    "manual": true,
    "evidence": "checked 2026-12-22 (2r-c104): none of the 24 call sites sets the stack slot of argument 7 ([rsp+0x38]) for the call and the body never touches it"
+  },
+  "0x0000000140239310": {
+   "name": "",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "checked 2026-12-23 by the verifier and again by 2r-l17k: both call sites (0x1402387EF, 0x140238903) leave rcx unset after the call before; the body writes rcx before any read on every path, and the recorded definition declares the unused argument"
   }
  }
 }
