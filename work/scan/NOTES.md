@@ -18,3 +18,8 @@ work/scan/vtable_nbr.py/.json/.md: 43187 function-addressing data qwords; 1286 r
 
 Run 1 0x14164C9F8 (D2Game server skill-handler table): 140445E10 SKILLS_SrvDo028 EQUAL 450/450 submitted; 1404456E0 SKILLS_SrvDo025_Enchant EQUAL 666/666 submitted; 1404482D0 SKILLS_SrvDo035 DIFF 456/469.
 Run 3 0x141628858 (D2Client skill-handler table): 1401D2120 client skill handler DIFF 663/652; 1401CF8E0 client unit callback DIFF 601/606; 1401C3590 client missile-cast handler DIFF 595/590.
+
+# Round 25 run 1 and run 2 targets
+
+Run 1 0x14164C9F8: 1403B0DD0 SKILLS_SrvDo001_Attack_LeftHandSwing EQUAL 1277/1277 submitted; 1403B12D0 SKILLS_SrvDo002 DIFF 856/892; 140447790 SKILLS_SrvDo033_PsychicHammer DIFF 1275/1283; 14044DB60 SKILLS_SrvDo047_CloakOfShadows DIFF 1012/989; 14045E5B0 SKILLS_SrvDo056_Golem DIFF 1217/1207.
+Run 2 0x1417AE5A0: 140F295A0, 140F28C20, 140F2A420 are SIMD float/coordinate routines, a different kind from the tiny interface-wrapper neighbours; stopped at attempt 1 each.

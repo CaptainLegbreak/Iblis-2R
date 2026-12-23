@@ -1,0 +1,7 @@
+# 14044DB60
+
+Run 1 table 0x14164C9F8 (D2Game), slot 46. Slot 45 is matched 14044D400 SKILLS_SrvDo046_DragonClaw, slot 44 is matched 14044D000; slot i maps to SrvDo{i+1}. Guess: SKILLS_SrvDo047 server skill handler, signature `(D2GameStrc*, D2UnitStrc*, int, int)`; uses Unit/SkillList/Combat layout from 14044D400 and 14044D000.
+
+Facts from neighbours and BRIEF: D2SkillsTxt offsets: +0x70 auraFilter, +0x74 auraStat[6], +0x80 auraLenCalc, +0x84 auraRangeCalc, +0x88 auraStatCalc[6], +0xa0 auraState, +0xa2 auraTargetState, +0xba passiveStat[14], +0xd8 passiveCalc[14]. D2CurseStrc offsets: unit 0x00, target 0x08, skill 0x10, level 0x14, duration 0x18, stat 0x1c, statValue 0x20, state 0x24, remove callback 0x28. D2SrvDo47 args layout 4 ints + 6 ints + 6 ints. Game version at D2Game+0x106; data tables at g_141E14C40 indexed by version, state count +0x2d0. Target is SKILLS_SrvDo047_CloakOfShadows (Codex reference).
+
+Result: 14044DB60 = SKILLS_SrvDo047_CloakOfShadows (Iblis-Codex 0x005D6630). Best candidate 1012 bytes raw vs target 989; after LTCG dropped-argument stripping 988 bytes vs 989, 1 byte short. Instructions 226 vs 224. D2R has 14 passive stats (loop i=1..13), 6 aura stats, aura state +0xa0, target state +0xa2, g_aDataTables state count +0x2d0. Blocker: target block scheduling and dropped file/line setup shape differ from per-unit compile; call relocation at +0x35a shows block order difference.

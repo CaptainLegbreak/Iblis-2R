@@ -1,0 +1,51 @@
+[
+ {
+  "time": "2026-12-23 14:10:31",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1064,
+  "first_problem": "SKILLS_SrvDo001_Attack_LeftHandSwing: ours is 1341 bytes, the original is 1277"
+ },
+ {
+  "time": "2026-12-23 14:19:11",
+  "scratch": false,
+  "status": "INCONSISTENT",
+  "distance": 0,
+  "first_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+ },
+ {
+  "time": "2026-12-23 14:20:47",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1403B0DD0\\candidate.cpp(231): error C3861: 'sub_00000001402826C0': identifier not found"
+ },
+ {
+  "time": "2026-12-23 14:20:53",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1403B0DD0\\candidate.cpp(231): error C2440: 'initializing': cannot convert from 'void *' to 'D2UnitStrc *'"
+ },
+ {
+  "time": "2026-12-23 14:21:02",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1403B0DD0\\candidate.cpp(294): error C2227: left of '->nFlags29' must point to class/struct/union/generic type"
+ },
+ {
+  "time": "2026-12-23 14:21:19",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1020,
+  "first_problem": "SKILLS_SrvDo001_Attack_LeftHandSwing: ours is 1297 bytes, the original is 1277"
+ },
+ {
+  "time": "2026-12-23 14:25:26",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetTargetUnit, STATLIST_GetS"
+ }
+]

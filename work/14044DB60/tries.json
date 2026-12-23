@@ -1,0 +1,51 @@
+[
+ {
+  "time": "2026-12-23 14:54:52",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\14044DB60\\candidate.cpp(83): error C4430: missing type specifier - int assumed. Note: C++ does not support default-int"
+ },
+ {
+  "time": "2026-12-23 14:54:59",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1058,
+  "first_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 931 bytes, the original is 989"
+ },
+ {
+  "time": "2026-12-23 14:56:25",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1019,
+  "first_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 970 bytes, the original is 989"
+ },
+ {
+  "time": "2026-12-23 14:56:55",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1034,
+  "first_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 1023 bytes, the original is 989"
+ },
+ {
+  "time": "2026-12-23 14:58:16",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\14044DB60\\candidate.cpp(177): error C2660: 'SKILLS_IterateAuraTargets': function does not take 10 arguments"
+ },
+ {
+  "time": "2026-12-23 14:58:28",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1002,
+  "first_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 987 bytes, the original is 989"
+ },
+ {
+  "time": "2026-12-23 14:59:55",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1023,
+  "first_problem": "SKILLS_SrvDo047_CloakOfShadows: ours is 1012 bytes, the original is 989"
+ }
+]

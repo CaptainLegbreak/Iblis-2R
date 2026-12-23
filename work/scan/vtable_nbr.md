@@ -3201,3 +3201,5 @@ Family tag: the names.csv module of the run (or Game/unknown). The per-run state
 | 58 | 0x00000001401FE840 | matched | sub_00000001401FE840 | unattributed | 167 |
 | 59 | 0x00000001401BD640 | matched | sub_00000001401BD640 | unattributed | 166 |
 | 60 | 0x00000001401FF960 | matched | sub_00000001401FF960 | unattributed | 178 |
+
+**Method to use first in every future round:** an array of handlers in id order plus matched neighbours gives the name and the shape.

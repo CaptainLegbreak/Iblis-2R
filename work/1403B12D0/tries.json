@@ -1,0 +1,37 @@
+[
+ {
+  "time": "2026-12-23 14:31:48",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1036,
+  "first_problem": "SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws: ours is 856 bytes, the original is 892"
+ },
+ {
+  "time": "2026-12-23 14:32:39",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1078,
+  "first_problem": "SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws: ours is 970 bytes, the original is 892"
+ },
+ {
+  "time": "2026-12-23 14:34:17",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1078,
+  "first_problem": "SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws: ours is 970 bytes, the original is 892"
+ },
+ {
+  "time": "2026-12-23 14:36:59",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1078,
+  "first_problem": "SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws: ours is 970 bytes, the original is 892"
+ },
+ {
+  "time": "2026-12-23 14:37:31",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1036,
+  "first_problem": "SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws: ours is 856 bytes, the original is 892"
+ }
+]

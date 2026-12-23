@@ -1,0 +1,37 @@
+[
+ {
+  "time": "2026-12-23 14:38:34",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1572,
+  "first_problem": "SKILLS_SrvDo033_PsychicHammer: ours is 711 bytes, the original is 1283"
+ },
+ {
+  "time": "2026-12-23 14:44:35",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1044,
+  "first_problem": "SKILLS_SrvDo033_PsychicHammer: ours is 1239 bytes, the original is 1283"
+ },
+ {
+  "time": "2026-12-23 14:46:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1038,
+  "first_problem": "SKILLS_SrvDo033_PsychicHammer: ours is 1245 bytes, the original is 1283"
+ },
+ {
+  "time": "2026-12-23 14:47:17",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1028,
+  "first_problem": "SKILLS_SrvDo033_PsychicHammer: ours is 1255 bytes, the original is 1283"
+ },
+ {
+  "time": "2026-12-23 14:48:11",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1008,
+  "first_problem": "SKILLS_SrvDo033_PsychicHammer: ours is 1275 bytes, the original is 1283"
+ }
+]
