@@ -37,14 +37,14 @@ struct BlzHashTable
 
 unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
 
-extern char g_1420615A8[];   // 0x1420615A8
+extern char g_00000001420615A8[];   // 0x1420615A8
 // iblis: differs the rehash template takes the table struct base, not the verified scalar global
 
 // Rehashes the global map at 0x1420615A8.
 // 0x1406AAA50
 void sub_1406AAA50(BlzHashTable* pUnused, unsigned long long nRequested)
 {
-    BlzHashTable* pMap = reinterpret_cast<BlzHashTable*>(g_1420615A8);
+    BlzHashTable* pMap = reinterpret_cast<BlzHashTable*>(g_00000001420615A8);
     const float fSize = (float)pMap->nSize;
     unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
     if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)

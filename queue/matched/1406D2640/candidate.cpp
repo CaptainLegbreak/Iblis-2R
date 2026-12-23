@@ -9,7 +9,7 @@ struct IMemory_1406D2640
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IMemory_1406D2640* g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the same global, seen through the types this unit names
 
 struct Item_1406D2640
@@ -39,12 +39,12 @@ struct Vector_1406D2640
             if (nNew < nWanted)
                 nNew = nWanted;
             nCapacity = nNew;
-            Item_1406D2640* const pNew = static_cast<Item_1406D2640*>(reinterpret_cast<IMemory_1406D2640*>(&g_0000000141A87F18)->Allocate(nNew * sizeof(Item_1406D2640), 8));
+            Item_1406D2640* const pNew = static_cast<Item_1406D2640*>(reinterpret_cast<IMemory_1406D2640*>((IMemory_1406D2640**)g_0000000141A87F18)->Allocate(nNew * sizeof(Item_1406D2640), 8));
             MoveRange(pData, pData + nSize, pNew);
             if (!bNotOwned)
             {
                 void* const pMemory = pData;
-                reinterpret_cast<IMemory_1406D2640*>(&g_0000000141A87F18)->Free(pMemory);
+                reinterpret_cast<IMemory_1406D2640*>((IMemory_1406D2640**)g_0000000141A87F18)->Free(pMemory);
             }
             pData = pNew;
             bNotOwned = 0;

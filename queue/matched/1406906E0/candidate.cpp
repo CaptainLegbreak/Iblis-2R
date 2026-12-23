@@ -5,9 +5,10 @@ struct Owned_1404E97A0
     virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
 
-extern char g_000000014174F758[];   // 0x000000014174F758
+extern const char g_000000014174F758[];   // 0x000000014174F758
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* g_0000000141DDCE38;   // 0x0000000141DDCE38
+struct Deletable_0000000140744FA0;
+extern Deletable_0000000140744FA0* ChangedInputMethod_default_instance_;   // 0x0000000141DDCE38
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -47,9 +48,9 @@ struct Message_1404E97A0 : Base_1404E97A0
     ~Message_1404E97A0()
     {
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-        if ((void*)this != (void*)g_0000000141DDCE38)
+        if ((void*)this != (void*)((void*)ChangedInputMethod_default_instance_))
         {
-            pVtbl = g_000000014174F758;
+            pVtbl = (char*)g_000000014174F758;
             if (pOwned18)
                 pOwned18->DeletingDestructor(1);
             if (pOwned20)
@@ -58,7 +59,7 @@ struct Message_1404E97A0 : Base_1404E97A0
                 pOwned28->DeletingDestructor(1);
         }
         else
-            pVtbl = g_000000014174F758;
+            pVtbl = (char*)g_000000014174F758;
     }
 };
 

@@ -15,7 +15,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 // Deleting destructor: destroys the list member at 0x290 and the base, then frees the object if asked.
@@ -27,7 +27,7 @@ Object_1406BE3F0* sub_00000001406BE3F0(Object_1406BE3F0* pThis, unsigned int nFl
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            (&g_0000000141A87F18)->Free(pThis);
+            ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x4128);
     }

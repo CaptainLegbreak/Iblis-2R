@@ -71,12 +71,12 @@ inline Resolver_140821210::Resolver_140821210()
     *(sub_0000000140BC71E0_Function volatile*)&thread.pfnCall = nullptr;
     thread.pContext = nullptr;
 }
-struct ResolverHost_140821210
+struct Network_1407C0350
 {
     char gap[0x70];
     Resolver_140821210* pResolver;
 };
-extern ResolverHost_140821210* g_0000000141DEA290; // 0x0000000141DEA290
+extern Network_1407C0350* g_0000000141DEA290; // 0x0000000141DEA290
 // iblis: differs this unit reaches the resolver pointer at +0x70 of the network state
 extern volatile long g_0000000141E4AFC8; // 0x0000000141E4AFC8
 

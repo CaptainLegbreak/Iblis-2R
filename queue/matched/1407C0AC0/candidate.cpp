@@ -72,7 +72,7 @@ struct Entry_1407C08B0
 };
 void sub_00000001407C08B0(Entry_1407C08B0* pFirst, Entry_1407C08B0* pLast);   // 0x00000001407C08B0
 
-struct Vector_1407C0AC0
+struct Array_1415B9A60
 {
     Entry_1407C08B0* pData;                         // 0x00
     unsigned long long nSize;               // 0x08
@@ -81,16 +81,16 @@ struct Vector_1407C0AC0
 
 };
 
-extern Vector_1407C0AC0 g_0000000141D09800;   // 0x0000000141D09800
+extern Array_1415B9A60 g_0000000141D09800;   // 0x0000000141D09800
 // iblis: differs the same object seen through this vector element
 
 // Grows the array to hold at least nRequired elements.
 // 0x00000001407C0AC0
 void sub_00000001407C0AC0(void* pUnused, unsigned long long nRequired)
 {
-    Vector_1407C0AC0* pThis = (Vector_1407C0AC0*)pUnused;
+    Array_1415B9A60* pThis = (Array_1415B9A60*)pUnused;
     pThis = &g_0000000141D09800;
-    Vector_1407C0AC0& tVector = *pThis;
+    Array_1415B9A60& tVector = *pThis;
     if (nRequired > tVector.nCapacity)
     {
         unsigned long long nNew = tVector.nCapacity + tVector.nCapacity / 2;

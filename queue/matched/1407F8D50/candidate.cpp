@@ -64,8 +64,8 @@ static __declspec(noinline) bool sub_00000001407FAD70(const Int3_1407FAD70* pPoi
     return true;
 }
 
-typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
-extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called through the same two-argument free hook signature as g_141DE7278
 

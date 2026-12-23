@@ -75,12 +75,12 @@ struct Inner_14051EDB0
     }
 };
 
-struct Link_1407CC770
+struct List_1415B9DE0
 {
-    Link_1407CC770* pPrev;                  // 0x00
-    Link_1407CC770* pNext;                  // 0x08
+    List_1415B9DE0* pPrev;                  // 0x00
+    List_1415B9DE0* pNext;                  // 0x08
 };
-struct Node_1407CC770 : Link_1407CC770
+struct Node_1407CC770 : List_1415B9DE0
 {
     Inner_14051EDB0 tValue;                 // 0x10
 
@@ -88,20 +88,20 @@ struct Node_1407CC770 : Link_1407CC770
 };
 struct Iterator_1407CC770
 {
-    Link_1407CC770* pLink;
+    List_1415B9DE0* pLink;
 
-    Iterator_1407CC770(Link_1407CC770* p) : pLink(p) {}
+    Iterator_1407CC770(List_1415B9DE0* p) : pLink(p) {}
     Inner_14051EDB0& operator*() const { return static_cast<Node_1407CC770*>(pLink)->tValue; }
     Iterator_1407CC770& operator++() { pLink = pLink->pNext; return *this; }
     bool operator!=(const Iterator_1407CC770& t) const { return pLink != t.pLink; }
     bool operator==(const Iterator_1407CC770& t) const { return pLink == t.pLink; }
 };
 
-extern Link_1407CC770 g_0000000141BBC168;   // 0x0000000141BBC168
+extern List_1415B9DE0 g_0000000141BBC168;   // 0x0000000141BBC168
 // iblis: differs the list's head is used here as a link of the list, not as the whole list object
 extern unsigned long long g_0000000141BBC178;   // 0x0000000141BBC178
 
-inline Link_1407CC770* Insert_1407CC770(Link_1407CC770* pWhere, Inner_14051EDB0&& tValue)
+inline List_1415B9DE0* Insert_1407CC770(List_1415B9DE0* pWhere, Inner_14051EDB0&& tValue)
 {
     IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
     void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =

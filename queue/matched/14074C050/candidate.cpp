@@ -260,7 +260,7 @@ void protobuf_AddDesc_settings_game_global_creation_2eproto();   // 0x0000000140
 extern void* GlobalGameCreationSettings_descriptor_;   // 0x0000000141EF8528
 extern void* GlobalGameCreationSettings_reflection_;   // 0x0000000141EF8518
 extern void* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
-extern const int g_0000000141749CD4[];   // 0x0000000141749CD4
+extern int g_0000000141749CD4[];   // 0x0000000141749CD4
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
 // 0x000000014074C050

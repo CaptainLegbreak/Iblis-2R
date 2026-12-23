@@ -21,7 +21,7 @@ void sub_00000001400BD060(RBNode_1400BD060** ppRoot, RBNode_1400BD060* pNode);  
 struct TreeNode_1400B0EC0;
 TreeNode_1400B0EC0* sub_00000001400B0EC0(TreeNode_1400B0EC0* pNode);   // 0x00000001400B0EC0
 
-extern U64 g_0000000141D0B570;   // 0x0000000141D0B570
+extern unsigned long long g_0000000141D0B570;   // 0x0000000141D0B570
 
 struct Connection_1408226D0;
 
@@ -139,7 +139,7 @@ void sub_00000001408226D0(Network_1408226D0* pNetwork, Connection_1408226D0* pCo
             setsockopt(pConnection->nSocket, 0xFFFF, 8, (const char*)&nValue, 4);
         }
         *(char*)&nValue = 1;
-        send(g_0000000141D0B570, (const char*)&nValue, 1, 0);
+        send((*(U64*)&g_0000000141D0B570), (const char*)&nValue, 1, 0);
     }
     LeaveCriticalSection(pLock);
 }

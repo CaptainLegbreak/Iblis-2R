@@ -2,7 +2,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 extern "C" long _InterlockedExchange(long volatile* pTarget, long nValue);
 #pragma intrinsic(_InterlockedExchange)
 
-extern volatile int g_0000000141EF8FFC;   // 0x0000000141EF8FFC
+extern int volatile g_0000000141EF8FFC;   // 0x0000000141EF8FFC
 extern long volatile g_0000000141E2A0C0;   // 0x0000000141E2A0C0
 extern long volatile g_0000000141E2A0C4;   // 0x0000000141E2A0C4
 extern long volatile g_0000000141E29C74;   // 0x0000000141E29C74
@@ -11,9 +11,9 @@ extern long volatile g_0000000141E29C74;   // 0x0000000141E29C74
 // 0x00000001407C46B0
 int sub_00000001407C46B0()
 {
-    while (g_0000000141EF8FFC != 1)
+    while ((*(volatile int*)&g_0000000141EF8FFC) != 1)
     {
-        if (g_0000000141EF8FFC == 2)
+        if ((*(volatile int*)&g_0000000141EF8FFC) == 2)
             return 0;
         Sleep(1000);
     }

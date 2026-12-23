@@ -5,7 +5,7 @@ public:
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern void* g_000000014179C890[];   // 0x0000000141745A20
+extern void* g_0000000141745A20[];   // 0x0000000141745A20
 
 struct Panel_1406732B0;
 Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* pThis, const char* szName, void* pOwner);   // 0x00000001406732B0
@@ -18,7 +18,7 @@ void* sub_00000001406BD4F0(void* pOwner, void* pFirst, void* pSecond)
     if (pMemory)
     {
         ((void*)sub_00000001406732B0((Panel_1406732B0*)pMemory, (const char*)pFirst, pSecond));
-        *(void***)pMemory = g_000000014179C890;
+        *(void***)pMemory = g_0000000141745A20;
         return pMemory;
     }
     return 0;

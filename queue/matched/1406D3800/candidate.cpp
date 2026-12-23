@@ -13,23 +13,23 @@ struct IMemory_1406D3800
 IMemory_1406D3800* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the same function, seen through the types this unit names
 
-struct Memory_1406D3800
+struct Allocator_1409D8E00
 {
     void* pUser;                            // 0x00
     void* pAllocate;                        // 0x08
     void* pFree;                            // 0x10
     void* pReallocate;                      // 0x18
 };
-extern Memory_1406D3800 g_0000000141EF7148;   // 0x0000000141EF7148
+extern Allocator_1409D8E00 g_0000000141EF7148;   // 0x0000000141EF7148
 // iblis: differs the same global, seen through the types this unit names
-extern struct FT_LibraryRec_* g_0000000141EF7038;   // 0x0000000141EF7038
+extern struct State_1409D8E00* g_0000000141EF7038;   // 0x0000000141EF7038
 // iblis: differs the same global, seen through the types this unit names
 void* sub_00000001406D09B0(void* unused, int n);   // 0x00000001406D09B0
 void sub_00000001406D09D0();   // 0x00000001406D09D0
 void sub_00000001406D09F0();   // 0x00000001406D09F0
 // iblis: differs the same function, seen through the types this unit names
 int sub_00000001409D8E00();   // 0x00000001409D8E00
-int sub_00000001409D89E0(struct FT_LibraryRec_* library, const struct FT_Module_Class_* clazz);   // 0x00000001409D89E0
+int sub_00000001409D89E0(struct State_1409D8E00* library, const struct FT_Module_Class_* clazz);   // 0x00000001409D89E0
 // iblis: differs the same function, seen through the types this unit names
 extern const struct FT_Module_Class_* const g_000000014165DE90[];   // 0x000000014165DE90
 void sub_00000001406D0B20(int nFont, const char* szPath);   // 0x00000001406D0B20
@@ -173,7 +173,7 @@ struct Map_1406D3800
     unsigned long long nBuckets;            // 0x00
     Node_1406D3800** pBuckets;                      // 0x08
 };
-extern Map_1406D3800 g_0000000141A89110;   // 0x0000000141A89110
+extern char g_0000000141A89110[];   // 0x0000000141A89110
 // iblis: differs the same global, seen through the types this unit names
 
 // 0x00000001406D3800
@@ -184,15 +184,15 @@ void sub_00000001406D3800()
     g_0000000141EF7148.pFree = sub_00000001406D09D0;
     g_0000000141EF7148.pReallocate = sub_00000001406D09F0;
     sub_00000001409D8E00();
-    struct FT_LibraryRec_* const pLibrary = g_0000000141EF7038;
+    struct State_1409D8E00* const pLibrary = g_0000000141EF7038;
     for (const struct FT_Module_Class_* const* p = g_000000014165DE90; *p; ++p)
         sub_00000001409D89E0(pLibrary, *p);
     for (int n = 0; n < 11; ++n)
         sub_00000001406D0B20(n, g_00000001416597D0[n]);
     g_0000000141A89200.Clear();
-    if (g_0000000141A89110.pBuckets)
+    if ((*(Map_1406D3800*)g_0000000141A89110).pBuckets)
     {
-        for (Iterator_1406D3800 it(g_0000000141A89110.pBuckets, g_0000000141A89110.pBuckets + g_0000000141A89110.nBuckets); it.pNode; ++it)
+        for (Iterator_1406D3800 it((*(Map_1406D3800*)g_0000000141A89110).pBuckets, (*(Map_1406D3800*)g_0000000141A89110).pBuckets + (*(Map_1406D3800*)g_0000000141A89110).nBuckets); it.pNode; ++it)
             g_0000000141A89200.PushBack(Item_1406D3800(Make(it.pNode->pValue)));
     }
 }

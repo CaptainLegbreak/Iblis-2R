@@ -6,7 +6,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 // A small vector with inline storage: its buffer is on the heap while the capacity word is not negative.
@@ -25,7 +25,7 @@ struct VectorA_1406D3740
         {
             if (nCapacity >= 0)
             {
-                (&g_0000000141A87F18)->Free(pData);
+                ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pData);
                 pData = nullptr;
             }
             Assign(&tOther);
@@ -49,7 +49,7 @@ struct VectorB_1406D3740
         {
             if (nCapacity >= 0)
             {
-                (&g_0000000141A87F18)->Free(pData);
+                ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pData);
                 pData = nullptr;
             }
             Assign(&tOther);

@@ -30,7 +30,7 @@ struct Job_1407C1130;
 void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPriority);   // 0x00000001407C1130
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
-extern void* g_00000001417541D8[];   // 0x00000001417541D8
+extern const void* const g_00000001417541D8[];   // 0x00000001417541D8
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct RefCount_1407C4B00
@@ -110,7 +110,7 @@ struct Holder_1407C4B00
 
     __forceinline Holder_1407C4B00(Lambda_1407C4B00&& t) : tHandler(static_cast<Lambda_1407C4B00&&>(t))
     {
-        pVtbl = g_00000001417541D8;
+        pVtbl = (void**)g_00000001417541D8;
     }
 };
 

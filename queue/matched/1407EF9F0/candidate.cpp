@@ -121,7 +121,7 @@ struct ClassMap_1407EF9F0
     unsigned int nFirstUsed;                // 0x10
     unsigned int nCount;                    // 0x14
 };
-extern ClassMap_1407EF9F0* g_0000000141DEA130;   // 0x0000000141DEA130
+extern void* g_0000000141DEA130;   // 0x0000000141DEA130
 // iblis: differs the class map seen with its first-used index and count
 
 inline void Assign_1407EF9F0(ClassNode_1407EF9F0*& pRef, ClassNode_1407EF9F0* pShared)
@@ -180,7 +180,7 @@ __forceinline ClassNode_1407EF9F0* Find_1407EF9F0(ClassNode_1407EF9F0* pNode, un
 // 0x00000001407EF9F0
 bool sub_00000001407EF9F0(void* pUnused, const Text_1407E5650& tName)
 {
-    ClassMap_1407EF9F0* pMap = g_0000000141DEA130;
+    ClassMap_1407EF9F0* pMap = (ClassMap_1407EF9F0*)g_0000000141DEA130;
     const unsigned int nLength = Length_1407EF9F0(tName);
     const char* pText = Data_1407EF9F0(tName);
     const unsigned int nHash = sub_00000001407E73C0(pText, nLength, nLength);

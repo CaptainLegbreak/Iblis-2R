@@ -8,8 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef void (*FreeFn_1407915F0)(void* pMemory);
-extern FreeFn_1407915F0 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 
 struct Entry_1407915F0
 {

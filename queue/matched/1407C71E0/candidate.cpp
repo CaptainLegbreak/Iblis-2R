@@ -167,7 +167,8 @@ struct Client_1407C71E0
     char unk0x00[0x80];
     Context_1407C71E0* (*pfnContextInit)(void* pContextData);   // 0x80
 };
-extern Client_1407C71E0* g_0000000141F40E20;   // 0x0000000141F40E20
+struct sub_00000001407B6C00_ClientPtr;
+extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E20
 // iblis: differs the Steam client table, seen here through its context-init entry at +0x80
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
 struct Context_140145EC0;
@@ -175,9 +176,9 @@ extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
 static __forceinline void* SteamInterface()
 {
     Context_1407C71E0* pContext;
-    if (g_0000000141F40E20)
+    if ((*(Client_1407C71E0**)&g_0000000141F40E20))
     {
-        Context_1407C71E0* (*const pfnContextInit)(void*) = g_0000000141F40E20->pfnContextInit;
+        Context_1407C71E0* (*const pfnContextInit)(void*) = (*(Client_1407C71E0**)&g_0000000141F40E20)->pfnContextInit;
         pContext = pfnContextInit(g_000000014198BDE8);
     }
     else

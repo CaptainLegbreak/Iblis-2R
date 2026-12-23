@@ -224,7 +224,7 @@ struct GeneratedMessageReflection_140712050
 {
     void** pVtbl;                                   // 0x00
     const Descriptor_140712050* descriptor_;        // 0x08
-    const Message_140712050* default_instance_;     // 0x10
+    const Message_140712050* LoadingScreenUpdated_default_instance_;     // 0x10
     const void* default_oneof_instance_;            // 0x18
     const int* offsets_;                            // 0x20
     int has_bits_offset_;                           // 0x28
@@ -240,7 +240,7 @@ struct GeneratedMessageReflection_140712050
                                          const DescriptorPool_140712050* const& descriptor_pool, void* factory, int object_size)
     {
         descriptor_ = descriptor;
-        default_instance_ = default_instance;
+        LoadingScreenUpdated_default_instance_ = default_instance;
         const DescriptorPool_140712050* p = descriptor_pool;
         pVtbl = g_000000014176BFB8;
         offsets_ = offsets;
@@ -260,7 +260,7 @@ void protobuf_AddDesc_client_loading_screen_updated_2eproto();   // 0x0000000140
 extern void* LoadingScreenUpdated_descriptor_;   // 0x0000000141EF8310
 extern void* LoadingScreenUpdated_reflection_;   // 0x0000000141EF8300
 struct sub_000000014072B990_Object;
-extern sub_000000014072B990_Object* default_instance_;   // 0x0000000141DDCDA0
+extern sub_000000014072B990_Object* LoadingScreenUpdated_default_instance_;   // 0x0000000141DDCDA0
 extern const int g_000000014174C238[];   // 0x000000014174C238
 
 // protobuf_AssignDesc: finds the file's descriptor and makes its message's reflection.
@@ -273,6 +273,6 @@ void sub_000000014072B650()
     GOOGLE_CHECK(file != NULL);
     LoadingScreenUpdated_descriptor_ = (void*)file->message_type(0);
     LoadingScreenUpdated_reflection_ = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)LoadingScreenUpdated_descriptor_, (Message_140712050* const&)default_instance_, (const int*)g_000000014174C238, 0x10, 0x8, -1,
+        (const Descriptor_140712050* const&)LoadingScreenUpdated_descriptor_, (Message_140712050* const&)LoadingScreenUpdated_default_instance_, (const int*)g_000000014174C238, 0x10, 0x8, -1,
         DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x40);
 }

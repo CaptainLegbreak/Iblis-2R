@@ -2,8 +2,8 @@
 struct IAllocator_415AEB00{virtual void S0();virtual void S1();virtual void S2();virtual void S3();virtual void Free(void*);};
 IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
 using U64=unsigned long long;
-typedef void (*FreeHook_14076F9C0)(void* pMemory);
-extern FreeHook_14076F9C0 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 inline void Free(void*p){auto hook=g_0000000141EF86A0;if(hook)hook(p);else sub_0000000140BB4BD0()->Free(p);}
 struct Vec3{float x,y;volatile unsigned z;};
 #pragma pack(push,4)

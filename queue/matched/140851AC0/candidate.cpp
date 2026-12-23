@@ -33,9 +33,9 @@ struct Pair_140851AC0
     Pair_140851AC0(const Payload_1402A5F60& tKeyIn) : tKey(tKeyIn), pValue(nullptr) {}
 };
 
-struct Node_140851AC0
+struct Node_1408519A0
 {
-    Node_140851AC0* pNext;          // 0x00
+    Node_1408519A0* pNext;          // 0x00
     Pair_140851AC0 tPair;           // 0x08
 };
 
@@ -55,7 +55,7 @@ void sub_00000001408523E0(BlzHashTable* pMap, unsigned long long nBuckets);   //
 // The map's bucket count.
 extern unsigned long long g_0000000141D0B610;   // 0x0000000141D0B610
 // The map's buckets.
-extern Node_140851AC0** g_0000000141D0B618;   // 0x0000000141D0B618
+extern Node_1408519A0** g_0000000141D0B618;   // 0x0000000141D0B618
 // The map's node count.
 extern unsigned long long g_0000000141D0B620;   // 0x0000000141D0B620
 
@@ -75,11 +75,11 @@ void** sub_0000000140851AC0(void* pMap, const Payload_1402A5F60& tKey)
     if (!g_0000000141D0B618)
         sub_00000001408523E0(nullptr, g_0000000141D0B610);
     unsigned long long nHash = sub_0000000140528980(nullptr, tKey);
-    Node_140851AC0** ppHead = &g_0000000141D0B618[nHash & (g_0000000141D0B610 - 1)];
-    Node_140851AC0* pNode = (Node_140851AC0*)sub_0000000140539BB0(nullptr, (sub_0000000140539BB0_Node*)ppHead, (void**)&tKey)->pNext;
+    Node_1408519A0** ppHead = &g_0000000141D0B618[nHash & (g_0000000141D0B610 - 1)];
+    Node_1408519A0* pNode = (Node_1408519A0*)sub_0000000140539BB0(nullptr, (sub_0000000140539BB0_Node*)ppHead, (void**)&tKey)->pNext;
     if (!pNode)
     {
-        Node_140851AC0* pNew = (Node_140851AC0*)Allocate_140851AC0(sizeof(Node_140851AC0), 8);
+        Node_1408519A0* pNew = (Node_1408519A0*)Allocate_140851AC0(sizeof(Node_1408519A0), 8);
         pNew->pNext = *ppHead;
         new (&pNew->tPair) Pair_140851AC0(tKey);
         *ppHead = pNew;

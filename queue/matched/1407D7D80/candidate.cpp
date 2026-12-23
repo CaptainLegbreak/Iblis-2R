@@ -5,7 +5,7 @@ struct Node_1407D7D80
     void* pValue;                               // 0x10
 };
 
-struct Map_1407D7D80
+struct Map_1407D7C40
 {
     unsigned long long nBuckets;                // 0x00
     Node_1407D7D80** pBuckets;                  // 0x08
@@ -32,7 +32,7 @@ struct Map_1407D7D80
 };
 
 int sub_00000001407D8900(void* pValue, void* pArg, bool bFlag);   // 0x00000001407D8900
-extern Map_1407D7D80 g_0000000141D0B258;   // 0x0000000141D0B258
+extern Map_1407D7C40 g_0000000141D0B258;   // 0x0000000141D0B258
 
 // 0x00000001407D7D80
 int sub_00000001407D7D80(unsigned long long nKey, void* pArg)

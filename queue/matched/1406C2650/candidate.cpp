@@ -6,7 +6,7 @@ int sub_0000000140823E40(void* pSetting);   // 0x0000000140823E40
 // iblis: differs this caller tests the returned int
 
 struct D2UIPointStrc { int nX, nY; };
-extern D2UIPointStrc g_0000000141EDADD0;   // 0x0000000141EDADD0
+extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
 // iblis: differs this unit reads the cursor position as one point
 
 struct Widget_1406C2650;
@@ -70,7 +70,7 @@ void sub_00000001406C2650(Widget_1406C2650* pWidget, Message_1406C2650* pMessage
             bool bHandle = bClose;
             if (!bClose && sub_0000000140823E40(sub_00000001400AB080()))
                 bHandle = (unsigned)(nKey - 0xe) <= 7 || (unsigned)(nKey - 0x2e) <= 7;
-            D2UIPointStrc tPoint = g_0000000141EDADD0;
+            D2UIPointStrc tPoint = (*(D2UIPointStrc*)&g_0000000141EDADD0);
             if (bHandle && pWidget->Contains(tPoint) && g_0000000141EF6910)
                 g_0000000141EF6910->pending = true;
             break;

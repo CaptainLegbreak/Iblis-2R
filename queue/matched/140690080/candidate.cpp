@@ -25,7 +25,7 @@ struct Pool_140690080
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern Pool_140690080* g_0000000141A87F18;   // 0x0000000141A87F18
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 // iblis: differs the same global, seen through the types this unit names
 struct Object_140690080
 {
@@ -44,7 +44,7 @@ struct Item_140690080
         if (pOld)
         {
             pOld->Destroy(0);
-            reinterpret_cast<Pool_140690080*>(&g_0000000141A87F18)->Free(pOld);
+            reinterpret_cast<Pool_140690080*>((Pool_140690080**)g_0000000141A87F18)->Free(pOld);
         }
     }
     __forceinline Item_140690080& operator=(Item_140690080&& t) { Reset(t.Release()); return *this; }

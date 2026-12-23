@@ -1,5 +1,5 @@
-extern char g_0000000141717B20[];   // 0x0000000141717B20
-extern char g_00000001417598C8[];   // 0x00000001417598C8
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
+extern const char g_00000001417598C8[];   // 0x00000001417598C8
 
 struct sub_00000001408C5CF0_Block
 {
@@ -23,9 +23,9 @@ struct sub_00000001408C5CF0_Object
 // 0x00000001408C5CF0
 sub_00000001408C5CF0_Object* sub_00000001408C5CF0(const sub_00000001408C5CF0_Object* pSource, sub_00000001408C5CF0_Object* pDest)
 {
-    pDest->pVtbl = g_0000000141717B20;
+    pDest->pVtbl = (char*)g_0000000141717B20;
     pDest->tBlock = pSource->tBlock;
     WideString_00000001408C1080(&pDest->tTail, &pSource->tTail);
-    pDest->pVtbl = g_00000001417598C8;
+    pDest->pVtbl = (char*)g_00000001417598C8;
     return pDest;
 }

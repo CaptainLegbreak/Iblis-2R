@@ -14,8 +14,8 @@ struct List_1407FC010
 };
 void sub_00000001407FC070(Item_1407FC010*); // 0x00000001407FC070
 void sub_00000001407E3030(void**);          // 0x00000001407E3030
-using FreeHook = void (*)(void*, int);
-extern FreeHook g_0000000141DE7278; // 0x0000000141DE7278
+using Free_0000000140614050 = void (*)(void*, int);
+extern Free_0000000140614050 g_0000000141DE7278; // 0x0000000141DE7278
 // Non-original names; actual verified61D0E0 assignment semantics specialized by ordinary null argument.
 inline void Assign(Item_1407FC010** slot, Item_1407FC010* value)
 {
@@ -34,7 +34,7 @@ inline void Assign(Item_1407FC010** slot, Item_1407FC010* value)
         if (g_0000000141DE7278)
             g_0000000141DE7278(old, 0);
         else
-            reinterpret_cast<FreeHook>(sub_00000001407E3030)(old, 0);
+            reinterpret_cast<Free_0000000140614050>(sub_00000001407E3030)(old, 0);
     }
 }
 // 0x00000001407FD730

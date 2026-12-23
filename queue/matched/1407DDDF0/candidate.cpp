@@ -29,7 +29,7 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417556A0[];   // 0x00000001417556A0
-extern const char g_000000014171B3F0[];   // 0x000000014171B3F0
+extern char g_000000014171B3F0[];   // 0x000000014171B3F0
 struct Owner_1407E2B60;
 Owner_1407E2B60* sub_00000001407E2B60(Owner_1407E2B60* pThis);   // 0x00000001407E2B60
 struct Member_1407DDEB0;

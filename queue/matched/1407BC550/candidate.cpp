@@ -1,4 +1,4 @@
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern const char g_0000000141753598[];   // 0x0000000141753598
 void String_1402A5050(void* pTo, void* pFrom);   // 0x00000001402A5050
 
@@ -15,7 +15,7 @@ struct Callable_1407BC550
 // 0x00000001407BC550
 Callable_1407BC550* sub_00000001407BC550(Callable_1407BC550* pThis, Callable_1407BC550* pWhere)
 {
-    pWhere->pVTable = g_0000000141717B20;
+    pWhere->pVTable = (const char*)g_0000000141717B20;
     pWhere->pFirst = pThis->pFirst;
     pWhere->pSecond = pThis->pSecond;
     pThis->pFirst = nullptr;

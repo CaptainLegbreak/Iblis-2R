@@ -7,12 +7,12 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-typedef void (*FreeHook_14076D540)(void* pMemory);
-extern FreeHook_14076D540 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 
 inline void FreeMemory_140797F00(void* pMemory)
 {
-    FreeHook_14076D540 pfnRelease = g_0000000141EF86A0;
+    FreeHook_14076D490 pfnRelease = g_0000000141EF86A0;
     if (pfnRelease)
         pfnRelease(pMemory);
     else

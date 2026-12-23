@@ -58,7 +58,7 @@ union Tagged14005F1C0
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_000000014175BEC0[];   // 0x000000014175BEC0
+extern void* g_000000014175BEC0[];   // 0x000000014175BEC0
 
 struct Lambda_1408F7560
 {
@@ -75,7 +75,7 @@ struct Callable_1408F7560
 
     __forceinline Callable_1408F7560(Lambda_1408F7560&& t) : pVtbl(g_0000000141717548), tLambda(std::move(t))
     {
-        pVtbl = g_000000014175BEC0;
+        pVtbl = (const char*)g_000000014175BEC0;
     }
 };
 

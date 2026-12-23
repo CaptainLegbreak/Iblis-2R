@@ -101,7 +101,7 @@ struct Gap_140843A60
     Item_140843A60* pLast;                            // 0x10
 };
 
-struct Vector_140843A60
+struct Array_1415BAB70
 {
     Item_140843A60* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -109,10 +109,10 @@ struct Vector_140843A60
     unsigned long long bNotOwned : 1;
     Gap_140843A60 sub_0000000140847210(Item_140843A60* pWhere);   // 0x0000000140847210
 };
-extern Vector_140843A60 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
+extern Array_1415BAB70 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
 // iblis: differs the same global, seen through the types this unit names
 
-__forceinline void Reserve_140843A60(Vector_140843A60& t, unsigned long long nWanted)
+__forceinline void Reserve_140843A60(Array_1415BAB70& t, unsigned long long nWanted)
 {
     if (nWanted > t.nCapacity)
     {
@@ -134,7 +134,7 @@ __forceinline void Reserve_140843A60(Vector_140843A60& t, unsigned long long nWa
 // 0x0000000140843A60
 Item_140843A60* sub_0000000140843A60(void* pThis, const unsigned int& nKey)
 {
-    Vector_140843A60& t = g_0000000141E4B1F8;
+    Array_1415BAB70& t = g_0000000141E4B1F8;
     Item_140843A60* pLower = t.pData;
     Item_140843A60* const pEnd = t.pData + t.nSize;
     Item_140843A60* pLast = pLower + t.nSize;

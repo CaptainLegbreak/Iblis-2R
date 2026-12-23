@@ -30,7 +30,7 @@ struct Job_1407C1130;
 void sub_00000001407C1130(Queue_1407C1130* pQueue, Job_1407C1130* pJob, int nPriority);   // 0x00000001407C1130
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_0000000141753618[];   // 0x0000000141753618
 
 struct IAllocator_415AEB00
@@ -120,7 +120,7 @@ struct Holder_1407BC0D0
     const void* pVtbl;                      // 0x00
     Lambda_1407BC0D0 tLambda;               // 0x08
 
-    __forceinline Holder_1407BC0D0(Lambda_1407BC0D0&& t) : pVtbl(g_0000000141717B20), tLambda(static_cast<Lambda_1407BC0D0&&>(t))
+    __forceinline Holder_1407BC0D0(Lambda_1407BC0D0&& t) : pVtbl((const char*)g_0000000141717B20), tLambda(static_cast<Lambda_1407BC0D0&&>(t))
     {
         pVtbl = g_0000000141753618;
     }

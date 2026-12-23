@@ -5,7 +5,7 @@ struct Owned_14072A210
 };
 
 struct Deletable_0000000140729980;
-extern char g_000000014174BE00[];   // 0x000000014174BE00
+extern const char g_000000014174BE00[];   // 0x000000014174BE00
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern Deletable_0000000140729980* GameEnded_default_instance_;   // 0x0000000141DDCD90
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
@@ -65,7 +65,7 @@ struct Message_14072A210 : Base_14072A210
         // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
         if ((void*)this != (void*)GameEnded_default_instance_)
         {
-            pVtbl = g_000000014174BE00;
+            pVtbl = (char*)g_000000014174BE00;
             if (pOwned18)
                 pOwned18->DeletingDestructor(1);
             if (pOwned38)
@@ -80,7 +80,7 @@ struct Message_14072A210 : Base_14072A210
                 pOwned58->DeletingDestructor(1);
         }
         else
-            pVtbl = g_000000014174BE00;
+            pVtbl = (char*)g_000000014174BE00;
     }
 };
 

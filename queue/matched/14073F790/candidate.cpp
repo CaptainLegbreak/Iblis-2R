@@ -33,7 +33,7 @@ struct ProtoString_1413B9650
 
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014174E9F0[];   // 0x000000014174E9F0
+extern char g_000000014174E9F0[];   // 0x000000014174E9F0
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 
 // Deletes an owned string field unless it is the shared empty string.

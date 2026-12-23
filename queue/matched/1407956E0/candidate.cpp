@@ -10,8 +10,8 @@ public:
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef void (*sub_00000001407956E0_Free)(void* pMemory);
-extern sub_00000001407956E0_Free g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 
 struct sub_00000001407956E0_Buffer
 {

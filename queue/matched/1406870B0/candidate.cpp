@@ -1,4 +1,4 @@
-struct sub_00000001406870B0Iface
+struct UI
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -7,7 +7,7 @@ struct sub_00000001406870B0Iface
     virtual void Slot4(const void* pPair);
 };
 
-extern sub_00000001406870B0Iface* g_0000000141EF6910;   // 0x0000000141EF6910
+extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
 struct sub_00000001406870B0Strc
 {

@@ -29,7 +29,7 @@ struct Array_140688160
     }
 };
 
-extern const char g_00000001417403A8[];   // 0x00000001417403A8
+extern char g_00000001417403A8[];   // 0x00000001417403A8
 
 // The pool is a global object reached through its own vtable (the call is not bound to a known override).
 struct Pool_140688160;

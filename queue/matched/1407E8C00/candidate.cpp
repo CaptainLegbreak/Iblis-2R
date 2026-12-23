@@ -1,7 +1,7 @@
 #include <new>
 
-typedef void* (*sub_00000001407E8C00_AllocFn)(unsigned long long nSize, unsigned long long nAlign, void* pContext);
-extern sub_00000001407E8C00_AllocFn g_0000000141DE7268;   // 0x0000000141DE7268
+typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, void* pContext);
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
 void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, void* pContext);   // 0x00000001407E2F70
 struct Object_1407E9180
 {

@@ -1,5 +1,5 @@
-typedef void (*Free_00000001407EA2B0)(void* pMemory, int nFlags);
-extern Free_00000001407EA2B0 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 
 struct Owner_00000001407EA2B0

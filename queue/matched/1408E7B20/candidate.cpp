@@ -59,7 +59,7 @@ struct Gap_1408E7B20
     Item_1408E7B20* pLast;                            // 0x10
 };
 
-struct Vector_1408F4530
+struct Array_1415BB7B0
 {
     Item_1408E7B20* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -75,10 +75,10 @@ struct Vector_1408F4530
     Gap_1408E7B20 InsertGap(Item_1408E7B20* pWhere);   // 0x00000001408F4530
     // iblis: differs the same function, seen through the types this unit names
 };
-extern Vector_1408F4530 g_0000000141E4EC50;   // 0x0000000141E4EC50
+extern Array_1415BB7B0 g_0000000141E4EC50;   // 0x0000000141E4EC50
 // iblis: differs the same global, seen through the types this unit names
 
-__forceinline void Reserve_1408E7B20(Vector_1408F4530& t, unsigned long long nWanted)
+__forceinline void Reserve_1408E7B20(Array_1415BB7B0& t, unsigned long long nWanted)
 {
     if (nWanted > t.nCapacity)
     {
@@ -86,7 +86,7 @@ __forceinline void Reserve_1408E7B20(Vector_1408F4530& t, unsigned long long nWa
         const unsigned long long nNew = nGrown >= nWanted ? nGrown : nWanted;
         t.nCapacity = nNew;
         Item_1408E7B20* const pNew = static_cast<Item_1408E7B20*>(sub_0000000140BB4BD0()->Allocate(nNew * sizeof(Item_1408E7B20), 16));
-        Vector_1408F4530::MoveRange(pNew, t.pData, t.nSize);
+        Array_1415BB7B0::MoveRange(pNew, t.pData, t.nSize);
         sub_0000000140834E10(t.pData, t.pData + t.nSize);
         if (!t.bNotOwned)
         {
@@ -101,7 +101,7 @@ __forceinline void Reserve_1408E7B20(Vector_1408F4530& t, unsigned long long nWa
 // 0x00000001408E7B20
 Item_1408E7B20* sub_00000001408E7B20(void* pThis, const unsigned int& nKey)
 {
-    Vector_1408F4530& t = g_0000000141E4EC50;
+    Array_1415BB7B0& t = g_0000000141E4EC50;
     Item_1408E7B20* pLower = t.pData;
     Item_1408E7B20* const pEnd = t.pData + t.nSize;
     Item_1408E7B20* pLast = pLower + t.nSize;

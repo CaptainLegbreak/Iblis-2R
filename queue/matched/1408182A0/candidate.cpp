@@ -114,7 +114,7 @@ struct Index_1408182A0
 {
     unsigned int nValue;                    // 0x00
 };
-extern Index_1408182A0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 
 struct Table_1408182A0
@@ -132,7 +132,7 @@ struct Table_1408182A0
 // 0x00000001408182A0
 bool Table_1408182A0::sub_00000001408182A0(Index_1408182A0 tIndex, String_1408182A0* pText)
 {
-    if (tIndex.nValue == g_0000000141D38140.nValue || tIndex.nValue >= nCount)
+    if (tIndex.nValue == (*(Index_1408182A0*)&g_0000000141D38140).nValue || tIndex.nValue >= nCount)
         return false;
     pText->Set(pNames[tIndex.nValue].GetText().pText);
     return true;

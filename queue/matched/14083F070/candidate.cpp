@@ -206,7 +206,7 @@ __forceinline Entry_14083F070* FindIn(Span_14083F070 t, unsigned int nHash)
 }
 
 // A sorted array used as a map.
-struct Entries_14083F070
+struct Array_1415BAB70
 {
     Entry_14083F070* pData;                 // 0x00
     unsigned long long nSize;               // 0x08
@@ -215,7 +215,7 @@ struct Entries_14083F070
     __forceinline Entry_14083F070* Find(unsigned int nHash) { const Span_14083F070 t = { pData, nSize }; return FindIn(t, nHash); }
 };
 
-extern Entries_14083F070 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
+extern Array_1415BAB70 g_0000000141E4B1F8;   // 0x0000000141E4B1F8
 // iblis: differs the same global, seen through the types this unit names
 
 struct Object_14083F070

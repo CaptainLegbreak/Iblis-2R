@@ -8,8 +8,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef void (*FreeHook_140791D30)(void* pMemory);
-extern FreeHook_140791D30 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 // Block size to size class.
 extern unsigned char g_0000000141E29770[];   // 0x0000000141E29770
 

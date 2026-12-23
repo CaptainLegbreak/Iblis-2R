@@ -8,12 +8,12 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef void (*FreeHook_140791AB0)(void* pMemory);
-extern FreeHook_140791AB0 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 
 inline void FreeMemory_140791AB0(void* pMemory)
 {
-    FreeHook_140791AB0 pfnFree = g_0000000141EF86A0;
+    FreeHook_14076D490 pfnFree = g_0000000141EF86A0;
     if (pfnFree)
         pfnFree(pMemory);
     else

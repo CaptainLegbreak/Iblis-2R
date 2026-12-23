@@ -8,8 +8,8 @@ template<class T> __forceinline bool Hold4(T v) { bool b = !!v; bool& q = b; ret
 template<class T> __forceinline int Hold5(T v) { int n = (int)v; int& q = n; return q; }
 extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 
-typedef void (*Free_00000001407EC470)(void* pMemory, int nFlags);
-extern Free_00000001407EC470 g_0000000141DE7278;   // 0x0000000141DE7278
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called through the same two-argument free hook signature as g_141DE7278
 

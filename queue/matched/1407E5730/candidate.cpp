@@ -14,7 +14,7 @@ extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
 void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 struct Index_141031CD0 { int nValue; };
-extern Index_141031CD0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the "none" index as an object of the index class, which this unit returns by value
 
 struct Body_1407E5730
@@ -92,7 +92,7 @@ struct RefArray_1407E5730
         if (nIndex >= nCapacity)
         {
             if (!Grow(nNew))
-                return g_0000000141D38140;
+                return (*(Index_141031CD0*)&g_0000000141D38140);
         }
         Ref* pItems = pData;
         nSize = nNew;
@@ -132,7 +132,7 @@ bool sub_00000001407E5730(const Ref* pText, char cSeparator, RefArray_1407E5730*
                 bool bFailed;
                 {
                     Ref tPart;
-                    bFailed = pParts->Append(sub_00000001407E58E0(&tPart, pStart, 0, (int)(p - pStart))).nValue == g_0000000141D38140.nValue;
+                    bFailed = pParts->Append(sub_00000001407E58E0(&tPart, pStart, 0, (int)(p - pStart))).nValue == (*(Index_141031CD0*)&g_0000000141D38140).nValue;
                 }
                 if (bFailed)
                     return false;

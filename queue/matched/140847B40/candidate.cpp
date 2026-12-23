@@ -22,7 +22,7 @@ inline bool IncrementIfNonZero_0000000140847B40(RefCount_0000000140847B40* pRep)
     return false;
 }
 
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_0000000141758E88[];   // 0x0000000141758E88
 
 struct Callable_0000000140847B40
@@ -36,7 +36,7 @@ struct Callable_0000000140847B40
 // 0x0000000140847B40
 Callable_0000000140847B40* sub_0000000140847B40(const Callable_0000000140847B40* pThis, Callable_0000000140847B40* pWhere)
 {
-    pWhere->pVtbl = (void**)g_0000000141717B20;
+    pWhere->pVtbl = (void**)((char*)g_0000000141717B20);
     pWhere->nValue = pThis->nValue;
     pWhere->pObject = pThis->pObject;
     RefCount_0000000140847B40* pRep = pThis->pRep;

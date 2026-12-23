@@ -4,7 +4,7 @@
 typedef unsigned long long size_t;
 
 
-extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern char g_000000014175C050[];   // 0x000000014175C050
 
 struct Captures_140900B40
@@ -21,7 +21,7 @@ struct Callable_140900B40
 // 0x0000000140900B40
 Callable_140900B40* sub_0000000140900B40(const Callable_140900B40* pThis, Callable_140900B40* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->pVtbl = (char*)g_0000000141717B20;
     new (&pWhere->tCaptures) Captures_140900B40(pThis->tCaptures);
     pWhere->pVtbl = g_000000014175C050;
     return pWhere;

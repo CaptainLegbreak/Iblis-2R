@@ -26,7 +26,7 @@ struct IAllocator_1406B34D0
 };
 
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern char g_0000000141744A00[];   // 0x0000000141744A00
+extern const char g_0000000141744A00[];   // 0x0000000141744A00
 
 #include <cstring>
 
@@ -42,7 +42,7 @@ struct Object_1406B34D0
 inline Object_1406B34D0* Construct_1406B34D0(Object_1406B34D0* pThis, const char* szName, void* pOwner)
 {
     ((void*)sub_0000000140666EE0((Object_140666EE0*)&pThis->tBase, (const char*)((void*)szName), pOwner));
-    pThis->tBase.pVtbl = g_0000000141744A00;
+    pThis->tBase.pVtbl = (char*)g_0000000141744A00;
     memset(pThis->aFirst, 0, sizeof(pThis->aFirst));
     pThis->n148 = 0;
     memset(pThis->aSecond, 0, sizeof(pThis->aSecond));

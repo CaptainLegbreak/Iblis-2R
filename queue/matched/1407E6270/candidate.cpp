@@ -20,17 +20,17 @@ extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, u
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* lpAddress, unsigned long long dwSize, unsigned long dwFreeType);
 extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void* lpAddress, unsigned long long dwSize, unsigned long flNewProtect, unsigned long* lpflOldProtect);
 
-typedef void* (*Realloc_1407E6270)(void*, unsigned long long, unsigned long long, int);
-typedef void* (*Alloc_1407E6270)(unsigned long long, unsigned long long, int);
-typedef void (*Hook20_1407E6270)(void*, void*, int, int);
-typedef void (*Free_1407E6270)(void*, int);
-typedef void* (*SysAlloc_1407E6270)(unsigned long long, int);
+typedef void* (*Realloc_0000000141041C90)(void*, unsigned long long, unsigned long long, int);
+typedef void* (*AllocHook_1407E3940)(unsigned long long, unsigned long long, int);
+typedef void (*sub_00000001407E2F40Fn)(void*, void*, int, int);
+typedef void (*Free_0000000140614050)(void*, int);
+typedef void* (*AllocFn_1407E2F70)(unsigned long long, int);
 typedef void (*SysFree_1407E6270)(void*);
-extern Realloc_1407E6270 g_0000000141DE7260;   // 0x0000000141DE7260
-extern Alloc_1407E6270 g_0000000141DE7268;   // 0x0000000141DE7268
-extern Hook20_1407E6270 g_0000000141DE7270;   // 0x0000000141DE7270
-extern Free_1407E6270 g_0000000141DE7278;   // 0x0000000141DE7278
-extern SysAlloc_1407E6270 g_0000000141997268;   // 0x0000000141997268
+extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
+extern AllocHook_1407E3940 g_0000000141DE7268;   // 0x0000000141DE7268
+extern sub_00000001407E2F40Fn g_0000000141DE7270;   // 0x0000000141DE7270
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
+extern AllocFn_1407E2F70 g_0000000141997268;   // 0x0000000141997268
 extern void* g_0000000141996908;   // 0x0000000141996908
 extern SysFree_1407E6270 gpfn_00000001419972F8;   // 0x00000001419972F8
 extern volatile long g_0000000141E2A208;   // 0x0000000141E2A208
@@ -48,13 +48,13 @@ extern unsigned int g_0000000141EFA13C;   // 0x0000000141EFA13C
 struct MemoryHooks_1407E6270
 {
     void* pUnknown00;                       // 0x00
-    SysAlloc_1407E6270 pAlloc;              // 0x08
+    AllocFn_1407E2F70 pAlloc;              // 0x08
     void* pRealloc;                         // 0x10
     SysFree_1407E6270 pFree;                // 0x18
-    Hook20_1407E6270 pHook20;               // 0x20
-    Alloc_1407E6270 pAlloc28;               // 0x28
-    Realloc_1407E6270 pRealloc30;           // 0x30
-    Free_1407E6270 pFree38;                 // 0x38
+    sub_00000001407E2F40Fn pHook20;               // 0x20
+    AllocHook_1407E3940 pAlloc28;               // 0x28
+    Realloc_0000000141041C90 pRealloc30;           // 0x30
+    Free_0000000140614050 pFree38;                 // 0x38
 };
 
 // Installs the memory hooks, resets the allocator's counters, works out the page size (rounded up to a power of two)

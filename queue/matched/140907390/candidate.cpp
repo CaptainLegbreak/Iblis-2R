@@ -15,7 +15,7 @@ struct IMemory_140907390
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern IMemory_140907390* g_0000000141D0CEA0;   // 0x0000000141D0CEA0
+extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 // iblis: differs the same global, seen through the types this unit names
 
 struct List_140907390
@@ -50,7 +50,7 @@ struct Vector_140907390
 
     static __forceinline void* Allocate(unsigned long long nBytes, unsigned long long nAlignment)
     {
-        return !nBytes ? nullptr : reinterpret_cast<IMemory_140907390*>(&g_0000000141D0CEA0)->Allocate(nBytes, nAlignment);
+        return !nBytes ? nullptr : reinterpret_cast<IMemory_140907390*>((IMemory_140907390**)&g_0000000141D0CEA0)->Allocate(nBytes, nAlignment);
     }
     static __forceinline void MoveRange(Item_140907390* p, Item_140907390* pEnd, Item_140907390* pTo)
     {
@@ -71,7 +71,7 @@ struct Vector_140907390
             if (!bNotOwned && pData)
             {
                 void* const pMemory = pData;
-                reinterpret_cast<IMemory_140907390*>(&g_0000000141D0CEA0)->Free(pMemory);
+                reinterpret_cast<IMemory_140907390*>((IMemory_140907390**)&g_0000000141D0CEA0)->Free(pMemory);
             }
             pData = pNew;
             bNotOwned = 0;

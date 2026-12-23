@@ -1,7 +1,7 @@
 #include "D2R/Allocator.h"
 #include <cstring>
 
-extern char g_000000014174E620[];   // 0x000000014174E620
+extern const char g_000000014174E620[];   // 0x000000014174E620
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -27,7 +27,7 @@ struct Message_140721DA0
     bool b31;                                   // 0x31
 
     Message_140721DA0()
-        : pVtbl(g_000000014174E620)
+        : pVtbl((char*)g_000000014174E620)
     {
         SharedCtor();
     }

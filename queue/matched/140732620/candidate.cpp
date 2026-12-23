@@ -127,11 +127,11 @@ struct IMessage;
 unsigned char* sub_00000001407131E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001407131E0
 unsigned char* sub_00000001407252D0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x00000001407252D0
 
-struct Message_140732620;
-extern Message_140732620* g_0000000141DDCDC8;   // 0x0000000141DDCDC8
+struct sub_0000000140731C40_Object;
+extern sub_0000000140731C40_Object* ItemChronicleAdded_default_instance_;   // 0x0000000141DDCDC8
 // iblis: differs this is the message's default instance; the field reads need its type
 
-struct Message_140732620
+struct sub_0000000140731C40_Object
 {
     void* pVtbl;                                                  // 0x00
     Metadata_140732620 tMetadata;                                 // 0x08
@@ -151,16 +151,16 @@ struct Message_140732620
 };
 
 // 0x0000000140732620
-unsigned char* Message_140732620::Serialize(unsigned char* pTarget)
+unsigned char* sub_0000000140731C40_Object::Serialize(unsigned char* pTarget)
 {
     if (nFirstByte & 1)
-        pTarget = sub_00000001407131E0(1, pFirst ? pFirst : g_0000000141DDCDC8->pFirst, pTarget);
+        pTarget = sub_00000001407131E0(1, pFirst ? pFirst : ItemChronicleAdded_default_instance_->pFirst, pTarget);
     if (HasBit(1))
         pTarget = sub_0000000140719C70(2, nSecond, pTarget);
     if (HasBit(2))
         pTarget = sub_0000000140713C40(3, pThird, pTarget);
     if (HasBit(3))
-        pTarget = sub_00000001407252D0(4, pFourth ? pFourth : g_0000000141DDCDC8->pFourth, pTarget);
+        pTarget = sub_00000001407252D0(4, pFourth ? pFourth : ItemChronicleAdded_default_instance_->pFourth, pTarget);
     if (tMetadata.HasFields())
         return tMetadata.Get(pTarget);
     return pTarget;

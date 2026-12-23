@@ -11,7 +11,7 @@ struct ISteamUserStats_1407C5730
     virtual bool GetAchievement(const char* pName, bool* pAchieved);
 };
 
-struct SteamContext_1407C5730
+struct Context_1407B7D20
 {
     ISteamUserStats_1407C5730* pUserStats;
 };
@@ -19,13 +19,14 @@ struct SteamContext_1407C5730
 struct SteamClient_1407C5730
 {
     char aPad00[0x80];
-    SteamContext_1407C5730* (*pContextInit)(void* pContextData);   // 0x80
+    Context_1407B7D20* (*pContextInit)(void* pContextData);   // 0x80
 };
 
-extern SteamClient_1407C5730* g_0000000141F40E20;   // 0x0000000141F40E20
+struct sub_00000001407B6C00_ClientPtr;
+extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E20
 // iblis: differs this unit's own view of the types; same registers and sizes
 extern char g_0000000141D32F78[];                    // 0x0000000141D32F78
-extern SteamContext_1407C5730 g_0000000141D32F88;    // 0x0000000141D32F88
+extern Context_1407B7D20 g_0000000141D32F88;    // 0x0000000141D32F88
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 // One achievement's progress: a mask of the steps done and the mask of steps that completes it.
@@ -51,10 +52,10 @@ void sub_00000001407C5730(void* pThis, unsigned char nId, unsigned char nStep)
     bool bAchieved = false;
     char szName[32];
     sub_0000000140212F60(szName, "%d", nId);
-    SteamContext_1407C5730* pContext;
-    if (g_0000000141F40E20)
+    Context_1407B7D20* pContext;
+    if ((*(SteamClient_1407C5730**)&g_0000000141F40E20))
     {
-        SteamContext_1407C5730* (*pContextInit)(void*) = g_0000000141F40E20->pContextInit;
+        Context_1407B7D20* (*pContextInit)(void*) = (*(SteamClient_1407C5730**)&g_0000000141F40E20)->pContextInit;
         pContext = pContextInit(g_0000000141D32F78);
     }
     else

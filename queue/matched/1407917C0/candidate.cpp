@@ -9,8 +9,8 @@ struct IAllocator_415AEB00
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef void (*FreeHook_14076D540)(void* pMemory);
-extern FreeHook_14076D540 g_0000000141EF86A0;   // 0x0000000141EF86A0
+typedef void (*FreeHook_14076D490)(void* pMemory);
+extern FreeHook_14076D490 g_0000000141EF86A0;   // 0x0000000141EF86A0
 
 static inline void FreeMemory_1407917C0(void* pMemory)
 {

@@ -31,7 +31,7 @@ struct GlobalAllocator_1405A25B0
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
 
 extern void* g_0000000141717C38[];   // 0x0000000141717C38
-extern const char g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern const char g_00000001417598C8[];   // 0x00000001417598C8
 extern void* g_0000000141759A78[];   // 0x0000000141759A78
 
@@ -74,7 +74,7 @@ struct Holder_1408BCFB0
     const void* pVtbl;                      // 0x00
     Lambda_1408BCFB0 tLambda;               // 0x08
 
-    __forceinline Holder_1408BCFB0(Lambda_1408BCFB0&& t) : pVtbl(g_0000000141717B20), tLambda(std::move(t))
+    __forceinline Holder_1408BCFB0(Lambda_1408BCFB0&& t) : pVtbl((const char*)g_0000000141717B20), tLambda(std::move(t))
     {
         pVtbl = g_00000001417598C8;
     }

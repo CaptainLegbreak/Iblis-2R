@@ -15,7 +15,8 @@ struct Interface_141D0B640
 };
 
 extern Interface_141D0B640* g_0000000141D0B640;     // 0x0000000141D0B640
-extern void* g_00000001419ADDE0;   // 0x00000001419ADDE0
+struct Config_1409A0670;
+extern Config_1409A0670* g_00000001419ADDE0;   // 0x00000001419ADDE0
 
 struct Frame_1408C0370
 {
@@ -41,7 +42,7 @@ struct Context_1408C0370
 // 0x00000001408C0370
 void sub_00000001408C0370()
 {
-    Context_1408C0370* pContext = (Context_1408C0370*)g_00000001419ADDE0;
+    Context_1408C0370* pContext = (Context_1408C0370*)((void*)g_00000001419ADDE0);
     Frame_1408C0370* pFrame = pContext->apFrames[pContext->nFrame];
     if (pFrame->bPending)
     {

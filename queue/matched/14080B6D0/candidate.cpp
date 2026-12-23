@@ -71,7 +71,7 @@ struct Index_14080B6D0
 {
     unsigned int nValue;
 };
-extern Index_14080B6D0 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is an index object, not a plain int
 
 struct Row_14080B6D0
@@ -99,7 +99,7 @@ __forceinline Index_14080B6D0 Find_14080B6D0(const Rows_14080B6D0& tRows, const 
     for (unsigned int i = 0; i < tRows.nRows; ++i)
         if (sub_00000001407FCAD0(tRows.Key(i), tKey))
             return Index_14080B6D0{i};
-    return g_0000000141D38140;
+    return (*(Index_14080B6D0*)&g_0000000141D38140);
 }
 
 // Finds the row with this key; when there is one, hands its name to the writer.
@@ -107,7 +107,7 @@ __forceinline Index_14080B6D0 Find_14080B6D0(const Rows_14080B6D0& tRows, const 
 bool sub_000000014080B6D0(Self_14080B6D0* pSelf, const Text_1407FCAD0& tKey, const Rows_14080B6D0& tRows)
 {
     Index_14080B6D0 tIndex = Find_14080B6D0(tRows, tKey);
-    if (tIndex.nValue == g_0000000141D38140.nValue)
+    if (tIndex.nValue == (*(Index_14080B6D0*)&g_0000000141D38140).nValue)
         return false;
     sub_0000000140817440(tRows.pRows[tIndex.nValue].pName, pSelf->pWriter);
     return true;

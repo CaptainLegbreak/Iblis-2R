@@ -118,7 +118,7 @@ struct Index_14080F290
 {
     unsigned int nValue;                    // 0x00
 };
-extern Index_14080F290 g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the invalid index is a one-member class; the compiler reads it again at every compare
 extern const unsigned short g_0000000141DE7530[256];   // 0x0000000141DE7530
 
@@ -178,7 +178,7 @@ struct Enum_14080F290
             if (!strncmp(szName, pText, nLength))
                 return Index_14080F290{ i };
         }
-        return g_0000000141D38140;
+        return (*(Index_14080F290*)&g_0000000141D38140);
     }
     Index_14080F290 FindValue(const String_14080F290& tValue) const
     {
@@ -188,7 +188,7 @@ struct Enum_14080F290
             if (e == tValue)
                 return Index_14080F290{ i };
         }
-        return g_0000000141D38140;
+        return (*(Index_14080F290*)&g_0000000141D38140);
     }
 };
 
@@ -207,7 +207,7 @@ unsigned int sub_000000014080F290(const char* pText, unsigned int nLength, unsig
         for (unsigned char c = pText[0]; c && (g_0000000141DE7530[c] & 0x880); c = pText[nName])
             ++nName;
         Index_14080F290 tIndex = pEnum->FindName(pText, nName);
-        if (tIndex.nValue != g_0000000141D38140.nValue)
+        if (tIndex.nValue != (*(Index_14080F290*)&g_0000000141D38140).nValue)
         {
             *pValue = pEnum->pEntries[tIndex.nValue].tValue;
             if (nName)
@@ -226,7 +226,7 @@ unsigned int sub_000000014080F290(const char* pText, unsigned int nLength, unsig
         if (nRead)
         {
             Index_14080F290 tIndex = pEnum->FindValue(tValue);
-            if (tIndex.nValue != g_0000000141D38140.nValue)
+            if (tIndex.nValue != (*(Index_14080F290*)&g_0000000141D38140).nValue)
             {
                 *pValue = tValue;
                 return nRead;

@@ -1,4 +1,4 @@
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 extern void* g_00000001417541C0[];   // 0x00000001417541C0
 
 struct Callable_1407C6600
@@ -13,7 +13,7 @@ struct Callable_1407C6600
 // 0x00000001407C6600
 Callable_1407C6600* sub_00000001407C6600(Callable_1407C6600* pThis, Callable_1407C6600* pWhere)
 {
-    pWhere->pVtbl = g_0000000141717B20;
+    pWhere->pVtbl = (void**)g_0000000141717B20;
     pWhere->pTarget = pThis->pTarget;
     pWhere->pBegin = pThis->pBegin;
     pWhere->pEnd = pThis->pEnd;

@@ -41,7 +41,7 @@ extern Slot_1407FE770* g_0000000141E2A280;   // 0x0000000141E2A280
 extern Slot_1407FE770 g_0000000141E2A268;   // 0x0000000141E2A268
 extern int g_0000000141E2AE90;   // 0x0000000141E2AE90
 extern unsigned int g_0000000141E2AE94;   // 0x0000000141E2AE94
-extern unsigned int g_0000000141D38140;   // 0x0000000141D38140
+extern int g_0000000141D38140;   // 0x0000000141D38140
 // iblis: differs the same object, seen through the types this unit names
 
 struct Lock_1407FE770
@@ -86,7 +86,7 @@ unsigned int sub_00000001407FE770(Worker_1407FE770* pWorker)
         --g_0000000141E2AE90;
         g_0000000141E2AE94 = nSlot < g_0000000141E2AE94 ? nSlot : g_0000000141E2AE94;
     }
-    pWorker->nSlot = g_0000000141D38140;
+    pWorker->nSlot = (*(unsigned int*)&g_0000000141D38140);
     pWorker->bBusy = false;
 
     _clearfp();

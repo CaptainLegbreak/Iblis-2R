@@ -8,7 +8,7 @@ struct Payload_1402A5F00
     Payload_1402A5F00(Payload_1402A5F00&& other);   // 0x00000001402A5050
 };
 typedef unsigned long long size_t;
-extern void* g_0000000141717B20[];   // 0x0000000141717B20
+extern const void* const g_0000000141717B20[];   // 0x0000000141717B20
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 extern void* g_000000014175BE10[];   // 0x000000014175BE10
 
@@ -34,7 +34,7 @@ __forceinline void MoveBound_140954BF0(Bound_140954BF0* pTo, Bound_140954BF0* pF
 // 0x00000001408F60E0
 Event140954BF0* sub_00000001408F60E0(Event140954BF0* pEvent, Bound_140954BF0* pSource)
 {
-    pEvent->pVTable = g_0000000141717B20;
+    pEvent->pVTable = (void**)g_0000000141717B20;
     MoveBound_140954BF0(&pEvent->tBound, pSource);
     pEvent->pVTable = g_000000014175BE10;
     return pEvent;
