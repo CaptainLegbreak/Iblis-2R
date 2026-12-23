@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:28:25Z",
+  "released": "2026-12-23 09:39:20Z",
+  "reason": "Right logic (1.14d PLRSAVE_ReadSaveData inlined). The original drops arguments 5, 6 and 7 of 0x1403A87E0 (its body reads only +0x28 and +0x48 of its stack arguments; this is its one call site) and shares the home slot of the unused fourth parameter (a struct by value, r9 stored at entry) with the 8-byte save tag. Without the dropped arguments r9 is not stored; with them a register holds zero. Also differs: *ppPlayer is loaded before the error test in ours, after it in the original; the version is split off before the magic compare in the original.",
+  "compiles": 1,
+  "distance": 1030,
+  "last_problem": "sub_0000000140316E50: ours is 422 bytes, the original is 392",
+  "best": true
+ }
+]
