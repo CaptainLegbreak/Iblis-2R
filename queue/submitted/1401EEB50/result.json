@@ -1,0 +1,38 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401EEB50",
+ "target": "Dialog_1401EEB50::sub_00000001401EEB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, TIME_GetNanoseconds, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, Message_1401EEB50::operator=, Length, FindText, FindButton"
+ ],
+ "functions_verified": [
+  "0x00000001401EEB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ec7c778aa007782bcc412fac3f4851725c2d67823500685977a2973f0c29afb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 01:43:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:10:12",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

@@ -36,10 +36,13 @@ struct Widget
     virtual WidgetType* type() = 0;   // 0x58
 };
 
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 static char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-// iblis: differs this caller drops the returned string and passes the text and its length as two plain arguments
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x0000000140667600
 WidgetType* sub_0000000140675C90();   // 0x0000000140675C90
 // iblis: differs this caller compares the returned type pointer with each widget ancestor; the void wrappers ignore it
@@ -69,7 +72,7 @@ struct Message_1401EEB50
         void* const pOld = pData;
         pData = pNew;
         if (pOld)
-            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pOld);
+            reinterpret_cast<IAllocator*>(&g_0000000141A87F18)->Free(pOld);
         bFlag = tOther.bFlag;
         return *this;
     }
@@ -134,7 +137,7 @@ void Dialog_1401EEB50::sub_00000001401EEB50(const char* szPrompt, Message_1401EE
         tMessage = static_cast<Message_1401EEB50&&>(tConfirm);
     if (Widget* pText = FindText(reinterpret_cast<Widget*>(this), "Prompt"))
     {
-        sub_0000000140069E00(reinterpret_cast<char*>(pText) + 0x88, szPrompt, Length(szPrompt));
+        reinterpret_cast<String_140035890*>(reinterpret_cast<char*>(pText) + 0x88)->assign(szPrompt, Length(szPrompt));
         reinterpret_cast<Panel_1406770C0*>(pText)->sub_00000001406770C0();
     }
 }
