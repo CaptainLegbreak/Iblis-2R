@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 13:20:44Z",
   "reason": "needs what 0x1400A03E0 leaves alone, and that body is not in the image"
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "time": "2026-12-23 04:39:14Z",
+  "reason": "lane 10's inlined panel switch (0x19, close) after three checks; keeps r8 over the protected 0x1400A03E0, which can't be matched yet"
  }
 ]

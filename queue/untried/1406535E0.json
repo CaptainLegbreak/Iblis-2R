@@ -10,5 +10,11 @@
   "contributor": "claude",
   "time": "2026-12-22 12:39:23Z",
   "reason": "Arxan-woven: junk bytes after the 0x14015F340 call (0x140653610..0x140653663) inside this mouse-up handler; should probably be marked protected"
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "time": "2026-12-23 04:39:14Z",
+  "reason": "the original has anti-tamper junk code in its body, like 0x140653840 with a protected call before it"
  }
 ]
