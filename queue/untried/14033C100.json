@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:04:04Z",
+  "reason": "D2R reworked it far beyond Codex's PLRMSG_SendPlayerStatUpdates: the client data sits at client+0x638, the hp test adds a mana >= half check, then it compares 0x140291FA0 results for the skill-list's two used skills (+0x100 -> +8 and +0x10) at old and new life/mana before sending; three callees are "
+ }
+]
