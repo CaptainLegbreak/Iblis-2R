@@ -4,12 +4,12 @@
 #include <algorithm>
 
 struct D2GameStrc;
-struct D2StatListExStrc;
+struct StatList;
 struct D2UnitStrc
 {
     unsigned int dwUnitType;                         // 0x000
     char unk0x04[0x84];
-    D2StatListExStrc* pStatListEx;          // 0x088
+    StatList* stats;          // 0x088
     char unk0x90[0x12D];
     unsigned char tableIndex;               // 0x1BD
 };
@@ -99,17 +99,17 @@ struct D2DamageStrc
     int unk0x008[14];                       // 0x008
     DamageList damageList;                  // 0x040
     int unk0x118[7];                        // 0x118
-    int nTotalDamage;                       // 0x134
+    int nAmount;                       // 0x134
     int unk0x138[3];                        // 0x138
-    int nHitClass;                          // 0x144
-    bool bFixedHitClass;                    // 0x148
+    int nEffectParam;                          // 0x144
+    bool bHitClassActiveSet;                    // 0x148
     char unk0x149[0xF];
     DamageCallbackStorage callback;         // 0x158
 };
 
-struct Record_1400F94C0;
-Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
-int sub_0000000140250F10(D2StatListExStrc* pStatListEx, int nLayerStatId, Record_1400F94C0* pItemStatCost);   // 0x0000000140250F10
+struct StatRecord;
+StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
+int sub_0000000140250F10(StatList* stats, int nLayerStatId, StatRecord* pItemStatCost);   // 0x0000000140250F10
 int sub_0000000140283B00(D2UnitStrc* pUnit);   // 0x0000000140283B00
 void sub_0000000140399D30(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);   // 0x0000000140399D30
 void sub_00000001403BAC50(D2UnitStrc* pAttacker, D2UnitStrc* pDefender, unsigned char nPercent, int bHit, int bArg5, int nHitClass);   // 0x00000001403BAC50
@@ -118,13 +118,13 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
 {
     if (!pUnit)
         return 0;
-    D2StatListExStrc* pStatListEx = pUnit->pStatListEx;
-    if (!pStatListEx)
+    StatList* stats = pUnit->stats;
+    if (!stats)
         return 0;
-    Record_1400F94C0* pItemStatCost = sub_00000001400F94C0(pUnit->tableIndex, nStatId);
+    StatRecord* pItemStatCost = sub_00000001400F94C0(pUnit->tableIndex, nStatId);
     if (!pItemStatCost)
         return 0;
-    return sub_0000000140250F10(pStatListEx, (nStatId << 16) + nLayer, pItemStatCost);
+    return sub_0000000140250F10(stats, (nStatId << 16) + nLayer, pItemStatCost);
 }
 
 inline const float& Clamp(const float& fValue, const float& fMin, const float& fMax)
@@ -142,24 +142,24 @@ void SUNITDMG_SendHit(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDef
         return;
     const int bHit = pDamage->wResultFlags & 1;
     const int bCritical = bHit && (pDamage->wResultFlags & 0x2000);
-    int nHitClass = pDamage->nHitClass;
+    int nHitClass = pDamage->nEffectParam;
     unsigned char nPercent = 0;
     if (bHit)
     {
-        if (pDamage->nTotalDamage > 0)
+        if (pDamage->nAmount > 0)
         {
             const int nMaxLife = STATLIST_UnitGetStatValue(pDefender, 7, 0) >> 8;
-            const float fRatio = static_cast<float>(pDamage->nTotalDamage >> 8) / static_cast<float>(nMaxLife);
+            const float fRatio = static_cast<float>(pDamage->nAmount >> 8) / static_cast<float>(nMaxLife);
             nPercent = static_cast<unsigned char>(Clamp(fRatio, 0.0f, 1.0f) * 255.0f);
         }
     }
     else
     {
         D2DamageStrc tDamage(*pDamage);
-        if (!tDamage.bFixedHitClass && !(tDamage.nHitClass & 0xF))
-            tDamage.nHitClass |= sub_0000000140283B00(pAttacker);
+        if (!tDamage.bHitClassActiveSet && !(tDamage.nEffectParam & 0xF))
+            tDamage.nEffectParam |= sub_0000000140283B00(pAttacker);
         sub_0000000140399D30(nullptr, nullptr, nullptr, &tDamage);
-        nHitClass = tDamage.nHitClass;
+        nHitClass = tDamage.nEffectParam;
     }
     sub_00000001403BAC50(pAttacker, pDefender, nPercent, bHit, bCritical, nHitClass);
 }
