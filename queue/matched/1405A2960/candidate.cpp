@@ -22,10 +22,10 @@ void sub_00000001405B7150(Record_1405B7150* pBegin, Record_1405B7150* pEnd);   /
 struct Object_1405A2AF0;
 void sub_00000001405A2AF0(Object_1405A2AF0* self);   // 0x00000001405A2AF0
 
-struct Element_1405A0740;
-void sub_00000001404CA380(Element_1405A0740* pArray);   // 0x00000001404CA380
+struct Array_1404CA380;
+void sub_00000001404CA380(Array_1404CA380* pArray);   // 0x00000001404CA380
 
-struct Element_1405A0740
+struct Array_1404CA380
 {
     char _unk0x000[0x18];
     char tFirst[0x128];                 // 0x018
@@ -37,7 +37,7 @@ struct Element_1405A0740
 };
 
 // 0x00000001405A2960
-void sub_00000001405A2960(Element_1405A0740* pObject)
+void sub_00000001405A2960(Array_1404CA380* pObject)
 {
     sub_00000001405B7150(pObject->pRecords, pObject->pRecords + pObject->nRecords);
     if (pObject->nCapacity >= 0)

@@ -11,17 +11,17 @@ struct RefCount_140C9C8B0
     long volatile nUses;                        // 0x08
     long volatile nWeaks;                       // 0x0C
 };
-struct Owner_140C9C8B0
+struct Object_0000000140C9C7F0
 {
     char aUnk00[0x40];
     void* pObject;                              // 0x40
     RefCount_140C9C8B0* pRefCount;              // 0x48
 };
 
-void sub_0000000140C9C7F0(Owner_140C9C8B0* pThis);   // 0x0000000140C9C7F0
+void sub_0000000140C9C7F0(Object_0000000140C9C7F0* pThis);   // 0x0000000140C9C7F0
 
 // 0x0000000140C9C8B0
-void sub_0000000140C9C8B0(Owner_140C9C8B0* pOwner)
+void sub_0000000140C9C8B0(Object_0000000140C9C7F0* pOwner)
 {
     RefCount_140C9C8B0* pRefCount = pOwner->pRefCount;
     if (pRefCount)

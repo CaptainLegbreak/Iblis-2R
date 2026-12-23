@@ -10,7 +10,7 @@ struct Payload_1402A5F00
     Payload_1402A5F00(const Payload_1402A5F00& other);   // 0x00000001402A5050
 };
 
-struct Object_1405A28F0
+struct Array_1405A32A0
 {
     void* pFirst;               // 0x00
     void* pLast;                // 0x08
@@ -20,10 +20,10 @@ struct Object_1405A28F0
     void* pOwned;               // 0x118
 };
 
-void sub_00000001405A32A0(Object_1405A28F0* pThis, Object_1405A28F0* pOther);   // 0x00000001405A32A0
+void sub_00000001405A32A0(Array_1405A32A0* pThis, Array_1405A32A0* pOther);   // 0x00000001405A32A0
 
 // 0x00000001405A28F0
-Object_1405A28F0* sub_00000001405A28F0(Object_1405A28F0* pThis, Object_1405A28F0* pOther)
+Array_1405A32A0* sub_00000001405A28F0(Array_1405A32A0* pThis, Array_1405A32A0* pOther)
 {
     pThis->pFirst = 0;
     pThis->pLast = 0;

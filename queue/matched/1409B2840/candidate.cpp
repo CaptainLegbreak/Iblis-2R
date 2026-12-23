@@ -12,15 +12,15 @@ struct Counted_1409B2840
     long volatile nRefs;            // 0x08
 };
 
-struct Handle_1409B2840
+struct Handle_0000000140FA82B0
 {
     Counted_1409B2840* pObject;     // 0x00
 };
 
-void sub_00000001409B2D60(Handle_1409B2840* pThis);   // 0x00000001409B2D60
+void sub_00000001409B2D60(Handle_0000000140FA82B0* pThis);   // 0x00000001409B2D60
 
 // 0x00000001409B2840
-void sub_00000001409B2840(Handle_1409B2840* pHandle)
+void sub_00000001409B2840(Handle_0000000140FA82B0* pHandle)
 {
     sub_00000001409B2D60(pHandle);
     Counted_1409B2840* pObject = pHandle->pObject;
