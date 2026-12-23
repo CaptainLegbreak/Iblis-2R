@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E49E0",
+ "target": "Screen_1404E49E0::sub_00000001404E49E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName"
+ ],
+ "functions_verified": [
+  "0x00000001400649B0",
+  "0x00000001404E49E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5039d64bef2ae93765ed03cb94c6509c58c5a2e30f3f73bf128a11952a98ad26",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:53:14",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:48:17Z",
+   "released": "2026-12-22 10:52:56Z",
+   "reason": "register assignment only",
+   "compiles": 6,
+   "distance": 15,
+   "last_problem": "Screen_1404E49E0::sub_00000001404E49E0: 15 byte(s) differ, first at +0x7: ours 74 24 10 57 48 83 ec 20 / original 6c 24 10 57 48 83 ec 20",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:00:21"
+}

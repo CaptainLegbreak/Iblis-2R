@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC6290",
+ "target": "Button_140CC6290::sub_0000000140CC6290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeText, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, StringView_1401EB9D0::StringView_1401EB9D0, FindBinding_140CC6290"
+ ],
+ "functions_verified": [
+  "0x0000000140CC6290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0cc50748d1a421fe63ed6cae328038de17e13d0c29aaad6b9ef85f435d760e73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:51:33",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:00:21"
+}

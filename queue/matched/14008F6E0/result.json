@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014008F6E0",
+ "target": "sub_000000014008F6E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FreeMemory, Function_14008F6E0::Get, Function_14008F6E0::Reset, Function_14008F6E0::Allocate, Function_14008F6E0::Function_14008F6E0, Function_14008F6E0::~Function_14008F6E0, Entry_14008F6E0::~Entry_14008F6E0, Entry_14008F6E0::Entry_14008F6E0, ??_GEntry_14008F6E0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014008F6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9b3366715e59061b883eda31dc41916ffe57ac674b4d33376b220d5f68b0a287",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:51:35",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:00:21"
+}
