@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:18:41Z",
+  "released": "2026-12-23 05:32:45Z",
+  "reason": "One byte long. Retail keeps the shared tail (call 14081CC00, LeaveCriticalSection) after the FIRST pool and the others jump back to it, ours keeps it after the third; heap branch loads the vtable into rax after mov rcx,rax, ours r9 before. Tried 150 variants: order of tests, nested ifs, switch, one pool pointer, picker inline, lock guard, allocator call through inline helpers. Not tried: a different caller-side layout such as an out-of-line Take that returns through a reference.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263"
  }
 ]
