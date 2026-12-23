@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA0F80",
+ "target": "sub_0000000140CA0F80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0, GetAllocator, SetRelease_140CA0F80, Project_140CA0F80::GetTile"
+ ],
+ "functions_verified": [
+  "0x0000000140CA0F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x76",
+  "moved the static guard's initialiser inline at +0x9d (61 bytes)"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0107e7748ab5c31605a78a879f77c9cbbe4359766a3fc562d48eb66418be081c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:23:11",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 21:34:11",
+   "released": "2026-12-19 21:46:14",
+   "reason": "hook pointer reload per iteration vs hoisted; rest right (see NOTES.md)",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x76; moved the static guard's initialiser inline at +0x9d (61 bytes)): sub_0000000140CA0F80+0x4f: g_0000000141F58EF0 is marked 0x141f58ef0 but the original uses 0xce121d47"
+  }
+ ]
+}
