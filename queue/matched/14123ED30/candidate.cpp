@@ -1,34 +1,20 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// bgs::protocol::friends::v2::client::GetFriendsRequest::ByteSize, as protoc wrote it in friends_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/friends_service.ltcg.h"
 
-class Message_14123ED30_18 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-};
-
-// sized inline: LTCG inlined this message's ByteSize
-__forceinline int Message_14123ED30_18::ByteSize() const {
+// friends_types.pb.cc, inlined here by link-time code generation
+__forceinline int bgs::protocol::friends::v2::client::GetFriendsOptions::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional bool
-    if (has_bit0()) {
+    // optional bool fetch_names = 1;
+    if (has_fetch_names()) {
       total_size += 1 + 1;
     }
 
@@ -44,43 +30,23 @@ __forceinline int Message_14123ED30_18::ByteSize() const {
   return total_size;
 }
 
-class Message_14123ED30 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14123ED30_18& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field_20() const { return field_20_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14123ED30* default_instance_;   // 0x0000000141E10038
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14123ED30_18* field_18_;   // 0x18
-    ::google::protobuf::uint64 field_20_;   // 0x20
-};
-
 // 0x000000014123ED30
-int Message_14123ED30::ByteSize() const {
+int bgs::protocol::friends::v2::client::GetFriendsRequest::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_14123ED30_18
-    if (has_field_18()) {
+    // optional .bgs.protocol.friends.v2.client.GetFriendsOptions options = 1;
+    if (has_options()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(
-          this->field_18().Message_14123ED30_18::ByteSize());
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->options());
     }
 
-    // optional uint64
-    if (has_field_20()) {
+    // optional uint64 continuation = 2;
+    if (has_continuation()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field_20());
+          this->continuation());
     }
 
   }

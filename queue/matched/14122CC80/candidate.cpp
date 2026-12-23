@@ -1,40 +1,39 @@
-// Writes the message's optional sub-message field 1 when it is set, then any unknown fields it carries.
-struct Sub_14122CC80;
-struct Node_14122CC80
-{
-    void* p0;
-    void* p8;
-};
+// bgs::protocol::block_list::v1::client::SubscribeResponse::SerializeWithCachedSizesToArray, as protoc wrote it in block_list_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/block_list_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Metadata_14122CC80
-{
-    Node_14122CC80* pNode;
-    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
-};
+namespace google {
+namespace protobuf {
+namespace internal {
 
-struct Deletable_000000014122BDE0
-{
-    void* pVtbl;
-    Metadata_14122CC80 tMetadata;   // 0x08
-    unsigned char nHasBits;   // 0x10
-    Sub_14122CC80* pSub;   // 0x18
-};
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::block_list::v1::client::BlockListState>(int field_number_arg, const ::bgs::protocol::block_list::v1::client::BlockListState& value, uint8* target);   // 0x000000014122E820
 
-extern Deletable_000000014122BDE0* SubscribeResponse_default_instance_;   // 0x0000000141E0FFE0
-
-unsigned char* sub_000000014122E820(Deletable_000000014122BDE0* pUnused, Sub_14122CC80* pMessage, unsigned char* pTarget);   // 0x000000014122E820
-// iblis: differs non-original: LTCG folded the constant field number 1 into the callee, so the caller sets no rcx
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x000000014122CC80
-unsigned char* sub_000000014122CC80(Deletable_000000014122BDE0* pThis, unsigned char* pTarget)
-{
-    unsigned char* pOut = pTarget;
-    if (pThis->nHasBits & 1)
-    {
-        Sub_14122CC80* pMessage = pThis->pSub ? pThis->pSub : SubscribeResponse_default_instance_->pSub;
-        pOut = sub_000000014122E820(pThis, pMessage, pOut);
-    }
-    if (pThis->tMetadata.pNode && pThis->tMetadata.pNode->p8)
-        pOut = pThis->tMetadata.Get(pOut);
-    return pOut;
+::google::protobuf::uint8* bgs::protocol::block_list::v1::client::SubscribeResponse::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.block_list.v1.client.SubscribeResponse)
+  // optional .bgs.protocol.block_list.v1.client.BlockListState state = 1;
+  if (has_state()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->state(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.block_list.v1.client.SubscribeResponse)
+  return target;
 }

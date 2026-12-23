@@ -1,121 +1,62 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
+// bgs::protocol::channel::v2::AttributeChangedNotification::ByteSize, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(const ::bgs::protocol::channel::v2::ChannelId& value);   // 0x00000001411ADC60
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::v2::Attribute>(const ::bgs::protocol::v2::Attribute& value);   // 0x00000001411ACCC0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
-
-class Message_1411ADC60 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ADC60>(const Message_1411ADC60& value);   // 0x00000001411ADC60
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411ACCC0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ACCC0>(const Message_1411ACCC0& value);   // 0x00000001411ACCC0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411F2C90 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field_18(const Message_1411F2C90* default_instance) const {
-      return field_18_ != NULL ? *field_18_ : *default_instance->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14118E1C0& field_20(const Message_1411F2C90* default_instance) const {
-      return field_20_ != NULL ? *field_20_ : *default_instance->field_20_;
-    }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const Message_1411ADC60& field_28(const Message_1411F2C90* default_instance) const {
-      return field_28_ != NULL ? *field_28_ : *default_instance->field_28_;
-    }
-    inline int field_30_size() const { return field_30_.size(); }
-    inline const Message_1411ACCC0& field_30(int index) const { return field_30_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_1411F2C90* default_instance_;   // 0x0000000141E0FCE8
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field_18_;   // 0x18
-    Message_14118E1C0* field_20_;   // 0x20
-    Message_1411ADC60* field_28_;   // 0x28
-    ::google::protobuf::RepeatedPtrField< Message_1411ACCC0 > field_30_;   // 0x30
-};
 
 // 0x00000001411F2C90
-int Message_1411F2C90::ByteSize() const {
+int bgs::protocol::channel::v2::AttributeChangedNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once for the group, as the image does (LTCG)
-    const Message_1411F2C90* default_instance = default_instance_;
-    // optional .Message_14118E1C0
-    if (has_field_18()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const AttributeChangedNotification* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+    if (has_agent_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18(default_instance));
+          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
     }
 
-    // optional .Message_14118E1C0
-    if (has_field_20()) {
+    // optional .bgs.protocol.account.v1.GameAccountHandle subscriber_id = 2;
+    if (has_subscriber_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_20(default_instance));
+          (subscriber_id_ != NULL ? *subscriber_id_ : *default_instance->subscriber_id_));
     }
 
-    // optional .Message_1411ADC60
-    if (has_field_28()) {
+    // optional .bgs.protocol.channel.v2.ChannelId channel_id = 3;
+    if (has_channel_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_28(default_instance));
+          (channel_id_ != NULL ? *channel_id_ : *default_instance->channel_id_));
     }
 
   }
-  // repeated .Message_1411ACCC0
-  total_size += 1 * this->field_30_size();
-  for (int i = 0; i < this->field_30_size(); i++) {
-    total_size += ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_30(i));
+  // repeated .bgs.protocol.v2.Attribute attribute = 4;
+  total_size += 1 * this->attribute_size();
+  for (int i = 0; i < this->attribute_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->attribute(i));
   }
 
   if (!unknown_fields().empty()) {

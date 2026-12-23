@@ -1,78 +1,47 @@
-// A protobuf 2.6 message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
-// and accessors the original uses).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include <assert.h>
-
-bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint64* value);   // 0x0000000140A6C3F0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-static __forceinline bool ReadDouble(::google::protobuf::io::CodedInputStream* input, double* value)
-{
-    ::google::protobuf::uint64 temp;
-    if (!sub_0000000140A6C3F0(input, &temp)) return false;
-    *value = ::google::protobuf::internal::WireFormatLite::DecodeDouble(temp);
-    return true;
-}
-
-struct Message_1412066C0
-{
-    const void* pVtbl;   // 0x00
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
-    ::google::protobuf::uint32 _has_bits_[1];   // 0x10
-    int _cached_size_;
-    ::google::protobuf::string* field1_;   // 0x18
-    double field2_;   // 0x20
-
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline ::google::protobuf::string* mutable_field1() {
-      set_has_field1();
-      if (field1_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field1_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field1_;
-    }
-    inline const ::google::protobuf::string& field1() const { return *field1_; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-};
+// bgs::protocol::leaderboard::v1::client::Score::MergePartialFromCodedStream, as protoc wrote it in leaderboard_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/leaderboard_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/leaderboard_types.ltcg.h"
 
 // 0x00000001412066C0
-bool sub_00000001412066C0(Message_1412066C0* pThis, ::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::leaderboard::v1::client::Score::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.leaderboard.v1.client.Score)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // field 1 (string)
+      // optional string type = 1;
       case 1: {
         if (tag == 10) {
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, pThis->mutable_field1()));
+                input, this->mutable_type()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            pThis->field1(), ::google::protobuf::internal::WireFormat::PARSE, "field1"));
+            this->type(), ::google::protobuf::internal::WireFormat::PARSE, "type"));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(17)) goto parse_field2;
+        if (input->ExpectTag(17)) goto parse_value;
         break;
       }
 
-      // field 2 (DoubleT)
+      // optional double value = 2;
       case 2: {
         if (tag == 17) {
-         parse_field2:
-          DO_((ReadDouble(input, &pThis->field2_)));
-          pThis->set_has_field2();
+         parse_value:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   double, ::google::protobuf::internal::WireFormatLite::TYPE_DOUBLE>(
+                 input, &value_)));
+          set_has_value();
         } else {
           goto handle_unusual;
         }
@@ -88,14 +57,16 @@ bool sub_00000001412066C0(Message_1412066C0* pThis, ::google::protobuf::io::Code
           goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, &pThis->_unknown_fields_));
+              input, tag, mutable_unknown_fields()));
         break;
       }
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.leaderboard.v1.client.Score)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.leaderboard.v1.client.Score)
   return false;
 #undef DO_
 }

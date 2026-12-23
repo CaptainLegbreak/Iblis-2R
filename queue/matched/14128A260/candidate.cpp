@@ -1,94 +1,72 @@
-// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_141282810 : public ::google::protobuf::Message
-{
-};
+// bgs::protocol::authentication::v2::client::LogonRecord::SerializeWithCachedSizesToArray, as protoc wrote it in authentication_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_UInt64
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/authentication_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_141282810>(int field_number, const Message_141282810& value, uint8* target);   // 0x0000000141282760
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::account::v2::GameAccountHandle>(int field_number_arg, const ::bgs::protocol::account::v2::GameAccountHandle& value, uint8* target);   // 0x0000000141282760
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Object_1412898F0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field_18() const { return field_18_; }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline const Message_141282810& field_20(int index) const { return field_20_.Get(index); }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::string& field_38() const { return *field_38_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline const ::google::protobuf::string& field_40() const { return *field_40_; }
-    inline bool has_field_48() const { return (_has_bits_[0] & 0x00000010u) != 0; }
-    inline const ::google::protobuf::string& field_48() const { return *field_48_; }
-    inline bool has_field_50() const { return (_has_bits_[0] & 0x00000020u) != 0; }
-    inline bool field_50() const { return field_50_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field_18_;   // 0x18
-    ::google::protobuf::RepeatedPtrField< Message_141282810 > field_20_;   // 0x20
-    ::google::protobuf::string* field_38_;   // 0x38
-    ::google::protobuf::string* field_40_;   // 0x40
-    ::google::protobuf::string* field_48_;   // 0x48
-    bool field_50_;   // 0x50
-};
-
 // 0x000000014128A260
-::google::protobuf::uint8* Object_1412898F0::SerializeWithCachedSizesToArray(
+::google::protobuf::uint8* bgs::protocol::authentication::v2::client::LogonRecord::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional uint64 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.authentication.v2.client.LogonRecord)
+  // optional uint64 account_id = 1;
+  if (has_account_id()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(1, this->account_id(), target);
   }
 
-  // repeated .Message_141282810 field_20 = 2;
-  for (int i = 0; i < this->field_20_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        2, this->field_20(i), target);
+  // repeated .bgs.protocol.account.v2.GameAccountHandle game_account = 2;
+  for (int i = 0; i < this->game_account_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->game_account(i), target);
   }
 
-  // optional string field_38 = 3;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(3, this->field_38(), target);
+  // optional string battle_tag = 3;
+  if (has_battle_tag()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        3, this->battle_tag(), target);
   }
 
-  // optional string field_40 = 4;
-  if (has_field_40()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(4, this->field_40(), target);
+  // optional string geoip_country = 4;
+  if (has_geoip_country()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->geoip_country(), target);
   }
 
-  // optional string field_48 = 5;
-  if (has_field_48()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(5, this->field_48(), target);
+  // optional bytes session_key = 5;
+  if (has_session_key()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteBytesToArray(
+        5, this->session_key(), target);
   }
 
-  // optional bool field_50 = 6;
-  if (has_field_50()) {
-    target = ::google::protobuf::internal::Inline_WriteBoolToArray(6, this->field_50(), target);
+  // optional bool employee_only_mode = 6;
+  if (has_employee_only_mode()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(6, this->employee_only_mode(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.authentication.v2.client.LogonRecord)
   return target;
 }

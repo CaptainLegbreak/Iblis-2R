@@ -1,110 +1,55 @@
-// A protobuf 2.6 generated message's ByteSize as protoc 2.6.1 writes it: one optional message field sized by the
-// out-of-line MessageSizeNoVirtual 0x14118F2C0 (its verified body copied here with internal linkage so the compiler
-// knows the registers it keeps, as LTCG did), then the unknown fields.
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-};
+// bgs::protocol::channel::v2::server::MemberRoleChangedNotification::ByteSize, as protoc wrote it in channel_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/server/v2/channel_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(const ::bgs::protocol::channel::v2::ChannelId& value);   // 0x00000001411ADC60
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::RoleAssignment>(const ::bgs::protocol::channel::v2::RoleAssignment& value);   // 0x00000001411F81E0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_1411ADC60 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411ADC60>(const Message_1411ADC60& value);   // 0x00000001411ADC60
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_1411F81E0 : public ::google::protobuf::Message
-{
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411F81E0>(const Message_1411F81E0& value);   // 0x00000001411F81E0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_141266420 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field1(const Message_141266420* default_instance) const {
-      return field1_ != NULL ? *field1_ : *default_instance->field1_;
-    }
-    inline bool has_field2() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_1411ADC60& field2(const Message_141266420* default_instance) const {
-      return field2_ != NULL ? *field2_ : *default_instance->field2_;
-    }
-    inline int field3_size() const { return field3_.size(); }
-    inline const Message_1411F81E0& field3(int index) const { return field3_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_141266420* default_instance_;   // 0x0000000141E10200
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field1_;   // 0x18
-    Message_1411ADC60* field2_;   // 0x20
-    ::google::protobuf::RepeatedPtrField< Message_1411F81E0 > field3_;   // 0x28
-};
-
-// ByteSize of the message with two optional sub-message fields and a repeated one, as protoc 2.6.1 writes it; the
-// default instance is read once.
 // 0x0000000141266420
-int Message_141266420::ByteSize() const {
+int bgs::protocol::channel::v2::server::MemberRoleChangedNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    const Message_141266420* default_instance = default_instance_;
-    // optional .Message_14118E1C0 field1 = 1;
-    if (has_field1()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const MemberRoleChangedNotification* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+    if (has_agent_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field1(default_instance));
+          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
     }
 
-    // optional .Message_1411ADC60 field2 = 2;
-    if (has_field2()) {
+    // optional .bgs.protocol.channel.v2.ChannelId channel_id = 3;
+    if (has_channel_id()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field2(default_instance));
+          (channel_id_ != NULL ? *channel_id_ : *default_instance->channel_id_));
     }
 
   }
-  // repeated .Message_1411F81E0 field3 = 3;
-  total_size += 1 * this->field3_size();
-  for (int i = 0; i < this->field3_size(); i++) {
+  // repeated .bgs.protocol.channel.v2.RoleAssignment assignment = 5;
+  total_size += 1 * this->assignment_size();
+  for (int i = 0; i < this->assignment_size(); i++) {
     total_size +=
       ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-        this->field3(i));
+        this->assignment(i));
   }
 
   if (!unknown_fields().empty()) {

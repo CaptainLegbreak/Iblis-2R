@@ -1,42 +1,39 @@
-// Writes the message's one sub-message field when it is set, then any unknown fields it carries.
-struct Node_00000001412513B0
-{
-    void* p0;
-    void* p8;
-};
+// bgs::protocol::notification::v1::UnsubscribeRequest::SerializeWithCachedSizesToArray, as protoc wrote it in notification_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/notification_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Metadata_00000001412513B0
-{
-    Node_00000001412513B0* pNode;
-    unsigned char* Get(unsigned char* pTarget);   // 0x0000000140A6CCA0
-};
+namespace google {
+namespace protobuf {
+namespace internal {
 
-struct Deletable_00000001412507B0
-{
-    void* pVtbl;
-    Metadata_00000001412513B0 tMetadata;   // 0x08
-    unsigned char nHasBits;   // 0x10
-    Deletable_00000001412507B0* pField;   // 0x18
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::notification::v1::Subscription>(int field_number_arg, const ::bgs::protocol::notification::v1::Subscription& value, uint8* target);   // 0x0000000141252010
 
-    unsigned char* Serialize(unsigned char* pTarget);
-};
-
-extern Deletable_00000001412507B0* UnsubscribeRequest_default_instance_;   // 0x0000000141E10128
-
-unsigned char* sub_0000000141252010(Deletable_00000001412507B0* pThis, Deletable_00000001412507B0* pField, unsigned char* pTarget);   // 0x0000000141252010
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001412513B0
-unsigned char* Deletable_00000001412507B0::Serialize(unsigned char* pTarget)
-{
-    unsigned char* pOut = pTarget;
-    if (nHasBits & 1)
-    {
-        Deletable_00000001412507B0* pMessage = pField ? pField : UnsubscribeRequest_default_instance_->pField;
-        pOut = sub_0000000141252010(this, pMessage, pOut);
-    }
-    if (tMetadata.pNode && tMetadata.pNode->p8)
-    {
-        pOut = tMetadata.Get(pOut);
-    }
-    return pOut;
+::google::protobuf::uint8* bgs::protocol::notification::v1::UnsubscribeRequest::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.notification.v1.UnsubscribeRequest)
+  // optional .bgs.protocol.notification.v1.Subscription subscription = 1;
+  if (has_subscription()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->subscription(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.notification.v1.UnsubscribeRequest)
+  return target;
 }

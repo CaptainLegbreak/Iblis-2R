@@ -1,0 +1,85 @@
+// A protobuf 2.6 generated message's SerializeWithCachedSizesToArray
+// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
+#include "google/protobuf/io/coded_stream.h"
+#include "google/protobuf/message.h"
+#include "google/protobuf/unknown_field_set.h"
+#include "google/protobuf/wire_format_lite.h"
+#include "google/protobuf/repeated_field.h"
+#include "google/protobuf/wire_format_lite_inl.h"
+#include "google/protobuf/wire_format_lite_array_ltcg.h"
+#include "google/protobuf/wire_format.h"
+
+class Message_141253910 : public ::google::protobuf::Message
+{
+};
+
+namespace google {
+namespace protobuf {
+namespace internal {
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_141253910>(int field_number, const Message_141253910& value, uint8* target);   // 0x0000000141252360
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+class Message_1411C25D0 : public ::google::protobuf::Message
+{
+};
+
+namespace google {
+namespace protobuf {
+namespace internal {
+template <>
+uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1411C25D0>(int field_number, const Message_1411C25D0& value, uint8* target);   // 0x00000001411C24E0
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+class Object_141254180 : public ::google::protobuf::Message
+{
+public:
+    inline int field_18_size() const { return field_18_.size(); }
+    inline const Message_141253910& field_18(int index) const { return field_18_.Get(index); }
+    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000002u) != 0; }
+    inline const Message_1411C25D0& field_30() const { return field_30_ != NULL ? *field_30_ : *default_instance_->field_30_; }
+    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
+    inline bool field_38() const { return field_38_; }
+    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
+    static Object_141254180* default_instance_;   // 0x0000000141E10140
+    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
+    inline int GetCachedSize() const { return _cached_size_; }
+private:
+    ::google::protobuf::UnknownFieldSet _unknown_fields_;
+    ::google::protobuf::uint32 _has_bits_[1];
+    mutable int _cached_size_;
+    ::google::protobuf::RepeatedPtrField< Message_141253910 > field_18_;   // 0x18
+    Message_1411C25D0* field_30_;   // 0x30
+    bool field_38_;   // 0x38
+};
+
+// 0x00000001412546D0
+::google::protobuf::uint8* Object_141254180::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // repeated .Message_141253910 field_18 = 1;
+  for (int i = 0; i < this->field_18_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
+        1, this->field_18(i), target);
+  }
+
+  // optional .Message_1411C25D0 field_30 = 2;
+  if (has_field_30()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
+        2, this->field_30(), target);
+  }
+
+  // optional bool field_38 = 3;
+  if (has_field_38()) {
+    target = ::google::protobuf::internal::Inline_WriteBoolToArray(3, this->field_38(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  return target;
+}

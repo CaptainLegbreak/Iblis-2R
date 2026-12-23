@@ -1,70 +1,35 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
+// bgs::protocol::account::v1::GameAccountSessionNotification::ByteSize, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::CAIS>(const ::bgs::protocol::account::v1::CAIS& value);   // 0x00000001411906D0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_1411906D0 : public ::google::protobuf::Message
-{
-public:
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_1411906D0>(const Message_1411906D0& value);   // 0x00000001411906D0
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_14121AB50_20 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_1411906D0& field_18() const {
-      return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14121AB50_20* default_instance_;   // 0x0000000141E0F8B0
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_1411906D0* field_18_;   // 0x18
-};
-
-// sized inline: LTCG inlined this message's ByteSize
-__forceinline int Message_14121AB50_20::ByteSize() const {
+// account_types.pb.cc, inlined here by link-time code generation
+__forceinline int bgs::protocol::account::v1::GameSessionUpdateInfo::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .Message_1411906D0
-    if (has_field_18()) {
+    // optional .bgs.protocol.account.v1.CAIS cais = 8;
+    if (has_cais()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18());
+          this->cais());
     }
 
   }
@@ -79,47 +44,25 @@ __forceinline int Message_14121AB50_20::ByteSize() const {
   return total_size;
 }
 
-class Message_14121AB50 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_14118E1C0& field_18(const Message_14121AB50* default_instance) const {
-      return field_18_ != NULL ? *field_18_ : *default_instance->field_18_;
-    }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const Message_14121AB50_20& field_20(const Message_14121AB50* default_instance) const {
-      return field_20_ != NULL ? *field_20_ : *default_instance->field_20_;
-    }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_14121AB50* default_instance_;   // 0x0000000141E0FF38
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E1C0* field_18_;   // 0x18
-    Message_14121AB50_20* field_20_;   // 0x20
-};
-
 // 0x000000014121AB50
-int Message_14121AB50::ByteSize() const {
+int bgs::protocol::account::v1::GameAccountSessionNotification::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once for the group, as the image does (LTCG)
-    const Message_14121AB50* default_instance = default_instance_;
-    // optional .Message_14118E1C0
-    if (has_field_18()) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const GameAccountSessionNotification* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle game_account = 1;
+    if (has_game_account()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->field_18(default_instance));
+          (game_account_ != NULL ? *game_account_ : *default_instance->game_account_));
     }
 
-    // optional .Message_14121AB50_20
-    if (has_field_20()) {
+    // optional .bgs.protocol.account.v1.GameSessionUpdateInfo session_info = 2;
+    if (has_session_info()) {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::LengthDelimitedSize(
-          this->field_20(default_instance).Message_14121AB50_20::ByteSize());
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (session_info_ != NULL ? *session_info_ : *default_instance->session_info_));
     }
 
   }
