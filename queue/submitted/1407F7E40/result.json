@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407F7E40",
+ "target": "sub_00000001407F7E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Release_1407F7E40, TextBlock_1407E5650::GetLength, TextBlock_1407E5650::GetData, EqualBytes_1407E5650, LocalRef_1407F7E40::LocalRef_1407F7E40, LocalRef_1407F7E40::~LocalRef_1407F7E40, Length_1407F7E40, Data_1407F7E40, Find_1407F7E40"
+ ],
+ "functions_verified": [
+  "0x00000001407E5650",
+  "0x00000001407F7E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x18, rbp home +0x8 -> +0x10, rsi home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "6277638c5be93eff88c0182c04cee38d4adeeea33430704fa700ec92e3a7f3c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:07:31",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:17:38Z",
+   "released": "2026-12-22 12:25:23Z",
+   "reason": "LTCG register knowledge of 0x1407E5650 (hash kept in r10 across it); logic done, see NOTES.md",
+   "compiles": 1,
+   "distance": 1058,
+   "last_problem": "sub_00000001407F7E40: ours is 378 bytes, the original is 320",
+   "best": true
+  }
+ ]
+}
