@@ -1,7 +1,7 @@
 # Iblis 2R
 
 Reconstruction of the C++ source code of Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), the
-retail `D2R.exe`, byte for byte: 57,280 functions and 22.3 MB of code. It is the sequel to
+retail `D2R.exe`, byte for byte: 57,146 functions and 22.3 MB of code. It is the sequel to
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), which rebuilt Diablo II 1.14d byte for byte; most of
 D2R's game code is that same code, recompiled for x64.
 
@@ -16,13 +16,13 @@ cell to see the function, search by address, name or file, filter by module, hid
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
 | ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 39,285 | 34.9 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 116 | 0.5 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 50 | 0.2 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 3,719 | 7.1 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 135 | 0.6 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 51 | 0.2 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 3,716 | 7.0 % |
 | ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 8 | 0.1 % |
 | ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 21 | 0.2 % |
-| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 8,008 | 40.0 % |
+| ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 7,991 | 39.9 % |
 | ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 5,669 | 14.1 % |
 | ![#000000](docs/key/000000.svg) | Missing | On a code page that is all zeros in the image: not a target | 1 | 0.0 % |
 | ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 269 | 3.0 % |
@@ -76,7 +76,7 @@ from; they are now filled from a verified static decode of the retail `.text` (`
 | Size of image | 0x0279C000 (39.6 MB) |
 | SHA-256 | `67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377` (pages-filled image; the original dump-derived copy was `88ea0272…`) |
 | PE timestamp | 0x6AD81202 |
-| Functions | 105,976 unwind entries → 49,324 root functions (56,652 chained continuations), plus 7,956 leaf functions with no unwind entry (call targets, address-taken, or in a code pointer table) |
+| Functions | 105,976 unwind entries → 49,324 roots (56,652 chained continuations), 134 of them exception funclets that count with their parent function, plus 7,956 leaf functions with no unwind entry (call targets, address-taken, or in a code pointer table) |
 | Compiler | MSVC 19.28.29914 (VS2019 16.9), **LTCG**: 3,238 C++ objects compiled with /GL |
 
 ## What makes this build different
@@ -93,10 +93,10 @@ from; they are now filled from a verified static decode of the retail `.text` (`
   build 93847, 30 of the recovered functions byte-identical) and re-surveyed, returning 441 functions to the pool
   (440 of them targets). `build/missing.json` now lists only 1 function on a residual zero run. Any page filled in and
   surveyed again with `tools/survey.py` brings its functions back into the queue.
-- **Arxan.** 265 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
+- **Arxan.** 269 functions carry anti-tamper code inserted after compiling (junk bytes behind opaque predicates, or
   bytes that decode to nothing). No compiler output can match them; they are dark grey on the grid and never handed out.
-- **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths) and the
-  Microsoft runtime (found by identity): 2,495 functions, never handed out.
+- **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths), ICU, libcurl,
+  libvpx and the prebuilt protobuf runtime, and the Microsoft runtime (found by identity): 5,669 functions, never handed out.
 
 ## Names
 
