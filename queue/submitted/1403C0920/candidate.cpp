@@ -132,8 +132,8 @@ D2PetInfo_363FA0* sub_0000000140363FA0(Unit_363FA0* unit, int guid);   // 0x0000
 unsigned int MONSTERS_GetHirelingResurrectionCost(D2UnitStrc* pHireling, int bExpansion, int nHirelingId);   // 0x00000001402D5190
 int sub_00000001403BD5F0(void* pGame, D2UnitStrc* pUnit, int nAmount);   // 0x00000001403BD5F0
 void UNITS_ChangeAnimMode(Unit*, int);   // 0x000000014027F320
-int sub_0000000140256210(Unit* unit);   // 0x0000000140256210
-void sub_0000000140254410(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(Unit* unit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(Unit* p, int stat, int value, unsigned short layer);   // 0x0000000140254410
 void SUNITNPC_ResurrectHireling(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pPet);   // 0x00000001403BE620
 void sub_000000014035E3C0(Target_14035EB80*, void*, unsigned char, int, int, unsigned char);   // 0x000000014035E3C0
 
@@ -277,7 +277,7 @@ int D2GAME_NPC_ResurrectMerc(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc*
                         D2_ASSERT(bPaid);
                         pHireling->dwFlags &= 0xFFFEFFFF;
                         UNITS_ChangeAnimMode(AsUnit(pHireling), 1);
-                        sub_0000000140254410(AsUnit(pHireling), 6, sub_0000000140256210(AsUnit(pHireling)), 0);
+                        STATLIST_SetUnitStat(AsUnit(pHireling), 6, STATLIST_GetMaxLifeFromUnit(AsUnit(pHireling)), 0);
                         SUNITNPC_ResurrectHireling(pGame, pPlayer, pHireling);
                         D2GAME_PACKETS_SendPacket0x9B(SUNIT_GetClient(pPlayer), 0xFFFF, 0);
                         D2GAME_NPC_SendGold2(pPlayer, 5, pHireling->id);
