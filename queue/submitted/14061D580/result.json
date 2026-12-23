@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014061D580",
+ "target": "sub_000000014061D580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Swap_140620250, Swap_140620250, Swap_140620250, Swap_140620250, Ref_14061D580::Reset, Ref_14061D580::~Ref_14061D580, Record_14061D580::Record_14061D580, Record_14061D580::~Record_14061D580"
+ ],
+ "functions_verified": [
+  "0x000000014061D580",
+  "0x0000000140620250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e5196eeda6454db6a11887c7e678696db4df3204a9ec83a4c6bdbd3c47d6b8ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:58:07",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:54:26Z",
+   "released": "2026-12-22 19:02:11Z",
+   "reason": "near miss: argument set-up order of two calls",
+   "compiles": 44,
+   "distance": 8,
+   "last_problem": "sub_000000014061D580: ours is 333 bytes, the original is 334",
+   "best": true
+  }
+ ]
+}
