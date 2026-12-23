@@ -9,5 +9,15 @@
   "distance": 70,
   "last_problem": "sub_0000000140854370: 70 byte(s) differ, first at +0x5: ours 56 57 41 56 48 83 ec 20 / original 55 56 41 56 48 83 ec 20",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:50Z",
+  "reason": "The move of the array inlined from a class with Assign(first, last): 346 against 343. Left: from in rsi and end in rdi in the original (rdi and rbp here), and the copy loop goes over the source with one difference where ours walks two pointers.",
+  "compiles": 4,
+  "distance": 72,
+  "last_problem": "sub_0000000140854370: ours is 346 bytes, the original is 343"
  }
 ]
