@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014081DE20",
+ "target": "Messages_14081DE20::Create",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pool_14081DE20::Take, Messages_14081DE20::Allocate"
+ ],
+ "functions_verified": [
+  "0x000000014081DE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3db345b96c3c111460c23734de8f39918992a82f867788cdb7f52610ca7bbd61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:33:31",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:27:43Z",
+   "released": "2026-12-22 10:36:37Z",
+   "reason": "block placement of the shared pool tail and the vtable register; 264 vs 263",
+   "compiles": 8,
+   "distance": 1001,
+   "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:18:41Z",
+   "released": "2026-12-23 05:32:45Z",
+   "reason": "One byte long. Retail keeps the shared tail (call 14081CC00, LeaveCriticalSection) after the FIRST pool and the others jump back to it, ours keeps it after the third; heap branch loads the vtable into rax after mov rcx,rax, ours r9 before. Tried 150 variants: order of tests, nested ifs, switch, one pool pointer, picker inline, lock guard, allocator call through inline helpers. Not tried: a different caller-side layout such as an out-of-line Take that returns through a reference.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "Messages_14081DE20::Create: ours is 264 bytes, the original is 263"
+  }
+ ]
+}

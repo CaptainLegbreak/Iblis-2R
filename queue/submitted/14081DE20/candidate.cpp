@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct CRITICAL_SECTION { char aData[0x28]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -19,8 +20,10 @@ struct Message_14081DE20
     unsigned char aData[1];                 // 0x18
 };
 
-struct Blocks_14081CC00;
-Message_14081DE20* sub_000000014081CC00(Blocks_14081CC00* pBlocks);   // 0x000000014081CC00
+struct Pool_14081CC00
+{
+    void* sub_000000014081CC00();   // 0x000000014081CC00
+};
 
 // A pool of fixed-size blocks (0x60 bytes).
 struct Pool_14081DE20
@@ -29,7 +32,7 @@ struct Pool_14081DE20
     int nFree;                              // 0x04
     char unk08[0x10 - 0x08];
     CRITICAL_SECTION tLock;                 // 0x10
-    Blocks_14081CC00* pBlocks;              // 0x38
+    Pool_14081CC00* pBlocks;              // 0x38
     char unk40[0x60 - 0x40];
 
     __forceinline Message_14081DE20* Take()
@@ -37,7 +40,7 @@ struct Pool_14081DE20
         EnterCriticalSection(&tLock);
         --nFree;
         ++nTaken;
-        Message_14081DE20* pMessage = sub_000000014081CC00(pBlocks);
+        Message_14081DE20* pMessage = (Message_14081DE20*)pBlocks->sub_000000014081CC00();
         LeaveCriticalSection(&tLock);
         return pMessage;
     }
@@ -50,6 +53,16 @@ struct Messages_14081DE20
     Pool_14081DE20 tMedium;                 // 0x190  up to 0x800 bytes
     Pool_14081DE20 tLarge;                  // 0x1F0  up to 0x2000 bytes
 
+    __forceinline Message_14081DE20* Allocate(unsigned int nBytes)
+    {
+        if (nBytes <= 0x200)
+            return tSmall.Take();
+        if (nBytes <= 0x800)
+            return tMedium.Take();
+        if (nBytes <= 0x2000)
+            return tLarge.Take();
+        return (Message_14081DE20*)sub_0000000140BB4BD0()->Allocate(nBytes, 0x10);
+    }
     Message_14081DE20* Create(const void* pData, int nSize);
 };
 
@@ -57,16 +70,7 @@ struct Messages_14081DE20
 // 0x000000014081DE20
 Message_14081DE20* Messages_14081DE20::Create(const void* pData, int nSize)
 {
-    unsigned int nBytes = nSize + 0x18;
-    Message_14081DE20* pMessage;
-    if (nBytes <= 0x200)
-        pMessage = tSmall.Take();
-    else if (nBytes <= 0x800)
-        pMessage = tMedium.Take();
-    else if (nBytes <= 0x2000)
-        pMessage = tLarge.Take();
-    else
-        pMessage = (Message_14081DE20*)sub_0000000140BB4BD0()->Allocate(nBytes, 0x10);
+    Message_14081DE20* pMessage = Allocate(nSize + 0x18);
     pMessage->nSize = nSize;
     pMessage->n00 = 0;
     pMessage->n10 = 0;
