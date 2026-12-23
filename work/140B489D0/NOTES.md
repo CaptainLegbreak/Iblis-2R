@@ -1,0 +1,1 @@
+diff at +0x81..+0xB9 and +0x16B: original keeps nCount in r15 and the new entry array in r14 (ours r14/r15 swapped) and materializes zero in r9 for the pEntry->pValue store (ours immediate), 517 vs 516 bytes; all other bytes match. Best source is the 140B45EC0 64-bit Insert adapted to the 24-byte entry and 32-bit murmur3 hash.

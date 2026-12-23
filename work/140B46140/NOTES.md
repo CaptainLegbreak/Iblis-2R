@@ -1,0 +1,1 @@
+same Insert template as 140B489D0 (520 bytes both): original keeps nCount in r15 and new entry array in r14 (ours swapped), holds zero in r9 for the entry zero stores (qword 0x10, qword 8, dword 0x10, byte 0x14) and zeroes them from r9, while ours stores immediates; all other bytes match.
