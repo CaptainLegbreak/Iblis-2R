@@ -440,6 +440,71 @@ def run(va, src, img, log=True):
 ACCEPTED = {}    # the last EQUAL compare's address, object (with any adjustment applied) and symbol: tools/build.py places it
 
 
+def pgo_layouts(img, obj, sym, va, defs, refs, problems):
+    """(the object, its Comparer, the list of changes) for the first of the layouts a profile build gives a thread-safe
+    static's guard (tools/pgo.py) that makes the function `sym` of `obj` equal to the original at `va`, or None. What each
+    one missed goes into `problems`."""
+    import itertools, pgo, tlssched
+
+    def equal(o):
+        """The Comparer when `sym` of the object `o` is the original, else the Mismatch."""
+        c = Comparer(img, o, defs, refs)
+        try:
+            c.reference(o.symbols[sym['idx']], int(va, 16), 0, 'target')
+            return c, None
+        except Mismatch as e:
+            return None, e
+
+    def stored(o, notes):
+        """The object with the store moved that the folded index load no longer holds (tools/tlssched.py)."""
+        if not any('_tls_index' in n for n in notes):
+            return None, []
+        return tlssched.normalise(o, o.symbols[sym['idx']], img, int(va, 16))
+    o2, notes = pgo.normalise(obj, sym)
+    if o2 is not None:
+        c, e = equal(o2)
+        if c:
+            return o2, c, notes
+        problems.insert(0, 'with the PGO layout (%s): %s' % ('; '.join(notes), e))
+        o3, more = stored(o2, notes)
+        if o3 is not None:
+            c, e = equal(o3)
+            if c:
+                return o3, c, notes + more
+            problems.insert(0, 'with the PGO layout and %s: %s' % ('; '.join(more), e))
+    # the same layout, with padding for the loop heads that had none in the unit build and need little at their new place
+    o2, notes = pgo.normalise(obj, sym, bare=True)
+    if o2 is not None:
+        c, e = equal(o2)
+        if c:
+            return o2, c, notes
+        problems.append('with the PGO layout and every loop head aligned: %s' % e)
+    # the other shapes the profile build gives the same guard: the TLS offset in the index's register, the guard taking a
+    # jump behind it, loop heads padded by the compiler's own rule
+    seen = set()
+    guards = pgo.image_guards(img.read(int(va, 16) - BASE, next((e['size'] for v, e in functions().items() if int(v, 16) == int(va, 16)), 0)))
+    for rule, keep, thread in sorted(itertools.product((False, True), repeat=3), key=sum)[1:]:
+        o2, notes = pgo.normalise(obj, sym, regs=guards if keep else None, rule=rule, thread=thread)
+        if o2 is None:
+            continue
+        code = bytes(o2.sections[sym['sec'] - 1]['data'])
+        if code in seen:
+            continue
+        seen.add(code)
+        c, e = equal(o2)
+        if c:
+            return o2, c, notes
+        problems.append('with the PGO layout%s%s%s: %s' % (
+            ', the guard read in the original\'s registers' if keep else '', ', the jump behind the guard taken' if thread else '',
+            ', loop heads padded by rule' if rule else '', e))
+        o3, more = stored(o2, notes)
+        if o3 is not None:
+            c, _ = equal(o3)
+            if c:
+                return o3, c, notes + more
+    return None
+
+
 def run_build(va, src, img, log, build):
     va = va_key(va)
     err = dry_check(src, va)
@@ -594,89 +659,28 @@ def run_build(va, src, img, log, build):
     if status == 'DIFF':
         import pgo
         if pgo.interesting(obj, tsym[0]):
-            o2, pnotes = pgo.normalise(obj, tsym[0])
-            if o2 is not None:
-                c2 = Comparer(img, o2, defs, refs)
-                try:
-                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                    obj, c, pgo_changes = o2, c2, pnotes
-                    funcs = obj.functions()
-                    tsym = [obj.symbols[tsym[0]['idx']]]
-                    status, problems = 'EQUAL', []
-                    c.notes.append('  PGO: ' + '; '.join(pnotes))
-                except Mismatch as e3:
-                    problems.insert(0, 'with the PGO layout (%s): %s' % ('; '.join(pnotes), e3))
-                    # the folded index load no longer holds the store before it (tools/tlssched.py)
-                    if any('_tls_index' in n for n in pnotes):
-                        import tlssched
-                        o3, snotes = tlssched.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
-                        if o3 is not None:
-                            c3 = Comparer(img, o3, defs, refs)
-                            try:
-                                c3.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                                obj, c, pgo_changes = o3, c3, pnotes + snotes
-                                funcs = obj.functions()
-                                tsym = [obj.symbols[tsym[0]['idx']]]
-                                status, problems = 'EQUAL', []
-                                c.notes.append('  PGO: ' + '; '.join(pnotes + snotes))
-                            except Mismatch as e6:
-                                problems.insert(0, 'with the PGO layout and %s: %s' % ('; '.join(snotes), e6))
-    # the same layout, with padding for the loop heads that had none in the unit build and need little at their new place
-    if status == 'DIFF':
-        import pgo
-        if pgo.interesting(obj, tsym[0]):
-            o2, pnotes = pgo.normalise(obj, tsym[0], bare=True)
-            if o2 is not None:
-                c2 = Comparer(img, o2, defs, refs)
-                try:
-                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                    obj, c, pgo_changes = o2, c2, pnotes
-                    funcs = obj.functions()
-                    tsym = [obj.symbols[tsym[0]['idx']]]
-                    status, problems = 'EQUAL', []
-                    c.notes.append('  PGO: ' + '; '.join(pnotes))
-                except Mismatch as e3:
-                    problems.append('with the PGO layout and every loop head aligned: %s' % e3)
-    # the other shapes the profile build gives the same guard: the TLS offset in the index's register, the guard taking a
-    # jump behind it, loop heads padded by the compiler's own rule
-    if status == 'DIFF':
-        import itertools, pgo
-        if pgo.interesting(obj, tsym[0]):
-            seen = set()
-            guards = pgo.image_guards(img.read(int(va, 16) - BASE, next((e['size'] for v, e in functions().items() if int(v, 16) == int(va, 16)), 0)))
-            for rule, keep, thread in sorted(itertools.product((False, True), repeat=3), key=sum)[1:]:
-                o2, pnotes = pgo.normalise(obj, tsym[0], regs=guards if keep else None, rule=rule, thread=thread)
-                if o2 is None:
-                    continue
-                code = bytes(o2.sections[tsym[0]['sec'] - 1]['data'])
-                if code in seen:
-                    continue
-                seen.add(code)
-                c2 = Comparer(img, o2, defs, refs)
-                try:
-                    c2.reference(o2.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                except Mismatch as e3:
-                    problems.append('with the PGO layout%s%s%s: %s' % (
-                        ', the guard read in the original\'s registers' if keep else '', ', the jump behind the guard taken' if thread else '',
-                        ', loop heads padded by rule' if rule else '', e3))
-                    if not any('_tls_index' in n for n in pnotes):
-                        continue
-                    import tlssched
-                    o3, snotes = tlssched.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
-                    if o3 is None:
-                        continue
-                    c2 = Comparer(img, o3, defs, refs)
-                    try:
-                        c2.reference(o3.symbols[tsym[0]['idx']], int(va, 16), 0, 'target')
-                    except Mismatch:
-                        continue
-                    o2, pnotes = o3, pnotes + snotes
-                obj, c, pgo_changes = o2, c2, pnotes
+            found = pgo_layouts(img, obj, tsym[0], va, defs, refs, problems)
+            both = []
+            if found is None:
+                # the initialiser, or the code around the guard, can also call functions with dropped arguments: their
+                # setups are removed first, as above, and the same layouts tried on what is left
+                import ltcg
+                o2, both = ltcg.strip(obj, tsym[0], c.marker_for, ltcg.table(False))
+                if o2 is not None and both:
+                    missed = []
+                    found = pgo_layouts(img, o2, o2.symbols[tsym[0]['idx']], va, defs, refs, missed)
+                    problems += ['with %d LTCG dropped-argument setup(s) removed, then %s' % (len(both), p) for p in missed]
+            if found is not None:
+                obj, c, pgo_changes = found
+                ltcg_removed = ltcg_removed + both
                 funcs = obj.functions()
                 tsym = [obj.symbols[tsym[0]['idx']]]
                 status, problems = 'EQUAL', []
-                c.notes.append('  PGO: ' + '; '.join(pnotes))
-                break
+                if both:
+                    c.notes.append('  LTCG: removed %d dropped-argument setup(s): %s' % (len(both), ', '.join(
+                        '%s %s (arg %d of %s%s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee'],
+                                                    ', tail call' if r.get('tail') else '') for r in both)))
+                c.notes.append('  PGO: ' + '; '.join(pgo_changes))
     # the retail build picked other caller home slots for callee-saved register saves (tools/homeslot.py)
     homeslot_changes = list(homeslot_both)
     if status == 'DIFF':
