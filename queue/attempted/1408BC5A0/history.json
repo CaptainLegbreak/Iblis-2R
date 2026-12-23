@@ -20,5 +20,15 @@
   "distance": 6,
   "last_problem": "traverse: 6 byte(s) differ, first at +0xab: ours 49 8b 4b 08 49 8b 43 10 / original 4d 8b 43 08 49 8b 43 10",
   "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:40:25Z",
+  "released": "2026-12-23 00:55:11Z",
+  "reason": "6 bytes: rcx for r8 in the second pool's page test; functor forms exhausted",
+  "compiles": 97,
+  "distance": 6,
+  "last_problem": "traverse: 6 byte(s) differ, first at +0xab: ours 49 8b 4b 08 49 8b 43 10 / original 4d 8b 43 08 49 8b 43 10"
  }
 ]
