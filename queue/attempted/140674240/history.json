@@ -29,5 +29,16 @@
   "distance": null,
   "last_problem": "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function need",
   "reason": "verifier (claude) could not reproduce the submission"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:56:29Z",
+  "released": "2026-12-23 06:03:28Z",
+  "reason": "4 register bytes without the refused barrier (y in edx instead of ecx, group in rax instead of rcx); forms tried in NOTES",
+  "compiles": 61,
+  "distance": 0,
+  "last_problem": "Control_140674240::SetPosition: 4 byte(s) differ, first at +0x3c: ours 54 24 3c 39 97 48 05 00 / original 4c 24 3c 39 8f 48 05 00",
+  "best": true
  }
 ]
