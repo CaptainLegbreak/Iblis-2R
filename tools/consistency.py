@@ -271,6 +271,9 @@ def names_csv():
     return _NAMES['rows']
 
 
+WEAK_DATA = re.compile(r'(?:const |unsigned )*(?:char|void)(?: const)?\s*(?:\[\]|\*)?')
+
+
 def build():
     """build/registry.json: the established name and prototype of every address the verified units use."""
     seen = collections.defaultdict(list)          # va -> [(unit, decl)]
@@ -293,9 +296,14 @@ def build():
             text = defs[0][1]['text'] + ';'
         else:
             protos = collections.Counter(x['proto'] for _, x in decls if not x['differs'])
+            if kind == 'data':                       # char[] and void* say nobody looked: a real type outranks many of them
+                for t in protos:
+                    protos[t] *= 0.1 if t == 'void*' else 0.05 if WEAK_DATA.fullmatch(t) else 1
             proto = protos.most_common(1)[0][0] if protos else None
-            text = next((x['text'] for _, x in decls if x['proto'] == proto), None)
+            text = next(iter(collections.Counter(x['text'] for _, x in decls if x['proto'] == proto).most_common(1)), (None,))[0]
             named = collections.Counter(x['name'] for _, x in uses if not placeholder(x['name']))
+            if len(named) > 1:
+                del named['default_instance_']               # every message has one: <Message>_default_instance_ says whose
             name = named.most_common(1)[0][0] if named else uses[0][1]['name']
             src = 'declarations in %d unit(s)' % len({u for u, _ in decls})
         if csv_name and not placeholder(csv_name) and not defs:

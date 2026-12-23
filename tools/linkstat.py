@@ -131,7 +131,8 @@ def main():
                     k = 'function: verified, other name'
                     bad[t] += 1
             else:
-                k = 'data the unit makes itself (strings, constants)' if inside else 'data declared, defined nowhere'
+                k = 'data the unit makes itself (strings, constants)' if inside else \
+                    'data, %s, %s' % ('one name' if len(names[t - add]) == 1 else 'several names', storage(t - add))
             c[k] += 1
             ok &= k in ('function: verified, same name', 'function: runtime or library',
                         'data the unit makes itself (strings, constants)', 'data, one name, starts at zero')
