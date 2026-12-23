@@ -28,6 +28,12 @@ How it works:
   pointers to it. Not recorded yet: its definition has to declare the argument.
 - 19:55, 2r-l25r, `argument`: 0x14081BDD0 argument 1, for 0x141340DE0 (my source is byte-equal but for the `xor edx, edx`). The recorded definition declares it (`pUnused`) and never reads it. The only two calls are
   0x141340E26 in 0x141340DE0 and 0x141348473 in 0x1413483B0; both set rcx and r8 right before the call and leave rdx. No jumps, address uses or pointers to it.
+- 19:40, 2r-l23w, `tool`: branch lane23-unwind-order (44df8cc0a), tools/pgo.py `_merge_unwind`. A static's moved initialiser gives up its own unwind entry only when it lists the same saves as the entry
+  around it. The compiler lists them in another order when the block stood at the end (0x140C62870: r15 r13 r12 rsi rbx against rbx r15 r13 r12 rsi), and entries chained to a function entry with a /GS handler
+  were never compared. With the change, saves with a place of their own agree in any order (not when a register is listed twice), and entries chained to that same function entry agree. Four new cases in
+  tools/pgo_guardtest.py. All 1,315 recorded functions with a guard come out of pgo.normalise byte for byte as before. Frees 0x140C62870 (docs/handoff/lane23/waiting/140C62870.cpp).
+- 19:40, 2r-l23w, `argument`: 0x140BD3DB0 argument 3 (counted from 0), for 0x140BD4180 and 0x140BD3FD0. It reads a registry value and has RegQueryValueExA's signature, where argument 3 is the reserved
+  null. Its body writes r9 before reading it, and none of the four calls (two in each caller) sets r9.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
