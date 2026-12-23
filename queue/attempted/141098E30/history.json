@@ -9,5 +9,15 @@
   "distance": 206,
   "last_problem": "SortedArray_141098E30::SortedArray_141098E30: ours is 436 bytes, the original is 452",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:18:08Z",
+  "reason": "Not worked on beyond the C++17 form: the count is read again at the first element store in the original.",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "SortedArray_141098E30::SortedArray_141098E30: ours is 436 bytes, the original is 452"
  }
 ]

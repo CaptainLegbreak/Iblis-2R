@@ -9,3 +9,7 @@ Left over: after the fill the original re-reads the count (`cmp dword [rbx],0; j
 the path where growing failed. The sort's end pointer (`lea r10,[r11+rcx*4]; sub r10,r11; sar r10,2`) is folded when begin and end come from
 one Elements() call and is `shl; sub; add` when they come from two.
 Tried for the re-read: signed cast, int/unsigned union, bitfields, SetCount as void / bool, capacity from the flag, C-style count local.
+
+## 2r-cx7a (claude), 2026-12-23 19:18:08Z
+
+Not worked on beyond the C++17 form: the count is read again at the first element store in the original.
