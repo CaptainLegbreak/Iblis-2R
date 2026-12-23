@@ -4578,3 +4578,23 @@ More from the same evening:
   generation did (0x140840C20, the same in the recorded 0x14083F070).
 - **RapidJSON:** use the published text as it is, with its stream wrappers and `ParseResult::Set`; `if (isKey) { if (!handler.Key(..)) .. } else if (!handler.String(..)) ..`.
 
+## Sprite runs, the movie player, and second arguments nobody reads (2r-8osc, 2026-12-23, fourth)
+
+- **The D2CMP run-length blitters** (0x140CA4720 and its family) are Iblis-Codex's FastCmp.cpp bodies. Where ours keeps the old source pointer and folds `[p+7]` into the reads, test the
+  byte before moving on: `char nCode = *pSrc; if (nCode < 0) { ++pSrc; ... continue; } ++pSrc;`. The clipped ones end the run with `continue`, not with an else.
+- **`mov [rsp+10h], rdx` at entry for an argument that is never read, and a local at that same address later**: the image keeps an address-taken local in the argument's home slot. Pass the
+  argument itself where the local's address goes (0x140CA7060: the clock; 0x140CA7370: a length by reference). If the slot only takes a spill later, `void* pUnused = pUnused_p; (void)pUnused;`
+  gives the same store (0x140CA6DA0).
+- **A shared `xor al, al` before `cmp [flag], al`** and an epilogue in the middle of the function: `return false` written in each arm, not once after the if and else (0x140CA7370).
+- **A loop head tested at the top with a `jmp` back** where ours is turned round: put the first condition and its work in an inline `bool Take...()` and write `while (Take(p) && bGood)` (0x140CA7060).
+- **Registers of an inlined helper**: take its arguments by const reference (0x140CA7060).
+- **`mov [p], new` before `mov old, [p+8]` in a move assignment**: swap the counts in a helper of their own that starts with an empty loop (0x140CA7060).
+- **make_shared by hand**: a counts base class whose constructor sets both counts with plain (not volatile) stores, `!pMemory ? nullptr : new (pMemory) T`, and `if (pCount > nullptr)`
+  for each null test that stays after a write through the object (0x140CA6DA0).
+- **`lea eax, [r-1]; test eax, eax` after the last `lock xadd`**: `const long nLeft = _InterlockedExchangeAdd(...); if (nLeft - 1 == 0)`.
+- **Zeroing**: a named-field struct of 20 bytes without a pointer adds a stack cookie; the same fields inside the class don't. `memset(&nPad, 0, 20)` in the constructor gives `movups` and
+  `mov dword` from eax. The order of clearing statements in a constructor is the last thing to vary, and it was enough for 0x140CA75A0.
+- **Two libraries sit in the movie code**: mkvparser (Cluster::GetFirst, GetNext and the frame loop of libvpx's webmdec.cc are 0x140CA7370) and libvpx. Write them as published.
+- **`lea rax, [local]; cmovge rax, rdx; mov edi, [rax]`** for a minimum: hold `std::min`'s result as `const int&` and put an empty loop before it is read (0x140CA8B20, open).
+- **Which locals share a stack slot**: a helper's locals all live in one scope at the place where it is inlined. Blocks in the target itself share; locals declared at the top of it don't.
+

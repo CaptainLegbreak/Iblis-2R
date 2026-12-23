@@ -724,3 +724,7 @@ the register up, and submit.py refuses the match.
   The best sources are in queue/attempted; they can be submitted as they stand once the entries are in.
 - (2r-8osc, 2026-12-23) The owner told chat 2r-8osc today that it may hold more than 7 functions at a time, where a larger batch helps. This is for this chat only: `claim_size` stays 7
   and the chat raises the limit in its own copy of the command. The five arguments passed at 16:25 (0x1406BFF80, 0x1406C04B0, 0x1406C0930, 0x1406C0D10, 0x1406C19E0) are in the table now.
+- (2r-8osc, 2026-12-23) 0x140CA3D80 (TileProjectDestroy, source in queue/attempted): its code is equal under `tls:exe` with the PGO layout, but its unwind entries are cut elsewhere, 5 on our side and
+  3 on the original's. Two causes: the original's root entry also covers the late save of r15 (its codes list it at +0x91), and tools/pgo.py's _merge_unwind keeps the moved initialiser's entry because
+  its codes list the same three saves in another order. A tool question, like 0x1401F0DC0.
+
