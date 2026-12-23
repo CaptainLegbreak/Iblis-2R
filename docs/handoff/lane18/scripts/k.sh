@@ -1,0 +1,1 @@
+cd /home/claude/iblis-2r; for v in "$@"; do python3 contrib/know.py $v > /tmp/k_$v.txt; sed -n "/^== $v/,/^- /p" /tmp/k_$v.txt | grep -v "^- " | cut -c1-90 | awk '{printf "%s%s", $0, (NR%3==0?"\n":" | ")}'; echo; grep "^- " /tmp/k_$v.txt | cut -c1-190; done

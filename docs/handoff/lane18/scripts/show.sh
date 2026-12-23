@@ -1,0 +1,1 @@
+cd /home/claude/iblis-2r; for v in "$@"; do echo "=== $v"; mkdir -p work/$v; cp queue/attempted/$v/best.cpp work/$v/q.cpp; grep -v '^\s*$' work/$v/q.cpp | grep -v "^// Non-orig\|iblis: differs" | tail -${T:-28} | cut -c1-900; python3 /home/claude/scripts/mt.py diff $v q.cpp ${C:-3} | tail -n +3; done

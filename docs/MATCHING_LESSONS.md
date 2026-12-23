@@ -4203,3 +4203,11 @@ The bytes were equal in all of these. Fix the source before you submit, and it g
 - **A `x = x;` line, an unused local, a read of something uninitialised**: these come back even when the bytes agree.
 
 Rules, open reviews and scripts: `docs/handoff/verifier.md`.
+
+## Callables, info records and views (2r-l18v, 2026-12-23)
+
+- **A callable built on the stack with its table stored last**: base class with the bound call, the real virtual class derived from it, one class per message (0x1410F8460).
+- **A small record filled by a virtual call sits in the wrong stack slot**: a constructor with an empty body on the record moves it (0x1410F0E70).
+- **Lock, clear, unlock with swapped registers**: call EnterCriticalSection and LeaveCriticalSection directly and keep the pointer in a local; a guard class changes the registers (0x1410EBC90).
+- **A field read again right after a conditional store to it**: pass the whole string by const reference to a small inline function (0x1410E9350).
+- **`movaps xmm, mask; andps xmm, [p]`**: `_mm_and_ps(mask, pPoint[i])` with an index; a moving pointer loads the point first (0x141030010).
