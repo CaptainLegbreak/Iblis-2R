@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132AD80",
+ "target": "sub_000000014132AD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$atomic::compare_exchange_weak, String::~String, IosBase::~IosBase, OutStream::~OutStream, StringStream::~StringStream, ??_DStringStream@@QEAAXXZ, TextStream::~TextStream, operator<<, RefCount::AddUse, RefCount::Release, UTableOutput::?$Shared::?$Shared, UTableOutput::?$Shared::~?$Shared, UTableOutput::?$Shared::operator->, Row::Row, Row::~Row, UNode_14132AD80::?$Map::begin, UNode_14132AD80::?$Map::end, UNode_14132AD80::?$Iterator::?$Iterator, UNode_14132AD80::?$Iterator::?$Iterator, UNode_14132AD80::?$Iterator::SkipEmpty, UNode_14132AD80::?$Iterator::operator++, UNode_14132AD80::?$Iterator::operator!=, UNode_14132AD80::?$Iterator::operator*, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x000000014132AD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ac2acf2390983883d01c1deebeed5e5ab41eae7b43a3ae81788b5611ae1fa8c3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 11:28:04",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
