@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:50:25Z",
+  "reason": "SIMD vec3 transform (affine, then 3x3 via 0x14107CA20) whose pair loop with prefetchnta is the same shape 0x14107CA20 stopped on (2r-8hy5 notes); better taken after that loop is solved"
+ }
+]
