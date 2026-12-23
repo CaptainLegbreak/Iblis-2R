@@ -62,6 +62,10 @@ How it works:
 - 14:55, 2r-l23w (lane 23), `argument`: argument 1 (`pUnused`, declared in all recorded definitions) of nine callees, for 0x140840690 (722 bytes, equal, source in docs/handoff/lane23/waiting/140840690.cpp). Each has one
   call, all in 0x140840690: 0x140844460 (0x14084086B), 0x1408447A0 (0x140840880), 0x140844B00 (0x140840895), 0x140844E60 (0x1408408AA), 0x1408451C0 (0x1408408BF), 0x140845700 (0x1408408D4), 0x140845A50 (0x1408408ED), 0x140845E30
   (0x140840902; no recorded definition yet), 0x1408461F0 (0x140840917). Each site is `lea r9; mov; mov r8, rbp; mov rcx, rdi; call`, with rdx left from before. No jumps, address uses or pointers. Each callee writes rdx (`lea rdx, [rsp+..]`) before its first branch or read.
+- 14:57, 2r-l26c, `argument`: 0x1403EFEE0 argument 1 (MISSMODE_FillDamageParams' owner in 1.14d), for 0x1403F5550 and the other missile functions that call it. The body writes rdx (`lea rdx, [rsp+30h]`, +0x4E) before it
+  reads it or calls anything. None of the 11 calls sets rdx for it: 0x1403F567B, 0x1403F59A3, 0x1403FADC4, 0x1403FC3A7, 0x1404045FA and 0x140405474 don't touch it after the call before, and 0x1403F7E02, 0x1403F81E6,
+  0x1403F867F, 0x1403FE4A8 and 0x1403FF2C1 hold what the inlined coordinate switch left (a compared type or the path). No jumps, address uses or pointers. The callee isn't recorded yet, and its definition has to declare the argument.
+- 14:57, 2r-l26c, about my `tool` line of 14:11 (lane26-standin): it now frees 0x14045EA70, 0x14044CD20 and 0x1403F5550 too (2,247 bytes; the last also needs the argument above), so six functions with the three named there.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
