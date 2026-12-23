@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:57Z",
+  "released": "2026-12-23 21:40:55Z",
+  "reason": "one register swap for the whole function: original pGame in rbp and the hover-text pointer in rsi, ours the other way (14 bytes). Everything else equal (inlined helpers in NOTES.md). Tried references/one-member structs on each parameter, hover local, dropped buffer, lambda, automut depth 2 and 150 walks",
+  "compiles": 31,
+  "distance": 1020,
+  "last_problem": "MONSTERMODE_CleanupDeath: ours is 676 bytes, the original is 655",
+  "best": true
+ }
+]

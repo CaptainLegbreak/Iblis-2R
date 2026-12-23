@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:57Z",
+  "released": "2026-12-23 21:40:55Z",
+  "reason": "shape equal (ratio ~0.92): frame 0xE8 vs 0xD8 and other local offsets; bonus table via lea table not __ImageBase+rva; seed stores after the modulo mul. Codex operand order keeps the switch cases apart; see NOTES.md for the D2R settings struct (0x140377340) and what moved nMode into memory",
+  "compiles": 30,
+  "distance": 1004,
+  "last_problem": "MONSTERMODE_UpdateModeAttackStats: ours is 2260 bytes, the original is 2248",
+  "best": true
+ }
+]
