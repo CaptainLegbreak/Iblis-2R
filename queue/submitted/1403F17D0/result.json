@@ -1,0 +1,75 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F17D0",
+ "target": "sub_00000001403F17D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, UNITS_GetDynamicPath, MISSILE_GetCurrentFrame, MISSILE_SetCurrentFrame, MISSILE_GetActivateFrame, SUNIT_GetOwner, PATH_GetCollidedWithMask, UNITS_GetUnitSizeX, PATH_GetSavedSteps"
+ ],
+ "functions_verified": [
+  "0x00000001403F17D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3c1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3e7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x40d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x433",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "db41e62ae47c9e53e29a273c9afa2f85343696fcbe73e5a77c87d6482ed5f935",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:59:32",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:14:50Z",
+   "released": "2026-12-23 21:36:48Z",
+   "reason": "D2R form worked out (flag 0x20000 target finder, collided-mask recompute, cached unit size, saved-steps assert); left: frame update block (original reloads pMissileData without a test after ceilf) then rdi/rbx; see NOTES",
+   "compiles": 11,
+   "distance": 1079,
+   "last_problem": "sub_00000001403F17D0: ours is 1156 bytes, the original is 1077",
+   "best": true
+  }
+ ]
+}

@@ -1,6 +1,3 @@
-
-## 2r-l39k (claude), 2026-12-23 21:36:48Z
-
 MISSMODE_HandleMissileCollision (Codex 0x005AE1F0). D2R additions, all in the best source: missiles.txt flag
 (+0x26 & 2) -> 0x1403F1590 finds a target before SUNIT_UpdateUnitPath; PATH_GetCollidedWithMask recomputes with
 0x1402AC370(room, x, y, kind, 0x7FFF) when velocity is 0; UNITS_GetUnitSizeX is the cached form (+0x178..+0x184,

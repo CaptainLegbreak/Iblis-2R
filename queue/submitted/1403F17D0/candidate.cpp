@@ -1,9 +1,11 @@
 #include "D2Assert.h"
 
 #include <math.h>
+extern "C" float __cdecl ceilf(float _X);   // 0x00000001415A72F8
 
 struct D2ActiveRoomStrc;
-struct D2PathPointStrc { unsigned short X, Y; };
+struct Coord_14028D740 { unsigned short nX, nY; };
+struct D2StaticPathStrc { char pad00[0x10]; int nX, nY; };
 struct D2DynamicPathStrc
 {
     unsigned short wOffsetX, wX, wOffsetY, wY;
@@ -12,30 +14,32 @@ struct D2DynamicPathStrc
     char pad28[0x20];
     unsigned dwFlags;
     char pad4C[0xC];
-    int nCollisionType;
+    int nMissilePattern;
     char pad5C[0xC];
-    unsigned short nCollidedWithMask;
+    unsigned short nCollided;
     char pad6A[0x36];
-    int nVelocity;
+    int bCollisionValid;
     char padA4[0x15C];
-    int nSavedSteps;
-    D2PathPointStrc tSavedSteps[1];
+    int nPoints;
+    Coord_14028D740 tFirstPoint;
 };
 struct D2MissileDataStrc { char pad00[0xA]; short nActivateFrame; char pad0C[8]; float fMilliseconds; };
 struct D2UnitStrc
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
-    int dwAnimMode;
+    int mode;
     D2MissileDataStrc* pMissileData;
     char pad18[0x20];
-    D2DynamicPathStrc* pDynamicPath;
+    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
     char pad40[0xA8];
-    int dwOwnerType, dwOwnerGUID;
-    char padF0[0x38];
-    unsigned dwFlagEx;
+    int nOwnerType, nOwnerId;
+    char padF0[0x34];
+    unsigned dwFlagEx, secondaryFlags;
     char pad12C[0x4C];
-    int nCachedType, nCachedClassId, nUnitSizeX, nUnitSizeY;
+    int cachedType;
+    unsigned cachedKind;
+    int width, height;
 };
 struct D2GameStrc { char pad00[0x106]; unsigned char nVersion; };
 struct Record_1400DD730 { char pad00[0x26]; unsigned char nMissileFlags26; };
@@ -83,67 +87,98 @@ inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
 
 inline int MISSILE_GetCurrentFrame(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (pData)
-            return (int)ceilf(pData->fMilliseconds / 40.0f);
-    }
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return (int)ceilf(pData->fMilliseconds / 40.0f);
 }
 
 inline void MISSILE_SetCurrentFrame(D2UnitStrc* pUnit, int nFrame)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (pData)
-            pData->fMilliseconds = (float)(40 * nFrame);
-    }
+    if (pUnit && pUnit->dwUnitType == 3 && pUnit->pMissileData)
+        pUnit->pMissileData->fMilliseconds = (float)(40 * nFrame);
 }
 
 inline int MISSILE_GetActivateFrame(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (pData)
-            return pData->nActivateFrame;
-    }
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nActivateFrame;
 }
 
 inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    if (!pUnit || !(pUnit->dwFlagEx & 0x400))
+    if (!pUnit)
         return nullptr;
-    return sub_00000001403772D0(pGame, pUnit->dwOwnerType, pUnit->dwOwnerGUID);
+    return !(pUnit->secondaryFlags & 0x400) ? nullptr : sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
 inline unsigned short PATH_GetCollidedWithMask(D2DynamicPathStrc* pPath)
 {
-    if (!pPath->nVelocity)
-        pPath->nCollidedWithMask = sub_00000001402AC370(pPath->pRoom, pPath->wX, pPath->wY, pPath->nCollisionType, 0x7FFF);
-    return pPath->nCollidedWithMask;
+    if (!pPath->bCollisionValid)
+        pPath->nCollided = sub_00000001402AC370(pPath->pRoom, pPath->wX, pPath->wY, pPath->nMissilePattern, 0x7FFF);
+    return pPath->nCollided;
 }
 
 inline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
 {
-    if (pUnit->nCachedType != pUnit->dwUnitType || pUnit->nCachedClassId != pUnit->dwClassId)
+    if (pUnit->cachedType != pUnit->dwUnitType || pUnit->cachedKind != (unsigned)pUnit->dwClassId)
     {
-        pUnit->nCachedType = pUnit->dwUnitType;
-        pUnit->nCachedClassId = pUnit->dwClassId;
-        pUnit->nUnitSizeX = sub_000000014027E550(pUnit);
-        pUnit->nUnitSizeY = sub_000000014027E600(pUnit);
+        pUnit->cachedType = pUnit->dwUnitType;
+        pUnit->cachedKind = pUnit->dwClassId;
+        pUnit->width = sub_000000014027E550(pUnit);
+        pUnit->height = sub_000000014027E600(pUnit);
     }
-    return pUnit->nUnitSizeX;
+    return pUnit->width;
 }
 
-inline int PATH_GetSavedSteps(D2DynamicPathStrc* pPath, D2PathPointStrc** ppPoints)
+inline int PATH_GetSavedSteps(D2DynamicPathStrc* pPath, Coord_14028D740** ppPoints)
 {
     D2_ASSERT(pPath->dwFlags & 0x20000);
-    *ppPoints = pPath->tSavedSteps;
-    return pPath->nSavedSteps;
+    *ppPoints = &pPath->tFirstPoint;
+    return pPath->nPoints;
+}
+
+__forceinline int PATH_HasEnteredNewSubtile(D2DynamicPathStrc* pPath)
+{
+    if (!pPath)
+        return 0;
+    return pPath->dwFlags & 8;
+}
+
+__forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nX;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wX;
+        return 0;
+    }
+}
+
+__forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nY;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wY;
+        return 0;
+    }
 }
 
 // MISSMODE_HandleMissileCollision (Iblis-Codex 0x005AE1F0, Source/D2Game/MISSILES/MissMode.cpp).
@@ -154,7 +189,7 @@ int sub_00000001403F17D0(D2GameStrc* pGame, D2UnitStrc* pMissile)
     if (!pMissilesTxtRecord)
         return sub_0000000140404DA0(pGame, pMissile, nullptr, 1);
 
-    if (UNITS_GetDynamicPath(pMissile)->nVelocity)
+    if (UNITS_GetDynamicPath(pMissile)->bCollisionValid)
     {
         if (pMissilesTxtRecord->nMissileFlags26 & 2)
         {
@@ -167,22 +202,20 @@ int sub_00000001403F17D0(D2GameStrc* pGame, D2UnitStrc* pMissile)
             return sub_0000000140404DA0(pGame, pMissile, nullptr, 1);
     }
 
-    if (pMissile->dwUnitType != 3 || !pMissile->pMissileData)
-        return sub_0000000140404DA0(pGame, pMissile, nullptr, 1);
-
     const int nFrame = MISSILE_GetCurrentFrame(pMissile) - 1;
     MISSILE_SetCurrentFrame(pMissile, nFrame);
     if (nFrame <= 0)
         return sub_0000000140404DA0(pGame, pMissile, nullptr, 1);
 
-    const int nMode = pMissile->dwAnimMode;
+    const int nMode = pMissile->mode;
     if (!nMode)
         return 1;
 
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pMissile);
-    D2DynamicPathStrc* pPath = UNITS_GetDynamicPath(pMissile);
-    if (!pRoom || !pPath)
+    D2_ASSERT(pMissile->dwUnitType != 5);
+    if (!pRoom || !pMissile->pDynamicPath)
         return 2;
+    D2DynamicPathStrc* pPath = pMissile->pDynamicPath;
 
     const unsigned short nCollision = PATH_GetCollidedWithMask(pPath);
     if (nCollision & 5)
@@ -200,12 +233,12 @@ int sub_00000001403F17D0(D2GameStrc* pGame, D2UnitStrc* pMissile)
     tFindArg.pOwner = SUNIT_GetOwner(pGame, pMissile);
     tFindArg.pMissilesTxtRecord = pMissilesTxtRecord;
     const int nSize = UNITS_GetUnitSizeX(pMissile);
-    D2PathPointStrc* pPoints;
-    const int nPoints = PATH_GetSavedSteps(pPath, &pPoints);
-    for (int i = 0; i < nPoints; ++i)
+    Coord_14028D740* pPoints;
+    const int nCount = PATH_GetSavedSteps(pPath, &pPoints);
+    for (int i = 0; i < nCount; ++i)
     {
-        const int nX = pPoints[i].X;
-        const int nY = pPoints[i].Y;
+        const int nX = pPoints[i].nX;
+        const int nY = pPoints[i].nY;
         const unsigned short nHit = sub_00000001402AC370(pRoom, nX, nY, nSize, g_0000000141999250[nMode].nCollisionMask);
         if (nHit)
         {
