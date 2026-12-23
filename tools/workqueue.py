@@ -44,8 +44,7 @@ def attempted_dir(va):
 
 
 def history(va):
-    p = os.path.join(attempted_dir(va), 'history.json')
-    return json.load(open(p)) if os.path.exists(p) else []
+    return read_history(os.path.join(attempted_dir(va), 'history.json'))
 
 
 def best_distance(hist):
@@ -371,7 +370,7 @@ def release(va, reason, chat=None, who=None, expired_claim=False):
     d = attempted_dir(va)
     os.makedirs(d, exist_ok=True)
     hp = os.path.join(d, 'history.json')
-    hist = json.load(open(hp)) if os.path.exists(hp) else []
+    hist = read_history(hp, keep=True)
     att = dict(compiles=0, distance=None, last_problem='') if expired_claim else this_attempt(va)
     entry = dict(chat=claim.get('chat') or chat, contributor=claim.get('contributor') or who or settings()['name'],
                  claimed=claim.get('claimed', ''), released=utc_now(),
