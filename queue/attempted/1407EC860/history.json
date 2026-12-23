@@ -9,5 +9,15 @@
   "distance": 1016,
   "last_problem": "Object_1407EC860::NotifyPropertyChanged: ours is 198 bytes, the original is 214",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:57Z",
+  "reason": "198 against 214 but the flow is right as C++17 with the callbacks as small callables (operator bool, operator()). Left: the flag test is movzx, shr al,5, test al,1 in the original (ours folds it to test byte ptr,20h, also with bit-fields, a bool local, std::atomic, std::bitset), and the original tests the listener count again at the loop's entry. A std::atomic count gives that second test, but no locked write to it is known.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "Object_1407EC860::NotifyPropertyChanged: ours is 198 bytes, the original is 214"
  }
 ]
