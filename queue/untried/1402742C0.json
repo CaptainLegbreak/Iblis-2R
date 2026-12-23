@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:31:11Z",
+  "reason": "large (1.9 KB, two open callees), swapped for mid-size work"
+ }
+]
