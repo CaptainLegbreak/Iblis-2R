@@ -18,5 +18,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:15:51Z",
+  "released": "2026-12-23 05:16:10Z",
+  "reason": "whole logic is right, 1005 against 999 bytes, only the register choice differs. Original: nIndex esi, pShape r12, nStart r15, i r14, nId ebx, nLast edi, and it spills nCount, the id iterator, the flags, pNext, pContext and pSampler; ours spills nLast and nIndex instead. asmclimb from three starts stopped at 122 (0 is a match). The twin family with 140FE6070 has the same shape; its caller 140FE6850 is matched and gives the types",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FE6460: ours is 1005 bytes, the original is 999",
+  "best": true
  }
 ]

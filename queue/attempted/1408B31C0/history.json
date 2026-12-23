@@ -19,5 +19,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:15:51Z",
+  "released": "2026-12-23 05:16:10Z",
+  "reason": "exact size (952), about 196 bytes differ, same instructions and block order. The view's Begin must be __declspec(noalias) and the iterator is dereferenced inside each arm of the if/else. Left: the original spills the three parameters to frame locals (rcx at rsp+78, rdx at +60, r8 at +68) and leaves the home slots unused (r12 is saved in the 4th home), ours homes them; the shared-pointer temporary shares slot 0x30 with vMin in ours; small register swaps in the remove part and at the end; the outer loop's head isn't padded. About 900 variants tried (declaration order, scopes, by-value structs, references)",
+  "compiles": 17,
+  "distance": 1013,
+  "last_problem": "sub_00000001408B31C0+0x30: sub_00000001407C14D0 is marked 0x1407c14d0 but the original uses 0x11a73aa18. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
  }
 ]
