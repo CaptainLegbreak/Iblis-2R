@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:29:12Z",
+  "released": "2026-12-23 21:33:13Z",
+  "reason": "830 vs 863 bytes: logic and instruction shapes match (both zero fills after InsertGap come out as memsets with int loops over local pointers), but the frame is 0x150 vs 0x140: the original reuses the callback temporary's slot for the moved array and the rows' slot for InsertGap's result, and spills pDataTables to [rsp+0x40]. Tried by-value callback temporary, blocks, inline helper, placement after a block (NOTES.md).",
+  "compiles": 8,
+  "distance": 1031,
+  "last_problem": "sub_00000001402E7350: ours is 830 bytes, the original is 863",
+  "best": true
+ }
+]

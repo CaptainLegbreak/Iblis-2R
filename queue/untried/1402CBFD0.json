@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 11:00:14Z",
   "reason": "claimed by a --codex batch that only had large twice-attempted loaders left; not tried in this lane"
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:33:13Z",
+  "reason": "not started this session (its earlier notes: the field table's zero offset/link pairs merge into movdqa; template that matched for soundenviron is 0x1402CC9C0)"
  }
 ]
