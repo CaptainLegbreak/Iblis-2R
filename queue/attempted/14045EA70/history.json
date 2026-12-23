@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 14:37:53Z",
+  "released": "2026-12-23 14:54:00Z",
+  "reason": "finished source in work/, equal only with branch lane26-standin (dropped 0 of 0x1403B6880); waits on the review",
+  "compiles": 3,
+  "distance": 1028,
+  "last_problem": "sub_000000014045EA70: ours is 803 bytes, the original is 775",
+  "best": true
+ }
+]
