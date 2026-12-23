@@ -1,0 +1,2 @@
+Rebuilt from matched neighbour 140EDF570 (Sorter_140EDF570 family) with the same control flow, spans and helper call.
+Best diff: compiler hoists the nStart zero across the loop-exit test: `xor r8d, r8d` before `cmp ebx, r10d` (and around the second scan) where the original zeroes it in both arms (`xor r9d, r9d` at 0x140F1997b). That also shifts the register picks (rbx/rdi, r13/r15, pushes r12-r15).
