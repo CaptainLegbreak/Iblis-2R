@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FBF840",
+ "target": "sub_0000000140FBF840",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_140FBF840::Key_140FBF840"
+ ],
+ "functions_verified": [
+  "0x0000000140FBF840"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96a3123e80fa7bd49d3a1a1e6700c6cddf02261459a0bbd08c420236f5808ead",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:24:39",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 14:29:41",
+   "released": "2026-12-14 14:34:50",
+   "reason": "PGO block layout: type 0x1F block placed after the call",
+   "compiles": 8,
+   "distance": 40,
+   "last_problem": "sub_0000000140FBF840: 40 byte(s) differ, first at +0x39: ours 0e 83 f8 22 75 30 48 8b / original 2c 83 f8 22 75 30 48 8b",
+   "best": true
+  }
+ ]
+}
