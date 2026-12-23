@@ -83,20 +83,20 @@ skill do,11,0x000000014046D2E0,839,tried,SKILLS_SrvDo011_ChargedStrike,table
 skill do,12,0x000000014046D630,1015,tried,,table
 skill do,13,0x000000014046DA30,1004,tried,SKILLS_SrvDo013_Fend_Zeal_Fury,table
 skill do,14,0x000000014046DE20,951,verified,,table
-skill do,15,0x000000014046E1E0,1042,tried,,table
+skill do,15,0x000000014046E1E0,1042,verified,,table
 skill do,16,0x000000014046E600,832,tried,,table
 skill do,17,0x0000000140443900,511,verified,,table
-skill do,18,0x0000000140443B00,646,tried,SKILLS_SrvDo018_DefensiveBuff,table
+skill do,18,0x0000000140443B00,646,verified,SKILLS_SrvDo018_DefensiveBuff,table
 skill do,19,0x0000000140443D90,179,verified,,table
 skill do,20,0x0000000140444470,518,verified,SKILLS_SrvDo020_StaticField,table
 skill do,21,0x0000000140444680,1005,verified,,table
 skill do,22,0x0000000140444A70,309,verified,,table
 skill do,23,0x0000000140444BB0,617,verified,,table
 skill do,24,0x00000001404452B0,1060,verified,SKILLS_SrvDo024_FireWall,table
-skill do,25,0x00000001404456E0,666,tried,,table
+skill do,25,0x00000001404456E0,666,verified,,table
 skill do,26,0x0000000140445980,344,verified,,table
 skill do,27,0x0000000140445D50,191,verified,SKILLS_SrvDo027_Teleport,table
-skill do,28,0x0000000140445E10,450,tried,,table
+skill do,28,0x0000000140445E10,450,verified,,table
 skill do,29,0x0000000140445FE0,1205,verified,,table
 skill do,30,0x000000014045AF00,923,tried,,table
 skill do,31,0x000000014045D220,1484,tried,,table
@@ -125,7 +125,7 @@ skill do,53,0x0000000140450C70,639,verified,SKILLS_SrvDo053_ApplyAreaDamage,tabl
 skill do,54,0x0000000140451370,394,verified,SKILLS_SrvDo054_BladeShield,table
 skill do,55,0x000000014045DA30,217,verified,,table
 skill do,56,0x000000014045E5B0,1207,untried,,table
-skill do,57,0x000000014045EA70,775,tried,,table
+skill do,57,0x000000014045EA70,775,verified,,table
 skill do,58,0x000000014045F370,1083,untried,,table
 skill do,59,0x000000014045B670,771,verified,,table
 skill do,60,0x000000014045F7B0,1410,tried,,table
@@ -139,9 +139,9 @@ skill do,67,0x0000000140480180,1976,untried,,table
 skill do,68,0x000000014046F700,256,verified,SKILLS_SrvDo068_BasicShout,table
 skill do,69,0x000000014046F1D0,790,tried,SKILLS_SrvDo069_FindPotion,table
 skill do,70,0x000000014046F890,404,verified,,table
-skill do,71,0x000000014046FAE0,1110,untried,,table
+skill do,71,0x000000014046FAE0,1110,tried,,table
 skill do,72,0x000000014046FFD0,778,verified,,table
-skill do,73,0x0000000140481510,1028,untried,,table
+skill do,73,0x0000000140481510,1028,verified,,table
 skill do,74,0x00000001404702E0,498,verified,SKILLS_SrvDo074_DoubleThrow,table
 skill do,75,0x00000001404704E0,1308,untried,,table
 skill do,76,0x00000001404723F0,5,verified,,table
@@ -150,14 +150,14 @@ skill do,78,0x0000000140474FE0,5,verified,,table
 skill do,79,0x0000000140481CF0,1848,untried,,table
 skill do,80,0x0000000140482430,629,tried,SKILLS_SrvDo080_FistOfTheHeavens,table
 skill do,81,0x0000000140482A30,1896,untried,,table
-skill do,82,0x0000000140483520,1257,untried,,table
+skill do,82,0x0000000140483520,1257,verified,,table
 skill do,83,0x00000001404756C0,239,verified,,table
 skill do,84,0x00000001404757E0,433,verified,,table
 skill do,85,0x00000001404759A0,412,verified,,table
 skill do,86,0x0000000140475D60,487,verified,SKILLS_SrvDo086_MaggotDown,table
 skill do,87,0x0000000140475F50,629,verified,,table
 skill do,88,0x00000001404762F0,774,tried,,table
-skill do,89,0x0000000140476AA0,1760,untried,,table
+skill do,89,0x0000000140476AA0,1760,verified,,table
 skill do,90,0x0000000140477310,208,verified,,table
 skill do,91,0x0000000140477630,751,tried,,table
 skill do,92,0x0000000140477AE0,434,verified,,table
@@ -165,7 +165,7 @@ skill do,93,0x0000000140477CA0,799,tried,SKILLS_SrvDo093_GargoyleTrap,table
 skill do,94,0x0000000140477FE0,70,verified,,table
 skill do,95,0x0000000140478660,958,verified,SKILLS_SrvDo095_MonInferno,table
 skill do,96,0x0000000140478A20,704,tried,SKILLS_SrvDo096_ZakarumHeal_Bestow,table
-skill do,97,0x00000001404793B0,1092,untried,,table
+skill do,97,0x00000001404793B0,1092,tried,,table
 skill do,98,0x0000000140479800,236,verified,,table
 skill do,99,0x00000001404798F0,626,verified,,table
 skill do,100,0x0000000140479B70,765,verified,SKILLS_SrvDo100_DiabCold,table
@@ -194,7 +194,7 @@ skill do,122,0x0000000140468B10,1040,verified,SKILLS_SrvDo122_Hunger,table
 skill do,123,0x0000000140468F20,579,verified,,table
 skill do,124,0x0000000140469170,813,verified,,table
 skill do,125,0x0000000140461BD0,497,verified,,table
-skill do,126,0x0000000140462030,1250,untried,,table
+skill do,126,0x0000000140462030,1250,verified,,table
 skill do,127,0x0000000140462950,822,tried,SKILLS_SrvDo127_SuckBlood,table
 skill do,128,0x0000000140462C90,419,verified,,table
 skill do,129,0x0000000140463350,933,tried,,table
@@ -213,7 +213,7 @@ skill do,141,0x0000000140466300,245,verified,SKILLS_SrvDo141_BaalCorpseExplode,t
 skill do,142,0x00000001404510F0,629,verified,,table
 skill do,143,0x000000014044A800,318,verified,,table
 skill do,144,0x0000000140446C30,881,tried,,table
-skill do,145,0x00000001404694A0,1385,untried,,table
+skill do,145,0x00000001404694A0,1385,verified,,table
 skill do,146,0x0000000140469A10,1807,untried,,table
 skill do,147,0x0000000140465BA0,71,verified,,table
 skill do,148,0x000000014047BBC0,727,tried,,table
@@ -233,7 +233,7 @@ skill do,161,0x0000000140455B80,862,verified,,table
 skill do,162,0x0000000140456AB0,634,verified,,table
 skill do,163,0x0000000140457810,872,verified,,table
 skill do,164,0x0000000140457CE0,779,tried,,table
-skill do,165,0x0000000140458340,1198,untried,,table
+skill do,165,0x0000000140458340,1198,tried,,table
 skill do,166,0x0000000140459040,757,untried,,table
 skill do,167,0x0000000140459A50,357,verified,,table
 skill do,168,0x0000000140472250,404,verified,,table
@@ -243,7 +243,7 @@ skill do,171,0x000000014047C830,482,verified,,table
 missile do,1,0x0000000140402000,5,verified,,table
 missile do,2,0x00000001403F1DF0,272,tried,,table
 missile do,3,0x00000001403F1F00,315,tried,,table
-missile do,4,0x0000000140402880,447,untried,,table
+missile do,4,0x0000000140402880,447,tried,,table
 missile do,5,0x00000001403F2040,628,verified,,table
 missile do,6,0x00000001403F22C0,555,tried,MISSMODE_SrvDo06_MoltenBoulder_FireWallMaker,table
 missile do,7,0x00000001403F24F0,661,tried,MISSMODE_SrvDo07_GuidedArrow_BoneSpirit,table
@@ -357,20 +357,20 @@ AI,11,0x0000000140496BF0,2263,untried,AITHINK_Fn011_Baboon,good
 AI,12,0x00000001404976B0,308,tried,AITHINK_Fn012_019_Goatman_Swarm,good
 AI,13,0x0000000140497A70,1124,untried,AITHINK_Fn013_FallenShaman,good
 AI,15,0x0000000140497EE0,330,verified,AITHINK_SpecialFn015_SandMaggot,unsure
-AI,15,0x0000000140498030,1293,untried,AITHINK_Fn015_SandMaggot,good
-AI,16,0x0000000140498540,1288,untried,AITHINK_Fn016_ClawViper,unsure
+AI,15,0x0000000140498030,1293,verified,AITHINK_Fn015_SandMaggot,good
+AI,16,0x0000000140498540,1288,verified,AITHINK_Fn016_ClawViper,unsure
 AI,17,0x0000000140498F90,751,verified,AITHINK_Fn017_SandLeaper,good
-AI,18,0x0000000140499280,756,untried,AITHINK_Fn018_PantherWoman,unsure
+AI,18,0x0000000140499280,756,tried,AITHINK_Fn018_PantherWoman,unsure
 AI,20,0x0000000140499AC0,571,verified,AITHINK_Fn020_Scarab,good
 AI,22,0x0000000140499FB0,1576,untried,AITHINK_Fn022_GreaterMummy,unsure
-AI,23,0x000000014049ABC0,2998,untried,AITHINK_Fn023_Vulture,good
+AI,23,0x000000014049ABC0,2998,verified,AITHINK_Fn023_Vulture,good
 AI,24,0x000000014049B780,855,verified,AITHINK_Fn024_Mosquito,good
 AI,25,0x000000014049BB90,3706,untried,AITHINK_Fn025_Willowisp,good
-AI,26,0x000000014049CA10,1620,untried,AITHINK_Fn026_Arach,good
+AI,26,0x000000014049CA10,1620,verified,AITHINK_Fn026_Arach,good
 AI,27,0x000000014049D070,960,verified,AITHINK_Fn027_ThornHulk,good
 AI,28,0x000000014049D430,2711,tried,AITHINK_Fn028_Vampire,good
 AI,29,0x000000014049DFE0,2111,untried,AITHINK_Fn029_BatDemon,good
-AI,30,0x000000014049E820,1363,untried,AITHINK_Fn030_Fetish,good
+AI,30,0x000000014049E820,1363,tried,AITHINK_Fn030_Fetish,good
 AI,33,0x000000014049EFC0,711,untried,AITHINK_Fn033_HellMeteor,unsure
 AI,35,0x000000014049F290,1398,untried,AITHINK_Fn035_CorruptArcher,good
 AI,36,0x000000014049F810,1150,untried,AITHINK_Fn036_CorruptLancer,good
@@ -381,30 +381,30 @@ AI,40,0x00000001404A0310,389,verified,AITHINK_Fn040_MaggotEgg,good
 AI,43,0x00000001404A04C0,633,verified,AITHINK_Fn043_FoulCrowNest,good
 AI,44,0x00000001404A0740,789,verified,AITHINK_Fn044_Duriel,good
 AI,45,0x00000001404A0A60,642,verified,AITHINK_Fn045_Sarcophagus,good
-AI,46,0x00000001404A0CF0,494,untried,AITHINK_Fn046_ElementalBeast,good
+AI,46,0x00000001404A0CF0,494,tried,AITHINK_Fn046_ElementalBeast,good
 AI,47,0x00000001404A0EE0,556,verified,AITHINK_Fn047_FlyingScimitar,good
-AI,48,0x00000001404A1110,1807,untried,AITHINK_Fn048_ZakarumZealot,good
+AI,48,0x00000001404A1110,1807,verified,AITHINK_Fn048_ZakarumZealot,good
 AI,49,0x00000001404A19D0,1665,untried,AITHINK_Fn049_ZakarumPriest,good
-AI,50,0x00000001404A2390,2318,untried,AITHINK_Fn050_Mephisto,good
-AI,51,0x00000001404A30D0,2420,untried,AITHINK_Fn051_Diablo,good
+AI,50,0x00000001404A2390,2318,tried,AITHINK_Fn050_Mephisto,good
+AI,146,0x00000001404A30D0,2420,untried,AITHINK_Fn146_UberMephisto,unsure
 AI,52,0x00000001404A3B80,1559,untried,AITHINK_Fn052_FrogDemon,good
-AI,53,0x00000001404A41A0,1718,untried,AITHINK_Fn053_Summoner,good
+AI,53,0x00000001404A41A0,1718,tried,AITHINK_Fn053_Summoner,good
 AI,55,0x00000001404A4860,979,verified,AITHINK_Fn055_Izual,good
-AI,57,0x00000001404A4C40,1091,untried,AITHINK_Fn057_TentacleHead,unsure
-AI,59,0x00000001404A5090,1312,untried,AITHINK_Fn059_BloodRaven,unsure
-AI,60,0x00000001404A55B0,939,untried,AITHINK_Fn060_GoodNpcRanged,unsure
+AI,57,0x00000001404A4C40,1091,verified,AITHINK_Fn057_TentacleHead,unsure
+AI,,0x00000001404A5090,1312,verified,,not placed
+AI,,0x00000001404A55B0,939,verified,,not placed
 AI,63,0x00000001404A5960,719,verified,AITHINK_Fn063_GargoyleTrap,good
-AI,64,0x00000001404A5C30,1071,untried,AITHINK_Fn064_SkeletonMage,good
+AI,64,0x00000001404A5C30,1071,verified,AITHINK_Fn064_SkeletonMage,good
 AI,65,0x00000001404A6390,1304,untried,AITHINK_Fn065_FetishShaman,good
 AI,66,0x00000001404A68B0,530,verified,AITHINK_Fn066_SandMaggotQueen,good
-AI,68,0x00000001404A6D10,1163,untried,AITHINK_Fn068_VileMother,good
+AI,68,0x00000001404A6D10,1163,verified,AITHINK_Fn068_VileMother,good
 AI,69,0x00000001404A71A0,359,tried,AITHINK_Fn069_VileDog,good
 AI,70,0x00000001404A7310,1550,untried,AITHINK_Fn070_FingerMage,good
 AI,71,0x00000001404A7A90,2005,untried,AITHINK_Fn071_Regurgitator,good
 AI,72,0x00000001404A8270,346,tried,AITHINK_Fn072_DoomKnight,good
 AI,73,0x00000001404A83D0,897,verified,AITHINK_Fn073_AbyssKnight,good
-AI,74,0x00000001404A8910,1542,untried,AITHINK_Fn074_OblivionKnight,good
-AI,75,0x00000001404A8F20,392,untried,AITHINK_Fn075_QuillMother,good
+AI,74,0x00000001404A8910,1542,verified,AITHINK_Fn074_OblivionKnight,good
+AI,75,0x00000001404A8F20,392,tried,AITHINK_Fn075_QuillMother,good
 AI,76,0x00000001404A90B0,1055,verified,AITHINK_Fn076_EvilHole,good
 AI,77,0x00000001404A94D0,402,verified,AITHINK_Fn077_TrapMissile,good
 AI,78,0x00000001404A9750,492,verified,AITHINK_Fn078_TrapRightArrow,good
@@ -413,19 +413,19 @@ AI,80,0x00000001404A9B60,399,verified,AITHINK_Fn080_092_TrapPoison_TrapNova,good
 AI,82,0x00000001404A9DF0,893,untried,AITHINK_Fn082_InvisoSpawner,good
 AI,83,0x00000001404AA170,525,verified,AITHINK_Fn083_MosquitoNest,good
 AI,84,0x00000001404AA3E0,88,verified,AITHINK_Fn084_BoneWall,unsure
-AI,85,0x00000001404AA540,2198,untried,AITHINK_Fn085_HighPriest,good
+AI,85,0x00000001404AA540,2198,verified,AITHINK_Fn085_HighPriest,good
 AI,92,0x00000001404AADE0,933,untried,AITHINK_Fn092_TrapNova,unsure
 AI,93,0x00000001404AB640,314,verified,AITHINK_Fn093_ArcaneTower,unsure
 AI,95,0x00000001404AB780,800,verified,AITHINK_Fn095_PantherJavelin,good
 AI,96,0x00000001404ABAA0,1484,untried,AITHINK_Fn096_FetishBlowgun,good
 AI,108,0x00000001404AC070,624,verified,AITHINK_Fn108_SpiritWolf,good
 AI,113,0x00000001404AC690,308,verified,AITHINK_Fn113_SiegeTower,good
-AI,115,0x00000001404AC7D0,844,untried,AITHINK_Fn115_SiegeBeast,good
-AI,116,0x00000001404ACB20,747,untried,AITHINK_Fn116_Minion,good
+AI,115,0x00000001404AC7D0,844,verified,AITHINK_Fn115_SiegeBeast,good
+AI,116,0x00000001404ACB20,747,tried,AITHINK_Fn116_Minion,good
 AI,117,0x00000001404ACE10,327,verified,AITHINK_Fn117_SuicideMinion,unsure
-AI,118,0x00000001404ACF60,1083,untried,AITHINK_Fn118_Succubus,good
-AI,119,0x00000001404AD3A0,1599,untried,AITHINK_Fn119_SuccubusWitch,good
-AI,120,0x00000001404ADDC0,1693,untried,AITHINK_Fn120_Overseer,good
+AI,118,0x00000001404ACF60,1083,tried,AITHINK_Fn118_Succubus,good
+AI,119,0x00000001404AD3A0,1599,verified,AITHINK_Fn119_SuccubusWitch,good
+AI,120,0x00000001404ADDC0,1693,verified,AITHINK_Fn120_Overseer,good
 AI,121,0x00000001404AE540,304,verified,AITHINK_Fn121_MinionSpawner,good
 AI,122,0x00000001404AEC40,1986,untried,AITHINK_Fn122_Imp,good
 AI,123,0x00000001404AF410,196,verified,AITHINK_Fn123_Catapult,good
@@ -440,8 +440,8 @@ AI,139,0x00000001404B4350,502,verified,AITHINK_Fn139_BaalTentacle,unsure
 AI,140,0x00000001404B66F0,950,untried,AITHINK_Fn140_BaalCrabClone,unsure
 AI,142,0x00000001404B6B20,1056,untried,AITHINK_Fn142_ClawViperEx,unsure
 AI,144,0x00000001404B7880,726,verified,AITHINK_Fn144_UberIzual,good
-AI,,0x000000014048F010,1133,untried,,not placed
-AI,,0x000000014048F8D0,877,untried,,not placed
+AI,,0x000000014048F010,1133,verified,,not placed
+AI,,0x000000014048F8D0,877,tried,,not placed
 AI,,0x000000014048FD90,916,verified,,not placed
 AI,,0x0000000140490130,514,tried,,not placed
 AI,,0x0000000140490950,2499,untried,,not placed
@@ -456,7 +456,7 @@ AI,,0x0000000140494BE0,625,tried,,not placed
 AI,,0x0000000140494E60,438,untried,,not placed
 AI,,0x0000000140495020,513,verified,,not placed
 AI,,0x00000001404974D0,480,tried,,not placed
-AI,,0x0000000140498A50,1334,untried,,not placed
+AI,,0x0000000140498A50,1334,verified,,not placed
 AI,,0x0000000140499580,1344,untried,,not placed
 AI,,0x000000014049DED0,259,verified,,not placed
 AI,,0x000000014049ED80,564,tried,,not placed
@@ -475,6 +475,6 @@ AI,,0x00000001404B4560,2545,untried,,not placed
 AI,,0x00000001404B5ED0,1746,untried,,not placed
 AI,,0x00000001404B6AB0,99,verified,,not placed
 AI,,0x00000001404B7110,1084,untried,,not placed
-AI,,0x00000001404B7550,801,untried,,not placed
+AI,60,0x00000001404B7550,801,verified,AITHINK_Fn060_GoodNpcRanged,good
 AI,,0x00000001404BD8C0,782,untried,,not placed
 AI,,0x00000001404BDBD0,933,untried,,not placed

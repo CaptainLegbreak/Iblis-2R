@@ -6,10 +6,10 @@
 | Table | Address | Entries | Verified | Tried | Untried | KB open |
 |---|---|---:|---:|---:|---:|---:|
 | Skill start (`srvstfunc`) | 0x14164C710 | 70 | 53 | 13 | 4 | 13 |
-| Skill do (`srvdofunc`) | 0x14164C9F0 | 171 | 95 | 49 | 27 | 75 |
-| Missile do (`pSrvDoFunc`) | 0x14164D980 | 45 | 12 | 28 | 5 | 20 |
+| Skill do (`srvdofunc`) | 0x14164C9F0 | 171 | 105 | 47 | 19 | 65 |
+| Missile do (`pSrvDoFunc`) | 0x14164D980 | 45 | 12 | 29 | 4 | 22 |
 | Missile hit (`pSrvHitFunc`) | 0x14164DB40 | 60 | 34 | 17 | 9 | 19 |
-| Monster AI | see below | 133 listed | 50 | 14 | 69 | 101 |
+| Monster AI | see below | 133 listed | 68 | 23 | 42 | 77 |
 
 Function *n* is at table + 8 × *n*. `basis` is `table` for these four: the number is certain, the name comes from the verified or
 best source and may be missing. Some functions fill two numbers (skill do 95 and 152, 24 and 40 in the missile table).
@@ -22,13 +22,18 @@ matched to Iblis-Codex's by that order, by which monstats settings (`aip1` to `a
 earlier attempts had noted served as fixed points.
 
 - `good` (71): settings and constants fit, or an earlier source names the same AI.
-- `unsure` (24): placed by order alone or with a poor fit. Check before using the name.
-- `not placed` (38): in the same range, with no 1.14d AI assigned. Some are new in D2R, some are idle or town AIs.
+- `unsure` (23): placed by order alone or with a poor fit. Check before using the name.
+- `not placed` (39): in the same range, with no 1.14d AI assigned. Some are new in D2R, some are idle or town AIs.
 
 The range before 0x14048F000 (28 more functions) isn't listed. An AI that other code also calls is missing from the search:
 Andariel, Npc, NecroPet and the Uber versions, among others.
 
 Read and confirmed by hand: Vampire (0x14049D430) keeps 1.14d's 75 and 33 % life marks; AbyssKnight (0x1404A83D0) reads its
 life, then `aip1`, then `aip2`. Both get the life from 0x140281450, 1.14d's `UNITS_GetCurrentLifePercentage`.
+
+Corrected after reading the code (2026-12-23, 2r-ai7z): 0x1404A5090 isn't BloodRaven and 0x1404A55B0 isn't GoodNpcRanged. Both are AIs of a
+monster with two forms (skill 1 when it appears, skill 2 on itself when a fight is near, timed by `aip3` and `aip4`); the first has an owner and dies
+with it. GoodNpcRanged is 0x1404B7550, which also takes a skill and an attack from `aip2` and `aip3`. 0x1404A30D0 isn't Diablo: its body is
+Mephisto's (0x1404A2390) with a search for others in front, probably UberMephisto, whose 1.14d body Iblis-Codex doesn't have.
 
 To work one: `claim.py --va <VA>`, with the Codex body of the named AI beside the brief.

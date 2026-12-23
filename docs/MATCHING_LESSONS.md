@@ -4751,3 +4751,15 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   `SetElapsed(u, Remaining(u))` through a `MissileData(u)` helper, and no `#pragma function(ceilf)` (it stops the jump threading)
   matched 0x14011F9C0 and 0x1401194D0 from older releases. 0x140130B20's body is inlined at the first failure of the split-missile
   functions and called at the later ones (0x14012EA30).
+
+## Monster AIs, second part (2r-ai7z, 2026-12-23)
+
+- **A skill id tested as a word and read again on one path** (`movzx ecx,w; test cx,cx; js; ... movzx ecx,w; movzx r8d,b; movsx r9d,cx`): two calls in an if / else-if chain that share what
+  follows. `int bUsed = 1; if (near) UseSkill(i); else if (roll) UseSkill(i); else bUsed = 0; if (bUsed) {...}`. One condition with `||`, or two full copies, keeps the id as an int
+  (0x1404A5090, 0x1404A55B0, both equal).
+- **Two "idle 10" ends that the original has once** and ours lays out twice: a `goto` to the last one from the inner block (0x1404B7550, equal).
+- **`mov eax,esi; cmp rax,rbp; cmovne esi,eax` on the null path of a target getter**: `if (!pPath) pTarget = nullptr; else pTarget = pPath->pTargetUnit; if (pTarget == pUnit) return nullptr;
+  return pTarget;` (0x1404A5090).
+- **A mode read once** (`mov r9d,[rax+0Ch]` used far below) is a local of its own; the type of the difficulty (byte, int, 64-bit) changes registers everywhere, so try all three before
+  anything else (0x1404A55B0 needs the byte and rolls through the unit).
+- **nDifficulty in ecx**: no solved AI has it. 0x1404A8F20, 0x1404A0CF0, 0x140497A70, 0x1404A7A90, 0x1404B2A20 and 0x140492DD0 do, so they probably wait for one cause.
