@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CC6DF0",
+ "target": "sub_0000000140CC6DF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, String_140035890::String_140035890, String_140035890::~String_140035890, Localize, STATES_CheckState, SetDisabled, SetText, HasState"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x000000014066E0F0",
+  "0x0000000140CC6DF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x35f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x385",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3ab",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "707626e7495c7de2c53917aff79dc6fb350872e6b0fa5d846f1ab974b9001030",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:48:36",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": []
+}
