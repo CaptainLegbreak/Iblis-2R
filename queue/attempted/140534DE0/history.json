@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:55:47Z",
+  "released": "2026-12-23 02:33:19Z",
+  "reason": "Copy assignment of an array of 12-byte elements {u64, int} (pack 4, copied member by member, which gives the general registers). Same size, 30 bytes differ, registers only: the original has the range's end in rcx/r9 and the element in rax, ours the other way round. Two of the 'data + size' expressions go through a small inline helper (g3); all 32 combinations, C++14/17, loop forms, walk and asmclimb tried.",
+  "compiles": 8,
+  "distance": 30,
+  "last_problem": "Array_140534DE0::operator=: 30 byte(s) differ, first at +0x37: ours 04 80 4c 3b c0 74 21 66 / original 0c 80 4c 3b c1 74 21 66",
+  "best": true
+ }
+]
