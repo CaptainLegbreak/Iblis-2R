@@ -10844,6 +10844,7 @@ struct Key_140B5CCD0;
 struct Key_140B62170;
 struct Key_140B66580;
 struct Key_140B69D80;
+struct Key_140B6E250;
 struct Key_140B93870;
 struct Key_140C12500;
 struct Key_140C17C70;
@@ -18109,6 +18110,7 @@ struct PageOwner_140A2B2E0;
 struct Page_140A20FD0;
 struct Page_140A2B2E0;
 struct Page_140B6DE70;
+struct Page_140B6FC70;
 struct Page_140BC7C00;
 struct Pages_1408B7750;
 struct Pair;
@@ -22646,6 +22648,7 @@ struct Slot_140B20340;
 struct Slot_140B54400;
 struct Slot_140B5C040;
 struct Slot_140B6DE70;
+struct Slot_140B6FC70;
 struct Slot_140C0AB40;
 struct Slot_140C16910;
 struct Slot_140C16980;
@@ -99347,6 +99350,11 @@ struct Key_140B69D80
     unsigned char nSubKey;                           // +0x08  0x0000000140B69D80
 };
 
+struct Key_140B6E250
+{
+    unsigned char aKey[9];                           // +0x00  0x0000000140B6FC70
+};
+
 struct Key_140B93870
 {
     long long nHigh;                                 // +0x00  0x0000000140B93870
@@ -156048,6 +156056,24 @@ struct Page_140B6DE70
     Slot_140B6DE70 aSlots[21];                       // +0x00  0x0000000140B6DE70
 };
 
+struct Update_140B73FC0
+{
+    unsigned char aKey[9];                           // +0x00  0x0000000140B6FC70
+    unsigned char aOffset[5];                        // +0x09  0x0000000140B73FC0
+    unsigned int nSize;                              // +0x0E  0x0000000140B73FC0
+};
+
+struct Slot_140B6FC70
+{
+    unsigned int nCheck;                             // +0x00  0x0000000140B6FC70
+    Update_140B73FC0 tUpdate;                        // +0x04  0x0000000140B6FC70
+};
+
+struct Page_140B6FC70
+{
+    Slot_140B6FC70 aSlots[21];                       // +0x00  0x0000000140B6FC70
+};
+
 struct Page_140BC7C00
 {
     Page_140BC7C00* pNext;                           // +0x00  0x0000000140BC7C00
@@ -185002,7 +185028,7 @@ struct Span_140B5CCD0
 
 struct Span_140B73FC0
 {
-    char _unk0x00[0x9];
+    unsigned char aKey[9];                           // +0x00  0x0000000140B6FC70
     unsigned char aOffset[5];                        // +0x09  0x0000000140B73FC0
     unsigned char aSize[4];                          // +0x0E  0x0000000140B73FC0
 };
@@ -203290,13 +203316,6 @@ struct Unpacked_140A431E0
     unsigned int bFlag;                              // +0x08  0x0000000140A431E0
     unsigned int nValue;                             // +0x0C  0x0000000140A431E0
     unsigned int nCount;                             // +0x10  0x0000000140A431E0
-};
-
-struct Update_140B73FC0
-{
-    char _unk0x00[0x9];
-    unsigned char aOffset[5];                        // +0x09  0x0000000140B73FC0
-    unsigned int nSize;                              // +0x0E  0x0000000140B73FC0
 };
 
 struct Update_14136F460

@@ -48,9 +48,8 @@ void sub_000000014081DA30(Connection_14081D490* pThis, int nParam, void* pParam1
 
 // Constructor: clears the members, sets up both locks, the empty list and the member at 0x110, initialises from
 // the parameters, then marks 0x18 unset.
-// The fifth parameter is never read: both callers (0x14081D5F0, 0x14081D670) keep a stack slot for it and set nothing.
 // 0x000000014081D6F0
-Connection_14081D490* sub_000000014081D6F0(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2, void* pUnused)
+Connection_14081D490* sub_000000014081D6F0(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2)
 {
     pThis->pVtbl = g_0000000141758760;
     pThis->n08 = 0;

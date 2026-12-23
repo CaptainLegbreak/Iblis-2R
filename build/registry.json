@@ -9777,7 +9777,7 @@
 "0x0000000141788AB8": {
 "name": "g_0000000141788AB8",
 "proto": "char[]",
-"source": "declarations in 2070 unit(s)",
+"source": "declarations in 2071 unit(s)",
 "text": "extern const char g_0000000141788AB8[];"
 },
 "0x0000000141788BA8": {
@@ -65145,13 +65145,13 @@
 "0x0000000141F2E6B8": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 2097 unit(s)",
+"source": "declarations in 2098 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141F2E780": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 2097 unit(s)",
+"source": "declarations in 2098 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141F2E788": {
@@ -157517,7 +157517,7 @@
 "0x00000001406DC3E0": {
 "name": "sub_00000001406DC3E0",
 "proto": "IAllocator_14053D7B0*()",
-"source": "declarations in 532 unit(s)",
+"source": "declarations in 533 unit(s)",
 "text": "IAllocator_14053D7B0* sub_00000001406DC3E0();"
 },
 "0x00000001406DC480": {
@@ -171850,9 +171850,9 @@
 },
 "0x000000014081D6F0": {
 "name": "sub_000000014081D6F0",
-"proto": "Connection_14081D490*(Connection_14081D490*,int,void*,void*)",
+"proto": "Connection_14081D490*(Connection_14081D490*,int,void*,void*,void*)",
 "source": "definition in 0x000000014081D6F0",
-"text": "Connection_14081D490* sub_000000014081D6F0(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2);"
+"text": "Connection_14081D490* sub_000000014081D6F0(Connection_14081D490* pThis, int nParam, void* pParam1, void* pParam2, void* pUnused);"
 },
 "0x000000014081D7C0": {
 "name": "~Object_14081D590",
@@ -204055,6 +204055,12 @@
 "proto": "int(KeyTable_140B6F420*)",
 "source": "declarations in 1 unit(s)",
 "text": "int sub_0000000140B6F8E0(KeyTable_140B6F420* pThis);"
+},
+"0x0000000140B6FC70": {
+"name": "Index_140B6E250::sub_0000000140B6FC70",
+"proto": "void(Key_140B6E250 const*,KeyState_140B73FC0*,unsigned int*,unsigned int*)",
+"source": "definition in 0x0000000140B6FC70",
+"text": "void Index_140B6E250::sub_0000000140B6FC70(const Key_140B6E250* pKey, KeyState_140B73FC0* pState, unsigned int* pPage, unsigned int* pSlot);"
 },
 "0x0000000140B70020": {
 "name": "sub_0000000140B70020",

@@ -134045,6 +134045,14 @@
 "0x0000000140B69D80"
 ]
 },
+"Key_140B6E250": {
+"aKey": [
+0,
+9,
+"unsigned char aKey[9];",
+"0x0000000140B6FC70"
+]
+},
 "Key_140B93870": {
 "nHigh": [
 0,
@@ -257161,6 +257169,14 @@
 "0x0000000140B6DE70"
 ]
 },
+"Page_140B6FC70": {
+"aSlots": [
+0,
+504,
+"Slot_140B6FC70 aSlots[21];",
+"0x0000000140B6FC70"
+]
+},
 "Page_140BC7C00": {
 "bFull": [
 36,
@@ -313931,6 +313947,20 @@
 "0x0000000140B6DE70"
 ]
 },
+"Slot_140B6FC70": {
+"nCheck": [
+0,
+4,
+"unsigned int nCheck;",
+"0x0000000140B6FC70"
+],
+"tUpdate": [
+4,
+19,
+"Update_140B73FC0 tUpdate;",
+"0x0000000140B6FC70"
+]
+},
 "Slot_140C0AB40": {
 "bConstructed": [
 3496,
@@ -320768,6 +320798,12 @@
 ]
 },
 "Span_140B73FC0": {
+"aKey": [
+0,
+9,
+"unsigned char aKey[9];",
+"0x0000000140B6FC70"
+],
 "aOffset": [
 9,
 5,
@@ -364038,6 +364074,12 @@
 ]
 },
 "Update_140B73FC0": {
+"aKey": [
+0,
+9,
+"unsigned char aKey[9];",
+"0x0000000140B6FC70"
+],
 "aOffset": [
 9,
 5,
