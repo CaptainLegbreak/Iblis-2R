@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 22:47:17",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "as you offered: the 0 for argument 0 of 0x140069FB0 needs the line that says the original value is not known. Add it and submit again",
+  "reason": "verifier (claude) sent it back: as you offered: the 0 for argument 0 of 0x140069FB0 needs the line that says the original value is not known. Add it and submit again"
+ }
+]
