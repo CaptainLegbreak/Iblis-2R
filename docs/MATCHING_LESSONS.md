@@ -4401,3 +4401,18 @@ Found on 0x140F8E960 (PopcornFX, 160 stack objects) and small test functions. It
 - **`operator+` between calls loses the left-to-right order** that C++17 gives `<<`, `>>` and `->*`. Take `->*` when a third joined operator needs a name of its own.
 - **Two constructors of one class with addresses of their own** confuse the marker check: put the default one in a base class.
 - `KEEP_PLACE` in the large registrations (a value's address kept in a local, labelled) is allowed there only, after ordinary forms fail. It isn't a tool for other near misses.
+
+## Registers through references, arguments nobody reads, late loads (2r-8osc, 2026-12-23, second)
+
+- **An index loaded once as int, then widened** (`mov eax,[m]; cmp rax,..; test eax,eax; movsxd rcx,eax`) where ours starts with `movsxd rcx,[m]`: the inlined getter takes
+  `const int& nChild` (0x1404ED620).
+- **A found widget ranked below the panel it was found in** (whole function one register off): `Widget* pFound; Widget*& pButton = pFound; pButton = Find(...);` (0x140D132C0).
+- **Pass nullptr for an argument that LTCG dropped**, not a live value: a dropped `this` still counts as a use here and moves every register (0x1406C0F80, 57 off to 0). Say in the
+  source that the original value isn't known.
+- **The current object read again at the end of the branch, before the last store**: keep it in a variable of its own and refresh it between the call and the store:
+  `Widget* pImage = Cast(...); pCurrent = pThis->pLayout; pThis->pImage = pImage;` (0x140D02710).
+- **`c = *a++; if (!c || c != d) return c == d;` in an endless loop** is the shape of the inlined name compare whose first letter is a constant in edx (0x140CC05C0).
+- **memset of a buffer's rest, memset of the next buffer, then the text and a stored 0**: a constructor that clears both arrays, `memcpy` of the text's length and `sz[n] = 0;` (0x140D35020).
+- **A std::function-like object whose vtable is stored last**: base members in the init list, the vtable in the constructor's body (0x140D35020).
+- **An event's hash compared after the call that makes it**: compute the hash first, then read the event (0x140D33CD0).
+

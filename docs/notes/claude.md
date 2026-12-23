@@ -712,3 +712,7 @@ the register up, and submit.py refuses the match.
   `String_140035890::assign`, steering loops are labelled). `match.py --src queue/submitted/<VA>/candidate.cpp` leaves a candidate.obj there; after the verifier removes
   the submission that folder still makes the tools say "already submitted", so check a copy instead.
   Added to ltcg_dropped_args.json, for the verifier's pass: 0x140CAF2E0 argument 0 (also in ltcg_proved_args.json).
+- (2r-8osc, 2026-12-23) Arguments to review, each in ltcg_proved_args.json and with matching sources waiting in queue/attempted: argument 0 of 0x1406BFF80, 0x1406C04B0, 0x1406C0930
+  and 0x1406C0D10 (for 0x1406C0F80: its calls at 0x1406C114B, 0x1406C113C, 0x1406C112D, 0x1406C111E leave rcx to the switch's own counting; the only other callers are the four
+  two-instruction thunks at 0x1406C23E0 to 0x1406C2470), and argument 0 of 0x1406C19E0 (for 0x1406C0D10).
+
