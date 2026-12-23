@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:56:56Z",
+  "reason": "Rcv0x41_Resurrect; Codex draft does not compile (SERVER_SendPacketToClient and ClientRemoveFromGame prototypes); 1172 B against 438 B in 1.14d, much inlined"
+ }
+]

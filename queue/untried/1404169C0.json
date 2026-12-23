@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "time": "2026-12-23 22:56:56Z",
+  "reason": "PARTYSCREEN_ToggleHostile is rewritten in D2R (returns bool, level checks via stat 12 inlined, party callbacks passed to 0x14037E200, packet 0x5A sent inline, 0x140415D50 event with 3 or 4); Codex draft 620 B against 1185 B"
+ }
+]
