@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132A1B0",
+ "target": "Owner_14132A1B0::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Debug_14132A1B0::Check, CheckThread_14132A1B0"
+ ],
+ "functions_verified": [
+  "0x000000014132A1B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e38b1bd5702cb306d2a9c3b910f9771474444234a3bbe4235515311cf8e786b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:34:02",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:24:54",
+   "released": "2026-12-12 22:27:45",
+   "reason": "original loads the debug global into rax and tests it after mov rbx,rcx; plain global gives cmp [g],0, volatile gives the load but before mov rbx,rcx; tried result sizes, inline helpers, reference local",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "Owner_14132A1B0::Add+0xd: g_0000000141EBD620 is marked 0x141ebd620 but the original uses 0x19d382d09",
+   "best": true
+  }
+ ]
+}
