@@ -3897,3 +3897,16 @@ The family: 0x1410230E0, 0x141023510, 0x141022880, 0x141022CB0, 0x141023F10, 0x1
 - **Point helpers**: `Point r(*this); r.x += t.x; r.y += t.y; return r;` with member-wise copy and assignment under C++17 gives the interleaved loads
   (x, shift.x, shift.y, y) that plain int code never gives. A frame number assigned and stored in both arms of an if (`nFrame = a; cur = nFrame;`) gives the
   store before the next expression; stored once after a `?:` it comes one instruction later.
+
+## 2026-12-22, chat 2r-8osc: element swaps, flags cleared in pairs, string constructors with two branches
+
+- **A 12-byte element swapped field by field into the stack but copied back in blocks** (0x1403A9040): a member-wise copy constructor with the default assignment.
+- **Two flags cleared by one word store that later loads are not moved over** (0x140433400): `bool ab[2]` cleared in a loop. The time test
+  `cmp rcx,rax; jae` is `time + K < GetTime()` with GetTime `__forceinline`.
+- **A lookup whose index is worked out before a byte is read** (0x140420E70): the act lookup in an inline helper of its own with the index in a local, and
+  the version byte in a const local before the next call, under C++17.
+- **String constructors with an empty and a non-empty branch, each with its own reserve call** (0x1404DB7A0): write both branches out, the length as
+  `n = 0; if (*sz) n = strlen(sz);`. A choice between two colours goes through a pointer local.
+- **Parameters fetched in a helper that returns its string by value** (0x1404EC8F0, two registers short): one `||` expression keeps the per-branch tests;
+  separate ifs merge them.
+- **An early `return 0` instead of a nested if**, and an event array member with its own constructor plus `= {}` (0x14039C890, two instructions short).
