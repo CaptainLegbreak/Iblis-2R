@@ -145,3 +145,12 @@ How it works:
   initialiser, second assert, first assert). When the same unit makes the compiler put the initialisers inline by itself (the allocator's static written as a plain function and also used by the strings'
   destructors), the asserts are back in source order. So after two or more initialisers moved, the remaining cold blocks should be tried in the reverse order as well. One thing speaks against it:
   tools/pgodiag.py's profile build of this unit has the initialisers inline and the asserts still reversed.
+- 21:05, 2r-l24p, `tool`: 7beb1dacbd on lane24-left-out (on 0005560685). tools/regargs.py, match.py's last attempt: a dropped register argument of the reviewed table is left out of the call. Our
+  setup of it goes, but the instruction still moves the code around it, and no constant helps. As stackargs.py does for the stack, the pass compiles a copy of the unit in which the callee is declared and called
+  without that parameter; the later arguments' own setups then get the registers they have in the original (rdx to r8 and so on). Nothing else may use those registers between the setup and the call, no
+  instruction changes its place, and the source keeps its honest call. Refused: an argument that isn't in the table, a later argument that would have to go to the stack, a callee with a body in the unit, a
+  shared or doubled setup, a branch target in between. It changes what counts as a match, so it needs the owner's yes. Test: tools/regargs_test.py (wrong or swapped arguments, a missing or other table entry,
+  made-up code with a register in other use). 424 recorded functions that use the dropped-argument passes (every one with a stack argument or a stand-in, 350 others) stay byte-equal; 45 random byte changes each to
+  0x14117F6F0, 0x1412931B0, 0x1404E3260 and 0x14023CDA0 in the image were refused. Frees 16 functions, 34,993 bytes: 0x140F54B60 and 0x140FAB830 (lane 20; names still to be put right), 0x14117F6F0,
+  0x1404E3260 (with 0 for its argument), 0x1402CD800, 0x1412208F0, 0x14121DCD0, 0x1405C6CC0, 0x1408C8F70, 0x1405C7900, 0x1405C8680, 0x1412931B0, 0x140143210, 0x1403D9690, 0x14023CDA0, 0x140994D00. It has no
+  conflict with lane24-joint-slots; after both are merged, regargs' call of homeslot.normalise in match.py should pass homeslot.argument_slots() like the others.
