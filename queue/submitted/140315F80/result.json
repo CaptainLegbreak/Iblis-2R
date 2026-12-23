@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140315F80",
+ "target": "PLRSAVE_ReadHotkeySection",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENTS_SetSkillHotKey, UNITS_SetSwitchLeftSkill, UNITS_SetSwitchRightSkill, SUNIT_GetClientFromPlayer"
+ ],
+ "functions_verified": [
+  "0x0000000140315F80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x286",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ac074e494ac023dc6004e41c93dc27dc6598a55839ea1aa4627238000a2ba4c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:29:48",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": []
+}
