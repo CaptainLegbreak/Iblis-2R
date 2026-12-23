@@ -131,8 +131,8 @@ struct Record_14006CAE0
 Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 void sub_0000000140281150(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140281150
 // iblis: differs the same objects under the type names this unit uses
-int sub_0000000140256210(D2UnitStrc* pUnit);   // 0x0000000140256210
-void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
 struct StatRecord;
 StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
 int sub_0000000140250F10(D2StatListStrc* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
@@ -365,8 +365,8 @@ int sub_000000014046E1E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     if (!pSkillsTxt)
         return 0;
     int nMode;
-    // the fourth argument is never read, and the link removed it
-    const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, reinterpret_cast<void*>(-1), &nMode, nullptr, nullptr);
+    // the fourth argument is never read and the link removed it, so its value here is not known
+    const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, nullptr, &nMode, nullptr, nullptr);
     if (nMonster < 0)
         return 0;
     const int nType = pSkillsTxt->nPetType;
@@ -389,11 +389,11 @@ int sub_000000014046E1E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     if (!pPet)
         return 0;
     sub_0000000140281150(pPet, pUnit);
-    int nLife = sub_0000000140256210(pUnit);
+    int nLife = STATLIST_GetMaxLifeFromUnit(pUnit);
     nLife = ApplyRatio(nLife, sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[2], nSkill, nLevel), 100);
-    sub_0000000140254410(pPet, 6, nLife, 0);
-    sub_0000000140254410(pPet, 7, nLife, 0);
-    sub_0000000140254410(pPet, 12, GetStat(pUnit, 12, 0), 0);
+    STATLIST_SetUnitStat(pPet, 6, nLife, 0);
+    STATLIST_SetUnitStat(pPet, 7, nLife, 0);
+    STATLIST_SetUnitStat(pPet, 12, GetStat(pUnit, 12, 0), 0);
     sub_000000014045D090(pGame, pUnit, pPet, 0, nLevel);
     sub_000000014045C8F0(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
     const int nDuration = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
