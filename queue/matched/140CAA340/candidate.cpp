@@ -26,7 +26,8 @@ void sub_000000014066E3D0(Widget_14066E3D0* pThis);   // 0x14066E3D0
 // iblis: differs the verified tree declares this as ~Widget_14066E3D0; the call is the same destructor
 void sub_000000014005F410(void*, size_t);   // 0x14005F410
 // iblis: differs the verified tree declares this as a no-argument ret stub; this call passes the object and size as the original does
-extern char g_0000000141A87F18[]; // 0x141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Object_140CAA340
 {
@@ -49,7 +50,7 @@ struct Object_140CAA340
 // 0x0000000140CAA340
 Object_140CAA340* sub_0000000140CAA340(Object_140CAA340* pThis, unsigned int nFlags)
 {
-    auto allocator = reinterpret_cast<Allocator_140CAA340*>(g_0000000141A87F18);
+    auto allocator = reinterpret_cast<Allocator_140CAA340*>((char*)&g_0000000141A87F18);
     sub_0000000140CAA430(reinterpret_cast<Object_0000000140CAA430*>(pThis->member2B0));
     Member_140079D20(reinterpret_cast<D2BucketTable*>(pThis->member288));
     Member_140079D20(reinterpret_cast<D2BucketTable*>(pThis->member268));

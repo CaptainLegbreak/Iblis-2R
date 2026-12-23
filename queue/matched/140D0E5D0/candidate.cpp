@@ -27,7 +27,8 @@ void sub_00000001406577E0(Buffer_1406577E0*, const void*, unsigned long long); /
 struct Message_140D0E5D0 { unsigned long long target, action; void* data; bool flag; };
 struct UI { void** table; };
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 inline bool IsA_140D0E5D0(Widget* pWidget, EnumType_000000014014D5A0* pWanted)
 {
@@ -71,7 +72,7 @@ void GammaPanel_140D0E5D0::sub_0000000140D0E5D0()
     if (m.data)
     {
         using Free = void(*)(void*, void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
 }

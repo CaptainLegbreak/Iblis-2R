@@ -16,7 +16,8 @@ struct Allocator_140CC28A0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Message_140CC28A0
 {
@@ -34,7 +35,7 @@ struct Message_140CC28A0
         void* pOld = pData;
         pData = tOther.pData;
         if (pOld)
-            reinterpret_cast<Allocator_140CC28A0*>(g_0000000141A87F18)->Free(pOld);
+            reinterpret_cast<Allocator_140CC28A0*>((char*)&g_0000000141A87F18)->Free(pOld);
         bFlag = tOther.bFlag;
         return *this;
     }

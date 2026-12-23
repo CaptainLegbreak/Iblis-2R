@@ -5,7 +5,6 @@
 void* Base_1406B8CB0(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066CA40
 
 extern void* g_0000000141795828[];   // 0x0000000141795828
-// iblis: differs this unit's own types for the same values
 
 // A string with a 16-byte inline buffer; the top bit of the capacity word marks storage it does not own.
 struct String_140CBE440

@@ -17,10 +17,10 @@ struct Entry_14097C1B0
     Payload_14097C1B0 tPayload;       // 0x10
 };
 
-extern void* g_0000000141E52500;   // 0x0000000141E52500
+struct Element_14099FB00;
+extern Element_14099FB00* g_0000000141E52500;   // 0x0000000141E52500
 extern unsigned long long g_0000000141E52508;   // 0x0000000141E52508
 extern _RTL_SRWLOCK_STUB g_0000000141E52520;   // 0x0000000141E52520
-// iblis: differs the registry entry for this address carries another unit's lock name and stub type; this is the table lock at 0x141E52520
 
 struct Object_14097C1B0
 {
@@ -35,7 +35,7 @@ void Object_14097C1B0::sub_000000014097C1B0()
 {
     const unsigned long long nFind = nKey;
     AcquireSRWLockExclusive(&g_0000000141E52520);
-    Entry_14097C1B0* const pTable = (Entry_14097C1B0*)g_0000000141E52500;
+    Entry_14097C1B0* const pTable = (Entry_14097C1B0*)((void*)g_0000000141E52500);
     Entry_14097C1B0* pEnd = pTable + g_0000000141E52508;
     Entry_14097C1B0* pFirst = pTable;
     Entry_14097C1B0* pLast = pEnd;

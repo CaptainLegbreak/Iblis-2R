@@ -9,7 +9,8 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 void sub_000000014005F410(void* pMemory, unsigned long long nSize);   // 0x000000014005F410
 // iblis: differs the stub definition takes no parameters; this caller passes the object and its size
@@ -54,7 +55,7 @@ void* sub_0000000140CF1010(Obj_140CF1010* pObject, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_140CF1010*)g_0000000141A87F18)->Free(pObject);
+            ((Heap_140CF1010*)((char*)&g_0000000141A87F18))->Free(pObject);
         else
             sub_000000014005F410(pObject, 0x400);
     }

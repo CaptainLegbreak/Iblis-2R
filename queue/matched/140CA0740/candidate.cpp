@@ -190,7 +190,6 @@ struct List_0000000140CA3D00
     int nAllocations;                       // 0x4C
 };
 extern List_0000000140CA3D00 g_0000000141F58EA0;   // 0x0000000141F58EA0
-// iblis: differs the whole list, of which 0x140CA0A40 names only the count
 // Unlinks a node from the intrusive list and clears its links.
 namespace {
 // 0x0000000140CA3D00
@@ -339,7 +338,6 @@ struct Set_140CA0970
     }
 };
 extern Set_140CA0970 g_0000000141D226E8;   // 0x0000000141D226E8
-// iblis: differs the whole map; the other units name only what they use of it
 
 namespace {
 // Copies an object's pixels out of its file, which is kept in a cache of its own.

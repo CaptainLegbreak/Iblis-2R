@@ -14,7 +14,6 @@ __declspec(noalias) void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A
 extern const char g_000000014174A718[];   // 0x000000014174A718
 class Owned_140720050;
 extern Owned_140720050* BGSUtilQueryAttempt_default_instance_;   // 0x0000000141DDCD58
-// iblis: differs the same global, seen through the types this unit names
 struct Message_0000000140720D20
 {
     virtual void Slot0();

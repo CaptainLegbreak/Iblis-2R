@@ -2,7 +2,6 @@
 // Closes a wrapped handle: the object's own table, the handle, then the base table.
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject) noexcept(false);
 extern void* g_0000000141776BC0[];   // 0x0000000141776BC0
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern const char g_0000000141776B80[];   // 0x0000000141776B80
 struct Object_140B28AA0
 {

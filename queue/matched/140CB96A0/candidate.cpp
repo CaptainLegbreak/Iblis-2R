@@ -53,7 +53,6 @@ struct UI_140CB96A0
 };
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-// iblis: differs only the UI fields this unit reads, the focus and hover widgets under +0xD0
 
 struct Part_140CB96A0
 {

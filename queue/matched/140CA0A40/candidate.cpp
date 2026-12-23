@@ -21,7 +21,8 @@ struct List_0000000140CA3D00
 
 extern List_0000000140CA3D00 g_0000000141F58EA0;   // 0x0000000141F58EA0
 extern void* g_0000000141F58EB0;   // 0x0000000141F58EB0
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Node_0000000140CA3D00;
 void Worker_0000000140CA0A40_Wait(List_0000000140CA3D00* pCache, Node_0000000140CA3D00* pEntry);   // 0x0000000140CA3C20
@@ -38,7 +39,7 @@ void sub_0000000140CA0A40()
         sub_00000001407D0100();
         if (g_0000000141F58EB0)
             {
-            Allocator_0000000140CA0A40* pAllocator = reinterpret_cast<Allocator_0000000140CA0A40*>(allocator);
+            Allocator_0000000140CA0A40* pAllocator = reinterpret_cast<Allocator_0000000140CA0A40*>((char*)&allocator);
             pAllocator->pVtbl->Free(pAllocator, g_0000000141F58EB0);
         }
         g_0000000141F58EB0 = 0;

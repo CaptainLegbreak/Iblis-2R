@@ -21,7 +21,6 @@ struct DataTables_1400AB780
     Table_1407D2F30* pKnownIds;     // 0x258
 };
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-// iblis: differs the same global, seen through the types this unit names
 
 // An insert's result: the iterator to the element and whether it was added.
 struct InsertResult_140D25980

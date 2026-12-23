@@ -11,7 +11,8 @@ extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 struct Message{U64 target,action;void*data;bool flag;};
 struct UI{void**table;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct DownloadPanel_140CEC580
 {
@@ -34,5 +35,5 @@ void DownloadPanel_140CEC580::Close()
     Message m;m.data=nullptr;m.flag=true;m.target=target;m.action=action;
     if(szName){sub_00000001406577E0(reinterpret_cast<Buffer_1406577E0*>(&m),szName,strlen(szName)+1);m.flag=true;}
     if(g_0000000141EF6910){using Dispatch=void(*)(UI*,Message*);reinterpret_cast<Dispatch>(g_0000000141EF6910->table[4])(g_0000000141EF6910,&m);}
-    if(m.data){using Free=void(*)(void*,void*);auto a=reinterpret_cast<void***>(g_0000000141A87F18);reinterpret_cast<Free>((*a)[4])(a,m.data);}
+    if(m.data){using Free=void(*)(void*,void*);auto a=reinterpret_cast<void***>((char*)&g_0000000141A87F18);reinterpret_cast<Free>((*a)[4])(a,m.data);}
 }

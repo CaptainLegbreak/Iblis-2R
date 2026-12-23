@@ -34,8 +34,7 @@ static IBLIS_NOINLINE D2UIPointStrc* ScaledPhysical_140D096B0(const D2UIWidgetSt
 *out=static_cast<const D2UIPointStrc&>(result);return out;}
 
 extern unsigned char g_0000000141EDAE30[16]; // 0x0000000141EDAE30
-extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
-// iblis: differs observed8B load passed to existing15FA50 context; some legacy declarations expose only lowDWORD of this address.
+extern int g_0000000141EDADD0;   // 0x0000000141EDADD0
 D2UIPointStrc* PositionPhysical_140D096B0(const D2UIWidgetStrc*,D2UIPointStrc*); // 0x0000000140667CC0
 // iblis: differs local verified-layout Widget/Point8 prefix views of canonical Widget*/Point* out-return ABI; const receiver view changes no physical register input and asserts no callee preservation. Full position body remains unknown.
 void sub_000000014015FA50(unsigned long long); // 0x000000014015FA50

@@ -47,7 +47,6 @@ inline void ErrorText_140B512D0(char* szMessage, unsigned long long nSize, const
 }
 
 extern const int g_000000014165C98C;   // 0x000000014165C98C
-// iblis: differs the error code is a small struct: only that keeps it in the image's registers
 
 unsigned int sub_0000000140B3EDF0(char* szOut, const char* szFolder, const void* pKey);   // 0x0000000140B3EDF0
 SystemError_140B512D0 sub_0000000140BC7800(const char* szPath, bool bCreateParents);   // 0x0000000140BC7800

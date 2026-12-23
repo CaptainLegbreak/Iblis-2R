@@ -1,0 +1,60 @@
+struct Allocator_140CC3450
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+};
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern const char g_0000000141795ED0[];   // 0x0000000141795ED0
+void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
+// iblis: differs the caller passes the constructor its two arguments, which its body may never read
+
+#pragma pack(push, 4)
+struct Object_140CC3450
+{
+    const void* pVtbl;                      // 0x000
+    char unk0x008[0x168 - 0x8];
+    void* p168;                             // 0x168
+    void* p170;                             // 0x170
+    void* p178;                             // 0x178
+    void* p180;                             // 0x180
+    void* p188;                             // 0x188
+    void* p190;                             // 0x190
+    void* p198;                             // 0x198
+    bool b1A0;                              // 0x1A0
+    bool b1A1;                              // 0x1A1
+    char unk0x1A2[6];
+    void* p1A8;                             // 0x1A8
+    void* p1B0;                             // 0x1B0
+    void* p1B8;                             // 0x1B8
+    void* p1C0;                             // 0x1C0
+};
+#pragma pack(pop)
+
+inline Object_140CC3450* Construct_140CC3450(Object_140CC3450* pThis, void* pFirst, void* pSecond)
+{
+    Object_14066E350(pThis, pFirst, pSecond);
+    pThis->b1A0 = false;
+    pThis->b1A1 = true;
+    pThis->p168 = 0;
+    pThis->pVtbl = g_0000000141795ED0;
+    pThis->p170 = 0;
+    pThis->p178 = 0;
+    pThis->p180 = 0;
+    pThis->p188 = 0;
+    pThis->p190 = 0;
+    pThis->p198 = 0;
+    pThis->p1A8 = 0;
+    pThis->p1B0 = 0;
+    pThis->p1B8 = 0;
+    pThis->p1C0 = 0;
+    return pThis;
+}
+
+// Allocates the 0x1C8-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
+// the derived class's vtable and members. Null when the allocation fails.
+// 0x0000000140CC3450
+Object_140CC3450* sub_0000000140CC3450(void* pUnused, void* pFirst, void* pSecond)
+{
+    void* pMemory = reinterpret_cast<Allocator_140CC3450*>(g_0000000141A87F18)->Alloc(0x1C8, 4);
+    return pMemory ? Construct_140CC3450((Object_140CC3450*)pMemory, pFirst, pSecond) : 0;
+}

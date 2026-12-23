@@ -12,7 +12,6 @@ extern Registry_140A15F10 g_0000000141D0C9E8;   // 0x0000000141D0C9E8
 extern _RTL_SRWLOCK g_0000000141E508E8;   // 0x0000000141E508E8
 struct sub_0000000140BC7BB0_Object;
 extern sub_0000000140BC7BB0_Object g_0000000141E50850; // 0x0000000141E50850
-// iblis: differs this global is the canonical block-pool object; only its address is passed.
 
 
 struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};

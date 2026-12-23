@@ -9,7 +9,8 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
 struct Widget_14066E3D0
@@ -79,7 +80,6 @@ struct OptionalInt_140CB6940
     }
 };
 extern OptionalInt_140CB6940 g_0000000141EAB000;   // 0x0000000141EAB000
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern void* g_0000000141794CF8[];   // 0x0000000141794CF8
 
 struct Panel_140CB6940
@@ -116,7 +116,7 @@ void* sub_0000000140CB6940(Panel_140CB6940* pThis, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_140CB6940*)g_0000000141A87F18)->Free(pThis);
+            ((Heap_140CB6940*)((char*)&g_0000000141A87F18))->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x9D8);
     }

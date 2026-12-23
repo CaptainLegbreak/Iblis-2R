@@ -1,4 +1,5 @@
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
 
@@ -62,7 +63,7 @@ void* sub_0000000140CB9550(Object_140CB9550* pObject, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_140CB9550*)g_0000000141A87F18)->Free(pObject);
+            ((Heap_140CB9550*)((char*)&g_0000000141A87F18))->Free(pObject);
         else
             sub_000000014005F410(pObject, 0x970);
     }

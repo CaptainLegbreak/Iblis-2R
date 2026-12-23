@@ -12,7 +12,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 extern const void* g_00000001417A7340[];   // 0x00000001417A7340
-// iblis: differs the same object seen through this vector element
 
 // protobuf's RepeatedPtrFieldBase.
 struct Repeated_140C92DC0

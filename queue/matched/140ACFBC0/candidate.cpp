@@ -14,7 +14,6 @@ bool sub_0000000140AE2830(InitOnce_0000000140ACFBC0* pOnce);   // 0x0000000140AE
 void sub_0000000140ACFB60(void* pContext);   // 0x0000000140ACFB60
 
 extern InitOnce_0000000140ACFBC0 g_0000000141F25D78;   // 0x0000000141F25D78
-// iblis: differs state word at +0 and error code at +4 (0x141F25D7C) form one once-record here
 
 // ICU-style one-time init: runs it once and copies its error back to later callers.
 // 0x0000000140ACFBC0

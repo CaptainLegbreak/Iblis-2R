@@ -20,7 +20,6 @@ struct Element_14099FB00
 };
 
 extern Element_14099FB00* g_0000000141E52500;   // 0x0000000141E52500
-// iblis: differs the array's data pointer, typed by its 0x150-byte elements (the other unit only frees it)
 extern unsigned long long g_0000000141E52508;   // 0x0000000141E52508
 extern long long g_0000000141E52510;   // 0x0000000141E52510
 

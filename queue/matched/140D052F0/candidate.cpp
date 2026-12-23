@@ -8,7 +8,6 @@ struct UI_140663EB0
 };
 struct UI;
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-// iblis: differs only the enabled flag at 0xB9 is read here
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 struct Direction_14066BB00
 {

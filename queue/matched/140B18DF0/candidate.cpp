@@ -33,7 +33,6 @@ inline IAllocator* GetAllocator()
 struct __std_exception_data;
 extern "C" void __std_exception_destroy(__std_exception_data* pData) noexcept;   // 0x0000000141570F54
 extern void* g_00000001415E5A80[];   // 0x00000001415E5A80
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Object_140B18DF0
 {

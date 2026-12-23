@@ -12,7 +12,6 @@ void sub_00000001415BF6F0();   // 0x00000001415BF6F0
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
 extern Table_140C03B10 g_00000001420BDB60;   // 0x00000001420BDB60
-// iblis: differs the table object itself; the destructor unit only needs its address
 
 struct Initializer_0000000140C03B10
 {

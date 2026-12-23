@@ -11,7 +11,8 @@ extern "C" __declspec(dllimport) void* __stdcall GlobalLock(HANDLE hMem);
 extern "C" __declspec(dllimport) BOOL __stdcall GlobalUnlock(HANDLE hMem);
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage, unsigned long dwFlags, const wchar_t* lpWideCharStr, int cchWideChar, char* lpMultiByteStr, int cbMultiByte, const char* lpDefaultChar, BOOL* lpUsedDefaultChar);
 
-extern void* g_0000000141F26598;   // 0x0000000141F26598
+struct HWND__;
+extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
 
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
@@ -31,7 +32,7 @@ struct AllocatorObject_140BBA460
 // 0x0000000140BBA460
 char* sub_0000000140BBA460()
 {
-    if (!OpenClipboard((HWND)g_0000000141F26598))
+    if (!OpenClipboard((HWND)((void*)g_0000000141F26598)))
         return nullptr;
 
     char* szResult;

@@ -21,7 +21,6 @@ struct StateName_140CBECD0
     void* pUnused;
 };
 extern const StateName_140CBECD0 g_00000001416B2D10[8];   // 0x00000001416B2D10
-// iblis: differs this unit's own types for the same values
 
 inline unsigned long long Length_140CBEC00(const char* psz)
 {

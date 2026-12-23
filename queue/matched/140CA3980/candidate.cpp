@@ -15,7 +15,8 @@ struct GlobalAllocator_140CA3980
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct PoolNode_140CA3980
 {
@@ -51,7 +52,7 @@ void sub_0000000140CA3980(Pool_140CA3980* pPool, int nId, void* pContext, unsign
     sub_00000001407D0100();
 
     const unsigned long long nCount = pPool->nNodes;
-    void* pMemory = reinterpret_cast<GlobalAllocator_140CA3980*>(allocator)->Allocate(nCount * sizeof(PoolNode_140CA3980), 8);
+    void* pMemory = reinterpret_cast<GlobalAllocator_140CA3980*>((char*)&allocator)->Allocate(nCount * sizeof(PoolNode_140CA3980), 8);
     pPool->pNodes = new (pMemory) PoolNode_140CA3980[nCount]();
 
     for (unsigned int i = 0; i < pPool->nNodes; ++i)

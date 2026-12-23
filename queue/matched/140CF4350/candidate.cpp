@@ -6,7 +6,8 @@ void sub_00000001406577E0(Buffer_1406577E0*,const void*,unsigned long long); // 
 struct Message{unsigned long long target,action;void*data;bool flag;};
 struct UI{void**table;char pad[0xD0];bool bClosing;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 struct Panel_140CF3200;
 void sub_0000000140CF3200(Panel_140CF3200* pPanel, bool bForce);   // 0x0000000140CF3200
@@ -17,7 +18,6 @@ struct PendingName_140CF4350
     unsigned long long nSize;               // 0x08
 };
 extern PendingName_140CF4350 g_0000000141D22E20;   // 0x0000000141D22E20
-// iblis: differs it is a string object (text pointer, then its length at +8), read here through both fields
 
 // 0x0000000140CF4350
 void sub_0000000140CF4350(Panel_140CF3200* pPanel)
@@ -45,7 +45,7 @@ void sub_0000000140CF4350(Panel_140CF3200* pPanel)
         if (m.data)
         {
             using Free = void(*)(void*, void*);
-            auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+            auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
             reinterpret_cast<Free>((*a)[4])(a, m.data);
         }
     }

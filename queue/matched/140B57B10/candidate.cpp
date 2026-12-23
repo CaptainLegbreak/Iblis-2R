@@ -43,7 +43,6 @@ extern "C" __declspec(dllimport) int __stdcall ReadFile(void* hFile, void* pBuff
 extern "C" __declspec(dllimport) unsigned int __stdcall GetLastError();
 
 extern const int g_000000014165C98C;   // 0x000000014165C98C
-// iblis: differs the error code is a small struct: only that keeps it in ebx beside the bytes read
 
 // Reads at an offset; reading past the end isn't an error. The number of bytes read comes back through pRead.
 inline SystemError_140B57B10 ReadAt_140B57B10(void* hFile, void* pData, unsigned int nSize, unsigned long long nOffset, unsigned int* pRead)

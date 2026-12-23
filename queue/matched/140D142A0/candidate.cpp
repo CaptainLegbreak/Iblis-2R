@@ -48,7 +48,6 @@ Widget* sub_000000014018B0C0();   // 0x000000014018B0C0
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
 
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 inline unsigned long long Length_140D142A0(const char* psz)
 {

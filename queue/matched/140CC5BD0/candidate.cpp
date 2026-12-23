@@ -7,7 +7,8 @@ struct IAllocator_140674900
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
 
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_0000000141796570[];   // 0x0000000141796570
 
 // A string with a 16-byte inline buffer (top bit of the capacity: storage not owned).
@@ -48,6 +49,6 @@ inline Object_140CC5BD0* Construct_140CC5BD0(Object_140CC5BD0* pThis, void* pFir
 // 0x0000000140CC5BD0
 Object_140CC5BD0* sub_0000000140CC5BD0(void* pUnused, void* pFirst, void* pSecond)
 {
-    Object_140CC5BD0* pObject = (Object_140CC5BD0*)reinterpret_cast<IAllocator_140674900*>(g_0000000141A87F18)->Alloc(sizeof(Object_140CC5BD0), 4);
+    Object_140CC5BD0* pObject = (Object_140CC5BD0*)reinterpret_cast<IAllocator_140674900*>((char*)&g_0000000141A87F18)->Alloc(sizeof(Object_140CC5BD0), 4);
     return pObject ? Construct_140CC5BD0(pObject, pFirst, pSecond) : 0;
 }

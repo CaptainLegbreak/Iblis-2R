@@ -5,7 +5,8 @@ struct Allocator_140682150
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void* sub_00000001406732B0(void*, void*, void*);   // 0x00000001406732B0
 // iblis: differs the panel base is built through untyped pointers here, as in 0x1406BD2A0
 extern const char g_0000000141799C98[];   // 0x0000000141799C98
@@ -90,6 +91,6 @@ struct Object_140CFA8B0 : Base_140CFA8B0
 // 0x0000000140CFA8B0
 Object_140CFA8B0* sub_0000000140CFA8B0(void* pUnused, void* a, void* b)
 {
-    void* p = ((Allocator_140682150*)g_0000000141A87F18)->Allocate(0x648, 4);
+    void* p = ((Allocator_140682150*)((char*)&g_0000000141A87F18))->Allocate(0x648, 4);
     return p ? new (p) Object_140CFA8B0(a, b) : nullptr;
 }

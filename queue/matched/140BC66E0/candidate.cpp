@@ -13,7 +13,6 @@ struct SystemError_140BC66E0
     unsigned int nCode;
 };
 extern const int g_000000014165C98C;   // 0x000000014165C98C
-// iblis: differs the error code is a small struct: only that keeps it in the image's registers
 
 // The kinds of a CreateFileW argument and the UTF-16 path. Being structs decides which registers they get.
 struct FileAccess_140BC66E0 { unsigned int nValue; };

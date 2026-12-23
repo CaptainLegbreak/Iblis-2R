@@ -6,7 +6,8 @@ struct IAllocator
     virtual void* Alloc(unsigned long long nSize, unsigned int nAlignment);
 };
 
-extern char g_0000000141A87F18[];               // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_000000014179ABC0[];         // 0x000000014179ABC0
 
 void* sub_0000000140666EE0(void* pMemory, void* pArg1, void* pArg2);   // 0x0000000140666EE0
@@ -57,6 +58,6 @@ struct Object_140D05170 : Panel_140D05170
 // 0x0000000140D05170
 Object_140D05170* sub_0000000140D05170(void* pUnused, void* pArg1, void* pArg2)
 {
-    void* pMemory = reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Alloc(0xe0, 4);
+    void* pMemory = reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Alloc(0xe0, 4);
     return pMemory ? new (pMemory) Object_140D05170(pArg1, pArg2) : nullptr;
 }

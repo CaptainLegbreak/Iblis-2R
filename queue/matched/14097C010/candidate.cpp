@@ -12,7 +12,6 @@ struct Functor_14097C010
 };
 
 extern void* g_0000000141717548[];   // 0x0000000141717548
-// iblis: differs this unit's own types for the same values
 extern const void* const g_000000014175E738[];   // 0x000000014175E738
 
 // Copies the callable: base vtable, the 0x80 captured bytes, own vtable.

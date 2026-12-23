@@ -43,7 +43,8 @@ struct Allocator_140D2DEF0
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 #pragma intrinsic(_InterlockedExchangeAdd)
@@ -126,7 +127,7 @@ inline void Send_140D2DEF0(const char* pszTarget, const char* pszAction, const E
     if (g_0000000141EF6910)
         g_0000000141EF6910->Post(&tMessage);
     if (tMessage.pData)
-        reinterpret_cast<Allocator_140D2DEF0*>(g_0000000141A87F18)->Free(tMessage.pData);
+        reinterpret_cast<Allocator_140D2DEF0*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
 }
 
 // Answers a lobby event meant for this panel: selects the event's tab and, when it asks for one, opens the play sub panel.

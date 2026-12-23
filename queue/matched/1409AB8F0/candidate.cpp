@@ -10,7 +10,6 @@ struct IMemory_1409AB8F0
     virtual void Free(void* pMemory);
 };
 extern void** g_0000000141D0CEA0;   // 0x0000000141D0CEA0
-// iblis: differs the same object, seen through the types this unit names
 
 IMemory_1409AB8F0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 // iblis: differs the same object, seen through the types this unit names

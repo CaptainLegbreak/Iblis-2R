@@ -6,7 +6,8 @@ void sub_00000001406577E0(Buffer_1406577E0*,const void*,unsigned long long); // 
 struct Message{unsigned long long target,action;void*data;bool flag;};
 struct UI{void**table;char pad[0xD0];bool bClosing;};
 extern UI* g_0000000141EF6910; // 0x0000000141EF6910
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern char g_0000000141EAAFFC;   // 0x0000000141EAAFFC
 
 struct WidgetType
@@ -71,7 +72,7 @@ void sub_0000000140CB8620(D2Object140D33A80Strc* pPanel)
     if (m.data)
     {
         using Free = void(*)(void*, void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
     g_0000000141EAAFFC = 0;

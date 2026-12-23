@@ -33,7 +33,6 @@ struct Map_14097CA70
     }
 };
 extern Map_14097CA70 g_0000000141D0D258; // 0x0000000141D0D258
-// iblis: differs the registry only knows a char array here; it is the byte table map (count, buckets)
 void sub_000000014097C920(unsigned nKey, unsigned nCount); // 0x000000014097C920
 
 // 0x000000014097CA70

@@ -3,7 +3,8 @@ unsigned long long sub_00000001400649B0(const char*,unsigned long long); // 0x00
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0*,const void*,unsigned long long); // 0x00000001406577E0
 class IAllocator_1406577E0 {public:virtual void vfunc0();virtual void* Alloc(unsigned long long,int);virtual void vfunc2();virtual void vfunc3();virtual void Free(void*);};
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -61,7 +62,7 @@ void sub_0000000140CA96A0(Panel_140CA96A0* pPanel)
             sub_0000000140BB4BD0()->Free(pOld);
         }
         if (message.data)
-            reinterpret_cast<IAllocator_1406577E0*>(g_0000000141A87F18)->Free(message.data);
+            reinterpret_cast<IAllocator_1406577E0*>((char*)&g_0000000141A87F18)->Free(message.data);
     }
     pPanel->nState = 3;
 }

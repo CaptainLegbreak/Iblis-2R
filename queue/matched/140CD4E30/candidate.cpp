@@ -3,7 +3,8 @@ struct Allocator_140CD4E30
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_0000000141797748[];   // 0x0000000141797748
 void* sub_0000000140657A60(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140657A60
 // iblis: differs the caller passes the constructor its two arguments, which its body may never read
@@ -52,6 +53,6 @@ inline Object_140CD4E30* Construct_140CD4E30(Object_140CD4E30* pThis, void* pFir
 // 0x0000000140CD4E30
 Object_140CD4E30* sub_0000000140CD4E30(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140CD4E30*>(g_0000000141A87F18)->Alloc(0x250, 4);
+    void* pMemory = reinterpret_cast<Allocator_140CD4E30*>((char*)&g_0000000141A87F18)->Alloc(0x250, 4);
     return pMemory ? Construct_140CD4E30((Object_140CD4E30*)pMemory, pFirst, pSecond) : 0;
 }

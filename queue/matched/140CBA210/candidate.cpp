@@ -5,7 +5,8 @@ public:
     virtual void v0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* const g_0000000141795218[];   // 0x0000000141795218
 
 void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
@@ -61,7 +62,7 @@ struct Widget_140CBA210 : Typed_140CBA210
 // 0x0000000140CBA210
 void* sub_0000000140CBA210(void* pOwner, void* pFirst, void* pSecond)
 {
-    void* pMemory = ((Heap_140CBA210*)g_0000000141A87F18)->Alloc(sizeof(Widget_140CBA210), 4);
+    void* pMemory = ((Heap_140CBA210*)((char*)&g_0000000141A87F18))->Alloc(sizeof(Widget_140CBA210), 4);
     if (pMemory)
         return new (pMemory) Widget_140CBA210(pFirst, pSecond);
     return nullptr;

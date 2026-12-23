@@ -121,7 +121,7 @@ struct Message_00000001411765B0
     void MergeFrom(const Message_00000001411765B0& tFrom);   // 0x00000001411765B0
 };
 
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 
 struct Message_000000014119D330
 {
@@ -133,7 +133,7 @@ struct Message_000000014119D330
     int f_20;                                   // 0x20
     int f_24;                                   // 0x24
 
-    __forceinline Message_000000014119D330(const Message_000000014119D330& tOther) : pVtable((void**)((char*)g_00000001417CE390)), internal_metadata(nullptr)
+    __forceinline Message_000000014119D330(const Message_000000014119D330& tOther) : pVtable((void**)((char*)((const char*)g_00000001417CE390))), internal_metadata(nullptr)
     {
         nCachedSize = 0;
         f_18 = nullptr;
@@ -159,7 +159,7 @@ struct Channel_140C67130
     int f_20;                                   // 0x20
     int f_24;                                   // 0x24
 
-    __forceinline Channel_140C67130() : pVtable((void**)((char*)g_00000001417CE390)), internal_metadata(nullptr)
+    __forceinline Channel_140C67130() : pVtable((void**)((char*)((const char*)g_00000001417CE390))), internal_metadata(nullptr)
     {
         nCachedSize = 0;
         f_18 = nullptr;
@@ -182,7 +182,7 @@ struct Channel_140C67130
 };
 __forceinline Channel_140C67130::~Channel_140C67130()
 {
-    pVtable = (void**)((char*)g_00000001417CE390);
+    pVtable = (void**)((char*)((const char*)g_00000001417CE390));
     if (this != default_instance_ && f_18)
         f_18->Destroy(1);
     sub_0000000140A7CCF0(&internal_metadata);

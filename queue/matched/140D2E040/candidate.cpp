@@ -20,7 +20,8 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 unsigned long long sub_00000001400649B0(const char*, unsigned long long);   // 0x00000001400649B0
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0*, const void*, unsigned long long);   // 0x00000001406577E0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Message
 {
@@ -31,7 +32,7 @@ struct Message
     ~Message()
     {
         if (data)
-            reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18)->Free(data);
+            reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18)->Free(data);
     }
 };
 struct UI

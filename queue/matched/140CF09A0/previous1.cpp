@@ -1,0 +1,43 @@
+struct Allocator_140CF09A0
+{
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+};
+extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern const char g_0000000141799280[];   // 0x0000000141799280
+void* sub_0000000140190540(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140190540
+// iblis: differs the caller passes the constructor its two arguments, which its body may never read
+
+#pragma pack(push, 4)
+struct Object_140CF09A0
+{
+    const void* volatile pVtbl;             // 0x000 (volatile: the original keeps the order of this store and the members set after it)
+    char unk0x008[0x1A0 - 0x8];
+    void* p1A0;                             // 0x1A0
+    void* p1A8;                             // 0x1A8
+    void* p1B0;                             // 0x1B0
+    void* p1B8;                             // 0x1B8
+    void* p1C0;                             // 0x1C0
+};
+#pragma pack(pop)
+
+inline Object_140CF09A0* Construct_140CF09A0(Object_140CF09A0* pThis, void* pFirst, void* pSecond)
+{
+    sub_0000000140190540(pThis, pFirst, pSecond);
+    pThis->p1A0 = 0;
+    pThis->p1A8 = 0;
+    pThis->p1B0 = 0;
+    pThis->p1B8 = 0;
+    pThis->pVtbl = g_0000000141799280;
+    pThis->p1C0 = 0;
+    return pThis;
+}
+
+// Allocates the 0x1C8-byte object from the shared allocator, runs the base constructor with the two arguments, then sets
+// the derived class's vtable and members. Null when the allocation fails.
+// 0x0000000140CF09A0
+Object_140CF09A0* sub_0000000140CF09A0(void* pUnused, void* pFirst, void* pSecond)
+{
+    void* pMemory = reinterpret_cast<Allocator_140CF09A0*>(g_0000000141A87F18)->Alloc(0x1C8, 4);
+    return pMemory ? Construct_140CF09A0((Object_140CF09A0*)pMemory, pFirst, pSecond) : 0;
+}

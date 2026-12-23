@@ -307,7 +307,6 @@ typedef T1_DecoderRec_FT* T1_Decoder;
 
 // FreeType t1_builder_funcs / t1_decoder_funcs (psauxmod.c)
 extern const T1_Builder_FuncsRec_FT g_00000001416602E0;   // 0x00000001416602E0
-// iblis: differs FreeType prototype; this unit spells the record types its own way
 extern const T1_Decoder_FuncsRec_FT g_0000000141660340;   // 0x0000000141660340
 
 // FreeType t1_builder_init (psobjs.c), inlined here

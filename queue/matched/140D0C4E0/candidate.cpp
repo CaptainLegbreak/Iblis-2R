@@ -22,7 +22,6 @@ struct IAllocator_00000001415B6610
     virtual void Free(void* pMemory);
 };
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-// iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 // Deleting destructor: clears the two trees at +0x1B0 and +0x180, runs the base destructor, then frees the 0x208-byte object if asked.
 // 0x0000000140D0C4E0

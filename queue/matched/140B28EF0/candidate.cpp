@@ -32,7 +32,6 @@ inline IAllocator* GetAllocator()
 
 extern const char g_0000000141776B88[];   // 0x0000000141776B88
 extern void* g_0000000141776BC0[];   // 0x0000000141776BC0
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern const char g_0000000141776B80[];   // 0x0000000141776B80
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject) noexcept(false);
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* pMemory, unsigned long long nSize, unsigned long nType) noexcept(false);

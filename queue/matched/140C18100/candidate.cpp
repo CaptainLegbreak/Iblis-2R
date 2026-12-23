@@ -21,8 +21,7 @@ struct Message
     Owned_0000000140C18100* pOwned;         // 0x18
 };
 extern Message* ChannelId_default_instance_;   // 0x0000000141E0F9B8
-// iblis: differs the default instance of this message, compared with the object being destroyed
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -44,12 +43,12 @@ void sub_0000000140C18100(void* pContext, Object_0000000140C18100* pObject)
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
     if (pMessage != ChannelId_default_instance_)
     {
-        pMessage->pVtbl = g_00000001417CE390;
+        pMessage->pVtbl = (const char*)g_00000001417CE390;
         if (pMessage->pOwned)
             pMessage->pOwned->DeletingDestructor(1);
     }
     else
-        pMessage->pVtbl = g_00000001417CE390;
+        pMessage->pVtbl = (const char*)g_00000001417CE390;
     sub_0000000140A7CCF0(&pMessage->aMembers[0x0]);
     pMessage->pVtbl = g_000000014176C5F0;
     if (pObject->nNameCapacity >= 0)

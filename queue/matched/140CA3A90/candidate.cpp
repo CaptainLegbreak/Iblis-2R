@@ -10,7 +10,8 @@ struct Heap_140CA3A90
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char allocator[]; // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Node_0000000140CA3D00
 {
@@ -94,7 +95,7 @@ Node_0000000140CA3D00* sub_0000000140CA3A90(List_0000000140CA3D00* pCache, unsig
         pNode = Acquire_140CA3A90(pCache, nSize);
     }
     sub_00000001407D0100();
-    void* pData = reinterpret_cast<Heap_140CA3A90*>(allocator)->Allocate(nSize, 1);
+    void* pData = reinterpret_cast<Heap_140CA3A90*>((char*)&allocator)->Allocate(nSize, 1);
     memset(pData, 0, nSize);
     pNode->pData = pData;
     pNode->pKey = pKey;

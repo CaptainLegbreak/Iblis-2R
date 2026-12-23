@@ -6,7 +6,8 @@ public:
     virtual void Slot0();
     virtual void* Alloc(long long nSize, int nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_0000000141795B78[];   // 0x0000000141795B78
 
 struct Object_140CC27B0
@@ -27,7 +28,7 @@ struct Object_1406B8CB0
 // 0x0000000140CC27B0
 Object_140CC27B0* sub_0000000140CC27B0(void* pUnused, void* pFirst, void* pSecond)
 {
-    Object_140CC27B0* pObject = (Object_140CC27B0*)reinterpret_cast<Allocator_140CC27B0*>(g_0000000141A87F18)->Alloc(0xBD8, 4);
+    Object_140CC27B0* pObject = (Object_140CC27B0*)reinterpret_cast<Allocator_140CC27B0*>((char*)&g_0000000141A87F18)->Alloc(0xBD8, 4);
     if (pObject)
     {
         ((sub_00000001406B8CB0_Object*)new (pObject) Object_1406B8CB0(pFirst, pSecond));

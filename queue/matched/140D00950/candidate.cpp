@@ -7,7 +7,8 @@ struct IAllocator141A87F18
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // The widget base that 0x14066CA40 constructs.
 struct sub_000000014066CA40_Object
@@ -79,6 +80,6 @@ struct Widget_140D00950 : sub_000000014066CA40_Object
 // 0x0000000140D00950
 Widget_140D00950* sub_0000000140D00950(void* pUnused, void* pArg1, void* pArg2)
 {
-    void* pMemory = ((IAllocator141A87F18*)g_0000000141A87F18)->Allocate(0xAD8, 4);
+    void* pMemory = ((IAllocator141A87F18*)((char*)&g_0000000141A87F18))->Allocate(0xAD8, 4);
     return pMemory ? new (pMemory) Widget_140D00950(pArg1, pArg2) : nullptr;
 }

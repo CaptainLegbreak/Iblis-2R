@@ -56,7 +56,6 @@ inline void ErrorText_140B30B90(char* szMessage, unsigned long long nSize, const
 }
 
 extern const int g_000000014165C98C;   // 0x000000014165C98C
-// iblis: differs the error code is a small struct
 extern const int g_0000000141789078[];   // 0x0000000141789078
 
 struct Thread_140B30B90;

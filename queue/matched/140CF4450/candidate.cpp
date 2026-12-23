@@ -22,7 +22,8 @@ void sub_00000001406577E0(Buffer_1406577E0*, const void*, unsigned long long);  
 struct Panel_140CF3200;
 void sub_0000000140CF3200(Panel_140CF3200* pPanel, bool bForce);   // 0x0000000140CF3200
 void sub_0000000140CF4350(Panel_140CF3200* pPanel);   // 0x0000000140CF4350
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern float g_0000000141EDE590;   // 0x0000000141EDE590
 
 struct Message
@@ -49,7 +50,6 @@ struct PendingName_140CF4350
     unsigned long long nSize;               // 0x08
 };
 extern PendingName_140CF4350 g_0000000141D22E20;   // 0x0000000141D22E20
-// iblis: differs it is a string object (text pointer, then its length at +8), read here through both fields
 
 struct String_140CF4450
 {
@@ -101,7 +101,7 @@ inline void Send(Message* pMessage)
     if (pUI)
         pUI->Send(pMessage);
     if (pMessage->data)
-        reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18)->Free(pMessage->data);
+        reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18)->Free(pMessage->data);
 }
 
 // Shows the named panel in place of the pending one: closes that one (unless the text display is on and it is the same

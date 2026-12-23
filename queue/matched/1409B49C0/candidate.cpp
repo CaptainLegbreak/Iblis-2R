@@ -102,12 +102,10 @@ struct Owner_1409B49C0
     void Close(int nId);
 };
 extern Vector_1409B49C0 g_0000000141E532E8;   // 0x0000000141E532E8
-// iblis: differs the same global, seen through the types this unit names
 extern void* g_0000000141E53308;   // 0x0000000141E53308
 // iblis: differs the same global, seen through the types this unit names
 struct _RTL_SRWLOCK_STUB;
 extern _RTL_SRWLOCK_STUB g_0000000141E53170;   // 0x0000000141E53170
-// iblis: differs the same global, seen through the types this unit names
 extern char g_0000000141DEAB30[];   // 0x0000000141DEAB30
 void* sub_000000014085BA30();   // 0x000000014085BA30
 // iblis: differs the same function, seen through the types this unit names

@@ -7,7 +7,6 @@ struct D2Interface14092C060Strc
     virtual void Free(void* pMemory);
 };
 extern D2Interface14092C060Strc* g_0000000141F25B80;   // 0x0000000141F25B80
-// iblis: differs called here through its Free slot; the other units name it by the slot they call
 
 struct Callback_1409CCAB0
 {

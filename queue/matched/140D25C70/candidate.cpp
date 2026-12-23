@@ -87,7 +87,6 @@ struct DataTables_1400AB780
     int nRecords;                           // 0x1328
 };
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
-// iblis: differs this unit names the members it uses, at other offsets than the first user
 struct Settings_140D25C70
 {
     char unk0x00[0x58];

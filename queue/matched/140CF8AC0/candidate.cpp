@@ -7,7 +7,8 @@ struct Allocator_140CF8AC0
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned int nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_00000001417999F0[];   // 0x00000001417999F0
 void* sub_00000001401F2220(void* pThis, void* pFirst, void* pSecond);   // 0x00000001401F2220
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -69,6 +70,6 @@ struct Object_140CF8AC0 : Base_140CF8AC0
 // 0x0000000140CF8AC0
 Object_140CF8AC0* sub_0000000140CF8AC0(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = ((Allocator_140CF8AC0*)g_0000000141A87F18)->Allocate(0x1F8, 4);
+    void* pMemory = ((Allocator_140CF8AC0*)((char*)&g_0000000141A87F18))->Allocate(0x1F8, 4);
     return pMemory ? new (pMemory) Object_140CF8AC0(pFirst, pSecond) : nullptr;
 }

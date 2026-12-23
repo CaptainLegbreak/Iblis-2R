@@ -13,8 +13,8 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-#define g_Allocator_140CB0430 (*reinterpret_cast<IAllocator_00000001415B6610*>(g_0000000141A87F18))
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+#define g_Allocator_140CB0430 (*reinterpret_cast<IAllocator_00000001415B6610*>((char*)&g_0000000141A87F18))
 
 struct IAllocator_415AEB00
 {

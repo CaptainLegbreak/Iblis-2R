@@ -29,7 +29,6 @@ struct Object_140D73900 : Base_140C95810
 };
 
 extern Object_140D73900* LobbyActivityChanged_default_instance_;   // 0x0000000141DEB8D0
-// iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
 inline Object_140D73900::~Object_140D73900()
 {

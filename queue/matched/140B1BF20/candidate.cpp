@@ -15,9 +15,7 @@ struct Object_140B1BF20
 
 struct _RTL_SRWLOCK_STUB;
 extern _RTL_SRWLOCK_STUB g_0000000141E53758;   // 0x0000000141E53758
-// iblis: differs this unit's own types for the same values
 extern unsigned long long g_0000000141D14F48;   // 0x0000000141D14F48
-// iblis: differs this unit's own types for the same values
 
 static __declspec(thread) int g_LastError_140B1BF20;
 

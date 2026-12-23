@@ -29,7 +29,8 @@ struct UI
     Owner_140D01930* group;                 // 0xD0
 };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Widget_140D01930
 {
@@ -85,7 +86,7 @@ void QuestLogPanel_140D01930::SelectQuest()
     if (m.data)
     {
         using Free = void (*)(void*, void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
 }
