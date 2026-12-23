@@ -12,3 +12,11 @@ Branch lane24-standin, 25cd9575c9 (tools/standin.py, tools/standin_test.py). Dec
   The checker isn't changed for a single function, as with 0x140936AA0.
 - 0x1412F9680 stays open. 0x1412F1DB0 never needed it: it is equal with the 0 as it is.
 - If more functions turn up that differ only this way, the branch is ready for review.
+
+## Another change that isn't used: a call that two paths share (tools/stackargs.py, lane 22's draft, Dec 23)
+The compiler can merge the ends of two calls of one callee, so that a stack argument is stored once per path and the call exists once. The pass then finds no single store and
+gives up. Lane 22's draft (project files, d2r/lane22/for-lane24/stackargs-frame-and-tail) follows every path.
+
+- **Count, from the image:** 352 functions call one of the 67 callees with a dropped stack argument. In 11 of them a later stack argument is stored once per path. Nine are recorded without the change.
+- **Open:** 0x140459040 (757 bytes, equal with the draft) and 0x140562480 (812 bytes, no source yet, calls 0x140293F90 at 0x1405625F6). Both stay open.
+- The rbp part of the draft isn't finished and wasn't looked at.
