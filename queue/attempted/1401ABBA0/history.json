@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:45:09Z",
+  "released": "2026-12-23 22:50:38Z",
+  "reason": "2 bytes off: key string destructor loads allocator vtable into r10 in the original, r8 in ours; key length needs *g ? sizeof(g)-1 : 0 on the extern array; tried function-pointer Free, separate key type, one-expression temp, asmclimb; see NOTES",
+  "compiles": 10,
+  "distance": 2,
+  "last_problem": "sub_00000001401ABBA0: 2 byte(s) differ, first at +0x175: ours 00 41 ff 50 20 e8 00 00 / original 10 41 ff 52 20 e8 a1 a5",
+  "best": true
+ }
+]
