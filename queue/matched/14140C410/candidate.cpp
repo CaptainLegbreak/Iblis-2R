@@ -1,11 +1,12 @@
 // Written by port/gen2.py from the disassembly.
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
+struct String_140035890;
+void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 extern const char g_000000014180B680[];   // 0x000000014180B680
 
 // 0x000000014140C410
 void* sub_000000014140C410(void* pThis, void* pOut)
 {
-    sub_000000014005CDA0(pOut, g_000000014180B680, 42);
+    sub_000000014005CDA0((String_140035890*)pOut, (const char*)g_000000014180B680, 42);
     return pOut;
 }

@@ -31,14 +31,17 @@ inline IAllocator* GetAllocator()
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
 
 struct Object_1413F8280;
-void* Message_14141F670(void* pThis);   // 0x000000014141F670
+struct Message_14141F670
+{
+    Message_14141F670();   // 0x000000014141F670
+};
 
 // The object a make_shared block holds; its constructor is 0x14141F670.
 struct Object_1413F8280
 {
     char aData[0x98];
 
-    Object_1413F8280() { Message_14141F670(this); }
+    Object_1413F8280() { ((void*)new (this) Message_14141F670()); }
 };
 
 // The reference counts at the head of the block.

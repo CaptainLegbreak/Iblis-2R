@@ -40,17 +40,17 @@ struct String_1413FDDB0
     }
 };
 
-struct Object_1413C8B50;
-void SharedCtor(Object_1413C8B50* pObject);   // 0x00000001413C87B0
+struct Message_1413C87B0;
 
-struct Object_1413C8B50
+struct Message_1413C87B0
 {
-    Object_1413C8B50() : pVtbl(g_0000000141806320)
+    void SharedCtor();   // 0x00000001413C87B0
+    Message_1413C87B0() : pVtbl(g_0000000141806320)
     {
         p68 = 0;
         p70 = 0;
         n78 = 0;
-        SharedCtor(this);
+        this->SharedCtor();
     }
 
     const void* pVtbl;                      // 0x00
@@ -70,20 +70,20 @@ struct RefCountObj_1413FDDB0
     const void* pVtbl;            // 0x00
     volatile long nUses;          // 0x08
     volatile long nWeaks;         // 0x0C
-    union { Object_1413C8B50 tObject; };   // 0x10
+    union { Message_1413C87B0 tObject; };   // 0x10
 
     RefCountObj_1413FDDB0()
     {
         nUses = 1;
         nWeaks = 1;
         pVtbl = g_00000001417320F0;
-        tObject.Object_1413C8B50::Object_1413C8B50();
+        tObject.Message_1413C87B0::Message_1413C87B0();
     }
 };
 
 struct SharedPtr_1413FDDB0
 {
-    Object_1413C8B50* pObject;
+    Message_1413C87B0* pObject;
     RefCountObj_1413FDDB0* pRep;
 };
 

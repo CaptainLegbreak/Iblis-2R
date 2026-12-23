@@ -8,7 +8,8 @@ extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 #pragma intrinsic(memset)
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_00000001407245B0(void* pRepeated);   // 0x00000001407245B0
+struct List_1407245B0;
+void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
 
 struct Message_1413F64E0
 {
@@ -39,7 +40,7 @@ void sub_00000001413F64E0(Message_1413F64E0* pMessage)
             }
         }
     }
-    sub_00000001407245B0(pMessage->aRepeated38);
+    sub_00000001407245B0((List_1407245B0*)pMessage->aRepeated38);
     memset(&pMessage->nHasBits, 0, sizeof(pMessage->nHasBits));
     pMessage->pUnknownData[0] = 0;
     pMessage->nUnknownSize = 0;

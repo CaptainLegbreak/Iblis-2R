@@ -6,16 +6,19 @@
 #include "google/protobuf/wire_format.h"
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-bool sub_00000001413E7CC0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413E7CC0
+struct Message_1413E7CC0;
+struct CodedInputStream;
+bool sub_00000001413E7CC0(Message_1413E7CC0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413E7CC0
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_1413EB970
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_00000001413EB970(RepeatedPtrField_14015C740* pField);   // 0x00000001413EB970
+struct Message_1413EB970;
+Message_1413EB970* sub_00000001413EB970(RepeatedPtrField_1413EB970* pField);   // 0x00000001413EB970
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -72,7 +75,7 @@ struct Msg_00000001413E7CC0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413E7CC0(this, input);
+        return sub_00000001413E7CC0((Message_1413E7CC0*)this, input);
     }
 };
 
@@ -83,10 +86,10 @@ struct Message_1413E8560
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field2_;
+    RepeatedPtrField_1413EB970 field2_;
     ::google::protobuf::uint32 field1_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline Msg_00000001413E7CC0* add_field2() { return reinterpret_cast<Msg_00000001413E7CC0*>(sub_00000001413EB970(&field2_)); }
+    inline Msg_00000001413E7CC0* add_field2() { return reinterpret_cast<Msg_00000001413E7CC0*>(((void*)sub_00000001413EB970(&field2_))); }
 };
 // 0x00000001413E8560
 bool sub_00000001413E8560(Message_1413E8560* pThis, ::google::protobuf::io::CodedInputStream* input)

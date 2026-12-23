@@ -219,13 +219,13 @@ static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
 }
 
 struct Message_14141CB60;
-struct Sub_14141CB60_1;
-struct Repeated_14141CB60_1
+struct Message_14141E470;
+struct RepeatedPtrField_14141E470
 {
     void* aWords[3];
 };
-Sub_14141CB60_1* sub_000000014141E470(Repeated_14141CB60_1* pThis);   // 0x000000014141E470
-bool MergePartialFromCodedStream(Sub_14141CB60_1* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014141D510
+Message_14141E470* sub_000000014141E470(RepeatedPtrField_14141E470* pField);   // 0x000000014141E470
+bool MergePartialFromCodedStream(Message_14141E470* pThis, CodedInput_14122C5C0* pInput);   // 0x000000014141D510
 const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
 // iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
 static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
@@ -264,7 +264,7 @@ static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
         return ReadVarint32FallbackClean(input, value);
     }
 }
-static inline bool ReadMessage_14141D510(CodedInputStream* input, Sub_14141CB60_1* value)
+static inline bool ReadMessage_14141D510(CodedInputStream* input, Message_14141E470* value)
 {
     uint32 length;
     if (!ReadVarint32Clean(input, &length))
@@ -288,7 +288,7 @@ struct Message_14141CB60
     void* pUnknownFields;                   // 0x08
     uint32 aHasBits[1];                     // 0x10
     int nCachedSize;                        // 0x14
-    Repeated_14141CB60_1 tField1;   // 0x18
+    RepeatedPtrField_14141E470 tField1;   // 0x18
     unsigned long long nField2;   // 0x30
 
     bool MergePartialFromCodedStream(CodedInputStream* input);

@@ -27,11 +27,11 @@ struct String_140035890
     }
 };
 
-struct Object_1413FD940;
+struct Object_1413B5280;
 struct ITarget_1413B4CD0
 {
     virtual void Slot0();
-    virtual void Send(Object_1413FD940* pRequest);
+    virtual void Send(Object_1413B5280* pRequest);
 };
 struct Object_1413B3440;
 
@@ -59,7 +59,7 @@ struct Request_1413B4CD0
     __forceinline Request_1413B4CD0(int n, void* p) : nState(0), nId(n), nTypeId(0xF1127FF6), pTarget(p) {}
 };
 
-void sub_00000001413FD940(Object_1413FD940* pThis, Payload_1413832F0& tHandler);   // 0x00000001413FD940
+void sub_00000001413FD940(Object_1413B5280* pThis, Payload_1413832F0& tHandler);   // 0x00000001413FD940
 void sub_00000001413B3440(Object_1413B3440* pThis);   // 0x00000001413B3440
 
 struct Client_1413B4CD0
@@ -76,7 +76,7 @@ struct Client_1413B4CD0
 void Client_1413B4CD0::sub_00000001413FC350(void* pTarget, Payload_1413832F0& tHandler)
 {
     Request_1413B4CD0 tRequest(nId, pTarget);
-    sub_00000001413FD940((Object_1413FD940*)&tRequest, tHandler);
-    pChannel->Send((Object_1413FD940*)&tRequest);
+    sub_00000001413FD940((Object_1413B5280*)&tRequest, tHandler);
+    pChannel->Send((Object_1413B5280*)&tRequest);
     sub_00000001413B3440((Object_1413B3440*)&tRequest);
 }

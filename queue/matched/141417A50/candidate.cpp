@@ -14,7 +14,8 @@ struct String_141417A50
 };
 
 extern String_141417A50* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_00000001407245B0(void* pField);   // 0x00000001407245B0
+struct List_1407245B0;
+void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
 
 struct Message_141417A50
 {
@@ -33,7 +34,7 @@ void sub_0000000141417A50(Message_141417A50* pMessage)
     if (static_cast<bool>((pMessage->nFlags >> 1) & 1) && pMessage->pName != g_0000000141DEAF58)
         pMessage->pName->Clear();
 
-    sub_00000001407245B0(pMessage->aRepeated);
+    sub_00000001407245B0((List_1407245B0*)pMessage->aRepeated);
     memset(&pMessage->nFlags, 0, sizeof(pMessage->nFlags));
     pMessage->text.Clear();
 }

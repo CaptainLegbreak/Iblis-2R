@@ -8,18 +8,19 @@
 class Message_141407C00;
 bool sub_0000000141407C00(Message_141407C00* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141407C00
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_141372600
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_000000014140E610(RepeatedPtrField_14015C740* pField);   // 0x000000014140E610
+void* sub_000000014140E610(RepeatedPtrField_141372600* pField);   // 0x000000014140E610
 // iblis: differs called as the inlined repeated Add accessor in this parser
 class Message_1413D2BF0;
 bool sub_00000001413F6D60(::google::protobuf::io::CodedInputStream* input, Message_1413D2BF0* value);   // 0x00000001413F6D60
-Message_1413D2BF0* sub_0000000141372600(RepeatedPtrField_14015C740* pField);   // 0x0000000141372600
+struct Message_141372600;
+Message_141372600* sub_0000000141372600(RepeatedPtrField_141372600* pField);   // 0x0000000141372600
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
 
 // the string output stream's function table
@@ -89,15 +90,15 @@ struct Message_14140C5C0
     unsigned int _has_bits_[1];
     int _cached_size_;
     ::google::protobuf::uint64 field1_;
-    RepeatedPtrField_14015C740 field2_;
-    RepeatedPtrField_14015C740 field3_;
+    RepeatedPtrField_141372600 field2_;
+    RepeatedPtrField_141372600 field3_;
     bool field4_;
     ::google::protobuf::uint32 field5_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
     inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
     inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
     inline Msg_0000000141407C00* add_field2() { return reinterpret_cast<Msg_0000000141407C00*>(sub_000000014140E610(&field2_)); }
-    inline Message_1413D2BF0* add_field3() { return sub_0000000141372600(&field3_); }
+    inline Message_1413D2BF0* add_field3() { return ((Message_1413D2BF0*)sub_0000000141372600(&field3_)); }
 };
 // 0x000000014140C5C0
 bool sub_000000014140C5C0(Message_14140C5C0* pThis, ::google::protobuf::io::CodedInputStream* input)

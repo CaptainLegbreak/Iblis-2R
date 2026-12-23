@@ -21,7 +21,8 @@ inline IAllocator* GetAllocator()
 }
 
 extern const char g_00000001417320F0[];   // 0x00000001417320F0
-void* sub_00000001413DD530(void* pMemory);   // 0x00000001413DD530
+struct D2Message1413DD530Strc;
+void* sub_00000001413DD530(D2Message1413DD530Strc* pObject);   // 0x00000001413DD530
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
@@ -38,7 +39,7 @@ struct RefCountObj_1413E3A00
         nUses = 1;
         nWeaks = 1;
         pVtbl = g_00000001417320F0;
-        sub_00000001413DD530(aStorage);
+        sub_00000001413DD530((D2Message1413DD530Strc*)aStorage);
     }
 };
 

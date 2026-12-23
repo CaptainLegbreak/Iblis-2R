@@ -1,3 +1,5 @@
+#include <new>
+
 struct IAllocator
 {
     virtual void Slot0();
@@ -24,7 +26,10 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* Object_14141AB00(void* pObject);   // 0x000000014141AB00
+struct Object_14141AB00
+{
+    Object_14141AB00();   // 0x000000014141AB00
+};
 
 // Allocates a 0x50-byte object with 0x10 alignment from the global allocator and constructs it.
 // 0x000000014141AC00
@@ -32,6 +37,6 @@ void* sub_000000014141AC00()
 {
     void* pObject = GetAllocator()->Alloc(0x50, 0x10);
     if (pObject)
-        return Object_14141AB00(pObject);
+        return ((void*)new (pObject) Object_14141AB00());
     return nullptr;
 }

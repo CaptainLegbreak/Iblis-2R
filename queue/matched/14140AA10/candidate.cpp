@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -7,7 +9,9 @@
 #include "google/protobuf/wire_format.h"
 
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-bool sub_00000001413CB260(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413CB260
+struct Message_1413CB260;
+struct CodedInputStream;
+bool sub_00000001413CB260(Message_1413CB260* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413CB260
 void* sub_000000014136E110(void* pThis);   // 0x000000014136E110
 // iblis: differs called as the inlined mutable accessor in this parser
 
@@ -61,7 +65,7 @@ struct Msg_00000001413CB260
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_00000001413CB260(this, input);
+        return sub_00000001413CB260((Message_1413CB260*)this, input);
     }
 };
 

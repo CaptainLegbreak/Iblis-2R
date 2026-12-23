@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -9,14 +11,15 @@
 bool sub_00000001413D2BF0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x00000001413D2BF0
 // iblis: differs uses the header's CodedInputStream so the inline ReadMessageNoVirtual matches
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_141412600
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
     int nAllocated;      // 0x0C
     int nCapacity;       // 0x10
 };
-void* sub_0000000141412600(RepeatedPtrField_14015C740* pField);   // 0x0000000141412600
+struct Message_141412600;
+Message_141412600* sub_0000000141412600(RepeatedPtrField_141412600* pField);   // 0x0000000141412600
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -80,7 +83,7 @@ struct Message_141411DD0
     unsigned int _has_bits_[1];
     int _cached_size_;
     ::google::protobuf::string* field1_;
-    RepeatedPtrField_14015C740 field2_;
+    RepeatedPtrField_141412600 field2_;
     inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
     inline const ::google::protobuf::string& field1() const { return *field1_; }
     inline ::google::protobuf::string* mutable_field1() {
@@ -91,7 +94,7 @@ struct Message_141411DD0
       }
       return field1_;
     }
-    inline Msg_00000001413D2BF0* add_field2() { return reinterpret_cast<Msg_00000001413D2BF0*>(sub_0000000141412600(&field2_)); }
+    inline Msg_00000001413D2BF0* add_field2() { return reinterpret_cast<Msg_00000001413D2BF0*>(((void*)sub_0000000141412600(&field2_))); }
 };
 // 0x0000000141411DD0
 bool sub_0000000141411DD0(Message_141411DD0* pThis, ::google::protobuf::io::CodedInputStream* input)

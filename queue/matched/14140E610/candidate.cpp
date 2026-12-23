@@ -28,9 +28,13 @@ inline IAllocator* GetAllocator()
 }
 
 
-void* sub_00000001414078A0(void*); // 0x00000001414078A0
-struct RepeatedPtrField_14015C740;
-void Reserve(RepeatedPtrField_14015C740*,int); // 0x0000000140A692E0
+struct Message_1414078A0;
+void* sub_00000001414078A0(Message_1414078A0* pObject);   // 0x00000001414078A0
+struct Array_140A692E0;
+struct Array_140A692E0
+{
+    void Reserve(int nMinimum);   // 0x0000000140A692E0
+};
 struct Field_14140E610{void** ppElements;int nSize,nAllocated,nCapacity;};
 // 0x000000014140E610
-void* sub_000000014140E610(Field_14140E610* p){if(p->nSize<p->nAllocated)return p->ppElements[p->nSize++];if(p->nAllocated==p->nCapacity)Reserve(reinterpret_cast<RepeatedPtrField_14015C740*>(p),p->nCapacity+1);void* memory=GetAllocator()->Alloc(136,16);auto value=memory?sub_00000001414078A0(static_cast<void*>(memory)):nullptr;++p->nAllocated;p->ppElements[p->nSize++]=value;return value;}
+void* sub_000000014140E610(Field_14140E610* p){if(p->nSize<p->nAllocated)return p->ppElements[p->nSize++];if(p->nAllocated==p->nCapacity)(reinterpret_cast<Array_140A692E0*>(p))->Reserve(p->nCapacity+1);void* memory=GetAllocator()->Alloc(136,16);auto value=memory?sub_00000001414078A0((Message_1414078A0*)(static_cast<void*>(memory))):nullptr;++p->nAllocated;p->ppElements[p->nSize++]=value;return value;}

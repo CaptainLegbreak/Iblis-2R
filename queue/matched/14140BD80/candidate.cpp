@@ -5,7 +5,9 @@
 #include "google/protobuf/wire_format_lite_inl.h"
 #include "google/protobuf/wire_format.h"
 
-bool sub_000000014140C5C0(void* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014140C5C0
+struct Message_14140C5C0;
+struct CodedInputStream;
+bool sub_000000014140C5C0(Message_14140C5C0* pThis, ::google::protobuf::io::CodedInputStream* input);   // 0x000000014140C5C0
 void* sub_0000000141406840(void* pThis);   // 0x0000000141406840
 // iblis: differs called as the inlined mutable accessor in this parser
 bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
@@ -65,7 +67,7 @@ struct Msg_000000014140C5C0
 {
     bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
     {
-        return sub_000000014140C5C0(this, input);
+        return sub_000000014140C5C0((Message_14140C5C0*)this, input);
     }
 };
 

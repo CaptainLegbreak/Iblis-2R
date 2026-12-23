@@ -1,7 +1,8 @@
 // A constructor: an empty name string, three cleared fields, a registration call, then one more cleared field.
 extern const char g_000000014180CFE8[];   // 0x000000014180CFE8
 
-void sub_0000000140713320();   // 0x0000000140713320
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct String_14141AB00
 {

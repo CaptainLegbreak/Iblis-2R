@@ -3,7 +3,7 @@ extern "C" void _ReadWriteBarrier();
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_0000000141809628[];   // 0x0000000141809628
-void sub_0000000140713320();   // 0x0000000140713320
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 
 struct InlineString_1413F2210
 {

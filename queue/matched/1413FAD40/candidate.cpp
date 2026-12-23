@@ -22,7 +22,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-void* sub_00000001413FAB80(void* pMemory);   // 0x00000001413FAB80
+struct D2Message1413FAB80Strc;
+void* sub_00000001413FAB80(D2Message1413FAB80Strc* pObject);   // 0x00000001413FAB80
 
 // Allocates a 0x48-byte object (16-byte aligned) and constructs it.
 // 0x00000001413FAD40
@@ -30,6 +31,6 @@ void* sub_00000001413FAD40()
 {
     void* pMemory = GetAllocator()->Alloc(0x48, 0x10);
     if (pMemory)
-        return sub_00000001413FAB80(pMemory);
+        return sub_00000001413FAB80((D2Message1413FAB80Strc*)pMemory);
     return nullptr;
 }

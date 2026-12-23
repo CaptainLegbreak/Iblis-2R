@@ -1,4 +1,6 @@
 // a custom protobuf parser: unknowns go to a CodedOutput text stream (drafted by work/pbcgen.py)
+#include <new>
+
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/wire_format_lite.h"
 #include "google/protobuf/generated_message_util.h"
@@ -6,7 +8,7 @@
 
 class Message_1413D2BF0;
 // protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
+struct RepeatedPtrField_14138BE90
 {
     void** ppElements;   // 0x00
     int nSize;           // 0x08
@@ -14,7 +16,8 @@ struct RepeatedPtrField_14015C740
     int nCapacity;       // 0x10
 };
 bool sub_00000001413F6D60(::google::protobuf::io::CodedInputStream* input, Message_1413D2BF0* value);   // 0x00000001413F6D60
-Message_1413D2BF0* sub_000000014138BE90(RepeatedPtrField_14015C740* pField);   // 0x000000014138BE90
+struct Message_14138BE90;
+Message_14138BE90* sub_000000014138BE90(RepeatedPtrField_14138BE90* pField);   // 0x000000014138BE90
 
 // the string output stream's function table
 extern const void* const g_00000001417708F0[];   // 0x00000001417708F0
@@ -74,10 +77,10 @@ struct Message_141417AA0
     char pad10[0x20];
     unsigned int _has_bits_[1];
     int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
+    RepeatedPtrField_14138BE90 field1_;
     ::google::protobuf::string* field2_;
     inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline Message_1413D2BF0* add_field1() { return sub_000000014138BE90(&field1_); }
+    inline Message_1413D2BF0* add_field1() { return ((Message_1413D2BF0*)sub_000000014138BE90(&field1_)); }
     inline const ::google::protobuf::string& field2() const { return *field2_; }
     inline ::google::protobuf::string* mutable_field2() {
       set_has_field2();
