@@ -74,7 +74,7 @@ def released_set():
     for pat in ('work/scan/*.md', 'work/scan/matched_neighbours_skip.txt', 'tools/skip_list.txt'):
         paths += glob.glob(os.path.join(ROOT, pat))
     for p in paths:
-        if os.path.basename(p) == 'matched_neighbours.md':
+        if os.path.basename(p) in ('matched_neighbours.md', 'string_anchors.md'):
             continue
         try:
             txt = open(p, encoding='utf-8', errors='replace').read()
