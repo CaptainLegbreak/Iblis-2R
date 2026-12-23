@@ -9,5 +9,15 @@
   "distance": 20,
   "last_problem": "sub_0000000140CD4F80: 20 byte(s) differ, first at +0x1de: ours 48 8d 54 24 20 48 8b ce / original 4c 8b 06 48 8d 54 24 20",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:07:02Z",
+  "released": "2026-12-23 18:53:27Z",
+  "reason": "no new idea: filed as equivalent, one load stands early (see the notes of the first attempt)",
+  "compiles": 5,
+  "distance": 20,
+  "last_problem": "sub_0000000140CD4F80: 20 byte(s) differ, first at +0x1de: ours 48 8d 54 24 20 48 8b ce / original 4c 8b 06 48 8d 54 24 20"
  }
 ]
