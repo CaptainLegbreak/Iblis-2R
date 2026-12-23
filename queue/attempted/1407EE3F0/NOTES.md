@@ -19,3 +19,7 @@ Tried a bool or byte heap flag, an if-form capacity, a Clear() helper and pointe
 ## 2r-cx7a (claude), 2026-12-23 10:25:21Z
 
 one instruction: the original saves rsi ([rsp+0x30]) before the first compare (pOther->pData == Data()), ours after the null test of the span's data, so the first two returns skip the restore. Everything else is equal as C++17. What got it here: std:c++17; Capacity() as a method with if (!IsHeap()) return 4; an operator new that is not the standard placement one (gives the null test in the loop); the span parameter through a reference (keeps rbp for it); an empty loop before Data(). Tried: an Append(const Span&) helper, nested ifs, walk 60 s from there.
+
+## 2r-cx7a (claude), 2026-12-23 19:16:49Z
+
+Still one instruction: the original saves rsi ([rsp+0x30]) before the first compare, ours after the null test of the span's data. New this time, no effect: an empty loop at every one of ten places, the count declared first, Append and Clear helpers, combined null and count tests.

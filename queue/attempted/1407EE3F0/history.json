@@ -19,5 +19,15 @@
   "compiles": 8,
   "distance": 1004,
   "last_problem": "SmallArray_1407EE740::Assign+0x51: sub_00000001407EE620 is marked 0x1407ee620 but the original uses 0x112b2dd26. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:16:49Z",
+  "reason": "Still one instruction: the original saves rsi ([rsp+0x30]) before the first compare, ours after the null test of the span's data. New this time, no effect: an empty loop at every one of ten places, the count declared first, Append and Clear helpers, combined null and count tests.",
+  "compiles": 16,
+  "distance": 1004,
+  "last_problem": "SmallArray_1407EE740::Assign+0x51: sub_00000001407EE620 is marked 0x1407ee620 but the original uses 0x112b2dd26. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
  }
 ]
