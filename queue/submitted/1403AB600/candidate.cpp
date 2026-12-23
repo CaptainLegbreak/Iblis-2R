@@ -53,6 +53,7 @@ extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 
 void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 int sub_00000001407D2F30(const Table_1407D2F30* pTable, unsigned int nKey);   // 0x00000001407D2F30
+// Arguments 6, 8, 9 and 10 of 0x14032D130 are never read, so the link dropped them, and what the original passed is not known: 0 stands for them.
 D2UnitStrc* sub_000000014032D130(D2UnitStrc* pUnit, int nItemId, D2GameStrc* pGame, int nSpawnType, int nQuality, int bNoSockets, int bNoEthereal, int nItemLevel, int nArg9, unsigned int nSeed, unsigned int nItemSeed);   // 0x000000014032D130
 int sub_0000000140256330(D2UnitStrc* pUnit);   // 0x0000000140256330
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
@@ -93,7 +94,7 @@ void sub_00000001403AB600(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterEqui
         return;
     if (!pItemCode->nBodyLoc)
         return;
-    D2UnitStrc* pItem = sub_000000014032D130(pMonster, nItemId, pGame, 4, nQuality, 1, 1, nItemLevel, 0, 0, 0);
+    D2UnitStrc* pItem = sub_000000014032D130(pMonster, nItemId, pGame, 4, nQuality, 1, 0, nItemLevel, 0, 0, 0);
     if (!pItem)
         return;
     ITEMS_SetItemFlag(pItem, 0x1000);
