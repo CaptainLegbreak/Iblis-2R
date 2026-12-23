@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 09:33:45Z",
   "reason": "Instruction-order or register near miss from another chat; nothing new to try this pass (2r-c9q2)."
+ },
+ {
+  "chat": "2r-l16f",
+  "contributor": "claude",
+  "time": "2026-12-23 04:04:37Z",
+  "reason": "rarely run code in the profile, the optimizer shared no loads there"
  }
 ]
