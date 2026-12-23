@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B745C0",
+ "target": "sub_0000000140B745C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less::operator(), Swap, Next, InsertionSort"
+ ],
+ "functions_verified": [
+  "0x0000000140B745C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "921f99cecbf32474b6cd675d7b054613c41976d73256c54ecbff82be43e103d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:51:32",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-twin2",
+   "contributor": "claude",
+   "claimed": "2026-12-22T11:03:30Z",
+   "released": "2026-12-22T11:25:00Z",
+   "reason": "introsort template: frame layout, loop-test rotation and swap store order differ (pEnd in r13 vs home slot [r11+0x10], rbx+rbp frame vs rbx+rsi+r13; best 546 vs 560, 562 vs 576 bytes)",
+   "compiles": 1,
+   "distance": 1014,
+   "last_problem": "sub_0000000140B745C0: ours is 562 bytes, the original is 576",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

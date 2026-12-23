@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-23 20:37:13",
+ "time": "2026-12-23 22:48:18",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -86,7 +86,8 @@
   "tools/pgodiag.py": "0221422e72f671f56142a5cd6d10dee17c657eb48d03953dc9fc4854877d542d",
   "tools/port93847.py": "f490090bc089be2bb45eca71d2d7e437c17f3b909edfd369579b29ed4503e8c4",
   "tools/proto_sources.py": "99efce292e11633b8179f1a517ba1a8f51736c8d0ba6adab3799ad8e0fb3d601",
-  "tools/protogen.py": "f990034d0b475e258dc17fb01440695bc3d4a956f046ffeb0a3f5358f42b02d2",
+  "tools/protofiles.py": "46cc4a3aa16feaee80801f9c7deb8c61e8b9896e2b8051089ca2d435a913912c",
+  "tools/protogen.py": "8d7c4031e5365d3a0223ff6bccc84af116980c08ad98f4132e628165c2da5987",
   "tools/push_test.py": "7c4f8ff50fab7251c512ca71eaf5de061610d6eef22ca7d72100cae1631ec9f9",
   "tools/rejudge.py": "b118ab4cb0bc770fa994d8929c08a31c230928e6344216691732770c9925f168",
   "tools/release.py": "f0854b931c9b341807f14cf41f27e5af4bdbdd48794a475e66b4b6d1a26c2cde",
@@ -206,8 +207,8 @@
   "Source/Include/google/protobuf/unknown_field_set.h": "ff786d4203de41f6546ddfcd694881a19039ed09f8b21809113b100498bac29e",
   "Source/Include/google/protobuf/wire_format.h": "f90a4bd9841e309fac5176bd326b4682ea702441100115fe45484f94cee8d889",
   "Source/Include/google/protobuf/wire_format_lite.h": "fa3288f22bbdcc6ec5c398d66285c3cc61d81af58bc410326b82b4c3ba65dd8d",
-  "Source/Include/google/protobuf/wire_format_lite_array_ltcg.h": "677a2204b72fc2b26f24a6d912b927b32175114e979dc540cf10e2ce944c460e",
-  "Source/Include/google/protobuf/wire_format_lite_inl.h": "511df8049587974fa31e6e987a572d9d5fbcad4ff3b610b7fa62562b2bbaddc0",
+  "Source/Include/google/protobuf/wire_format_lite_array_ltcg.h": "74fbe1e63ddbe2cb53f36ebcfe4769db5a7953ede272e8249b7c1c85d5cd562a",
+  "Source/Include/google/protobuf/wire_format_lite_inl.h": "642854f9a73abd8efd0c90451216d9ee1960a507783380c815e1bf02adc64a62",
   "Source/Include/google/protobuf/wire_format_lite_ltcg.h": "6c1bb58d20521da0bb7677d16a237df624a94c66aec7904fa3b429cde0321bf2",
   "Source/Include/google/protobuf/wire_format_ltcg.h": "f09466f740687095510d1d4bc120fb215ad53fd6a72bd83179241ef55b7c0355",
   "build/config.json": "6b7e8b77c88e067370258f11a2ff333643a6e0ed7ad57dc76162132a058409f0",

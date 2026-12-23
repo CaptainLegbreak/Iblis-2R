@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E1C20",
+ "target": "GFX_DrawItemCel",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GFXUTIL_IsCelOnScreen, ITEMS_CheckItemFlag"
+ ],
+ "functions_verified": [
+  "0x00000001400E1C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6076ece8161173ab7699eab34d784c4cd20b5022905e7209e50b7f58bad2110c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:42:50",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

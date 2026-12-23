@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B71D10",
+ "target": "sub_0000000140B71D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less::operator(), Median3, FindPivot, Swap, Next, InsertionSort, Ninther"
+ ],
+ "functions_verified": [
+  "0x0000000140B71D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4a14aa5c1bbfa0a36834c7915114d4d3e04a3db1b656792f93933952ff0c27ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:56:56",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

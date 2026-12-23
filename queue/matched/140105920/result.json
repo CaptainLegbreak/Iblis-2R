@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140105920",
+ "target": "sub_0000000140105920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less::operator(), Swap, Next, InsertionSort"
+ ],
+ "functions_verified": [
+  "0x0000000140105920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d5272a0e5452e69a184715e996d124cac7af028e0381b4be62ccf144b115eb72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:50:36",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

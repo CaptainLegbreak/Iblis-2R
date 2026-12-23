@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408D4020",
+ "target": "sub_00000001408D4020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, Release, Reference::Reference, Reference::operator=, Swap, Less::operator(), Next, InsertionSort, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408D4020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2934489a071730f7a403c256f7a052911f44331998af0582e6b79455f2b963be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:00:40",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

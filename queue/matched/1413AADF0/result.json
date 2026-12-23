@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AADF0",
+ "target": "PongHandler::OnPong",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, String_140035890::String_140035890, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, ConfigVar_1413A0190::Get, ??B?$Atomic@_J@@QEBA_JXZ, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, IsLogged_Log, operator<<, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$atomic::compare_exchange_weak, Counts_Weak::TryAdd, Counts_Weak::Release, Shown, HeldClient::HeldClient, HeldClient::~HeldClient, ?6$0CJ, ?6$02, ?6$01, _Atomic_address_as, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001413AADF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b65f455029785034c6886c647acb7bb450ee355cac111f12030d977f7c05fab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:59:01",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

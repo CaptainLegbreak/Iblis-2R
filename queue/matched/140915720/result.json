@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140915720",
+ "target": "sub_0000000140915720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Inner_14051EDB0::~Inner_14051EDB0, RefCount_140097000::DecrementWeaks, RefCount_140097000::DecrementUses, SharedPtr_140097000::SharedPtr_140097000, SharedPtr_140097000::~SharedPtr_140097000, Entry_140916230::Entry_140916230, Entry_140916230::operator=, Entry_140916230::~Entry_140916230, Swap, Less::operator(), AdjustHeap, Next, HeapSort, InsertionSort"
+ ],
+ "functions_verified": [
+  "0x0000000140915720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "59227ae4e67bd3bf3d9f8cda23b810beb1ddd95312136b70bb9efc95ad3aff7d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:55:49",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

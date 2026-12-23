@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402E8A80",
+ "target": "DRLGPRESET_FreeDrlgFileData",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0, GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001402E8A80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e7ce9b9d873e3ee83d8cd9a40d8be93777cdd4cdb7072dd6635f566c880bb57d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-23 22:13:51",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

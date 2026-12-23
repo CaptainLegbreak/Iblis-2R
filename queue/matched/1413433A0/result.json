@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413433A0",
+ "target": "BuildInfo::BuildInfo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::~Value_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, BuildText, DateTime_141399200::DateTime_141399200, ToTime"
+ ],
+ "functions_verified": [
+  "0x00000001413433A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9111755ed654686963cdb90abd2b340b48926cbd66df2e2c7a6441c2d12aed1c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 14:06:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

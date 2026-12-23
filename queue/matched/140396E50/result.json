@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140396E50",
+ "target": "sub_0000000140396E50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsPlayer, IsHireling, HasMonFlag80, HasMonFlag40, HasUnitFlag"
+ ],
+ "functions_verified": [
+  "0x0000000140396E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "69c1a3a468df76804c4c7c8f6ce0b2d081a4be7313eb8a7d5ba9fee4a43d1c72",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:20:20",
+ "contributor": "claude",
+ "chat": "2r-l36k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

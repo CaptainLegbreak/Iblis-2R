@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A6D40",
+ "target": "PLRSAVE2_ReadPetSection",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PLRSAVE2_ReadItemSection, SUNIT_IsDead"
+ ],
+ "functions_verified": [
+  "0x00000001403A6D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cc17eb415dd184d12a76106869b484f5920d467d1c169bcebf29c7943437c2e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:39:08",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

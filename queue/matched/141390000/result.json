@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141390000",
+ "target": "Browser::sub_0000000141390000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_integral::fetch_add, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, String_140035890::String_140035890, std::E$00::?$_Atomic_storage::load, Sink_Log::IsOverride, LogMessage_Log::LogMessage_Log, LogMessage_Log::Stream, MinLevel_Log, ??B?$Atomic@_J@@QEBA_JXZ, IsLogged_Log, GetAllocator, Counts::Counts, Counts::Release, operator<<, put_string, put_uint32, create_hdr, put_uint16, DNSServiceQueryRecord, OperationCounts::OperationCounts, OperationHolder::OperationHolder, SharedOperation::Make, ?6$0BP, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141390000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "86b0d6ccf97ba3572a7a09c4f10e64a9ff51c0872b20eb222cf1caf2b12e7f82",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 14:03:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

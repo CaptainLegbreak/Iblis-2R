@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140318BC0",
+ "target": "ITEMMODE_RefreshSkillsForEquippedWeapons",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): INVENTORY_GetBodyLocItem, UnitGetClient, D2GAME_PACKETS_SendPacket, D2GAME_PACKETS_SendPacket0x23, D2GAME_AssignLeftSkill"
+ ],
+ "functions_verified": [
+  "0x0000000140318BC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d92d4a813aa02965d8054e620c727a89c8c78debe5ac6227055dd1dc3039407d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:19:43",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403841A0",
+ "target": "EVENTS_HpRegen",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, STATLIST_GetStatListFromUnitAndState"
+ ],
+ "functions_verified": [
+  "0x00000001403841A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a3aae126e136017ac48f7f32a95d385ec817d87a11376e9a5fbc5dd09bb22987",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:19:31",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

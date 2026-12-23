@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141290D90",
+ "target": "bgs::protocol::FieldRestriction::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::data, String_140035890::size, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::empty, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, bgs::protocol::FieldRestriction::unknown_fields, bgs::protocol::FieldRestriction::has_signed_, bgs::protocol::FieldRestriction::signed_, bgs::protocol::FieldRestriction::has_unsigned_, bgs::protocol::FieldRestriction::unsigned_, bgs::protocol::FieldRestriction::has_float_, bgs::protocol::FieldRestriction::float_, bgs::protocol::FieldRestriction::has_string, bgs::protocol::FieldRestriction::string, bgs::protocol::FieldRestriction::has_repeated, bgs::protocol::FieldRestriction::repeated, bgs::protocol::FieldRestriction::has_message, bgs::protocol::FieldRestriction::message, bgs::protocol::FieldRestriction::has_entity_id, bgs::protocol::FieldRestriction::entity_id, bgs::protocol::FieldRestriction::has_bytes, bgs::protocol::FieldRestriction::bytes, bgs::protocol::FieldRestriction::type_case, bgs::protocol::RepeatedFieldRestriction::GetCachedSize, bgs::protocol::MessageFieldRestriction::unknown_fields, bgs::protocol::MessageFieldRestriction::SerializeWithCachedSizesToArray, bgs::protocol::MessageFieldRestriction::GetCachedSize, bgs::protocol::MessageFieldRestriction::has_needed, bgs::protocol::MessageFieldRestriction::needed, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolToArray, google::protobuf::io::?A0x5a1671eb::ReadVarint32FromArray, google::protobuf::?A0x5a1671eb::UnknownFieldSet_field_count, google::protobuf::io::?A0x5a1671eb::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x5a1671eb::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x5a1671eb::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteBoolToArray, google::protobuf::internal::?A0x5a1671eb::Inline_WriteStringToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x5a1671eb::WireFormatLite_WriteDoubleToArray, WriteMessageNoVirtualToArray, WriteMessageNoVirtualToArray"
+ ],
+ "functions_verified": [
+  "0x000000014071CC80",
+  "0x0000000140A6B9B0",
+  "0x0000000141290D90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11b",
+   "callee": "0x0000000141295780",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, eax",
+   "bytes": "8bc8"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9caac8eb1e2af67ce65f339fa7ac996137b1307208f10d77d0e6a1315c7fc579",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:35:47",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 00:59:57Z",
+   "released": "2026-12-22 01:02:01Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: emulation: Invalid memory read (UC_ERR_READ_UNMAPPED)",
+   "compiles": 5,
+   "distance": 1350,
+   "last_problem": "sub_0000000141290D90: ours is 3 bytes, the original is 353",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

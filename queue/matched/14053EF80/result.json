@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014053EF80",
+ "target": "sub_000000014053EF80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less::operator(), Ninther, Median3"
+ ],
+ "functions_verified": [
+  "0x000000014053EF80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d7bf3f1081bc4f727925465e8e998e58127c5af1a1795f2d4077917b4ea6c328",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:48:51",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

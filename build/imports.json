@@ -141,6 +141,7 @@
   "0x00000001415DCA68": "RaiseException",
   "0x00000001415DCA70": "GetLastError",
   "0x00000001415DCA78": "InitializeCriticalSectionEx",
+  "0x00000001415DCA80": "ReadProcessMemory",
   "0x00000001415DCA88": "GetCurrentProcess",
   "0x00000001415DCA90": "GetProcAddress",
   "0x00000001415DCA98": "LoadLibraryA",

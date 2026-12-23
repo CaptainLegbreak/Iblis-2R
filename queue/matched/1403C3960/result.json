@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C3960",
+ "target": "sub_00000001403C3960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetPlayerData, UNITS_GetInventory, INVENTORY_GetCursorItem, INVENTORY_GetFirstItem, INVENTORY_GetItemExtraDataFromItem, INVENTORY_GetNextItem, sub_FindNpcRecord"
+ ],
+ "functions_verified": [
+  "0x00000001403C3960"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x231",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x257",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2c9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e6af092192a45b1a92964c81c7f34dfb8aeaf85638015924456a31b6059b24b1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:17:42",
+ "contributor": "claude",
+ "chat": "2r-l36k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C58390",
+ "target": "sub_0000000140C58390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_00000001411DB9A0::Message_00000001411DB9A0, Message_00000001411DB9A0::~Message_00000001411DB9A0, Message_00000001411DB9A0::operator=, CopyFrom, Swap, Less::operator(), Next, InsertionSort"
+ ],
+ "functions_verified": [
+  "0x0000000140C58390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e51260f12616e5a41ffdc4b6d16fe14630bb4dd23df80a95ed1f103d9ce61239",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:40:52",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 20:48:10Z",
+   "released": "2026-12-23 21:11:45Z",
+   "reason": "4 bytes: r13 is saved in r9's home slot and the frame is 10h smaller in the original",
+   "compiles": 15,
+   "distance": 4,
+   "last_problem": "sub_0000000140C58390: ours is 744 bytes, the original is 732",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

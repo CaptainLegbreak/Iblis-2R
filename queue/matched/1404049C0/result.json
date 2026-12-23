@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404049C0",
+ "target": "sub_00000001404049C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetOwner, UNITS_GetUnitSizeX, CLIENTS_GetUnitX, CLIENTS_GetUnitY, MISSILE_GetMissileClassId"
+ ],
+ "functions_verified": [
+  "0x00000001404049C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "481e6cb33c46b86171ae9299233f857e17cdf717544fa5938fedcbd38e46a62f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:09:10",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}
