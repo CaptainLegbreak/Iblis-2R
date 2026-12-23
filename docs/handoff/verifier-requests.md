@@ -22,6 +22,8 @@ How it works:
   [rsp+30h]. The source passes 0 and nullptr. No other reference to the function.
 - 21:55, 2r-cx7a, `argument`: 0x1413208D0 argument 3 (the default value), for 0x14134B9D0. The recorded definition ignores it: the body has `xor r9d, r9d` at +0x36 before any use of r9, and never reads its home slot. The only call is
   0x14134BC70, which always passes 0 (a counter starts at 0), so the 0 in my source is also the known value.
+- 22:10, 2r-l35k, `argument`: 0x140328820 argument 0 (rcx), for 0x140329340 (my source is byte-equal once this setup is dropped). It is already in ltcg_proved_args.json but not reviewed. Its only callers are 0x140329340 and 0x140329090: in 0x140329340 rcx is last set for the IsA call just before and not set again; in 0x140329090 the tail jump at 0x1403290F0 follows a call to 0x14026E6D0 with no rcx setup after it. The body of 0x140328820 never reads rcx (its only uses write it, from rdx or rbx).
+- 22:10, 2r-l35k, `argument`: 0x14035D020 argument 3 (r9), for 0x140330740 D2GAME_DropItem (byte-equal but for `xor r9d,r9d`). None of the 17 call sites sets r9 (0x14030EDD0, 0x140317DB0, 0x140330740, 0x140331380, 0x14035E190 four times, 0x140391940 six times, 0x1403B8700 twice), and the body never reads it.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
