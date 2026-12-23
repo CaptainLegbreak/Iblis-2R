@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014011C9F0",
+ "target": "sub_000000014011C9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetMissilesTxtRecordFromUnit, ResetLight, MISSILE_CltDoDefault, GetMotion, GFXUTIL_SetMotionVectorA, GFXUTIL_SetMotionVectorB, UNITS_GetType, MISSILE_SetTotalFrames, MISSILE_SetCurrentFrame"
+ ],
+ "functions_verified": [
+  "0x000000014011C9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "341f0c5d6fc404186c27f94dc09e00f7ee027990de87e33f9a873a73b43756a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:22:58",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
