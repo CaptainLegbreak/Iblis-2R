@@ -3,7 +3,8 @@ struct Component_14055C660;
 struct Registry_14053B080;
 Component_14055C660* sub_000000014055C660(Registry_14053B080* pRegistry, Entity nEntity);   // 0x000000014055C660
 void* sub_00000001406DB100();   // 0x00000001406DB100
-void sub_000000014091A030(unsigned int* pFlags);   // 0x000000014091A030
+struct Filter_14091A030;
+void sub_000000014091A030(Filter_14091A030* pFilter);   // 0x000000014091A030
 
 struct EntityList_1405F5EA0
 {
@@ -33,7 +34,7 @@ inline void SetFlag_1405F5EA0(unsigned int* pFlags, unsigned int nValue)
     if (*pFlags != nValue)
     {
         *pFlags = nValue;
-        sub_000000014091A030(pFlags);
+        sub_000000014091A030((Filter_14091A030*)pFlags);
     }
 }
 

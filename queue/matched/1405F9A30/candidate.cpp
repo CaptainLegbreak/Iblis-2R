@@ -14,8 +14,10 @@ struct sub_00000001405F9A30_Object
     void* pEntry;                           // 0x50
 };
 
-char* sub_000000014028B4C0();   // 0x000000014028B4C0
-void sub_000000014008F610(void* pList, void* pEntry);   // 0x000000014008F610
+struct Registry_14028B4C0;
+Registry_14028B4C0* sub_000000014028B4C0();   // 0x000000014028B4C0
+struct EntryArray_14008F610;
+void sub_000000014008F610(EntryArray_14008F610* pArray, void* pKey);   // 0x000000014008F610
 void* sub_00000001406DB100();   // 0x00000001406DB100
 void sub_00000001405339A0(void* pPool, int nHandle);   // 0x00000001405339A0
 
@@ -23,7 +25,7 @@ void sub_00000001405339A0(void* pPool, int nHandle);   // 0x00000001405339A0
 // 0x00000001405F9A30
 void sub_00000001405F9A30(sub_00000001405F9A30_Object* pObject)
 {
-    sub_000000014008F610(sub_000000014028B4C0() + 0x568, pObject->pEntry);
+    sub_000000014008F610((EntryArray_14008F610*)(((char*)sub_000000014028B4C0()) + 0x568), pObject->pEntry);
     Pool_1405EDB20* pPool = (Pool_1405EDB20*)sub_00000001406DB100();
     unsigned int nHandle = pObject->nHandle;
     sub_00000001405339A0(pPool, nHandle);

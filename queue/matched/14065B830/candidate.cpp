@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173D840[];   // 0x000000014173D840
 
 struct GlobalData_000000014065B830 : EnumType_000000014014D5A0
@@ -56,11 +56,11 @@ EnumType_000000014014D5A0* sub_000000014065B830()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(2, "baseColors"), 0x4B0, nullptr, { 4, -1, -1 } },
-        { "baseColors", 4, 0x188, (const void*)sub_0000000140665A70("D2WinFontColor"), { 0x10, 0xD, -1 } },
+        { "baseColors", 4, 0x188, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontColor"))), { 0x10, 0xD, -1 } },
         { "chatFontSizes", 0, 0x4B4, nullptr, { 4, 4, -1 } },
-        { "defaultTooltipStyle", 4, 0x258, (const void*)sub_0000000140665A70("TooltipStyle"), { 0x258, -1, -1 } },
+        { "defaultTooltipStyle", 4, 0x258, (const void*)((long long)sub_0000000140665A70((const char*)("TooltipStyle"))), { 0x258, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static GlobalData_000000014065B830 s_tType("GlobalData", sub_0000000140665A70("Panel"), s_aProperties);
+    static GlobalData_000000014065B830 s_tType("GlobalData", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

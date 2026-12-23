@@ -29,18 +29,18 @@ struct Target_140601BA0
     long long nItems;                       // 0x38
 };
 
-struct Switch_140601BA0
+struct Owner_1405FD4E0
 {
+    bool IsAlive();   // 0x00000001405FD4E0
     char unk0x00[0x04];
     int nId;                                // 0x04
 };
 
-bool IsAlive(Switch_140601BA0* pSwitch);   // 0x00000001405FD4E0
 
 // 0x0000000140601BA0
-void sub_0000000140601BA0(Switch_140601BA0* pSwitch, bool bOn, Target_140601BA0** ppTarget, float fDuration)
+void sub_0000000140601BA0(Owner_1405FD4E0* pSwitch, bool bOn, Target_140601BA0** ppTarget, float fDuration)
 {
-    if (!IsAlive(pSwitch))
+    if (!pSwitch->IsAlive())
         return;
 
     const float fValue = bOn ? 1.0f : 0.0f;

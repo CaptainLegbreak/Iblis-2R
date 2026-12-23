@@ -20,14 +20,15 @@ struct Registry {
     Widget* current;
     Widget* handle;
 };
-void sub_000000014065D670(Registry*, Widget*, void*); // 0x000000014065D670
+struct SelectionWidget_14065D670;
+void sub_000000014065D670(Registry* p,SelectionWidget_14065D670* active,SelectionWidget_14065D670* related);   // 0x000000014065D670
 
 // 0x000000014065D5F0
 void sub_000000014065D5F0(Registry* registry, Widget* target)
 {
     if (target) {
         if (registry->handle == target)
-            sub_000000014065D670(registry, registry->current, nullptr);
+            sub_000000014065D670(registry, (SelectionWidget_14065D670*)registry->current, nullptr);
         return;
     }
     Widget* current = registry->current;

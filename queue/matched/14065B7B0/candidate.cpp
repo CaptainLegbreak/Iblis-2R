@@ -3,7 +3,10 @@ struct Object_14065B7B0
     void** pVtbl;
 };
 extern void* g_000000014173D878[];   // 0x000000014173D878
-void sub_000000014066E3D0(char* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 void sub_000000014005F410(void*, int);   // 0x000000014005F410
 // iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
 struct IAllocator_00000001415B6610
@@ -22,7 +25,7 @@ extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 Object_14065B7B0* sub_000000014065B7B0(Object_14065B7B0* pThis, unsigned int nFlags)
 {
     pThis->pVtbl = g_000000014173D878;
-    sub_000000014066E3D0((char*)pThis);
+    ((Widget_14066E3D0*)((char*)pThis))->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

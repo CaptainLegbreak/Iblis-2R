@@ -1,5 +1,5 @@
 extern float g_0000000141EDE590; // 0x0000000141EDE590
-int sub_00000001400AB7F0(void* pSound);   // 0x00000001400AB7F0
+int sub_00000001400AB7F0(const char* szName);   // 0x00000001400AB7F0
 void sub_000000014010F530(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x000000014010F530
 
 struct Sounds_1405EC3C0
@@ -38,7 +38,7 @@ void sub_00000001405EC3C0(Sounds_1405EC3C0* pSounds, int* pEvent)
         default:
             return;
         }
-        int nSoundId = sub_00000001400AB7F0(pSound);
+        int nSoundId = sub_00000001400AB7F0((const char*)pSound);
         if (nSoundId)
             sub_000000014010F530(nSoundId, nullptr, nullptr, nullptr, false);
     }

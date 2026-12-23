@@ -9,7 +9,10 @@ public:
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 
-void sub_0000000140657E90(void* pObject);   // 0x0000000140657E90
+struct Widget_140657E90
+{
+    ~Widget_140657E90();   // 0x0000000140657E90
+};
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the sized delete takes the block and its size; the definition was generated from a body that forwards them
 
@@ -18,7 +21,7 @@ void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // 0x0000000140657FE0
 void* sub_0000000140657FE0(void* pObject, unsigned int nFlags)
 {
-    sub_0000000140657E90(pObject);
+    ((Widget_140657E90*)pObject)->~Widget_140657E90();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

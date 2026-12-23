@@ -1,8 +1,8 @@
-struct Object_1405D0580
+struct Record_1405D0580
 {
     char data[0x88];
 };
-Object_1405D0580* sub_00000001405D0580(Object_1405D0580* pThis, Object_1405D0580* pFrom);   // 0x00000001405D0580
+Record_1405D0580* sub_00000001405D0580(Record_1405D0580* pTo, const Record_1405D0580& tFrom);   // 0x00000001405D0580
 
 struct Rect_1405C7B50
 {
@@ -14,7 +14,7 @@ struct Rect_1405C7B50
 
 struct Object_1405C7B50
 {
-    Object_1405D0580 aBuffers[4];           // 0x000
+    Record_1405D0580 aBuffers[4];           // 0x000
     int n220;                               // 0x220
     int n224;                               // 0x224
     Rect_1405C7B50 tRect;                   // 0x228
@@ -29,10 +29,10 @@ struct Object_1405C7B50
 // 0x00000001405C7B50
 void sub_00000001405C7B50(void* pContext, Object_1405C7B50* pThis, Object_1405C7B50* pFrom)
 {
-    sub_00000001405D0580(&pThis->aBuffers[0], &pFrom->aBuffers[0]);
-    sub_00000001405D0580(&pThis->aBuffers[1], &pFrom->aBuffers[1]);
-    sub_00000001405D0580(&pThis->aBuffers[2], &pFrom->aBuffers[2]);
-    sub_00000001405D0580(&pThis->aBuffers[3], &pFrom->aBuffers[3]);
+    sub_00000001405D0580(&pThis->aBuffers[0], *(const Record_1405D0580*)(&pFrom->aBuffers[0]));
+    sub_00000001405D0580(&pThis->aBuffers[1], *(const Record_1405D0580*)(&pFrom->aBuffers[1]));
+    sub_00000001405D0580(&pThis->aBuffers[2], *(const Record_1405D0580*)(&pFrom->aBuffers[2]));
+    sub_00000001405D0580(&pThis->aBuffers[3], *(const Record_1405D0580*)(&pFrom->aBuffers[3]));
     pThis->n220 = pFrom->n220;
     pThis->n224 = pFrom->n224;
     pThis->tRect = pFrom->tRect;

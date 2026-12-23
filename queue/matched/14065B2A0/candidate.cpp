@@ -7,7 +7,7 @@ struct EnumType_000000014014D5A0
 };
 
 // Finds a type by its name.
-long long sub_0000000140665A70(const void* pName);   // 0x0000000140665A70
+void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
 extern char g_000000014173D6C0[];   // 0x000000014173D6C0
 
 struct FatalErrorPanel_000000014065B2A0 : EnumType_000000014014D5A0
@@ -56,9 +56,9 @@ EnumType_000000014014D5A0* sub_000000014065B2A0()
 {
     static Property_1401F0850 s_aProperties[] = {
         { nullptr, RuntimeKind(3, "style"), 0x168, nullptr, { 0x28, -1, -1 } },
-        { "style", 4, 0x190, (const void*)sub_0000000140665A70("D2WinFontStyle"), { 0xA0, -1, -1 } },
+        { "style", 4, 0x190, (const void*)((long long)sub_0000000140665A70((const char*)("D2WinFontStyle"))), { 0xA0, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
-    static FatalErrorPanel_000000014065B2A0 s_tType("FatalErrorPanel", sub_0000000140665A70("Panel"), s_aProperties);
+    static FatalErrorPanel_000000014065B2A0 s_tType("FatalErrorPanel", ((long long)sub_0000000140665A70((const char*)("Panel"))), s_aProperties);
     return &s_tType;
 }

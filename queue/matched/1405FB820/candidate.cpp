@@ -141,7 +141,8 @@ struct Loader_1407B9990
     // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
     __declspec(noalias) Loaded_1407B9E10 Load(const TableRequest_1405FB820& tRequest, int nMode);   // 0x00000001407B9E10
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
 
 struct Table_1405FB820;
 
@@ -150,6 +151,6 @@ struct Table_1405FB820;
 void sub_00000001405FB820(Table_1405FB820* pTable)
 {
     TableRequest_1405FB820 tRequest("data/hd/env/weather/weather_effects.json", pTable);
-    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->Load(tRequest, 1);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990()))->Load(tRequest, 1);
     Handle_1405FB820 tHandle(tLoaded.tResource);
 }

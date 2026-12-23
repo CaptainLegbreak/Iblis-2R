@@ -57,7 +57,10 @@ struct Owner_14091E6E0;
 void sub_000000014091E6E0(Owner_14091E6E0* pThis, uint64_t nKey, Handle_14091E6E0* pResult);   // 0x000000014091E6E0
 // iblis: differs the prototype of its definition; another caller uses untyped pointers
 void sub_00000001409557F0(void* pWorld, void* pPosition, float fRadius);   // 0x00000001409557F0
-void Add(void* pBody, void* pPosition);   // 0x0000000140904AA0
+struct Owner_140904AA0
+{
+    void Add(const int& nKey);   // 0x0000000140904AA0
+};
 
 struct Link_140600F50
 {
@@ -79,7 +82,7 @@ void sub_0000000140600F50(Link_140600F50* pLink, void** ppWorld, void* pBody, Ow
     if (tFound.pObject)
     {
         sub_00000001409557F0(*ppWorld, &pLink->n04, 0.0f);
-        Add(pBody, &pLink->n04);
+        ((Owner_140904AA0*)pBody)->Add(*(const int*)(&pLink->n04));
     }
     tFound.Release(pHeld);
 }

@@ -6,11 +6,11 @@ struct _RTL_SRWLOCK
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Registry_14064ACE0;
+struct Control_140BBD210;
 
-void sub_0000000140BBDAF0(Registry_14064ACE0* pRegistry, void* pEntry);   // 0x0000000140BBDAF0
+void sub_0000000140BBDAF0(Control_140BBD210* pControl, void* p);   // 0x0000000140BBDAF0
 
-extern Registry_14064ACE0* g_0000000141A85EE0;   // 0x0000000141A85EE0
+extern Control_140BBD210* g_0000000141A85EE0;   // 0x0000000141A85EE0
 extern _RTL_SRWLOCK g_0000000141A85EE8;          // 0x0000000141A85EE8
 
 // 0x000000014064ACE0

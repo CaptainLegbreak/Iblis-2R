@@ -59,8 +59,9 @@ struct Owner_140642860
 
 void* sub_00000001406DB100();                       // 0x00000001406DB100
 bool sub_0000000140761AE0(void* pHandle);           // 0x0000000140761AE0
-unsigned int* sub_00000001407625A0(void* pHandle);  // 0x00000001407625A0
-char sub_0000000140761BE0(void* pHandle);           // 0x0000000140761BE0
+struct Value_1407625A0;
+const Value_1407625A0* sub_00000001407625A0(unsigned long long nHandle);   // 0x00000001407625A0
+unsigned char sub_0000000140761BE0(unsigned long long nHandle);   // 0x0000000140761BE0
 
 // 0x0000000140642860
 void sub_0000000140642860(Owner_140642860* pOwner)
@@ -68,8 +69,8 @@ void sub_0000000140642860(Owner_140642860* pOwner)
     void* pRegistry = sub_00000001406DB100();
     unsigned int nEntity = 0xFFFFF;
     if (sub_0000000140761AE0(pOwner->pHandle))
-        nEntity = *sub_00000001407625A0(pOwner->pHandle);
-    char nState = sub_0000000140761BE0(pOwner->pHandle);
+        nEntity = *((unsigned int*)sub_00000001407625A0((unsigned long long)pOwner->pHandle));
+    char nState = sub_0000000140761BE0((unsigned long long)pOwner->pHandle);
     if (nState == 2)
         EmplaceTag_140642860<Registry_1405ABF50, Pool_1405ABF50>(pRegistry, nEntity);
     else if (nState == 1)

@@ -56,12 +56,12 @@ struct Map_14061BAD0
     }
 };
 
-struct Object_140616010;
+struct Object_14061AE90;
 void sub_0000000140616180(void* pThis);   // 0x0000000140616180
-void sub_000000014061AE90(Object_140616010* pThis);   // 0x000000014061AE90
 
-struct Object_140616010
+struct Object_14061AE90
 {
+    void sub_000000014061AE90();   // 0x000000014061AE90
     char pad0000[0xA0];
     Map_14061BAD0 tFirst;                   // 0xA0
     Map_14061BAD0 tSecond;                  // 0xC0
@@ -73,12 +73,12 @@ struct Object_140616010
 
 // When active, runs the two teardown steps, then releases every value of both maps and empties them.
 // 0x0000000140616010
-void Object_140616010::sub_0000000140616010()
+void Object_14061AE90::sub_0000000140616010()
 {
     if (bActive)
     {
         sub_0000000140616180(this);
-        sub_000000014061AE90(this);
+        this->sub_000000014061AE90();
         tFirst.Each();
         tFirst.Clear();
         tSecond.Each();

@@ -1,4 +1,4 @@
-struct Element_1406045A0
+struct Array_1405A2CE0
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
@@ -6,9 +6,9 @@ struct Element_1406045A0
     char aInline[0x180];                    // 0x18
     void* p198;                             // 0x198
 };
-void sub_00000001405A2CE0(Element_1406045A0* pDest, Element_1406045A0* pSource);   // 0x00000001405A2CE0
+void sub_00000001405A2CE0(Array_1405A2CE0* pThis, Array_1405A2CE0* pFrom);   // 0x00000001405A2CE0
 
-inline void ConstructElement(Element_1406045A0* pDest, Element_1406045A0* pSource)
+inline void ConstructElement(Array_1405A2CE0* pDest, Array_1405A2CE0* pSource)
 {
     pDest->pData = pDest->aInline;
     pDest->nSize = 0;
@@ -19,8 +19,8 @@ inline void ConstructElement(Element_1406045A0* pDest, Element_1406045A0* pSourc
 
 // Moves the elements of [pFirst, pLast) into uninitialised storage at pDest and returns the end of the copies.
 // 0x00000001406045A0
-Element_1406045A0* sub_00000001406045A0(void* pAllocator, Element_1406045A0* pFirst, Element_1406045A0* pLast,
-                                         Element_1406045A0* pDest)
+Array_1405A2CE0* sub_00000001406045A0(void* pAllocator, Array_1405A2CE0* pFirst, Array_1405A2CE0* pLast,
+                                         Array_1405A2CE0* pDest)
 {
     if (pFirst != pLast)
     {
@@ -30,9 +30,9 @@ Element_1406045A0* sub_00000001406045A0(void* pAllocator, Element_1406045A0* pFi
         long long nDelta = (char*)pFirst - (char*)pDest;
         do
         {
-            ConstructElement(pDest, (Element_1406045A0*)((char*)pDest + nDelta));
+            ConstructElement(pDest, (Array_1405A2CE0*)((char*)pDest + nDelta));
             ++pDest;
-        } while ((Element_1406045A0*)((char*)pDest + nDelta) != pLast);
+        } while ((Array_1405A2CE0*)((char*)pDest + nDelta) != pLast);
     }
     return pDest;
 }

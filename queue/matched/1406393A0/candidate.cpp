@@ -8,17 +8,17 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Vector_1406393A0
+struct Array_140639430
 {
     void* pData;            // 0x00
     long long nSize;        // 0x08
     long long nCapacity;    // 0x10, top bit set when the buffer is not owned
 };
 
-void sub_0000000140639430(Vector_1406393A0* pDst, Vector_1406393A0* pSrc);   // 0x0000000140639430
+void sub_0000000140639430(Array_140639430* pThis, Array_140639430* pOther);   // 0x0000000140639430
 
 // The list's copy-assignment, inlined into the record's.
-inline void AssignList_1406393A0(Vector_1406393A0* pDst, Vector_1406393A0* pSrc)
+inline void AssignList_1406393A0(Array_140639430* pDst, Array_140639430* pSrc)
 {
     if (pDst != pSrc)
     {
@@ -39,7 +39,7 @@ struct Record_1406393A0
     int n08;                // 0x08
     int n0C;                // 0x0C
     int n10;                // 0x10
-    Vector_1406393A0 tList; // 0x18
+    Array_140639430 tList; // 0x18
 };
 
 // Copy-assigns a record: the plain fields, then the list (freeing an owned buffer before the copy).

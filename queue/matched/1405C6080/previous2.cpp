@@ -1,0 +1,13 @@
+// The virtual copy of a callable: base vtable, the capture's copy constructor, derived vtable.
+void Object_1405ADE10(void* pTo, const void* pFrom);   // 0x00000001405ADE10
+extern char g_0000000141717B20[];   // 0x0000000141717B20
+extern char g_0000000141739688[];   // 0x0000000141739688
+
+// 0x00000001405C6080
+void** sub_00000001405C6080(void** pThis, void** pWhere)
+{
+    pWhere[0] = g_0000000141717B20;
+    Object_1405ADE10(&pWhere[1], &pThis[1]);
+    pWhere[0] = g_0000000141739688;
+    return pWhere;
+}

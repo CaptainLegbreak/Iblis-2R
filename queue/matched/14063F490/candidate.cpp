@@ -3,19 +3,19 @@ extern "C" char _InterlockedCompareExchange8(char volatile* pDestination, char n
 #pragma intrinsic(_InterlockedExchangeAdd)
 #pragma intrinsic(_InterlockedCompareExchange8)
 
-struct Shared_000000014063F490
+struct Resource_140642980
 {
     char unk0x00[0xC4];
     long volatile nRefCount;                // 0xC4
     char volatile bStarted;                 // 0xC8
 };
 
-void sub_0000000140642980(Shared_000000014063F490* pShared);   // 0x0000000140642980
-void Release(Shared_000000014063F490* pShared);   // 0x0000000140642DF0
+void sub_0000000140642980(Resource_140642980* pThis);   // 0x0000000140642980
+void Release(Resource_140642980* pShared);   // 0x0000000140642DF0
 // iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
 struct Ref_000000014063F490
 {
-    Ref_000000014063F490(Shared_000000014063F490* p) : pShared(p)
+    Ref_000000014063F490(Resource_140642980* p) : pShared(p)
     {
         if (pShared)
             _InterlockedExchangeAdd(&pShared->nRefCount, 1);
@@ -30,13 +30,13 @@ struct Ref_000000014063F490
         if (pShared)
             Release(pShared);
     }
-    Shared_000000014063F490* pShared;
+    Resource_140642980* pShared;
 };
 
 struct Owner_000000014063F490
 {
     void* pVtbl;
-    Shared_000000014063F490* pShared;                   // 0x08
+    Resource_140642980* pShared;                   // 0x08
 };
 
 static inline bool StartOnce_000000014063F490(Ref_000000014063F490 tRef)

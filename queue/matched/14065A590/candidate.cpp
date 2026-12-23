@@ -36,7 +36,8 @@ struct Message_14065A590
     int nChannel;                           // 0x218
 };
 
-void sub_0000000140C04390(const int* pChannel, String64_14065A590* pName);   // 0x0000000140C04390
+struct Channel_140C04390;
+void sub_0000000140C04390(Channel_140C04390* pThis, void* pOut);   // 0x0000000140C04390
 
 struct Settings_14065E330
 {
@@ -65,7 +66,7 @@ String_140035890* sub_000000014065A590(Chat_14065A590* pChat, String_140035890* 
             tName.nSize = 0;
             tName.nCapacity = 0x800000000000003Full;
             tName.aBuffer[0] = 0;
-            sub_0000000140C04390(&pMessage->nChannel, &tName);
+            sub_0000000140C04390((Channel_140C04390*)&pMessage->nChannel, (void*)&tName);
             sub_000000014005EDE0(pLine, "[%s] %s", tName.pData, pMessage->tText.pData);
             if (!(tName.nCapacity & 0x8000000000000000ull))
             {

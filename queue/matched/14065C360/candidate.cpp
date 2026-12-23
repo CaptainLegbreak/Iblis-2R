@@ -1,5 +1,7 @@
 struct D2Object140D33A80Strc;
-void* sub_0000000140667550(D2Object140D33A80Strc*, const char*); // 0x140667550
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 struct Widget {
     virtual void slot0() = 0;
     virtual void slot1() = 0;
@@ -23,7 +25,7 @@ extern const char g_000000014173D970[]; // 0x14173D970
 void sub_000000014065C360(Panel* panel)
 {
     auto root = reinterpret_cast<D2Object140D33A80Strc*>(panel);
-    panel->child = static_cast<Widget*>(sub_0000000140667550(root, g_000000014173D970));
+    panel->child = static_cast<Widget*>(((void*)sub_0000000140667550((Object_0000000140667550*)root, g_000000014173D970)));
     if (panel->child)
         panel->child->setState(false);
 }

@@ -21,7 +21,8 @@ void* sub_00000001406DB100();   // 0x00000001406DB100
 
 int sub_00000001405B98D0();   // 0x00000001405B98D0
 bool sub_0000000140761AE0(void* pHandle);   // 0x0000000140761AE0
-unsigned int* sub_00000001407625A0(void* pHandle);   // 0x00000001407625A0
+struct Value_1407625A0;
+const Value_1407625A0* sub_00000001407625A0(unsigned long long nHandle);   // 0x00000001407625A0
 
 struct Ref_140641F50
 {
@@ -32,7 +33,7 @@ inline unsigned int GetEntity_140641F50(Ref_140641F50* pRef)
 {
     unsigned int nEntity = 0xFFFFF;
     if (sub_0000000140761AE0(pRef->pHandle))
-        nEntity = *sub_00000001407625A0(pRef->pHandle);
+        nEntity = *((unsigned int*)sub_00000001407625A0((unsigned long long)pRef->pHandle));
     return nEntity;
 }
 

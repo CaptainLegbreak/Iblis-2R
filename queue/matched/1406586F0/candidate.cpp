@@ -7,8 +7,8 @@ struct sub_00000001406AF190_Heap
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
 extern const char g_000000014173D468[];   // 0x000000014173D468
 
-struct sub_0000000140657A60_Object;
-sub_0000000140657A60_Object* sub_0000000140657A60(void* pMemory, void* pFirst, void* pSecond);   // 0x0000000140657A60
+struct Object_140657A60;
+Object_140657A60* sub_0000000140657A60(Object_140657A60* pThis, void* pArg1, void* pArg2);   // 0x0000000140657A60
 
 // The 0x200-byte base object (built by 0x140657A60) extended with its own vtable and two settings.
 struct Derived_1406586F0
@@ -26,7 +26,7 @@ Derived_1406586F0* sub_00000001406586F0(void* pUnused, void* pFirst, void* pSeco
     if (pMemory)
     {
         Derived_1406586F0* pObject = (Derived_1406586F0*)pMemory;
-        sub_0000000140657A60(pObject, pFirst, pSecond);
+        sub_0000000140657A60((Object_140657A60*)pObject, pFirst, pSecond);
         pObject->n200 = 3;
         pObject->pVtbl = g_000000014173D468;
         pObject->n204 = 5;

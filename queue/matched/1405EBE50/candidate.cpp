@@ -141,7 +141,8 @@ struct Loader_1407B9990
     // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
     __declspec(noalias) Loaded_1407B9E10 Load(const TableRequest_1405EBE50& tRequest, int nMode);   // 0x00000001407B9E10
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
 
 // A table that notes whether it is loaded.
 struct Table_1405EBE50
@@ -156,6 +157,6 @@ void sub_00000001405EBE50(Table_1405EBE50* pTable)
 {
     TableRequest_1405EBE50 tRequest("data/hd/global/excel/gameplay_translation_settings.json");
     _InterlockedExchange8(&pTable->bLoaded, 0);
-    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->Load(tRequest, 1);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990()))->Load(tRequest, 1);
     Handle_1405EBE50 tHandle(tLoaded.tResource);
 }

@@ -30,7 +30,10 @@ struct Object_000000014065B200
     long long nCapacity;            // 0x178, negative: storage not owned
 };
 
-void sub_000000014066E3D0(char* pThis);   // 0x000000014066E3D0
+struct Widget_14066E3D0
+{
+    ~Widget_14066E3D0();   // 0x000000014066E3D0
+};
 
 // 0x000000014065B200
 Object_000000014065B200* sub_000000014065B200(Object_000000014065B200* pThis, unsigned int nFlags)
@@ -40,7 +43,7 @@ Object_000000014065B200* sub_000000014065B200(Object_000000014065B200* pThis, un
         void* pMemory = pThis->pData;
         sub_0000000140BB4BD0()->Free(pMemory);
     }
-    sub_000000014066E3D0(reinterpret_cast<char*>(pThis));
+    ((Widget_14066E3D0*)(reinterpret_cast<char*>(pThis)))->~Widget_14066E3D0();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

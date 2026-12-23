@@ -49,7 +49,7 @@ struct Widget_140656180;
 struct Manager_140656180;
 struct Widget;
 Widget* sub_0000000140657640();   // 0x0000000140657640
-void sub_0000000140692720(Manager_140656180* pManager, Widget_140656180* pWidget);   // 0x0000000140692720
+void sub_0000000140692720(Widget* owner,const char* text);   // 0x0000000140692720
 
 // Asks the panel manager to open the blocking panel, then hands the widget to the manager when there is one.
 // 0x0000000140656180
@@ -71,5 +71,5 @@ void sub_0000000140656180(Widget_140656180* pWidget)
             reinterpret_cast<Allocator_140690FC0*>(g_0000000141A87F18)->Free(tMessage.pData);
     }
     if (Manager_140656180* pManager = ((Manager_140656180*)sub_0000000140657640()))
-        sub_0000000140692720(pManager, pWidget);
+        sub_0000000140692720((Widget*)pManager, (const char*)pWidget);
 }

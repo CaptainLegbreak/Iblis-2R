@@ -25,7 +25,8 @@ struct Any
 };
 
 int sub_00000001405D99B0();   // 0x00000001405D99B0
-void sub_00000001405C1770(void* pObject, void* pArg1, void* pArg2, void* pArg3);   // 0x00000001405C1770
+struct D2EventDispatcher;
+void sub_00000001405C1770(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001405C1770
 
 // 0x00000001405C4680
 void sub_00000001405C4680(Any* pAny, void* pArg1, void* pArg2, void* pArg3)
@@ -40,5 +41,5 @@ void sub_00000001405C4680(Any* pAny, void* pArg1, void* pArg2, void* pArg3)
         void* (*pfnVtable)(int, const Any*, void*) = pAny->pfnVtable;
         pObject = pfnVtable(4, pAny, nullptr);
     }
-    sub_00000001405C1770(pObject, pArg1, pArg2, pArg3);
+    sub_00000001405C1770((D2EventDispatcher*)pObject, pArg1, (const int*)pArg2, (const int*)pArg3);
 }

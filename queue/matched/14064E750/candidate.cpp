@@ -11,7 +11,8 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-void sub_000000014064D9E0(void* pValue);   // 0x000000014064D9E0
+struct Object_000000014064D9E0;
+void sub_000000014064D9E0(Object_000000014064D9E0* pThis);   // 0x000000014064D9E0
 
 struct Node_14064E750
 {
@@ -38,7 +39,7 @@ void sub_000000014064E750(List_14064E750* pList)
     while (pNode != pHead)
     {
         Node_14064E750* pNext = pNode->pNext;
-        sub_000000014064D9E0(pNode->aValue);
+        sub_000000014064D9E0((Object_000000014064D9E0*)pNode->aValue);
         sub_0000000140BB4BD0()->Free(pNode);
         pNode = pNext;
     }

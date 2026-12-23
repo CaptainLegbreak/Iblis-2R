@@ -143,7 +143,8 @@ struct Loader_1407B9990
     // noalias (non-original): link-time code generation knew that Load keeps no pointer to its result.
     __declspec(noalias) Loaded_1407B9E10 Load(const TableRequest_14060C5C0& tRequest, int nMode);   // 0x00000001407B9E10
 };
-void* sub_00000001407B9990();   // 0x00000001407B9990
+struct Registry_1407B9990;
+Registry_1407B9990* sub_00000001407B9990();   // 0x00000001407B9990
 
 // Loads data/hd/global/excel/AttackFXGlobals.json now.
 // 0x000000014060C5C0
@@ -151,6 +152,6 @@ void sub_000000014060C5C0()
 {
     const char* pPath = "data/hd/global/excel/PointOfInterestGlobals.json";
     TableRequest_14060C5C0 tRequest(pPath);
-    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(sub_00000001407B9990())->Load(tRequest, 1);
+    const Loaded_1407B9E10 tLoaded = static_cast<Loader_1407B9990*>(((void*)sub_00000001407B9990()))->Load(tRequest, 1);
     Handle_14060C5C0 tTable(tLoaded.tResource);
 }

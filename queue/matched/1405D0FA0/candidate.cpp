@@ -16,7 +16,8 @@ struct Element_1405D0FA0
 {
     char aData[0x328];
 };
-void sub_0000000140597240(void* pFirst, void* pLast);   // 0x0000000140597240
+struct Record;
+void sub_0000000140597240(Record*first,Record*last);   // 0x0000000140597240
 
 struct Vector_1405D0FA0
 {
@@ -30,7 +31,7 @@ void sub_00000001405D0FA0(Vector_1405D0FA0* pThis, Element_1405D0FA0* pNew, unsi
 {
     if (pThis->pBegin)
     {
-        sub_0000000140597240(pThis->pBegin, pThis->pEnd);
+        sub_0000000140597240((Record*)pThis->pBegin, (Record*)pThis->pEnd);
         Element_1405D0FA0* pStorage = pThis->pBegin;
         if (pStorage)
             sub_00000001406DC3E0()->Free(pStorage);

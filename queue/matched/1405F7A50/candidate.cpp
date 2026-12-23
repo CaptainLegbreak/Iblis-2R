@@ -21,7 +21,7 @@ struct Iterator_1405F7A50
     long long operator-(const Iterator_1405F7A50& t) const { return t.nOffset - nOffset; }
 };
 
-struct SparseSet_1405F7A50
+struct Pool_1401B6160
 {
     virtual void Slot0();
     virtual void OnPop();           // 0x08
@@ -38,7 +38,7 @@ struct SparseSet_1405F7A50
     void Erase(Iterator_1405F7A50 tFirst, Iterator_1405F7A50 tLast);
 };
 
-void sub_00000001401B6160(SparseSet_1405F7A50* pSet);   // 0x00000001401B6160
+void sub_00000001401B6160(Pool_1401B6160* pPool);   // 0x00000001401B6160
 
 template<typename It>
 inline long long Distance_1405F7A50(It tFirst, It tLast)
@@ -48,7 +48,7 @@ inline long long Distance_1405F7A50(It tFirst, It tLast)
 
 // Removes the entities in [tFirst, tLast); a range that covers the whole set is cleared at once.
 // 0x00000001405F7A50
-void SparseSet_1405F7A50::Erase(Iterator_1405F7A50 tFirst, Iterator_1405F7A50 tLast)
+void Pool_1401B6160::Erase(Iterator_1405F7A50 tFirst, Iterator_1405F7A50 tLast)
 {
     if (Distance_1405F7A50(tFirst, tLast) == Size())
     {

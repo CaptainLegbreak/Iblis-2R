@@ -1,4 +1,5 @@
-void* sub_0000000140666EE0(void* pMemory, void* pArg1, void* pArg2);   // 0x0000000140666EE0
+struct Object_140666EE0;
+Object_140666EE0* sub_0000000140666EE0(Object_140666EE0* pThis, const char* szName, void* pOwner);   // 0x0000000140666EE0
 extern void* g_000000014173D550[];   // 0x000000014173D550
 
 struct Object_140657920
@@ -21,7 +22,7 @@ struct Object_140657920
 // 0x0000000140657920
 Object_140657920* sub_0000000140657920(Object_140657920* pThis, void* pArg1, void* pArg2)
 {
-    sub_0000000140666EE0(pThis, pArg1, pArg2);
+    ((void*)sub_0000000140666EE0((Object_140666EE0*)pThis, (const char*)pArg1, pArg2));
     pThis->b88 = true;
     pThis->p90 = nullptr;
     pThis->pVTable = g_000000014173D550;

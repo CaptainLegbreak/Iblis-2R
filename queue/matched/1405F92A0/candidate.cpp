@@ -1,25 +1,25 @@
-struct Slot_1405F92A0
+struct Object_1405F91C0
 {
+    ~Object_1405F91C0();   // 0x00000001405F91C0
     char pad0[0x48];
 };
 
-void sub_00000001405F91C0(Slot_1405F92A0* pSlot);   // 0x00000001405F91C0
 
 struct Slots_1405F92A0
 {
-    Slot_1405F92A0 tFirst;    // 0x00
-    Slot_1405F92A0 tSecond;   // 0x48
-    Slot_1405F92A0 tThird;    // 0x90
-    Slot_1405F92A0 tFourth;   // 0xD8
-    Slot_1405F92A0 tFifth;    // 0x120
+    Object_1405F91C0 tFirst;    // 0x00
+    Object_1405F91C0 tSecond;   // 0x48
+    Object_1405F91C0 tThird;    // 0x90
+    Object_1405F91C0 tFourth;   // 0xD8
+    Object_1405F91C0 tFifth;    // 0x120
 };
 
 // 0x00000001405F92A0
 void sub_00000001405F92A0(Slots_1405F92A0* pSlots)
 {
-    sub_00000001405F91C0(&pSlots->tFifth);
-    sub_00000001405F91C0(&pSlots->tFourth);
-    sub_00000001405F91C0(&pSlots->tThird);
-    sub_00000001405F91C0(&pSlots->tSecond);
-    sub_00000001405F91C0(&pSlots->tFirst);
+    (&pSlots->tFifth)->~Object_1405F91C0();
+    (&pSlots->tFourth)->~Object_1405F91C0();
+    (&pSlots->tThird)->~Object_1405F91C0();
+    (&pSlots->tSecond)->~Object_1405F91C0();
+    (&pSlots->tFirst)->~Object_1405F91C0();
 }

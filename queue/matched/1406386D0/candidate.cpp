@@ -6,11 +6,12 @@ struct Vec1406386D0
     void* pEnd;     // +0x40
 };
 
-void sub_000000014063C440(void* pFirst, void* pLast);   // 0x000000014063C440
+struct Element_14063C440;
+void sub_000000014063C440(Element_14063C440* pFirst, Element_14063C440* pLast);   // 0x000000014063C440
 
 // 0x00000001406386D0
 void sub_00000001406386D0(Vec1406386D0* pVec)
 {
-    sub_000000014063C440(pVec->pBegin, pVec->pEnd);
+    sub_000000014063C440((Element_14063C440*)pVec->pBegin, (Element_14063C440*)pVec->pEnd);
     pVec->pEnd = pVec->pBegin;
 }

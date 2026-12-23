@@ -18,7 +18,7 @@ struct Table_1409059F0
 };
 
 Table_1409059F0* Assure(void* pRegistry);                           // 0x00000001405A5490
-void sub_000000014058BEF0(Table_1409059F0* pPool, unsigned int nEntity);          // 0x000000014058BEF0
+void** sub_000000014058BEF0(Table_1409059F0* pPool, unsigned int nEntity);   // 0x000000014058BEF0
 
 // 0x00000001405F9750
 Entry_1409059F0** sub_00000001405F9750(void* pRegistry, unsigned int nEntity)
