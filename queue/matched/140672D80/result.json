@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140672D80",
+ "target": "sub_0000000140672D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, FocusableWidget_0000000140672D80::FocusableWidget_0000000140672D80"
+ ],
+ "functions_verified": [
+  "0x0000000140672D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef150cc7e75cafdf3d3ff1305825e8103aa309210f560fd5a637d7b9b9e1a839",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:13:06",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

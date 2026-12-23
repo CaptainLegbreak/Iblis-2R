@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406710E0",
+ "target": "sub_00000001406710E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1620A0::Iterator_1620A0, Iterator_1620A0::operator++, Iterator_1620A0::operator++, ??BIterator_1620A0@@QEBA_NXZ, Initializer_0000000140157A00::Initializer_0000000140157A00, String_1406710E0::String_1406710E0, String_1406710E0::~String_1406710E0, Request_1406710E0::Request_1406710E0, Request_1406710E0::~Request_1406710E0"
+ ],
+ "functions_verified": [
+  "0x00000001401620A0",
+  "0x00000001406710E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x63",
+  "gave the guard read at +0x72 the registers of the original",
+  "moved the static guard's initialiser inline at +0x89 (54 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "aa8c2f4df8bebffd7d9cceac11ff6c5ea8b56d2d65ac2842dc83a64589b43c21",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:52:53",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:05:04Z",
+   "released": "2026-12-22 19:08:59Z",
+   "reason": "same constructor and case as 0x140670D80 (home slots under a /GS cookie); three saves in slots 2 to 4 in the original",
+   "compiles": 1,
+   "distance": 1014,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x5b; gave the index register to the guard read at +0x6a; moved the static guard's initialiser inline at +0x81 (54 bytes)): sub_00000001406710E0: ours is 357 bytes, the original is 371",
+   "best": true
+  },
+  {
+   "chat": "2r-m14k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:37:15Z",
+   "released": "2026-12-23 03:48:24Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

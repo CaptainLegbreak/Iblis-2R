@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C6580",
+ "target": "sub_00000001404C6580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_1404C6580::Decwref, RefCount_1404C6580::Decref, File_1404C6580::~File_1404C6580, StringBase::StringBase, $0BAA::?$FixedString::?$FixedString, $0EAA::?$FixedString::?$FixedString, Entry_1404CA600::Entry_1404CA600, Array_1415B3BF0::begin, Array_1415B3BF0::end, GetSystemTimeNanoseconds, SortEntries"
+ ],
+ "functions_verified": [
+  "0x00000001404C6580"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xec",
+   "callee": "0x0000000140090F10",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rsp + 0x30]",
+   "bytes": "488d4c2430"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d26038524b3f656add5f2fb192b752898fa7cac2c8b54e5155f6cd604c52b754",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:23:40",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

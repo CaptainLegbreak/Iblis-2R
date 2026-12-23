@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C2830",
+ "target": "sub_00000001406C2830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, PresenceImageWidget_00000001406C2830::PresenceImageWidget_00000001406C2830"
+ ],
+ "functions_verified": [
+  "0x00000001406C2830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e7bdd4423c44060ca3d9a9a37e2c62b2c4160015a3b4bf2b7e7897278d05564",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:13:03",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E4190",
+ "target": "sub_00000001404E4190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, TutorialTooltipChildFormat_00000001404E4190::TutorialTooltipChildFormat_00000001404E4190"
+ ],
+ "functions_verified": [
+  "0x00000001404E4190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "added the TLS slot to the epoch's offset at +0x18"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8482390d288ca70d72124fdcaf3a65d416247d0e696293dca1587edb62043314",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:18:04",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 01:25:02Z",
+   "released": "2026-12-23 02:40:02Z",
+   "reason": "four bytes over: RuntimeKind's test on the next name's address (test al,3 / je) is not folded here, and the xorps/lea rcx/movups for the last table entry come 3 instructions later than in the original (+0x2F0..+0x327)",
+   "compiles": 42,
+   "distance": 1001,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; added the TLS slot to the epoch's offset at +0x18; moved the static guard's initialiser inline at +0x2c (799 bytes); copied the epilogue and tail-called _Init_thread_footer at +0x3b3; moved the static guard's initialiser inline at +0x3b (78 bytes)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

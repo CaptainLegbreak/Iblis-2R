@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140674F70",
+ "target": "FillPanel_140674F70::SetFill",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0x8e28490b::D2UIPointStrc::D2UIPointStrc, ?A0x8e28490b::D2UIRectStrc::D2UIRectStrc, GetRectInlined_140674F70, Vector2_140674F70::Vector2_140674F70, Vector2_140674F70::Vector2_140674F70, Vector2_140674F70::operator+=, Vector2_140674F70::operator*=, Vector2_140674F70::operator*=, operator+, operator*, operator*, GetScreenRect_140674F70, ClampOf_140674F70"
+ ],
+ "functions_verified": [
+  "0x0000000140189160",
+  "0x00000001401891A0",
+  "0x0000000140667940",
+  "0x0000000140667CC0",
+  "0x0000000140674F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d72b0becf6d53475b408a490bfe224c69355ffcf9112c16300b9b6e37960025",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:07:13",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 06:24:38Z",
+   "released": "2026-12-22 06:44:30Z",
+   "reason": "233/233, 2 bytes: stack offsets of the two return slots; notes in NOTES.md",
+   "compiles": 15,
+   "distance": 2,
+   "last_problem": "Z:\\root\\var\\f70jx.cpp(56): error C2039: 'clamp': is not a member of 'std'",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

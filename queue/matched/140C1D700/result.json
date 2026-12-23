@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1D700",
+ "target": "sub_0000000140C1D700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C1D700::operator=, Result_140C1D7B0::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140C1D700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "403f6eaefb551ce438b6d8bc8a643aba3f8a570aeee2882d3daed6fbb4d27dc9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:36:39",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 06:19:39",
+   "released": "2026-12-17 06:23:25",
+   "reason": "Three grounded entry/string assignment and Lookup boundary variants130/native165; native extra nonvolatile base deferredsave versus source volatileR11, no evidence to force it.",
+   "compiles": 3,
+   "distance": 1034,
+   "last_problem": "sub_0000000140C1D700: ours is 130 bytes, the original is 165",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

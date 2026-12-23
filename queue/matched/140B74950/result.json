@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B74950",
+ "target": "sub_0000000140B74950",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Less_140B74950::operator(), ?A0x95b90a7a::AdjustHeap, MakeHeap_140B74950, SortHeap_140B74950"
+ ],
+ "functions_verified": [
+  "0x0000000140B74950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1506141bd93f88403946c5a03df774a22bcc38bcdfdc91b728b0a4191cde0a89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:58:20",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:36:36Z",
+   "released": "2026-12-22 19:39:40Z",
+   "reason": "Same size, 25 bytes: only r8/r9 swapped (hole vs child) in the sort-heap phase; make-heap phase identical. Heap sort of 16-byte {u64 key; u64} ascending, template with split MakeHeap/SortHeap helpers (sibling 1401E3C80 matched EQUAL with the same template and a float key at +0xC). Tried separate pop-adjust helper, variable order, element types, comparator spelling.",
+   "compiles": 9,
+   "distance": 25,
+   "last_problem": "sub_0000000140B74950: 25 byte(s) differ, first at +0x13a: ours c9 0f 10 01 4c 8b d6 41 / original c0 0f 10 01 4c 8b d6 41",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

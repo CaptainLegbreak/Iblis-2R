@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406775C0",
+ "target": "sub_00000001406775C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001400649B0",
+  "0x00000001406775C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "55fbd98c5a91b32642130534b56887dd0cd5c3c2a9980a413dc98c13ebaf38db",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 03:58:38",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:36:34Z",
+   "released": "2026-12-22 11:41:48Z",
+   "reason": "Logic matches instruction for instruction; only the callee-saved register permutation differs (original: rbx=panel, rbp=event, rdi=UI, rsi=payload; ours: rdi, rsi, rbx, rbp), which also changes one encoding (264 vs 265 bytes). Strings at 0x14171CE51 / DF71 / DF89; activation 0x1406777C0(panel, {x,y}) or {0,0} for the controller; base 0x140673A30.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_00000001406775C0: ours is 264 bytes, the original is 265",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

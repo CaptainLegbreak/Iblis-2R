@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:25:43Z",
+  "released": "2026-12-22 09:31:22Z",
+  "reason": "LTCG inter-procedural regalloc: original keeps the entry in r11 across 14010FEE0 calls; logic matches (from 14010FE30). See NOTES.md",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_000000014010FD50: ours is 219 bytes, the original is 213",
+  "best": true
+ },
+ {
+  "chat": "2r-l14a",
+  "contributor": "claude-cloud-l14",
+  "claimed": "",
+  "released": "2026-12-23 05:20:04",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,84 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140456AB0",
+ "target": "sub_0000000140456AB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SUNIT_GetTargetUnit, SKILLS_FindTargetsAtPosition"
+ ],
+ "functions_verified": [
+  "0x0000000140456AB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1ea",
+   "callee": "0x00000001403ACFE0",
+   "name": "sub_00000001403ACFE0",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x1ea",
+   "callee": "0x00000001403ACFE0",
+   "name": "sub_00000001403ACFE0",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x225",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x24b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x271",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ba593562255749c97ecd36af2f7e209c53cac2bc5eeca768cf85c369ae94fe8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:16:12",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 20:30:23Z",
+   "released": "2026-12-22 20:36:46Z",
+   "reason": "only the schedule around the call to 0x1403ACFE0 differs (+0x197..+0x1EA): its arguments 8 and 9 are dropped by the link (in the table), and our dead stores move the setups beside them",
+   "compiles": 3,
+   "distance": 1037,
+   "last_problem": "sub_0000000140456AB0: ours is 671 bytes, the original is 634",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}
