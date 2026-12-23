@@ -10,7 +10,6 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E56418;   // 0x0000000141E56418
 extern char g_0000000141E56408[];   // 0x0000000141E56408
-// iblis: differs the other unit declares the buffer object as raw bytes; here its data pointer and capacity are read as fields
 
 // 0x00000001415C6CE0
 void sub_00000001415C6CE0()
