@@ -1281,6 +1281,32 @@ def unrebase(v):
     return v
 
 
+_SAID = set()
+
+
+def read_history(path, keep=False):
+    """The attempts recorded in a history.json, oldest first: a list of dicts, [] where there is no file. The tools write a
+    list; a file written by hand can hold one record alone, which is read as a list of one, so that it can't stop every
+    chat's claim. Anything else in it (no JSON, entries that aren't records) is named once on stderr and left out; with
+    `keep`, for a caller that writes the file anew, it is first copied to history.json.broken, so that nothing is lost."""
+    if not os.path.exists(path):
+        return []
+    try:
+        h = json.load(open(path))
+    except ValueError:
+        h = None
+    h = [h] if isinstance(h, dict) else h
+    good = [x for x in h if isinstance(x, dict)] if isinstance(h, list) else []
+    if not isinstance(h, list) or len(good) != len(h):
+        said = '%s is not a list of attempts: release with tools/release.py, and repair the file' % path
+        if keep:
+            shutil.copy(path, path + '.broken')
+        if path not in _SAID:
+            _SAID.add(path)
+            print('warning: ' + said, file=sys.stderr)
+    return good
+
+
 def queue_state():
     """va -> (state, info) for every VA in the queue folders.
 
@@ -1294,7 +1320,7 @@ def queue_state():
     for f in (os.listdir(d) if os.path.isdir(d) else []):
         hp = os.path.join(d, f, 'history.json')
         if os.path.exists(hp):
-            st[va_key(f)] = ('attempted', dict(va=va_key(f), history=json.load(open(hp))))
+            st[va_key(f)] = ('attempted', dict(va=va_key(f), history=read_history(hp)))
     d = os.path.join(Q, 'claimed')
     for f in (os.listdir(d) if os.path.isdir(d) else []):
         if f.endswith('.json'):

@@ -439,7 +439,7 @@ def main():
     out += call_graph_section(va_key(va))
     hist_p = os.path.join(ROOT, 'queue', 'attempted', short(va), 'history.json')
     if os.path.exists(hist_p):
-        h = json.load(open(hist_p))
+        h = read_history(hist_p)
         out += ['## Earlier attempts', '', '%d agent(s) tried this and released it; see ATTEMPTS.md in this folder.' % len(h), '']
     if RETAIL_ASSERT & set(callees):
         out += ['## Asserts', '', 'The calls to FOG_GetReturnAddress, FOG_DisplayHalt and exit are the retail '
@@ -456,7 +456,7 @@ def main():
     if os.path.isdir(adir):
         # other agents attempted this function and released it: start from the closest source anyone reached, with
         # everything they recorded in ATTEMPTS.md
-        hist = json.load(open(os.path.join(adir, 'history.json'))) if os.path.exists(os.path.join(adir, 'history.json')) else []
+        hist = read_history(os.path.join(adir, 'history.json'))
         notes = open(os.path.join(adir, 'NOTES.md')).read() if os.path.exists(os.path.join(adir, 'NOTES.md')) else ''
         best = os.path.join(adir, 'best.cpp')
         txt = ['# Earlier attempts at %s' % va_key(va), '',
