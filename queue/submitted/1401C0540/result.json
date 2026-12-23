@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C0540",
+ "target": "sub_00000001401C0540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetVersion_1401C0540, GetMissile_1401C0540, GetFrame_1401C0540, SetFrame_1401C0540"
+ ],
+ "functions_verified": [
+  "0x00000001401C0540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "56e0edd0609ce91b94cbcaf87177ac97159851a38afe1dba3ea4188f54b777de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:31:27",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 2,
+ "history": []
+}
