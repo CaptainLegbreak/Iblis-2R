@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F1760",
+ "target": "sub_00000001410F1760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1410F1760::Metadata_1410F1760, Metadata_1410F1760::~Metadata_1410F1760, Message_00000001411C5AE0::Message_00000001411C5AE0, Message_00000001411C5AE0::~Message_00000001411C5AE0, ??_GMessage_00000001411C5AE0@@QEAAPEAXI@Z, Mix_1410F1760, Combine_1410F1760"
+ ],
+ "functions_verified": [
+  "0x00000001410F1760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7959d2ba02eb785301e714a40933bc6cea824abae5a4eed2bf22860f0836e273",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:31:07",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-20 00:47:24",
+   "released": "2026-12-20 00:57:36",
+   "reason": "same size; 12 bytes of register choice in the bucket walk; notes in NOTES.md",
+   "compiles": 19,
+   "distance": 12,
+   "last_problem": "sub_00000001410F1760: 12 byte(s) differ, first at +0x104: ours 8d 34 cb 48 8b c8 48 85 / original 8b f8 48 8d 34 cb 48 85",
+   "best": true
+  }
+ ]
+}

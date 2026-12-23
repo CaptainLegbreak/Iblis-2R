@@ -1,7 +1,9 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 using U64 = unsigned long long;
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
-extern const char g_00000001417D2E00[];   // 0x00000001417D2E00
+extern void* g_00000001417D2E00[];   // 0x00000001417D2E00
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -90,17 +92,24 @@ void sub_00000001410F1760(Map_1410F1760* pMap, const Message_00000001411C5AE0& t
         Combine_1410F1760(nHash, Mix_1410F1760(tKey.f_18));
         Combine_1410F1760(nHash, Mix_1410F1760(tKey.f_20));
         Node_1410F1760** ppLink = &ppBuckets[nHash & (pMap->nBucketCount - 1)];
-        Node_1410F1760* pNode = *ppLink;
-        for (Node_1410F1760* pCur = pNode; pCur; pCur = pNode)
+        Node_1410F1760* pCur = *ppLink;
+        Node_1410F1760* pNode = pCur;
+        if (pCur)
         {
-            if (tKey.f_18 == pCur->tKey.f_18 && tKey.f_20 == pCur->tKey.f_20)
+            do
             {
-                pNode = *ppLink;
-                break;
-            }
-            pNode = pCur->pNext;
-            ppLink = &pCur->pNext;
+                if (tKey.f_18 == pCur->tKey.f_18 && tKey.f_20 == pCur->tKey.f_20)
+                {
+                    pNode = *ppLink;
+                    break;
+                }
+                pNode = pCur->pNext;
+                ppLink = &pCur->pNext;
+                pCur = *ppLink;
+            } while (pCur);
         }
+        // non-original: a use that leaves no code; it only weighs the value for the register allocator
+        if (ppBuckets) { _ReadWriteBarrier(); }
         if (pNode)
         {
             Node_1410F1760* pNext = pNode->pNext;
