@@ -12,11 +12,11 @@ struct D2MinionListStrc
 struct D2AiControlStrc
 {
     char _unk0x00[0x38];
-    unsigned short wFlags;                  // 0x38
+    unsigned short nAiFlags;                  // 0x38
     char _unk0x3A[0x60 - 0x3A];
     D2GameStrc* pGame;                      // 0x60
-    unsigned int nMinionOwnerId;            // 0x68
-    int nMinionOwnerType;                   // 0x6C
+    unsigned int dwOwnerGUIDEx;            // 0x68
+    int dwOwnerTypeEx;                   // 0x6C
     D2MinionListStrc* pMinionList;          // 0x70
 };
 
@@ -33,7 +33,7 @@ struct D2DynamicPathStrc
     char _unk0x04[0x02];
     unsigned short wPosY;                   // 0x06
     char _unk0x08[0x80 - 0x08];
-    float fDirection;                       // 0x80
+    float fUnitSize;                        // 0x80
     float fNewDirection;                    // 0x84
 };
 
@@ -88,7 +88,9 @@ HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
 D2UnitStrc* sub_000000014045FD40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, int nSkill, int nLevel, int nArg7);   // 0x000000014045FD40
 void sub_0000000140281150(D2UnitStrc* pUnit, D2UnitStrc* pOwner);   // 0x0000000140281150
+// iblis: differs the same object, seen through the types this unit names
 void sub_000000014028BD30(D2FixedPointStrc tStart, D2FixedPointStrc tTarget, D2FixedPointStrc* pOutput, unsigned int* pDirection);   // 0x000000014028BD30
+// iblis: differs the same object, seen through the types this unit names
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 inline IHeap_14035C2D0* GetHeap()
@@ -113,22 +115,26 @@ inline void AIGENERAL_SetOwnerData(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigne
         D2AiControlStrc* pAiControl = AIGENERAL_GetAiControlFromUnit(pUnit);
         if (bFlag1)
         {
-            pAiControl->wFlags |= 1;
+            pAiControl->nAiFlags |= 1;
         }
         else
         {
-            pAiControl->wFlags &= ~1;
+            pAiControl->nAiFlags &= ~1;
         }
         if (bFlag2)
         {
-            pAiControl->wFlags |= 2;
+        // non-original: a loop that does nothing; with it the owner's flags are changed in a register and stored once
+        for (int nNone = 0; nNone < 0; ++nNone)
+        {
+        }
+            pAiControl->nAiFlags |= 2;
         }
         else
         {
-            pAiControl->wFlags &= ~2;
+            pAiControl->nAiFlags &= ~2;
         }
-        pAiControl->nMinionOwnerId = nOwnerId;
-        pAiControl->nMinionOwnerType = nOwnerType;
+        pAiControl->dwOwnerGUIDEx = nOwnerId;
+        pAiControl->dwOwnerTypeEx = nOwnerType;
         pAiControl->pGame = pGame;
     }
 }
@@ -202,7 +208,7 @@ inline void PATH_SetDirection(D2DynamicPathStrc* pDynamicPath, unsigned char nDi
     if (pDynamicPath)
     {
         const float fDirection = static_cast<float>(static_cast<unsigned char>(nDirection & 0x3F));
-        pDynamicPath->fDirection = fDirection;
+        pDynamicPath->fUnitSize = fDirection;
         pDynamicPath->fNewDirection = fDirection;
     }
 }
@@ -231,8 +237,8 @@ int SKILLS_SrvDo062_BonePrison(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillI
     int nTargetX;
     int nTargetY;
     {
-        int nX;
         int nY;
+        int nX;
         if (!sub_00000001403B4750(pGame, pUnit, &nX, &nY))
         {
             return 0;

@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014045FFB0",
+ "target": "SKILLS_SrvDo062_BonePrison",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHeap, AIGENERAL_GetAiControlFromUnit, AIGENERAL_SetOwnerData, AIGENERAL_AllocMinionList, UNITS_GetUnitXPosition, UNITS_GetUnitYPosition, PATH_ComputeDirection, PATH_SetDirection, UNITS_SetDirection, UNITS_GetOwnerGUID"
+ ],
+ "functions_verified": [
+  "0x000000014045FFB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2be",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "48d2e9b742072fcff732c4b0c2e45d6f165eca312d1950e37480c461357677ca",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 07:46:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-23 07:05:15Z",
+   "released": "2026-12-23 07:45:44Z",
+   "reason": "the first pet's owner flags: original and/or in eax with one store, ours two read-modify-writes in memory; all else equal",
+   "compiles": 76,
+   "distance": 1002,
+   "last_problem": "SKILLS_SrvDo062_BonePrison: ours is 723 bytes, the original is 725",
+   "best": true
+  }
+ ]
+}
