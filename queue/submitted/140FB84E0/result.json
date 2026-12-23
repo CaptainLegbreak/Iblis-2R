@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140FB84E0",
+ "target": "ValueNoise_140FB84E0::sub_0000000140FB84E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FloorResult_140FB84E0::FloorResult_140FB84E0, Split_140FB84E0, Vector4_140FB84E0::Vector4_140FB84E0, Lerp_140FB84E0"
+ ],
+ "functions_verified": [
+  "0x0000000140FB84E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rsi home +0x10 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "08519f940f347914dae41da9d439c17042fa838d21ea30d65c12177c21c7c99f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:31:39",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:05:02Z",
+   "released": "2026-12-22 04:08:38Z",
+   "reason": "344 vs 345: floor block registers (see NOTES.md)",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_0000000140FB84E0: ours is 344 bytes, the original is 345",
+   "best": true
+  }
+ ]
+}
