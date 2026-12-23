@@ -281537,7 +281537,7 @@
 "0x00000001412E8D80": {
 "name": "emit_x86_instruction",
 "proto": "unsigned char*(Compiler_1412E8730*,int,int,long long,int,long long)",
-"source": "declarations in 19 unit(s)",
+"source": "declarations in 22 unit(s)",
 "text": "sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);"
 },
 "0x00000001412E9240": {
@@ -281597,7 +281597,7 @@
 "0x00000001412E9F00": {
 "name": "sub_00000001412E9F00",
 "proto": "int(Compiler_1412EC4A0*,int,int,long long,int,long long)",
-"source": "declarations in 28 unit(s)",
+"source": "declarations in 39 unit(s)",
 "text": "int sub_00000001412E9F00(Compiler_1412EC4A0* pCompiler, int nOp, int nDst, long long nDstw, int nSrc, long long nSrcw);"
 },
 "0x00000001412EA510": {
@@ -281918,6 +281918,12 @@
 "source": "definition in 0x00000001412F6970",
 "text": "void sub_00000001412F6970(Common_1412F6970* common);"
 },
+"0x00000001412F6C90": {
+"name": "do_utf_caselesscmp",
+"proto": "unsigned char const*SLJIT_CALL(unsigned char*,jit_arguments*,unsigned char*)",
+"source": "declarations in 1 unit(s)",
+"text": "const pcre_uchar * SLJIT_CALL do_utf_caselesscmp(pcre_uchar *src1, jit_arguments *args, pcre_uchar *end1);"
+},
 "0x00000001412F6F00": {
 "name": "sub_00000001412F6F00",
 "proto": "unsigned char*(Common_1412F6F00*,int,unsigned char*,CompareContext_1412F6F00*,JumpList_1412F6F00**)",
@@ -281930,17 +281936,41 @@
 "source": "definition in 0x00000001412FC480",
 "text": "void compile_dnref_search(compiler_common *common, pcre_uchar *cc, jump_list **backtracks);"
 },
+"0x00000001412FC670": {
+"name": "compile_ref_matchingpath",
+"proto": "void(compiler_common*,unsigned char*,jump_list**,int,int)",
+"source": "definition in 0x00000001412FC670",
+"text": "void compile_ref_matchingpath(compiler_common *common, pcre_uchar *cc, jump_list **backtracks, BOOL withchecks, BOOL emptyfail);"
+},
+"0x00000001412FCE20": {
+"name": "compile_ref_iterator_matchingpath",
+"proto": "unsigned char*(compiler_common*,unsigned char*,backtrack_common*)",
+"source": "definition in 0x00000001412FCE20",
+"text": "pcre_uchar *compile_ref_iterator_matchingpath(compiler_common *common, pcre_uchar *cc, backtrack_common *parent);"
+},
 "0x00000001412FDCF0": {
 "name": "do_callout",
 "proto": "int(jit_arguments*,pcre_callout_block*,unsigned char**)",
 "source": "definition in 0x00000001412FDCF0",
 "text": "int do_callout(jit_arguments* arguments, pcre_callout_block* callout_block, pcre_uchar** jit_ovector);"
 },
+"0x00000001412FDDE0": {
+"name": "compile_callout_matchingpath",
+"proto": "unsigned char*(compiler_common*,unsigned char*,backtrack_common*)",
+"source": "definition in 0x00000001412FDDE0",
+"text": "pcre_uchar *compile_callout_matchingpath(compiler_common *common, pcre_uchar *cc, backtrack_common *parent);"
+},
 "0x00000001412FE210": {
 "name": "compile_assert_matchingpath",
 "proto": "unsigned char*(compiler_common*,unsigned char*,assert_backtrack*,int)",
 "source": "declarations in 1 unit(s)",
 "text": "pcre_uchar *compile_assert_matchingpath(compiler_common *common, pcre_uchar *cc, assert_backtrack *backtrack, BOOL conditional);"
+},
+"0x00000001412FF720": {
+"name": "match_once_common",
+"proto": "void(compiler_common*,unsigned char,int,int,int,int)",
+"source": "definition in 0x00000001412FF720",
+"text": "void match_once_common(compiler_common *common, pcre_uchar ket, int framesize, int private_data_ptr, BOOL has_alternatives, BOOL needs_control_head);"
 },
 "0x00000001412FF930": {
 "name": "match_capture_common",
@@ -281954,6 +281984,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "pcre_uchar *compile_bracket_matchingpath(compiler_common *common, pcre_uchar *cc, backtrack_common *parent);"
 },
+"0x00000001413037F0": {
+"name": "compile_fail_accept_matchingpath",
+"proto": "unsigned char*(compiler_common*,unsigned char*,backtrack_common*)",
+"source": "definition in 0x00000001413037F0",
+"text": "pcre_uchar *compile_fail_accept_matchingpath(compiler_common *common, pcre_uchar *cc, backtrack_common *parent);"
+},
 "0x0000000141304850": {
 "name": "compile_iterator_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
@@ -281963,19 +281999,19 @@
 "0x0000000141305180": {
 "name": "compile_ref_iterator_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141305180",
 "text": "void compile_ref_iterator_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x0000000141305380": {
 "name": "compile_recurse_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141305380",
 "text": "void compile_recurse_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x0000000141305550": {
 "name": "compile_assert_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141305550",
 "text": "void compile_assert_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x00000001413058D0": {
@@ -281987,19 +282023,19 @@
 "0x0000000141307200": {
 "name": "compile_bracketpos_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141307200",
 "text": "void compile_bracketpos_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x0000000141307510": {
 "name": "compile_control_verb_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141307510",
 "text": "void compile_control_verb_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x0000000141307970": {
 "name": "compile_then_trap_backtrackingpath",
 "proto": "void(compiler_common*,backtrack_common*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x0000000141307970",
 "text": "void compile_then_trap_backtrackingpath(compiler_common *common, struct backtrack_common *current);"
 },
 "0x0000000141307B60": {
