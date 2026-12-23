@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413840E0",
+ "target": "Impl_1413840E0::Impl_1413840E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FunctionImplBase::FunctionImplBase, std::_Check_memory_order, std::_Load_barrier, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H::?$atomic::compare_exchange_weak, Counts_1413840E0::TryAdd, Ref_1413840E0::Ref_1413840E0, Bound_1413840E0::Bound_1413840E0, Holder_1413840E0::Holder_1413840E0, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001413840E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3ff43d79f433d40c00acf5da1ae83b1312eb992992e023624bdc068ff1508252",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:18:02",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}

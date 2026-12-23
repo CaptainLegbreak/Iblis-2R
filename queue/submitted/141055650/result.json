@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141055650",
+ "target": "Sphere_141055650::Sphere_141055650",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Swap_141055650, Float4_141055650::Float4_141055650, Store_141055650, RefCounts_141055650::RefCounts_141055650, Shape_141055650::Shape_141055650"
+ ],
+ "functions_verified": [
+  "0x0000000141055650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a57c07c496b5a26485dbf7e8ec67d0c5c3dd4a0653dc47c17ff6d7a7afe75793",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:18:03",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
