@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:35:10Z",
+  "reason": "only the converted Codex draft ran; 1957 B with many inlined stat reads, D2R calls 9 functions to Codex's 6"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:13Z",
+  "released": "2026-12-23 21:35:10Z",
+  "reason": "equal but for register choice (equiv.py: EQUIVALENT, in queue/equivalent): the player block's three saved locals rotate, image pPlayer r14 / data set ebp / skill level esi, ours rsi / r14 / ebp. Inlined bodies (stat value, highest skill 117, CheckState 101, skill level with SkillLevel.h) all line up; see NOTES for what was tried.",
+  "compiles": 39,
+  "distance": 1003,
+  "last_problem": "sub_0000000140214DB0: ours is 839 bytes, the original is 826",
+  "best": true
+ }
+]

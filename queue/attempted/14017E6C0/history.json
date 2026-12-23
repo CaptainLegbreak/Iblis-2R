@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:13Z",
+  "released": "2026-12-23 21:35:10Z",
+  "reason": "D2R shape in best (bool sell mode arg 5, jump table groups from the image, IsNotQuestItem called in the 1FF group and inlined in the other, cost args made last to first); ours merges the three cost call sites and hoists -1 into rsi, so registers differ throughout. See NOTES.",
+  "compiles": 10,
+  "distance": 1004,
+  "last_problem": "sub_000000014017E6C0+0x1a: __security_cookie is marked 0x14198b178 but the original uses 0xc960ab11. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]

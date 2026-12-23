@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:13Z",
+  "released": "2026-12-23 21:35:10Z",
+  "reason": "shape found (mode byte read before *pColor = 0, clamp n > -90 ? n : -90); left is the min/max arithmetic: in-place nMin += ... gives the image's order but adds a frame pointer, new locals drop the frame but interleave the two divisions. See NOTES.",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "sub_000000014020BB70: ours is 572 bytes, the original is 607",
+  "best": true
+ }
+]
