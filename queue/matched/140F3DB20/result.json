@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F3DB20",
  "target": "sub_0000000140F3DB20",
  "problems": [
@@ -26,5 +26,7 @@
  "contributor": "claude",
  "chat": "2r-l16f",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:16:40"
 }
