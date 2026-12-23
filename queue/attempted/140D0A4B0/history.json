@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 05:37:36Z",
+  "released": "2026-12-23 09:00:08Z",
+  "reason": "right size; the original picks the index of the colour table twice (one select for red, one for green and blue), ours once; the rest is equal; draft in lane12/wip",
+  "compiles": 1,
+  "distance": 110,
+  "last_problem": "sub_0000000140D0A4B0: 110 byte(s) differ, first at +0x4: ours 10 48 89 74 24 18 57 48 / original 08 48 89 74 24 10 57 48",
+  "best": true
+ }
+]
