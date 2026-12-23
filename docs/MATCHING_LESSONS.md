@@ -4429,3 +4429,38 @@ Found on PCRE 8.41 (59 functions equal with its source as published). Worth tryi
 - **Macros with the same name defined twice** in one file: keep each definition where the file has it, or the wrong one is used silently as a function call.
 - **A marker needs a plain declarator:** `extern int (*p)(void);` and `extern T t[A][B];` aren't read. Name the function or row type in a typedef first.
 
+## Every best source compiled as the other C++ standard (2r-cx7a, 2026-12-23, eighth)
+
+All 3,619 sources in queue/attempted were compiled again with `// iblis: std:c++17` added (or removed). 122 come closer, about
+20 of them by a lot, and most of those are done within minutes once the standard is right. **Compile both standards at the start of
+every attempt.** What C++17 changes, seen in the functions it solved:
+
+- **Arguments stay in registers.** When one argument of a call is an inlined function with branches (a null check that folds away
+  later, `Client(pUnit)`, `UNITS_GetX(pUnit)`), C++17 evaluates all arguments into temporaries first, right to left, and only then
+  stores them. C++14 sinks each load to its use. The sign in the original: a row of loads into r8..r11/ebx/r15, then the stores
+  (0x1403BB070, 0x1403638D0). So keep `GAME_GetUnitTypeOrInvalid(pUnit)` / `GAME_GetUnitGUID(pUnit)` with their null checks even
+  where the caller has already read through pUnit: `pUnit->id` loses the effect.
+- A packet sender inlined with `Client(pUnit)` as its first argument reads the fields before the null check and skips everything on
+  a null unit (0x1403638D0). The checks belong to the getter, not to the sender.
+- `Alloc()->Allocate(..)`: `mov rcx,rax` first, then the arguments, then the table in rax (0x14008B140, known before).
+- **A packet with its own slot**: `D2GSPacketSrvA3 tPacket = {};` (0x1403BB070). Without `= {}` two packets of 21 and 24 bytes share a slot.
+- **Copy loop with one pointer and a difference** (`sub rax,rbx; movups [rax+rbx],xmm0`): a separate inline template
+  `Copy(pFirst, pLast, pDest)`, not the loop in the caller (0x14008B140).
+- **`mov eax, N; je; mov eax, [mem]`** for a capacity: a method with `if (!IsHeap()) return N; return nHeapCapacity;` (0x1407EE3F0).
+- **Begin loaded before the hint, the size after it**: begin and size are a span member with its own begin() and end() (0x140909900).
+- **Variables whose address is taken in one branch only** (0x14039B7E0): copies made before the branch, passed by address, read back at its
+  end; the outer pair as references to locals keeps `if (a < 0) { b -= a; a = 0; }` a branch instead of cmovs.
+- **An unused parameter whose store stays**: `void* pUnused = pGame; (void)pUnused;` (0x14039C240).
+
+Still open and closer as the other standard (distance now, other standard; functions of 2r-cx7a's list, take any):
+140572B50 (11, 8), 1407EE3F0 (16.5, 8), 140123050 (12, 9.25), 14081DE20 (13, 10), 1413AB4A0 (13, 11.25), 1405C7F80 (17.5,
+12.5), 1401176E0 (38.75, 13), 140124770 (18.5, 13.75), 1409CF3B0 (24, 13.75), 1408FBC50 (18, 14), 1402BEF00 (16.75, 14.5),
+14003A100 (19, 15), 1407EC860 (21.25, 18.5), 140950090 (28, 19), 140D1CF80 (24.25, 19.25), 1407BD0C0 (22.75, 20), 1405C5D20
+(24, 20), 1409AC3E0 (26, 21.5), 140649E90 (29.25, 21.5), 14012B2C0 (42.5, 21.5), 1403D9F10 (31.25, 22.5), 140799540 (39.5,
+22.5), 1402AB110 (25.75, 22.75), 14040A600 (34.75, 24), 1403FA1E0 (31.25, 24.5), 140CA2320 (47.75, 24.75), 1408FA3A0 (32.75,
+25.75), 141345040 (41.75, 25.75), 140D15720 (29.75, 26), 1404229A0 (38, 27.5), 1407F6340 (45.25, 27.5), 1402EC6D0 (82.25,
+28), 140A238C0 (35.75, 29.5), 14053A230 (35.75, 30), 14064A030 (51, 30.25), 140FC2FC0 (35.5, 31.25), 140438220 (37.25, 32),
+1405BB2C0 (37.5, 33), 1403F5380 (41.75, 33.5), 140BD3DB0 (38.75, 34.5), 1403F49C0 (62.5, 36.75), 14139AA80 (45.5, 38.75),
+140FC4C80 (46.25, 38.75), 1402C8DA0 (44.25, 39.25), 1403B3D90 (53.25, 47.25), 14093EA90 (57.5, 51), 1401FC750 (71, 59.75),
+140F78250 (200.75, 62.75), 140C55350 (86.25, 76.25), 1401189B0 (119, 81), 140119AF0 (355.25, 83.25), 140C7DED0 (150.75,
+84.5), 140401BB0 (130, 101.75), 140F741B0 (2092.25, 1426.75)
