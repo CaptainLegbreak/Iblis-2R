@@ -14,6 +14,7 @@ How it works:
 - 09:50, the earlier verifier, `tool`: 88285ec116 on lane24-tls-exe, /GA for one unit. Already reviewed: pass (verifier.md, section 4). The coordinator decides on the merge. After it, verify.py stops once.
 - 09:50, the earlier verifier, `question`: 0x1409F7CF0, 0x140A0FD40, 0x1409F84C0 and 0x1409F8310 wait in the queue and carry a copied-in helper with `__restrict`. They should go back to chat 2r-l21a.
 - 09:50, the earlier verifier, `question`: 0x1410BE640, 0x1410BE7B0 and 0x1410C0AA0 are recorded with a volatile read written by hand (`IsUnique()`). Do they stay?
+- 09:55, 2r-l26c, `argument`: 0x1412EDC90 argument 4 (PCRE's init_frame, `stacktop`, used only in debug asserts; the recorded definition declares it), for 0x141303B80, 0x1412FE210, 0x1412FFB30, 0x1413010C0 and 0x141308060. The five call sites, 0x1412FE6CF, 0x1413004C0, 0x141301619, 0x141303D69 and 0x14130828C, all leave [rsp+20h] unset; no jumps, address uses or pointers to it. The body never reads the slot, it only writes it at +0x532 as an argument of its own closing jump.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
