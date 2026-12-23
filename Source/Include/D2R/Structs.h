@@ -1634,6 +1634,7 @@ struct Bound_140C6C080;
 struct Bound_140C6C100;
 struct Bound_140C6C2F0;
 struct Bound_140C9FC60;
+struct Bound_140C9FEC0;
 struct Bound_140D12600;
 struct Bound_140D126B0;
 struct Bound_140D49F70;
@@ -7473,6 +7474,7 @@ struct Event140C6C100;
 struct Event140C6C2F0;
 struct Event140C7BD90;
 struct Event140C9FC60;
+struct Event140C9FEC0;
 struct Event140D126B0;
 struct Event140D4A180;
 struct Event140D64D40;
@@ -18632,6 +18634,7 @@ struct Player_1400673E0;
 struct Player_140150290;
 struct Player_1404E5CF0;
 struct Player_140CF9570;
+struct PodArray_140A39760;
 struct Point;
 struct PointArray_140D5DCB0;
 struct PointF_14009D360;
@@ -24364,6 +24367,7 @@ struct String_0000000140037770;
 struct String_0000000140037800;
 struct String_000000014005CDA0;
 struct String_000000014005D060;
+struct String_0000000140111C30;
 struct String_00000001407C3580;
 struct String_0000000140B11140;
 struct String_0000000140BC1560;
@@ -39722,6 +39726,34 @@ struct Bound_140C9FC60
     void* pObject;                                   // +0xB8  0x0000000140C9FC60
     RefCount_140C9FC60* pRep;                        // +0xC0  0x0000000140C9FC60
     bool bFlag;                                      // +0xC8  0x0000000140C9FC60
+};
+
+struct Locked_140C9C730
+{
+    void* pObject;                                   // +0x00  0x0000000140CA0100
+};
+
+struct Record_140C9C730
+{
+    Locked_140C9C730 tFirst;                         // +0x00  0x0000000140C9C730
+    Locked_140C9C730 tSecond;                        // +0x10  0x0000000140C9C730
+    Locked_140C9C730 tThird;                         // +0x20  0x0000000140C9C730
+    int n30;                                         // +0x30  0x0000000140C9C730
+    int n34;                                         // +0x34  0x0000000140C9C730
+    int n38;                                         // +0x38  0x0000000140C9C730
+    int n3C;                                         // +0x3C  0x0000000140C9C730
+};
+
+struct String_0000000140111C30
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140C9FEC0
+};
+
+struct Bound_140C9FEC0
+{
+    String_0000000140111C30 tFirst;                  // +0x00  0x0000000140C9FEC0
+    char _unk0x10[0xA8];
+    Record_140C9C730 tSecond;                        // +0xB8  0x0000000140C9FEC0
 };
 
 struct Bound_140D12600
@@ -80215,6 +80247,12 @@ struct Event140C9FC60
     Bound_140C9FC60 tBound;                          // +0x08  0x0000000140C9FC60
 };
 
+struct Event140C9FEC0
+{
+    void** pVTable;                                  // +0x00  0x0000000140C9FEC0
+    Bound_140C9FEC0 tBound;                          // +0x08  0x0000000140C9FEC0
+};
+
 struct Event140D126B0
 {
     void** pVTable;                                  // +0x00  0x0000000140D126B0
@@ -98171,22 +98209,6 @@ struct Job_140BD7BA0
     void** ppOutput;                                 // +0x10  0x0000000140BD7BA0
     char _unk0x18[0x8];
     Decoder_140BD7BA0 tDecoder;                      // +0x20  0x0000000140BD7BA0
-};
-
-struct Locked_140C9C730
-{
-    void* pObject;                                   // +0x00  0x0000000140CA0100
-};
-
-struct Record_140C9C730
-{
-    Locked_140C9C730 tFirst;                         // +0x00  0x0000000140C9C730
-    Locked_140C9C730 tSecond;                        // +0x10  0x0000000140C9C730
-    Locked_140C9C730 tThird;                         // +0x20  0x0000000140C9C730
-    int n30;                                         // +0x30  0x0000000140C9C730
-    int n34;                                         // +0x34  0x0000000140C9C730
-    int n38;                                         // +0x38  0x0000000140C9C730
-    int n3C;                                         // +0x3C  0x0000000140C9C730
 };
 
 struct Job_140CA0100
@@ -159260,6 +159282,12 @@ struct Player_140CF9570
     int nLastFrame;                                  // +0xFC  0x0000000140CF9570
     unsigned long long nStartTime;                   // +0x100  0x0000000140CF9570
     float fFrameRate;                                // +0x108  0x0000000140CF9570
+};
+
+struct PodArray_140A39760
+{
+    void** pData;                                    // +0x00  0x0000000140A39760
+    unsigned long long nCount;                       // +0x08  0x0000000140A39760
 };
 
 struct Point

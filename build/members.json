@@ -19471,6 +19471,20 @@
 "0x0000000140C9FC60"
 ]
 },
+"Bound_140C9FEC0": {
+"tFirst": [
+0,
+16,
+"String_0000000140111C30 tFirst;",
+"0x0000000140C9FEC0"
+],
+"tSecond": [
+184,
+64,
+"Record_140C9C730 tSecond;",
+"0x0000000140C9FEC0"
+]
+},
 "Bound_140D12600": {
 "aText": [
 0,
@@ -94423,6 +94437,20 @@
 208,
 "Bound_140C9FC60 tBound;",
 "0x0000000140C9FC60"
+]
+},
+"Event140C9FEC0": {
+"pVTable": [
+0,
+8,
+"void** pVTable;",
+"0x0000000140C9FEC0"
+],
+"tBound": [
+8,
+248,
+"Bound_140C9FEC0 tBound;",
+"0x0000000140C9FEC0"
 ]
 },
 "Event140D126B0": {
@@ -264657,6 +264685,20 @@
 8,
 "unsigned long long nStartTime;",
 "0x0000000140CF9570"
+]
+},
+"PodArray_140A39760": {
+"nCount": [
+8,
+8,
+"unsigned long long nCount;",
+"0x0000000140A39760"
+],
+"pData": [
+0,
+8,
+"void** pData;",
+"0x0000000140A39760"
 ]
 },
 "Point": {

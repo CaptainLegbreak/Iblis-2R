@@ -2295,7 +2295,7 @@
 "0x0000000141717548": {
 "name": "g_0000000141717548",
 "proto": "void*[]",
-"source": "declarations in 1055 unit(s)",
+"source": "declarations in 1056 unit(s)",
 "text": "extern void* g_0000000141717548[];"
 },
 "0x0000000141717578": {
@@ -11297,6 +11297,12 @@
 "proto": "void*[]",
 "source": "declarations in 1 unit(s)",
 "text": "extern void* g_0000000141793620[];"
+},
+"0x00000001417936A0": {
+"name": "g_00000001417936A0",
+"proto": "void*[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_00000001417936A0[];"
 },
 "0x00000001417936D0": {
 "name": "g_00000001417936D0",
@@ -195304,9 +195310,9 @@
 },
 "0x0000000140A39760": {
 "name": "sub_0000000140A39760",
-"proto": "void(Slots_140A39760*)",
-"source": "declarations in 5 unit(s)",
-"text": "void sub_0000000140A39760(Slots_140A39760* pSlots);"
+"proto": "void(PodArray_140A39760*)",
+"source": "definition in 0x0000000140A39760",
+"text": "void sub_0000000140A39760(PodArray_140A39760* pArray);"
 },
 "0x0000000140A397D0": {
 "name": "Vector_140A397D0::InsertGap",
@@ -216019,6 +216025,12 @@
 "proto": "Layout_140C9FD00() const",
 "source": "definition in 0x0000000140C9FD00",
 "text": "Layout_140C9FD00 Type_140C9FD00::sub_0000000140C9FD00() const;"
+},
+"0x0000000140C9FEC0": {
+"name": "sub_0000000140C9FEC0",
+"proto": "Event140C9FEC0*(Event140C9FEC0 const*,Event140C9FEC0*)",
+"source": "definition in 0x0000000140C9FEC0",
+"text": "Event140C9FEC0* sub_0000000140C9FEC0(const Event140C9FEC0* pThis, Event140C9FEC0* pWhere);"
 },
 "0x0000000140C9FF20": {
 "name": "Type_140C9FF20::sub_0000000140C9FF20",

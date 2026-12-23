@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140A39760",
  "target": "sub_0000000140A39760",
  "problems": [
@@ -45,5 +45,7 @@
    "last_problem": "the bytes match, but it has a hand-written volatile write (*reinterpret_cast<volatile char*>(3) = 0 behind VanishingLoop), which the rule covers also when it never runs. The function needs a source without any hand-written volatile access; a loop with nothing volatile in it isn't covered by the rule",
    "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:40:16"
 }
