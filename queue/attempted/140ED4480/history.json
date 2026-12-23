@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 10:20:22Z",
+  "released": "2026-12-23 14:08:11Z",
+  "reason": "only the sixteen-at-a-time loop is left: with one store and a block of three (the form that made 0x140ED2090 equal) two registers are swapped, with four single stores the registers are right but two stores come late (5 lines)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140ED4480+0x23: g_00000001416CEA70 has no address marker; the original uses 0x1416cea70. Declare it with a trailing \"// 0x00000001416cea70\""
+ }
+]
