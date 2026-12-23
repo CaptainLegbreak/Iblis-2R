@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141305380",
+ "target": "compile_recurse_backtrackingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_set_label, set_jumps, free_stack"
+ ],
+ "functions_verified": [
+  "0x0000000141305380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "919a7ae5351ebe2c0b834389e4717347b5be2d429c5a999a49adbd9d84acbf17",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:40:34",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
