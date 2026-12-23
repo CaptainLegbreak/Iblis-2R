@@ -9,5 +9,15 @@
   "distance": 1083,
   "last_problem": "sub_000000014111D280+0x68: sub_0000000141145B90 is marked 0x141145b90 but the original uses 0x1959d1aec",
   "best": true
+ },
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:39:01Z",
+  "released": "2026-12-23 03:48:24Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
