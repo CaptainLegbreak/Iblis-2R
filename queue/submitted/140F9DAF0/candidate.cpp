@@ -15,24 +15,42 @@ inline void* AllocateObject(unsigned long long nSize, unsigned long long nAlignm
 {
     return g_0000000141DE7268 ? g_0000000141DE7268(nSize, nAlignment, nFlags) : sub_00000001407E2F70(nSize, nAlignment, nFlags);
 }
+
+inline void* operator new(unsigned long long nSize, int) noexcept { return AllocateObject(nSize, 8); }
 inline void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 
 struct MemberInfo;
+
+// A member's place in the class's list, -1 for none.
+struct Place
+{
+    int nValue;
+    Place() : nValue(-1) {}
+};
+
+// An array of pointers to members.
+struct MemberList
+{
+    void* pData;                        // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+
+    MemberList() : pData(0), nSize(0), nCapacity(0) {}
+};
 
 // Describes one reflected class: its name, category, size and list of members.
 struct ClassInfo
 {
     const char* szName;                 // 0x00
     const char* szCategory;             // 0x08
-    long long n10;                      // 0x10
+    Place tTitle;                       // 0x10  the member shown as the title
+    Place tDescription;                 // 0x14  the member shown as the description
     int nSize;                          // 0x18
     int n1C;                            // 0x1C
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
+    MemberList tMembers;                // 0x20
+    MemberList tOther;                  // 0x30
 
-    ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
+    ClassInfo() : szCategory("General"), n1C(0) {}
 
     void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
     void Finish(void* pObject);   // 0x00000001407ECE20
@@ -65,6 +83,9 @@ struct Settings_1407EED70
     char pad54[0x4];
     void* p58;                  // 0x58
 };
+
+struct Settings_140F07D70;
+void sub_0000000140F07D70(Settings_140F07D70* pThis, Settings_140F07D70* pOther);   // 0x0000000140F07D70
 
 // Copies every field the source sets over this one and merges its flags.
 // 0x00000001407EED70
@@ -105,9 +126,6 @@ struct Guid
     explicit Guid(int nValueIn) : nValue(nValueIn) {}
 };
 
-struct Settings_140F07AF0;
-void sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther);   // 0x0000000140F07AF0
-
 // One reflected member. Its fluent operators add the next member to the same class and return it.
 struct MemberInfo
 {
@@ -147,8 +165,6 @@ struct MemberInfo
             nKind = nKindIn;
     }
 
-    MemberInfo* sub_0000000140F80050(const char* szNameIn, void* pValueIn);   // 0x0000000140F80050
-
     // Joins the settings with the member's own.
     MemberInfo* Apply(const struct Settings& tSettings)
     {
@@ -156,11 +172,10 @@ struct MemberInfo
         return this;
     }
 
-    MemberInfo* sub_0000000140F7FF40(const char* szName, void* pValue);   // 0x0000000140F7FF40
-    // Joins the settings of a number member with this one's.
-    MemberInfo* Apply(const struct NumberSettings& tSettings)
+    // Joins the settings of an on/off member with this one's.
+    MemberInfo* Apply(const struct SwitchSettings& tSettings)
     {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
+        sub_0000000140F07D70((struct Settings_140F07D70*)((char*)this + 0x40), (struct Settings_140F07D70*)&tSettings);
         return this;
     }
 
@@ -171,6 +186,8 @@ struct MemberInfo
         return this;
     }
 
+    // Joins the settings of a member of 3 numbers with this one's.
+    MemberInfo* Apply(const struct Vec3Settings& tSettings);
     template <class T>
     __forceinline MemberInfo* Add(const char* szName, void* pValue)
     {
@@ -179,6 +196,20 @@ struct MemberInfo
         pClass->AddMember(pMember);
         return pMember;
     }
+};
+
+struct Member_140F78AC0 : MemberInfo
+{
+    char aUnk40[0x90];                  // 0x40
+
+    Member_140F78AC0(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140F78AC0
+};
+
+struct Member_140F079B0 : MemberInfo
+{
+    char aUnk40[0x80];                  // 0x40
+
+    Member_140F079B0(ClassInfo* pClass, const char* szName, void* pValue);   // 0x0000000140F079B0
 };
 
 // Adds a class's first member.
@@ -219,26 +250,18 @@ struct Slot
     Slot();   // 0x00000001407E3970
 };
 
-// A member's settings when its value is a plain number.
-struct Traits78
+// A member's settings when its value is three numbers.
+struct TraitsA0
 {
-    int n00;                            // 0x00
-    Callback tCallback08;               // 0x08
-    Callback tCallback18;               // 0x18
-    Callback tCallback28;               // 0x28
-    Callback tCallback38;               // 0x38
-    void* p48;                          // 0x48
-    int n50;                            // 0x50
-    void* p58;                          // 0x58
-    Storage* pStorage;                  // 0x60
-    char aUnk68[0x10];                  // 0x68
-    Storage tStorage;                   // 0x78
+    char aUnk00[0x48];                  // 0x00
+    const void* p48;                    // 0x48
+    char aUnk50[0x50];                  // 0x50
 
-    __forceinline Traits78() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
+    TraitsA0();   // 0x0000000140F07F10
 };
 
-// A member's settings when it holds a list.
-struct Traits88
+// A member's settings when it keeps two strings.
+struct Traits80
 {
     int n00;                            // 0x00
     Callback tCallback08;               // 0x08
@@ -250,26 +273,26 @@ struct Traits88
     void* p58;                          // 0x58
     Storage* pStorage;                  // 0x60
     Slot aSlots[2];                     // 0x68
-    Storage tList;                      // 0x78
-    Storage tStorage;                   // 0x88
+    void* p78;                          // 0x78
+    Storage tStorage;                   // 0x80
 
-    __forceinline Traits88() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage) {}
+    __forceinline Traits80() : n00(0), p48(0), n50(0), p58(0), pStorage(&tStorage), p78(0) {}
 };
 
-extern const char g_0000000141755EA8[];   // 0x0000000141755EA8
+extern const char g_00000001417AFC28[];   // 0x00000001417AFC28
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member1Base : MemberInfo
 {
     __forceinline Member1Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo(0x7, pClass, szName, pValue, pTraits)
+        : MemberInfo(0xD, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755EA8;
+        pVtbl = g_00000001417AFC28;
     }
 };
 
 struct Member1 : Member1Base
 {
-    Traits78 tTraits;                    // 0x40
+    TraitsA0 tTraits;                    // 0x40
 
     __forceinline Member1(ClassInfo* pClass, const char* szName, void* pValue)
         : Member1Base(pClass, szName, pValue, &tTraits)
@@ -278,39 +301,40 @@ struct Member1 : Member1Base
     }
 };
 
-extern const char g_0000000141755E28[];   // 0x0000000141755E28
-extern long long g_0000000141E0F098;   // 0x0000000141E0F098
+extern const char g_00000001417AFC40[];   // 0x00000001417AFC40
+extern long long g_0000000141E0F0B0;   // 0x0000000141E0F0B0
 // Stands in for the compiler's vtable store: the derived vtable is in place before the settings are constructed.
 struct Member2Base : MemberInfo
 {
     __forceinline Member2Base(ClassInfo* pClass, const char* szName, void* pValue, void* pTraits)
-        : MemberInfo((int)0x80000013, pClass, szName, pValue, pTraits)
+        : MemberInfo(0x13, pClass, szName, pValue, pTraits)
     {
-        pVtbl = g_0000000141755E28;
+        pVtbl = g_00000001417AFC40;
     }
 };
 
 struct Member2 : Member2Base
 {
-    Traits88 tTraits;                    // 0x40
+    Traits80 tTraits;                    // 0x40
 
     __forceinline Member2(ClassInfo* pClass, const char* szName, void* pValue)
         : Member2Base(pClass, szName, pValue, &tTraits)
     {
-        tTraits.p48 = &g_0000000141E0F098;
+        tTraits.p48 = &g_0000000141E0F0B0;
     }
 };
 
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-bool sub_0000000140FBC600(char*);   // 0x0000000140FBC600
-void sub_0000000140FBC4E0(void*);   // 0x0000000140FBC4E0
-void sub_0000000140FBC4F0(void*);   // 0x0000000140FBC4F0
+struct Object_140F9E8D0;
+bool sub_0000000140F9E8D0(Object_140F9E8D0*);   // 0x0000000140F9E8D0
+struct D2Object140F9E8C0Strc;
+int sub_0000000140F9E8C0(D2Object140F9E8C0Strc*);   // 0x0000000140F9E8C0
 struct Handler
 {
     void* pObject;                      // 0x00
     void* pfnCall;                      // 0x08
     Handler() {}
-    Handler(const Handler& tOther) { pfnCall = tOther.pfnCall; pObject = tOther.pObject; }
+    Handler(const Handler& tOther) : pObject(0), pfnCall(0) { pfnCall = tOther.pfnCall; pObject = tOther.pObject; }
     void Set(void* p, void* pfn) { pfnCall = pfn; pObject = pfn ? p : 0; }
 };
 
@@ -360,6 +384,22 @@ struct Settings
         p60 = pEntries;
     }
 
+    explicit Settings(const char* szCaptionIn) : nFlags(0)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = 0;
+        p60 = 0;
+        szCaption = szCaptionIn;
+    }
+
     // Tells pfnCall of the changes; the object it is called on is none.
     explicit Settings(void* pfnCall) : nFlags(0)
     {
@@ -377,8 +417,41 @@ struct Settings
         p60 = 0;
         tHandler08.Set(sub_00000001403264A0(0), pfnCall);
     }
+    explicit Settings(struct Handler38* pfnCall) : nFlags(0)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = 0;
+        szCaption = 0;
+        p60 = 0;
+        tHandler38.Set(sub_00000001403264A0(0), (void*)pfnCall);
+    }
 
-    Settings(const Settings& tOther)
+    explicit Settings(int n) : nFlags(0)
+    {
+        tHandler08.pObject = 0;
+        tHandler08.pfnCall = 0;
+        tHandler18.pObject = 0;
+        tHandler18.pfnCall = 0;
+        tHandler28.pObject = 0;
+        tHandler28.pfnCall = 0;
+        tHandler38.pObject = 0;
+        tHandler38.pfnCall = 0;
+        p48 = 0;
+        n50 = n;
+        szCaption = 0;
+        p60 = 0;
+        nFlags = 8;
+    }
+
+    __forceinline Settings(const Settings& tOther)
         : nFlags(tOther.nFlags), tHandler08(tOther.tHandler08), tHandler18(tOther.tHandler18), tHandler28(tOther.tHandler28),
           tHandler38(tOther.tHandler38), p48(tOther.p48), n50(tOther.n50), szCaption(tOther.szCaption), p60(tOther.p60)
     {
@@ -395,16 +468,11 @@ struct Settings
 };
 
 // Values paired with the names an editor shows for them.
-// A name for one value of a member.
 struct Entry
 {
-    const char* szName;                 // 0x00
-    int nValue;                         // 0x08
-
-    Entry(const char* szNameIn, int nValueIn) : szName(szNameIn), nValue(nValueIn) {}
+    void* aValues[2];                   // 0x00
 };
-struct Array_140816520;
-bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
+
 struct EntryArray
 {
     Entry* pData;                       // 0x00
@@ -412,19 +480,6 @@ struct EntryArray
     unsigned int nCapacity;             // 0x0C
 
     EntryArray() : pData(0), nSize(0), nCapacity(0) {}
-    void PushBack(const Entry& tEntry)
-    {
-        unsigned int nOld = nSize;
-        if (nOld >= nCapacity)
-        {
-            unsigned int nNeeded = nOld + 1;
-            unsigned int nNew = nNeeded + 8 + (nNeeded ? nNeeded / 2 : 0);
-            if (nNew < nNeeded || !sub_0000000140816520((Array_140816520*)this, nNew))
-                return;
-        }
-        nSize = nOld + 1;
-        new (&pData[nOld]) Entry(tEntry);
-    }
     __forceinline ~EntryArray()
     {
         if (pData)
@@ -438,51 +493,126 @@ struct EntryArray
     }
 };
 
-// The settings of a number member: its smallest and largest value and the step an editor changes it by.
-struct alignas(16) NumberSettings : Settings
+// The settings of an on/off member: also whether it is read only, hidden or transposed.
+struct SwitchSettings : Settings
 {
-    int aLimits[3];                   // 0x68
-    EntryArray tEntries;                // 0x78
+    bool aFlags[3];                     // 0x68
+    EntryArray tEntries;                // 0x70
 
-    NumberSettings(int nWhich, int tValue) : Settings(&tEntries)
+    explicit SwitchSettings(bool b6AIn) : Settings(&tEntries)
     {
-        aLimits[nWhich] = tValue;
-        nFlags = 1 << nWhich;
+        aFlags[2] = b6AIn;
+        nFlags = 4;
     }
-    NumberSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
-    NumberSettings(const NumberSettings& tOther);   // 0x0000000140F075D0
+    SwitchSettings(const SwitchSettings& tOther);   // 0x0000000140F07850
 
     // These settings joined with others, as a new object.
-    NumberSettings With(const Settings& tOther) const
+    SwitchSettings With(const Settings& tOther) const
     {
-        NumberSettings tResult(*this);
+        SwitchSettings tResult(*this);
         sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
-        return tResult;
-    }
-    NumberSettings With(const NumberSettings& tOther) const
-    {
-        NumberSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
         return tResult;
     }
 };
 
+
+// 3 numbers of one value.
+struct Vec3
+{
+    int a[3];
+
+    Vec3() {}
+    explicit Vec3(int x) { a[0] = x; a[1] = x; a[2] = x; }
+};
+struct Settings_140F07C20;
+void sub_0000000140F07C20(Settings_140F07C20* pThis, Settings_140F07C20* pOther);   // 0x0000000140F07C20
+struct Entries3
+{
+    void* pData;                        // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+
+    Entries3(const Entries3& tOther);   // 0x0000000140F07730
+    __forceinline ~Entries3()
+    {
+        if (pData)
+        {
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(pData, 0);
+            else
+                sub_00000001407E3030(pData, 0);
+            pData = 0;
+        }
+    }
+};
+
+// The smallest and the largest value.
+struct Range3
+{
+    Vec3 tMin;
+    Vec3 tMax;
+};
+
+// The settings of a member of 3 numbers.
+struct Vec3Settings : Settings
+{
+    Range3 tRange;                      // 0x68
+    Vec3 tStart;                        // 0x80
+    Entries3 tEntries;                  // 0x90
+
+    __forceinline Vec3Settings(const Vec3Settings& tOther)
+        : Settings(tOther), tRange(tOther.tRange), tStart(tOther.tStart), tEntries(tOther.tEntries)
+    {
+    }
+    Vec3Settings();   // 0x0000000140F07F10
+    explicit Vec3Settings(const Vec3& tStartIn) : Vec3Settings()
+    {
+        tStart = tStartIn;
+        nFlags = 4;
+    }
+};
+
+// The settings of a member joined with others, as a new object.
+// 0x0000000140F07000
+static __declspec(noinline) Vec3Settings operator<<(const Vec3Settings& tFirst, const Settings& tSecond)
+{
+    Vec3Settings tResult(tFirst);
+    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);
+    return tResult;
+}
+
+inline MemberInfo* MemberInfo::Apply(const Vec3Settings& tSettings)
+{
+    sub_0000000140F07C20((struct Settings_140F07C20*)((char*)this + 0x40), (struct Settings_140F07C20*)&tSettings);
+    return this;
+}
+
+
 // Registers the class with its reflected members.
-// 0x0000000140FBBD50
-ClassInfo* sub_0000000140FBBD50(char* pObject)
+// 0x0000000140F9DAF0
+ClassInfo* sub_0000000140F9DAF0(char* pObject)
 {
     ClassInfo* pClass = NewClassInfo();
-    pClass->szName = "CParticleNodeSamplerData_EventStream";
-    pClass->nSize = 0x1D0;
-    pClass->szCategory = "Event Stream";
-    AddFirst<Member1>(pClass, "EventSource", pObject + 0x144)
-        ->Apply(NumberSettings(2, 0).With(NumberSettings("Inline", 0)).With(Settings((void*)sub_0000000140FBC600)))
+    pClass->szName = "CParticleTimelineTrack";
+    pClass->nSize = 0xA0;
+    AddFirst<Member_140F78AC0>(pClass, "CustomName", pObject + 0x50)
+        ->Apply(Settings(25).With(Settings((void*)sub_0000000140F9E8D0)).With(Settings("Name of the track")))
+        ->Add<Member_140F78AC0>("Description", pObject + 0x58)
+        ->Apply(Settings(26).With(Settings("Description of the track")))
+        ->Add<Member_140F78AC0>("CategoryName", pObject + 0x60)
+        ->Apply(Settings("Track category"))
+        ->Add<Member_140F079B0>("Enabled", pObject + 0x68)
+        ->Apply(SwitchSettings(true).With(Settings((void*)sub_0000000140F9E8D0)).With(Settings("If unchecked, the track will have no effect")))
+        ->Category("Editor")
+        ->Add<Member_140F079B0>("OverrideColor", pObject + 0x69)
+        ->Apply(Settings("If enabled, will use the 'EditorColor' property as the track display color"))
+        ->Add<Member1>("EditorColor", pObject + 0x6C)
+        ->Apply(Vec3Settings(Vec3(128)) << Settings((Handler38*)sub_0000000140F9E8C0) << Settings(15) << Settings("Track editor color"))
         ->Category("Internal")
-        ->sub_0000000140F7FF40("Times", pObject + 0x148)
-        ->Apply(Settings((void*)sub_0000000140FBC4E0))
-        ->Add<Member2>("Payload", pObject + 0x158)
-        ->Apply(Settings((void*)sub_0000000140FBC4F0))
-        ->sub_0000000140F80050("Annotations", pObject + 0x168);
+        ->Add<Member2>("EventStream", pObject + 0x78)
+        ->Apply(Settings((void*)sub_0000000140F9E8D0))
+        ->Add<Member_140F079B0>("Collapsed", pObject + 0x80)
+        ->Apply(SwitchSettings(true));
     pClass->Finish(pObject);
     return pClass;
 }
