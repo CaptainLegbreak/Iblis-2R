@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:35:21Z",
+  "released": "2026-12-23 21:41:49Z",
+  "reason": "byte-equal once argument 4 (fifth, stack [rsp+0x20]) of 0x14020D6D0 is in build/ltcg_dropped_args.json (checked with a local entry: EQUAL, 490 bytes). Evidence: its 2 call sites (0x14020E250, 0x14020F257 in 0x14020EF70) never store [rsp+0x20]; the callee reads [rsp+0xd8/0xe0/0xe8] but never [rsp+0xd0]. For the verifier's review; then submit best.cpp as it stands.",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "sub_000000014020E250: ours is 495 bytes, the original is 490",
+  "best": true
+ }
+]
