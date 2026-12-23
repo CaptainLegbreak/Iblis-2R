@@ -25,14 +25,16 @@ public:
     __forceinline bool LockWeak()
     {
         std::atomic<long>& a = *reinterpret_cast<std::atomic<long>*>(const_cast<long*>(&nUses));
-        long n = a.load(std::memory_order_relaxed);
+        long n;
         do
         {
+            n = a.load(std::memory_order_relaxed);
             if (n == 0)
                 return false;
-        } while (!a.compare_exchange_weak(n, n + 1));
+        } while (!a.compare_exchange_strong(n, n + 1));
         return true;
     }
+
     bool IncrefNz()
     {
         long nCount = nUses;
@@ -118,6 +120,7 @@ struct Callback_1413AB140
 };
 struct Stream_1413AB140;
 void sub_00000001413AA030(Stream_1413AB140* pStream, unsigned char nOpcode, const void* pData, unsigned long long nSize, Callback_1413AB140* pCallback);   // 0x00000001413AA030
+// iblis: differs the data and its size, which the other unit has as plain pointers, and the callback by its own type here
 
 struct Connection_1413AB140
 {
