@@ -69,7 +69,11 @@ bool sub_0000000140284120(D2UnitStrc* pOwner, bool bArg2, bool bArg3, bool bArg4
 struct Game_14049DED0;
 struct Unit_14049DED0;
 struct AiData_14049DED0;
-void sub_0000000140441530(Game_14049DED0* pGame, Unit_14049DED0* pOwner, AiData_14049DED0* pAiControl, int nParam);   // 0x0000000140441530
+struct D2UnitStrc;
+typedef bool (*AiCondition)(D2UnitStrc* pUnit, int nState);
+struct D2UnitStrc;
+typedef bool (*AiCondition)(D2UnitStrc* pUnit, int nState);
+void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nState);   // 0x0000000140441530
 void sub_000000014045A8C0();   // 0x000000014045A8C0
 
 // The tree declares ApplyState as void; this caller uses the state list it returns.
@@ -130,6 +134,6 @@ int sub_000000014044D9D0(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* target)
             STATLIST_SetStatValue(nVersion, pStatList, pArgs->aStat[i], pArgs->aValue[i], 0);
     }
     if (target->dwUnitType == 1 && sub_0000000140284120(target, true, true, true, true))
-        sub_0000000140441530(reinterpret_cast<Game_14049DED0*>(pAuraCallback->pGame), reinterpret_cast<Unit_14049DED0*>(target), reinterpret_cast<AiData_14049DED0*>(AIGENERAL_GetAiControlFromUnit(target)), 10);
+        sub_0000000140441530((D2GameStrc*)(reinterpret_cast<Game_14049DED0*>(pAuraCallback->pGame)), (D2UnitStrc*)(reinterpret_cast<Unit_14049DED0*>(target)), (D2AiControlStrc*)(reinterpret_cast<AiData_14049DED0*>(AIGENERAL_GetAiControlFromUnit(target))), 10);
     return 1; } return 0;
 }

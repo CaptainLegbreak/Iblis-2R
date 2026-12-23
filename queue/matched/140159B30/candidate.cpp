@@ -64,7 +64,8 @@ struct Store_140159B30
 {
     File_140159B30 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
 // iblis: differs the first argument is unused and the linker dropped it, so the real value can't be known; this view passes the lock itself, as 0x140090FE0 does
 struct _RTL_SRWLOCK;
@@ -160,7 +161,7 @@ void sub_0000000140159B30()
     const unsigned long long nPlayer = static_cast<unsigned int>(g_PlayerIndex);
     const bool bOwnFolder = g_0000000141D68240 == 0;
     const char* const szPlayer = g_0000000141E11470[nPlayer].szName;
-    File_140159B30 tFile = static_cast<File_140159B30&&>(bOwnFolder ? static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, szPlayer) : static_cast<Store_140159B30*>(sub_00000001407CA910())->sub_00000001407CB8B0(nPlayer, "Settings"));
+    File_140159B30 tFile = static_cast<File_140159B30&&>(bOwnFolder ? static_cast<Store_140159B30*>(((void*)sub_00000001407CA910()))->sub_00000001407CB8B0(nPlayer, szPlayer) : static_cast<Store_140159B30*>(((void*)sub_00000001407CA910()))->sub_00000001407CB8B0(nPlayer, "Settings"));
     const char* const szEnding = bOwnFolder ? ".key" : ".keyo";
     char szPath[0x30C];
     FormatName(szPath, sizeof(szPath), szPlayer, !bOwnFolder ? sub_00000001404C61E0().pData : "", szEnding);

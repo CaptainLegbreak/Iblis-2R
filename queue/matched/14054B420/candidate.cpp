@@ -30,8 +30,8 @@ extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 struct IAllocator_415AEB00;
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct Map_140145450;
-void sub_0000000140145450(Map_140145450* pMap);   // 0x0000000140145450
+struct Field_00000001408620E0;
+void sub_0000000140145450(Field_00000001408620E0* pMap);   // 0x0000000140145450
 struct Object_1406DC730;
 void sub_00000001406DC730(Object_1406DC730* pThis);   // 0x00000001406DC730
 
@@ -66,7 +66,7 @@ Object_000000014054B420* sub_000000014054B420(Object_000000014054B420* pThis, un
         void* pData = pThis->pData;
         reinterpret_cast<IAllocator*>(sub_0000000140BB4BD0())->Free(pData);
     }
-    sub_0000000140145450(reinterpret_cast<Map_140145450*>(pThis->tMap));
+    sub_0000000140145450(reinterpret_cast<Field_00000001408620E0*>(pThis->tMap));
     RefCount_000000014054B420* pWeak = pThis->pWeak;
     if (pWeak && _InterlockedExchangeAdd(&pWeak->nWeaks, -1) == 1)
         pWeak->DeleteThis();

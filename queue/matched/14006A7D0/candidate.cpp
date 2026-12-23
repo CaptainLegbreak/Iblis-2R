@@ -43,8 +43,8 @@ struct Message_0000000140721A80
     void MergeFrom(const Message_0000000140721A80& from);   // 0x0000000140721A80
 };
 
-struct Message_14006B6E0;
-void sub_000000014006B6E0(Message_14006B6E0* pFirst, Message_14006B6E0* pLast);   // 0x000000014006B6E0
+struct Owned_140721270;
+void sub_000000014006B6E0(Owned_140721270* pFirst, Owned_140721270* pLast);   // 0x000000014006B6E0
 
 struct Element_14006A7D0
 {
@@ -61,7 +61,7 @@ struct Array_14006A7D0
 
     static void Destroy(Element_14006A7D0* pFirst, Element_14006A7D0* pLast)
     {
-        sub_000000014006B6E0(reinterpret_cast<Message_14006B6E0*>(pFirst), reinterpret_cast<Message_14006B6E0*>(pLast));
+        sub_000000014006B6E0(reinterpret_cast<Owned_140721270*>(pFirst), reinterpret_cast<Owned_140721270*>(pLast));
     }
 
     void EraseTail(Element_14006A7D0* pFirst, Element_14006A7D0* pLast)

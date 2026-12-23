@@ -10,7 +10,7 @@ struct Record_1400DD730{char a[0x32];short sound;char a34[0xC];short sub;char a4
 Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x1400DD730
 struct Unit_14010D840;
 struct Item_1401414C0;struct Owner_1401414C0;
-Item_1401414C0*sub_00000001401414C0(Owner_1401414C0*,int); // 0x1401414C0
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
 void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State*); // 0x140098180
 void sub_000000014006EEE0(int,int); // 0x14006EEE0
@@ -21,7 +21,7 @@ void sub_00000001401300B0(Object140128690*,float); // 0x1401300B0
 void sub_0000000140117820(D2UnitStrc*,int,int,int,int); // 0x140117820
 // Actual complete source Units.cpp1274 pointer-return ResetLightMap boundary, with its full real assertion.
 inline sub_0000000140098180_State*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto light=u->pending;u->pending=nullptr;return light;}
-inline void Default(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,static_cast<int>(u->classId));if(row&&row->sound>=0){auto handle=sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u),row->sound);if(handle)sub_000000014010D840(handle, reinterpret_cast<Unit_14010D840*>(u), 0);}auto light=ResetLight(u);if(light)sub_0000000140098180(light);if(u->flags&0x200000)sub_000000014006EEE0(static_cast<int>(u->guid),u->type);else sub_000000014006EE70(u->guid,u->type);}
+inline void Default(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,static_cast<int>(u->classId));if(row&&row->sound>=0){auto handle=sub_00000001401414C0((Unit_14010D840*)(reinterpret_cast<Owner_1401414C0*>(u)), row->sound);if(handle)sub_000000014010D840(handle, reinterpret_cast<Unit_14010D840*>(u), 0);}auto light=ResetLight(u);if(light)sub_0000000140098180(light);if(u->flags&0x200000)sub_000000014006EEE0(static_cast<int>(u->guid),u->type);else sub_000000014006EE70(u->guid,u->type);}
 // Complete Common/UNITS/Missile GetRemainingFrames source and real target-frame setter; modern float current-time14 and signed total10 independently proven matched11C990.
 inline int FrameType(D2UnitStrc*u){if(!u)return 6;return u->type;}
 inline int FramesLeft(D2UnitStrc*u){if(!u||FrameType(u)!=3)return 0;const auto*d=u->data;if(!d)return 0;return static_cast<int>(Call_ceilf(d->current/40.0f));}

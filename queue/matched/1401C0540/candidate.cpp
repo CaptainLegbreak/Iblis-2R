@@ -12,7 +12,7 @@ Record_1400DD730* sub_00000001400DD730(unsigned char, int);   // 0x00000001400DD
 struct Item_1401414C0;
 struct Owner_1401414C0;
 struct Unit_14010D840;
-Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nIndex);   // 0x00000001401414C0
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
 void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 struct sub_0000000140098180_State;
 void sub_0000000140098180(sub_0000000140098180_State*);   // 0x0000000140098180
@@ -93,7 +93,7 @@ void sub_00000001401C0540(Unit_1401C0540* pUnit, Unit* pOwner)
         const Record_1400DD730* const pRecord = sub_00000001400DD730(pUnit->nVersion, 0x44);
         if (pRecord && pRecord->sound >= 0)
         {
-            Item_1401414C0* const pSound = sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(pUnit), pRecord->sound);
+            Item_1401414C0* const pSound = sub_00000001401414C0((Unit_14010D840*)(reinterpret_cast<Owner_1401414C0*>(pUnit)), pRecord->sound);
             if (pSound)
                 sub_000000014010D840(pSound, reinterpret_cast<Unit_14010D840*>(pUnit), 0);
         }

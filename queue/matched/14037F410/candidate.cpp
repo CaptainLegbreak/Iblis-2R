@@ -13,13 +13,13 @@ struct D2UnitStrc
     PlayerData_14037F410* data;     // 0x10
 };
 
-struct Node_14037EA50
+struct Node_14037F410
 {
     void* p0;
     void* p8;                       // 0x08
 };
 
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 
 // 0x000000014037F410
 void* sub_000000014037F410(D2UnitStrc* pUnit, void* pKey)
@@ -31,7 +31,7 @@ void* sub_000000014037F410(D2UnitStrc* pUnit, void* pKey)
         if (pUnit->data)
             return pUnit->data->p1E8;
     }
-    Node_14037EA50* pNode = sub_000000014037EA50(pUnit, (D2UnitStrc*)pKey);
+    Node_14037F410* pNode = sub_000000014037EA50(pUnit, (D2UnitStrc*)pKey);
     if (!pNode)
         return 0;
     return pNode->p8;

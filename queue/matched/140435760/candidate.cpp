@@ -95,7 +95,7 @@ __forceinline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* p, int quest, in
 struct D2UnitStrc{int type;int cls;int id;};
 inline int UNITS_GetUnitId(D2UnitStrc* unit,const char*,int) { int nId = -1; if (unit) nId = unit->id; return nId; }
 struct Quest;
-void QUESTS_StateDebug(Quest*, int); // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 struct Owner_140367870;
 void IteratePlayers(Owner_140367870*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x0000000140367870
 void sub_000000014036B620(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x000000014036B620
@@ -127,7 +127,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageIndex == 678)
         {
             pQuestDataEx->bCainActivated = 1;
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
             sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }
         else if (nMessageIndex == 679)
@@ -137,7 +137,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 pQuestDataEx->bCainActivated = 1;
                 if (pQuestData->nInitNo < 2)
                 {
-                    QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
                 }
 
                 pQuestDataEx->bSoulstoneAcquired = 1;
@@ -152,7 +152,7 @@ void ACT4Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 {
                     pQuestData->nStatusFlags = 0;
                     IteratePlayers(reinterpret_cast<Owner_140367870*>(pQuestData), 13, 0, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(Callback), false);
-                    QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 5);
+                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
                     pQuestData->pfnCallback(pQuestData);
                 }
 

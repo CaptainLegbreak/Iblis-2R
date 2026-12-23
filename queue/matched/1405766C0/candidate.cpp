@@ -10,7 +10,8 @@ struct IAllocator_415AEB00
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Holder_14057D3F0;
-Holder_14057D3F0* sub_000000014057D3F0(Holder_14057D3F0* pThis, const Holder_14057D3F0* pOther);   // 0x000000014057D3F0
+struct Array_14057F4B0;
+Array_14057F4B0* sub_000000014057D3F0(Array_14057F4B0* pThis, const Array_14057F4B0* pOther);   // 0x000000014057D3F0
 struct Array_14057F4B0;
 void sub_000000014057F4B0(Array_14057F4B0* pThis, Array_14057F4B0* pOther);   // 0x000000014057F4B0
 
@@ -74,7 +75,7 @@ void sub_00000001405766C0(Pool_1405766C0* pPool, unsigned long long nIndexA, uns
     Item_1405766C0& tB = pPool->pElements[nIndexB];
     {
         Item_1405766C0 tTmp(static_cast<Item_1405766C0&&>(tA));
-        sub_000000014057D3F0(reinterpret_cast<Holder_14057D3F0*>(&tA), reinterpret_cast<const Holder_14057D3F0*>(&tB));
+        ((Holder_14057D3F0*)sub_000000014057D3F0((Array_14057F4B0*)(reinterpret_cast<Holder_14057D3F0*>(&tA)), (const Array_14057F4B0*)(reinterpret_cast<const Holder_14057D3F0*>(&tB))));
         tB = static_cast<Item_1405766C0&&>(tTmp);
     }
 }

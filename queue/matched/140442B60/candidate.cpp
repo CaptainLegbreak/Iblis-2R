@@ -8,12 +8,12 @@ struct D2UnitStrc
 };
 
 // The relation record between two units: a flag word at 0x04.
-struct Node_14037EA50
+struct Node_14037F410
 {
     int nUnk0x00;                           // 0x00
     unsigned int dwFlags;                   // 0x04
 };
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc*, D2UnitStrc*); // 0x000000014037EA50
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 
 struct Game_14041B130;
 struct Unit_14041B130;
@@ -59,7 +59,7 @@ void sub_0000000140442B60(Game_14041B130* pGame, D2UnitStrc* pUnit, D2UnitStrc* 
 {
     D2_ASSERT(pUnit && pUnit->dwUnitType == 0);
     sub_000000014037EBD0(pGame, pUnit, pOther);
-    Node_14037EA50* pNode = sub_000000014037EA50(pUnit, pOther);
+    Node_14037F410* pNode = sub_000000014037EA50(pUnit, pOther);
     if (pUnit != pOther && pNode)
     {
         pNode->dwFlags |= 8;

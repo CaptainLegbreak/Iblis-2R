@@ -26,8 +26,8 @@ void sub_0000000140293F90(Unit*, unsigned*, unsigned*, int*);   // 0x00000001402
 void sub_00000001400DF620(Unit* pUnit, int nKey);   // 0x00000001400DF620
 void* sub_00000001400DF2A0(Unit* pUnit, int nKey);   // 0x00000001400DF2A0
 void sub_00000001400DF760(Unit* pUnit, int nKey);   // 0x00000001400DF760
-struct Unit_1400DF040;
-Entry_1400DF040* sub_00000001400DF040(Unit_1400DF040* pUnit, int nId, unsigned int nKey);   // 0x00000001400DF040
+struct Object_1400DD640;
+Entry_1400DF040* sub_00000001400DF040(Object_1400DD640* pUnit, int nId, unsigned int nKey);   // 0x00000001400DF040
 
 // The unit's entry for an id under a key (-1: the unit's own): prepares it by unit type first (players, monsters,
 // objects), null for other types.
@@ -69,18 +69,18 @@ Entry_1400DF040* sub_00000001400DF8C0(Unit* pUnit, int nId, int nKey)
     if (nUnitType == 1)
     {
         sub_00000001400DF620(pUnit, nKey);
-        return sub_00000001400DF040((Unit_1400DF040*)pUnit, nId, nKey);
+        return sub_00000001400DF040((Object_1400DD640*)pUnit, nId, nKey);
     }
     if (nUnitType == 0)
     {
         if (sub_00000001400DF2A0(pUnit, nKey) && pUnit && pUnit->p78)
             pUnit->p78[(unsigned int)nKey * 2ull] = 1;
-        return sub_00000001400DF040((Unit_1400DF040*)pUnit, nId, (unsigned int)-1);
+        return sub_00000001400DF040((Object_1400DD640*)pUnit, nId, (unsigned int)-1);
     }
     if (nUnitType == 2)
     {
         sub_00000001400DF760(pUnit, nKey);
-        return sub_00000001400DF040((Unit_1400DF040*)pUnit, nId, (unsigned int)-1);
+        return sub_00000001400DF040((Object_1400DD640*)pUnit, nId, (unsigned int)-1);
     }
     return nullptr;
 }

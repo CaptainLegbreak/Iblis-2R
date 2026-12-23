@@ -1,7 +1,10 @@
 // Per-frame refresh of the loading screen: while loading (states 5 to 8) and not suppressed, shows the progress
 // bar's fraction and refreshes its two widgets; records whether input is free; then updates each visible child.
-struct ProgressBar_1401F23D0;
-void sub_0000000140674F70(ProgressBar_1401F23D0* pBar, float fFraction);   // 0x0000000140674F70
+struct FillPanel_140674F70;
+struct FillPanel_140674F70
+{
+    void SetFill(float fNewFill);   // 0x0000000140674F70
+};
 static int g_0000000141D68240;   // 0x0000000141D68240
 static bool g_0000000141EDB053;   // 0x0000000141EDB053
 static int g_0000000141ED9F30;   // 0x0000000141ED9F30
@@ -45,7 +48,7 @@ void sub_000000014018BB30(Screen_14018BB30* pThis)
 {
     if (static_cast<unsigned int>(g_0000000141D68240 - 5) <= 3 && !g_0000000141EDB053 && pThis->pBar)
     {
-        sub_0000000140674F70(reinterpret_cast<ProgressBar_1401F23D0*>(pThis->pBar), static_cast<float>(g_0000000141ED9F30) / 255.0f);
+        (reinterpret_cast<FillPanel_140674F70*>(pThis->pBar))->SetFill(static_cast<float>(g_0000000141ED9F30) / 255.0f);
         pThis->pBar->SetVisible(true);
         pThis->pBar->SetEnabled(true);
         if (pThis->pLabel)

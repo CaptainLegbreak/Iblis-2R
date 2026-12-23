@@ -61,12 +61,12 @@ struct Unit;
 struct Owner;
 void sub_0000000140281150(Unit* pUnit, Owner* pOwner);   // 0x0000000140281150
 int sub_0000000140281450(D2UnitStrc* pUnit);   // 0x0000000140281450
-void Kill(void* pGame, void* pUnit, int nArg3, int nArg4);   // 0x0000000140399A60
+void Kill(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);   // 0x0000000140399A60
 void sub_0000000140335020(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x0000000140335020
 struct Game_14049DED0;
 struct Unit_14049DED0;
-struct AiData_14049DED0;
-void sub_0000000140441530(Game_14049DED0* pGame, Unit_14049DED0* pUnit, AiData_14049DED0* pAiControl, int nAiState);   // 0x0000000140441530
+struct D2AiControlStrc;
+void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nState);   // 0x0000000140441530
 
 __forceinline int MONSTERS_GetBaseId(D2UnitStrc* pUnit)
 {
@@ -139,12 +139,12 @@ void sub_0000000140463140(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTar
         sub_0000000140281150(reinterpret_cast<Unit*>(pTarget), nullptr);
         if (sub_0000000140281450(pUnit) < 10)
         {
-            Kill(reinterpret_cast<void*>(pGame), reinterpret_cast<void*>(pUnit), 0, 1);
+            Kill((D2GameStrc*)(reinterpret_cast<void*>(pGame)), (D2UnitStrc*)(reinterpret_cast<void*>(pUnit)), 0, 1);
             return;
         }
         pUnit->dwFlags |= 0xE;
         EVENT_RemoveSkillEvents(pGame, pUnit, nSkillId);
-        sub_0000000140441530(reinterpret_cast<Game_14049DED0*>(pGame), reinterpret_cast<Unit_14049DED0*>(pUnit), reinterpret_cast<AiData_14049DED0*>(AIGENERAL_GetAiControl(pUnit)), 0);
+        sub_0000000140441530((D2GameStrc*)(reinterpret_cast<Game_14049DED0*>(pGame)), (D2UnitStrc*)(reinterpret_cast<Unit_14049DED0*>(pUnit)), reinterpret_cast<D2AiControlStrc*>(AIGENERAL_GetAiControl(pUnit)), 0);
         break;
     }
 }

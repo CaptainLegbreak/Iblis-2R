@@ -4,7 +4,7 @@ struct Unit {
     int classId;
     int id;
 };
-struct Quest {
+struct D2QuestDataStrc {
     int id;
     D2GameStrc* game;
     unsigned char reserved;
@@ -21,7 +21,7 @@ struct Event {
     unsigned char reserved[24];
     Unit* player;
 };
-void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 struct D2UnitStrc;
 struct D2GameStrc;
 struct D2UnitStrc;
@@ -36,7 +36,7 @@ D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pAr
 void VisitPlayer(); // 0x140437580
 
 // 0x140437F50
-void sub_0000000140437F50(Quest* quest, Event* event)
+void sub_0000000140437F50(D2QuestDataStrc* quest, Event* event)
 {
     int id = !event->player ? -1 : event->player->id;
     int count = quest->playerCount;

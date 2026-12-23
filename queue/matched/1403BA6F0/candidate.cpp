@@ -19,7 +19,7 @@ struct D2UnitStrc
     char unk0x0C[0xEC];
     D2HoverTextStrc* pTimer;            // 0xF8
 };
-struct Node_14037EA50
+struct Node_14037F410
 {
     unsigned nUnitId;                       // 0x00
     int dwFlags;                            // 0x04
@@ -77,7 +77,7 @@ struct Packet_1403BA6F0
 #pragma pack(pop)
 
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* game, int type, int id);   // 0x00000001403772D0
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 void sub_000000014035C500(Target_14035EB80* pClient, Message_14035C500* pMessage);   // 0x000000014035C500
 
@@ -94,7 +94,7 @@ __forceinline D2UnitStrc* GetPlayer(D2ClientStrc* pClient)
 }
 __forceinline int CheckFlag(D2UnitStrc* pPlayer, D2UnitStrc* pOther, int nFlag)
 {
-    Node_14037EA50* pNode = sub_000000014037EA50(pPlayer, pOther);
+    Node_14037F410* pNode = sub_000000014037EA50(pPlayer, pOther);
     if (pPlayer == pOther || !pNode)
         return 0;
     return pNode->dwFlags & nFlag;

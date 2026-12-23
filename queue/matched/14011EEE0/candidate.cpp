@@ -45,9 +45,10 @@ inline void Common(D2UnitStrc*u,float delta){sub_00000001401300B0(reinterpret_ca
 inline void Stamp(D2UnitStrc*u){int value=Remaining(u);if(u&&UnitType(u)==3){auto d=u->data;if(d)d->previous=value;}}
 // Full supported3BB0F0/3BB1E0/3BD340 operation chain: data18 is elapsed-frame stamp. Only actualcurrent assertions are used; stamp placement is audited per callback, never assumed unconditional.
 struct Unit_0000000140130B20;struct sub_0000000140098180_State;
-void sub_0000000140130B20(Unit_0000000140130B20*); // 0x0000000140130B20
+struct Unit_14010D840;
+void sub_0000000140130B20(Unit_14010D840* pUnit);   // 0x0000000140130B20
 struct Item_1401414C0;struct Owner_1401414C0;struct Unit_14010D840;
-Item_1401414C0*sub_00000001401414C0(Owner_1401414C0*,int); // 0x00000001401414C0
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
 void sub_000000014010D840(void*,Unit_14010D840*,int); // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State*); // 0x0000000140098180
 void sub_000000014006EEE0(int,int); // 0x000000014006EEE0
@@ -55,8 +56,8 @@ void sub_000000014006EE70(unsigned,int); // 0x000000014006EE70
 // iblis: differs the unit type is passed as the full register it was loaded into; the verified view narrows it to a byte
 // Complete matched130B20: actual full DWORD type passed, canonical old byte view would narrow observed real input.
 inline Light*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto p=u->light;u->light=nullptr;return p;}
-__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_00000001401414C0(reinterpret_cast<Owner_1401414C0*>(u),row->sound);if(h)sub_000000014010D840(h,reinterpret_cast<Unit_14010D840*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
-inline void DefaultOpaque(D2UnitStrc*u){sub_0000000140130B20(reinterpret_cast<Unit_0000000140130B20*>(u));}
+__forceinline void DefaultBody(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400DD730(u->version,int(u->cls));if(row&&row->sound>=0){auto h=sub_00000001401414C0((Unit_14010D840*)(reinterpret_cast<Owner_1401414C0*>(u)), row->sound);if(h)sub_000000014010D840(h,reinterpret_cast<Unit_14010D840*>(u),0);}auto p=ResetLight(u);if(p)sub_0000000140098180(reinterpret_cast<sub_0000000140098180_State*>(p));if(u->flags&0x200000)sub_000000014006EEE0(int(u->id),u->type);else sub_000000014006EE70(u->id,u->type);}
+inline void DefaultOpaque(D2UnitStrc*u){sub_0000000140130B20((Unit_14010D840*)(reinterpret_cast<Unit_0000000140130B20*>(u)));}
 // Both are same proven ordinary Default implementation; explicit source inline/opaque boundaries model observed LTCG decisions, no body/check/argument changes.
 inline unsigned Roll(D2UnitStrc*u){unsigned long long n=0x6AC690C5ull*u->seed.low+u->seed.high;u->seed.value=n;return unsigned(n);}
 inline unsigned Limited(D2UnitStrc*u,int limit){if(limit>0)return Roll(u)%unsigned(limit);return 0;}

@@ -50,7 +50,7 @@ struct D2UnitStrc
 };
 void sub_0000000140357DC0(Holder* pHolder);   // 0x0000000140357DC0
 // iblis: differs the definition names only the unit it reads through the holder
-void* sub_00000001403C3C30(void* pUnit, int nArg);   // 0x00000001403C3C30
+D2UnitStrc* sub_00000001403C3C30(D2UnitStrc* pUnit, int nUnitId);   // 0x00000001403C3C30
 void sub_00000001403BD7B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg3, int nArg4, int nArg5, Point16 tArg6, int nArg7, Point16 tArg8, int nArg9, bool bArg10, bool bArg11);   // 0x00000001403BD7B0
 static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
@@ -114,7 +114,7 @@ void sub_0000000140358E50(Request* pRequest, const bool* pbValid)
         const unsigned char n2E = pRequest->n2E;
         const int n1D = pRequest->n1D;
         const int n21 = pRequest->n21;
-        void* pArg3 = sub_00000001403C3C30(pUnit, n21);
+        void* pArg3 = ((void*)sub_00000001403C3C30((D2UnitStrc*)pUnit, n21));
         sub_00000001403BD7B0(pRequest->pGame, pUnit, pArg3, n1D, n2E, tB, n2D, tA, n19, b2F, true);
     }
 }

@@ -66,7 +66,7 @@ typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 
 void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
 struct Quest;
-void QUESTS_StateDebug(Quest*, int);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
 void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks);   // 0x00000001403669E0
@@ -118,7 +118,7 @@ void ACT2Q1_Callback08_MonsterKilled(QuestData_1404099D0* pQuestData, D2QuestArg
 
     if (questDebug)
         LogQuest(pQuestData->pGame, "killed radament for quest", 25, 4);
-    QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 4);
+    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 4);
     QUESTS_SetGlobalState(pQuestArg->pGame, pQuestData->eFilter, 13);
 
     pQuestData->pfCallback = nullptr;

@@ -67,7 +67,7 @@ void sub_000000014028BD30(PointU_14028BD30 from, PointU_14028BD30 to, PointI_140
 struct GamePrefix;
 int GenericAttack(GamePrefix* pGame, D2UnitStrc* pOwner, D2UnitStrc* pTarget, D2SkillsTxt const* pSkillsTxt, int nSkillId, int nSkillLevel, int nDamagePct, unsigned char nArg8, bool bArg9);   // 0x000000014046E940
 struct GamePrefix;
-void Drain(GamePrefix* pGame, D2UnitStrc* pOwner, D2UnitStrc* pTarget, int nValue, bool bArg5);   // 0x000000014039B150
+bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x000000014039B150
 
 inline void UNITS_GetCoords(D2UnitStrc* pOwner, int* pX, int* pY)
 {
@@ -125,6 +125,6 @@ int sub_0000000140457B80(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pTarget)
     if (!IsInArc(nDirection, pArgs->nMinDirection, pArgs->nMaxDirection))
         return 0;
     GenericAttack(reinterpret_cast<GamePrefix*>(pAuraCallback->pGame), pAuraCallback->pOwner, pTarget, reinterpret_cast<D2SkillsTxt const*>(pArgs->pSkillsTxt), pArgs->nSkillId, pArgs->nSkillLevel, pArgs->nDamagePct, pArgs->nField2C, false);
-    Drain(reinterpret_cast<GamePrefix*>(pAuraCallback->pGame), pAuraCallback->pOwner, pTarget, pArgs->nDamagePct, true);
+    Drain((D2GameStrc*)(reinterpret_cast<GamePrefix*>(pAuraCallback->pGame)), pAuraCallback->pOwner, pTarget, pArgs->nDamagePct, true);
     return 1;
 }

@@ -57,7 +57,7 @@ struct InsertResult_140097B70
 };
 
 void sub_0000000140097280(UIntHashTable_14008B260* pTable, unsigned long long nBucketCount);   // 0x0000000140097280
-bool sub_0000000140097D60(Hash_1405BBDA0* pHash);   // 0x0000000140097D60
+bool sub_0000000140097D60(UIntHashTable_14008B260* pHash);   // 0x0000000140097D60
 
 static inline unsigned long long Hash_140097B70(unsigned int nKey)
 {
@@ -98,7 +98,7 @@ InsertResult_140097B70 HashSet_140097B70::sub_0000000140097B70(const unsigned in
     pNode->nKey = nKeyRef;
     *ppSlot = pNode;
     ++nSize;
-    if (sub_0000000140097D60((Hash_1405BBDA0*)this))
+    if (sub_0000000140097D60((UIntHashTable_14008B260*)((Hash_1405BBDA0*)this)))
         ppBucket = &ppBuckets[Hash_140097B70(nKeyRef) & (nBucketCount - 1)];
     return InsertResult_140097B70(Iterator_140097B70(pNode, ppBucket, ppBuckets + nBucketCount), true);
 }

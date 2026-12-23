@@ -18,9 +18,11 @@ struct Unit
     void* pBuffer;                          // 0x38
 };
 
-void sub_00000001402533C0(Unit* pObj);   // 0x00000001402533C0
+struct sub_00000001402533C0_Obj;
+void sub_00000001402533C0(sub_00000001402533C0_Obj* pObj);   // 0x00000001402533C0
 void sub_000000014026DF10(Unit* pUnit);   // 0x000000014026DF10
-void sub_000000014027E2A0(Unit* pObject);   // 0x000000014027E2A0
+struct Object_140227350;
+void sub_000000014027E2A0(Object_140227350* pObject);   // 0x000000014027E2A0
 
 // 0x0000000140227350
 void sub_0000000140227350(Unit* pObject)
@@ -28,7 +30,7 @@ void sub_0000000140227350(Unit* pObject)
     if (!pObject)
         return;
 
-    sub_00000001402533C0(pObject);
+    sub_00000001402533C0((sub_00000001402533C0_Obj*)pObject);
     void* pBuffer = pObject->pBuffer;
     if (pBuffer)
     {
@@ -36,5 +38,5 @@ void sub_0000000140227350(Unit* pObject)
         ((D2AllocatorStrc*)((char*)&allocator))->Free(pBuffer);
     }
     sub_000000014026DF10(pObject);
-    sub_000000014027E2A0(pObject);
+    sub_000000014027E2A0((Object_140227350*)pObject);
 }

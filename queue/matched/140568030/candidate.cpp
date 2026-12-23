@@ -5,7 +5,7 @@ struct Delegate_140568030
 };
 
 // Paged sparse set of an empty component: no values, only the entities and the construct and update delegates.
-struct Pool_140568030
+struct Pool_140594450
 {
     char _unk0x00[0x8];
     unsigned int** ppPages;             // 0x08
@@ -18,11 +18,14 @@ struct Pool_140568030
     Delegate_140568030* pUpdateEnd;         // 0x70
 };
 
-Pool_140568030* Assure(void* pRegistry);   // 0x0000000140594450
-void sub_00000001405394F0(Pool_140568030* pPool, int nEntity);   // 0x00000001405394F0
+struct Registry_140594450
+{
+    Pool_140594450& Assure();   // 0x0000000140594450
+};
+void sub_00000001405394F0(Pool_140594450* pPool, int nEntity);   // 0x00000001405394F0
 // iblis: differs the sparse-set insert the other unit declared on its notifier view; this unit sees the whole pool
 
-static __forceinline bool Contains_140568030(Pool_140568030* pPool, unsigned int nEntity)
+static __forceinline bool Contains_140568030(Pool_140594450* pPool, unsigned int nEntity)
 {
     unsigned long long nPage = (nEntity >> 8) & 0xFFF;
     unsigned int** ppPages = pPool->ppPages;
@@ -35,7 +38,7 @@ static __forceinline bool Contains_140568030(Pool_140568030* pPool, unsigned int
 // 0x0000000140568030
 void sub_0000000140568030(void* pRegistry, unsigned int nEntity)
 {
-    Pool_140568030* pPool = Assure(pRegistry);
+    Pool_140594450* pPool = (&((Registry_140594450*)pRegistry)->Assure());
     if (Contains_140568030(pPool, nEntity))
     {
         Delegate_140568030* pEnd = pPool->pUpdateEnd;

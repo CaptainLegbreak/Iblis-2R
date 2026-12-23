@@ -9,7 +9,7 @@ struct Record_1400DD730
     int nC;
 };
 
-struct sub_0000000140123110_Unit
+struct D2UnitStrc
 {
     int n0;
     unsigned nId;
@@ -18,10 +18,10 @@ struct sub_0000000140123110_Unit
 };
 
 Record_1400DD730* sub_00000001400DD730(unsigned char nType, int nId);   // 0x00000001400DD730
-void sub_0000000140122C10(sub_0000000140123110_Unit* pUnit, int nIndex, int nA, int nB, int nC);   // 0x0000000140122C10
+void sub_0000000140122C10(D2UnitStrc* pMissile, int nMissile, int nOuterStep, int nInnerStep, int nLoops);   // 0x0000000140122C10
 
 // 0x0000000140123110
-int sub_0000000140123110(sub_0000000140123110_Unit* pUnit, sub_0000000140123110_Unit* unusedTarget)
+int sub_0000000140123110(D2UnitStrc* pUnit, D2UnitStrc* unusedTarget)
 {
     unsigned char nType;
     unsigned nId;

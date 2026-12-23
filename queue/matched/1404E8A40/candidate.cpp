@@ -76,7 +76,8 @@ struct Store_140092CC0
 {
     File_140092CC0 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 
 struct Remover_1404E8CE0
@@ -241,7 +242,7 @@ void sub_00000001404E8A40(Prompt_1404E8A40* pThis)
         sub_0000000140C95D30(pRequest, pTarget, pGame);
         pEntry->nState = 2;
         sub_0000000140C95A90(9);
-        Store_140092CC0* pStore = static_cast<Store_140092CC0*>(sub_00000001407CA910());
+        Store_140092CC0* pStore = static_cast<Store_140092CC0*>(((void*)sub_00000001407CA910()));
         File_140092CC0 tFile = pStore->sub_00000001407CB8B0(g_PlayerIndex, "Settings");
         Remover_1404E8CE0 tRemover = { &tFile };
         if (!tRemover.sub_00000001404E8CE0(".ctlo", pGame->szName, &pGame->nId))

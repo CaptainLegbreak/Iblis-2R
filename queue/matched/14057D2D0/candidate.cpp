@@ -1,8 +1,8 @@
-struct Object_14057E1E0
+struct Array_14057F360
 {
     char data[0x88];
 };
-Object_14057E1E0* sub_000000014057E1E0(Object_14057E1E0* pThis, Object_14057E1E0* pFrom);   // 0x000000014057E1E0
+Array_14057F360* sub_000000014057E1E0(Array_14057F360* pThis, Array_14057F360* pFrom);   // 0x000000014057E1E0
 
 struct Rect_14057D2D0
 {
@@ -14,7 +14,7 @@ struct Rect_14057D2D0
 
 struct Object_14057D2D0
 {
-    Object_14057E1E0 aBuffers[4];           // 0x000
+    Array_14057F360 aBuffers[4];           // 0x000
     int n220;                               // 0x220
     int n224;                               // 0x224
     Rect_14057D2D0 tRect;                   // 0x228

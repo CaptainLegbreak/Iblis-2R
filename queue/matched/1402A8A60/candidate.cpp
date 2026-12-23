@@ -4,7 +4,7 @@ struct PathPoint_1402A8A60
     unsigned short nY;                  // 0x02
 };
 
-struct Path_1402A8A60
+struct Path
 {
     unsigned short nFracX;              // 0x00
     unsigned short nX;                  // 0x02
@@ -17,14 +17,14 @@ struct Path_1402A8A60
     PathPoint_1402A8A60 tTarget;        // 0xC8
 };
 
-int sub_00000001402D5790(Path_1402A8A60*path,PathPoint_1402A8A60 from,PathPoint_1402A8A60*out);   // 0x00000001402D5790
+int sub_00000001402D5790(Path*path,PathPoint_1402A8A60 from,PathPoint_1402A8A60*out);   // 0x00000001402D5790
 
 struct Mover_1402A8A60
 {
     PathPoint_1402A8A60 tPosition;      // 0x00
     PathPoint_1402A8A60 tTarget;        // 0x04
     char _unk08[0x30];
-    Path_1402A8A60* pPath;              // 0x38
+    Path* pPath;              // 0x38
 };
 
 // Sets the path's target, lets the path adjust it from the current position, and stores the result.
@@ -32,7 +32,7 @@ struct Mover_1402A8A60
 // 0x00000001402A8A60
 int sub_00000001402A8A60(Mover_1402A8A60* pMover)
 {
-    Path_1402A8A60* pPath = pMover->pPath;
+    Path* pPath = pMover->pPath;
     pPath->n30 = 0;
     PathPoint_1402A8A60 tTarget = pMover->tTarget;
     pPath->tTarget = tTarget;

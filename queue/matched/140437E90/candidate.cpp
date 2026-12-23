@@ -1,5 +1,5 @@
 struct D2GameStrc;
-struct Quest {
+struct D2QuestDataStrc {
     void* callbacks;
     D2GameStrc* game;
     unsigned char state;
@@ -35,10 +35,10 @@ struct D2GameStrc;
 struct D2UnitStrc;
 typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
-void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 // 0x140437E90
-void ACT3Q1_Callback04_ItemPickedUp(Quest* quest, QuestEvent* event)
+void ACT3Q1_Callback04_ItemPickedUp(D2QuestDataStrc* quest, QuestEvent* event)
 {
     if (!quest->active)
         return;

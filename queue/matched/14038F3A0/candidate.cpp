@@ -76,9 +76,12 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nId)
     }
     return nullptr;
 }
-void SUNIT_IterateUnitsOfType(Game* pGame, int nType, void* pArg, void (*pfIterate)());   // 0x0000000140378CE0
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 void sub_000000014036B470(void* unused,Unit* player,Unit* unit,unsigned short message);   // 0x000000014036B470
-void QUESTS_StateDebug(Quest* pQuestData, int nState);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 int sub_000000014038F2E0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x000000014038F2E0
 int sub_000000014038D2D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014038D2D0
 
@@ -95,7 +98,7 @@ int OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* pOp, int nOperat
     {
         if (pQuestData->tQuestDataEx.nActivePortalCount)
         {
-            SUNIT_IterateUnitsOfType(reinterpret_cast<Game*>(pOp->pGame), 0, nullptr, reinterpret_cast<void (*)()>(sub_000000014038F2E0));
+            SUNIT_IterateUnitsOfType((D2GameStrc*)(reinterpret_cast<Game*>(pOp->pGame)), 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(reinterpret_cast<void (*)()>(sub_000000014038F2E0)));
         }
 
         sub_000000014036B470((void*)pOp->pGame, (Unit*)pOp->hPlayer, (Unit*)(reinterpret_cast<D2QuestTargetStrc*>(pOp->hObject)), 20002);
@@ -105,13 +108,13 @@ int OBJECTS_OperateFunction65_AncientsAltar(D2ObjOperateFnStrc* pOp, int nOperat
     {
         if (pQuestData->nInitNo < 2)
         {
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
         }
 
         if (pQuestData->nState != 3)
         {
             pQuestData->nState = 3;
-            SUNIT_IterateUnitsOfType(reinterpret_cast<Game*>(pQuestData->pGame), 0, nullptr, reinterpret_cast<void (*)()>(sub_000000014038D2D0));
+            SUNIT_IterateUnitsOfType((D2GameStrc*)(reinterpret_cast<Game*>(pQuestData->pGame)), 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(reinterpret_cast<void (*)()>(sub_000000014038D2D0)));
         }
     }
 

@@ -6,7 +6,8 @@ struct State_1403AF410
 };
 
 void* Weapon(void* pObject);   // 0x00000001402826C0
-bool sub_00000001402D78F0(void* pObject, void* pOwner);   // 0x00000001402D78F0
+struct Unit;
+bool sub_00000001402D78F0(Unit* pUnit, Unit* pItem);   // 0x00000001402D78F0
 void sub_00000001403AFC50(void* pContext, void* pObject, bool bMatched);   // 0x00000001403AFC50
 
 // Sets flag 0x10000 on the state, checks the object against its owner (marking the state when it matches), then
@@ -17,7 +18,7 @@ void sub_00000001403AF410(void* pContext, void* pObject, State_1403AF410* pState
     bool bMatched = false;
     void* pOwner = Weapon(pObject);
     pState->nFlags |= 0x10000;
-    if (sub_00000001402D78F0(pObject, pOwner))
+    if (sub_00000001402D78F0((Unit*)pObject, (Unit*)pOwner))
     {
         pState->nMarked = 1;
         bMatched = true;

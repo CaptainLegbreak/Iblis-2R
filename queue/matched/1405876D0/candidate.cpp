@@ -12,13 +12,17 @@ struct sub_00000001405876D0_Closure
     void** ppValue;
 };
 
-void* Assure(void* pKey);   // 0x00000001405900B0
+struct Pool_1405900B0;
+struct Registry_1405900B0
+{
+    Pool_1405900B0& Assure();   // 0x00000001405900B0
+};
 void sub_00000001405BD860(void** ppResult, sub_00000001405876D0_Closure tClosure);   // 0x00000001405BD860
 
 // 0x00000001405876D0
 void sub_00000001405876D0(sub_00000001405876D0_Object* pThis)
 {
     void* pValue = pThis->pValue;
-    void* pResult = Assure(pThis->pKey);
+    void* pResult = (&((Registry_1405900B0*)(pThis->pKey))->Assure());
     sub_00000001405BD860(&pResult, { pThis, &pValue });
 }

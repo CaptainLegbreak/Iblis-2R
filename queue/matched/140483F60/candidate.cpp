@@ -40,7 +40,7 @@ void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pSt
 struct D2GameStrc;
 void sub_00000001403E4A40(D2GameStrc*, ModeChange*, int); // 0x00000001403E4A40
 void sub_000000014042C5B0(Game* game, Unit* unit, int delay);   // 0x14042C5B0
-void sub_000000014042CEE0(void* pGame, void* pSource, unsigned char nMode); // 0x000000014042CEE0
+int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
 
 struct AiTick_140483F60
 {
@@ -87,7 +87,7 @@ void sub_0000000140483F60(Game* game, Unit* unit, AiTick_140483F60* pTick)
         return;
     }
     if ((int)(Roll_140483F60(unit) % 100) < 20)
-        sub_000000014042CEE0(game, unit, 3);
+        sub_000000014042CEE0((D2GameStrc*)game, (D2UnitStrc*)unit, 3);
     else
         sub_000000014042C5B0(game, unit, 10);
 }

@@ -10,12 +10,13 @@ inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { D2_ASSERT(pPath); retur
 // Coordinate accessors from Codex Units.cpp, preserving their original branches.
 inline int UNITS_GetX(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: case 4: case 5: return pUnit->pStaticPath->nX; default: if (pUnit->pDynamicPath) return PATH_GetXPosition(pUnit->pDynamicPath); return 0; } }
 inline int UNITS_GetY(D2UnitStrc* pUnit) { switch(pUnit->dwUnitType) { case 2: case 4: case 5: return pUnit->pStaticPath->nY; default: if (pUnit->pDynamicPath) return PATH_GetYPosition(pUnit->pDynamicPath); return 0; } }
-void sub_000000014042CEE0(void* pGame, void* pSource, unsigned char nMode); // 0x000000014042CEE0
+struct D2GameStrc;
+int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
 void sub_000000014042D270(void* pGame, void* pSource, int nX, int nY, unsigned char nFlag, int nZero, unsigned short nArg5); // 0x000000014042D270
 // 0x000000014042D400
 void sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5)
 {
-    if (!pUnit) sub_000000014042CEE0(pGame, pSource, 2);
+    if (!pUnit) sub_000000014042CEE0((D2GameStrc*)pGame, (D2UnitStrc*)pSource, 2);
     else
     {
         int nY = UNITS_GetY(pUnit);

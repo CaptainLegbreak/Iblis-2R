@@ -67,7 +67,8 @@ struct Store_1404C6580
     File_1404C6580 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
 void sub_00000001407CAA20(Store_1404C6580* pStore, bool bWait);   // 0x00000001407CAA20
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
 // iblis: differs the first argument is unused and the linker dropped it, so the real value can't be known; this view passes the lock itself, as 0x140090FE0 does
 struct Buffer_1407CD630
@@ -189,10 +190,10 @@ inline void SortEntries(Entry_1404CA600* first, Entry_1404CA600* last)
 // 0x00000001404C6580
 void sub_00000001404C6580()
 {
-    Store_1404C6580* const pStore = static_cast<Store_1404C6580*>(sub_00000001407CA910());
+    Store_1404C6580* const pStore = static_cast<Store_1404C6580*>(((void*)sub_00000001407CA910()));
     sub_00000001407CAA20(pStore, true);
     char szFile[66] = {};
-    File_1404C6580 tFile = static_cast<Store_1404C6580*>(sub_00000001407CA910())->sub_00000001407CB8B0(g_PlayerIndex, "Settings");
+    File_1404C6580 tFile = static_cast<Store_1404C6580*>(((void*)sub_00000001407CA910()))->sub_00000001407CB8B0(g_PlayerIndex, "Settings");
     for (Entry_1404CA600& tEntry : g_00000001419F9630)
     {
         tEntry.nTime = GetSystemTimeNanoseconds();

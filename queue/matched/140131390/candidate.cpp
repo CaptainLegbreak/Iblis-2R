@@ -73,7 +73,7 @@ static __declspec(noinline) Record_1400DD730* sub_00000001400DD730(uint8_t nVers
 
 struct Item_1401414C0;
 struct Owner_1401414C0;
-Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* pOwner, int nHook);   // 0x00000001401414C0
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
 void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_000000014010F530(int nSoundId, void* pUnit, void* p3, int nFlags, bool b5);   // 0x000000014010F530
 // iblis: differs the fourth argument is a 32-bit flag here (sbb r9d / and r9d,3), not a pointer
@@ -112,14 +112,14 @@ void sub_0000000140131390(Unit_14010D840* pUnit)
     ClassRecord_140131390* pRecord = (ClassRecord_140131390*)sub_00000001400DD730(nSlot, nClassId);
     if (pRecord->nHook >= 0)
     {
-        void* pHook = sub_00000001401414C0((Owner_1401414C0*)pUnit, pRecord->nHook);
+        void* pHook = sub_00000001401414C0((Unit_14010D840*)((Owner_1401414C0*)pUnit), pRecord->nHook);
         if (pHook)
             sub_000000014010D840(pHook, pUnit, 0);
     }
 
     D2_ASSERT(pUnit);
     pRecord = GetRecord(pUnit->nSlot, pUnit->nClassId);
-    if (pRecord && pRecord->nSound >= 0 && !sub_00000001401414C0((Owner_1401414C0*)pUnit, pRecord->nSound))
+    if (pRecord && pRecord->nSound >= 0 && !sub_00000001401414C0((Unit_14010D840*)((Owner_1401414C0*)pUnit), pRecord->nSound))
         sub_000000014010F530(pRecord->nSound, pUnit, nullptr, GetTarget_140131390(pUnit) ? 3 : 0, false);
 
     sub_0000000140098180_State* pPending = pUnit->pPending;

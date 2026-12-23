@@ -4,7 +4,7 @@ struct Event {
     void* reserved[2];
     Unit* item;
 };
-struct Quest {
+struct D2QuestDataStrc {
     unsigned char reserved[17];
     unsigned char active;
     unsigned char padding[2];
@@ -17,11 +17,11 @@ struct Quest {
     int itemCount;
 };
 int GetItemCode(Unit*); // 0x14026E470
-void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
-void ACT1Q4_ResetInifussTree(Quest*); // 0x140424DE0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
+void ACT1Q4_ResetInifussTree(D2QuestDataStrc*); // 0x140424DE0
 
 // 0x140424EF0
-void sub_0000000140424EF0(Quest* quest, Event* event)
+void sub_0000000140424EF0(D2QuestDataStrc* quest, Event* event)
 {
     if (!quest->active || quest->state == 6)
         return;

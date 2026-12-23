@@ -8,7 +8,7 @@ struct D2GameStrc {
     unsigned char reserved[8664];
     QuestControl* quests;
 };
-struct Quest {
+struct D2QuestDataStrc {
     void* callbacks;
     D2GameStrc* game;
     unsigned char state;
@@ -27,9 +27,9 @@ struct QuestEvent {
 
 extern int questDebug; // 0x141D70684
 void LogQuest(D2GameStrc*, const char*, int, int); // 0x14033F500
-void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
-void QUESTS_CreateTimer(Quest*, bool (*)(D2GameStrc*, Quest*), int); // 0x1403669E0
-bool OnQuestTimer(D2GameStrc*, Quest*); // 0x14040FC00
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
+void QUESTS_CreateTimer(D2QuestDataStrc*, bool (*)(D2GameStrc*, D2QuestDataStrc*), int); // 0x1403669E0
+bool OnQuestTimer(D2GameStrc*, D2QuestDataStrc*); // 0x14040FC00
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x14027EBF0
 void VisitPlayer(); // 0x14040FA10
 void UpdatePlayer(); // 0x14040FD40
@@ -47,7 +47,7 @@ typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 
 // 0x14040FE30
-void ACT2Q5_Callback08_MonsterKilled(Quest* quest, QuestEvent* event)
+void ACT2Q5_Callback08_MonsterKilled(D2QuestDataStrc* quest, QuestEvent* event)
 {
     if (quest->active) {
         if (questDebug)

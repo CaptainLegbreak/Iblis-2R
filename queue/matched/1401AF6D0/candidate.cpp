@@ -44,7 +44,7 @@ struct Object_000000014054B4E0;
 void sub_00000001401B05F0(Array_1401B05F0* pThis, Array_1401B05F0* pOther);   // 0x00000001401B05F0
 Object_1401B0130* sub_00000001401B0130(Object_1401B0130* pThis, const Object_1401B0130* pOther);   // 0x00000001401B0130
 void sub_00000001401B00A0(Owner_1401B00A0* pOwner);   // 0x00000001401B00A0
-void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast);   // 0x00000001401B1CB0
+void sub_00000001401B1CB0(Owner* pFirst, Owner* pLast);   // 0x00000001401B1CB0
 void sub_00000001408F8C90(Owner* pElement);   // 0x00000001408F8C90
 void sub_000000014054B4E0(Object_000000014054B4E0* pObject);   // 0x000000014054B4E0
 
@@ -71,7 +71,7 @@ struct Entry_1401AF6D0
     }
     ~Entry_1401AF6D0()
     {
-        sub_00000001401B1CB0(tList.pData, tList.pData + tList.nCount);
+        sub_00000001401B1CB0((Owner*)tList.pData, (Owner*)(tList.pData + tList.nCount));
         if (tList.nCapacity >= 0)
         {
             void* pMemory = tList.pData;

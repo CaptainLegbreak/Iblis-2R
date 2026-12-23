@@ -19,7 +19,10 @@ inline unsigned long long Mix_1401930A0(unsigned long long nKey)
     return nKey;
 }
 
-int* sub_000000014019B180(void* pMap, const unsigned int* pKey);   // 0x000000014019B180
+struct Map_14019B180
+{
+    int& sub_000000014019B180(const unsigned int& nKeyRef);   // 0x000000014019B180
+};
 
 // Looks nKey up in the global hash table and, when it is there, returns the value kept for it; -1 otherwise.
 // 0x00000001401930A0
@@ -33,5 +36,5 @@ int sub_00000001401930A0(unsigned int nKey)
     for (Node_1401930A0* pNode = *ppNode; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
         ppNode = &pNode->pNext;
 
-    return *ppNode ? *sub_000000014019B180(&g_00000001419EB808, &nKey) : -1;
+    return *ppNode ? *(&((Map_14019B180*)(&g_00000001419EB808))->sub_000000014019B180(*(const unsigned int*)(&nKey))) : -1;
 }

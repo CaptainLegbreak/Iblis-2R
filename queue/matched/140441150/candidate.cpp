@@ -22,7 +22,8 @@ struct AiTick_140441150
     int nDistance;                          // 0x20
 };
 void sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x000000014042D400
-void sub_000000014042CEE0(void* pGame, void* pSource, unsigned char nMode);   // 0x000000014042CEE0
+struct D2GameStrc;
+int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
 void sub_000000014042C5B0(Game* game, Unit* unit, int delay);   // 0x14042C5B0
 void sub_0000000140441530(Game* pGame, Unit* pUnit, AiParams_140441150* pParams, int nParam);   // 0x0000000140441530
 // iblis: differs this unit names the AI types it needs
@@ -67,7 +68,7 @@ void sub_0000000140441150(Game* pGame, Unit* pUnit, AiTick_140441150* pTick)
         D2_ASSERT(pUnit);
         if ((unsigned char)Roll_140441150(pUnit) < 77)
         {
-            sub_000000014042CEE0(pGame, pUnit, 4);
+            sub_000000014042CEE0((D2GameStrc*)pGame, (D2UnitStrc*)pUnit, 4);
             return;
         }
         if ((unsigned char)Roll_140441150(pUnit) < 26)

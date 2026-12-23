@@ -72,7 +72,7 @@ void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, void
 void sub_000000014036B620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x000000014036B620
 void sub_000000014035E2F0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x000000014035E2F0
 // iblis: differs the same object under the type this unit uses
-void sub_00000001403C3450(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nNPC);   // 0x00000001403C3450
+void sub_00000001403C3450(D2GameStrc* pGame, D2UnitStrc* pPlayer, short nVendorId);   // 0x00000001403C3450
 // 0x000000014165ABB0
 const unsigned int g_dwBitMasks[32] =
 {

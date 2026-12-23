@@ -65,7 +65,7 @@ void Validate(Game*, Unit*);   // 0x0000000140378760
 inline D2UnitStrc* PathTargetUnit(D2DynamicPathStrc*p){if(!p)return nullptr;return p->target;}
 __forceinline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc*g,D2UnitStrc*u){Validate(reinterpret_cast<Game*>(g),reinterpret_cast<Unit*>(u));D2_ASSERT(u);D2_ASSERT(u->dwUnitType!=5);auto t=PathTargetUnit(u->pDynamicPath);return t!=u?t:nullptr;}
 struct GamePrefix;
-void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
+bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x000000014039B150
 struct Object_1402019A0;
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 inline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int){D2_ASSERT(u);return u->id;}
@@ -121,7 +121,7 @@ int SKILLS_SrvDo014_LightningStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
         return 0;
     }
 
-    Drain(reinterpret_cast<GamePrefix*>(pGame), pUnit, pTarget, 0, true);
+    Drain((D2GameStrc*)(reinterpret_cast<GamePrefix*>(pGame)), pUnit, pTarget, 0, true);
     const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxtRecord->dwCalc[0], nSkillId, nSkillLevel);
     const int nTargetGUID = UNITS_GetUnitId(pTarget, __FILE__, __LINE__);
     D2UnitStrc* pNextTarget = sub_00000001403AE2C0(pGame, pUnit, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget), nRange, 3, nTargetGUID, nullptr);

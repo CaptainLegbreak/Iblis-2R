@@ -58,14 +58,14 @@ void sub_0000000140663BF0(void* pBuffer, void* pSource, void* pExtra);   // 0x00
 struct sub_000000014066C040_Panel;
 void sub_000000014066BB00(sub_000000014066C040_Panel* pThis);   // 0x000000014066BB00
 
-struct StashPanel_1401EA900
+struct Stash_1401EAB50
 {
     unsigned char pad000[0x178];
     Text_1401EA900 aBackgrounds[5];         // 0x178
 
     void sub_00000001401EA900();
 };
-void sub_00000001401EAB50(StashPanel_1401EA900* pPanel);   // 0x00000001401EAB50
+void sub_00000001401EAB50(Stash_1401EAB50* pThis);   // 0x00000001401EAB50
 
 __forceinline bool IsA_1401EA900(Widget_1401EA900* pWidget, Type* pWanted)
 {
@@ -100,7 +100,7 @@ __forceinline void SetImage_1401EA900(Image_1401EA900* pImage, const Text_1401EA
 
 // Gives the shared stash the background of its selected tab, and shows the tab container on the second tab only.
 // 0x00000001401EA900
-void StashPanel_1401EA900::sub_00000001401EA900()
+void Stash_1401EAB50::sub_00000001401EA900()
 {
     Image_1401EA900* pBackground = CastImage_1401EA900(sub_0000000140667550((Object_0000000140667550*)this, "background"));
     if (!pBackground)

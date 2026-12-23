@@ -2,7 +2,7 @@
 
 struct Vector_1405A2EB0 { char pad[0x18]; };
 struct Vector_1405A2F60 { char pad[0x18]; };
-struct sub_000000014057A290_Element { char pad[0xd0]; };
+struct Element_14057DF90 { char pad[0xd0]; };
 struct Pool_140580D80;
 
 namespace {
@@ -48,7 +48,7 @@ void sub_00000001405A2EB0(Vector_1405A2EB0* self, unsigned long long count);   /
 void* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 // iblis: differs allocator singleton is called through its local vtable view; the default allocator returns 16-byte aligned memory
 void sub_00000001405C5D20(void* pDst, const void* pSrc);   // 0x00000001405C5D20
-void sub_00000001405A2F60(Vector_1405A2F60* pVector, sub_000000014057A290_Element* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405A2F60
+void sub_00000001405A2F60(Vector_1405A2F60* pVector, Element_14057DF90* pNew, unsigned long long nSize, unsigned long long nCapacity);   // 0x00000001405A2F60
 
 // 0x0000000140589940
 void sub_0000000140589940(void* pSource)
@@ -72,5 +72,5 @@ void sub_0000000140589940(void* pSource)
         ++pDst;
         ++pSrc;
     }
-    sub_00000001405A2F60(reinterpret_cast<Vector_1405A2F60*>(pVec), reinterpret_cast<sub_000000014057A290_Element*>(pNew), static_cast<unsigned long long>(nCount), 0x400);
+    sub_00000001405A2F60(reinterpret_cast<Vector_1405A2F60*>(pVec), reinterpret_cast<Element_14057DF90*>(pNew), static_cast<unsigned long long>(nCount), 0x400);
 }

@@ -97,7 +97,7 @@ int sub_0000000140441CD0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc
 int sub_0000000140441E50(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam);   // 0x0000000140441E50
 int sub_00000001404134B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001404134B0
 void sub_0000000140414A50(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pContext, void* pfnCallback, int nFlag);   // 0x0000000140414A50
-void sub_000000014042CEE0(void* pGame, void* pSource, unsigned char nMode);   // 0x000000014042CEE0
+int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
 
 inline int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
@@ -158,7 +158,7 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pGame, D2UnitStrc* pUnit, D2Ai
     sub_0000000140414A50(pGame, pUnit, &tSearch, nullptr, 9);
     if (!tSearch.pTarget)
     {
-        sub_000000014042CEE0(pGame, pUnit, 4);
+        sub_000000014042CEE0((D2GameStrc*)pGame, (D2UnitStrc*)pUnit, 4);
         return 1;
     }
     pAiTickParam->pTarget = tSearch.pTarget;

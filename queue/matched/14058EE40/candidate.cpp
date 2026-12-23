@@ -1,9 +1,9 @@
 // Ported by tools/clone_port.py from the verified 0x00000001408342B0 (sub_00000001408342B0): the same code once relocations are masked.
-struct Registry_1408342B0;
+struct Registry_1405922D0;
 
 struct Listener_1408342B0
 {
-    void (*pfnCall)(void* pContext, Registry_1408342B0* pRegistry, unsigned int nEntity);
+    void (*pfnCall)(void* pContext, Registry_1405922D0* pRegistry, unsigned int nEntity);
     void* pContext;
 };
 
@@ -17,7 +17,7 @@ struct PackedVector_1408342B0
     void pop_back() { --pEnd; }
 };
 
-struct Storage_1408342B0
+struct Pool_1405922D0
 {
     virtual void Slot0();
     virtual void SwapAndPop(unsigned int nPosition);
@@ -29,13 +29,16 @@ struct Storage_1408342B0
     Listener_1408342B0* pListenersEnd;          // 0x70
 };
 
-Storage_1408342B0* sub_000000014058EC30(Registry_1408342B0* pRegistry);   // 0x000000014058EC30
+struct Registry_1405922D0
+{
+    Pool_1405922D0& sub_000000014058EC30();   // 0x000000014058EC30
+};
 
 // Removes the entity's component: tells the listeners, swap-removes it from the sparse set, then lets the storage drop it.
 // 0x000000014058EE40
-void sub_000000014058EE40(Registry_1408342B0* pRegistry, unsigned int nEntity)
+void sub_000000014058EE40(Registry_1405922D0* pRegistry, unsigned int nEntity)
 {
-    Storage_1408342B0* pStorage = sub_000000014058EC30(pRegistry);
+    Pool_1405922D0* pStorage = (&pRegistry->sub_000000014058EC30());
     Listener_1408342B0* pEnd = pStorage->pListenersEnd;
     for (Listener_1408342B0* p = pStorage->pListenersBegin; p != pEnd; ++p)
         p->pfnCall(p->pContext, pRegistry, nEntity);

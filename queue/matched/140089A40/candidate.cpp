@@ -65,7 +65,8 @@ struct Notifier_140089A40
 };
 struct Registry_140C062C0;
 Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_00000001407CB210(void* pThis, bool bValue);   // 0x00000001407CB210
 
 // Runs the chain of steps from the handle, each step handing over the next, until one is already running or none is
@@ -86,7 +87,7 @@ Handle_140087940 sub_0000000140089A40(Handle_140087940 tHandle)
     if (!g_000000014198C3C8 && ((g_0000000141D68240 - 5) & ~2))
         Sleep(10);
     (*reinterpret_cast<Notifier_140089A40**>(reinterpret_cast<char*>(sub_0000000140C062C0()) + 0x508778))->Notify(1);
-    void* pTimer = sub_00000001407CA910();
+    void* pTimer = ((void*)sub_00000001407CA910());
     sub_00000001407CB210(pTimer, false);
     return static_cast<Handle_140087940&&>(tHandle);
 }

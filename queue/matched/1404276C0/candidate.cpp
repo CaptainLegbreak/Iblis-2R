@@ -50,7 +50,8 @@ typedef int (*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void*
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer); // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel); // 0x000000014033F500
-void sub_0000000140424A50(D2QuestDataStrc* pQuestData);                                       // 0x0000000140424A50
+struct QuestData;
+void sub_0000000140424A50(QuestData* pQuest);   // 0x0000000140424A50
 void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);                              // 0x0000000140367AF0
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*));   // 0x0000000140378CE0
@@ -99,7 +100,7 @@ void sub_00000001404276C0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     if (questDebug)
         LogQuest(pQuestData->pGame, "Started quest", 13, 4);
 
-    sub_0000000140424A50(pQuestData);
+    sub_0000000140424A50((QuestData*)pQuestData);
     QUESTS_StateDebug(pQuestData, 7);
     pQuestData->nStatusFlags = 0;
     pQuestData->nState = 5;

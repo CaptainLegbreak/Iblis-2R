@@ -34,7 +34,7 @@ struct Quest
     int nTargetQuest;                       // 0x18
 };
 
-void QUESTS_StateDebug(Quest* quest, int state); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 // Quest callback: when the quest is active and still at state 0, move it to state 1 and run the target quest's callback.
 // 0x000000014040E760
@@ -42,7 +42,7 @@ bool sub_000000014040E760(Quest* pQuestData)
 {
     if (!pQuestData->state && pQuestData->active == 1)
     {
-        QUESTS_StateDebug(pQuestData, 1);
+        QUESTS_StateDebug((D2QuestDataStrc*)pQuestData, 1);
         int nTarget = pQuestData->nTargetQuest;
         QuestList* pList = pQuestData->game->quests;
         D2_ASSERT(nTarget >= 0);

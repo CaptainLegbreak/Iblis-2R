@@ -1,4 +1,4 @@
-// Quest callback: while quest record 27 has none of states 0, 13 and 1 set, and the quest is active, not in
+// D2QuestDataStrc callback: while quest record 27 has none of states 0, 13 and 1 set, and the quest is active, not in
 // on step 13 and still at state 0, move the quest to state 1. QUESTRECORD_GetQuestState is inlined across files (LTCG).
 #include "D2Assert.h"
 
@@ -8,7 +8,7 @@ struct D2GameStrc;
 struct D2UnitStrc;
 
 struct Game;
-struct Quest
+struct D2QuestDataStrc
 {
     int id;                                 // 0x00
     Game* game;                             // 0x08
@@ -34,7 +34,7 @@ struct D2BitBufferStrc
 struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void QUESTS_StateDebug(Quest* quest, int state); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -43,7 +43,7 @@ inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, i
 }
 
 // 0x0000000140434E60
-void sub_0000000140434E60(Quest* pQuestData, D2QuestArgStrc* pQuestArg)
+void sub_0000000140434E60(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
     D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pQuestData->game, (Unit_14030DF30*)pQuestArg->pPlayer);
     D2_ASSERT(pQuestFlags);

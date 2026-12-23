@@ -43,7 +43,7 @@ struct D2QuestArgStrc
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 struct Quest;
-void QUESTS_StateDebug(Quest* pQuestData, int nState);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, int(*pfCallback)(D2GameStrc*,D2UnitStrc*,void*));   // 0x0000000140378CE0
 void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
 struct Quest;
@@ -84,7 +84,7 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         bool bChanged = false;
         if (pQuestData->nInitNo < 3)
         {
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 3);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
             bChanged = true;
         }
         if (nNewLevel == 37)
@@ -108,7 +108,7 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     }
     if (pQuestData->nInitNo == 4 && nNewLevel == 40)
     {
-        QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 5);
+        QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
         return;
     }
     if (pQuestArg->nOldLevel == 1)
@@ -119,7 +119,7 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
             D2BitBufferStrc* pQuestFlags = reinterpret_cast<D2BitBufferStrc*>(sub_000000014030DF30(reinterpret_cast<Owner_14030DF30*>(pQuestArg->pGame), reinterpret_cast<Unit_14030DF30*>(pQuestArg->pPlayer)));
             if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 0) != 1 && QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 1) != 1)
             {
-                QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 3);
+                QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
                 SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014042A1B0));
             }
         }

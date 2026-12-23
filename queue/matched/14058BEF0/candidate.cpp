@@ -3,8 +3,8 @@
 // inlined), hands the entity to 0x1405394F0 and returns the new slot.
 #include <cstring>
 typedef unsigned long long U64;
-struct IAllocator_14053D7B0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 [[noreturn]] void sub_00000001401B4B70();   // 0x00000001401B4B70
 // iblis: differs its body only calls the [[noreturn]] _Xlength_error; declaring it noreturn keeps the original cold-path layout
 
@@ -40,8 +40,8 @@ struct Slots_14058BEF0
             if (nNewCapacity < nNewSize)
                 nNewCapacity = nNewSize;
         }
-        IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-        auto pfnAllocate = (*(void* (***)(IAllocator_14053D7B0*, U64, U64))pAllocator)[1];
+        Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
+        auto pfnAllocate = (*(void* (***)(Registry_1406DC3E0*, U64, U64))pAllocator)[1];
         void** const pNew = (void**)pfnAllocate(pAllocator, nNewCapacity * sizeof(void*), 8);
         pNew[nWhereOff] = nullptr;
         if (pWhere == rLast)

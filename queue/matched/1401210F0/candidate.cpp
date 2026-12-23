@@ -56,7 +56,7 @@ void sub_00000001401300B0(Object140128690*, float);         // 0x1401300B0
 struct Unit_14010D840;
 struct Item_1401414C0;
 struct Owner_1401414C0;
-Item_1401414C0* sub_00000001401414C0(Owner_1401414C0* p0, int p1);   // 0x1401414C0
+Item_1401414C0* sub_00000001401414C0(Unit_14010D840* pOwner, int nIndex);   // 0x00000001401414C0
 void sub_000000014010D840(void* pKey, Unit_14010D840* pUnit, int bForce);   // 0x000000014010D840
 void sub_0000000140098180(sub_0000000140098180_State*);        // 0x140098180
 void sub_000000014006EEE0(int, int);                           // 0x14006EEE0
@@ -78,7 +78,7 @@ __forceinline void Default(Object140128690* u)
     auto row = sub_00000001400DD730(u->version, u->classId);
     if (row && row->sound >= 0)
     {
-        auto sound = ((void*)sub_00000001401414C0((Owner_1401414C0*)(reinterpret_cast<Unit_14010D840*>(u)), row->sound));
+        auto sound = ((void*)sub_00000001401414C0((Unit_14010D840*)((Owner_1401414C0*)(reinterpret_cast<Unit_14010D840*>(u))), row->sound));
         if (sound)
             sub_000000014010D840(sound, reinterpret_cast<Unit_14010D840*>(u), 0);
     }

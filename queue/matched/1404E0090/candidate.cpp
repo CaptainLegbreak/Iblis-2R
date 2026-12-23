@@ -11,14 +11,17 @@ struct IAllocator_00000001415B6610;
 extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
-void sub_00000001404E1C00(char* pThis);   // 0x00000001404E1C00
+struct Screen_1404E1C00
+{
+    ~Screen_1404E1C00();   // 0x00000001404E1C00
+};
 
 // Scalar deleting destructor (compiler-made in the original): destroys, then frees when bit 0 of the flags is set,
 // through the sized delete when bit 2 is set and the heap otherwise.
 // 0x00000001404E0090
 void* sub_00000001404E0090(char* pObject, unsigned int nFlags)
 {
-    sub_00000001404E1C00(pObject);
+    ((Screen_1404E1C00*)pObject)->~Screen_1404E1C00();
     if (nFlags & 1)
     {
         if (!(nFlags & 4))

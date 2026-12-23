@@ -54,7 +54,7 @@ int UpdateState(D2GameStrc*,void*,void*); // 0x000000014040C860
 void QUESTS_CreateTimer(D2QuestDataStrc*,QuestUpdate,int); // 0x00000001403669E0
 void SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,int(*)(D2GameStrc*,void*,void*)); // 0x0000000140378CE0
 // iblis: differs actual typed gameplay prefix/callback roles share legacy genericpointer ABI.
-void QUESTS_StateDebug(Quest*,int); // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 // Actual high-first SEED store order from93847 1405D3390.cpp40; full mathematical state matches primary004BC500.
 inline unsigned long long Roll(D2SeedStrc*s){unsigned long long value=0x6AC690C5ull*s->low+s->high;s->high=(unsigned)(value>>32);s->low=(unsigned)value;return value;}
 // Actual D2MOO D2Seed.h39/Items.cpp621/Objects.cpp1664 three-level return-width chain.
@@ -86,7 +86,7 @@ void ACT2Q3_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         QUESTS_QuickRemovePlayerGUID(reinterpret_cast<Quest*>(pQuestData),reinterpret_cast<Event*>(pQuestArg));
         if (pQuestData->fState == 2)
         {
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData),3);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
         }
     }
 }

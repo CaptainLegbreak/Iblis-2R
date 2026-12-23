@@ -50,28 +50,28 @@ struct Message_0000000140712E90
 };
 
 // A ring slot: the message and its status.
-struct Message_14006B760
+struct Owned_140712390
 {
     Message_0000000140712E90 tMessage;  // 0x00
     int nStatus = 0;                    // 0x38
 };
-void sub_000000014006B760(Message_14006B760* pFirst, Message_14006B760* pLast);   // 0x000000014006B760
+void sub_000000014006B760(Owned_140712390* pFirst, Owned_140712390* pLast);   // 0x000000014006B760
 
 struct MessageVector_14006A9D0
 {
-    Message_14006B760* pData;                   // 0x00
+    Owned_140712390* pData;                   // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bNotOwned : 1;
 
-    Message_14006B760* Begin() { return pData; }
-    Message_14006B760* End() { return pData + nSize; }
+    Owned_140712390* Begin() { return pData; }
+    Owned_140712390* End() { return pData + nSize; }
     // Moves [pLast, End()) down over [pFirst, pLast) and destroys what is left at the end.
-    __forceinline void Erase(Message_14006B760* pFirst, Message_14006B760* pLast)
+    __forceinline void Erase(Owned_140712390* pFirst, Owned_140712390* pLast)
     {
         if (pFirst != pLast)
         {
-            Message_14006B760* pNewEnd = pFirst;
+            Owned_140712390* pNewEnd = pFirst;
             for (; pLast != End(); ++pLast, ++pNewEnd)
                 *pNewEnd = *pLast;
             sub_000000014006B760(pNewEnd, End());
@@ -102,20 +102,20 @@ void MessageVector_14006A9D0::sub_000000014006A9D0(unsigned long long nNewSize)
         IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) =
             (void* (*)(IAllocator_415AEB00*, unsigned long long, unsigned long long))(*(void***)pAllocator)[1];
-        Message_14006B760* pNew = (Message_14006B760*)pfnAllocate(pAllocator, nGrown * sizeof(Message_14006B760), 16);
-        Message_14006B760* pDest = pNew;
-        for (Message_14006B760* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
-            new (pDest) Message_14006B760(*p);
+        Owned_140712390* pNew = (Owned_140712390*)pfnAllocate(pAllocator, nGrown * sizeof(Owned_140712390), 16);
+        Owned_140712390* pDest = pNew;
+        for (Owned_140712390* p = pData, *pEnd = pData + nSize; p != pEnd; ++p, ++pDest)
+            new (pDest) Owned_140712390(*p);
         sub_000000014006B760(pData, pData + nSize);
         if (!bNotOwned)
         {
-            Message_14006B760* pOld = pData;
+            Owned_140712390* pOld = pData;
             sub_0000000140BB4BD0()->Free(pOld);
         }
         pData = pNew;
         bNotOwned = 0;
     }
-    for (Message_14006B760 *p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
-        new (p) Message_14006B760();
+    for (Owned_140712390 *p = pData + nSize, *pEnd = pData + nNewSize; p != pEnd; ++p)
+        new (p) Owned_140712390();
     nSize = nNewSize;
 }

@@ -49,7 +49,7 @@ struct Record1402A06A0
     char tail[0x14];
 };
 Record1402A06A0* sub_00000001402A06A0(unsigned char, int); // 0x00000001402A06A0
-struct sub_0000000140BC7BB0_Object;
+struct Pool_140BC7C00;
 struct Pool_15B2CC0;
 extern Pool_15B2CC0 g_0000000141E14E60;   // 0x0000000141E14E60
 struct _RTL_SRWLOCK
@@ -59,7 +59,7 @@ struct _RTL_SRWLOCK
 extern _RTL_SRWLOCK g_0000000141E14EF8; // 0x0000000141E14EF8
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
-void* sub_0000000140BC8000(sub_0000000140BC7BB0_Object*); // 0x0000000140BC8000
+void* sub_0000000140BC8000(Pool_140BC7C00* pPool);   // 0x0000000140BC8000
 // Non-original constructor boundary models the actual zero-plus-eight-pair initialization.
 inline Node_140259460::Node_140259460(int key, const Record1402A06A0& record)
 {
@@ -79,7 +79,7 @@ Node_140259460* sub_0000000140259460(unsigned char version, Owner* owner, int id
             return p;
     auto record = sub_00000001402A06A0(version, id);
     AcquireSRWLockExclusive(&g_0000000141E14EF8);
-    auto node = (Node_140259460*)sub_0000000140BC8000(&(*(sub_0000000140BC7BB0_Object*)&g_0000000141E14E60));
+    auto node = (Node_140259460*)sub_0000000140BC8000(&(*(Pool_140BC7C00*)&g_0000000141E14E60));
     ReleaseSRWLockExclusive(&g_0000000141E14EF8);
     new (node) Node_140259460(id, *record);
     node->next = owner->first;

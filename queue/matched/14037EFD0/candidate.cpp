@@ -13,7 +13,7 @@ struct Node_14037F410
 
 struct Node_14037EA50;
 struct D2UnitStrc;
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 
 struct Unit_14035EB80;
 void sub_000000014035EB80(void* pUnused, Unit_14035EB80* pUnit, const char* szName);   // 0x000000014035EB80
@@ -43,7 +43,7 @@ static __forceinline int GetUnitId(Unit_14037F410* pUnit)
 // 0x000000014037EFD0
 void sub_000000014037EFD0(void* pGame, Unit_14037F410* pFirst, Unit_14037F410* pSecond)
 {
-    Node_14037F410* pNode = (Node_14037F410*)sub_000000014037EA50((D2UnitStrc*)pFirst, (D2UnitStrc*)pSecond);
+    Node_14037F410* pNode = (Node_14037F410*)((Node_14037EA50*)sub_000000014037EA50((D2UnitStrc*)pFirst, (D2UnitStrc*)pSecond));
     if (pNode) {
         unsigned short nValue = pNode->n4;
         int nSecondId = GetUnitId(pSecond);

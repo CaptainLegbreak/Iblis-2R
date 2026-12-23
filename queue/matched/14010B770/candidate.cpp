@@ -82,7 +82,7 @@ extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 D2UnitStrc* sub_0000000140073B10(int nId);   // 0x0000000140073B10
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 D2UnitStrc* sub_00000001402DFB00(D2ActiveRoomStrc* pRoom, int nType, int nClassId);   // 0x00000001402DFB00
-void sub_000000014014D100(int nSound, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x000000014014D100
+void sub_000000014014D100(int nSoundId, int nDelayA, int nDelayC, unsigned int nIndex, int nArgE, int nDelayF, int nArgG);   // 0x000000014014D100
 void sub_000000014010F530(int nSound, void* p2, void* p3, void* p4, bool b5);   // 0x000000014010F530
 D2UnitStrc* sub_00000001401316E0(D2MissileStrc* pMissile, int nValue);   // 0x00000001401316E0
 // iblis: differs the same object, seen through the types this unit names

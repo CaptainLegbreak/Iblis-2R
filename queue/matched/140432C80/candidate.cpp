@@ -56,7 +56,7 @@ struct QuestData_140433B30;
 struct Event_140433B30;
 struct Owner_14030DF30;
 struct Unit_14030DF30;
-void QUESTS_StateDebug(Quest* pQuestData, int nState);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nType, void* pArg, QUESTUNITITERATE pfIterate);   // 0x0000000140378CE0
 int sub_0000000140432A00(Game* pGame, Unit* pUnit);   // 0x0000000140432A00
 void sub_000000014036B620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x000000014036B620
@@ -77,7 +77,7 @@ void ACT4Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageIndex == 681)
         {
             pQuestDataEx->bTalkedToTyrael = 1;
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
             SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, reinterpret_cast<QUESTUNITITERATE>(sub_0000000140432A00));
             sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }

@@ -61,13 +61,19 @@ typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* 
 void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014033F500
 struct Record_14025BCE0;
 Record_14025BCE0* sub_000000014025BCE0(uint8_t nVersion, uint32_t nIndex);   // 0x000000014025BCE0
-void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x0000000140378CE0
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+struct D2GameStrc;
+struct D2UnitStrc;
+typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
 struct Owner_14030DF30;
 struct Unit_14030DF30;
 void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
 void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 struct Quest;
-void QUESTS_StateDebug(Quest* quest, int state);   // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 int sub_000000014043C3D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x000000014043C3D0
 extern int questDebug;   // 0x0000000141D70684
 
@@ -116,13 +122,13 @@ void ACT3Q4_Callback04_ItemPickedUp(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
     const uint32_t dwItemCode = ((D2ItemsTxt*)sub_000000014025BCE0(pQuestArg->pGame->nItemsTxtVersion, !pQuestArg->pTarget ? -1 : pQuestArg->pTarget->dwClassId))->dwCode;
     if (dwItemCode == ' 43g')
     {
-        QUESTS_StateDebug((Quest*)pQuestData, 3);
+        QUESTS_StateDebug((D2QuestDataStrc*)((Quest*)pQuestData), 3);
         QUESTS_UnitIterate(pQuestData, 3, sub_000000014043C3D0);
     }
     else if (dwItemCode == ' 43j')
     {
         QUESTS_UnitIterate(pQuestData, 1, sub_000000014043C3D0);
-        QUESTS_StateDebug((Quest*)pQuestData, 1);
+        QUESTS_StateDebug((D2QuestDataStrc*)((Quest*)pQuestData), 1);
         if (!QUESTRECORD_GetQuestState(pQuestFlags, 20, 6))
         {
             QUESTRECORD_SetQuestState(pQuestFlags, 20, 6);

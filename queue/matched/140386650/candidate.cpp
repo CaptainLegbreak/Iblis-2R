@@ -71,7 +71,7 @@ D2BitBufferStrc* sub_000000014030DF30(D2GameStrc*,D2UnitStrc*); // 0x00000001403
 void QUESTRECORD_ResetIntermediateStateFlags(D2BitBufferStrc*,int); // 0x00000001402CA880
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x0000000140378CE0
 struct Quest;
-void QUESTS_StateDebug(Quest*, int); // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 struct Owner_140367870;
 void QUESTS_UnitIterate(Owner_140367870*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x0000000140367870
 void sub_000000014036B620(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x000000014036B620
@@ -101,7 +101,7 @@ void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     if (nMessageIndex == 20077)
     {
         pQuestDataEx->bLarzukStartActivated = 1;
-        QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+        QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(CallbackStart));
         sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
@@ -117,7 +117,7 @@ void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuest, 5);
         if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 13) && pQuestData->nInitNo != 5)
         {
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 5);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
             pQuestData->pfnCallback(pQuestData);
             pQuestData->nStatusFlags = 0;
             QUESTS_UnitIterate(reinterpret_cast<Owner_140367870*>(pQuestData), 13, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(CallbackEnd), 1);

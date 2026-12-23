@@ -16,7 +16,7 @@ struct Entry_14057F4B0
 struct Holder_14057D3F0;
 struct Array_14057F4B0;
 void sub_000000014057F4B0(Array_14057F4B0* pThis, Array_14057F4B0* pOther);   // 0x000000014057F4B0
-Holder_14057D3F0* sub_000000014057D3F0(Holder_14057D3F0* pThis, const Holder_14057D3F0* pOther);   // 0x000000014057D3F0
+Array_14057F4B0* sub_000000014057D3F0(Array_14057F4B0* pThis, const Array_14057F4B0* pOther);   // 0x000000014057D3F0
 
 // An entry array with room for four entries in place, and a trailing value (0x70 bytes).
 struct Element_1405765C0
@@ -40,7 +40,7 @@ struct Element_1405765C0
     }
     Element_1405765C0& operator=(Element_1405765C0&& tOther)
     {
-        sub_000000014057D3F0((Holder_14057D3F0*)this, (Holder_14057D3F0*)&tOther);
+        ((Holder_14057D3F0*)sub_000000014057D3F0((Array_14057F4B0*)((Holder_14057D3F0*)this), (const Array_14057F4B0*)((Holder_14057D3F0*)&tOther)));
         return *this;
     }
     ~Element_1405765C0()

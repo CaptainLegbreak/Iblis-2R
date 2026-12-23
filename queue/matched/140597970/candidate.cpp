@@ -1,7 +1,7 @@
 #include "D2R/Allocator.h"
 
-struct IAllocator_14053D7B0 : IAllocator {};
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
+struct Registry_1406DC3E0 : IAllocator {};
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Vector_1401B2760;
 void sub_00000001401B2760(Vector_1401B2760* pVector);   // 0x00000001401B2760

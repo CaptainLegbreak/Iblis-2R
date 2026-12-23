@@ -18,7 +18,7 @@ struct D2UnitStrc
 };
 
 // The relation record between two players.
-struct Node_14037EA50
+struct Node_14037F410
 {
     unsigned nUnitId;                       // 0x00
     char unk0x04[0x10 - 0x04];
@@ -28,7 +28,7 @@ struct Node_14037EA50
         int nFlags;                         // 0x10
     };
 };
-Node_14037EA50* sub_000000014037EA50(D2UnitStrc*, D2UnitStrc*); // 0x000000014037EA50
+Node_14037F410* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
 void sub_000000014037EBD0(Game_14041B130* pGame, D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x000000014037EBD0
 void sub_000000014037EF20(D2UnitStrc*, D2UnitStrc*);   // 0x000000014037EF20
 void sub_0000000140415D50(void* pClient, int nUnitId, int nMessage);   // 0x0000000140415D50
@@ -51,7 +51,7 @@ bool sub_0000000140416680(Game_14041B130* pGame, D2UnitStrc* pUnit, D2UnitStrc* 
     // The callee never reads its game (LTCG dropped it), so the second link passes null.
     sub_000000014037EBD0(pGame, pUnit, pOther);
     sub_000000014037EBD0(nullptr, pOther, pUnit);
-    Node_14037EA50* pNode = sub_000000014037EA50(pUnit, pOther);
+    Node_14037F410* pNode = sub_000000014037EA50(pUnit, pOther);
     if (pUnit == pOther || (pNode && pNode->wFlags))
     {
         sub_000000014037EF20(pUnit, pOther);

@@ -8,7 +8,7 @@
 struct D2UnitStrc;struct Path{char gap[0x70];D2UnitStrc*target;};struct Combat;struct D2UnitStrc{int type,classId,id,mode;char gap10[0x28];Path*path;char gap40[0xC8];Combat*combat;};
 struct D2SkillStrc;
 
-struct GamePrefix
+struct D2GameStrc
 {
     char _unk0x00[0x106];
     unsigned char version;                          // +0x106
@@ -141,23 +141,23 @@ inline int sub_00000001402141A0(unsigned char v){return Table(v)->stateCount;}
 inline int sub_00000001402141E0(unsigned char v){return Table(v)->statCount;}
 struct Combat{void*unknown;int aType,aId,dType,dId;D2DamageStrc damage;Combat*next;};
 inline D2DamageStrc* sub_000000014044D660(D2UnitStrc*u,D2UnitStrc*t){if(!u||!t)return nullptr;for(auto c=u->combat;c;c=c->next)if(c->aType==u->type&&c->aId==u->id&&c->dType==t->type&&c->dId==t->id)return &c->damage;return nullptr;}
-void sub_0000000140447D00(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nState, int nStat);   // 0x0000000140447D00
-void Drain(GamePrefix* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nArg28, bool bArg20);   // 0x000000014039B150
-void Validate(GamePrefix*,D2UnitStrc*); // 0x0000000140378760
+int sub_0000000140447D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nState, int nCountStat);   // 0x0000000140447D00
+bool Drain(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nFlags, bool bKnockback);   // 0x000000014039B150
+void Validate(D2GameStrc*,D2UnitStrc*); // 0x0000000140378760
 // iblis: differs complete actual SUnit.cpp718/754 target-validation source and confirmed GetXY callers use game/unit, both physicalargs retained; old one-arg declaration loses real unit input.
 // Non-original Win64 identity view preserves actual source pointer equality, no tags/extra accesses. Validated GetXY/Target source mechanism.
-inline D2UnitStrc* SKILLS_GetTargetUnit(GamePrefix*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
+inline D2UnitStrc* SKILLS_GetTargetUnit(D2GameStrc*g,D2UnitStrc*u){Validate(g,u);D2_ASSERT(u);D2_ASSERT(u->type!=5);auto p=u->path;if(!p)return nullptr;auto word=reinterpret_cast<unsigned long long>(p->target);return reinterpret_cast<D2UnitStrc*>(word!=reinterpret_cast<unsigned long long>(u)?word:0);}
 int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140292CD0
 // iblis: differs complete matched292CD0 actual ordinary level/formula helper, same unitobject prefix and allthreeformals.
-unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
+unsigned short SUNITDMG_GetResultFlags(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x000000014039BD10
 int sub_00000001403B5160(unsigned char version, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001403B5160
 int sub_000000014044D710(D2UnitStrc* pUnit, int nArg2, int nArg3, int nArg4, int nArg5, int nDamagePercent, int nArg7, unsigned char nSrcDam);   // 0x000000014044D710
 void sub_0000000140437D00(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x0000000140437D00
-void SUNITDMG_AllocCombat(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x000000014039BF90
+void SUNITDMG_AllocCombat(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage, unsigned char nSrcDam);   // 0x000000014039BF90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 // 0x0000000140447F90
-int SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike(GamePrefix* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+int SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
     D2UnitStrc* pTarget = SKILLS_GetTargetUnit(pGame, pUnit);
     if (!pTarget)

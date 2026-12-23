@@ -6,7 +6,7 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-struct Element_1401B1CB0
+struct Owner
 {
     char pad0[0x10];
     char aBody[0x40 - 0x10];     // 0x10
@@ -18,12 +18,12 @@ struct Element_1401B1CB0
 
 struct Array_1401B05F0;
 void sub_00000001401B05F0(Array_1401B05F0* pThis, Array_1401B05F0* pOther);   // 0x00000001401B05F0
-void sub_00000001401B1CB0(Element_1401B1CB0* pFirst, Element_1401B1CB0* pLast);   // 0x00000001401B1CB0
+void sub_00000001401B1CB0(Owner* pFirst, Owner* pLast);   // 0x00000001401B1CB0
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct Array_1401B05F0
 {
-    Element_1401B1CB0* pData;                  // 0x00
+    Owner* pData;                  // 0x00
     unsigned long long nCount;              // 0x08
     long long nCapacity;                    // 0x10, negative: storage not owned
 

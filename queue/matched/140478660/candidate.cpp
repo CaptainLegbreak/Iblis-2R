@@ -90,7 +90,7 @@ int D2GAME_GetXAndYFromTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX,
 D2UnitStrc* Create(D2GameStrc*, D2MissileStrc*);   // 0x0000000140407790
 int sub_00000001404784D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404784D0
 // iblis: differs complete verified4784D0 uses same ordinary game/unit pointer prefixes and intresult; full twoformals retained.
-void sub_00000001404782B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);   // 0x00000001404782B0
+int sub_00000001404782B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);   // 0x00000001404782B0
 void sub_0000000140478590(const D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit);   // 0x0000000140478590
 
 int sub_00000001402C1610(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610

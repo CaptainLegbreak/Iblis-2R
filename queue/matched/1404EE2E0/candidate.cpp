@@ -23,7 +23,7 @@ struct Span_1404EE2E0
     unsigned long long nSize;
 };
 
-struct Range_1404EE2E0
+struct Text_1404EF0B0
 {
     const char* pBegin;
     const char* pEnd;
@@ -37,12 +37,15 @@ struct Sink_1404EE2E0
     TimePoint_1404EE2E0 tLastSend;          // 0x2A8
 };
 
-void sub_00000001404EF0B0(void* pTarget, int nId, Range_1404EE2E0* pRange);   // 0x00000001404EF0B0
+struct Queues_1404EF0B0
+{
+    void Add(int nValue, const Text_1404EF0B0* pText);   // 0x00000001404EF0B0
+};
 
 // 0x00000001404EE2E0
 void sub_00000001404EE2E0(Sink_1404EE2E0* pSink, Span_1404EE2E0* pSpan)
 {
-    Range_1404EE2E0 tRange = { pSpan->pData, pSpan->pData + pSpan->nSize };
-    sub_00000001404EF0B0(pSink->pTarget, pSink->nId, &tRange);
+    Text_1404EF0B0 tRange = { pSpan->pData, pSpan->pData + pSpan->nSize };
+    ((Queues_1404EF0B0*)(pSink->pTarget))->Add(pSink->nId, (const Text_1404EF0B0*)&tRange);
     pSink->tLastSend = TIME_Now();
 }

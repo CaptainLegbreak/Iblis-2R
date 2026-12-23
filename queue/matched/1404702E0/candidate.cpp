@@ -12,7 +12,8 @@ int sub_000000014026FA00(D2UnitStrc*); // 0x000000014026FA00
 // iblis: differs same ordinary item prefix and actual int IsThrowable result as fullmatcheddefinition.
 int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc*,int,unsigned short); // 0x0000000140254600
 // iblis: differs same actual UnitGetItemStatOrSkillValue three-slot ushortlayer ABI as fullsubmitteddefinition.
-int sub_0000000140294340(D2UnitStrc*,D2UnitStrc*,int,int,void*); // 0x0000000140294340
+struct D2SkillStrc;
+int sub_0000000140294340(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType, int* pHasThrowBonus);   // 0x0000000140294340
 // Complete verified93847 Throw documents two added ThrowingMastery bonuses; actual currentcallflow retains allfive args incl nulloutput, ordinary opaque unchanged.
 struct Record_14025BCE0{char gap[0x102];unsigned short missile;char gap104[0xbc];};
 Record_14025BCE0* sub_000000014025BCE0(unsigned char,unsigned); // 0x000000014025BCE0
@@ -39,4 +40,4 @@ struct Tables{char gap[0x1160];int missileCount;};struct D2DataTablesSlotStrc{Ta
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}
 // 0x00000001404702E0
-int SKILLS_SrvDo074_DoubleThrow(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto row=(const Skill*)GetSkill(g->version,skill);if(!row)return 0;auto weapon=(D2UnitStrc*)Weapon(u);if(!weapon)return 0;int missile=MissileType(weapon);if(missile<=0||missile>=Count(g->version))return 0;D2UnitStrc*created;if(IsA(weapon,38))created=sub_00000001403AFAF0(g,missile,u,skill,level,Context(u),0,0,0,0,1);else created=sub_00000001403AF750(g,missile,u,skill,level,Context(u),0,0,0,0,1);if(created){int damage=Evaluate(g->version,u,row->calc[0],skill,level);int hit=sub_0000000140294340(u,weapon,0,0,nullptr);sub_00000001402544F0(created,25,damage);sub_00000001402544F0(created,19,hit);}return 1;}
+int SKILLS_SrvDo074_DoubleThrow(D2GameStrc*g,D2UnitStrc*u,int skill,int level){auto row=(const Skill*)GetSkill(g->version,skill);if(!row)return 0;auto weapon=(D2UnitStrc*)Weapon(u);if(!weapon)return 0;int missile=MissileType(weapon);if(missile<=0||missile>=Count(g->version))return 0;D2UnitStrc*created;if(IsA(weapon,38))created=sub_00000001403AFAF0(g,missile,u,skill,level,Context(u),0,0,0,0,1);else created=sub_00000001403AF750(g,missile,u,skill,level,Context(u),0,0,0,0,1);if(created){int damage=Evaluate(g->version,u,row->calc[0],skill,level);int hit=sub_0000000140294340(u, weapon, 0, 0, nullptr);sub_00000001402544F0(created,25,damage);sub_00000001402544F0(created,19,hit);}return 1;}

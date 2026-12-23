@@ -57,7 +57,8 @@ struct Store_1404D8100
 {
     File_1404D8100 sub_00000001407CB8B0(int nFolder, const char* szName);   // 0x00000001407CB8B0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140090F10
 // iblis: differs nothing passes the unused first argument; this view hands over the lock itself, as 0x140090FE0 does
 struct Buffer_1407CD630
@@ -107,7 +108,7 @@ static __forceinline int Checksum(const unsigned char* pBytes, int nBytes)
 // 0x00000001404D8100
 bool sub_00000001404D8100(const char* szName)
 {
-    Store_1404D8100* pStore = static_cast<Store_1404D8100*>(sub_00000001407CA910());
+    Store_1404D8100* pStore = static_cast<Store_1404D8100*>(((void*)sub_00000001407CA910()));
     File_1404D8100 tFile = pStore->sub_00000001407CB8B0(0, szName);
     sub_0000000140090F10(&tFile, tFile);
     Target_140090FE0* pContents = tFile.pContents;

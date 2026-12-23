@@ -14,17 +14,17 @@ struct Inner_1401FD560
     Data_1401FD560* pData;   // 0x18
 };
 
-struct Unit_1401FD560
+struct D2UnitStrc
 {
     unsigned char pad0[0x100];
     Inner_1401FD560* pInner;   // 0x100
 };
 
-int sub_00000001401FD300(Unit_1401FD560* pUnit, int nArg, int nArg2, int nX, int nY, int nZ);   // 0x00000001401FD300
+int sub_00000001401FD300(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nX, int nY, int nMonsterId);   // 0x00000001401FD300
 
 // Asserts the unit, then forwards its three data values to the worker.
 // 0x00000001401FD560
-int sub_00000001401FD560(Unit_1401FD560* pUnit, int nArg, int nArg2)
+int sub_00000001401FD560(D2UnitStrc* pUnit, int nArg, int nArg2)
 {
     D2_ASSERT(pUnit);
     if (pUnit->pInner && pUnit->pInner->pData)

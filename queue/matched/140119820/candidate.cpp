@@ -1,6 +1,6 @@
 struct Unit;
 
-struct Unit_0000000140130B20
+struct Unit_14010D840
 {
 	char unk0x00[0xA8];
 	void* pA8;                  // 0xA8
@@ -11,14 +11,14 @@ struct Unit_0000000140130B20
 
 struct Light_140097E80;
 void sub_0000000140098090(Light_140097E80* pLight);   // 0x0000000140098090
-Unit* sub_000000014006EC60(Unit_0000000140130B20* pUnit);   // 0x000000014006EC60
+Unit* sub_000000014006EC60(Unit_14010D840* pUnit);   // 0x000000014006EC60
 // iblis: differs this caller only knows the flag and pointer fields of the unit
-void sub_00000001401300B0(Unit_0000000140130B20* pObject, float fValue);   // 0x00000001401300B0
+void sub_00000001401300B0(Unit_14010D840* pObject, float fValue);   // 0x00000001401300B0
 // iblis: differs this caller only knows the flag and pointer fields of the unit
-void sub_0000000140131390(Unit_0000000140130B20* pUnit);   // 0x0000000140131390
+void sub_0000000140131390(Unit_14010D840* pUnit);   // 0x0000000140131390
 
 // 0x0000000140119820
-void sub_0000000140119820(Unit_0000000140130B20* pUnit, float fValue)
+void sub_0000000140119820(Unit_14010D840* pUnit, float fValue)
 {
 	if (pUnit && (pUnit->nFlags128 & 0x8000000))
 	{

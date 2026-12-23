@@ -32,7 +32,7 @@ struct Quest
     int nTargetQuest;                       // 0x18
 };
 
-void QUESTS_StateDebug(Quest* quest, int state); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 // QUESTS_GetQuestData, inlined across files by LTCG.
 inline D2QuestDataStrc* QUESTS_GetQuestData(Game* pGame, int nQuest)
@@ -55,7 +55,7 @@ bool sub_0000000140422200(Quest* pQuestData)
 {
     if (!pQuestData->state && pQuestData->active == 1)
     {
-        QUESTS_StateDebug(pQuestData, 1);
+        QUESTS_StateDebug((D2QuestDataStrc*)pQuestData, 1);
         return true;
     }
     if (pQuestData->state != 5 && pQuestData->active)

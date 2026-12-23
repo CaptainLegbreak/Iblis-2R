@@ -62,7 +62,8 @@ struct Store_14015A330
 {
     OptionalFile_14015A330 sub_00000001407CB6D0(int nFolder, const char* szName);   // 0x00000001407CB6D0
 };
-void* sub_00000001407CA910();   // 0x00000001407CA910
+struct State_1407CA910;
+State_1407CA910* sub_00000001407CA910();   // 0x00000001407CA910
 void sub_0000000140090F10(D2FileTimeStrc tTime, D2LockStrc& tLock);   // 0x0000000140090F10
 Entry_14015A330* sub_00000001407C9B70(Json_14015A330* pContents, const char* szName, bool bQuiet);   // 0x00000001407C9B70
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
@@ -72,7 +73,7 @@ extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 bool sub_000000014015A330()
 {
     const int nPlayer = g_PlayerIndex;
-    Store_14015A330* pStore = static_cast<Store_14015A330*>(sub_00000001407CA910());
+    Store_14015A330* pStore = static_cast<Store_14015A330*>(((void*)sub_00000001407CA910()));
     OptionalFile_14015A330 tFile = pStore->sub_00000001407CB6D0(nPlayer, "Settings");
     if (tFile.bHasValue)
     {

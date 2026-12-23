@@ -6,7 +6,7 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
-struct IAllocator_14053D7B0
+struct Registry_1406DC3E0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -14,7 +14,7 @@ struct IAllocator_14053D7B0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_14053D7B0* sub_00000001406DC3E0(); // 0x00000001406DC3E0
+Registry_1406DC3E0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 extern int g_0000000141F6C978; // 0x0000000141F6C978
 
@@ -105,7 +105,7 @@ class Pool_14058BCB0 : public SparseSet_14058BCB0
 
 inline void* Allocate_14058BCB0(unsigned long long nSize, unsigned long long nAlignment)
 {
-    IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
+    Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
     return pAllocator->Allocate(nSize, nAlignment);
 }
 
@@ -164,7 +164,7 @@ struct PoolData_14058BCB0
         pPool = pNew;
         if (pOld)
         {
-            IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
+            Registry_1406DC3E0* pAllocator = sub_00000001406DC3E0();
             pOld->Destroy(0);
             pAllocator->Free(pOld);
         }

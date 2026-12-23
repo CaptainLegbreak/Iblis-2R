@@ -172,7 +172,8 @@ static __declspec(noinline) void sub_00000001404CA750(Array_1404C5F40* pArray, u
     }
 }
 
-void sub_000000014009A450();   // 0x000000014009A450
+struct Worker_14009A450;
+Worker_14009A450* sub_000000014009A450();   // 0x000000014009A450
 
 
 // A buffer freed through the engine allocator unless the capacity is negative (borrowed storage).

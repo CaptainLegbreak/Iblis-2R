@@ -50,7 +50,7 @@ Monster* GetMon(unsigned char,int); // 0x000000014006CAE0
 // iblis: differs ordinarymonstats prefix minion5A/endDeath1F8, canonicalsamepointer.
 int Alignment(Unit*); // 0x0000000140255080
 // iblis: differs actualsameUnitpointer as verifiedalignmentgetter.
-void Reinit(Game*,Unit*,int,int); // 0x00000001403AB4E0
+int Reinit(Game* game, Unit* unit, int id, int mode);   // 0x00000001403AB4E0
 void UpdateAi(Game*,Unit*,int); // 0x00000001403AAEE0
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 void UpdateRegion(void**,Unit*); // 0x0000000140334AA0
@@ -70,4 +70,4 @@ inline void RecordRemoved(Room*r,RemovedIdentity value){MarkRemoved(r,value.type
 inline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->monsters;}
 // FullprimaryMonsterMode1481 withknownmodern sharedresultcallback lifetime, alignmentguard,case3 roommark/removal extension; all opaque ordinary gameplay operations remain unchanged.
 // 0x1403E31D0
-void MONSTERMODE_EndDeath(Game*g,Unit*u){if(u){CombatMode(g,u,12);{CallbackScope result;Trigger(g,13,u,nullptr,nullptr,result.Get());}auto r=GetMon(g->version,u->classId);if(r){switch(r->endDeath){case 1:if(Alignment(u)!=2&&r->minion>=0&&r->minion<=Count(g->version)){Reinit(g,u,r->minion,1);UpdateAi(g,u,0);UpdateRegion(g->monsterRegions,u);}break;case 2:if(u->flagsEx&0x400){auto owner=GetServerUnit(g,u->ownerType,u->ownerId);if(owner)Kill(g,owner,0,1);}break;case 3:{RemovedIdentity identity{u->type,u->id};RecordRemoved(UNITS_GetRoom(u),identity);Remove(g,u);break;}}}}}
+void MONSTERMODE_EndDeath(Game*g,Unit*u){if(u){CombatMode(g,u,12);{CallbackScope result;Trigger(g,13,u,nullptr,nullptr,result.Get());}auto r=GetMon(g->version,u->classId);if(r){switch(r->endDeath){case 1:if(Alignment(u)!=2&&r->minion>=0&&r->minion<=Count(g->version)){Reinit(g, u, r->minion, 1);UpdateAi(g,u,0);UpdateRegion(g->monsterRegions,u);}break;case 2:if(u->flagsEx&0x400){auto owner=GetServerUnit(g,u->ownerType,u->ownerId);if(owner)Kill(g,owner,0,1);}break;case 3:{RemovedIdentity identity{u->type,u->id};RecordRemoved(UNITS_GetRoom(u),identity);Remove(g,u);break;}}}}}

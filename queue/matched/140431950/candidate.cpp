@@ -92,7 +92,7 @@ inline int UNITS_GetUnitId(D2UnitStrc*u,const char*,int) { int nId = -1; if (u) 
 void SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x0000000140378CE0
 // iblis: differs true source-known ordinary game/unit callback prefix view, all4formals retained.
 struct Quest;
-void QUESTS_StateDebug(Quest*, int); // 0x0000000140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 struct Owner_140367870;
 void QUESTS_UnitIterate(Owner_140367870*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x0000000140367870
 inline void UnitIterateInline(D2QuestDataStrc*q,int state,D2UnitStrc*u,QUESTUNITITERATE callback,bool iterate){q->nState=(unsigned char)state;if(iterate){D2_ASSERT(callback);SUNIT_IterateUnitsOfType(q->pGame,0,u,callback);}}
@@ -133,7 +133,7 @@ void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageId == 670)
         {
             pQuestDataEx->bTyraelActivated = 1;
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 2);
+            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
             SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(UpdateFlags));
             sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
             return;
@@ -145,7 +145,7 @@ void ACT4Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             {
                 if (pQuestData->nInitNo != 5)
                 {
-                    QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData), 5);
+                    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
                     pQuestData->pfnCallback(pQuestData);
                     pQuestData->nStatusFlags = 0;
                     QUESTS_UnitIterate(reinterpret_cast<Owner_140367870*>(pQuestData), 13, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(Status), false);

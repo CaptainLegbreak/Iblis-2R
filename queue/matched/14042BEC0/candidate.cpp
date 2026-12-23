@@ -58,7 +58,7 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 D2UnitStrc* sub_0000000140414D20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pTargetArgs, int* pDistance, void* pSearchArgs, unsigned char nFlags);   // 0x0000000140414D20
 int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
 int sub_00000001402ABEC0(Room_1402AB0A0* pRoom, int nX, int nY, int nMode, int nMask);   // 0x00000001402ABEC0
-void sub_000000014042CEE0(void* pGame, void* pSource, unsigned char nMode);   // 0x000000014042CEE0
+int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
 void sub_000000014042C5B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);   // 0x000000014042C5B0
 void sub_000000014042C680(D2GameStrc* pGame, D2UnitStrc* pUnit, int nDelay);   // 0x000000014042C680
 
@@ -124,7 +124,7 @@ D2UnitStrc* AITACTICS_FindTargetOrIdle(D2GameStrc* pGame, D2UnitStrc* pUnit, voi
         return pTarget;
     if (MONSTERS_IsInState3Or19(pUnit) && MONSTERS_TestStatsFlag4(pGame->nItemsTxtVersion, pUnit->dwClassId))
     {
-        sub_000000014042CEE0(pGame, pUnit, 5);
+        sub_000000014042CEE0((D2GameStrc*)pGame, (D2UnitStrc*)pUnit, 5);
         return nullptr;
     }
     const int nPattern = PATH_GetUnitCollisionPattern(pUnit);
@@ -133,7 +133,7 @@ D2UnitStrc* AITACTICS_FindTargetOrIdle(D2GameStrc* pGame, D2UnitStrc* pUnit, voi
     Room_1402AB0A0* pRoom = reinterpret_cast<Room_1402AB0A0*>(UNITS_GetRoom(pUnit));
     if (sub_00000001402ABEC0(pRoom, nX, nY, nPattern, 0x40) && MONSTERS_TestStatsFlag4(pGame->nItemsTxtVersion, pUnit->dwClassId))
     {
-        sub_000000014042CEE0(pGame, pUnit, 5);
+        sub_000000014042CEE0((D2GameStrc*)pGame, (D2UnitStrc*)pUnit, 5);
         return nullptr;
     }
 

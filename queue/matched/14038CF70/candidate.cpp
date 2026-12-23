@@ -5,7 +5,7 @@ struct Event {
     int unused;
     int newLevel;
 };
-struct Quest {
+struct D2QuestDataStrc {
     void* callbacks;
     D2GameStrc* game;
     unsigned char reserved[3];
@@ -31,10 +31,10 @@ struct D2GameStrc;
 struct D2UnitStrc;
 typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
-void QUESTS_StateDebug(Quest*, int); // 0x140367AF0
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 // 0x14038CF70
-void sub_000000014038CF70(Quest* quest, Event* event)
+void sub_000000014038CF70(D2QuestDataStrc* quest, Event* event)
 {
     int level = event->newLevel;
     if (event->oldLevel == 109 && quest->stage == 2) {

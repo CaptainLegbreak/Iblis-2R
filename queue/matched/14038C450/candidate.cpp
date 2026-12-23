@@ -31,8 +31,8 @@ struct State_14038C450
     int nTargetQuest;                             // 0x18
 };
 
-struct Quest;
-void QUESTS_StateDebug(Quest* pState, int nState);   // 0x0000000140367AF0
+struct D2QuestDataStrc;
+void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x0000000140367AF0
 
 inline Handler_14038C450* FindHandler_14038C450(HandlerList_14038C450* pList, int nId)
 {
@@ -54,7 +54,7 @@ bool sub_000000014038C450(State_14038C450* pState)
     if (pState->nState < 4 && pState->active)
     {
         if (pState->nState == 0)
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pState), 1);
+            QUESTS_StateDebug(reinterpret_cast<D2QuestDataStrc*>(pState), 1);
         return true;
     }
     Handler_14038C450* pHandler = FindHandler_14038C450(pState->game->pHandlers, pState->nTargetQuest);
