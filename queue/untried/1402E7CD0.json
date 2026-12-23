@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:32:18Z",
+  "reason": "DRLGPRESET_ParseDS1File (3.1 KB, 800 instructions with file interfaces, allocator and a thread-safe static) is too big for what this chat had left; open callees 0x1402E7A50 and 0x1407B9E10 are worth matching first"
+ }
+]

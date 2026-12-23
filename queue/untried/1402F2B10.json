@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-23 21:32:18Z",
+  "reason": "MazeLevelGenerate (3.5 KB) is too big for what this chat had left; given back so a fresh chat can take it whole"
+ }
+]
