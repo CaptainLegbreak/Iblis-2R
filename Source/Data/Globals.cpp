@@ -4,7 +4,9 @@
 // known in the units that use it: its size is the least room any variable of the type has.
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <cstdio>
+#include <emmintrin.h>
+#include <windows.h>
 
 typedef void* (*AllocHook_14076D540)(int nSize, int nAlign, const char* pName, int nLine, const char* pFile);
 typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);
@@ -107,6 +109,7 @@ struct Game_140683CB0;
 struct Guard_140138250;
 struct HIMC__;
 struct HINSTANCE__;
+typedef struct HINSTANCE__* HMODULE;
 struct HWND__;
 typedef void (*Handler_0000000140ACFB60)();
 typedef void (*Handler_140BECC70)();
@@ -232,6 +235,7 @@ struct Table_1407E7620;
 struct Table_14108DFD0;
 struct Target_140980580;
 struct TreeNode_1408DCE50;
+using U64=unsigned long long;
 struct UI;
 struct Unit;
 struct Unit_00000001400E7DA0;
@@ -302,7 +306,6 @@ struct Buffer_00000001415D70A0 { char aBytes[0x2918]; };
 struct Buffer_1415ADA70 { char aBytes[0x18]; };
 struct Buffer_1415DAC00 { char aBytes[0x18]; };
 struct Buffer_1415DAEB0 { char aBytes[0x18]; };
-struct CRITICAL_SECTION { char aBytes[0x28]; };
 struct Callback_1409B6790 { char aBytes[0x70]; };
 struct Callback_140EEC300 { char aBytes[0x18]; };
 struct Callback_140EF7A70 { char aBytes[0x10]; };
@@ -413,15 +416,12 @@ struct Pair_141ECE430 { char aBytes[0x2020]; };
 struct Palette { char aBytes[0x3C210]; };
 struct Pool_15B2CC0 { char aBytes[0x98]; };
 struct Ptr_1408FEDA0 { char aBytes[0x138]; };
-struct RTL_SRWLOCK { char aBytes[0x8]; };
 struct Ref_1408D1CF0 { char aBytes[0xA20]; };
 struct Ref_14095C300 { char aBytes[0x8]; };
 struct Registry_1406ABB80 { char aBytes[0x8]; };
 struct Registry_1407B9990 { char aBytes[0x28]; };
 struct Report_1415C35F0 { char aBytes[0x110]; };
 struct Reset16_140BB6B40 { char aBytes[0x10]; };
-struct SLIST_ENTRY { char aBytes[0x10]; };
-union SLIST_HEADER { char aBytes[0x1C0]; };
 struct SRWLock_1402C9820 { char aBytes[0x8]; };
 struct Selection_1404C9C90 { char aBytes[0x10]; };
 struct ShaderTable_14006BF60 { char aBytes[0x28]; };
@@ -485,9 +485,6 @@ struct Vector_1415DBA00 { char aBytes[0x30]; };
 struct Vector_1415DBA60 { char aBytes[0x30]; };
 struct Vector_1415DBAC0 { char aBytes[0x30]; };
 struct Vector_1415DBB20 { char aBytes[0x38]; };
-struct _RTL_CONDITION_VARIABLE { char aBytes[0x8]; };
-struct _RTL_CRITICAL_SECTION { char aBytes[0x28]; };
-struct _RTL_SRWLOCK { char aBytes[0x8]; };
 struct _RTL_SRWLOCK_STUB { char aBytes[0x8]; };
 struct _SLIST_HEADER_STUB { char aBytes[0x30]; };
 struct _onexit_table_t { char aBytes[0x30]; };
@@ -523,6 +520,8 @@ void* g_0000000141D64E00[0xBE];                        // 0x0000000141D64E00
 PFNFree_1415409F0 g_0000000141D653F0;                  // 0x0000000141D653F0
 PFN1415450B0 g_0000000141D653F8;                       // 0x0000000141D653F8
 bool g_0000000141D65400;                               // 0x0000000141D65400
+CRITICAL_SECTION g_0000000141D65408;                   // 0x0000000141D65408
+CRITICAL_SECTION g_0000000141D65430;                   // 0x0000000141D65430
 void* g_0000000141D65608;                              // 0x0000000141D65608
 Hook_1407C1FA0 g_0000000141D65618;                     // 0x0000000141D65618
 extern "C" _SLIST_HEADER_STUB __type_info_root_node;   // 0x0000000141D66010
@@ -535,6 +534,7 @@ char g_0000000141D66324;                               // 0x0000000141D66324
 char g_0000000141D66328;                               // 0x0000000141D66328
 void* g_0000000141D66330;                              // 0x0000000141D66330
 void* g_0000000141D66338;                              // 0x0000000141D66338
+CRITICAL_SECTION g_0000000141D66370[0x1C];             // 0x0000000141D66370
 extern "C" _onexit_table_t g_0000000141D667E0;         // 0x0000000141D667E0
 int g_0000000141D66810;                                // 0x0000000141D66810
 unsigned __int64 g_0000000141D66818;                   // 0x0000000141D66818
@@ -628,7 +628,6 @@ void* g_0000000141DDCEA8;                              // 0x0000000141DDCEA8
 Deletable_0000000140759270* g_0000000141DDCEC0;        // 0x0000000141DDCEC0
 Deletable_000000014075B2E0* g_0000000141DDCED0;        // 0x0000000141DDCED0
 Deletable_000000014075D8C0* g_0000000141DDCEE0;        // 0x0000000141DDCEE0
-RTL_SRWLOCK* g_0000000141DDCEE8;                       // 0x0000000141DDCEE8
 const char* g_0000000141DE0F00;                        // 0x0000000141DE0F00
 int g_0000000141DE0F10;                                // 0x0000000141DE0F10
 const char* g_0000000141DE0F20;                        // 0x0000000141DE0F20
@@ -722,6 +721,7 @@ void* g_0000000141DEAB08;                              // 0x0000000141DEAB08
 Vector_1409A6D00* g_0000000141DEAB28;                  // 0x0000000141DEAB28
 char g_0000000141DEAB30[0x400];                        // 0x0000000141DEAB30
 void* g_0000000141DEAF30;                              // 0x0000000141DEAF30
+volatile long long g_0000000141DEAF50;                 // 0x0000000141DEAF50
 ProtoString_1413B9650* g_0000000141DEAF58;             // 0x0000000141DEAF58
 int g_0000000141DEAF70;                                // 0x0000000141DEAF70
 InitNode* g_0000000141DEAF88;                          // 0x0000000141DEAF88
@@ -1068,7 +1068,7 @@ Object* g_0000000141E103C0;                            // 0x0000000141E103C0
 Object* g_0000000141E103C8;                            // 0x0000000141E103C8
 Object* g_141E103D8;                                   // 0x0000000141E103D8
 Object* g_141E103E0;                                   // 0x0000000141E103E0
-void* g_0000000141E10568;                              // 0x0000000141E103F0
+void* g_0000000141E103F0;                              // 0x0000000141E103F0
 Deletable_1412BF2D0* g_0000000141E103F8;               // 0x0000000141E103F8
 ProtoString_1413B9650* g_0000000141E10408;             // 0x0000000141E10408
 Deletable_0000000140714120* g_141E10418;               // 0x0000000141E10418
@@ -1091,6 +1091,7 @@ void* g_0000000141E10548;                              // 0x0000000141E10548
 void* g_0000000141E10550;                              // 0x0000000141E10550
 Deletable_0000000140714120* g_0000000141E10558;        // 0x0000000141E10558
 Deletable_1412BF2D0* g_0000000141E10560;               // 0x0000000141E10560
+void* g_0000000141E10568;                              // 0x0000000141E10568
 Deletable_00000001412C1B30* g_0000000141E10570;        // 0x0000000141E10570
 Deletable_00000001412C1B30* g_0000000141E10578;        // 0x0000000141E10578
 Deletable_00000001412C2E70* g_0000000141E10580;        // 0x0000000141E10580
@@ -1290,6 +1291,7 @@ sub_0000000140BC7BB0_Object g_0000000141E11EB0;        // 0x0000000141E11EB0
 sub_0000000140BC7BB0_Object g_0000000141E11F50;        // 0x0000000141E11F50
 D2Interface1415AEF60Strc* g_0000000141E11FF0;          // 0x0000000141E11FF0
 void* g_0000000141E11FF8;                              // 0x0000000141E11FF8
+long volatile g_0000000141E12008;                      // 0x0000000141E12008
 sub_0000000140BC7BB0_Object g_0000000141E12010;        // 0x0000000141E12010
 _RTL_SRWLOCK g_0000000141E120A8;                       // 0x0000000141E120A8
 sub_0000000140BC7BB0_Object g_0000000141E120B0;        // 0x0000000141E120B0
@@ -1377,13 +1379,13 @@ RefCount_00000001415B2FF0* g_0000000141E15430;         // 0x0000000141E15430
 Events* g_0000000141E15438;                            // 0x0000000141E15438
 Control* g_0000000141E15440;                           // 0x0000000141E15440
 sub_0000000140BC7BB0_Object g_0000000141E15450;        // 0x0000000141E15450
-RTL_SRWLOCK g_0000000141E154E8;                        // 0x0000000141E154E8
 unsigned long long g_0000000141E15500;                 // 0x0000000141E15500
 unsigned long long g_0000000141E15518;                 // 0x0000000141E15518
 unsigned long long g_0000000141E15530;                 // 0x0000000141E15530
 unsigned long long g_0000000141E15548;                 // 0x0000000141E15548
 unsigned long long g_0000000141E15560;                 // 0x0000000141E15560
 _RTL_SRWLOCK g_0000000141E15568;                       // 0x0000000141E15568
+volatile long long g_0000000141E15570;                 // 0x0000000141E15570
 void* g_0000000141E15578;                              // 0x0000000141E15578
 unsigned long long g_0000000141E15588;                 // 0x0000000141E15588
 char g_0000000141E15590[0x78];                         // 0x0000000141E15590
@@ -1582,6 +1584,8 @@ unsigned long long g_0000000141E28EF8;                 // 0x0000000141E28EF8
 Handle_14064A880 g_0000000141E28F00;                   // 0x0000000141E28F00
 RefCount_00000001415B6050* g_0000000141E28F08;         // 0x0000000141E28F08
 _RTL_SRWLOCK_STUB g_0000000141E28F10;                  // 0x0000000141E28F10
+volatile char g_sub_000000014064AD20_Flag;             // 0x0000000141E28F18
+volatile char g_0000000141E28F19;                      // 0x0000000141E28F19
 bool g_0000000141E28F1A;                               // 0x0000000141E28F1A
 int g_0000000141E28F1C;                                // 0x0000000141E28F1C
 char g_0000000141E28F20[0x40];                         // 0x0000000141E28F20
@@ -1597,13 +1601,14 @@ int g_0000000141E28FE8;                                // 0x0000000141E28FE8
 char g_0000000141E29010[0x10];                         // 0x0000000141E29010
 unsigned long long g_0000000141E29020;                 // 0x0000000141E29020
 unsigned long long g_0000000141E29038;                 // 0x0000000141E29038
-_RTL_SRWLOCK_STUB g_0000000141E53888;                  // 0x0000000141E29058
+_RTL_SRWLOCK_STUB g_0000000141E29058;                  // 0x0000000141E29058
 Buffer g_0000000141E29290;                             // 0x0000000141E29290
 Buffer g_0000000141E292C0;                             // 0x0000000141E292C0
 Owner_14024EBE0 g_0000000141E292D8;                    // 0x0000000141E292D8
 LockedSharedPointer g_0000000141E29320;                // 0x0000000141E29320
 LockedSharedPointer g_0000000141E29358;                // 0x0000000141E29358
 LockedSharedPointer g_0000000141E29390;                // 0x0000000141E29390
+CRITICAL_SECTION g_0000000141E293C8;                   // 0x0000000141E293C8
 void* g_0000000141E293F0;                              // 0x0000000141E293F0
 long long g_0000000141E29400;                          // 0x0000000141E29400
 void* g_0000000141E29410;                              // 0x0000000141E29410
@@ -1657,10 +1662,14 @@ InitNode g_0000000141E29738;                           // 0x0000000141E29738
 int g_0000000141E29750;                                // 0x0000000141E29750
 __m128 g_0000000141E29760;                             // 0x0000000141E29760
 unsigned char g_0000000141E29770[0x504];               // 0x0000000141E29770
+long volatile g_0000000141E29C74;                      // 0x0000000141E29C74
 Settings_1407B7D20* g_0000000141E29C78;                // 0x0000000141E29C78
 OwnedBuffer g_0000000141E29F20;                        // 0x0000000141E29F20
 void* g_0000000141E29F38;                              // 0x0000000141E29F38
 char g_0000000141E29F40[0x180];                        // 0x0000000141E29F40
+long volatile g_0000000141E2A0C0;                      // 0x0000000141E2A0C0
+long volatile g_0000000141E2A0C4;                      // 0x0000000141E2A0C4
+long volatile g_0000000141E2A0C8;                      // 0x0000000141E2A0C8
 int g_0000000141E2A0CC;                                // 0x0000000141E2A0CC
 _RTL_SRWLOCK_STUB g_0000000141E2A0D0;                  // 0x0000000141E2A0D0
 _RTL_SRWLOCK g_0000000141E2A0D8;                       // 0x0000000141E2A0D8
@@ -1678,6 +1687,12 @@ OwnedBuffer g_0000000141E2A1D8;                        // 0x0000000141E2A1D8
 void* g_0000000141E2A1F0;                              // 0x0000000141E2A1F0
 RefObject_00000001415BA140* g_0000000141E2A1F8;        // 0x0000000141E2A1F8
 RefObject_00000001415BA1D0* g_0000000141E2A200;        // 0x0000000141E2A200
+volatile long g_0000000141E2A208;                      // 0x0000000141E2A208
+volatile long g_0000000141E2A20C;                      // 0x0000000141E2A20C
+volatile long g_0000000141E2A210;                      // 0x0000000141E2A210
+volatile long g_0000000141E2A214;                      // 0x0000000141E2A214
+volatile long g_0000000141E2A218;                      // 0x0000000141E2A218
+volatile long g_0000000141E2A21C;                      // 0x0000000141E2A21C
 void* g_0000000141E2A220;                              // 0x0000000141E2A220
 int g_0000000141E2A228;                                // 0x0000000141E2A228
 int g_0000000141E2A22C;                                // 0x0000000141E2A22C
@@ -1686,6 +1701,7 @@ void* g_0000000141E2A260;                              // 0x0000000141E2A260
 Slot_1407FE770 g_0000000141E2A268;                     // 0x0000000141E2A268
 int g_0000000141E2AE90;                                // 0x0000000141E2AE90
 unsigned int g_0000000141E2AE94;                       // 0x0000000141E2AE94
+CRITICAL_SECTION g_0000000141E2AE98;                   // 0x0000000141E2AE98
 RefObject_00000001415BA440* g_0000000141E2AED8;        // 0x0000000141E2AED8
 RefObject_00000001415BA4E0* g_0000000141E2AEE0;        // 0x0000000141E2AEE0
 void* g_0000000141E2AEE8;                              // 0x0000000141E2AEE8
@@ -1697,6 +1713,7 @@ Buffer_00000001415BA610 g_0000000141E4AF68;            // 0x0000000141E4AF68
 Buffer_00000001415BA660 g_0000000141E4AF80;            // 0x0000000141E4AF80
 Buffer_00000001415BA6B0 g_0000000141E4AF98;            // 0x0000000141E4AF98
 Buffer_00000001415BA700 g_0000000141E4AFB0;            // 0x0000000141E4AFB0
+volatile long g_0000000141E4AFC8;                      // 0x0000000141E4AFC8
 long g_0000000141E4AFCC;                               // 0x0000000141E4AFCC
 Buffer_00000001415BA750 g_0000000141E4AFD0;            // 0x0000000141E4AFD0
 Value_1415BA7A0 g_0000000141E4AFE8;                    // 0x0000000141E4AFE8
@@ -1885,6 +1902,7 @@ unsigned long long g_0000000141E4F7E8;                 // 0x0000000141E4F7E8
 void* g_0000000141E4F7F0;                              // 0x0000000141E4F7F0
 unsigned long long g_0000000141E4F7F8;                 // 0x0000000141E4F7F8
 unsigned long long g_0000000141E4F800;                 // 0x0000000141E4F800
+_RTL_SRWLOCK_STUB g_0000000141E4F808;                  // 0x0000000141E4F808
 sub_0000000140BC7BB0_Object g_0000000141E4F810;        // 0x0000000141E4F810
 _RTL_SRWLOCK g_0000000141E4F8A8;                       // 0x0000000141E4F8A8
 void* g_0000000141E4F8B0;                              // 0x0000000141E4F8B0
@@ -1893,6 +1911,7 @@ long long g_0000000141E4F8C0;                          // 0x0000000141E4F8C0
 void* g_0000000141E4F8D0;                              // 0x0000000141E4F8D0
 unsigned long long g_0000000141E4F8D8;                 // 0x0000000141E4F8D8
 unsigned long long g_0000000141E4F8E0;                 // 0x0000000141E4F8E0
+_RTL_SRWLOCK_STUB g_0000000141E4F8E8;                  // 0x0000000141E4F8E8
 char g_0000000141E4F8F0[0xC08];                        // 0x0000000141E4F8F0
 void* g_0000000141E504F8;                              // 0x0000000141E504F8
 unsigned long long g_0000000141E50500;                 // 0x0000000141E50500
@@ -2145,6 +2164,8 @@ _RTL_SRWLOCK_STUB g_0000000141E53758;                  // 0x0000000141E53758
 Object_00000001400457E0 g_0000000141E53760;            // 0x0000000141E53760
 sub_0000000140BC7BB0_Object g_0000000141E537E8;        // 0x0000000141E537E8
 _RTL_SRWLOCK g_0000000141E53880;                       // 0x0000000141E53880
+_RTL_SRWLOCK_STUB g_0000000141E53888;                  // 0x0000000141E53888
+volatile __int64 g_0000000141E538A0;                   // 0x0000000141E538A0
 _RTL_SRWLOCK_STUB g_0000000141E538B0;                  // 0x0000000141E538B0
 CursorSet_140BB5EF0* g_0000000141E538B8;               // 0x0000000141E538B8
 char g_0000000141E538C0[0x10];                         // 0x0000000141E538C0
@@ -2383,6 +2404,7 @@ unsigned long long g_0000000141E54B18;                 // 0x0000000141E54B18
 char g_0000000141E54B30[0x10];                         // 0x0000000141E54B30
 unsigned long long g_0000000141E54B40;                 // 0x0000000141E54B40
 char g_0000000141E54B58[0x10];                         // 0x0000000141E54B58
+unsigned long long g_0000000141E54B68;                 // 0x0000000141E54B68
 char g_0000000141E54B80[0x10];                         // 0x0000000141E54B80
 unsigned long long g_0000000141E54B90;                 // 0x0000000141E54B90
 char g_0000000141E54BA8[0x10];                         // 0x0000000141E54BA8
@@ -2392,11 +2414,13 @@ unsigned long long g_0000000141E54BE0;                 // 0x0000000141E54BE0
 char g_0000000141E54BF8[0x10];                         // 0x0000000141E54BF8
 unsigned long long g_0000000141E54C08;                 // 0x0000000141E54C08
 char g_0000000141E54C20[0x10];                         // 0x0000000141E54C20
+unsigned long long g_0000000141E54C30;                 // 0x0000000141E54C30
 char g_0000000141E54C48[0x10];                         // 0x0000000141E54C48
 unsigned long long g_0000000141E54C58;                 // 0x0000000141E54C58
 char g_0000000141E54C70[0x10];                         // 0x0000000141E54C70
 unsigned long long g_0000000141E54C80;                 // 0x0000000141E54C80
 char g_0000000141E54C98[0x10];                         // 0x0000000141E54C98
+unsigned long long g_0000000141E54CA8;                 // 0x0000000141E54CA8
 char g_0000000141E54CC0[0x10];                         // 0x0000000141E54CC0
 unsigned long long g_0000000141E54CD0;                 // 0x0000000141E54CD0
 char g_0000000141E54CE8[0x10];                         // 0x0000000141E54CE8
@@ -3720,13 +3744,19 @@ SharedLock_14093E9A0 g_0000000141EBB160;               // 0x0000000141EBB160
 void* g_0000000141EBB168;                              // 0x0000000141EBB168
 void* g_0000000141EBB180;                              // 0x0000000141EBB180
 sub_0000000141038AC0Params g_0000000141EBB198;         // 0x0000000141EBB198
+CRITICAL_SECTION g_0000000141EBB1C0;                   // 0x0000000141EBB1C0
+CRITICAL_SECTION g_0000000141EBB1E8;                   // 0x0000000141EBB1E8
 void* g_0000000141EBB230;                              // 0x0000000141EBB230
+long volatile g_0000000141EBB248;                      // 0x0000000141EBB248
 sub_0000000140F0CDA0_Value g_0000000141EBB264;         // 0x0000000141EBB264
 int g_0000000141EBB278;                                // 0x0000000141EBB278
 sub_0000000140F0CDA0_Value g_0000000141EBB498;         // 0x0000000141EBB498
+CRITICAL_SECTION g_0000000141EBB4A0;                   // 0x0000000141EBB4A0
+CRITICAL_SECTION g_0000000141EBB4E8;                   // 0x0000000141EBB4E8
 Clock_140056B40 g_0000000141EBB510;                    // 0x0000000141EBB510
 int g_0000000141EBB528;                                // 0x0000000141EBB528
 void* g_0000000141EBB530;                              // 0x0000000141EBB530
+long volatile g_0000000141EBB548;                      // 0x0000000141EBB548
 char g_0000000141EBB54C[0x4];                          // 0x0000000141EBB54C
 int g_0000000141EBB550;                                // 0x0000000141EBB550
 int g_0000000141EBB620;                                // 0x0000000141EBB620
@@ -3772,6 +3802,12 @@ unsigned int g_0000000141EBBCD8;                       // 0x0000000141EBBCD8
 unsigned int g_0000000141EBBCDC;                       // 0x0000000141EBBCDC
 Shared_1415D8670* g_0000000141EBBCE0;                  // 0x0000000141EBBCE0
 Shared_1415D86E0* g_0000000141EBBCE8;                  // 0x0000000141EBBCE8
+__m128i g_0000000141EBBCF0;                            // 0x0000000141EBBCF0
+__m128i g_0000000141EBBD00;                            // 0x0000000141EBBD00
+__m128i g_0000000141EBBD10;                            // 0x0000000141EBBD10
+__m128i g_0000000141EBBD20;                            // 0x0000000141EBBD20
+__m128i g_0000000141EBBD30;                            // 0x0000000141EBBD30
+__m128i g_0000000141EBBD40;                            // 0x0000000141EBBD40
 CRITICAL_SECTION g_0000000141EBBD50;                   // 0x0000000141EBBD50
 char g_0000000141EBC098[0x10];                         // 0x0000000141EBC098
 unsigned long long g_0000000141EBC0A8;                 // 0x0000000141EBC0A8
@@ -4063,7 +4099,12 @@ char g_0000000141EBD5A8[0x8];                          // 0x0000000141EBD5A8
 RefCount_00000001415DAE50* g_0000000141EBD5B0;         // 0x0000000141EBD5B0
 Buffer_1415DAEB0 g_0000000141EBD5B8;                   // 0x0000000141EBD5B8
 Value_1415DAF00 g_0000000141EBD5D0;                    // 0x0000000141EBD5D0
+Buffer_00000001415BA610 g_0000000141EBD5F0;            // 0x0000000141EBD5F0
+Buffer_00000001415BA610 g_0000000141EBD608;            // 0x0000000141EBD608
+volatile long long g_0000000141EBD620;                 // 0x0000000141EBD620
+Buffer_00000001415BA610 g_0000000141EBD628;            // 0x0000000141EBD628
 SharedPtr_1415DB2C0 g_0000000141EBD640;                // 0x0000000141EBD640
+Buffer_00000001415BA610 g_0000000141EBD650;            // 0x0000000141EBD650
 InitNode g_0000000141EBD668;                           // 0x0000000141EBD668
 InitNode g_0000000141EBD678;                           // 0x0000000141EBD678
 InitNode g_0000000141EBD688;                           // 0x0000000141EBD688
@@ -4105,16 +4146,23 @@ InitNode g_0000000141EBD8E0;                           // 0x0000000141EBD8E0
 InitNode g_0000000141EBD8F0;                           // 0x0000000141EBD8F0
 InitNode g_0000000141EBD900;                           // 0x0000000141EBD900
 char g_0000000141EBD910[0x10];                         // 0x0000000141EBD910
+unsigned long long g_0000000141EBD920;                 // 0x0000000141EBD920
 char g_0000000141EBD938[0x10];                         // 0x0000000141EBD938
+unsigned long long g_0000000141EBD948;                 // 0x0000000141EBD948
 String_140035890 g_0000000141EBD960;                   // 0x0000000141EBD960
 unsigned long long g_0000000141EBD970;                 // 0x0000000141EBD970
 char g_0000000141EBD988[0x10];                         // 0x0000000141EBD988
+unsigned long long g_0000000141EBD998;                 // 0x0000000141EBD998
 char g_0000000141EBD9B0[0x10];                         // 0x0000000141EBD9B0
+unsigned long long g_0000000141EBD9C0;                 // 0x0000000141EBD9C0
 char g_0000000141EBD9D8[0x10];                         // 0x0000000141EBD9D8
+unsigned long long g_0000000141EBD9E8;                 // 0x0000000141EBD9E8
 String_140035890 g_0000000141EBDA00;                   // 0x0000000141EBDA00
 unsigned long long g_0000000141EBDA10;                 // 0x0000000141EBDA10
 char g_0000000141EBDA28[0x10];                         // 0x0000000141EBDA28
+unsigned long long g_0000000141EBDA38;                 // 0x0000000141EBDA38
 char g_0000000141EBDA50[0x10];                         // 0x0000000141EBDA50
+unsigned long long g_0000000141EBDA60;                 // 0x0000000141EBDA60
 String_140035890 g_0000000141EBDA78;                   // 0x0000000141EBDA78
 unsigned long long g_0000000141EBDA88;                 // 0x0000000141EBDA88
 String_140035890 g_0000000141EBDAA0;                   // 0x0000000141EBDAA0
@@ -4289,6 +4337,7 @@ unsigned char g_0000000141EDE5D0[0x10008];             // 0x0000000141EDE5D0
 unsigned long long g_0000000141EEE5D8;                 // 0x0000000141EEE5D8
 int g_0000000141EF6698;                                // 0x0000000141EF6698
 char g_0000000141EF68F0[0x8];                          // 0x0000000141EF68F0
+SRWLOCK g_0000000141EF68F8;                            // 0x0000000141EF68F8
 int g_0000000141EF6908;                                // 0x0000000141EF6908
 bool g_0000000141EF690C;                               // 0x0000000141EF690C
 bool g_0000000141EF690D;                               // 0x0000000141EF690D
@@ -4297,6 +4346,7 @@ bool g_0000000141EF690F;                               // 0x0000000141EF690F
 UI* g_0000000141EF6910;                                // 0x0000000141EF6910
 void* g_0000000141EF6918;                              // 0x0000000141EF6918
 void* g_0000000141EF6938;                              // 0x0000000141EF6938
+char volatile g_0000000141EF6940;                      // 0x0000000141EF6940
 bool g_0000000141EF6941;                               // 0x0000000141EF6941
 bool g_0000000141EF6942;                               // 0x0000000141EF6942
 bool g_0000000141EF6943;                               // 0x0000000141EF6943
@@ -4316,7 +4366,52 @@ bool g_0000000141EF7037;                               // 0x0000000141EF7037
 State_1409D8E00* g_0000000141EF7038;                   // 0x0000000141EF7038
 char gszFontLanguage[0x18];                            // 0x0000000141EF7170
 int g_0000000141EF7D84;                                // 0x0000000141EF7D84
+volatile long long g_0000000141EF7D88;                 // 0x0000000141EF7D88
 int gbWritingCrashReport;                              // 0x0000000141EF818C
+volatile long long g_0000000141EF8198;                 // 0x0000000141EF8198
+volatile long long g_0000000141EF81C8;                 // 0x0000000141EF81C8
+volatile long long g_0000000141EF81D8;                 // 0x0000000141EF81D8
+volatile long long g_0000000141EF8200;                 // 0x0000000141EF8200
+volatile long long g_0000000141EF8228;                 // 0x0000000141EF8228
+volatile long long g_0000000141EF8248;                 // 0x0000000141EF8248
+volatile long long g_0000000141EF8260;                 // 0x0000000141EF8260
+volatile long long g_0000000141EF8270;                 // 0x0000000141EF8270
+volatile long long g_0000000141EF82A0;                 // 0x0000000141EF82A0
+volatile long long g_0000000141EF82C8;                 // 0x0000000141EF82C8
+volatile long long g_0000000141EF82E0;                 // 0x0000000141EF82E0
+volatile long long g_0000000141EF8308;                 // 0x0000000141EF8308
+volatile long long g_0000000141EF8318;                 // 0x0000000141EF8318
+volatile long long g_0000000141EF8348;                 // 0x0000000141EF8348
+volatile long long g_0000000141EF8370;                 // 0x0000000141EF8370
+volatile long long g_0000000141EF8380;                 // 0x0000000141EF8380
+volatile long long g_0000000141EF8398;                 // 0x0000000141EF8398
+volatile long long g_0000000141EF83B8;                 // 0x0000000141EF83B8
+volatile long long g_0000000141EF83E0;                 // 0x0000000141EF83E0
+volatile long long g_0000000141EF83F0;                 // 0x0000000141EF83F0
+volatile long long g_0000000141EF8410;                 // 0x0000000141EF8410
+volatile long long g_0000000141EF8430;                 // 0x0000000141EF8430
+volatile long long g_0000000141EF8440;                 // 0x0000000141EF8440
+volatile long long g_0000000141EF8468;                 // 0x0000000141EF8468
+volatile long long g_0000000141EF8478;                 // 0x0000000141EF8478
+volatile long long g_0000000141EF8490;                 // 0x0000000141EF8490
+volatile long long g_0000000141EF84B8;                 // 0x0000000141EF84B8
+volatile long long g_0000000141EF84D8;                 // 0x0000000141EF84D8
+volatile long long g_0000000141EF84F0;                 // 0x0000000141EF84F0
+volatile long long g_0000000141EF8500;                 // 0x0000000141EF8500
+volatile long long g_0000000141EF8520;                 // 0x0000000141EF8520
+volatile long long g_0000000141EF8538;                 // 0x0000000141EF8538
+volatile long long g_0000000141EF8558;                 // 0x0000000141EF8558
+volatile long long g_0000000141EF8570;                 // 0x0000000141EF8570
+volatile long long g_0000000141EF8588;                 // 0x0000000141EF8588
+volatile long long g_0000000141EF8598;                 // 0x0000000141EF8598
+volatile long long g_0000000141EF85B0;                 // 0x0000000141EF85B0
+volatile long long g_0000000141EF85D0;                 // 0x0000000141EF85D0
+volatile long long g_0000000141EF85E8;                 // 0x0000000141EF85E8
+volatile long long g_0000000141EF85F0;                 // 0x0000000141EF85F0
+volatile long long g_0000000141EF8618;                 // 0x0000000141EF8618
+volatile long long g_0000000141EF8630;                 // 0x0000000141EF8630
+volatile long long g_0000000141EF8658;                 // 0x0000000141EF8658
+volatile long long g_0000000141EF8680;                 // 0x0000000141EF8680
 AllocHook_14076D540 g_0000000141EF8698;                // 0x0000000141EF8698
 FreeHook_14076D490 g_0000000141EF86A0;                 // 0x0000000141EF86A0
 char g_0000000141EF86C0[0x104];                        // 0x0000000141EF86C0
@@ -4330,10 +4425,13 @@ bool g_0000000141EF9E2D;                               // 0x0000000141EF9E2D
 bool g_0000000141EF9E2E;                               // 0x0000000141EF9E2E
 void* g_0000000141EFA848;                              // 0x0000000141EFA848
 void* g_0000000141EFA860;                              // 0x0000000141EFA860
+const void* volatile g_0000000141EFA868;               // 0x0000000141EFA868
 void* g_0000000141EFA870;                              // 0x0000000141EFA870
 unsigned long long g_0000000141EFA878;                 // 0x0000000141EFA878
 Owner_1407CDA10* g_0000000141EFA888;                   // 0x0000000141EFA888
 void* g_0000000141EFA9F8;                              // 0x0000000141EFA9F8
+FILE* g_0000000141EFBF50[0x14];                        // 0x0000000141EFBF50
+volatile long long g_0000000141EFC110;                 // 0x0000000141EFC110
 int g_0000000141EFC158;                                // 0x0000000141EFC158
 Releaser_14084C910* g_0000000141EFC168;                // 0x0000000141EFC168
 Size_1408D1190 g_0000000141EFC170;                     // 0x0000000141EFC170
@@ -4430,6 +4528,7 @@ FARPROC gpfnSymUnloadModule64;                         // 0x0000000141F2E920
 FARPROC gpfnSymGetSymFromAddr64;                       // 0x0000000141F2E928
 FARPROC gpfnEnumerateLoadedModulesW64;                 // 0x0000000141F2E930
 FARPROC gpfnSymFindFileInPathW;                        // 0x0000000141F2E938
+HANDLE g_0000000141F2E940;                             // 0x0000000141F2E940
 FARPROC gpfnSymEnumerateModulesW64;                    // 0x0000000141F2E948
 FARPROC gpfnSymGetModuleBase64;                        // 0x0000000141F2E950
 FARPROC gpfnMiniDumpWriteDump;                         // 0x0000000141F2E960
@@ -4442,6 +4541,7 @@ wchar_t g_0000000141F2E9B0[0x8000];                    // 0x0000000141F2E9B0
 _RTL_CRITICAL_SECTION g_0000000141F3E9B8;              // 0x0000000141F3E9B8
 FARPROC gpfnStackWalk64;                               // 0x0000000141F3E9E0
 FARPROC gpfnSymCleanup;                                // 0x0000000141F3E9E8
+HANDLE g_0000000141F3E9F0;                             // 0x0000000141F3E9F0
 FARPROC gpfnSymLoadModuleExW;                          // 0x0000000141F3E9F8
 Handler_140BECC70 g_0000000141F40E08;                  // 0x0000000141F40E08
 bool g_0000000141F58E4C;                               // 0x0000000141F58E4C
@@ -4458,6 +4558,25 @@ bool g_0000000141F64C17;                               // 0x0000000141F64C17
 unsigned char g_0000000141F64C1C;                      // 0x0000000141F64C1C
 State_140D56BA0* g_0000000141F64C20;                   // 0x0000000141F64C20
 sub_0000000140D58220_Hooks* g_0000000141F64C28;        // 0x0000000141F64C28
+volatile long long g_0000000141F64C38;                 // 0x0000000141F64C38
+volatile long long g_0000000141F64C50;                 // 0x0000000141F64C50
+volatile long long g_0000000141F64C70;                 // 0x0000000141F64C70
+volatile long long g_0000000141F64C98;                 // 0x0000000141F64C98
+volatile long long g_0000000141F64CB8;                 // 0x0000000141F64CB8
+volatile long long g_0000000141F64CD8;                 // 0x0000000141F64CD8
+volatile long long g_0000000141F64CF0;                 // 0x0000000141F64CF0
+volatile long long g_0000000141F64CF8;                 // 0x0000000141F64CF8
+volatile long long g_0000000141F64D10;                 // 0x0000000141F64D10
+volatile long long g_0000000141F64D30;                 // 0x0000000141F64D30
+volatile long long g_0000000141F64D50;                 // 0x0000000141F64D50
+volatile long long g_0000000141F64D78;                 // 0x0000000141F64D78
+volatile long long g_0000000141F64D88;                 // 0x0000000141F64D88
+volatile long long g_0000000141F64D98;                 // 0x0000000141F64D98
+volatile long long g_0000000141F64DC8;                 // 0x0000000141F64DC8
+volatile long long g_0000000141F64DD8;                 // 0x0000000141F64DD8
+volatile long long g_0000000141F64DF8;                 // 0x0000000141F64DF8
+volatile long g_0000000141F64F18;                      // 0x0000000141F64F18
+volatile long g_0000000141F64F24;                      // 0x0000000141F64F24
 int g_0000000141F64F2C;                                // 0x0000000141F64F2C
 int g_0000000141F659C8;                                // 0x0000000141F659C8
 int g_0000000141F659D0;                                // 0x0000000141F659D0
@@ -4465,18 +4584,88 @@ Shared_1415D8460* g_0000000141F659D8;                  // 0x0000000141F659D8
 void* g_0000000141F659F0;                              // 0x0000000141F659F0
 void* g_0000000141F66230;                              // 0x0000000141F66230
 Map_14116FD20* g_0000000141F66240;                     // 0x0000000141F66240
+volatile long long g_0000000141F66340;                 // 0x0000000141F66340
 void* g_0000000141F663B0;                              // 0x0000000141F663B0
+volatile long long g_0000000141F664F0;                 // 0x0000000141F664F0
+volatile long long g_0000000141F66548;                 // 0x0000000141F66548
+volatile long long g_0000000141F665F0;                 // 0x0000000141F665F0
+volatile long long g_0000000141F66738;                 // 0x0000000141F66738
+volatile long long g_0000000141F66858;                 // 0x0000000141F66858
+volatile long long g_0000000141F66930;                 // 0x0000000141F66930
+volatile long long g_0000000141F66968;                 // 0x0000000141F66968
 Plain_1411C6960* g_0000000141F66990;                   // 0x0000000141F66990
+volatile long long g_0000000141F669A0;                 // 0x0000000141F669A0
+volatile long long g_0000000141F669F8;                 // 0x0000000141F669F8
 void* g_0000000141F66A78;                              // 0x0000000141F66A78
+volatile long long g_0000000141F66AE0;                 // 0x0000000141F66AE0
+volatile long long g_0000000141F66B70;                 // 0x0000000141F66B70
+volatile long long g_0000000141F66CC8;                 // 0x0000000141F66CC8
+volatile long long g_0000000141F66E50;                 // 0x0000000141F66E50
+volatile long long g_0000000141F66ED0;                 // 0x0000000141F66ED0
+volatile long long g_0000000141F66F48;                 // 0x0000000141F66F48
+volatile long long g_0000000141F66F60;                 // 0x0000000141F66F60
+volatile long long g_0000000141F66F78;                 // 0x0000000141F66F78
+volatile long long g_0000000141F67028;                 // 0x0000000141F67028
+volatile long long g_0000000141F67198;                 // 0x0000000141F67198
+volatile long long g_0000000141F67218;                 // 0x0000000141F67218
+volatile long long g_0000000141F67238;                 // 0x0000000141F67238
+volatile long long g_0000000141F67280;                 // 0x0000000141F67280
+volatile long long g_0000000141F672E8;                 // 0x0000000141F672E8
+volatile long long g_0000000141F67338;                 // 0x0000000141F67338
+volatile long long g_0000000141F673E0;                 // 0x0000000141F673E0
+volatile long long g_0000000141F674C0;                 // 0x0000000141F674C0
 void* g_0000000141F67528;                              // 0x0000000141F67528
+volatile long long g_0000000141F67540;                 // 0x0000000141F67540
+volatile long long g_0000000141F67570;                 // 0x0000000141F67570
+volatile long long g_0000000141F67590;                 // 0x0000000141F67590
+volatile long long g_0000000141F675D0;                 // 0x0000000141F675D0
+volatile long long g_0000000141F67618;                 // 0x0000000141F67618
+volatile long long g_0000000141F67688;                 // 0x0000000141F67688
+volatile long long g_0000000141F676F8;                 // 0x0000000141F676F8
+volatile long long g_0000000141F67768;                 // 0x0000000141F67768
+volatile long long g_0000000141F677A8;                 // 0x0000000141F677A8
+volatile long long g_0000000141F677F8;                 // 0x0000000141F677F8
+volatile long long g_0000000141F67860;                 // 0x0000000141F67860
+volatile long long g_0000000141F678B0;                 // 0x0000000141F678B0
+volatile long long g_0000000141F67938;                 // 0x0000000141F67938
 void* g_0000000141F67950;                              // 0x0000000141F67950
+volatile long long g_0000000141F67998;                 // 0x0000000141F67998
+volatile long long g_0000000141F67A10;                 // 0x0000000141F67A10
+volatile long long g_0000000141F67A48;                 // 0x0000000141F67A48
 Plain_141288440* g_0000000141F67A78;                   // 0x0000000141F67A78
+volatile long long g_0000000141F67A90;                 // 0x0000000141F67A90
+volatile long long g_0000000141F67AD8;                 // 0x0000000141F67AD8
+volatile long long g_0000000141F67B20;                 // 0x0000000141F67B20
+volatile long long g_0000000141F67BA8;                 // 0x0000000141F67BA8
+volatile long long g_0000000141F67BF0;                 // 0x0000000141F67BF0
+volatile long long g_0000000141F67C48;                 // 0x0000000141F67C48
+volatile long long g_0000000141F67C88;                 // 0x0000000141F67C88
 void* g_0000000141F67C98;                              // 0x0000000141F67C98
+volatile long long g_0000000141F67CC8;                 // 0x0000000141F67CC8
+volatile long long g_0000000141F67CF0;                 // 0x0000000141F67CF0
+volatile long long g_0000000141F67D10;                 // 0x0000000141F67D10
+volatile long long g_0000000141F67D38;                 // 0x0000000141F67D38
+volatile long long g_0000000141F67D60;                 // 0x0000000141F67D60
+volatile long long g_0000000141F67D78;                 // 0x0000000141F67D78
+volatile long long g_0000000141F67DB8;                 // 0x0000000141F67DB8
+volatile long long g_0000000141F67DD0;                 // 0x0000000141F67DD0
+volatile long long g_0000000141F67DF8;                 // 0x0000000141F67DF8
+volatile long long g_0000000141F67E10;                 // 0x0000000141F67E10
+volatile long long g_0000000141F67E58;                 // 0x0000000141F67E58
+volatile long long g_0000000141F67EA0;                 // 0x0000000141F67EA0
+volatile long long g_0000000141F67ED0;                 // 0x0000000141F67ED0
+volatile long long g_0000000141F67EE0;                 // 0x0000000141F67EE0
+volatile long long g_0000000141F67F08;                 // 0x0000000141F67F08
+volatile long long g_0000000141F67F38;                 // 0x0000000141F67F38
+volatile long long g_0000000141F67F40;                 // 0x0000000141F67F40
+volatile long long g_0000000141F67F48;                 // 0x0000000141F67F48
+volatile long g_0000000141F67F6C;                      // 0x0000000141F67F6C
 bool g_0000000141F67FBC;                               // 0x0000000141F67FBC
 int g_0000000141F67FE8;                                // 0x0000000141F67FE8
 int g_0000000141F67FEC;                                // 0x0000000141F67FEC
 int g_0000000141F67FF0;                                // 0x0000000141F67FF0
 char g_0000000141F68000[0x400];                        // 0x0000000141F68000
+volatile long long g_0000000141F68408;                 // 0x0000000141F68408
 Plain_14141C5A0* g_0000000141F68420;                   // 0x0000000141F68420
 sub_0000000140AEDEC0_AllocFn g_0000000141F68440;       // 0x0000000141F68440
 Fn_141434100_Realloc g_0000000141F68448;               // 0x0000000141F68448
@@ -4615,6 +4804,7 @@ Buffer_1415ADA70 g_0000000141F71C98;                   // 0x0000000141F71C98
 char g_0000000141F71CB0[0x800];                        // 0x0000000141F71CB0
 Table_1415ADA70 g_0000000141F724B0;                    // 0x0000000141F724B0
 void* g_0000000141F724D0;                              // 0x0000000141F724D0
+void* volatile g_0000000141F724D8;                     // 0x0000000141F724D8
 char g_0000000141F724F0[0x28];                         // 0x0000000141F724F0
 void* g_0000000141F72518;                              // 0x0000000141F72518
 char g_0000000141F72520[0x28];                         // 0x0000000141F72520
@@ -4698,21 +4888,29 @@ unsigned char g_141F79BD0;                             // 0x0000000141F79BD0
 int g_141F79BF0;                                       // 0x0000000141F79BF0
 int g_141F79C10;                                       // 0x0000000141F79C10
 int g_141F79C30;                                       // 0x0000000141F79C30
+U64 g_141F79C38;                                       // 0x0000000141F79C38
 BlockA g_0000000141F79C40;                             // 0x0000000141F79C40
+U64 g_141F79C50;                                       // 0x0000000141F79C50
 unsigned char g_141F79C58;                             // 0x0000000141F79C58
 void* g_141F79C60;                                     // 0x0000000141F79C60
 void* g_141F79C68;                                     // 0x0000000141F79C68
 void* g_141F79C70;                                     // 0x0000000141F79C70
 unsigned char g_141F79C78;                             // 0x0000000141F79C78
+U64 g_141F79C80;                                       // 0x0000000141F79C80
+U64 g_141F79C88;                                       // 0x0000000141F79C88
 int g_141F79CB8;                                       // 0x0000000141F79CB8
+U64 g_141F79CC8;                                       // 0x0000000141F79CC8
+U64 g_141F79CD0;                                       // 0x0000000141F79CD0
 char g_141F79CD8[0x10];                                // 0x0000000141F79CD8
 int g_141F79CE8;                                       // 0x0000000141F79CE8
+U64 g_141F79CEC;                                       // 0x0000000141F79CEC
 int g_141F79CF4;                                       // 0x0000000141F79CF4
 unsigned char g_141F79CF8;                             // 0x0000000141F79CF8
 float g_141F79CFC;                                     // 0x0000000141F79CFC
 int g_141F7B140;                                       // 0x0000000141F7B140
 int g_141F7B144;                                       // 0x0000000141F7B144
 int g_141F7B148;                                       // 0x0000000141F7B148
+U64 g_141F7B14C;                                       // 0x0000000141F7B14C
 unsigned short g_141F7B154;                            // 0x0000000141F7B154
 unsigned char g_141F7B156;                             // 0x0000000141F7B156
 int g_141F7B158;                                       // 0x0000000141F7B158
@@ -4867,6 +5065,7 @@ Callback_140EEC300 g_0000000141F96548;                 // 0x0000000141F96548
 Buffer g_0000000141F96740;                             // 0x0000000141F96740
 Buffer g_0000000141F967A8;                             // 0x0000000141F967A8
 char g_0000000141F967F0[0xD30];                        // 0x0000000141F967F0
+long volatile g_0000000141F97520;                      // 0x0000000141F97520
 Manager_140615710 g_0000000141F98560;                  // 0x0000000141F98560
 Object_00000001406485A0 g_0000000141F98568;            // 0x0000000141F98568
 D2BucketTable g_0000000141F98580;                      // 0x0000000141F98580
@@ -5281,11 +5480,11 @@ long long g_0000000142093360;                          // 0x0000000142093360
 void* g_0000000142093370;                              // 0x0000000142093370
 long long g_0000000142093380;                          // 0x0000000142093380
 FactoryCache_140BBF6C0 g_00000001420935B0;             // 0x00000001420935B0
-SLIST_ENTRY g_00000001420935C0;                        // 0x00000001420935C0
 FactoryCache_140BBF4B0 g_00000001420935D0;             // 0x00000001420935D0
-SLIST_ENTRY g_00000001420935E0;                        // 0x00000001420935E0
-SLIST_HEADER g_00000001420935F0;                       // 0x00000001420935F0
 char g_00000001420937B0[0x1318];                       // 0x00000001420937B0
+CRITICAL_SECTION g_0000000142094AC8;                   // 0x0000000142094AC8
+CRITICAL_SECTION g_00000001420B7B08;                   // 0x00000001420B7B08
+HMODULE gahPsapiModules[0x402];                        // 0x00000001420BBB50
 Table_140C03B10 g_00000001420BDB60;                    // 0x00000001420BDB60
 BlzIntHashTable g_00000001420BDBA8;                    // 0x00000001420BDBA8
 BlzHashTable g_00000001420BDBD0;                       // 0x00000001420BDBD0
@@ -5531,16 +5730,18 @@ const void* g_0000000142621EE0;                        // 0x0000000142621EE0
 char g_0000000142621EE8[0xD8];                         // 0x0000000142621EE8
 Object_14131BF80 g_0000000142621FC0;                   // 0x0000000142621FC0
 char g_0000000142621FD8[0x20];                         // 0x0000000142621FD8
+CRITICAL_SECTION s_tLock;                              // 0x0000000142621FF8
 Table_141329740 g_0000000142622028;                    // 0x0000000142622028
 unsigned long long g_0000000142622060;                 // 0x0000000142622060
 Pair_00000001415DAF50* g_0000000142622078;             // 0x0000000142622078
 char g_0000000142622080[0x10];                         // 0x0000000142622080
 RefCount_00000001415DB030* g_0000000142622090;         // 0x0000000142622090
 void* g_0000000142622098;                              // 0x0000000142622098
+unsigned long long g_00000001426220A8;                 // 0x00000001426220A8
 BlzHashTable g_00000001426220C8;                       // 0x00000001426220C8
 Tagged14005F1C0 g_00000001426220F0;                    // 0x00000001426220F0
-void* g_0000000141A49640;                              // 0x0000000142622118
-unsigned long long g_0000000141A49650;                 // 0x0000000142622128
+void* g_0000000142622118;                              // 0x0000000142622118
+unsigned long long g_0000000142622128;                 // 0x0000000142622128
 void* g_0000000142622138;                              // 0x0000000142622138
 unsigned long long g_0000000142622148;                 // 0x0000000142622148
 HINSTANCE__* g_0000000142622188;                       // 0x0000000142622188
@@ -5554,6 +5755,7 @@ Vector_1415DBAC0 g_0000000142622BA0;                   // 0x0000000142622BA0
 Vector_1415DBA60 g_0000000142622BD0;                   // 0x0000000142622BD0
 Vector_1415DBB20 g_0000000142622C00;                   // 0x0000000142622C00
 void* g_0000000142622C38;                              // 0x0000000142622C38
+unsigned long long g_0000000142622C48;                 // 0x0000000142622C48
 int g_0000000142622C64;                                // 0x0000000142622C64
 Apply_0000000140E68550 g_0000000142622F28;             // 0x0000000142622F28
 Apply_0000000140E68550 g_0000000142623000;             // 0x0000000142623000
