@@ -199644,9 +199644,9 @@ struct TradeState_140195280
 struct Traits88
 {
     char _unk0x00[0x50];
-    int n50;                                         // +0x50  0x0000000140F9D4F0
+    int n50;                                         // +0x50  0x0000000140F8CAB0
     char _unk0x54[0x4];
-    void* p58;                                       // +0x58  0x0000000140F9D4F0
+    void* p58;                                       // +0x58  0x0000000140F8CAB0
 };
 
 struct Transfer_140B44640

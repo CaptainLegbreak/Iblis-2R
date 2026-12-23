@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140F8CAB0",
  "target": "sub_0000000140F8CAB0",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "data ??_C@_09EKDBGGMD@Constants@ would sit at 0x1711d101c, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:41:30"
 }

@@ -4215,7 +4215,7 @@
 "0x00000001417320E0": {
 "name": "g_00000001417320E0",
 "proto": "char[]",
-"source": "declarations in 141 unit(s)",
+"source": "declarations in 142 unit(s)",
 "text": "extern const char g_00000001417320E0[];"
 },
 "0x00000001417320F0": {
@@ -7515,7 +7515,7 @@
 "0x0000000141755E28": {
 "name": "g_0000000141755E28",
 "proto": "char[]",
-"source": "declarations in 9 unit(s)",
+"source": "declarations in 10 unit(s)",
 "text": "extern const char g_0000000141755E28[];"
 },
 "0x0000000141755E30": {
@@ -39171,7 +39171,7 @@
 "0x0000000141DE7268": {
 "name": "g_0000000141DE7268",
 "proto": "void*(*)(unsigned long long,unsigned long long,int)",
-"source": "declarations in 208 unit(s)",
+"source": "declarations in 209 unit(s)",
 "text": "extern AllocHook_1407E3940 g_0000000141DE7268;"
 },
 "0x0000000141DE7270": {
@@ -40293,7 +40293,7 @@
 "0x0000000141E0EFD0": {
 "name": "g_0000000141E0EFD0",
 "proto": "long long",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern long long g_0000000141E0EFD0;"
 },
 "0x0000000141E0EFD8": {
@@ -172016,6 +172016,12 @@
 "source": "declarations in 1 unit(s)",
 "text": null
 },
+"0x000000014081D170": {
+"name": "Queues_14081D170::~Queues_14081D170",
+"proto": "()",
+"source": "definition in 0x000000014081D170",
+"text": "Queues_14081D170::~Queues_14081D170();"
+},
 "0x000000014081D340": {
 "name": "sub_000000014081D340",
 "proto": "unsigned long long(Policy const*,int)",
@@ -235630,9 +235636,9 @@
 },
 "0x0000000140F8CAB0": {
 "name": "sub_0000000140F8CAB0",
-"proto": "long long(void*)",
-"source": "declarations in 1 unit(s)",
-"text": "long long sub_0000000140F8CAB0(void* pObject);"
+"proto": "ClassInfo*(char*)",
+"source": "definition in 0x0000000140F8CAB0",
+"text": "ClassInfo* sub_0000000140F8CAB0(char* pObject);"
 },
 "0x0000000140F8CD20": {
 "name": "Object_140F8CD20::Object_140F8CD20",
@@ -235655,7 +235661,7 @@
 "0x0000000140F8CE00": {
 "name": "sub_0000000140F8CE00",
 "proto": "void(D2Local_140F8CDD0*)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_0000000140F8CE00(D2Local_140F8CDD0* pThis);"
 },
 "0x0000000140F8D0F0": {
