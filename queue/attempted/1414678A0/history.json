@@ -1,0 +1,31 @@
+{
+ "va": "0x00000001414678A0",
+ "chat": "2r-twin2",
+ "contributor": "claude",
+ "reason": "register pick: vtable load in r9 and pBegin loaded after [rcx]; original loads vtable in rax and pBegin in rdx before sub r8,rdx",
+ "released": "2026-12-23 09:31:57Z",
+ "attempts": 3,
+ "tries": [
+  {
+   "time": "2026-12-23 01:14:11",
+   "scratch": true,
+   "status": "DIFF",
+   "distance": 10,
+   "first_problem": "sub_00000001414678A0: 10 byte(s) differ, first at +0x4: ours 4c 2b 02 4c 8b 09 48 8b / original 48 8b 12 48 8b 01 4c 2b"
+  },
+  {
+   "time": "2026-12-23 01:18:18",
+   "scratch": true,
+   "status": "DIFF",
+   "distance": 10,
+   "first_problem": "sub_00000001414678A0: 10 byte(s) differ, first at +0x4: ours 4c 2b 02 4c 8b 09 48 8b / original 48 8b 12 48 8b 01 4c 2b"
+  },
+  {
+   "time": "2026-12-23 01:19:31",
+   "scratch": true,
+   "status": "DIFF",
+   "distance": 10,
+   "first_problem": "sub_00000001414678A0: 10 byte(s) differ, first at +0x4: ours 4c 2b 02 4c 8b 09 48 8b / original 48 8b 12 48 8b 01 4c 2b"
+  }
+ ]
+}
