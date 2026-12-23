@@ -242,3 +242,18 @@ Skip-file keys: 59
 - **C0079** — size 505 B, ins 117-125, family `game+protobuf`; members 11 (open 4, matched 6, other 1); open: 14022EDA0, 1403FA980, 140681520, 140FB1500
 - **C0080** — size 515 B, ins 136-145, family `ICU+bgs-sdk+game`; members 11 (open 4, matched 5, other 2); open: 1401B7350, 1406B0E20, 140F669A0, 140F671B0
 - ... 1617 more open-member groups in JSON
+
+## Round 15 filtered supply: groups with both an open member and a matched member
+
+Mixed means the group has at least one open member and at least one matched member. Open-only groups are skipped for seeding.
+
+| Rule | Groups with open + matched | Open functions covered | Open target size range |
+|---|---:|---:|---|
+| rule_A | 0 | 0 | none |
+| rule_B | 355 | 4130 | 64-2789 B |
+| rule_C | 954 | 1825 | 64-2212 B |
+
+### Rule B next-round list
+
+Rule B groups with an open member: 798. Of these, groups with both a matched member and an open member and an open target body of 1 KB or less: **228 groups**, covering **3843 open functions**, target size range **64-1024 B**.
+These are the next-round list; Rule B remains broad because its size/instruction window merges unrelated bodies into large groups.
