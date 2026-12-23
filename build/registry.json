@@ -122384,6 +122384,12 @@
 "source": "definition in 0x0000000140399D30",
 "text": "void sub_0000000140399D30(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage);"
 },
+"0x0000000140399E90": {
+"name": "SUNITDMG_SendHit",
+"proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc const*)",
+"source": "definition in 0x0000000140399E90",
+"text": "void SUNITDMG_SendHit(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, const D2DamageStrc* pDamage);"
+},
 "0x000000014039A0C0": {
 "name": "SUNITDMG_ExecuteMissileDamage",
 "proto": "void(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*)",
@@ -237644,6 +237650,12 @@
 "source": "definition in 0x0000000140FBF800",
 "text": "bool sub_0000000140FBF800(Owner_140FBF800* pThis, Request_140FBF800* pRequest);"
 },
+"0x0000000140FBF840": {
+"name": "sub_0000000140FBF840",
+"proto": "bool(Owner_140FBF840*,Event_140FBF840*,Context_140FBF840*,int,int)",
+"source": "definition in 0x0000000140FBF840",
+"text": "bool sub_0000000140FBF840(Owner_140FBF840* pThis, Event_140FBF840* pEvent, Context_140FBF840* pContext, int nArg, int nExtra);"
+},
 "0x0000000140FBF8D0": {
 "name": "sub_0000000140FBF8D0",
 "proto": "void*(void*,void*,int,int,Key_0000000140FC2980*,void*)",
@@ -237775,6 +237787,12 @@
 "proto": "void()",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000140FC5230();"
+},
+"0x0000000140FC55C0": {
+"name": "sub_0000000140FC55C0",
+"proto": "bool(Owner_140FBF840*)",
+"source": "declarations in 1 unit(s)",
+"text": "bool sub_0000000140FC55C0(Owner_140FBF840* pThis);"
 },
 "0x0000000140FC5720": {
 "name": "sub_0000000140FC5720",

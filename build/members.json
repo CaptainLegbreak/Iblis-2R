@@ -59034,7 +59034,7 @@
 308,
 4,
 "int nAmount;",
-"0x00000001404517E0"
+"0x0000000140399E90"
 ],
 "nCalculatedEffect": [
 300,
@@ -98219,6 +98219,20 @@
 16,
 "Array_140F7FC20 tHandlers;",
 "0x0000000140F7FC20"
+]
+},
+"Event_140FBF840": {
+"nType": [
+16,
+4,
+"int nType;",
+"0x0000000140FBF840"
+],
+"tKey": [
+0,
+16,
+"Key_140FBF840 tKey;",
+"0x0000000140FBF840"
 ]
 },
 "Event_140FCB4B0": {
@@ -250549,6 +250563,14 @@
 4,
 "int nId;",
 "0x0000000140FBF800"
+]
+},
+"Owner_140FBF840": {
+"pHandler": [
+24,
+8,
+"Handler_140FBF840* pHandler;",
+"0x0000000140FBF840"
 ]
 },
 "Owner_140FCA700": {

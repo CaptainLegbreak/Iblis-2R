@@ -7689,6 +7689,7 @@ struct Event_140EF7860;
 struct Event_140F18670;
 struct Event_140F7FC20;
 struct Event_140FA6540;
+struct Event_140FBF840;
 struct Event_140FCB4B0;
 struct Event_1410E2940;
 struct Event_1410E8CB0;
@@ -8831,6 +8832,7 @@ struct Handler_140DB3830;
 struct Handler_140DB3890;
 struct Handler_140F86980;
 struct Handler_140FA6540;
+struct Handler_140FBF840;
 struct Handler_140FCB4B0;
 struct Handler_140FCB970;
 struct Handler_14104F2C0;
@@ -10866,6 +10868,7 @@ struct Key_140D80C90;
 struct Key_140F044E0;
 struct Key_140F7C970;
 struct Key_140F7F6D0;
+struct Key_140FBF840;
 struct Key_1410F1920;
 struct Key_1410F1980;
 struct Key_1410F8740;
@@ -17668,6 +17671,7 @@ struct Owner_140FA7000_140FA65C0;
 struct Owner_140FBCA90;
 struct Owner_140FBCB10;
 struct Owner_140FBF800;
+struct Owner_140FBF840;
 struct Owner_140FCA700;
 struct Owner_140FCB000;
 struct Owner_140FCB4B0;
@@ -62359,7 +62363,7 @@ struct D2DamageStrc
     char _unk0x128[0x4];
     int nCalculatedEffect;                           // +0x12C  0x0000000140453E70
     char _unk0x130[0x4];
-    int nAmount;                                     // +0x134  0x00000001404517E0
+    int nAmount;                                     // +0x134  0x0000000140399E90
     char _unk0x138[0xC];
     int nEffectParam;                                // +0x144  0x0000000140399D30
     bool bHitClassActiveSet;                         // +0x148  0x0000000140399D30
@@ -81712,6 +81716,17 @@ struct Event_140F7FC20
 struct Event_140FA6540
 {
     char _unk0x00[0x10];                           // size only, from 0x0000000140FA6540
+};
+
+struct Key_140FBF840
+{
+    char _unk0x00[0x10];                           // size only, from 0x0000000140FBF840
+};
+
+struct Event_140FBF840
+{
+    Key_140FBF840 tKey;                              // +0x00  0x0000000140FBF840
+    int nType;                                       // +0x10  0x0000000140FBF840
 };
 
 struct Value_140FCB4B0
@@ -152669,6 +152684,12 @@ struct Owner_140FBF800
 {
     char _unk0x00[0x28];
     int nId;                                         // +0x28  0x0000000140FBF800
+};
+
+struct Owner_140FBF840
+{
+    char _unk0x00[0x18];
+    Handler_140FBF840* pHandler;                     // +0x18  0x0000000140FBF840
 };
 
 struct Owner_140FCA700

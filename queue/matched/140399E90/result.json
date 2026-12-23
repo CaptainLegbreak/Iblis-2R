@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140399E90",
  "target": "SUNITDMG_SendHit",
  "problems": [
@@ -60,5 +60,7 @@
    "last_problem": "SUNITDMG_SendHit: ours is 558 bytes, the original is 551",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:25:21"
 }
