@@ -1,0 +1,17 @@
+{
+ "va": "0x0000000141136F90",
+ "chat": "2r-twin2",
+ "contributor": "claude",
+ "reason": "LTCG dropped argument: the single call to 0x141136E70 (member hash, key in rdx) does not set rcx and the callee never reads rcx; needs manual entry for 0x141136E70 arg 0 in build/ltcg_dropped_args.json",
+ "released": "2026-12-23 09:44:41Z",
+ "attempts": 1,
+ "tries": [
+  {
+   "time": "2026-12-23 01:39:11",
+   "scratch": true,
+   "status": "DIFF",
+   "distance": 1005,
+   "first_problem": "sub_0000000141136F90: ours is 427 bytes, the original is 422"
+  }
+ ]
+}
