@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402492B0",
+ "target": "sub_00000001402492B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_1402492B0::Get, Function_1402492B0::operator(), Function_1402492B0::~Function_1402492B0, Buffer::Buffer, FindExtension, FreeBuffer, $0CAAA::?$InlineBuffer_1402492B0::?$InlineBuffer_1402492B0"
+ ],
+ "functions_verified": [
+  "0x00000001402492B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f6c245ca2d9a9cc7fcb1f516f9072105a562fefeec43edab9a218a3d1da29bb5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:17:32",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}

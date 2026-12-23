@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014023F310",
+ "target": "sub_000000014023F310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, Shrink, FreeLinkTable"
+ ],
+ "functions_verified": [
+  "0x000000014023F310"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6b7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "334c9a690ebe70deb605190b665ace11b339521d32a15b2e381b2355a1643e60",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:27:49",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
