@@ -43,7 +43,8 @@ struct Allocator_14014D780
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 union _LARGE_INTEGER { long long QuadPart; };
 extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
@@ -84,7 +85,7 @@ inline void OpenPanel_14010B950(const char* pPanel)
     if (g_0000000141EF6910)
         g_0000000141EF6910->Post(&tMessage);
     if (tMessage.pData)
-        reinterpret_cast<Allocator_14014D780*>(g_0000000141A87F18)->Free(tMessage.pData);
+        reinterpret_cast<Allocator_14014D780*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
 }
 
 // Records when the end-game timer runs out (90 seconds from now), opens its panel and clears 0x1419D6558.

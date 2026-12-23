@@ -3,7 +3,6 @@ int sub_00000001400658B0(); // 0x00000001400658B0
 int sub_0000000140065940(); // 0x0000000140065940
 void sub_0000000140160F80(); // 0x0000000140160F80
 extern int g_0000000141EDADD0; // 0x0000000141EDADD0
-// iblis: differs native reads/writes signed DWORD X and separately addresses adjacent DWORD Y at+4; legacy void* combines two32-bit coordinates.
 extern int g_0000000141EDADD4; // 0x0000000141EDADD4
 extern bool g_0000000141EDADCC; // 0x0000000141EDADCC
 extern int gbWritingCrashReport; // 0x0000000141EF818C

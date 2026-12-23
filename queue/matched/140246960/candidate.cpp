@@ -21,7 +21,6 @@ void sub_000000014024C310(Array_14024C310* pThis, Array_14024C310* pOther);   //
 struct Tables{char gap[0x1518];D2VectorStrc difficulties;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs actual overlay/sound fields, identical16B dataset slots.
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
 // 0x0000000140246960
 void DATATBLS_LoadDifficultyLevelsTxt(unsigned char version){

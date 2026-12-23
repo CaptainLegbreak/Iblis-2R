@@ -4,7 +4,8 @@ public:
     virtual void v0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Base_140225C50
 {
@@ -51,7 +52,7 @@ struct Object_140225C50 : Base_140225C50
     void Slot0() override;                  // 0x00000001402259A0
     static void* operator new(unsigned long long nSize) noexcept
     {
-        return ((Heap_140225C50*)g_0000000141A87F18)->Alloc(nSize, 4);
+        return ((Heap_140225C50*)((char*)&g_0000000141A87F18))->Alloc(nSize, 4);
     }
 
     __forceinline Object_140225C50(void* pFirst, void* pSecond)

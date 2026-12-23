@@ -49,7 +49,6 @@ struct CursorSet_140BB5EF0
 };
 
 extern CursorSet_140BB5EF0* g_0000000141E538B8;   // 0x0000000141E538B8
-// iblis: differs the list this function builds; another unit reads it as a cursor set
 
 inline CursorSet_140BB5EF0& GetIdList_1400458C0()
 {

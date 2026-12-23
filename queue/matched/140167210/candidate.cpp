@@ -54,7 +54,6 @@ struct PoolSlot_0000000141E128C0
 };
 
 extern PoolSlot_0000000141E128C0 g_0000000141E128C0[250];   // 0x0000000141E128C0
-// iblis: differs typed as the 250 pool slots this loop walks and calls through, which byte storage cannot express
 
 // 0x0000000140167210
 void sub_0000000140167210(Deque_140167210* pDeque)

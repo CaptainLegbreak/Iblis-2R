@@ -30,7 +30,8 @@ extern int g_PlayerIndex;                       // 0x0000000141EBE5EC
 extern char g_0000000141E29C80[672];            // 0x0000000141E29C80
 extern int g_0000000141D68240;                  // 0x0000000141D68240
 extern UI* g_0000000141EF6910;                  // 0x0000000141EF6910
-extern char g_0000000141A87F18[];               // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // 0x00000001400673E0
 bool sub_00000001400673E0(Unit_1400673E0* pUnit)
@@ -60,7 +61,7 @@ bool sub_00000001400673E0(Unit_1400673E0* pUnit)
                 if (m.data)
                 {
                     using Free = void(*)(void*, void*);
-                    auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+                    auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
                     reinterpret_cast<Free>((*a)[4])(a, m.data);
                 }
             }

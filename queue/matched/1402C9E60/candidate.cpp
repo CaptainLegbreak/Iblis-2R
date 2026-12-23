@@ -11,7 +11,8 @@ struct D2AllocatorStrc
 
 void sub_00000001407D0100();   // 0x00000001407D0100
 // iblis: differs this unit declares it on its own view of the same types
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Room_1402C9E60
 {
@@ -63,7 +64,7 @@ __forceinline bool Before_1402C9E60(const Node_1402C9E60* pOther, int nKind, con
 void sub_00000001402C9E60(Node_1402C9E60** ppHead, Room_1402C9E60* pRoom, int nKind, int nParam)
 {
     sub_00000001407D0100();
-    Node_1402C9E60* pNode = new (((D2AllocatorStrc*)allocator)->Alloc(0x28, 0x10)) Node_1402C9E60(pRoom, nKind, nParam);
+    Node_1402C9E60* pNode = new (((D2AllocatorStrc*)((char*)&allocator))->Alloc(0x28, 0x10)) Node_1402C9E60(pRoom, nKind, nParam);
 
     Node_1402C9E60* pPrev = *ppHead;
     if (!pPrev)

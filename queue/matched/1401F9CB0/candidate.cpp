@@ -7,7 +7,6 @@ Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x14006CD90
 struct Tables{char unknown0[0x1160];int missileCount;};
 struct D2DataTablesSlotStrc{Tables* tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141E14C40
-// iblis: differs same verified16B dataset slots; actual source GetMissilesTxtCount lowDWORD view at1160.
 D2UnitStrc*sub_0000000140132740(D2UnitStrc*,int,int,int,int,int,int,int,int); // 0x140132740
 // Full primary SubmitMissileRequest role; actual modern context plus two zero slots retained, no downstreambody work.
 inline int PathX(DynamicPath*p){D2_ASSERT(p);return p->x;}

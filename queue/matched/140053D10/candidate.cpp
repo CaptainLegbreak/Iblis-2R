@@ -55,8 +55,7 @@ struct BlzHashTable
     unsigned long long nSize;          // 0x10
     float fMaxLoadFactor;              // 0x18
 };
-extern BlzHashTable g_141EAB008;   // 0x0000000141EAB008
-// iblis: differs the table itself, as its initializer sees it
+extern BlzHashTable g_0000000141EAB008;   // 0x0000000141EAB008
 void sub_0000000140CBBFC0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x0000000140CBBFC0
 void sub_00000001415D4DF0();   // 0x00000001415D4DF0
 
@@ -113,12 +112,12 @@ void sub_0000000140053D10()
 {
     {
         const Element_140C0B2C0 aPairs[2] = { { "LootFilterProfilePanel", 0 }, { "LootFilterRuleDetailsPanel", 1 } };
-        g_141EAB008.nBucketCount = 8;
-        g_141EAB008.nSize = 0;
-        g_141EAB008.ppBuckets = nullptr;
-        g_141EAB008.fMaxLoadFactor = 1.0f;
+        g_0000000141EAB008.nBucketCount = 8;
+        g_0000000141EAB008.nSize = 0;
+        g_0000000141EAB008.ppBuckets = nullptr;
+        g_0000000141EAB008.fMaxLoadFactor = 1.0f;
         for (const Element_140C0B2C0* p = aPairs; p != aPairs + 2; ++p)
-            Insert(&g_141EAB008, *p);
+            Insert(&g_0000000141EAB008, *p);
     }
     atexit(sub_00000001415D4DF0);
 }

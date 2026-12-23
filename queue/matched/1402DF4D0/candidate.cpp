@@ -46,7 +46,6 @@ struct Vector_1402DF4D0
     unsigned long long bNotOwned : 1;
 };
 extern Vector_1402DF4D0 g_0000000141E15508;   // 0x0000000141E15508
-// iblis: differs the same object seen through this vector element
 
 // Grows the global array to hold at least nRequired elements. LTCG replaced the array parameter by the global; the empty
 // visitor shares its home slot.

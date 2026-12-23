@@ -50,7 +50,6 @@ struct BufferArray_00000001415B0F60
     }
 };
 extern BufferArray_00000001415B0F60 g_0000000141E148B0;   // 0x0000000141E148B0
-// iblis: differs the same global, seen through the types this unit names
 
 __forceinline void Reserve_140182C50(BufferArray_00000001415B0F60& t, unsigned long long nWanted)
 {

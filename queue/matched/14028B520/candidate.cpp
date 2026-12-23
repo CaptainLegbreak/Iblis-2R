@@ -23,7 +23,6 @@ struct __declspec(align(16)) Table_14028B520
 };
 
 extern Table_14028B520 g_0000000141F8D230;   // 0x0000000141F8D230
-// iblis: differs the atexit unit only passes its address; this unit writes its members
 
 inline void ResetSlot(TableSlot_14028B520& tSlot)
 {

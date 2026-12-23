@@ -7,7 +7,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_000000014171FCA8[];   // 0x000000014171FCA8
 
 struct Owner_1401C8C90
@@ -72,6 +73,6 @@ void sub_00000001401C8B20(Owner_1401C8C90* pObject)
     pThis->tString6C0.~String_1401C8B20();
     sub_00000001401C89E0(pThis->tPanel580);
     if (pThis->p568)
-        ((IAllocator_415AEB00*)g_0000000141A87F18)->Free(pThis->p568);
+        ((IAllocator_415AEB00*)((char*)&g_0000000141A87F18))->Free(pThis->p568);
     sub_00000001406736F0(pThis);
 }

@@ -86,9 +86,7 @@ bool sub_00000001400D7310(Registry_1400D4F90* pRegistry, int nPlayer);   // 0x00
 void sub_0000000140149F80(unsigned char nMode, unsigned short nX, unsigned short nY, void* pPath, bool bFlag);   // 0x0000000140149F80
 
 extern int g_0000000141E14918;   // 0x0000000141E14918
-// iblis: differs this function reads it with a 32-bit load and tests it as an int
 extern int g_0000000141E14910;   // 0x0000000141E14910
-// iblis: differs this function reads it with a 32-bit load and tests it as an int
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern char g_0000000141EBE5C7;   // 0x0000000141EBE5C7

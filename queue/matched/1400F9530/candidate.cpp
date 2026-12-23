@@ -31,9 +31,7 @@ struct InlineBytes_1400F9530
 };
 
 extern InlineBytes_1400F9530<0x4000> g_00000001419D6560;   // 0x00000001419D6560
-// iblis: differs the global is a byte array with a 0x4000-byte inline buffer
 extern InlineBytes_1400F9530<0xC000> g_00000001419DA580;   // 0x00000001419DA580
-// iblis: differs the global is a byte array with a 0xC000-byte inline buffer
 
 // Empties both scratch byte arrays.
 // 0x00000001400F9530

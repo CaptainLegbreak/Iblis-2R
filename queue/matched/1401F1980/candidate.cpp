@@ -17,7 +17,8 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
 void sub_0000000140663DD0(char* pThis);   // 0x0000000140663DD0
@@ -72,7 +73,7 @@ void* sub_00000001401F1980(Object_1401F1980* pObject, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_1401F1980*)g_0000000141A87F18)->Free(pObject);
+            ((Heap_1401F1980*)((char*)&g_0000000141A87F18))->Free(pObject);
         else
             sub_000000014005F410(pObject, 0x220);
     }

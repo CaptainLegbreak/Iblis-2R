@@ -11,7 +11,8 @@ struct Allocator_14023CBA0
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Node_14023CBA0
 {
@@ -38,7 +39,7 @@ void sub_000000014023CBA0(Owner_14023CBA0* pOwner)
             Node_14023CBA0* pFree = pNode;
             pNode = pNode->pNext;
             sub_00000001407D0100();
-            reinterpret_cast<Allocator_14023CBA0*>(allocator)->Free(pFree);
+            reinterpret_cast<Allocator_14023CBA0*>((char*)&allocator)->Free(pFree);
         } while (pNode);
         pOwner->pFirst = pNode;
     }

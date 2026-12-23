@@ -29,7 +29,6 @@ struct Owned_140721270 : Base_14006B6E0
 };
 
 extern Owned_140721270* BGSDisconnect_default_instance_;   // 0x0000000141DDCD60
-// iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
 inline Owned_140721270::~Owned_140721270()
 {

@@ -57,7 +57,6 @@ void sub_00000001402670A0(Array_14024C0F0* pDest, Array_14024C0F0* pSource);   /
 // iblis: differs the same object under the type this unit uses
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
 extern void* g_0000000141728298[];   // 0x0000000141728298
-// iblis: differs the same object under the type this unit uses
 
 __forceinline void VECTOR_Free(Array_14024C0F0* pVector)
 {
@@ -86,7 +85,6 @@ int ParseString(void*,char*,int*,int); // 0x000000014023D9F0
 // iblis: differs the same object under the type this unit uses
 void sub_000000014024C0F0(Array_14024C0F0*,size_t); // 0x000000014024C0F0
 extern int g_dwBitMasks[];   // 0x000000014165ABB0
-// iblis: differs the same object under the type this unit uses
 // Non-original scalar array view for canonical resize; same24-byte fields.
 __forceinline bool Nested(uint8_t version,int first,int second) {
  if(second<=0)return false;

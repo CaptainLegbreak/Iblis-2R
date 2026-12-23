@@ -1,6 +1,6 @@
 #include "D2Assert.h"
 
-struct Context_1400FFA10
+struct Context_140145EC0
 {
     void* pInterface;
 };
@@ -8,16 +8,15 @@ struct Context_1400FFA10
 struct Client_1400FFA10
 {
     char unk0x00[0x80];
-    Context_1400FFA10* (*pfnContextInit)(void* pContextData);   // 0x80
+    Context_140145EC0* (*pfnContextInit)(void* pContextData);   // 0x80
 };
 
 extern Client_1400FFA10* g_0000000141F40E20;   // 0x0000000141F40E20
 // iblis: differs the Steam client table, seen here through its context-init entry at +0x80
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
-extern Context_1400FFA10 g_000000014198BDF8;   // 0x000000014198BDF8
-// iblis: differs only the first interface pointer of the Steam context is tested here
+extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
 extern bool g_0000000141EC1681;   // 0x0000000141EC1681
-extern bool g_0000000141EC1682;   // 0x0000000141EC1682
+extern unsigned char g_0000000141EC1682;   // 0x0000000141EC1682
 extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 
 struct Row_1400FFA10
@@ -50,11 +49,11 @@ struct Packet_1400FFA10
 struct Achievements_1407C5730;
 void sub_00000001407C5730(void* pThis, unsigned char nId, unsigned char nStep);   // 0x00000001407C5730
 
-static __forceinline Context_1400FFA10* GetContext()
+static __forceinline Context_140145EC0* GetContext()
 {
     if (g_0000000141F40E20)
     {
-        Context_1400FFA10* (*pfnContextInit)(void* pContextData) = g_0000000141F40E20->pfnContextInit;
+        Context_140145EC0* (*pfnContextInit)(void* pContextData) = g_0000000141F40E20->pfnContextInit;
         return pfnContextInit(g_000000014198BDE8);
     }
     return &g_000000014198BDF8;
@@ -75,7 +74,7 @@ void sub_00000001400FFA10(const Packet_1400FFA10* pPacket)
     if (tPacket.nKind != 0)
         return;
     unsigned char nVersion = g_0000000141D67CD0;
-    if (!GetContext()->pInterface || !g_0000000141EC1682 || !g_0000000141EC1681)
+    if (!GetContext()->pInterface || !(*(bool*)&g_0000000141EC1682) || !g_0000000141EC1681)
         return;
     bool bFound = false;
     unsigned char nStep = 0;

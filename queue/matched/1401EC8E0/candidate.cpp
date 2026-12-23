@@ -9,7 +9,6 @@ extern const char g_0000000141720D29[];   // 0x0000000141720D29
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
 void sub_00000001406678E0(Widget* panel, void* event);   // 0x00000001406678E0
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
-// iblis: differs the shared value table
 void sub_00000001401ED710(void* pTable, unsigned long long nKey, const void* pValue);   // 0x00000001401ED710
 struct KeyEvent_1401ED200;
 void sub_00000001401ED200(Widget* pThis, KeyEvent_1401ED200* pEvent);   // 0x00000001401ED200

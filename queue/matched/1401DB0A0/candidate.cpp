@@ -7,7 +7,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void Virtual12(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
 void sub_0000000140663DD0(void* pThis);   // 0x0000000140663DD0
@@ -63,7 +64,7 @@ Object_1401DB0A0* sub_00000001401DB0A0(Object_1401DB0A0* pThis, unsigned int nFl
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18)->Free(pThis);
+            reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18)->Free(pThis);
         else
             Virtual12(pThis, 0x6B0);
     }

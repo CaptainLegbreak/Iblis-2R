@@ -8,9 +8,9 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* const g_000000014171E080[];   // 0x000000014171E080
-// iblis: differs the class's virtual table, not text
 extern bool g_0000000141EDADCC;   // 0x0000000141EDADCC
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
@@ -90,7 +90,7 @@ void* sub_00000001401892B0(Object_1401892B0* pObject, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_1401892B0*)g_0000000141A87F18)->Free(pObject);
+            ((Heap_1401892B0*)((char*)&g_0000000141A87F18))->Free(pObject);
         else
             sub_000000014005F410(pObject, 0x498);
     }

@@ -2,7 +2,6 @@
 // alternate mode only checks the second flag and the blocking flag.
 bool sub_00000001400BD230(bool bFlag);   // 0x00000001400BD230
 extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
-// iblis: differs read as a volatile (or atomic) flag: the original loads it with movzx and tests the register
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern bool g_0000000141EDADCC;   // 0x0000000141EDADCC
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD

@@ -40,7 +40,6 @@ struct Entry_140100600
 };
 
 extern Entry_140100600* g_0000000141E12208;   // 0x0000000141E12208
-// iblis: differs this unit's own types for the same values
 extern unsigned long long g_0000000141E12210;   // 0x0000000141E12210
 struct Capacity_140100600
 {

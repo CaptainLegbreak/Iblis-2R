@@ -23,7 +23,8 @@ IMemory_4019B860* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Ids_4019B860
 {
@@ -122,7 +123,6 @@ struct TypeMask_4019B860
     unsigned short nMask;
 };
 extern const TypeMask_4019B860 g_00000001419EFFE0[0x70];   // 0x00000001419EFFE0
-// iblis: differs the same global, seen through the types this unit names
 static unsigned short* g_0000000141D705E0;   // 0x0000000141D705E0
 
 static __forceinline D2DataTablesStrc* GetTables(uint8_t nVersion)
@@ -134,7 +134,7 @@ struct BitBuffer_4019B860 { unsigned short* pWords; __forceinline void Set(int n
 static __forceinline void* AllocateFlags()
 {
     sub_00000001407D0100();
-    return reinterpret_cast<IMemory_4019B860*>(allocator)->Allocate(16, 16);
+    return reinterpret_cast<IMemory_4019B860*>((char*)&allocator)->Allocate(16, 16);
 }
 
 // 0x000000014019B860

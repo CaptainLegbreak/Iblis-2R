@@ -10,7 +10,6 @@ void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned
 
 extern int g_0000000141A88348;   // 0x0000000141A88348
 extern void* g_0000000141A88350;   // 0x0000000141A88350
-// iblis: differs the text of a name with its length beside it, passed on as characters here
 extern unsigned long long g_0000000141A88358;   // 0x0000000141A88358
 
 extern int g_0000000141A881B8;   // 0x0000000141A881B8

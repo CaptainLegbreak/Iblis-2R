@@ -30,7 +30,6 @@ struct D2DataTablesSlotStrc
     void* pUnused;                   // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-// iblis: differs only the skills record count at 0x1160 is declared here
 
 int MISSILE_GetMinElemDamage(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nSkillId, int nLevel);   // 0x00000001402DB8F0
 int MasteryPercent(D2UnitStrc* pUnit, uint8_t nParam);   // 0x00000001402933C0

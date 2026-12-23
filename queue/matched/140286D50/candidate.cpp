@@ -22,7 +22,6 @@ struct Grid
 };
 
 extern GridInfo g_GridInfo; // 0x0000000141995918
-// iblis: differs the tree names this record GridInfoStrc for the global and GridInfo in INVENTORY_GetGrid; one type here
 
 struct Info;
 Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x0000000140285100

@@ -14,7 +14,6 @@ struct Deletable_000000014071D140
 };
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 extern Deletable_000000014071D140* SettingsUpdated_default_instance_;   // 0x0000000141DDCD40
-// iblis: differs the default instance of this message; only compared by address here
 extern const char g_000000014174A140[];   // 0x000000014174A140
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 

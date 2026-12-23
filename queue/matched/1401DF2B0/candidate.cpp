@@ -4,7 +4,8 @@ struct IAllocator
     virtual void* Alloc(unsigned long long nSize, unsigned int nAlignment);
 };
 
-extern char g_0000000141A87F18[];               // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_00000001417205A8[];         // 0x00000001417205A8
 
 void* Object_14066E350(void* pMemory, void* pArg1, void* pArg2);   // 0x000000014066E350
@@ -30,7 +31,7 @@ struct Object_1401DF2B0
 Object_1401DF2B0* sub_00000001401DF2B0(void* pUnused, void* pArg1, void* pArg2)
 {
     Object_1401DF2B0* pObject = reinterpret_cast<Object_1401DF2B0*>(
-        reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Alloc(0x198, 4));
+        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Alloc(0x198, 4));
     if (pObject)
     {
         Object_14066E350(pObject, pArg1, pArg2);

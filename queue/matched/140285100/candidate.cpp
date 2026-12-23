@@ -7,16 +7,15 @@ struct Info {unsigned char width,height;};
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 void sub_000000014028B320(Array*,size_t); // 0x000000014028B320
-struct Allocator_140285100;
-struct AllocatorVTable {void* slot0;void* (*Allocate)(Allocator_140285100*,size_t,size_t);};
-struct Allocator_140285100 {AllocatorVTable* vtable;};
-extern Allocator_140285100 g_0000000141D0B100; // 0x0000000141D0B100
-// iblis: differs this unit's own view of the types; same registers and sizes
+struct IAllocator_415AEB00;
+struct AllocatorVTable {void* slot0;void* (*Allocate)(IAllocator_415AEB00*,size_t,size_t);};
+struct IAllocator_415AEB00 {AllocatorVTable* vtable;};
+extern IAllocator_415AEB00 allocator; // 0x0000000141D0B100
 __forceinline void Init(Grid* grid,const Info* info){
  grid->width=info->width;grid->height=info->height;
  sub_00000001407D0100();
  size_t count=(size_t)grid->width*grid->height;
- grid->items=new(g_0000000141D0B100.vtable->Allocate(&g_0000000141D0B100,count*sizeof(Unit*),8)) Unit*[count]();
+ grid->items=new(allocator.vtable->Allocate(&allocator,count*sizeof(Unit*),8)) Unit*[count]();
 }
 // D2MOO MIT D2Inventory.cpp INVENTORY_GetGrid; retail32-byte grid and24-byte container adaptation.
 // Existing93847 caller-vote pair identifies a different body; this is GetGrid itself, not body-slot lookup.

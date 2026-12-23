@@ -1,9 +1,7 @@
 #include <intrin.h>
 
 extern int g_0000000141E14910;   // 0x0000000141E14910
-// iblis: differs this function reads it as a 32-bit trade id (dword compare and load in the image)
 extern int g_0000000141E14918;   // 0x0000000141E14918
-// iblis: differs read here only as a 32-bit flag (dword compare in the image)
 
 #pragma pack(push, 1)
 struct Message_140192DD0

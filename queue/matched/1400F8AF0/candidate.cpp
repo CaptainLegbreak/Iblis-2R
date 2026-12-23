@@ -25,7 +25,8 @@ inline IAllocator* GetAllocator()
     return g_pAllocator;
 }
 
-extern char g_0000000141A87F18[]; // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 struct Object_1400F8AF0 { void* p0; void* p8; void* pBuffer; };
 // 0x00000001400F8AF0
 void sub_00000001400F8AF0(Object_1400F8AF0** ppObject)
@@ -34,7 +35,7 @@ void sub_00000001400F8AF0(Object_1400F8AF0** ppObject)
     if (pObject)
     {
         if (pObject->pBuffer)
-            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pObject->pBuffer);
+            reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pObject->pBuffer);
         GetAllocator()->Free(pObject);
     }
 }

@@ -30,7 +30,8 @@ bool sub_000000014008D0D0();   // 0x000000014008D0D0
 bool sub_0000000140BBA110(void* pUnused, const char* szPath);   // 0x0000000140BBA110
 // iblis: differs its result is used here
 
-extern void* g_0000000141F26598;   // 0x0000000141F26598
+struct HWND__;
+extern HWND__* g_0000000141F26598;   // 0x0000000141F26598
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hWnd, int nCmdShow);
 
 // Starts the program at the known path, if there is one, and minimises the game's window when that worked.
@@ -45,7 +46,7 @@ bool sub_000000014008D160()
     {
         bStarted = sub_0000000140BBA110(nullptr, tPath.pData);
         if (bStarted)
-            ShowWindow(g_0000000141F26598, 6);
+            ShowWindow((void*)g_0000000141F26598, 6);
     }
     return bStarted;
 }

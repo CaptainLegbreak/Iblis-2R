@@ -44,7 +44,6 @@ void sub_00000001401AD190();   // 0x00000001401AD190
 void sub_000000014064C440(Handle_140CA7240* pHandle);   // 0x000000014064C440
 
 extern Entry_00000001419EBAE0* g_00000001419EBAE0;   // 0x00000001419EBAE0
-// iblis: differs this is the data pointer of that array, typed with the 0x34-byte entries this loop indexes
 extern unsigned long long g_00000001419EBAE8;   // 0x00000001419EBAE8
 extern int g_0000000141EDB0E4;   // 0x0000000141EDB0E4
 

@@ -121,7 +121,6 @@ extern void* g_00000001417193F0[];   // 0x00000001417193F0
 extern const char g_0000000141758948[];
 typedef int (*Fn)(int nLanguage);
 extern Fn g_0000000141EDE3E8;   // 0x0000000141EDE3E8
-// iblis: differs the hook is called here with a language id and returns one
 extern int g_00000001419E8F44;   // 0x00000001419E8F44
 
 // Passes a language through the hook when one is installed.

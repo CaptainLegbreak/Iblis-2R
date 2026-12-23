@@ -5,7 +5,6 @@ Record_1401B7560* sub_000000014006CD90(unsigned char,int); // 0x14006CD90
 struct Tables{char unknown0[0x1160];int missileCount;};
 struct D2DataTablesSlotStrc{Tables* tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141E14C40
-// iblis: differs same verified16B dataset slots; actual source GetMissilesTxtCount lowDWORD view at1160.
 D2UnitStrc*sub_00000001401B7840(D2UnitStrc*u,int missile,int skill,int level,int castId);   // 0x00000001401B7840
 // Same actual five-slot RequestAtTarget ABI as matched10CB30; modern unit12C value forwarded unchanged, semantic name unrecovered.
 inline unsigned char Version(D2UnitStrc*u){if(!u)return 0;return u->version;}

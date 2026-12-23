@@ -62,7 +62,6 @@ struct Settings_077F30
     unsigned char nMode;   // 0x5C
 };
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
-// iblis: differs only the mode byte at 0x5C is read here
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 
 // 0x000000014014E2A0

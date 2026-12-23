@@ -84,7 +84,8 @@ struct IHeap_140155690
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // Opens the inventory panel: with a controller through the panel manager (after setting the option that goes with it),
 // otherwise by toggling panel 1 when panel 8 isn't open.
@@ -110,7 +111,7 @@ void sub_0000000140155690()
         if (g_0000000141EF6910)
             g_0000000141EF6910->Post(&m);
         if (m.pData)
-            reinterpret_cast<IHeap_140155690*>(g_0000000141A87F18)->Free(m.pData);
+            reinterpret_cast<IHeap_140155690*>((char*)&g_0000000141A87F18)->Free(m.pData);
         return;
     }
     if (!sub_00000001400A03E0(8))

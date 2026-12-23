@@ -7,7 +7,8 @@ struct D2UIRectStrc
     int nWidth;  // 0x08
     int nHeight; // 0x0C
 };
-extern unsigned char g_0000000141EDAE30[16]; // 0x0000000141EDAE30
+struct Span_140D09760;
+extern Span_140D09760 g_0000000141EDAE30;   // 0x0000000141EDAE30
 
 struct UI
 {
@@ -46,7 +47,7 @@ static inline const T& Clamp(const T& value, const T& low, const T& high)
 // 0x00000001401E2C10
 void sub_00000001401E2C10(Cursor_1401E2C10* pCursor)
 {
-    const D2UIRectStrc* pRect = (const D2UIRectStrc*)g_0000000141EDAE30;
+    const D2UIRectStrc* pRect = (const D2UIRectStrc*)((unsigned char*)&g_0000000141EDAE30);
     Vec2_1401E2C10* pPosition = &pCursor->tPosition;
     float fX = Clamp(pPosition->fX, (float)pRect->nX, (float)(pRect->nX + pRect->nWidth));
     float fY = Clamp(pPosition->fY, (float)pRect->nY, (float)(pRect->nY + pRect->nHeight));

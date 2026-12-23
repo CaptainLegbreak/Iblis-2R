@@ -20,7 +20,8 @@ public:
     virtual void v3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern void* g_00000001417224A0[];   // 0x00000001417224A0
 
 struct Buffer_14021EDC0
@@ -80,7 +81,7 @@ void* sub_000000014021EDC0(Object_14021EDC0* pThis, unsigned int nFlags)
     if (nFlags & 1)
     {
         if (!(nFlags & 4))
-            ((Heap_1401F6750*)g_0000000141A87F18)->Free(pThis);
+            ((Heap_1401F6750*)((char*)&g_0000000141A87F18))->Free(pThis);
         else
             sub_000000014005F410(pThis, 0x700);
     }

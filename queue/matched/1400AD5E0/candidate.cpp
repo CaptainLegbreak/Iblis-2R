@@ -37,7 +37,6 @@ struct HashTable_1400ACF00 : UIntHashTable_14008B260
     int& sub_00000001400AD5E0(const int& nKey);
 };
 extern HashTable_1400ACF00 g_00000001419D4C30;   // 0x00000001419D4C30
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Emplaced_1400AD5E0
 {

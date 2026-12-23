@@ -35,7 +35,6 @@ struct Bindings_1401645A0
     char aUnk00[0x1C8];
 };
 extern Bindings_1401645A0 g_0000000141F892A0[4];   // 0x0000000141F892A0
-// iblis: differs the registry of input bindings, by its layout
 void sub_00000001401634B0(Bindings_1401645A0* pBindings);   // 0x00000001401634B0
 // iblis: differs the bindings of one device, by their size
 void sub_0000000140162670(Bindings_1401645A0* pBindings);   // 0x0000000140162670

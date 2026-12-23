@@ -45,7 +45,6 @@ struct Registries_141320630
 Registries_141320630* sub_000000014131BF80();   // 0x000000014131BF80
 // iblis: differs returns the console variable registries; its argument is unused
 extern Shared_141320630 g_0000000141EBD580;   // 0x0000000141EBD580
-// iblis: differs the global log level's shared pointer: object at +0, its count at +8
 void sub_00000001415DACF0();   // 0x00000001415DACF0
 // iblis: differs registered with atexit, which passes nothing
 

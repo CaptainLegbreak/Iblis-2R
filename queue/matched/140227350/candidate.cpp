@@ -9,7 +9,8 @@ struct D2AllocatorStrc
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Unit
 {
@@ -32,7 +33,7 @@ void sub_0000000140227350(Unit* pObject)
     if (pBuffer)
     {
         sub_00000001407D0100();
-        ((D2AllocatorStrc*)allocator)->Free(pBuffer);
+        ((D2AllocatorStrc*)((char*)&allocator))->Free(pBuffer);
     }
     sub_000000014026DF10(pObject);
     sub_000000014027E2A0(pObject);

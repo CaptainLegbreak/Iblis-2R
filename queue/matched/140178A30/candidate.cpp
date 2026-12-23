@@ -40,7 +40,6 @@ struct State_140178A30
 extern State_140178A30 g_0000000141EDAEA0;   // 0x0000000141EDAEA0
 // iblis: differs the whole state that starts with the switch; it is cleared as one here
 extern bool g_0000000141EDAE50;   // 0x0000000141EDAE50
-// iblis: differs only the first byte is cleared here
 extern unsigned int g_0000000141EDAE5C;   // 0x0000000141EDAE5C
 extern void* g_0000000141EDAE60;   // 0x0000000141EDAE60
 // iblis: differs cleared as eight bytes here

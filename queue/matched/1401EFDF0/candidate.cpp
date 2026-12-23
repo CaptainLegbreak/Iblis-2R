@@ -45,7 +45,8 @@ struct Allocator_140690FC0
     virtual void Free(void* pMemory);
 };
 // the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // The panel that remembers which tab was open.
 struct Widget_1401EFDF0
@@ -145,7 +146,7 @@ void sub_00000001401EFDF0(Owner_1401F01A0* pThis)
         if (g_0000000141EF6910)
             g_0000000141EF6910->Post(&tMessage);
         if (tMessage.pData)
-            reinterpret_cast<Allocator_140690FC0*>(g_0000000141A87F18)->Free(tMessage.pData);
+            reinterpret_cast<Allocator_140690FC0*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
     }
     for (Widget_1401EFDF0** ppChild = pThis->ppChildren, **ppEnd = pThis->ppChildren + pThis->nChildren; ppChild != ppEnd; ++ppChild)
     {

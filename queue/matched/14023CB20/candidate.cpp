@@ -8,7 +8,8 @@ struct D2AllocatorStrc
 
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Node_14023CB20
 {
@@ -39,7 +40,7 @@ void sub_000000014023CB20(Owner_14023CB20* pOwner, int nA, int nB)
         return;
 
     sub_00000001407D0100();
-    Node_14023CB20* pNode = (Node_14023CB20*)((D2AllocatorStrc*)allocator)->Alloc(0x10, 0x10);
+    Node_14023CB20* pNode = (Node_14023CB20*)((D2AllocatorStrc*)((char*)&allocator))->Alloc(0x10, 0x10);
     pNode->pNext = nullptr;
     pNode->nA = nA;
     pNode->nB = nB;

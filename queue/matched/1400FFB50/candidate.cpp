@@ -18,7 +18,8 @@ void sub_00000001400E89A0();   // 0x00000001400E89A0
 struct Message { unsigned long long target, action; void* data; bool flag; };
 struct UI { void** table; };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 #pragma pack(push, 1)
 struct Packet_1400FFB50
@@ -79,7 +80,7 @@ void sub_00000001400FFB50(Packet_1400FFB50* pPacket)
     if (m.data)
     {
         using Free = void(*)(void*, void*);
-        auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+        auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
         reinterpret_cast<Free>((*a)[4])(a, m.data);
     }
 }

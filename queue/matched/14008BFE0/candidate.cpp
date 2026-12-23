@@ -30,7 +30,8 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void free(void* p);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // An empty button callback: no target, and its storage is freed through the UI heap if one was allocated.
 struct MessageOptions_140D4BA40
@@ -44,7 +45,7 @@ struct MessageOptions_140D4BA40
     ~MessageOptions_140D4BA40()
     {
         if (pBuffer)
-            ((Heap*)g_0000000141A87F18)->free(pBuffer);
+            ((Heap*)((char*)&g_0000000141A87F18))->free(pBuffer);
     }
 };
 void sub_0000000140656520(const char* pszText, void* pButton, MessageOptions_140D4BA40* pOptions);   // 0x0000000140656520

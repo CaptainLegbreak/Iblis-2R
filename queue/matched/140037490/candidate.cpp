@@ -51,11 +51,12 @@ struct Global_140037490
     }
 };
 
-extern char g_0000000141E16BB0[];   // 0x0000000141E16BB0
+struct Global_1405F2AE0;
+extern Global_1405F2AE0 g_0000000141E16BB0;   // 0x0000000141E16BB0
 
 // 0x0000000140037490
 void sub_0000000140037490()
 {
-    new (g_0000000141E16BB0) Global_140037490;
+    new ((char*)&g_0000000141E16BB0) Global_140037490;
     atexit(sub_00000001415B5830);
 }

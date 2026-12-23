@@ -80,7 +80,6 @@ struct Settings_077F30
 };
 
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
-// iblis: differs the same object, seen through the types this unit names
 StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
 // iblis: differs the same object, seen through the types this unit names
 int sub_0000000140250F10(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250F10

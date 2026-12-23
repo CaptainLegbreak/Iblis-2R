@@ -28,7 +28,6 @@ struct Entry_140610610
 
 extern DataTables_1400AB780* g_0000000141E14C70;   // 0x0000000141E14C70
 extern Entry_140610610** g_0000000141E122A0;   // 0x0000000141E122A0
-// iblis: differs this caller reads the entry's index at 0x04 as well as its key
 extern unsigned long long g_0000000141E122A8;  // 0x0000000141E122A8
 extern bool g_0000000141D6826A;   // 0x0000000141D6826A
 

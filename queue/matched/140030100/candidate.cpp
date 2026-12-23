@@ -35,7 +35,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_00000001415B0D00();   // 0x00000001415B0D00
 
 extern Pool_15B2CC0 g_0000000141E14800;   // 0x0000000141E14800
-// iblis: differs the pool object itself, laid out as a struct here (as in 0x00000001415B0D00)
 
 // 0x0000000140030100
 int sub_0000000140030100()

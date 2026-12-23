@@ -9,7 +9,8 @@ struct IAllocator
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
 
@@ -39,7 +40,7 @@ void sub_000000014013B620(Owner_14013B620* pOwner, const char* szText, int nKind
         if (pOld)
         {
             sub_00000001407D0100();
-            reinterpret_cast<IAllocator*>(allocator)->Free(pOld);
+            reinterpret_cast<IAllocator*>((char*)&allocator)->Free(pOld);
         }
         pOwner->pLabel = nullptr;
         return;
@@ -50,7 +51,7 @@ void sub_000000014013B620(Owner_14013B620* pOwner, const char* szText, int nKind
     if (pOld)
     {
         sub_00000001407D0100();
-        reinterpret_cast<IAllocator*>(allocator)->Free(pOld);
+        reinterpret_cast<IAllocator*>((char*)&allocator)->Free(pOld);
     }
     pOwner->pLabel = pLabel;
 }

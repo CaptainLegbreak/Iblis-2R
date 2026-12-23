@@ -15,7 +15,6 @@ struct __declspec(align(16)) Store_140FCB000
 };
 
 extern Store_140FCB000 g_0000000142091C90;   // 0x0000000142091C90
-// iblis: differs the global is the identity matrix; another unit reads it through a placeholder store type
 
 // 0x0000000140041A20
 void sub_0000000140041A20()

@@ -11,7 +11,7 @@ struct Pending_14017DE20
     unsigned int n08;           // 0x08
 };
 
-extern Pending_14017DE20 g_0000000141EDAE50;   // 0x0000000141EDAE50
+extern bool g_0000000141EDAE50;   // 0x0000000141EDAE50
 extern unsigned int g_0000000141EDAE5C;   // 0x0000000141EDAE5C
 extern unsigned int g_0000000141EDAE60;   // 0x0000000141EDAE60
 extern unsigned int g_0000000141EDAF8C;   // 0x0000000141EDAF8C
@@ -37,9 +37,9 @@ void sub_000000014017DE20()
     }
     g_0000000141EDAF8C = nNext;
     g_0000000141EDAFEC = 0;
-    g_0000000141EDAE50.bPending = false;
-    g_0000000141EDAE50.n04 = 0;
-    g_0000000141EDAE50.n08 = 0;
+    (*(Pending_14017DE20*)&g_0000000141EDAE50).bPending = false;
+    (*(Pending_14017DE20*)&g_0000000141EDAE50).n04 = 0;
+    (*(Pending_14017DE20*)&g_0000000141EDAE50).n08 = 0;
     if (!g_0000000141D68240)
         sub_000000014017DDC0();
 }

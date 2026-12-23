@@ -20,10 +20,8 @@ struct Light_140097E80
 
 extern _RTL_SRWLOCK g_0000000141E11A58;   // 0x0000000141E11A58
 extern sub_0000000140BC7BB0_Object g_0000000141E119C0;   // 0x0000000141E119C0
-// iblis: differs the same global, seen through the types this unit names
 extern _RTL_SRWLOCK g_0000000141E11AF8;   // 0x0000000141E11AF8
 extern sub_0000000140BC7BB0_Object g_0000000141E11A60;   // 0x0000000141E11A60
-// iblis: differs the same global, seen through the types this unit names
 static Light_140097E80* g_0000000141EC16A8;   // 0x0000000141EC16A8
 extern int g_0000000141EC5EB4;   // 0x0000000141EC5EB4
 

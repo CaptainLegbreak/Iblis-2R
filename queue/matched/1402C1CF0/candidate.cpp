@@ -2,7 +2,6 @@
 
 struct D2DataTablesSlotStrc { char* pData; void* pExtra; };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
-// iblis: differs this unit's own view of the types; same registers and sizes
 void sub_00000001402C1C90();   // 0x00000001402C1C90
 // iblis: differs this unit's own view of the types; same registers and sizes
 void sub_00000001402C0CA0(unsigned char nType, void* pA, void* pB, void* pC, int nUnused5, int nUnused6, int nUnused7, void (*pfnCallback)(), void* pTable);   // 0x00000001402C0CA0

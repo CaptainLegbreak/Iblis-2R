@@ -28,7 +28,8 @@ extern void* g_0000000141EDAF98;   // 0x0000000141EDAF98
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 extern void* g_0000000141EDB0C0;   // 0x0000000141EDB0C0
 extern UI* g_0000000141EF6910;                  // 0x0000000141EF6910
-extern char g_0000000141A87F18[];               // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 struct SlotFlag_0000000141E12221 { bool value; char unknown[15]; };
 extern SlotFlag_0000000141E12221 g_0000000141E12221[];   // 0x0000000141E12221
@@ -67,7 +68,7 @@ bool sub_000000014017EC80(bool bValue)
         if (m.data)
         {
             using Free = void(*)(void*, void*);
-            auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+            auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
             reinterpret_cast<Free>((*a)[4])(a, m.data);
         }
     }

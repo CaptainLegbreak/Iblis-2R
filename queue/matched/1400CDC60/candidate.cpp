@@ -71,7 +71,6 @@ struct Settings_077F30
 };
 
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
-// iblis: differs the same object, seen through the types this unit names
 extern const int g_000000014171B350[5];   // 0x000000014171B350
 D2UnitStrc* sub_0000000140132740(D2UnitStrc* pUnit, int nMissile, int nX, int nY, int nSkill, int nLevel, int nCastId, int nArg8, int nArg9);   // 0x0000000140132740
 void sub_0000000140281150(D2UnitStrc* pUnit, D2UnitStrc* pOwner);   // 0x0000000140281150

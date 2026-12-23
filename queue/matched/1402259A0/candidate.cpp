@@ -7,7 +7,8 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_0000000141722678[];   // 0x0000000141722678
 struct sub_00000001401C8AB0_Obj;
 void sub_00000001401C8AB0(sub_00000001401C8AB0_Obj* pThis);   // 0x00000001401C8AB0
@@ -59,7 +60,7 @@ Object_1402259A0* sub_00000001402259A0(Object_1402259A0* pThis, unsigned int nFl
     {
         if (!(nFlags & 4))
         {
-            ((IAllocator_415AEB00*)g_0000000141A87F18)->Free(pThis);
+            ((IAllocator_415AEB00*)((char*)&g_0000000141A87F18))->Free(pThis);
             return pThis;
         }
         sub_000000014005F410(pThis, 0x850);

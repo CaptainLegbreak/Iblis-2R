@@ -24,7 +24,6 @@ static_assert(sizeof(Record)==360,"currentobjects");
 struct Tables{char before[0x2C0];void*objectLink;char gap[0x1548-0x2C8];D2VectorStrc objects;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs actual overlay/sound fields, identical16B dataset slots.
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140BB4BD0();a->pVtbl->Free(a,memory);v->pData=nullptr;}}
 struct Table_00000001407D2ED0;
 Table_00000001407D2ED0* sub_00000001407D2ED0();   // 0x00000001407D2ED0

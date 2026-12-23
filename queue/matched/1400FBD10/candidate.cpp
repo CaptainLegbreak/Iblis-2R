@@ -44,7 +44,6 @@ struct Settings_077F30
     Vector_140105440 tEntries;              // 0x408
 };
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
-// iblis: differs this unit's view of the global: the list at 0x408
 
 #pragma pack(push, 2)
 struct Packet_1400FBD10

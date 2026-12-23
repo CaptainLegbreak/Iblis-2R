@@ -10,7 +10,6 @@ struct Binding
 #pragma pack(pop)
 
 extern Binding g_00000001419E95F0[138];   // 0x00000001419E95F0
-// iblis: differs Typed packed10B binding array view of prior erased char[] storage; native action0/key4/mode6 and138 entries establish the layout.
 extern Binding g_00000001419E7830[138];   // 0x00000001419E7830
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 const char* sub_000000014015B830(unsigned int nCommand, int nSlot, bool bFlags);   // 0x000000014015B830

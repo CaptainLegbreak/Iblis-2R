@@ -30,7 +30,6 @@ sub_0000000140035EC0_Allocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_00000001415B4B60();   // 0x00000001415B4B60
 
 extern sub_0000000140035EC0_StringData* g_0000000141E16A40;   // 0x0000000141E16A40
-// iblis: differs the destructor's unit sees only the reference count; this unit builds the whole buffer
 
 // 0x0000000140035EC0
 void sub_0000000140035EC0()

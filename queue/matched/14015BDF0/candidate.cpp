@@ -21,7 +21,6 @@ struct Input
 };
 
 extern Binding g_00000001419E95F0[138];   // 0x00000001419E95F0
-// iblis: differs Typed packed10B binding array view of prior erased char[] storage; native action0/key4/mode6 and138 entries establish the layout.
 
 bool sub_0000000140155210(const Binding* binding, const Input* input, U16 modifiers);   // 0x0000000140155210
 bool sub_0000000140155510(const unsigned* key, void*, bool manual);   // 0x0000000140155510

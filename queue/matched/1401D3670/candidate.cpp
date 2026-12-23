@@ -92,7 +92,8 @@ struct Allocator_1401D3670
 };
 
 extern unsigned char g_0000000141D67CD0;    // 0x0000000141D67CD0
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 extern Settings_077F30* g_0000000141E11688;      // 0x0000000141E11688
 extern int g_PlayerIndex;              // 0x0000000141EBE5EC
 
@@ -158,7 +159,7 @@ UnitHolder_1401D3670 sub_00000001401D3670(int nQuality, int nClassId, int nFileI
     if (!pItem->pDynamicPath)
     {
         sub_00000001407D0100();
-        Stats_1401D3670* pStats = (Stats_1401D3670*)((Allocator_1401D3670*)allocator)->Alloc(sizeof(Stats_1401D3670), 16);
+        Stats_1401D3670* pStats = (Stats_1401D3670*)((Allocator_1401D3670*)((char*)&allocator))->Alloc(sizeof(Stats_1401D3670), 16);
         memset(pStats, 0, sizeof(Stats_1401D3670));
         pItem->pDynamicPath = pStats;
     }

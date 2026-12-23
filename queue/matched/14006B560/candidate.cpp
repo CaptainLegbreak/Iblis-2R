@@ -29,7 +29,6 @@ struct Owned_140720050 : Base_14006B560
 };
 
 extern Owned_140720050* BGSUtilQueryAttempt_default_instance_;   // 0x0000000141DDCD58
-// iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
 inline Owned_140720050::~Owned_140720050()
 {

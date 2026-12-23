@@ -11,7 +11,6 @@ float PATH_WrapDirectionValue(float,float,float); // 0x14026A2F0
 void sub_000000014026C0B0(Path*,float); // 0x14026C0B0
 // iblis: differs same actual dynamic path/mover identity, consumed prefixes.
 extern const unsigned long long g_000000014163B310;   // 0x000000014163B310
-// iblis: differs same actual read-only eight-byte zero value viewed as two signed components; canonical unsignedlonglong storage identical, typed snapshot enables actual two vector assignments.
 extern unsigned long long g_0000000141EFA878; // 0x141EFA878
 inline const float&Clamp(const float&value,const float&low,const float&high){return value<low?low:(value>high?high:value);}
 inline unsigned Center(unsigned short value){return((unsigned)value<<16)+0x8000u;}

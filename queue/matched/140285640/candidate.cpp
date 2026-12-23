@@ -6,8 +6,9 @@ struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 // iblis: differs initializer result is unused.
 struct Allocator {virtual void Slot0();virtual void* Allocate(unsigned long long,unsigned long long);};
-extern char allocator[]; // 0x0000000141D0B100
-inline void* Allocate(unsigned long long size,unsigned long long alignment){sub_00000001407D0100();return reinterpret_cast<Allocator*>(allocator)->Allocate(size,alignment);}
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
+inline void* Allocate(unsigned long long size,unsigned long long alignment){sub_00000001407D0100();return reinterpret_cast<Allocator*>((char*)&allocator)->Allocate(size,alignment);}
 struct Node {int id,value;unsigned char first,second,third;Node* next;};
 struct Object {char pad[0x68];Node* first;Node* last;int count;};
 // 0x0000000140285640

@@ -24,7 +24,6 @@ extern int g_PlayerIndex;   // 0x0000000141EBE5EC
 extern SlotFlag_0000000141E12221 g_0000000141E12221[];   // 0x0000000141E12221
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
 extern bool g_0000000141E28F1A;   // 0x0000000141E28F1A
-// iblis: differs read here as volatile: the original loads it into a register before testing it
 
 Unit* sub_0000000140073B10(int nId);   // 0x0000000140073B10
 bool sub_0000000140656CC0(int nMethod);   // 0x0000000140656CC0

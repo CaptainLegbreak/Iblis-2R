@@ -8,7 +8,6 @@ struct Holder1400662E0
 };
 
 extern Holder1400662E0 g_0000000142067AE0;   // 0x0000000142067AE0
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Initializer1400662E0
 {

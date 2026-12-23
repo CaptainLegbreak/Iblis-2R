@@ -12,7 +12,8 @@ struct IAllocator_1401EDA70
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 extern const char g_0000000141720ED0[];   // 0x0000000141720ED0
 void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
@@ -80,6 +81,6 @@ struct Object_1401EDA70 : Widget_1401EDA70
 // 0x00000001401EDA70
 Object_1401EDA70* sub_00000001401EDA70(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<IAllocator_1401EDA70*>(g_0000000141A87F18)->Alloc(0x1D0, 4);
+    void* pMemory = reinterpret_cast<IAllocator_1401EDA70*>((char*)&g_0000000141A87F18)->Alloc(0x1D0, 4);
     return pMemory ? new (pMemory) Object_1401EDA70(pFirst, pSecond) : nullptr;
 }

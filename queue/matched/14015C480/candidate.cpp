@@ -13,7 +13,8 @@ struct DefaultAllocator
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 // The default allocator, which is installed on first use.
 inline IAllocator* GetAllocator()
@@ -42,7 +43,7 @@ struct Buffer_14015C480
     {
         // the allocator is declared opaque so the virtual call is not devirtualized
         if (pData)
-            reinterpret_cast<IAllocator*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pData);
     }
     void Set(const void* pSource, unsigned long long nSize)
     {

@@ -8,7 +8,8 @@ struct D2AllocatorStrc
 };
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct List { char unk0x00[0x1C]; int nOwner; };
 struct Unit;
@@ -72,7 +73,7 @@ inline void FreeBuffers(Unit* pUnit)
     if (pBuffer)
     {
         sub_00000001407D0100();
-        ((D2AllocatorStrc*)allocator)->Free(pBuffer);
+        ((D2AllocatorStrc*)((char*)&allocator))->Free(pBuffer);
     }
     sub_000000014026DF10(pUnit);
     sub_000000014027E2A0((Object_140227350*)pUnit);

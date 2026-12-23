@@ -29,7 +29,6 @@ struct Owned_140718EE0 : Base_14006B660
 };
 
 extern Owned_140718EE0* D2RServicesLoginAttempt_default_instance_;   // 0x0000000141DDCD28
-// iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
 inline Owned_140718EE0::~Owned_140718EE0()
 {

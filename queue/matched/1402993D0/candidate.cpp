@@ -23,7 +23,6 @@ struct D2DataTablesSlotStrc
     void* pUnused;
 };
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141E14C40
-// iblis: differs typed monster-record table atF90/F98.
 struct Size
 {
     int x, y;

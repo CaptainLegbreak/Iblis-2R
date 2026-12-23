@@ -16,7 +16,8 @@ struct Heap_140155BD0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 struct Event_140155BD0
 {
@@ -34,7 +35,7 @@ struct Event_140155BD0
     ~Event_140155BD0()
     {
         if (pData)
-            reinterpret_cast<Heap_140155BD0*>(g_0000000141A87F18)->Free(pData);
+            reinterpret_cast<Heap_140155BD0*>((char*)&g_0000000141A87F18)->Free(pData);
     }
 };
 

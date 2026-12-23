@@ -14,7 +14,6 @@ struct Vector_1400568E0
 };
 struct AlignedVec3;
 extern const AlignedVec3 g_0000000142621B70;   // 0x0000000142621B70
-// iblis: differs this unit's own view of the types; same registers and sizes
 
 // non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
 inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))

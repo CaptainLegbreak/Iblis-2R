@@ -1,7 +1,6 @@
 #include <intrin.h>
 
-extern void* g_0000000141E14918;   // 0x0000000141E14918
-// iblis: differs read here as a 32-bit id (dword compare and load in the image)
+extern int g_0000000141E14918;   // 0x0000000141E14918
 
 #pragma pack(push, 1)
 struct Message_140192DD0

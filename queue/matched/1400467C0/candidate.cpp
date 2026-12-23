@@ -33,7 +33,6 @@ struct BlzHashTable_140046680
     float fMaxLoadFactor;              // 0x18
 };
 extern BlzHashTable_140046680 g_0000000141E53BA0;   // 0x0000000141E53BA0
-// iblis: differs the table itself, as its initializer sees it
 
 struct InsertResult_140C03730
 {

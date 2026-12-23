@@ -2,7 +2,8 @@ struct Unit;
 Unit* sub_000000014006DD30(int nUnitId, int nUnitType);   // 0x000000014006DD30
 struct HeapInit_1407D0100;
 HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern char allocator[];   // 0x0000000141D0B100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
 
 struct Allocator_1400FDF10
 {
@@ -40,7 +41,7 @@ void sub_00000001400FDF10(const UnitRef_1400FDF10& tRef)
         if (pAttachment)
         {
             sub_00000001407D0100();
-            reinterpret_cast<Allocator_1400FDF10*>(allocator)->Free(pAttachment);
+            reinterpret_cast<Allocator_1400FDF10*>((char*)&allocator)->Free(pAttachment);
         }
         pUnit->pAttachment = 0;
     }

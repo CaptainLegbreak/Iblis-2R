@@ -15,7 +15,6 @@ extern sub_00000001407B6C00_ClientPtr g_0000000141F40E20;   // 0x0000000141F40E2
 extern char g_000000014198BDE8[];   // 0x000000014198BDE8
 struct Context_140145EC0;
 extern Context_140145EC0 g_000000014198BDF8;   // 0x000000014198BDF8
-// iblis: differs this unit declares it on its own view of the same types
 extern bool g_0000000141EC1681;   // 0x0000000141EC1681
 extern unsigned char g_0000000141EC1682;   // 0x0000000141EC1682
 extern int g_PlayerIndex;   // 0x0000000141EBE5EC

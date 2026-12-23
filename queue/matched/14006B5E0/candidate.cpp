@@ -29,7 +29,6 @@ struct Owned_14071F050 : Base_14006B5E0
 };
 
 extern Owned_14071F050* D2RServiceDisconnect_default_instance_;   // 0x0000000141DDCD50
-// iblis: differs only compared by address against each element here; typed as this message so the comparison needs no cast
 
 inline Owned_14071F050::~Owned_14071F050()
 {

@@ -15,7 +15,8 @@ extern void* g_0000000141EDAFC8;   // 0x0000000141EDAFC8
 extern void* g_0000000141EDB0C0;   // 0x0000000141EDB0C0
 extern void* g_0000000141EF6918;   // 0x0000000141EF6918
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 
 void sub_0000000140183680(void* pContext, void* pUnused, unsigned long long* pValue);   // 0x0000000140183680
 unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
@@ -71,7 +72,7 @@ bool sub_00000001401743A0(void* pUnused)
     if (pReceiver)
         pReceiver->Send(&tEvent);
     if (tEvent.pData)
-        reinterpret_cast<IAllocator_415AEB00*>(g_0000000141A87F18)->Free(tEvent.pData);
+        reinterpret_cast<IAllocator_415AEB00*>((char*)&g_0000000141A87F18)->Free(tEvent.pData);
     sub_00000001401768B0();
     return true;
 }

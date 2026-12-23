@@ -36,7 +36,8 @@ __forceinline void Fill(volatile Message_1401F6AC0* m, unsigned long long target
 }
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 void sub_00000001401F3160(Panel_1401F6AC0* pPanel, Message_1401F6AC0* pMessage);   // 0x00000001401F3160
 
 // Turns the confirm button of a controller into the imbue panel's Confirm message; other messages go to the base panel.
@@ -62,7 +63,7 @@ void sub_00000001401F6AC0(Panel_1401F6AC0* pThis, Message_1401F6AC0* pMessage)
                 if (m.data)
                 {
                     using Free = void (*)(void*, void*);
-                    auto a = reinterpret_cast<void***>(g_0000000141A87F18);
+                    auto a = reinterpret_cast<void***>((char*)&g_0000000141A87F18);
                     reinterpret_cast<Free>((*a)[4])(a, m.data);
                 }
                 if (g_0000000141EF6910)

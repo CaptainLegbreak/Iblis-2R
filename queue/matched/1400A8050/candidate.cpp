@@ -8,7 +8,6 @@ struct Range_00000001400A50B0
 };
 
 extern Range_00000001400A50B0* g_0000000141E119A8;   // 0x0000000141E119A8
-// iblis: differs this unit's own view of the types; same registers and sizes
 extern unsigned long long g_0000000141E119B0;   // 0x0000000141E119B0
 
 // 0x00000001400A8050

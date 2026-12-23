@@ -6,8 +6,9 @@ struct Allocator_14019C350
     virtual void Slot0();
     virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern const char g_00000001417208D0[];   // 0x00000001417208D0
+struct IAllocator_00000001415B6610;
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern void* const g_00000001417208D0[];   // 0x00000001417208D0
 void* Object_14066E350(void* pMemory, void* pFirst, void* pSecond);   // 0x000000014066E350
 
 struct InlineString16
@@ -44,7 +45,7 @@ struct Object_1401E79E0
 inline Object_1401E79E0* Construct_1401E79E0(Object_1401E79E0* pThis, void* pFirst, void* pSecond)
 {
     Object_14066E350(pThis, pFirst, pSecond);
-    pThis->pVtbl = g_00000001417208D0;
+    pThis->pVtbl = (const char*)g_00000001417208D0;
     pThis->p168 = 0;
     pThis->p170 = 0;
     new (pThis->aTexts) InlineString16[5];
@@ -66,6 +67,6 @@ inline Object_1401E79E0* Construct_1401E79E0(Object_1401E79E0* pThis, void* pFir
 // 0x00000001401E79E0
 Object_1401E79E0* sub_00000001401E79E0(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_14019C350*>(g_0000000141A87F18)->Alloc(0x2B0, 4);
+    void* pMemory = reinterpret_cast<Allocator_14019C350*>((char*)&g_0000000141A87F18)->Alloc(0x2B0, 4);
     return pMemory ? Construct_1401E79E0((Object_1401E79E0*)pMemory, pFirst, pSecond) : 0;
 }

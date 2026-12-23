@@ -5,7 +5,6 @@ int ITEMMODS_AddPropertyToItemStatList(unsigned char,void*,Unit*,Unit*,const Pro
 // iblis: differs source-proven property/unit views, same complete eleven-slot helper. Complete existing source/current-body audit proves incoming secondslot unconsumed, semantic identity not asserted.
 struct Tables{char gap[0x11f0];int count;};struct D2DataTablesSlotStrc{Tables*t;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141E14C40
-// iblis: differs same actual sixteen-byte data bank slot, consumed skills-count11F0 only.
 __forceinline int Count(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t->count;}
 // Full primary ItemMods.cpp2147, source-anchored actual ordinal9. Non-original physical ignored-slot carrier passes actual observed RDX low32 rolled-value bits; no original pointer meaning, no memory access, no omitted formal. Full2D1180 source and current incoming audit prove this slot unused.
 

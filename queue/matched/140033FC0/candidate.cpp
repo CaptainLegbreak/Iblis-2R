@@ -38,7 +38,6 @@ IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 void sub_00000001415B31C0();   // 0x00000001415B31C0
 
 extern sub_0000000140BC7BB0_Object g_0000000141E15450;   // 0x0000000141E15450
-// iblis: differs another unit only takes the object's address, as raw bytes; this unit builds every member
 
 // 0x0000000140033FC0
 int sub_0000000140033FC0()
