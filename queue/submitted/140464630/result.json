@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140464630",
+ "target": "SKILLS_SrvDo134_SiegeBeastStomp",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, D2OptionalAreaStrc::D2OptionalAreaStrc, D2AreaDamageStrc::D2AreaDamageStrc, UNITS_SetUnitFlag40, SKILLS_FindTargetsAtPosition, SKILLS_DamageArea"
+ ],
+ "functions_verified": [
+  "0x0000000140464630"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1b1",
+   "callee": "0x00000001403ACFE0",
+   "name": "sub_00000001403ACFE0",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x1b1",
+   "callee": "0x00000001403ACFE0",
+   "name": "sub_00000001403ACFE0",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "807aadd3ffb4d2bd03238d7688e95a2b8b68763a0a00c99c4b8f0eddc51a36b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:16:16",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 20:16:15Z",
+   "released": "2026-12-22 20:29:22Z",
+   "reason": "only the schedule around the call to 0x1403ACFE0 differs (+0x173..+0x1AD): arguments 8 and 9 are dropped by the link (in the table), and our dead stores move the four setups beside them. All other instructions are equal",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "SKILLS_SrvDo134_SiegeBeastStomp: ours is 562 bytes, the original is 561",
+   "best": true
+  }
+ ]
+}

@@ -46,9 +46,9 @@ struct D2SkillsTxt
     int dwAuraLenCalc;                      // 0x080
     int dwAuraRangeCalc;                    // 0x084
     char unk0x88[0x1A];
-    short nAuraTargetState;                 // 0x0A2
+    short wAuraTargetState;                 // 0x0A2
     char unk0xA4[0xF4];
-    int dwCalc198;                          // 0x198
+    int nConsumeChargeCalc;                          // 0x198
 };
 
 struct D2DataTablesStrc
@@ -89,17 +89,23 @@ struct WarSkillUse
     int nSkillId;                           // 0x04
     int nSkillLevel;                        // 0x08
     int nLength;                            // 0x0C
-    const D2SkillsTxt* pSkillsTxtRecord;    // 0x10
+    D2SkillsTxt* pSkillsTxtRecord;    // 0x10
 };
-const D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
 // iblis: differs the same object under the type this unit uses
-int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
+struct Object_1402019A0;
+int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-void sub_0000000140456710(D2GameStrc* pGame, D2UnitStrc* pCaster, D2UnitStrc* pTarget, WarSkillUse* pUse);   // 0x0000000140456710
-bool sub_00000001403ACF10(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x00000001403ACF10
+struct Charges_140456A10;
+void sub_0000000140456710(void* pGame, void* pCaster, D2UnitStrc* pTarget, Charges_140456A10* pUse);   // 0x0000000140456710
+struct Game;
+struct Object_1402019A0;
+struct Skill;
+bool sub_00000001403ACF10(Game* pGame, Object_1402019A0* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x00000001403ACF10
 int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001403B4750
-int sub_0000000140456A10(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140456A10
+struct Context_140456A10;
+int sub_0000000140456A10(Context_140456A10* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140456A10
 
 inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
@@ -119,6 +125,8 @@ inline void SKILLS_FindTargetsAtPosition(D2GameStrc* pGame, D2UnitStrc* pUnit, c
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = nX;
     tPosition.nY = nY;
+    // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
+    // passed isn't known, 0 and 1 are what the solved callers of the same helper use
     sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, dwFilter, pfCallback, pArgs, nFlags, 0, 1);
 }
 
@@ -129,26 +137,26 @@ int sub_0000000140456AB0(D2GameStrc* pGame, D2UnitStrc* pCaster, int nSkillId, i
     D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pCaster);
     if (!pTarget)
         return 0;
-    const D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
-    if (!pSkillsTxt || pSkillsTxt->nAuraTargetState < 0 || pSkillsTxt->nAuraTargetState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStateCount)
+    D2SkillsTxt* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    if (!pSkillsTxt || pSkillsTxt->wAuraTargetState < 0 || pSkillsTxt->wAuraTargetState >= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nStateCount)
         return 0;
     WarSkillUse use = {
-        sub_00000001402C1610(pGame->nItemsTxtVersion, pCaster, pSkillsTxt->dwCalc198, nSkillId, nSkillLevel),
+        sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pCaster), pSkillsTxt->nConsumeChargeCalc, nSkillId, nSkillLevel),
         nSkillId,
         nSkillLevel,
-        sub_00000001402C1610(pGame->nItemsTxtVersion, pCaster, pSkillsTxt->dwAuraLenCalc, nSkillId, nSkillLevel),
+        sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pCaster), pSkillsTxt->dwAuraLenCalc, nSkillId, nSkillLevel),
         pSkillsTxt,
     };
-    sub_0000000140456710(pGame, pCaster, pTarget, &use);
+    sub_0000000140456710(reinterpret_cast<void*>(pGame), reinterpret_cast<void*>(pCaster), pTarget, reinterpret_cast<Charges_140456A10*>(&use));
     --use.nCharges;
-    if (!sub_00000001403ACF10(pGame, pCaster, pSkillsTxt, nSkillId, nSkillLevel))
+    if (!sub_00000001403ACF10(reinterpret_cast<Game*>(pGame), reinterpret_cast<Object_1402019A0*>(pCaster), reinterpret_cast<Skill*>(pSkillsTxt), nSkillId, nSkillLevel))
     {
         int nX;
         int nY;
         if (!sub_00000001403B4750(pGame, pCaster, &nX, &nY))
             return 0;
-        const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, pCaster, pSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
-        SKILLS_FindTargetsAtPosition(pGame, pCaster, nX, nY, nRange, pSkillsTxt->dwAuraFilter, sub_0000000140456A10, &use, 0);
+        const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pCaster), pSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        SKILLS_FindTargetsAtPosition(pGame, pCaster, nX, nY, nRange, pSkillsTxt->dwAuraFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*, D2UnitStrc*)>(sub_0000000140456A10), &use, 0);
     }
     return 1;
 }

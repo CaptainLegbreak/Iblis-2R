@@ -123,10 +123,10 @@ struct D2UnitStrc
 {
     unsigned int dwUnitType;                // 0x00
     char unk0x04[0x8];
-    unsigned int dwAnimMode;                // 0x0C
+    unsigned int mode;                // 0x0C
     char unk0x10[0x114];
     unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlags2;                  // 0x128
+    unsigned int secondaryFlags;                  // 0x128
 };
 
 struct D2RoomPositionStrc
@@ -136,34 +136,43 @@ struct D2RoomPositionStrc
     int nY;                                 // 0x0C
 };
 
-const D2SkillsTxt* sub_000000014006CD90(unsigned char, int);   // 0x000000014006CD90
+struct Record_1401B7560;
+Record_1401B7560* sub_000000014006CD90(unsigned char, int);   // 0x000000014006CD90
 int sub_0000000140449750(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x0000000140449750
-int sub_00000001402C1610(unsigned char, D2UnitStrc*, unsigned int, int, int);   // 0x00000001402C1610
+struct Object_1402019A0;
+int sub_00000001402C1610(unsigned char, Object_1402019A0*, int, int, int);   // 0x00000001402C1610
 void sub_00000001403B5D90(D2UnitStrc*, D2DamageStrc*, int, int);   // 0x00000001403B5D90
-void RollElements(D2UnitStrc*, D2DamageStrc*, int, int);   // 0x00000001403B5C20
-bool sub_00000001403ACF10(D2GameStrc*, D2UnitStrc*, const D2SkillsTxt*, int, int);   // 0x00000001403ACF10
+struct Unit;
+struct Damage_1403B5C20;
+int RollElements(Unit*, Damage_1403B5C20*, int, int);   // 0x00000001403B5C20
+struct Game;
+struct Object_1402019A0;
+struct Skill;
+bool sub_00000001403ACF10(Game*, Object_1402019A0*, Skill*, int, int);   // 0x00000001403ACF10
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, DamageFinderCallback pfCallback, const D2WarlockDamagePayload* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
-int sub_0000000140449520(D2WarlockDamageContext*, D2UnitStrc*);   // 0x0000000140449520
+struct D2AuraCallbackStrc;
+void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, int(*pfCallback)(D2AuraCallbackStrc*,D2UnitStrc*), void* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
+struct D2AuraCallbackStrc;
+int sub_0000000140449520(D2AuraCallbackStrc*, D2UnitStrc*);   // 0x0000000140449520
 
 inline int UNITS_IsDead(D2UnitStrc* pUnit)
 {
-    if (pUnit->dwFlags & 0x10000)
+    if (!pUnit || pUnit->dwFlags & 0x10000)
         return 1;
     switch (pUnit->dwUnitType)
     {
     case 0:
-        return pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 17;
+        return pUnit->mode == 0 || pUnit->mode == 17;
     case 1:
-        return pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 12;
+        return pUnit->mode == 0 || pUnit->mode == 12;
     default:
-        if (pUnit->dwFlags2 & 0x4000000)
+        if (pUnit->secondaryFlags & 0x4000000)
             return 1;
         return 0;
     }
 }
 
-inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, DamageFinderCallback pCallback, const D2WarlockDamagePayload* pPayload, int nFlags, const char* szFile, int nLine)
+inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, DamageFinderCallback pCallback, D2WarlockDamagePayload* pPayload, int nFlags)
 {
     if (!pUnit)
         return;
@@ -171,13 +180,15 @@ inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, cons
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = nX;
     tPosition.nY = nY;
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pPayload, nFlags, 0, 1);
+    // the image stores neither of the last two arguments (the callee writes both slots before it reads them); what was
+    // passed isn't known, 0 and 1 are what the solved callers of the same helper use
+    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, reinterpret_cast<int(*)(D2AuraCallbackStrc*,D2UnitStrc*)>(pCallback), reinterpret_cast<void*>(pPayload), nFlags, 0, 1);
 }
 
 // 0x0000000140450C70
 int SKILLS_SrvDo053_ApplyAreaDamage(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    const D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nDataSet, nSkillId);
+    D2SkillsTxt* pSkillsTxtRecord = reinterpret_cast<D2SkillsTxt*>(sub_000000014006CD90(pGame->nDataSet, nSkillId));
     if (!pSkillsTxtRecord || UNITS_IsDead(pUnit))
     {
         return 0;
@@ -186,22 +197,22 @@ int SKILLS_SrvDo053_ApplyAreaDamage(D2GameStrc* pGame, D2UnitStrc* pUnit, int nS
     int nAuraRange = sub_0000000140449750(pGame, pUnit, nSkillId, nSkillLevel);
     if (!nAuraRange)
     {
-        nAuraRange = sub_00000001402C1610(pGame->nDataSet, pUnit, pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
+        nAuraRange = sub_00000001402C1610(pGame->nDataSet, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxtRecord->dwAuraRangeCalc, nSkillId, nSkillLevel);
     }
 
     D2DamageStrc damage{};
     damage.dwHitFlags = 2;
     sub_00000001403B5D90(pUnit, &damage, nSkillId, nSkillLevel);
-    RollElements(pUnit, &damage, nSkillId, nSkillLevel);
+    RollElements(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Damage_1403B5C20*>(&damage), nSkillId, nSkillLevel);
     if (pSkillsTxtRecord->nEffectParam)
     {
         damage.nEffectParam = pSkillsTxtRecord->nEffectParam;
     }
 
-    if (!sub_00000001403ACF10(pGame, pUnit, pSkillsTxtRecord, nSkillId, nSkillLevel))
+    if (!sub_00000001403ACF10(reinterpret_cast<Game*>(pGame), reinterpret_cast<Object_1402019A0*>(pUnit), reinterpret_cast<Skill*>(pSkillsTxtRecord), nSkillId, nSkillLevel))
     {
 
-        SKILLS_IterateAuraTargets(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxtRecord->dwAuraFilter, reinterpret_cast<DamageFinderCallback>(sub_0000000140449520), reinterpret_cast<const D2WarlockDamagePayload*>((const D2WarlockDamagePayload*)&damage), 0, "", 0);
+        SKILLS_IterateAuraTargets(pGame, pUnit, 0, 0, nAuraRange, pSkillsTxtRecord->dwAuraFilter, reinterpret_cast<DamageFinderCallback>(reinterpret_cast<int(*)(D2WarlockDamageContext*, D2UnitStrc*)>(sub_0000000140449520)), reinterpret_cast<D2WarlockDamagePayload*>(&damage), 0);
     }
 
     return 1;
