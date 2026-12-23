@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D4DFA0",
+ "target": "sub_0000000140D4DFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UI_CastWidget, MakeTabs"
+ ],
+ "functions_verified": [
+  "0x0000000140D4DFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "08b7481a8f2c42860ac082ad30ebdfa1bdd1c29793a2ebc3b8e432a84d521e8f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 02:23:29",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
