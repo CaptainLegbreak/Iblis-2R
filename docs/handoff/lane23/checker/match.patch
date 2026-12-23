@@ -1,0 +1,34 @@
+--- a/tools/match.py
++++ b/tools/match.py
+@@ -727,6 +727,31 @@
+                             '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in more)))
+                 except Mismatch as e7:
+                     problems.append('compiled without %d dropped stack argument(s): %s' % (len(recs), e7))
++    # a dropped register argument whose zero our compiler placed first: the unit is compiled once more with a neutral
++    # constant for it, which the same removal then takes out (reviewed table only, tools/standin.py)
++    if status == 'DIFF' and build == 'unit':
++        import ltcg, standin
++        try:
++            plain = ltcg.strip(unit_obj, unit_sym, c.marker_for, ltcg.table(False))[1]
++            o2, s2 = standin.attempt(src, unit_obj, unit_sym, c.marker_for, [r for r in plain if r['argument'] <= 4])
++        except stackargs.Refused as e:
++            o2 = None
++            problems.append('with a stand-in for the dropped arguments: not tried, %s' % e)
++        if o2 is not None:
++            c2 = Comparer(img, o2, defs, refs)
++            o3, recs3 = ltcg.strip(o2, s2, c2.marker_for, ltcg.table(False))
++            if o3 is not None:
++                c2 = Comparer(img, o3, defs, refs)
++                try:
++                    c2.reference(o3.symbols[s2['idx']], int(va, 16), 0, 'target')
++                    obj, c, ltcg_removed = o3, c2, ltcg_removed + recs3
++                    funcs = obj.functions()
++                    tsym = [obj.symbols[s2['idx']]]
++                    status, problems = 'EQUAL', []
++                    c.notes.append('  LTCG: removed %d dropped-argument setup(s), compiled with a stand-in constant: %s' % (len(recs3), ', '.join(
++                        '%s %s (arg %d of %s)' % (r['at'], r['removed'], r['argument'], r['name'] or r['callee']) for r in recs3)))
++                except Mismatch as e8:
++                    problems.append('with a stand-in for %d dropped argument(s): %s' % (len(recs3), e8))
+     # other marked definitions in the file are compared at their own addresses
+     for k, v in defs.items():
+         if va_key(v) == va:

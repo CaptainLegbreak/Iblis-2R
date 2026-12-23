@@ -1,0 +1,387 @@
+{
+"compile_charn_matchingpath": [
+1.0,
+0,
+{
+"byte_sequence_compare": "b",
+"char_has_othercase": "b"
+}
+],
+"fast_forward_first_char2_sse2": [
+1.0,
+0,
+{
+"sljit_emit_op1": "b"
+}
+],
+"check_hspace": [
+0.9655,
+54,
+{}
+],
+"compile_then_trap_matchingpath": [
+0.996,
+5,
+{}
+],
+"sljit_emit_op2": [
+0.9171,
+-16,
+{
+"emit_lea_binary": "n"
+}
+],
+"sljit_emit_op_flags": [
+0.6641,
+38,
+{
+"emit_mov": "n"
+}
+],
+"sljit_emit_enter": [
+0.4764,
+240,
+{}
+],
+"sljit_emit_return": [
+0.7522,
+-21,
+{}
+],
+"sljit_emit_fast_enter": [
+0.859,
+8,
+{}
+],
+"emit_mul": [
+1.0,
+0,
+{
+"emit_mov": "n"
+}
+],
+"emit_cmp_binary": [
+1.0,
+0,
+{}
+],
+"emit_shift_with_flags": [
+1.0,
+0,
+{}
+],
+"sljit_emit_cmov": [
+0.8023,
+48,
+{
+"emit_mov": "n"
+}
+],
+"sljit_get_local_base": [
+0.4549,
+87,
+{
+"emit_mov": "n",
+"emit_load_imm64": "n",
+"emit_lea_binary": "n"
+}
+],
+"detect_repeat": [
+1.0,
+0,
+{
+"bracketend": "f"
+}
+],
+"char_has_othercase": [
+0.988,
+0,
+{}
+],
+"char_get_othercase_bit": [
+0.9918,
+0,
+{}
+],
+"do_callout": [
+0.9254,
+-4,
+{}
+],
+"_pcre_ord2utf": [
+0.8525,
+16,
+{}
+],
+"fast_forward_newline": [
+0.9905,
+19,
+{
+"check_newlinechar": "n"
+}
+],
+"check_wordboundary": [
+0.9752,
+6,
+{
+"sljit_emit_fast_enter": "n",
+"sljit_emit_fast_return": "n"
+}
+],
+"mainloop_entry": [
+0.9923,
+0,
+{
+"check_newlinechar": "n"
+}
+],
+"compile_simple_assertion_matchingpath": [
+0.9664,
+12,
+{}
+],
+"fast_forward_first_char2": [
+0.9884,
+15,
+{}
+],
+"compile_xclass_matchingpath": [
+0.9959,
+144,
+{}
+],
+"compile_iterator_matchingpath": [
+1.0,
+0,
+{
+"char_has_othercase": "b",
+"get_iterator_parameters": "b"
+}
+],
+"add_to_class": [
+1.0,
+0,
+{}
+],
+"do_utf_caselesscmp": [
+0.8969,
+-4,
+{}
+],
+"_pcre_xclass": [
+0.6891,
+-4,
+{}
+],
+"match_ref": [
+0.9224,
+0,
+{}
+],
+"scan_prefix": [
+1.0,
+0,
+{
+"char_has_othercase": "b"
+}
+],
+"compile_recurse_matchingpath": [
+1.0,
+0,
+{
+"get_framesize": "b",
+"next_opcode": "b"
+}
+],
+"compile_assert_matchingpath": [
+0.9988,
+0,
+{
+"sljit_emit_op2": "b",
+"sljit_emit_label": "b",
+"get_framesize": "b",
+"compile_matchingpath": "b",
+"sljit_emit_op1": "b",
+"sljit_emit_cmp": "b",
+"ensure_abuf": "b",
+"sljit_emit_jump": "b",
+"compile_backtrackingpath": "b",
+"allocate_stack": "b",
+"init_frame": "b"
+}
+],
+"compile_bracket_matchingpath": [
+0.997,
+0,
+{
+"sljit_emit_op2": "b",
+"sljit_emit_label": "b",
+"get_framesize": "b",
+"compile_matchingpath": "b",
+"count_match": "b",
+"ensure_abuf": "b",
+"sljit_emit_op1": "b",
+"match_capture_common": "b",
+"sljit_emit_cmp": "b",
+"match_once_common": "b",
+"sljit_emit_jump": "b",
+"compile_assert_matchingpath": "b",
+"allocate_stack": "b",
+"init_frame": "b"
+}
+],
+"compile_bracketpos_matchingpath": [
+0.9949,
+0,
+{
+"init_frame": "b",
+"ensure_abuf": "b",
+"compile_backtrackingpath": "b",
+"sljit_emit_op2": "b",
+"flush_stubs": "b",
+"get_framesize": "b",
+"sljit_emit_cmp": "b",
+"sljit_emit_op1": "b",
+"compile_matchingpath": "b",
+"sljit_emit_label": "b",
+"sljit_emit_jump": "b",
+"allocate_stack": "b",
+"count_match": "b"
+}
+],
+"check_escape": [
+1.0,
+0,
+{
+"is_counted_repeat": "b"
+}
+],
+"set_private_data_ptrs": [
+1.0,
+0,
+{
+"get_class_iterator_size": "b",
+"next_opcode": "b"
+}
+],
+"compile_iterator_backtrackingpath": [
+1.0,
+0,
+{
+"get_iterator_parameters": "b"
+}
+],
+"get_iterator_parameters": [
+0.4619,
+-48,
+{}
+],
+"get_framesize": [
+1.0,
+0,
+{
+"next_opcode": "b"
+}
+],
+"find_firstassertedchar": [
+0.9764,
+0,
+{}
+],
+"set_table_bit": [
+1.0,
+0,
+{}
+],
+"set_type_bits": [
+0.8702,
+32,
+{}
+],
+"set_start_bits": [
+1.0,
+0,
+{}
+],
+"fast_forward_first_n_chars": [
+0.9892,
+0,
+{}
+],
+"detect_fast_fail": [
+0.6977,
+0,
+{}
+],
+"sljit_generate_code": [
+0.8343,
+-3,
+{}
+],
+"match": [
+0.8187,
+196,
+{}
+],
+"pcre_study": [
+0.7384,
+-7,
+{}
+],
+"expand_workspace": [
+0.6078,
+-1,
+{}
+],
+"compile_bracket_backtrackingpath": [
+1.0,
+0,
+{
+"add_label_addr": "f"
+}
+],
+"compile_recurse": [
+0.9469,
+6,
+{
+"sljit_emit_op2": "b",
+"sljit_emit_label": "b",
+"get_framesize": "b",
+"compile_matchingpath": "b",
+"count_match": "b",
+"sljit_emit_op1": "b",
+"sljit_emit_fast_return": "b",
+"ensure_abuf": "b",
+"get_private_data_copy_length": "b",
+"sljit_emit_jump": "b",
+"copy_private_data": "b",
+"compile_backtrackingpath": "b",
+"allocate_stack": "b",
+"init_frame": "b"
+}
+],
+"compile_char1_matchingpath": [
+0.9939,
+0,
+{
+"sljit_emit_op1": "b",
+"check_newlinechar": "b",
+"compile_xclass_matchingpath": "b",
+"read_char_range": "b",
+"char_get_othercase_bit": "b",
+"read_char8_type": "b",
+"sljit_emit_label": "b",
+"ensure_abuf": "b",
+"byte_sequence_compare": "b",
+"read_char7_type": "b",
+"check_class_ranges": "b",
+"detect_partial_match": "b",
+"sljit_emit_op2": "b",
+"char_has_othercase": "b",
+"check_partial": "b",
+"sljit_emit_jump": "b",
+"sljit_emit_cmp": "b",
+"check_str_end": "b"
+}
+]
+}

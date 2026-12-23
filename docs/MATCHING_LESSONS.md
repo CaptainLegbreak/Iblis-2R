@@ -4415,4 +4415,17 @@ Found on 0x140F8E960 (PopcornFX, 160 stack objects) and small test functions. It
 - **memset of a buffer's rest, memset of the next buffer, then the text and a stored 0**: a constructor that clears both arrays, `memcpy` of the text's length and `sz[n] = 0;` (0x140D35020).
 - **A std::function-like object whose vtable is stored last**: base members in the init list, the vtable in the constructor's body (0x140D35020).
 - **An event's hash compared after the call that makes it**: compute the hash first, then read the event (0x140D33CD0).
+## Published C libraries: what the link changed (2r-l23w, 2026-12-23)
+
+Found on PCRE 8.41 (60 functions equal with its source as published). Worth trying on every library, and the first three on game code too.
+
+- **Give an extern array its real size.** `extern const unsigned char table[];` and `table[8704]` compile differently: registers, loads and even the order of a loop. Three
+  functions went from 0.69 to 0.92 alike to equal by that alone. The size is in the library's source, or the distance to the next global in the image.
+- **A callee's body decides which registers survive the call.** When the original keeps a value in rcx, rdx or r8 to r11 over a call, copy the recorded body into the unit, marked and `noinline`. Usually one small leaf is enough
+  (`next_opcode`, `char_has_othercase`). A greedy search over "prototype, body, inlined" for each callee finds it in a minute (docs/handoff/lane23/pcre/climb.py).
+- **A small function of another file can be inlined** (`_pcre_ord2utf`), and a const of another file is folded. Put the body in as a plain static one, and the const as a define.
+- **One callee inlined at one call and kept at the others:** forced inline body for the one, the recorded `sub_` name for the rest (0x1412E9F00).
+- **Function pointers that the program never changes** (`pcre_malloc`) are folded into what they point to: call malloc's address directly.
+- **Macros with the same name defined twice** in one file: keep each definition where the file has it, or the wrong one is used silently as a function call.
+- **A marker needs a plain declarator:** `extern int (*p)(void);` and `extern T t[A][B];` aren't read. Name the function or row type in a typedef first.
 

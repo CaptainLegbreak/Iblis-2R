@@ -1,0 +1,73 @@
+--- a/tools/stackargs.py
++++ b/tools/stackargs.py
+@@ -12,7 +12,8 @@
+ - the parameter is a stack argument in the reviewed table, never one only ltcg_prove.py proved;
+ - the callee is only declared in the unit and called by its name: no body, no pointer to it, no default arguments, no
+   macro, and every list of the name has the same number of entries;
+-- the argument in the source is a constant or a plain variable, so nothing it would do is lost;
++- the argument in the source is a constant, a plain variable or a sum of those, so nothing it would do is lost;
++- a callee with a C name has a declaration that shows a plain return type, so no hidden pointer counts as an argument;
+ - for every call of that callee in the function, each later stack argument is one store in the same block, and moving
+   it up by 8 keeps its encoding's length.
+ The original also keeps the stack room of all the arguments, unused ones included, where our copy only makes room for the
+@@ -44,6 +45,17 @@
+ # an argument that does nothing when it isn't evaluated: a literal, a name, null, or a cast of one
+ PLAIN = re.compile(r'^(?:\(\s*[A-Za-z_][\w\s\*]*\)\s*)*[-~]?\s*\w(?:[\w\.]|->)*$')
+ 
++# the same for a sum, a difference or a product of such things: names, numbers and members, no call, assignment or ++/--
++SUM = re.compile(r'^(?:[\w\.\s]|->|\((?=[^()]*\))|\)|[+*](?!\+)|-(?!-))+$')
++
++
++def plain(arg):
++    return bool(PLAIN.match(arg)) or bool(SUM.match(arg)) and not re.search(r'\w\s*\(|\+\+|--', arg)
++
++
++# a C function's name doesn't say what it returns; its declaration does, and these use no hidden pointer
++C_RETURN = r'^[ \t]*(?:(?:extern|static)[ \t]+)?(?:void|(?:const[ \t]+)?(?:unsigned[ \t]+)?(?:char|short|int|long|long long)|[\w \t]+\*)[ \t]*\b%s\s*\('
++
+ 
+ class Refused(Exception):
+     pass
+@@ -111,7 +123,7 @@
+         else:
+             called += 1
+             for p in params:
+-                if not PLAIN.match(entries[p]):
++                if not plain(entries[p]):
+                     raise Refused('argument %d of %s is "%s": more than a constant or a name' % (p, name, entries[p]))
+         a, b = items[0][0], items[-1][1]
+         kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)
+@@ -467,7 +479,7 @@
+     return new, notes
+ 
+ 
+-def wanted(obj, fsym, marker_for):
++def wanted(obj, fsym, marker_for, text=''):
+     """{callee: (the name the unit calls it by, its reviewed dropped stack parameters)} for the callees `fsym` calls."""
+     rev = ltcg.reviewed()
+     out = {}
+@@ -480,7 +492,10 @@
+         name = undecorate_base(sym['name'])
+         # a member's `this` and a returned struct's hidden pointer count as arguments but aren't in the source's list
+         # (?A to ?D: plain, const, volatile, both); an extern "C" name doesn't say what is returned
+-        if '::' in name or not sym['name'].startswith('?') or re.search(r'@@Y.\?[ABCD][UVT]', sym['name']):
++        if re.match(r'\w+$', sym['name']):
++            if not re.search(C_RETURN % re.escape(name), blank(text), re.M):
++                raise Refused('the declaration of %s does not show a plain return type' % name)
++        elif '::' in name or not sym['name'].startswith('?') or re.search(r'@@Y.\?[ABCD][UVT]', sym['name']):
+             raise Refused("the source's list of %s may not count its arguments" % name)
+         if out.setdefault(callee, (name, sorted(params)))[0] != name:
+             raise Refused('two names for %s' % va_key(callee))
+@@ -491,10 +506,10 @@
+     """The object of the unit compiled without the dropped stack parameters of the callees `fsym` calls, their later stack
+     arguments moved back up, and one record per callee and parameter for the result: (obj, its symbol of the function,
+     records), or (None, None, []) when there is nothing to do."""
+-    todo = wanted(obj, fsym, marker_for)
++    text, counts = open(src, errors='replace').read(), {}
++    todo = wanted(obj, fsym, marker_for, text)
+     if not todo:
+         return None, None, []
+-    text, counts = open(src, errors='replace').read(), {}
+     for callee, (name, params) in todo.items():
+         text, counts[callee] = variant(text, name, params)
+     base = os.path.splitext(os.path.basename(src))[0]
