@@ -45,16 +45,18 @@ Point* PositionPhysical_140D096B0(Widget_140667CC0* widget, Point* result)
     {
         parent = widget->parent;
         D2UIRectStrc rect = Bounds(widget);
-        float rx = rect.tPosition.nX + x;
-        float ry = rect.tPosition.nY + y;
+        // non-original: the value held in a class of one member, which settles the registers
+        struct Value_rx_1_140667CC0 { float v; }; Value_rx_1_140667CC0 tValue_rx; tValue_rx.v = rect.tPosition.nX + x; float& rx = tValue_rx.v;
+        // non-original: the value held in a class of one member, which settles the registers
+        struct Value_ry_2_140667CC0 { float v; }; Value_ry_2_140667CC0 tValue_ry; tValue_ry.v = rect.tPosition.nY + y;
         x = rx;
-        y = ry;
+        y = tValue_ry.v;
         if (parent)
         {
             D2UIRectStrc outer = Bounds(parent);
             float scale = parent->scale;
             x = (outer.tSize.nX * widget->anchorX + rx) * scale;
-            y = (outer.tSize.nY * widget->anchorY + ry) * scale;
+            y = (outer.tSize.nY * widget->anchorY + tValue_ry.v) * scale;
         }
     }
     Point point;
