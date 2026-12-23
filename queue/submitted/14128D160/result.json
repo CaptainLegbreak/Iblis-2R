@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128D160",
+ "target": "Owner_14128D160::mutable_field1",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Field1_14128D160::List::List, Field1_14128D160::Field1_14128D160, Owner_14128D160::value_case, Owner_14128D160::has_field1, Owner_14128D160::set_has_field1, Owner_14128D160::clear_value"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014128D160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6ce8ab60cfe950b35cfa5eca25fb4d2afd1e8cb1bae0ce750bad0b105bab73e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:18:28",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:51:36Z",
+   "released": "2026-12-22 03:53:27Z",
+   "reason": "push-style prologue family; body matches; see NOTES.md",
+   "compiles": 4,
+   "distance": 1233,
+   "last_problem": "data $LN9+0x1d: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x14128d1b3",
+   "best": true
+  }
+ ]
+}

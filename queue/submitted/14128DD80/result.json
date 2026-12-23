@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014128DD80",
+ "target": "Owner_14128DD80::mutable_field7",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Field7_14128DD80::Field7_14128DD80, Owner_14128DD80::value_case, Owner_14128DD80::has_field7, Owner_14128DD80::set_has_field7, Owner_14128DD80::clear_value"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014128DD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9e48d12ab99c8fb3668631690473e0eeb6068b241b8e50709583dcfcb217d306",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:18:39",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 01:05:14Z",
+   "released": "2026-12-22 01:09:55Z",
+   "reason": "protobuf oneof mutable_ accessor (member 7, members 3-8 messages). candidate.cpp is 220 B and the code is equal; only the jump table differs: the original's entry for case 7 points at the delete block, ours at the default (MSVC knows the case can't be 7 after the has_ test; LTCG didn't use that)",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "data $LN18+0x1d: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x14128ddda"
+  }
+ ]
+}
