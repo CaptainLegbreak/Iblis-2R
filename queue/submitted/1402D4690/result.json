@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402D4690",
+ "target": "ITEMS_SetBonusStatList",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, ITEMS_GetItemQuality, ITEMS_IsMagSetRarUniCrfOrTmp, ITEMS_GetFileIndex, STATLIST_GetStatValue, STATLIST_SetState, STATLIST_FreeStatListIfOwned"
+ ],
+ "functions_verified": [
+  "0x00000001402D4690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x257",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "43e63597ad4b47e02224a0c3cf148c1caa3002ddfbec69999eed3075f9262020",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:54:18",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": []
+}
