@@ -1,0 +1,25 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412D6900",
+ "target": "match_ref",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412D6900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a008edb5a9f236c039e0205b2b06ba83f7fac5bdfaf7650f0be8c152f4edbbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:54:57",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
