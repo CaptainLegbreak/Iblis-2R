@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:59:19Z",
+  "released": "2026-12-23 10:12:18Z",
+  "reason": "one load early: the original reads the list's data (mov r8,[rsi], +0x1DE) before the store of the second rectangle, ours after it; everything else is equal (equivalent, filed)",
+  "compiles": 5,
+  "distance": 20,
+  "last_problem": "sub_0000000140CD4F80: 20 byte(s) differ, first at +0x1de: ours 48 8d 54 24 20 48 8b ce / original 4c 8b 06 48 8d 54 24 20",
+  "best": true
+ }
+]
