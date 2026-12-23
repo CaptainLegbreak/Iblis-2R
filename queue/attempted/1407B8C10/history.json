@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:39:50Z",
+  "released": "2026-12-23 22:26:40Z",
+  "reason": "logic complete; layout differs (four separate name comparisons in the original, ours merges them)",
+  "compiles": 27,
+  "distance": 1023,
+  "last_problem": "IsLess: ours is 271 bytes, the original is 304",
+  "best": true
+ }
+]
