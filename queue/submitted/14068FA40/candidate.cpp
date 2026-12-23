@@ -1,5 +1,7 @@
 // iblis: std:c++17
 // 0x000000014068FA40  move the pending objects into the ordered list, keeping it sorted by order
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 #include <new>
 struct IMemory_140690080
 {
@@ -94,11 +96,11 @@ struct Vector_140690080
 };
 
 struct Panel_140065CCD0;
-void sub_000000014065CCD0(Panel_140065CCD0* pPanel, bool bFlag);   // 0x000000014065CCD0
+void sub_000000014065CCD0(void*, bool);   // 0x000000014065CCD0
 struct UI
 {
     char unk0x00[0xD0];
-    Panel_140065CCD0* pPanelD0;                     // 0xD0
+    Panel_140065CCD0* group;                     // 0xD0
 };
 extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
 
@@ -122,6 +124,15 @@ void Owner_14068FA40::sub_000000014068FA40()
         Object_140690080* pObject = *pp;
         Item_140690080* pFirst = tItems.pData;
         Item_140690080* pLast = tItems.pData + tItems.nSize;
+        // non-original: a use that leaves no code; it only weighs the value for the register allocator
+        {
+            void* pNone;
+            if (nPending)
+                pNone = 0;
+            else
+                pNone = (void*)(nPending);
+            if (pNone) { _ReadWriteBarrier(); }
+        }
         while (pFirst != pLast)
         {
             Item_140690080* pMid = pFirst + (pLast - pFirst) / 2;
@@ -139,7 +150,7 @@ void Owner_14068FA40::sub_000000014068FA40()
     }
     if (nPending)
     {
-        sub_000000014065CCD0(g_0000000141EF6910->pPanelD0, true);
-        nPending = 0;
+        sub_000000014065CCD0(g_0000000141EF6910->group, true);
     }
+    nPending = 0;
 }

@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014068FA40",
+ "target": "Owner_14068FA40::sub_000000014068FA40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Item_140690080::Reset"
+ ],
+ "functions_verified": [
+  "0x000000014068FA40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ebd78937d99c363e36060ec17a8ebf3373753b3be617562fd01ab3a8693054b0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 00:46:00",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:13:13Z",
+   "released": "2026-12-22 12:30:15Z",
+   "reason": "Matches except the final pending-count test: ours loads [rbp+0x90] into rax and tests it, the original compares memory with 0 between the register restores. Tried size type (signed, volatile), != 0 / empty() / range forms. Insert uses InsertGap from 0x140690080 and an upper_bound bisect written as ternaries.",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Owner_14068FA40::sub_000000014068FA40: ours is 315 bytes, the original is 313",
+   "best": true
+  }
+ ]
+}
