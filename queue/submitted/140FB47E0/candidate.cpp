@@ -21,20 +21,36 @@ inline void* operator new(unsigned long long, void* pMemory) noexcept { return p
 
 struct MemberInfo;
 
+// A member's place in the class's list, -1 for none.
+struct Place
+{
+    int nValue;
+    Place() : nValue(-1) {}
+};
+
+// An array of pointers to members.
+struct MemberList
+{
+    void* pData;                        // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
+
+    MemberList() : pData(0), nSize(0), nCapacity(0) {}
+};
+
 // Describes one reflected class: its name, category, size and list of members.
 struct ClassInfo
 {
     const char* szName;                 // 0x00
     const char* szCategory;             // 0x08
-    long long n10;                      // 0x10
+    Place tTitle;                       // 0x10  the member shown as the title
+    Place tDescription;                 // 0x14  the member shown as the description
     int nSize;                          // 0x18
     int n1C;                            // 0x1C
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
+    MemberList tMembers;                // 0x20
+    MemberList tOther;                  // 0x30
 
-    ClassInfo() : szCategory("General"), n10(-1), n1C(0), p20(0), p28(0), p30(0), p38(0) {}
+    ClassInfo() : szCategory("General"), n1C(0) {}
 
     void AddMember(MemberInfo* pMember);   // 0x00000001407ECDB0
     void Finish(void* pObject);   // 0x00000001407ECE20
@@ -199,8 +215,8 @@ __forceinline MemberInfo* AddFirst(ClassInfo* pClass, const char* szName, void* 
 }
 
 void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
-void sub_0000000140FB57F0();   // 0x0000000140FB57F0
-void sub_0000000140FB57F0_Second();   // 0x0000000140FB57F0
+struct Obj;
+void sub_0000000140FB57F0(Obj*);   // 0x0000000140FB57F0
 int sub_0000000140FB57D0(char*);   // 0x0000000140FB57D0
 int sub_0000000140FB57E0(char*);   // 0x0000000140FB57E0
 void sub_0000000140FB5970();   // 0x0000000140FB5970
@@ -271,8 +287,8 @@ struct Settings
         tHandler38.pfnCall = 0;
         p48 = 0;
         n50 = 0;
-        szCaption = szCaptionIn;
         p60 = 0;
+        szCaption = szCaptionIn;
     }
 
     // Tells pfnCall of the changes; the object it is called on is none.
@@ -360,26 +376,30 @@ struct EntryArray
     unsigned int nCapacity;             // 0x0C
 
     EntryArray() : pData(0), nSize(0), nCapacity(0) {}
-    void PushBack(const Entry& tEntry)
+    // How much room to make for n elements.
+    static unsigned int Grown(unsigned int n)
     {
-        unsigned int nOld = nSize;
-        if (nOld >= nCapacity)
+        if (n == 0)
+            return n + 8;
+        return n + 8 + (n >> 1);
+    }
+    int PushBack(const Entry& tEntry)
+    {
+        unsigned int nIndex = nSize;
+        if (nIndex >= nCapacity)
         {
-            unsigned int nNeeded = nOld + 1;
-            unsigned int nNew;
-            if (!nNeeded)
-                nNew = nNeeded + 8;
-            else
-            {
-                nNew = nNeeded + 8 + (nNeeded >> 1);
-                if (nNew < nNeeded)
-                    return;
-            }
+            unsigned int nNeeded = nIndex + 1;
+            unsigned int nNew = Grown(nNeeded);
+            if (nNew < nNeeded)
+                return -1;
             if (!sub_0000000140816520((Array_140816520*)this, nNew))
-                return;
+                return -1;
         }
-        nSize = nOld + 1;
-        new (&pData[nOld]) Entry(tEntry);
+        nSize = nIndex + 1;
+        void* pSlot = &pData[nIndex];
+        if (pSlot)
+            new (pSlot) Entry(tEntry);
+        return nIndex;
     }
     __forceinline ~EntryArray()
     {
@@ -395,7 +415,7 @@ struct EntryArray
 };
 
 // The settings of an on/off member: also whether it is read only, hidden or transposed.
-struct alignas(16) SwitchSettings : Settings
+struct SwitchSettings : Settings
 {
     bool aFlags[3];                     // 0x68
     EntryArray tEntries;                // 0x70
@@ -417,7 +437,7 @@ struct alignas(16) SwitchSettings : Settings
 };
 
 // The settings of a number member: its smallest and largest value and the step an editor changes it by.
-struct alignas(16) IntSettings : Settings
+struct IntSettings : Settings
 {
     int aLimits[3];                   // 0x68
     EntryArray tEntries;                // 0x78
@@ -429,6 +449,32 @@ struct alignas(16) IntSettings : Settings
     }
     IntSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
     IntSettings(const IntSettings& tOther);   // 0x0000000140F075D0
+
+    // Joins other settings of the same kind with these.
+    __forceinline void Join(const IntSettings& tOther)
+    {
+        unsigned int nCount = tOther.tEntries.nSize;
+        if (nCount)
+        {
+            EntryArray& tMine = tEntries;
+            unsigned int nTotal = tMine.nSize + nCount;
+            if (nTotal > tMine.nCapacity)
+                sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+            for (unsigned int i = 0; i < nCount; ++i)
+            {
+                const Entry& tFrom = tOther.tEntries.pData[i];
+                Entry tEntry(tFrom.szName, tFrom.nValue);
+                tMine.PushBack(tEntry);
+            }
+        }
+        if (tOther.nFlags & 4)
+            aLimits[2] = tOther.aLimits[2];
+        if (tOther.nFlags & 1)
+            aLimits[0] = tOther.aLimits[0];
+        if (tOther.nFlags & 2)
+            aLimits[1] = tOther.aLimits[1];
+        sub_00000001407EED70((Settings_1407EED70*)this, (const Settings_1407EED70*)&tOther);
+    }
 
     // These settings joined with others, as a new object.
     IntSettings With(const Settings& tOther) const
@@ -444,56 +490,11 @@ struct alignas(16) IntSettings : Settings
         return tResult;
     }
 
-    // Adds a name for one value.
-    void PushName(const Entry& tEntry)
-    {
-        unsigned int nOld = tEntries.nSize;
-        int nRoom = 1;
-        if (nOld >= tEntries.nCapacity)
-            nRoom = Reserve(nOld + 1);
-        if (nRoom)
-        {
-            tEntries.nSize = nOld + 1;
-            new (&tEntries.pData[nOld]) Entry(tEntry);
-        }
-    }
-    int Reserve(unsigned int nNeeded)
-    {
-        unsigned int nNew;
-        if (!nNeeded)
-            nNew = nNeeded + 8;
-        else
-        {
-            nNew = nNeeded + 8 + (nNeeded >> 1);
-            if (nNew < nNeeded)
-                return 0;
-        }
-        return sub_0000000140816520((Array_140816520*)&tEntries, nNew);
-    }
 };
 
 __forceinline MemberInfo* MemberInfo::ApplyHere(const IntSettings& tOther)
 {
-    IntSettings* pOwn = (IntSettings*)((char*)this + 0x40);
-    unsigned int nCount = tOther.tEntries.nSize;
-    if (nCount)
-    {
-        unsigned int nTotal = pOwn->tEntries.nSize + nCount;
-        if (nTotal > pOwn->tEntries.nCapacity)
-            sub_0000000140816520((Array_140816520*)&pOwn->tEntries, nTotal);
-        for (unsigned int i = 0; i < nCount; ++i)
-        {
-            Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);
-            pOwn->PushName(tEntry);
-        }
-    }
-    if (tOther.nFlags & 4)
-        pOwn->aLimits[2] = tOther.aLimits[2];
-    if (tOther.nFlags & 1)
-        pOwn->aLimits[0] = tOther.aLimits[0];
-    if (tOther.nFlags & 2)
-        pOwn->aLimits[1] = tOther.aLimits[1];
-    sub_00000001407EED70((Settings_1407EED70*)pOwn, (const Settings_1407EED70*)&tOther);
+    ((IntSettings*)((char*)this + 0x40))->Join(tOther);
     return this;
 }
 
@@ -506,7 +507,7 @@ ClassInfo* sub_0000000140FB47E0(char* pObject)
     pClass->nSize = 0x180;
     pClass->szCategory = "Text";
     AddFirst<IntMember>(pClass, "DataSource", pObject + 0x144)
-        ->ApplyHere(IntSettings(2, 0).With(IntSettings("Inline", 0)).With(IntSettings("External", 1)).With(Settings((void*)sub_0000000140FB57F0_Second)).With(Settings("Specifies where the sampler fetches the text data<ul><li><c>Inline</c>: text is specified directly in the sampler properties</li><li><c>External</c>: sampler will load an external text file</li></ul>")))
+        ->ApplyHere(IntSettings(2, 0).With(IntSettings("Inline", 0)).With(IntSettings("External", 1)).With(Settings((void*)sub_0000000140FB57F0)).With(Settings("Specifies where the sampler fetches the text data<ul><li><c>Inline</c>: text is specified directly in the sampler properties</li><li><c>External</c>: sampler will load an external text file</li></ul>")))
         ->Add<StringMember>("InlineText", pObject + 0x148)
         ->Apply(Settings((void*)sub_0000000140FB57F0).With(Settings((Handler38*)sub_0000000140FB57D0)).With(Settings("Text to be sampled")))
         ->Add<StringMember>("ExternalResource", pObject + 0x150)
