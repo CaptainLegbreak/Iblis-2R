@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 04:52:24Z",
+  "released": "2026-12-23 05:22:06Z",
+  "reason": "Logic complete: a block of 16 bytes a pixel, four pixels a step (unpack, convert, times 1/255 from the constant global 0x1416CEB60, red and blue exchanged with shufps 0xC6), then one pixel a step without the exchange. The image has neither loop unrolled (465 bytes); ours unrolls both four times however they are written (while, for, end pointer, C++ structs), 780 to 1276 bytes. The one-pixel step builds its vector by movss and shufps 0xE1, 0xC6, 0x27, 0x39, as Make() in this source does; _mm_setr_ps gives unpcklps. A reason for the compiler not to unroll should bring it close.",
+  "compiles": 13,
+  "distance": 1315,
+  "last_problem": "sub_00000001410BFDF0: ours is 870 bytes, the original is 465",
+  "best": true
+ }
+]
