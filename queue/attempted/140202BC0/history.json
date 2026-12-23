@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:01:18Z",
+  "released": "2026-12-23 22:05:59Z",
+  "reason": "register only (equivalent filed): min sum lands in ecx, original eax (lea eax,[r8+rdx]; mov [rdi],eax). Best source keeps nMax in a one-member struct; automut depth 2 found nothing better.",
+  "compiles": 21,
+  "distance": 2,
+  "last_problem": "sub_0000000140202BC0: 2 byte(s) differ, first at +0x14b: ours 0c 10 89 0f 41 81 fa 00 / original 04 10 89 07 41 81 fa 00",
+  "best": true
+ }
+]
