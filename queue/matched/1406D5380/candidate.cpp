@@ -9,7 +9,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 struct Element_1406D5380
@@ -72,10 +72,10 @@ Array_1406D5380& Array_1406D5380::operator=(const Array_1406D5380& tOther)
         {
             if (!bNotOwned)
             {
-                ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pData);
+                (&g_0000000141A87F18)->Free(pData);
                 pData = nullptr;
             }
-            Element_1406D5380* pNew = (Element_1406D5380*)((IAllocator_00000001415B6610*)g_0000000141A87F18)->Allocate(tOther.nSize * sizeof(Element_1406D5380), 8);
+            Element_1406D5380* pNew = (Element_1406D5380*)(&g_0000000141A87F18)->Allocate(tOther.nSize * sizeof(Element_1406D5380), 8);
             ConstructRange(tOther.pData, tOther.pData + tOther.nSize, pNew);
             nSize = tOther.nSize;
             nCapacity = tOther.nSize;

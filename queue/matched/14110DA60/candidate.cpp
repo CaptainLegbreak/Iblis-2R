@@ -2,7 +2,7 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 #pragma intrinsic(memset)
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-extern const char g_00000001417CE390[];   // 0x00000001417CE390
+extern void* g_00000001417CE390[];   // 0x00000001417CE390
 // iblis: differs this unit declares it on its own view of the same types
 extern void* g_00000001417BEDD8[];   // 0x00000001417BEDD8
 
@@ -55,7 +55,7 @@ __forceinline void CopyBound_14110DA60(Bound_14110DA60* pTo, const Bound_14110DA
     memset(&pObject->has_bits, 0, sizeof(pObject->has_bits));
     pObject->MergeFrom(pFrom->tObject);
     Message_000000014119D330* pValue = &pTo->tValue;
-    pValue->pVtable = (void**)g_00000001417CE390;
+    pValue->pVtable = g_00000001417CE390;
     pValue->internal_metadata = nullptr;
     // non-original: volatile store, keeps the original order of the statements around it
     *(decltype(pValue->p10) volatile*)&pValue->p10 = nullptr;

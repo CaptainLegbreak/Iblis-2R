@@ -79,7 +79,7 @@ struct Payload_1413832F0
 extern void* g_000000014180CB20[];   // 0x000000014180CB20
 extern void* g_000000014180CBB0[];   // 0x000000014180CBB0
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_000000014180CAF0[];   // 0x000000014180CAF0
+extern void* g_000000014180CAF0[];   // 0x000000014180CAF0
 // iblis: differs it is a function object table, an array of function pointers
 
 // The function object that calls the caller's handler.
@@ -98,7 +98,7 @@ struct HandlerCallable_1413B5280 : CallableBase_1413B5280
 {
     Handler_1413B5280 tFunction;            // 0x08
 
-    __forceinline HandlerCallable_1413B5280(const Handler_1413B5280& other) : tFunction(other) { pVtbl = (void**)g_000000014180CAF0; }
+    __forceinline HandlerCallable_1413B5280(const Handler_1413B5280& other) : tFunction(other) { pVtbl = g_000000014180CAF0; }
 };
 
 struct NewPayload_1413B5280 : Payload_1413832F0

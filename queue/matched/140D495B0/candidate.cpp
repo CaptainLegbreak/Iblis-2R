@@ -18,10 +18,9 @@ struct Node_140D495B0
     unsigned char nKind;                    // 0x38
 };
 
-struct Node_140D46520;
-extern Node_140D46520 g_0000000141D23BF8;   // 0x0000000141D23BF8
+extern Node_140D495B0* g_0000000141D23BF8;   // 0x0000000141D23BF8
 // iblis: differs the tree's head, whose first word is the root
-extern void* g_0000000141D23C20;   // 0x0000000141D23C20
+extern Key_140D495B0 g_0000000141D23C20;   // 0x0000000141D23C20
 // iblis: differs the name being looked up, text then length
 
 inline int CompareText_140D495B0(const char* pA, unsigned long long nA, const char* pB, unsigned long long nB)
@@ -40,13 +39,13 @@ inline int CompareText_140D495B0(const char* pA, unsigned long long nA, const ch
 // 0x0000000140D495B0
 int sub_0000000140D495B0()
 {
-    unsigned long long nLength = (*(Key_140D495B0*)&g_0000000141D23C20).nLength;
+    unsigned long long nLength = g_0000000141D23C20.nLength;
     if (!nLength)
         return 8;
     Node_140D495B0* pHead = (Node_140D495B0*)&g_0000000141D23BF8;
     Node_140D495B0* pFound = pHead;
-    const char* pText = (*(Key_140D495B0*)&g_0000000141D23C20).pText;
-    for (Node_140D495B0* pNode = (*(Node_140D495B0**)&g_0000000141D23BF8); pNode;)
+    const char* pText = g_0000000141D23C20.pText;
+    for (Node_140D495B0* pNode = g_0000000141D23BF8; pNode;)
     {
         if (CompareText_140D495B0(pNode->tKey.pText, pNode->tKey.nLength, pText, nLength) >= 0)
         {

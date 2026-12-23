@@ -30,7 +30,7 @@ inline IAllocator* GetAllocator()
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417CFA28[];   // 0x00000001417CFA28
+extern void* g_00000001417CFA28[];   // 0x00000001417CFA28
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
@@ -46,7 +46,7 @@ struct Msg_141273890
     void* p20;                        // 0x20
     void* p28;                          // 0x28
 
-    Msg_141273890() : pVtbl((void**)g_00000001417CFA28), pMetadata(0)
+    Msg_141273890() : pVtbl(g_00000001417CFA28), pMetadata(0)
     {
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

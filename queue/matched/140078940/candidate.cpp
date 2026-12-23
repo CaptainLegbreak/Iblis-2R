@@ -11,17 +11,17 @@ struct Table_140078940
 void sub_00000001415AD8E0();   // 0x00000001415AD8E0
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
-extern char g_0000000141F71BE8[];   // 0x0000000141F71BE8
+extern Table_140078940 g_0000000141F71BE8;   // 0x0000000141F71BE8
 // iblis: differs the table object itself; the destructor unit only needs its address
 
 struct Initializer_0000000140078940
 {
     Initializer_0000000140078940()
     {
-        (*(Table_140078940*)g_0000000141F71BE8).fScale = 1.0f;
-        (*(Table_140078940*)g_0000000141F71BE8).pSecond = 0;
-        (*(Table_140078940*)g_0000000141F71BE8).pFirst = 0;
-        (*(Table_140078940*)g_0000000141F71BE8).nGrowBy = 8;
+        g_0000000141F71BE8.fScale = 1.0f;
+        g_0000000141F71BE8.pSecond = 0;
+        g_0000000141F71BE8.pFirst = 0;
+        g_0000000141F71BE8.nGrowBy = 8;
         atexit(sub_00000001415AD8E0);
     }
 };
@@ -31,5 +31,5 @@ struct Initializer_0000000140078940
 Table_140078940* sub_0000000140078940()
 {
     static Initializer_0000000140078940 s_tInit;
-    return ((Table_140078940*)g_0000000141F71BE8);
+    return &g_0000000141F71BE8;
 }

@@ -117,7 +117,7 @@ union Tagged14005F1C0
 };
 void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
 extern void* g_00000001417F7A20[];   // 0x00000001417F7A20
-extern void* g_0000000141EBD590;   // 0x0000000141EBD590
+extern Shared_1413200F0 g_0000000141EBD590;   // 0x0000000141EBD590
 // iblis: differs the variable this function fills is a whole shared pointer, 16 bytes
 
 // The variable's registration, run once a registry exists.
@@ -180,7 +180,7 @@ struct Registries_1413200F0
 void Registries_1413200F0::sub_00000001413200F0(const Key_141324E30& tName, const Key_141324E30& tHelp, bool /*bUnused*/, int nFlags)
 {
     const bool bValue = true;
-    Shared_1413200F0& tOut = (*(Shared_1413200F0*)&g_0000000141EBD590);
+    Shared_1413200F0& tOut = g_0000000141EBD590;
     if (!Empty())
     {
         Back()->sub_0000000141321DC0(tName, tHelp, true, nFlags, tOut);

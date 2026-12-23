@@ -119,7 +119,7 @@ struct ClassMap
         return pNode;
     }
 };
-extern void* g_0000000141DEA130;   // 0x0000000141DEA130
+extern ClassMap* g_0000000141DEA130;   // 0x0000000141DEA130
 // iblis: differs the class map 0x1407EF9E0 hands on as a plain pointer
 
 RegisteredClass* sub_00000001407EFBA0(ClassMap* pMap, const char* const& szName, const RegisteredClass& tInfo);   // 0x00000001407EFBA0
@@ -152,10 +152,10 @@ void sub_00000001407EEE50(void* pObject);   // 0x00000001407EEE50
 inline RegisteredClass* RegisterClass(const char* szName, const void* pfnCreate, const void* pfnConstruct, int nSize)
 {
     const char* szText = szName;
-    ClassNode* pNode = ((ClassMap*)g_0000000141DEA130)->FindNode(szName);
+    ClassNode* pNode = g_0000000141DEA130->FindNode(szName);
     if (pNode && pNode->GetInfo())
         return nullptr;
-    return sub_00000001407EFBA0((ClassMap*)g_0000000141DEA130, szName, RegisteredClass(szText, pfnCreate, pfnConstruct, nSize));
+    return sub_00000001407EFBA0(g_0000000141DEA130, szName, RegisteredClass(szText, pfnCreate, pfnConstruct, nSize));
 }
 
 inline void BeginTracking(RegisteredClass* pInfo)

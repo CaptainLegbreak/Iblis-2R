@@ -29,7 +29,7 @@ inline IAllocator* GetAllocator()
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417F1B20[];   // 0x00000001417F1B20
+extern void* g_00000001417F1B20[];   // 0x00000001417F1B20
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
@@ -46,7 +46,7 @@ struct Msg_1412A7250
     ProtoString_1413B9650* pThird;      // 0x28
     void* p30;                          // 0x30
 
-    Msg_1412A7250() : pVtbl((void**)g_00000001417F1B20), pMetadata(0)
+    Msg_1412A7250() : pVtbl(g_00000001417F1B20), pMetadata(0)
     {
         sub_0000000140713320();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;

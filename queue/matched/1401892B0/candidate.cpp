@@ -9,7 +9,7 @@ public:
     virtual void Free(void* pMemory);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern const char g_000000014171E080[];   // 0x000000014171E080
+extern void* const g_000000014171E080[];   // 0x000000014171E080
 // iblis: differs the class's virtual table, not text
 extern bool g_0000000141EDADCC;   // 0x0000000141EDADCC
 extern unsigned char g_0000000141EDADCD;   // 0x0000000141EDADCD
@@ -70,7 +70,7 @@ struct Object_1401892B0 : Widget_14066E3D0
 
     ~Object_1401892B0()
     {
-        pVtbl = (void* const*)g_000000014171E080;
+        pVtbl = g_000000014171E080;
         if (bOpen)
         {
             static Initializer_1401892B0 s_tInit;

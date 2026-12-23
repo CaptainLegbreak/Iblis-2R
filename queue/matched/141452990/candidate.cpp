@@ -1,6 +1,6 @@
 // Copy-constructs an object: root vtable and the name, the base vtable, a copy of the member at +0x10, then the
 // derived vtable.
-extern char g_0000000141754148[];   // 0x0000000141754148
+extern void* g_0000000141754148[];   // 0x0000000141754148
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 extern void* g_0000000141813648[];   // 0x0000000141813648
 extern void* g_0000000141814340[];   // 0x0000000141814340
@@ -18,7 +18,7 @@ struct sub_0000000141452990_Object
 // 0x0000000141452990
 sub_0000000141452990_Object* sub_0000000141452990(sub_0000000141452990_Object* pThis, const sub_0000000141452990_Object* pSource)
 {
-    pThis->pVtbl = (void**)g_0000000141754148;
+    pThis->pVtbl = g_0000000141754148;
     pThis->pName = pSource->pName;
     pThis->pVtbl = g_0000000141813648;
     sub_0000000140BC12E0(pThis->tMember, pSource->tMember);

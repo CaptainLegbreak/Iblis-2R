@@ -39,7 +39,7 @@ struct Message_141E0FE90
     virtual void* DeletingDestructor(unsigned int nFlags);
     static Message_141E0FE90* default_instance_;   // 0x0000000141E0FE90
 };
-extern void* g_0000000141E0FE98;   // 0x0000000141E0FE98
+extern Message_14120D3D0* g_0000000141E0FE98;   // 0x0000000141E0FE98
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 struct Message_141E0FEA0
 {
@@ -66,16 +66,16 @@ struct Message_141E0FEC0
     virtual void* DeletingDestructor(unsigned int nFlags);
     static Message_141E0FEC0* default_instance_;   // 0x0000000141E0FEC0
 };
-extern void* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
+extern Message_14120D3D0* g_0000000141E0FEC8;   // 0x0000000141E0FEC8
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
-extern void* g_0000000141E0FED0;   // 0x0000000141E0FED0
+extern Message_14120D3D0* g_0000000141E0FED0;   // 0x0000000141E0FED0
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 struct Message_141E0FED8
 {
     virtual void* DeletingDestructor(unsigned int nFlags);
     static Message_141E0FED8* default_instance_;   // 0x0000000141E0FED8
 };
-extern void* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
+extern Message_14120D3D0* g_0000000141E0FEE0;   // 0x0000000141E0FEE0
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 struct Message_141E0FEE8
 {
@@ -92,7 +92,7 @@ struct Message_141E0FEF8
     virtual void* DeletingDestructor(unsigned int nFlags);
     static Message_141E0FEF8* default_instance_;   // 0x0000000141E0FEF8
 };
-extern void* g_0000000141E0FF00;   // 0x0000000141E0FF00
+extern Message_14120D3D0* g_0000000141E0FF00;   // 0x0000000141E0FF00
 // iblis: differs each default instance is deleted through its virtual destructor, whatever its message type
 struct Message_141E0FF08
 {
@@ -208,12 +208,12 @@ void sub_000000014120D3D0()
         Message_141E0FF18::default_instance_->DeletingDestructor(1);
     if (g_0000000141F66FA8)
         g_0000000141F66FA8->DeletingDestructor(1);
-    if ((Message_14120D3D0*)g_0000000141E0FED0)
-        ((Message_14120D3D0*)g_0000000141E0FED0)->DeletingDestructor(1);
+    if (g_0000000141E0FED0)
+        g_0000000141E0FED0->DeletingDestructor(1);
     if (g_0000000141F66FF8)
         g_0000000141F66FF8->DeletingDestructor(1);
-    if ((Message_14120D3D0*)g_0000000141E0FEE0)
-        ((Message_14120D3D0*)g_0000000141E0FEE0)->DeletingDestructor(1);
+    if (g_0000000141E0FEE0)
+        g_0000000141E0FEE0->DeletingDestructor(1);
     if (g_0000000141F67090)
         g_0000000141F67090->DeletingDestructor(1);
     if (Message_141E0FEE8::default_instance_)
@@ -228,8 +228,8 @@ void sub_000000014120D3D0()
         Message_141E0FE68::default_instance_->DeletingDestructor(1);
     if (g_0000000141F670C8)
         g_0000000141F670C8->DeletingDestructor(1);
-    if ((Message_14120D3D0*)g_0000000141E0FF00)
-        ((Message_14120D3D0*)g_0000000141E0FF00)->DeletingDestructor(1);
+    if (g_0000000141E0FF00)
+        g_0000000141E0FF00->DeletingDestructor(1);
     if (g_0000000141F670D0)
         g_0000000141F670D0->DeletingDestructor(1);
     if (Message_141E0FEB8::default_instance_)
@@ -244,8 +244,8 @@ void sub_000000014120D3D0()
         Message_141E0FF20::default_instance_->DeletingDestructor(1);
     if (g_0000000141F67110)
         g_0000000141F67110->DeletingDestructor(1);
-    if ((Message_14120D3D0*)g_0000000141E0FE98)
-        ((Message_14120D3D0*)g_0000000141E0FE98)->DeletingDestructor(1);
+    if (g_0000000141E0FE98)
+        g_0000000141E0FE98->DeletingDestructor(1);
     if (g_0000000141F67118)
         g_0000000141F67118->DeletingDestructor(1);
     if (Message_141E0FE90::default_instance_)
@@ -276,8 +276,8 @@ void sub_000000014120D3D0()
         Message_141E0FEA0::default_instance_->DeletingDestructor(1);
     if (g_0000000141F670E0)
         g_0000000141F670E0->DeletingDestructor(1);
-    if ((Message_14120D3D0*)g_0000000141E0FEC8)
-        ((Message_14120D3D0*)g_0000000141E0FEC8)->DeletingDestructor(1);
+    if (g_0000000141E0FEC8)
+        g_0000000141E0FEC8->DeletingDestructor(1);
     if (g_0000000141F670E8)
         g_0000000141F670E8->DeletingDestructor(1);
     if (Message_141E0FE78::default_instance_)

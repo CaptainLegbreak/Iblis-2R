@@ -46,7 +46,7 @@ struct Key_140D495B0
     const char* pText;
     unsigned long long nLength;
 };
-extern void* g_0000000141D23C20;   // 0x0000000141D23C20
+extern Key_140D495B0 g_0000000141D23C20;   // 0x0000000141D23C20
 // iblis: differs the name being looked up, text then length
 void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
 
@@ -106,12 +106,12 @@ void sub_0000000140D4CC00(Owner_140D4CE10* pSlot)
     sub_0000000140D4CE70(pSlot, 0);
     bool bSelected;
     {
-        Name_140D4CC00 tSelected((*(Key_140D495B0*)&g_0000000141D23C20).pText, (*(Key_140D495B0*)&g_0000000141D23C20).nLength);
+        Name_140D4CC00 tSelected(g_0000000141D23C20.pText, g_0000000141D23C20.nLength);
         bSelected = tSelected.nSize != 0;
     }
     if (bSelected)
     {
-        Name_140D4CC00 tSelected((*(Key_140D495B0*)&g_0000000141D23C20).pText, (*(Key_140D495B0*)&g_0000000141D23C20).nLength);
+        Name_140D4CC00 tSelected(g_0000000141D23C20.pText, g_0000000141D23C20.nLength);
         if (CompareText_140D4CC00(tSelected.pData, tSelected.nSize, pSlot->szName, pSlot->nNameLength) == 0)
         {
             sub_0000000140D4CE70(pSlot, 2);

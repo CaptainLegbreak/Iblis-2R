@@ -19,7 +19,7 @@ inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
     return pWhere;
 }
 extern void* g_0000000141717548[];   // 0x0000000141717548
-extern char g_00000001417FEE90[];   // 0x00000001417FEE90
+extern void* g_00000001417FEE90[];   // 0x00000001417FEE90
 // iblis: differs legacy source spelling; ABI-identical to the verified type
 
 struct Bound_14136C4C0
@@ -53,6 +53,6 @@ Event14136C4C0* sub_000000014136C4C0(Event14136C4C0* pEvent, const Bound_14136C4
 {
     pEvent->pVTable = g_0000000141717548;
     CopyBound_14136C4C0(&pEvent->tBound, pSource);
-    pEvent->pVTable = (void**)g_00000001417FEE90;
+    pEvent->pVTable = g_00000001417FEE90;
     return pEvent;
 }

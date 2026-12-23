@@ -88,7 +88,7 @@ struct Repeated_141225C60
     __forceinline Repeated_141225C60() : ppData(0), nSize(0), nAllocated(0), nTotal(0) {}
     __forceinline ~Repeated_141225C60() { sub_0000000140724520((Array_140724520*)this); }
 };
-extern void* g_00000001417E0F18[];   // 0x00000001417E0F18
+extern const char g_00000001417E0F18[];   // 0x00000001417E0F18
 // The reply (a generated protobuf message), empty when there is none.
 struct Response_141225C60
 {
@@ -98,12 +98,12 @@ struct Response_141225C60
     int nCachedSize;                        // 0x14
     Repeated_141225C60 aItems;                      // 0x18
 
-    __forceinline Response_141225C60() : pVtbl((const char*)g_00000001417E0F18)
+    __forceinline Response_141225C60() : pVtbl(g_00000001417E0F18)
     {
         nCachedSize = 0;
         aHasBits[0] = 0;
     }
-    __forceinline ~Response_141225C60() { pVtbl = (const char*)g_00000001417E0F18; }
+    __forceinline ~Response_141225C60() { pVtbl = g_00000001417E0F18; }
 };
 
 struct PayloadInfo_141225C60
@@ -269,7 +269,7 @@ struct IConnection_141225C60
 };
 struct IMessage_141225C60;
 
-extern const char g_00000001417EA208[];   // 0x00000001417EA208
+extern void* g_00000001417EA208[];   // 0x00000001417EA208
 // iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
@@ -300,7 +300,7 @@ struct Message_14126D680
     RepeatedField_141225C60 tField90;               // 0x90
     char unk0xA8[0x28];
 
-    __forceinline Message_14126D680() : pVtbl((void**)g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
+    __forceinline Message_14126D680() : pVtbl(g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
     ~Message_14126D680();   // 0x000000014126D6F0
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
@@ -318,9 +318,9 @@ struct EventSinkHolder
     IRpcClient_141225C60* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-extern char g_0000000141EBCA08[];   // 0x0000000141EBCA08
+extern String_14120A9B0 g_0000000141EBCA08;   // 0x0000000141EBCA08
 // iblis: differs the static-object constructors see it as bytes
-extern char g_0000000141EBC6B0[];   // 0x0000000141EBC6B0
+extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
 // iblis: differs the static-object constructors see it as bytes
 
 // Calls method 2 of the service: sends the request to nConnection and keeps the callback for the response. Without a
@@ -350,7 +350,7 @@ void sub_0000000141225C60(unsigned int nConnection, const IMessage_141225C60* pR
     unsigned int nToken = sub_000000014114D710(pResponses, reinterpret_cast<ResponseHandler_14120A9B0*>(pHandler));
     Message_14126D680 tHeader;
     tHeader.SetToken(nToken);
-    if (Compare_141225C60((*(String_14120A9B0*)g_0000000141EBCA08), (*(String_14120A9B0*)g_0000000141EBC6B0)) != 0)
-        sub_0000000141164D00(&tHeader, (*(String_14120A9B0*)g_0000000141EBCA08));
+    if (Compare_141225C60(g_0000000141EBCA08, g_0000000141EBC6B0) != 0)
+        sub_0000000141164D00(&tHeader, g_0000000141EBCA08);
     g_0000000141EBC5B8.pSink->Send(0xECBE75BA, 2, nTo, &tHeader, pRequest);
 }

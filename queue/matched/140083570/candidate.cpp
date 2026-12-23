@@ -7,7 +7,7 @@ struct Holder_0000000140083570
     void* p08;                                  // 0x08
     void* p10;                                  // 0x10
 };
-extern void* g_0000000141F71C10;   // 0x0000000141F71C10
+extern Holder_0000000140083570 g_0000000141F71C10;   // 0x0000000141F71C10
 // iblis: differs the holder itself, returned by address; the other unit only frees through its first field
 
 // Clears the holder on first use and registers its teardown.
@@ -26,5 +26,5 @@ struct Init_140083570
 Holder_0000000140083570* sub_0000000140083570()
 {
     static Init_140083570 s_tInit;
-    return ((Holder_0000000140083570*)&g_0000000141F71C10);
+    return &g_0000000141F71C10;
 }

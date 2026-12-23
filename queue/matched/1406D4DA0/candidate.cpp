@@ -9,7 +9,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 struct Element_1406D4DA0
@@ -36,7 +36,7 @@ void sub_00000001406D4DA0(Array_1406D4DA0* pArray)
         sub_00000001406D36E0(reinterpret_cast<Owner_1406D36E0*>(p->tOwner));
     if (!pArray->bNotOwned)
     {
-        ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(pArray->pData);
+        (&g_0000000141A87F18)->Free(pArray->pData);
         pArray->pData = nullptr;
     }
 }

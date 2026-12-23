@@ -156,13 +156,13 @@ struct Sub_1411AD1D0
     unsigned char* Serialize(unsigned char* pTarget) const;
 };
 
-extern void* default_instance_;   // 0x0000000141E0FA38
+extern Sub_1411AD1D0* default_instance_;   // 0x0000000141E0FA38
 // iblis: differs this is the sub-message's default instance; the field reads need its type
 
 inline unsigned char* Sub_1411AD1D0::Serialize(unsigned char* pTarget) const
 {
     if (nFirstByte & 1)
-        pTarget = sub_000000014118E0E0(1, pField1 ? pField1 : ((Sub_1411AD1D0*)default_instance_)->pField1, pTarget);
+        pTarget = sub_000000014118E0E0(1, pField1 ? pField1 : default_instance_->pField1, pTarget);
     for (int i = 0; i < items_size(); i++)
         pTarget = sub_00000001411ACBE0(3, items(i), pTarget);
     if (tMetadata.HasFields())

@@ -55,7 +55,7 @@ struct BlzHashTable
     unsigned long long nSize;          // 0x10
     float fMaxLoadFactor;              // 0x18
 };
-extern char g_0000000141EAB058[];   // 0x0000000141EAB058
+extern BlzHashTable g_141EAB058;   // 0x0000000141EAB058
 // iblis: differs the table itself, as its initializer sees it
 void sub_0000000140CF2E60(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x0000000140CF2E60
 void sub_00000001415D5A60();   // 0x00000001415D5A60
@@ -113,12 +113,12 @@ void sub_0000000140054280()
 {
     {
         const Element_140C0B2C0 aPairs[2] = { { "Equipment", 0 }, { "Misc", 1 } };
-        (*(BlzHashTable*)g_0000000141EAB058).nBucketCount = 8;
-        (*(BlzHashTable*)g_0000000141EAB058).nSize = 0;
-        (*(BlzHashTable*)g_0000000141EAB058).ppBuckets = nullptr;
-        (*(BlzHashTable*)g_0000000141EAB058).fMaxLoadFactor = 1.0f;
+        g_141EAB058.nBucketCount = 8;
+        g_141EAB058.nSize = 0;
+        g_141EAB058.ppBuckets = nullptr;
+        g_141EAB058.fMaxLoadFactor = 1.0f;
         for (const Element_140C0B2C0* p = aPairs; p != aPairs + 2; ++p)
-            Insert((BlzHashTable*)g_0000000141EAB058, *p);
+            Insert(&g_141EAB058, *p);
     }
     atexit(sub_00000001415D5A60);
 }

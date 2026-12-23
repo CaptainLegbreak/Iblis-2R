@@ -7,14 +7,14 @@ struct Holder1400662E0
     void* pValue;
 };
 
-extern void* g_0000000142067AE0;   // 0x0000000142067AE0
+extern Holder1400662E0 g_0000000142067AE0;   // 0x0000000142067AE0
 // iblis: differs this unit's own view of the types; same registers and sizes
 
 struct Initializer1400662E0
 {
     Initializer1400662E0()
     {
-        (*(Holder1400662E0*)&g_0000000142067AE0).pValue = 0;
+        g_0000000142067AE0.pValue = 0;
         atexit(sub_00000001415B9920);
     }
 };

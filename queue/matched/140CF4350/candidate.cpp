@@ -16,13 +16,13 @@ struct PendingName_140CF4350
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-extern void* g_0000000141D22E20;   // 0x0000000141D22E20
+extern PendingName_140CF4350 g_0000000141D22E20;   // 0x0000000141D22E20
 // iblis: differs it is a string object (text pointer, then its length at +8), read here through both fields
 
 // 0x0000000140CF4350
 void sub_0000000140CF4350(Panel_140CF3200* pPanel)
 {
-    if ((*(PendingName_140CF4350*)&g_0000000141D22E20).nSize)
+    if (g_0000000141D22E20.nSize)
     {
         auto action = sub_00000001400649B0("losePanel", 0xaf63fe4c86022652ull);
         auto target = sub_00000001400649B0("anelManager", 0xaf640d4c86023fcfull);
@@ -31,7 +31,7 @@ void sub_0000000140CF4350(Panel_140CF3200* pPanel)
         m.flag = true;
         m.target = target;
         m.action = action;
-        const char* szName = (*(PendingName_140CF4350*)&g_0000000141D22E20).pData;
+        const char* szName = g_0000000141D22E20.pData;
         if (szName)
         {
             sub_00000001406577E0(reinterpret_cast<Buffer_1406577E0*>(&m), szName, strlen(szName) + 1);
@@ -49,6 +49,6 @@ void sub_0000000140CF4350(Panel_140CF3200* pPanel)
             reinterpret_cast<Free>((*a)[4])(a, m.data);
         }
     }
-    sub_0000000140069E00((PendingName_140CF4350*)&g_0000000141D22E20, "", 0);
+    sub_0000000140069E00(&g_0000000141D22E20, "", 0);
     sub_0000000140CF3200(pPanel, true);
 }

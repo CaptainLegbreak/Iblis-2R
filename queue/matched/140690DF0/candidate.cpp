@@ -12,7 +12,7 @@ struct IAllocator_00000001415B6610
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
 // iblis: differs the allocator object is called through its vtable here; char[] elsewhere only takes its address
 
 struct NamedEvent_140690DF0
@@ -49,6 +49,6 @@ void sub_0000000140690DF0()
     {
         pUI->Send(&tEvent);
         if (tEvent.pData)
-            ((IAllocator_00000001415B6610*)g_0000000141A87F18)->Free(tEvent.pData);
+            (&g_0000000141A87F18)->Free(tEvent.pData);
     }
 }

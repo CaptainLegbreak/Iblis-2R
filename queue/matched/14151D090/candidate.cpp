@@ -1,7 +1,7 @@
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 
-extern const char g_0000000141820E88[];   // 0x0000000141820E88
+extern void* g_0000000141820E88[];   // 0x0000000141820E88
 // iblis: differs ABI-identical to the verified char vtable data
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs returns ProtoString pointer, discarded here
@@ -35,7 +35,7 @@ struct D2Message14151D090Strc
 // 0x000000014151D090
 void* sub_000000014151D090(D2Message14151D090Strc* pObject)
 {
-    pObject->pVTable = (const void*)((void**)g_0000000141820E88);
+    pObject->pVTable = (const void*)g_0000000141820E88;
     pObject->Name.nSize = 0;
     char* pBuffer = pObject->Name.pBuffer;
     pObject->Name.pData = pBuffer;

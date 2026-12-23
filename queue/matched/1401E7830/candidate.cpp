@@ -9,7 +9,7 @@ public:
     virtual void Free(void* pMemory);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
-extern const char g_00000001417208D0[];   // 0x00000001417208D0
+extern void* const g_00000001417208D0[];   // 0x00000001417208D0
 // iblis: differs the class's virtual table: four functions, not text
 void sub_000000014005F410(void* pMemory, int nSize);   // 0x000000014005F410
 // iblis: differs the definition is recovered as void(); the sized delete takes the memory and its size
@@ -56,7 +56,7 @@ struct Object_1401E7830 : Widget_14066E3D0
 
     ~Object_1401E7830()
     {
-        pVtbl = (void* const*)g_00000001417208D0;
+        pVtbl = g_00000001417208D0;
         if (bOpen)
         {
             static Initializer_1401E7830 s_tInit;

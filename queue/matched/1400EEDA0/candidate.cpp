@@ -87,7 +87,7 @@ void sub_0000000140149F80(unsigned char nMode, unsigned short nX, unsigned short
 
 extern int g_0000000141E14918;   // 0x0000000141E14918
 // iblis: differs this function reads it with a 32-bit load and tests it as an int
-extern void* g_0000000141E14910;   // 0x0000000141E14910
+extern int g_0000000141E14910;   // 0x0000000141E14910
 // iblis: differs this function reads it with a 32-bit load and tests it as an int
 extern Settings_077F30* g_0000000141E11688;   // 0x0000000141E11688
 extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
@@ -124,7 +124,7 @@ static __forceinline unsigned int GetMode(ModeFlags tFlags)
 // 0x00000001400EEDA0
 void sub_00000001400EEDA0(D2UnitStrc* pUnit)
 {
-    if (g_0000000141E14918 ? g_0000000141E14918 : (*(int*)&g_0000000141E14910))
+    if (g_0000000141E14918 ? g_0000000141E14918 : g_0000000141E14910)
         return;
     if (g_0000000141E11688->n6C)
         return;

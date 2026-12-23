@@ -19,16 +19,16 @@ extern Owner_1407CDA10* g_0000000141EFA888;   // 0x0000000141EFA888
 void sub_00000001415B9E70();   // 0x00000001415B9E70
 // iblis: differs the static's destructor; LTCG folded its this pointer to the global
 
-extern void* g_0000000142068518;   // 0x0000000142068518
+extern Buffer_1400863A0 g_0000000142068518;   // 0x0000000142068518
 // iblis: differs here the shared empty buffer is used as a whole; the other unit declares only its first pointer
 
 struct Initializer_00000001407CDA10
 {
     Initializer_00000001407CDA10()
     {
-        (*(Buffer_1400863A0*)&g_0000000142068518).pData = 0;
-        (*(Buffer_1400863A0*)&g_0000000142068518).nCount = 0;
-        (*(Buffer_1400863A0*)&g_0000000142068518).nCapacity = 0;
+        g_0000000142068518.pData = 0;
+        g_0000000142068518.nCount = 0;
+        g_0000000142068518.nCapacity = 0;
         atexit(sub_00000001415B9E70);
     }
 };
@@ -40,7 +40,7 @@ Buffer_1400863A0* sub_00000001407CDA10()
     if (!pOwner)
     {
         static Initializer_00000001407CDA10 s_tInit;
-        return ((Buffer_1400863A0*)&g_0000000142068518);
+        return &g_0000000142068518;
     }
     return &pOwner->tBuffer;
 }

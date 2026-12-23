@@ -48,7 +48,7 @@ struct PendingName_140CF4350
     const char* pData;                      // 0x00
     unsigned long long nSize;               // 0x08
 };
-extern void* g_0000000141D22E20;   // 0x0000000141D22E20
+extern PendingName_140CF4350 g_0000000141D22E20;   // 0x0000000141D22E20
 // iblis: differs it is a string object (text pointer, then its length at +8), read here through both fields
 
 struct String_140CF4450
@@ -109,12 +109,12 @@ inline void Send(Message* pMessage)
 // 0x0000000140CF4450
 void sub_0000000140CF4450(Panel_140CF3200* pPanel, const char* szName)
 {
-    String_140CF4450 tPending((*(PendingName_140CF4350*)&g_0000000141D22E20).pData, (*(PendingName_140CF4350*)&g_0000000141D22E20).nSize);
+    String_140CF4450 tPending(g_0000000141D22E20.pData, g_0000000141D22E20.nSize);
     if (!Enabled() || !(tPending == szName))
         sub_0000000140CF4350(pPanel);
     if (!(tPending == szName))
     {
-        sub_0000000140069E00(reinterpret_cast<String_140035890*>((PendingName_140CF4350*)&g_0000000141D22E20), szName, { TextLength(szName) });
+        sub_0000000140069E00(reinterpret_cast<String_140035890*>(&g_0000000141D22E20), szName, { TextLength(szName) });
         unsigned long long nAction = sub_00000001400649B0("penPanel", 0xaf64024c86022d1eull);
         unsigned long long nTarget = sub_00000001400649B0("anelManager", 0xaf640d4c86023fcfull);
         Message tMessage;

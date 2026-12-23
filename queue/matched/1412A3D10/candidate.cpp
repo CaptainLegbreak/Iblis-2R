@@ -32,7 +32,7 @@ inline IAllocator* GetAllocator()
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
-extern const char g_00000001417F0CD0[];   // 0x00000001417F0CD0
+extern void* g_00000001417F0CD0[];   // 0x00000001417F0CD0
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
 void sub_0000000140713320();   // 0x0000000140713320
 // iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
@@ -46,7 +46,7 @@ struct Message_141280C10
     void* pOneof;                           // 0x18
     int nOneofCase;                         // 0x20
 
-    Message_141280C10() : pVtbl((void**)g_00000001417F0CD0), pMetadata(0)
+    Message_141280C10() : pVtbl(g_00000001417F0CD0), pMetadata(0)
     {
         sub_0000000140713320();
         nCachedSize = 0;

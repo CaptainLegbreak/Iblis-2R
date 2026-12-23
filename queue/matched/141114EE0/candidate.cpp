@@ -32,7 +32,7 @@ struct Message_141114EE0
 
 extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
 extern void* g_00000001417E4530[];   // 0x00000001417E4530
-extern void* AcceptInvitationRequest_default_instance_;   // 0x0000000141E100A8
+extern Message_141114EE0* g_0000000141E100A8;   // 0x0000000141E100A8
 // iblis: differs the default instance of this message, compared with the object being destroyed
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 
@@ -51,7 +51,7 @@ void sub_0000000141114EE0(Message_141114EE0* pObject)
         sub_000000014005F1C0((Tagged14005F1C0*)pCallback);
     }
     // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
-    if (pObject != (Message_141114EE0*)AcceptInvitationRequest_default_instance_)
+    if (pObject != g_0000000141E100A8)
     {
         pObject->pVtbl = g_00000001417E4530;
         if (pObject->pOwned)

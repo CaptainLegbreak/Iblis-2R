@@ -21,7 +21,7 @@ struct Widget_1406C62C0 {
 };
 struct UI;
 extern UI* g_0000000141EF6910; // 0x141EF6910
-extern void* g_0000000141EF6E18;   // 0x0000000141EF6E18
+extern Widget_1406C62C0* g_0000000141EF6E18; // 0x141EF6E18
 // iblis: differs matched before the verified tree settled this declaration
 Widget_1406C62C0* sub_000000014068FC60(UI*, const char*); // 0x14068FC60
 // iblis: differs matched before the verified tree settled this declaration
@@ -40,7 +40,7 @@ Widget_1406C62C0* sub_00000001406C62C0(Widget_1406C62C0* root)
     for (WidgetType* type = child->type(); type; type = type->parent) {
         if (type == expected)
             {
-                if (!child->active || ((Widget_1406C62C0*)g_0000000141EF6E18) != root)
+                if (!child->active || g_0000000141EF6E18 != root)
                     return nullptr;
                 return child;
             }

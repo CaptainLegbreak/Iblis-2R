@@ -96,7 +96,7 @@ struct IConnection_141234080
 };
 struct IMessage_141234080;
 
-extern const char g_00000001417EA208[];   // 0x00000001417EA208
+extern void* g_00000001417EA208[];   // 0x00000001417EA208
 // iblis: differs it is a virtual function table, an array of function pointers
 struct Message_14126D680;
 void sub_000000014126D680(Message_14126D680* pThis);   // 0x000000014126D680
@@ -127,7 +127,7 @@ struct Message_14126D680
     RepeatedField_141234080 tField90;               // 0x90
     char unk0xA8[0x28];
 
-    __forceinline Message_14126D680() : pVtbl((void**)g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
+    __forceinline Message_14126D680() : pVtbl(g_00000001417EA208), pMetadata(nullptr) { sub_000000014126D680(this); }
     ~Message_14126D680();   // 0x000000014126D6F0
     __forceinline void SetToken(unsigned int nValue) { aHasBits[0] |= 4; nToken = nValue; }
 };
@@ -145,9 +145,9 @@ struct EventSinkHolder
     IRpcClient_141234080* pSink;
 };
 extern EventSinkHolder g_0000000141EBC5B8;   // 0x0000000141EBC5B8
-extern char g_0000000141EBCB28[];   // 0x0000000141EBCB28
+extern String_14120A9B0 g_0000000141EBCB28;   // 0x0000000141EBCB28
 // iblis: differs the static-object constructors see it as bytes
-extern char g_0000000141EBC6B0[];   // 0x0000000141EBC6B0
+extern String_14120A9B0 g_0000000141EBC6B0;   // 0x0000000141EBC6B0
 // iblis: differs the static-object constructors see it as bytes
 
 // Calls method 52 of the service: sends the request to nConnection and keeps the callback for the response. Without a
@@ -175,7 +175,7 @@ void sub_0000000141234080(unsigned int nConnection, const IMessage_141234080* pR
     unsigned int nToken = sub_000000014114D710(pResponses, new ResponseHandler_14120A9B0(tCallback));
     Message_14126D680 tHeader;
     tHeader.SetToken(nToken);
-    if ((*(String_14120A9B0*)g_0000000141EBCB28).Compare((*(String_14120A9B0*)g_0000000141EBC6B0)) != 0)
-        sub_0000000141164D00(&tHeader, (*(String_14120A9B0*)g_0000000141EBCB28));
+    if (g_0000000141EBCB28.Compare(g_0000000141EBC6B0) != 0)
+        sub_0000000141164D00(&tHeader, g_0000000141EBCB28);
     g_0000000141EBC5B8.pSink->Send(0x798D39D1, 52, nConnection, &tHeader, pRequest);
 }
