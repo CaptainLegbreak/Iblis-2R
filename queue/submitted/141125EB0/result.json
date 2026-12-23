@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141125EB0",
+ "target": "Channel_141125EB0::sub_0000000141125EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_141125EB0::Lock_141125EB0, Lock_141125EB0::~Lock_141125EB0, MemberId_141125EB0::operator==, RepeatedField_141125EB0::RepeatedField_141125EB0, RepeatedPtrField_141125EB0::RepeatedPtrField_141125EB0, Message_00000001411A0340::Message_00000001411A0340, Message_00000001411A0340::GetId, Members_141125EB0::begin, Members_141125EB0::end, Object_141125EB0::HasId, Object_141125EB0::GetSender, Object_141125EB0::GetId, Channel_141125EB0::FindMember"
+ ],
+ "functions_verified": [
+  "0x0000000141125EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "029c0d928f35cda54a564446e36e67c9e8af8bc8979be01fdc5ee4733d7315b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:55:48",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
