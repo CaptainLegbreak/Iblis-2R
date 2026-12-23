@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 06:19:23Z",
+  "released": "2026-12-23 06:54:03Z",
+  "reason": "ours 476 bytes, original 460. A visitor (owner, ref to the next position, ref to a list pointer) finds a key from the last position round, takes the component, and gives it its texture through the inlined body of 0x14058B720. Known: the position as a one-member Iter struct with End(t) made again at each use gives the original's second lea of the end; writing End() with the pointer held in a struct (asmclimb AtA) puts the owner in rdi, r12 and r8 as in the original and leaves r9/r10/r11 rotated. Left: (1) the entity number is in ebp and the zero in edi, ours the other way round, so rbp is saved in a different place; (2) the original reads the state as movzx/cmp al (a compiler barrier around the read), and has no null test after the reference is copied; (3) our call of 0x1405AD0C0 sets r9 to 0 for its unused second argument, the original does not.",
+  "compiles": 6,
+  "distance": 1016,
+  "last_problem": "Visitor_1408374B0::sub_00000001408374B0: ours is 476 bytes, the original is 460",
+  "best": true
+ }
+]
