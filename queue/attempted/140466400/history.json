@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:06:39Z",
+  "released": "2026-12-23 09:23:42Z",
+  "reason": "one register: the original keeps the zero in r13, ours in r12 (11 bytes, all else equal). 25 forms, 76 empty-loop places and a 45 s walk tried.",
+  "compiles": 2,
+  "distance": 11,
+  "last_problem": "sub_0000000140466400: 11 byte(s) differ, first at +0x1f: ours 60 20 4c 89 70 f0 4c 89 / original 68 20 4c 89 70 f0 4c 89",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:06:39Z",
+  "released": "2026-12-23 09:23:42Z",
+  "reason": "right blocks and size (411): body location (item data +0x54) and page (+0x55) are in ecx and edx the other way round; the original evaluates the body location first (ecx, stack slot +0x38), ours only gets the reload of the item data when the page comes first. About 900 getter forms and orders tried, best is const locals in the order page, body, mode.",
+  "compiles": 2,
+  "distance": 1024,
+  "last_problem": "sub_000000014031E2C0+0x98: sub_000000014035D530 is marked 0x14035d530 but the original uses 0x18544ce5c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
+  "best": true
+ }
+]

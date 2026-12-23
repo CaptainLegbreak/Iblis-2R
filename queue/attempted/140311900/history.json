@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 09:06:39Z",
+  "released": "2026-12-23 09:23:42Z",
+  "reason": "logic complete: the original keeps rbp as a frame pointer (mov rbp,rsp) and the game in r14, ours the game in rbp with rsp-relative slots; the null item path is a copy of the place set-up in both. In case 1 the zero for the place's second half is made before the item type test in the original. 25 forms tried.",
+  "compiles": 3,
+  "distance": 1004,
+  "last_problem": "sub_0000000140311900: ours is 370 bytes, the original is 382",
+  "best": true
+ }
+]
