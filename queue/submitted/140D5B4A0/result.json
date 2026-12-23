@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D5B4A0",
+ "target": "sub_0000000140D5B4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, std::_Check_memory_order, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::~RefCount, RefCount::AddUse, RefCount::Release, RefCount::RefCount, UOwner_140D593E0::?$WeakPtr::operator=, UOwner_140D593E0::?$WeakPtr::Lock, UOwner_140D593E0::?$WeakPtr::?$WeakPtr, USoundEntry::?$SharedPtr::?$SharedPtr, USoundEntry::?$SharedPtr::~?$SharedPtr, USoundEntry::?$SharedPtr::operator=, USoundData::?$SharedPtr::?$SharedPtr, USoundData::?$SharedPtr::~?$SharedPtr, Entry::Entry, Entry::~Entry, EntryCount::Storage::Storage, EntryCount::Storage::~Storage, EntryCount::EntryCount, EntryCount::~EntryCount, UEntry::?$SharedPtr::Set, UOwner_140D593E0::?$SharedPtr::?$SharedPtr, UOwner_140D593E0::?$SharedPtr::~?$SharedPtr, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001400784A0",
+  "0x000000014064AC10",
+  "0x0000000140D5B4A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1dc22cd8601b1ade62502064cafd3116f5143e12651ae7f01e6bb51d0667ec31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:40:51",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
