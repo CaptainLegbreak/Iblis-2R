@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:48Z",
+  "released": "2026-12-23 21:31:46Z",
+  "reason": "DRLGPRESET_SpawnMapRivers: needs argument 0 of 0x1402E92F0 and 0x1402E9390 dropped (no call site sets rcx; requested), and LTCG knew 0x1402E9390 leaves the grid alone (cells reloaded from a spill, rows[0] read directly); best reads through locals, left: ptFile kept in a register where the original reloads it, rsi/rdi swap. See NOTES",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "DRLGPRESET_SpawnMapRivers: ours is 496 bytes, the original is 492",
+  "best": true
+ }
+]

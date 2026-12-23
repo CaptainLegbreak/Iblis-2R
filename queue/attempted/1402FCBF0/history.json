@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:48Z",
+  "released": "2026-12-23 21:31:46Z",
+  "reason": "Bresenham line with start index (D2MOO PATH_BresenhamLine): axis loops match as while(n--) on the abs difference; diagonal loops match only with a pointer and the count added up front, which hoists the pointer above the range check; register allocation differs. See NOTES for the variants tried",
+  "compiles": 42,
+  "distance": 1001,
+  "last_problem": "sub_00000001402FCBF0_BresenhamLine: ours is 486 bytes, the original is 476",
+  "best": true
+ }
+]
