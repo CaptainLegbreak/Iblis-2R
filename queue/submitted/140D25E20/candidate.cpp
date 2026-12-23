@@ -1,3 +1,4 @@
+// iblis: std:c++17
 struct Owner_14013F370;
 bool sub_000000014013F370(Owner_14013F370* pOwner, int nKey);   // 0x000000014013F370
 
@@ -64,7 +65,8 @@ void Group_140D25E20::Refresh(bool bNotify)
             continue;
         if (pSettings->bFiltered)
         {
-            Filter_140D25E20* pCheck = pFilter;
+            // non-original: the value held in a class of one member, which settles the registers
+            struct Value_pCheck_3_140D25E20 { Filter_140D25E20* v; }; Value_pCheck_3_140D25E20 tValue_pCheck; tValue_pCheck.v = pFilter; Filter_140D25E20*& pCheck = tValue_pCheck.v;
             if (pCheck->pKeys && !sub_000000014013F370((Owner_14013F370*)pCheck, pElement->GetKey()))
                 continue;
         }
