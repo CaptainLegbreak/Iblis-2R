@@ -4526,3 +4526,31 @@ Found on PopcornFX's constant-with-stream functions (0x140EAF200 to 0x140EB0DF0)
 - **Counts set to zero before the vtable is stored:** a base class without virtual functions that holds them, first base of the class with the vtable (0x141055650).
 - **Four matrix rows copied in xmm0, xmm2, xmm0, xmm1:** four separate stores of a by-value wrapper, not a struct copy (0x141055650, 0x1410669D0).
 - **Two vtable stores around the captures of a callable:** interface first, captures as the second base class; name every slot with its address (0x1405D7F40, 0x14090E730).
+
+## Large PopcornFX registrations: the original's own forms (2r-l20v, 2026-12-23)
+
+What brought 0x140F97FE0 and 0x140F62F10 to zero differences and 0x140F54B60 to two, with ordinary code. Start from
+one of their recorded sources (queue/). KEEP_PLACE and other stand-ins aren't needed with these forms.
+
+- **Callbacks are pointers to member functions of a class with two bases** (16 bytes, function and adjustment):
+  `typedef bool (Class::*MemberCall)();`. The raw constant and its copy then get the places they have in the original.
+  A late call takes the pointer by value or as a `const` object that holds it; try both.
+- **The handlers are Don Clugston's FastDelegate**: a memento {object, function} that its constructor zeroes, a closure with
+  `CopyFrom` and `Bind`, a handler around it. Settings clear their handlers again in the constructor's body, and a new handler
+  is built as an object and assigned (`tHandler08 = MakeHandler(0, pfn);`).
+- **An array's PushBack constructs through a pointer walk** (`for (; pFrom < pEnd; ++pFrom, ++pTo) new (pTo) Entry(*pFrom);`).
+  This alone keeps every name entry at its own stack place, where dozens of straight copies let them share. A pair of
+  numbers filled by a loop (`int* p = &x; for (...) *p++ = n;`) keeps its place the same way.
+- **The compiler goes through a threshold by size**: in a big enough function it stops cleaning up the first settings object of a
+  chain and stops sharing places between the settings. The sign: nine 16-byte stores before the first join instead of four, or a
+  frame that is too small by a multiple of a settings object. Reach it with the handler's own small steps (one more assignment
+  or `Clear()`, a `Bind` of its own); measure how far away it is by adding calls at the end that are removed again.
+- **The field's address goes into a local before the allocation** in `Add` (`void* pMemberValue = pValue;`) for some member types and not for
+  others. That decided `lea r12` before or after the allocation and every rsi/rdi choice after it.
+- **A member's name is a small class with its own assignment**, not a bare pointer: it moves the kind's store before the name's.
+- **Pieces that are in place early and called later** in one function: a `__forceinline` copy for the first and the real function,
+  `static __declspec(noinline)` with its own address, for the second. `static` matters: the compiler then knows which registers it leaves alone.
+- **Join with `<<`, `>>` and `->*` under C++17**: their left side is evaluated first. A function call or `|` turns the order round.
+  Two operators of one name need the external one declared in a namespace, or its address marker is mixed up with the other's.
+- **A dropped argument moves the scheduler's windows**: about every 80 instructions some neighbours swap, all the way down (0x140F54B60). Calling the function
+  without that argument proves it (2 of 3,065 differ, `lea rdx` for `lea r8`), but the checker has no rule for it yet.
