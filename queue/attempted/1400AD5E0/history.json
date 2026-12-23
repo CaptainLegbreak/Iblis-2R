@@ -8,5 +8,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 04:39:26Z",
+  "released": "2026-12-23 04:54:11Z",
+  "reason": "equal (source in lane12/wip/1400AD5E0.waits-arg.cpp), waits for the check of the unused argument 0 of 0x1400AD760",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): TryEmplace_1400AD5E0",
+  "best": true
  }
 ]
