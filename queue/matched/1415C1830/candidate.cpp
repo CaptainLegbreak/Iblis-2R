@@ -10,7 +10,7 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141E54A28;   // 0x0000000141E54A28
-extern void* g_0000000141E54A18;   // 0x0000000141E54A18
+extern char g_0000000141E54A18[];   // 0x0000000141E54A18
 // iblis: differs the buffer's data pointer is read here; another unit only takes the object's address (char[])
 
 // 0x00000001415C1830
@@ -18,6 +18,6 @@ void sub_00000001415C1830()
 {
     if (g_0000000141E54A28 & 0x8000000000000000ull)
         return;
-    void* pMemory = g_0000000141E54A18;
+    void* pMemory = (*(void**)g_0000000141E54A18);
     sub_0000000140BB4BD0()->Free(pMemory);
 }

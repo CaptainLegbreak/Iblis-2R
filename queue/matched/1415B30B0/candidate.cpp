@@ -11,14 +11,15 @@ struct RefCount_00000001415B30B0
     long volatile nWeaks;              // 0x0C
 };
 
-extern RefCount_00000001415B30B0* g_0000000141E15440;   // 0x0000000141E15440
+struct Control;
+extern Control* g_0000000141E15440;   // 0x0000000141E15440
 // iblis: differs the controller in another unit holds this same slot through its own Control type
 
 // Releases a global shared pointer's reference at exit.
 // 0x00000001415B30B0
 void sub_00000001415B30B0()
 {
-    RefCount_00000001415B30B0* pRep = g_0000000141E15440;
+    RefCount_00000001415B30B0* pRep = (RefCount_00000001415B30B0*)g_0000000141E15440;
     if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
     {
         pRep->Destroy();
