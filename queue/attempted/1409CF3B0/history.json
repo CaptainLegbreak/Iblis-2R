@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "Pass_1409CF3B0::Pass_1409CF3B0: ours is 327 bytes, the original is 323",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 09:57:47Z",
+  "released": "2026-12-23 10:25:28Z",
+  "reason": "equivalent filed; only the order of the second interface call's setup differs: the original loads the service (0x141D0B640) right after the first call and before the list is built, ours after the resource. As C++14 with Bind called on the global directly; C++17 puts the service first but moves the handle and the resource (24 against 11). Tried the list as a temporary with a constructor, built before the call, the service in a local before and after the list; walk 100 s.",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "Pass_1409CF3B0::Pass_1409CF3B0+0x9c: g_00000001419ADDE0 is marked 0x1419adde0 but the original uses 0x12a2af9db. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look th"
  }
 ]
