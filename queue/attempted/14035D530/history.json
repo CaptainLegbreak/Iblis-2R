@@ -9,5 +9,16 @@
   "distance": 1001,
   "last_problem": "D2GAME_PACKETS_SendPacket0x3E: ours is 517 bytes, the original is 545",
   "best": true
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-23 03:34:46Z",
+  "released": "2026-12-23 04:01:06Z",
+  "reason": "this function's own 545 bytes are equal; the copy of 0x1407CD3B0 it needs in the unit differs in 8 bytes with a plain pointer parameter (NOTES)",
+  "compiles": 407,
+  "distance": 8,
+  "last_problem": "sub_00000001407CD3B0: 8 byte(s) differ, first at +0x97: ours 10 48 8b 48 10 48 ff c2 / original 08 48 8b 50 10 48 ff c1",
+  "best": true
  }
 ]
