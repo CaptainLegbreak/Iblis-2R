@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141328790",
+ "target": "sub_0000000141328790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, InStream::InStream, InStream::~InStream, InStringStream::InStringStream, InStringStream::SetVtable, InStringStream::~InStringStream, ??_GInStringStream@@QEAAPEAXI@Z, ??_DInStringStream@@QEAAXXZ, StreamRoom::Open, Now_141328790"
+ ],
+ "functions_verified": [
+  "0x0000000141328790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ceb0651e0d968251ccca2e6d2c91dc9a32b5b84e61937a2167a877638107ff1a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:04:40",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l25r",
+   "contributor": "claude",
+   "claimed": "2026-12-23 19:38:53Z",
+   "released": "2026-12-23 19:45:39Z",
+   "reason": "all instructions equal; six bytes of stack slots: the FILETIME must share 0x20 with the parsed time and the large integer goes to 0x28, ours the other way round. The volatile writes that keep the stream's two vtable stores cause it: with the stream as real classes (virtual base, no volatile) the slots are right but the two stores are dropped. Tried about 90 forms of scopes, returns and types",
+   "compiles": 3,
+   "distance": 6,
+   "last_problem": "sub_0000000141328790: 6 byte(s) differ, first at +0xaf: ours 28 48 8b 43 08 c7 80 b0 / original 20 48 8b 43 08 c7 80 b0",
+   "best": true
+  }
+ ]
+}
