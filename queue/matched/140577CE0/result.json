@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140577CE0",
  "target": "Owner_140577CE0::Swap",
  "problems": [
@@ -36,5 +36,7 @@
    "last_problem": "Owner_140577CE0::Swap: ours is 209 bytes, the original is 213",
    "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:42:36"
 }
