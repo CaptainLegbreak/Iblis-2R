@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C213B0",
+ "target": "sub_0000000140C213B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_140C213B0::Get, Function_140C213B0::Call, Function_140C213B0::operator(), Request_140C213B0::OnReply, Request_140C213B0::Fail, Now_140C213B0, Failed_140C213B0, <lambda_d4c2e2712e67cf6b5c00326e3fba1469>::operator(), <lambda_d4c2e2712e67cf6b5c00326e3fba1469>::<lambda_d4c2e2712e67cf6b5c00326e3fba1469>"
+ ],
+ "functions_verified": [
+  "0x0000000140C213B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f5c41d212d413c8266f8123c84b569c248c4957acd51d52f28fdebe3fc08b1b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:21:15",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": []
+}
