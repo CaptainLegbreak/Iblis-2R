@@ -295,7 +295,7 @@ def build():
             name, proto, src = defs[0][1]['name'], defs[0][1]['proto'], 'definition in ' + defs[0][0]
             text = defs[0][1]['text'] + ';'
         else:
-            protos = collections.Counter(x['proto'] for _, x in decls if not x['differs'])
+            protos = collections.Counter(x['proto'] for _, x in decls if kind == 'data' or not x['differs'])
             if kind == 'data':                       # char[] and void* say nobody looked: a real type outranks many of them
                 for t in protos:
                     protos[t] *= 0.1 if t == 'void*' else 0.05 if WEAK_DATA.fullmatch(t) else 1

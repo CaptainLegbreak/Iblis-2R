@@ -18,6 +18,7 @@ import consistency
 from signatures import NOT_TYPES, declared_types, may_rename
 
 DECL = re.compile(r'^([ \t]*)extern\s+((?:"C"\s+)?)([^;()\n]*?)\b(\w+)\s*(\[[^;\n]*\])?\s*;[ \t]*//\s*(0x[0-9A-Fa-f]{9,16})([^\n]*)', re.M)
+NOTE = re.compile(r'[^\S\n]*\n[ \t]*// iblis: differs[^\n]*')
 PLAIN = {'const', 'unsigned', 'signed', 'int', 'char', 'void', 'long', 'short', 'float', 'bool', 'double', 'volatile'}
 
 
@@ -38,19 +39,23 @@ def user(t):
 
 def survey():
     types, names, where = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.defaultdict(list)
+    noted = set()
     for v in sorted(os.listdir(os.path.join(Q, 'matched'))):
         p = os.path.join(Q, 'matched', v, 'candidate.cpp')
         if not os.path.exists(p):
             continue
-        for m in DECL.finditer(open(p, encoding='utf-8', errors='replace').read()):
+        text = open(p, encoding='utf-8', errors='replace').read()
+        for m in DECL.finditer(text):
             va, t = va_key(m.group(6)), norm(m)
+            if NOTE.match(text, m.end()):
+                noted.add((v, va))
             types[va][t] += 1
             names[va][m.group(4)] += 1
             where[va].append((v, t, m.group(4)))
     jobs = collections.defaultdict(dict)
     known = json.load(open(os.path.join(ROOT, 'build', 'registry.json')))['data']
     for va in types:
-        if len(types[va]) == 1 and len(names[va]) == 1:
+        if len(types[va]) == 1 and len(names[va]) == 1 and not any((v, va) in noted for v, _, _ in where[va]):
             continue
         rank = lambda t: (types[va][t] + (0.5 if user(t) and not placeholder(user(t)) else 0), t)
         t = max(types[va], key=rank)
@@ -70,7 +75,7 @@ def survey():
         for v, t1, n1 in where[va]:
             if generic and not placeholder(n1):
                 n1 = n
-            if (t1, n1) != (t, n):
+            if (t1, n1) != (t, n) or (v, va) in noted:
                 jobs[v][va] = (t, n)
     return jobs
 
@@ -83,6 +88,14 @@ def declare(t, name, m):
 
 
 def change(text, va, t, name):
+    """The unit with the tree's declaration of va, and no `// iblis: differs` note left under it; None where it can't be."""
+    text = retype(text, va, t, name)
+    m = text and next((m for m in DECL.finditer(text) if va_key(m.group(6)) == va), None)
+    k = m and NOTE.match(text, m.end())
+    return text[:k.start()] + text[k.end():] if k else text
+
+
+def retype(text, va, t, name):
     m = next((m for m in DECL.finditer(text) if va_key(m.group(6)) == va), None)
     if not m:
         return None
