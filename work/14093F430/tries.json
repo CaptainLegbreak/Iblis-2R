@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "sub_14093F430: ours is 3 bytes, the original is 403"
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "NOCHANGE",
+  "distance": null,
+  "first_problem": "NOCHANGE",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "NOCHANGE",
+  "distance": null,
+  "first_problem": "NOCHANGE",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": null,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
  }
 ]

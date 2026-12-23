@@ -3,9 +3,9 @@
   "va": "0x00000001410022C0",
   "chat": "2r-dup",
   "contributor": "buffy",
-  "reason": "1410022C0 (duplicate group g1223, 1049 B; seed 141001CE0): 3 compile attempts, all DIFF. Best diff: sub_00000001410022C0: ours is 1050 bytes, the original is 1049. Port: ported seed 141001CE0; 1 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.",
+  "reason": "1410022C0 (duplicate group g1223, 1049 B; seed 141001CE0): 3 compile attempts, all DIFF. Best diff: sub_00000001410022C0: ours is 1050 bytes, the original is 1049. Port: ported seed 141001CE0; 1 refs mapped. Attempts 2 and 3 retried the same ported source with no source change. | Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 1050 vs 1049 B (size diff +1 B), first diff +0x89 (opcode/mnemonic (xorps -> mov)). A1: removed first const qualifier -> first diff +0x89 [reverted]. A2: wrapped first return expression in parentheses -> first diff +0x89 [reverted]. A3: changed first ++i to i++ -> first diff +0x89 [reverted]. A4: removed second const qualifier -> first diff +0x89 [reverted]. A5: trailing space in first struct (no codegen) -> first diff +0x89 [reverted].",
   "released": "2026-12-23T16:10:26Z",
-  "attempts": 3,
+  "attempts": 8,
   "tries": [
    {
     "time": "2026-12-23 08:10:25",
@@ -24,6 +24,56 @@
     "status": "DIFF",
     "distance": null,
     "first_problem": "sub_00000001410022C0: ours is 1050 bytes, the original is 1049"
+   },
+   {
+    "time": "2026-12-23 08:34:56",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x89",
+    "round": 9,
+    "change": "removed first const qualifier",
+    "first_offset": "+0x89",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:56",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x89",
+    "round": 9,
+    "change": "wrapped first return expression in parentheses",
+    "first_offset": "+0x89",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:56",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x89",
+    "round": 9,
+    "change": "changed first ++i to i++",
+    "first_offset": "+0x89",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:56",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x89",
+    "round": 9,
+    "change": "removed second const qualifier",
+    "first_offset": "+0x89",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:56",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x89",
+    "round": 9,
+    "change": "trailing space in first struct (no codegen)",
+    "first_offset": "+0x89",
+    "kept": false
    }
   ]
  }

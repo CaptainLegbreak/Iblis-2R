@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "Dummy_1409A02F0::InsertGap: ours is 642 bytes, the original is 641"
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x1a",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x1a",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x1a",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x1a",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x1a",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0x1a",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x1a",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x1a",
+  "kept": false
  }
 ]

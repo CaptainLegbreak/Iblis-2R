@@ -40,5 +40,55 @@
   "distance": null,
   "first_problem": "sub_0000000141071DC0+0x9d: sub_0000000141074510 is marked 0x141074510 but the original uses 0xedefecec",
   "change": "attempt1 + inline Keep helper"
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "removed bResult temporary and used one return b after listener call",
+  "first_offset": "+0x46",
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "used function-scope bResult initialized true",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "moved bool b declaration to function top",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "changed bool b to unsigned char and returned b != 0",
+  "first_offset": "+0x46",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e85",
+  "round": 9,
+  "change": "initialized b=false and set true in !nKind branch",
+  "first_offset": "+0x46",
+  "kept": false
  }
 ]

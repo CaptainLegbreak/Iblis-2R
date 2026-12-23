@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "sub_0000000140FE6870: ours is 978 bytes, the original is 980"
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x2",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x2",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x2",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x2",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x2",
+  "round": 9,
+  "change": "changed first i++ to ++i",
+  "first_offset": "+0x2",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x2",
+  "round": 9,
+  "change": "changed first int to signed int",
+  "first_offset": "+0x2",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
  }
 ]

@@ -1,1 +1,12 @@
 141041F40 (duplicate group g1254, 369 B; seed 1410409E0): 3 compile attempts, all DIFF. Best diff: sub_0000000141041F40: ours is 370 bytes, the original is 369. Port: ported seed 1410409E0; 3 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.
+
+Round 9 instr_diff.py first mismatch before source change:
+target_instructions=90 candidate_instructions=10
+target_bytes=369 candidate_bytes=30 size_diff=-339
+FIRST_DIFF line=3 target_offset=+0x6 candidate_offset=+0x6
+  target: mov rbx, qword ptr [rip + 0xdcd273]
+  cand:   mov rbx, rcx
+  field:  instruction length 7 -> 3; displacement size 4 -> 0; operand 1 type 3 -> 1
+  bytes:  target 48 8b 1d 73 d2 dc 00 / candidate 48 8b d9
+
+Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 370 vs 369 B (size diff +1 B), first diff +0x10 (immediate 0x141042039 -> 0x14104203a). A1: removed first const qualifier -> first diff +0x10 [reverted]. A2: wrapped first return expression in parentheses -> first diff +0x10 [reverted]. A3: removed int from first unsigned int declaration -> first diff +0x10 [reverted]. A4: changed first int to signed int -> first diff +0x10 [reverted]. A5: changed first long long to long -> first diff +0x10 [reverted].

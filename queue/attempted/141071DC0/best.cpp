@@ -43,9 +43,7 @@ bool sub_0000000141071DC0(Context_141071DC0* pContext, Listener_141071DC0* pList
             b = sub_0000000141074510(pContext, pObject, &tRange);
         else
             b = sub_0000000141074840(pContext, pObject);
-        bool bResult = b;
         sub_000000014107C020(pListener, pObject);
-        return bResult;
     }
     return b;
 }

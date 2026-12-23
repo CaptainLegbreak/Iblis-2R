@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "sub_00000001408532C0: ours is 886 bytes, the original is 885"
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "changed first ++i to i++",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
  }
 ]

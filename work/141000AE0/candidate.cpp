@@ -53,11 +53,10 @@ Vector4_140FB90C0* sub_0000000141000AE0(const Noise_141000AE0* pNoise, Vector4_1
     Vector_141000AE0 vStepY(_mm_shuffle_ps(vMask.v, vMask.v, 0x4e));
     Vector_141000AE0 vStepX(_mm_shuffle_ps(vMask.v, vMask.v, 0x93));
     Vector_141000AE0 aPoints[4];
-    Vector_141000AE0 vPoint(_mm_loadu_ps(pPoint->aValues));
-    aPoints[2] = vPoint + vStepY;
-    aPoints[3] = vPoint + vStepZ;
-    aPoints[0] = vPoint;
-    aPoints[1] = vPoint + vStepX;
+    aPoints[0] = Vector_141000AE0(_mm_loadu_ps(pPoint->aValues));
+    aPoints[1] = aPoints[0] + vStepX;
+    aPoints[2] = aPoints[0] + vStepY;
+    aPoints[3] = aPoints[0] + vStepZ;
     unsigned int nCount = pNoise->nOctaves;
     Vector_141000AE0 vSum(_mm_setzero_ps());
     Vector_141000AE0 vOffset(_mm_setr_ps(31.416f, 47.853f, 12.793f, 0.0f));

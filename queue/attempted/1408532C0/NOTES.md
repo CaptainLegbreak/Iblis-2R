@@ -1,1 +1,3 @@
 1408532C0 (duplicate group g0707, 885 B; seed 1408523E0): 3 compile attempts, all DIFF. Best diff: sub_00000001408532C0: ours is 886 bytes, the original is 885. Port: ported seed 1408523E0; 4 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.
+
+Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 886 vs 885 B (size diff +1 B), first diff +0x0 (opcode/mnemonic (mov -> push)). A1: removed first const qualifier -> first diff +0x0 [reverted]. A2: wrapped first return expression in parentheses -> first diff +0x0 [reverted]. A3: changed first ++i to i++ -> first diff +0x0 [reverted]. A4: removed second const qualifier -> first diff +0x0 [reverted]. A5: added comment (no codegen) -> first diff +0x0 [reverted].

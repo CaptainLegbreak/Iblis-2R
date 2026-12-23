@@ -131,7 +131,6 @@ void sub_00000001405F6980(Dispatcher_1405F6980* pThis, const SharedPtr_000000014
 {
     if (pThis->nMode == 0)
     {
-        struct T { int a,b,c; } t; void* volatile* q = nullptr; if (q) *q = &t;
         sub_00000001405F75D0(pThis->tTarget, tArgument);
     }
     else

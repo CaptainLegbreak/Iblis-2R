@@ -3,9 +3,9 @@
   "va": "0x0000000141041F40",
   "chat": "2r-dup",
   "contributor": "buffy",
-  "reason": "141041F40 (duplicate group g1254, 369 B; seed 1410409E0): 3 compile attempts, all DIFF. Best diff: sub_0000000141041F40: ours is 370 bytes, the original is 369. Port: ported seed 1410409E0; 3 refs mapped. Attempts 2 and 3 retried the same ported source with no source change.",
+  "reason": "141041F40 (duplicate group g1254, 369 B; seed 1410409E0): 3 compile attempts, all DIFF. Best diff: sub_0000000141041F40: ours is 370 bytes, the original is 369. Port: ported seed 1410409E0; 3 refs mapped. Attempts 2 and 3 retried the same ported source with no source change. | Round 9 (instr_diff.py; 5 attempts, one source change each). Best unchanged: 370 vs 369 B (size diff +1 B), first diff +0x10 (immediate 0x141042039 -> 0x14104203a). A1: removed first const qualifier -> first diff +0x10 [reverted]. A2: wrapped first return expression in parentheses -> first diff +0x10 [reverted]. A3: removed int from first unsigned int declaration -> first diff +0x10 [reverted]. A4: changed first int to signed int -> first diff +0x10 [reverted]. A5: changed first long long to long -> first diff +0x10 [reverted].",
   "released": "2026-12-23T16:10:46Z",
-  "attempts": 3,
+  "attempts": 8,
   "tries": [
    {
     "time": "2026-12-23 08:10:45",
@@ -24,6 +24,56 @@
     "status": "DIFF",
     "distance": null,
     "first_problem": "sub_0000000141041F40: ours is 370 bytes, the original is 369"
+   },
+   {
+    "time": "2026-12-23 08:34:58",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x10",
+    "round": 9,
+    "change": "removed first const qualifier",
+    "first_offset": "+0x10",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:58",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x10",
+    "round": 9,
+    "change": "wrapped first return expression in parentheses",
+    "first_offset": "+0x10",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:58",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x10",
+    "round": 9,
+    "change": "removed int from first unsigned int declaration",
+    "first_offset": "+0x10",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:58",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x10",
+    "round": 9,
+    "change": "changed first int to signed int",
+    "first_offset": "+0x10",
+    "kept": false
+   },
+   {
+    "time": "2026-12-23 08:34:58",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "first diff +0x10",
+    "round": 9,
+    "change": "changed first long long to long",
+    "first_offset": "+0x10",
+    "kept": false
    }
   ]
  }

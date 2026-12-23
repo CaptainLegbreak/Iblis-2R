@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "Binder_140A39CA0::sub_0000000140A39CA0: ours is 683 bytes, the original is 682"
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x31",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "changed first int to signed int",
+  "first_offset": "+0x31",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:55",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x31",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x31",
+  "kept": false
  }
 ]

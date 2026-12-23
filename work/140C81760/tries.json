@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "Tree_140C81760::GetInsertPos: ours is 554 bytes, the original is 555"
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed int from first unsigned int declaration",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:58",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
  }
 ]

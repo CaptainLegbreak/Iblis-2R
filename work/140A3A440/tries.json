@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "Blocks_140A3A440::Upload: ours is 568 bytes, the original is 576"
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0xa",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0xa",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0xa",
+  "round": 9,
+  "change": "changed first int to signed int",
+  "first_offset": "+0xa",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0xa",
+  "round": 9,
+  "change": "changed first long long to long",
+  "first_offset": "+0xa",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0xa",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0xa",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:56",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "added comment (no codegen)",
+  "first_offset": "+0x0",
+  "kept": false
  }
 ]

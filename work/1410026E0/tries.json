@@ -16,5 +16,55 @@
   "status": "DIFF",
   "distance": null,
   "first_problem": "sub_00000001410026E0: ours is 440 bytes, the original is 441"
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "removed first const qualifier",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "wrapped first return expression in parentheses",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "changed first ++i to i++",
+  "first_offset": "+0x11",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "first diff +0x0",
+  "round": 9,
+  "change": "removed second const qualifier",
+  "first_offset": "+0x0",
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:34:57",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "first diff +0x11",
+  "round": 9,
+  "change": "trailing space in first struct (no codegen)",
+  "first_offset": "+0x11",
+  "kept": false
  }
 ]
