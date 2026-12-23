@@ -16,14 +16,15 @@ public:
 
 void* sub_000000014131BF80(void* pObject);   // 0x000000014131BF80
 void sub_000000014131FE00(void* pContext, void** ppObject);   // 0x000000014131FE00
-extern void* g_0000000141EBD580;   // 0x0000000141EBD580
+struct Shared_141320630;
+extern Shared_141320630 g_0000000141EBD580;   // 0x0000000141EBD580
 extern RefCount_1415DACF0* g_0000000141EBD588;   // 0x0000000141EBD588
 
 // 0x00000001415DACF0
 void sub_00000001415DACF0(void* pObject)
 {
     void* pContext = sub_000000014131BF80(pObject);
-    sub_000000014131FE00(pContext, &g_0000000141EBD580);
+    sub_000000014131FE00(pContext, (void**)&g_0000000141EBD580);
     RefCount_1415DACF0* pRefCount = g_0000000141EBD588;
     if (pRefCount && _InterlockedExchangeAdd(&pRefCount->nUses, -1) == 1)
     {

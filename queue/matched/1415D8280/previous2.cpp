@@ -1,0 +1,24 @@
+// Ported by tools/clone_port.py from the verified 0x00000001407EC470 (sub_00000001407EC470): the same code once relocations are masked.
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+// iblis: differs the verified definition takes one parameter; this caller passes rdx=0 for the unused second slot
+
+extern void* g_0000000141EBB180;   // 0x0000000141EBB180
+// iblis: differs used as the pointer it holds; the other unit only takes its address as char[]
+
+// 0x00000001415D8280
+void sub_00000001415D8280()
+{
+    if (!g_0000000141EBB180)
+        return;
+    if (g_0000000141DE7278)
+    {
+        g_0000000141DE7278(g_0000000141EBB180, 0);
+    }
+    else
+    {
+        sub_00000001407E3030(g_0000000141EBB180, 0);
+    }
+    g_0000000141EBB180 = nullptr;
+}

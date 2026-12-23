@@ -9,14 +9,14 @@ struct IAllocator_415AEB00
 };
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 extern unsigned long long g_0000000141EBC9A8;   // 0x0000000141EBC9A8
-extern char g_0000000141EBC998[];   // 0x0000000141EBC998
-// iblis: differs used here through its own type; the other unit only handles the pointer
+struct String_14120A9B0;
+extern String_14120A9B0 g_0000000141EBC998;   // 0x0000000141EBC998
 
 // 0x00000001415D9AA0
 void sub_00000001415D9AA0()
 {
     if (g_0000000141EBC9A8 & 0x8000000000000000ull)
         return;
-    void* pMemory = (*(void**)g_0000000141EBC998);
+    void* pMemory = (*(void**)((char*)&g_0000000141EBC998));
     sub_0000000140BB4BD0()->Free(pMemory);
 }
