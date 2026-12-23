@@ -1,0 +1,36 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C5F10",
+ "target": "SKILLITEM_pSpell06_AntidoteThawingPotion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetClassId, UNITS_GetDataSet"
+ ],
+ "functions_verified": [
+  "0x00000001403C5F10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e0cb3d5eaff217fd0b495bea8980ef75e64e74ffe1929b0565bbc3a5c5e78183",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:43:21",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 3,
+ "history": []
+}
