@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l18v",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 05:28:03",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140556C20",
+ "target": "Storage_140556C20::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UComponent_140839390::?$vector::push_back, UComponent_140839390::?$vector::operator[], UComponent_140839390::?$vector::_Orphan_range, UComponent_140839390::?$vector::_Getal, UComponent_140839390::V?$allocator::?$_Compressed_pair::_Get_first, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], move, emplace_back, forward, _Emplace_back_with_unused_capacity, _Unfancy, construct, forward, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140556C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d0e995f7b770ff01155e74f014aa3581fdf29c94c6969ec2ff7831a227b06114",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:26:15",
+ "contributor": "claude",
+ "chat": "2r-iyeu",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l17k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:10:52Z",
+   "released": "2026-12-22 08:40:05Z",
+   "reason": "13 insns: extra movaps copies of the constants, esi/edi swap in the listener loop",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "sub_0000000140556C20: ours is 279 bytes, the original is 276",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}

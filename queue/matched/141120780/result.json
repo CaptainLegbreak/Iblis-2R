@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141120780",
+ "target": "Owner_141120780::sub_0000000141120780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, AllocFrom, FunctionImplBase::FunctionImplBase, Slot_141120780::Get, BoundArgs_141120780::BoundArgs_141120780, Bound_141120780::Bound_141120780, Bound_141120780::Bound_141120780, Holder_141120780::Holder_141120780, Impl1_141120780::Impl1_141120780, Impl2_141120780::Impl2_141120780, Impl3_141120780::Impl3_141120780, Impl4_141120780::Impl4_141120780, Impl5_141120780::Impl5_141120780, Function_141120780::~Function_141120780, Function_141120780::Get, Function_141120780::Reset, CallableInfo_141120780C::CallableInfo_141120780C, Callback_141120780::Get, Callback_141120780::Callback_141120780, Handler_141120780::Handler_141120780, Handler_141120780::operator new, Owner_141120780::GetChannelId, ?0UImpl1_141120780, Subscribe_141120780, ?0UImpl2_141120780, Subscribe_141120780, ?0UImpl3_141120780, Subscribe_141120780, ?0UImpl4_141120780, Subscribe_141120780, ?0UImpl5_141120780, Subscribe_141120780"
+ ],
+ "functions_verified": [
+  "0x0000000141120780"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1af",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x324",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x4a0",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x61c",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x7a8",
+   "callee": "0x000000014114D8B0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "21d67a50b3afa4dc9105f03fe8ac13cba484807c7d409c61274880795c42016a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:07:32",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141110C30",
+ "target": "sub_0000000141110C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_141110C30::~String_141110C30, ??_GString_141110C30@@QEAAPEAXI@Z, Message_141110C30::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141110C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "780084151e5a696fa5fdad31fc187285f220153bf5b4e2a3adddfc1f0afd006c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:15:07",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 22:20:32",
+   "released": "2026-12-19 22:23:44",
+   "reason": "same instructions, save placement of rbx/rsi differs (shrink-wrap); best.cpp and notes kept",
+   "compiles": 4,
+   "distance": 1012,
+   "last_problem": "sub_0000000141110C30+0x67: g_0000000141F2E780 is marked 0x141f2e780 but the original uses 0x15d86d620",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}
