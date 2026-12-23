@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:05:38Z",
+  "released": "2026-12-23 22:14:13Z",
+  "reason": "Register rotation (image: pUnit rsi, zero rdi, stat list rbp) and the useable byte kept in edi; also needs 0x1403198D0 arg 0 and 0x1403194A0 arg 0 reviewed. See NOTES.md",
+  "compiles": 10,
+  "distance": 1005,
+  "last_problem": "ITEMMODE_UseBookOrScroll: ours is 527 bytes, the original is 534",
+  "best": true
+ }
+]
