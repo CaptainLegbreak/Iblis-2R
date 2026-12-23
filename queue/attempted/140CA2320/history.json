@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "sub_0000000140CA2320: ours is 573 bytes, the original is 567",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:43:47Z",
+  "released": "2026-12-23 11:01:40Z",
+  "reason": "C++17 brings it from 48 to 25. Left: the original keeps the bit count loop's 1 in edi as a 64-bit value (mov edi,1 early; add rdi,rdi; cmp rdi,4; jb), ours uses a 32-bit shift by the loop index (mov eax,1; shl eax,cl; cmp eax,3): write the loop as for (size_t n = 1; n < 4; n *= 2). Found last, not tried; walk 100 s from the shift form gave nothing.",
+  "compiles": 2,
+  "distance": 1032,
+  "last_problem": "sub_0000000140CA2320: ours is 599 bytes, the original is 567"
  }
 ]
