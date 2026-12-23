@@ -3952,5 +3952,5 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **`mov rax,[obj+n]; mov rcx,[rax]` for `*obj->pp` as the first argument**: declare the callee as a member function (`(*obj->pp)->f(x)`); the plain function loads both into rcx.
 - **A callback class whose storage array is a direct member** is placed with the buffers (high); inside a union it is not.
 - **Both bodies of the button functions in the unit** solved 0x14068BA70, 0x140CF2430, 0x140D55C40, 0x140D43D70 and 0x140CE2C50 at once or nearly. Copy the namespaces from
-  `queue/*/0000000140D55C40`-style units (search for `Known_14066E050`). About 40 more callers are untried.
+  0x140D55C40's candidate.cpp (search for `Known_14066E050`). About 40 more callers are untried.
 - **A flag stored after two branches** (0x140CF2430): store it in each branch; as a function's result it is stored after the next test is read.
