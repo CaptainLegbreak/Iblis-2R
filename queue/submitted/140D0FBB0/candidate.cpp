@@ -47,8 +47,10 @@ WidgetType* sub_000000014066FAD0();   // 0x000000014066FAD0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor.
 
 Widget* sub_0000000140D12570(Widget* pRoot);   // 0x0000000140D12570
-struct D2Object140D33A80Strc;
-void* sub_0000000140667550(D2Object140D33A80Strc*, const char*);   // 0x0000000140667550
+
+struct Entry_0000000140667550;
+struct Object_0000000140667550;
+Entry_0000000140667550* sub_0000000140667550(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
 void sub_0000000140D11F40(void* pPanel);   // 0x0000000140D11F40
 struct Panel_140CFE5D0;
 struct Setting_00000001400A4060;
@@ -59,7 +61,10 @@ struct Tooltip_140D0FBB0
     char unk0x00[0xD0];
     bool bVisible;                          // 0xD0
 };
-void sub_00000001406BB620(Tooltip_140D0FBB0* pWidget);   // 0x00000001406BB620
+struct List_1406BB620
+{
+    void Link();   // 0x00000001406BB620
+};
 
 struct UI
 {
@@ -79,26 +84,26 @@ struct Panel_140D0FBB0
     Tooltip_140D0FBB0* pTooltip;            // 0x180
 };
 
-inline bool SpriteMode_140D0FBB0()
+inline bool SpriteMode_140D0FBB0(const UI* pUI)
 {
-    if (g_0000000141EF6910)
-        return g_0000000141EF6910->bEnabled;
+    if (pUI)
+        return pUI->bEnabled;
     return g_0000000141EDE590 > 0.0f;
 }
 
-// The UI's checked cast: the widget when its type chain reaches the expected type, otherwise null.
-inline Widget* CastWidget_140D0FBB0(Widget* widget)
+inline bool IsKind_140D0FBB0(WidgetType* pType, WidgetType* pWanted)
 {
-    if (widget)
+    for (; pType; pType = pType->parent)
     {
-        WidgetType* expected = sub_000000014066FAD0();
-        for (WidgetType* type = widget->type(); type; type = type->parent)
-        {
-            if (type == expected)
-                return widget;
-        }
+        if (pType == pWanted)
+            return true;
     }
-    return nullptr;
+    return false;
+}
+
+inline Widget* Cast_140D0FBB0(Widget* pWidget)
+{
+    return pWidget && IsKind_140D0FBB0(pWidget->type(), sub_000000014066FAD0()) ? pWidget : nullptr;
 }
 
 // 0x0000000140D0FBB0
@@ -106,29 +111,18 @@ void sub_0000000140D0FBB0(void* pPanel)
 {
     Panel_140D0FBB0* pThis = static_cast<Panel_140D0FBB0*>(pPanel);
     pThis->pTooltip = reinterpret_cast<Tooltip_140D0FBB0*>(sub_0000000140D12570(static_cast<Widget*>(pPanel)));
-    Widget* pFound = UI_FindDescendantByName(static_cast<Widget*>(pPanel), "Legend");
-    pThis->pLegend = nullptr;
-    if (pFound)
-    {
-        WidgetType* expected = sub_000000014066FAD0();
-        for (WidgetType* type = pFound->type(); type; type = type->parent)
-        {
-            if (type == expected)
-            {
-                pThis->pLegend = pFound;
-                break;
-            }
-        }
-    }
+    Widget* const pLegend = Cast_140D0FBB0(UI_FindDescendantByName(static_cast<Widget*>(pPanel), "Legend"));
+    UI* const pUI = g_0000000141EF6910;
+    pThis->pLegend = pLegend;
     bool bShow;
-    if (SpriteMode_140D0FBB0())
+    if (SpriteMode_140D0FBB0(pUI))
     {
         bShow = g_0000000141EBE4B7 != 0;
     }
     else
     {
-        pThis->pLeftPentagram = sub_0000000140667550(static_cast<D2Object140D33A80Strc*>(pPanel), "LeftPentagram");
-        pThis->pRightPentagram = sub_0000000140667550(static_cast<D2Object140D33A80Strc*>(pPanel), "RightPentagram");
+        pThis->pLeftPentagram = sub_0000000140667550(static_cast<Object_0000000140667550*>(pPanel), "LeftPentagram");
+        pThis->pRightPentagram = sub_0000000140667550(static_cast<Object_0000000140667550*>(pPanel), "RightPentagram");
         sub_0000000140D11F40(pPanel);
         bShow = true;
         String_140088E90 tName;
@@ -144,6 +138,6 @@ void sub_0000000140D0FBB0(void* pPanel)
     if (pTooltip && bShow)
     {
         pTooltip->bVisible = true;
-        sub_00000001406BB620(pTooltip);
+        reinterpret_cast<List_1406BB620*>(pTooltip)->Link();
     }
 }
