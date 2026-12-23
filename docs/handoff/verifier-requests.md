@@ -187,3 +187,5 @@ How it works:
 - (2r-8osc, 2026-12-23) To review for build/ltcg_dropped_args.json:
   - `0x0000000140D180E0`, argument 4 (stack, rsp+20h: the empty comparison object): none of its 3 call sites (all in 0x140D17B70) sets it. The frame of 0x140D17B70 still has its slot, so the declaration can't just leave it out.
   - `0x0000000140D8ECF0`, arguments 1 (rdx, FMOD's channel id) and 3 (r9b, paused): its call in 0x140D5B730 sets neither; the body stores r9b in its home slot and never reads it (the slot is then used for a float), and it never reads rdx before writing it.
+- 2026-12-23 (chat 2r-8osc), a note on 0x1414F0BF0: `W_pText_0` in its move constructor is a non-original one-member struct, which gives the original's register choice. The
+  submission lacks that comment; add it, or send it back and I will.
