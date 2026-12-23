@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140467D30",
+ "target": "sub_0000000140467D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SUNIT_GetTargetUnit, UNITS_SetUnitFlagEx40, SKILLS_EvaluateCalc, STATLIST_GetBaseStatValue, STATLIST_SetExpireFrame, SKILLS_GetUsedSkill"
+ ],
+ "functions_verified": [
+  "0x0000000140467D30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x341",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x367",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x38d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37eb85c0ecf32836ea59bf3efb89b47818396def313689940322edd6e74c4fd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:05:58",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": []
+}
