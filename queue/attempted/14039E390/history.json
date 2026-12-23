@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:05:45Z",
+  "released": "2026-12-23 22:17:02Z",
+  "reason": "one instruction from equal (equiv: ours reloads nLevel after the 0x1402B5AA0 call; the original loads it once into ebx after the id's movzx). Declaring nLevel before the call moves the id to rbp. Notes and the near-equal source in work/14039E390/NOTES.md",
+  "compiles": 29,
+  "distance": 1011,
+  "last_problem": "MONSTERAI_AssignHireling: ours is 1142 bytes, the original is 1121",
+  "best": true
+ }
+]
