@@ -24,6 +24,9 @@ How it works:
   0x14134BC70, which always passes 0 (a counter starts at 0), so the 0 in my source is also the known value.
 - 22:10, 2r-l35k, `argument`: 0x140328820 argument 0 (rcx), for 0x140329340 (my source is byte-equal once this setup is dropped). It is already in ltcg_proved_args.json but not reviewed. Its only callers are 0x140329340 and 0x140329090: in 0x140329340 rcx is last set for the IsA call just before and not set again; in 0x140329090 the tail jump at 0x1403290F0 follows a call to 0x14026E6D0 with no rcx setup after it. The body of 0x140328820 never reads rcx (its only uses write it, from rdx or rbx).
 - 22:10, 2r-l35k, `argument`: 0x14035D020 argument 3 (r9), for 0x140330740 D2GAME_DropItem (byte-equal but for `xor r9d,r9d`). None of the 17 call sites sets r9 (0x14030EDD0, 0x140317DB0, 0x140330740, 0x140331380, 0x14035E190 four times, 0x140391940 six times, 0x1403B8700 twice), and the body never reads it.
+- 22:04, 2r-cx7a, `argument`: 0x1413B2B10 (DNSServiceRegister) arguments 1 (flags), 2 (interface), 5 (domain), 6 (host), 8 (text length), 9 (text) and 10 (the callback), for 0x14138ECD0. The recorded definition leaves them unnamed and writes its own values: edx = 8
+  and r8 = edx - 3 before ConnectToServer, the callback by `lea rax` at +0x55; of its stack arguments the body reads only +0x80 (regtype, 4), the port (7) and +0xB8 (the context, 11). The only call is 0x14138EDC7 in
+  0x14138ECD0, which writes [rsp+20h], [rsp+38h] (word) and [rsp+58h] alone and sets neither edx nor r8. The source passes 0 and nullptr for them.
 
 ## Answered
 - 20:31, 2r-cx7a, `argument`: 0x141101950 argument 0 and 0x141101A60 argument 0. **Pass (2r-c104, 20:40), in the table.**
