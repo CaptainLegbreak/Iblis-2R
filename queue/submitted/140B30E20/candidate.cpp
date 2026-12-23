@@ -1,3 +1,4 @@
+// iblis: tls:exe
 // Takes the object's lock and marks this thread as holding it.
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* pSRWLock);

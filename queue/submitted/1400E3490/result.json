@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400E3490",
+ "target": "sub_00000001400E3490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, IAllocator_415AEB00::IAllocator_415AEB00, DefaultAllocator_140BB4BD0::DefaultAllocator_140BB4BD0, GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001400E3490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8fbe6860e085ca8c3e9164dc98bb0a39a6a9d45debca473dee90ee4e7b08a255",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-23 18:58:54",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9ydx",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:06:37Z",
+   "released": "2026-12-22 09:14:14Z",
+   "reason": "source right; our unit moves the static guard's thread-local slot read out of the loop, the original (tls index folded to 0) keeps it in, see NOTES.md",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x85 (51 bytes); padded the loop heads again for their new place): sub_00000001400E3490: ours is 299 bytes, the original is 293",
+   "best": true
+  }
+ ]
+}

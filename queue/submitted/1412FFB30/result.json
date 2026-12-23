@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412FFB30",
+ "target": "compile_bracket_matchingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_get_compiler_error, sljit_alloc_memory, sljit_set_label, bracketend, add_jump, free_stack"
+ ],
+ "functions_verified": [
+  "0x00000001412ECB30",
+  "0x00000001412ED9D0",
+  "0x00000001412FFB30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x990",
+   "callee": "0x00000001412EDC90",
+   "name": "init_frame",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2216b1c783f20a3e04d928c1fcfb6921557b1e10bc02bd6d4bda6615ebf4b324",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 18:58:58",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
