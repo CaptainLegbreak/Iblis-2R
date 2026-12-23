@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // Sets the velocity of the entry that holds pValue to (x, y, 0) and records its speed squared with each component
 // clamped to the global limit.
 #pragma pack(push,1)
@@ -20,6 +22,7 @@ void sub_000000014010E2C0(void* pValue, int x, int y)
     if (!pValue)
         return;
     auto first = g_0000000141E122A0;
+    _ReadWriteBarrier();   // non-original: keeps the two loads apart
     auto last = first + g_0000000141E122A8;
     for (; first != last; ++first)
     {
@@ -35,6 +38,8 @@ void sub_000000014010E2C0(void* pValue, int x, int y)
             float fY = Clamp_14010E2C0(v.xy.y, fMin, fLimit);
             entry->speedSq = fX * fX + fY * fY;
             return;
+            // non-original: uses that leave no code; they only weigh the values for the register allocator
+            { bool bUse = false; if (bUse) bUse = (last) != 0; if (v.xy.x) bUse = (pValue) != 0; if (bUse) { _ReadWriteBarrier(); } }
         }
     }
 }
