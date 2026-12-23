@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140414020",
+ "target": "AIUTIL_TargetCallback_SelectHostileTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AIUTIL_GetThreat, AIGENERAL_GetAiControlFromUnit, MONSTERS_IsDead, CLIENTS_GetUnitX, CLIENTS_GetUnitY, DRLGLOGIC_GetRoomCoordListIndex, DUNGEON_GetCoordListIndex"
+ ],
+ "functions_verified": [
+  "0x0000000140414020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6b8f505aa3e26cd39d11630c85185a519aad10c9ecacac42fbda7d3fb3f71767",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:44:12",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": []
+}
