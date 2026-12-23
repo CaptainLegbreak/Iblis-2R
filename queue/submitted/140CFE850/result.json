@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CFE850",
+ "target": "sub_0000000140CFE850",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp_140CFE850, Add_140CFE850, Handle_140CFE850"
+ ],
+ "functions_verified": [
+  "0x0000000140CFE850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ae0c7c58612dd987a7790eba3b715006db262b1e9b86330d1a266561b7cab2cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 13:57:58",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": []
+}
