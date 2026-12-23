@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:26:31Z",
+  "released": "2026-12-23 15:35:01Z",
+  "reason": "whole source is there; left: the original calls 0x140805AE0 and returns where ours ends in a tail jump, which removes the 0x20 frame and moves four registers; and the movdqa copy of the second vector",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "sub_0000000141003EA0: ours is 424 bytes, the original is 440",
+  "best": true
+ }
+]
