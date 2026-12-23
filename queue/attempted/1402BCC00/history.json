@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 05:11:32Z",
+  "released": "2026-12-23 05:37:10Z",
+  "reason": "right size and blocks, the element count and the capacity are in each other's register (rax, rcx); draft in lane12/wip",
+  "compiles": 1,
+  "distance": 23,
+  "last_problem": "sub_00000001402BCC00: 23 byte(s) differ, first at +0xc: ours f9 48 8b 49 08 48 83 f9 / original 41 08 48 8b f9 48 83 f8",
+  "best": true
+ }
+]

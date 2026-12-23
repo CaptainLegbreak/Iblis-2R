@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-23 05:11:32Z",
+  "released": "2026-12-23 05:37:10Z",
+  "reason": "swap of two 0x80-byte entries: the last assignment copies the two floats one by one in the original, ours copies 8 bytes at once; draft in lane12/wip",
+  "compiles": 2,
+  "distance": 1014,
+  "last_problem": "Owner_1401AFEF0::Swap: ours is 416 bytes, the original is 430",
+  "best": true
+ }
+]
