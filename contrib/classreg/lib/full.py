@@ -738,7 +738,7 @@ def vec(t,T):
         ctor=''
         if re.search(r'\b%s\('%Tn,body):
             if re.search(r'\b%s\([^(),]+,'%Tn,body): ctor+='    %s(%s) { %s }\n'%(Tn,', '.join('%s %s'%(f,x) for x in 'xyzw'[:n]),' '.join('a[%d] = %s;'%(i,x) for i,x in enumerate('xyzw'[:n])))
-            else: ctor+='    explicit %s(%s x) { %s }\n'%(Tn,f,' '.join('a[%d] = x;'%i for i in range(n)))
+            if re.search(r'\b%s\([^(),]+\)'%Tn,body): ctor+='    explicit %s(%s x) { %s }\n'%(Tn,f,' '.join('a[%d] = x;'%i for i in range(n)))
         if ctor: ctor='    %s() {}\n'%Tn+ctor
         if n==3: w="""    // The settings of the first, joined with others.
     Vec3Settings With(const Settings& tOther) const;
@@ -811,6 +811,9 @@ static __declspec(noinline) Vec3Settings sub_0000000140F07000(const Vec3Settings
     k='    template <class T>\n    __forceinline MemberInfo* Add('; assert k in t
     t=t.replace(k,ap+k,1)
     return t.replace('// Registers the class with',out+'\n// Registers the class with',1)
+def capstone_dis(va):
+    import dasm,capstone
+    return capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64).disasm(dasm.rd(va,dasm.F[va]),va)
 def builder(va,verbose=0):
     P=plan(va)
     for p in P:
@@ -904,8 +907,10 @@ def builder(va,verbose=0):
         if 'struct TraitsA8' in t and va in A8INL: t=re.sub(r'struct TraitsA8\n\{.*?\n\};\n',lambda m:A8,t,flags=re.S); t=re.sub(r'(struct Member3 : Member3Base\n\{\n    )Traits80 ',r'\1Traits90 ',t); t=re.sub(r'// A member.s settings when it keeps two strings\.\nstruct Traits80\n\{.*?\n\};\n','',t,flags=re.S)
         if '* pLast =' not in t: t=re.sub(r'\n    pLast = [^\n]*','',t)
         if b.lists: t=lists(t)
+        import late2; t=late2.extra(t,b.C)
         t=re.sub(r"pObject /\*\('plus', [^\n]*?, (\d+)\)\*/",lambda m:'pObject + 0x%X'%int(m.group(1)),t)
         return t
+    import dasm,collections; b.C=collections.Counter(i.op_str[2:] for i in capstone_dis(va) if i.mnemonic=='call' and i.op_str.startswith('0x'))
     b.T=T; b.M=M; b.swap=True; b.lists=True; b.natj=True; b.al=1; b.nk=2; b.fr=False; b.hv=0; b.second=[]; return b
 if __name__=='__main__':
     for v in D._a[1:]:

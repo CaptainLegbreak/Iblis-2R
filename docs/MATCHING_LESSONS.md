@@ -4385,3 +4385,19 @@ Unfinished sources, scripts and next steps: `docs/handoff/lane15.md`.
   place; if copy and move are two functions with their own addresses, use two block types (0x140D44A00).
 - 0x140069E00 is `String_140035890::assign` in the tree now: declare it as that member.
 
+## The order of stack places, worked out (2r-l20v, 2026-12-23)
+
+Found on 0x140F8E960 (PopcornFX, 160 stack objects) and small test functions. It predicts our compiler's order without an exception there. Scripts: `contrib/classreg/lib/stackorder.py`.
+
+- **The rule.** First the objects are listed by alignment (large ones count as 16), then by their real `sizeof` (not the padded place), then by references per byte (most first), then by
+  creation. Then that list goes through the MSVC library's `std::sort` by references per byte, most first. Temporaries with a destructor are listed newest first and laid after the others.
+- **Up to 32 objects** `std::sort` is an insertion sort, so equal ones stay in order of creation. **Above 32** it partitions, and equal ones get shuffled, always the same way.
+- **So when a big function has the right instructions and swapped places**, look for a wrong `sizeof` (`alignas(16)` on a 0x88 byte class made it 0x90, and that alone moved 90 objects), a wrong
+  number of references, or an object too many. Rewording expressions doesn't help.
+- **A struct with an array member** (`int a[4]`) is laid after the others. Named fields (`x, y, z, w`) aren't.
+- **`movdqu` for all cleared fields where the original has `movdqa`**: one `_mm_` intrinsic anywhere in the function does that. Take it out before trying `alignas(16)`.
+- **Temporaries share places** when every function that gets their address has its body in the unit. A callee that is only declared keeps them apart. Both occur in the registrations: 0x140F88E00,
+  0x140FA34E0, 0x140F62F10 and 0x140F87220 share, 0x140F8E960, 0x140F97FE0, 0x140FAB830 and 0x140F54B60 don't.
+- **`operator+` between calls loses the left-to-right order** that C++17 gives `<<`, `>>` and `->*`. Take `->*` when a third joined operator needs a name of its own.
+- **Two constructors of one class with addresses of their own** confuse the marker check: put the default one in a base class.
+- `KEEP_PLACE` in the large registrations (a value's address kept in a local, labelled) is allowed there only, after ordinary forms fail. It isn't a tool for other near misses.

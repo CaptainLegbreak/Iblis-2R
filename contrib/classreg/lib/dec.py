@@ -9,7 +9,7 @@ def cs(a):
     except Exception: return None
     return s
 ALLOC=0x141DE7268; FREE=0x141DE7278
-COPY={0x140F075D0:'num',0x140F07850:'sw',0x140F801A0:'v4'}; VCT={0x140F07F10:('Vec3Settings',12),0x140F5D2B0:('Vec4Settings',16),0x140F69940:('PinSettings',0)}; NT={}; TS=[None]; LS=[None]; RX={}; BASE=set(); FM=[0]; LATE={0x140F072B0:'<<',0x140F07210:'<<',0x140F69800:'named',0x140F6BC30:'cap',0x140F6BCB0:'hidden',0x140F6BC70:'kind',0x140F07240:'apply',0x140F69CE0:'push',0x1407EEC90:'base',0x1407E3050:'fmax'}; JOIN={0x140F07AF0:'num',0x140F07D70:'sw',0x1407EED70:'base',0x140F69BA0:'text',0x140F07C20:'v3',0x140F803B0:'v4',0x140F69D70:'pin'}
+COPY={0x140F075D0:'num',0x140F07850:'sw',0x140F801A0:'v4',0x140F97910:'v2'}; VCT={0x140F5D350:('Vec2Settings',8),0x140F07F10:('Vec3Settings',12),0x140F5D2B0:('Vec4Settings',16),0x140F69940:('PinSettings',0)}; NT={}; TS=[None]; LS=[None]; RX={}; BASE=set(); FM=[0]; LATE={0x140F072B0:'<<',0x140F07210:'<<',0x140F69800:'named',0x140F6BC30:'cap',0x140F6BCB0:'hidden',0x140F6BC70:'kind',0x140F07240:'apply',0x140F69CE0:'push',0x1407EEC90:'base',0x1407E3050:'fmax',0x140F6BD30:'switch',0x140F07260:'<<',0x140F07290:'apply',0x140F5C310:'h38',0x140F5C290:'h08'}; JOIN={0x140F07AF0:'num',0x140F07D70:'sw',0x1407EED70:'base',0x140F69BA0:'text',0x140F07C20:'v3',0x140F803B0:'v4',0x140F69D70:'pin',0x140F97A70:'v2'}
 class St: pass
 def fl_(f):
     s=repr(f) if f==int(f) and abs(f)<1e6 else '%.9g'%f
@@ -48,7 +48,9 @@ def dec(va):
             w={1:0,2:1,4:2}.get(fl[1] if fl and fl[0]=='imm' else None)
             if w is None: return '%s(?%s)'%(ty,fl)
             v=g(0x68+sz*w)
-            vv='%s(%s)'%(ty[:4],', '.join(val(('flt',x)) for x in struct.unpack('<%df'%(sz//4),rdv(v[1],sz)))) if v and v[0]=='ld' and v[1]<0x1419D0000 else 'g_%016X'%v[1] if v and v[0]=='ld' else '%s(sub_0000000140EDB560())'%ty[:4] if v==('ninf',) else '%s(PlusInfinity())'%ty[:4] if v==('imm',0x7f800000) else '%s(%s)'%(ty[:4],val(v))
+            q4=[g(0x68+sz*w+4*i) for i in range(sz//4)]
+            if v and v[0]=='imm' and all(x and x[0]=='imm' for x in q4) and any(x!=v for x in q4): return '%s(%d, %s(%s))'%(ty,w,ty[:4],', '.join(val(x) for x in q4))
+            vv='%s(%s)'%(ty[:4],', '.join(val(('flt',x)) for x in struct.unpack('<%d%s'%(sz//4,'f'),rdv(v[1],sz)))) if v and v[0]=='ld' and v[1]<0x1419D0000 else 'g_%016X'%v[1] if v and v[0]=='ld' else '%s(sub_0000000140EDB560())'%ty[:4] if v==('ninf',) else '%s(PlusInfinity())'%ty[:4] if v==('imm',0x7f800000) else '%s(%s)'%(ty[:4],val(v))
             return '%s(%d, %s)'%(ty,w,vv)
         cap=g(0x58); fn=g(0x10); n50=g(0x50)
         if p60==('sp',slot+0x78):
@@ -134,9 +136,9 @@ def dec(va):
             if t is None or t in(0x1407EA2B0,0x1407EA5F0,0x1407E9A20,0x1407EA300,0x1407E2F70,0x1407E3030,0x14156DEB0,0x1407ECE20,0x1407E3970,0x1403264A0): out.append(('.',)) if 0 else None
             elif t in VCT and c and c[0]=='sp':
                 for k in list(M):
-                    if c[1]<=k<c[1]+0xb0: del M[k]
+                    if c[1]<=k<c[1]+(0x90 if t==0x140F5D350 else 0xb0): del M[k]
                 EX.pop(c[1],None); NT[c[1]]=VCT[t]
-            elif t in(0x14061D0E0,0x1407E9E90,0x140F028E0,0x140F02890): pass
+            elif t in(0x14061D0E0,0x1407E9E90,0x140F028E0,0x140F02890,0x140F5CFC0,0x140F5D010): pass
             elif t in LATE:
                 k=LATE[t]; A=lambda x: expr(x[1]) if x and x[0]=='sp' else RX.get(x[2]) if x and x[0]=='ret' else None
                 iv=lambda x: M.get(x[1]) if x and x[0]=='sp' else x
@@ -148,6 +150,8 @@ def dec(va):
                 elif k=='hidden': RX[nret]='LateHidden()'; EX[c[1]]=RX[nret]
                 elif k=='kind': RX[nret]='LateKind(%s)'%val(d); EX[c[1]]=RX[nret]
                 elif k in('start','low','high'): RX[nret]='Late%s(%s)'%(k.capitalize(),val(iv(d)) if iv(d) else 'sub_00000001407E3050()' if FM[0] else '?'); EX[c[1]]=RX[nret]
+                elif k=='switch': RX[nret]='LateSwitch(%s)'%{('imm',0):'false',('imm',1):'true'}.get(iv(d),iv(d)); EX[c[1]]=RX[nret]
+                elif k in('h38','h08'): v=iv(d); RX[nret]='LateHandler%s(%s)'%(k[1:],'sub_%016X'%v[1] if v and v[0]=='abs' else v); EX[c[1]]=RX[nret]
                 elif k=='apply': out.append(('apply',A(d),'late',c))
                 elif k=='push':
                     v=M.get(r8[1]); w=M.get(r8[1]+8); sl=c[1]-0x78
