@@ -1,0 +1,22 @@
+{
+ "va": "0x000000014039BD10",
+ "target": "SUNITDMG_GetResultFlags",
+ "bytes": 634,
+ "instructions": 185,
+ "states": 42,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x000000014039C240",
+   "argument": 1
+  },
+  {
+   "callee": "0x00000001407C0350",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "time": "2026-12-23 08:04:49Z"
+}
