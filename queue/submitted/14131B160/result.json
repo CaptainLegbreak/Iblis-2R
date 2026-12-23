@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014131B160",
+ "target": "sub_000000014131B160",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, Table_1413A0190::Table_1413A0190, Queue_1413A0190::Queue_1413A0190, GetAllocator, Counts::Counts, AgentClientBase::AgentClientBase, Pending::Pending, AgentClient::AgentClient, AgentClient::~AgentClient, AgentCounts::AgentCounts, AgentHolder::AgentHolder, SharedAgent::SharedAgent"
+ ],
+ "functions_verified": [
+  "0x000000014131B160"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "754119c28c68e7827bddbfd6106e55678d3a8362f5ebb1ab9fe0728f783b4340",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:41:31",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
