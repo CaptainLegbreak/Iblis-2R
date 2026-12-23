@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083F340",
+ "target": "sub_000000014083F340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_14083F340, Shared_14083F340::Shared_14083F340"
+ ],
+ "functions_verified": [
+  "0x000000014083F340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "29a1e41005a12c4742ad5d947051e7260ced6143f41e8661f86838dbd19ad83b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 05:28:14",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 19:16:02",
+   "released": "2026-12-14 19:23:52",
+   "reason": "register allocation and post-cmpxchg reload of the out-slot pointer; best candidate kept",
+   "compiles": 20,
+   "distance": 1003,
+   "last_problem": "sub_000000014083F340: ours is 137 bytes, the original is 150",
+   "best": true
+  }
+ ]
+}

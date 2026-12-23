@@ -10,7 +10,7 @@ struct RefCount_14083F340
 
 inline bool IncrementIfNonZero_14083F340(RefCount_14083F340* pRep)
 {
-    long nCount = pRep->nUses;
+    long nCount = *(long*)&pRep->nUses;   // a plain read: an acquiring one would make every path reload the entry
     while (nCount != 0)
     {
         long nOld = _InterlockedCompareExchange(&pRep->nUses, nCount + 1, nCount);
@@ -31,6 +31,7 @@ struct Shared_14083F340
 {
     void* pObject;
     RefCount_14083F340* pRep;
+    Shared_14083F340(const Shared_14083F340& o) : pObject(o.pObject), pRep(o.pRep) {}
     Shared_14083F340(const Weak_14083F340& tWeak)
     {
         pObject = tWeak.pObject;
@@ -59,18 +60,19 @@ struct Owner_14083F340
     unsigned int nId;
 };
 
-EntryRef_14083F340 sub_0000000140840450(unsigned int nId);   // 0x0000000140840450
-void sub_000000014083FD00(unsigned int nId, Shared_14083F340 tShared, void* pData);   // 0x000000014083FD00
-void sub_0000000140840C20(unsigned int nId);   // 0x0000000140840C20
+// non-original: the linker knew that these two keep no reference to the slot
+__declspec(noalias) EntryRef_14083F340 sub_0000000140840450(unsigned int nId);   // 0x0000000140840450
+__declspec(noalias) void sub_000000014083FD00(unsigned int nId, Shared_14083F340 tShared, void* pData);   // 0x000000014083FD00
+void sub_0000000140840C20(int nId);   // 0x0000000140840C20
 
 // 0x000000014083F340
 void sub_000000014083F340(Owner_14083F340* pThis, const Weak_14083F340* pWeak)
 {
     EntryRef_14083F340 tRef = sub_0000000140840450(pThis->nId);
-    Entry_14083F340* pEntry = tRef.pEntry;
-    if (pEntry)
+    void* pData = tRef.pEntry->tData;
+    if (tRef.pEntry)
     {
-        sub_000000014083FD00(pThis->nId, *pWeak, pEntry->tData);
-        sub_0000000140840C20(pEntry->nId);
+        sub_000000014083FD00(pThis->nId, *pWeak, pData);
+        sub_0000000140840C20(tRef.pEntry->nId);
     }
 }
