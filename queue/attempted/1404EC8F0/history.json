@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 01:07:13Z",
+  "released": "2026-12-23 01:24:55Z",
+  "reason": "two registers swapped in the second half of CanCreate (+0x288..+0x2C8): the original has the name box in rcx and the password area in rdx, ours the other way round; everything else is equal",
+  "compiles": 5,
+  "distance": 6,
+  "last_problem": "Panel_1404EC460::sub_00000001404EC8F0: 6 byte(s) differ, first at +0x286: ours 97 48 04 00 00 48 85 d2 / original 8f 48 04 00 00 48 85 c9",
+  "best": true
+ }
+]
