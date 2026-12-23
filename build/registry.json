@@ -22440,6 +22440,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const __m128i g_00000001418244E0;"
 },
+"0x00000001418247D0": {
+"name": "g_00000001418247D0",
+"proto": "__m128",
+"source": "declarations in 1 unit(s)",
+"text": "extern const __m128 g_00000001418247D0;"
+},
 "0x0000000141824AA0": {
 "name": "g_0000000141824AA0",
 "proto": "__m128i",
@@ -36027,7 +36033,7 @@
 "0x0000000141D38140": {
 "name": "g_0000000141D38140",
 "proto": "int",
-"source": "declarations in 323 unit(s)",
+"source": "declarations in 326 unit(s)",
 "text": "extern int g_0000000141D38140;"
 },
 "0x0000000141D38150": {
@@ -242960,6 +242966,12 @@
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141019FE0();"
 },
+"0x000000014101A190": {
+"name": "sub_000000014101A190",
+"proto": "void(Counter_14101CFC0*,Float4,Points_14101CFC0 const&)",
+"source": "declarations in 1 unit(s)",
+"text": "void sub_000000014101A190(Counter_14101CFC0* pCounter, Float4 vPosition, const Points_14101CFC0& tPoints);"
+},
 "0x000000014101A300": {
 "name": "sub_000000014101A300",
 "proto": "bool(Stream_14101A300*,Ref_14101A300 const*,Stream_14101A300 const*,Stream_14101A300 const*)",
@@ -243058,15 +243070,15 @@
 },
 "0x000000014101CFC0": {
 "name": "sub_000000014101CFC0",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Counter_14101CFC0*)",
+"source": "definition in 0x000000014101CFC0",
+"text": "void sub_000000014101CFC0(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Counter_14101CFC0* pCounter);"
 },
 "0x000000014101DC80": {
 "name": "sub_000000014101DC80",
-"proto": "void(Shape_14101A8C0 const*,Position_14101A8C0 const*,float,Nearest_14101A8C0*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_000000014101DC80(const Shape_14101A8C0* pShape, const Position_14101A8C0* pPoint, float fRadius, Nearest_14101A8C0* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Directions_14101DC80*)",
+"source": "definition in 0x000000014101DC80",
+"text": "void sub_000000014101DC80(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Directions_14101DC80* pSink);"
 },
 "0x000000014101E0F0": {
 "name": "sub_000000014101E0F0",
@@ -243523,6 +243535,12 @@
 "proto": "V3*(V3*)",
 "source": "definition in 0x0000000141022680",
 "text": "V3* sub_0000000141022680(V3* p);"
+},
+"0x00000001410226A0": {
+"name": "Flush",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000141022850": {
 "name": "sub_0000000141022850",
@@ -244018,9 +244036,9 @@
 },
 "0x000000014102E920": {
 "name": "sub_000000014102E920",
-"proto": "void(Shape_141020C20 const*,Position_141020C20 const*,float,Nearest_141020C20*)",
-"source": "declarations in 2 unit(s)",
-"text": "void sub_000000014102E920(const Shape_141020C20* pShape, const Position_141020C20* pPoint, float fRadius, Nearest_141020C20* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Bounds_14102E920*)",
+"source": "definition in 0x000000014102E920",
+"text": "void sub_000000014102E920(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Bounds_14102E920* pSink);"
 },
 "0x000000014102ED20": {
 "name": "sub_000000014102ED20",
@@ -244066,9 +244084,9 @@
 },
 "0x0000000141030C30": {
 "name": "sub_0000000141030C30",
-"proto": "void(Shape_141029850 const*,Position_141029850 const*,float,Nearest_141029850*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000141030C30(const Shape_141029850* pShape, const Position_141029850* pPoint, float fRadius, Nearest_141029850* pNearest);"
+"proto": "void(PointGrid_14102AF00 const*,Vector3_140932EE0 const*,float,Average_141030C30*)",
+"source": "definition in 0x0000000141030C30",
+"text": "void sub_0000000141030C30(const PointGrid_14102AF00* pGrid, const Vector3_140932EE0* pPosition, float fRadius, Average_141030C30* pSink);"
 },
 "0x00000001410310C0": {
 "name": "sub_00000001410310C0",
@@ -244219,6 +244237,12 @@
 "proto": "void(Object_1410322D0*,int)",
 "source": "declarations in 1 unit(s)",
 "text": "void sub_0000000141032F50(Object_1410322D0* pObject, int nPending);"
+},
+"0x0000000141033100": {
+"name": "Flush",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
 },
 "0x0000000141033270": {
 "name": "sub_0000000141033270",

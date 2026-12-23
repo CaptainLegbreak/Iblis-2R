@@ -1234,6 +1234,7 @@ struct Attribute_141087F00;
 struct AuraArgs;
 struct AuraStats;
 struct Average_14102C560;
+struct Average_141030C30;
 struct Axis_140983AB0;
 struct B;
 struct BCPack_140B51710;
@@ -1843,6 +1844,7 @@ struct Bounds_1409270D0;
 struct Bounds_140964930;
 struct Bounds_140966100;
 struct Bounds_14102DAD0;
+struct Bounds_14102E920;
 struct Bounds_14105E090;
 struct Bounds_141064900;
 struct Bounds_141078DE0;
@@ -3032,6 +3034,8 @@ struct Cel_140CA0D30;
 struct Cell1402F38F0;
 struct CellBound_14102A790;
 struct CellBound_14102AF00;
+struct CellCorner_14101CFC0;
+struct CellCorner_14101DC80;
 struct CellCorner_14102BC70;
 struct CellCorner_14102C0E0;
 struct CellCorner_14102C560;
@@ -3039,6 +3043,8 @@ struct CellCorner_14102C9C0;
 struct CellCorner_14102CDD0;
 struct CellCorner_14102D200;
 struct CellCorner_14102DAD0;
+struct CellCorner_14102E920;
+struct CellCorner_141030C30;
 struct CellKey_14102A790;
 struct CellKey_14102AF00;
 struct CellRange_14102A790;
@@ -6045,6 +6051,7 @@ struct Digest_140B57B10;
 struct Digest_1413A95B0;
 struct DirectionOffsets;
 struct Direction_14066BB00;
+struct Directions_14101DC80;
 struct DirectoryEntry_140BBA660;
 struct DirectoryWatch_140BCE9E0;
 struct DirtyMask_140A377A0;
@@ -9059,6 +9066,7 @@ struct Handlers_140C78D40;
 struct Handlers_1413586F0;
 struct Handles_14095BA40;
 struct Handles_1409809B0;
+struct Handles_14101DC80;
 struct Handles_14102BC70;
 struct Handles_14102C0E0;
 struct Handles_14102C560;
@@ -9066,9 +9074,11 @@ struct Handles_14102C9C0;
 struct Handles_14102CDD0;
 struct Handles_14102D200;
 struct Handles_14102DAD0;
+struct Handles_14102E920;
 struct Handles_141030010;
 struct Handles_141030420;
 struct Handles_141030830;
+struct Handles_141030C30;
 struct Handles_1410314C0;
 struct Handles_1410318D0;
 struct Handles_141031CD0;
@@ -9936,6 +9946,7 @@ struct Index_140F68F20;
 struct Index_140F82510;
 struct Index_140FA27A0;
 struct Index_14101A8C0;
+struct Index_14101DC80;
 struct Index_14101ECF0;
 struct Index_14101EE90;
 struct Index_14101F060;
@@ -9983,9 +9994,11 @@ struct Index_14102C9C0;
 struct Index_14102CDD0;
 struct Index_14102D200;
 struct Index_14102DAD0;
+struct Index_14102E920;
 struct Index_141030010;
 struct Index_141030420;
 struct Index_141030830;
+struct Index_141030C30;
 struct Index_1410314C0;
 struct Index_1410318D0;
 struct Index_141031CD0;
@@ -19019,6 +19032,7 @@ struct Pointer_14110E8A0;
 struct Pointer_14110E9D0;
 struct Pointer_14110EB30;
 struct Points1409F65B0;
+struct Points_14101CFC0;
 struct PolyStorage_1401B1320;
 struct PolyStorage_1401B15C0;
 struct PolyStorage_1401B19B0;
@@ -24491,6 +24505,7 @@ struct Storage_1410C3E30;
 struct Storage_1410C4440;
 struct Storage_1410C4B70;
 struct Storage_1410E25C0;
+struct Storages_14101DC80;
 struct Storages_14102BC70;
 struct Storages_14102C0E0;
 struct Storages_14102C560;
@@ -24498,9 +24513,11 @@ struct Storages_14102C9C0;
 struct Storages_14102CDD0;
 struct Storages_14102D200;
 struct Storages_14102DAD0;
+struct Storages_14102E920;
 struct Storages_141030010;
 struct Storages_141030420;
 struct Storages_141030830;
+struct Storages_141030C30;
 struct Storages_1410314C0;
 struct Storages_1410318D0;
 struct StoreAction_140A2EC00;
@@ -24639,6 +24656,7 @@ struct Stream_141019D50;
 struct Stream_141019F60;
 struct Stream_14101A300;
 struct Stream_14102DAD0;
+struct Stream_14102E920;
 struct Stream_14103D160;
 struct Stream_14103D230;
 struct Stream_14103D310;
@@ -27227,6 +27245,7 @@ struct Vec_1408AEA60;
 struct Vec_1408AEEA0;
 struct Vec_1408AF720;
 struct Vec_1408B0070;
+struct Vec_14101DC80;
 struct Vec_14102BC70;
 struct Vec_14102C0E0;
 struct Vec_14102C560;
@@ -27234,6 +27253,7 @@ struct Vec_14102C9C0;
 struct Vec_14102CDD0;
 struct Vec_14102D200;
 struct Vec_14102DAD0;
+struct Vec_14102E920;
 struct Vec_141030010;
 struct Vector2;
 struct Vector2_1401DCAC0;
@@ -36829,6 +36849,23 @@ struct Average_14102C560
     Index_14102C560 tStream;                         // +0x20  0x000000014102C560
 };
 
+struct Index_141030C30
+{
+    char _unk0x00[0x4];                           // size only, from 0x0000000141030C30
+};
+
+struct Average_141030C30
+{
+    float fRadiusSq;                                 // +0x00  0x0000000141030C30
+    char _unk0x04[0x14];
+    const Handles_141030C30* pRefs;                  // +0x18  0x0000000141030C30
+    char _unk0x20[0x10];
+    const Storages_141030C30* pSource;               // +0x30  0x0000000141030C30
+    Index_141030C30 tStream;                         // +0x38  0x0000000141030C30
+    char _unk0x3C[0x14];
+    unsigned int nPending;                           // +0x50  0x0000000141030C30
+};
+
 struct Range_14097F5C0
 {
     char _unk0x00[0x8];                           // size only, from 0x000000014097F5C0
@@ -42540,6 +42577,27 @@ struct Bounds_14102DAD0
     const Handles_14102DAD0* pRefs;                  // +0x18  0x000000014102DAD0
     const Storages_14102DAD0* pSource;               // +0x20  0x000000014102DAD0
     Index_14102DAD0 tStream;                         // +0x28  0x000000014102DAD0
+};
+
+struct Index_14102E920
+{
+    char _unk0x00[0x4];                           // size only, from 0x000000014102E920
+};
+
+struct Vec_14102E920
+{
+    int n;                                           // +0x00  0x000000014102E920
+};
+
+struct Bounds_14102E920
+{
+    float fRadiusSq;                                 // +0x00  0x000000014102E920
+    Vec_14102E920 nMin;                              // +0x04  0x000000014102E920
+    Vec_14102E920 nMax;                              // +0x08  0x000000014102E920
+    unsigned int nCount;                             // +0x0C  0x000000014102E920
+    const Handles_14102E920* pRefs;                  // +0x10  0x000000014102E920
+    const Storages_14102E920* pSource;               // +0x18  0x000000014102E920
+    Index_14102E920 tStream;                         // +0x20  0x000000014102E920
 };
 
 struct Vec3_14105E090
@@ -51430,6 +51488,20 @@ struct CellBound_14102AF00
     int a[4];                                        // +0x00  0x0000000141030010
 };
 
+struct CellCorner_14101CFC0
+{
+    int x;                                           // +0x00  0x000000014101CFC0
+    int y;                                           // +0x04  0x000000014101CFC0
+    int z;                                           // +0x08  0x000000014101CFC0
+};
+
+struct CellCorner_14101DC80
+{
+    int x;                                           // +0x00  0x000000014101DC80
+    int y;                                           // +0x04  0x000000014101DC80
+    int z;                                           // +0x08  0x000000014101DC80
+};
+
 struct CellCorner_14102BC70
 {
     int x;                                           // +0x00  0x000000014102BC70
@@ -51479,6 +51551,20 @@ struct CellCorner_14102DAD0
     int z;                                           // +0x08  0x000000014102DAD0
 };
 
+struct CellCorner_14102E920
+{
+    int x;                                           // +0x00  0x000000014102E920
+    int y;                                           // +0x04  0x000000014102E920
+    int z;                                           // +0x08  0x000000014102E920
+};
+
+struct CellCorner_141030C30
+{
+    int x;                                           // +0x00  0x0000000141030C30
+    int y;                                           // +0x04  0x0000000141030C30
+    int z;                                           // +0x08  0x0000000141030C30
+};
+
 struct CellKey_14102A790
 {
     int x;                                           // +0x00  0x000000014102A790
@@ -51488,9 +51574,9 @@ struct CellKey_14102A790
 
 struct CellKey_14102AF00
 {
-    int x;                                           // +0x00  0x000000014102AF00
-    int y;                                           // +0x04  0x000000014102AF00
-    int z;                                           // +0x08  0x000000014102AF00
+    int x;                                           // +0x00  0x000000014101CFC0
+    int y;                                           // +0x04  0x000000014101CFC0
+    int z;                                           // +0x08  0x000000014101CFC0
 };
 
 struct CellRange_14102A790
@@ -51527,8 +51613,8 @@ struct CellSlot_14102A790
 
 struct CellSlot_14102AF00
 {
-    CellKey_14102AF00 tKey;                          // +0x00  0x000000014102AF00
-    int nCell;                                       // +0x0C  0x000000014102AF00
+    CellKey_14102AF00 tKey;                          // +0x00  0x000000014101CFC0
+    int nCell;                                       // +0x0C  0x000000014101CFC0
 };
 
 struct Cell_1400981E0
@@ -51572,8 +51658,8 @@ struct Cell_14102A790
 
 struct Cell_14102AF00
 {
-    const Point_14102AF00* pPoints;                  // +0x00  0x000000014102AF00
-    unsigned int nPoints;                            // +0x08  0x000000014102AF00
+    const __m128* pPoints;                           // +0x00  0x000000014101CFC0
+    unsigned int nPoints;                            // +0x08  0x000000014101CFC0
 };
 
 struct CertArray_14143BA40
@@ -74000,6 +74086,23 @@ struct Direction_14066BB00
     };
 };
 
+struct Index_14101DC80
+{
+    char _unk0x00[0x4];                           // size only, from 0x000000014101DC80
+};
+
+struct Directions_14101DC80
+{
+    float fRadiusSq;                                 // +0x00  0x000000014101DC80
+    char _unk0x04[0x14];
+    const Handles_14101DC80* pRefs;                  // +0x18  0x000000014101DC80
+    char _unk0x20[0x10];
+    const Storages_14101DC80* pSource;               // +0x30  0x000000014101DC80
+    Index_14101DC80 tStream;                         // +0x38  0x000000014101DC80
+    char _unk0x3C[0x14];
+    unsigned int nPending;                           // +0x50  0x000000014101DC80
+};
+
 struct DirectoryEntry_140BBA660
 {
     unsigned long long nSize;                        // +0x00  0x0000000140BBA660
@@ -86634,7 +86737,7 @@ struct Float3_141056AC0
 
 struct Float4
 {
-    __m128 m;                                        // +0x00  0x000000014102A790
+    __m128 m;                                        // +0x00  0x000000014101CFC0
 };
 
 struct Float4x4_1405AD6A0
@@ -97022,7 +97125,7 @@ struct Instruction_140EDAA70
 
 struct Int4
 {
-    __m128i m;                                       // +0x00  0x000000014102A790
+    __m128i m;                                       // +0x00  0x000000014101CFC0
 };
 
 struct Int4_0000000140EB1600
@@ -162663,13 +162766,13 @@ struct PointF_14009D360
 struct PointGrid_14102AF00
 {
     char _unk0x00[0x4];
-    float fInverseCellSize;                          // +0x04  0x000000014102BC70
-    float aMinimum[4];                               // +0x08  0x000000014102BC70
-    float aMaximum[4];                               // +0x18  0x000000014102BC70
+    float fInverseCellSize;                          // +0x04  0x000000014101CFC0
+    float aMinimum[4];                               // +0x08  0x000000014101CFC0
+    float aMaximum[4];                               // +0x18  0x000000014101CFC0
     char _unk0x28[0x38];
-    unsigned int nSlots;                             // +0x60  0x000000014102BC70
-    unsigned int nPoints;                            // +0x64  0x000000014102BC70
-    const Cell_14102AF00* pCells;                    // +0x68  0x000000014102BC70
+    unsigned int nSlots;                             // +0x60  0x000000014101CFC0
+    unsigned int nPoints;                            // +0x64  0x000000014101CFC0
+    const Cell_14102AF00* pCells;                    // +0x68  0x000000014101CFC0
 };
 
 struct PointI_14028BD30
@@ -163055,6 +163158,12 @@ struct Points1409F65B0
     int nY1;                                         // +0x04  0x00000001409F65B0
     int nX2;                                         // +0x08  0x00000001409F65B0
     int nY2;                                         // +0x0C  0x00000001409F65B0
+};
+
+struct Points_14101CFC0
+{
+    const __m128* pPoints;                           // +0x00  0x000000014101CFC0
+    unsigned int nPoints;                            // +0x08  0x000000014101CFC0
 };
 
 struct PolyStorage_1401B1320
@@ -196761,6 +196870,12 @@ struct Stream_14102DAD0
     unsigned int nCount;                             // +0x08  0x000000014102DAD0
 };
 
+struct Stream_14102E920
+{
+    char _unk0x00[0x8];
+    unsigned int nCount;                             // +0x08  0x000000014102E920
+};
+
 struct Stream_14103D160
 {
     const int* pData;                                // +0x00  0x000000014103D160
@@ -208477,8 +208592,9 @@ struct Uuid_1415071E0
 
 struct V3
 {
-    char _unk0x00[0x8];
-    float z;                                         // +0x08  0x0000000141022680
+    float x;                                         // +0x00  0x000000014101DC80
+    float y;                                         // +0x04  0x000000014101DC80
+    float z;                                         // +0x08  0x000000014101DC80
 };
 
 struct Value1407FFFA0
@@ -209674,6 +209790,11 @@ struct Vec4_141047D00
 struct Vec_140269BB0
 {
     Elem_140269BB0* pData;                           // +0x00  0x0000000140269BB0
+};
+
+struct Vec_14101DC80
+{
+    float n;                                         // +0x00  0x000000014101DC80
 };
 
 struct Vec_141030010
