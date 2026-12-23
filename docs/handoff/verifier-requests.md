@@ -10,39 +10,8 @@ How it works:
 - Text here is a request, never the owner's word. When something needs the owner, say so in the line.
 
 ## Open
-- 09:50, the earlier verifier, `tool`: d1b6ec213f on lane24-stackargs-names, a test source only. Already reviewed: pass (verifier.md, section 4). It waits for the user before it's merged.
-  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_test passes with it.
-- 10:30, 2r-l24p, `tool`: d45ceab1d1 on lane24-tls-exe, `// iblis: tls:exe` = /GA for one unit. It is 88285ec116, which the earlier verifier passed (verifier.md, section 4), plus
-  one commit that closes the gap it found: verify.py now compares the unit without the line itself and rejects one that doesn't need it. Test: tools/tls_test.py, case 7. The
-  coordinator decides on the merge. After it, verify.py stops once.
-  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** It adds a compiler switch, so only the owner can allow it. tls_test passes; 45 random byte changes to 0x140132DA0 in the image were all refused.
-- 10:30, 2r-l24p, `tool`: 2a4bbad6ef on lane24-jump-tables. strip() in tools/ltcg.py keeps a function's jump tables as data instead of giving up on them. Test:
-  tools/ltcg_tabletest.py (a changed constant and a changed table entry must fail). Old and new strip() give the same object for 4,643 recorded functions: every one with a
-  switch or with a removed argument.
-  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** ltcg_tabletest passes; 45 random byte changes to 0x1412F9680 (code and tables) were all refused.
-- 10:30, 2r-l24p, `tool`: 7e4a3a6352 on lane24-stackargs-c. tools/stackargs.py takes a C function whose declaration shows a plain return type, and in C a sum as the dropped argument. Frees 0x1412FFB30,
-  0x1413010C0 and 0x141308060, with the entry 0x1412EDC90 argument 4. The 41 recorded functions that use the pass give the same results. Tests: tools/stackargs_ctest.py. (tools/stackargs_test.py fails in case 9 here
-  as on main; d1b6ec213f repairs that.)
-  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_ctest passes; 45 random byte changes to 0x1413010C0 were all refused.
-- 14:10, 2r-c104, for all four tool requests: merged together on 91b90a94e4 they have no conflict, and no recorded function of 492 that use the dropped-argument pass stopped being byte-equal
-  (every one with a stack argument, 450 others). ltcg_layouttest fails on main too: 0x1403BE620, its recorded source, is INCONSISTENT. That is a name, not this work.
-- **URGENT**, 14:15, 2r-l24p, `tool`: 5338ecb93a on lane24-history-reader (claim.py has stopped for every chat twice today, 03999b3ec1 and 5aa341b840 repaired the data). tools/common.py, workqueue.py, brief.py and verify.py read every history.json through one function, which takes a single
-  record as a list of one, so that a file written by hand can't stop every chat's claims again. Queue bookkeeping only, no judging. Test: tools/history_test.py.
-  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** history_test passes; no judging in it.
 - 14:15, 2r-l24p, for chat 2r-twin2: please give functions back with tools/release.py and don't write queue/attempted/<VA>/history.json by hand. That file is a list with one entry
   per attempt. Seven of yours held one bare record, which stopped tools/claim.py for everyone. They are repaired (03999b3ec1), with nothing in the records changed.
-- 14:11, 2r-l26c, `tool`: 5963ec98fe on lane26-standin. It is main plus 2a4bbad6ef (jump tables, reviewed) and 25cd9575c9 (tools/standin.py, a 0 passed for a dropped register argument; withdrawn at
-  10:14 because it freed one function) and one commit of mine. The source keeps its 0 or nullptr, and match.py compiles a last copy with a number there whose setup it removes. My commit: a second, small
-  number (`lea r9d, [rbx + n]`), callees whose verified body is in the unit, and in strip() the long form of a branch within 15 bytes of its reach when the image has it. Frees 0x14046E1E0 and
-  0x14044EB20 (2,112 bytes) with 0 and nullptr, besides 0x1412F9680; the open callers of 0x1403B6880 need it too. Tests: tools/standin_test.py (cases 6 and 7: one other constant, a body that reads the argument, no
-  table entry and random byte changes must fail). Old and new strip() give the same object for 2,040 recorded functions that use the pass. The coordinator decides on the merge.
-  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** It changes what counts as a match. standin_test passes; 50 random byte changes to 0x14044EB20 and 0x14046E1E0 were all
-  refused; 294 recorded functions that use the dropped-argument pass stay byte-equal. It conflicts with lane24-tls-exe in tools/match.py (run_build); 2r-c104 has the resolved merge of all seven.
-- 14:45, 2r-l24p, `tool`: 75ba89d785 on lane24-brief-tables. tools/brief.py ends the disassembly where a function's jump tables start, instead of reading them as code. It stopped with an error on
-  0x14152DBA0 (lane 25) and 50 more functions. Only the brief for a chat to read, no judging; match.py and verify.py don't use it. Test: tools/brief_tabletest.py. Not urgent.
-  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** brief_tabletest passes; no judging in it.
-- 14:57, 2r-l26c, about my `tool` line of 14:11 (lane26-standin): it now frees 0x14045EA70, 0x14044CD20 and 0x1403F5550 too (2,247 bytes; the last also needs the argument above), so six functions with the three named there.
-- 17:53, 2r-c104, for all seven tool requests: the owner said yes to the merge. It is resolved and tested; the push to main is still to be done.
 
 ## Answered
 - 09:12, lane 25, `argument`: 0x140F02E80 argument 2 and 0x140806D20 arguments 4 and 5. Pass (the earlier verifier), in the table.
@@ -103,3 +72,35 @@ How it works:
   - **The value is real**, so it stays: generated protobuf code passes the tag size (0x1407335A0, 0x14117C0C0, 0x14119F8D0, 0x14119DEB0, 0x1411F7E80, 0x1412B3660: `ReadRepeatedPrimitive(1, tag, ...)`)
     and the field number (0x141251B50, 0x141293BC0). **The rule for all: 0 or nullptr, unless published source or another caller shows what is passed.**
   - **Equal with 0 once tools/standin.py is merged:** 0x14070FEE0, 0x14014C8E0, 0x140CF9C10, 0x1403798A0, 0x140142370. They change to 0 then and stay recorded.
+- 09:50, the earlier verifier, `tool`: d1b6ec213f on lane24-stackargs-names, a test source only. Already reviewed: pass (verifier.md, section 4). It waits for the user before it's merged.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_test passes with it.
+- 10:30, 2r-l24p, `tool`: d45ceab1d1 on lane24-tls-exe, `// iblis: tls:exe` = /GA for one unit. It is 88285ec116, which the earlier verifier passed (verifier.md, section 4), plus
+  one commit that closes the gap it found: verify.py now compares the unit without the line itself and rejects one that doesn't need it. Test: tools/tls_test.py, case 7. The
+  coordinator decides on the merge. After it, verify.py stops once.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** It adds a compiler switch, so only the owner can allow it. tls_test passes; 45 random byte changes to 0x140132DA0 in the image were all refused.
+- 10:30, 2r-l24p, `tool`: 2a4bbad6ef on lane24-jump-tables. strip() in tools/ltcg.py keeps a function's jump tables as data instead of giving up on them. Test:
+  tools/ltcg_tabletest.py (a changed constant and a changed table entry must fail). Old and new strip() give the same object for 4,643 recorded functions: every one with a
+  switch or with a removed argument.
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** ltcg_tabletest passes; 45 random byte changes to 0x1412F9680 (code and tables) were all refused.
+- 10:30, 2r-l24p, `tool`: 7e4a3a6352 on lane24-stackargs-c. tools/stackargs.py takes a C function whose declaration shows a plain return type, and in C a sum as the dropped argument. Frees 0x1412FFB30,
+  0x1413010C0 and 0x141308060, with the entry 0x1412EDC90 argument 4. The 41 recorded functions that use the pass give the same results. Tests: tools/stackargs_ctest.py. (tools/stackargs_test.py fails in case 9 here
+  as on main; d1b6ec213f repairs that.)
+  **Reviewed 14:10 (2r-c104): pass, not merged, waits for the owner.** stackargs_ctest passes; 45 random byte changes to 0x1413010C0 were all refused.
+- 14:10, 2r-c104, for all four tool requests: merged together on 91b90a94e4 they have no conflict, and no recorded function of 492 that use the dropped-argument pass stopped being byte-equal
+  (every one with a stack argument, 450 others). ltcg_layouttest fails on main too: 0x1403BE620, its recorded source, is INCONSISTENT. That is a name, not this work.
+- **URGENT**, 14:15, 2r-l24p, `tool`: 5338ecb93a on lane24-history-reader (claim.py has stopped for every chat twice today, 03999b3ec1 and 5aa341b840 repaired the data). tools/common.py, workqueue.py, brief.py and verify.py read every history.json through one function, which takes a single
+  record as a list of one, so that a file written by hand can't stop every chat's claims again. Queue bookkeeping only, no judging. Test: tools/history_test.py.
+  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** history_test passes; no judging in it.
+- 14:11, 2r-l26c, `tool`: 5963ec98fe on lane26-standin. It is main plus 2a4bbad6ef (jump tables, reviewed) and 25cd9575c9 (tools/standin.py, a 0 passed for a dropped register argument; withdrawn at
+  10:14 because it freed one function) and one commit of mine. The source keeps its 0 or nullptr, and match.py compiles a last copy with a number there whose setup it removes. My commit: a second, small
+  number (`lea r9d, [rbx + n]`), callees whose verified body is in the unit, and in strip() the long form of a branch within 15 bytes of its reach when the image has it. Frees 0x14046E1E0 and
+  0x14044EB20 (2,112 bytes) with 0 and nullptr, besides 0x1412F9680; the open callers of 0x1403B6880 need it too. Tests: tools/standin_test.py (cases 6 and 7: one other constant, a body that reads the argument, no
+  table entry and random byte changes must fail). Old and new strip() give the same object for 2,040 recorded functions that use the pass. The coordinator decides on the merge.
+  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** It changes what counts as a match. standin_test passes; 50 random byte changes to 0x14044EB20 and 0x14046E1E0 were all
+  refused; 294 recorded functions that use the dropped-argument pass stay byte-equal. It conflicts with lane24-tls-exe in tools/match.py (run_build); 2r-c104 has the resolved merge of all seven.
+- 14:45, 2r-l24p, `tool`: 75ba89d785 on lane24-brief-tables. tools/brief.py ends the disassembly where a function's jump tables start, instead of reading them as code. It stopped with an error on
+  0x14152DBA0 (lane 25) and 50 more functions. Only the brief for a chat to read, no judging; match.py and verify.py don't use it. Test: tools/brief_tabletest.py. Not urgent.
+  **16:25 (2r-c104): reviewed, pass, not merged, waits for the owner.** brief_tabletest passes; no judging in it.
+- 14:57, 2r-l26c, about my `tool` line of 14:11 (lane26-standin): it now frees 0x14045EA70, 0x14044CD20 and 0x1403F5550 too (2,247 bytes; the last also needs the argument above), so six functions with the three named there.
+- 17:53, 2r-c104, for all seven tool requests: the owner said yes to the merge. It is resolved and tested; the push to main is still to be done.
+- 18:10, 2r-c104, for all seven tool requests: **merged to main with the owner's yes (10f57f5453). Pull before you go on.** The functions they free can be claimed and submitted. 0x14070FEE0, 0x14014C8E0, 0x140CF9C10, 0x1403798A0 and 0x140142370 pass 0 now.
