@@ -134,5 +134,115 @@
   "first_offset": "+0x46",
   "size_diff": 3,
   "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from incoming field pObject->nKind (no true store)",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b directly from pObject->nKind, pass through unchanged",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "displacement value 0x18 -> 0x20",
+  "round": 12,
+  "change": "remove bool initializer entirely",
+  "first_offset": "+0xa",
+  "size_diff": 21,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return true when nKind==0; ternary handler result",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": true
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return incoming argument value pObject!=nullptr",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from memory field pObject->n00",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "initialize b from tRange memory",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return true; declare b without true initializer",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "opcode/mnemonic (mov -> jne)",
+  "round": 12,
+  "change": "early return computed from nKind memory",
+  "first_offset": "+0x86",
+  "size_diff": 0,
+  "kept": false
+ },
+ {
+  "time": "2026-12-23 08:58:54",
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "immediate 0x141071e84 -> 0x141071e87",
+  "round": 12,
+  "change": "b from pObject->nKind == 0 comparison",
+  "first_offset": "+0x46",
+  "size_diff": 3,
+  "kept": false
  }
 ]

@@ -73,9 +73,9 @@ __forceinline void Sum1(const ValueNoise_140FB8640* pNoise, __m128* pOut, const 
 Vector_1410026E0* sub_00000001410026E0(const ValueNoise_140FB8640* pNoise, Vector_1410026E0* pResult, const Vector_1410026E0* pPoint)
 {
     __m128 vX, vY, vZ;
-    Sum0(pNoise, &vX, pPoint);
-    Sum1(pNoise, &vY, pPoint, _mm_setr_ps(31.416f, 47.853f, 12.793f, 0.0f));
     Sum1(pNoise, &vZ, pPoint, _mm_setr_ps(-233.145f, -113.408f, -185.31f, 0.0f));
+    Sum1(pNoise, &vY, pPoint, _mm_setr_ps(31.416f, 47.853f, 12.793f, 0.0f));
+    Sum0(pNoise, &vX, pPoint);
     _mm_storeu_ps(pResult->f, _mm_movelh_ps(_mm_unpacklo_ps(vX, vY), _mm_unpacklo_ps(vZ, _mm_setzero_ps())));
     return pResult;
 }
