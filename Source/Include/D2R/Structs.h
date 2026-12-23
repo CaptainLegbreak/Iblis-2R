@@ -186,6 +186,7 @@ struct Adapter_1409CCC30;
 struct Adapter_140A1B320;
 struct Adapter_140A60B60;
 struct Adapter_140B2F040;
+struct Address16_14081E080;
 struct AddressList_14116FA10;
 struct Address_141346120;
 struct Address_141350A60;
@@ -10599,6 +10600,7 @@ struct Job_1407C4970;
 struct Job_1407C4B00;
 struct Job_1407C4C80;
 struct Job_1407FF4A0;
+struct Job_14081E080;
 struct Job_140834960;
 struct Job_140844150;
 struct Job_140845570;
@@ -19477,6 +19479,7 @@ struct PresentInfo_140A19500;
 struct Presenter_140A5DAD0;
 struct PrimaryFrames;
 struct PrimaryTlsConfig_140B8B470;
+struct Probe_14081E080;
 struct ProcessorBits_1407FE260;
 struct ProcessorInfo_140B30B90;
 struct ProcessorPowerInfo_140BC9230;
@@ -22769,6 +22772,7 @@ struct Snapshot_140077BB0;
 struct Snapshot_140077C70;
 struct SockAddr_14081BDD0;
 struct SockAddr_14081BED0;
+struct SockAddr_14081E080;
 struct SocketArray_140B44310;
 struct SocketEntry_140B44310;
 struct SocketHash_140B44310;
@@ -30299,6 +30303,11 @@ struct Adapter_140B2F040
 {
     char _unk0x00[0x10];
     void* pContext;                                  // +0x10  0x0000000140B325F0
+};
+
+struct Address16_14081E080
+{
+    char _unk0x00[0x10];                           // size only, from 0x000000014081E080
 };
 
 struct AddressList_14116FA10
@@ -163561,6 +163570,27 @@ struct PrimaryTlsConfig_140B8B470
     unsigned char bSessionId;                        // +0x5B  0x0000000140B8B470
 };
 
+struct Probe_14081E080
+{
+    char _unk0x00[0x10];
+    int nState;                                      // +0x10  0x000000014081E080
+    char _unk0x14[0x14];
+    Job_14081E080* pJob;                             // +0x28  0x000000014081E080
+    char _unk0x30[0x30];
+    union
+    {
+        unsigned int nAddress4;                      // +0x60  0x000000014081E080
+        Address16_14081E080 tAddress6;               // +0x60  0x000000014081E080
+    };
+    int nKind;                                       // +0x70  0x000000014081E080
+    char _unk0x74[0x4];
+    unsigned short nPort;                            // +0x78  0x000000014081E080
+    char _unk0x7A[0x1CE];
+    _RTL_CRITICAL_SECTION tLock;                     // +0x248  0x000000014081E080
+    char _unk0x270[0x10];
+    int nResult;                                     // +0x280  0x000000014081E080
+};
+
 struct ProcessorBits_1407FE260
 {
     char _unk0x00[0x10];                           // size only, from 0x00000001407FE260
@@ -182577,6 +182607,14 @@ struct SockAddr_14081BDD0
 struct SockAddr_14081BED0
 {
     unsigned short nFamily;                          // +0x00  0x000000014081BED0
+};
+
+struct SockAddr_14081E080
+{
+    unsigned short nFamily;                          // +0x00  0x000000014081E080
+    unsigned short nPort;                            // +0x02  0x000000014081E080
+    unsigned int nAddress4;                          // +0x04  0x000000014081E080
+    Address16_14081E080 tAddress6;                   // +0x08  0x000000014081E080
 };
 
 struct SocketEntry_140B44310

@@ -125339,7 +125339,7 @@
 "0x000000014040C5A0": {
 "name": "sub_000000014040C5A0",
 "proto": "void(D2QuestDataStrc*,D2QuestArgStrc*)",
-"source": "declarations in 1 unit(s)",
+"source": "definition in 0x000000014040C5A0",
 "text": "void sub_000000014040C5A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);"
 },
 "0x000000014040C6C0": {
@@ -172000,14 +172000,14 @@
 },
 "0x000000014081E080": {
 "name": "sub_000000014081E080",
-"proto": "int(Socket_141343FE0*,Packet_141343FE0*)",
-"source": "declarations in 1 unit(s)",
-"text": "int sub_000000014081E080(Socket_141343FE0* pSocket, Packet_141343FE0* pPacket);"
+"proto": "int(Probe_14081E080*,void*)",
+"source": "definition in 0x000000014081E080",
+"text": "int sub_000000014081E080(Probe_14081E080* pThis, void* pArg);"
 },
 "0x000000014081E1C0": {
 "name": "sub_000000014081E1C0",
 "proto": "void(void*,Item_14081CAC0*,int)",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "void sub_000000014081E1C0(void* pTarget, Item_14081CAC0* pItem, int nFlags);"
 },
 "0x000000014081EB60": {

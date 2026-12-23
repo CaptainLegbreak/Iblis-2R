@@ -271537,6 +271537,56 @@
 "0x0000000140B8B470"
 ]
 },
+"Probe_14081E080": {
+"nAddress4": [
+96,
+4,
+"unsigned int nAddress4;",
+"0x000000014081E080"
+],
+"nKind": [
+112,
+4,
+"int nKind;",
+"0x000000014081E080"
+],
+"nPort": [
+120,
+2,
+"unsigned short nPort;",
+"0x000000014081E080"
+],
+"nResult": [
+640,
+4,
+"int nResult;",
+"0x000000014081E080"
+],
+"nState": [
+16,
+4,
+"int nState;",
+"0x000000014081E080"
+],
+"pJob": [
+40,
+8,
+"Job_14081E080* pJob;",
+"0x000000014081E080"
+],
+"tAddress6": [
+96,
+16,
+"Address16_14081E080 tAddress6;",
+"0x000000014081E080"
+],
+"tLock": [
+584,
+40,
+"_RTL_CRITICAL_SECTION tLock;",
+"0x000000014081E080"
+]
+},
 "ProcessorInfo_140B30B90": {
 "a00": [
 0,
@@ -315177,6 +315227,32 @@
 2,
 "unsigned short nFamily;",
 "0x000000014081BED0"
+]
+},
+"SockAddr_14081E080": {
+"nAddress4": [
+4,
+4,
+"unsigned int nAddress4;",
+"0x000000014081E080"
+],
+"nFamily": [
+0,
+2,
+"unsigned short nFamily;",
+"0x000000014081E080"
+],
+"nPort": [
+2,
+2,
+"unsigned short nPort;",
+"0x000000014081E080"
+],
+"tAddress6": [
+8,
+16,
+"Address16_14081E080 tAddress6;",
+"0x000000014081E080"
 ]
 },
 "SocketArray_140B44310": {
