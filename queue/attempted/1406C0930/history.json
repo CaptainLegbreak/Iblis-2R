@@ -9,5 +9,15 @@
   "distance": 1018,
   "last_problem": "sub_00000001406C0930+0xfc: sub_00000001406C19E0 is marked 0x1406c19e0 but the original uses 0xcdb40a30. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:07:02Z",
+  "released": "2026-12-23 18:53:22Z",
+  "reason": "its argument is approved now; left: mov rdx,rax and mov r8,rbx the other way round before the shared call at +0x26E (source is k3s: 991 bytes, 3 lines off)",
+  "compiles": 32,
+  "distance": 1018,
+  "last_problem": "sub_00000001406C0930+0xfc: sub_00000001406C19E0 is marked 0x1406c19e0 but the original uses 0xcdb40a30. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
