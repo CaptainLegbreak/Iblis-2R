@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 02:40:12Z",
+  "released": "2026-12-23 03:07:12Z",
+  "reason": "two spots: the original loads the path's x before its y at +0x281 (movzx esi,[rax+2] first), ours y first; and the stores of 0x14032D130's four unread arguments, where stackargs.py's copy has a frame 0x10 smaller whose encodings are 13 bytes shorter, so room() can't restore it",
+  "compiles": 31,
+  "distance": 1005,
+  "last_problem": "sub_0000000140369690: ours is 988 bytes, the original is 970",
+  "best": true
+ }
+]
