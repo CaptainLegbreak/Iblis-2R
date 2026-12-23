@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014018B970",
+ "target": "sub_000000014018B970",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Image_14018B970::SetFile, Image_14018B970::SetTexture, FindTyped_14018B970, FindTyped_14018B970, FindTyped_14018B970"
+ ],
+ "functions_verified": [
+  "0x000000014018B970"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "141f1cf985f1d6aeca01ae4d6d6d8a4b63abcdad6f1af355efc83d894f4ff503",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:14:34",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
