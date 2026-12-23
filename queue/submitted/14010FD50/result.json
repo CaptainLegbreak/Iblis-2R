@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010FD50",
+ "target": "sub_000000014010FD50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRecord_14010FD50"
+ ],
+ "functions_verified": [
+  "0x00000001400AB780",
+  "0x000000014010FD50",
+  "0x000000014010FEE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bbbab76e45c243f6a9144f6753098a0a2ed5309c227f9e9f949d9d50ea4b5e81",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:21:35",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:25:43Z",
+   "released": "2026-12-22 09:31:22Z",
+   "reason": "LTCG inter-procedural regalloc: original keeps the entry in r11 across 14010FEE0 calls; logic matches (from 14010FE30). See NOTES.md",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "sub_000000014010FD50: ours is 219 bytes, the original is 213",
+   "best": true
+  }
+ ]
+}
