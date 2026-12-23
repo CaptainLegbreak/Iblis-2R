@@ -1,0 +1,29 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412FD9D0",
+ "target": "compile_recurse_matchingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_get_compiler_error, sljit_alloc_memory, sljit_set_label, bracketend, add_jump"
+ ],
+ "functions_verified": [
+  "0x00000001412ECB30",
+  "0x00000001412ED9D0",
+  "0x00000001412FD9D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "344b81026fea0bd4b5ab0c843e4957f966fca87cd31412cec41f267130597dc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 10:04:17",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
