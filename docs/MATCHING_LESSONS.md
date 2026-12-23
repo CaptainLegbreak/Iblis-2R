@@ -2839,6 +2839,13 @@ Others from the same day:
   your own class with aligned storage and `bool engaged`, `operator=(Optional&&)` with the engaged/not engaged cases (0x1401E47B0); `std::optional` keeps two bytes too many.
 - **One result variable instead of early `return false`** (`bool bResult = false; if (valid) {...} return bResult;`) fixes the register dealing of
   small guarded readers (0x1404B5B50, 0x1404B5C70).
+- **The dice through a local seed pointer** (2r-l19c): `D2SeedStrc* pSeed = &pUnit->pSeed;` and `(int)(SEED_Roll(pSeed) % 100) < n` in each branch gives another
+  hoisting than a helper that takes the unit: only the product, the sum and the low store are shared, the high store stays in each branch (0x1404B7880, 0x1404AB780). A limited
+  roll must return `unsigned int` (0x1404B5D90, 0x1404B4090), and so must a class id getter whose -1 is `mov r, 0FFFFFFFFh` where ours is `lea r, [zero-1]` (0x1404B3780).
+- **Two registers swapped on a table value** (2r-l19c): give the local the table's own type, `const short nMode = p->wAiParam[2][n]` instead of `int` (0x1404B7880); a base id
+  checked and handed back as `short` (0x1404ADB40).
+- **Two calls that differ only in constants and share their tail**: write `if ... else ...`, not two early returns; the early return pairs one of them with an earlier twin
+  instead (0x140496970). A path pointer read once into a local before two float stores keeps one load (0x1404A5960).
 - **The same roll in both branches is hoisted**: with the assert in front and the seed roll written inside each branch, the compiler moves the
   common part above the test and leaves each `% 100` in its branch (0x140496850, 5 bytes left: the high word is loaded too late).
   How much is shared depends on the source (2r-l19c): the roll must be written on the unit's own fields (`pUnit->pSeed.nLowSeed`) in an inline function that takes the

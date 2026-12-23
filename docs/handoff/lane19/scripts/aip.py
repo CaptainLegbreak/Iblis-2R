@@ -259,7 +259,7 @@ inline int MONSTERSPAWN_CanSpawnMonster(unsigned char nVersion, int nMonsterId, 
 @MW@}
 '''
 Q['event']='struct Game;\nstruct Unit;\nvoid EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140336780\n'
-PFH='inline int AI_GetParam(D2MonStatsTxt* pMonStatsTxt, int nParam, @PF@ nDifficulty)\n{\n    return pMonStatsTxt->wAiParam[nParam][nDifficulty];\n}\n'
+PFH='inline @PRT@ AI_GetParam(D2MonStatsTxt* pMonStatsTxt, int nParam, @PF@ nDifficulty)\n{\n    return pMonStatsTxt->wAiParam[nParam][nDifficulty];\n}\n'
 PF=['unsigned char','int','unsigned long long','const unsigned char','unsigned int','const unsigned int&','const unsigned long long&','unsigned short','unsigned long long const','const unsigned char&']
 VM=['    const int nRecords = DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount;\n    return nMonsterId >= nRecords ? -1 : nMonsterId;\n']
 VS=['int nMonsterId']
@@ -402,6 +402,13 @@ R=['    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHig
 '    unsigned long long nSeed = pSeed->nHighSeed;\n    nSeed += 0x6AC690C5ull * pSeed->nLowSeed;\n',
 '    unsigned long long nSeed = pSeed->nLowSeed;\n    nSeed = nSeed * 0x6AC690C5ull + pSeed->nHighSeed;\n',
 '    const D2SeedStrc tSeed = *pSeed;\n    unsigned long long nSeed = 0x6AC690C5ull * tSeed.nLowSeed + tSeed.nHighSeed;\n']
+if os.environ.get('SEEDLOC'):
+    R=[R[0],R[1],
+'    const unsigned int nLow = pSeed->nLowSeed;\n    const unsigned int nHigh = pSeed->nHighSeed;\n    const unsigned long long nSeed = 0x6AC690C5ull * nLow + nHigh;\n',
+'    const unsigned int nHigh = pSeed->nHighSeed;\n    const unsigned int nLow = pSeed->nLowSeed;\n    const unsigned long long nSeed = 0x6AC690C5ull * nLow + nHigh;\n',
+'    const unsigned long long nProduct = 0x6AC690C5ull * pSeed->nLowSeed;\n    const unsigned long long nSeed = nProduct + pSeed->nHighSeed;\n',
+'    const unsigned int nHigh = pSeed->nHighSeed;\n    const unsigned long long nProduct = 0x6AC690C5ull * pSeed->nLowSeed;\n    const unsigned long long nSeed = nHigh + nProduct;\n',
+'    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed;\n    nSeed += pSeed->nHighSeed;\n']
 ST=['    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);\n    pSeed->nLowSeed = (unsigned int)nSeed;\n','    pSeed->nLowSeed = (unsigned int)nSeed;\n    pSeed->nHighSeed = (unsigned int)(nSeed >> 32);\n']
 RP=['inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n    return AI_RollSeed(&pUnit->pSeed);\n}\ninline int AI_RollPercentage(D2UnitStrc* pUnit)\n{\n    return AI_RollSeed(&pUnit->pSeed) % 100;\n}\n',
  'inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n    D2_ASSERT(pUnit);\n    return AI_RollSeed(&pUnit->pSeed);\n}\ninline int AI_RollPercentage(D2UnitStrc* pUnit)\n{\n    return AI_RollUnitSeed(pUnit) % 100;\n}\n']
@@ -409,7 +416,31 @@ for _a in ('    D2_ASSERT(pUnit);\n',''):
     for _r in (R[0],R[1],R[3]):
         for _s in ST:
             RP.append('inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n'+_a+(_r+_s).replace('pSeed->','pUnit->pSeed.')+'    return (unsigned int)nSeed;\n}\ninline int AI_RollPercentage(D2UnitStrc* pUnit)\n{\n    return AI_RollUnitSeed(pUnit) % 100;\n}\n')
-LOC=dict(T='    D2UnitStrc* pTarget = pAiTickParam->pTarget;\n',C='    const int bCombat = pAiTickParam->bCombat;\n',M='    D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;\n',A='    D2_ASSERT(pUnit);\n',
+for _a,_b in (('    D2_ASSERT(pUnit);\n',''),('',''),('','    D2_ASSERT(pUnit);\n')):
+    for _s in ST:
+        RP.append('inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n'+_a+(R[0]+_s).replace('pSeed->','pUnit->pSeed.')+'    return (unsigned int)nSeed;\n}\ninline unsigned int AI_RollLimited(D2UnitStrc* pUnit, int nMax)\n{\n'+_b+'    if (nMax <= 0)\n        return 0;\n    if ((nMax - 1) & nMax)\n        return AI_RollUnitSeed(pUnit) % (unsigned int)nMax;\n    return AI_RollUnitSeed(pUnit) & (nMax - 1);\n}\ninline int AI_RollPercentage(D2UnitStrc* pUnit)\n{\n    return AI_RollLimited(pUnit, 100);\n}\n')
+RPY=[]
+_S1='inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)\n{\n    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;\n%s    return (unsigned int)nSeed;\n}\n'
+_S2='inline unsigned int SEED_RollRandomNumber(D2UnitStrc* pUnit)\n{\n%s    unsigned long long nSeed = 0x6AC690C5ull * pUnit->pSeed.nLowSeed + pUnit->pSeed.nHighSeed;\n%s    return (unsigned int)nSeed;\n}\n'
+_L='inline %s SEED_RollLimitedRandomNumber(%s, int nMax)\n{\n%s    if (nMax <= 0)\n        return 0;\n    if (%s)\n        return SEED_RollRandomNumber(%s) %% %s;\n    return SEED_RollRandomNumber(%s) & (nMax - 1);\n}\n'
+_P='inline %s AI_RollPercentage(D2UnitStrc* pUnit)\n{\n%s    return SEED_RollLimitedRandomNumber(%s, 100);\n}\ninline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n    return SEED_RollRandomNumber(%s);\n}\n'
+_P2='inline %s AI_RollPercentage(D2UnitStrc* pUnit)\n{\n%s    return SEED_RollRandomNumber(%s) %% 100;\n}\ninline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n    return SEED_RollRandomNumber(%s);\n}\n'
+_AS='    D2_ASSERT(pUnit);\n'
+for _st in ST:
+    for _rt in ('unsigned int','int'):
+        for _md in ('nMax','(unsigned int)nMax'):
+            RPY.append(_S1%_st+_L%(_rt,'D2SeedStrc* pSeed','','(nMax - 1) & nMax','pSeed',_md,'pSeed')+_P%('int',_AS,'&pUnit->pSeed','&pUnit->pSeed'))
+            for _k in range(3):
+                _u=_st.replace('pSeed->','pUnit->pSeed.')
+                RPY.append(_S2%(_AS if _k==0 else '',_u)+_L%(_rt,'D2UnitStrc* pUnit',_AS if _k==1 else '','(nMax - 1) & nMax','pUnit',_md,'pUnit')+_P%('int',_AS if _k==2 else '','pUnit','pUnit'))
+    RPY.append(_S1%_st+_P2%('int',_AS,'&pUnit->pSeed','&pUnit->pSeed'))
+TPS=[]
+for _rt in ('int','short'):
+    for _b in ('    return pAiTickParam->pMonstatsTxt->wAiParam[nParam][pAiTickParam->nDifficulty];\n','    D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;\n    const int nDifficulty = pAiTickParam->nDifficulty;\n    return pMonStatsTxt->wAiParam[nParam][nDifficulty];\n','    const unsigned char nDifficulty = pAiTickParam->nDifficulty;\n    return pAiTickParam->pMonstatsTxt->wAiParam[nParam][nDifficulty];\n','    return AI_GetParamOf(pAiTickParam->pMonstatsTxt, nParam, pAiTickParam->nDifficulty);\n','    return pAiTickParam->pMonstatsTxt->wAiParam[nParam][(unsigned int)pAiTickParam->nDifficulty];\n'):
+        TPS.append(('inline int AI_GetParamOf(D2MonStatsTxt* pMonStatsTxt, int nParam, int nDifficulty)\n{\n    return pMonStatsTxt->wAiParam[nParam][nDifficulty];\n}\n' if 'ParamOf' in _b else '')+'inline '+_rt+' AI_GetTickParam(D2AiTickParamStrc* pAiTickParam, int nParam)\n{\n'+_b+'}\n')
+RQ=['(int)(AI_RollSeed(pSeed) % 100)','(int)SEED_RollLimitedRandomNumber(pSeed, 100)','(int)(AI_RollSeed(&pUnit->pSeed) % 100)','(int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100)']
+RLIM='inline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)\n{\n    if (nMax <= 0)\n        return 0;\n    if ((nMax - 1) & nMax)\n        return AI_RollSeed(pSeed) % (unsigned int)nMax;\n    return AI_RollSeed(pSeed) & (nMax - 1);\n}\n'
+LOC=dict(s='@PSL@',T='    D2UnitStrc* pTarget = pAiTickParam->pTarget;\n',C='    const int bCombat = pAiTickParam->bCombat;\n',M='    D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;\n',A='    D2_ASSERT(pUnit);\n',
  K='    D2AiControlStrc* pAiControl = pAiTickParam->pAiControl;\n',D='    const int nDistance = pAiTickParam->nTargetDistance;\n',N='@ND@',V='    int nDistance = pAiTickParam->nTargetDistance;\n',d='    const int nTickDistance = pAiTickParam->nTargetDistance;\n    const int& nDistance = nTickDistance;\n',c='    const int bTickCombat = pAiTickParam->bCombat;\n    const int& bCombat = bTickCombat;\n',t='    D2UnitStrc* pTickTarget = pAiTickParam->pTarget;\n    D2UnitStrc*& pTarget = pTickTarget;\n',m='    D2MonStatsTxt* const pTickMonStatsTxt = pAiTickParam->pMonstatsTxt;\n    D2MonStatsTxt* const& pMonStatsTxt = pTickMonStatsTxt;\n',k='    D2AiControlStrc* const pTickAiControl = pAiTickParam->pAiControl;\n    D2AiControlStrc* const& pAiControl = pTickAiControl;\n')
 NDS=['    const unsigned char nDifficulty = pAiTickParam->nDifficulty;\n','    const unsigned long long nDifficulty = pAiTickParam->nDifficulty;\n','    const unsigned char nTickDifficulty = pAiTickParam->nDifficulty;\n    const unsigned char& nDifficulty = nTickDifficulty;\n','    const int nDifficulty = pAiTickParam->nDifficulty;\n','    const unsigned long long nTickDifficulty = pAiTickParam->nDifficulty;\n    const unsigned long long& nDifficulty = nTickDifficulty;\n']
 NDS+=['    const unsigned int nDifficulty = pAiTickParam->nDifficulty;\n','    const unsigned int nTickDifficulty = pAiTickParam->nDifficulty;\n    const unsigned int& nDifficulty = nTickDifficulty;\n','    const unsigned int nDifficulty = (unsigned int)(unsigned long long)pAiTickParam->nDifficulty;\n','    unsigned char nDifficulty = pAiTickParam->nDifficulty;\n','    unsigned long long nDifficulty = pAiTickParam->nDifficulty;\n']
@@ -427,16 +458,36 @@ for a in range(16):
         RPX.append(_mk([A[0],_LD[0],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * nLow;',A[2],'const unsigned long long nSeed = nProduct + pUnit->pSeed.nHighSeed;',A[3]]+w))
         RPX.append(_mk([A[0],_LD[0],_LD[1],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * nLow;',A[2],'const unsigned long long nSeed = nProduct + nHigh;',A[3]]+w))
         RPX.append(_mk([A[0],_LD[1],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * pUnit->pSeed.nLowSeed;',A[2],'const unsigned long long nSeed = nHigh + nProduct;',A[3]]+w))
-def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,show=True,rp=None,seed=1,pf=False,PRE=()):
+def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,show=True,rp=None,seed=1,pf=False,PRE=(),okx=None):
     """order: list of strings over T C M A K D N (order of the locals); names starting lower-case are given in body."""
     order=order if isinstance(order,list) else [order]
     pfn=os.environ.get('PF') is not None or pf
+    tpf=os.environ.get('TPF')
+    if tpf:
+        _r=lambda x: re.sub(r'\bPARAM\((\d)\)',r'AI_GetTickParam(pAiTickParam, \1)',x)
+        body=_r(body); axes={k_:[_r(x_) for x_ in v_] for k_,v_ in (axes or {}).items()}
+        order=[o_.replace('N','') for o_ in order]; order=list(dict.fromkeys(order+[o_.replace('M','') for o_ in order if 'pMonStatsTxt->' not in body+str(axes)]))
+        extra='@TP@'+extra; axes['TP']=TPS
     body=re.sub(r'\bPARAM\((\d)\)',r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if pfn else r'pMonStatsTxt->wAiParam[\1][nDifficulty]',body); body=re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',body)
+    if axes: axes={k_:[re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',(r'AI_GetParam(pMonStatsTxt, \1, nDifficulty)' if (os.environ.get('PF') is not None or pf) else r'pMonStatsTxt->wAiParam[\1][nDifficulty]'),x_)) for x_ in v_] for k_,v_ in axes.items()}
+    sl=os.environ.get('SEEDLOC') and 'AI_Roll' in body+str(axes or '')
+    if sl:
+        def _sl(x): return x.replace('AI_RollPercentage(pUnit)','@QA@').replace('AI_RollPercentageB(pUnit)','@QB@').replace('AI_RollUnitSeed(pUnit)','AI_RollSeed(pSeed)')
+        body='@PSB@'+_sl(body.lstrip('\n')); axes={k_:[_sl(x_) for x_ in v_] for k_,v_ in (axes or {}).items()}
+        extra='inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)\n{\n    D2_ASSERT(pUnit);\n    return &pUnit->pSeed;\n}\n'+('' if 'SEED_RollLimitedRandomNumber(D2SeedStrc' in extra else RLIM)+extra
     body=body.strip('\n')+'\n'; _t=body+extra+str(axes or ''); roll='AI_Roll' in _t or 'RandomPathType' in _t
+    if sl: rp=[0]; order=[o_[:i_]+'s'+o_[i_:] for o_ in order for i_ in range(len(o_)+1)]; ax_psb=['    D2SeedStrc* pSeed = &pUnit->pSeed;\n','    D2SeedStrc* pSeed = UNITS_GetSeed(pUnit);\n']
+    if os.environ.get('RPL') and roll: rp=list(range(len(RP)-6,len(RP)))
     ax={'ORD':[''.join(LOC[c] for c in o) for o in order]}
+    if sl: ax['PSB']=['']; ax['PSL']=ax_psb; ax['QA']=RQ; ax['QB']=RQ if '@QB@' in body+str(axes or '') else ['']
     if any('N' in o for o in order) or '@ND@' in str(axes): ax['ND']=NDS
-    if roll: ax['R']=R; ax['ST']=ST; ax['RP']=RP if rp is None else RPX if rp=='X' else [RP[i] for i in rp]
+    ali=os.environ.get('ALIAS')
+    if ali:
+        ax['UA']=['','D2UnitStrc* const& pUnit = pAiUnit;']; ax['GA']=['','D2GameStrc* const& pGame = pAiGame;'] if 'G' in ali else ['']; ax['TA']=['','D2UnitStrc* const& pTarget = pTickTarget;'] if 'T' in ali else ['']; ax['MA']=['','D2MonStatsTxt* const& pMonStatsTxt = pTickMonStatsTxt;'] if 'M' in ali else ['']
+    if roll: ax['R']=R; ax['ST']=ST; ax['RP']=RP if rp is None else RPY if rp=='Y' else RPX if rp=='X' else [RP[i] for i in rp]
     if roll and rp is None and os.environ.get('RPX'): rp='X'; ax['RP']=RPX; ax['R']=['']; ax['ST']=['']
+    if (os.environ.get('RPL') or os.environ.get('RP1')) and roll: ax['R']=[R[0]]; ax['ST']=[ST[0]]
+    if roll and os.environ.get('RPY'): rp='X'; ax['RP']=RPY; ax['R']=['']; ax['ST']=['']
     ax.update(axes or {})
     txt=body+extra+''.join(ax['ORD'])+''.join(sum([list(v) for v in ax.values()],[])); need=set(needs.split())|{'unit','mon'}|({'assert'} if roll else set())
     for k,m in AUTO:
@@ -449,7 +500,7 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
                 if d not in need: need.add(d); ch=True
     need.add('game' if 'pGame->frame' in txt or 'pGame->n' in txt else 'gamef')
     pre=''
-    if pfn: pre+=PFH; ax['PF']=PF
+    if pfn: pre+=PFH; ax['PF']=PF; ax['PRT']=['int','short']
     for k in ('tables','canspawn'):
         if k in need:
             i=Q[k].index('inline int '); pre+=Q[k][i:]
@@ -471,13 +522,21 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
                     fw.add(f)
             h+=t
     B=pre+(ROLL if roll else '')+post+extra
+    def alias(t,c):
+        if not ali: return t
+        for k_,n_,o_ in (('UA','pAiUnit','pUnit'),('GA','pAiGame','pGame')):
+            if c.get(k_): h_,b_=t.split('\n{\n',1); t=re.sub(r'\b%s\b'%o_,n_,h_)+'\n{\n    '+ax[k_][1]+'\n'+b_
+        for k_,n_,o_ in (('TA','pTickTarget','pTarget'),('MA','pTickMonStatsTxt','pMonStatsTxt')):
+            if c.get(k_): t=re.sub(r'( %s)( = pAiTickParam->\w+;\n)'%o_,lambda m:' '+n_+m[2]+'    '+ax[k_][1]+'\n',t,count=1)
+        return t
     def sub(s,c):
         if roll and 'AI_RollSeed(' not in body+extra and (rp=='X' or c.get('RP',0)>=2 and rp is None): s=s.replace(ROLL,'@RP@')
         for _ in range(4):
             for k,i in c.items():
                 s=s.replace('@%s@'%k,ax[k][i])
         return s
-    ks=list(ax); C=list(itertools.product(*[range(len(ax[k])) for k in ks]))
+    ks=list(ax); _on=dict((kv.split('=')[0],[int(q) for q in kv.split('=')[1].split('/')]) for kv in os.environ.get('ONLY','').split(',') if kv)
+    C=list(itertools.product(*[[i for i in range(len(ax[k])) if k not in _on or i in _on[k]] for k in ks]))
     def okc(c):
         t=sub('@ORD@'+body,dict(zip(ks,c)))
         return all(t.count(d)==1 for d,u in ((' nDifficulty = pAi','xxxx'),(' pMonStatsTxt = ','pMonStatsTxt->')) if u in t.replace(d,''))
@@ -487,13 +546,15 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
     if roll and rp is None:
         a_,b_,c_=ks.index('RP'),ks.index('R'),ks.index('ST'); C=[c for c in C if c[a_]<2 or (c[b_]==0 and c[c_]==0)]
     if len(C)<60000: C=[c for c in C if okc(c)]
+    if okx: C=[c for c in C if okx(dict(zip(ks,c)))]
     tot=len(C)
+    limit=int(os.environ.get('LIM',limit))
     if tot>limit: random.seed(seed); C=random.sample(C,limit)
     sg=re.sub(r'\bsub_%016X','Do',sig)
     d='/tmp/aip_%s'%va; os.makedirs(d,exist_ok=True); U=[]
     for w in range(4):
         f='%s/u%d.cpp'%(d,w)
-        open(f,'w').write(h.replace('#include "D2Assert.h"','#include "/home/claude/iblis-2r/Source/Include/D2Assert.h"' if 0 else '#include "D2Assert.h"')+'\n'.join('namespace n%s {\n%s%s\n{\n%s%s}\n}'%('_'.join(map(str,c)),sub(B,dict(zip(ks,c))),sg,sub('@ORD@',dict(zip(ks,c))),sub(body,dict(zip(ks,c)))) for c in C[w::4]))
+        open(f,'w').write(h.replace('#include "D2Assert.h"','#include "/home/claude/iblis-2r/Source/Include/D2Assert.h"' if 0 else '#include "D2Assert.h"')+'\n'.join('namespace n%s {\n%s%s\n}'%('_'.join(map(str,c)),sub(B,dict(zip(ks,c))),alias(sg+'\n{\n'+sub('@ORD@',dict(zip(ks,c)))+sub(body,dict(zip(ks,c)))+'}',dict(zip(ks,c)))) for c in C[w::4]))
         e=dict(os.environ); e.pop('TMPDIR',None); U.append(subprocess.Popen([sys.executable,'/home/claude/s/gcmp.py',f,va,'100000','Do@'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,env=e))
     Rz=[];H='';err=''
     for p in U:
@@ -510,7 +571,7 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
     n=int(os.environ.get('NT',n))
     for r in Rz[:n]:
         c=dict(zip(ks,map(int,r[2].split('_'))))
-        src=h+sub(B,c)+'\n// '+comment.strip().replace('\n','\n// ')+'\n// 0x%016X\n'%int(va,16)+(sig%int(va,16))+'\n{\n'+sub('@ORD@',c)+sub(body,c)+'}\n'
+        src=h+sub(B,c)+'\n// '+comment.strip().replace('\n','\n// ')+'\n// 0x%016X\n'%int(va,16)+alias((sig%int(va,16))+'\n{\n'+sub('@ORD@',c)+sub(body,c)+'}\n',c)
         q=va if best is None else None
         open('/home/claude/new/%s.cpp'%va,'w').write(src)
         o=subprocess.run([sys.executable,'/home/claude/s/many.py','60',va],capture_output=True,text=True).stdout
