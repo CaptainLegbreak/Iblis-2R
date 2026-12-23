@@ -4877,6 +4877,7 @@ struct D2Functor14111B470Strc;
 struct D2GSPacketSrv07;
 struct D2GSPacketSrv50;
 struct D2GSPacketSrv5D;
+struct D2GSPacketSrv9C;
 struct D2GambleDataTbl;
 struct D2GameStrc;
 struct D2GameStrc_140423350;
@@ -64393,6 +64394,12 @@ struct D2GSPacketSrv5D
     unsigned char nFlags;                            // +0x02  0x00000001403876C0
 };
 
+struct D2GSPacketSrv9C
+{
+    char _unk0x00[0x4];
+    int nItemId;                                     // +0x04  0x00000001400C3190
+};
+
 struct NpcSpan
 {
     D2NpcRecordStrc* p;                              // +0x00  0x00000001403BE890
@@ -64637,7 +64644,9 @@ struct D2ItemDataStrc
     int nValue34;                                    // +0x34  0x000000014051C660
     char _unk0x38[0x16];
     unsigned short w4E;                              // +0x4E  0x00000001402414C0
-    char _unk0x50[0xF];
+    char _unk0x50[0x5];
+    unsigned char nInvPage;                          // +0x55  0x00000001400C3190
+    char _unk0x56[0x9];
     char szPlayerName[0x3D];                         // +0x5F  0x000000014026E0C0
     char _unk0x9C[0x4];
     D2ItemExtraDataStrc tExtraData;                  // +0xA0  0x000000014039FF10
@@ -68603,7 +68612,7 @@ struct D2StaticPathStrc
         int nStaticX;                                // +0x10  0x0000000140375C40
         int nTileX;                                  // +0x10  0x0000000140425460
         int nUnitX;                                  // +0x10  0x00000001403ACFE0
-        uint16_t nX;                                 // +0x10  0x000000014027DA00
+        int nX;                                      // +0x10  0x00000001400C3190
         int nXPos;                                   // +0x10  0x0000000140135420
         D2CoordStrc tGameCoords;                     // +0x10  0x0000000140074DD0
     };
@@ -68878,7 +68887,7 @@ struct D2UnitStrc
         MissileData* data;                           // +0x10  0x0000000140127240
         MonsterData* monster;                        // +0x10  0x00000001403D9010
         void* pData;                                 // +0x10  0x00000001403757F0
-        D2ItemDataStrc* pItemData;                   // +0x10  0x00000001400EBCC0
+        D2ItemDataStrc* pItemData;                   // +0x10  0x00000001400C3190
         D2MissileDataStrc* pMissileData;             // +0x10  0x000000014010B770
         D2MonsterDataStrc* pMonsterData;             // +0x10  0x00000001400CE4B0
         D2ObjectDataStrc* pObjectData;               // +0x10  0x00000001400E5AC0
@@ -97711,12 +97720,12 @@ struct ItemPath
 struct ItemPlace_14032B810
 {
     int nClassId;                                    // +0x00  0x00000001400BDC60
-    unsigned short nX;                               // +0x04  0x0000000140279650
-    unsigned short nY;                               // +0x06  0x0000000140279650
+    unsigned short nX;                               // +0x04  0x00000001400C3190
+    unsigned short nY;                               // +0x06  0x00000001400C3190
     unsigned char nMode;                             // +0x08  0x00000001400BDC60
     char _unk0x09[0x3];
     unsigned int dwFlags;                            // +0x0C  0x0000000140279650
-    unsigned char nPage;                             // +0x10  0x0000000140279650
+    unsigned char nPage;                             // +0x10  0x00000001400C3190
     unsigned char nBodyLoc;                          // +0x11  0x0000000140279650
     char _unk0x12[0x2];
     int nSocketed;                                   // +0x14  0x0000000140279650
