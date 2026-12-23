@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001404A8270",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1404A8270 vs 1404ACE10: attempt1 343 B vs 346 B (336 B after LTCG strip, 85 vs 89 ins): target uses ecx for seed roll, keeps null pSkills branch; attempt2 339 B after LTCG with call-target binding diff. Not EQUAL.",
+  "released": "2026-12-23T14:49:34Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001404A8270+0x78: sub_00000001403E5120 is marked 0x1403e5120 but the original uses 0xf88c82df"
+   },
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001404A8270+0x78: sub_00000001403E5120 is marked 0x1403e5120 but the original uses 0xf88c82df"
+   }
+  ]
+ }
+]

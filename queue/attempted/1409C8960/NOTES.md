@@ -1,0 +1,1 @@
+1409C8960 vs matched 14041F1B0: adapted global-array int swap is 709 vs 757 bytes (183 vs 194 ins). Exact diff: target keeps pOther in rdx early and uses global addresses in the slow path; ours keeps pOther in rsi and folds more global loads, missing 48 bytes of address/register setup in the slow path. Released.

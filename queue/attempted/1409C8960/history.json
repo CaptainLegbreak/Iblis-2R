@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x00000001409C8960",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1409C8960 vs 14041F1B0: matched source adapted to global array at 0x141E532E8 and 4-byte elements: 709 B vs 757 B (183 vs 194 ins). Not EQUAL.",
+  "released": "2026-12-23T14:49:34Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_00000001409C8960: ours is 709 bytes, the original is 757"
+   }
+  ]
+ }
+]

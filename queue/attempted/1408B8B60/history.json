@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x00000001408B8B60",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "1408B8B60 vs 1405B6BE0: attempt1 558 B vs 557 B (allocator align 4 vs 16, movups vs movaps); attempt2 557 B with 1 relocation mismatch at +0xE4: g_000000014165BB70 marked 0x14165bb70, original uses 0x1507d8d1a. Not EQUAL.",
+  "released": "2026-12-23T14:49:34Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "_Emplace_reallocate+0xe4: g_000000014165BB70 is marked 0x14165bb70 but the original uses 0x1507d8d1a"
+   },
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "_Emplace_reallocate+0xe4: g_000000014165BB70 is marked 0x14165bb70 but the original uses 0x1507d8d1a"
+   }
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+[
+ {
+  "va": "0x000000014030D520",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "14030D520 vs 1413A6970: attempt1 342 B vs 354 B (92 vs 101 ins; refcount AddRef compiles to prefetchw vs target cmpxchg loop, Allocate arg setup order); attempt2 305 B vs 354 B (_InterlockedIncrement). Not EQUAL.",
+  "released": "2026-12-23T14:49:34Z",
+  "attempts": 2,
+  "tries": [
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014030D520: ours is 305 bytes, the original is 354"
+   },
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_000000014030D520: ours is 305 bytes, the original is 354"
+   }
+  ]
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {
+  "va": "0x0000000140ED7D40",
+  "chat": "2r-mn",
+  "contributor": "claude",
+  "reason": "140ED7D40 vs 14041FAB0: matched source copy 540 B vs target 560 B. Target is an SSE float A[i]*B[i]+C[i] loop with three stride checks; only shared callee is the security cookie. Not EQUAL.",
+  "released": "2026-12-23T14:49:34Z",
+  "attempts": 1,
+  "tries": [
+   {
+    "time": "2026-12-23 06:49:34",
+    "status": "DIFF",
+    "distance": null,
+    "first_problem": "sub_0000000140ED7D40: ours is 540 bytes, the original is 560"
+   }
+  ]
+ }
+]

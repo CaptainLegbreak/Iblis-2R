@@ -1,0 +1,1 @@
+140ED7D40 vs matched 14041FAB0: copy of matched heap-sort source is 540 bytes vs target 560. Exact diff: target is an SSE float multiply-add loop over out[i]=A[i]*B[i]+C[i] with stride/broadcast handling; matched is EASTL make_heap/sort_heap. The only shared callee is the security cookie. Released.

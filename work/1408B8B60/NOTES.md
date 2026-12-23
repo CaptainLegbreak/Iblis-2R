@@ -1,0 +1,1 @@
+1408B8B60 vs matched 1405B6BE0: attempt 1 = 558 vs 557 bytes (allocator alignment 4 vs 16; movups vs movaps copies); attempt 2 with alignas(16) and explicit ctor order = 557 vs 557 bytes, but match reports 1 relocation mismatch at +0xE4: g_000000014165BB70 is marked 0x14165bb70 but original uses 0x1507d8d1a. Released.

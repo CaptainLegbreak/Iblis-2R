@@ -1,0 +1,1 @@
+14030D520 vs matched 1413A6970: attempt 1 = 342 vs 354 bytes (92 vs 101 ins); attempt 2 = 305 vs 354. Exact diff: target AddRef uses a lock cmpxchg loop with zero check (ours used prefetchw loop), target sets up Allocate(0x18,0x10) via rdi=0x10 / lea edx,[rdi+8] (ours loads 0x18 first), and target has an explicit &pNew->pCallback path. Released.
