@@ -1,0 +1,27 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140904DC0",
+ "target": "sub_0000000140904DC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue_1406E5560::MemberEnd, JsonValue_1406E5560::GetFloat, JsonValue_1406E5560::GetInt, JsonValue_1406E5560::GetBool, JsonValue_1406E5560::GetString, JsonIterator_140904DC0::JsonIterator_140904DC0, JsonIterator_140904DC0::operator->, JsonIterator_140904DC0::operator!=, JsonObject_1406E5560::FindMember, JsonObject_1406E5560::MemberEnd, Name_140907E00::Name_140907E00"
+ ],
+ "functions_verified": [
+  "0x0000000140904DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1c38d51ae0c8dc172a50664c69938009d8669ff1f53c1eec92354c4ba464ce43",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:20:16",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": []
+}
