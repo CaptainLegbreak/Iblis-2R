@@ -9,5 +9,15 @@
   "distance": 133,
   "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:09Z",
+  "reason": "one register: the original holds the bucket address of tMap[Path] in r13 (rdi keeps the bucket array), ours reuses rdi. As C++17 everything else is equal. Tried a named bucket pointer, ppBuckets read in the index expression, before and after the hash call; walk 170 s.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "Table::FindOrMake: ours is 794 bytes, the original is 796"
  }
 ]
