@@ -1,4 +1,5 @@
 #include "D2Assert.h"
+#include "D2R/SkillLevel.h"
 
 struct D2StatListStrc;
 struct StatRecord_1400F94C0;
@@ -44,7 +45,7 @@ struct D2DamageStrc
     char _unk0x00[0x04];
     unsigned short wResultFlags;            // 0x04
     char _unk0x06[0x18 - 0x06];
-    int dwPhysDamage;                       // 0x18
+    int nTickCount;                       // 0x18
     char _unk0x1C[0x118 - 0x1C];
     int dwColdLen;                          // 0x118
     int dwFrzLen;                           // 0x11C
@@ -59,7 +60,7 @@ struct Record_1401B7560
     char _unk0x194[0x1B8 - 0x194];
     int dwParam[5];                         // 0x1B8
     char _unk0x1CC[0x284 - 0x1CC];
-    unsigned char nEType;                   // 0x284
+    unsigned char nElement;                   // 0x284
 };
 
 struct D2ExperienceTxt
@@ -72,7 +73,7 @@ struct D2DataTablesStrc
     char _unk0x00[0x1298];
     int nItemStatCostTxtRecordCount;        // 0x1298
     char _unk0x129C[0x1500 - 0x129C];
-    D2ExperienceTxt* pExperienceTxt;        // 0x1500
+    D2ExperienceTxt* pLimit_1500;        // 0x1500
 };
 
 struct D2DataTablesSlotStrc
@@ -83,12 +84,17 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 StatRecord_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStatId);   // 0x00000001400F94C0
+// iblis: differs the same object, seen through the types this unit names
 int sub_0000000140250EA0(D2StatListStrc* pStatList, int nLayerStat, StatRecord_1400F94C0* pRecord);   // 0x0000000140250EA0
+// iblis: differs the same object, seen through the types this unit names
 Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
 int sub_0000000140292180(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x0000000140292180
+// iblis: differs the same object, seen through the types this unit names
 int sub_00000001403B5C20(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nSkillId, int nSkillLevel);   // 0x00000001403B5C20
+// iblis: differs the same object, seen through the types this unit names
 int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
 void sub_00000001403B0620(D2UnitStrc* pUnit, D2DamageStrc* pDamage, int nElementalType, int nDamage, int nLength, int* pResistStatId, int* pElementalType);   // 0x00000001403B0620
+// iblis: differs the same object, seen through the types this unit names
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -159,7 +165,7 @@ inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, co
 
 inline int DATATBLS_GetMaxLevel(unsigned char nDataSet)
 {
-    return DATATBLS_GetDataTables(nDataSet)->pExperienceTxt->nMaxLevel;
+    return DATATBLS_GetDataTables(nDataSet)->pLimit_1500->nMaxLevel;
 }
 
 inline const int& D2Max(const int& a, const int& b)
@@ -174,27 +180,17 @@ inline const int& D2Min(const int& a, const int& b)
 
 inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBonus)
 {
-    int nSkillLevel;
-    if (pUnit && pSkill)
+    if (!pUnit || !pSkill)
     {
-        int nLevel = pSkill->nSkillLevel;
-        if (bBonus && pSkill->nOwnerGUID == -1)
-        {
-            nLevel += sub_0000000140292180(pUnit, pSkill, 0);
-        }
+        return 0;
+    }
 
-        const int& nMaxLevel = DATATBLS_GetDataTables(pUnit->nDataSet)->pExperienceTxt->nMaxLevel;
-        nSkillLevel = D2Max(nLevel, 0);
-        if (nSkillLevel >= nMaxLevel)
-        {
-            nSkillLevel = nMaxLevel;
-        }
-    }
-    else
+    int nLevel = pSkill->nSkillLevel;
+    if (bBonus && pSkill->nOwnerGUID == -1)
     {
-        nSkillLevel = 0;
+        nLevel += sub_0000000140292180(pUnit, pSkill, 0);
     }
-    return nSkillLevel;
+    return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nDataSet));
 }
 
 inline int SKILLDESC_GetSkillParamFive(unsigned char nDataSet, int nSkillId)
@@ -267,7 +263,7 @@ void SKILLS_ApplyProgressiveElementalConversion(D2GameStrc* pGame, D2UnitStrc* p
     }
 
     sub_00000001403B5C20(pUnit, pDamage, nSkillId, nSkillLevel);
-    if (pSkillsTxtRecord->nEType == 4 && nValue == 3)
+    if (pSkillsTxtRecord->nElement == 4 && nValue == 3)
     {
         const int nDivisor = SKILLDESC_GetSkillParamFive(pGame->nDataSet, nSkillId);
         if (nDivisor)
@@ -282,10 +278,10 @@ void SKILLS_ApplyProgressiveElementalConversion(D2GameStrc* pGame, D2UnitStrc* p
     if (nPercentage > 0)
     {
         nPercentage = nPercentage < 100 ? nPercentage : 100;
-        const int nBaseDamage = pDamage->dwPhysDamage;
+        const int nBaseDamage = pDamage->nTickCount;
         int nDamage = DATATBLS_ApplyRatio(nBaseDamage, nPercentage, 100);
         nDamage = nDamage < nBaseDamage ? nDamage : nBaseDamage;
-        pDamage->dwPhysDamage = nBaseDamage - nDamage;
-        sub_00000001403B0620(pUnit, pDamage, pSkillsTxtRecord->nEType, nDamage, 0, nullptr, nullptr);
+        pDamage->nTickCount = nBaseDamage - nDamage;
+        sub_00000001403B0620(pUnit, pDamage, pSkillsTxtRecord->nElement, nDamage, 0, nullptr, nullptr);
     }
 }
