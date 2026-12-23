@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:42:07Z",
+  "released": "2026-12-23 22:45:10Z",
+  "reason": "Same instructions; pData load hoisted above the bool test in ours, so registers differ (image: pName rsi). See NOTES.md",
+  "compiles": 12,
+  "distance": 1010,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x11e; gave the index register to the guard read at +0x12d): sub_0000000140325A10+0xc: __security_cookie is marked 0x14198b178 but the original uses 0x18833c077. That is outside the image: not a real target, but other bytes read at our offset. It usual",
+  "best": true
+ }
+]
