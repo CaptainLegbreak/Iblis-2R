@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014066E050",
+ "target": "sub_000000014066E050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Point_14066E050::Point_14066E050, Point_14066E050::operator=, Point_14066E050::operator+, SetTextPosition"
+ ],
+ "functions_verified": [
+  "0x000000014066E050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5bd84ed8fe0594c9858f7ee719399224d81b46ccbafa2f90fda365e022aef8f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:40:23",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:45:52",
+   "released": "2026-12-16 20:49:11",
+   "reason": "151 vs 154 B: the original moves the panel to rdx (mov rdx,rcx) and keeps the index in rcx and shift.y in ecx; the shift-locals version (candidate) has the right load order but keeps the panel in rcx. Logic settled; see NOTES",
+   "compiles": 18,
+   "distance": null,
+   "last_problem": "sub_000000014066E050: ours ends after 151 bytes, but the original continues (next byte 00)"
+  },
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:20:48Z",
+   "released": "2026-12-21 03:24:47Z",
+   "reason": "not attempted beyond a starter compile; see the earlier lane's notes for the settled logic",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014066E050: ours ends after 3 bytes, but the original continues (next byte 48)"
+  }
+ ]
+}
