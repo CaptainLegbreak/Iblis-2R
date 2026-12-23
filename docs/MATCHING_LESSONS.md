@@ -4066,3 +4066,18 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
   pointer and for the flags gave the register order.
 - **Reference-counted block converters** (0x1410BFC40, also 0x1410BF060, 0x1410BEAA0): a factory with an early `if (!p) return nullptr;`, a `Ref` whose Release copies the
   pointer to a `Block* const` first, a result returned by value, and the size as a product over `aSize[2 - i]`.
+
+## Scopes, keys by value and threaded jumps (2r-8osc, 2026-12-22)
+
+- **Two temporaries in one stack slot across an `if`/`else`**: `p ? Loc("A", 1) : Loc("B", 1)` with a key struct made in each arm gives each arm its own slot. Pass the
+  key **by value** through a second inline function (`Loc(StringView tKey) { return Get(&tKey); }`): both arms then share the slot, and the `lea rcx` of the merged call
+  moves up before the test (0x140CC9010).
+- **A temporary and a later local in one slot**: the rest of the function belongs in an `else { … }` (or its own block). After a plain `return;` the locals
+  are in the same scope and the frame grows (0x140CB3FB0).
+- **Locals in the wrong stack order**: bind the one that belongs higher to a temporary, `T&& t = T();`. Give the struct an own empty constructor, or `T()` also clears its padding (0x140CB3FB0).
+- **`xor sil, sil` missing before a later `test sil, sil`** (our jump was threaded past the test): write the second arm as `if (bFlag && …)` after the first instead of `else if` (0x1404D4680).
+- **`mov ebx, 0-register` before the null test, then the load**: `if (!p) return 0; return p->n;` in a helper. `p ? p->n : 0` makes a jump, and `int n = 0; if (p) n = …` can swap two saved registers (0x140CC9010).
+- **`mov r8, len` before `cmp len, 2`** in an inlined compare with a literal: the literal's length goes through an int and a reference (`ToInt`, 0x140CEA700).
+- **`cmovne` on the other register of a pair**: `T* pNext = a; if (flag) pNext = b;` instead of `flag ? b : a` (0x140D49310).
+- **A static whose constructor call sets no `rcx`**: an inline constructor that calls a static member function (the link dropped `this`); its atexit destructor can be copied from the verified one (0x140D4B040).
+- **A bit set in a buffer, `movsxd` then a 64-bit add**: `const long long nBit = (long long)(nQuest * 16) + nState;` with the buffer's pointer in a local first (0x140D01410).
