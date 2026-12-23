@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402F61F0",
+ "target": "sub_00000001402F61F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, DRLGOUTPLACE_PlaceLinkedCoordCentered"
+ ],
+ "functions_verified": [
+  "0x00000001402F61F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "835819fd398ced67c54e40e8a448a7a1dc3481d0439f9e1193883b91e8b0143a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:35:35",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 3,
+ "history": []
+}
