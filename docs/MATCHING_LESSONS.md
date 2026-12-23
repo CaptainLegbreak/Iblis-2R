@@ -4944,3 +4944,8 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   first number, `memset(_has_bits_, 0, sizeof(_has_bits_))`, second number gave a dword from eax beside an 8-byte zero (0x1413785C0, 0x14138FBB0).
 - **What one unit can't show**: a local passed by reference to a function that doesn't keep the address. The link knew that, kept the value in a register and gave the slot to something else afterwards
   (0x14132D540, `lea rdx, [rsp+38h]` for two different strings).
+- **A type test made once for two flag checks, with the item data loaded again for the second**: `if (p->type == 4 && p->pItemData) return p->pItemData->flags & f; return 0;`
+  returning int; an outer type test, or an early return on null, merges the loads (0x140290690). `if (n) return 0; return 1;` keeps its own `xor eax,eax; jmp` where `return n == 0` doesn't.
+- **An array index that isn't converted twice** (`movsxd r15; lea rbx,[r8+44h]; lea rbx,[rbx+r15*4]`): the member is two-dimensional, `nEType[2][2]` (0x140290690).
+- **Two statements for the first item type and the rest**: leaving a list walk with `break` on the wrong unit type, before the next pointer is read, removes the second type test (0x14031DD40).
+- **0x14036AF70 has eight parameters**; the last two and the first are dropped. Declare all eight when the caller's frame is 0x10 larger than six give (0x14036BC40, 0x140440E00, both open).
