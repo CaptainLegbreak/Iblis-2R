@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D7EE70",
+ "target": "sub_0000000140D7EE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Contains, Validate, GetState, GetNumDrivers"
+ ],
+ "functions_verified": [
+  "0x0000000140D7EE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "744ba84c4000edbbc2180c19617c62872564ceab040e1dedbea0c8cb4d173894",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:17:55",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:59:47Z",
+   "released": "2026-12-21 04:03:17Z",
+   "reason": "looked at only",
+   "compiles": 1,
+   "distance": 1231,
+   "last_problem": "sub_0000000140D7EE70: ours is 3 bytes, the original is 234",
+   "best": true
+  }
+ ]
+}
