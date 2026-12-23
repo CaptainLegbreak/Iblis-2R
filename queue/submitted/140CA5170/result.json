@@ -1,0 +1,28 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140CA5170",
+ "target": "CelDrawRleBlend",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140CA5170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ff55556905254a40ef2294ef582a30e5c04d961e2b06dd8567d8110dbdd53f90",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 10:13:30",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": []
+}
