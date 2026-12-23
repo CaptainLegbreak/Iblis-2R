@@ -4322,3 +4322,12 @@ and the callee writes rcx before it reads it. Makes 0x1403773B0 EQUAL (source in
 
 For the owner of the judge: `strip()` in tools/ltcg.py gives up when taking out a dropped argument makes a *short* jump too long (a loop head's padding grew from 2 to 5 bytes, 0x1403BE620). The compiler writes such
 a jump in its long form, as the image has it. Growing it in the same loop that shortens the others makes 0x1403BE620 EQUAL, unwind data included (source in queue/attempted; tried locally only).
+
+## Zero registers, clamps and frames with a cookie: skill functions (2r-l13k, 2026-12-23)
+
+- **`xor ecx, ecx` in the image, `xor cl, cl` in ours, for a byte argument that is 0 when the unit is null**: write the choice in the call, `f(!pUnit ? (unsigned char)0 : pUnit->nVersion, n)`.
+  A getter with an early `return 0` gives the byte form (0x1404782B0, 0x140471860).
+- **`cmovl eax, ecx` before a 16-bit store, ours `cmovl ax, cx`**: the clamp is a MIN(MAX()) macro, so the inner choice is written twice: `(v > a ? v : a) < b ? (v > a ? v : a) : b` (0x1404782B0).
+- **A plain struct below another one in a frame with a cookie**: only a struct with a bare `char` array is moved up; an array inside a union does not count. Two such objects in a fixed
+  order are members of one struct.
+- **An assert whose failing path calls the function before it once more**: the flag setter above tests the pointer (`if (p) p->flags |= x;`), the assert belongs to the next getter.
