@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:49:35Z",
+  "released": "2026-12-23 06:08:02",
+  "reason": "Only compiler scheduling: original loads the count stack argument into r8d once before cmp edx,0x10 and multiplies in the register (imul r8d,edx); ours sinks the load into each branch (imul from memory). Loop body instructions and constants match 454/454.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

@@ -1,0 +1,1 @@
+Only compiler scheduling: original loads the count stack argument into r8d once before cmp edx,0x10 and multiplies in the register (imul r8d,edx); ours sinks the load into each branch (imul from memory). Loop body instructions and constants match 454/454.
