@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014116CD30",
  "target": "HashSet_14116CD30::sub_000000014116CD30",
  "problems": [
@@ -21,5 +21,7 @@
  "contributor": "claude",
  "chat": "2r-twin2",
  "attempts": 4,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:57:52"
 }
