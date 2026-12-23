@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:55:07Z",
+  "released": "2026-12-23 20:32:04Z",
+  "reason": "order of three assert blocks",
+  "compiles": 21,
+  "distance": 1001,
+  "last_problem": "sub_000000014043B170: ours is 1187 bytes, the original is 1166",
+  "best": true
+ }
+]
