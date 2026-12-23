@@ -184,3 +184,6 @@ How it works:
   - `0x0000000140D8ECF0`, arguments 1 (rdx, FMOD's channel id) and 3 (r9b, paused): its call in 0x140D5B730 sets neither; the body stores r9b in its home slot and never reads it (the slot is then used for a float), and it never reads rdx before writing it.
 - 2026-12-23 (chat 2r-8osc), a note on 0x1414F0BF0: `W_pText_0` in its move constructor is a non-original one-member struct, which gives the original's register choice. The
   submission lacks that comment; add it, or send it back and I will.
+- 2026-12-23 (chat 2r-8osc), for build/ltcg_dropped_args.json: `0x00000001405F0A30` arguments 2, 3, 4, 5 and 7 (r8, r9, [rsp+20h], [rsp+28h], [rsp+38h]): neither of its 2 call sites (0x1401D68B0,
+  0x1401D7220) sets them. `0x00000001401D7C90` argument 3 (r9): its one call site (0x1401D68B0) doesn't set it, and the callee writes r9 before reading it. In 1.14d these are the cell's
+  position, the screen position and the draw mode, and a constant 0.
