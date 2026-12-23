@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:10:27Z",
+  "released": "2026-12-23 22:15:55Z",
+  "reason": "no-target branch: original keeps PATH_GetYPosition's assert (tests a copy of the path from GetX, r9) and has missile in rdi/path in rbx, ours swapped; top half matches; see NOTES",
+  "compiles": 3,
+  "distance": 1032,
+  "last_problem": "sub_00000001401238F0: ours is 740 bytes, the original is 772",
+  "best": true
+ }
+]
