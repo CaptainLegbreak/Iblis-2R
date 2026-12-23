@@ -4630,3 +4630,13 @@ More from the same evening:
 - **A use count dropped in a constructor** (`mov rsi,[rbx+88h]` right after it was zeroed): the shared pointer is assigned an empty one (`tShared = SharedPtr<void>();`), not reset (0x140D5F3C0).
 - **EASTL's make_heap and sort_heap**: the source in 0x14041FAB0 is the pattern, with its buffer for the stack cookie (0x140D5FEF0).
 - **A save restored before two zero stores, not after them** (`mov rsi,[rsp+70h]; mov [rsp+78h],r12d`): the state read next is a plain int, not a std::atomic (0x140D5CA60).
+- **`lea eax,[rcx+3]` after a roll of 3 to 5** (`mov rax,rcx; shr rax,20h` before the multiplication): the range helper, `return nMin < nMax ? nMin + RollLimited(pSeed, nMax - nMin)
+  : nMin;` called with (3, 6), not `roll % 3 + 3` (0x1404A5C30, 0x1404A41A0, 0x140498030).
+- **Monster AI state read before the distance is copied**: `const int nState = pAiControl->dwAiParam[0]; const int nDistance = nSeenDistance;`, the seen distance being the variable
+  whose address the target search takes (0x140498030). If the search is on one path only, start with `int nSeenDistance = nDistance;` and copy it back after (0x1404AD3A0).
+- **A nested choice that ends in a switch** (`mov ebp,2; ... jmp case`): write the choice as one flat chain, `if (bCombat && roll > a) nState = 3; else if (bCombat) ...`; the
+  compiler threads the jumps (0x1404AA540).
+- **`lea edx,[r8+5Ah]; jne; lea edx,[r8+5Bh]`** before one call: two calls, the unequal case first, `if (n != 2) f(pUnit, 90, 0); else f(pUnit, 91, 0);` (0x140498A50).
+- **Two stores of constants merged into one quadword sit at the second field's place** in the source order: move the fields that lie next to each other together and try the rest (0x1404ADDC0).
+- **`mov byte [q+31h],1` stays before `mov byte [q+13h],2` in one arm where ours hoists the second store above the test**: the first field belongs to a record of its own, reached
+  through a cast pointer into the outer one (0x140499FB0).

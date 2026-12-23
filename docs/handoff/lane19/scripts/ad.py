@@ -23,7 +23,7 @@ for i in I:
     s=s.replace('dword ptr ','d').replace('qword ptr ','q').replace('byte ptr ','b').replace('word ptr ','w').replace('xmm','x')
     if i.mnemonic in('call','jmp') and s.startswith('0x'):
         a=int(s,16); s=N.get(a,'%X'%a if not va<=a<va+n else '>%X'%(a&0xfffff))
-    elif i.mnemonic[0]=='j': s='>%X'%(int(s,16)&0xfffff)
+    elif i.mnemonic[0]=='j' and s.startswith('0x'): s='>%X'%(int(s,16)&0xfffff)
     if SK:
         if i.mnemonic=='imul' and '0x6ac690c5' in s: s='ROLL '+s.split(',')[0]
         elif i.mnemonic in('mul','pop','push') or re.match(r'(eax, 0x51eb851f|edx, 5$|eax, edx, 0x64|r\w+, 0x20$|\w+, \[rsp|\w+, \w\[\w+ \+ 0x2[8c]\]$|d\[\w+ \+ 0x2[8c]\], \w+$)',s) and i.mnemonic in('mul','pop','push','mov','shr','imul','lea'): continue

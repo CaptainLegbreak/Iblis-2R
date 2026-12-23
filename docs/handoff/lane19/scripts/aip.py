@@ -458,6 +458,8 @@ for a in range(16):
         RPX.append(_mk([A[0],_LD[0],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * nLow;',A[2],'const unsigned long long nSeed = nProduct + pUnit->pSeed.nHighSeed;',A[3]]+w))
         RPX.append(_mk([A[0],_LD[0],_LD[1],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * nLow;',A[2],'const unsigned long long nSeed = nProduct + nHigh;',A[3]]+w))
         RPX.append(_mk([A[0],_LD[1],A[1],'const unsigned long long nProduct = 0x6AC690C5ull * pUnit->pSeed.nLowSeed;',A[2],'const unsigned long long nSeed = nHigh + nProduct;',A[3]]+w))
+if os.environ.get('FR'):   # FR=1: every roll helper is __forceinline
+    ROLL=ROLL.replace('inline ','__forceinline '); RP[:]=[x_.replace('inline ','__forceinline ') for x_ in RP]; RPX[:]=[x_.replace('inline ','__forceinline ') for x_ in RPX]; RPY[:]=[x_.replace('inline ','__forceinline ') for x_ in RPY]; RLIM=RLIM.replace('inline ','__forceinline ')
 def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,show=True,rp=None,seed=1,pf=False,PRE=(),okx=None):
     """order: list of strings over T C M A K D N (order of the locals); names starting lower-case are given in body."""
     order=order if isinstance(order,list) else [order]
@@ -485,9 +487,10 @@ def FN(va,comment,order,body,needs='',extra='',axes=None,n=3,limit=2400,sig=SIG,
     if ali:
         ax['UA']=['','D2UnitStrc* const& pUnit = pAiUnit;']; ax['GA']=['','D2GameStrc* const& pGame = pAiGame;'] if 'G' in ali else ['']; ax['TA']=['','D2UnitStrc* const& pTarget = pTickTarget;'] if 'T' in ali else ['']; ax['MA']=['','D2MonStatsTxt* const& pMonStatsTxt = pTickMonStatsTxt;'] if 'M' in ali else ['']
     if roll: ax['R']=R; ax['ST']=ST; ax['RP']=RP if rp is None else RPY if rp=='Y' else RPX if rp=='X' else [RP[i] for i in rp]
-    if roll and rp is None and os.environ.get('RPX'): rp='X'; ax['RP']=RPX; ax['R']=['']; ax['ST']=['']
+    _full='AI_RollSeed(' in body+extra+str(axes or '')
+    if roll and rp is None and os.environ.get('RPX'): rp='X'; ax['RP']=RPX; ax['R']=[R[0]] if _full else ['']; ax['ST']=[ST[0]] if _full else ['']
     if (os.environ.get('RPL') or os.environ.get('RP1')) and roll: ax['R']=[R[0]]; ax['ST']=[ST[0]]
-    if roll and os.environ.get('RPY'): rp='X'; ax['RP']=RPY; ax['R']=['']; ax['ST']=['']
+    if roll and os.environ.get('RPY'): rp='X'; ax['RP']=RPY; ax['R']=[R[0]] if _full else ['']; ax['ST']=[ST[0]] if _full else ['']
     ax.update(axes or {})
     txt=body+extra+''.join(ax['ORD'])+''.join(sum([list(v) for v in ax.values()],[])); need=set(needs.split())|{'unit','mon'}|({'assert'} if roll else set())
     for k,m in AUTO:
