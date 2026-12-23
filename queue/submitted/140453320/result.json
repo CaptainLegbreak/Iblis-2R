@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140453320",
+ "target": "sub_0000000140453320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UnitIdArrayStrc::PushBack, DATATBLS_GetDataTables, UNITS_GetUnitType, AIGENERAL_GetAiControl, AIGENERAL_GetMinionOwner, UNITS_GetUnitId, AIGENERAL_FreeMinion, AIGENERAL_GetAiControlFromUnit, AIGENERAL_SetOwnerData, AIGENERAL_SetField14, UNITS_GetDynamicPath, DATATBLS_GetSkillsTxtRecord"
+ ],
+ "functions_verified": [
+  "0x0000000140453320"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x232",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x258",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x27e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "228851a6ba7b5d507c2e7847038571e29fd9fbec31e6f6c14cb18dd3d226665e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 09:28:50",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 3,
+ "history": []
+}
