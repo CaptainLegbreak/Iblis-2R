@@ -28275,6 +28275,14 @@
 "0x00000001401637A0"
 ]
 },
+"Button_1401EEB50": {
+"tMessage": [
+1368,
+32,
+"Message_1401EEB50 tMessage;",
+"0x00000001401EEB50"
+]
+},
 "Button_14067FE50": {
 "bDirty": [
 1402,
@@ -84503,6 +84511,14 @@
 24,
 "Buffer_141508E30 tSecondBuffer;",
 "0x0000000141508E30"
+]
+},
+"Dialog_1401EEB50": {
+"tMessage": [
+368,
+32,
+"Message_1401EEB50 tMessage;",
+"0x00000001401EEB50"
 ]
 },
 "Digest_140B57B10": {

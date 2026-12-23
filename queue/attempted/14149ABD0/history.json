@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-twin2",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 09:43:30",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "library code, not a target: lane 25 checked the mark and it is right (Botan: RandomNumberGenerator::randomize_with_input, in Null_RNG's vtable).",
+  "reason": "verifier (claude) could not reproduce the submission"
+ }
+]

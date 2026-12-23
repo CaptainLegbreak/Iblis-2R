@@ -2218,6 +2218,7 @@ struct BundleCmdList_0000000140A2C2B0;
 struct Bus_14064E1A0;
 struct Buses_14064E1A0;
 struct Button_1401637A0;
+struct Button_1401EEB50;
 struct Button_14067FE50;
 struct Button_140D01330;
 struct Button_140D3DFD0;
@@ -6047,6 +6048,7 @@ struct Device_140D99620;
 struct Device_140E385D0;
 struct Device_140FBD050;
 struct Device_141508E30;
+struct Dialog_1401EEB50;
 struct Digest_140B57B10;
 struct Digest_1413A95B0;
 struct DirectionOffsets;
@@ -12671,6 +12673,7 @@ struct Message_140155690;
 struct Message_14015C740;
 struct Message_140192DD0;
 struct Message_14019D470;
+struct Message_1401EEB50;
 struct Message_1401F6AC0;
 struct Message_140228350;
 struct Message_140233AF0;
@@ -45252,6 +45255,17 @@ struct Button_1401637A0
     bool bPressed;                                   // +0x14  0x00000001401637A0
 };
 
+struct Message_1401EEB50
+{
+    char _unk0x00[0x20];                           // size only, from 0x00000001401EEB50
+};
+
+struct Button_1401EEB50
+{
+    char _unk0x00[0x558];
+    Message_1401EEB50 tMessage;                      // +0x558  0x00000001401EEB50
+};
+
 struct Button_14067FE50
 {
     char _unk0x00[0x57A];
@@ -74059,6 +74073,12 @@ struct Device_141508E30
     Buffer_141508E30 tSecondBuffer;                  // +0x60  0x0000000141508E30
     char _unk0x78[0x10];
     Array_14005CC30 tEntries;                        // +0x88  0x0000000141508E30
+};
+
+struct Dialog_1401EEB50
+{
+    char _unk0x00[0x170];
+    Message_1401EEB50 tMessage;                      // +0x170  0x00000001401EEB50
 };
 
 struct Digest_140B57B10
