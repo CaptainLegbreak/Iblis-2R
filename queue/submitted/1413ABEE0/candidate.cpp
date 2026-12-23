@@ -2,9 +2,6 @@
 #include <atomic>
 #include <new>
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-
 struct StringView
 {
     const char* pData;                      // 0x00
@@ -150,19 +147,18 @@ struct Sender_1413ABEE0
 
     void Send(const StringView& tData);
 };
+
 // Sends the data as one binary frame (opcode 2) when the client is still there and connected.
 // 0x00000001413ABEE0
 void Sender_1413ABEE0::Send(const StringView& tData)
 {
-    Shared_1413ABEE0 tShared(tClient);
-    if (!tShared.p)
-        return;
-    if (!tShared.p->IsConnected())
+    if (Shared_1413ABEE0 tShared{tClient}; tShared.p)
     {
-        _ReadWriteBarrier();   // non-original: stands for a statement that left no code but kept this exit a block of its own
-        return;
+        const bool bOn = tShared.p->IsConnected();
+        if (!bOn)
+            return;
+        Slot_1413ABEE0 tCallback(Bound_1413ABEE0{ this, &tShared });
+        sub_00000001413AA030(pSocket, 2, tData.pData, tData.nSize, &tCallback);
+        tCallback.Clear();
     }
-    Slot_1413ABEE0 tCallback(Bound_1413ABEE0{ this, &tShared });
-    sub_00000001413AA030(pSocket, 2, tData.pData, tData.nSize, &tCallback);
-    tCallback.Clear();
 }
