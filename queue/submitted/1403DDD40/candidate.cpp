@@ -1,9 +1,8 @@
-struct Vec4_1403DDD40
+struct State_1403DDD40
 {
-    int nX;                             // 0x00
-    int nY;                             // 0x04
-    int nZ;                             // 0x08
-    int nW;                             // 0x0C
+    int aUnk00[11];
+    int nW;                             // 0x2C
+    int aRest[4];
 };
 
 struct Link_1403DDD40
@@ -16,8 +15,8 @@ struct MonsterData_1403DDD40
 {
     char _unk00[0x38];
     Link_1403DDD40* pLink;              // 0x38
-    char _unk40[0x58];
-    Vec4_1403DDD40 tState;              // 0x98
+    char _unk40[0x38];
+    State_1403DDD40 tState;              // 0x78
 };
 
 struct Unit_1403DDD40
@@ -27,9 +26,11 @@ struct Unit_1403DDD40
     MonsterData_1403DDD40* pMonsterData;    // 0x10
 };
 
-void sub_00000001403DDBC0(Unit_1403DDD40* pUnit, int nValue);   // 0x00000001403DDBC0
+struct D2UnitStrc;
+struct Unit;
+void sub_00000001403DDBC0(D2UnitStrc* pUnit, int nValue);   // 0x00000001403DDBC0
 void sub_00000001403DDC40(Unit_1403DDD40* pUnit, int nValue);   // 0x00000001403DDC40
-int sub_0000000140255080(int* pKind);   // 0x0000000140255080
+int sub_0000000140255080(Unit* pUnit);   // 0x0000000140255080
 
 static __forceinline MonsterData_1403DDD40* GetMonsterData(Unit_1403DDD40* pUnit)
 {
@@ -45,11 +46,11 @@ void sub_00000001403DDD40(Unit_1403DDD40* pUnit, int nValue)
     MonsterData_1403DDD40* pData = GetMonsterData(pUnit);
     if (pData)
     {
-        Vec4_1403DDD40 tState = pData->tState;
-        sub_00000001403DDBC0(pUnit, tState.nW);
+        State_1403DDD40 tState = pData->tState;
+        sub_00000001403DDBC0(reinterpret_cast<D2UnitStrc*>(pUnit), tState.nW);
     }
     sub_00000001403DDC40(pUnit, nValue);
-    if (pUnit && pUnit->nUnitType == 1 && sub_0000000140255080(&pUnit->nUnitType) != 2)
+    if (pUnit && pUnit->nUnitType == 1 && sub_0000000140255080(reinterpret_cast<Unit*>(pUnit)) != 2)
     {
         pData = GetMonsterData(pUnit);
         if (pData && pData->pLink)
