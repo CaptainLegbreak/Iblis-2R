@@ -5420,3 +5420,17 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **Registers off in a function that reads a data table**: name the slot again at each use, `DATATBLS_GetSlot(nVersion)->...`, instead of holding it in a pointer (0x1401C17A0, all registers at once).
   There `const short nState` gave `movsx eax; test ax,ax`.
 - **Two branches threaded where the original has a value**: an inlined IsDead written flat, `if (x) return 1; return 0;`, keeps the original's jumps (0x140453AD0).
+
+## Client packet senders and small constructors (2r-l33k, 2026-12-24)
+
+- **Loads of a packet's fields that keep three registers alive at once** (`movzx edx, [unit+0Ch]; mov ecx, [unit+124h]; mov eax, [unit+8]`, stores after, ours reuses eax for each): the values travel in
+  a small struct, `const Info tInfo = { ... };`, that goes by `const&` to the inline function that fills the packet. The order of the struct's members is the order of the loads (0x1403E6080).
+- **`and ecx, 1` in front of `mov byte ptr [..], cl`** where ours has `and cl, 1`: the value is an `int` narrowed with a check that folds away, `D2_ASSERT(n == static_cast<uint8_t>(n));` (0x1403E6080).
+- **A coordinate read back as `movzx eax, word ptr [rbp-24h]`** where ours loads eight bytes and shifts: hand the out-structure over through a named pointer (`D2CoordStrc* pC = &tCoord;`) (0x1403E6080).
+- **A frame pointer `lea rbp, [rsp-27h]` in a sender with a cookie**: value-init the packet (`T tPacket = T();`, a member class whose constructor clears it) and let the sender build its range with a zeroing
+  constructor and pass it by `const&` to an inner sender that copies it (0x14035A710). A 61-byte name cleared with `xorps`/`movups` is a member class with `memset(sz, 0, sizeof(sz))`, not `= {}`.
+- **Order of the assert blocks**: `if (pTarget) { ...; return; } D2_ASSERT(false);` puts the sender's assert first (0x14035A710).
+- **Header, count and page stored as separate bytes**: work the pages out between the header and the count, and index `tPacket.aRecords[nCount].x` each time instead of keeping a reference (0x14035A410).
+- **`test r9b, r9b / je default` in front of a `sub ecx, 1` switch**: write `case 0:` next to `default:` (0x14036E280, open).
+- **A register saved in no home slot although the function has a cookie**: some parameter still goes on to a call; `if (nParam == 0x173) nId = nParam;` counts, `nId = 0x173` does not (0x14036E280, open).
+- **A blz::string's terminator stored last**: `*m_str = 0` in its constructor, `m_storage[0] = 0` moves the store up. A hash map's last two zeros in falling order are two assignments in the body, size first (0x140333EC0).
