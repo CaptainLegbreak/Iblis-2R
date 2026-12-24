@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140326E70",
+ "target": "sub_0000000140326E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): uprv_free, DestroyText, Listeners_140326E70::Send, <lambda_2fd104d8bfeb1f5884196629d4cefd7a>::operator(), <lambda_2fd104d8bfeb1f5884196629d4cefd7a>::<lambda_2fd104d8bfeb1f5884196629d4cefd7a>"
+ ],
+ "functions_verified": [
+  "0x0000000140326E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9c2ffe8109766fa7d49f41d76753b772ae84dfc697d5a54cf9a4c35f281b8948",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:12:38",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 3,
+ "history": []
+}
