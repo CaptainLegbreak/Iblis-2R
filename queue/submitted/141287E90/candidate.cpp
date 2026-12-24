@@ -228,16 +228,17 @@ void* sub_0000000140A69D80();   // 0x0000000140A69D80
 struct Message_140712050;
 extern void* g_000000014176BFB8[];   // 0x000000014176BFB8
 
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+#include <cstring>
 
-// The first offset of a oneof's table. In the original build the table is filled at run time; our compiler folds it to constants.
-// non-original: the barrier stops that and leaves no code.
-__forceinline int RuntimeOffset(int nOffset)
+// The offsets of a oneof's fields. The original has them in a plain static table that is filled at run time. Our compiler folds such a
+// table to static data, so here a function makes the table and returns it by value.
+template <int N>
+struct FieldOffsets
 {
-    _ReadWriteBarrier();
-    return nOffset;
-}
+    int aOffsets[N];
+
+    FieldOffsets() {}
+};
 
 struct GeneratedMessageReflection_140712050
 {
@@ -329,6 +330,22 @@ extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonQueu
 extern Deletable_141288440* g_0000000141E10378;   // 0x0000000141E10378
 extern int g_00000001417519E0[];   // 0x00000001417519E0
 
+__forceinline FieldOffsets<4> MakeOffsets_141287E90_0(const DefaultOneof_141287E90_0* pOneof)
+{
+    const int aOffsets[] = {
+        DEFAULT_ONEOF_FIELD_OFFSET(pOneof, p00),
+        DEFAULT_ONEOF_FIELD_OFFSET(pOneof, p08),
+        DEFAULT_ONEOF_FIELD_OFFSET(pOneof, p30),
+        DEFAULT_ONEOF_FIELD_OFFSET(pOneof, p38),
+    };
+    FieldOffsets<4> tOffsets;
+    memcpy(tOffsets.aOffsets, aOffsets, sizeof(aOffsets));
+    return tOffsets;
+}
+
+// the same table from its start: 3 plain field(s) first, as static data
+extern const int g_0000000141D37FA0[];   // 0x0000000141D37FA0
+
 // protobuf_AssignDesc: finds the file's descriptor and makes its messages' reflections.
 // 0x0000000141287E90
 void sub_0000000141287E90()
@@ -340,15 +357,7 @@ void sub_0000000141287E90()
     GOOGLE_CHECK(file != NULL);
     LogonOptions_descriptor_ = (void*)file->message_type(0);
     // the leading offsets are 0 here: the compiler keeps them in initialised data, and the image holds zeros there, so they are not known
-    static const int g_0000000141D37FA0[7] = {
-        0,
-        0,
-        0,
-        RuntimeOffset(DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p00)),
-        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p08),
-        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p30),
-        DEFAULT_ONEOF_FIELD_OFFSET(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78), p38),
-    };
+    static const FieldOffsets<4> g_0000000141D37FAC(MakeOffsets_141287E90_0(reinterpret_cast<const DefaultOneof_141287E90_0*>(g_0000000141F67A78)));
     GeneratedMessageReflection_140712050* pReflection1 = new GeneratedMessageReflection_140712050(
         (const Descriptor_140712050* const&)LogonOptions_descriptor_, (Message_140712050* const&)g_0000000141E10370, g_0000000141D37FA0, 0x10, 0x8, -1,
         reinterpret_cast<const void* const&>(g_0000000141F67A78), 0x40, 0x48);
