@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141294C10",
+ "target": "sub_0000000141294C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_storage::?$_Atomic_storage, std::J$03::?$_Atomic_integral::?$_Atomic_integral, std::J::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::J::?$atomic::?$atomic, Text_141311330::Text_141311330, Text_141311330::Text_141311330, Text_141311330::~Text_141311330, ConfigVar_141311330::ConfigVar_141311330, Table_141311330::Table_141311330, Queue_141311330::Queue_141311330, GetAllocator, Counts::Counts, AgentClientBase::AgentClientBase, Pending::Pending, AgentClient::AgentClient, AgentClient::~AgentClient, AgentCounts::AgentCounts, AgentHolder::AgentHolder, SharedAgent::SharedAgent"
+ ],
+ "functions_verified": [
+  "0x0000000141294C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b4bc0c24bcf660d80b9faa11368e5f652de7ebc5ebb0210f8bd7430ef3261ccd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:12:32",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141294C10: ours is 552 bytes, the original is 558 bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_stor",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000141294C10: ours is 552 bytes, the original is 558 bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_stor"
+  }
+ ]
+}

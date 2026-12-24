@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014104AE00",
+ "target": "sub_000000014104AE00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Vector_14104AE00::Vector_14104AE00, V2::V2, V2::operator+, V2::operator-, V2::operator*, Four_14104AE00::Four_14104AE00"
+ ],
+ "functions_verified": [
+  "0x000000014104AE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cc9e4f5b15d11bf5815a4f265f191ddfc6f04be7c03be6f0bcf9e0df00989f8c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:12:30",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014104AE00: ours is 536 bytes, the original is 552 bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Vector_141",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014104AE00: ours is 536 bytes, the original is 552 bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Vector_141"
+  }
+ ]
+}

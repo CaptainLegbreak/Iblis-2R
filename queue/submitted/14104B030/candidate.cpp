@@ -50,7 +50,7 @@ struct Vertices_14104B030
 
 // Tests each triangle against four tiles, marks the tiles it touches in bits 24 to 27 of its entry, and counts the triangles per tile.
 // 0x000000014104B030
-void sub_000000014104B030(const Rect_14104B030* pTiles, const unsigned short* pIndices, Triangles_14104B030* pTriangles, const Vertices_14104B030* pVertices, unsigned int nListMask, unsigned int* pCounts)
+void sub_000000014104B030(const Rect_14104B030* pTiles, const unsigned int* pIndices, Triangles_14104B030* pTriangles, const Vertices_14104B030* pVertices, unsigned int nListMask, unsigned int* pCounts)
 {
     Vector4_14104B030 aBoxes[4][2];
     for (int i = 0; i < 4; ++i)

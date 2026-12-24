@@ -33,7 +33,7 @@ Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
 int sub_000000014014EF40(char* szBuffer, const char* szFormat, ...);   // 0x000000014014EF40
-bool sub_000000014006B290();   // 0x000000014006B290
+extern unsigned char g_0000000141C79044;   // 0x0000000141C79044
 unsigned long long sub_0000000140B4BB80(char* szDest, unsigned long long nSize, const char* szSource);   // 0x0000000140B4BB80
 __forceinline int STATLIST_UnitGetStatValue(const Unit* pUnit, int nStat, unsigned short nLayer)
 {
@@ -72,7 +72,7 @@ NewString YouDiedModal::GetMessage()
         const char* const szFormat = Localize({ "Deathmessage", 12 });
         sub_000000014014EF40(szText, szFormat, nLost);
     }
-    if (sub_000000014006B290() && !IsHardcore())
+    if (g_0000000141C79044 > 0 && !IsHardcore())
     {
         sub_0000000140B4BB80(szText, sizeof(szText), Localize({ "newline", 7 }));
         sub_0000000140B4BB80(szText, sizeof(szText), Localize({ "Deathmessnight", 14 }));

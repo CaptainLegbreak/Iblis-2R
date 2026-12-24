@@ -61,7 +61,7 @@ template<> void entt::basic_sparse_set<entt::entity>::emplace(const entt::entity
 // iblis: differs EnTT's own name for it
 template<> template<> entt::storage_traits<entt::entity, Component_140895930>::storage_type* entt::basic_registry<entt::entity>::assure<Component_140895930>();   // 0x000000014051E790
 // iblis: differs EnTT's own name for it
-template<> const void* entt::any::basic_vtable<Component_140895930&>(const operation, const any&, const void*);   // 0x000000014089A370
+template<> const void* entt::any::basic_vtable<Component_140895930&>(const operation, const any&, const void*);   // 0x000000014089A530
 // iblis: differs EnTT's own name for it
 template<> void entt::meta_any::basic_vtable<Component_140895930>(const operation, const any&, void*);   // 0x0000000140063C80
 template<> entt::internal::meta_type_node* entt::internal::meta_node<Component_140895930>::resolve() noexcept;   // 0x0000000140818F20
@@ -79,7 +79,6 @@ struct JsonValue_140675930
     JsonIterator_140895930 FindMember(const char* pName) const;   // 0x0000000140066420
     // iblis: differs RapidJSON's own name for it
     JsonIterator_140895930 MemberEnd() const;
-    bool IsUint() const { return (reinterpret_cast<const unsigned short*>(this)[7] >> 6) & 1; }
     unsigned int GetUint() const { return nSize; }
 };
 struct JsonMember_140895930
@@ -118,7 +117,7 @@ void sub_0000000140895930(entt::registry& tRegistry, const entt::entity nEntity,
     Component_140895930& tComponent = tRegistry.emplace<Component_140895930>(nEntity);
     sub_0000000140675930(tComponent, tType, tReader);
     const JsonIterator_140895930 it = Find(tObject, "blendFunction");
-    if (it != tObject.MemberEnd() && it->value.IsUint())
+    if (it != tObject.MemberEnd())
     {
         const unsigned int nFunction = it->value.GetUint();
         switch (nFunction)

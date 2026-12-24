@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412BD730",
+ "target": "Connection_1412BD730::Connection_1412BD730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, RefCount_00000001407D5F40::Lock, RefCount_00000001407D5F40::AddWeak, RefCount_00000001407D5F40::ReleaseWeak, RefCount_00000001407D5F40::Release, Weak_1412BD730::Weak_1412BD730, Weak_1412BD730::~Weak_1412BD730, Shared_1412BD730::Shared_1412BD730, Shared_1412BD730::~Shared_1412BD730, Handle_1412BD4C0::Handle_1412BD4C0, Lock1_1412BD730::Lock1_1412BD730, Lock2_1412BD730::Lock2_1412BD730, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412BD730"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf3cc0ac6635a1f9bcc806026bd84a04a7add37e31810cf1dae82963d47fd06f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:12:33",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Connection_1412BD730::Connection_1412BD730: ours is 364 bytes, the original is 352 bodies not compared (no marker and not used by the target): std::_Check_memor",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Connection_1412BD730::Connection_1412BD730: ours is 364 bytes, the original is 352 bodies not compared (no marker and not used by the target): std::_Check_memor"
+  }
+ ]
+}

@@ -42,7 +42,6 @@ struct JsonValue
     __forceinline JsonValue* End() const { return Begin() + nSize; }
     __forceinline JsonValue& operator[](unsigned int nIndex) const { return Begin()[nIndex]; }
     __forceinline JsonMember* GetMembersPointer() const { return reinterpret_cast<JsonMember*>(pElements & 0xFFFFFFFFFFFFull); }
-    __forceinline bool IsInt() const { return (nFlags & 0x20) != 0; }
     __forceinline int GetInt() const { return nInt; }
     MemberIterator FindMember(const char* szName);   // 0x0000000140066420
     // iblis: differs RapidJSON's member function, which returns its iterator through a hidden pointer
@@ -68,7 +67,7 @@ struct JsonObject
 static __forceinline void ReadInt(JsonValue& tObject, const char* szName, int& nValue)
 {
     const JsonMemberIterator<true> t = tObject.FindMember(szName);
-    if (t != tObject.MemberEnd() && t->value.IsInt())
+    if (t != tObject.MemberEnd())
         nValue = t->value.GetInt();
 }
 
@@ -82,8 +81,8 @@ extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern unsigned char g_0000000141C78ABF;   // 0x0000000141C78ABF
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x11F0];
-    int nSkills;                            // 0x11F0
+    char unk0x0000[0x11B8];
+    int nSkills;                            // 0x11B8
 };
 struct D2DataTablesSlotStrc
 {

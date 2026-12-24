@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140159F30",
+ "target": "YouDiedModal::GetMessage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Localize, NewString::NewString, STATLIST_UnitGetStatValue, IsHardcore, SStrCopy"
+ ],
+ "functions_verified": [
+  "0x0000000140159F30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "30fcea7b5295d72ab4e39a070a9a3499d268fd47a9b4b9c3f2b10a1e1fa5106f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:12:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 YouDiedModal::GetMessage+0x16b: sub_000000014006B290 is marked 0x14006b290 but the original uses 0xf20543dc. That is outside the image: not a real target, but o",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 YouDiedModal::GetMessage+0x16b: sub_000000014006B290 is marked 0x14006b290 but the original uses 0xf20543dc. That is outside the image: not a real target, but o"
+  }
+ ]
+}

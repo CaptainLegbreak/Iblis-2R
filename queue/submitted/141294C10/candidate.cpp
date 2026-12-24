@@ -204,9 +204,11 @@ struct Pending
     const void* pVtbl;                      // 0x00
     void* p08;                              // 0x08
     Table_141311330 tTable;                 // 0x10
-    bool b30;                               // 0x30
+    bool bFirst;                            // 0x30
+    char unk0x31[0x7];
+    bool b30;                               // 0x38
 
-    __forceinline Pending() : pVtbl(g_0000000141711A48), p08(nullptr), b30(false) {}
+    __forceinline Pending() : pVtbl(g_0000000141711A48), p08(nullptr), bFirst(false), b30(false) {}
 };
 // Talks to the update agent that runs beside the game.
 struct AgentClient : AgentClientBase

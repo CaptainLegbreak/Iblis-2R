@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140895930",
+ "target": "sub_0000000140895930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::meta_any::operator=, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, UComponent_140895930::?$allocator::allocate, UComponent_140895930::?$allocator::deallocate, UComponent_140895930::?$allocator::max_size, UComponent_140895930::V?$allocator::?$_Normal_allocator_traits::max_size, UComponent_140895930::?$vector::push_back, UComponent_140895930::?$vector::max_size, UComponent_140895930::?$vector::capacity, UComponent_140895930::?$vector::operator[], UComponent_140895930::?$vector::back, UComponent_140895930::?$vector::_Umove, UComponent_140895930::?$vector::_Umove_if_noexcept1, UComponent_140895930::?$vector::_Umove_if_noexcept, UComponent_140895930::?$vector::_Destroy, UComponent_140895930::?$vector::_Calculate_growth, UComponent_140895930::?$vector::_Orphan_range, UComponent_140895930::?$vector::_Getal, UComponent_140895930::?$vector::_Getal, UComponent_140895930::V?$allocator::?$_Compressed_pair::_Get_first, UComponent_140895930::V?$allocator::?$_Compressed_pair::_Get_first, _Uninitialized_move, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], JsonValue_140675930::MemberEnd, JsonValue_140675930::GetUint, JsonIterator_140895930::JsonIterator_140895930, JsonIterator_140895930::operator->, JsonIterator_140895930::operator!=, JsonObject_140675930::JsonObject_140675930, JsonObject_140675930::MemberEnd, Find, emplace, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, entt::W4entity::$$A6AXAEAV?$basic_registry::?$sigh::publish, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_begin, entt::W4entity::$$A6AXAEAV?$basic_registry::V?$delegate::?$vector::_Unchecked_end, emplace, emplace, emplace, ?0UComponent_140895930, as_const, entt::W4entity::$$A6AXAEAV?$basic_registry::?$delegate::operator(), as_const, move, forward, forward, _Unfancy, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], _Destroy_range, vtable_of, move, move, move, _Get_unwrapped, UComponent_140895930::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, UComponent_140895930::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, UComponent_140895930::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, forward, construct, UComponent_140895930::?$reference_wrapper::get, ?0AEAUComponent_140895930, ?0UComponent_140895930, min, emplace_back, _Emplace_back_with_unused_capacity, addressof, ?0AEAUComponent_140895930, forward, ?0AEAUComponent_140895930, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140170700",
+  "0x0000000140858110",
+  "0x0000000140895930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0878ce31440f4509c6de32e441b111de3127d2606c5b60f389ff4afc74cd56d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:12:29",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato"
+  }
+ ]
+}

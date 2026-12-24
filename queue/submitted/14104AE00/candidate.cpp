@@ -50,7 +50,7 @@ struct Four_14104AE00
 };
 
 // 0x000000014104AE00
-void sub_000000014104AE00(const Rect_14104AE00* pRects, const unsigned int* pIndices, List_14104AE00* pList, const Vector2_1410496A0* const* ppVertices, unsigned int nMask, int* pCounts)
+void sub_000000014104AE00(const Rect_14104AE00* pRects, const unsigned short* pIndices, List_14104AE00* pList, const Vector2_1410496A0* const* ppVertices, unsigned int nMask, int* pCounts)
 {
     Vector_14104AE00 aBoxes[4][2];
     const Box_14104AE00* const pBoxes = (const Box_14104AE00*)pRects;

@@ -123,16 +123,6 @@ struct Lock2_1412BD730
     char a[0x28];
     Lock2_1412BD730() { InitializeCriticalSection(this); }
 };
-struct SharedBlock_1401405C0;
-struct SharedInt_1401405C0
-{
-    int* pValue;                            // 0x00
-    SharedBlock_1401405C0* pBlock;          // 0x08
-
-    SharedInt_1401405C0(const SharedInt_1401405C0& t);
-    ~SharedInt_1401405C0();
-};
-SharedInt_1401405C0 sub_00000001401405C0();   // 0x00000001401405C0
 
 struct Object_1407AC4D0;
 Object_1407AC4D0* sub_00000001407AC4D0(void* pFirst, void* pSecond);   // 0x00000001407AC4D0
@@ -152,7 +142,6 @@ struct Connection_1412BD730
     bool bClosed;                           // 0x2B1
     Lock1_1412BD730 tLock2B8;               // 0x2B8
     Lock2_1412BD730 tLock2C0;               // 0x2C0
-    SharedInt_1401405C0 tCount;             // 0x2E8
 
     Connection_1412BD730(void* pLoop, Weak_1412BD730 tClient);
 };
@@ -160,7 +149,7 @@ struct Connection_1412BD730
 // A TCP connection, made for a client that it holds weakly.
 // 0x00000001412BD730
 Connection_1412BD730::Connection_1412BD730(void* pTheLoop, Weak_1412BD730 tTheClient)
-    : pVtbl(g_000000014170C9A8), pHandle(nullptr), pLoop(pTheLoop), tClient(tTheClient), bClosed(false), tCount(sub_00000001401405C0())
+    : pVtbl(g_000000014170C9A8), pHandle(nullptr), pLoop(pTheLoop), tClient(tTheClient), bClosed(false)
 {
     pHandle = sub_00000001407AC4D0(this, tShared.pShared);
     Shared_1412BD730 t(tClient);
