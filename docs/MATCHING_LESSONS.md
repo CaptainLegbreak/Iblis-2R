@@ -4931,6 +4931,12 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 
 ### Monster lane notes (2r-l37k, 2026-12-23)
 
+- **A global array's slot address kept as base + index with the field offset unfolded** (`lea r13,[g]; lea r14,[rbx+r13];
+  mov rax,[r14+0x7ED8]`, then `[rbx+r13+0x80A8]`): index the global's own struct with a 64-bit local, `const long long i = nSlot;
+  g.aSlots[i].pObject`, every time; a `Slot&` reference or an `int` index folds the offset into the base (0x1404E1A40).
+- **Volatile registers kept across a widget's GetRect call** (r9d/r11d/xmm2 alive over `call 0x140667940`): define GetRect in the
+  unit `__declspec(noinline)` with its type in an anonymous namespace, and inline its first level by hand at the call sites (0x14068ECE0,
+  0.55 to 0.81; released with the rest in its notes).
 - **An alignment nop before straight member copies** (`nop word ptr [rax+rax]` where a move assignment's vector part rejoins, with no
   loop there): the first members after the join are an array (`unsigned short a[4]`), not four named fields. Its copy loop is unrolled,
   but the label keeps the loop's alignment, and the epilogue restores move with it (0x140257B90).
