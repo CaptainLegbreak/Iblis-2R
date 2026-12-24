@@ -18,7 +18,8 @@ inline void Delete(Game_140335020* game,Unit* unit,int type) {
 // 0x00000001403E33E0
 int sub_00000001403E33E0(Game_140335020*game,ModeChange*change){
  Unit* unit=change->unit;
- if(unit&&unit->mode)sub_00000001403E0A20(game,unit,change->direction);
+ if(!change->unit){sub_0000000140378920(game,unit,12);return 1;}
+ if(unit->mode)sub_00000001403E0A20(game,unit,change->direction);
  sub_0000000140378920(game,unit,12);
  Delete(game,unit,8);Delete(game,unit,9);return 1;
 }
