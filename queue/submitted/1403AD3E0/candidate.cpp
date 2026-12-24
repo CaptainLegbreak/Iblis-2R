@@ -21,7 +21,7 @@ struct FunctionImplBase
 
 struct Captures16_1403AD3E0
 {
-	unsigned long long a[2];
+	unsigned long long a[3];
 };
 
 struct Callable_1403AD3E0
@@ -34,8 +34,8 @@ struct FunctionImpl_1403AD3E0 : FunctionImplBase, Callable_1403AD3E0
 {
 	FunctionImpl_1403AD3E0(const Callable_1403AD3E0& tCallable) : Callable_1403AD3E0(static_cast<const Callable_1403AD3E0&>(tCallable)) {}
 	void* Destroy(unsigned int nFlags) override;
-	void Invoke() override;   // 0x0000000140405D60
-	void GetTypeInfo() override;   // 0x000000014005F0C0
+	void Invoke() override;   // 0x00000001403AD410
+	void GetTypeInfo() override;   // 0x00000001400C5CF0
 	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
 	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x00000001403AD3E0
 	void* GetCallable() override;   // 0x000000014005F0E0

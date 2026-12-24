@@ -14,6 +14,7 @@ struct IAllocator_0000000141527E90;
 extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 extern const char g_00000001416ABD30[];   // 0x00000001416ABD30
 void* Object_1405FEA10(void* pMemory, void* pFirst, void* pSecond);   // 0x00000001405FEA10
+// iblis: differs the constructor, called here as a function that gives the object back
 
 struct Slot_140C70630
 {
@@ -38,7 +39,7 @@ struct Object_140C70630
     void* p3E8;                             // 0x3E8
     void* p3F0;                             // 0x3F0
     bool b3F8;                              // 0x3F8
-    char unk0x3F9[0x400 - 0x3F9];
+    int n3FC;                               // 0x3FC
 };
 
 inline Object_140C70630* Construct_140C70630(Object_140C70630* pThis, void* pFirst, void* pSecond)
@@ -54,6 +55,7 @@ inline Object_140C70630* Construct_140C70630(Object_140C70630* pThis, void* pFir
     pThis->p3E8 = 0;
     pThis->p3F0 = 0;
     pThis->b3F8 = false;
+    pThis->n3FC = 2;
     pThis->b8C = true;
     return pThis;
 }
