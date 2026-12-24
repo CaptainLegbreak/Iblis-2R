@@ -19,5 +19,15 @@
   "compiles": 9,
   "distance": 57,
   "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: ours is 895 bytes, the original is 885"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:37:08Z",
+  "reason": "one place left: the range clamp is a jump in ours, a cmov in the original; every cmov form rotates r12/r14 (nY, owner), see NOTES",
+  "compiles": 16,
+  "distance": 57,
+  "last_problem": "MISSMODE_SrvHit12_ChainLightning_LightningStrike: 60 byte(s) differ, first at +0x158: ours 83 f8 01 7d 05 ba 01 00 / original b8 01 00 00 00 3b d0 0f"
  }
 ]
