@@ -9,3 +9,10 @@ rsi are pushed or spilled in the frame (0x188) where the original saves them in 
 value, by reference, as one-member structs, const, copied to locals, and unused ones left out. A named long string gives the right
 slots but compares its capacity again instead of sharing the constant test. The same body is inlined in the matched 0x140845700, and the
 helpers are in contrib/families/settings/settings.inc.
+
+## 2r-l34k (claude), 2026-12-24 03:49:12Z
+
+2r-l34k: right size and frame, 59 bytes left (was a frame 0x10 too large). What it took: szName through ParamHold; one iterator for both lookups, filled in place
+(`new (&tMember) MemberIterator(pObject->FindMember(...))`), so both use [rsp+20h]; the member found first is kept in pObject's own register (`pObject = tMember.pMember`).
+Left: the first end pointer has count and members in ecx/rax (image eax/rcx), and `lea rcx,[rbx+10h]` comes two instructions early. When the member has a variable of its own,
+those two are right but it sits in rsi, with one saved register more. Both halves are in one source only if the member's variable takes over rbx after `[rbx+8]` was read.
