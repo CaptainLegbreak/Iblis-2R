@@ -5370,6 +5370,12 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **`cmp byte ptr [rdx+rax],5Dh` where ours has `[rax+rdx]`** in a search back through a string: put the search in an inline function with two returns, the text behind the match and the text itself, not in one
   that assigns a local (0x1401AB170).
 - **A global tested before the stores in front of it** in a constructor: declare the global `static` with its address marker, not `extern` (0x1401C95E0).
+- **One register off in an array's `resize` or erase-to-the-end**: write the library's full `erase(first, last)`: move everything behind `last` down in a loop, destroy from the moved end to `end()`, set the size from it. With
+  `last == end()` the compiler folds the loop away, but the registers follow it (`pLast` in r8, not rcx). About 700 other forms without the loop didn't (0x1401ADA90).
+- **`test rdi,rdi` before each element in a copy loop**: placement new tests its pointer; assign the members in a `CopyFrom` instead (0x1401ADA90).
+- **-1 kept in a register** (`mov r12d,0FFFFFFFFh`, compared later): an `unsigned int` local set to `0xFFFFFFFF` or the value in an if/else, not a getter's result (0x140076D10).
+- **A type or flag tested twice that ours tests once**: `__forceinline` getter with an early return (`if (!u) return 6; return u->type;`), or a helper that returns 0 or 1 (0x1400772D0, 0x140076FB0).
+- **Pointer parameters under /GS**: pass them by value in a one-member class with a converting constructor (0x1401B0AC0).
 
 ## JSON component loaders and /GS slots (2r-cx7a, 2026-12-23, night)
 
