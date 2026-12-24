@@ -68,11 +68,22 @@ struct Index_140B6E250 : Store_140B6E250
     int Find(Key_140B6E250* pKey, Hit_140B6E250* pHit);
 };
 
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x0000000140B6E250
 int Index_140B6E250::Find(Key_140B6E250* pKey, Hit_140B6E250* pHit)
 {
+    ParamHold<Key_140B6E250*> t_pKey(pKey);
     Search_140B6E250 tSearch(*this);
-    sub_0000000140B6FC70(pKey, &tSearch, nullptr, nullptr);
+    sub_0000000140B6FC70(t_pKey.v, &tSearch, nullptr, nullptr);
     int nResult = 0;
     if (!tSearch.bFound)
         nResult = 2;

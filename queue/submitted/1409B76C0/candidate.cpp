@@ -123,11 +123,22 @@ inline Iterator_1409B76C0 Find_1409B76C0(U64 nKey)
 }
 
 // Takes the shared object for the listener's key, opening it when it is the first to ask, after letting go of the one it had.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001409B76C0
 bool sub_00000001409B76C0(Listener_1409B76C0* pThis, U64 nOldKey)
 {
+    ParamHold<U64> t_nOldKey(nOldKey);
     if (pThis->pObject)
-        sub_00000001409B7940(pThis, nOldKey);
+        sub_00000001409B7940(pThis, t_nOldKey.v);
     AcquireSRWLockExclusive(&g_0000000141E53190.lock);
     U64 nKey = pThis->GetKey();
     InsertResult_1409B79D0 tResult;
