@@ -9,5 +9,15 @@
   "distance": 1008,
   "last_problem": "sub_00000001403305A0: ours is 428 bytes, the original is 416",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:16:19Z",
+  "released": "2026-12-24 03:17:48Z",
+  "reason": "gold branch: frame read between the two stat calls (linker mod/ref); test eax fixed; see NOTES",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_00000001403305A0: ours is 424 bytes, the original is 416"
  }
 ]
