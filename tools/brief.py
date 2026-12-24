@@ -277,6 +277,16 @@ def d2r93847_section(vk):
     return out + ['']
 
 
+def w3r_section(vk):
+    p = os.path.join(ROOT, 'build', 'w3r_names.json')
+    f = json.load(open(p))['functions'].get(vk) if os.path.exists(p) else None
+    if not f:
+        return []
+    return ['## The same code in Warcraft III: Reforged', '',
+            'Its symbol file names this function (build/w3r_names.json). The spelling is Blizzard\'s; short functions are equal in '
+            'many classes, so check that the class fits:', ''] + ['- `%s`' % x['name'] for x in f] + ['']
+
+
 def call_graph_section(vk):
     """Callees with their state (verified ones with the path to their source) and how many open callers wait on this
     function (build/callgraph.json; the queue hands out callees before callers)."""

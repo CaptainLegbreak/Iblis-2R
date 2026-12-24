@@ -177,6 +177,15 @@ so never go looking for that project: it is not public and you don't need it.
 - 93847 was built without LTCG and with file/line asserts, so a non-exact pair's source shows what the function
   does, not how this build's bytes are laid out.
 
+## D2R 91923 and Warcraft III: names and values
+
+- Release build 91923 (patch 3.1.1) has the same code as this build in 43,087 of 49,324 functions. `tools/pair91923.py` took
+  the Windows function behind 418 of the 560 import slots and 824 start values from it (`build/imports.json`,
+  `build/start_values.json`).
+- `build/w3r_names.json` names functions whose code Warcraft III: Reforged shares (blz containers, PopcornFX, FMOD, Direct3D
+  code). The brief shows them.
+- The images and symbol files are never in this repository, and nobody needs them to match.
+
 ## Keep working
 
 A contributor's chat never waits to be told what to do next: being a collaborator on this repo is the assignment. Run
