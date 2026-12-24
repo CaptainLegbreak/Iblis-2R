@@ -42,10 +42,28 @@ typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* 
 
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
-extern int questDebug;   // 0x0000000141D70684
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
-// iblis: differs this unit's own view of the types; same registers and sizes
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+struct D2Act4Quest1Ex { char unk0x20[0xD]; bool b2D; char unk0x2E[2]; bool b30; char unk0x31[7]; D2UnitStrc* pTarget; };
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void sub_0000000140281390(D2BitBufferStrc* pQuestFlags, int nQuest);   // 0x0000000140281390
 void UNITS_GetPosition(D2UnitStrc* pUnit, D2CoordStrc* pCoords);   // 0x0000000140237780
 // iblis: differs this unit's own view of the types; same registers and sizes
@@ -78,40 +96,34 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
 // 0x00000001403E6410
 void sub_00000001403E6410(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
-    // non-original: a lambda around the body; its copies give the parameters the original's registers
-    [&, pQuestData, pQuestArg]() mutable
-    {
-        auto& pQuestData2 = pQuestData;
-        auto& pQuestArg2 = pQuestArg;
-        if (questDebug)
-            LogQuest(pQuestData2->pGame, "Finished quest", 14, 4);
-        pQuestData2->pfCallback = nullptr;
-        QUESTS_StateDebug(pQuestData2, 4);
-        pQuestData2->p2B0 = nullptr;
-        pQuestData2->pTarget = pQuestArg2->pTarget;
-        if (pQuestData2->bNotIntro)
+    D2Act4Quest1Ex* pEx = reinterpret_cast<D2Act4Quest1Ex*>(reinterpret_cast<char*>(pQuestData) + 0x20);
+    QUESTS_StateDebug(reinterpret_cast<QuestGame_14031BB80*>(pQuestData->pGame), "Finished quest");
+        pQuestData->pfCallback = nullptr;
+        QUESTS_SetState_Inline(pQuestData, 4);
+        pQuestData->p2B0 = nullptr;
+        pEx->pTarget = pQuestArg->pTarget;
+        if (pQuestData->bNotIntro)
         {
-            if (pQuestArg2->pPlayer)
+            if (pQuestArg->pPlayer)
             {
-                D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg2->pGame, pQuestArg2->pPlayer);
+                D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
                 D2_ASSERT(pQuestFlags);
                 if (!QUESTRECORD_GetQuestState(pQuestFlags, 25, 0) && !QUESTRECORD_GetQuestState(pQuestFlags, 25, 1))
                 {
                     QUESTRECORD_SetQuestState(pQuestFlags, 25, 13);
                     QUESTRECORD_SetQuestState(pQuestFlags, 25, 1);
-                    sub_0000000140281390(pQuestFlags, pQuestData2->nQuest);
+                    sub_0000000140281390(pQuestFlags, pQuestData->nQuest);
                 }
             }
-            pQuestData2->b30 = 1;
-            UNITS_GetPosition(pQuestArg2->pTarget, &pQuestData2->tCoords);
-            SUNIT_IterateUnitsOfType(pQuestArg2->pGame, 0, pQuestArg2->pTarget, sub_00000001403E62B0);
-            SUNIT_IterateUnitsOfType(pQuestArg2->pGame, 0, pQuestArg2->pTarget, sub_00000001403E6070);
-            SUNIT_IterateUnitsOfType(pQuestArg2->pGame, 0, pQuestArg2->pTarget, sub_00000001403E5ED0);
+            pEx->b30 = 1;
+            UNITS_GetPosition(pQuestArg->pTarget, &pQuestData->tCoords);
+            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001403E62B0);
+            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001403E6070);
+            SUNIT_IterateUnitsOfType(pQuestArg->pGame, 0, pQuestArg->pTarget, sub_00000001403E5ED0);
         }
-        if (!pQuestData2->b2D)
+        if (!pEx->b2D)
         {
-            pQuestData2->b2D = 1;
-            QUESTS_CreateTimer(pQuestData2, sub_00000001403E6100, 3);
+            pEx->b2D = 1;
+            QUESTS_CreateTimer(pQuestData, sub_00000001403E6100, 3);
         }
-    }();
 }
