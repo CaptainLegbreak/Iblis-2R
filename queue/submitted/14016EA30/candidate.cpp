@@ -79,7 +79,7 @@ void sub_0000000140170140(Vector_140170310* pUnused, unsigned long long nSize, c
 extern int g_0000000141E073D8;   // 0x0000000141E073D8
 extern int g_0000000141DEBE7C;   // 0x0000000141DEBE7C
 extern unsigned short g_0000000141D39CD4;   // 0x0000000141D39CD4
-extern unsigned short g_0000000141E28F56;   // 0x0000000141E28F56
+extern unsigned short g_0000000141D39CD6;   // 0x0000000141D39CD6
 
 void sub_000000014016E790(int nValue, bool bFlag);   // 0x000000014016E790
 void sub_000000014016E960();   // 0x000000014016E960
@@ -96,7 +96,7 @@ int sub_000000014016EA30()
     sub_0000000140170560(g_00000001418FCA70, g_00000001418FCA70 + g_00000001418FCA78);
     g_00000001418FCA78 = 0;
     // non-original: nullptr stands for the array's address, which this call doesn't pass
-    sub_0000000140170140(nullptr, (unsigned short)(g_0000000141E28F56 + g_0000000141D39CD4), Entry_1401705E0{});
+    sub_0000000140170140(nullptr, (unsigned short)(g_0000000141D39CD6 + g_0000000141D39CD4), Entry_1401705E0{});
 
     for (unsigned long long i = 0; i < g_00000001418FCA78; ++i)
     {
