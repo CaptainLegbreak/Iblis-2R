@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 04:24:11Z",
+  "released": "2026-12-24 05:03:32Z",
+  "reason": "only one register: at +0x29C the name of the child to remove is kept in r11 in the original, in rbx here (lea r11, name before the loop; mov rdx, r11 in it). Tried: a find function that returns the slot, a reference or a one-member class for the name, a static array, a for(;;) comparison, and 278 s of random search (its 3-byte result compares with the wrong first letter: don't use it). Reference build: MiniMenuPanel::OnLoaded.",
+  "compiles": 30,
+  "distance": 3,
+  "last_problem": "MiniMenuPanel::OnLoaded: 10 byte(s) differ, first at +0x29c: ours 48 8d 1d 01 00 00 00 0f / original 4c 8d 1d fe bd ac 00 0f",
+  "best": true
+ }
+]
