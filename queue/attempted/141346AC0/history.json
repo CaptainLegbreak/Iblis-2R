@@ -30,5 +30,15 @@
   "compiles": 3,
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): Store_141346AC0, Node_141346AC0::Node_141346AC0, operator new"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:01:03Z",
+  "released": "2026-12-24 08:02:31Z",
+  "reason": "equal; waits only for 0x140C0BEC0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): Store_141346AC0, Node_141346AC0::Node_141346AC0, operator new"
  }
 ]
