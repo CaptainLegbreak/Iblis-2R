@@ -79,6 +79,7 @@ struct Iterator_1414DF500
     Node_1414DF500** ppBucket;
     Node_1414DF500** ppEnd;
 
+    bool IsValid() const { return pNode != nullptr; }
     void SkipEmpty()
     {
         for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
@@ -106,19 +107,30 @@ struct Table_1414DF500
 };
 
 // Calls every registered callback with the two arguments and the flag.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001414DF500
 void sub_00000001414DF500(Table_1414DF500* pTable, void* pFirst, void* pSecond, bool bFlag)
 {
+    ParamHold<Table_1414DF500*> t_pTable(pTable);
     
     
-    if (!pTable->ppBuckets)
+    if (!t_pTable.v->ppBuckets)
         return;
     
     Iterator_1414DF500 it;
-    it.pNode = *pTable->ppBuckets;
-    it.ppBucket = pTable->ppBuckets;
-    it.ppEnd = pTable->ppBuckets + pTable->nBucketCount;
-    if (!it.pNode)
+    it.pNode = *t_pTable.v->ppBuckets;
+    it.ppBucket = t_pTable.v->ppBuckets;
+    it.ppEnd = t_pTable.v->ppBuckets + t_pTable.v->nBucketCount;
+    if (!(it.pNode > (Node_1414DF500*)0))
         it.SkipEmpty();
     for (; it.pNode; it.Next())
     {
