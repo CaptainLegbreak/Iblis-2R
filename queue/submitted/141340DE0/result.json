@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141340DE0",
+ "target": "Listener::OnResolved",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190"
+ ],
+ "functions_verified": [
+  "0x0000000141340DE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x46",
+   "callee": "0x000000014081BDD0",
+   "name": "sub_000000014081BDD0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3472f16cf1335a598b497286fd5486107b814c96da6d6c3951420b7b2a6d4f10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:07:27",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:41:32Z",
+   "released": "2026-12-24 00:09:41Z",
+   "reason": "equal but for the unused argument 1 of 0x14081BDD0 (review requested 2026-12-24 00:08 UTC); submit this source when it is recorded. The function takes the address by value: that puts its slot below the text's",
+   "compiles": 9,
+   "distance": 1002,
+   "last_problem": "Listener::OnResolved: ours is 242 bytes, the original is 230",
+   "best": true
+  }
+ ]
+}

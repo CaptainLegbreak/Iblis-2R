@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413389F0",
+ "target": "Request::Request",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::Get, Slot_141338BB0::Slot_141338BB0, At, String_141338BB0::String_141338BB0, String_141338BB0::String_141338BB0, HashTable_141338BB0::HashTable_141338BB0, SetInitialized, curl_easy_init, _K::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001413389F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x53",
+   "callee": "0x0000000140B760A0",
+   "name": "sub_0000000140B760A0",
+   "argument": 1,
+   "removed": "lea ecx, [r14 + 3]",
+   "bytes": "418d4e03"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a3ec5f69d196e59a3ee934f091cc6f2d1151f9dd4632196627963fdb8e35c8f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:07:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-24 00:09:53Z",
+   "released": "2026-12-24 00:36:08Z",
+   "reason": "equal but for the unused argument 0 of 0x140B760A0 (libcurl's global_init: flags, 3 in curl_easy_init), reported to the verifier. Submit this source once it is reviewed",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Payload_1413832F0::Payload_1413832F0, Payload_1413832F0::Get, Slot_141338BB0::Slot_141338BB0, At, String_141338BB0::String_141338BB0, String_141338BB0::String_141338BB0, HashTable_141338BB0::HashTable_141338BB0, SetInitialized, curl_easy_in",
+   "best": true
+  }
+ ]
+}
