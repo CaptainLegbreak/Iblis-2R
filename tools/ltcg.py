@@ -148,7 +148,7 @@ def setups_before(insns, k, p, starts):
     stops at a label (a branch target), a branch or another call."""
     if p >= 4:
         j = k - 1
-        while j >= 0 and k - j <= 24:
+        while j >= 0 and k - j <= 64:      # a store can stand far ahead of the call when a large local is filled in between
             ins = insns[j]
             if ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_CALL) or ins.group(capstone.CS_GRP_RET):
                 return None

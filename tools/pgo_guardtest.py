@@ -14,6 +14,10 @@
 7. The moved initialiser's unwind entry goes when the entry around it restores the same registers through another number of
    chain links, or lists the same saves in another order; it stays when the register or its slot differs, when a save is missing,
    when a register is in the list twice in another order, and when an entry other than the function's own has a handler.
+   An initialiser that lands where another entry begins loses its entry, and the other entry stays; neither goes when it isn't known
+   which of the two is the initialiser's.
+8. The read of _tls_index is folded when the slot read that uses it stands at most eight instructions behind it, with nothing in
+   between that touches the register; otherwise the function is left alone. A jump to the folded read goes to what stood behind it.
 """
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -148,7 +152,7 @@ for lead in range(0, 16):
         fails.append('6: a loop head at %d: %s, expected %s' % (at % 16, (code(u, rule=True) or b'').hex(), want.hex()))
 
 
-def merged(inner, outer, handler=False, root=False):
+def merged(inner, outer, handler=False, root=False, start=0x20, own=(), kept={0, 1}):
     """Does _merge_unwind drop the entry at +0x20..+0x30, which lies inside the one at +0x10..+0x40? inner, outer: its chain,
     each link a list of unwind codes (2 bytes op/info, 2 bytes operand), ending at the function's own entry (sub rsp, 20h), which
     has a handler when `root` is set."""
@@ -163,16 +167,16 @@ def merged(inner, outer, handler=False, root=False):
         xdata.extend(struct.pack('<III', 0, 0x10, up))
         xrel.extend([(p, 0, 'ADDR32NB'), (p + 4, 0, 'ADDR32NB'), (p + 8, 1, 'ADDR32NB')])
         return a
-    pdata = b''.join(struct.pack('<III', b, e, u) for b, e, u in ((0, 0x10, 0), (0x10, 0x40, link(outer)), (0x20, 0x30, link(inner))))
+    pdata = b''.join(struct.pack('<III', b, e, u) for b, e, u in ((0, 0x10, 0), (0x10, 0x40, link(outer)), (start, 0x30, link(inner))))
     prel = [(o + d, k, 'ADDR32NB') for o in (0, 12, 24) for d, k in ((0, 0), (4, 0), (8, 1))]
     u = Unit(b'')
     u.symbols = {0: dict(name='f', idx=0, type=0x20, cls=2, sec=1, value=0), 1: dict(name='$unwind$f', idx=1, type=0, cls=3, sec=3, value=0)}
     u.sections = [dict(name='.text$mn', data=b'\x90' * 0x40, relocs=[], characteristics=0, flags=0),
                   dict(name='.pdata', data=pdata, relocs=prel, characteristics=0, flags=0),
                   dict(name='.xdata', data=bytes(xdata), relocs=xrel, characteristics=0, flags=0)]
-    pgo._merge_unwind(u, u.symbols[0], [], {0x20})
+    pgo._merge_unwind(u, u.symbols[0], [], {start}, own)
     left = {r[0] // 12 for r in u.sections[1]['relocs']}
-    return left == {0, 1}
+    return left == kept
 
 
 RBX, RBX2, RSI = (0x34, 11), (0x34, 12), (0x64, 11)       # mov [rsp+58h], rbx ; mov [rsp+60h], rbx ; mov [rsp+58h], rsi
@@ -189,10 +193,36 @@ for name, inner, outer, kw, want in (
         ('another register', [[], [RSI]], [[RBX]], {}, False),
         ('a save too few', [[], []], [[RBX]], {}, False),
         ('a save too many', [[RSI], [RBX]], [[RBX]], {}, False),
+        ('the same start as the entry around it', [[], [RBX]], [[RBX]], dict(start=0x10, own={(1, 24)}), True),
+        ('the same start, the initialiser unknown', [[], [RBX]], [[RBX]], dict(start=0x10, kept={0, 1, 2}), True),
+        ('the same start, both an initialiser\'s', [[], [RBX]], [[RBX]], dict(start=0x10, own={(1, 12), (1, 24)}, kept={0, 1, 2}), True),
+        ('the same start, another slot', [[], [RBX2]], [[RBX]], dict(start=0x10, own={(1, 24)}, kept={0, 1, 2}), True),
         ('a handler', [[], [RBX]], [[RBX]], dict(handler=True), False)):
     if merged(inner, outer, **kw) != want:
         fails.append('7: %s: %s' % (name, 'kept' if want else 'dropped'))
+
+
+def tls(between):
+    """Is the index folded in: mov ecx, [_tls_index] ; between ; mov rax, gs:[58h] ; mov rcx, [rax+rcx*8] ; mov eax, [rcx] ; ret?"""
+    u = Unit(b'')
+    u.symbols[4] = dict(name='_tls_index', idx=4, type=0, cls=2, sec=0, value=0)
+    body = b'\x8b\x0d\0\0\0\0' + between + b'\x65\x48\x8b\x04\x25\x58\0\0\0' + b'\x48\x8b\x0c\xc8' + b'\x8b\x01\xc3'
+    u.sections[0].update(data=body, relocs=[(2, 4, 4)])
+    return any('_tls_index' in n for n in pgo.normalise(u, u.symbols[0])[1])
+
+
+MOV_EDI = b'\x8b\xfa'                      # mov edi, edx
+for name, between, want in [('%d instructions' % n, MOV_EDI * n, n <= 6) for n in range(9)] + [
+        ('a read of the index', MOV_EDI * 5 + b'\x8b\xf9', False), ('a write of the index', b'\x8b\xca' + MOV_EDI * 5, False)]:
+    if tls(between) != want:
+        fails.append('8: %s between the index and gs: %s' % (name, 'kept' if want else 'folded'))
+u = Unit(b'')
+u.symbols[4] = dict(name='_tls_index', idx=4, type=0, cls=2, sec=0, value=0)
+u.sections[0].update(data=b'\x74\x02' + MOV_EDI + b'\x8b\x0d\0\0\0\0' + MOV_EDI + b'\x48\x8b\x0c\xc8\x8b\x01\xc3', relocs=[(6, 4, 4)])
+new = pgo.normalise(u, u.symbols[0])[0]
+if not new or bytes(new.sections[0]['data']) != b'\x74\x02' + MOV_EDI * 2 + b'\x48\x8b\x08\x8b\x01\xc3':
+    fails.append('8: a jump to the folded index read: %s' % (new and bytes(new.sections[0]['data']).hex()))
 if fails:
     print('\n'.join('FAIL ' + f for f in fails))
     sys.exit(1)
-print('ok: movs before the branch, the jump behind a guard, the guard read\'s registers, the loop heads and the unwind entries')
+print('ok: movs before the branch, the jump behind a guard, the guard read\'s registers, the loop heads, the unwind entries and the index read')
