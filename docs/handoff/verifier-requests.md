@@ -63,6 +63,11 @@ How it works:
   only in ltcg_proved_args.json today. All nine calls set ecx, edx and r9 and leave r8, each behind another call: 0x14016D802, 0x14016D849, 0x14028767A, 0x140288179, 0x14031F461, 0x14034490A, 0x140348BC8, 0x140381238,
   0x14038124E. No jump to it and no address of it in the code.
 - 2026-12-24 02:58, 2r-l38k (lane 38), `argument`: `0x00000001402E9510` argument 0 (rcx), for 0x1402E9700 (byte-equal with it, source in `queue/attempted/1402E9700/best.cpp`). 2r-8osc asked for the same on Dec 23, but that line sits in "Answered" with no ruling, so I'm asking here instead of adding a second copy. I'll submit 0x1402E9700 once the entry is in.
+- 2026-12-24 02:55, 2r-l40k (lane 40), `argument`: 0x14022DED0 argument 2 (r8), for 0x14022B2E0 (570 bytes; source in queue/attempted). All four
+  call sites (0x140218134, 0x14021971A, 0x14022B3CD, 0x14022B5E0) set rcx, rdx, r9b and the stack arguments, never r8. In 0x14022B2E0 that
+  argument is its own fifth parameter, which it then never reads. The callee is not matched yet, so whether it writes r8 before reading it is
+  unchecked. With the entry, one store around that call is still placed differently. (0x1400BDC60 arguments 3 to 5 are lane 24's line above;
+  0x1400C2390 is the same 8 bytes from equal with it.)
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
