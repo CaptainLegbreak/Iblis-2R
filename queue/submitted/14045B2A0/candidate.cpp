@@ -1,6 +1,4 @@
 #include "D2Assert.h"
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 struct D2GameStrc
 {
@@ -272,7 +270,6 @@ static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377
 // 0x0000000140377340
 static Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit)
 {
-    _ReadWriteBarrier();
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
     tStyle.nThird = pDefaults->nThird;

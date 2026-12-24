@@ -117,39 +117,39 @@ void Context_140A34ED0::sub_0000000140A34ED0(unsigned int nSet, unsigned int nRa
     U64& nHandle = tHandle.ptr;
     { int i = 0; while ( i < l_nCount)
     {
-            if (VanishingLoop(2) != 1) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
+            if (VanishingLoop(2) != 1) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
             for (int nOnce = 1; nOnce; --nOnce) {}
-            if (VanishingLoop(2) != 1) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+            if (VanishingLoop(2) != 1) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
         ConstantBufferViewDesc tDesc;
         tDesc.nSizeInBytes = l_pBindings[i].nSize;
             for (int nOnce = 1; nOnce; --nOnce) {}
             for (int nOnce = 1; nOnce; --nOnce) {}
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
             int o_nOnce1 = 1; int& nOnce = o_nOnce1; for (; nOnce; --nOnce) {}
         tDesc.nBufferLocation = pBindings[i].pBuffer->nAddress + pBindings[i].nOffset;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(2) != 1) *reinterpret_cast<volatile char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(2) != 1) *reinterpret_cast<char*>(3) = 0;
             for (unsigned int nOnce = 1; nOnce; --nOnce) {}
         CpuDescriptorHandle tDestination = { nHandle };
-            if (VanishingLoop(2) != 1) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(0)) *reinterpret_cast<volatile char*>(3) = 0;
+            if (VanishingLoop(2) != 1) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(0)) *reinterpret_cast<char*>(3) = 0;
         pDevice->CreateConstantBufferView(&tDesc, tDestination);
         pEntry[i] = nHandle;
-            if (1 != VanishingLoop(2)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (1 != VanishingLoop(2)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
-            if (VanishingLoop(1)) *reinterpret_cast<volatile char*>(3) = 0;
+            if (1 != VanishingLoop(2)) *reinterpret_cast<char*>(3) = 0;
+            if (1 != VanishingLoop(2)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
+            if (VanishingLoop(1)) *reinterpret_cast<char*>(3) = 0;
         nHandle += nIncrement;
          ++i;
             for (unsigned long long nOnce = 1; nOnce; --nOnce) {}

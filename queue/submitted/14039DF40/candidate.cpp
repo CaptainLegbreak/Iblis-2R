@@ -101,6 +101,7 @@ struct PoisonArray
             if (nRaw >= 0)
             {
                 PoisonEntry* pOldData = pData;
+                // non-original: an empty loop that leaves no code; it settles the order of the stores before the free.
                 for (int nOnce = 1; nOnce; --nOnce) {}
                 IAllocator_415AEB00* pFree = sub_0000000140BB4BD0();
                 pFree->Free(pOldData);
