@@ -5308,3 +5308,15 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
   0x14133E5A0, 0x1402F41E0, 0x141311580, 0x14035E450. Run it on your own near miss whenever the function has a stack cookie, and before parking one for its frame or its register saves.
 - **A byte copied from a whole int** (`mov eax,[rbx]; mov [rsp+31h],al`, ours `movzx eax, byte ptr [rbx]`): `unsigned int nType = p->dwUnitType; unsigned int& r = nType; b = (unsigned char)r;` (0x14035C020).
 - **A distance of 0 in vary.py or paramhold.py with bytes still different** is a jump target: read where the image's jump goes. In 0x1414DF500 the test of a known null had to be `if (pNode <= (Node*)0)`.
+
+**RapidJSON members read by name** (`FindMember` 0x140069470), solved in a row with one header: 0x140237070, 0x1410FB3A0, 0x1402C2B80, 0x140C80570, 0x1407C8DD0. Start from one of those sources:
+
+- `FindMember` is a member that returns a small iterator class with a copy constructor. Copy its result into a second wrapper, `const JsonIterator tMember = pObject->FindMember(szName);` with
+  `JsonIterator(const MemberIterator&)`, and compare the pointers: `if (tMember.pMember != pObject->MemberEnd().pMember && tMember->value.IsString())`. That reads the result through rax after the end was
+  worked out (`mov rax,[rax]` late). A plain `MemberIterator tMember = ...` reads it from its stack slot (`mov rcx,[rsp+20h]`).
+- `GetString()`: `(nFlags & 0x1000) ? (const char*)this : (const char*)(nSecond & 0xFFFFFFFFFFFF)`; `IsString()`: `(nFlags >> 10) & 1`. With a stack cookie the name goes through ParamHold.
+- **All lookups use one stack slot**: fill the iterator in place, `new (&tIt) MemberIterator(pObject->FindMember(szName))`; two locals, or one per scope, take a slot each (0x1404E3AB0). The other way
+  round, the outer result kept in rcx's home slot and the inner ones in the frame: `new (&pFound) ...` for the outer one only (0x1407C8DD0).
+- **A 12-byte constant copied with both loads first** (`movsd xmm0; mov eax; movsd; mov`): return it by value from an inline function as { double, int } with a constructor (0x1407C8DD0).
+- **`movaps`, not `movdqa`, for a copied vector of four floats**: read it with `_mm_load_ps` (0x14082AFE0).
+- **`sub ebx, edi` where the image has `cmp ebx, edi`** at the end of an inlined string compare: `(int)nLeft - (int)nRight` tested through a named int (0x140682400).
