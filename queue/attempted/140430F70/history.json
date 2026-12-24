@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:03:46Z",
+  "released": "2026-12-24 03:05:51Z",
+  "reason": "operations all there; spill slots and the r9-home x variable left; NOTES.md",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140430F70: ours is 665 bytes, the original is 702",
+  "best": true
+ }
+]
