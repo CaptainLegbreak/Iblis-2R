@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:35:06Z",
+  "released": "2026-12-24 00:15:05Z",
+  "reason": "15 bytes, one pair of registers: the image keeps the target distance in r15d and the home distance in r12d, ours swapped (+0x27, +0x10b and their later uses). All twelve seed rolls are equal. Tried locals, declaration order, unsigned, nested conditions, walk.py 285 s.",
+  "compiles": 515,
+  "distance": 1001,
+  "last_problem": "sub_00000001404B4560+0x10b: sub_0000000140339860 is marked 0x140339860 but the original uses 0x1505b4657. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
+  "best": true
+ }
+]
