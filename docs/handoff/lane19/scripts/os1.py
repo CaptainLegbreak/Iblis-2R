@@ -7,13 +7,13 @@ def ev(b):
     try: return steps.ev(va,b)
     except Exception as e: return []
 if __name__=='__main__':
-    t0=time.time(); src=open('/home/claude/new/%s.cpp'%va).read(); rnd=random.Random(1); tot=0
+    t0=time.time(); src=open('/home/claude/new/%s.cpp'%va).read(); rnd=random.Random(1); tot=0; S0L=src.count('++nNone)')+src.count('--nOnce)')+src.count('++nTwice)')
     with mp.Pool(J) as P:
         b=ev([('base',src)])[0]; best=b; print('base',b[0],b[3][:150],flush=True); rd=0; seen={src}
         while time.time()-t0<S and best[0]>0:
             rd+=1; M=[]
             for k,t in steps.allm(best[2],int(va,16)):
-                if t not in seen and len(t)<60000 and (os.environ.get('LOOPS') or not (k.startswith('V') or 'nNone' in t or 'VanishingLoop' in t)): seen.add(t); M.append((k,t))
+                if t not in seen and len(t)<60000 and ('VanishingLoop' not in t and t.count('++nNone)')+t.count('--nOnce)')+t.count('++nTwice)')<=int(os.environ.get('LOOPS') or max(1,S0L)) and (os.environ.get('LOOPS') or not k.startswith('V'))): seen.add(t); M.append((k,t))
             rnd.shuffle(M); print('round',rd,len(M),'rewrites','%.0fs'%(time.time()-t0),flush=True)
             if not M: break
             R=[]; imp=False

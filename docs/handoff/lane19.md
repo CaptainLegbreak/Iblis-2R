@@ -1,6 +1,6 @@
 # Handoff from lane 19 (chat 2r-l19c), 2026-12-23
 
-56 functions submitted by 20:45 UTC, all as unit builds, most of them monster AI in 0x14048F000-0x1404B8000.
+62 functions submitted by 02:35 UTC on Dec 24, all as unit builds, most of them monster AI in 0x14048F000-0x1404B8000.
 
 ## What works
 - The monster AI functions follow Diablo II's own AI numbers in address order (0x140494E60 is Fn002 Skeleton, 0x1404A2390 Fn050 Mephisto, 0x1404AF8D0 Fn125 BloodLord), and the
@@ -20,17 +20,16 @@
   in the background and their results.
 - The quest data's own part sits inside the quest record from 0x20 on; reached through a cast pointer it keeps the store before the state change in place (0x140499FB0).
 
-## Waiting
-- 0x1404974D0 (QuillRat) is equal; it needs argument 0 of 0x140339930 in the reviewed table. The callee never reads rcx; none of these 14 call sites sets it for the call:
-  0x140495AEE, 0x140495DA4, 0x140495DB1, 0x14049756D, 0x14049757A, 0x1404997F7, 0x14049E921, 0x14049E92E, 0x1404ABB72, 0x1404ABBF2, 0x1404ABBFF, 0x1404ACBEC, 0x1404ACCB6, 0x1404B35C9.
+## The "selected character" function
+- 0x1404C9460 is submitted. `scripts/f/sel1404C9460.inc` holds it as a body to keep in a caller's unit (`selin.py VA` puts it in); with it 0x140D37300 is equal and submitted.
+- 29 callers are open, see `callers.py 1404C9460`. Near: 0x1404DE8B0 (the tab pointer must be in r8, copied to rbx in the last arm), 0x1404D2C30, 0x140D36470 (200/202), 0x140D4B350.
 
 ## Near misses since 14:00 UTC (equal / original instructions)
-- 0x140499FB0 GreaterMummy (368/376): equal with an empty loop before the callback's arguments (held until 2r-c104 answers); without it the first roll is in r9 for r8.
 - 0x1404A30D0 (605/649) and 0x1404A2390 (551/621) Mephisto: only the registers of the constants 4 and 0x32 and of the state. 0x140496260 (357/365): the version in edx, 6 in edx.
 - 0x1404AE780 (263/283): 0 and -1 swap edi and esi. 0x140499580 Scarab (284/342): the rolls keep the seed in r8 with a copy. 0x140495930 Fallen (444/528): the same.
 - 0x14049DFE0 BatDemon (518/561): the zero in ebx for the whole function, the distance in ebp. 0x140496BF0 Baboon (558/612): the difficulty is spilled, not bCombat.
 - 0x1404ACF60 (242/263), 0x1404AB190 (207/313), 0x1404A6390 (222/317): zero and one in registers for the whole function. 0x1404A7A90 (548/551), 0x1404A83D0 (231/233),
-  0x1404ABAA0 (393/401), 0x14049E820 (337/368), 0x1404A19D0 (378/419), 0x1404A3B80 (357/408), 0x14049F810 (270/283), 0x14049F290 (322/366).
+  0x14049E820 (337/368), 0x1404A19D0 (378/419), 0x1404A3B80 (357/408), 0x14049F810 (270/283), 0x14049F290 (322/366).
 
 ## Near misses (equal / original instructions)
 - 0x1404976B0 (76/78), 0x140496850 (72/74), 0x1404A8270 (87/89): two bytes each; the image adds the product into the high word's register.
@@ -42,4 +41,3 @@
 - 0x140492F80 (166/171): the difficulty index is copied to rdx before the last wait, ours to r8. 0x140493E10 (80/96): only the loop's skill pointer in rax for rdx.
 - 0x1404A6140 (152/167): esi and ebp swapped (base id against the zero). 0x14048FC40 (68/81): two ints out of xmm one by one. 0x140494BE0 Brute (147/170).
 - 0x1404935D0 (109/116): the image changes nX and nY in place in case 334.
-- 0x1404C9460 "selected character": 19 of 25 instructions, only registers differ.

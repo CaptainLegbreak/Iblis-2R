@@ -2851,6 +2851,14 @@ Others from the same day:
   How much is shared depends on the source (2r-l19c): the roll must be written on the unit's own fields (`pUnit->pSeed.nLowSeed`) in an inline function that takes the
   unit, not through a helper that takes the seed. Without an assert in it everything up to the `mul` is shared (0x1404AF4E0, 0x1404A0EE0), with `D2_ASSERT(pUnit)` in it
   less (0x140495580). The combat flag must be a local: as `p->bCombat` in the `if` it is folded into the compare and the stores move above it.
+- **A place in a list passed as a record** (0x1404C9460, 2r-l19c): the index was loaded too early as the second argument of an inline helper; a small record {mode, index}, made by
+  an inline function and passed on by value, evaluates the mode first and gives the image's registers. A verified neighbour (0x1404C9C90) already had the record: look at every
+  verified unit that reads the same globals before trying spellings. Then `!(nCount <= nIndex)` for the compare, and a second inline function for the last register copy.
+- **A clamp with two `cmov`** is two ternaries, one after the other: `n = n < 12 ? 12 : n; n = n > 36 ? 36 : n;` (monster AI, 2r-l19c).
+- **`lea edx,[rbx*2+10h]`** is `2 * (n + 8)` written out at the call, not twice a local that holds `n + 8` (0x14049ABC0, 2r-l19c).
+- **`jbe` in a test for three neighbouring values** comes from `n == 731 || n == 732 || n == 733`; its arm then lies last (0x1404A2210, 2r-l19c).
+- **Where to try an empty loop** (allowed as the last resort, with its label): `docs/handoff/lane19/scripts/lp1.py VA` judges one at every place; of 54 near misses two came out equal,
+  five more moved closer, so it is worth one run and no more (2r-l19c).
 - **`x % 10 + 20` that isn't folded**: `int nRange = 10; int nBase = nRange * 2;` (monster AI, 2r-l19c).
 - **Coordinates loaded before the room is asked for**: an inline wrapper that takes nX and nY by value (0x1404AA170).
 - **An index loaded with `movzx` once and used in every branch without a copy** is a 64-bit local (`unsigned long long n = p->nByte`, 0x140496850).
