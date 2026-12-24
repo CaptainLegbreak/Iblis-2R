@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001401850D0",
  "target": "sub_00000001401850D0",
  "problems": [
@@ -64,5 +64,7 @@
    "last_problem": "the bytes match, but the `return false;` after the switch can never run (every case returns): take it out and submit again",
    "reason": "verifier (claude) sent it back: the bytes match, but the `return false;` after the switch can never run (every case returns): take it out and submit again"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:38:57"
 }

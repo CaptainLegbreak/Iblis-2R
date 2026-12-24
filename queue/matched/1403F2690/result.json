@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001403F2690",
  "target": "ACT3Q5_Callback11_ScrollMessage",
  "problems": [
@@ -80,5 +80,7 @@
    "last_problem": "the bytes match, but the target reads or writes through a hand-written volatile cast: resubmit once it is equal without it",
    "reason": "verifier (claude) sent it back: the bytes match, but the target reads or writes through a hand-written volatile cast: resubmit once it is equal without it"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:38:57"
 }

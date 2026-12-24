@@ -43527,7 +43527,7 @@
 "0x0000000141D259C0": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 514 unit(s)",
+"source": "declarations in 515 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141D259D0": {
@@ -104734,9 +104734,9 @@
 },
 "0x00000001401850D0": {
 "name": "sub_00000001401850D0",
-"proto": "void(D2UnitStrc*,int,D2StatListStrc*)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_00000001401850D0(D2UnitStrc*, int, D2StatListStrc*);"
+"proto": "void(unsigned char,D2UnitStrc*,int,D2StatListStrc*)",
+"source": "definition in 0x00000001401850D0",
+"text": "void sub_00000001401850D0(unsigned char tableIndex, D2UnitStrc* u, int state, D2StatListStrc* list);"
 },
 "0x0000000140185220": {
 "name": "sub_0000000140185220",
@@ -105169,6 +105169,12 @@
 "proto": "int(D2UnitStrc*,Skill*)",
 "source": "declarations in 1 unit(s)",
 "text": "int SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, Skill* pSkill);"
+},
+"0x000000014018F390": {
+"name": "SKILLSBAR_ResetLeapCollision",
+"proto": "void(D2UnitStrc*)",
+"source": "declarations in 1 unit(s)",
+"text": "void SKILLSBAR_ResetLeapCollision(D2UnitStrc*);"
 },
 "0x000000014018F500": {
 "name": "sub_000000014018F500",
@@ -118187,7 +118193,7 @@
 "0x000000014031BB80": {
 "name": "QUESTS_StateDebug",
 "proto": null,
-"source": "declarations in 45 unit(s)",
+"source": "declarations in 46 unit(s)",
 "text": null
 },
 "0x000000014031BC90": {
@@ -126175,6 +126181,12 @@
 "proto": "void(Quest*,Event*)",
 "source": "definition in 0x00000001403F2460",
 "text": "void sub_00000001403F2460(Quest* quest, Event* event);"
+},
+"0x00000001403F2690": {
+"name": "ACT3Q5_Callback11_ScrollMessage",
+"proto": "void(D2QuestDataStrc*,D2QuestArgStrc*)",
+"source": "definition in 0x00000001403F2690",
+"text": "void ACT3Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);"
 },
 "0x00000001403F29D0": {
 "name": "sub_00000001403F29D0",
