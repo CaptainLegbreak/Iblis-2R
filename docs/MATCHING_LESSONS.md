@@ -4008,10 +4008,10 @@ Sixteen functions matched from Iblis-Codex bodies in one evening, most of them n
 - **A position whose reads aren't repeated after a store through it**: a 16 byte struct passed by value (the caller hands over a copy's address).
 - **A test's second half duplicated in both arms** (town check, then the range check): `if (a && b) { continue; }` instead of `if (!a || !b) { ... }`.
 - **The same local read again after a helper took it**: read the position's members into locals *after* the helper call, not before (42 differences to 27).
-- **The skill level cap, `cmp r,[max]; jl; mov r,[max]`** (table at +0x1500): the body of 0x14024B450, inlined into about 100 open functions. The game's
+- **The skill level cap, `cmp r,[max]; jl; mov r,[max]`** (table at +0x14E0; 0x1500 in build 95032): the body of 0x14024B450, inlined into about 100 open functions. The game's
   source is plainly `Min(Max(nLevel, 0), GetMaxLevel())`; the retail build's profile said the limit is never reached, so it kept a jump and read the limit again.
   On its own this compiler makes a cmov of about 60 ways to write it. **Include `Source/Include/D2R/SkillLevel.h` and call
-  `SKILLS_CapSkillLevel(nLevel, pDataTables)`** (your data tables struct needs `pLimit_1500` at 0x1500, the verified tree's name for it): it does the second read as volatile, which the
+  `SKILLS_CapSkillLevel(nLevel, pDataTables)`** (your data tables struct needs `pLimit_1500` at 0x14E0, the verified tree's name for it): it does the second read as volatile, which the
   owner allowed on 2026-12-22 for this check only. Never write the volatile yourself, and don't use the header for another limit. With it 0x1403FD4D0 and
   0x1403FD7C0, both stuck there, came out equal. `if (!pUnit || !pSkill) return 0;` first is the shape that worked in the caller's helper.
 - **Two saved registers swapped, one of them the unit parameter** (rbx/rdi, rsi/rdi), everything else equal: take the parameter as a one-member struct
