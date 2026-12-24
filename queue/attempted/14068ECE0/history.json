@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:41:15Z",
+  "released": "2026-12-24 08:50:35Z",
+  "reason": "r9/r10 swap and one split store left, notes in NOTES.md",
+  "compiles": 54,
+  "distance": 1001,
+  "last_problem": "?A0x01ce63f9::D2UIWidgetStrc::sub_000000014068ECE0: ours is 413 bytes, the original is 419",
+  "best": true
+ }
+]
