@@ -9,5 +9,16 @@
   "distance": 1013,
   "last_problem": "sub_00000001401A94E0: ours is 963 bytes, the original is 934",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 00:30:00Z",
+  "released": "2026-12-24 00:38:06Z",
+  "reason": "Freshstockstandin mechanism negative; complete matchedunsignedCastId restores934norm/same17schedulingbytes, standin35diff/942. Two sourcehypotheses, no oldRAgrammar replay.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_00000001401A94E0: ours is 959 bytes, the original is 934",
+  "best": true
  }
 ]

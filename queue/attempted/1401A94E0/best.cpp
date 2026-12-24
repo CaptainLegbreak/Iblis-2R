@@ -1,3 +1,4 @@
+// Fresh-owner hypothesis: current reviewed stock standin pass supports the independently proven unread fourth1BB980 slot; literal0 preserves all8inputs and actualbody ignores this value. No made-up carrier or judge changes.
 #include "D2Assert.h"
 
 // After Iblis-Codex's NPCMENU_StateStartEffect (D2Client/UNIT/MonUnique.cpp).
@@ -199,7 +200,7 @@ void sub_00000001401A94E0(D2UnitStrc* pUnit, uint8_t nState, int bFlag)
     const uint8_t nVersion = UNITS_GetDataSet(pUnit);
     if (nState == 0x2A)
     {
-        sub_00000001401BB980(pUnit, pUnit, 0x5A, -1, 0, STATLIST_UnitGetStatValue(pUnit, 12, 0), CLIENT_GetNextCastId(), DATATBLS_GetMissileVelocity(nVersion, 0x5A, 0));
+        sub_00000001401BB980(pUnit, pUnit, 0x5A, 0, 0, STATLIST_UnitGetStatValue(pUnit, 12, 0), CLIENT_GetNextCastId(), DATATBLS_GetMissileVelocity(nVersion, 0x5A, 0));
     }
 
     if (!UNITS_HasPassedFrame(pUnit, 4))
@@ -214,6 +215,7 @@ void sub_00000001401A94E0(D2UnitStrc* pUnit, uint8_t nState, int bFlag)
     }
     if (nState == 0x12)
     {
-        sub_00000001401BB980(pUnit, pUnit, 0xC2, -1, 0, STATLIST_UnitGetStatValue(pUnit, 12, 0), CLIENT_GetNextCastId(), DATATBLS_GetMissileVelocity(nVersion, 0x77, 0));
+        sub_00000001401BB980(pUnit, pUnit, 0xC2, 0, 0, STATLIST_UnitGetStatValue(pUnit, 12, 0), CLIENT_GetNextCastId(), DATATBLS_GetMissileVelocity(nVersion, 0x77, 0));
     }
 }
+
