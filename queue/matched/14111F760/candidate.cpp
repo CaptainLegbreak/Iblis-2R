@@ -26,7 +26,10 @@ struct Message_0000000141175800
     void set_18(unsigned int n) { *(unsigned int*)&has_bits |= 1; f_18 = n; }
 };
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001417E5868[];   // 0x00000001417E5868
 struct Deletable_0000000140714120;
@@ -56,7 +59,7 @@ struct Message_000000014124EF00
 
     __forceinline Message_000000014124EF00(const Message_000000014124EF00& t) : pVtbl(g_00000001417E5868), internal_metadata(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         f_18 = g_0000000141DEAF58;
         f_20 = nullptr;

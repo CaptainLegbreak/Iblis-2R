@@ -2,7 +2,10 @@
 extern const char g_0000000141820928[];   // 0x0000000141820928
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650
 {
     char* pData;                // 0x00
@@ -49,7 +52,7 @@ struct Object_141511DB0 : Base_141511DB0
 Object_141511DB0::Object_141511DB0()
     : pUnk78(nullptr), pUnk80(nullptr), nUnk88(0)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     nHasBits = 0;
     for (int i = 0; i < 8; ++i)

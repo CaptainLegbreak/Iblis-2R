@@ -67,7 +67,10 @@ public:
 };
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // The generated response message.
 class Message_1413F3780 : public MessageLite_1413F3780   // vtable 0x0000000141809628
@@ -76,7 +79,7 @@ public:
     Message_1413F3780() { SharedCtor(); }
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pField38 = nullptr;
         pString40 = g_0000000141DEAF58;

@@ -214,7 +214,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fmessage_types_2eproto();   // 0x
 extern const char g_00000001417DB960[];   // 0x00000001417DB960
 void* sub_00000001411FECE0(void* pArg1, void* pArg2);   // 0x00000001411FECE0
 extern void* g_00000001417DC188[];   // 0x00000001417DC188
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern char g_00000001417DC350[];   // 0x00000001417DC350
@@ -249,7 +251,7 @@ struct Object1_1411FEF50
     {
         pVtbl = g_00000001417DC188;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

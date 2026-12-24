@@ -5,7 +5,10 @@ extern "C" void _ReadWriteBarrier();
 extern const char g_00000001418111D0[];   // 0x00000001418111D0
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
 struct String_14142A770
@@ -48,7 +51,7 @@ struct Object_14142A770 : Base_14142A770
     // Inlined here (LTCG); the verified body of 0x000000014142A770.
     Object_14142A770()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         pFirst = pEmpty;
         nCachedSize = 0;

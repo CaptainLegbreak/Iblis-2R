@@ -94,7 +94,10 @@ struct RepeatedString_1413E2B70
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // The generated response message.
 class Message_1413E2B70 : public MessageLite_1413E2B70   // vtable 0x00000001418072F0
@@ -103,7 +106,7 @@ public:
     __forceinline Message_1413E2B70() { SharedCtor(); }
     __forceinline void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
     }

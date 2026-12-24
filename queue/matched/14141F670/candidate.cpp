@@ -1,6 +1,9 @@
 extern const char g_00000001418103D8[];   // 0x00000001418103D8
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct Base_14141F670
 {
@@ -54,6 +57,6 @@ struct Message_14141F670 : Base_14141F670
 Message_14141F670::Message_14141F670()
     : Base_14141F670(g_00000001418103D8)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     nValue = 0;
 }

@@ -4,7 +4,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_0000000141806FF0[];   // 0x0000000141806FF0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // The unknown-fields string, with its 16-byte inline buffer.
 struct String_1413D7E70
@@ -66,7 +69,7 @@ struct Msg_1413D7E70
 // 0x00000001413D7E70
 Msg_1413D7E70::Msg_1413D7E70() : pVtbl(g_0000000141806FF0)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     nCachedSize = 0;
     memset(aHasBits, 0, sizeof(aHasBits));

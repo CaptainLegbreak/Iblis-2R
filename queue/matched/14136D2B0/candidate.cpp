@@ -66,7 +66,9 @@ struct String_140035890
 };
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
@@ -160,7 +162,7 @@ struct Request_14136D2B0 : Base_14136D2B0
 
     Request_14136D2B0()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pName = g_0000000141DEAF58;
         memset(aHasBits, 0, sizeof(aHasBits));

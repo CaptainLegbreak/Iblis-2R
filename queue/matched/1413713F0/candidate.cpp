@@ -131,7 +131,9 @@ struct String_140035890
 };
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct Base_1413713F0
 {
     virtual void Slot0();   // 0x0000000140711E00
@@ -146,7 +148,7 @@ struct Request_1413713F0 : Base_1413713F0
 
     Request_1413713F0()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         nKey = 0;
         pName = g_0000000141DEAF58;

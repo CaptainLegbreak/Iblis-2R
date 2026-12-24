@@ -4,7 +4,10 @@ extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSiz
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_0000000141810830[];   // 0x0000000141810830
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct InlineString1414229D0
 {
@@ -53,7 +56,7 @@ void* sub_00000001414229D0(D2Message1414229D0Strc* pObject)
     pObject->tSecond.pData = nullptr;
     pObject->tSecond.p08 = nullptr;
     pObject->tSecond.n10 = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pDefault = g_0000000141DEAF58;
     pObject->p40 = pDefault;
     pObject->p48 = pDefault;

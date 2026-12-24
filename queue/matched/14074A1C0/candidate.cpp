@@ -3,7 +3,10 @@
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern char g_000000014174FFD8[];   // 0x000000014174FFD8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct sub_000000014074A1C0_Msg
 {
@@ -30,7 +33,7 @@ sub_000000014074A1C0_Msg* sub_000000014074A1C0(sub_000000014074A1C0_Msg* m)
 {
     m->pVtbl = g_000000014174FFD8;
     m->pMetadata = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     m->pA = g_0000000141DEAF58;
     m->nCachedSize = 0;
     m->n18 = 0;

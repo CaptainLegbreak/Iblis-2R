@@ -1,7 +1,10 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern void* g_0000000141717548[];   // 0x0000000141717548
 extern void* g_00000001417D1C58[];   // 0x00000001417D1C58
 extern void* g_00000001417BD640[];   // 0x00000001417BD640
@@ -42,7 +45,7 @@ __forceinline void CopyBound_1410ED130(Bound_1410ED130* pTo, const Bound_1410ED1
     Inner_1411BA1C0* pInner = &pTo->tInner;
     pInner->pVtbl = g_00000001417D1C58;
     pInner->pMetadata = nullptr;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     pInner->nCachedSize = 0;
     pInner->pText = pEmpty;

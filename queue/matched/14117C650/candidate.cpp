@@ -5,7 +5,10 @@ extern "C" void* memset(void*, int, unsigned long long);
 extern const char g_00000001417CB438[];   // 0x00000001417CB438
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
@@ -52,7 +55,7 @@ struct Message_14117C650 : Base_14117C650
 Message_14117C650::Message_14117C650()
     : pMetadata(nullptr)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     nCachedSize = 0;
     memset(aHasBits, 0, sizeof(aHasBits));

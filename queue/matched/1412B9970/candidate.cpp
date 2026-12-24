@@ -212,7 +212,9 @@ extern const char g_00000001417F4EA0[];   // 0x00000001417F4EA0
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_00000001412B9850* g_0000000141E10520;   // 0x0000000141E10520
 extern const char g_00000001417F4FD0[];   // 0x00000001417F4FD0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_00000001412B9850* ChannelStateAssignment_default_instance_;   // 0x0000000141E10510
 extern void* g_00000001417F5080[];   // 0x00000001417F5080
@@ -279,7 +281,7 @@ struct Object3_1412B9970
         p20 = nullptr;
         p28 = nullptr;
         n30 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p18 = (void*)pEmpty;

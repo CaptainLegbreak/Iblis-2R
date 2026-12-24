@@ -3,7 +3,10 @@
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001417A5CD0[];   // 0x00000001417A5CD0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct sub_0000000140D75F50_Msg
 {
@@ -39,7 +42,7 @@ sub_0000000140D75F50_Msg* sub_0000000140D75F50(sub_0000000140D75F50_Msg* m)
     m->pRepeatedArena = 0;
     m->pRepeatedSizes = 0;
     m->nRepeated58 = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     m->nCachedSize = 0;
     m->pA = pEmpty;

@@ -6,7 +6,10 @@ struct Array_140724520;
 void sub_0000000140724520(Array_140724520* pThis);   // 0x0000000140724520
 void sub_0000000140A7CCF0(void* pMetadata);   // 0x0000000140A7CCF0
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001417D4090[];   // 0x00000001417D4090
 
@@ -75,7 +78,7 @@ struct Message_1411CB960 : Base_1411CB960
 
     Message_1411CB960()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         aHasBits[0] = 0;
         nCachedSize = 0;
         pString40 = g_0000000141DEAF58;

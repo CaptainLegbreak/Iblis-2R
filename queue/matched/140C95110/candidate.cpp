@@ -3,7 +3,10 @@
 // std::rotate for the slots of a ring buffer of protobuf messages.
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern void* g_00000001417A5CD0[];   // 0x00000001417A5CD0
 struct Message_0000000140D77D30
 {
@@ -54,7 +57,7 @@ struct Msg_140C95110
 
     Msg_140C95110(const Msg_140C95110& from) : pVtbl(g_00000001417A5CD0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nHasBits = 0;
         pString18 = g_0000000141DEAF58;
         pString20 = g_0000000141DEAF58;

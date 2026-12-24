@@ -161,7 +161,9 @@ struct Deletable_0000000140759270;
 extern const char g_0000000141751A90[];   // 0x0000000141751A90
 void* sub_00000001407591F0(void* p1, void* p2);   // 0x00000001407591F0
 extern const char g_0000000141751CC8[];   // 0x0000000141751CC8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern Deletable_0000000140759270* Skill_default_instance_;   // 0x0000000141DDCEB8
 extern const char g_0000000141751C30[];   // 0x0000000141751C30
@@ -192,7 +194,7 @@ struct Object1_1407592E0
     {
         pVtbl = g_0000000141751CC8;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

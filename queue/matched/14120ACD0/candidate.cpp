@@ -55,7 +55,9 @@ struct Error_14120ACD0
 extern const char g_00000001417D2428[];   // 0x00000001417D2428
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // the reply message: one string field
 struct Response_14120ACD0
@@ -69,7 +71,7 @@ struct Response_14120ACD0
 
     __forceinline Response_14120ACD0() : pVtbl(g_00000001417D2428), pUnknown(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString18 = g_0000000141DEAF58;
         n20 = 0;

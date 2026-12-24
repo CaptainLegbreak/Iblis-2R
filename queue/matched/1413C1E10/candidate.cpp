@@ -17,7 +17,10 @@ struct InlineString16_00000001413C1E10
 
 extern char g_000000014178E200[];   // 0x000000014178E200
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct Object_00000001413C1E10
 {
@@ -38,6 +41,6 @@ struct Object_00000001413C1E10
 Object_00000001413C1E10::Object_00000001413C1E10()
     : pVtbl(g_000000014178E200), p38(0), p40(0), n48(0), p50(0), p58(0), n60(0)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     p30 = 0;
 }

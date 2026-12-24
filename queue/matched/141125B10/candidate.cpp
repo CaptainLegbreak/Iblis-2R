@@ -7,7 +7,10 @@ extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITIC
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 extern void* g_00000001417CE390[];   // 0x00000001417CE390
 extern const char g_00000001417E29A8[];   // 0x00000001417E29A8
@@ -81,7 +84,7 @@ struct State_141125B10
 
     __forceinline State_141125B10() : pVtable(g_00000001417E29A8), internal_metadata(nullptr), pRaw(nullptr), n38(0), n3C(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(has_bits, 0, sizeof(has_bits));

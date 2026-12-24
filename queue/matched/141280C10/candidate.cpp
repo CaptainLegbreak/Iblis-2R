@@ -33,7 +33,10 @@ inline void* operator new(unsigned long long, void* pWhere) noexcept { return pW
 
 extern void* g_00000001417EC988[];   // 0x00000001417EC988
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct Message_141280C10
 {
@@ -46,7 +49,7 @@ struct Message_141280C10
 
     Message_141280C10() : pVtbl(g_00000001417EC988), pMetadata(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
         nOneofCase = 0;

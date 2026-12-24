@@ -3,7 +3,10 @@
 struct ProtoString_1413B9650;
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_ProtoMerge
 {
     char* pData;
@@ -52,7 +55,7 @@ Object_141521F90::Object_141521F90()
     n80 = 0;
     n84 = 0;
     n88 = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     nCachedSize = 0;
     memset(&nHasBits, 0, sizeof(nHasBits));
     p38 = g_0000000141DEAF58;

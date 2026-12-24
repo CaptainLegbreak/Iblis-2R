@@ -174,7 +174,10 @@ struct Message_000000014119D330
 };
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -193,7 +196,7 @@ struct Third_1411084C0
 
     __forceinline Third_1411084C0() : pVtbl((void**)g_00000001417CEE00), internal_metadata(nullptr), f_20(nullptr), f_28(0), f_2c(0), f_30(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(has_bits, 0, sizeof(has_bits));

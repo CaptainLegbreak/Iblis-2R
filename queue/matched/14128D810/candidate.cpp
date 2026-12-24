@@ -25,7 +25,10 @@ inline IAllocator* GetAllocator()
 extern const char g_00000001417EF188[];   // 0x00000001417EF188
 // GetEmptyString(): makes sure the shared empty string exists.
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // One of the oneof's message alternatives (all are generated messages with a virtual destructor).
 struct OneofMessage_14128D810
@@ -51,7 +54,7 @@ struct Message_14128D810
     }
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         p10 = nullptr;
         p18 = nullptr;
     }

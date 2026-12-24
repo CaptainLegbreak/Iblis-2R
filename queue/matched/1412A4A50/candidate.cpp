@@ -31,7 +31,10 @@ inline IAllocator* GetAllocator()
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_00000001417F15F8[];   // 0x00000001417F15F8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 struct ListHead_1412A4A50
 {
@@ -52,7 +55,7 @@ struct MsgBase_1412A4A50
 
     MsgBase_1412A4A50() : pVtbl(g_00000001417F15F8), n30(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
     }
 };
 

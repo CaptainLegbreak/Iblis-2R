@@ -192,7 +192,9 @@ extern const char g_000000014180C688[];   // 0x000000014180C688
 static Deletable_00000001414126F0* g_0000000141E10980;   // 0x0000000141E10980
 static Deletable_00000001414126F0* g_0000000141E109A0;   // 0x0000000141E109A0
 extern const char g_000000014180C628[];   // 0x000000014180C628
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_00000001414126F0* g_0000000141E10998;   // 0x0000000141E10998
 extern const char g_000000014180C868[];   // 0x000000014180C868
@@ -305,7 +307,7 @@ struct Object6_1414127B0
         : pVtbl(g_000000014180C628)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -325,7 +327,7 @@ struct Object7_1414127B0
         : pVtbl(g_000000014180C868)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -345,7 +347,7 @@ struct Object8_1414127B0
         : pVtbl(g_000000014180C6E8)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;

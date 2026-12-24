@@ -4,7 +4,10 @@ struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern const char g_000000014180BAB8[];   // 0x000000014180BAB8
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct InlineString1414078A0
 {
     char* pData;
@@ -46,7 +49,7 @@ void* sub_00000001414078A0(Message_1414078A0* pObject)
     pObject->n50 = 0;
     pObject->n58 = 0;
     pObject->n60 = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pDefault = g_0000000141DEAF58;
     pObject->n30 = 0;
     _ReadWriteBarrier();

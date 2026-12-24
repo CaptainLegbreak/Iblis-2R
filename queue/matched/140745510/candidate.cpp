@@ -26,7 +26,10 @@ inline IAllocator* GetAllocator()
     return pAllocator;
 }
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320(); // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // iblis: differs verified initializer returns the default pointer; this caller discards it.
 extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
 extern const char g_000000014174F6C0[]; // 0x14174F6C0
@@ -57,7 +60,7 @@ struct Message_140745510
     Message_140745510() : pVtbl(g_000000014174F6C0) { SharedCtor(); }
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         _ReadWriteBarrier();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;

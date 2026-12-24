@@ -9,7 +9,10 @@ __declspec(noalias) void sub_0000000140747900(Message_140747900* pMessage);   //
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern const char g_000000014174F9E8[];   // 0x000000014174F9E8
 struct Message_00000001407483C0
 {
@@ -35,7 +38,7 @@ struct Msg_140C8D030
     int nField34;                           // 0x34
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         sField18 = g_0000000141DEAF58;
         sField20 = g_0000000141DEAF58;

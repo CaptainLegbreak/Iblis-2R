@@ -4,7 +4,10 @@ extern "C" void _ReadWriteBarrier();
 extern const char g_0000000141810FB8[];   // 0x0000000141810FB8
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
@@ -48,7 +51,7 @@ struct Object_141428F20 : Base_141428F20
 Object_141428F20::Object_141428F20()
     : pUnk48(nullptr), pUnk50(nullptr), nUnk58(0)
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     pUnk30 = nullptr;
     _ReadWriteBarrier();

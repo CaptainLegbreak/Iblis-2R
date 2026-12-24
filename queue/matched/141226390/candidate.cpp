@@ -56,7 +56,9 @@ struct Error_141226390
 extern void* g_00000001417E1380[];   // 0x00000001417E1380
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // the reply message: two string fields
 struct sub_0000000141226EB0
@@ -72,7 +74,7 @@ struct sub_0000000141226EB0
 
     __forceinline sub_0000000141226EB0() : pVtbl(g_00000001417E1380), pUnknown(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString20 = g_0000000141DEAF58;
         pString28 = g_0000000141DEAF58;

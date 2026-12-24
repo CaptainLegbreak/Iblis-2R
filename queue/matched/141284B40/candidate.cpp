@@ -1,6 +1,9 @@
 // Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
 // local reply message, and hands the reply to this object's callback when the call succeeded.
-void sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // iblis: differs this unit's own view of the types; same registers and sizes
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
@@ -23,7 +26,7 @@ struct Reply_141284B40
 
     Reply_141284B40() : pVtbl(g_00000001417EE230), pMetadata(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         aHasBits[0] = 0;
         nCachedSize = 0;
         pText18 = (const void*)g_0000000141DEAF58;

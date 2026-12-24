@@ -3,13 +3,16 @@
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern void* g_00000001417A5CD0[];   // 0x00000001417A5CD0
 
 // protobuf's GetEmptyString: makes sure the shared empty string exists and returns it.
 inline ProtoString_1413B9650* GetEmptyString()
 {
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     return g_0000000141DEAF58;
 }
 

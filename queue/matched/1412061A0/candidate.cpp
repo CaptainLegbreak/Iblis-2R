@@ -172,7 +172,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frpc_types_2eproto();   // 0x0000
 extern const char g_00000001417DCAB0[];   // 0x00000001417DCAB0
 void* sub_00000001412060B0(void* p1, void* p2);   // 0x00000001412060B0
 extern const char g_00000001417DCE28[];   // 0x00000001417DCE28
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern Deletable_0000000141206130* Score_default_instance_;   // 0x0000000141E0FE48
 extern const char g_00000001417DCD90[];   // 0x00000001417DCD90
@@ -209,7 +211,7 @@ struct Object1_1412061A0
     {
         pVtbl = g_00000001417DCE28;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -238,7 +240,7 @@ struct Object2_1412061A0
     {
         pVtbl = g_00000001417DCD90;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

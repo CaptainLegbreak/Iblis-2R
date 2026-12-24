@@ -81,7 +81,10 @@ struct RepeatedField_14140F050
 
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // The generated response message.
 class Message_14140F050 : public MessageLite_14140F050   // vtable 0x000000014180C370
@@ -90,7 +93,7 @@ public:
     Message_14140F050() { SharedCtor(); }
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString38 = g_0000000141DEAF58;
         memset(aHasBits, 0, sizeof(aHasBits));

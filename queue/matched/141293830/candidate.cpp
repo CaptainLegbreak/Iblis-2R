@@ -27,7 +27,10 @@ inline IAllocator* GetAllocator()
 
 extern const char g_00000001417EF188[];   // 0x00000001417EF188
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 
 // A repeated field: element storage plus its counts.
 struct Repeated_141293830
@@ -58,7 +61,7 @@ struct Msg_141293830
 
     Msg_141293830() : pVtbl(g_00000001417EF188), pMetadata(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nFirst = 0;
         nSecond = 0;
     }

@@ -15,7 +15,10 @@ struct ProtoString_1413B9650;
 // the shared empty string
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
 
@@ -59,7 +62,7 @@ struct Message_00000001411A0340
     __forceinline Message_00000001411A0340(const Message_00000001411A0340& from)
         : pVtbl(g_00000001417CE890), _internal_metadata_(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         _cached_size_ = 0;
         f_18 = 0;

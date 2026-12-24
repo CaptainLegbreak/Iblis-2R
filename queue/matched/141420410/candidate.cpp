@@ -179,7 +179,9 @@ void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static IProvider* g_0000000141E10A10;   // 0x0000000141E10A10
 extern const char g_00000001418105A8[];   // 0x00000001418105A8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static IProvider* g_0000000141E10A18;   // 0x0000000141E10A18
 static IProvider* g_0000000141E10A20;   // 0x0000000141E10A20
@@ -212,7 +214,7 @@ struct Object2_141420410
         : pVtbl(g_00000001418105A8)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

@@ -174,7 +174,10 @@ struct Map
 sub_0000000140326C60_Stream* sub_0000000140326CD0(sub_0000000140326C60_Stream* pThis, const char* pString);   // 0x0000000140326CD0
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern const char g_00000001417DD020[];   // 0x00000001417DD020
 
 // The generated message bgs.protocol.SemanticVersion.
@@ -191,7 +194,7 @@ struct Message_141208F80
 
     Message_141208F80() : pVtbl(g_00000001417DD020), pMetadata(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         nMajor = 0;
         nMinor = 0;

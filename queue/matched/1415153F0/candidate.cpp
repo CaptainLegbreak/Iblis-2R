@@ -3,7 +3,10 @@ extern "C" void _ReadWriteBarrier();
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001418208C8[];   // 0x00000001418208C8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct InlineString1415153F0
 {
     char* pData;
@@ -31,7 +34,7 @@ void* sub_00000001415153F0(D2Message1415153F0Strc* pObject)
     pObject->Name.pData = pBuffer;
     pObject->Name.nCapacity = 0x800000000000000Full;
     pObject->Name.pData[0] = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pDefault = g_0000000141DEAF58;
     pObject->n30 = 0;
     _ReadWriteBarrier();

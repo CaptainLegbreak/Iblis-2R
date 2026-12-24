@@ -160,7 +160,9 @@ struct ProtoString_1413B9650;
 extern const char g_0000000141751540[];   // 0x0000000141751540
 void sub_0000000140755FC0(void* p1, void* p2);   // 0x0000000140755FC0
 extern const char g_0000000141751600[];   // 0x0000000141751600
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
@@ -191,7 +193,7 @@ struct Object1_140756050
     {
         pVtbl = g_0000000141751600;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         p20 = (void*)pEmpty;
         nCachedSize = 0;

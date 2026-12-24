@@ -16,7 +16,10 @@ extern "C" void* memset(void* p, int n, unsigned long long nBytes);
 #pragma intrinsic(memset)
 struct ProtoString_1413B9650;
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-void sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // iblis: differs the same function, seen through the types this unit names
 extern void* g_00000001417E1380[];   // 0x00000001417E1380
 struct Base_141128310
@@ -38,7 +41,7 @@ struct Message_0000000141227730 : Base_141128310
     void MergeFrom(const Message_0000000141227730& tOther);   // 0x0000000141227730
     __forceinline Message_0000000141227730(const Message_0000000141227730& t, int)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         n14 = 0;
         n18 = 0;
         n1C = 0;
@@ -50,7 +53,7 @@ struct Message_0000000141227730 : Base_141128310
     }
     __forceinline Message_0000000141227730(const Message_0000000141227730& t)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         const char* const p = (const char*)g_0000000141DEAF58;
         p20 = p;
         p28 = p;

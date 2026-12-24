@@ -1,7 +1,10 @@
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern void* g_00000001417CEC38[];   // 0x00000001417CEC38
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 
@@ -42,7 +45,7 @@ Message_1411A5270* sub_00000001411A5270(Message_1411A5270* pThis)
         pThis->aLists[i].pRep = nullptr;
         pThis->aLists[i].nSize = 0;
     }
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
     pThis->nCachedSize = 0;
     pThis->pName = pEmpty;

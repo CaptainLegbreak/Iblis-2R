@@ -190,7 +190,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fentity_types_2eproto();   // 0x00000001411C52E0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2ffield_options_2eproto();   // 0x000000014128EEF0
 void* sub_00000001412A4400(void* p1, void* p2);   // 0x00000001412A4400
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 #ifndef EXTENSIONS_DEFINED
 #define EXTENSIONS_DEFINED
 // google::protobuf::internal::ExtensionSet: an empty tree whose links point at itself.
@@ -233,7 +235,7 @@ struct Object1_1412A44F0
     Object1_1412A44F0()
     {
         p30 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));
