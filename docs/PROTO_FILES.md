@@ -19,29 +19,29 @@ What is not the file's own text yet:
 | `SerializeWithCachedSizes` | 9 | 0 |
 | `IsInitialized` | 7 | 0 |
 | `MergeFrom` | 5 | 0 |
-| `RestoreOptions` | 1 | 0 |
-| `AttackerState` | 1 | 0 |
-| `LogonResult` | 1 | 0 |
-| `AudioSettings` | 1 | 0 |
-| `CreateSessionRequest` | 1 | 0 |
-| `LogonRequest` | 1 | 0 |
-| `ConnectResponse` | 1 | 0 |
+| `CreateChannelServerOptions` | 1 | 0 |
 | `AccountLevelInfo` | 1 | 0 |
-| `RPCMethodConfig` | 1 | 0 |
+| `ConnectResponse` | 1 | 0 |
+| `LogonRequest` | 1 | 0 |
+| `ChannelState` | 1 | 0 |
 | `UserReportV4` | 1 | 0 |
-| `InvitationParams` | 1 | 0 |
+| `Header` | 1 | 0 |
 | `Role` | 1 | 0 |
 | `CreateChannelOptions` | 1 | 0 |
-| `Header` | 1 | 0 |
-| `ChannelDescription` | 1 | 0 |
 | `PublicChannelState` | 1 | 0 |
-| `ListChannelsOptions` | 1 | 0 |
-| `CreateChannelServerOptions` | 1 | 0 |
-| `ChannelState` | 1 | 0 |
-| `GameContext` | 1 | 0 |
-| `BGSMethodOptions` | 1 | 0 |
-| `Variant` | 1 | 0 |
 | `Channel` | 1 | 0 |
+| `ListChannelsOptions` | 1 | 0 |
+| `RestoreOptions` | 1 | 0 |
+| `CreateSessionRequest` | 1 | 0 |
+| `LogonResult` | 1 | 0 |
+| `AttackerState` | 1 | 0 |
+| `Variant` | 1 | 0 |
+| `GameContext` | 1 | 0 |
+| `InvitationParams` | 1 | 0 |
+| `BGSMethodOptions` | 1 | 0 |
+| `AudioSettings` | 1 | 0 |
+| `RPCMethodConfig` | 1 | 0 |
+| `ChannelDescription` | 1 | 0 |
 
 | File | own text | other source | open |
 |---|---:|---:|---:|
