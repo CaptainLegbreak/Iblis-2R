@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-23 18:56:45",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1002,
+  "first_problem": "Cache_140B3D330::SetData: ours is 252 bytes, the original is 250"
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-23 18:32:01",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): cff_apply_scaling, cff_size_select_local"
+ }
+]

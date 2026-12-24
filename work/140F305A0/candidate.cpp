@@ -55,6 +55,11 @@ struct Rows_140F305A0
 extern const Entry_140F305A0 g_00000001416CEFE0[8];   // 0x00000001416CEFE0
 extern float g_0000000142068548;                       // 0x0000000142068548
 
+
+static __forceinline __m128 FiniteAbs2(__m128 tInf, __m128 x)
+{
+    return _mm_and_ps(x, _mm_cmpneq_ss(_mm_and_ps(x, tInf), tInf));
+}
 // Writes four pairs per index, read from a table row permuted by the config entry.
 // 0x0000000140F305A0
 void sub_0000000140F305A0(const Perm_140F305A0* pPerm, const Strided_140F305A0<Float2_140F305A0>* pOut, const Strided_140F305A0<const Index_140F305A0>* pIndices, const Lists_140F305A0* pLists, const Rows_140F305A0* pRows)
@@ -75,7 +80,7 @@ void sub_0000000140F305A0(const Perm_140F305A0* pPerm, const Strided_140F305A0<F
         const float* pValue = pLists->GetValue(*pIndex);
         const __m128 tInf = _mm_set_ss(g_0000000142068548);
         __m128 x = _mm_load_ss(pValue);
-        x = _mm_and_ps(x, _mm_cmpneq_ss(_mm_and_ps(x, tInf), tInf));
+        x = FiniteAbs2(tInf, x);
         x = _mm_castsi128_ps(_mm_srli_epi32(_mm_slli_epi32(_mm_castps_si128(x), 1), 1));
         unsigned int nRow = (unsigned int)_mm_cvttss_si32(x);
         if (nMax < nRow)

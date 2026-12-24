@@ -1489,5 +1489,12 @@
   "status": "DIFF",
   "distance": 5,
   "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 19:12:47",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): Lists_140F305A0::GetList, Lists_140F305A0::GetValue, FiniteAbs2, $$CBUIndex_140F305A0::?$Strided_140F305A0::CoveredBytes"
  }
 ]

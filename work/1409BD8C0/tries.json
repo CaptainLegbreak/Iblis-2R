@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-23 18:28:05",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1034,
+  "first_problem": "sub_00000001409BD8C0: ours is 1040 bytes, the original is 1074"
+ }
+]

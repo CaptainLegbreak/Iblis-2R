@@ -41,3 +41,23 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
   - 140453050 (rank 5): SKILLS_SrvDo158, 709 B; best DIFF 718/709, 189/191 (Round 26 best 715/709, 188/191 remains closer in bytes).
   - 140801830 (rank 6): Dispatcher_140801830::AddListener, 346 B; best DIFF 358/346, 110/100.
   - 140A23630 (rank 9): pm_dx12::Device::CreateBuffer, 644 B; best DIFF 648/644, 157/157.
+
+## Standard start of every round
+
+1. Run `work/scan/vtable_nbr2.py` with the venv Python. It scans all 546 tables with open slots, measures the size gap to the nearest matched slot in the same table, and ranks open slots with gap <= 30% (smallest first).
+2. Work the next unworked distinct targets from `work/scan/vtable_nbr2.md` / `.json`, in rank order. Skip targets already claimed by another chat.
+3. Before each build, read the matched slots in the same table for the name and arguments, and read the nearest matched neighbour source for style.
+4. Use at most five attempts per target. A scratch call with `run_match.py --scratch` must record nothing.
+5. Before every submit, audit the source for the same entry registers, byte/mask setup, and default values as the original. Claim and submit as soon as EQUAL and the audit pass.
+
+## Round 28 results
+
+- Fixed `C:/Users/Capta/AppData/Local/Temp/run_match.py`: it now forwards `--scratch` and `--src`; a scratch call suppresses `record_try` so it records nothing. Test on 140F305A0 kept tries at 213 before and after a scratch call.
+- Ranking: rank 10 141370CC0 was skipped because another chat held `queue/claimed/141370CC0.json`. Worked ranks 11-15.
+- Targets:
+  - rank 11 1409F6750: FreeType `cf2_decoder_parse_charstrings`, 881 B; best DIFF 881/881, 216/216 (6-byte store order at +0x146).
+  - rank 12 1409BD8C0: `Settings_1409BD8C0::Load`, 1074 B; best DIFF 1040/1074, 285/296.
+  - rank 13 1409E3180: FreeType `cff_size_request`, 499 B; EQUAL 499/499, 134/134; source audit passed; submitted.
+  - rank 14 1401F6960: `sub_00000001401F6960`, 341 B; best DIFF 338/341, 81/83.
+  - rank 15 140B3D330: `Cache_140B3D330::SetData`, 250 B; best DIFF 252/250, 67/67 (pData/nBytes register swap).
+- Job 3 retry 140F305A0 (rank 2): copied neighbour `FiniteAbs2(tInf, x)` operand pairing, giving xmm1/xmm0/xmm2 as target; EQUAL 426/426, 108/108 on the single real attempt; source audit passed; submitted.
