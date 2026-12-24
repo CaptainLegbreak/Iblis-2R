@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140097E80: ours is 330 bytes, the original is 344",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 00:44:09Z",
+  "released": "2026-12-24 00:46:14Z",
+  "reason": "One new full primary nullable INT getter hierarchy347/native344; still SHR/AND/middle nonnull branch instead of native TEST/JE/MOVAL1 cold tail, no genuine further mechanism. All seven inputs preserved; NOTES documents one unintended inherited-starter compile.",
+  "compiles": 2,
+  "distance": 1002,
+  "last_problem": "sub_0000000140097E80: ours is 347 bytes, the original is 344"
  }
 ]
