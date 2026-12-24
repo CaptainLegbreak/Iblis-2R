@@ -1,0 +1,128 @@
+#include <initializer_list>
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct AllocatorSlots
+{
+    void* pfSlot0;
+    void* (*pfAllocate)(IAllocator_415AEB00* pAllocator, unsigned long long nSize, unsigned long long nAlign);
+};
+// Reads the slot first, then calls it.
+inline void* Allocate16(unsigned long long nSize)
+{
+    IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+    void* (*pfAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<AllocatorSlots**>(pAllocator))->pfAllocate;
+    return pfAllocate(pAllocator, nSize, 16);
+}
+struct BytePair_14003A360
+{
+    unsigned int nKey;                      // 0x00
+    unsigned char nValue;                   // 0x04
+};
+struct Node_1406D7240
+{
+    Node_1406D7240* pNext;                  // 0x00
+    BytePair_14003A360 tPair;                // 0x08
+};
+struct BlzHashTable
+{
+    unsigned long long nBucketCount;        // 0x00
+    Node_1406D7240** ppBuckets;             // 0x08
+    unsigned long long nSize;               // 0x10
+    float fMaxLoadFactor;                   // 0x18
+};
+// The map's four fields.
+extern unsigned long long g_0000000141BBB3C8;   // 0x0000000141BBB3C8
+extern Node_1406D7240** g_0000000141BBB3D0;   // 0x0000000141BBB3D0
+extern unsigned long long g_0000000141BBB3D8;   // 0x0000000141BBB3D8
+extern float g_0000000141BBB3E0;   // 0x0000000141BBB3E0
+void sub_00000001406D8ED0(BlzHashTable* pUnused, unsigned long long nRequested);   // 0x00000001406D8ED0
+void sub_00000001415B9410();   // 0x00000001415B9410
+extern "C" int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
+
+inline unsigned long long HashKey(unsigned long long nKey)
+{
+    unsigned long long h = nKey;
+    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
+    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
+    return h ^ (h >> 33);
+}
+inline Node_1406D7240** FindLink(Node_1406D7240** ppLink, const unsigned int& nKey)
+{
+    for (Node_1406D7240* pNode = *ppLink; pNode; pNode = pNode->pNext)
+    {
+        if (nKey == pNode->tPair.nKey)
+            break;
+        ppLink = &pNode->pNext;
+    }
+    return ppLink;
+}
+// Adds a pair unless its key is there. The table grows when it gets too full.
+inline void Insert(const BytePair_14003A360& tPair)
+{
+    const unsigned long long nHash = HashKey(tPair.nKey);
+    if (!g_0000000141BBB3D0)
+        sub_00000001406D8ED0(nullptr, g_0000000141BBB3C8);
+    Node_1406D7240** ppLink = FindLink(&g_0000000141BBB3D0[nHash & (g_0000000141BBB3C8 - 1)], tPair.nKey);
+    if (*ppLink)
+        return;
+    Node_1406D7240* pNode = (Node_1406D7240*)Allocate16(sizeof(Node_1406D7240));
+    pNode->pNext = nullptr;
+    pNode->tPair = tPair;
+    *ppLink = pNode;
+    ++g_0000000141BBB3D8;
+    if ((float)g_0000000141BBB3D8 / (float)g_0000000141BBB3C8 > g_0000000141BBB3E0)
+        sub_00000001406D8ED0(nullptr, g_0000000141BBB3C8 * 2);
+}
+
+inline void InsertAll(std::initializer_list<BytePair_14003A360> tPairs)
+{
+    for (const BytePair_14003A360& tPair : tPairs)
+        Insert(tPair);
+}
+
+// Fills a global map from a list of pairs at start-up (the compiler's dynamic initializer of the map).
+// 0x000000014003A360
+void sub_000000014003A360()
+{
+    InsertAll({
+        { 0, 0 }, { 1, 1 }, { 2, 2 }, { 3, 3 }, { 4, 4 }, { 5, 5 }, { 6, 6 }, { 7, 7 },
+        { 8, 8 }, { 9, 9 }, { 10, 10 }, { 11, 11 }, { 12, 12 }, { 13, 13 }, { 14, 14 }, { 15, 15 },
+        { 16, 16 }, { 17, 17 }, { 18, 18 }, { 19, 19 }, { 20, 20 }, { 21, 21 }, { 22, 22 }, { 23, 23 },
+        { 24, 24 }, { 25, 25 }, { 26, 26 }, { 27, 27 }, { 28, 28 }, { 29, 29 }, { 30, 30 }, { 31, 31 },
+        { 32, 32 }, { 33, 33 }, { 34, 34 }, { 35, 35 }, { 36, 36 }, { 37, 37 }, { 38, 38 }, { 39, 39 },
+        { 40, 40 }, { 41, 41 }, { 42, 42 }, { 43, 43 }, { 44, 44 }, { 45, 45 }, { 46, 46 }, { 47, 47 },
+        { 48, 48 }, { 49, 49 }, { 50, 50 }, { 51, 51 }, { 52, 52 }, { 53, 53 }, { 54, 54 }, { 55, 55 },
+        { 56, 56 }, { 57, 57 }, { 58, 58 }, { 59, 59 }, { 60, 60 }, { 61, 61 }, { 62, 62 }, { 63, 63 },
+        { 64, 64 }, { 65, 65 }, { 66, 66 }, { 67, 67 }, { 68, 68 }, { 69, 69 }, { 70, 70 }, { 71, 71 },
+        { 72, 72 }, { 73, 73 }, { 74, 74 }, { 75, 75 }, { 76, 76 }, { 77, 77 }, { 78, 78 }, { 79, 79 },
+        { 80, 80 }, { 81, 81 }, { 82, 82 }, { 83, 83 }, { 84, 84 }, { 85, 85 }, { 86, 86 }, { 87, 87 },
+        { 88, 88 }, { 89, 89 }, { 90, 90 }, { 91, 91 }, { 92, 92 }, { 93, 93 }, { 94, 94 }, { 95, 95 },
+        { 96, 96 }, { 97, 97 }, { 98, 98 }, { 99, 99 }, { 100, 100 }, { 101, 101 }, { 102, 102 }, { 103, 103 },
+        { 104, 104 }, { 105, 105 }, { 106, 106 }, { 107, 107 }, { 108, 108 }, { 109, 109 }, { 110, 110 }, { 111, 111 },
+        { 112, 112 }, { 113, 113 }, { 114, 114 }, { 115, 115 }, { 116, 116 }, { 117, 117 }, { 118, 118 }, { 119, 119 },
+        { 120, 120 }, { 121, 121 }, { 122, 122 }, { 123, 123 }, { 124, 124 }, { 125, 125 }, { 126, 126 }, { 127, 127 },
+        { 8364, 128 }, { 8218, 130 }, { 402, 131 }, { 8222, 132 }, { 8230, 133 }, { 8224, 134 }, { 8225, 135 }, { 710, 136 },
+        { 8240, 137 }, { 352, 138 }, { 8249, 139 }, { 338, 140 }, { 381, 142 }, { 8216, 145 }, { 8217, 146 }, { 8220, 147 },
+        { 8221, 148 }, { 8226, 149 }, { 8211, 150 }, { 8212, 151 }, { 732, 152 }, { 8482, 153 }, { 353, 154 }, { 8250, 155 },
+        { 339, 156 }, { 382, 158 }, { 376, 159 }, { 160, 160 }, { 161, 161 }, { 162, 162 }, { 163, 163 }, { 164, 164 },
+        { 165, 165 }, { 166, 166 }, { 167, 167 }, { 168, 168 }, { 169, 169 }, { 170, 170 }, { 171, 171 }, { 172, 172 },
+        { 173, 173 }, { 174, 174 }, { 175, 175 }, { 176, 176 }, { 177, 177 }, { 178, 178 }, { 179, 179 }, { 180, 180 },
+        { 181, 181 }, { 182, 182 }, { 183, 183 }, { 184, 184 }, { 185, 185 }, { 186, 186 }, { 187, 187 }, { 188, 188 },
+        { 189, 189 }, { 190, 190 }, { 191, 191 }, { 192, 192 }, { 193, 193 }, { 194, 194 }, { 195, 195 }, { 196, 196 },
+        { 197, 197 }, { 198, 198 }, { 199, 199 }, { 200, 200 }, { 201, 201 }, { 202, 202 }, { 203, 203 }, { 204, 204 },
+        { 205, 205 }, { 206, 206 }, { 207, 207 }, { 208, 208 }, { 209, 209 }, { 210, 210 }, { 211, 211 }, { 212, 212 },
+        { 213, 213 }, { 214, 214 }, { 215, 215 }, { 216, 216 }, { 217, 217 }, { 218, 218 }, { 219, 219 }, { 220, 220 },
+        { 221, 221 }, { 222, 222 }, { 223, 223 }, { 224, 224 }, { 225, 225 }, { 226, 226 }, { 227, 227 }, { 228, 228 },
+        { 229, 229 }, { 230, 230 }, { 231, 231 }, { 232, 232 }, { 233, 233 }, { 234, 234 }, { 235, 235 }, { 236, 236 },
+        { 237, 237 }, { 238, 238 }, { 239, 239 }, { 240, 240 }, { 241, 241 }, { 242, 242 }, { 243, 243 }, { 244, 244 },
+        { 245, 245 }, { 246, 246 }, { 247, 247 }, { 248, 248 }, { 249, 249 }, { 250, 250 }, { 251, 251 }, { 252, 252 },
+        { 253, 253 }, { 254, 254 }, { 255, 255 } });
+    atexit(sub_00000001415B9410);
+}
