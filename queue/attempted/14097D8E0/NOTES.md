@@ -13,3 +13,7 @@ through a reference, zeroed first, gives all but the second `xor edi, edi` (346 
 ## 2r-m14k (claude), 2026-12-22 18:23:31Z
 
 2r-m14k, 2026-12-22: automut depth 1 from the 12-byte source: nothing better. The string and flag tests as in contrib/families/settings are already in it.
+
+## 2r-cx7a (claude), 2026-12-24 06:09:34Z
+
+12 bytes, one register swap: the mask and then the value are in rsi and the name in rdi in the original, the other way round in ours. The value must be read through a one-member struct and a local (without it the frame changes too). Tried: 150 combinations of how the name, the value and the control block are held, 32 forms of the two getters, the verified body of 0x140069470 in the unit. Twin: 0x14097DA40
