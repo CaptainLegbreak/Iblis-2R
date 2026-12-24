@@ -75,3 +75,9 @@ void SKILLDESC_DrawWeaponStatDamage(unsigned char version,Unit*unit,Skill*skill,
 }
 
 ```
+
+## 2r-mkh0 (esk), 2026-12-24 05:20:18Z
+
+# Fresh-owner complete exact-helper visibility hypothesis: negative
+Full primary SkillDesc2897..2975 and earlier0406 one-body history read in full; no own attempt. Actual parent full1861 flow/known API audit retained all eight source slots, real initialized damage and string outputs, one assert. Newly official205E40 source was not available in previous parent attempt. Appended COMPLETE unchanged newly exact helper (shared actual UnitStat/Unit offsets) with its own marker; no invented purity/clobbers/noalias/ABI omissions.
+ONE substantive fresh-owner compile: private205E40 independently BYTE EQUAL1064B/all12unwind and all switch/data/code fragments EQUAL in this TU. Parent STILL1854 normalized/native1861, same rawcookie offset diagnostic from prior changed prologue. Thus truthful new helper visibility is INERT, not an unblock. No tool/image/checker alteration, no false EQUAL/equivalence. Full source and stocktries archived; no RA/loop/layout repeats. All opaque203580 seven inputs preserved; no unsafe historical pointer-punning body included. No protected/network/loader bodywork.

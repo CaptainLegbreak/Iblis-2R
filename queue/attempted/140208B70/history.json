@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "SKILLDESC_DrawWeaponStatDamage+0x14: __security_cookie is marked 0x14198b178 but the original uses 0xc4a9d44c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look ther"
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 05:18:49Z",
+  "released": "2026-12-24 05:20:18Z",
+  "reason": "ONE fresh-owner newly official205E40 fullsource visibility probe: private helper independently1064B/all12unwind+allfragments BYTEEQUAL, but parent1854/native1861 andsamecookieoffsetdiagnostic INERT. Full8inputs/source preserved, no clobber or EQUAL claim; archive/NOTES.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "SKILLDESC_DrawWeaponStatDamage+0x14: __security_cookie is marked 0x14198b178 but the original uses 0xc4a9d44c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look ther"
  }
 ]
