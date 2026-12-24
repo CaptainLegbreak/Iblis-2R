@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:46:55Z",
+  "released": "2026-12-24 07:49:27Z",
+  "reason": "header zeroing, element copy loop and frame size left; see NOTES.md",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "Device_140A29BE0::CreateLayout: ours is 521 bytes, the original is 509",
+  "best": true
+ }
+]
