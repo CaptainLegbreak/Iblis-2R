@@ -27,7 +27,6 @@ int sub_0000000140227820(D2UnitStrc* pItem)
     if (pItem->dwUnitType != 4)
         return 0;
     ItemsTxt_140227820* pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId);
-    if (!pRecord)
-        return -1;
+    D2_ASSERT(pRecord);
     return pRecord->n12E;
 }

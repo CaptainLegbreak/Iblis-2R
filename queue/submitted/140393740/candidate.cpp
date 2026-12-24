@@ -20,7 +20,7 @@ __forceinline void Coords(D2UnitStrc*u,Coord*out){D2_ASSERT(u);switch(Type(u)){c
 // Full primary ObjMode.cpp3125/3145; current version3 passes actual source object to the unchanged opaque drop helper.
 // Modern post-mode setter invariant is asserted; older targetable flag mutation is absent in this source-identified current caller.
 // 0x0000000140393740
-int OBJECTS_OperateFunction_ArmorStand(Op*op,int operate){auto object=op->object;if(Mode(object))return 0;Coord pos;Coords(object,&pos);auto version=op->game->version;auto room=UNITS_GetRoom(object);Drop(op->game,room,&pos,0,0);ChangeMode(op->object,2);D2_ASSERT(op->object&&op->object->mode!=0);return 1;}
+int OBJECTS_OperateFunction_ArmorStand(Op*op,int operate){auto object=op->object;if(Mode(object))return 0;Coord pos;Coords(object,&pos);auto room=UNITS_GetRoom(object);Drop(op->game,room,&pos,0,0);ChangeMode(op->object,2);D2_ASSERT(op->object&&op->object->mode!=0);return 1;}
 
 
 

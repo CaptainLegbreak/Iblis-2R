@@ -43,7 +43,6 @@ struct ConstMemberIterator
 struct Object_140066420
 {
     unsigned int nCount;                    // 0x00
-    unsigned int nCapacity;                 // 0x04
     unsigned long long nMembers;            // 0x08 (low 48 bits)
 
     JsonMember* GetMembers() const { return (JsonMember*)(nMembers & 0xFFFFFFFFFFFFull); }
@@ -58,7 +57,7 @@ struct Object_140066420
 int sub_00000001402799E0(const Object_140066420* pObject, const char* szName)
 {
     ConstMemberIterator tMember = pObject->FindMember(szName);
-    if (tMember != pObject->MemberEnd() && tMember->value.IsInt())
+    if (tMember != pObject->MemberEnd())
         return tMember->value.nInt;
     return 0;
 }

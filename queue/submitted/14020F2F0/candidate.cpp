@@ -10,16 +10,16 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 struct Tables14020F2F0
 {
-    char _unk0x00[0x2D0];
-    int nCount;                     // 0x2D0
+    char _unk0x00[0x298];
+    int nCount;                     // 0x298
 };
 
 struct Data140255130
 {
     char _unk0x00[0x1C];
     int nFlags;                     // 0x1C
-    char _unk0x20[0xB10];
-    int aBits[1];                   // 0xB30
+    char _unk0x20[0xAD0];
+    int aBits[1];                   // 0xAF0
 };
 
 struct Unit14020F2F0

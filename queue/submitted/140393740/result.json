@@ -1,0 +1,85 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140393740",
+ "target": "OBJECTS_OperateFunction_ArmorStand",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, Type, Coords"
+ ],
+ "functions_verified": [
+  "0x0000000140393740"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7e",
+   "callee": "0x00000001402E35F0",
+   "name": "Drop",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x78",
+   "callee": "0x00000001402E35F0",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  },
+  {
+   "at": "+0xb3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xd9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d5f5021ac82bddfe63c73617b7ae349d394aad4effd69567623563310e8ba81f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:55:34",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 OBJECTS_OperateFunction_ArmorStand: ours is 305 bytes, the original is 230 with 4 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction_ArmorStand: ou",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 OBJECTS_OperateFunction_ArmorStand: ours is 305 bytes, the original is 230 with 4 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction_ArmorStand: ou"
+  },
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 21:50:30",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but the local `version` is never used here: take it out",
+   "reason": "verifier (claude) sent it back: the bytes match, but the local `version` is never used here: take it out"
+  }
+ ]
+}
