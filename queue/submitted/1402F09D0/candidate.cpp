@@ -28,7 +28,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     int dwUnitId;                           // 0x008
-    char unk0x00C[0x38 - 0x0C];
+    char unk0x00C[0x38 - 0xC];
     union
     {
         D2DynamicPathStrc* pDynamicPath;    // 0x038
@@ -45,15 +45,15 @@ struct D2UnitStrc
 struct Target_140313930
 {
     int nId;                                // 0x000
-    char unk0x004[0x29C - 0x004];
-    int type;                               // 0x29C
-    int id;                                 // 0x2A0
+    char unk0x004[0x26C - 0x4];
+    int type;                               // 0x26C
+    int id;                                 // 0x270
     char unk0x2A4[4];
-    D2UnitStrc* unit;                       // 0x2A8
+    D2UnitStrc* unit;                       // 0x278
     char unk0x2B0[0x30];
-    D2GameStrc* pSession;                   // 0x2E0
-    char unk0x2E8[0x510 - 0x2E8];
-    unsigned int flags;                     // 0x510
+    D2GameStrc* pSession;                   // 0x2B0
+    char unk0x2E8[0x4E0 - 0x2B8];
+    unsigned int flags;                     // 0x4E0
 };
 
 struct StringRange_140313930
@@ -72,13 +72,13 @@ struct IEventSink_140313930
     virtual void Send(int nTarget, StringRange_140313930* pName);
 };
 extern char g_0000000141915830[];   // 0x0000000141915830
-void sub_00000001403147B0(Target_140313930* pTarget);   // 0x00000001403147B0
+void D2GAME_PACKETS_SendPacket(Target_140313930* pTarget);   // 0x00000001403147B0
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);   // 0x000000014032BC80
 
 struct Row_1402F0880
 {
     int nValue;                             // 0x00
-    char unk0x04[0x10 - 4];
+    char unk0x04[0x10 - 0x4];
 };
 extern Row_1402F0880 g_00000001419011A8[];   // 0x00000001419011A8
 int sub_000000014023A4B0(Unit* unit);   // 0x000000014023A4B0
@@ -106,7 +106,7 @@ inline void SendPacket(Target_140313930* pTarget, T& tPacket)
 {
     if (pTarget)
     {
-        sub_00000001403147B0(pTarget);
+        D2GAME_PACKETS_SendPacket(pTarget);
         StringRange_140313930 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket) };
         reinterpret_cast<IEventSink_140313930*>(g_0000000141915830)->Send(pTarget->nId, &tRange);
         return;

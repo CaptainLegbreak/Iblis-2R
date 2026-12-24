@@ -56,8 +56,8 @@ struct D2StatListStrc
 {
     char unk0x00[0x1C];
     int nFlags;                             // 0x01C
-    char unk0x20[0xB10];
-    unsigned int aStates[8];                // 0xB30
+    char unk0x20[0xAD0];
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -96,8 +96,8 @@ int sub_00000001402F1B50(void* pUnused, D2UnitStrc* pActor, D2UnitStrc* pTarget,
 
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {

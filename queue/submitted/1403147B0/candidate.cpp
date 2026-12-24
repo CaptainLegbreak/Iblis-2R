@@ -17,22 +17,22 @@ extern char g_0000000141915830[];   // 0x0000000141915830
 
 struct Session_1403147B0
 {
-    char pad0x00000[0x19050];
-    int nOverride;                          // 0x19050
+    char pad0x00000[0x17740];
+    int nOverride;                          // 0x17740
 };
 
 struct Target_140313930
 {
     int nId;                                // 0x000
-    char pad0x004[0x2DC];
-    Session_1403147B0* pSession;            // 0x2E0
+    char pad0x004[0x2AC];
+    Session_1403147B0* pSession;            // 0x2B0
     char pad0x2E8[0x3D8];
-    int nValue;                             // 0x6C0
-    int nSentValue;                         // 0x6C4
+    int nValue;                             // 0x690
+    int nSentValue;                         // 0x694
     char pad0x6C8[0x2D4];
-    int nLevel;                             // 0x99C
+    int nLevel;                             // 0x96C
     char pad0x9A0[0x04];
-    unsigned char nRank;                    // 0x9A4
+    unsigned char nRank;                    // 0x974
 };
 
 #pragma pack(push, 1)

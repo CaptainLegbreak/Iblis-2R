@@ -35,8 +35,8 @@ struct D2StatListStrc
 {
     char unk0x00[0x1C];
     int nFlags;                             // 0x01C
-    char unk0x20[0xB10];
-    unsigned int aStates[8];                // 0xB30
+    char unk0x20[0xAD0];
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -79,8 +79,8 @@ bool sub_00000001402D13C0(D2UnitStrc* pUnit, ItemPosition* pPosition, int* pItem
 
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {

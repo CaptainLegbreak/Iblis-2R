@@ -10,8 +10,8 @@ struct StatList
 {
     char unk0x000[0x1C];
     int flags;                              // 0x01C
-    char unk0x020[0xB30 - 0x020];
-    unsigned int StatFlags[6];              // 0xB30
+    char unk0x020[0xAF0 - 0x20];
+    unsigned int StatFlags[6];              // 0xAF0
 };
 
 struct D2UnitStrc
@@ -19,9 +19,9 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     int dwUnitId;                           // 0x008
-    char unk0x00C[0x88 - 0x00C];
+    char unk0x00C[0x88 - 0xC];
     StatList* stats;                        // 0x088
-    char unk0x090[0x158 - 0x090];
+    char unk0x090[0x158 - 0x90];
     D2UnitStrc* pListNext;                  // 0x158
     char unk0x160[0x1BD - 0x160];
     uint8_t nVersion;                       // 0x1BD
@@ -29,8 +29,8 @@ struct D2UnitStrc
 
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 
 struct D2DataTablesSlotStrc
@@ -43,15 +43,15 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 struct Target_140313930
 {
     int nId;                                // 0x000
-    char unk0x004[0x29C - 0x004];
-    int type;                               // 0x29C
-    int id;                                 // 0x2A0
+    char unk0x004[0x26C - 0x4];
+    int type;                               // 0x26C
+    int id;                                 // 0x270
     char unk0x2A4[4];
-    D2UnitStrc* unit;                       // 0x2A8
+    D2UnitStrc* unit;                       // 0x278
     char unk0x2B0[0x30];
-    D2GameStrc* pSession;                   // 0x2E0
-    char unk0x2E8[0x510 - 0x2E8];
-    unsigned int flags;                     // 0x510
+    D2GameStrc* pSession;                   // 0x2B0
+    char unk0x2E8[0x4E0 - 0x2B8];
+    unsigned int flags;                     // 0x4E0
 };
 
 struct StringRange_140313930
@@ -71,7 +71,7 @@ struct IEventSink_140313930
     virtual void Send(int nTarget, StringRange_140313930* pName);
 };
 extern char g_0000000141915830[];   // 0x0000000141915830
-void sub_00000001403147B0(Target_140313930* pTarget);   // 0x00000001403147B0
+void D2GAME_PACKETS_SendPacket(Target_140313930* pTarget);   // 0x00000001403147B0
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);   // 0x000000014032BC80
 D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);   // 0x000000014032BC10
 void sub_0000000140313450(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x0000000140313450
@@ -97,7 +97,7 @@ struct Packet_14030F4C0
 
 inline void SendRange(Target_140313930* pTarget, const StringRange_140313930& t)
 {
-    sub_00000001403147B0(pTarget);
+    D2GAME_PACKETS_SendPacket(pTarget);
     StringRange_140313930 tRange = t;
     reinterpret_cast<IEventSink_140313930*>(g_0000000141915830)->Send(pTarget->nId, &tRange);
 }

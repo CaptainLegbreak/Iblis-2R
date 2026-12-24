@@ -17,18 +17,18 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill;                // 0x08
     char _unk0x10[0x14 - 0x10];
     unsigned int nFlags;                   // 0x14
-    char _unk0x18[0x38 - 0x18];
-    int nSkillLevel;                        // 0x38
-    char _unk0x3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
-    char _unk0x48[0x4C - 0x48];
-    int bExcludeFromHighest;                // 0x4C
+    char _unk0x18[0x40 - 0x18];
+    int nSkillLevel;                        // 0x40
+    char _unk0x3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
+    char _unk0x48[0x54 - 0x50];
+    int bExcludeFromHighest;                // 0x54
 };
 
 struct D2SkillListStrc
 {
     D2SkillStrc* pFirstSkill;               // 0x00
-    char _unk0x08[0x18 - 0x08];
+    char _unk0x08[0x18 - 0x8];
     D2SkillStrc* pUsedSkill;                // 0x18
 };
 
@@ -37,7 +37,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
     unsigned int dwUnitId;                  // 0x08
-    char _unk0x0C[0xD8 - 0x0C];
+    char _unk0x0C[0xD8 - 0xC];
     D2GameStrc* pUnkD8;                      // 0xD8
     char _unk0xE0[0x100 - 0xE0];
     D2SkillListStrc* pSkills;               // 0x100
@@ -49,8 +49,8 @@ struct D2UnitStrc
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char _unk0x00[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 
 struct D2DataTablesSlotStrc
