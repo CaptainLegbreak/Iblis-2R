@@ -20,5 +20,16 @@
   "distance": 1006,
   "last_problem": "sub_0000000140344850: ours is 629 bytes, the original is 597",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:41:04Z",
+  "released": "2026-12-24 02:47:38Z",
+  "reason": "Byte-equal (597 bytes) with argument 2 of 0x1402E1A40 in the dropped table; source in docs/handoff/lane8osc/waiting/140344850.cpp. Submit once the entry is in.",
+  "compiles": 102,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): ItemPosition::ItemPosition, SUNIT_GetServerUnit, UNITS_SetUpdateFlag, SUNIT_SetUpdate, Keep, ITEMS_HasItems",
+  "best": true
  }
 ]
