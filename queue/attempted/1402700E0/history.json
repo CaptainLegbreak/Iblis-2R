@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:51:06Z",
+  "released": "2026-12-24 02:55:31Z",
+  "reason": "Complete bounded64 source/fixed10000 specialization; two faithful counter-width bodies identical548raw/534normalized vs539. All actual assertions/API slots retained; no exact.",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "ITEMS_CalculateAdditionalCostsForChargedSkills: ours is 548 bytes, the original is 539",
+  "best": true
+ }
+]
