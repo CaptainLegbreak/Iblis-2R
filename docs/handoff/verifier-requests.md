@@ -43,12 +43,6 @@ How it works:
   argument is its own fifth parameter, which it then never reads. The callee is not matched yet, so whether it writes r8 before reading it is
   unchecked. With the entry, one store around that call is still placed differently. (0x1400BDC60 arguments 3 to 5 are lane 24's line above;
   0x1400C2390 is the same 8 bytes from equal with it.)
-- 2026-12-24 05:40, 2r-l24p (lane 24), `argument`: 0x1400BDC60 arguments 3, 4 and 5 (r9, [rsp+20h], [rsp+28h]), for 0x1400C1EF0 and later 0x1400C1CD0, 0x1400C2390 and 0x1400C4BA0. The recorded definition
-  declares them (`pUnused4`, `pUnused5`, `nUnused6`) and never uses them; the body writes r9 before it reads it and of the stack arguments reads only [rsp+E0h], which is argument 6. All four calls,
-  0x1400C1D4D, 0x1400C210F, 0x1400C245F and 0x1400C4EDC, set rcx, rdx, r8 and [rsp+30h] and leave those three. No jump to it and no address of it in the code.
-- 2026-12-24 05:40, 2r-l24p, `argument`: 0x1402E1A40 argument 2 (r8), for 0x140344850 (597 bytes). The body (207 bytes, recorded) reads cl, edx and r9; its one use of r8 is a write (`mov r8, rax`, 0x1402E1AF8). It is
-  only in ltcg_proved_args.json today. All nine calls set ecx, edx and r9 and leave r8, each behind another call: 0x14016D802, 0x14016D849, 0x14028767A, 0x140288179, 0x14031F461, 0x14034490A, 0x140348BC8, 0x140381238,
-  0x14038124E. No jump to it and no address of it in the code.
 - 2026-12-24 02:54, 2r-l39k, `argument`: 0x1403F1C10 argument 3 (r9), for 0x1403F1DF0 (272 bytes, byte-equal with it; source in queue/attempted). The recorded definition declares the parameter and never reads it. Its one call, 0x1403F1EBC
   in 0x1403F1DF0, sets rcx, rdx, r8 and [rsp+20h] and leaves r9 from the call before (0x1402C1B20). No jump to it, no address of it in the code and no pointer to it.
 - 2026-12-24 02:54, 2r-l39k, `argument`: 0x1404156A0 arguments 3 and 4 (r9 and [rsp+20h] at the call), for 0x1403FB380 (599 bytes), 0x1403FC9C0 (625 bytes) and 0x1403C7680 (181 bytes). It is AIUTIL_ApplyTerrorCurseState
