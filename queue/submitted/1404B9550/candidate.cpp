@@ -72,7 +72,7 @@ struct D2LevelIdRecordStrc
 };
 int sub_0000000140413030(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413030
 bool sub_000000014037ABB0(D2UnitStrc* pUnit);   // 0x000000014037ABB0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 D2LevelIdRecordStrc* sub_00000001402E72C0(D2DrlgRoomStrc* data, int nX, int nY);   // 0x00000001402E72C0
 // iblis: differs the same object under the type this unit uses
 bool sub_00000001404B8BB0(D2GameStrc* pGame, D2UnitStrc* pMonster, D2UnitStrc* pOwner, int nMode, D2AiPetParamsStrc* pParams);   // 0x00000001404B8BB0
@@ -114,7 +114,7 @@ inline D2LevelIdRecordStrc* DRLG_GetLevelRecord(D2DrlgRoomStrc* data, int nX, in
 
 __forceinline int DUNGEON_GetLevelIdFromCoords(D2ActiveRoomStrc* pRoom, int nX, int nY)
 {
-    D2ActiveRoomStrc* pActiveRoom = sub_000000014029DA80(pRoom, nX, nY);
+    D2ActiveRoomStrc* pActiveRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, nX, nY);
     if (!pActiveRoom)
         return 0;
     D2LevelIdRecordStrc* pRecord = DRLG_GetLevelRecord(pActiveRoom->data, nX, nY);
