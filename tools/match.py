@@ -799,7 +799,7 @@ def run_build(va, src, img, log, build, copy=None):
             for o4, more in ((o2, []), (o3, recs3)):
                 if o4 is None or status != 'DIFF':
                     continue
-                o5, hnotes = homeslot.normalise(o4, o4.symbols[s2['idx']], img, int(va, 16))
+                o5, hnotes = homeslot.normalise(o4, o4.symbols[s2['idx']], img, int(va, 16), homeslot.argument_slots(src, int(va, 16)))
                 for o6, moved in ((o4, []), (o5, hnotes)):
                     if o6 is None or status != 'DIFF':
                         continue
