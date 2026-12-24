@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140834AF0",
+ "target": "sub_0000000140834AF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], Table_140834AF0::End, Span_140834AF0::begin, Span_140834AF0::end, Circular, view, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_view::begin, entt::W4entity::?$basic_view::end, ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@USource_140834AF0@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, USource_140834AF0::?$vector::operator[], try_get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UFirst_140834AF0::?$vector::operator[], try_get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, USecond_140834AF0::?$vector::operator[], as_const, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140834AF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e652116ef93141dbc3bbf38784bcd776b286ee2e0d52bf9e84aeaa98106aa3dc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:23:19",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 4,
+ "history": []
+}
