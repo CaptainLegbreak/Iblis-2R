@@ -92,6 +92,7 @@ int sub_000000014042CE20(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014
 // iblis: differs complete verified4784D0 uses same ordinary game/unit pointer prefixes and intresult; full twoformals retained.
 int sub_000000014042CC00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pMissile, int nSkillId, int nSkillLevel);   // 0x000000014042CC00
 void sub_000000014042CEE0(const D2SkillsTxt* pSkillsTxtRecord, D2UnitStrc* pUnit);   // 0x000000014042CEE0
+// iblis: differs the same parameters, under the types this unit uses
 
 int sub_000000014028D240(unsigned char nItemsTxtVersion, D2UnitStrc* pUnit, unsigned int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
 // iblis: differs actual source-known gameplay casterpointer and unsigned formula-bit representation; all five formals retained.
@@ -127,9 +128,9 @@ inline int CLIENTS_GetUnitY(const D2UnitStrc* pUnit)
 
 
 struct SkillList{char gap[0x18];D2SkillStrc* used;};
-struct Stats{char gap[0x1C];int flags;char gap20[0xB10];unsigned state;};
+struct Stats{char gap[0x1C];int flags;char gap20[0xAD0];unsigned state;};
 struct EventLocal{unsigned char type;char gap[0x37];EventLocal*next;};
-struct Tables{char gap[0x2D0];int stateCount;char gap2D4[0xE8C];int missileCount;};
+struct Tables{char gap[0x298];int stateCount;char gap2D4[0xE8C];int missileCount;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 inline int sub_00000001401B89A0_GetMissilesTxtCount(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].tables->missileCount;}

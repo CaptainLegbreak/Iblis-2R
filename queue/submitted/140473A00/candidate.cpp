@@ -9,10 +9,10 @@ struct D2SkillsTxt
 struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
-    char pad08[0x38 - 0x08];
-    int nSkillLevel;                        // 0x38
-    char pad3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
+    char pad08[0x40 - 0x8];
+    int nSkillLevel;                        // 0x40
+    char pad3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
 };
 
 struct Unit
@@ -23,8 +23,8 @@ struct Unit
 
 struct D2DataTablesStrc
 {
-    char pad00[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char pad00[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 
 struct D2DataTablesSlotStrc

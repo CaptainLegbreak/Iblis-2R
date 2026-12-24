@@ -59,13 +59,13 @@ int sub_000000014020FD60(D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x00000001
 int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAC50
 struct D2DataTablesStrc
 {
-    char unk0x000[0x310];
-    const unsigned int* pStateMask_310;     // 0x310
-    const unsigned int* pStateMask_318;     // 0x318
-    char unk0x320[0x410 - 0x320];
-    const unsigned int* pAiTable;     // 0x410
-    char unk0x418[0xF98 - 0x418];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    char unk0x000[0x2D8];
+    const unsigned int* pStateMask_310;     // 0x2D8
+    const unsigned int* pStateMask_318;     // 0x2E0
+    char unk0x320[0x3D8 - 0x2E8];
+    const unsigned int* pAiTable;     // 0x3D8
+    char unk0x418[0xF60 - 0x3E0];
+    int nMonStatsTxtRecordCount;            // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
