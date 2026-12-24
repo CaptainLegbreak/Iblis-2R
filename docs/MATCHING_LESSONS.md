@@ -4984,6 +4984,10 @@ return sub_14026E6D0(pItem) != 4
 - "Mark for update": `if (pUnit) { SetFlag(pUnit, 1); if (pUnit->dwUnitType == 0) SetFlag(pUnit, 2); }` where SetFlag tests the unit itself: gives `or dword [rdi+128h], 1` twice instead of one load.
   31 open functions have it.
 
+- An item helper **without** a null test loads the type into a register (`mov eax,[item]; cmp eax,4`), one with it compares in memory. Where the item was checked just before, use the first (0x140343CE0).
+- **Seven bytes of `nop` before a call that isn't in a loop** (0x140385BD0, 0x140385A00): a loop stood there and was removed. An empty loop at that place gives it back, labelled non-original.
+- Two places that must not share a slot with the packet, or must: a place shares it when it is declared in a block of its own after the last read of the packet (0x1403439C0).
+
 ## The search for the weapon in hand, inlined (0x140286D50 for component 5)
 
 (2r-8osc, 2026-12-23: 0x140280BD0, 0x1402826C0, 0x140289020; still open and with the same loop: 0x140113EF0, 0x140114350, 0x1400C12C0, 0x1400C4BA0, 0x14027FE50, 0x140573230.)
