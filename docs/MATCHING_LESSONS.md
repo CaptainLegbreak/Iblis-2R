@@ -5495,3 +5495,15 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **Two increments in the wrong order at the end of a copy loop**: swap them in the `for` (`++pDest, ++pFirst`) before looking further (0x140D3D710).
 - Open, and what is known: 0x1405BFA10 (the compiler goes over to an rbp frame from the 139th use of the frame on), 0x14080FB20 (a third argument handed on into a dropped argument of 0x14080C4E0), 0x1405BAE20 (rsi and rdi
   swapped; right as soon as the load factor is not worked out, or with four more uses of the node), 0x1407CD140 (all bytes equal, the unwind entries aren't), 0x140529F50 (registers of two inlined removals).
+
+### Unit fields read through the null-checked getter (2r-l36k, 2026-12-24)
+
+- **`cmp ecx, [mem]` where ours has `cmp [mem], ecx`, or a unit's id loaded earlier than ours** (the unit pointer is known
+  non-null there): read the field through the null-checked inline getter even so, `if (!pUnit) return -1; return
+  pUnit->dwUnitId;` (`UNITS_GetUnitId(p) == pPacket->nUnitId`, 0x14034E2B0; `const unsigned int nUnitId =
+  UNITS_GetUnitId(pUnit);` before the type store of a packet, 0x1403BA4B0). The getter's result counts as a computed
+  value, so the compiler keeps it in a register.
+- **Two event-reschedule loops** (0x140379610): the position+rate test as an induction variable of its own
+  (`int nNext = nPosition + nRate; if (nNext < nFrameCount) { long long nCurrent = nIndex; do { ... nNext += nRate;
+  ... } while (nNext < nFrameCount); }`), the frame index unsigned and widened with `static_cast<int>`, and an empty
+  loop at the top of the sequence branch.
