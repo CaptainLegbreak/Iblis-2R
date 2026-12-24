@@ -4857,6 +4857,27 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **Home-slot order fixed by a local copy of a parameter** (0x140402C60): `D2GameStrc* pLocalGame = pGame;` moved a
   local into rcx's home where the original has it. The target helper there is `path ? path->pTargetUnit : nullptr` with
   the `t == u` test outside, in its two uses.
+- **Second round on these helpers (2r-l39k, 2026-12-24): nine more EQUAL by writing D2MOO's MissMode.cpp body cleanly** on the early-return
+  getters instead of patching the released source (0x1403FAF40, 0x1403FB110, 0x1403FC530, 0x1403F5B00, 0x1403F3AD0, 0x1403F6ED0, 0x1403F4F90,
+  0x1403FD560, 0x1403F3960). What each still needed:
+  - `// iblis: std:c++17` settled a pure register rotation (r12/r15 for r15/r13) in 0x1403F3960. Try it on every missile unit that is
+    off only by registers; it costs one compile.
+  - **A thin inline wrapper that takes its numbers by `const int&`** around the create call makes the original's late copy
+    (`mov r12d,r9d` of a missile id read much earlier) and puts the cast id on the stack (0x1403FD560). By-value parameters gave neither.
+  - Cast id: class id and cast id getters both returning `int` with `-1` share one register for the -1 (0x1403F3960). `unsigned` in one of
+    them loads it twice. Saving and restoring it: `UNITS_GetCastId(p)`, `UNITS_SetCastId(p, n)` around the call, each with its null
+    test, not one `if (!p)` around both (keeps `mov rdx,<unit>` where the other form passes a zero).
+  - Position getters without `D2_ASSERT(pUnit)` where the original goes on using the missile with no null test (0x1403FD560); with
+    it where a folded test is needed (0x1403F4F90).
+  - `const short& n = pRecord->nHitSubMissile[0];` as a local reference sinks the `movsx` to its use (0x1403FC530).
+  - `mov eax,2; jmp` laid out after the `ret`: two separate `return sub_00000001403F17D0(...)` statements (0x1403F3AD0).
+  - A second `cmp type,3` after a null field pointer: the target getters return a pointer to the field, and the value getter tests that
+    pointer; one tests the type through `UNITS_GetUnitType(pUnit)`, the other directly (0x1403F6ED0).
+  - `UNITS_GetUnitType(pOwner), UNITS_GetUnitId(pOwner)` in the AllocState call (0x1403FB110).
+- **A dropped register argument in a call that also passes something on the stack still moves our code**, whatever value is passed: the
+  setup counts while the compiler schedules. Seven to ten bytes are left in 0x1403F1DF0 (callee 0x1403F1C10), 0x1403F8020 and 0x1403F7BD0
+  (0x1403EFEE0), 0x1403FB380 (0x1404156A0). All else in them is equal. tools/regargs.py on lane24-left-out refuses these ("takes a later
+  argument on the stack"), so they wait for a version of it that handles such calls; don't spend variants on them.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
