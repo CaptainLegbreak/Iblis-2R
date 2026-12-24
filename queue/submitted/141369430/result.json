@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141369430",
+ "target": "OnLocales::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_141537930::Iterator_141537930, Iterator_141537930::Iterator_141537930, ObjectValues::begin, ObjectValues::end, ValueIterator::ValueIterator, ValueIterator::ValueIterator, ValueIterator::operator++, ValueIterator::isEqual, ValueIterator::operator!=, ValueIterator::operator*, JsonValue_14136C180::type, JsonValue_14136C180::isArray, JsonValue_14136C180::isString, JsonValue_14136C180::asCString, JsonValue_14136C180::begin, JsonValue_14136C180::end, Texts::Texts, Texts::~Texts"
+ ],
+ "functions_verified": [
+  "0x0000000141369430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "dfedf3d3a6350992918d8527a53d6b309957ae9e8008fdcb9d45197ba7ade518",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:22:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
