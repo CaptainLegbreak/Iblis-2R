@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:48:56Z",
+  "released": "2026-12-24 09:00:27Z",
+  "reason": "7 off: where the kind is widened, and one register restore",
+  "compiles": 29,
+  "distance": 1001,
+  "last_problem": "sub_00000001403D0580+0x1b7: sub_00000001407D0100 is marked 0x1407d0100 but the original uses 0x145c84f3b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there fir",
+  "best": true
+ }
+]
