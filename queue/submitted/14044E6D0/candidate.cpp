@@ -43,11 +43,11 @@ struct D2MonsterDataStrc
 {
     char unk0x00[0x1A];
     unsigned short nTypeFlags;              // 0x1A
-    char unk0x1C[0x38 - 0x1C];
-    D2AiControlStrc* pAiControl;            // 0x38
-    struct D2PathInfoStrc* pPathInfo;         // 0x40
-    char unk0x48[0x70 - 0x48];
-    int nState;                             // 0x70
+    char unk0x1C[0x30 - 0x1C];
+    D2AiControlStrc* pAiControl;            // 0x30
+    struct D2PathInfoStrc* pPathInfo;         // 0x38
+    char unk0x40[0x68 - 0x40];
+    int nState;                             // 0x68
 };
 struct D2PathStrc
 {
@@ -124,8 +124,7 @@ struct D2AiTickParamStrc
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
-    char unk0x38[0x3C - 0x38];
-    unsigned char nDifficulty;              // 0x3C
+    unsigned char nDifficulty;              // 0x38
 };
 struct ModeChange
 {
@@ -141,23 +140,23 @@ struct ModeChange
 };
 struct SlotState_14038CB80;
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
 __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTargetUnit)
 {
     ModeChange tModeChange;
     sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTargetUnit;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
 void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
 int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
 // iblis: differs the third argument is the unit to walk to, passed whole in r8
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+int AITACTICS_UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
 inline void AITACTICS_UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY)
 {
-    UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
+    AITACTICS_UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
 }
 struct D2PathInfoStrc
 {
@@ -188,8 +187,8 @@ struct D2DataTablesStrc
 {
     char unk0x000[0x2D0];
     int nStates;                            // 0x2D0
-    char unk0x2D4[0xF98 - 0x2D4];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    char unk0x2D4[0xF60 - 0x2D4];
+    int nMonStatsTxtRecordCount;            // 0xF60
     char unk0xF9C[0x1500 - 0xF9C];
     int* pLimit_1500;                       // 0x1500
 };
@@ -294,7 +293,27 @@ int sub_00000001403B0540(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   //
 // iblis: differs the iterator hands every callback a third argument, which this one leaves unused
 int sub_00000001403B06D0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x00000001403B06D0
 // iblis: differs the iterator hands every callback a third argument, which this one leaves unused
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 struct Unit_140237D10;
 struct Link_140237D10;
 void sub_0000000140237D10(Unit_140237D10* pUnit, Link_140237D10* pTarget);   // 0x0000000140237D10
@@ -333,7 +352,7 @@ inline void ACT2Q1_OnRadamentActivated(D2GameStrc* pGame, D2UnitStrc* pUnit)
     if (pQuestData->fLastState < 3)
     {
         bStepped = true;
-        QUESTS_StateDebug(pQuestData, 3);
+        QUESTS_SetState_Inline(pQuestData, 3);
     }
     if (pQuestData->nState < 2)
     {
@@ -375,15 +394,16 @@ void sub_000000014044E6D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     D2_ASSERT(pUnit);
     D2AiFindArgsStrc tArgs;
-    // non-original, no code: an empty loop; it settles which registers the values around it get.
-    for (int nOnce = 1; nOnce; --nOnce) {}
     tArgs.pResult = nullptr;
     tArgs.pSecond = nullptr;
+    // non-original, no code: an empty loop; it settles which registers the values around it get.
+    for (int nOnce = 1; nOnce; --nOnce) {}
     tArgs.nMaxDistance = pMonStatsTxt->wAiParam[4][nDifficulty] * pMonStatsTxt->wAiParam[4][nDifficulty];
     tArgs.nCount = 0;
     tArgs.nLife = 0;
     tArgs.bAnyUndead = false;
     tArgs.bBosses = false;
+    
     if (pUnit->dwClassId == MONSTERS_ValidateMonsterId(pGame->nVersion, 229))
     {
         ACT2Q1_OnRadamentActivated(pGame, pUnit);
@@ -393,6 +413,7 @@ void sub_000000014044E6D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
             tArgs.bBosses = true;
     }
     sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_000000014044E420, 1);
+    
     D2UnitStrc* pActionTarget = tArgs.pSecond;
     if (pMonStatsTxt->nSkill[1] >= 0 && pActionTarget && AI_RollPercentage(pUnit) < pMonStatsTxt->wAiParam[2][nDifficulty])
     {
