@@ -108,6 +108,7 @@ inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
 
 inline int* MISSILE_GetTargetYPointer(D2UnitStrc* pUnit)
 {
+    // non-original: an empty loop that leaves no code; it keeps the missile data's register apart from that of the X reader's copy.
     for (int nOnce = 1; nOnce; --nOnce) {}
     if (!pUnit || pUnit->dwUnitType != 3)
         return nullptr;
