@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014048F480",
+ "target": "sub_000000014048F480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, AITACTICS_ChangeModeAndTargetUnit, UNITS_GetXPosition, UNITS_GetYPosition, EVENT_DeleteEvents, MONSTERS_GetAiControl, AIGENERAL_GetMinionOwner, MONSTERS_GetPathInfo, AITACTICS_SetSteps"
+ ],
+ "functions_verified": [
+  "0x000000014048F480"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x39c",
+   "callee": "0x00000001404B10C0",
+   "name": "sub_00000001404B10C0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ee703b40b2b67b39e2e2a6aea7cdc792a9a851158761096eeb87c3f2ef01258e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:46:22",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": []
+}

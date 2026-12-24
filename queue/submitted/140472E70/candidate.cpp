@@ -24,7 +24,7 @@ struct D2DynamicPathStrc
     char unk0x08[0x18];
     D2ActiveRoomStrc* pRoom;                // 0x20
     char unk0x28[0x34];
-    int nCollisionPattern;                  // 0x5C
+    int nMode;                  // 0x5C
     char unk0x60[0x10];
     D2UnitStrc* pTargetUnit;                // 0x70
 };
@@ -98,10 +98,10 @@ struct D2UnitStrc
     char unk0x130[0x18];
     UnitEvent* pLinkedUnits;                // 0x148
     char unk0x150[0x28];
-    int nCachedType;                        // 0x178
-    int nCachedClassId;                     // 0x17C
-    int nSizeX;                             // 0x180
-    int nSizeY;                             // 0x184
+    int cachedType;                        // 0x178
+    int cachedKind;                     // 0x17C
+    int width;                             // 0x180
+    int height;                             // 0x184
     char unk0x188[0x35];
     unsigned char nItemsTxtVersion;         // 0x1BD
 };
@@ -146,25 +146,27 @@ __forceinline int UNITS_GetYPosition(D2UnitStrc* pUnit)
 struct Record_1401B7560
 {
     char unk0x00[0x84];
-    int dwAuraRangeCalc;                    // 0x84
+    int auraRange;                    // 0x84
 };
 struct Coord
 {
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
+    int x;                                 // 0x00
+    int y;                                 // 0x04
 };
 struct Object_1402019A0;
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
-int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
-int sub_000000014027E550(D2UnitStrc* pUnit);   // 0x000000014027E550
-int sub_000000014027E600(D2UnitStrc* pUnit);   // 0x000000014027E600
-D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
-int sub_00000001402ABEC0(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMode, int nMask);   // 0x00000001402ABEC0
-int sub_00000001402ABF60(D2ActiveRoomStrc* pRoom, unsigned short nFromX, unsigned short nFromY, unsigned short* pToX, unsigned short* pToY, int nPattern, unsigned int nMask);   // 0x00000001402ABF60
-D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);   // 0x00000001402ACDB0
-int sub_00000001402AD3C0(D2ActiveRoomStrc* pRoom, const Coord* pFrom, const Coord* pTo, unsigned int nMask);   // 0x00000001402AD3C0
-int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
-int sub_00000001402CAF80(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001402CAF80
+__declspec(noalias) Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+__declspec(noalias) int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x000000014026CF30
+__declspec(noalias) int sub_000000014027E550(D2UnitStrc* pUnit);   // 0x000000014027E550
+__declspec(noalias) int sub_000000014027E600(D2UnitStrc* pUnit);   // 0x000000014027E600
+__declspec(noalias) D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int x, int y);   // 0x000000014029DA80
+__declspec(noalias) int sub_00000001402ABEC0(D2ActiveRoomStrc* pRoom, int x, int y, int nMode, int nMask);   // 0x00000001402ABEC0
+__declspec(noalias) int sub_00000001402ABF60(D2ActiveRoomStrc* pRoom, unsigned short nFromX, unsigned short nFromY, unsigned short* pToX, unsigned short* pToY, int nPattern, unsigned int nMask);   // 0x00000001402ABF60
+__declspec(noalias) D2ActiveRoomStrc* FreeCoordinatesImpl(D2ActiveRoomStrc* pRoom, Coord* pCoord, Coord* pOut, int nSize, unsigned int nMask, unsigned int nMask2, int nAdjacent, int nTries, int nArg9);   // 0x00000001402ACDB0
+struct Point;
+__declspec(noalias)int sub_00000001402AD3C0(D2ActiveRoomStrc* pRoom, Point const* pFrom, Point const* pTo, unsigned int nMask);   // 0x00000001402AD3C0
+__declspec(noalias) int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x00000001402C1610
+struct Unit_1402CAF80;
+__declspec(noalias)int sub_00000001402CAF80(Unit_1402CAF80* pUnit, int x, int y);   // 0x00000001402CAF80
 
 __forceinline D2ActiveRoomStrc* UNITS_GetPathRoom(D2UnitStrc* pUnit)
 {
@@ -183,14 +185,14 @@ __forceinline D2ActiveRoomStrc* UNITS_GetPathRoom(D2UnitStrc* pUnit)
 
 inline int UNITS_GetUnitSizeX(D2UnitStrc* pUnit)
 {
-    if (pUnit->nCachedType != pUnit->dwUnitType || pUnit->nCachedClassId != pUnit->dwClassId)
+    if (pUnit->cachedType != pUnit->dwUnitType || pUnit->cachedKind != pUnit->dwClassId)
     {
-        pUnit->nCachedType = pUnit->dwUnitType;
-        pUnit->nCachedClassId = pUnit->dwClassId;
-        pUnit->nSizeX = sub_000000014027E550(pUnit);
-        pUnit->nSizeY = sub_000000014027E600(pUnit);
+        pUnit->cachedType = pUnit->dwUnitType;
+        pUnit->cachedKind = pUnit->dwClassId;
+        pUnit->width = sub_000000014027E550(pUnit);
+        pUnit->height = sub_000000014027E600(pUnit);
     }
-    return pUnit->nSizeX;
+    return pUnit->width;
 }
 
 __forceinline D2DynamicPathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
@@ -201,13 +203,13 @@ __forceinline D2DynamicPathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
 
 inline int COLLISION_CheckLine(D2ActiveRoomStrc* pRoom, const Coord& tFrom, Coord tTo, unsigned int nMask)
 {
-    return sub_00000001402AD3C0(pRoom, &tFrom, &tTo, nMask);
+    return sub_00000001402AD3C0(pRoom, reinterpret_cast<Point const*>(&tFrom), reinterpret_cast<Point const*>(&tTo), nMask);
 }
 
-inline bool COLLISION_CanWalk(D2UnitStrc* pUnit, D2DynamicPathStrc* pPath, int nFromX, int nFromY, int nX, int nY)
+inline bool COLLISION_CanWalk(D2UnitStrc* pUnit, D2DynamicPathStrc* pPath, int nFromX, int nFromY, int x, int y)
 {
-    unsigned short nToX = static_cast<unsigned short>(nX);
-    unsigned short nToY = static_cast<unsigned short>(nY);
+    unsigned short nToX = static_cast<unsigned short>(x);
+    unsigned short nToY = static_cast<unsigned short>(y);
     const int nPattern = PATH_GetUnitCollisionPattern(pUnit);
     return sub_00000001402ABF60(pPath->pRoom, nFromX, nFromY, &nToX, &nToY, nPattern, 0) != 0;
 }
@@ -228,8 +230,8 @@ int sub_0000000140472E70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         return 0;
     const int nUnitX = UNITS_GetXPosition(pUnit);
     const int nUnitY = UNITS_GetYPosition(pUnit);
-    const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->dwAuraRangeCalc, nSkillId, nSkillLevel);
-    int nDistance = sub_00000001402CAF80(pUnit, *pX, *pY);
+    const int nRange = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pSkillsTxt->auraRange, nSkillId, nSkillLevel);
+    int nDistance = sub_00000001402CAF80(reinterpret_cast<Unit_1402CAF80*>(pUnit), *pX, *pY);
     nDistance = nDistance > 1 ? nDistance : 1;
     if (nDistance > nRange)
     {
@@ -238,38 +240,38 @@ int sub_0000000140472E70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         *pX = nDeltaX / nDistance + nUnitX;
         *pY = nDeltaY / nDistance + nUnitY;
     }
-    int nX = *pX;
-    int nY = *pY;
-    const int nSideX = D2_Clamp(nY - nUnitY, -2, 2);
-    const int nSideY = D2_Clamp(nUnitX - nX, -2, 2);
-    Coord tCoord = { nX, nY };
+    int x = *pX;
+    int y = *pY;
+    const int nSideX = D2_Clamp(y - nUnitY, -2, 2);
+    const int nSideY = D2_Clamp(nUnitX - x, -2, 2);
+    Coord tCoord = { x, y };
     int nTries = 3;
     do
     {
-        D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetPathRoom(pUnit), nX, nY);
+        D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(UNITS_GetPathRoom(pUnit), x, y);
         pRoom = FreeCoordinatesImpl(pRoom, &tCoord, nullptr, UNITS_GetUnitSizeX(pUnit), 0x1C09, 0x1C09, 1, 50, 1);
-        nY = tCoord.nY;
-        nX = tCoord.nX;
-        if (pRoom && !sub_00000001402ABEC0(pRoom, nX, nY, UNITS_GetPath(pUnit)->nCollisionPattern, 0x1C09) && !COLLISION_CheckLine(pRoom, Coord{ nUnitX, nUnitY }, tCoord, 0x804) && sub_00000001402CAF80(pUnit, nX, nY) <= nRange && COLLISION_CanWalk(pUnit, UNITS_GetPath(pUnit), nUnitX, nUnitY, nX, nY))
+        y = tCoord.y;
+        x = tCoord.x;
+        if (pRoom && !sub_00000001402ABEC0(pRoom, x, y, UNITS_GetPath(pUnit)->nMode, 0x1C09) && !COLLISION_CheckLine(pRoom, Coord{ nUnitX, nUnitY }, tCoord, 0x804) && sub_00000001402CAF80(reinterpret_cast<Unit_1402CAF80*>(pUnit), x, y) <= nRange && COLLISION_CanWalk(pUnit, UNITS_GetPath(pUnit), nUnitX, nUnitY, x, y))
         {
-            *pX = nX;
-            *pY = nY;
+            *pX = x;
+            *pY = y;
             return 1;
         }
         --nTries;
         if (nTries == 2)
         {
-            nX = *pX + nSideX;
-            nY = *pY + nSideY;
-            tCoord.nX = nX;
-            tCoord.nY = nY;
+            x = *pX + nSideX;
+            y = *pY + nSideY;
+            tCoord.x = x;
+            tCoord.y = y;
         }
         else if (nTries == 1)
         {
-            nX = *pX - nSideX;
-            nY = *pY - nSideY;
-            tCoord.nX = nX;
-            tCoord.nY = nY;
+            x = *pX - nSideX;
+            y = *pY - nSideY;
+            tCoord.x = x;
+            tCoord.y = y;
         }
     } while (nTries);
     return 0;
