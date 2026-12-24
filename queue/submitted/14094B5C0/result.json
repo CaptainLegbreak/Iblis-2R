@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014094B5C0",
+ "target": "sub_000000014094B5C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Item_14094B5C0::Item_14094B5C0"
+ ],
+ "functions_verified": [
+  "0x000000014094B5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5b0d534ac0056610f9d13c2205b34afad6ffcfea1a7592578f8ae73d724fbfc5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:44:12",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:54:49",
+   "released": "2026-12-14 08:57:04",
+   "reason": "array resize: same size and flow; 21 bytes are an esi/edi swap between the old size and the new size (plus rax/rcx for the index); local order, no local, inline reserve/construct helpers and const did not move it",
+   "compiles": 12,
+   "distance": 21,
+   "last_problem": "sub_000000014094B5C0: 21 byte(s) differ, first at +0x11: ours 79 08 4c 8b f1 8b f2 3b / original 71 08 4c 8b f1 8b fa 3b",
+   "best": true
+  }
+ ]
+}
