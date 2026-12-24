@@ -1,0 +1,21 @@
+extern "C" void*memset(void*,int,unsigned long long);
+struct D2UnitStrc;struct Unit;struct Unit_140076480;struct Room_140076480;
+struct Point{int x,y;};struct Path{unsigned short pad0,x,pad4,y;};struct StaticPath{char pad[0x10];Point point;};
+struct D2UnitStrc{int type;char pad4[0x34];union{Path*path;StaticPath*fixed;};};
+struct D2MissileStrc{unsigned flags;D2UnitStrc*owner;D2UnitStrc*origin;D2UnitStrc*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;char payload48[0x20];int castId;char payload6C[4];int initializer,initArg,input9;char payload7C[0x1C];};
+static_assert(sizeof(D2MissileStrc)==0x98,"full actual descriptor");
+void*sub_00000001401316E0(D2MissileStrc*,int); // 0x00000001401316E0
+bool sub_0000000140284900(D2UnitStrc*); // 0x0000000140284900
+Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x0000000140076480
+int sub_00000001401B7730(Unit*,int*,int*); // 0x00000001401B7730
+bool ResolveProjectileAim(D2UnitStrc*,D2UnitStrc*,int,int,int*,int*); // 0x00000001402DC430
+inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed->point.x;default:if(u->path)return u->path->x;return 0;}}
+inline int Y(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed->point.y;default:if(u->path)return u->path->y;return 0;}}
+// Complete primary Skills.cpp604..640 FireMissileAtTarget; nine current inputs independently corroborated by full owned1BA2A0 caller (explicitcastId fifth). Same ordinary predictiveaim modernextension fullysource-correlated by independently exact1B7840 and3AF750; API staysOPAQUE, no childbody/parity/clobber claim.
+// 0x00000001401B7CE0
+D2UnitStrc*SKILLS_FireMissileAtTarget(int missile,D2UnitStrc*u,int skill,int level,int castId,int offsetX,int offsetY,int targetX,int targetY){
+ D2MissileStrc params;memset(&params,0,sizeof params);params.flags=0x21;params.owner=u;params.x=(int)((unsigned)X(u)+(unsigned)offsetX);params.y=(int)((unsigned)Y(u)+(unsigned)offsetY);params.skill=skill;params.level=level;params.castId=castId;params.missile=missile;
+ if(targetX&&targetY){params.targetX=targetX;params.targetY=targetY;}
+ else{bool aimed=false;if(sub_0000000140284900(u)){auto target=reinterpret_cast<D2UnitStrc*>(sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)));if(target)aimed=ResolveProjectileAim(u,target,params.missile,params.level,&params.targetX,&params.targetY);}if(!aimed&&!sub_00000001401B7730(reinterpret_cast<Unit*>(u),&params.targetX,&params.targetY))return nullptr;}
+ if(!params.targetX||!params.targetY)return nullptr;return reinterpret_cast<D2UnitStrc*>(sub_00000001401316E0(&params,0));
+}
