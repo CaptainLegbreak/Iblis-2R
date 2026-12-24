@@ -66,7 +66,8 @@ struct Less
 {
     char cUnused;                           // 0x00, passed along and never read
 };
-void sub_00000001408D4BB0(Reference* pFirst, long long nHole, long long nCount, Reference&& tValue, Less tLess);   // 0x00000001408D4BB0
+// noalias (non-original): the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) void sub_00000001408D4BB0(Reference* pFirst, long long nHole, long long nCount, Reference&& tValue, Less tLess);   // 0x00000001408D4BB0
 // iblis: differs the same function under this sort's names for its entry and its comparison
 template<class T, class L> __forceinline void MakeHeap(T* pFirst, T* pLast, L tLess)
 {

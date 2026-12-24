@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141373A00",
+ "target": "Service_141373A00::~Service_141373A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_141373A00::~Value_141373A00, ??_GValue_141373A00@@QEAAPEAXI@Z, Iterator_141373A00::Iterator_141373A00, Iterator_141373A00::operator*, Iterator_141373A00::operator!=, Iterator_141373A00::operator++, Iterator_141373A00::NextBucket, Map_141373A00::~Map_141373A00, Map_141373A00::begin, Map_141373A00::end, Map_141373A00::Clear, Array_141373A00::~Array_141373A00, Text_141373A00::~Text_141373A00, MessageBase_141373A00::~MessageBase_141373A00, Ints_141373A00::~Ints_141373A00, Message_141373A00::~Message_141373A00, Table3_141373A00::~Table3_141373A00, Table4_141373A00::~Table4_141373A00, Table2_141373A00::~Table2_141373A00, Table1_141373A00::~Table1_141373A00, Listener_141373A00::~Listener_141373A00, Observer_141373A00::~Observer_141373A00, Part_141373A00::~Part_141373A00, Base_141373A00::~Base_141373A00"
+ ],
+ "functions_verified": [
+  "0x0000000141373A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "47409ba7a588fecfe1fac65e9d742ef33c78f33cd0088ec59fd759279942dc75",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:33:40",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": []
+}

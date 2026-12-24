@@ -59,6 +59,7 @@ struct Iterator_140330BB0
     __forceinline Iterator_140330BB0(Node* pNode_, Node** ppBucket_, Node** ppEnd_) : pNode(pNode_), ppBucket(ppBucket_), ppEnd(ppEnd_) {}
     __forceinline void Skip()
     {
+        for (int nOnce = 1; nOnce; --nOnce) {}   // non-original, no code: an empty loop, it only settles registers or operand order (ordinary forms were tried first)
         if (!pNode)
         {
             for (++ppBucket; ppBucket < ppEnd; ++ppBucket)

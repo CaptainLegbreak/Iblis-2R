@@ -151,7 +151,8 @@ struct NodeIterator
 // The request's headers by name.
 struct Headers
 {
-    NodeIterator Find(const String& tKey) const;   // 0x00000001414F8C80
+    // noalias (non-original): the link had this function's body and knew that it changes nothing the caller reads
+    __declspec(noalias) NodeIterator Find(const String& tKey) const;   // 0x00000001414F8C80
 };
 // The parts of the body.
 struct Parts

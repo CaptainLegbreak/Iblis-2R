@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408D4690",
+ "target": "sub_00000001408D4690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, Put, Return, Reference::Reference, Reference::~Reference, Reference::operator=, ??_GReference@@QEAAPEAXI@Z, MakeHeap, SortHeap, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408D4690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6fdf0de028c7f569dbc5dd19e0a8fe0367bc5a28f64da725e64aeb12c963f96a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:33:41",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:39:50Z",
+   "released": "2026-12-23 22:22:24Z",
+   "reason": "original reloads the reference from its slot for each use in the release and saves an unused rbx; ours keeps it in rdi/rbx",
+   "compiles": 408,
+   "distance": 1002,
+   "last_problem": "sub_00000001408D4690: ours is 510 bytes, the original is 508",
+   "best": true
+  }
+ ]
+}
