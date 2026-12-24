@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F8900",
+ "target": "Service_1412F8900::sub_00000001412F8900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Message_1412F8900::Message_1412F8900, Message_1412F8900::~Message_1412F8900, Guard_1412F8900::Guard_1412F8900, Guard_1412F8900::~Guard_1412F8900, HashKey_1412F8900, Service_1412F8900::Find"
+ ],
+ "functions_verified": [
+  "0x00000001412F8900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x20 -> +0x10; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "65cc453a992c446e690a13b4a8a57fb8bf958182f52a45616fc38c295245a893",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:08:13",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Service_1412F8900::sub_00000001412F8900: ours is 423 bytes, the original is 434 bodies not compared (no marker and not used by the target): Payload_1412F4B00::P",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Service_1412F8900::sub_00000001412F8900: ours is 423 bytes, the original is 434 bodies not compared (no marker and not used by the target): Payload_1412F4B00::P"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:09:00"
+}
