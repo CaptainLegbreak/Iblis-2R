@@ -1,10 +1,10 @@
 {
- "status": "EQUAL",
- "va": "0x0000000140054820",
- "target": "sub_0000000140054820",
+ "status": "MATCHED",
+ "va": "0x0000000141547900",
+ "target": "sub_0000000141547900",
  "problems": [],
  "functions_verified": [
-  "0x0000000140054820"
+  "0x0000000141547900"
  ],
  "restored": [],
  "ltcg": [],
@@ -13,16 +13,18 @@
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "83b3b0bf62d989431b0e82b3f3d7c64ed94d55771d02173fec46963bbb0307e4",
+ "source_sha256": "3730f01e310f7e13eae73544c8bdb2f22ad8c45ec5c4b9871f56e9e73bd51216",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
  "tls": null,
  "tls_unneeded": null,
- "time": "2026-12-24 01:38:27",
+ "time": "2026-12-24 01:38:22",
  "contributor": "claude",
  "chat": "2r-9zy1",
  "attempts": 1,
- "history": []
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 01:46:51"
 }
