@@ -42,14 +42,29 @@ struct D2QuestDataStrc
 
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void sub_0000000140365F90(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
+void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, uint16_t nNpcId, int nStartIndex);   // 0x0000000140365F90
 
 static const int gnQuestStateMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
 
+// 0x000000014165ABB0
+const unsigned int g_dwBitMasks[32] =
+{
+    0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80,
+    0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000,
+    0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000, 0x800000,
+    0x1000000, 0x2000000, 0x4000000, 0x8000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
+};
+
+inline int BITMANIP_GetBitState(const unsigned char* pBuffer, int nBit)
+{
+    pBuffer += nBit >> 3;
+    return *pBuffer & g_dwBitMasks[nBit & 7];
+}
+
 inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
-    const int nBit = nQuest * 16 + nState;
-    return (pQuestFlags->pBuffer[nBit >> 3] & gnQuestStateMasks[nBit & 7]) != 0;
+    D2_ASSERT(pQuestFlags);
+    return BITMANIP_GetBitState(pQuestFlags->pBuffer, static_cast<long long>(16 * nQuest) + nState) != 0;
 }
 
 inline int UNITS_GetClassId(D2UnitStrc* pUnit)
@@ -67,8 +82,8 @@ void sub_0000000140386840(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
 {
     D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestData->pGame, pQuestArg->pPlayer);
     const int nQuest = pQuestData->nQuest;
-    D2_ASSERT(pQuestFlags);
     const int bState0 = QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0);
+    const int bState13 = QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 13);
     const int nNpcId = UNITS_GetClassId(pQuestArg->pTarget);
 
     int nIndex;
@@ -82,7 +97,7 @@ void sub_0000000140386840(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     {
         if (bState0)
             return;
-        if (pQuestData->nInitNo >= 4 && !QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 13))
+        if (pQuestData->nInitNo >= 4 && !bState13)
             return;
         if (!pQuestData->bNotIntro)
             return;
@@ -90,5 +105,5 @@ void sub_0000000140386840(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         if (nIndex == -1 || (unsigned int)nIndex >= 8)
             return;
     }
-    sub_0000000140365F90(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
+    QUESTS_InitScrollTextChain(pQuestData, pQuestArg->pTextControl, nNpcId, nIndex);
 }
