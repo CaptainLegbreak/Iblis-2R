@@ -1,0 +1,9 @@
+[
+ {
+  "time": "2026-12-24 00:22:49",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): Version, GetTables, StateBits, CheckState, AnimationFrame"
+ }
+]
