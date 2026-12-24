@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-23 20:12:07Z",
+  "released": "2026-12-24 02:14:31Z",
+  "reason": "only the size argument is left: the original keeps it as a dword at [rsp+50h] and adds the start pointer from a qword load; a 64-bit parameter gives the order with a qword slot, an int one the slot with the other order (NOTES.md)",
+  "compiles": 3,
+  "distance": 1044,
+  "last_problem": "sub_0000000140314860: ours is 1773 bytes, the original is 1729",
+  "best": true
+ }
+]
