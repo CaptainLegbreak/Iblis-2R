@@ -622,7 +622,7 @@ class BillingState : public ::google::protobuf::Message {
   inline void clear_benefactor();
   static const int kBenefactorFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::BenefactorState& benefactor() const;
-  inline ::bgs::protocol::session::v2::client::BenefactorState* mutable_benefactor();   // 0x000000014127B470
+  ::bgs::protocol::session::v2::client::BenefactorState* mutable_benefactor();   // 0x000000014127B470
   inline ::bgs::protocol::session::v2::client::BenefactorState* release_benefactor();
   inline void set_allocated_benefactor(::bgs::protocol::session::v2::client::BenefactorState* benefactor);
 
@@ -852,7 +852,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_session_id();
   static const int kSessionIdFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::SessionId& session_id() const;
-  inline ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();   // 0x000000014127B500
+  ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();   // 0x000000014127B500
   inline ::bgs::protocol::session::v2::client::SessionId* release_session_id();
   inline void set_allocated_session_id(::bgs::protocol::session::v2::client::SessionId* session_id);
 
@@ -868,7 +868,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_billing();
   static const int kBillingFieldNumber = 3;
   inline const ::bgs::protocol::session::v2::client::BillingState& billing() const;
-  inline ::bgs::protocol::session::v2::client::BillingState* mutable_billing();   // 0x000000014127B5B0
+  ::bgs::protocol::session::v2::client::BillingState* mutable_billing();   // 0x000000014127B5B0
   inline ::bgs::protocol::session::v2::client::BillingState* release_billing();
   inline void set_allocated_billing(::bgs::protocol::session::v2::client::BillingState* billing);
 
@@ -877,7 +877,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_constraint();
   static const int kConstraintFieldNumber = 4;
   inline const ::bgs::protocol::session::v2::client::SessionConstraint& constraint() const;
-  inline ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();   // 0x000000014127B640
+  ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();   // 0x000000014127B640
   inline ::bgs::protocol::session::v2::client::SessionConstraint* release_constraint();
   inline void set_allocated_constraint(::bgs::protocol::session::v2::client::SessionConstraint* constraint);
 
@@ -1074,7 +1074,7 @@ class BenefactorState : public ::google::protobuf::Message {
   inline void clear_benefactor_id();
   static const int kBenefactorIdFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::BenefactorId& benefactor_id() const;
-  inline ::bgs::protocol::session::v2::client::BenefactorId* mutable_benefactor_id();   // 0x000000014127B6D0
+  ::bgs::protocol::session::v2::client::BenefactorId* mutable_benefactor_id();   // 0x000000014127B6D0
   inline ::bgs::protocol::session::v2::client::BenefactorId* release_benefactor_id();
   inline void set_allocated_benefactor_id(::bgs::protocol::session::v2::client::BenefactorId* benefactor_id);
 

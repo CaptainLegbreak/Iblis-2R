@@ -477,7 +477,7 @@ class BlockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::BlockPlayerOptions& options() const;
-  inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();   // 0x00000001410F7FE0
+  ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();   // 0x00000001410F7FE0
   inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::BlockPlayerOptions* options);
 
@@ -558,7 +558,7 @@ class UnblockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions& options() const;
-  inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();   // 0x00000001410F8070
+  ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();   // 0x00000001410F8070
   inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* options);
 

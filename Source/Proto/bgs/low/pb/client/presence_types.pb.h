@@ -335,7 +335,7 @@ class Field : public ::google::protobuf::Message {
   inline void clear_key();
   static const int kKeyFieldNumber = 1;
   inline const ::bgs::protocol::presence::v1::FieldKey& key() const;
-  inline ::bgs::protocol::presence::v1::FieldKey* mutable_key();   // 0x0000000140C0C3E0
+  ::bgs::protocol::presence::v1::FieldKey* mutable_key();   // 0x0000000140C0C3E0
   inline ::bgs::protocol::presence::v1::FieldKey* release_key();
   inline void set_allocated_key(::bgs::protocol::presence::v1::FieldKey* key);
 
@@ -344,7 +344,7 @@ class Field : public ::google::protobuf::Message {
   inline void clear_value();
   static const int kValueFieldNumber = 2;
   inline const ::bgs::protocol::Variant& value() const;
-  inline ::bgs::protocol::Variant* mutable_value();   // 0x0000000140C0C470
+  ::bgs::protocol::Variant* mutable_value();   // 0x0000000140C0C470
   inline ::bgs::protocol::Variant* release_value();
   inline void set_allocated_value(::bgs::protocol::Variant* value);
 
@@ -452,7 +452,7 @@ class FieldOperation : public ::google::protobuf::Message {
   inline void clear_field();
   static const int kFieldFieldNumber = 1;
   inline const ::bgs::protocol::presence::v1::Field& field() const;
-  inline ::bgs::protocol::presence::v1::Field* mutable_field();   // 0x00000001410ED3D0
+  ::bgs::protocol::presence::v1::Field* mutable_field();   // 0x00000001410ED3D0
   inline ::bgs::protocol::presence::v1::Field* release_field();
   inline void set_allocated_field(::bgs::protocol::presence::v1::Field* field);
 
@@ -543,7 +543,7 @@ class PresenceState : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -637,7 +637,7 @@ class ChannelState : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 

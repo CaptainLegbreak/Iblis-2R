@@ -600,7 +600,7 @@ class GetFriendsRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 1;
   inline const ::bgs::protocol::friends::v2::client::GetFriendsOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::GetFriendsOptions* mutable_options();   // 0x000000014123AE10
+  ::bgs::protocol::friends::v2::client::GetFriendsOptions* mutable_options();   // 0x000000014123AE10
   inline ::bgs::protocol::friends::v2::client::GetFriendsOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::GetFriendsOptions* options);
 
@@ -1122,7 +1122,7 @@ class SendInvitationRequest : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 1;
   inline const ::bgs::protocol::friends::v2::client::SendInvitationTarget& target() const;
-  inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* mutable_target();   // 0x00000001411110E0
+  ::bgs::protocol::friends::v2::client::SendInvitationTarget* mutable_target();   // 0x00000001411110E0
   inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* release_target();
   inline void set_allocated_target(::bgs::protocol::friends::v2::client::SendInvitationTarget* target);
 
@@ -1131,7 +1131,7 @@ class SendInvitationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::SendInvitationOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* mutable_options();   // 0x00000001411111A0
+  ::bgs::protocol::friends::v2::client::SendInvitationOptions* mutable_options();   // 0x00000001411111A0
   inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::SendInvitationOptions* options);
 
@@ -1370,7 +1370,7 @@ class AcceptInvitationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::AcceptInvitationOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* mutable_options();   // 0x000000014123AEA0
+  ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* mutable_options();   // 0x000000014123AEA0
   inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::AcceptInvitationOptions* options);
 
@@ -1619,7 +1619,7 @@ class UpdateFriendStateRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* mutable_options();   // 0x0000000141111230
+  ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* mutable_options();   // 0x0000000141111230
   inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* options);
 

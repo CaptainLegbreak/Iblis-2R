@@ -228,7 +228,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -237,7 +237,7 @@ class SettingsUpdated : public ::google::protobuf::Message {
   inline void clear_setting_option();
   static const int kSettingOptionFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption& setting_option() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* mutable_setting_option();   // 0x0000000140064EF0
+  ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* mutable_setting_option();   // 0x0000000140064EF0
   inline ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* release_setting_option();
   inline void set_allocated_setting_option(::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* setting_option);
 

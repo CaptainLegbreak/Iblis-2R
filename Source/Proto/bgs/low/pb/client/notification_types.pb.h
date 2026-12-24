@@ -106,7 +106,7 @@ class Target : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::TargetIdentity& identity() const;
-  inline ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x000000014111E820
+  ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x000000014111E820
   inline ::bgs::protocol::notification::v1::TargetIdentity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::notification::v1::TargetIdentity* identity);
 
@@ -307,7 +307,7 @@ class Subscription : public ::google::protobuf::Message {
   inline void clear_subscriber();
   static const int kSubscriberFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::Identity& subscriber() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_subscriber();   // 0x00000001412524A0
+  ::bgs::protocol::account::v1::Identity* mutable_subscriber();   // 0x00000001412524A0
   inline ::bgs::protocol::account::v1::Identity* release_subscriber();
   inline void set_allocated_subscriber(::bgs::protocol::account::v1::Identity* subscriber);
 
@@ -399,7 +399,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& sender_id() const;
-  inline ::bgs::protocol::EntityId* mutable_sender_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_sender_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::EntityId* sender_id);
 
@@ -408,7 +408,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& target_id() const;
-  inline ::bgs::protocol::EntityId* mutable_target_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_target_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::EntityId* target_id);
 
@@ -441,7 +441,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_account_id();
   static const int kSenderAccountIdFieldNumber = 5;
   inline const ::bgs::protocol::EntityId& sender_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x0000000141252530
+  ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x0000000141252530
   inline ::bgs::protocol::EntityId* release_sender_account_id();
   inline void set_allocated_sender_account_id(::bgs::protocol::EntityId* sender_account_id);
 
@@ -450,7 +450,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_account_id();
   static const int kTargetAccountIdFieldNumber = 6;
   inline const ::bgs::protocol::EntityId& target_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x000000014111E940
+  ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x000000014111E940
   inline ::bgs::protocol::EntityId* release_target_account_id();
   inline void set_allocated_target_account_id(::bgs::protocol::EntityId* target_account_id);
 
@@ -483,7 +483,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_forwarding_identity();
   static const int kForwardingIdentityFieldNumber = 10;
   inline const ::bgs::protocol::account::v1::Identity& forwarding_identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();   // 0x00000001412525C0
+  ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();   // 0x00000001412525C0
   inline ::bgs::protocol::account::v1::Identity* release_forwarding_identity();
   inline void set_allocated_forwarding_identity(::bgs::protocol::account::v1::Identity* forwarding_identity);
 

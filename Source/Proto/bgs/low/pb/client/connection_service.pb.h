@@ -136,7 +136,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void set_sdk_name(const ::google::protobuf::string& value);
   inline void set_sdk_name(const char* value);
   inline void set_sdk_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_sdk_name();   // 0x0000000141128FE0
+  ::google::protobuf::string* mutable_sdk_name();   // 0x0000000141128FE0
   inline ::google::protobuf::string* release_sdk_name();
   inline void set_allocated_sdk_name(::google::protobuf::string* sdk_name);
 
@@ -145,7 +145,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_sdk_version();
   static const int kSdkVersionFieldNumber = 2;
   inline const ::bgs::protocol::SemanticVersion& sdk_version() const;
-  inline ::bgs::protocol::SemanticVersion* mutable_sdk_version();   // 0x0000000141129080
+  ::bgs::protocol::SemanticVersion* mutable_sdk_version();   // 0x0000000141129080
   inline ::bgs::protocol::SemanticVersion* release_sdk_version();
   inline void set_allocated_sdk_version(::bgs::protocol::SemanticVersion* sdk_version);
 
@@ -154,7 +154,7 @@ class ClientSdkVersionInfo : public ::google::protobuf::Message {
   inline void clear_protocol_version();
   static const int kProtocolVersionFieldNumber = 3;
   inline const ::bgs::protocol::SemanticVersion& protocol_version() const;
-  inline ::bgs::protocol::SemanticVersion* mutable_protocol_version();   // 0x0000000141129130
+  ::bgs::protocol::SemanticVersion* mutable_protocol_version();   // 0x0000000141129130
   inline ::bgs::protocol::SemanticVersion* release_protocol_version();
   inline void set_allocated_protocol_version(::bgs::protocol::SemanticVersion* protocol_version);
 
@@ -241,7 +241,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_client_id();
   static const int kClientIdFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& client_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141199C50
+  ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141199C50
   inline ::bgs::protocol::ProcessId* release_client_id();
   inline void set_allocated_client_id(::bgs::protocol::ProcessId* client_id);
 
@@ -250,7 +250,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_bind_request();
   static const int kBindRequestFieldNumber = 2;
   inline const ::bgs::protocol::connection::v1::BindRequest& bind_request() const;
-  inline ::bgs::protocol::connection::v1::BindRequest* mutable_bind_request();   // 0x0000000141271BE0
+  ::bgs::protocol::connection::v1::BindRequest* mutable_bind_request();   // 0x0000000141271BE0
   inline ::bgs::protocol::connection::v1::BindRequest* release_bind_request();
   inline void set_allocated_bind_request(::bgs::protocol::connection::v1::BindRequest* bind_request);
 
@@ -448,7 +448,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_server_id();
   static const int kServerIdFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& server_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_server_id();   // 0x0000000141199C50
+  ::bgs::protocol::ProcessId* mutable_server_id();   // 0x0000000141199C50
   inline ::bgs::protocol::ProcessId* release_server_id();
   inline void set_allocated_server_id(::bgs::protocol::ProcessId* server_id);
 
@@ -457,7 +457,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_client_id();
   static const int kClientIdFieldNumber = 2;
   inline const ::bgs::protocol::ProcessId& client_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141271C90
+  ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141271C90
   inline ::bgs::protocol::ProcessId* release_client_id();
   inline void set_allocated_client_id(::bgs::protocol::ProcessId* client_id);
 
@@ -473,7 +473,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_bind_response();
   static const int kBindResponseFieldNumber = 4;
   inline const ::bgs::protocol::connection::v1::BindResponse& bind_response() const;
-  inline ::bgs::protocol::connection::v1::BindResponse* mutable_bind_response();   // 0x0000000141271D20
+  ::bgs::protocol::connection::v1::BindResponse* mutable_bind_response();   // 0x0000000141271D20
   inline ::bgs::protocol::connection::v1::BindResponse* release_bind_response();
   inline void set_allocated_bind_response(::bgs::protocol::connection::v1::BindResponse* bind_response);
 
@@ -482,7 +482,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_content_handle_array();
   static const int kContentHandleArrayFieldNumber = 5;
   inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& content_handle_array() const;
-  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_content_handle_array();   // 0x0000000141271DB0
+  ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_content_handle_array();   // 0x0000000141271DB0
   inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* release_content_handle_array();
   inline void set_allocated_content_handle_array(::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* content_handle_array);
 
@@ -505,7 +505,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_binary_content_handle_array();
   static const int kBinaryContentHandleArrayFieldNumber = 8;
   inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& binary_content_handle_array() const;
-  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_binary_content_handle_array();   // 0x0000000141271E40
+  ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_binary_content_handle_array();   // 0x0000000141271E40
   inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* release_binary_content_handle_array();
   inline void set_allocated_binary_content_handle_array(::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* binary_content_handle_array);
 
@@ -952,7 +952,7 @@ class EchoRequest : public ::google::protobuf::Message {
   inline void clear_forward();
   static const int kForwardFieldNumber = 4;
   inline const ::bgs::protocol::ProcessId& forward() const;
-  inline ::bgs::protocol::ProcessId* mutable_forward();   // 0x0000000141271ED0
+  ::bgs::protocol::ProcessId* mutable_forward();   // 0x0000000141271ED0
   inline ::bgs::protocol::ProcessId* release_forward();
   inline void set_allocated_forward(::bgs::protocol::ProcessId* forward);
 

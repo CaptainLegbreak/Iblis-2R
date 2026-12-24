@@ -170,7 +170,7 @@ class Variant : public ::google::protobuf::Message {
   inline void set_message_value(const ::google::protobuf::string& value);
   inline void set_message_value(const char* value);
   inline void set_message_value(const void* value, size_t size);
-  inline ::google::protobuf::string* mutable_message_value();   // 0x00000001411450E0
+  ::google::protobuf::string* mutable_message_value();   // 0x00000001411450E0
   inline ::google::protobuf::string* release_message_value();
   inline void set_allocated_message_value(::google::protobuf::string* message_value);
 
@@ -198,7 +198,7 @@ class Variant : public ::google::protobuf::Message {
   inline void clear_entity_id_value();
   static const int kEntityIdValueFieldNumber = 10;
   inline const ::bgs::protocol::EntityId& entity_id_value() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x0000000141145180
+  ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x0000000141145180
   inline ::bgs::protocol::EntityId* release_entity_id_value();
   inline void set_allocated_entity_id_value(::bgs::protocol::EntityId* entity_id_value);
 

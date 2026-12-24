@@ -224,7 +224,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   inline void clear_content_handle();
   static const int kContentHandleFieldNumber = 2;
   inline const ::bgs::protocol::ContentHandle& content_handle() const;
-  inline ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x0000000141226560
+  ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x0000000141226560
   inline ::bgs::protocol::ContentHandle* release_content_handle();
   inline void set_allocated_content_handle(::bgs::protocol::ContentHandle* content_handle);
 

@@ -104,7 +104,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x000000014072B3E0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x000000014072B3E0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -113,7 +113,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x000000014072B450
+  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x000000014072B450
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
 
@@ -122,7 +122,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x000000014072B500
+  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x000000014072B500
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
 
@@ -131,7 +131,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_memory_details();
   static const int kMemoryDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& memory_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x000000014072B5C0
+  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x000000014072B5C0
   inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* release_memory_details();
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 

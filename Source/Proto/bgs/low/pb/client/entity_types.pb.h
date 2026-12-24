@@ -189,7 +189,7 @@ class Identity : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -198,7 +198,7 @@ class Identity : public ::google::protobuf::Message {
   inline void clear_game_account_id();
   static const int kGameAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& game_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_game_account_id();
   inline void set_allocated_game_account_id(::bgs::protocol::EntityId* game_account_id);
 

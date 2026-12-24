@@ -360,7 +360,7 @@ class ObjectAddress : public ::google::protobuf::Message {
   inline void clear_host();
   static const int kHostFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& host() const;
-  inline ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141199C50
+  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141199C50
   inline ::bgs::protocol::ProcessId* release_host();
   inline void set_allocated_host(::bgs::protocol::ProcessId* host);
 
@@ -520,7 +520,7 @@ class ErrorInfo : public ::google::protobuf::Message {
   inline void clear_object_address();
   static const int kObjectAddressFieldNumber = 1;
   inline const ::bgs::protocol::ObjectAddress& object_address() const;
-  inline ::bgs::protocol::ObjectAddress* mutable_object_address();   // 0x00000001412696E0
+  ::bgs::protocol::ObjectAddress* mutable_object_address();   // 0x00000001412696E0
   inline ::bgs::protocol::ObjectAddress* release_object_address();
   inline void set_allocated_object_address(::bgs::protocol::ObjectAddress* object_address);
 

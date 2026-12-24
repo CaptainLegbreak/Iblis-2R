@@ -357,7 +357,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -366,7 +366,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::SendOptions& whisper() const;
-  inline ::bgs::protocol::whisper::v1::SendOptions* mutable_whisper();   // 0x000000014111FFE0
+  ::bgs::protocol::whisper::v1::SendOptions* mutable_whisper();   // 0x000000014111FFE0
   inline ::bgs::protocol::whisper::v1::SendOptions* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::SendOptions* whisper);
 
@@ -450,7 +450,7 @@ class SendWhisperResponse : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 1;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000141257600
+  ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x0000000141257600
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -820,7 +820,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
+  ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -829,7 +829,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x00000001411200A0
+  ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x00000001411200A0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -838,7 +838,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 3;
   inline const ::bgs::protocol::GetEventOptions& options() const;
-  inline ::bgs::protocol::GetEventOptions* mutable_options();   // 0x0000000141120130
+  ::bgs::protocol::GetEventOptions* mutable_options();   // 0x0000000141120130
   inline ::bgs::protocol::GetEventOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::GetEventOptions* options);
 

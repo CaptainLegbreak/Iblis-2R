@@ -130,7 +130,7 @@ class ResolveAccountRequest : public ::google::protobuf::Message {
   inline void clear_ref();
   static const int kRefFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountReference& ref() const;
-  inline ::bgs::protocol::account::v1::AccountReference* mutable_ref();   // 0x000000014120AEA0
+  ::bgs::protocol::account::v1::AccountReference* mutable_ref();   // 0x000000014120AEA0
   inline ::bgs::protocol::account::v1::AccountReference* release_ref();
   inline void set_allocated_ref(::bgs::protocol::account::v1::AccountReference* ref);
 
@@ -221,7 +221,7 @@ class ResolveAccountResponse : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 12;
   inline const ::bgs::protocol::account::v1::AccountId& id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_id();   // 0x0000000140C356E0
+  ::bgs::protocol::account::v1::AccountId* mutable_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::AccountId* id);
 
@@ -302,7 +302,7 @@ class GameAccountFlagUpdateRequest : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -567,7 +567,7 @@ class GetAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -590,7 +590,7 @@ class GetAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 10;
   inline const ::bgs::protocol::account::v1::AccountFieldOptions& options() const;
-  inline ::bgs::protocol::account::v1::AccountFieldOptions* mutable_options();   // 0x00000001410E8610
+  ::bgs::protocol::account::v1::AccountFieldOptions* mutable_options();   // 0x00000001410E8610
   inline ::bgs::protocol::account::v1::AccountFieldOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::account::v1::AccountFieldOptions* options);
 
@@ -599,7 +599,7 @@ class GetAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_tags();
   static const int kTagsFieldNumber = 11;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_tags();   // 0x000000014120AF60
+  ::bgs::protocol::account::v1::AccountFieldTags* mutable_tags();   // 0x000000014120AF60
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_tags();
   inline void set_allocated_tags(::bgs::protocol::account::v1::AccountFieldTags* tags);
 
@@ -950,7 +950,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_account_id() PROTOBUF_DEPRECATED;
   static const int kAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& account_id() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::EntityId* mutable_account_id() PROTOBUF_DEPRECATED;   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_account_id() PROTOBUF_DEPRECATED;   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_account_id() PROTOBUF_DEPRECATED;
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id) PROTOBUF_DEPRECATED;
 
@@ -959,7 +959,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_game_account_id();
   static const int kGameAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& game_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_game_account_id();
   inline void set_allocated_game_account_id(::bgs::protocol::EntityId* game_account_id);
 
@@ -968,7 +968,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 10;
   inline const ::bgs::protocol::account::v1::GameAccountFieldOptions& options() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_options();   // 0x000000014120B010
+  ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_options();   // 0x000000014120B010
   inline ::bgs::protocol::account::v1::GameAccountFieldOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::account::v1::GameAccountFieldOptions* options);
 
@@ -977,7 +977,7 @@ class GetGameAccountStateRequest : public ::google::protobuf::Message {
   inline void clear_tags();
   static const int kTagsFieldNumber = 11;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_tags();   // 0x000000014120B0A0
+  ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_tags();   // 0x000000014120B0A0
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_tags();
   inline void set_allocated_tags(::bgs::protocol::account::v1::GameAccountFieldTags* tags);
 
@@ -1160,7 +1160,7 @@ class GetLicensesRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& target_id() const;
-  inline ::bgs::protocol::EntityId* mutable_target_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_target_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::EntityId* target_id);
 
@@ -1454,7 +1454,7 @@ class GetGameSessionInfoResponse : public ::google::protobuf::Message {
   inline void clear_session_info();
   static const int kSessionInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameSessionInfo& session_info() const;
-  inline ::bgs::protocol::account::v1::GameSessionInfo* mutable_session_info();   // 0x000000014120B130
+  ::bgs::protocol::account::v1::GameSessionInfo* mutable_session_info();   // 0x000000014120B130
   inline ::bgs::protocol::account::v1::GameSessionInfo* release_session_info();
   inline void set_allocated_session_info(::bgs::protocol::account::v1::GameSessionInfo* session_info);
 
@@ -1535,7 +1535,7 @@ class GetGameTimeRemainingInfoRequest : public ::google::protobuf::Message {
   inline void clear_game_account_id();
   static const int kGameAccountIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& game_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_game_account_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_game_account_id();
   inline void set_allocated_game_account_id(::bgs::protocol::EntityId* game_account_id);
 
@@ -1544,7 +1544,7 @@ class GetGameTimeRemainingInfoRequest : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -1643,7 +1643,7 @@ class GetGameTimeRemainingInfoResponse : public ::google::protobuf::Message {
   inline void clear_game_time_remaining_info();
   static const int kGameTimeRemainingInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameTimeRemainingInfo& game_time_remaining_info() const;
-  inline ::bgs::protocol::account::v1::GameTimeRemainingInfo* mutable_game_time_remaining_info();   // 0x000000014120B1D0
+  ::bgs::protocol::account::v1::GameTimeRemainingInfo* mutable_game_time_remaining_info();   // 0x000000014120B1D0
   inline ::bgs::protocol::account::v1::GameTimeRemainingInfo* release_game_time_remaining_info();
   inline void set_allocated_game_time_remaining_info(::bgs::protocol::account::v1::GameTimeRemainingInfo* game_time_remaining_info);
 
@@ -1805,7 +1805,7 @@ class GetCAISInfoResponse : public ::google::protobuf::Message {
   inline void clear_cais_info();
   static const int kCaisInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::CAIS& cais_info() const;
-  inline ::bgs::protocol::account::v1::CAIS* mutable_cais_info();   // 0x0000000141170AA0
+  ::bgs::protocol::account::v1::CAIS* mutable_cais_info();   // 0x0000000141170AA0
   inline ::bgs::protocol::account::v1::CAIS* release_cais_info();
   inline void set_allocated_cais_info(::bgs::protocol::account::v1::CAIS* cais_info);
 
@@ -1886,7 +1886,7 @@ class GetAuthorizedDataRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -2157,7 +2157,7 @@ class GetAccountInfoResponse : public ::google::protobuf::Message {
   inline void clear_account_info();
   static const int kAccountInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountInfo& account_info() const;
-  inline ::bgs::protocol::account::v1::AccountInfo* mutable_account_info();   // 0x000000014120B260
+  ::bgs::protocol::account::v1::AccountInfo* mutable_account_info();   // 0x000000014120B260
   inline ::bgs::protocol::account::v1::AccountInfo* release_account_info();
   inline void set_allocated_account_info(::bgs::protocol::account::v1::AccountInfo* account_info);
 
@@ -2319,7 +2319,7 @@ class GetAccountPlatformRestrictionsResponse : public ::google::protobuf::Messag
   inline void clear_restriction_info();
   static const int kRestrictionInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo& restriction_info() const;
-  inline ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo* mutable_restriction_info();   // 0x000000014120B330
+  ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo* mutable_restriction_info();   // 0x000000014120B330
   inline ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo* release_restriction_info();
   inline void set_allocated_restriction_info(::bgs::protocol::account::v1::AccountPlatformRestrictionInfo* restriction_info);
 
@@ -2400,7 +2400,7 @@ class AccountStateNotification : public ::google::protobuf::Message {
   inline void clear_account_state();
   static const int kAccountStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountState& account_state() const;
-  inline ::bgs::protocol::account::v1::AccountState* mutable_account_state();   // 0x0000000141170DD0
+  ::bgs::protocol::account::v1::AccountState* mutable_account_state();   // 0x0000000141170DD0
   inline ::bgs::protocol::account::v1::AccountState* release_account_state();
   inline void set_allocated_account_state(::bgs::protocol::account::v1::AccountState* account_state);
 
@@ -2416,7 +2416,7 @@ class AccountStateNotification : public ::google::protobuf::Message {
   inline void clear_account_tags();
   static const int kAccountTagsFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& account_tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x000000014120B3C0
+  ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x000000014120B3C0
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_account_tags();
   inline void set_allocated_account_tags(::bgs::protocol::account::v1::AccountFieldTags* account_tags);
 
@@ -2513,7 +2513,7 @@ class GameAccountStateNotification : public ::google::protobuf::Message {
   inline void clear_game_account_state();
   static const int kGameAccountStateFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountState& game_account_state() const;
-  inline ::bgs::protocol::account::v1::GameAccountState* mutable_game_account_state();   // 0x00000001411711D0
+  ::bgs::protocol::account::v1::GameAccountState* mutable_game_account_state();   // 0x00000001411711D0
   inline ::bgs::protocol::account::v1::GameAccountState* release_game_account_state();
   inline void set_allocated_game_account_state(::bgs::protocol::account::v1::GameAccountState* game_account_state);
 
@@ -2529,7 +2529,7 @@ class GameAccountStateNotification : public ::google::protobuf::Message {
   inline void clear_game_account_tags();
   static const int kGameAccountTagsFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& game_account_tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x000000014120B470
+  ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x000000014120B470
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_game_account_tags();
   inline void set_allocated_game_account_tags(::bgs::protocol::account::v1::GameAccountFieldTags* game_account_tags);
 
@@ -2645,7 +2645,7 @@ class GameAccountNotification : public ::google::protobuf::Message {
   inline void clear_account_tags();
   static const int kAccountTagsFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& account_tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x000000014120B500
+  ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x000000014120B500
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_account_tags();
   inline void set_allocated_account_tags(::bgs::protocol::account::v1::AccountFieldTags* account_tags);
 
@@ -2730,7 +2730,7 @@ class GameAccountSessionNotification : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -2739,7 +2739,7 @@ class GameAccountSessionNotification : public ::google::protobuf::Message {
   inline void clear_session_info();
   static const int kSessionInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameSessionUpdateInfo& session_info() const;
-  inline ::bgs::protocol::account::v1::GameSessionUpdateInfo* mutable_session_info();   // 0x000000014120B5B0
+  ::bgs::protocol::account::v1::GameSessionUpdateInfo* mutable_session_info();   // 0x000000014120B5B0
   inline ::bgs::protocol::account::v1::GameSessionUpdateInfo* release_session_info();
   inline void set_allocated_session_info(::bgs::protocol::account::v1::GameSessionUpdateInfo* session_info);
 

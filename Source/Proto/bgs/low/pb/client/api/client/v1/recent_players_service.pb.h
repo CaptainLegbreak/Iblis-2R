@@ -477,7 +477,7 @@ class AddRecentPlayersRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions& options() const;
-  inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* mutable_options();   // 0x0000000141122F30
+  ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* mutable_options();   // 0x0000000141122F30
   inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* options);
 
@@ -558,7 +558,7 @@ class ClearRecentPlayersRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions& options() const;
-  inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();   // 0x0000000141122FC0
+  ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();   // 0x0000000141122FC0
   inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* options);
 

@@ -198,7 +198,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -207,7 +207,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_act_session_details();
   static const int kActSessionDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails& act_session_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x0000000140078720
+  ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* mutable_act_session_details();   // 0x0000000140078720
   inline ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* release_act_session_details();
   inline void set_allocated_act_session_details(::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* act_session_details);
 
@@ -228,7 +228,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -237,7 +237,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -246,7 +246,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -255,7 +255,7 @@ class ActUpdated : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 

@@ -138,7 +138,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140747070
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140747070
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -147,7 +147,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140747130
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140747130
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -156,7 +156,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140C826A0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140C826A0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -165,7 +165,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140C82710
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140C82710
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -186,7 +186,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x0000000140C827B0
+  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x0000000140C827B0
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
 
@@ -195,7 +195,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x0000000140C82870
+  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x0000000140C82870
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
 
@@ -204,7 +204,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_memory_details();
   static const int kMemoryDetailsFieldNumber = 10;
   inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& memory_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x0000000140C82930
+  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x0000000140C82930
   inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* release_memory_details();
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 
@@ -213,7 +213,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_accessibility_settings();
   static const int kAccessibilitySettingsFieldNumber = 11;
   inline const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& accessibility_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* mutable_accessibility_settings();   // 0x0000000140C829C0
+  ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* mutable_accessibility_settings();   // 0x0000000140C829C0
   inline ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* release_accessibility_settings();
   inline void set_allocated_accessibility_settings(::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* accessibility_settings);
 
@@ -222,7 +222,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_audio_settings();
   static const int kAudioSettingsFieldNumber = 12;
   inline const ::Blizzard::Telemetry::Fenway::Client::AudioSettings& audio_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x0000000140C82A50
+  ::Blizzard::Telemetry::Fenway::Client::AudioSettings* mutable_audio_settings();   // 0x0000000140C82A50
   inline ::Blizzard::Telemetry::Fenway::Client::AudioSettings* release_audio_settings();
   inline void set_allocated_audio_settings(::Blizzard::Telemetry::Fenway::Client::AudioSettings* audio_settings);
 
@@ -231,7 +231,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_automap_settings();
   static const int kAutomapSettingsFieldNumber = 13;
   inline const ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings& automap_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000140C82AD0
+  ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* mutable_automap_settings();   // 0x0000000140C82AD0
   inline ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* release_automap_settings();
   inline void set_allocated_automap_settings(::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* automap_settings);
 
@@ -240,7 +240,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_gameplay_settings();
   static const int kGameplaySettingsFieldNumber = 14;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameplaySettings& gameplay_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000140C82B70
+  ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* mutable_gameplay_settings();   // 0x0000000140C82B70
   inline ::Blizzard::Telemetry::Fenway::Client::GameplaySettings* release_gameplay_settings();
   inline void set_allocated_gameplay_settings(::Blizzard::Telemetry::Fenway::Client::GameplaySettings* gameplay_settings);
 
@@ -249,7 +249,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_graphics_settings();
   static const int kGraphicsSettingsFieldNumber = 15;
   inline const ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings& graphics_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000140C82C10
+  ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* mutable_graphics_settings();   // 0x0000000140C82C10
   inline ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* release_graphics_settings();
   inline void set_allocated_graphics_settings(::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* graphics_settings);
 
@@ -258,7 +258,7 @@ class UserReportV4 : public ::google::protobuf::Message {
   inline void clear_ui_settings();
   static const int kUiSettingsFieldNumber = 16;
   inline const ::Blizzard::Telemetry::Fenway::Client::UISettings& ui_settings() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000140C82CE0
+  ::Blizzard::Telemetry::Fenway::Client::UISettings* mutable_ui_settings();   // 0x0000000140C82CE0
   inline ::Blizzard::Telemetry::Fenway::Client::UISettings* release_ui_settings();
   inline void set_allocated_ui_settings(::Blizzard::Telemetry::Fenway::Client::UISettings* ui_settings);
 

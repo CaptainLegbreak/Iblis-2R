@@ -267,7 +267,7 @@ class ListChannelsOptions : public ::google::protobuf::Message {
   inline void clear_attribute_filter();
   static const int kAttributeFilterFieldNumber = 7;
   inline const ::bgs::protocol::AttributeFilter& attribute_filter() const;
-  inline ::bgs::protocol::AttributeFilter* mutable_attribute_filter();   // 0x0000000141296D70
+  ::bgs::protocol::AttributeFilter* mutable_attribute_filter();   // 0x0000000141296D70
   inline ::bgs::protocol::AttributeFilter* release_attribute_filter();
   inline void set_allocated_attribute_filter(::bgs::protocol::AttributeFilter* attribute_filter);
 
@@ -381,7 +381,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& channel_id() const;
-  inline ::bgs::protocol::EntityId* mutable_channel_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_channel_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::EntityId* channel_id);
 
@@ -484,7 +484,7 @@ class ChannelInfo : public ::google::protobuf::Message {
   inline void clear_description();
   static const int kDescriptionFieldNumber = 1;
   inline const ::bgs::protocol::channel::v1::ChannelDescription& description() const;
-  inline ::bgs::protocol::channel::v1::ChannelDescription* mutable_description();   // 0x0000000141296E00
+  ::bgs::protocol::channel::v1::ChannelDescription* mutable_description();   // 0x0000000141296E00
   inline ::bgs::protocol::channel::v1::ChannelDescription* release_description();
   inline void set_allocated_description(::bgs::protocol::channel::v1::ChannelDescription* description);
 
@@ -908,7 +908,7 @@ class MemberState : public ::google::protobuf::Message {
   inline void clear_info();
   static const int kInfoFieldNumber = 4;
   inline const ::bgs::protocol::channel::v1::MemberAccountInfo& info() const;
-  inline ::bgs::protocol::channel::v1::MemberAccountInfo* mutable_info();   // 0x0000000141296E90
+  ::bgs::protocol::channel::v1::MemberAccountInfo* mutable_info();   // 0x0000000141296E90
   inline ::bgs::protocol::channel::v1::MemberAccountInfo* release_info();
   inline void set_allocated_info(::bgs::protocol::channel::v1::MemberAccountInfo* info);
 
@@ -995,7 +995,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::Identity& identity() const;
-  inline ::bgs::protocol::Identity* mutable_identity();   // 0x0000000141296F40
+  ::bgs::protocol::Identity* mutable_identity();   // 0x0000000141296F40
   inline ::bgs::protocol::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::Identity* identity);
 
@@ -1004,7 +1004,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 2;
   inline const ::bgs::protocol::channel::v1::MemberState& state() const;
-  inline ::bgs::protocol::channel::v1::MemberState* mutable_state();   // 0x0000000141296FD0
+  ::bgs::protocol::channel::v1::MemberState* mutable_state();   // 0x0000000141296FD0
   inline ::bgs::protocol::channel::v1::MemberState* release_state();
   inline void set_allocated_state(::bgs::protocol::channel::v1::MemberState* state);
 
@@ -1088,7 +1088,7 @@ class SubscriberId : public ::google::protobuf::Message {
   inline void clear_account() PROTOBUF_DEPRECATED;
   static const int kAccountFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& account() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_account() PROTOBUF_DEPRECATED;   // 0x0000000140C356E0
+  ::bgs::protocol::account::v1::AccountId* mutable_account() PROTOBUF_DEPRECATED;   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_account() PROTOBUF_DEPRECATED;
   inline void set_allocated_account(::bgs::protocol::account::v1::AccountId* account) PROTOBUF_DEPRECATED;
 
@@ -1097,7 +1097,7 @@ class SubscriberId : public ::google::protobuf::Message {
   inline void clear_game_account();
   static const int kGameAccountFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& game_account() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C35770
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_game_account();   // 0x0000000140C35770
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_game_account();
   inline void set_allocated_game_account(::bgs::protocol::account::v1::GameAccountHandle* game_account);
 
@@ -1106,7 +1106,7 @@ class SubscriberId : public ::google::protobuf::Message {
   inline void clear_process();
   static const int kProcessFieldNumber = 3;
   inline const ::bgs::protocol::ProcessId& process() const;
-  inline ::bgs::protocol::ProcessId* mutable_process();   // 0x0000000141297070
+  ::bgs::protocol::ProcessId* mutable_process();   // 0x0000000141297070
   inline ::bgs::protocol::ProcessId* release_process();
   inline void set_allocated_process(::bgs::protocol::ProcessId* process);
 

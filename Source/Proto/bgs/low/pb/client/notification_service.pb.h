@@ -265,7 +265,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::Target& target() const;
-  inline ::bgs::protocol::notification::v1::Target* mutable_target();   // 0x000000014111EA60
+  ::bgs::protocol::notification::v1::Target* mutable_target();   // 0x000000014111EA60
   inline ::bgs::protocol::notification::v1::Target* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v1::Target* target);
 
@@ -274,7 +274,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_notification();
   static const int kNotificationFieldNumber = 2;
   inline const ::bgs::protocol::notification::v1::Notification& notification() const;
-  inline ::bgs::protocol::notification::v1::Notification* mutable_notification();   // 0x000000014111EB20
+  ::bgs::protocol::notification::v1::Notification* mutable_notification();   // 0x000000014111EB20
   inline ::bgs::protocol::notification::v1::Notification* release_notification();
   inline void set_allocated_notification(::bgs::protocol::notification::v1::Notification* notification);
 

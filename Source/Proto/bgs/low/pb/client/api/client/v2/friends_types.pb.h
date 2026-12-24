@@ -653,7 +653,7 @@ class ReceivedInvitation : public ::google::protobuf::Message {
   inline void clear_inviter();
   static const int kInviterFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::UserDescription& inviter() const;
-  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_inviter();   // 0x00000001411CF7B0
+  ::bgs::protocol::friends::v2::client::UserDescription* mutable_inviter();   // 0x00000001411CF7B0
   inline ::bgs::protocol::friends::v2::client::UserDescription* release_inviter();
   inline void set_allocated_inviter(::bgs::protocol::friends::v2::client::UserDescription* inviter);
 
@@ -662,7 +662,7 @@ class ReceivedInvitation : public ::google::protobuf::Message {
   inline void clear_invitee() PROTOBUF_DEPRECATED;
   static const int kInviteeFieldNumber = 3;
   inline const ::bgs::protocol::friends::v2::client::UserDescription& invitee() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_invitee() PROTOBUF_DEPRECATED;   // 0x00000001411CF870
+  ::bgs::protocol::friends::v2::client::UserDescription* mutable_invitee() PROTOBUF_DEPRECATED;   // 0x00000001411CF870
   inline ::bgs::protocol::friends::v2::client::UserDescription* release_invitee() PROTOBUF_DEPRECATED;
   inline void set_allocated_invitee(::bgs::protocol::friends::v2::client::UserDescription* invitee) PROTOBUF_DEPRECATED;
 

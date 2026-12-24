@@ -246,7 +246,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -288,7 +288,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 6;
   inline const ::bgs::protocol::account::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x000000014129F7C0
+  ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x000000014129F7C0
   inline ::bgs::protocol::account::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::account::v1::GameSessionLocation* location);
 
@@ -311,7 +311,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x000000014129F880
+  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x000000014129F880
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -574,7 +574,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 4;
   inline const ::bgs::protocol::session::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();   // 0x000000014129F930
+  ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();   // 0x000000014129F930
   inline ::bgs::protocol::session::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::session::v1::GameSessionLocation* location);
 
@@ -611,7 +611,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::session::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::session::v1::IgrId* mutable_igr_id();   // 0x000000014129F9F0
+  ::bgs::protocol::session::v1::IgrId* mutable_igr_id();   // 0x000000014129F9F0
   inline ::bgs::protocol::session::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::session::v1::IgrId* igr_id);
 

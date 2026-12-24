@@ -123,7 +123,7 @@ class CreateSessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -189,7 +189,7 @@ class CreateSessionRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 8;
   inline const ::bgs::protocol::session::v1::SessionOptions& options() const;
-  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4B30
+  ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4B30
   inline ::bgs::protocol::session::v1::SessionOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::session::v1::SessionOptions* options);
 
@@ -425,7 +425,7 @@ class UpdateSessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -434,7 +434,7 @@ class UpdateSessionRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::session::v1::SessionOptions& options() const;
-  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4BC0
+  ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4BC0
   inline ::bgs::protocol::session::v1::SessionOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::session::v1::SessionOptions* options);
 
@@ -533,7 +533,7 @@ class DestroySessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -629,7 +629,7 @@ class GetSessionStateByBenefactorRequest : public ::google::protobuf::Message {
   inline void clear_benefactor_handle() PROTOBUF_DEPRECATED;
   static const int kBenefactorHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& benefactor_handle() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_benefactor_handle() PROTOBUF_DEPRECATED;
   inline void set_allocated_benefactor_handle(::bgs::protocol::account::v1::GameAccountHandle* benefactor_handle) PROTOBUF_DEPRECATED;
 
@@ -735,7 +735,7 @@ class GetSessionStateByBenefactorResponse : public ::google::protobuf::Message {
   inline void clear_benefactor_handle() PROTOBUF_DEPRECATED;
   static const int kBenefactorHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& benefactor_handle() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_benefactor_handle() PROTOBUF_DEPRECATED;
   inline void set_allocated_benefactor_handle(::bgs::protocol::account::v1::GameAccountHandle* benefactor_handle) PROTOBUF_DEPRECATED;
 
@@ -1003,7 +1003,7 @@ class GetSessionStateRequest : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -1094,7 +1094,7 @@ class GetSessionStateResponse : public ::google::protobuf::Message {
   inline void clear_handle() PROTOBUF_DEPRECATED;
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle() PROTOBUF_DEPRECATED;
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle) PROTOBUF_DEPRECATED;
 
@@ -1103,7 +1103,7 @@ class GetSessionStateResponse : public ::google::protobuf::Message {
   inline void clear_session();
   static const int kSessionFieldNumber = 2;
   inline const ::bgs::protocol::session::v1::SessionState& session() const;
-  inline ::bgs::protocol::session::v1::SessionState* mutable_session();   // 0x00000001411B4C50
+  ::bgs::protocol::session::v1::SessionState* mutable_session();   // 0x00000001411B4C50
   inline ::bgs::protocol::session::v1::SessionState* release_session();
   inline void set_allocated_session(::bgs::protocol::session::v1::SessionState* session);
 
@@ -1611,7 +1611,7 @@ class GetGameSessionInfoResponse : public ::google::protobuf::Message {
   inline void clear_session_info();
   static const int kSessionInfoFieldNumber = 1;
   inline const ::bgs::protocol::session::v1::GameSessionInfo& session_info() const;
-  inline ::bgs::protocol::session::v1::GameSessionInfo* mutable_session_info();   // 0x00000001411B4D20
+  ::bgs::protocol::session::v1::GameSessionInfo* mutable_session_info();   // 0x00000001411B4D20
   inline ::bgs::protocol::session::v1::GameSessionInfo* release_session_info();
   inline void set_allocated_session_info(::bgs::protocol::session::v1::GameSessionInfo* session_info);
 
@@ -1692,7 +1692,7 @@ class SessionCreatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -1828,7 +1828,7 @@ class SessionDestroyedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -1944,7 +1944,7 @@ class SessionUpdatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2050,7 +2050,7 @@ class SessionGameTimeWarningNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2166,7 +2166,7 @@ class SessionQueueUpdatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2292,7 +2292,7 @@ class SessionQueueEndNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
+  ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 

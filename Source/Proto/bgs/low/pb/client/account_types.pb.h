@@ -472,7 +472,7 @@ class AccountReference : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x00000001411705B0
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x00000001411705B0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -1402,7 +1402,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -1411,7 +1411,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_account_options();
   static const int kAccountOptionsFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::AccountFieldOptions& account_options() const;
-  inline ::bgs::protocol::account::v1::AccountFieldOptions* mutable_account_options();   // 0x0000000141170640
+  ::bgs::protocol::account::v1::AccountFieldOptions* mutable_account_options();   // 0x0000000141170640
   inline ::bgs::protocol::account::v1::AccountFieldOptions* release_account_options();
   inline void set_allocated_account_options(::bgs::protocol::account::v1::AccountFieldOptions* account_options);
 
@@ -1420,7 +1420,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_account_tags();
   static const int kAccountTagsFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& account_tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x00000001411706D0
+  ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x00000001411706D0
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_account_tags();
   inline void set_allocated_account_tags(::bgs::protocol::account::v1::AccountFieldTags* account_tags);
 
@@ -1429,7 +1429,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_game_account_options();
   static const int kGameAccountOptionsFieldNumber = 5;
   inline const ::bgs::protocol::account::v1::GameAccountFieldOptions& game_account_options() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_game_account_options();   // 0x0000000141170780
+  ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_game_account_options();   // 0x0000000141170780
   inline ::bgs::protocol::account::v1::GameAccountFieldOptions* release_game_account_options();
   inline void set_allocated_game_account_options(::bgs::protocol::account::v1::GameAccountFieldOptions* game_account_options);
 
@@ -1438,7 +1438,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_game_account_tags();
   static const int kGameAccountTagsFieldNumber = 6;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& game_account_tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x0000000141170810
+  ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x0000000141170810
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_game_account_tags();
   inline void set_allocated_game_account_tags(::bgs::protocol::account::v1::GameAccountFieldTags* game_account_tags);
 
@@ -1788,7 +1788,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void clear_opt_ins();
   static const int kOptInsFieldNumber = 22;
   inline const ::bgs::protocol::account::v1::OptIns& opt_ins() const;
-  inline ::bgs::protocol::account::v1::OptIns* mutable_opt_ins();   // 0x00000001411708A0
+  ::bgs::protocol::account::v1::OptIns* mutable_opt_ins();   // 0x00000001411708A0
   inline ::bgs::protocol::account::v1::OptIns* release_opt_ins();
   inline void set_allocated_opt_ins(::bgs::protocol::account::v1::OptIns* opt_ins);
 
@@ -2924,7 +2924,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x0000000141170930
+  ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x0000000141170930
   inline ::bgs::protocol::account::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::account::v1::GameSessionLocation* location);
 
@@ -2961,7 +2961,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x00000001411709F0
+  ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x00000001411709F0
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -3080,7 +3080,7 @@ class GameSessionUpdateInfo : public ::google::protobuf::Message {
   inline void clear_cais();
   static const int kCaisFieldNumber = 8;
   inline const ::bgs::protocol::account::v1::CAIS& cais() const;
-  inline ::bgs::protocol::account::v1::CAIS* mutable_cais();   // 0x0000000141170AA0
+  ::bgs::protocol::account::v1::CAIS* mutable_cais();   // 0x0000000141170AA0
   inline ::bgs::protocol::account::v1::CAIS* release_cais();
   inline void set_allocated_cais(::bgs::protocol::account::v1::CAIS* cais);
 
@@ -3589,7 +3589,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_privacy_info();
   static const int kPrivacyInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::PrivacyInfo& privacy_info() const;
-  inline ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();   // 0x0000000141170B30
+  ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();   // 0x0000000141170B30
   inline ::bgs::protocol::account::v1::PrivacyInfo* release_privacy_info();
   inline void set_allocated_privacy_info(::bgs::protocol::account::v1::PrivacyInfo* privacy_info);
 
@@ -3598,7 +3598,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_parental_control_info();
   static const int kParentalControlInfoFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::ParentalControlInfo& parental_control_info() const;
-  inline ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();   // 0x0000000141170BC0
+  ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();   // 0x0000000141170BC0
   inline ::bgs::protocol::account::v1::ParentalControlInfo* release_parental_control_info();
   inline void set_allocated_parental_control_info(::bgs::protocol::account::v1::ParentalControlInfo* parental_control_info);
 
@@ -3643,7 +3643,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_security_status();
   static const int kSecurityStatusFieldNumber = 8;
   inline const ::bgs::protocol::account::v1::SecurityStatus& security_status() const;
-  inline ::bgs::protocol::account::v1::SecurityStatus* mutable_security_status();   // 0x0000000141170C80
+  ::bgs::protocol::account::v1::SecurityStatus* mutable_security_status();   // 0x0000000141170C80
   inline ::bgs::protocol::account::v1::SecurityStatus* release_security_status();
   inline void set_allocated_security_status(::bgs::protocol::account::v1::SecurityStatus* security_status);
 
@@ -3652,7 +3652,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_government_curfew();
   static const int kGovernmentCurfewFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::PlayScheduleRestriction& government_curfew() const;
-  inline ::bgs::protocol::account::v1::PlayScheduleRestriction* mutable_government_curfew();   // 0x0000000141170D10
+  ::bgs::protocol::account::v1::PlayScheduleRestriction* mutable_government_curfew();   // 0x0000000141170D10
   inline ::bgs::protocol::account::v1::PlayScheduleRestriction* release_government_curfew();
   inline void set_allocated_government_curfew(::bgs::protocol::account::v1::PlayScheduleRestriction* government_curfew);
 
@@ -3841,7 +3841,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_level_info();
   static const int kGameLevelInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameLevelInfo& game_level_info() const;
-  inline ::bgs::protocol::account::v1::GameLevelInfo* mutable_game_level_info();   // 0x0000000141170F40
+  ::bgs::protocol::account::v1::GameLevelInfo* mutable_game_level_info();   // 0x0000000141170F40
   inline ::bgs::protocol::account::v1::GameLevelInfo* release_game_level_info();
   inline void set_allocated_game_level_info(::bgs::protocol::account::v1::GameLevelInfo* game_level_info);
 
@@ -3850,7 +3850,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_time_info();
   static const int kGameTimeInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameTimeInfo& game_time_info() const;
-  inline ::bgs::protocol::account::v1::GameTimeInfo* mutable_game_time_info();   // 0x0000000141171000
+  ::bgs::protocol::account::v1::GameTimeInfo* mutable_game_time_info();   // 0x0000000141171000
   inline ::bgs::protocol::account::v1::GameTimeInfo* release_game_time_info();
   inline void set_allocated_game_time_info(::bgs::protocol::account::v1::GameTimeInfo* game_time_info);
 
@@ -3859,7 +3859,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_status();
   static const int kGameStatusFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameStatus& game_status() const;
-  inline ::bgs::protocol::account::v1::GameStatus* mutable_game_status();   // 0x0000000141171090
+  ::bgs::protocol::account::v1::GameStatus* mutable_game_status();   // 0x0000000141171090
   inline ::bgs::protocol::account::v1::GameStatus* release_game_status();
   inline void set_allocated_game_status(::bgs::protocol::account::v1::GameStatus* game_status);
 
@@ -3868,7 +3868,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_raf_info();
   static const int kRafInfoFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::RAFInfo& raf_info() const;
-  inline ::bgs::protocol::account::v1::RAFInfo* mutable_raf_info();   // 0x0000000141171120
+  ::bgs::protocol::account::v1::RAFInfo* mutable_raf_info();   // 0x0000000141171120
   inline ::bgs::protocol::account::v1::RAFInfo* release_raf_info();
   inline void set_allocated_raf_info(::bgs::protocol::account::v1::RAFInfo* raf_info);
 
@@ -4610,7 +4610,7 @@ class AccountInfo : public ::google::protobuf::Message {
   inline void clear_privacy_setting();
   static const int kPrivacySettingFieldNumber = 16;
   inline const ::bgs::protocol::account::v1::AccountPrivacySetting& privacy_setting() const;
-  inline ::bgs::protocol::account::v1::AccountPrivacySetting* mutable_privacy_setting();   // 0x0000000141171390
+  ::bgs::protocol::account::v1::AccountPrivacySetting* mutable_privacy_setting();   // 0x0000000141171390
   inline ::bgs::protocol::account::v1::AccountPrivacySetting* release_privacy_setting();
   inline void set_allocated_privacy_setting(::bgs::protocol::account::v1::AccountPrivacySetting* privacy_setting);
 
@@ -4825,7 +4825,7 @@ class AccountPlatformRestrictionInfo : public ::google::protobuf::Message {
   inline void clear_squelched();
   static const int kSquelchedFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::RestrictionStatus& squelched() const;
-  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_squelched();   // 0x0000000141171420
+  ::bgs::protocol::account::v1::RestrictionStatus* mutable_squelched();   // 0x0000000141171420
   inline ::bgs::protocol::account::v1::RestrictionStatus* release_squelched();
   inline void set_allocated_squelched(::bgs::protocol::account::v1::RestrictionStatus* squelched);
 
@@ -4834,7 +4834,7 @@ class AccountPlatformRestrictionInfo : public ::google::protobuf::Message {
   inline void clear_legal_country_feature_restrictions_applied();
   static const int kLegalCountryFeatureRestrictionsAppliedFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::RestrictionStatus& legal_country_feature_restrictions_applied() const;
-  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_legal_country_feature_restrictions_applied();   // 0x00000001411714B0
+  ::bgs::protocol::account::v1::RestrictionStatus* mutable_legal_country_feature_restrictions_applied();   // 0x00000001411714B0
   inline ::bgs::protocol::account::v1::RestrictionStatus* release_legal_country_feature_restrictions_applied();
   inline void set_allocated_legal_country_feature_restrictions_applied(::bgs::protocol::account::v1::RestrictionStatus* legal_country_feature_restrictions_applied);
 

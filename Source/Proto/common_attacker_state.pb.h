@@ -442,7 +442,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -451,7 +451,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x000000014075D320
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x000000014075D320
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -474,7 +474,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_unique_bonuses();
   static const int kUniqueBonusesFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& unique_bonuses() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x000000014075D3C0
+  ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x000000014075D3C0
   inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* release_unique_bonuses();
   inline void set_allocated_unique_bonuses(::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* unique_bonuses);
 

@@ -366,7 +366,7 @@ class LogonResult : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();   // 0x00000001411C8B00
+  ::bgs::protocol::EntityId* mutable_account_id();   // 0x00000001411C8B00
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -952,7 +952,7 @@ class VersionInfoNotification : public ::google::protobuf::Message {
   inline void clear_version_info();
   static const int kVersionInfoFieldNumber = 1;
   inline const ::bgs::protocol::authentication::v1::VersionInfo& version_info() const;
-  inline ::bgs::protocol::authentication::v1::VersionInfo* mutable_version_info();   // 0x00000001411C8B90
+  ::bgs::protocol::authentication::v1::VersionInfo* mutable_version_info();   // 0x00000001411C8B90
   inline ::bgs::protocol::authentication::v1::VersionInfo* release_version_info();
   inline void set_allocated_version_info(::bgs::protocol::authentication::v1::VersionInfo* version_info);
 

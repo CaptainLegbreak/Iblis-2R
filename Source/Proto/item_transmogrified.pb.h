@@ -103,7 +103,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -112,7 +112,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001407363E0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001407363E0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -133,7 +133,7 @@ class ItemTransmogrified : public ::google::protobuf::Message {
   inline void clear_output_item();
   static const int kOutputItemFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& output_item() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_output_item();   // 0x0000000140140D30
+  ::Blizzard::Telemetry::Fenway::Client::ItemDetails* mutable_output_item();   // 0x0000000140140D30
   inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* release_output_item();
   inline void set_allocated_output_item(::Blizzard::Telemetry::Fenway::Client::ItemDetails* output_item);
 

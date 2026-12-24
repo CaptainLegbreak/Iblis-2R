@@ -462,7 +462,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -628,7 +628,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::SignedIntRange& limits() const;
-  inline ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x000000014128DF60
+  ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x000000014128DF60
   inline ::bgs::protocol::SignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::SignedIntRange* limits);
 
@@ -722,7 +722,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& limits() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::UnsignedIntRange* limits);
 
@@ -816,7 +816,7 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::FloatRange& limits() const;
-  inline ::bgs::protocol::FloatRange* mutable_limits();   // 0x000000014128DFF0
+  ::bgs::protocol::FloatRange* mutable_limits();   // 0x000000014128DFF0
   inline ::bgs::protocol::FloatRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::FloatRange* limits);
 
@@ -910,7 +910,7 @@ class StringFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 

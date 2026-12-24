@@ -277,7 +277,7 @@ class Attribute : public ::google::protobuf::Message {
   inline void set_name(const ::google::protobuf::string& value);
   inline void set_name(const char* value);
   inline void set_name(const char* value, size_t size);
-  inline ::google::protobuf::string* mutable_name();   // 0x0000000141128FE0
+  ::google::protobuf::string* mutable_name();   // 0x0000000141128FE0
   inline ::google::protobuf::string* release_name();
   inline void set_allocated_name(::google::protobuf::string* name);
 
@@ -286,7 +286,7 @@ class Attribute : public ::google::protobuf::Message {
   inline void clear_value();
   static const int kValueFieldNumber = 2;
   inline const ::bgs::protocol::v2::Variant& value() const;
-  inline ::bgs::protocol::v2::Variant* mutable_value();   // 0x0000000140C302D0
+  ::bgs::protocol::v2::Variant* mutable_value();   // 0x0000000140C302D0
   inline ::bgs::protocol::v2::Variant* release_value();
   inline void set_allocated_value(::bgs::protocol::v2::Variant* value);
 

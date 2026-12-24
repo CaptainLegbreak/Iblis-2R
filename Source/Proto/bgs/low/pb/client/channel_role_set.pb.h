@@ -327,7 +327,7 @@ class ChannelRole : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 2;
   inline const ::bgs::protocol::RoleState& state() const;
-  inline ::bgs::protocol::RoleState* mutable_state();   // 0x0000000141236080
+  ::bgs::protocol::RoleState* mutable_state();   // 0x0000000141236080
   inline ::bgs::protocol::RoleState* release_state();
   inline void set_allocated_state(::bgs::protocol::RoleState* state);
 
@@ -336,7 +336,7 @@ class ChannelRole : public ::google::protobuf::Message {
   inline void clear_privilege();
   static const int kPrivilegeFieldNumber = 3;
   inline const ::bgs::protocol::channel::ChannelPrivilegeSet& privilege() const;
-  inline ::bgs::protocol::channel::ChannelPrivilegeSet* mutable_privilege();   // 0x0000000141236150
+  ::bgs::protocol::channel::ChannelPrivilegeSet* mutable_privilege();   // 0x0000000141236150
   inline ::bgs::protocol::channel::ChannelPrivilegeSet* release_privilege();
   inline void set_allocated_privilege(::bgs::protocol::channel::ChannelPrivilegeSet* privilege);
 

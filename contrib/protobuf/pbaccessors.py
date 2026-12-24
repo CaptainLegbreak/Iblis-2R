@@ -46,6 +46,8 @@ def main():
                 body = re.sub(r'(\n  inline [^\n]*\* mutable_%s\(\)(?: PROTOBUF_DEPRECATED)?;)(?![^\n]*0x)' % f, r'\1   // 0x%016X' % t, s[a:b])
                 s = s[:a] + body + s[b:]
             n += 1
+        # `inline` is on the body below as well: without it here, a unit can hold the kept body itself
+        s = re.sub(r'(?m)^  inline (::[^\n]*\* mutable_\w+\(\)[^\n]*;\s*// 0x[0-9A-F]{16})$', r'  \1', s)
         open(p, 'w', encoding='utf-8').write(s)
     print(n, 'accessors in', len(found), 'files')
 

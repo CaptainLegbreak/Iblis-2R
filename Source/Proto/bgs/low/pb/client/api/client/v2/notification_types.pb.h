@@ -198,7 +198,7 @@ class Filter : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x000000014124BF00
+  ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x000000014124BF00
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -308,7 +308,7 @@ class SendNotificationOptions : public ::google::protobuf::Message {
   inline void clear_filter();
   static const int kFilterFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::Filter& filter() const;
-  inline ::bgs::protocol::notification::v2::client::Filter* mutable_filter();   // 0x000000014124BF90
+  ::bgs::protocol::notification::v2::client::Filter* mutable_filter();   // 0x000000014124BF90
   inline ::bgs::protocol::notification::v2::client::Filter* release_filter();
   inline void set_allocated_filter(::bgs::protocol::notification::v2::client::Filter* filter);
 
@@ -420,7 +420,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender();
   static const int kSenderFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& sender() const;
-  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();   // 0x000000014124C020
+  ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();   // 0x000000014124C020
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_sender();
   inline void set_allocated_sender(::bgs::protocol::notification::v2::client::UserDescription* sender);
 
@@ -429,7 +429,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& target() const;
-  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();   // 0x000000014124C0B0
+  ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();   // 0x000000014124C0B0
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v2::client::UserDescription* target);
 

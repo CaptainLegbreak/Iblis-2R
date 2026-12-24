@@ -107,7 +107,7 @@ class ChannelId : public ::google::protobuf::Message {
   inline void clear_host();
   static const int kHostFieldNumber = 2;
   inline const ::bgs::protocol::ProcessId& host() const;
-  inline ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141128AF0
+  ::bgs::protocol::ProcessId* mutable_host();   // 0x0000000141128AF0
   inline ::bgs::protocol::ProcessId* release_host();
   inline void set_allocated_host(::bgs::protocol::ProcessId* host);
 
