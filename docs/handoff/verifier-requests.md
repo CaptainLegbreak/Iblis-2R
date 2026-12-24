@@ -45,6 +45,9 @@ How it works:
   0x14022512A before it reads it. One call, 0x14022550B, which sets rcx, rdx and r9 and leaves r8 from the call before. The callee isn't recorded yet; its definition has to declare the argument.
 - 2026-12-24 02:15, 2r-l23w, `argument`: 0x140183930 argument 1 (`tUnread` in the recorded definition), for 0x1401E75E0 and the other callers. The body stores rdx in its home slot and never reads it. All ten calls set rcx
   (`[0x141EF6918]`) and r8 and leave rdx: 0x14017A944, 0x14017E1B5, 0x1401E60E2, 0x1401E6316, 0x1401E644A, 0x1401E6640, 0x1401E6BCB, 0x1401E6DAB, 0x1401F602E, and 0x1401E77A3 in 0x1401E75E0.
+- 02:16, 2r-l21a, `argument`: 0x140085ED0 argument 0 (`this` of a stateless deleter; the recorded definition is a member function that never uses it), for 0x1400823D0 (my source is byte-equal with it) and 0x140081990. The
+  body starts with `test rdx, rdx` and only ever writes rcx before it reads it. The three uses all set rdx and leave rcx: the calls 0x140081E8B in 0x140081990 (rcx untouched since the last join) and 0x140082409 in
+  0x1400823D0 (right after a call of 0x14007E810), and the jump 0x1415AD8CA of the exit-time destructor at 0x1415AD8C0, which sets only rdx.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
