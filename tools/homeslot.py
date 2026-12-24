@@ -34,6 +34,12 @@ a frame of 0. On both sides it must never move or copy rsp, make no call, reach 
 return address, and have one unwind record that holds nothing but register saves. A function that never moves rsp but fails
 any of that is refused.
 
+A big frame's saves go through r11 (`mov r11, rsp` first, then `mov [r11+d], reg`), and its restores may too (`lea r11, [rsp+N]`
+in the epilogue). _entry_alias() follows r11 while it is known to be such a copy: within straight-line code only, until a call, any
+other write to r11, or an address a jump goes to. Such a save or restore counts like one through rsp (0x1413102F0), under all the
+same rules, and an access through r11 to a slot that moves is refused like one through rsp. A local that moves (the paragraph
+above) is refused when r11 reaches any slot involved.
+
 It then rewrites those displacements and the matching UWOP_SAVE_NONVOL offsets in our unwind info, and match.py
 compares again. Nothing else in the function, its relocations or its unwind info is relaxed. match.py tries it only
 after a plain compare, the LTCG and the PGO passes have failed, and records what it changed in the result.
@@ -63,16 +69,62 @@ def _rsp_mem(ins):
     return None
 
 
+def _entry_alias(insns, depth):
+    """For each instruction, how far above the return address r11 points if it is a known copy of rsp there, else None."""
+    targets = set()
+    for ins in insns:
+        if ins.group(capstone.CS_GRP_JUMP):
+            for op in ins.operands:
+                if op.type == x86.X86_OP_IMM:
+                    targets.add(op.imm)
+    indirect = any(ins.id == x86.X86_INS_JMP and ins.operands[0].type != x86.X86_OP_IMM for ins in insns)
+    out, at = [], None
+    for ins, d in zip(insns, depth):
+        if ins.address in targets:
+            at = None
+        out.append(at)
+        if ins.id in (x86.X86_INS_RET, x86.X86_INS_JMP) or ins.group(capstone.CS_GRP_CALL):
+            at = None
+            continue
+        ops = ins.operands
+        if len(ops) == 2 and ops[0].type == x86.X86_OP_REG and ops[0].reg == x86.X86_REG_R11:
+            if ins.id == x86.X86_INS_MOV and ops[1].type == x86.X86_OP_REG and ops[1].reg == x86.X86_REG_RSP:
+                at = -d
+                continue
+            if ins.id == x86.X86_INS_LEA and ops[1].mem.base == x86.X86_REG_RSP and ops[1].mem.index == 0:
+                at = ops[1].mem.disp - d
+                continue
+        if any(r in R11 for r in ins.regs_access()[1]):
+            at = None
+    # a jump table's targets are not known here: then only the copy the function starts with counts, up to the first jump
+    if indirect:
+        first = next((k for k, ins in enumerate(insns) if ins.group(capstone.CS_GRP_JUMP)), len(insns))
+        out = [a if k <= first else None for k, a in enumerate(out)]
+    return out
+
+
+def _home(ins, depth, alias):
+    """How far above the return address an instruction's memory operand starts, through rsp or a known copy in r11, no index."""
+    for op in ins.operands:
+        if op.type == x86.X86_OP_MEM and op.mem.index == 0:
+            if op.mem.base == x86.X86_REG_RSP:
+                return op.mem.disp - depth
+            if op.mem.base == x86.X86_REG_R11 and alias is not None:
+                return op.mem.disp + alias
+    return None
+
+
 def _slots(ins, home):
     """The 8-byte slots an rsp access starting `home` bytes above the return address touches (1 to 4 are the home slots, 5 is
     the fifth argument). `lea` only takes an address: it counts as the slot it points into."""
     size = 1 if ins.id == x86.X86_INS_LEA else max(op.size for op in ins.operands
-                                                   if op.type == x86.X86_OP_MEM and op.mem.base == x86.X86_REG_RSP)
+                                                   if op.type == x86.X86_OP_MEM and op.mem.base in (x86.X86_REG_RSP, x86.X86_REG_R11))
     return range(home // 8, (home + max(size, 1) - 1) // 8 + 1)
 
 
-def _save_restore(ins):
-    """(register, displacement) for `mov qword [rsp+d], reg` or `mov reg, qword [rsp+d]` with a callee-saved reg."""
+def _save_restore(ins, alias=None):
+    """(register, displacement) for `mov qword [rsp+d], reg` or `mov reg, qword [rsp+d]` with a callee-saved reg; also through
+    r11 where it is a known copy of rsp (`alias`)."""
     if ins.id != x86.X86_INS_MOV or len(ins.operands) != 2:
         return None
     a, b = ins.operands
@@ -82,7 +134,9 @@ def _save_restore(ins):
         mem, reg = b, a.reg
     else:
         return None
-    if mem.size != 8 or mem.mem.base != x86.X86_REG_RSP or mem.mem.index != 0 or reg not in CALLEE_SAVED:
+    if mem.size != 8 or mem.mem.index != 0 or reg not in CALLEE_SAVED:
+        return None
+    if mem.mem.base != x86.X86_REG_RSP and (mem.mem.base != x86.X86_REG_R11 or alias is None):
         return None
     return reg, mem.mem.disp
 
@@ -132,6 +186,7 @@ def _still(insns):
     return True
 
 
+R11 = {x86.X86_REG_R11, x86.X86_REG_R11D, x86.X86_REG_R11W, x86.X86_REG_R11B}
 RSP = {x86.X86_REG_RSP, x86.X86_REG_ESP, x86.X86_REG_SP, x86.X86_REG_SPL}
 
 
@@ -304,6 +359,7 @@ def normalise(obj, fsym, img, va):
         oframe = rframe = 0
     if oframe is None or oframe != rframe:
         return None, ['no fixed frame, or not the same size']
+    oa, ra = _entry_alias(ours, od), _entry_alias(orig, rd)
     at = {ins.address: k for k, ins in enumerate(ours)}
     containing = {}
     for i in diff:
@@ -313,9 +369,15 @@ def normalise(obj, fsym, img, va):
         containing.setdefault(at[a], []).append(i)
     records = [img.read(c[2], 4 + 2 * img.read(c[2], 4)[2]) for c in chain]
     ren, why = _locals(ours, orig, od, rd, containing, (_saves(_our_records(obj, fsym, start, end), oframe), _saves(records, oframe)))
-    if ren is None and any(not (_save_restore(ours[k]) and _save_restore(orig[k])) for k in containing):
+    if ren is None and any(not (_save_restore(ours[k], oa[k]) and _save_restore(orig[k], ra[k])) for k in containing):
         return None, [why]
     if ren is not None:
+        involved = {s for x, y in ren.items() if x != y for s in (x, y)}
+        for insns, depth, alias in ((ours, od, oa), (orig, rd, ra)):
+            for k, ins in enumerate(insns):
+                if _rsp_mem(ins) is None and _home(ins, depth[k], alias[k]) is not None \
+                        and any(s in involved for s in _slots(ins, _home(ins, depth[k], alias[k]))):
+                    return None, ['a home slot that moves is also reached through r11']
         out = bytearray(data)
         for k in containing:
             lo = start + ours[k].address + ours[k].disp_offset
@@ -330,7 +392,7 @@ def normalise(obj, fsym, img, va):
     changed = []
     for k, bytes_ in sorted(containing.items()):
         a, b = ours[k], orig[k]
-        sa, sb = _save_restore(a), _save_restore(b)
+        sa, sb = _save_restore(a, oa[k]), _save_restore(b, ra[k])
         if not sa or not sb or sa[0] != sb[0]:
             return None, ['a differing instruction is not a callee-saved register save or restore']
         disp_off, disp_size = a.disp_offset, a.disp_size
@@ -338,7 +400,7 @@ def normalise(obj, fsym, img, va):
             return None, ['the displacement is not encoded the same way']
         if any(not (a.address + disp_off <= i < a.address + disp_off + disp_size) for i in bytes_):
             return None, ['bytes other than the displacement differ']
-        ho, hr = sa[1] - od[k], sb[1] - rd[k]
+        ho, hr = _home(a, od[k], oa[k]), _home(b, rd[k], ra[k])
         if ho not in HOME or hr not in HOME:
             return None, ['a displacement is not a home slot']
         if pairing.setdefault(sa[0], (ho, hr)) != (ho, hr):
@@ -347,13 +409,12 @@ def normalise(obj, fsym, img, va):
     if len({p[0] for p in pairing.values()}) != len(pairing) or len({p[1] for p in pairing.values()}) != len(pairing):
         return None, ['the slot pairing is not one to one']
     involved_o = {p[0] for p in pairing.values()} | {p[1] for p in pairing.values()}
-    for side, insns, depth, which in (('our', ours, od, 0), ('original', orig, rd, 1)):
+    for side, insns, depth, alias, which in (('our', ours, od, oa, 0), ('original', orig, rd, ra, 1)):
         for k, ins in enumerate(insns):
-            disp = _rsp_mem(ins)
-            if disp is None:
+            home = _home(ins, depth[k], alias[k])
+            if home is None:
                 continue
-            home = disp - depth[k]
-            sr = _save_restore(ins)
+            sr = _save_restore(ins, alias[k])
             if sr and sr[0] in pairing and home == pairing[sr[0]][which]:
                 continue
             # a paired register stored to or loaded from any other place is an ordinary local (0x141341930 loads a string's
