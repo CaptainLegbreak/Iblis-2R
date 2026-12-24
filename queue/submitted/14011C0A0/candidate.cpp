@@ -14,9 +14,9 @@ struct Record_14009AA00
 
 struct DataTables_14009AA00
 {
-    char unk0x00[0x518];
-    Record_14009AA00* pRecords;             // 0x518
-    int nRecords;                           // 0x520
+    char unk0x00[0x4E0];
+    Record_14009AA00* pRecords;             // 0x4E0
+    int nRecords;                           // 0x4E8
 };
 
 #pragma pack(push, 4)

@@ -2,8 +2,8 @@
 extern "C" void* memset(void*,int,unsigned long long);
 #pragma intrinsic(memset)
 struct D2UnitStrc;struct Object_1401B5340;
-struct StatList{char padding[0x1C];int flags;char gap20[0xB30-0x20];unsigned int StatFlags[2];};
-struct Unit{int type,cls;char gap8[0x20];unsigned int lowSeed,highSeed;char gap30[0x10];void*animSeq;char gap48[4];int frame,frame2;char gap54[8];int seqFrame,seqFrame2,frameCount;short missileFrames;char gap6A[0x1E];StatList*stats;char gap90[0x1BD-0x90];unsigned char version;};
+struct StatList{char padding[0x1C];int flags;char gap20[0xAF0 - 0x20];unsigned int StatFlags[2];};
+struct Unit{int type,cls;char gap8[0x20];unsigned int lowSeed,highSeed;char gap30[0x10];void*animSeq;char gap48[4];int frame,frame2;char gap54[8];int seqFrame,seqFrame2,frameCount;short missileFrames;char gap6A[0x1E];StatList*stats;char gap90[0x1BD - 0x90];unsigned char version;};
 struct Record_1401B7560{char prefix[0x84];int rangeCalc;char gap88[0xB8];short missileA,missileB;char gap144[0x4C];int calc0,calc1;char gap198[0x20];int params[8];};
 Record_1401B7560*sub_0000000140067390(unsigned char,int); // 0x140067390
 // iblis: differs same actual Skills record fields range84/missile140/142/calc190/194.
@@ -12,7 +12,7 @@ int sub_0000000140180A70(Unit*,int*,int*); // 0x140180A70
 int sub_000000014028D240(unsigned char,Object_1401B5340*,int,int,int); // 0x14028D240
 struct D2MissileStrc{unsigned flags;D2UnitStrc*owner,*origin,*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level,loops;unsigned unused48,unused4C;int frame,activate,attack,range,light;char gap64[4];int castId;char gap6C[4];int initializer,initArg;char payload78[0x20];};
 static_assert(sizeof(D2MissileStrc)==0x98,"actual standard spawn descriptor");
-void*sub_0000000140110210(D2MissileStrc*,int); // 0x140110210
+void*MISSILE_CreateClientMissile(D2MissileStrc*,int); // 0x140110210
 struct Record_1400C5F30{char gap[0x1A0];unsigned char frames;};
 Record_1400C5F30*sub_00000001400C5F30(unsigned char,int); // 0x1400C5F30
 // iblis: differs only the Missiles record frame count at 0x1A0 is read here
@@ -21,7 +21,7 @@ Registry_140244490*sub_0000000140244490(); // 0x140244490
 void sub_000000014006E4A0(char*,const void*); // 0x14006E4A0
 Unit*sub_000000014006B290(int); // 0x14006B290
 extern int g_PlayerIndex; // 0x141DD2314
-struct Tables{char gap[0x2D0];int states;char gap2D4[0x1160-0x2D4];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
+struct Tables{char gap[0x298];int states;char gap2D4[0x1128 - 0x29C];int missiles;};struct Slot{Tables*t;void*other;};extern Slot g_aDataTables[4]; // 0x141D259C0
 // iblis: differs actual16B slots/missileCount1160/stateCount2D0.
 __forceinline Tables*DataTables(unsigned char v){D2_ASSERT(v>=1&&v<=3);return g_aDataTables[v].t;}
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
@@ -61,7 +61,7 @@ Unit*sub_000000014017A050(Unit*u,int id,int level){
  p.missile=missile;p.flags=0x8020;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.origin=reinterpret_cast<D2UnitStrc*>(u);
  p.skill=id;p.level=level;p.targetX=x;p.targetY=y;p.range=range;
  }
- Unit*m=static_cast<Unit*>(sub_0000000140110210(&p,0));
+ Unit*m=static_cast<Unit*>(MISSILE_CreateClientMissile(&p,0));
  if(m)SetMissileFrames(m,range);
 
  if(sub_000000014006B290(g_PlayerIndex)!=u&&u&&CheckState12(u)){
