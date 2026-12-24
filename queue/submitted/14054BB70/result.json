@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014054BB70",
+ "target": "sub_000000014054BB70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Pool_140548960::Contains, Pool_140548960::Index, Pool_140548960::TryGet, SharedList_14054BB70::~SharedList_14054BB70"
+ ],
+ "functions_verified": [
+  "0x000000014054BB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "899f004bd441b935e314ba3d0b43564c8f9101f757be6e4610284c0b2cdd5e6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:32:18",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:03:52Z",
+   "released": "2026-12-22 08:13:08Z",
+   "reason": "void f(std::shared_ptr<Entities> list (by value), bool off): registry = 1406DB100(); for each entity id in list->ids (+0x10 data, +0x18 count): pool = registry.Assure() (140548960); component = Contains(e) ? &dense(+0x38)[SparseRef(e)] : null (separate Contains/SparseRef helpers give the original's double slot read, as in 14052E920; 0x30-byte components); if component && component->owner: 1409534A0(owner, off); then the shared_ptr dtor. Body matches; prologue differs: original home-saves rbx/rbp/rsi and pushes rdi/r14/r15 (sub rsp,0x20), ours pushes rbx/rsi and saves the rest later (sub rsp,0x28), both in the plain and the LTCG build.",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_000000014054BB70: ours is 281 bytes, the original is 268",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A60A00",
+ "target": "Instance_140A60A00::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorInfo_140A19500::ErrorInfo_140A19500, SetError_140A60A00"
+ ],
+ "functions_verified": [
+  "0x0000000140A60A00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d5377005343da65a0f4aaa762ebe3c71ab9a0f17012ed63d602c09480d022ebb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:32:10",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:08:57",
+   "released": "2026-12-17 00:12:21",
+   "reason": "166vs159B HRESULT result wrapper: switch exact, callbackRAXvsR10; status/code order and known-HR immediate propagation; need actual value-result class shape",
+   "compiles": 5,
+   "distance": 1007,
+   "last_problem": "Context_140A60A00::sub_0000000140A60A00: ours is 178 bytes, the original is 159",
+   "best": true
+  }
+ ]
+}

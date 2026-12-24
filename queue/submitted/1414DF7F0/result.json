@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414DF7F0",
+ "target": "sub_00000001414DF7F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_1414DF7F0::Get, Slot_1414DF7F0::~Slot_1414DF7F0, HashNode_1414DF7F0::~HashNode_1414DF7F0, ??_GHashNode_1414DF7F0@@QEAAPEAXI@Z, HashKey_1414DF7F0"
+ ],
+ "functions_verified": [
+  "0x00000001414DF7F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4b8b51045af98ecf25685a1e9892e417a73eb1f3d83a62a8e597fd5840bab87c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:32:16",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:44:23",
+   "released": "2026-12-16 13:44:49",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

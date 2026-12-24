@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D1EEB0",
+ "target": "IntObjectMap_140D1EEB0::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_140C6DB20::Array_140C6DB20, Array_140C6DB20::~Array_140C6DB20, ??_GArray_140C6DB20@@QEAAPEAXI@Z, Pair_140D1EEB0::Pair_140D1EEB0, Hash, FindLink, Iterator_140D1EEB0::Iterator_140D1EEB0, InsertResult_140D1EEB0::InsertResult_140D1EEB0"
+ ],
+ "functions_verified": [
+  "0x0000000140D1EEB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9d782a3ff257b9ad96d27969b6e9a95c1e00139ee0b7161440c152609fd69478",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:32:05",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:10:00Z",
+   "released": "2026-12-22 18:27:51Z",
+   "reason": "registers of the hash constants; NOTES.md",
+   "compiles": 8,
+   "distance": 35,
+   "last_problem": "IntObjectMap_140D1EEB0::Emplace: ours is 521 bytes, the original is 511",
+   "best": true
+  }
+ ]
+}
