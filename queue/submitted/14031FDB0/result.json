@@ -1,0 +1,37 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014031FDB0",
+ "target": "sub_000000014031FDB0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014031FDB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbb",
+   "callee": "0x000000014031FCB0",
+   "name": "sub_000000014031FCB0",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cce0004e61f10f09a817a25ea96f76740d86437a7bbaa87eeb9bb3fb893dd22f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:07:32",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": []
+}
