@@ -817,7 +817,7 @@ class BindResponse : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411F3040
   void CopyFrom(const BindResponse& from);
   void MergeFrom(const BindResponse& from);
-  void Clear();   // 0x00000001412776F0
+  void Clear();   // 0x00000001410F7B30
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001411F2F70
@@ -1125,10 +1125,10 @@ class DisconnectRequest : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411F43F0
   void CopyFrom(const DisconnectRequest& from);
   void MergeFrom(const DisconnectRequest& from);
-  void Clear();   // 0x0000000141278E00
+  void Clear();   // 0x00000001406E4A70
   bool IsInitialized() const;   // 0x00000001410F14B0
 
-  int ByteSize() const;   // 0x0000000141278E70
+  int ByteSize() const;   // 0x0000000141148AA0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141148910
   void SerializeWithCachedSizes(

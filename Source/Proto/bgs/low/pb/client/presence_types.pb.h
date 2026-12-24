@@ -101,10 +101,10 @@ class RichPresenceLocalizationKey : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014110EB80
   void CopyFrom(const RichPresenceLocalizationKey& from);
   void MergeFrom(const RichPresenceLocalizationKey& from);
-  void Clear();   // 0x0000000141193130
+  void Clear();   // 0x00000001406E2710
   bool IsInitialized() const;   // 0x00000001410F2290
 
-  int ByteSize() const;   // 0x00000001411931A0
+  int ByteSize() const;   // 0x00000001410F1F20
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x00000001410F1C90
   void SerializeWithCachedSizes(

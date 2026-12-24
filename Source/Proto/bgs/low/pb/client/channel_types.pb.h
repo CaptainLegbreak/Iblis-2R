@@ -770,7 +770,7 @@ class MemberAccountInfo : public ::google::protobuf::Message {
   void Clear();   // 0x00000001406DCB10
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140A9BF40
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141217DE0
   void SerializeWithCachedSizes(

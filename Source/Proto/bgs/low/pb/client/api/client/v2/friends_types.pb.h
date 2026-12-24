@@ -1002,7 +1002,7 @@ class RemovedFriendAssignment : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141151890
   void CopyFrom(const RemovedFriendAssignment& from);
   void MergeFrom(const RemovedFriendAssignment& from);
-  void Clear();   // 0x00000001411D6060
+  void Clear();   // 0x00000001406AAA80
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001406AAC90

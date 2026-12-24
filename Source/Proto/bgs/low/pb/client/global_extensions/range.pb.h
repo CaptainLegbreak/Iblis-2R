@@ -251,7 +251,7 @@ class FloatRange : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014123F080
   void CopyFrom(const FloatRange& from);
   void MergeFrom(const FloatRange& from);
-  void Clear();   // 0x0000000141177E20
+  void Clear();   // 0x0000000140A1ED50
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001410F3B60

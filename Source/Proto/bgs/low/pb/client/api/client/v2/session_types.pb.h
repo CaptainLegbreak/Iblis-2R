@@ -141,7 +141,7 @@ class CreateOptions : public ::google::protobuf::Message {
   void Clear();   // 0x00000001406DCB10
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140A9BF40
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
@@ -225,7 +225,7 @@ class StateOptions : public ::google::protobuf::Message {
   void Clear();   // 0x0000000141123E20
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014127D220
+  int ByteSize() const;   // 0x0000000141124130
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123E90
   void SerializeWithCachedSizes(
@@ -737,7 +737,7 @@ class SessionConstraint : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411FAF90
   void CopyFrom(const SessionConstraint& from);
   void MergeFrom(const SessionConstraint& from);
-  void Clear();   // 0x0000000140726190
+  void Clear();   // 0x00000001406B6490
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x0000000141108E00
@@ -1159,7 +1159,7 @@ class SessionVariables : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411FD690
   void CopyFrom(const SessionVariables& from);
   void MergeFrom(const SessionVariables& from);
-  void Clear();   // 0x0000000141193130
+  void Clear();   // 0x00000001406E2710
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001411FD580

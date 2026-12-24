@@ -340,7 +340,7 @@ class GetAllValuesForAttributeResponse : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141140110
   void CopyFrom(const GetAllValuesForAttributeResponse& from);
   void MergeFrom(const GetAllValuesForAttributeResponse& from);
-  void Clear();   // 0x00000001411C45E0
+  void Clear();   // 0x0000000140A1C670
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x0000000141140090

@@ -134,7 +134,7 @@ class SessionOptions : public ::google::protobuf::Message {
   void Clear();   // 0x000000014121C020
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014127D220
+  int ByteSize() const;   // 0x0000000141124130
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123E90
   void SerializeWithCachedSizes(

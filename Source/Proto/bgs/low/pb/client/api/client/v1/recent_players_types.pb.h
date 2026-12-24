@@ -344,7 +344,7 @@ class RecentPlayerRemovedAssignment : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141156690
   void CopyFrom(const RecentPlayerRemovedAssignment& from);
   void MergeFrom(const RecentPlayerRemovedAssignment& from);
-  void Clear();   // 0x00000001411D6060
+  void Clear();   // 0x00000001406AAA80
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001406AAC90

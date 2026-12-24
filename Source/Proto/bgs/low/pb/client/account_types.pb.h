@@ -666,7 +666,7 @@ class ProgramTag : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001410F3BC0
   void CopyFrom(const ProgramTag& from);
   void MergeFrom(const ProgramTag& from);
-  void Clear();   // 0x0000000141177E20
+  void Clear();   // 0x0000000140A1ED50
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001410F3B60
@@ -755,7 +755,7 @@ class RegionTag : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001410F3F80
   void CopyFrom(const RegionTag& from);
   void MergeFrom(const RegionTag& from);
-  void Clear();   // 0x0000000141177E20
+  void Clear();   // 0x0000000140A1ED50
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001410F3B60

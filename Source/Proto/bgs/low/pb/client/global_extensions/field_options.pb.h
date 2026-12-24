@@ -1099,10 +1099,10 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120FA60
   void CopyFrom(const MessageFieldRestriction& from);
   void MergeFrom(const MessageFieldRestriction& from);
-  void Clear();   // 0x000000014123F980
+  void Clear();   // 0x000000014114E610
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014123F9F0
+  int ByteSize() const;   // 0x000000014114E840
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x000000014114E680
   void SerializeWithCachedSizes(

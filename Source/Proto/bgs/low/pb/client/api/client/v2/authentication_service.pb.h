@@ -213,7 +213,7 @@ class VerifyAuthTokenRequest : public ::google::protobuf::Message {
   void Clear();   // 0x00000001406DCB10
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140A9BF40
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x00000001410FE990
   void SerializeWithCachedSizes(
@@ -294,10 +294,10 @@ class GenerateAuthTokenRequest : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141202EE0
   void CopyFrom(const GenerateAuthTokenRequest& from);
   void MergeFrom(const GenerateAuthTokenRequest& from);
-  void Clear();   // 0x0000000141278E00
+  void Clear();   // 0x00000001406E4A70
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141278E70
+  int ByteSize() const;   // 0x0000000141148AA0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141148910
   void SerializeWithCachedSizes(
@@ -376,7 +376,7 @@ class GenerateAuthTokenResponse : public ::google::protobuf::Message {
   void Clear();   // 0x00000001406DCB10
   bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140A9BF40
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
       ::google::protobuf::io::CodedInputStream* input);   // 0x00000001410FE990
   void SerializeWithCachedSizes(

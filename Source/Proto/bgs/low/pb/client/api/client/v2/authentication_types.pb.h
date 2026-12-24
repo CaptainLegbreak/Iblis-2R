@@ -397,7 +397,7 @@ class LogonQueueState : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141205F10
   void CopyFrom(const LogonQueueState& from);
   void MergeFrom(const LogonQueueState& from);
-  void Clear();   // 0x00000001411CD4D0
+  void Clear();   // 0x000000014110EDD0
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x0000000141149050

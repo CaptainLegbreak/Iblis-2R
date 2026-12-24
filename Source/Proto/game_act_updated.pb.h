@@ -81,7 +81,7 @@ class ActUpdated_ActSessionDetails : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406B67D0
   void CopyFrom(const ActUpdated_ActSessionDetails& from);
   void MergeFrom(const ActUpdated_ActSessionDetails& from);
-  void Clear();   // 0x0000000140726190
+  void Clear();   // 0x00000001406B6490
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001406B6770

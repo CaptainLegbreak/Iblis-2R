@@ -76,7 +76,7 @@ class NotificationReceivedNotification : public ::google::protobuf::Message {
   void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141232360
   void CopyFrom(const NotificationReceivedNotification& from);
   void MergeFrom(const NotificationReceivedNotification& from);
-  void Clear();   // 0x00000001411C45E0
+  void Clear();   // 0x0000000140A1C670
   bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x00000001412322B0
