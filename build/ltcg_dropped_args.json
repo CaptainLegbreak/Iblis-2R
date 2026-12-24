@@ -5048,6 +5048,34 @@
    "sites": 10,
    "manual": true,
    "evidence": "The block count and the alignment of a pool: the body itself writes the constants 0x80 (+0x81) and 0x10 (+0x8D) that every caller passes, and never reads r9 or the slot. None of the ten calls sets them. A caller passes those two values, not 0. Passed by the verifier (2r-c104, Dec 24 03:20)."
+  },
+  "0x00000001403F1C10": {
+   "name": "sub_00000001403F1C10",
+   "dropped": [
+    3
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads r9. Its only call, 0x1403F1EBC, sets rcx, rdx, r8 and [rsp+20h] and leaves r9. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:35)."
+  },
+  "0x00000001404156A0": {
+   "name": "sub_00000001404156A0",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "AIUTIL_ApplyTerrorCurseState's skill id and range, which the 1.14d body ignores too. The body writes r9 before it reads it and never touches the slot. None of the three calls (0x1403C7709, 0x1403FB58E, 0x1403FCC08) sets them. Where Iblis-Codex has the same call, pass what it passes there; else 0, with a line that says so. Passed by the verifier (2r-c104, Dec 24 03:35)."
+  },
+  "0x000000014031FCB0": {
+   "name": "sub_000000014031FCB0",
+   "dropped": [
+    0
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads rcx. None of the three calls (all in 0x14031FDB0) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:35)."
   }
  }
 }
