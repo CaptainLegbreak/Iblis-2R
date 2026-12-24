@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-24 04:23:29Z",
+  "released": "2026-12-24 05:05:39Z",
+  "reason": "only saved registers differ (first and second item type, -1, class flag and result), see NOTES.md; walk.py run twice",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_000000014031F9E0: ours is 718 bytes, the original is 712",
+  "best": true
+ }
+]
