@@ -26,8 +26,12 @@ static __forceinline void LengthStrided(float* pDst, unsigned int nDstStride, co
     }
 }
 
+// non-original: stands for inlined code whose byte buffer the compiler dropped again; it frees the home slots as the original has them.
+__forceinline void DroppedBuffer_140EBF670(int n) { char aBuffer[16]; aBuffer[n & 15] = 0; }
+
 // 0x0000000140EBF670
 void sub_0000000140EBF670(float* pDst, unsigned int nDstStride, const float* pSrc, unsigned int nSrcStride, unsigned int nCount)
 {
+    DroppedBuffer_140EBF670(3);
     LengthStrided(pDst, nDstStride, pSrc, nSrcStride, nCount);
 }
