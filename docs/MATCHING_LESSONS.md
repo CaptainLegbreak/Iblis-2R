@@ -4813,6 +4813,18 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **Two out-params in separate 8-byte slots** (`[rsp+30h]`, `[rsp+38h]`, the second reused by a later 8-byte event struct): declare them in a
   block that ends once they are copied into the spawn struct, with the struct declared before the block and cleared by `memset` inside it
   (a `= {}` assignment there makes a temporary).
+- **A temporary passed by const reference, built from a by-value 8-byte argument at the top** (`mov rax,[arg8]; mov [rsp+48h],rax`
+  before the null tests, then `lea r8,[rsp+48h]`): a small struct with a constructor, `const Ctx tContext(pArg);` as the first statement
+  after the first early return (0x140209B30). Passing the parameter's own address uses its home slot instead.
+- **A by-value struct argument copied with `movaps`/`movdqa` onto itself**: make the callee's parameter `const T&` and pass a temporary
+  (0x14021D340, an optional {value, bool} with a constructor). Reading the member the call also takes (`nMode`) into a local after the
+  temporary is declared gives the image's argument order.
+- **A 32-byte-buffer string built from each name of a list** (0x140171930, loop twin of 0x140171D60): drop the constructor's first
+  `capacity = ...` store and keep it only in the two arms, or the loop hoists it.
+- **Unit id read before a list search's first null test** (`mov edx,[rbx]` before `test rcx,rcx`): `const int nUnitId = pUnit->nUnitId;`
+  before the inline FindUnit (0x140080390). The game-mode test `bt ecx,eax` with 0xA1 is `nMode == 0 || nMode == 5 || nMode == 7`.
+- **0x140205770 overwrites its first stack argument** before reading it, so callers in the image don't store it: 0x14020BDD0 and
+  0x140209FB0 wait on the table entry 0x140205770:4 (asked the verifier, Dec 24).
 
 ## Missile getters and the server missile helpers (2r-l39k, 2026-12-23)
 
