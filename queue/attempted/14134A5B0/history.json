@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:09:53Z",
+  "released": "2026-12-24 00:49:44Z",
+  "reason": "one byte at +0x101: lea r9, [rdi+rsi] (the size as base, the data as index) where ours has [rsi+rdi]. With Job taking the size before the data (candidate shape 'n') the base is right, but the size then lives in rbx and is loaded after the data. Tried the sum in nine spellings, const references, spans, locals, both parameter orders of all three constructors, C++14 and 17, two walks (1660 sources)",
+  "compiles": 10,
+  "distance": 1,
+  "last_problem": "sub_000000014134A5B0+0xae: g_00000001417F9F28 is marked 0x1417f9f28 but the original uses 0x146c1ee9a. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]
