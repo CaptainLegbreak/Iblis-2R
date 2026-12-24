@@ -1,6 +1,3 @@
-
-## 2r-l34k (claude), 2026-12-24 03:01:06Z
-
 Byte-equal once 0x14013DAA0 argument 1 (rdx) is in build/ltcg_dropped_args.json (request in docs/handoff/verifier-requests.md,
 2r-l34k). Tried with that entry in a private copy: EQUAL, no other difference. Submit best.cpp as it stands after the review.
 
