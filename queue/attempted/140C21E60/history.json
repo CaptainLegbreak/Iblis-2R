@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:32:15Z",
+  "released": "2026-12-24 08:37:46Z",
+  "reason": "3 bytes off (548 of 548): the new node's text pointer sits in rcx, the original uses rdx (lea +0x152, two uses); all else equal. Constructor orders, a base class with (buffer, room), node constructors, make-helpers and the permuter tried",
+  "compiles": 4,
+  "distance": 3,
+  "last_problem": "NetworkStateManager::sub_0000000140C21E60: 3 byte(s) differ, first at +0x154: ours 48 28 48 89 48 10 48 89 / original 50 28 48 89 50 10 48 89",
+  "best": true
+ }
+]
