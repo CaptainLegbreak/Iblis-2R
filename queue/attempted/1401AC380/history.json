@@ -9,5 +9,15 @@
   "distance": 0,
   "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_140097000::SharedPtr_140097000, SharedPtr_140097000::~SharedPtr_140097000, Channel_1401AC380::~Channel_1401AC380, Entry_1401ADF30::~Entry_1401ADF30",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:59:29Z",
+  "released": "2026-12-24 08:00:51Z",
+  "reason": "still waits only for the dropped-argument entry 0x1401ADA90 argument 0 (requested by 2r-l31k); submit best.cpp as it is then",
+  "compiles": 2,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): SharedPtr_140097000::SharedPtr_140097000, SharedPtr_140097000::~SharedPtr_140097000, Channel_1401AC380::~Channel_1401AC380, Entry_1401ADF30::~Entry_1401ADF30"
  }
 ]
