@@ -4,12 +4,8 @@ struct D2StatListStrc
 {
     char p00[0x1C];
     int nFlags;                             // 0x1C
-    int nStateId;                           // 0x20
-    float fDelay;                           // 0x24
     char p28[0x40];
-    D2StatListStrc* pNext;                  // 0x68
     char p70[0x60];
-    D2StatListStrc* first;                  // 0xD0
     D2StatListStrc* second;                 // 0xD8
 };
 struct D2PlayerDataStrc
@@ -63,8 +59,8 @@ void* AllocUnit(int nUnitType, int nClassId, int nX, int nY, D2GameStrc* pGame, 
 void sub_000000014023AA50(D2UnitStrc* pUnit, const char* szName);   // 0x000000014023AA50
 // iblis: differs the same record under the type names this unit uses
 void sub_000000014032B0D0(D2UnitStrc* pUnit, void* pList);   // 0x000000014032B0D0
-int sub_00000001402CB420(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB420
-int sub_00000001402CB880(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB880
+int PLRSAVE_ReadLegacyItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB420
+int PLRSAVE2_ReadPetSection(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int nArg6, int* pUsed);   // 0x00000001402CB880
 void sub_0000000140241C60(void* pPlayerData, int nUnitId);   // 0x0000000140241C60
 // iblis: differs the same record under the type names this unit uses
 void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
@@ -76,8 +72,8 @@ void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2
 
 struct Tables_14035AB60
 {
-    char p00[0x2D0];
-    int nStates;                            // 0x2D0
+    char p00[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -108,7 +104,7 @@ inline unsigned char GetVersion(D2UnitStrc* pUnit)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
@@ -186,10 +182,9 @@ inline int Fail(int* pError, int nError)
 inline int LoadItems(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char* pData, int nSaveVersion, int nBytes, int* pUsed)
 {
     if (nSaveVersion == 71)
-        return sub_00000001402CB420(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
+        return PLRSAVE_ReadLegacyItems(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
     if (nSaveVersion >= 72 && nSaveVersion <= 105)
-        return sub_00000001402CB880(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
-    sub_0000000140B57020("SaveError", 4, "<>", 0, "Unsupported save version in inventory stream: %d (current=%d)", nSaveVersion, 105);
+        return PLRSAVE2_ReadPetSection(pGame, pUnit, pData, nSaveVersion, nBytes, 1, pUsed);
     return 1;
 }
 
