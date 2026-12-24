@@ -9,5 +9,15 @@
   "distance": 1021,
   "last_problem": "sub_00000001401CF8E0: ours is 632 bytes, the original is 606",
   "best": true
+ },
+ {
+  "chat": "2r-vt24",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:18:24Z",
+  "released": "2026-12-24 05:18:45Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
  }
 ]
