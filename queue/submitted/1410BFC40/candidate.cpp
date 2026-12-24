@@ -1,6 +1,4 @@
 // Returns an image of 4-byte pixels built from a pixel buffer: converted in place when the caller holds the only reference, otherwise into a new buffer.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 #include <atomic>
 extern "C" long _InterlockedIncrement(long volatile* pAddend);
 #pragma intrinsic(_InterlockedIncrement)
@@ -42,8 +40,8 @@ struct Block_1410BFC40
 {
     const void* pVtbl;
     void Destroy(int nFlags) { (*(void (**)(void*, int))pVtbl)(this, nFlags); }
-    long nRefs;
-    volatile long nWeaks;
+    volatile long nRefs;                    // the count that lock inc (0x1410BFD2A) and lock xadd (0x1410BFD99) change
+    long nWeaks;
     unsigned char* pPayload;
     unsigned int nSize;
     __forceinline void Init(unsigned int nBytes)
@@ -68,12 +66,12 @@ struct Ref_1410BFC40
     explicit Ref_1410BFC40(Block_1410BFC40* p) : pBlock(p)
     {
         if (pBlock)
-            _InterlockedIncrement((volatile long*)&pBlock->nRefs);
+            _InterlockedIncrement(&pBlock->nRefs);
     }
     Ref_1410BFC40(const Ref_1410BFC40& o) : pBlock(o.pBlock)
     {
         if (pBlock)
-            _InterlockedIncrement((volatile long*)&pBlock->nRefs);
+            _InterlockedIncrement(&pBlock->nRefs);
     }
     Ref_1410BFC40(Ref_1410BFC40&& o) : pBlock(o.pBlock) { o.pBlock = nullptr; }
     ~Ref_1410BFC40() { Release(); }
@@ -95,7 +93,7 @@ struct Ref_1410BFC40
         sub_000000014061D0E0((SharedRef_0000000140614050*)&o, nullptr);
         return *this;
     }
-    bool IsUnique() const { return *(volatile long*)&pBlock->nRefs == 1; }
+    bool IsUnique() const { return pBlock->nRefs == 1; }
 };
 
 struct Dims_1410BFC40
