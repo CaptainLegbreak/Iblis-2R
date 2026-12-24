@@ -9,5 +9,15 @@
   "distance": 1026,
   "last_problem": "sub_00000001400E2380: ours is 1377 bytes, the original is 1349",
   "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:29:45Z",
+  "released": "2026-12-24 01:35:00Z",
+  "reason": "ONE new post-verifier-review Lightdrop3 stockpass on unchanged fullfaithfulsource; old34attempt22:12 predatesreview23:00. 1375raw1332normalized/native1349; standininert, no sourcevariants/replayedRA/toolchanges/EQUAL.",
+  "compiles": 1,
+  "distance": 1026,
+  "last_problem": "sub_00000001400E2380: ours is 1375 bytes, the original is 1349"
  }
 ]

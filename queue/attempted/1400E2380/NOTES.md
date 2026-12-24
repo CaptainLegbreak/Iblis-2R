@@ -14,3 +14,12 @@ Best source (best.cpp) is instruction-for-instruction the original's shape excep
    recomputes `lea` on the mask path; ours CSEs n-1 (test). Seed body forms (lo*k+hi / hi+lo*k, store order) and limited
    roll forms (calls in each branch, rand first, condition first) are all inert.
 Tried inert: frame-count update as its own inline, an 8th parameter, const player pointer, store order of type/id.
+
+## 2r-mkh0 (esk), 2026-12-24 01:35:00Z
+
+# One new post-review stock-normalizer mechanism probe, negative
+Full primary Gfx.cpp3405 and complete current1349B body/dependency/ABI audit read after confirmedclaim+separateownJSON. All seven incoming inputs, actual B8 value-copy/locked pool/atomic identity/local events, five retail assertions and seven Light inputs preserved. Protected073B10 local-player API DECLARATION/CALL ONLY, no body inspection/inclusion/execution. All other APIs known first-party roles, opaque.
+
+Other-owner2r-l34k34probes endedDec23 22:12; its NOTES explicitly held missing Light097E80 dropped argument3. Current STOCK build/ltcg_dropped_args.json includes verifier-approved drop3 dated23:00 (manualevidence27sites), a genuinely newer tool-contract mechanism. No tool/table/checker modification requested or made. Exactly ONE new compile of UNCHANGED full prior faithful best.cpp using same pinned compiler/flags and process-onlyCL include paths to existingSDK19041ucrt/shared. Stock newreview now removes7setups, source1375raw/1332normalized versus1349. Both automaticstandin compilations also1332. No EQUAL. Remaining source scalar/RNG register and mask-recomputation phase fromoldnotes persists; no RA/seed/arg/padding/qualifier variants replayed.
+
+Source preserved unchanged to distinguish mechanism test from a new source algorithm. Actual std intrin declaration of InterlockedIncrement used, no artificial atomic/qualifier replacement. No equivalence claim, no runtime protected invocation or production verification.
