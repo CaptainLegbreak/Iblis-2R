@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001402571B0: ours is 1021 bytes, the original is 1022",
   "best": true
+ },
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:16:08Z",
+  "released": "2026-12-24 02:37:14Z",
+  "reason": "the count of the last case is kept in esi instead of r13, and one spill slot is 8 off (NOTES.md)",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "sub_00000001402571B0: ours is 998 bytes, the original is 1022"
  }
 ]
