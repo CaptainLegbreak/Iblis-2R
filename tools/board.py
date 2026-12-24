@@ -7,7 +7,7 @@
 import argparse, collections, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT, functions, queue_state, va_key, show_notes, SETTINGS
-from workqueue import open_functions, family_standing, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired
+from workqueue import open_functions, family_standing, expired, CLAIM_SIZE, CLAIM_HOURS, NOT_TARGETS, codex_paired, shared
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--open', type=int, default=0)
