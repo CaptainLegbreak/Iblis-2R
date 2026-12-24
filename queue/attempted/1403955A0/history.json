@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:47:40Z",
+  "released": "2026-12-24 01:50:59Z",
+  "reason": "Complete primary/current damage port4028 then4044 versus4060; full generic RNG hierarchy improved16B, broad1016 distance remains. All known APIs opaque, actual modern stat-row dispatch retained; bounded128-stat buffer.",
+  "compiles": 2,
+  "distance": 1016,
+  "last_problem": "sub_00000001403955A0: ours is 4044 bytes, the original is 4060",
+  "best": true
+ }
+]
