@@ -51,12 +51,13 @@ inline unsigned char ITEMS_GetBodyLoc(D2UnitStrc* pItem)
     return 0;
 }
 
-__forceinline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+inline int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
 {
     if (pItem->dwUnitType == 4 && pItem->pItemData)
         return pItem->pItemData->dwItemFlags & dwFlag;
     return 0;
 }
+
 
 __forceinline bool HasActiveLastList(D2UnitStrc* pItem)
 {
@@ -70,6 +71,16 @@ __forceinline bool HasActiveLastList(D2UnitStrc* pItem)
 __forceinline bool ITEMS_IsDisabled(D2UnitStrc* pItem)
 {
     return ITEMS_CheckItemFlag(pItem, 0x100) || ITEMS_CheckItemFlag(pItem, 0x4000);
+}
+
+__forceinline D2UnitStrc* GetBodyItem(Inventory* pInventory, int nLoc)
+{
+    if (!pInventory || pInventory->signature != 0x1020304)
+        return nullptr;
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
+    if (!pGrid)
+        return nullptr;
+    return pGrid->slots[nLoc];
 }
 
 // 0x00000001402069A0
@@ -87,14 +98,7 @@ D2UnitStrc* sub_00000001402069A0(D2UnitStrc* pUnit)
         return nullptr;
 
     const unsigned char nBodyLoc = ITEMS_GetBodyLoc(pItem);
-    if (pInventory->signature != 0x1020304)
-        return nullptr;
-
-    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
-    if (!pGrid)
-        return nullptr;
-
-    D2UnitStrc* pOther = pGrid->slots[nBodyLoc == 4 ? 5 : 4];
+    D2UnitStrc* pOther = GetBodyItem(pInventory, nBodyLoc == 4 ? 5 : 4);
     if (!pOther || pOther == pItem)
         return nullptr;
 

@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_0000000140274A20: ours is 484 bytes, the original is 481",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "null arm order of class id and version, version compare through ecx, quality's repeated tests",
+  "compiles": 9,
+  "distance": 1001,
+  "last_problem": "sub_0000000140274A20: ours is 484 bytes, the original is 481"
  }
 ]

@@ -57,10 +57,23 @@ inline ItemNode_1400C2260* Node_1400C2260(Unit_1400C2260* pItem)
     return pData ? &pData->tNode : nullptr;
 }
 
-inline unsigned int HasFlag_1400C2260(Unit_1400C2260* pItem, unsigned int nFlag)
+inline int UnitId(Unit_1400C2260* p)
 {
-    ItemData_1400C2260* pData = ItemData_1400C2260_Get(pItem);
-    return pData ? pData->dwItemFlags & nFlag : 0;
+    if (!p)
+        return -1;
+    return p->dwUnitId;
+}
+inline int UnitType(Unit_1400C2260* p)
+{
+    if (!p)
+        return 6;
+    return p->dwUnitType;
+}
+inline int HasFlag_1400C2260(Unit_1400C2260* pItem, unsigned int nFlag)
+{
+    if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
+        return pItem->pItemData->dwItemFlags & nFlag;
+    return 0;
 }
 
 // Takes an item off the player's body: hand slots go through the paired-slot swap first; an item still owned by
@@ -74,7 +87,8 @@ void sub_00000001400C2260(Unit_1400C2260* pPlayer, Unit* pItem)
     {
         sub_0000000140288930(pInventory, pItem);
         sub_00000001400E2B10((Grid_1400E2B10*)pPlayer, sub_0000000140283DD0((Unit*)pPlayer, pItem));
-        sub_0000000140286AB0((Unit*)pPlayer, pInventory, &pItem, nBodyLoc);
+        Unit* pTemp = pItem;
+        sub_0000000140286AB0((Unit*)pPlayer, pInventory, &pTemp, nBodyLoc);
     }
     Unit_1400C2260* const pUnit = (Unit_1400C2260*)pItem;
     if (pInventory)
@@ -93,5 +107,5 @@ void sub_00000001400C2260(Unit_1400C2260* pPlayer, Unit* pItem)
             }
         }
     }
-    sub_000000014006EE70(pUnit ? pUnit->dwUnitId : -1, pUnit ? pUnit->dwUnitType : 6);
+    sub_000000014006EE70(UnitId(pUnit), UnitType(pUnit));
 }

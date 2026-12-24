@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-23 21:29:56Z",
   "reason": "D2R PLAYERPETS_UpdatePetsForOwnerMove; the relocate case builds a by-value capture struct (movups pairs at [rsp+88h]) for 0x14033A7F0 and calls the open 0x140364590 first; pet-type loop asserts the data-table version each pass."
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-24 00:12:06Z",
+  "reason": "end of session"
  }
 ]

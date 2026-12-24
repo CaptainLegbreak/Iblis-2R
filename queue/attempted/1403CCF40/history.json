@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:49:26Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "logic complete; the original keeps the constant 1 in r15d and spills the rarity pointer, ours the reverse",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001403CCF40: ours is 809 bytes, the original is 819",
+  "best": true
+ }
+]

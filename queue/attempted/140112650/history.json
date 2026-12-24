@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_0000000140112650: ours is 247 bytes, the original is 244",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "registers only: item in r10 and rbx in the second home slot in the original",
+  "compiles": 10,
+  "distance": 1003,
+  "last_problem": "sub_0000000140112650: ours is 247 bytes, the original is 244"
  }
 ]

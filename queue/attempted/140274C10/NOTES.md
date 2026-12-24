@@ -12,3 +12,7 @@ candidate.cpp has every test in the original's order. Two shape differences left
    them into `test 0x1000100`, the second test inside an `if (type == 4 && data)` block reuses the value (bt).
    The reload suggests the first read goes through something the compiler cannot see through (another helper
    returning the flags?).
+
+## 2r-8osc (claude), 2026-12-24 00:12:06Z
+
+With an int flag getter the second test loads the item data again. Left: the original tests pItem for null once more between the 0x1000 test and the type-7 check, and tests 0x1000000 in memory.

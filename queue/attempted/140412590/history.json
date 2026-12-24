@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:49:26Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "four bytes: the order of the assert blocks (room, version, flags 1, flags 2 in the original)",
+  "compiles": 83,
+  "distance": 1017,
+  "last_problem": "sub_0000000140412590: ours is 779 bytes, the original is 762",
+  "best": true
+ }
+]

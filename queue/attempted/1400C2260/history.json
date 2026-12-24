@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "sub_00000001400C2260: ours is 293 bytes, the original is 300",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "the temporary for 0x140286AB0 is stored at the entry in the original, in the block in ours",
+  "compiles": 47,
+  "distance": 1001,
+  "last_problem": "sub_00000001400C2260: ours is 279 bytes, the original is 300",
+  "best": true
  }
 ]

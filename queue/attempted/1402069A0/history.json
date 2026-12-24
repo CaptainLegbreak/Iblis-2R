@@ -9,5 +9,16 @@
   "distance": 29,
   "last_problem": "sub_00000001402069A0: ours is 410 bytes, the original is 420",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "pUnit and the body location swapped between rbp and esi, nothing else",
+  "compiles": 12,
+  "distance": 7,
+  "last_problem": "sub_00000001402069A0: 7 byte(s) differ, first at +0x16: ours f1 e8 00 00 00 00 85 c0 / original e9 e8 64 d9 07 00 85 c0",
+  "best": true
  }
 ]

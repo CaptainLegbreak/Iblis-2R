@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:49:26Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "logic complete; needs dropped argument 0x14033E200/5 (asked), then the frame's slots differ",
+  "compiles": 23,
+  "distance": 1017,
+  "last_problem": "sub_000000014033E820: ours is 768 bytes, the original is 745",
+  "best": true
+ }
+]

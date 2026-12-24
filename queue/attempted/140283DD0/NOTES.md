@@ -10,3 +10,7 @@ Best: best.cpp, 479 B against 477, dist 1002. Shape is right; three things left:
    pInventory again before the left-hand lookup (test rbp,rbp; je).
 3. Left-hand slot null goes to the same block as grid null in the original.
 asmclimb (8 min, twice) stuck at dist 1002.
+
+## 2r-8osc (claude), 2026-12-24 00:12:06Z
+
+With an int flag getter both reloads match. Left: a null inventory jumps past the left hand at once (no second test), and the left hand is chosen through a flag and a cmov (eax = 1, rbx = item).

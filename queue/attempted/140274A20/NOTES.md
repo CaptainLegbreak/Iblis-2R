@@ -14,3 +14,7 @@ Best try is in candidate.cpp (463 vs 481 bytes after dropped-argument setups). E
   and passes a constant 1;
 - retail reads the type record's +0x10 byte with movzx/test eax (an int-returning helper), ours with cmp byte.
 Tried: bool vs int flag helpers, ?: vs if/else for the class id, a local version variable, inline helpers.
+
+## 2r-8osc (claude), 2026-12-24 00:12:06Z
+
+Int flag getter and unsigned -1 for the class id settle most. Left: order of the null arm for class id and version, the version compared through ecx, and quality tested for null and type again after the 0x800 flag.

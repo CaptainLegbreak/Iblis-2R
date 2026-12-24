@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "UNITS_GetItemComponentId: ours is 479 bytes, the original is 477",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "null inventory skips the left hand without a second test; left hand chosen by flag and cmov",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "UNITS_GetItemComponentId: ours is 469 bytes, the original is 477"
  }
 ]

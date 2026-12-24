@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140274C10: ours is 311 bytes, the original is 301",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:04:55Z",
+  "released": "2026-12-24 00:12:06Z",
+  "reason": "one more null test of pItem before the type-7 check, and 0x1000000 tested in memory",
+  "compiles": 12,
+  "distance": 1005,
+  "last_problem": "sub_0000000140274C10: ours is 307 bytes, the original is 301"
  }
 ]
