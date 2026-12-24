@@ -20,6 +20,7 @@ struct sub_0000000140045390_LockedList
 };
 extern sub_0000000140045390_LockedList g_0000000141E53358;   // 0x0000000141E53358
 extern char g_0000000141E53360[];   // 0x0000000141E53360
+// iblis: differs only its address is used here, as the head node that the find and the insert compare with
 // The tree head, seen here under its own symbol: the find and the insert compare against it, the lock is the list's.
 
 struct sub_00000001409AB290Strc;
@@ -115,6 +116,7 @@ struct InsertResult_1409CF150
     bool bInserted;                         // 0x08
 };
 InsertResult_1409CF150* sub_00000001409CF150(Map_1409CF150* pMap, InsertResult_1409CF150* pResult, const U64* pKey, const Value_1409CDC60* pValue);   // 0x00000001409CF150
+// iblis: differs the same object, seen through the types this unit names
 void sub_00000001409CEF10(void* pOwner, unsigned long long nKey);   // 0x00000001409CEF10
 
 struct Listener_1409CDC60
@@ -153,11 +155,22 @@ inline Iterator_1409CDC60 Find_1409CDC60(U64 nKey)
 }
 
 // Takes the shared object for the listener's key, opening it when it is the first to ask, after letting go of the one it had.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001409CDC60
 bool sub_00000001409CDC60(Listener_1409CDC60* pThis, U64 nOldKey)
 {
+    ParamHold<U64> t_nOldKey(nOldKey);
     if (pThis->pObject)
-        sub_00000001409CEF10(pThis, nOldKey);
+        sub_00000001409CEF10(pThis, t_nOldKey.v);
     AcquireSRWLockExclusive(&g_0000000141E53358.lock);
     U64 nKey = pThis->GetKey();
     InsertResult_1409CF150 tResult;
