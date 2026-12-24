@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "time": "2026-12-24 02:50:00Z",
+  "reason": "Fullprimary/deps audited, modern206-byte cached-value type/no-GS lifetime and44-stride nodearray packing absent from suppliedprefix headers. No authoredcandidate/compile; willnotinventpointerfields/padding/ctor. SOURCE_HOLD archived."
+ }
+]
