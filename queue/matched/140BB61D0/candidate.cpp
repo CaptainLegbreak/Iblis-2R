@@ -16,7 +16,7 @@ struct tagRECT
 extern "C" __declspec(dllimport) long long GetWindowLongPtrW(HWND__* hWnd, int nIndex);
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(HWND__* hWnd, tagPOINT* lpPoint);
 extern "C" __declspec(dllimport) int __stdcall ClipCursor(const tagRECT* lpRect);
-extern "C" __declspec(dllimport) HWND__* __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) HWND__* __stdcall GetActiveWindow();
 
 struct WindowData_140BB5890
 {
@@ -69,7 +69,7 @@ void sub_0000000140BB61D0(HWND__* hWnd, const ClipArea_140BB61D0* pArea)
     if (reinterpret_cast<WindowData_140BB5890*>(GetWindowLongPtrW(hWnd, -21))->bClipCursor)
     {
         reinterpret_cast<WindowData_140BB5890*>(GetWindowLongPtrW(hWnd, -21))->bClipCursor = true;
-        if (GetForegroundWindow() == hWnd && !g_0000000141F2E667)
+        if (GetActiveWindow() == hWnd && !g_0000000141F2E667)
         {
             sub_0000000140BB5890(hWnd, true);
         }

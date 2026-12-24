@@ -1,4 +1,4 @@
-extern "C" __declspec(dllimport) int __stdcall CryptAcquireContextW(unsigned long long* phProv, const wchar_t* szContainer, const wchar_t* szProvider, unsigned long dwProvType, unsigned long dwFlags);
+extern "C" __declspec(dllimport) int __stdcall CryptAcquireContextA(unsigned long long* phProv, const char* szContainer, const char* szProvider, unsigned long dwProvType, unsigned long dwFlags);
 extern "C" __declspec(dllimport) int __stdcall CryptGenRandom(unsigned long long hProv, unsigned long dwLen, unsigned char* pbBuffer);
 extern "C" __declspec(dllimport) int __stdcall CryptReleaseContext(unsigned long long hProv, unsigned long dwFlags);
 
@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) int __stdcall CryptReleaseContext(unsigned long
 int sub_0000000140BAC040(void* pUnused, unsigned char* pBuffer, unsigned long long nLength)
 {
     unsigned long long hProvider = 0;
-    if (!CryptAcquireContextW(&hProvider, 0, 0, 1, 0xF0000040))
+    if (!CryptAcquireContextA(&hProvider, 0, 0, 1, 0xF0000040))
         return 2;
     if (!CryptGenRandom(hProvider, (unsigned long)nLength, pBuffer))
     {

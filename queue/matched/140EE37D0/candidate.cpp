@@ -1,4 +1,4 @@
-extern "C" __declspec(dllimport) void* __stdcall CreateEventW(void* pAttributes, int bManualReset, int bInitialState,
+extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState,
                                                               const wchar_t* pszName);
 
 struct List_140EE37D0
@@ -45,7 +45,7 @@ struct Object_140EE37D0
 Object_140EE37D0::Object_140EE37D0()
     : bEnabled(true), p38(0), n40(0), p78(0)
 {
-    hEvent = CreateEventW(0, 0, 0, 0);
+    hEvent = CreateEventA(0, 0, 0, 0);
     n88 = 1;
     p38 = 0;
     n40 = 0;

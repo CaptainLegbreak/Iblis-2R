@@ -13,7 +13,7 @@ extern "C" __declspec(dllimport) HMENU __stdcall GetMenu(HWND hWnd);
 extern "C" __declspec(dllimport) int __stdcall AdjustWindowRectEx(tagRECT* pRect, unsigned long nStyle, int bMenu, unsigned long nExStyle);
 extern "C" __declspec(dllimport) int __stdcall SetWindowPos(HWND hWnd, HWND hWndInsertAfter, int x, int y, int cx, int cy, unsigned int nFlags);
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(HWND hWnd, tagRECT* pRect);
-extern "C" __declspec(dllimport) HWND __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) HWND __stdcall GetActiveWindow();
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(HWND hWnd, tagPOINT* pPoint);
 extern "C" __declspec(dllimport) int __stdcall ClipCursor(const tagRECT* pRect);
 
@@ -45,7 +45,7 @@ void sub_0000000140BB6060(HWND hWnd, WindowSize tSize)
     SetWindowPos(hWnd, 0, 0, 0, tRect.right - tRect.left, tRect.bottom - tRect.top, 0xE);
     WindowData_140BB6060* pData = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
     GetClientRect(hWnd, &pData->tClient);
-    if (pData->bClipCursor && GetForegroundWindow() == hWnd)
+    if (pData->bClipCursor && GetActiveWindow() == hWnd)
     {
         WindowData_140BB6060* pCurrent = (WindowData_140BB6060*)GetWindowLongPtrW(hWnd, -21);
         if (pCurrent->bClipCursor)

@@ -22,5 +22,17 @@
  "attempts": 6,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:49:45"
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T03:40:51Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

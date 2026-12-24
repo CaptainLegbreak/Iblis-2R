@@ -23,7 +23,7 @@ struct WindowData_140BB5890
     bool bClipCursor;                       // 0xBC
 };
 extern bool g_0000000141F2E667;   // 0x0000000141F2E667
-extern "C" __declspec(dllimport) HWND__* __stdcall GetForegroundWindow();
+extern "C" __declspec(dllimport) HWND__* __stdcall GetActiveWindow();
 
 // Inlined here (LTCG); the verified body of 0x0000000140BB5890.
 inline void ApplyCursorClip_140BB5890(HWND__* hWnd, bool bClip)
@@ -52,7 +52,7 @@ void sub_0000000140BB5C30(HWND__* hWnd, bool bEnable)
     if (bEnable)
     {
         pData->bClipCursor = true;
-        if (GetForegroundWindow() == hWnd && !g_0000000141F2E667)
+        if (GetActiveWindow() == hWnd && !g_0000000141F2E667)
             ApplyCursorClip_140BB5890(hWnd, true);
     }
     else

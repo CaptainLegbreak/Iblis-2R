@@ -7,7 +7,7 @@ typedef unsigned char sljit_u8;
 typedef long long sljit_sw;
 typedef unsigned long long sljit_uw;
 
-extern "C" __declspec(dllimport) void* __stdcall CreateMutexW(void* lpMutexAttributes, int bInitialOwner, const wchar_t* lpName);
+extern "C" __declspec(dllimport) void* __stdcall CreateMutexA(void* lpMutexAttributes, int bInitialOwner, const char* lpName);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long dwMilliseconds);
 extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(void* hMutex);
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* lpAddress, sljit_uw dwSize, unsigned long flAllocationType, unsigned long flProtect);
@@ -48,7 +48,7 @@ static sljit_uw g_0000000141F67FD0;   // 0x0000000141F67FD0
 static inline void* allocator_grab_lock()
 {
     if (!allocator_mutex)
-        allocator_mutex = CreateMutexW(nullptr, 1, nullptr);
+        allocator_mutex = CreateMutexA(nullptr, 1, nullptr);
     else
         WaitForSingleObject(allocator_mutex, 0xFFFFFFFF);
     return allocator_mutex;

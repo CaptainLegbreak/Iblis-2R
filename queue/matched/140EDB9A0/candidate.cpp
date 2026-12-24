@@ -1,4 +1,4 @@
-extern "C" __declspec(dllimport) void* __stdcall CreateEventW(void* pAttributes, int bManualReset, int bInitialState, const wchar_t* szName);
+extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName);
 
 struct State_140EDBC20;
 void sub_0000000140EDBC20(State_140EDBC20* pThis);   // 0x0000000140EDBC20
@@ -53,7 +53,7 @@ Loader_140EDB9A0::Loader_140EDB9A0()
     : p48(nullptr), n50(0), n58(1), n5C(0), pShared68(nullptr), n70(0), n78(0), p80(nullptr), n88(0),
       p90(nullptr), n98(0), pA0(nullptr), nA8(0), pB0(nullptr), nB8(0), pSharedC0(nullptr)
 {
-    hEvent = CreateEventW(nullptr, 0, 0, nullptr);
+    hEvent = CreateEventA(nullptr, 0, 0, nullptr);
     nReady = 1;
     sub_0000000140EDBC20((State_140EDBC20*)this);
 }

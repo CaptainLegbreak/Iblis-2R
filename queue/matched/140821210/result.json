@@ -54,6 +54,16 @@
     "one declaration per variable"
    ],
    "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T03:40:51Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous4.cpp"
   }
  ]
 }

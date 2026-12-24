@@ -32,7 +32,7 @@ bool sub_0000000140BCCFF0(void* pUnused, ...);   // 0x0000000140BCCFF0
 // iblis: differs the fatal error handler never returns, so the caller ends in int3
 int sub_00000001408211E0(void* p); // 0x00000001408211E0
 
-extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* pAttributes, int bManualReset, int bInitialState, const char* szName);
+extern "C" __declspec(dllimport) void* __stdcall CreateEventW(void* pAttributes, int bManualReset, int bInitialState, const wchar_t* szName);
 extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(void* pSRWLock);
 
 struct ResolverQueue_140821210
@@ -55,7 +55,7 @@ struct Resolver_140821210
 inline void* operator new(unsigned long long, void* p) noexcept { return p; }
 inline Resolver_140821210::Resolver_140821210()
 {
-    hEvent = CreateEventA(nullptr, 0, 0, nullptr);
+    hEvent = CreateEventW(nullptr, 0, 0, nullptr);
     if (!hEvent)
     {
         char unused;

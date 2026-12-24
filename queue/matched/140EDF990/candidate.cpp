@@ -3,7 +3,7 @@
 #include <new>
 typedef void* HANDLE;
 typedef int BOOL;
-extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventW(void* lpEventAttributes, BOOL bManualReset, BOOL bInitialState, const wchar_t* lpName);
+extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* lpEventAttributes, BOOL bManualReset, BOOL bInitialState, const char* lpName);
 
 struct Object_140EDFD30;
 void sub_0000000140EDFD30(Object_140EDFD30* pThis);   // 0x0000000140EDFD30
@@ -67,7 +67,7 @@ Object_140EDF990::Object_140EDF990()
     n84 = 0;
     p90 = nullptr;
     p98 = nullptr;
-    HANDLE hNew = CreateEventW(nullptr, 0, 0, nullptr);
+    HANDLE hNew = CreateEventA(nullptr, 0, 0, nullptr);
     hEvent = hNew;
     nA8 = 1;
     for (int i = 0; i < 13; ++i)
