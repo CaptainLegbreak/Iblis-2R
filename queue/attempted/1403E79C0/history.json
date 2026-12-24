@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:35:07Z",
+  "released": "2026-12-24 04:40:52Z",
+  "reason": "Full Chest ObjMode2697..2835 source/current hierarchy, sevenasserts/allDrop7/Event8 and opaque key/notification calls. One valid2008normalized/native2480 plus initialaliascompileerror. Nativequality11same-destination switchtables differfromsuppliedrangehelper; no reconstruction/grammar variants. Equiv46/208refused; archived.",
+  "compiles": 2,
+  "distance": 1410,
+  "last_problem": "OBJECTS_OperateFunction04_Chest: ours is 2070 bytes, the original is 2480",
+  "best": true
+ }
+]
