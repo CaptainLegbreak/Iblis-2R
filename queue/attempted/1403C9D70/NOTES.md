@@ -5,3 +5,8 @@ Original-image compatibility: mandatory guarded runner original88ea02724b7681cde
 
 Two compiled variants629/native637. Full actual canonical3C9FF0 tag-test helper copied static/noinline; BOTH receipts independently compare19 bytes EQUAL. It genuinely preserves R10/R11 andEDX/R8/R9 across call, no fabricated clobbers. Actual Identity constructor(type6,id-1) correctly reproduces both initial DWORD stores before8B identity copy. Main frameC0 vsnativeD0; unit savedRBP vsnativeR14, activeflagR14 vsnativeRBP, real by-reference virtual invocation argument homes/store phase differ. Explicit separate integer argument copies inside true metadata branch inert629. Direct callback9args and virtual callback10reference args preserved, flags/restored/unlinked/free logic matches. All actual structs/prefix extents from visible accesses, no invented padding. Further type/lifetime/context grouping would need actual evidence. Not submitted.
 PARK handoff2 instructed by root: no new claims, all work preserved and normal release.
+
+## 2r-l35k (claude), 2026-12-24 03:23:05Z
+
+## 2r-l35k, 2026-12-24
+- Looked only (629 vs 637 B with the earlier source); no new idea tried.
