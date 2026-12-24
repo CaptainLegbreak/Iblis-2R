@@ -5659,3 +5659,13 @@ For the functions that came back with the move. `contrib/port91923/shared_change
 - **AI and skill parameters** that were `unsigned char` are often `int` (a `movzx` that is gone).
 - **`std::function` bodies** (_Copy and _Move of one lambda) are not folded into one: they lie 0x20 apart, each with its own address.
 - **JsonValue's type checks** (`IsInt()`, `IsUint()`) in front of a read are gone.
+
+## A unit's own difficulty: `movups xmm2, [data+78h]; movsd [rsp+..], xmm2; movzx r, byte [rsp+..]` (2r-l33k, 2026-12-24)
+
+About 40 open functions inline this getter (91923). It takes the game's difficulty (`[game+104h]`), or a monster's own when `[data+70h] & 4`. 0x1402C75D0 is equal with it; copy it from there.
+
+- The style is **12 bytes** (three bytes, two ints), not 8: only a 12-byte copy is `movsd` plus a dword. With 8 bytes the compiler reads `mov ecx, [data+78h]`.
+- It is the member at +20h of a block of 40h bytes at `data+58h` (hence xmm2, the third 16-byte piece), and the flag byte lies inside that block. Copy the block to a local, then `tStyle = tBlock.tStyle`.
+- The block's size sets the frame: 3Ch to 40h gave the right frame there.
+- Set `tStyle.nFirst` from the game first and return `tStyle.nFirst` at the end. Leave the other default fields out, or their reads merge with the caller's.
+- Functions with it: 0x140313B50 0x1403172D0 0x140318120 0x140349210 0x140349420 0x14034CA30 0x14035E240 0x14035F3C0 0x1403882D0 0x140388FD0 0x140389370 0x14038A2A0 0x14038AF60 0x1403D5DA0 0x1403D7030 0x1403D7340 0x1403D76D0 0x1403D8640 0x1403D8960 0x1403D8CA0 0x1403D9070 0x1403D96F0 0x1403D9AB0 0x1403D9D60 0x1403DA0A0 0x1403DA410 0x1403DA780 0x1403DADD0 0x1403DB6C0 0x1403DCA80 0x1403DDBB0 0x1403DDD40 0x1403DE390 0x1403DE760 0x1403DEAC0 0x1403DF370 0x1403E0A90 0x1403E0D30 0x1403E2880 0x1403F5EB0 0x1403F6E40 0x1403F8E20 0x14040F700 0x14040FAC0 0x14040FEA0 0x140410790 0x1404118E0 0x1404123C0 0x140414E50 0x14041A6F0 0x140423860 0x140437020 0x140466510 0x14046FD70 0x140473C90 0x140473E50 0x1404740B0 0x140474A80 0x140475060 0x1412CBDB0 0x1412CBE80 
