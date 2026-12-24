@@ -1,7 +1,7 @@
 // From mDNSResponder's client library (dnssd_clientstub.c, Copyright Apple Inc., Three-Clause BSD License):
 // asks the daemon to resolve a service to its host and port.
-void sub_00000001413229F0(void* pUnused, const char* pFormat, ...);   // 0x00000001413229F0
-#define syslog(priority, ...) sub_00000001413229F0((void*)(priority), __VA_ARGS__)
+void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
+#define syslog(priority, ...) sub_00000001413B0D60((void*)(priority), __VA_ARGS__)
 #define LOG_WARNING 0x1388
 typedef unsigned long long dnssd_sock_t;
 #define dnssd_InvalidSocket ((dnssd_sock_t)-1)
@@ -44,9 +44,9 @@ struct ipc_msg_hdr
 #pragma pack()
 #define VERSION 1
 #include <stdlib.h>
-extern "C" void* __cdecl malloc(size_t nSize);   // 0x00000001414F7728
+extern "C" void* __cdecl malloc(size_t nSize);   // 0x0000000141585E48
 // iblis: differs the runtime's malloc, declared as its header does
-extern "C" void* memset(void*, int, size_t);   // 0x00000001414E2C00
+extern "C" void* memset(void*, int, size_t);   // 0x0000000141571240
 extern "C" size_t strlen(const char*);
 extern "C" char* strcpy(char*, const char*);
 #pragma intrinsic(strlen, strcpy)
@@ -100,15 +100,15 @@ static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char*
     return hdr;
 }
 
-int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);   // 0x0000000141322DD0
-int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413232A0
-void DNSServiceRefDeallocate(DNSServiceOp* sdRef);   // 0x0000000141323A90
-void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);   // 0x0000000141323C40
-void sub_00000001413014B0();   // 0x00000001413014B0
+int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);   // 0x00000001413B1140
+int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413B1610
+void DNSServiceRefDeallocate(DNSServiceOp* sdRef);   // 0x00000001413B1E00
+void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);   // 0x00000001413B1FB0
+void sub_00000001413903B0();   // 0x00000001413903B0
 
 // The one caller always passes the same flags and the same function, so both are written here.
 #define kDNSServiceFlagsForceMulticast 0x400
-// 0x0000000141323E00
+// 0x00000001413B2170
 int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void*, void* context)
 {
     const unsigned int flags = kDNSServiceFlagsForceMulticast;
@@ -119,7 +119,7 @@ int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interface
 
     if (!name || !regtype || !domain) return -65540;
 
-    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, (void*)sub_00000001413014B0, context);
+    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, (void*)sub_00000001413903B0, context);
     if (err) return err;    // On error ConnectToServer leaves *sdRef set to NULL
 
     // Calculate total message length

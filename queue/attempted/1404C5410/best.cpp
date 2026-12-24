@@ -1,75 +1,30 @@
-struct Sparse_1404C61B0
-{
-    char pad00[0x08];
-    unsigned int** ppPages;         // 0x08
-    unsigned int** ppPagesEnd;      // 0x10
+// iblis: std:c++17
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
 
-    bool Contains(unsigned int nEntity) const
-    {
-        const unsigned long long nPage = ((unsigned long long)nEntity >> 8) & 0xFFF;
-        return nPage < (unsigned long long)(ppPagesEnd - ppPages) && ppPages[nPage] && (ppPages[nPage][nEntity & 0xFF] & 0xFFFFF) != 0xFFFFF;
-    }
-};
-
-struct Packed_1404C61B0
+struct First_1404C5410
 {
-    unsigned int* pEntities;        // 0x00
+    int a00[4];
 };
-
-struct Range_1404C5410
+struct Second_1404C5410
 {
-    void* pFirst;                   // 0x00
-    void* pLast;                    // 0x08
+    int a00[5];
 };
-struct Pos_1404C5410
-{
-    void* p00;                      // 0x00
-    unsigned long long nLast;       // 0x08
-};
-struct Cur_1404C5410
-{
-    const Packed_1404C61B0* pView;  // 0x00
-    unsigned long long nIndex;      // 0x08
-};
-struct ViewIter_1404C61B0
-{
-    Range_1404C5410 tRange;         // 0x00
-    void* p10;                      // 0x10
-    unsigned long long nLast;       // 0x18
-    const Packed_1404C61B0* pView;  // 0x20
-    unsigned long long nIndex;      // 0x28
-    const Sparse_1404C61B0* aUnchecked[1]; // 0x30
+using View_1404C5410 = entt::basic_view<entt::entity, entt::exclude_t<>, First_1404C5410, Second_1404C5410>;
 
-    bool Valid() const
-    {
-        const Sparse_1404C61B0* const* pFirst = aUnchecked;
-        const Sparse_1404C61B0* const* pLast = aUnchecked + 1;
-        for (; pFirst != pLast; ++pFirst)
-        {
-            unsigned int nEntity = pView->pEntities[nIndex - 1];
-            if (!(*pFirst)->Contains(nEntity))
-                return false;
-        }
-        return true;
-    }
-};
+// noalias (non-original): link-time code generation knew that it writes nothing.
+__declspec(noalias) bool sub_00000001404C61B0(const View_1404C5410::iterator* pIter);   // 0x00000001404C61B0
 
-bool sub_00000001404C61B0(const ViewIter_1404C61B0* pIter);   // 0x00000001404C61B0
+// non-original: the library's own bodies, given again only to name the out-of-line valid() that the loop calls.
+ template<> template<> inline entt::basic_view<entt::entity, entt::exclude_t<>, First_1404C5410, Second_1404C5410>::view_iterator<entt::basic_sparse_set<entt::entity>::iterator>::view_iterator(entt::basic_sparse_set<entt::entity>::iterator from, entt::basic_sparse_set<entt::entity>::iterator to, entt::basic_sparse_set<entt::entity>::iterator curr, unchecked_type other, const std::tuple<>& ignore) noexcept
+    : first{from}, last{to}, it{curr}, unchecked{other}, filter{ignore}
+{
+    const auto nLast = entt::basic_sparse_set<entt::entity>::iterator() - last; if (nLast != entt::basic_sparse_set<entt::entity>::iterator() - it && !valid()) while (nLast != entt::basic_sparse_set<entt::entity>::iterator() - ++it && !sub_00000001404C61B0(this));
+}
 
-// Default-constructs a view iterator: every member zero, then steps past entities that the other pools lack.
+// The iterator that a view without a smallest pool gives: the library's default constructor.
 // 0x00000001404C5410
-ViewIter_1404C61B0* sub_00000001404C5410(ViewIter_1404C61B0* pIter)
+View_1404C5410::iterator sub_00000001404C5410()
 {
-    pIter->aUnchecked[0] = nullptr;
-    *(Pos_1404C5410*)&pIter->p10 = Pos_1404C5410{};
-    const unsigned long long nLast = pIter->nLast;
-    pIter->tRange = Range_1404C5410{};
-    *(Cur_1404C5410*)&pIter->pView = Cur_1404C5410{};
-    if (nLast != pIter->nIndex && !pIter->Valid())
-    {
-        while (nLast != --pIter->nIndex && !sub_00000001404C61B0(pIter))
-        {
-        }
-    }
-    return pIter;
+    return View_1404C5410::iterator{};
 }

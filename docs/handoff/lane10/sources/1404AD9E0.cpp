@@ -90,23 +90,23 @@ struct ModeChange
     unsigned char distance, pad29;          // 0x28
     unsigned short pad2A;
 };
-struct SlotState_14038CB80;
-void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
+struct SlotState_1403E5120;
+void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState);   // 0x00000001403E5120
+void sub_00000001403E4A40(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x00000001403E4A40
 // The monster attacks a target in the given mode.
 inline void Attack(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTarget)
 {
     ModeChange tModeChange;
-    sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
+    sub_00000001403E5120(pUnit, nMode, (SlotState_1403E5120*)&tModeChange);
     tModeChange.target = pTarget;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    sub_00000001403E4A40(pGame, &tModeChange, 1);
 }
-void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
-int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
+void sub_000000014042C5B0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x000000014042C5B0
+int sub_000000014042C800(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x000000014042C800
 
 // AI think: attacks in one of two modes in combat, walks to its target otherwise, and now and then idles.
-// 0x0000000140462100
-void sub_0000000140462100(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
+// 0x00000001404AD9E0
+void sub_00000001404AD9E0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)
 {
     D2UnitStrc* pTarget = pAiTickParam->pTarget;
     const int bCombat = pAiTickParam->bCombat;
@@ -122,8 +122,8 @@ void sub_0000000140462100(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     else if (RollPercent(pUnit) < 89)
     {
-        sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, 0);
+        sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, 0);
         return;
     }
-    sub_00000001403D47E0(pGame, pUnit, 10);
+    sub_000000014042C5B0(pGame, pUnit, 10);
 }

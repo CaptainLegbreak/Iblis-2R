@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 08:47:47",
+  "released": "2026-12-24 09:29:41",
   "compiles": 1,
   "distance": null,
   "last_problem": "0 sub_000000014022C110: ours is 290 bytes, the original is 344 bodies not compared (no marker and not used by the target): InventoryOf, Next, ContainsItems, ItemT",

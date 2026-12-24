@@ -16,18 +16,18 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-struct D2Inner14052D5E0Strc;
-void sub_000000014052D5E0(D2Inner14052D5E0Strc** ppElement);   // 0x000000014052D5E0
-struct Array_00000001407D2C10;
-__declspec(noalias) void sub_00000001407D2C10(Array_00000001407D2C10* pArray);   // 0x00000001407D2C10
+struct D2Inner14059BF10Strc;
+void sub_000000014059BF10(D2Inner14059BF10Strc** ppElement);   // 0x000000014059BF10
+struct Array_0000000140843D80;
+__declspec(noalias) void sub_0000000140843D80(Array_0000000140843D80* pArray);   // 0x0000000140843D80
 
-struct Ref_1407CFAC0
+struct Ref_140840C20
 {
-    D2Inner14052D5E0Strc* p;                // 0x00
+    D2Inner14059BF10Strc* p;                // 0x00
 
-    __forceinline Ref_1407CFAC0(Ref_1407CFAC0&& t) { p = t.p; t.p = nullptr; }
+    __forceinline Ref_140840C20(Ref_140840C20&& t) { p = t.p; t.p = nullptr; }
 
 };
 // An array of references; it doesn't own its storage when the top bit of the capacity is set.
@@ -40,37 +40,37 @@ __forceinline void CountText(const char* szText)
 
 struct MoveIterator
 {
-    Ref_1407CFAC0* p;
-    MoveIterator(Ref_1407CFAC0* pItem) : p(pItem) {}
-    Ref_1407CFAC0&& operator*() const { return static_cast<Ref_1407CFAC0&&>(*p); }
+    Ref_140840C20* p;
+    MoveIterator(Ref_140840C20* pItem) : p(pItem) {}
+    Ref_140840C20&& operator*() const { return static_cast<Ref_140840C20&&>(*p); }
     MoveIterator& operator++() { ++p; return *this; }
     bool operator!=(const MoveIterator& t) const { return p != t.p; }
     long long operator-(const MoveIterator& t) const { return p - t.p; }
 };
 
-inline void CopyRange(MoveIterator tBegin, MoveIterator tEnd, Ref_1407CFAC0* pDest)
+inline void CopyRange(MoveIterator tBegin, MoveIterator tEnd, Ref_140840C20* pDest)
 {
     for (; tBegin != tEnd; ++pDest, ++tBegin)
-        new (pDest) Ref_1407CFAC0(*tBegin);
+        new (pDest) Ref_140840C20(*tBegin);
 }
 
-struct Array_1407CFAC0
+struct Array_140840C20
 {
-    Ref_1407CFAC0* pData;                   // 0x00
+    Ref_140840C20* pData;                   // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    __forceinline Array_1407CFAC0() : pData(nullptr), nSize(0) { reinterpret_cast<unsigned long long*>(this)[2] = 0; }
-    __forceinline ~Array_1407CFAC0() { Destroy(); }
-    __forceinline void Destroy() { sub_00000001407D2C10(reinterpret_cast<Array_00000001407D2C10*>(this)); }
-    __forceinline Ref_1407CFAC0* begin() const { return pData; }
-    __forceinline Ref_1407CFAC0* end() const { return pData + nSize; }
-    __forceinline Ref_1407CFAC0& At(unsigned long long i) const { return pData[i]; }
+    __forceinline Array_140840C20() : pData(nullptr), nSize(0) { reinterpret_cast<unsigned long long*>(this)[2] = 0; }
+    __forceinline ~Array_140840C20() { Destroy(); }
+    __forceinline void Destroy() { sub_0000000140843D80(reinterpret_cast<Array_0000000140843D80*>(this)); }
+    __forceinline Ref_140840C20* begin() const { return pData; }
+    __forceinline Ref_140840C20* end() const { return pData + nSize; }
+    __forceinline Ref_140840C20& At(unsigned long long i) const { return pData[i]; }
     __forceinline void Clear()
     {
-        for (Ref_1407CFAC0& t : *this)
-            sub_000000014052D5E0(&t.p);
+        for (Ref_140840C20& t : *this)
+            sub_000000014059BF10(&t.p);
         nSize = 0;
     }
     __forceinline void Assign(const MoveIterator& tBegin, const MoveIterator& tEnd)
@@ -78,7 +78,7 @@ struct Array_1407CFAC0
         const unsigned long long nCount = tEnd - tBegin;
         if (nCount > nCapacity || !bNotOwned)
         {
-            pData = static_cast<Ref_1407CFAC0*>(sub_0000000140B3AC60()->Allocate(nCount * sizeof(Ref_1407CFAC0), 16));
+            pData = static_cast<Ref_140840C20*>(sub_0000000140BB4BD0()->Allocate(nCount * sizeof(Ref_140840C20), 16));
             for (int nOnce = 1; nOnce; --nOnce) {}
             bNotOwned = 0;
             nCapacity = nCount;
@@ -87,12 +87,12 @@ struct Array_1407CFAC0
         CopyRange(tBegin, tEnd, begin());
         nSize = nCount;
     }
-    __forceinline Array_1407CFAC0& operator=(Array_1407CFAC0&& tOther)
+    __forceinline Array_140840C20& operator=(Array_140840C20&& tOther)
     {
         if (this != &tOther)
         {
             Destroy();
-            Ref_1407CFAC0* pItems = tOther.pData;
+            Ref_140840C20* pItems = tOther.pData;
             const unsigned long long nItems = tOther.nSize;
             if (!tOther.bNotOwned)
             {
@@ -111,62 +111,62 @@ struct Array_1407CFAC0
     }
 };
 
-struct Object_1407CFF00
+struct Object_140841060
 {
-    ~Object_1407CFF00();   // 0x00000001407CFF00
+    ~Object_140841060();   // 0x0000000140841060
 };
-struct alignas(8) Lists_1407CFDD0
+struct alignas(8) Lists_140840F30
 {
-    Lists_1407CFDD0();   // 0x00000001407CFDD0
-    __forceinline ~Lists_1407CFDD0() { reinterpret_cast<Object_1407CFF00*>(this)->~Object_1407CFF00(); }
-    Lists_1407CFDD0& sub_00000001407CFFD0(Lists_1407CFDD0&& t);   // 0x00000001407CFFD0
-    __forceinline Lists_1407CFDD0& operator=(Lists_1407CFDD0&& t) { return sub_00000001407CFFD0(static_cast<Lists_1407CFDD0&&>(t)); }
+    Lists_140840F30();   // 0x0000000140840F30
+    __forceinline ~Lists_140840F30() { reinterpret_cast<Object_140841060*>(this)->~Object_140841060(); }
+    Lists_140840F30& sub_0000000140841130(Lists_140840F30&& t);   // 0x0000000140841130
+    __forceinline Lists_140840F30& operator=(Lists_140840F30&& t) { return sub_0000000140841130(static_cast<Lists_140840F30&&>(t)); }
     char a[0xE30];
 };
-struct Object_1407CFAC0
+struct Object_140840C20
 {
     unsigned int nHash;                     // 0x000
-    Lists_1407CFDD0 tLists;                 // 0x008
+    Lists_140840F30 tLists;                 // 0x008
     long volatile nUsers;                   // 0xE38
-    Array_1407CFAC0 tWaiting;               // 0xE40
+    Array_140840C20 tWaiting;               // 0xE40
 };
 struct Held
 {
-    Lists_1407CFDD0 tLists;
-    Array_1407CFAC0 tWaiting;
+    Lists_140840F30 tLists;
+    Array_140840C20 tWaiting;
 };
 
-struct UIntHashNode_14007C1C0
+struct UIntHashNode_14008B260
 {
-    UIntHashNode_14007C1C0* pNext;                  // +0x00
+    UIntHashNode_14008B260* pNext;                  // +0x00
     unsigned int nKey;                              // +0x08
 };
-struct Node_1407D18D0
+struct Node_140842A40
 {
-    UIntHashNode_14007C1C0* pNext;          // 0x00
+    UIntHashNode_14008B260* pNext;          // 0x00
     unsigned int nKey;                      // 0x08
-    Object_1407CFAC0* pValue;               // 0x10
+    Object_140840C20* pValue;               // 0x10
 };
-struct UIntHashTable_14007C1C0
+struct UIntHashTable_14008B260
 {
     unsigned long long nBucketCount;                // +0x00
-    UIntHashNode_14007C1C0** ppBuckets;             // +0x08
+    UIntHashNode_14008B260** ppBuckets;             // +0x08
     unsigned long long nSize;                       // +0x10
     float fMaxLoadFactor;                           // +0x18
 };
-struct BlzHashTable : UIntHashTable_14007C1C0
+struct BlzHashTable : UIntHashTable_14008B260
 {
 };
-extern BlzHashTable g_0000000141C1C3D0;   // 0x0000000141C1C3D0
-extern void* g_0000000141CFB090;   // 0x0000000141CFB090
-struct Pool_140B4DDE0;
-extern Pool_140B4DDE0 g_0000000141D5BE90;   // 0x0000000141D5BE90
-void sub_0000000140B4DDE0(void* pPool, char* pObject);   // 0x0000000140B4DDE0
+extern BlzHashTable g_0000000141D0B5A0;   // 0x0000000141D0B5A0
+extern void* g_0000000141DEA298;   // 0x0000000141DEA298
+struct Pool_140BC8180;
+extern Pool_140BC8180 g_0000000141E4B140;   // 0x0000000141E4B140
+void sub_0000000140BC8180(void* pPool, char* pObject);   // 0x0000000140BC8180
 
 struct Iterator
 {
-    UIntHashNode_14007C1C0* pNode;
-    UIntHashNode_14007C1C0** ppBucket;
+    UIntHashNode_14008B260* pNode;
+    UIntHashNode_14008B260** ppBucket;
 };
 __forceinline unsigned long long HashOf(unsigned int nKey)
 {
@@ -177,9 +177,9 @@ __forceinline unsigned long long HashOf(unsigned int nKey)
     nHash ^= nHash >> 33;
     return nHash;
 }
-template <class T> __forceinline UIntHashNode_14007C1C0** Walk(UIntHashNode_14007C1C0** ppSlot, T nKey)
+template <class T> __forceinline UIntHashNode_14008B260** Walk(UIntHashNode_14008B260** ppSlot, T nKey)
 {
-    for (UIntHashNode_14007C1C0* pNode = *ppSlot; pNode; pNode = *ppSlot)
+    for (UIntHashNode_14008B260* pNode = *ppSlot; pNode; pNode = *ppSlot)
     {
         if (nKey == pNode->nKey)
             break;
@@ -187,14 +187,14 @@ template <class T> __forceinline UIntHashNode_14007C1C0** Walk(UIntHashNode_1400
     }
     return ppSlot;
 }
-__forceinline void Get(Iterator* pOut, UIntHashNode_14007C1C0** ppBucket, UIntHashNode_14007C1C0** ppSlot) { pOut->ppBucket = ppBucket; pOut->pNode = *ppSlot; }
-__forceinline UIntHashNode_14007C1C0* Find(UIntHashTable_14007C1C0* pMap, unsigned int nKey, UIntHashNode_14007C1C0**& ppBucketOut)
+__forceinline void Get(Iterator* pOut, UIntHashNode_14008B260** ppBucket, UIntHashNode_14008B260** ppSlot) { pOut->ppBucket = ppBucket; pOut->pNode = *ppSlot; }
+__forceinline UIntHashNode_14008B260* Find(UIntHashTable_14008B260* pMap, unsigned int nKey, UIntHashNode_14008B260**& ppBucketOut)
 {
     if (pMap->ppBuckets)
     {
         const unsigned long long nIndex = HashOf(nKey) & (pMap->nBucketCount - 1);
-        UIntHashNode_14007C1C0** const ppSlot = Walk<unsigned int>(&pMap->ppBuckets[nIndex], nKey);
-        if (UIntHashNode_14007C1C0* const pNode = *ppSlot)
+        UIntHashNode_14008B260** const ppSlot = Walk<unsigned int>(&pMap->ppBuckets[nIndex], nKey);
+        if (UIntHashNode_14008B260* const pNode = *ppSlot)
         {
             ppBucketOut = &pMap->ppBuckets[nIndex];
             return pNode;
@@ -202,15 +202,15 @@ __forceinline UIntHashNode_14007C1C0* Find(UIntHashTable_14007C1C0* pMap, unsign
     }
     return nullptr;
 }
-__forceinline void Erase(UIntHashTable_14007C1C0* pMap, const Iterator& t)
+__forceinline void Erase(UIntHashTable_14008B260* pMap, const Iterator& t)
 {
-    UIntHashNode_14007C1C0** ppSlot = t.ppBucket;
-    for (UIntHashNode_14007C1C0* pNode = *ppSlot; pNode; )
+    UIntHashNode_14008B260** ppSlot = t.ppBucket;
+    for (UIntHashNode_14008B260* pNode = *ppSlot; pNode; )
     {
-        UIntHashNode_14007C1C0* pNext = pNode->pNext;
+        UIntHashNode_14008B260* pNext = pNode->pNext;
         if (pNode == t.pNode)
         {
-            sub_0000000140B3AC60()->Free(pNode);
+            sub_0000000140BB4BD0()->Free(pNode);
             *ppSlot = pNext;
             --pMap->nSize;
             break;
@@ -220,14 +220,14 @@ __forceinline void Erase(UIntHashTable_14007C1C0* pMap, const Iterator& t)
     }
 }
 
-__forceinline void Erase2(UIntHashTable_14007C1C0* pMap, void* pWhat, UIntHashNode_14007C1C0** ppSlot)
+__forceinline void Erase2(UIntHashTable_14008B260* pMap, void* pWhat, UIntHashNode_14008B260** ppSlot)
 {
-    for (UIntHashNode_14007C1C0* pNode = *ppSlot; pNode; )
+    for (UIntHashNode_14008B260* pNode = *ppSlot; pNode; )
     {
-        UIntHashNode_14007C1C0* pNext = pNode->pNext;
+        UIntHashNode_14008B260* pNext = pNode->pNext;
         if (pNode == pWhat)
         {
-            sub_0000000140B3AC60()->Free(pNode);
+            sub_0000000140BB4BD0()->Free(pNode);
             *ppSlot = pNext;
             --pMap->nSize;
             break;
@@ -237,30 +237,30 @@ __forceinline void Erase2(UIntHashTable_14007C1C0* pMap, void* pWhat, UIntHashNo
     }
 }
 
-// 0x00000001407CFAC0
-void sub_00000001407CFAC0(int nHash)
+// 0x0000000140840C20
+void sub_0000000140840C20(int nHash)
 {
     const unsigned int nKey = nHash;
-    Lists_1407CFDD0 tLists;
-    Array_1407CFAC0 tWaiting;
-    AcquireSRWLockExclusive(&g_0000000141CFB090);
-    UIntHashNode_14007C1C0** ppBucket;
-    UIntHashNode_14007C1C0* const pFound = Find(&g_0000000141C1C3D0, nKey, ppBucket);
+    Lists_140840F30 tLists;
+    Array_140840C20 tWaiting;
+    AcquireSRWLockExclusive(&g_0000000141DEA298);
+    UIntHashNode_14008B260** ppBucket;
+    UIntHashNode_14008B260* const pFound = Find(&g_0000000141D0B5A0, nKey, ppBucket);
     if (!pFound)
     {
-        ReleaseSRWLockExclusive(&g_0000000141CFB090);
+        ReleaseSRWLockExclusive(&g_0000000141DEA298);
         return;
     }
-    Node_1407D18D0* pNode = reinterpret_cast<Node_1407D18D0*>(pFound);
+    Node_140842A40* pNode = reinterpret_cast<Node_140842A40*>(pFound);
     if (_InterlockedExchangeAdd(&pNode->pValue->nUsers, -1) == 1)
     {
-        Object_1407CFAC0* pObject = pNode->pValue;
-        tWaiting = static_cast<Array_1407CFAC0&&>(pObject->tWaiting);
-        tLists = static_cast<Lists_1407CFDD0&&>(pObject->tLists);
-        Erase(&g_0000000141C1C3D0, Iterator{ pFound, ppBucket });
-        pObject->~Object_1407CFAC0();
-        sub_0000000140B4DDE0(&g_0000000141D5BE90, reinterpret_cast<char*>(pObject));
+        Object_140840C20* pObject = pNode->pValue;
+        tWaiting = static_cast<Array_140840C20&&>(pObject->tWaiting);
+        tLists = static_cast<Lists_140840F30&&>(pObject->tLists);
+        Erase(&g_0000000141D0B5A0, Iterator{ pFound, ppBucket });
+        pObject->~Object_140840C20();
+        sub_0000000140BC8180(&g_0000000141E4B140, reinterpret_cast<char*>(pObject));
     }
-    ReleaseSRWLockExclusive(&g_0000000141CFB090);
+    ReleaseSRWLockExclusive(&g_0000000141DEA298);
     tWaiting.Clear();
 }

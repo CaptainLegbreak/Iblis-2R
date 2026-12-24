@@ -2,8 +2,8 @@
 
 // The packed forms, over nCount integers: nStepB is all ones when pB is an array and 0 when it is one value, bUniform says
 // that all of that value's components are the same.
-void sub_0000000140E4DA40(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform);   // 0x0000000140E4DA40
-void sub_0000000140E4DC00(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform);   // 0x0000000140E4DC00
+void sub_0000000140ED1D10(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform);   // 0x0000000140ED1D10
+void sub_0000000140ED1ED0(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform);   // 0x0000000140ED1ED0
 
 static __forceinline __m128i Load(int n)
 {
@@ -54,8 +54,8 @@ static __forceinline void Stream(int* pDest, unsigned int nDestStride, const int
 
 // Runs operation 27 (smallest) or 28 (largest) over two streams of 2-integer vectors. A stream with stride 0 is one value: it goes
 // second, spread over a buffer.
-// 0x0000000140E31E00
-void sub_0000000140E31E00(int nOperation, int* pDest, unsigned int nDestStride, unsigned int nCount, const int* pA, unsigned int nStrideA,
+// 0x0000000140EB60D0
+void sub_0000000140EB60D0(int nOperation, int* pDest, unsigned int nDestStride, unsigned int nCount, const int* pA, unsigned int nStrideA,
                           const int* pB, unsigned int nStrideB)
 {
     __declspec(align(32)) float aValue[12];
@@ -83,10 +83,10 @@ void sub_0000000140E31E00(int nOperation, int* pDest, unsigned int nDestStride, 
     switch (nOperation)
     {
     case 27:
-        Stream<Min, sub_0000000140E4DA40, 2>(pDest, nDestStride, pA, nStrideA, pB, nStrideB, nCount);
+        Stream<Min, sub_0000000140ED1D10, 2>(pDest, nDestStride, pA, nStrideA, pB, nStrideB, nCount);
         break;
     case 28:
-        Stream<Max, sub_0000000140E4DC00, 2>(pDest, nDestStride, pA, nStrideA, pB, nStrideB, nCount);
+        Stream<Max, sub_0000000140ED1ED0, 2>(pDest, nDestStride, pA, nStrideA, pB, nStrideB, nCount);
         break;
     }
 }

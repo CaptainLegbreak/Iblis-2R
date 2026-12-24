@@ -4,7 +4,7 @@
 #include <vector>
 
 // The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_1404CEF10
+struct IAllocator_14053D7B0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -12,7 +12,7 @@ struct IAllocator_1404CEF10
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
+IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
@@ -92,7 +92,7 @@ struct SharedRef16
     SharedRef16(SharedRef16&& t) : p(t.p) { t.p = nullptr; }
     ~SharedRef16();
 };
-struct Record_1407C9F50
+struct Record_14083B110
 {
     SharedRef tObject;    // 0x00
     int nValue;           // 0x10
@@ -100,37 +100,37 @@ struct Record_1407C9F50
     bool bSecond;         // 0x15
 };
 
-struct Element_140548580;
-void sub_0000000140548580(Element_140548580*, Element_140548580*);   // 0x0000000140548580
-struct Record_1407C9F50;
-Record_1407C9F50* sub_00000001407C9F50(void*, Record_1407C9F50*, Record_1407C9F50*, Record_1407C9F50*);   // 0x00000001407C9F50
+struct Element_1405B7050;
+void sub_00000001405B7050(Element_1405B7050*, Element_1405B7050*);   // 0x00000001405B7050
+struct Record_14083B110;
+Record_14083B110* sub_000000014083B110(void*, Record_14083B110*, Record_14083B110*, Record_14083B110*);   // 0x000000014083B110
 // The standard allocator with the game's memory behind it.
 template <>
-class std::allocator<Record_1407C9F50>
+class std::allocator<Record_14083B110>
 {
 public:
-    typedef Record_1407C9F50 value_type;
+    typedef Record_14083B110 value_type;
     allocator() {}
-    Record_1407C9F50* allocate(size_t n) { return static_cast<Record_1407C9F50*>(sub_000000014066C7B0()->Allocate(n * sizeof(Record_1407C9F50), alignof(Record_1407C9F50))); }
-    void deallocate(Record_1407C9F50* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
+    Record_14083B110* allocate(size_t n) { return static_cast<Record_14083B110*>(sub_00000001406DC3E0()->Allocate(n * sizeof(Record_14083B110), alignof(Record_14083B110))); }
+    void deallocate(Record_14083B110* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
 };
-template<> __forceinline void std::_Destroy_range<std::allocator<Record_1407C9F50>>(Record_1407C9F50* pFirst, Record_1407C9F50* const pLast, std::allocator<Record_1407C9F50>&) { sub_0000000140548580((Element_140548580*)(pFirst), (Element_140548580*)(pLast)); }
-template<> __forceinline Record_1407C9F50* std::vector<Record_1407C9F50>::_Umove(Record_1407C9F50* pFirst, Record_1407C9F50* pLast, Record_1407C9F50* pTo) { return (Record_1407C9F50*)sub_00000001407C9F50(nullptr, (Record_1407C9F50*)(pFirst), (Record_1407C9F50*)(pLast), (Record_1407C9F50*)(pTo)); }
-template<> __forceinline void std::vector<Record_1407C9F50>::_Umove_if_noexcept(Record_1407C9F50* pFirst, Record_1407C9F50* pLast, Record_1407C9F50* pTo) 
+template<> __forceinline void std::_Destroy_range<std::allocator<Record_14083B110>>(Record_14083B110* pFirst, Record_14083B110* const pLast, std::allocator<Record_14083B110>&) { sub_00000001405B7050((Element_1405B7050*)(pFirst), (Element_1405B7050*)(pLast)); }
+template<> __forceinline Record_14083B110* std::vector<Record_14083B110>::_Umove(Record_14083B110* pFirst, Record_14083B110* pLast, Record_14083B110* pTo) { return (Record_14083B110*)sub_000000014083B110(nullptr, (Record_14083B110*)(pFirst), (Record_14083B110*)(pLast), (Record_14083B110*)(pTo)); }
+template<> __forceinline void std::vector<Record_14083B110>::_Umove_if_noexcept(Record_14083B110* pFirst, Record_14083B110* pLast, Record_14083B110* pTo) 
 {
-    std::_Uninitialized_backout_al<std::allocator<Record_1407C9F50>> tBackout{pTo, _Getal()};
+    std::_Uninitialized_backout_al<std::allocator<Record_14083B110>> tBackout{pTo, _Getal()};
     for (; pFirst != pLast; ++pFirst)
         tBackout._Emplace_back(*pFirst);
     tBackout._Release();
 }
-template<> __forceinline void std::vector<Record_1407C9F50>::_Change_array(Record_1407C9F50* const pNew, const size_t nSize, const size_t nCapacity)
+template<> __forceinline void std::vector<Record_14083B110>::_Change_array(Record_14083B110* const pNew, const size_t nSize, const size_t nCapacity)
 {
-    Record_1407C9F50*& pFirst = _Mypair._Myval2._Myfirst;
-    Record_1407C9F50*& pLast = _Mypair._Myval2._Mylast;
-    Record_1407C9F50*& pEnd = _Mypair._Myval2._Myend;
+    Record_14083B110*& pFirst = _Mypair._Myval2._Myfirst;
+    Record_14083B110*& pLast = _Mypair._Myval2._Mylast;
+    Record_14083B110*& pEnd = _Mypair._Myval2._Myend;
     if (pFirst)
     {
         _Destroy(pFirst, pLast);
@@ -140,14 +140,14 @@ template<> __forceinline void std::vector<Record_1407C9F50>::_Change_array(Recor
     pLast = pNew + nSize;
     pEnd = pNew + nCapacity;
 }
-template<> [[noreturn]] void std::vector<Record_1407C9F50>::_Xlength();   // 0x0000000140177220
+template<> [[noreturn]] void std::vector<Record_14083B110>::_Xlength();   // 0x00000001401B4B70
 // iblis: differs the standard library's own name for it
 
-// 0x00000001407C97C0
-template<> template<> Record_1407C9F50* std::vector<Record_1407C9F50>::_Emplace_reallocate<Record_1407C9F50>(Record_1407C9F50* const pWhere, Record_1407C9F50&& tValue)
+// 0x000000014083A980
+template<> template<> Record_14083B110* std::vector<Record_14083B110>::_Emplace_reallocate<Record_14083B110>(Record_14083B110* const pWhere, Record_14083B110&& tValue)
 {
-    Record_1407C9F50*& pFirst = _Mypair._Myval2._Myfirst;
-    Record_1407C9F50*& pLast = _Mypair._Myval2._Mylast;
+    Record_14083B110*& pFirst = _Mypair._Myval2._Myfirst;
+    Record_14083B110*& pLast = _Mypair._Myval2._Mylast;
     const size_t nWhere = static_cast<size_t>(pWhere - pFirst);
     size_t const& nWhereR = nWhere;
     const size_t nOldSize = static_cast<size_t>(pLast - pFirst);
@@ -155,8 +155,8 @@ template<> template<> Record_1407C9F50* std::vector<Record_1407C9F50>::_Emplace_
         _Xlength();
     const size_t nNewSize = nOldSize + 1;
     const size_t nNewCapacity = _Calculate_growth(nNewSize);
-    Record_1407C9F50* const pNew = _Getal().allocate(nNewCapacity);
-    std::allocator_traits<std::allocator<Record_1407C9F50>>::construct(_Getal(), pNew + nWhereR, std::forward<Record_1407C9F50>(tValue));
+    Record_14083B110* const pNew = _Getal().allocate(nNewCapacity);
+    std::allocator_traits<std::allocator<Record_14083B110>>::construct(_Getal(), pNew + nWhereR, std::forward<Record_14083B110>(tValue));
     if (pWhere == pLast)
         _Umove_if_noexcept(pFirst, pLast, pNew);
     else

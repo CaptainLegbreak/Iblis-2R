@@ -9,5 +9,16 @@
   "distance": 1046,
   "last_problem": "sub_000000014031FB80: ours is 592 bytes, the original is 638",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 09:00:57Z",
+  "released": "2026-12-24 09:05:16Z",
+  "reason": "size and all but spill slots equal now (638 of 638): parameters 1, 7 and 8 are read once and dropped, which lets the loop variables use their home slots; box with a constructor avoids the cookie. Left: ppFreeRoom kept in a frame slot, x and pos.x as two registers",
+  "compiles": 5,
+  "distance": 1008,
+  "last_problem": "sub_000000014031FB80+0xbe: COLLISION_GetRoomBySubTileCoordinates is marked 0x140255d60 but the original uses 0x18c1f79bd. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+  "best": true
  }
 ]

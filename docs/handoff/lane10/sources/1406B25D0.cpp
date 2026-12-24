@@ -36,7 +36,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -49,7 +49,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 }
 
-inline D2UIRectStrc GetRectInlined_140642DE0(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_1406B25D0(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -60,7 +60,7 @@ inline D2UIRectStrc GetRectInlined_140642DE0(const D2UIWidgetStrc* pWidget)
     return pWidget->tRect;
 }
 
-class View_140642DE0
+class View_1406B25D0
 {
 public:
     virtual void Unk00();
@@ -88,13 +88,13 @@ public:
     void ShowWidget(D2UIWidgetStrc* pWidget);
 };
 
-// 0x0000000140642DE0
-void View_140642DE0::ShowWidget(D2UIWidgetStrc* pWidget)
+// 0x00000001406B25D0
+void View_1406B25D0::ShowWidget(D2UIWidgetStrc* pWidget)
 {
     if (!pWidget)
         return;
 
-    D2UIRectStrc tRect = GetRectInlined_140642DE0(pWidget);
+    D2UIRectStrc tRect = GetRectInlined_1406B25D0(pWidget);
     int nX = 0;
     int nY = 0;
     for (D2UIWidgetStrc* pCurrent = pWidget; pCurrent; pCurrent = pCurrent->pParent)
@@ -106,7 +106,7 @@ void View_140642DE0::ShowWidget(D2UIWidgetStrc* pWidget)
             return;
         }
 
-        nX += GetRectInlined_140642DE0(pCurrent).tPosition.nX;
-        nY += GetRectInlined_140642DE0(pCurrent).tPosition.nY;
+        nX += GetRectInlined_1406B25D0(pCurrent).tPosition.nX;
+        nY += GetRectInlined_1406B25D0(pCurrent).tPosition.nY;
     }
 }

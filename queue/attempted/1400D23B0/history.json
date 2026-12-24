@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude-lane6",
   "claimed": "",
-  "released": "2026-12-24 08:47:47",
+  "released": "2026-12-24 09:29:41",
   "compiles": 1,
   "distance": null,
   "last_problem": "0 sub_00000001400D23B0: ours is 110 bytes, the original is 113 bodies not compared (no marker and not used by the target): HasNode, FindUnit",

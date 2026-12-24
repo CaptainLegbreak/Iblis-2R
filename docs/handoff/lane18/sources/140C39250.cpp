@@ -10,15 +10,15 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_000000014169B820[];   // 0x000000014169B820
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
-extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 // The default allocator, which is installed on first use.
 inline IAllocator* GetAllocator()
 {
     if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
         g_pAllocator = (IAllocator*)&g_DefaultAllocator;
     }
     return g_pAllocator;
@@ -31,34 +31,34 @@ inline void* operator new(unsigned long long nSize, int nAlignment) noexcept { r
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 
-struct Source_1410A0F20;
-struct Element_14106FEC0;
-struct Vector_14106FF30
+struct Source_141125650;
+struct Element_1410F41A0;
+struct Vector_1410F4210
 {
-    Element_14106FEC0* pFirst;              // 0x00
-    Element_14106FEC0* pLast;               // 0x08
-    Element_14106FEC0* pEnd;                // 0x10
+    Element_1410F41A0* pFirst;              // 0x00
+    Element_1410F41A0* pLast;               // 0x08
+    Element_1410F41A0* pEnd;                // 0x10
 
-    Vector_14106FF30() : pFirst(nullptr), pLast(nullptr), pEnd(nullptr) {}
+    Vector_1410F4210() : pFirst(nullptr), pLast(nullptr), pEnd(nullptr) {}
 };
 // The base: subscribes to the events of its owner when it is made.
 extern "C" void* memset(void*, int, unsigned long long);
-struct Session_1410A0F20
+struct Session_141125650
 {
-    virtual void Slot0();   // 0x00000001410643D0
-    Source_1410A0F20* pOwner;               // 0x08
-    Vector_14106FF30 tRemovers;             // 0x10
+    virtual void Slot0();   // 0x00000001410E86A0
+    Source_141125650* pOwner;               // 0x08
+    Vector_1410F4210 tRemovers;             // 0x10
 
-    __forceinline Session_1410A0F20(Source_1410A0F20* owner) : pOwner(owner) { Subscribe(); }
-    void Subscribe();   // 0x00000001410A0F20
+    __forceinline Session_141125650(Source_141125650* owner) : pOwner(owner) { Subscribe(); }
+    void Subscribe();   // 0x0000000141125650
 };
-struct Mutex_140BBE220
+struct Mutex_140C39250
 {
     char aSection[0x28];                    // 0x00
 
-    Mutex_140BBE220() { InitializeCriticalSection((_RTL_CRITICAL_SECTION*)aSection); }
+    Mutex_140C39250() { InitializeCriticalSection((_RTL_CRITICAL_SECTION*)aSection); }
 };
-struct Guarded_140BBE220
+struct Guarded_140C39250
 {
     unsigned int nCount;                    // 0x00
     unsigned long long nBucketCount;        // 0x08
@@ -66,73 +66,73 @@ struct Guarded_140BBE220
     unsigned long long nSize;               // 0x18
     float fMaxLoadFactor;                   // 0x20
 
-    Guarded_140BBE220() { nCount = 0; nBucketCount = 8; nSize = 0; ppBuckets = nullptr; fMaxLoadFactor = 1.0f; }
+    Guarded_140C39250() { nCount = 0; nBucketCount = 8; nSize = 0; ppBuckets = nullptr; fMaxLoadFactor = 1.0f; }
 };
-struct String_140BBE220
+struct String_140C39250
 {
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
     char aBuffer[16];                       // 0x18
 
-    String_140BBE220() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[0] = 0; }
+    String_140C39250() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[0] = 0; }
 };
-struct Entry_140BBE220
+struct Entry_140C39250
 {
     char a[0x20];
 };
-struct EntryArray_140BBE220
+struct EntryArray_140C39250
 {
-    Entry_140BBE220* pData;                       // 0x00
+    Entry_140C39250* pData;                       // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
-    Entry_140BBE220 aBuffer[20];                  // 0x18
+    Entry_140C39250 aBuffer[20];                  // 0x18
 
-    EntryArray_140BBE220() { nSize = 0; pData = aBuffer; nCapacity = 0x8000000000000014; }
+    EntryArray_140C39250() { nSize = 0; pData = aBuffer; nCapacity = 0x8000000000000014; }
 };
-struct Settings_140BBE220
+struct Settings_140C39250
 {
-    virtual void Slot0();   // 0x00000001410F0F90
+    virtual void Slot0();   // 0x0000000141175440
     void* p08;                              // 0x08
     unsigned int n10;
     unsigned int a14[2];
-    String_140BBE220 tName;                       // 0x20
+    String_140C39250 tName;                       // 0x20
 
-    __forceinline Settings_140BBE220() : p08(nullptr), a14() { memset(&n10, 0, sizeof(n10)); }
+    __forceinline Settings_140C39250() : p08(nullptr), a14() { memset(&n10, 0, sizeof(n10)); }
 };
-struct Object_140BBE220 : Session_1410A0F20   // 0x458
+struct Object_140C39250 : Session_141125650   // 0x458
 {
-    virtual void Slot0() override;   // 0x000000014109E920
-    Settings_140BBE220 tSettings;                 // 0x28
+    virtual void Slot0() override;   // 0x0000000141123050
+    Settings_140C39250 tSettings;                 // 0x28
     bool b70;                               // 0x70
-    Vector_14106FF30 tValues;               // 0x78
-    EntryArray_140BBE220 tEntries;                // 0x90
-    Mutex_140BBE220 tMutexA;                      // 0x328
-    Guarded_140BBE220 tMapA;                      // 0x350
-    Mutex_140BBE220 tMutexB;                      // 0x378
-    Guarded_140BBE220 tMapB;                      // 0x3A0
-    Mutex_140BBE220 tMutexC;                      // 0x3C8
-    Guarded_140BBE220 tMapC;                      // 0x3F0
-    Mutex_140BBE220 tMutexD;                      // 0x418
-    Vector_14106FF30 tLast;                 // 0x440
+    Vector_1410F4210 tValues;               // 0x78
+    EntryArray_140C39250 tEntries;                // 0x90
+    Mutex_140C39250 tMutexA;                      // 0x328
+    Guarded_140C39250 tMapA;                      // 0x350
+    Mutex_140C39250 tMutexB;                      // 0x378
+    Guarded_140C39250 tMapB;                      // 0x3A0
+    Mutex_140C39250 tMutexC;                      // 0x3C8
+    Guarded_140C39250 tMapC;                      // 0x3F0
+    Mutex_140C39250 tMutexD;                      // 0x418
+    Vector_1410F4210 tLast;                 // 0x440
 
-    __forceinline Object_140BBE220(Source_1410A0F20* pOwner) : Session_1410A0F20(pOwner), b70(false) {}
+    __forceinline Object_140C39250(Source_141125650* pOwner) : Session_141125650(pOwner), b70(false) {}
 };
-struct Holder_140BBE220
+struct Holder_140C39250
 {
-    Object_140BBE220* p;
+    Object_140C39250* p;
 
-    explicit Holder_140BBE220(Object_140BBE220* pObject) : p(pObject) {}
+    explicit Holder_140C39250(Object_140C39250* pObject) : p(pObject) {}
 };
 
 // Makes the object for the owner and hands it over.
-// 0x0000000140BBE220
-Holder_140BBE220* sub_0000000140BBE220(Holder_140BBE220* pResult, Source_1410A0F20* pOwner)
+// 0x0000000140C39250
+Holder_140C39250* sub_0000000140C39250(Holder_140C39250* pResult, Source_141125650* pOwner)
 {
-    void* pMemory = GetAllocator()->Alloc(sizeof(Object_140BBE220), 16);
+    void* pMemory = GetAllocator()->Alloc(sizeof(Object_140C39250), 16);
     if (pMemory)
     {
-        pResult->p = new (pMemory) Object_140BBE220(pOwner);
+        pResult->p = new (pMemory) Object_140C39250(pOwner);
         return pResult;
     }
     pResult->p = nullptr;

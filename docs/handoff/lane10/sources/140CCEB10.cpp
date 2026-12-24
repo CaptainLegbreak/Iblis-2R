@@ -42,7 +42,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -55,7 +55,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 }
 
-static inline D2UIRectStrc GetRect_140C53A30(const D2UIWidgetStrc* pWidget)
+static inline D2UIRectStrc GetRect_140CCEB10(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -65,22 +65,22 @@ static inline D2UIRectStrc GetRect_140C53A30(const D2UIWidgetStrc* pWidget)
     return pWidget->tRect;
 }
 
-struct Layout_140C53A30
+struct Layout_140CCEB10
 {
-    void sub_0000000140C53A30(D2UIWidgetStrc* pWidget, const D2UIPointStrc& tCell, const D2UIPointStrc& tGap);
+    void sub_0000000140CCEB10(D2UIWidgetStrc* pWidget, const D2UIPointStrc& tCell, const D2UIPointStrc& tGap);
 };
 
 // Lays the widget's children out in rows of equal cells: as many cells per row as fit the widget's width, each row
 // centred, rows stacked from the top.
-// 0x0000000140C53A30
-void Layout_140C53A30::sub_0000000140C53A30(D2UIWidgetStrc* pWidget, const D2UIPointStrc& tCell, const D2UIPointStrc& tGap)
+// 0x0000000140CCEB10
+void Layout_140CCEB10::sub_0000000140CCEB10(D2UIWidgetStrc* pWidget, const D2UIPointStrc& tCell, const D2UIPointStrc& tGap)
 {
     int nCount = (int)pWidget->nChildren;
     if (nCount <= 0)
         return;
     int nStepX = tGap.nX + tCell.nX;
     int nStepY = tCell.nY + tGap.nY;
-    int nWidth = GetRect_140C53A30(pWidget).tSize.nX;
+    int nWidth = GetRect_140CCEB10(pWidget).tSize.nX;
     int nPerRow = 0;
     for (int x = nStepX + tCell.nX; x < nWidth; x += nStepX)
         ++nPerRow;

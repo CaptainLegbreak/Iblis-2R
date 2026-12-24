@@ -18,7 +18,7 @@ are in the [README](README.md) and the [interactive grid](https://raw.githack.co
 
 ## First match
 
-`UNITS_GetRoom` (0x14027EBF0, 102 bytes), from Iblis-Codex's 1.14d body: proves the toolchain, the flags, the retail
+`UNITS_GetRoom` (0x140237CA0, 102 bytes), from Iblis-Codex's 1.14d body: proves the toolchain, the flags, the retail
 assert (`Source/Include/D2Assert.h`) and the way to reproduce LTCG's cross-file inlining. It is the setup self-test.
 
 ## Open questions for the owner

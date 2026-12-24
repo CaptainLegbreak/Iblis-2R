@@ -1,7 +1,7 @@
 // FreeType 2.9.1i (src/cff/cffparse.c): cff_parser_run.
 
 #define FT_UNUSED( arg )  ( (arg) = (arg) )
-#define CFF_FIELD_HANDLERS_GET           g_000000014157C4A0
+#define CFF_FIELD_HANDLERS_GET           g_000000014165E740
 #define NULL  0
 #define CHAR_BIT 8
 #define FT_CHAR_BIT   CHAR_BIT
@@ -62,19 +62,19 @@ typedef struct CFF_Field_Handler_
 } CFF_Field_Handler;
 
 // cff_parse_integer
-FT_Long sub_000000014096A830(FT_Byte* start, FT_Byte* limit);   // 0x000000014096A830
+FT_Long sub_00000001409DD440(FT_Byte* start, FT_Byte* limit);   // 0x00000001409DD440
 // cff_parse_real
-FT_Fixed sub_000000014096A8E0(FT_Byte* start, FT_Byte* limit, FT_Long power_ten, FT_Long* scaling);   // 0x000000014096A8E0
+FT_Fixed sub_00000001409DD4F0(FT_Byte* start, FT_Byte* limit, FT_Long power_ten, FT_Long* scaling);   // 0x00000001409DD4F0
 // do_fixed
-FT_Fixed sub_000000014096AD80(CFF_Parser parser, FT_Byte** d, FT_Long scaling);   // 0x000000014096AD80
-extern const CFF_Field_Handler g_000000014157C4A0[];   // 0x000000014157C4A0
+FT_Fixed sub_00000001409DD990(CFF_Parser parser, FT_Byte** d, FT_Long scaling);   // 0x00000001409DD990
+extern const CFF_Field_Handler g_000000014165E740[];   // 0x000000014165E740
 
 static FT_Long cff_parse_num(CFF_Parser parser, FT_Byte** d)
 {
   if ( **d == 30 )
   {
     /* binary-coded decimal is truncated to integer */
-    return sub_000000014096A8E0( *d, parser->limit, 0, NULL ) >> 16;
+    return sub_00000001409DD4F0( *d, parser->limit, 0, NULL ) >> 16;
   }
 
   else if ( **d == 255 )
@@ -92,17 +92,17 @@ static FT_Long cff_parse_num(CFF_Parser parser, FT_Byte** d)
   }
 
   else
-    return sub_000000014096A830( *d, parser->limit );
+    return sub_00000001409DD440( *d, parser->limit );
 }
 
 static FT_Fixed cff_parse_fixed(CFF_Parser parser, FT_Byte** d)
 {
   /* do_fixed with a scaling of 0, inlined here */
   if ( **d == 30 )
-    return sub_000000014096A8E0( *d, parser->limit, 0, NULL );
+    return sub_00000001409DD4F0( *d, parser->limit, 0, NULL );
   else
   {
-    FT_Long  val = sub_000000014096A830( *d, parser->limit );
+    FT_Long  val = sub_00000001409DD440( *d, parser->limit );
 
     if ( val > 0x7FFF )
     {
@@ -124,11 +124,11 @@ static FT_Fixed cff_parse_fixed(CFF_Parser parser, FT_Byte** d)
 
 static FT_Fixed cff_parse_fixed_scaled(CFF_Parser parser, FT_Byte** d, FT_Long scaling)
 {
-  return sub_000000014096AD80( parser, d, scaling );
+  return sub_00000001409DD990( parser, d, scaling );
 }
 
-// 0x000000014096BA90
-FT_Error sub_000000014096BA90(CFF_Parser parser, FT_Byte* start, FT_Byte* limit)
+// 0x00000001409DE6A0
+FT_Error sub_00000001409DE6A0(CFF_Parser parser, FT_Byte* start, FT_Byte* limit)
 {
 
   FT_Byte*    p       = start;

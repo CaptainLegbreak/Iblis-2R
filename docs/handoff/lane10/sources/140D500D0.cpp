@@ -32,7 +32,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -46,7 +46,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 
 // GetRect, as LTCG inlined it into its callers one level deep.
-inline D2UIRectStrc GetRectInlined_140CCC330(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_140D500D0(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -57,7 +57,7 @@ inline D2UIRectStrc GetRectInlined_140CCC330(const D2UIWidgetStrc* pWidget)
     return pWidget->tRect;
 }
 
-struct Scaled_140CCC330 : D2UIWidgetStrc
+struct Scaled_140D500D0 : D2UIWidgetStrc
 {
     float fScale;                                      // +0x80
     char _unk0x84[0x74];
@@ -67,7 +67,7 @@ struct Scaled_140CCC330 : D2UIWidgetStrc
 };
 
 // GetRect where only the size is wanted: a widget that fits its parent has the parent's.
-inline D2UIRectStrc GetSizeRect_140CCC330(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetSizeRect_140D500D0(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
         return pWidget->pParent->GetRect();
@@ -75,17 +75,17 @@ inline D2UIRectStrc GetSizeRect_140CCC330(const D2UIWidgetStrc* pWidget)
 }
 
 // Gives the widget its parent's size over its own scale, and centers the child in it.
-// 0x0000000140CCC330
-void Scaled_140CCC330::FitToParent()
+// 0x0000000140D500D0
+void Scaled_140D500D0::FitToParent()
 {
     const D2UIWidgetStrc* const pOuter = pParent;
     if (!pOuter)
         return;
     const float fOwnScale = fScale;
-    const D2UIPointStrc tParentSize = GetRectInlined_140CCC330(pOuter).tSize;
+    const D2UIPointStrc tParentSize = GetRectInlined_140D500D0(pOuter).tSize;
     tRect.tSize.nX = static_cast<int>(static_cast<float>(tParentSize.nX) / fOwnScale);
     tRect.tSize.nY = static_cast<int>(static_cast<float>(tParentSize.nY) / fOwnScale);
     const int nWidth = (bFitToParent ? pOuter->GetRect() : tRect).tSize.nX;
-    const int nChildWidth = GetSizeRect_140CCC330(&tChild).tSize.nX;
+    const int nChildWidth = GetSizeRect_140D500D0(&tChild).tSize.nX;
     tChild.tRect.tPosition.nX = (nWidth - nChildWidth) / 2;
 }

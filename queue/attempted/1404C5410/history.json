@@ -9,5 +9,26 @@
   "distance": 67,
   "last_problem": "sub_00000001404C5410: 67 byte(s) differ, first at +0xa: ours 0f 57 c0 48 8d 51 30 45 / original 45 33 c9 4c 8d 41 30 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:55:39Z",
+  "released": "2026-12-24 08:55:50Z",
+  "reason": "The published header's view_iterator{} (source uses it): every step is there; ours reads last from memory at both compares, the original keeps it in rdi from the start (15 instructions off). Tried noalias on valid(), six loop forms, a local copy of last.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_00000001404C5410: ours is 228 bytes, the original is 196"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 09:03:46Z",
+  "released": "2026-12-24 09:03:57Z",
+  "reason": "Right size, 7 bytes: two zeroing stores in the other order (ours writes the 0x20 pair before the 0x00 pair). From the published header with its bodies given again: the constructor and valid() inlined, the loop's valid() out of line, and last kept as a difference in a register (that gave rdi). About 170 forms tried (compare forms, member order, how the object is returned).",
+  "compiles": 15,
+  "distance": 7,
+  "last_problem": "sub_00000001404C5410: 7 byte(s) differ, first at +0x24: ours d2 0f 57 c0 0f 11 51 20 / original c0 0f 57 d2 0f 11 01 0f",
+  "best": true
  }
 ]

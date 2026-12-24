@@ -4888,6 +4888,23 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
 - 0x14039EF70: with everything else right, two stores addressed from the wrong base register (`[rdi+4]` for `[rbx+2Ch]`) went away with one empty loop
   (`for (int nOnce = 1; nOnce; --nOnce) {}`) at the start of the inlined TargetY pointer getter. Try one loop at every statement of the helpers and the body by machine
   once only registers, bases or operand order are left.
+## Missile functions, third round: callbacks, area damage and hit lists (2r-l39k, 2026-12-24)
+
+- **Unused parameters show in the home slots** (0x1403FF9B0, 876 bytes): everything right but the stack places, with a local in the frame that ours keeps in a home slot. The original had only r9's home left for locals, so
+  the function has a third parameter that it never reads (`Unit* pTarget`, as every missile hit callback has). Adding it moved 20 instructions into place at once. Look at which homes hold locals before anything else.
+- **Early checks nested, not returned** (same function): `if (nLevel > 0) { ...; if (nLevel < pTables->nLevels) { ... } } return 1;` gives registers saved late (rsi, rdi, then r12, then rbp and r14) with every exit through one
+  `return 1`. With `return 1;` in each check all of them are pushed at the top.
+- **A found entry compared with the end again after the loop** (`cmp rbx, rcx; je`): the end as `Entry* const& pEnd = v.end();`. As a plain local our compiler jumps from the loop straight to the found case.
+- **`mov edx, -1` for a missing unit's class id, ours `lea edx, [reg-1]`**: the getter returns `unsigned int` (0x1403AA060, 0x1403A25D0, 0x1403A6030). `unsigned int` for a -1 field of a default entry also gives it a store of its own.
+- **`movzx eax, byte ptr [x]; and eax, 8; jne`, ours `test byte ptr [x], 8`**: the inlined test returns `int` (`return pRecord ? pRecord->nFlags & 8 : 0;`), not `bool` (0x1403A6030).
+- **A missile's hit list** is at +0x50 of its data: two ints (a point, or a unit's id and type), a format byte at +0x58 (1 point, 2 unit; 0 none), then range, flags and a collision mask. 0x140293FE0 gives its point, 0x140396F30 its
+  unit, 0x140396FF0 hands each unit it touches to a callback (vtable word and 0x408 bytes, `alignas(16)`, capture written first). The sources of 0x140396FF0, 0x14039D290 and 0x1403AA060 have the callback, the unit list (78 in
+  place) and the damage struct ready to copy.
+- **A result that the original keeps partly in r11 and partly on the stack** (`mov r11, rax; mov [rsp+50h], rax; ...; sub edx, [rsp+54h]; sub ecx, r11d`): the subtraction in a `[&]` lambda with one empty loop in it (0x1403ACD70,
+  open). The callee's body as `static __declspec(noinline)` lets r11 live across the second call.
+- **A type or id that ours replaces by the constant it was just compared with** (`mov [rsp+34h], 3`, original `mov [rsp+44h], edx`): the unit pointer is captured by reference in a lambda (`[&]`) somewhere in the function.
+- **DATATBLS_ApplyRatio** with `const int&` for multiplier and divisor, and the maximum as `a >= b ? a : b`, solved 0x1403A7AF0. Tried over the 43 released sources that have the ratio, it changes only 0x140338B40 (45 to 39
+  instructions off); in the others the helper's form isn't what differs.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
@@ -4931,6 +4948,12 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 
 ### Monster lane notes (2r-l37k, 2026-12-23)
 
+- **A global array's slot address kept as base + index with the field offset unfolded** (`lea r13,[g]; lea r14,[rbx+r13];
+  mov rax,[r14+0x7ED8]`, then `[rbx+r13+0x80A8]`): index the global's own struct with a 64-bit local, `const long long i = nSlot;
+  g.aSlots[i].pObject`, every time; a `Slot&` reference or an `int` index folds the offset into the base (0x140495260).
+- **Volatile registers kept across a widget's GetRect call** (r9d/r11d/xmm2 alive over `call 0x1405F8000`): define GetRect in the
+  unit `__declspec(noinline)` with its type in an anonymous namespace, and inline its first level by hand at the call sites (0x14061F1D0,
+  0.55 to 0.81; released with the rest in its notes).
 - **An alignment nop before straight member copies** (`nop word ptr [rax+rax]` where a move assignment's vector part rejoins, with no
   loop there): the first members after the join are an array (`unsigned short a[4]`), not four named fields. Its copy loop is unrolled,
   but the label keeps the loop's alignment, and the epilogue restores move with it (0x140211190).
@@ -5440,6 +5463,12 @@ Solved with these: 0x140ABCB40, 0x140ABD5F0, 0x140ABCA20, 0x140ABF320; 0x140AB39
 - **Registers off in a function that reads a data table**: name the slot again at each use, `DATATBLS_GetSlot(nVersion)->...`, instead of holding it in a pointer (0x14017B840, all registers at once).
   There `const short nState` gave `movsx eax; test ax,ax`.
 - **Two branches threaded where the original has a value**: an inlined IsDead written flat, `if (x) return 1; return 0;`, keeps the original's jumps (0x1404082E0).
+- **A global map filled from a list at start-up** (0x140038A60, 0x140038DB0, 0x14003A2B0, 0x14003B580 and six more): pass the pairs as `std::initializer_list<Pair>` by value to an inline function and
+  loop with `for (const Pair& tPair : tPairs) Insert(tPair);`, then `atexit(dtor)`. The list counts as a pointer the compiler can't follow, so the key is read again and `pNext` is written first; a plain
+  local array gives 30 wrong lines. Give the pair a constructor (`Pair(int nKey, const Value& tValue)`) when each value is built in one shared temporary (`movups [rsp+24h]; movups [rsp+44h]; psrldq`), and
+  copy a text view field by field when the node gets `mov ecx,[rdi]; mov rcx,[rdi+8]`. In a function (a local static) the initialiser is spread over several blocks and the judge can't put it back (0x1412DFAF0).
+- **The order of a map's first four stores** (count, size, buckets, load) differs between maps: read it from the image and write the assignments in that order in the constructor's body.
+- **Separate globals or one struct**: `++nSize` is `inc [mem]` through a `reinterpret_cast<Table*>(&g_count)` and `mov/add/mov` with the value kept through a global of its own type or four globals (0x14003A2B0).
 
 ## Client packet senders and small constructors (2r-l33k, 2026-12-24)
 
@@ -5489,3 +5518,40 @@ Solved with these: 0x140ABCB40, 0x140ABD5F0, 0x140ABCA20, 0x140ABF320; 0x140AB39
 - **Two increments in the wrong order at the end of a copy loop**: swap them in the `for` (`++pDest, ++pFirst`) before looking further (0x140CBA300).
 - Open, and what is known: 0x140550FA0 (the compiler goes over to an rbp frame from the 139th use of the frame on), 0x14079EA00 (a third argument handed on into a dropped argument of 0x14079B3C0), 0x14054C350 (rsi and rdi
   swapped; right as soon as the load factor is not worked out, or with four more uses of the node), 0x14075C200 (all bytes equal, the unwind entries aren't), 0x1404BB670 (registers of two inlined removals).
+
+### Unit fields read through the null-checked getter (2r-l36k, 2026-12-24)
+
+- **`cmp ecx, [mem]` where ours has `cmp [mem], ecx`, or a unit's id loaded earlier than ours** (the unit pointer is known
+  non-null there): read the field through the null-checked inline getter even so, `if (!pUnit) return -1; return
+  pUnit->dwUnitId;` (`UNITS_GetUnitId(p) == pPacket->nUnitId`, 0x140303030; `const unsigned int nUnitId =
+  UNITS_GetUnitId(pUnit);` before the type store of a packet, 0x14036E780). The getter's result counts as a computed
+  value, so the compiler keeps it in a register.
+- **Two event-reschedule loops** (0x14032DF20): the position+rate test as an induction variable of its own
+  (`int nNext = nPosition + nRate; if (nNext < nFrameCount) { long long nCurrent = nIndex; do { ... nNext += nRate;
+  ... } while (nNext < nFrameCount); }`), the frame index unsigned and widened with `static_cast<int>`, and an empty
+  loop at the top of the sequence branch.
+
+## More from the general grind (2r-l33k, 2026-12-24, second part)
+
+- **A loop that tests at the top and jumps back (not rotated), with an ordinary exit**: `bool bMore; do { ...; bMore = i < n; if (bMore) { ...; ++i; } } while (bMore);`.
+  for, while(true), goto and a return inside all rotate (0x140355E50).
+- **An array with room in itself, copied from a range** (`movabs r10, 0x8000000000000010`; 0x1402957E0): construct with the capacity word as one 64-bit member
+  (`nCapacityWord = 0x8000000000000010ull`), compare with the literal 16, keep the destination in a local that the allocation overwrites, and copy through a
+  static helper with (first, last, dest). Bitfields for the word moved the loop's base address.
+- **`begin()` whose empty case is built in another temporary**: `Iterator t; if (p) t = Iterator(..); else t = End(); return t;` (0x14029BBD0). `?:` and two returns
+  copy through a pointer.
+- **A null value passed in cl without `xor cl, cl`**: rcx is already 0 on that path. Hold the value as int (`int nVersion = 0;`) and cast at the call; a uint8_t constant
+  is written out (0x1402950C0).
+- **A limited seed roll whose high half is stored in both branches**: call two differently written roll helpers, plain 64-bit for `%` and the union for `&`; two calls of
+  one helper are merged above the test (0x1402950C0).
+- **`mov rax,[p+next]; mov rbx,rax; test rax,rax` at a list's end**: `if (p) do { ...; pNext = p->next; p = pNext; } while (pNext);` (0x14031B0F0).
+- **The end of a range read before its start**: `MakeRange(a.end(), a.begin())`, a struct filled by an inline function (0x14029BEF0).
+- **A dropped argument that another value already holds**: pass the value that is in the register (`reinterpret_cast<void*>(nCount)`); the stores around the call then keep
+  the original's order, which `&global` or nullptr doesn't give (0x14029BEF0).
+- **A 6 by 6 loop unrolled six times with `add r10, 0x48` at the end**: write through the running pointer and step it in a statement of its own (`++pTiles;`), x and y
+  before the id (0x140194F50).
+- **An insert that appears twice, in the search loop and after it**: an inline `Insert(nEvent, nPos)` called at the found place and again with count - 1 (0x1401475E0).
+- **`std::find` on an int list**: `Find(pData, pData + nSize, n) != pData + nSize` with a free inline Find gives data in rdx, size in r8, end in rcx; a member with its own
+  loop gives another order (0x1403D0580).
+- **An event made with the 0x38-byte allocation** (0x14037DF00's type): its -1 id shares a register with another -1 in the function unless it is stored as
+  `(unsigned int&)id = 0xFFFFFFFFu` (0x1403D0580).

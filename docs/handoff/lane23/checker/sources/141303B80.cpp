@@ -4,8 +4,8 @@
 // Written by Philip Hazel. Copyright (c) 1997-2013 University of Cambridge. All rights reserved.
 // The machine code generator part (this module) was written by Zoltan Herczeg. Copyright (c) 2010-2013.
 // Distributed under the "BSD" licence of PCRE; its conditions and disclaimer are in NOTICE-PCRE.txt.
-// sub_0000000141265420 is sljit's emit_op1.
-// sub_0000000141267490 is sljit's emit_op2.
+// sub_00000001412E9F00 is sljit's emit_op1.
+// sub_00000001412EBF70 is sljit's emit_op2.
 // iblis: lang:c
 
 #include <stddef.h>
@@ -370,25 +370,25 @@ typedef struct compiler_common {
 #define DEFINE_COMPILER \
   struct sljit_compiler *compiler = common->compiler
 #define OP1(op, dst, dstw, src, srcw) \
-  sub_0000000141265420(compiler, (op), (dst), (dstw), (src), (srcw))
+  sub_00000001412E9F00(compiler, (op), (dst), (dstw), (src), (srcw))
 #define OP2(op, dst, dstw, src1, src1w, src2, src2w) \
-  sub_0000000141267490(compiler, (op), (dst), (dstw), (src1), (src1w), (src2), (src2w))
+  sub_00000001412EBF70(compiler, (op), (dst), (dstw), (src1), (src1w), (src2), (src2w))
 
-extern pcre_uchar then_trap_opcode[1];   // 0x00000001419017EE
-#define ensure_abuf sub_0000000141263620
-void* sub_0000000141263620(struct sljit_compiler *compiler, sljit_uw size);   // 0x0000000141263620
+extern pcre_uchar then_trap_opcode[1];   // 0x00000001419F085F
+#define ensure_abuf sub_00000001412E8100
+void* sub_00000001412E8100(struct sljit_compiler *compiler, sljit_uw size);   // 0x00000001412E8100
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-sljit_s32 sub_0000000141265420(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x0000000141265420
+sljit_s32 sub_00000001412E9F00(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x00000001412E9F00
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-sljit_s32 sub_0000000141267490(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x0000000141267490
+sljit_s32 sub_00000001412EBF70(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EBF70
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-#define get_framesize sub_0000000141269030
-int sub_0000000141269030(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL *needs_control_head);   // 0x0000000141269030
+#define get_framesize sub_00000001412ED9D0
+int sub_00000001412ED9D0(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, BOOL recursive, BOOL *needs_control_head);   // 0x00000001412ED9D0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-void init_frame(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, int stackpos, int stacktop, BOOL recursive);   // 0x00000001412692F0
+void init_frame(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, int stackpos, int stacktop, BOOL recursive);   // 0x00000001412EDC90
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-#define allocate_stack sub_000000014126A5F0
-void sub_000000014126A5F0(compiler_common *common, int size);   // 0x000000014126A5F0
+#define allocate_stack sub_00000001412EEF90
+void sub_00000001412EEF90(compiler_common *common, int size);   // 0x00000001412EEF90
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
 
 static __forceinline sljit_s32 sljit_get_compiler_error(struct sljit_compiler *compiler)
@@ -421,7 +421,7 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 
 #define BACKTRACK_AS(type) ((type *)backtrack)
 
-// 0x000000014127EF00
+// 0x0000000141303B80
 void compile_then_trap_matchingpath(compiler_common *common, pcre_uchar *cc, pcre_uchar *ccend, backtrack_common *parent)
 {
 DEFINE_COMPILER;

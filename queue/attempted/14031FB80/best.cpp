@@ -1,25 +1,95 @@
+#include <iso646.h>
 #include <string.h>
-struct Coords_14031FB80 {int x,y,width,height;};
-struct D2ActiveRoomStrc {char p0[0x80];Coords_14031FB80 coords;};
-D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc*,int,int); // 0x0000000140255D60
-struct Room_140263330;
-unsigned short sub_0000000140263330(Room_140263330*,int,int,int); // 0x0000000140263330
-struct D2BoundingBoxStrc {int nLeft,nBottom,nRight,nTop;D2BoundingBoxStrc(){} // non-original: deferred scalar initialization, all fields written before opaque query.
+struct D2GameStrc;
+struct D2CoordStrc
+{
+    int nX;                                 // 0x000
+    int nY;                                 // 0x004
 };
-unsigned short sub_0000000140263540(D2ActiveRoomStrc*,D2BoundingBoxStrc*,unsigned); // 0x0000000140263540
-// iblis: differs actual submitted definition proves unsigned32 mask and D2ActiveRoom pointer rather than older weak int/room declarations.
-inline void GetCoords_14031FB80(D2ActiveRoomStrc* p,Coords_14031FB80* out){if(p)*out=p->coords;else memset(out,0,sizeof *out);}
-__forceinline unsigned short Check_14031FB80(D2ActiveRoomStrc* room,int x,int y,unsigned size,unsigned mask){if((int)size<=1)return sub_0000000140263330((Room_140263330*)room,x,y,mask);D2BoundingBoxStrc b;b.nLeft=x-(size>>1);b.nRight=(b.nLeft-1)+size;b.nBottom=y-(size>>1);b.nTop=b.nBottom+(size-1);return sub_0000000140263540(room,&b,mask);}
-struct Point_14031FB80 {int x,y;};
-// D2MOO Quests.cpp QUESTS_GetFreePosition, retail adds unused game slot and returns room using found room2.
+struct D2DrlgCoordsStrc
+{
+    int nSubtileX;                          // 0x000
+    int nSubtileY;                          // 0x004
+    int nSubtileWidth;                      // 0x008
+    int nSubtileHeight;                     // 0x00C
+};
+struct D2ActiveRoomStrc
+{
+    char p000[0x80];
+    D2DrlgCoordsStrc tCoords;               // 0x080
+};
+struct D2BoundingBoxStrc
+{
+    int nLeft;                              // 0x000
+    int nBottom;                            // 0x004
+    int nRight;                             // 0x008
+    int nTop;                               // 0x00C
+};
+
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+unsigned short sub_0000000140263330(D2ActiveRoomStrc* pRoom, int nX, int nY, int nMask);   // 0x0000000140263330
+unsigned short sub_0000000140263540(D2ActiveRoomStrc* pRoom, D2BoundingBoxStrc* pBox, unsigned int nMask);   // 0x0000000140263540
+
+inline void DUNGEON_GetRoomCoordinates(D2ActiveRoomStrc* pRoom, D2DrlgCoordsStrc* pCoords)
+{
+    if (pRoom)
+        *pCoords = pRoom->tCoords;
+    else
+        *pCoords = {};
+}
+
+inline unsigned short COLLISION_CheckMaskWithSizeXY(D2ActiveRoomStrc* pRoom, int nX, int nY, unsigned int nSizeX, unsigned int nSizeY, int nMask)
+{
+    if ((int)nSizeX <= 1 && (int)nSizeY <= 1)
+        return sub_0000000140263330(pRoom, nX, nY, nMask);
+    D2BoundingBoxStrc tBox;
+    tBox.nLeft = nX - (nSizeX >> 1);
+    tBox.nBottom = nY - (nSizeY >> 1);
+    tBox.nRight = tBox.nLeft + nSizeX - 1;
+    tBox.nTop = tBox.nBottom + nSizeY - 1;
+    return sub_0000000140263540(pRoom, &tBox, nMask);
+}
+
 // 0x000000014031FB80
-void sub_000000014031FB80(void*,D2ActiveRoomStrc* room,Point_14031FB80* point,unsigned size,unsigned mask,D2ActiveRoomStrc** out){
- Point_14031FB80 center;center.x=point->x-(size>>1);center.y=point->y-(size>>1);Coords_14031FB80 coords;GetCoords_14031FB80(room,&coords);Point_14031FB80 pos;pos.x=center.x;int j=1;
- for(int i=-1;i>-100;--i){for(int y=j;y>i;y-=2){pos.y=y+center.y;auto room1=room;if(pos.y<coords.y||pos.y>=coords.y+coords.height)room1=sub_0000000140255D60(room,pos.x,pos.y);
- if(room1){for(int x=i;x<j;x+=2){GetCoords_14031FB80(room1,&coords);pos.x=x+center.x;auto room2=room1;
- // Retail still tests pos.y here; preserve the source bug explicitly documented in D2MOO.
- if(pos.x<coords.x||pos.y>=coords.x+coords.width)room2=sub_0000000140255D60(room1,pos.x,pos.y);
- if(room2&&!Check_14031FB80(room2,pos.x,pos.y,2*size+1,mask)&&(unsigned)pos.x>=(unsigned)coords.x&&(unsigned)pos.x<(unsigned)(coords.x+coords.width)&&(unsigned)pos.y>=(unsigned)coords.y&&(unsigned)pos.y<(unsigned)(coords.y+coords.height)){
- point->x=(size>>1)+pos.x;point->y=(size>>1)+pos.y;*out=sub_0000000140255D60(room2,point->x,point->y);return;}}}}
- ++j;}*out=nullptr;
+void sub_000000014031FB80(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, unsigned int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom, int nRadius, int nUnused)
+{
+    D2CoordStrc tCenter;
+    tCenter.nX = pCoord->nX - (nSize >> 1);
+    tCenter.nY = pCoord->nY - (nSize >> 1);
+    D2CoordStrc tPos;
+    tPos.nX = tCenter.nX;
+    D2DrlgCoordsStrc tCoords;
+    DUNGEON_GetRoomCoordinates(pRoom, &tCoords);
+    for (int j = 1; j < 100; ++j)
+    {
+        const int i = -j;
+        for (int y = j; y > i; y -= 2)
+        {
+            tPos.nY = y + tCenter.nY;
+            D2ActiveRoomStrc* pRoom1 = pRoom;
+            if (tPos.nY < tCoords.nSubtileY or tPos.nY >= tCoords.nSubtileY + tCoords.nSubtileHeight)
+                pRoom1 = COLLISION_GetRoomBySubTileCoordinates(pRoom, tPos.nX, tPos.nY);
+            if (pRoom1)
+            {
+                for (int x = i; x < j; x += 2)
+                {
+                    D2ActiveRoomStrc* pRoom2 = pRoom1;
+                    DUNGEON_GetRoomCoordinates(pRoom2, &tCoords);
+                    tPos.nX = x + tCenter.nX;
+                    if (tPos.nX < tCoords.nSubtileX or tPos.nY >= tCoords.nSubtileX + tCoords.nSubtileWidth)
+                        pRoom2 = COLLISION_GetRoomBySubTileCoordinates(pRoom1, tPos.nX, tPos.nY);
+                    if (pRoom2 && !COLLISION_CheckMaskWithSizeXY(pRoom2, tPos.nX, tPos.nY, 2 * nSize + 1, 2 * nSize + 1, nMask)
+                        && (unsigned int)tPos.nX >= (unsigned int)tCoords.nSubtileX && (unsigned int)tPos.nX < (unsigned int)(tCoords.nSubtileX + tCoords.nSubtileWidth)
+                        && (unsigned int)tPos.nY >= (unsigned int)tCoords.nSubtileY && (unsigned int)tPos.nY < (unsigned int)(tCoords.nSubtileY + tCoords.nSubtileHeight))
+                    {
+                        pCoord->nX = (nSize >> 1) + tPos.nX;
+                        pCoord->nY = (nSize >> 1) + tPos.nY;
+                        *ppFreeRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom2, pCoord->nX, pCoord->nY);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    *ppFreeRoom = nullptr;
 }

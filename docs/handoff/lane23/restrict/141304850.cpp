@@ -4,11 +4,11 @@
 // Written by Philip Hazel. Copyright (c) 1997-2013 University of Cambridge. All rights reserved.
 // The machine code generator part (this module) was written by Zoltan Herczeg. Copyright (c) 2010-2013.
 // Distributed under the "BSD" licence of PCRE; its conditions and disclaimer are in NOTICE-PCRE.txt.
-// sub_0000000141265420 is sljit's emit_op1.
-// sub_0000000141267490 is sljit's emit_op2.
-// sub_0000000141267930 is sljit's emit_label.
-// sub_00000001412679C0 is sljit's emit_jump.
-// sub_0000000141268050 is sljit's emit_cmp.
+// sub_00000001412E9F00 is sljit's emit_op1.
+// sub_00000001412EBF70 is sljit's emit_op2.
+// sub_00000001412EC410 is sljit's emit_label.
+// sub_00000001412EC4A0 is sljit's emit_jump.
+// sub_00000001412EC9F0 is sljit's emit_cmp.
 // iblis: lang:c
 
 #include <stddef.h>
@@ -495,42 +495,42 @@ typedef struct compiler_common {
 #define DEFINE_COMPILER \
   struct sljit_compiler *compiler = common->compiler
 #define OP1(op, dst, dstw, src, srcw) \
-  sub_0000000141265420(compiler, (op), (dst), (dstw), (src), (srcw))
+  sub_00000001412E9F00(compiler, (op), (dst), (dstw), (src), (srcw))
 #define OP2(op, dst, dstw, src1, src1w, src2, src2w) \
-  sub_0000000141267490(compiler, (op), (dst), (dstw), (src1), (src1w), (src2), (src2w))
+  sub_00000001412EBF70(compiler, (op), (dst), (dstw), (src1), (src1w), (src2), (src2w))
 #define LABEL() \
-  sub_0000000141267930(compiler)
+  sub_00000001412EC410(compiler)
 #define JUMP(type) \
-  sub_00000001412679C0(compiler, (type))
+  sub_00000001412EC4A0(compiler, (type))
 #define JUMPTO(type, label) \
-  sljit_set_label(sub_00000001412679C0(compiler, (type)), (label))
+  sljit_set_label(sub_00000001412EC4A0(compiler, (type)), (label))
 #define JUMPHERE(jump) \
-  sljit_set_label((jump), sub_0000000141267930(compiler))
+  sljit_set_label((jump), sub_00000001412EC410(compiler))
 #define SET_LABEL(jump, label) \
   sljit_set_label((jump), (label))
 #define CMPTO(type, src1, src1w, src2, src2w, label) \
-  sljit_set_label(sub_0000000141268050(compiler, (type), (src1), (src1w), (src2), (src2w)), (label))
+  sljit_set_label(sub_00000001412EC9F0(compiler, (type), (src1), (src1w), (src2), (src2w)), (label))
 
-#define _pcre_utf8_table4 g_00000001415ED470
-extern const pcre_uint8 g_00000001415ED470[];   // 0x00000001415ED470
+#define _pcre_utf8_table4 g_00000001416D4F40
+extern const pcre_uint8 g_00000001416D4F40[];   // 0x00000001416D4F40
 // iblis: differs this is PCRE's own type; the record names it its own way
-#define ensure_abuf sub_0000000141263620
-void* sub_0000000141263620(struct sljit_compiler *compiler, sljit_uw size);   // 0x0000000141263620
+#define ensure_abuf sub_00000001412E8100
+void* sub_00000001412E8100(struct sljit_compiler *compiler, sljit_uw size);   // 0x00000001412E8100
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-sljit_s32 sub_0000000141265420(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x0000000141265420
+sljit_s32 sub_00000001412E9F00(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src, sljit_sw srcw);   // 0x00000001412E9F00
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-sljit_s32 sub_0000000141267490(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x0000000141267490
+sljit_s32 sub_00000001412EBF70(struct sljit_compiler *compiler, sljit_s32 op, sljit_s32 dst, sljit_sw dstw, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EBF70
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-struct sljit_label* sub_0000000141267930(struct sljit_compiler *compiler);   // 0x0000000141267930
+struct sljit_label* sub_00000001412EC410(struct sljit_compiler *compiler);   // 0x00000001412EC410
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-struct sljit_jump* sub_00000001412679C0(struct sljit_compiler *compiler, sljit_s32 type);   // 0x00000001412679C0
+struct sljit_jump* sub_00000001412EC4A0(struct sljit_compiler *compiler, sljit_s32 type);   // 0x00000001412EC4A0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-struct sljit_jump* sub_0000000141268050(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x0000000141268050
+struct sljit_jump* sub_00000001412EC9F0(struct sljit_compiler *compiler, sljit_s32 type, sljit_s32 src1, sljit_sw src1w, sljit_s32 src2, sljit_sw src2w);   // 0x00000001412EC9F0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-#define skip_char_back sub_000000014126C610
-void sub_000000014126C610(compiler_common *common);   // 0x000000014126C610
+#define skip_char_back sub_00000001412F0FB0
+void sub_00000001412F0FB0(compiler_common *common);   // 0x00000001412F0FB0
 // iblis: differs this is PCRE's own prototype; the record names the types its own way
-pcre_uchar *compile_char1_matchingpath(compiler_common *common, pcre_uchar type, pcre_uchar *cc, jump_list **backtracks, BOOL check_str_ptr);   // 0x0000000141275E80
+pcre_uchar *compile_char1_matchingpath(compiler_common *common, pcre_uchar type, pcre_uchar *cc, jump_list **backtracks, BOOL check_str_ptr);   // 0x00000001412FAAB0
 
 static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size);
 
@@ -560,9 +560,9 @@ static void* sljit_alloc_memory(struct sljit_compiler *compiler, sljit_s32 size)
 #undef CMP
 
 #define CMP(type, src1, src1w, src2, src2w) \
-  sub_0000000141268050(compiler, (type), (src1), (src1w), (src2), (src2w))
+  sub_00000001412EC9F0(compiler, (type), (src1), (src1w), (src2), (src2w))
 
-// 0x0000000141268190
+// 0x00000001412ECB30
 static __declspec(noinline) pcre_uchar *next_opcode(compiler_common *common, pcre_uchar *cc)
 {
 SLJIT_UNUSED_ARG(common);
@@ -783,10 +783,10 @@ OP2(SLJIT_ADD, STACK_TOP, 0, STACK_TOP, 0, SLJIT_IMM, size * sizeof(sljit_sw));
 }
 
 // The link knew that no two of these five pointers overlap; `__restrict` says so here. Proof: the function's address is
-// never taken and it has two calls, 0x0000000141302193 in compile_iterator_matchingpath (0x000000014127D410) and 0x00000001413048C4 in
-// compile_iterator_backtrackingpath (0x000000014127FBD0). Each passes &opcode, &type, &max, &exact and &end of its own
+// never taken and it has two calls, 0x0000000141302193 in compile_iterator_matchingpath (0x0000000141302090) and 0x00000001413048C4 in
+// compile_iterator_backtrackingpath (0x0000000141304850). Each passes &opcode, &type, &max, &exact and &end of its own
 // locals, which neither function gives to anything else.
-// 0x000000014127D110
+// 0x0000000141301D90
 static __declspec(noinline) pcre_uchar *get_iterator_parameters(compiler_common *common, pcre_uchar *cc, pcre_uchar * __restrict opcode, pcre_uchar * __restrict type, sljit_u32 * __restrict max, sljit_u32 * __restrict exact, pcre_uchar ** __restrict end)
 {
 int class_len;
@@ -932,7 +932,7 @@ return cc;
 
 #define CURRENT_AS(type) ((type *)current)
 
-// 0x000000014127FBD0
+// 0x0000000141304850
 void compile_iterator_backtrackingpath(compiler_common *common, struct backtrack_common *current)
 {
 DEFINE_COMPILER;

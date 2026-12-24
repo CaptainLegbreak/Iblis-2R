@@ -10,13 +10,13 @@ struct PlayerIdentity {
     unsigned char reserved[0x44];
     unsigned id;
 };
-struct PartyMember_1403330E0 {
+struct PartyMember_14037E960 {
     unsigned id;
-    PartyMember_1403330E0* next;
+    PartyMember_14037E960* next;
 };
 struct Party {
     unsigned short id;
-    PartyMember_1403330E0* members;
+    PartyMember_14037E960* members;
     Party* next;
 };
 struct Parties {
@@ -27,10 +27,10 @@ struct PartyContext {
     unsigned char reserved[0x5660];
     Parties* parties;
 };
-void* GetPlayerData(Unit*); // 0x140236970
+void* GetPlayerData(Unit*); // 0x14027D6D0
 
-// 0x00000001403330E0
-unsigned short sub_00000001403330E0(void* context, D2UnitStrc* player)
+// 0x000000014037E960
+unsigned short sub_000000014037E960(void* context, D2UnitStrc* player)
 {
     unsigned id = ~0u;
     if (player) id = player->dwUnitId;
@@ -44,7 +44,7 @@ unsigned short sub_00000001403330E0(void* context, D2UnitStrc* player)
     Parties* parties = static_cast<PartyContext*>(context)->parties;
     if (parties) {
         for (Party* party = parties->first; party; party = party->next) {
-            for (PartyMember_1403330E0* member = party->members; member; member = member->next) {
+            for (PartyMember_14037E960* member = party->members; member; member = member->next) {
                 if (member->id == id)
                     return party->id;
             }

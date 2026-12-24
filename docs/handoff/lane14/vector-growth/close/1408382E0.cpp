@@ -4,7 +4,7 @@
 #include <vector>
 
 // The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_1404CEF10
+struct IAllocator_14053D7B0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -12,7 +12,7 @@ struct IAllocator_1404CEF10
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
+IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" short _InterlockedExchangeAdd16(short volatile* pAddend, short nValue);
@@ -93,8 +93,8 @@ struct SharedRef16
     ~SharedRef16();
 };
 
-struct SharedPtr_1404D9940;
-void sub_00000001404D9940(SharedPtr_1404D9940*, SharedPtr_1404D9940*);   // 0x00000001404D9940
+struct SharedPtr_140548190;
+void sub_0000000140548190(SharedPtr_140548190*, SharedPtr_140548190*);   // 0x0000000140548190
 // The standard allocator with the game's memory behind it.
 template <>
 class std::allocator<SharedRef>
@@ -102,13 +102,13 @@ class std::allocator<SharedRef>
 public:
     typedef SharedRef value_type;
     allocator() {}
-    SharedRef* allocate(size_t n) { return static_cast<SharedRef*>(sub_000000014066C7B0()->Allocate(n * sizeof(SharedRef), alignof(SharedRef))); }
-    void deallocate(SharedRef* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
+    SharedRef* allocate(size_t n) { return static_cast<SharedRef*>(sub_00000001406DC3E0()->Allocate(n * sizeof(SharedRef), alignof(SharedRef))); }
+    void deallocate(SharedRef* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
 };
-template<> __forceinline void std::_Destroy_range<std::allocator<SharedRef>>(SharedRef* pFirst, SharedRef* const pLast, std::allocator<SharedRef>&) { sub_00000001404D9940((SharedPtr_1404D9940*)(pFirst), (SharedPtr_1404D9940*)(pLast)); }
+template<> __forceinline void std::_Destroy_range<std::allocator<SharedRef>>(SharedRef* pFirst, SharedRef* const pLast, std::allocator<SharedRef>&) { sub_0000000140548190((SharedPtr_140548190*)(pFirst), (SharedPtr_140548190*)(pLast)); }
 template<> __forceinline SharedRef* std::vector<SharedRef>::_Umove(SharedRef* pFirst, SharedRef* pLast, SharedRef* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
 template<> __forceinline void std::vector<SharedRef>::_Umove_if_noexcept(SharedRef* pFirst, SharedRef* pLast, SharedRef* pTo) 
 {
@@ -131,8 +131,8 @@ template<> __forceinline void std::vector<SharedRef>::_Change_array(SharedRef* c
     pLast = pNew + nSize;
     pEnd = pNew + nCapacity;
 }
-template<> [[noreturn]] void std::vector<SharedRef>::_Xlength();   // 0x0000000140177220
+template<> [[noreturn]] void std::vector<SharedRef>::_Xlength();   // 0x00000001401B4B70
 // iblis: differs the standard library's own name for it
 
-// 0x00000001407C7120
+// 0x00000001408382E0
 template SharedRef* std::vector<SharedRef>::_Emplace_reallocate<SharedRef>(SharedRef* const pWhere, SharedRef&& tValue);

@@ -1,31 +1,31 @@
-// 0x00000001408D9C90  resizes an array of 0x1F0-byte elements: destroys the tail when shrinking,
+// 0x000000014094B5C0  resizes an array of 0x1F0-byte elements: destroys the tail when shrinking,
 // grows the capacity by half plus eight when needed, and constructs the new elements in place.
 
 inline void* operator new(unsigned long long, void* p) noexcept { return p; }
 
-struct Element_1408D9C90
+struct Element_14094B5C0
 {
     char aData[0x1F0];
-    Element_1408D9C90();   // 0x00000001408B9050
+    Element_14094B5C0();   // 0x000000014092A620
 };
 
-struct Array_1408D9C90
+struct Array_14094B5C0
 {
-    Element_1408D9C90* pData;   // 0x00
+    Element_14094B5C0* pData;   // 0x00
     unsigned int nSize;         // 0x08
     unsigned int nCapacity;     // 0x0C
 };
 
-void sub_00000001408D27C0(Element_1408D9C90* pData, unsigned int nFirst, unsigned int nLast);   // 0x00000001408D27C0
-bool sub_00000001408DCA10(Array_1408D9C90* pArray, unsigned int nCapacity);   // 0x00000001408DCA10
+void sub_00000001409440F0(Element_14094B5C0* pData, unsigned int nFirst, unsigned int nLast);   // 0x00000001409440F0
+bool sub_000000014094E340(Array_14094B5C0* pArray, unsigned int nCapacity);   // 0x000000014094E340
 
-// 0x00000001408D9C90
-bool sub_00000001408D9C90(Array_1408D9C90* pArray, unsigned int nNewSize)
+// 0x000000014094B5C0
+bool sub_000000014094B5C0(Array_14094B5C0* pArray, unsigned int nNewSize)
 {
     unsigned int nSize = pArray->nSize;
     if (nNewSize < nSize)
     {
-        sub_00000001408D27C0(pArray->pData, nNewSize, nSize);
+        sub_00000001409440F0(pArray->pData, nNewSize, nSize);
     }
     else if (nNewSize > nSize)
     {
@@ -37,15 +37,15 @@ bool sub_00000001408D9C90(Array_1408D9C90* pArray, unsigned int nNewSize)
             nGrow = nNewSize == 0 ? 8 : nNewSize + 8 + (nNewSize >> 1);
         else
             goto construct;
-        if (nGrow < nNewSize || !sub_00000001408DCA10(pArray, nGrow))
+        if (nGrow < nNewSize || !sub_000000014094E340(pArray, nGrow))
             return false;
 construct:
         int nDelta = nSize - nNewSize;
         if (nDelta < 0)
         {
-            Element_1408D9C90* pElement = &pArray->pData[nNewSize];
+            Element_14094B5C0* pElement = &pArray->pData[nNewSize];
             for (int i = nDelta; i < 0; ++i)
-                new (pElement + i) Element_1408D9C90;
+                new (pElement + i) Element_14094B5C0;
         }
     }
     pArray->nSize = nNewSize;

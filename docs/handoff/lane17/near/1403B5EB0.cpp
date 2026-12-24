@@ -38,12 +38,12 @@ struct D2GameStrc
     char p00[0x170];
     int nFrame;                             // 0x170
 };
-struct Record_1400670E0
+struct Record_14006CAE0
 {
     char p00[0x3C];
     unsigned char nFlags3C;                 // 0x3C
 };
-struct SlotState_14038CB80
+struct SlotState_1403E5120
 {
     int nSlot;                              // 0x00
     D2UnitStrc* pUnit;                      // 0x08
@@ -55,42 +55,42 @@ struct SlotState_14038CB80
     int nVelocity;                          // 0x24
     unsigned char nDistance;                // 0x28
 };
-Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
-D2StatListStrc* sub_000000014020EC20(D2UnitStrc* pUnit, int nId);   // 0x000000014020EC20
-D2StatListStrc* sub_000000014020D7D0(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
-void sub_000000014020DFF0(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140363150
+Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
+D2StatListStrc* sub_0000000140254A60(D2UnitStrc* pUnit, int nId);   // 0x0000000140254A60
+D2StatListStrc* sub_0000000140253420(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140253420
+void sub_0000000140253E30(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x00000001403AEE60
 void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
-void sub_00000001402EC000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
-void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
-int sub_000000014038C4A0(D2GameStrc* pGame, SlotState_14038CB80* pState, int nArg);   // 0x000000014038C4A0
+void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x0000000140336310
+void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState);   // 0x00000001403E5120
+int sub_00000001403E4A40(D2GameStrc* pGame, SlotState_1403E5120* pState, int nArg);   // 0x00000001403E4A40
 
-struct Tables_14036A180
+struct Tables_1403B5EB0
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_14036A180* pDataTables;
+    Tables_1403B5EB0* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
-struct Record_140180910
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+struct Record_1401B75D0
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
-void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
+Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
+void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 
-__forceinline Tables_14036A180* GetTables(unsigned char nVersion)
+__forceinline Tables_1403B5EB0* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
 
-inline int HasFlag(Record_1400670E0* pRecord)
+inline int HasFlag(Record_14006CAE0* pRecord)
 {
     if (!pRecord)
         return 0;
@@ -99,7 +99,7 @@ inline int HasFlag(Record_1400670E0* pRecord)
 
 inline int HasFlag2(D2UnitStrc* pUnit)
 {
-    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
+    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId);
     if (!pRecord)
         return 0;
     return pRecord->nFlags3C & 0x40;
@@ -177,12 +177,12 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->tableIndex;
                 const unsigned long long nOffset = (GetTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
+                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_0000000140262540(pUnit);
+        sub_00000001402AA2B0(pUnit);
     }
 }
 
@@ -194,33 +194,33 @@ inline void SetExpiry(D2StatListStrc* pList, int nFrame)
 }
 
 // Stuns a monster for 100 frames: puts it in state 21, sets the event that ends it and starts its mode 1.
-// 0x000000014036A180
-void sub_000000014036A180(D2GameStrc* pGame, D2UnitStrc* pSource, D2UnitStrc* pUnit)
+// 0x00000001403B5EB0
+void sub_00000001403B5EB0(D2GameStrc* pGame, D2UnitStrc* pSource, D2UnitStrc* pUnit)
 {
     if (CheckState(pUnit, 54)) return; if (!IsMonster(pUnit)) return;
     if (pUnit->pMonsterData && (pUnit->pMonsterData->nTypeFlags & 8)) return;
-    Record_1400670E0* pRecord = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId); if (HasFlag(pRecord)) return;
-    D2StatListStrc* pList = sub_000000014020EC20(pUnit, 100);
+    Record_14006CAE0* pRecord = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId); if (HasFlag(pRecord)) return;
+    D2StatListStrc* pList = sub_0000000140254A60(pUnit, 100);
     const int nExpiry = pGame->nFrame + 100;
     if (!pList)
     {
-        pList = sub_000000014020D7D0(2, nExpiry, pUnit->dwUnitType, pUnit->dwUnitId);
+        pList = sub_0000000140253420(2, nExpiry, pUnit->dwUnitType, pUnit->dwUnitId);
         if (pList)
         {
-            sub_00000001402EC000(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
+            sub_0000000140336310(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
             pList->nStateId = 21;
             sub_0000000140255AD0(pList, SKILLS_RemoveStateAndRefreshPassives);
-            sub_000000014020DFF0(pUnit, pList, 1);
+            sub_0000000140253E30(pUnit, pList, 1);
             EnableState(pUnit, 21);
         }
     }
     else
     {
         SetExpiry(pList, nExpiry);
-        sub_00000001402EC000(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
+        sub_0000000140336310(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
     }
-    SlotState_14038CB80 tState;
-    sub_000000014038CB80(pUnit, 1, &tState);
-    sub_000000014038C4A0(pGame, &tState, 1);
+    SlotState_1403E5120 tState;
+    sub_00000001403E5120(pUnit, 1, &tState);
+    sub_00000001403E4A40(pGame, &tState, 1);
     pUnit->dwFlags &= ~1u;
 }

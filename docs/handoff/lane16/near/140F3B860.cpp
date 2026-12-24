@@ -1,12 +1,12 @@
 #include <atomic>
-typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
-extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
-void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
+typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
+extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
+void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
 // The characters of a shared text, after their count and length. The count is a std::atomic<int>: the original changes it
 // with lock inc [p+8] and lock xadd [p+8].
-struct Shared_00000001405A5060
+struct Shared_0000000140614050
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -29,27 +29,27 @@ struct Shared_00000001405A5060
         if ((*(std::atomic<int>*)&nRefs)-- == 1)
         {
             Destroy(0);
-            if (g_0000000141CF8068)
-                g_0000000141CF8068(this, 0);
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(this, 0);
             else
-                sub_0000000140771F10(this, 0);
+                sub_00000001407E3030(this, 0);
         }
     }
 };
 struct Ref;
-__declspec(noalias) void sub_0000000140773EC0(Ref* pString);   // 0x0000000140773EC0
-void sub_000000014077F0A0(const char* sz);   // 0x000000014077F0A0
-struct String_140773B60;
-__declspec(noalias) void sub_0000000140773B60(String_140773B60** pString);   // 0x0000000140773B60
-struct SharedRef_00000001405A5060
+__declspec(noalias) void sub_00000001407E4FE0(Ref* pString);   // 0x00000001407E4FE0
+void sub_00000001407F01C0(const char* sz);   // 0x00000001407F01C0
+struct String_1407E4C80;
+__declspec(noalias) void sub_00000001407E4C80(String_1407E4C80** pString);   // 0x00000001407E4C80
+struct SharedRef_0000000140614050
 {
-    Shared_00000001405A5060* pShared;       // 0x00
+    Shared_0000000140614050* pShared;       // 0x00
 };
 // Assigns a new shared object: takes a reference to it and drops the old one, destroying and freeing it on the last.
-// 0x00000001405AD780
-__declspec(noinline) void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared)
+// 0x000000014061D0E0
+__declspec(noinline) void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared)
 {
-    Shared_00000001405A5060* pOld = pRef->pShared;
+    Shared_0000000140614050* pOld = pRef->pShared;
     if (pShared == pOld)
     {
         return;
@@ -63,43 +63,43 @@ __declspec(noinline) void sub_00000001405AD780(SharedRef_00000001405A5060* pRef,
     if (pOld && (*(std::atomic<int>*)&pOld->nRefs)-- == 1)
     {
         pOld->Destroy(0);
-        if (g_0000000141CF8068)
-            g_0000000141CF8068(pOld, 0);
+        if (g_0000000141DE7278)
+            g_0000000141DE7278(pOld, 0);
         else
-            sub_0000000140771F10(pOld, 0);
+            sub_00000001407E3030(pOld, 0);
     }
 }
-__declspec(noalias) void sub_0000000140773F70(SharedRef_00000001405A5060* pRef, const char* pText, unsigned int nLength);   // 0x0000000140773F70
+__declspec(noalias) void sub_00000001407E5090(SharedRef_0000000140614050* pRef, const char* pText, unsigned int nLength);   // 0x00000001407E5090
 
 // Holds a counted object.
-struct Ref_140EB7530
+struct Ref_140F3B860
 {
-    Shared_00000001405A5060* pShared;       // 0x00
+    Shared_0000000140614050* pShared;       // 0x00
 
-    __forceinline Ref_140EB7530() : pShared(nullptr) {}
-    __forceinline Ref_140EB7530(const Ref_140EB7530& t) : pShared(t.pShared)
+    __forceinline Ref_140F3B860() : pShared(nullptr) {}
+    __forceinline Ref_140F3B860(const Ref_140F3B860& t) : pShared(t.pShared)
     {
         if (pShared)
             pShared->AddRef();
     }
-    __forceinline ~Ref_140EB7530()
+    __forceinline ~Ref_140F3B860()
     {
         if (pShared && (*(std::atomic<int>*)&pShared->nRefs)-- == 1)
         {
             pShared->Destroy(0);
-            if (g_0000000141CF8068)
-                g_0000000141CF8068(pShared, 0);
+            if (g_0000000141DE7278)
+                g_0000000141DE7278(pShared, 0);
             else
-                sub_0000000140771F10(pShared, 0);
+                sub_00000001407E3030(pShared, 0);
         }
     }
-    __forceinline Shared_00000001405A5060* operator->() const { return pShared; }
+    __forceinline Shared_0000000140614050* operator->() const { return pShared; }
 };
 
 // A shared text.
-struct Text_140EB7530
+struct Text_140F3B860
 {
-    Ref_140EB7530 tRef;                     // 0x00
+    Ref_140F3B860 tRef;                     // 0x00
 
     __forceinline const char* Data() const { return tRef.pShared ? tRef->Data() : nullptr; }
     __forceinline bool IsEmpty() const
@@ -112,23 +112,23 @@ struct Text_140EB7530
     {
         if (tRef.pShared == nullptr)
             return nullptr;
-        sub_0000000140773EC0((Ref*)this);
+        sub_00000001407E4FE0((Ref*)this);
         return (char*)tRef->Data();
     }
     __forceinline void Append(const char* sz, unsigned int n)
     {
         if (*sz)
-            sub_0000000140773F70((SharedRef_00000001405A5060*)this, sz, n);
+            sub_00000001407E5090((SharedRef_0000000140614050*)this, sz, n);
     }
 };
 
 // Brings a path into its settled form.
-__forceinline void Tidy(Text_140EB7530& tPath)
+__forceinline void Tidy(Text_140F3B860& tPath)
 {
     if (!tPath.IsEmpty())
     {
-        sub_000000014077F0A0(tPath.Writable());
-        sub_0000000140773B60((String_140773B60**)&tPath);
+        sub_00000001407F01C0(tPath.Writable());
+        sub_00000001407E4C80((String_1407E4C80**)&tPath);
     }
 }
 
@@ -136,7 +136,7 @@ __forceinline void Tidy(Text_140EB7530& tPath)
 #include <emmintrin.h>
 
 // A shared string's block: flags with the length, then the text in place, or a pointer to it when the top flag is set.
-struct TextBlock_140774530
+struct TextBlock_1407E5650
 {
     unsigned char aHeader[16];                // 0x00
     unsigned int nFlags;                      // 0x10, length in the low 30 bits
@@ -157,13 +157,13 @@ struct TextBlock_140774530
     }
 };
 
-struct Text_140774530
+struct Text_1407E5650
 {
-    const TextBlock_140774530* pBlock;
+    const TextBlock_1407E5650* pBlock;
 };
 
 // Compares n bytes, 16 at a time; pA is aligned.
-inline bool EqualBytes_140774530(const char* pB, const char* pA, int n)
+inline bool EqualBytes_1407E5650(const char* pB, const char* pA, int n)
 {
     if (pA == pB)
         return true;
@@ -185,18 +185,18 @@ inline bool EqualBytes_140774530(const char* pB, const char* pA, int n)
 }
 
 // Tells whether two shared strings hold the same text; a missing one equals an empty one.
-// 0x0000000140774530
-__declspec(noinline) bool sub_0000000140774530(const Text_140774530& tA, const Text_140774530& tB)
+// 0x00000001407E5650
+__declspec(noinline) bool sub_00000001407E5650(const Text_1407E5650& tA, const Text_1407E5650& tB)
 {
-    const TextBlock_140774530* pA = tA.pBlock;
-    const TextBlock_140774530* pB = tB.pBlock;
+    const TextBlock_1407E5650* pA = tA.pBlock;
+    const TextBlock_1407E5650* pB = tB.pBlock;
     if ((bool)((pA != nullptr) & (pB != nullptr)))
     {
         const char* pTextA = pA->GetData();
         const char* pTextB = pB->GetData();
         if (pA->GetLength() != pB->GetLength())
             return false;
-        return EqualBytes_140774530(pTextB, pTextA, pA->GetLength());
+        return EqualBytes_1407E5650(pTextB, pTextA, pA->GetLength());
     }
     if (pA != nullptr)
         return *pA->GetData() == 0;
@@ -205,35 +205,35 @@ __declspec(noinline) bool sub_0000000140774530(const Text_140774530& tA, const T
     return true;
 }
 
-struct Ref_0000000140F17E50;
-typedef void (*Redirect_140EB7530)(void* pObject, Text_140EB7530& tPath, bool& bFlag, int* pnAlign);
-struct Registry_0000000140F17E50
+struct Ref_0000000140F9C180;
+typedef void (*Redirect_140F3B860)(void* pObject, Text_140F3B860& tPath, bool& bFlag, int* pnAlign);
+struct Registry_0000000140F9C180
 {
     unsigned char pad00[0x40];
     void* pRedirectObject;                  // 0x40
-    Redirect_140EB7530 pRedirect;                   // 0x48
+    Redirect_140F3B860 pRedirect;                   // 0x48
 
     __forceinline bool HasRedirect() const { return pRedirectObject != nullptr || pRedirect != nullptr; }
 };
 
 // Puts a path in order, and lets the registry's callback give another one, with its flag.
-// 0x0000000140EB7530
-void sub_0000000140EB7530(Registry_0000000140F17E50* pRegistry, Ref_0000000140F17E50* pSource, bool* pbFlag, int* pnAlign)
+// 0x0000000140F3B860
+void sub_0000000140F3B860(Registry_0000000140F9C180* pRegistry, Ref_0000000140F9C180* pSource, bool* pbFlag, int* pnAlign)
 {
-    Text_140EB7530& tSource = *(Text_140EB7530*)pSource;
-    Text_140EB7530 tPath = tSource;
+    Text_140F3B860& tSource = *(Text_140F3B860*)pSource;
+    Text_140F3B860 tPath = tSource;
     Tidy(tPath);
     if (pRegistry->HasRedirect())
     {
-        Text_140EB7530 tNew = tPath;
+        Text_140F3B860 tNew = tPath;
         bool bNew = *pbFlag;
         pRegistry->pRedirect(pRegistry->pRedirectObject, tNew, bNew, pnAlign);
-        if (!sub_0000000140774530((const Text_140774530&)tNew, (const Text_140774530&)tPath))
+        if (!sub_00000001407E5650((const Text_1407E5650&)tNew, (const Text_1407E5650&)tPath))
         {
             Tidy(tNew);
-            sub_00000001405AD780((SharedRef_00000001405A5060*)&tPath, tNew.tRef.pShared);
+            sub_000000014061D0E0((SharedRef_0000000140614050*)&tPath, tNew.tRef.pShared);
         }
         *pbFlag = bNew;
     }
-    sub_00000001405AD780((SharedRef_00000001405A5060*)&tSource, tPath.tRef.pShared);
+    sub_000000014061D0E0((SharedRef_0000000140614050*)&tSource, tPath.tRef.pShared);
 }

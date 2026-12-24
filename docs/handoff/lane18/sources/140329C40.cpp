@@ -1,5 +1,5 @@
 #include "D2Assert.h"
-struct ItemData_1402E0780
+struct ItemData_140329C40
 {
     int nQuality;                           // 0x00
     int nFirst;                             // 0x04
@@ -11,17 +11,17 @@ struct Unit
 {
     unsigned int dwType;                    // 0x00
     char pad04[0xC];
-    ItemData_1402E0780* pItemData;          // 0x10
+    ItemData_140329C40* pItemData;          // 0x10
 };
-struct Spec_1402E0780
+struct Spec_140329C40
 {
     char pad00[0x40];
     int nQuality;                           // 0x40
 };
-void sub_00000001402E04B0(Unit** ppItem);   // 0x00000001402E04B0
-void sub_00000001402E00C0(Unit* pItem, Spec_1402E0780* pSpec);   // 0x00000001402E00C0
-unsigned short sub_000000014022EFB0(Unit* item);   // 0x000000014022EFB0
-void sub_0000000140381B10(Unit* pItem, Spec_1402E0780* pSpec);   // 0x0000000140381B10
+void sub_0000000140329970(Unit** ppItem);   // 0x0000000140329970
+void sub_0000000140329580(Unit* pItem, Spec_140329C40* pSpec);   // 0x0000000140329580
+unsigned short sub_0000000140275C80(Unit* item);   // 0x0000000140275C80
+void sub_00000001403CD750(Unit* pItem, Spec_140329C40* pSpec);   // 0x00000001403CD750
 
 inline int* GetSeed(Unit* pItem)
 {
@@ -36,10 +36,10 @@ inline void SetQuality(Unit* pItem, int nQuality)
 }
 
 // Rolls the item again from the seed it is given and hands back the seed that is left.
-// 0x00000001402E0780
-void sub_00000001402E0780(void* pUnused, Spec_1402E0780* pSpec, Unit** ppItem, int* pSeed)
+// 0x0000000140329C40
+void sub_0000000140329C40(void* pUnused, Spec_140329C40* pSpec, Unit** ppItem, int* pSeed)
 {
-    sub_00000001402E04B0(ppItem);
+    sub_0000000140329970(ppItem);
     int nSeed = *pSeed;
     Unit* pItem = *ppItem;
     D2_ASSERT(pItem);
@@ -49,11 +49,11 @@ void sub_00000001402E0780(void* pUnused, Spec_1402E0780* pSpec, Unit** ppItem, i
     int* pItemSeed = GetSeed(*ppItem);
     pItemSeed[0] = nSeed;
     pItemSeed[1] = 666;
-    sub_00000001402E00C0(*ppItem, pSpec);
+    sub_0000000140329580(*ppItem, pSpec);
     SetQuality(*ppItem, 3);
     pSpec->nQuality = 3;
     pItem = *ppItem;
     *pSeed = *GetSeed(pItem);
-    sub_000000014022EFB0(pItem);
-    sub_0000000140381B10(pItem, pSpec);
+    sub_0000000140275C80(pItem);
+    sub_00000001403CD750(pItem, pSpec);
 }

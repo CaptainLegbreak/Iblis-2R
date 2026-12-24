@@ -1,8 +1,8 @@
 #include <emmintrin.h>
 
 // Fills nCount blocks of 16 bytes with the pattern's 16 bytes, past the cache.
-// 0x0000000140794C70
-void sub_0000000140794C70(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount)
+// 0x0000000140805D90
+void sub_0000000140805D90(unsigned int* pDest, const unsigned int* pPattern, unsigned int nCount)
 {
     unsigned int* pEnd = (unsigned int*)((unsigned char*)pDest + (nCount << 4));
     unsigned int* pTailEnd = pEnd;

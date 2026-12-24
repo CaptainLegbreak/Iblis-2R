@@ -18,18 +18,18 @@ struct D2PlayerDataStrc
     char p00[0xF0];
     D2ClientStrc* pClient;                  // 0xF0
 };
-struct StringRange_140313930 { const char* pBegin; const char* pEnd; };
-struct IEventSink_140313930
+struct StringRange_14035EB80 { const char* pBegin; const char* pEnd; };
+struct IEventSink_14035EB80
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Slot4();
-    virtual void Send(int, StringRange_140313930*);
+    virtual void Send(int, StringRange_14035EB80*);
 };
-extern char g_0000000141915830[];   // 0x0000000141915830
-void sub_00000001403147B0(D2ClientStrc* pClient);   // 0x00000001403147B0
+extern char g_0000000141A04A30[];   // 0x0000000141A04A30
+void sub_000000014035FA10(D2ClientStrc* pClient);   // 0x000000014035FA10
 struct D2ItemsTxt
 {
     char p00[0x134];
@@ -63,15 +63,15 @@ struct D2UnitStrc
     char p18[0x140];
     D2UnitStrc* pListNext;                  // 0x158
 };
-int sub_00000001402E43E0(D2UnitStrc* pUnit, int nLevelId);   // 0x00000001402E43E0
-D2UnitStrc* sub_000000014031E2A0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nLevel, int nQuality, int nFlag);   // 0x000000014031E2A0
-D2ItemsTxt* sub_0000000140214DE0(unsigned char nVersion, int nIndex);   // 0x0000000140214DE0
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+int sub_000000014032D690(D2UnitStrc* pUnit, int nLevelId);   // 0x000000014032D690
+D2UnitStrc* sub_0000000140369690(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned int dwCode, int nLevel, int nQuality, int nFlag);   // 0x0000000140369690
+D2ItemsTxt* sub_000000014025BCE0(unsigned char nVersion, int nIndex);   // 0x000000014025BCE0
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x000000014032BC10
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -92,7 +92,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -113,21 +113,21 @@ inline void SendPacket(D2UnitStrc* pPlayer, short nValue)
     D2ClientStrc* pClient = GetClient(pPlayer);
     if (pClient)
     {
-        sub_00000001403147B0(pClient);
-        StringRange_140313930 tRange = {reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket)};
-        reinterpret_cast<IEventSink_140313930*>(g_0000000141915830)->Send(pClient->nId, &tRange);
+        sub_000000014035FA10(pClient);
+        StringRange_14035EB80 tRange = {reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket)};
+        reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nId, &tRange);
     }
 }
 
-// 0x0000000140346560
-void sub_0000000140346560(QuestEvent* pEvent)
+// 0x00000001403917E0
+void sub_00000001403917E0(QuestEvent* pEvent)
 {
     D2UnitStrc* pPlayer = FindUnit(pEvent->pGame, 0, pEvent->nUnitId);
     if (!pPlayer)
         return;
-    D2UnitStrc* pItem = sub_000000014031E2A0(pEvent->pGame, pPlayer, pEvent->nValue18, sub_00000001402E43E0(pPlayer, 0), 6, 1);
+    D2UnitStrc* pItem = sub_0000000140369690(pEvent->pGame, pPlayer, pEvent->nValue18, sub_000000014032D690(pPlayer, 0), 6, 1);
     if (!pItem)
         return;
-    D2ItemsTxt* pRecord = sub_0000000140214DE0(pEvent->pGame->nItemsTxtVersion, pItem->dwClassId);
+    D2ItemsTxt* pRecord = sub_000000014025BCE0(pEvent->pGame->nItemsTxtVersion, pItem->dwClassId);
     SendPacket(pPlayer, pRecord && pRecord->nTransmogrify > 0 ? pRecord->nTransmogrify : 0);
 }

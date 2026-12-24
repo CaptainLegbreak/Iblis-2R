@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockShared(_RTL_SRWLOC
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* hHandle, unsigned long nMilliseconds);
 
 // Lets readers in, but makes them wait for the event while a writer has the turn.
-struct Gate_140AD33F0
+struct Gate_140B4D350
 {
     char pad00[0xD0];
     _RTL_SRWLOCK tLock;                     // 0xD0
@@ -18,12 +18,12 @@ struct Gate_140AD33F0
     bool bFair;                             // 0xE5
 };
 
-struct ReadLock_140AD33F0
+struct ReadLock_140B4D350
 {
-    Gate_140AD33F0* pGate;
+    Gate_140B4D350* pGate;
     bool bLocked;
 
-    __forceinline ReadLock_140AD33F0(Gate_140AD33F0* p) : pGate(p), bLocked(false)
+    __forceinline ReadLock_140B4D350(Gate_140B4D350* p) : pGate(p), bLocked(false)
     {
         if (pGate)
         {
@@ -40,7 +40,7 @@ struct ReadLock_140AD33F0
             }
         }
     }
-    __forceinline ~ReadLock_140AD33F0()
+    __forceinline ~ReadLock_140B4D350()
     {
         if (pGate && bLocked)
             Unlock();
@@ -57,16 +57,16 @@ struct ReadLock_140AD33F0
     }
 };
 
-struct Store_140AD33F0
+struct Store_140B4D350
 {
     char pad000[0x58];
     char tTable[0x68 - 0x58];               // 0x058
     bool bOpen;                             // 0x068
     char pad069[0xA38 - 0x69];
-    Gate_140AD33F0* pGate;                  // 0xA38
+    Gate_140B4D350* pGate;                  // 0xA38
 };
 
-struct IAllocator_140AB7FF0
+struct IAllocator_140B31FB0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -74,47 +74,47 @@ struct IAllocator_140AB7FF0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-struct Adapter_140AB5FD0;
-Adapter_140AB5FD0* sub_0000000140AB5FD0();   // 0x0000000140AB5FD0
-unsigned char sub_0000000140AB7BF0(unsigned int nGroup);   // 0x0000000140AB7BF0
+struct Adapter_140B2F040;
+Adapter_140B2F040* sub_0000000140B2F040();   // 0x0000000140B2F040
+unsigned char sub_0000000140B31BB0(unsigned int nGroup);   // 0x0000000140B31BB0
 
 // The name of a stored file.
-struct Key_140AD33F0
+struct Key_140B4D350
 {
     unsigned long long aWords[2];
 };
-extern const Key_140AD33F0 g_00000001415C14F0;   // 0x00000001415C14F0
+extern const Key_140B4D350 g_00000001416A7460;   // 0x00000001416A7460
 
 // What the store says of one file.
-struct Found_140AD33F0
+struct Found_140B4D350
 {
     unsigned long long nSize;               // 0x00
     unsigned long long nOffset;             // 0x08
     int nKind;                              // 0x10
 
-    Found_140AD33F0() : nSize(0), nOffset(0), nKind(0) {}
+    Found_140B4D350() : nSize(0), nOffset(0), nKind(0) {}
 };
-unsigned int sub_0000000140AED060(void* pTable, const Key_140AD33F0* pKeys, unsigned int nCount, Found_140AD33F0* pFound);   // 0x0000000140AED060
+unsigned int sub_0000000140B66FD0(void* pTable, const Key_140B4D350* pKeys, unsigned int nCount, Found_140B4D350* pFound);   // 0x0000000140B66FD0
 
-struct Array_140AD33F0
+struct Array_140B4D350
 {
-    IAllocator_140AB7FF0* pAllocator;       // 0x00
-    Found_140AD33F0* pData;                 // 0x08
+    IAllocator_140B31FB0* pAllocator;       // 0x00
+    Found_140B4D350* pData;                 // 0x08
     unsigned int nSize;                     // 0x10
     unsigned int nCapacity;                 // 0x14
 
-    __forceinline Array_140AD33F0(unsigned int nCount) : pAllocator((IAllocator_140AB7FF0*)sub_0000000140AB5FD0()), pData(nullptr), nSize(0), nCapacity(0)
+    __forceinline Array_140B4D350(unsigned int nCount) : pAllocator((IAllocator_140B31FB0*)sub_0000000140B2F040()), pData(nullptr), nSize(0), nCapacity(0)
     {
         Resize(nCount);
     }
-    __forceinline ~Array_140AD33F0() { pAllocator->Free(pData); }
+    __forceinline ~Array_140B4D350() { pAllocator->Free(pData); }
 
     __forceinline void Reallocate(unsigned long long nNew)
     {
-        Found_140AD33F0* pNew = (Found_140AD33F0*)pAllocator->Allocate(nNew * sizeof(Found_140AD33F0), 8);
+        Found_140B4D350* pNew = (Found_140B4D350*)pAllocator->Allocate(nNew * sizeof(Found_140B4D350), 8);
         unsigned long long nCount = nSize;
         if (nCount)
-            memcpy(pNew, pData, nCount * sizeof(Found_140AD33F0));
+            memcpy(pNew, pData, nCount * sizeof(Found_140B4D350));
         pAllocator->Free(pData);
         pData = pNew;
         nCapacity = (unsigned int)nNew;
@@ -133,15 +133,15 @@ struct Array_140AD33F0
     __forceinline void Resize(unsigned int nCount)
     {
         Reserve(nCount);
-        Found_140AD33F0* p = pData + nSize;
-        Found_140AD33F0* pEnd = p + (nCount - nSize);
+        Found_140B4D350* p = pData + nSize;
+        Found_140B4D350* pEnd = p + (nCount - nSize);
         for (; p < pEnd; ++p)
-            new (p) Found_140AD33F0();
+            new (p) Found_140B4D350();
         nSize = nCount;
     }
 };
 
-struct Progress_140AD33F0
+struct Progress_140B4D350
 {
     unsigned long long nDone;               // 0x00
     unsigned long long nReady;              // 0x08
@@ -149,42 +149,42 @@ struct Progress_140AD33F0
     unsigned long long nOffset;             // 0x18
     unsigned long long nTotal;              // 0x20
 };
-struct State_140AD33F0
+struct State_140B4D350
 {
     int nState;                             // 0x00
-    Progress_140AD33F0 tProgress;           // 0x08
+    Progress_140B4D350 tProgress;           // 0x08
 };
-struct File_140AD33F0
+struct File_140B4D350
 {
     char pad00[0x48];
-    State_140AD33F0 tState;                 // 0x48
+    State_140B4D350 tState;                 // 0x48
 };
 
-struct Session_140AD33F0
+struct Session_140B4D350
 {
     char pad00[0xD0];
-    Store_140AD33F0* pStore;                // 0xD0
+    Store_140B4D350* pStore;                // 0xD0
 
-    unsigned char Query(const Key_140AD33F0* pKeys, unsigned int nCount, File_140AD33F0* pFiles);
+    unsigned char Query(const Key_140B4D350* pKeys, unsigned int nCount, File_140B4D350* pFiles);
 };
 
-inline bool IsNull_140AD33F0(const Key_140AD33F0& tKey)
+inline bool IsNull_140B4D350(const Key_140B4D350& tKey)
 {
-    return memcmp(&tKey, &g_00000001415C14F0, sizeof(tKey)) == 0;
+    return memcmp(&tKey, &g_00000001416A7460, sizeof(tKey)) == 0;
 }
 
-inline unsigned int Find_140AD33F0(Store_140AD33F0* pStore, const Key_140AD33F0* pKeys, unsigned int nCount, Found_140AD33F0* pFound)
+inline unsigned int Find_140B4D350(Store_140B4D350* pStore, const Key_140B4D350* pKeys, unsigned int nCount, Found_140B4D350* pFound)
 {
     if (!pStore || !pStore->bOpen)
         return 6;
-    ReadLock_140AD33F0 tLock(pStore->pGate);
-    return sub_0000000140AED060(pStore->tTable, pKeys, nCount, pFound);
+    ReadLock_140B4D350 tLock(pStore->pGate);
+    return sub_0000000140B66FD0(pStore->tTable, pKeys, nCount, pFound);
 }
 
-inline void Set_140AD33F0(const Found_140AD33F0& tFound, const Key_140AD33F0& tKey, State_140AD33F0& tState)
+inline void Set_140B4D350(const Found_140B4D350& tFound, const Key_140B4D350& tKey, State_140B4D350& tState)
 {
-    tState.tProgress = Progress_140AD33F0();
-    if (IsNull_140AD33F0(tKey))
+    tState.tProgress = Progress_140B4D350();
+    if (IsNull_140B4D350(tKey))
     {
         tState.nState = 0;
         return;
@@ -211,14 +211,14 @@ inline void Set_140AD33F0(const Found_140AD33F0& tFound, const Key_140AD33F0& tK
 }
 
 // Asks the session's store about a list of files, as a reader, and notes for each one where it stands.
-// 0x0000000140AD33F0
-unsigned char Session_140AD33F0::Query(const Key_140AD33F0* pKeys, unsigned int nCount, File_140AD33F0* pFiles)
+// 0x0000000140B4D350
+unsigned char Session_140B4D350::Query(const Key_140B4D350* pKeys, unsigned int nCount, File_140B4D350* pFiles)
 {
-    Array_140AD33F0 tFound(nCount);
-    unsigned int nError = Find_140AD33F0(pStore, pKeys, nCount, tFound.pData);
+    Array_140B4D350 tFound(nCount);
+    unsigned int nError = Find_140B4D350(pStore, pKeys, nCount, tFound.pData);
     if (nError != 0)
-        return sub_0000000140AB7BF0(nError);
+        return sub_0000000140B31BB0(nError);
     for (unsigned int i = 0; i < nCount; ++i)
-        Set_140AD33F0(tFound.pData[i], pKeys[i], pFiles[i].tState);
+        Set_140B4D350(tFound.pData[i], pKeys[i], pFiles[i].tState);
     return 0;
 }

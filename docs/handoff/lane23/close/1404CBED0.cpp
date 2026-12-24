@@ -2,21 +2,21 @@
 // handler. RapidJSON is published under the MIT licence.
 #include <stddef.h>
 
-struct Stack_140480CB0;
-struct Writer_140480AE0;
-struct Cursor_140479FA0 { const unsigned char* pCur; void* p8; const unsigned char* pEnd; };
+struct Stack_1404CD0E0;
+struct Writer_1404CCF10;
+struct Cursor_1404C5F20 { const unsigned char* pCur; void* p8; const unsigned char* pEnd; };
 
 // The callee's recorded body, so that the compiler knows which registers it leaves alone.
-// 0x0000000140479FA0
-static __declspec(noinline) unsigned char sub_0000000140479FA0(Cursor_140479FA0** ppCursor)
+// 0x00000001404C5F20
+static __declspec(noinline) unsigned char sub_00000001404C5F20(Cursor_1404C5F20** ppCursor)
 {
-    Cursor_140479FA0* pCursor = *ppCursor;
+    Cursor_1404C5F20* pCursor = *ppCursor;
     if (pCursor->pCur == pCursor->pEnd)
         return 0;
     return *pCursor->pCur;
 }
 
-bool sub_0000000140480AE0(Writer_140480AE0* pThis, const char* pText, unsigned int nLength);   // 0x0000000140480AE0
+bool sub_00000001404CCF10(Writer_1404CCF10* pThis, const char* pText, unsigned int nLength);   // 0x00000001404CCF10
 
 namespace rapidjson {
 
@@ -65,7 +65,7 @@ public:
     size_t initialCapacity_;
 };
 
-template <> template <> void Stack<CrtAllocator>::Expand<char>();   // 0x0000000140480F80
+template <> template <> void Stack<CrtAllocator>::Expand<char>();   // 0x00000001404CD3B0
 
 } // namespace internal
 
@@ -86,7 +86,7 @@ class EncodedInputStream {
 public:
     typedef char Ch;
 
-    __forceinline Ch Peek() const { return static_cast<Ch>(sub_0000000140479FA0((Cursor_140479FA0**)this)); }
+    __forceinline Ch Peek() const { return static_cast<Ch>(sub_00000001404C5F20((Cursor_1404C5F20**)this)); }
     __forceinline Ch PeekInline() const { return is_.Peek(); }
     __forceinline Ch Take() { const Ch c = is_.Take(); return c; }
     __forceinline size_t Tell() const { return is_.Tell(); }
@@ -144,7 +144,7 @@ struct UTF8 {
     }
 };
 // the recorded body, for what it does with the stream
-// 0x0000000140480E10
+// 0x00000001404CD240
 template void UTF8<char>::Encode(StackStream<char>& os, unsigned codepoint);
 
 enum ParseErrorCode {
@@ -178,7 +178,7 @@ struct Code { int n; Code(const Code& o) : n(o.n) {} Code(int x) : n(x) {} };
 struct Bits { unsigned n : 8; unsigned r : 24; };
 __forceinline bool IsFailed(ParseResult t) { return t.IsError(); }
 struct Handler {
-    __forceinline bool String(const char* str, SizeType length, bool copy) { (void)copy; return sub_0000000140480AE0((Writer_140480AE0*)this, str, length); }
+    __forceinline bool String(const char* str, SizeType length, bool copy) { (void)copy; return sub_00000001404CCF10((Writer_1404CCF10*)this, str, length); }
     __forceinline bool Key(const char* str, SizeType length, bool copy) { return String(str, length, copy); }
 };
 
@@ -233,13 +233,13 @@ public:
 
 } // namespace rapidjson
 
-// 0x0000000140480D80
+// 0x00000001404CD1B0
 __declspec(noinline) unsigned rapidjson::GenericReader::ParseHex4(EncodedInputStream& is, size_t escapeOffset)
 {
     return ParseHex4Inline(is, escapeOffset);
 }
 
-// 0x000000014047FAA0
+// 0x00000001404CBED0
 void rapidjson::GenericReader::ParseString(EncodedInputStream& is, Handler& handler, bool isKey)
 {
     EncodedInputStream& s(is);
@@ -247,7 +247,7 @@ void rapidjson::GenericReader::ParseString(EncodedInputStream& is, Handler& hand
 
     bool success = false;
     StackStream<char> os(stack_);
-    static const char escape[256] = {   // 0x0000000141648DB0
+    static const char escape[256] = {   // 0x0000000141735810
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, '"', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '/',

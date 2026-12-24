@@ -1,17 +1,17 @@
 #include "D2Assert.h"
 
-struct Node_140BC1F80
+struct Node_140C3D3B0
 {
-    Node_140BC1F80* pNext;                      // 0x00
+    Node_140C3D3B0* pNext;                      // 0x00
     unsigned int nKey;                          // 0x08
     unsigned int nValue;                        // 0x0C
 };
 
-struct Map_140BC1F80
+struct Map_140C3D3B0
 {
     unsigned long long nCount;                  // 0x00
     unsigned long long nBuckets;                // 0x08
-    Node_140BC1F80** ppBuckets;                 // 0x10
+    Node_140C3D3B0** ppBuckets;                 // 0x10
 
     static __forceinline unsigned long long Hash(unsigned long long n)
     {
@@ -21,12 +21,12 @@ struct Map_140BC1F80
         n ^= n >> 33;
         return n;
     }
-    __forceinline const Node_140BC1F80* Find(unsigned int nKey) const
+    __forceinline const Node_140C3D3B0* Find(unsigned int nKey) const
     {
         if (!ppBuckets)
             return nullptr;
-        Node_140BC1F80** ppNode = &ppBuckets[(nBuckets - 1) & Hash(nKey)];
-        for (Node_140BC1F80* pNode = *ppNode; pNode; pNode = *ppNode)
+        Node_140C3D3B0** ppNode = &ppBuckets[(nBuckets - 1) & Hash(nKey)];
+        for (Node_140C3D3B0* pNode = *ppNode; pNode; pNode = *ppNode)
         {
             if (nKey == pNode->nKey)
                 break;
@@ -36,16 +36,16 @@ struct Map_140BC1F80
     }
 };
 
-struct Registry_140B8B7B0
+struct Registry_140C062C0
 {
     char a000000[0x50B5B0];                     // 0x000000
-    Map_140BC1F80 tPlayers;                     // 0x50B5B0
+    Map_140C3D3B0 tPlayers;                     // 0x50B5B0
 };
-Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
-void* sub_00000001405EE970();   // 0x00000001405EE970
-void sub_0000000140BB0430(void* pUnused, int nMessage, bool bAlways, void* pName);   // 0x0000000140BB0430
+Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+void* sub_000000014065E330();   // 0x000000014065E330
+void sub_0000000140C2B320(void* pUnused, int nMessage, bool bAlways, void* pName);   // 0x0000000140C2B320
 
-struct Options_140BC1F80
+struct Options_140C3D3B0
 {
     unsigned short nLow : 2;
     unsigned short bHardcore : 1;
@@ -53,10 +53,10 @@ struct Options_140BC1F80
     unsigned short bExpansion : 1;
     unsigned short nHigh : 9;
 };
-extern Options_140BC1F80 g_0000000141C7874C;   // 0x0000000141C7874C
-extern unsigned char g_0000000141C78ABF;   // 0x0000000141C78ABF
+extern Options_140C3D3B0 g_0000000141D6795D;   // 0x0000000141D6795D
+extern unsigned char g_0000000141D67CD0;   // 0x0000000141D67CD0
 
-__forceinline int GetModeFlags_140BC1F80(int nMode)
+__forceinline int GetModeFlags_140C3D3B0(int nMode)
 {
     switch (nMode)
     {
@@ -73,21 +73,21 @@ __forceinline int GetModeFlags_140BC1F80(int nMode)
 }
 
 // The command that shows the uber Diablo's progress for this kind of game.
-// 0x0000000140BC1F80
-void sub_0000000140BC1F80()
+// 0x0000000140C3D3B0
+void sub_0000000140C3D3B0()
 {
-    const Registry_140B8B7B0* pRegistry = sub_0000000140B8B7B0();
-    const Options_140BC1F80 tOptions = g_0000000141C7874C;
-    const int nMode = g_0000000141C78ABF;
+    const Registry_140C062C0* pRegistry = sub_0000000140C062C0();
+    const Options_140C3D3B0 tOptions = g_0000000141D6795D;
+    const int nMode = g_0000000141D67CD0;
     const bool bExpansion = tOptions.bExpansion;
     const bool bHardcore = tOptions.bHardcore;
-    const unsigned int nMore = GetModeFlags_140BC1F80(nMode);
+    const unsigned int nMore = GetModeFlags_140C3D3B0(nMode);
     unsigned int nKey = bHardcore;
     if (bExpansion)
         nKey |= 2;
     nKey |= nMore;
-    const Node_140BC1F80* pNode = pRegistry->tPlayers.Find(nKey);
+    const Node_140C3D3B0* pNode = pRegistry->tPlayers.Find(nKey);
     const unsigned int nValue = pNode ? pNode->nValue : 0;
-    char* pStrings = static_cast<char*>(sub_00000001405EE970());
-    sub_0000000140BB0430(nullptr, nValue < 6 ? nValue : 6, false, pStrings + 0xC3AC0);
+    char* pStrings = static_cast<char*>(sub_000000014065E330());
+    sub_0000000140C2B320(nullptr, nValue < 6 ? nValue : 6, false, pStrings + 0xC3AC0);
 }

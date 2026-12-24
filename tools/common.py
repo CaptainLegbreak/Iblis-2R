@@ -35,6 +35,10 @@ def settings():
     for k in ('image', 'cl', 'name'):
         if k not in s:
             die('~/.iblis-2r.json needs %r: run tools/setup.py again' % k)
+    n = CFG['image'].get('size')
+    if n and os.path.exists(s['image']) and os.path.getsize(s['image']) != n:
+        die('the image in your settings (%s) is not build 91923, which this project moved to on 2026-12-24 (docs/BUILD91923.md). '
+            'Get d2r91923.exe from the owner, then run: python tools/setup.py --image PATH' % s['image'])
     return s
 
 

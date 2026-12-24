@@ -47,13 +47,13 @@ struct D2UnitStrc
     char p18[0x140];
     D2UnitStrc* pListNext;                  // 0x158
 };
-void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x000000014032BC10
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -74,7 +74,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -108,8 +108,8 @@ inline void* GetOwnerData(D2UnitStrc* pItem)
     return pOwner ? pOwner->pOwnerData : nullptr;
 }
 
-// 0x00000001403C53B0
-bool sub_00000001403C53B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pUnused, TradeItems* pIn)
+// 0x000000014041D9A0
+bool sub_000000014041D9A0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pUnused, TradeItems* pIn)
 { TradeItems* pTrade = pIn;
     TradeItem* p = pTrade->pItems; TradeItem* pEnd = p + pTrade->nItems; for (; p != pEnd; ++p)
     {
@@ -121,7 +121,7 @@ bool sub_00000001403C53B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pUnused,
             return false;
         if (t.nClassId != GetClassId(pItem))
             return false;
-        if (GetOwnerData(pItem) != sub_0000000140236970(pPlayer))
+        if (GetOwnerData(pItem) != sub_000000014027D6D0(pPlayer))
             return false;
     }
     return true;

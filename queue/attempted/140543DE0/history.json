@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:51:34Z",
+  "released": "2026-12-24 08:51:47Z",
+  "reason": "One instruction out of place: with 0x14059F2F0 arguments 3 and 4 dropped (asked), mov rcx,rbp comes after add r8,r15 and lea rdx, the original has it before. Without the two arguments the order is right but the frame is 16 short. 108 forms of the call tried (types, constants, pointer or reference). Siblings 0x1405442A0 and 0x140544040 are exact.",
+  "compiles": 28,
+  "distance": 1001,
+  "last_problem": "traverse: ours is 610 bytes, the original is 599",
+  "best": true
+ }
+]

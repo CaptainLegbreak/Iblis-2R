@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 08:47:47",
+  "released": "2026-12-24 09:29:41",
   "compiles": 1,
   "distance": null,
   "last_problem": "3 sub_0000000140C540A0: ours is 530 bytes, the original is 615 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140C540A0: ours is 516 bytes, the origina",

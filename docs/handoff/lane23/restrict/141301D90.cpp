@@ -433,11 +433,11 @@ typedef struct compiler_common {
   jump_list *utfreadtype8;
 } compiler_common;
 
-#define _pcre_utf8_table4 g_00000001415ED470
-extern const pcre_uint8 g_00000001415ED470[];   // 0x00000001415ED470
+#define _pcre_utf8_table4 g_00000001416D4F40
+extern const pcre_uint8 g_00000001416D4F40[];   // 0x00000001416D4F40
 // iblis: differs this is PCRE's own type; the record names it its own way
 
-// 0x0000000141268190
+// 0x00000001412ECB30
 static __declspec(noinline) pcre_uchar *next_opcode(compiler_common *common, pcre_uchar *cc)
 {
 SLJIT_UNUSED_ARG(common);
@@ -628,10 +628,10 @@ switch(*cc)
 }
 
 // The link knew that no two of these five pointers overlap; `__restrict` says so here. Proof: the function's address is
-// never taken and it has two calls, 0x0000000141302193 in compile_iterator_matchingpath (0x000000014127D410) and 0x00000001413048C4 in
-// compile_iterator_backtrackingpath (0x000000014127FBD0). Each passes &opcode, &type, &max, &exact and &end of its own
+// never taken and it has two calls, 0x0000000141302193 in compile_iterator_matchingpath (0x0000000141302090) and 0x00000001413048C4 in
+// compile_iterator_backtrackingpath (0x0000000141304850). Each passes &opcode, &type, &max, &exact and &end of its own
 // locals, which neither function gives to anything else.
-// 0x000000014127D110
+// 0x0000000141301D90
 pcre_uchar *get_iterator_parameters(compiler_common *common, pcre_uchar *cc, pcre_uchar * __restrict opcode, pcre_uchar * __restrict type, sljit_u32 * __restrict max, sljit_u32 * __restrict exact, pcre_uchar ** __restrict end)
 {
 int class_len;

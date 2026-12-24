@@ -59,7 +59,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -73,7 +73,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 
 // The body is here because the compiler of the original knew which registers it leaves alone.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRectOut() const
 {
     if (bFitToParent)
@@ -86,24 +86,24 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRectOut() const
 }
 
 struct Widget;
-void sub_0000000140605240(Widget* widget);   // 0x0000000140605240
+void sub_0000000140674AF0(Widget* widget);   // 0x0000000140674AF0
 
-struct Panel_140657950 : D2UIWidgetStrc
+struct Panel_1406C72B0 : D2UIWidgetStrc
 {
     char unk80[0x30];                       // 0x080
     D2UIWidgetStrc tContent;                // 0x0B0
 
-    void sub_0000000140657950();
+    void sub_00000001406C72B0();
 };
 
 // Centres the content widget in the panel, then lays the panel out again.
-// 0x0000000140657950
-void Panel_140657950::sub_0000000140657950()
+// 0x00000001406C72B0
+void Panel_1406C72B0::sub_00000001406C72B0()
 {
     const D2UIRectStrc tContentRect = tContent.GetRect();
     const int nHalfWidth = tContentRect.tSize.nX / 2;
     const int nHalfHeight = tContentRect.tSize.nY / 2;
     tContent.tRect.tPosition.nX = GetRect().tSize.nX / 2 - nHalfWidth;
     tContent.tRect.tPosition.nY = GetRect().tSize.nY - nHalfHeight;
-    sub_0000000140605240(reinterpret_cast<Widget*>(this));
+    sub_0000000140674AF0(reinterpret_cast<Widget*>(this));
 }

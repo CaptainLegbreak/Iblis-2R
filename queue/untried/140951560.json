@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 09:01:52Z",
+  "reason": "builds small-buffer function objects (tagged pointers) and calls an open callee 0x140951970"
+ }
+]

@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014078C340",
+ "target": "sub_000000014078C340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_14078C340, Shared_00000001405A5060::Shared_00000001405A5060, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_14078C340::Data, Text_14078C340::Length, UText_14078C340::?$Ref_14078C340::?$Ref_14078C340, UText_14078C340::?$Ref_14078C340::~?$Ref_14078C340, Name_14078C340::Data, Name_14078C340::Length, Name_14078C340::~Name_14078C340, Name_14078C340::Name_14078C340, Value_14078C340::Value_14078C340, Link_14078C340::Link_14078C340, NodeBase_14078C340::NodeBase_14078C340, Node_14078C340::Node_14078C340, Allocate_14078C340, ClassMap::ClassMap, ClassMap::ClassMap, ClassMap::~ClassMap, ClassMap::Rehash, HashOf_14078C340, NodeRef_14077EC70::NodeRef_14077EC70, UNode_14078C340::?$Ref_14078C340::?$Ref_14078C340, UNode_14078C340::?$Ref_14078C340::~?$Ref_14078C340, ULink_14078C340::?$Ref_14078C340::?$Ref_14078C340, ULink_14078C340::?$Ref_14078C340::~?$Ref_14078C340, ULink_14078C340::?$Ref_14078C340::Assign, New_14078C340, New_14078C340, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x000000014078C340",
+  "0x000000014078C610",
+  "0x000000014078C6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93873bbd75c54c8e0a8c2ccc67cbddd9b6de932269bb6fe7eb8738ffa259911b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:48:15",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

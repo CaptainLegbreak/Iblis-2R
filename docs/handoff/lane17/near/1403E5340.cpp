@@ -3,7 +3,7 @@
 // Dispatches a unit event to its handler. Events 3, 4, 5, 8, 9 and 12 always go through; any other event on a
 // player, monster or missile is held back while the unit's stat list marks it frozen (a states table with more
 // than one entry, a negative owner and the 2 flag), unless the unit is in a mode or state that still takes events.
-struct StatList_14038CDA0
+struct StatList_1403E5340
 {
     char pad000[0x1C];
     int nOwnerId;                       // 0x01C
@@ -11,14 +11,14 @@ struct StatList_14038CDA0
     unsigned char nFlags;               // 0xB30
 };
 
-enum Event_14038CDA0 { EV_0 };
-struct Unit_14038CDA0
+enum Event_1403E5340 { EV_0 };
+struct Unit_1403E5340
 {
     int dwUnitType;                     // 0x000
     char pad004[0x08];
     int dwMode;                         // 0x00C
     char pad010[0x78];
-    StatList_14038CDA0* stats;          // 0x088
+    StatList_1403E5340* stats;          // 0x088
     char pad090[0x94];
     unsigned int dwFlags;               // 0x124
     unsigned int dwFlagEx;              // 0x128
@@ -32,12 +32,12 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;      // 0x00
     void* pUnused;                      // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
 
-typedef void (*UnitEventFn_14038CDA0)(void* pGame, Unit_14038CDA0* pUnit, int nArg, int nArg2, int nArg3);
-extern UnitEventFn_14038CDA0 const g_00000001416462F0[];   // 0x00000001416462F0
+typedef void (*UnitEventFn_1403E5340)(void* pGame, Unit_1403E5340* pUnit, int nArg, int nArg2, int nArg3);
+extern UnitEventFn_1403E5340 const g_00000001417335D0[];   // 0x00000001417335D0
 
-inline D2DataTablesStrc* GetDataTables_14038CDA0(unsigned char nVersion)
+inline D2DataTablesStrc* GetDataTables_1403E5340(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -52,7 +52,7 @@ struct UnitB
     char p10[0x118];
     unsigned int dwFlagEx;
 };
-inline int CheckState(Unit_14038CDA0* pUnit, int nState)
+inline int CheckState(Unit_1403E5340* pUnit, int nState)
 {
     if (pUnit <= 0) return 0;
     if (pUnit) switch (pUnit->dwUnitType)
@@ -61,9 +61,9 @@ inline int CheckState(Unit_14038CDA0* pUnit, int nState)
     case 1:
     case 3:
     {
-        if (nState < GetDataTables_14038CDA0(pUnit->tableIndex)->nStatesTxtRecordCount)
+        if (nState < GetDataTables_1403E5340(pUnit->tableIndex)->nStatesTxtRecordCount)
         {
-            StatList_14038CDA0* pStats = pUnit->stats;
+            StatList_1403E5340* pStats = pUnit->stats;
             if (pStats && pStats->nOwnerId < 0)
                 return (reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30)[unsigned(nState) >> 5] & (1 << (nState & 31))) != 0;
         }
@@ -73,8 +73,8 @@ inline int CheckState(Unit_14038CDA0* pUnit, int nState)
     return 0;
 }
 
-inline int GetUnitType(Unit_14038CDA0* pUnit) { return pUnit ? pUnit->dwUnitType : 6; }
-inline bool IsDead(Unit_14038CDA0* pUnit)
+inline int GetUnitType(Unit_1403E5340* pUnit) { return pUnit ? pUnit->dwUnitType : 6; }
+inline bool IsDead(Unit_1403E5340* pUnit)
 {
     
     switch (pUnit->dwUnitType)
@@ -90,7 +90,7 @@ inline bool IsDead(Unit_14038CDA0* pUnit)
     }
 }
 
-inline bool CanHandle(Unit_14038CDA0* pUnit, int nEvent)
+inline bool CanHandle(Unit_1403E5340* pUnit, int nEvent)
 {
     switch (nEvent)
     {
@@ -107,14 +107,14 @@ inline bool CanHandle(Unit_14038CDA0* pUnit, int nEvent)
 | IsDead(pUnit);
     }
 }
-inline void Call(void* pGame, Unit_14038CDA0* pUnit, int nEvent, int nArg, int nArg2, int nArg3)
+inline void Call(void* pGame, Unit_1403E5340* pUnit, int nEvent, int nArg, int nArg2, int nArg3)
 {
-    if (UnitEventFn_14038CDA0 pfnHandler = g_00000001416462F0[nEvent])
+    if (UnitEventFn_1403E5340 pfnHandler = g_00000001417335D0[nEvent])
         pfnHandler(pGame, pUnit, nArg, nArg2, nArg3);
 }
 
-// 0x000000014038CDA0
-void sub_000000014038CDA0(void* pGame, Unit_14038CDA0* pUnit, int nEvent, int nArg, int nArg2, int nArg3)
+// 0x00000001403E5340
+void sub_00000001403E5340(void* pGame, Unit_1403E5340* pUnit, int nEvent, int nArg, int nArg2, int nArg3)
 {
     if ((unsigned int)nEvent > 14)
         return;

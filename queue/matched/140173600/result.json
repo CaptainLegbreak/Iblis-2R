@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140173600",
+ "target": "View_140173600::Each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::PEAI::PEAIV?$allocator::?$vector::size, std::PEAI::PEAIV?$allocator::?$vector::operator[], std::I::IV?$allocator::?$vector::size, std::I::IV?$allocator::?$vector::operator[], Set_140173600::Iterator::operator++, Set_140173600::Iterator::operator*, Set_140173600::Iterator::operator!=, Set_140173600::begin, Set_140173600::end, Set_140173600::Page, Set_140173600::Offset, Set_140173600::IsNull, Set_140173600::Contains, Set_140173600::Index, Value_140173600::Value_140173600, Optional_140173600::Value, Optional_140173600::Optional_140173600, Optional_140173600::~Optional_140173600, move, Func_140173600::Func_140173600, Func_140173600::~Func_140173600, move, get, UComponentA_140173600::?$vector::operator[], UComponentA_140173600::?$Pool_140173600::Components, UComponentA_140173600::?$Pool_140173600::Get, move, Traverse, get, UComponentB_140173600::?$vector::operator[], UComponentB_140173600::?$Pool_140173600::Components, UComponentB_140173600::?$Pool_140173600::Get, Traverse, UComponentA_140173600::?$Pool_140173600::Iterator::operator++, UComponentA_140173600::?$Pool_140173600::Iterator::operator*, Contains, make_tuple, GetAsTuple, forward_as_tuple, GetAsTuple, forward_as_tuple, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, invoke, UComponentB_140173600::?$Pool_140173600::Iterator::operator++, UComponentB_140173600::?$Pool_140173600::Iterator::operator*, Contains, GetAsTuple, GetAsTuple, forward, ?0I$0A, forward, ?0AEAUComponentA_140173600, forward, ?0AEAUComponentB_140173600, forward, forward, forward, forward_as_tuple, _Tuple_cat, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, get, ?0IAEAUComponentA_140173600, ?0U_Exact_args_t, ?0AEBI, ?0AEAUComponentA_140173600, ?0AEAUComponentB_140173600, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0I, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140173600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50296813cdbaac1d37b004ad0cf24dfe67788aaaaa98ca52c17df4265ae63367",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:52:12",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:45:09Z",
+   "released": "2026-12-23 23:04:10Z",
+   "reason": "30 instr diffs: original reloads the sparse slot for the index and keeps the entity in r11 (copy in edx); ours CSEs the load, changing home-slot saves; tried find/contains+index helpers, bitfield, enum entity, asmclimb; see NOTES",
+   "compiles": 9,
+   "distance": 1014,
+   "last_problem": "sub_0000000140173600: ours is 483 bytes, the original is 469",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

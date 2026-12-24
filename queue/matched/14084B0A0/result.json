@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084B0A0",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vector_1408A4D90::Vector_1408A4D90, Visit_14084B0A0::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UWithout_14084B0A0@@@2@UFirst_14084B0A0@@USecond_14084B0A0@@UThird_14084B0A0@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::begin, UThird_14084B0A0::?$vector::operator[], get, get_as_tuple, make_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, USecond_14084B0A0::?$vector::operator[], get_as_tuple, forward_as_tuple, get, forward_as_tuple, UThird_14084B0A0::?$storage_iterator::?$storage_iterator, UThird_14084B0A0::?$storage_iterator::operator++, UThird_14084B0A0::?$storage_iterator::operator->, UThird_14084B0A0::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, invoke, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUSecond_14084B0A0, forward, ?0AEAUThird_14084B0A0, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUSecond_14084B0A0, ?0AEAUThird_14084B0A0, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x000000014084B0A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1aeb04fc0dec0c3dddad8f4f8f98b47700986509bbde7e42dc1d9a1a791f2a16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 09:07:16",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 11:49:29Z",
+   "released": "2026-12-22 11:56:07Z",
+   "reason": "source complete, one register choice left",
+   "compiles": 4,
+   "distance": 7,
+   "last_problem": "traverse: 7 byte(s) differ, first at +0xab: ours 49 8b 4b 08 49 8b 43 10 / original 4d 8b 43 08 49 8b 43 10",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:34:25Z",
+   "released": "2026-12-22 19:41:29Z",
+   "reason": "6 bytes: page table pointer of the second pool in rcx, the image has r8; named mask condition fixed the other swap; asmclimb with all sets found nothing more",
+   "compiles": 1,
+   "distance": 6,
+   "last_problem": "traverse: 6 byte(s) differ, first at +0xab: ours 49 8b 4b 08 49 8b 43 10 / original 4d 8b 43 08 49 8b 43 10",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:40:25Z",
+   "released": "2026-12-23 00:55:11Z",
+   "reason": "6 bytes: rcx for r8 in the second pool's page test; functor forms exhausted",
+   "compiles": 97,
+   "distance": 6,
+   "last_problem": "traverse: 6 byte(s) differ, first at +0xab: ours 49 8b 4b 08 49 8b 43 10 / original 4d 8b 43 08 49 8b 43 10"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

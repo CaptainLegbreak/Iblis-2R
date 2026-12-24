@@ -41,7 +41,7 @@ struct D2StaticPathStrc
     int nX;                                 // 0x10
     int nPosY;                              // 0x14
 };
-struct AiControl_140401710
+struct AiControl_14044CD20
 {
     char p00[0x44];
     int nFrame;                             // 0x44
@@ -57,7 +57,7 @@ struct AiControl_140401710
 struct D2MonsterDataStrc
 {
     char p00[0x38];
-    AiControl_140401710* pAiControl;     // 0x38
+    AiControl_14044CD20* pAiControl;     // 0x38
 };
 struct UnitEvent
 {
@@ -66,7 +66,7 @@ struct UnitEvent
     UnitEvent* pNext;                       // 0x38
 };
 struct StatList;
-struct Record_1400DD5D0;
+struct Record_1400F94C0;
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x000
@@ -97,21 +97,21 @@ struct Record_1401B7560
     char p118[0x78];
     int dwCalc[4];                          // 0x190
 };
-struct DataTables_140401710
+struct DataTables_14044CD20
 {
     char p0000[0xF98];
     int nMonsterCount;                      // 0x0F98
     char p0F9C[0x364];
     int nPetTypeCount;                      // 0x1300
 };
-struct DataTablesSlot_140401710
+struct DataTablesSlot_14044CD20
 {
-    DataTables_140401710* pTables;       // 0x00
+    DataTables_14044CD20* pTables;       // 0x00
     void* pUnused;                          // 0x08
 };
-extern DataTablesSlot_140401710 g_aDataTables[];   // 0x0000000141D259C0
+extern DataTablesSlot_14044CD20 g_aDataTables[];   // 0x0000000141E14C40
 // iblis: differs the same records under the type names this unit uses
-struct Record_1400670E0
+struct Record_14006CAE0
 {
     char p00[0x54];
     short n54;                              // 0x54
@@ -119,9 +119,9 @@ struct Record_1400670E0
     signed char nSpawnY;                    // 0x57
     signed char nSpawnMode;                 // 0x58
 };
-Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 
-struct AiParam_140401710
+struct AiParam_14044CD20
 {
     int nType;                              // 0x00
     int nX;                                 // 0x04
@@ -134,25 +134,25 @@ struct AiNode
 {
     AiNode* pNext;                          // 0x00
     AiNode* pPrev;                          // 0x08
-    AiParam_140401710 tParam;                       // 0x10
+    AiParam_14044CD20 tParam;                       // 0x10
 };
-Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
-void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
-D2UnitStrc* sub_0000000140401410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, Record_1401B7560* pSkillsTxt, int nSkill, int nLevel);   // 0x0000000140401410
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
+D2UnitStrc* sub_000000014044CA20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY, Record_1401B7560* pSkillsTxt, int nSkill, int nLevel);   // 0x000000014044CA20
 // iblis: differs its eighth parameter only names the stack slot it uses as a local; callers pass seven
-Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
-int sub_000000014020BB70(StatList* pStatList, int nKey, Record_1400DD5D0* pRecord);   // 0x000000014020BB70
-void sub_000000014020E5D0(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
-int sub_000000014032EF00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014032EF00
-AiNode* sub_00000001402EEE00(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001402EEE00
-void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-static __declspec(noinline) int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
-static __declspec(noinline) int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
+Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
+int sub_0000000140250F10(StatList* pStatList, int nKey, Record_1400F94C0* pRecord);   // 0x0000000140250F10
+void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254410
+int sub_000000014037A5F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nArg6, int nArg7);   // 0x000000014037A5F0
+AiNode* sub_0000000140339860(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140339860
+void sub_0000000140335020(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x0000000140335020
+void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x0000000140336310
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+static __declspec(noinline) int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+static __declspec(noinline) int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
+static __declspec(noinline) int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
 
-__forceinline DataTables_140401710* GetTables(unsigned char nVersion)
+__forceinline DataTables_14044CD20* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pTables;
@@ -205,10 +205,10 @@ inline D2UnitStrc* GetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit)
 
 // The verified bodies of the callees that get the address of a local, kept here so the compiler sees that they do not
 // keep it, as the original's whole-program build did.
-// 0x0000000140368A20
-static int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
+// 0x00000001403B4750
+static int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
 {
-    sub_000000014032D070(pGame, pUnit);
+    sub_0000000140378760(pGame, pUnit);
     D2DynamicPathStrc* pPath = GetPath(pUnit);
     D2UnitStrc* pTarget = GetPathTarget(pPath, pUnit);
     int nY = 0;
@@ -241,12 +241,12 @@ inline int GetMonsterCount(D2UnitStrc* pUnit)
     return g_aDataTables[pUnit->tableIndex].pTables->nMonsterCount;
 }
 
-// 0x00000001402502E0
-static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
+// 0x0000000140297F40
+static int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
 {
     if (bMonster && pUnit && pUnit->dwUnitType == 1)
     {
-        Record_1400670E0* pMonStats = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
+        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId);
         if (pMonStats)
         {
             const int nSpawn = pMonStats->n54;
@@ -265,7 +265,7 @@ static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int
     }
     else
     {
-        Record_1401B7560* pSkillsTxt = sub_0000000140067390(GetVersion(pUnit), nSkill);
+        Record_1401B7560* pSkillsTxt = sub_000000014006CD90(GetVersion(pUnit), nSkill);
         if (pSkillsTxt && pSkillsTxt->n110 >= 0 && pSkillsTxt->n110 < GetMonsterCount(pUnit))
         {
             if (pX)
@@ -284,7 +284,7 @@ static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int
     return -1;
 }
 
-inline AiControl_140401710* GetControl(D2UnitStrc* pUnit)
+inline AiControl_14044CD20* GetControl(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 1)
     {
@@ -295,11 +295,11 @@ inline AiControl_140401710* GetControl(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-// 0x000000014036AB50
-static int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
+// 0x00000001403B6880
+static int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
 {
     const unsigned char nVersion = GetVersion(pUnit);
-    int nMonster = sub_00000001402502E0(pUnit, bMonster, nSkill, nUnused, pMode, pX, pY);
+    int nMonster = sub_0000000140297F40(pUnit, bMonster, nSkill, nUnused, pMode, pX, pY);
     if (!(nMonster >= 0 && nMonster < GetTables(nVersion)->nMonsterCount))
     {
         nMonster = GetControl(pUnit)->nMinion;
@@ -317,7 +317,7 @@ inline void RemoveEvents(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
     {
         pNext = pEvent->pNext;
         if (pEvent->nType == nType)
-            sub_00000001402EB5B0(pGame, pEvent);
+            sub_0000000140335020(pGame, pEvent);
     }
 }
 
@@ -328,15 +328,15 @@ inline int GetStat(D2UnitStrc* pUnit, int nStat)
     StatList* pStatList = pUnit->pStatList;
     if (!pStatList)
         return 0;
-    Record_1400DD5D0* pRecord = sub_00000001400DD5D0(pUnit->tableIndex, nStat);
+    Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStat);
     if (!pRecord)
         return 0;
-    return sub_000000014020BB70(pStatList, nStat << 16, pRecord);
+    return sub_0000000140250F10(pStatList, nStat << 16, pRecord);
 }
 
 __forceinline void Move(D2GameStrc* pGame, D2UnitStrc* pUnit, D2ActiveRoomStrc* pRoom, int nX, int nY, int nFlag)
 {
-    sub_000000014032EF00(pGame, pUnit, pRoom, nX, nY, nFlag, 0);
+    sub_000000014037A5F0(pGame, pUnit, pRoom, nX, nY, nFlag, 0);
 }
 
 inline int GetX2(D2UnitStrc* pUnit)
@@ -373,44 +373,44 @@ inline void SetAiNode(D2UnitStrc* pUnit, AiNode* pNode)
 {
     if (pUnit->dwUnitType == 1)
     {
-        AiControl_140401710* pControl = pUnit->pMonsterData ? pUnit->pMonsterData->pAiControl : nullptr;
+        AiControl_14044CD20* pControl = pUnit->pMonsterData ? pUnit->pMonsterData->pAiControl : nullptr;
         if (pControl)
             pControl->pNode = pNode;
     }
 }
 
 // Makes the skill's pet where the unit stands, gives it the unit's level and sends it to the place the unit aims at.
-// 0x0000000140401710
-int sub_0000000140401710(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+// 0x000000014044CD20
+int sub_000000014044CD20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
 {
-    Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkill);
+    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill);
     if (pSkillsTxt)
     {
         int nMode;
         // the fourth argument is never read, and the link removed it
-        if (sub_000000014036AB50(pUnit, 0, nSkill, 1, &nMode, nullptr, nullptr) < 0)
+        if (sub_00000001403B6880(pUnit, 0, nSkill, 1, &nMode, nullptr, nullptr) < 0)
             return 0;
         if (pUnit)
             pUnit->dwFlagEx |= 0x40;
         int nX;
         int nY;
-        if (!sub_0000000140368A20(pGame, pUnit, &nX, &nY))
+        if (!sub_00000001403B4750(pGame, pUnit, &nX, &nY))
             return 0;
-        D2UnitStrc* pPet = sub_0000000140401410(pGame, pUnit, 0, 0, pSkillsTxt, nSkill, nLevel);
+        D2UnitStrc* pPet = sub_000000014044CA20(pGame, pUnit, 0, 0, pSkillsTxt, nSkill, nLevel);
         if (!pPet)
             return 0;
-        sub_000000014020E5D0(pPet, 12, GetStat(pUnit, 12), 0);
+        sub_0000000140254410(pPet, 12, GetStat(pUnit, 12), 0);
         const int nPosY = GetY(pUnit);
         const int nPosX = GetX(pUnit);
         D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-        sub_000000014032EF00(pGame, pPet, pRoom, nPosX, nPosY, 0, 0);
+        sub_000000014037A5F0(pGame, pPet, pRoom, nPosX, nPosY, 0, 0);
         AiNode tNode;
         tNode.tParam.n14 = 0;
         tNode.tParam.nType = 11;
         SetPos(pUnit, &tNode.tParam.nX, &tNode.tParam.nY);
         tNode.tParam.nTargetX = nX;
         tNode.tParam.nTargetY = nY;
-        AiNode* pNode = sub_00000001402EEE00(pGame, pPet);
+        AiNode* pNode = sub_0000000140339860(pGame, pPet);
         pNode->tParam = tNode.tParam;
         SetAiNode(pPet, pNode);
         RemoveEvents(pGame, pPet, 2);

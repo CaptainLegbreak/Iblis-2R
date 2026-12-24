@@ -4,7 +4,7 @@
 #include <vector>
 
 // The game's allocator object: Allocate is its second function, Free its fifth.
-struct IAllocator_1404CEF10
+struct IAllocator_14053D7B0
 {
     virtual void Slot0();
     virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
@@ -12,7 +12,7 @@ struct IAllocator_1404CEF10
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
+IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
 
 struct Vector3
 {
@@ -20,7 +20,7 @@ struct Vector3
     Vector3() {}
     Vector3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
 };
-extern const Vector3 g_00000001415752A0;   // 0x00000001415752A0
+extern const Vector3 g_0000000141651040;   // 0x0000000141651040
 struct Head
 {
     Vector3 tPosition{0.0f, 0.0f, 0.0f};
@@ -39,34 +39,34 @@ struct Head
     short n3E = 0;
 };
 struct Tail { unsigned int nEntity = 0xFFFFF; int n44 = 2; };
-struct Record_14053EAC0
+struct Record_1405AD3F0
 {
     Head tHead;
     Tail tTail;
     Vector3 tScale;
-    Record_14053EAC0(Vector3 t = g_00000001415752A0) { tScale = t;  }
+    Record_1405AD3F0(Vector3 t = g_0000000141651040) { tScale = t;  }
 };
 
 // The standard allocator with the game's memory behind it.
 template <>
-class std::allocator<Record_14053EAC0>
+class std::allocator<Record_1405AD3F0>
 {
 public:
-    typedef Record_14053EAC0 value_type;
+    typedef Record_1405AD3F0 value_type;
     allocator() {}
-    Record_14053EAC0* allocate(size_t n) { return static_cast<Record_14053EAC0*>(sub_000000014066C7B0()->Allocate(n * sizeof(Record_14053EAC0), alignof(Record_14053EAC0))); }
-    void deallocate(Record_14053EAC0* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
+    Record_1405AD3F0* allocate(size_t n) { return static_cast<Record_1405AD3F0*>(sub_00000001406DC3E0()->Allocate(n * sizeof(Record_1405AD3F0), alignof(Record_1405AD3F0))); }
+    void deallocate(Record_1405AD3F0* p, size_t) { if (p) sub_00000001406DC3E0()->Free(p); }
     size_t max_size() const { return 0xFFFFFFFF; }
     bool operator==(const allocator&) const { return true; }
     bool operator!=(const allocator&) const { return false; }
 };
-template<> __forceinline Record_14053EAC0* std::vector<Record_14053EAC0>::_Umove(Record_14053EAC0* pFirst, Record_14053EAC0* pLast, Record_14053EAC0* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
-template<> __forceinline void std::vector<Record_14053EAC0>::_Umove_if_noexcept(Record_14053EAC0* pFirst, Record_14053EAC0* pLast, Record_14053EAC0* pTo) { std::_Uninitialized_copy(pFirst, pLast, pTo, _Getal()); }
-template<> __forceinline void std::vector<Record_14053EAC0>::_Change_array(Record_14053EAC0* const pNew, const size_t nSize, const size_t nCapacity)
+template<> __forceinline Record_1405AD3F0* std::vector<Record_1405AD3F0>::_Umove(Record_1405AD3F0* pFirst, Record_1405AD3F0* pLast, Record_1405AD3F0* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
+template<> __forceinline void std::vector<Record_1405AD3F0>::_Umove_if_noexcept(Record_1405AD3F0* pFirst, Record_1405AD3F0* pLast, Record_1405AD3F0* pTo) { std::_Uninitialized_copy(pFirst, pLast, pTo, _Getal()); }
+template<> __forceinline void std::vector<Record_1405AD3F0>::_Change_array(Record_1405AD3F0* const pNew, const size_t nSize, const size_t nCapacity)
 {
-    Record_14053EAC0*& pFirst = _Mypair._Myval2._Myfirst;
-    Record_14053EAC0*& pLast = _Mypair._Myval2._Mylast;
-    Record_14053EAC0*& pEnd = _Mypair._Myval2._Myend;
+    Record_1405AD3F0*& pFirst = _Mypair._Myval2._Myfirst;
+    Record_1405AD3F0*& pLast = _Mypair._Myval2._Mylast;
+    Record_1405AD3F0*& pEnd = _Mypair._Myval2._Myend;
     if (pFirst)
     {
         _Destroy(pFirst, pLast);
@@ -76,8 +76,8 @@ template<> __forceinline void std::vector<Record_14053EAC0>::_Change_array(Recor
     pLast = pNew + nSize;
     pEnd = pNew + nCapacity;
 }
-template<> [[noreturn]] void std::vector<Record_14053EAC0>::_Xlength();   // 0x0000000140177220
+template<> [[noreturn]] void std::vector<Record_1405AD3F0>::_Xlength();   // 0x00000001401B4B70
 // iblis: differs the standard library's own name for it
 
-// 0x000000014053EAC0
-template Record_14053EAC0* std::vector<Record_14053EAC0>::_Emplace_reallocate<>(Record_14053EAC0* const pWhere);
+// 0x00000001405AD3F0
+template Record_1405AD3F0* std::vector<Record_1405AD3F0>::_Emplace_reallocate<>(Record_1405AD3F0* const pWhere);

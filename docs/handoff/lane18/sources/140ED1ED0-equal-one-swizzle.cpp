@@ -82,8 +82,8 @@ static __forceinline void MaxStream(int* pDest, const int* pA, const int* pB, un
 
 // Writes the larger of each pair of integers of two streams of nCount integers. pB's stream steps by nStepB (-1 for twelve integers,
 // 0 for the same twelve again); bUniform says that all of its integers are the same.
-// 0x0000000140E4DC00
-void sub_0000000140E4DC00(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform)
+// 0x0000000140ED1ED0
+void sub_0000000140ED1ED0(int* pDest, const int* pA, const int* pB, unsigned int nCount, unsigned int nStepB, bool bUniform)
 {
     MaxStream(pDest, pA, pB, nCount, nStepB, bUniform);
 }

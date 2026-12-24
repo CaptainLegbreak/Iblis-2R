@@ -1,7 +1,7 @@
 // From mDNSResponder's client library (dnssd_clientstub.c, Copyright Apple Inc., Three-Clause BSD License):
 // adds a record to a registered service.
-void sub_00000001413229F0(void* pUnused, const char* pFormat, ...);   // 0x00000001413229F0
-#define syslog(priority, ...) sub_00000001413229F0((void*)(priority), __VA_ARGS__)
+void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
+#define syslog(priority, ...) sub_00000001413B0D60((void*)(priority), __VA_ARGS__)
 #define LOG_WARNING 0x1388
 typedef unsigned long long dnssd_sock_t;
 #define dnssd_InvalidSocket ((dnssd_sock_t)-1)
@@ -44,11 +44,11 @@ struct ipc_msg_hdr
 #pragma pack()
 #define VERSION 1
 #include <stdlib.h>
-extern "C" void* __cdecl malloc(size_t nSize);   // 0x00000001414F7728
+extern "C" void* __cdecl malloc(size_t nSize);   // 0x0000000141585E48
 // iblis: differs the runtime's malloc, declared as its header does
-extern "C" void __cdecl free(void* pMemory);   // 0x00000001414E8158
+extern "C" void __cdecl free(void* pMemory);   // 0x000000014157AA04
 // iblis: differs the runtime's free, declared as its header does
-extern "C" void* memset(void*, int, size_t);   // 0x00000001414E2C00
+extern "C" void* memset(void*, int, size_t);   // 0x0000000141571240
 extern "C" size_t strlen(const char*);
 extern "C" char* strcpy(char*, const char*);
 #pragma intrinsic(strlen, strcpy)
@@ -61,7 +61,7 @@ static __forceinline void put_uint32(const unsigned int l, char** ptr)
     (*ptr)[3] = (char)((l      ) & 0xFF);
     *ptr += 4;
 }
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001414E2EA0
+extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
 static __forceinline void put_uint16(unsigned short s, char** ptr)
 {
     (*ptr)[0] = (char)((s >> 8) & 0xFF);
@@ -108,7 +108,7 @@ static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char*
     return hdr;
 }
 
-int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413232A0
+int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413B1610
 
 struct _DNSRecordRef_t
 {
@@ -122,7 +122,7 @@ struct _DNSRecordRef_t
 };
 
 // The one caller always passes no flags, record type 66 and no time to live, so those are written here.
-// 0x0000000141324A10
+// 0x00000001413B2D80
 int DNSServiceAddRecord(DNSServiceOp* sdRef, DNSRecord** RecordRef, unsigned int, unsigned short, unsigned short rdlen, const void* rdata, unsigned int)
 {
     const unsigned int flags = 0;

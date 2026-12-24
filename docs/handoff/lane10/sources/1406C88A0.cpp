@@ -35,7 +35,7 @@ struct D2UIWidgetStrc
 
 // The verified rectangle getter, kept in this unit so the compiler knows which registers it leaves alone, as LTCG
 // did: a fitToParent widget has its parent's size at the origin, any other one its own position and size.
-// 0x00000001405F8000
+// 0x0000000140667940
 __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 {
     if (bFitToParent)
@@ -49,7 +49,7 @@ __declspec(noinline) D2UIRectStrc D2UIWidgetStrc::GetRect() const
 }
 
 // GetRect, as LTCG inlined it into its callers one level deep.
-inline D2UIRectStrc GetRectInlined_140658F40(const D2UIWidgetStrc* pWidget)
+inline D2UIRectStrc GetRectInlined_1406C88A0(const D2UIWidgetStrc* pWidget)
 {
     if (pWidget->bFitToParent)
     {
@@ -61,7 +61,7 @@ inline D2UIRectStrc GetRectInlined_140658F40(const D2UIWidgetStrc* pWidget)
 }
 
 // GetRect for a widget whose fitToParent flag has been read already.
-inline D2UIRectStrc GetRect_140658F40(const D2UIWidgetStrc* pWidget, bool bFitToParent)
+inline D2UIRectStrc GetRect_1406C88A0(const D2UIWidgetStrc* pWidget, bool bFitToParent)
 {
     if (bFitToParent)
     {
@@ -73,20 +73,20 @@ inline D2UIRectStrc GetRect_140658F40(const D2UIWidgetStrc* pWidget, bool bFitTo
 }
 
 // Moves the widget along y and keeps its x.
-inline void SetPositionY_140658F40(D2UIWidgetStrc* pWidget, bool bFitToParent, int nY)
+inline void SetPositionY_1406C88A0(D2UIWidgetStrc* pWidget, bool bFitToParent, int nY)
 {
-    const int nX = GetRect_140658F40(pWidget, bFitToParent).tPosition.nX;
+    const int nX = GetRect_1406C88A0(pWidget, bFitToParent).tPosition.nX;
     pWidget->tRect.tPosition.nX = nX;
     pWidget->tRect.tPosition.nY = nY;
 }
 
-struct Shown_140658F40
+struct Shown_1406C88A0
 {
     char _unk0x00[0x51];
     bool bShown;                                       // +0x51
 };
 
-struct Flow_140658F40 : D2UIWidgetStrc
+struct Flow_1406C88A0 : D2UIWidgetStrc
 {
     char _unk0x80[0x08];
     int nSpacing;                                      // +0x88
@@ -96,15 +96,15 @@ struct Flow_140658F40 : D2UIWidgetStrc
 };
 
 // Puts the children that show under each other, downwards or upwards.
-// 0x0000000140658F40
-void Flow_140658F40::PlaceChildrenInColumn()
+// 0x00000001406C88A0
+void Flow_1406C88A0::PlaceChildrenInColumn()
 {
     D2UIWidgetStrc* pLast = nullptr;
     D2UIWidgetStrc** const ppEnd = ppChildren + nChildren;
     for (D2UIWidgetStrc** ppChild = ppChildren; ppChild != ppEnd; ++ppChild)
     {
         D2UIWidgetStrc* const pChild = *ppChild;
-        if (!reinterpret_cast<const Shown_140658F40*>(pChild)->bShown)
+        if (!reinterpret_cast<const Shown_1406C88A0*>(pChild)->bShown)
             continue;
         const int nSide = nDirection;
         if (!pLast)
@@ -114,8 +114,8 @@ void Flow_140658F40::PlaceChildrenInColumn()
             if (nSide == 2)
                 nY = 0;
             else
-                nY = -GetRect_140658F40(pChild, bFits).tSize.nY;
-            SetPositionY_140658F40(pChild, bFits, nY);
+                nY = -GetRect_1406C88A0(pChild, bFits).tSize.nY;
+            SetPositionY_1406C88A0(pChild, bFits, nY);
         }
         else
         {
@@ -123,17 +123,17 @@ void Flow_140658F40::PlaceChildrenInColumn()
             int nY;
             if (nSide == 2)
             {
-                const D2UIRectStrc tLast = GetRectInlined_140658F40(pLast);
+                const D2UIRectStrc tLast = GetRectInlined_1406C88A0(pLast);
                 nY = tLast.tPosition.nY + tLast.tSize.nY + nSpacing;
                 bFits = pChild->bFitToParent;
             }
             else
             {
                 bFits = pChild->bFitToParent;
-                const int nHeight = GetRect_140658F40(pChild, bFits).tSize.nY;
-                nY = GetRectInlined_140658F40(pLast).tPosition.nY - nSpacing - nHeight;
+                const int nHeight = GetRect_1406C88A0(pChild, bFits).tSize.nY;
+                nY = GetRectInlined_1406C88A0(pLast).tPosition.nY - nSpacing - nHeight;
             }
-            SetPositionY_140658F40(pChild, bFits, nY);
+            SetPositionY_1406C88A0(pChild, bFits, nY);
         }
         pLast = *ppChild;
     }

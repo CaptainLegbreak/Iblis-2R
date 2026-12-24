@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:35:35",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Vector_140BDC930::Add: 10 byte(s) differ, first at +0xd2: ours 30 48 8d 8f 60 fe ff ff / original 50 48 8d 8f 80 fe ff ff bodies not compared (no marker and not",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Vector_140BDC930::Add: 10 byte(s) differ, first at +0xd2: ours 30 48 8d 8f 60 fe ff ff / original 50 48 8d 8f 80 fe ff ff bodies not compared (no marker and not"
+ }
+]

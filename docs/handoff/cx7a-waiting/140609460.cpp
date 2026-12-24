@@ -22,7 +22,7 @@ struct JsonObject
     unsigned int nCapacity;                 // 0x04
     unsigned long long nMembers;            // 0x08
 };
-JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140066420
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
 // iblis: differs the member function with the address of its result written out
 struct It
 {
@@ -60,13 +60,13 @@ struct ValueRef
 {
     JsonValue* pValue;                      // 0x00
 };
-struct Object_140064AF0;
-void sub_0000000140064AF0(Object_140064AF0* pObject);   // 0x0000000140064AF0
-void Clear(void* pObject);   // 0x0000000140064970
-struct Pool_140063E90;
-Pool_140063E90* sub_0000000140063E90(Pool_140063E90* pPool);   // 0x0000000140063E90
-struct Object_0000000140755B80;
-bool sub_0000000140758270(Object_0000000140755B80* pObject, void* p2, void* p3, void* p4);   // 0x0000000140758270
+struct Object_14006A120;
+void sub_000000014006A120(Object_14006A120* pObject);   // 0x000000014006A120
+void Clear(void* pObject);   // 0x0000000140069EC0
+struct Pool_140069180;
+Pool_140069180* sub_0000000140069180(Pool_140069180* pPool);   // 0x0000000140069180
+struct Object_00000001407C68F0;
+bool sub_00000001407C8A30(Object_00000001407C68F0* pObject, void* p2, void* p3, void* p4);   // 0x00000001407C8A30
 // A JSON document.
 struct JsonDocument
 {
@@ -74,52 +74,52 @@ struct JsonDocument
     char unk0x10[0x10];
     char aAllocator[0x38];                  // 0x20
 
-    __forceinline JsonDocument() { sub_0000000140063E90(reinterpret_cast<Pool_140063E90*>(this)); }
+    __forceinline JsonDocument() { sub_0000000140069180(reinterpret_cast<Pool_140069180*>(this)); }
     __forceinline ~JsonDocument()
     {
         Clear(this);
-        sub_0000000140064AF0(reinterpret_cast<Object_140064AF0*>(aAllocator));
+        sub_000000014006A120(reinterpret_cast<Object_14006A120*>(aAllocator));
     }
 };
 struct VfxRules;
-extern VfxRules g_0000000141996910;   // 0x0000000141996910
-extern VfxRules g_0000000141996A30;   // 0x0000000141996A30
-extern VfxRules g_00000001419967F0;   // 0x00000001419967F0
-extern VfxRules g_0000000141996BA0;   // 0x0000000141996BA0
-extern char g_0000000141D37E40[3744];   // 0x0000000141D37E40
-extern char g_0000000141D38CE0[3744];   // 0x0000000141D38CE0
-struct Array_0000000140492A60
+extern VfxRules g_0000000141A85B10;   // 0x0000000141A85B10
+extern VfxRules g_0000000141A85C30;   // 0x0000000141A85C30
+extern VfxRules g_0000000141A859F0;   // 0x0000000141A859F0
+extern VfxRules g_0000000141A85DA0;   // 0x0000000141A85DA0
+extern char g_0000000141E270C0[3744];   // 0x0000000141E270C0
+extern char g_0000000141E27F60[3744];   // 0x0000000141E27F60
+struct Array_00000001404DF240
 {
     void* pData;                            // 0x00
 };
-extern Array_0000000140492A60 g_0000000141D37E28;   // 0x0000000141D37E28
-void sub_0000000140492A60(Array_0000000140492A60* pArray);   // 0x0000000140492A60
-void sub_0000000140596CD0(VfxRules* pRules, ValueRef* pValue);   // 0x0000000140596CD0
-void sub_000000014059A850(JsonValue* pUnused, ValueRef* pValue, char* pTable);   // 0x000000014059A850
-struct BackInserter_14059C390 { Array_0000000140492A60* pArray; };
-BackInserter_14059C390* sub_000000014059C390(BackInserter_14059C390* pResult, const JsonValue* pFirst, const JsonValue* pLast, Array_0000000140492A60* pArray, int nUnused);   // 0x000000014059C390
+extern Array_00000001404DF240 g_0000000141E270A8;   // 0x0000000141E270A8
+void sub_00000001404DF240(Array_00000001404DF240* pArray);   // 0x00000001404DF240
+void sub_0000000140605BA0(VfxRules* pRules, ValueRef* pValue);   // 0x0000000140605BA0
+void sub_0000000140609700(JsonValue* pUnused, ValueRef* pValue, char* pTable);   // 0x0000000140609700
+struct BackInserter_14060B240 { Array_00000001404DF240* pArray; };
+BackInserter_14060B240* sub_000000014060B240(BackInserter_14060B240* pResult, const JsonValue* pFirst, const JsonValue* pLast, Array_00000001404DF240* pArray, int nUnused);   // 0x000000014060B240
 // iblis: differs the entries, the array and the empty callable (written as 0) are under the types this unit names
-void sub_000000014059C100(Array_0000000140492A60* pArray);   // 0x000000014059C100
+void sub_000000014060AFB0(Array_00000001404DF240* pArray);   // 0x000000014060AFB0
 struct FileSource
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     void* p10;                              // 0x10
 };
-struct Loader_14059A570
+struct Loader_140609460
 {
     FileSource* pSource;                    // 0x00
 };
 
 // Loads which effects an attack shows: for an attempt, a hit and a miss, with and without blood, and on which bones.
-// 0x000000014059A570
-void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
+// 0x0000000140609460
+void sub_0000000140609460(void** ppPath, Loader_140609460* pLoader)
 {
     JsonDocument tDocument;
     void* const pPath = *ppPath;
     void* const p10 = pLoader->pSource->p10;
     void* const p08 = pLoader->pSource->p08;
-    if (!sub_0000000140758270(reinterpret_cast<Object_0000000140755B80*>(&tDocument), p08, p10, pPath))
+    if (!sub_00000001407C8A30(reinterpret_cast<Object_00000001407C68F0*>(&tDocument), p08, p10, pPath))
         return;
     It tFound;
     ValueRef& tValue = reinterpret_cast<ValueRef&>(tFound);
@@ -129,7 +129,7 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_0000000140596CD0(&g_0000000141996910, &tValue);
+            sub_0000000140605BA0(&g_0000000141A85B10, &tValue);
         }
     }
     {
@@ -138,7 +138,7 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_0000000140596CD0(&g_0000000141996A30, &tValue);
+            sub_0000000140605BA0(&g_0000000141A85C30, &tValue);
         }
     }
     {
@@ -147,7 +147,7 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_000000014059A850(pMember, &tValue, g_0000000141D37E40);
+            sub_0000000140609700(pMember, &tValue, g_0000000141E270C0);
         }
     }
     {
@@ -156,7 +156,7 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_0000000140596CD0(&g_00000001419967F0, &tValue);
+            sub_0000000140605BA0(&g_0000000141A859F0, &tValue);
         }
     }
     {
@@ -165,7 +165,7 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_0000000140596CD0(&g_0000000141996BA0, &tValue);
+            sub_0000000140605BA0(&g_0000000141A85DA0, &tValue);
         }
     }
     {
@@ -174,18 +174,18 @@ void sub_000000014059A570(void** ppPath, Loader_14059A570* pLoader)
         {
             JsonValue* const pMember = &t.p->value;
             tValue.pValue = pMember;
-            sub_000000014059A850(pMember, &tValue, g_0000000141D38CE0);
+            sub_0000000140609700(pMember, &tValue, g_0000000141E27F60);
         }
     }
-    sub_0000000140492A60(&g_0000000141D37E28);
+    sub_00000001404DF240(&g_0000000141E270A8);
     It t = FindAt(&tDocument.tRoot, "defaultVfxBones", tFound);
     if (!(t == MemberEnd(&tDocument.tRoot)))
     {
         const JsonValue& tBones = t->value;
-        sub_000000014059C390(reinterpret_cast<BackInserter_14059C390*>(&tFound), tBones.Begin(), tBones.End(), &g_0000000141D37E28, 0);
+        sub_000000014060B240(reinterpret_cast<BackInserter_14060B240*>(&tFound), tBones.Begin(), tBones.End(), &g_0000000141E270A8, 0);
     }
     else
     {
-        sub_000000014059C100(&g_0000000141D37E28);
+        sub_000000014060AFB0(&g_0000000141E270A8);
     }
 }

@@ -2,9 +2,9 @@
 // handler. RapidJSON is published under the MIT licence.
 #include <stddef.h>
 
-struct Stack_140480CB0;
-struct Writer_140480AE0;
-bool sub_0000000140480AE0(Writer_140480AE0* pThis, const char* pText, unsigned int nLength);   // 0x0000000140480AE0
+struct Stack_1404CD0E0;
+struct Writer_1404CCF10;
+bool sub_00000001404CCF10(Writer_1404CCF10* pThis, const char* pText, unsigned int nLength);   // 0x00000001404CCF10
 
 namespace rapidjson {
 
@@ -53,7 +53,7 @@ public:
     size_t initialCapacity_;
 };
 
-template <> template <> void Stack<CrtAllocator>::Expand<char>();   // 0x0000000140480F80
+template <> template <> void Stack<CrtAllocator>::Expand<char>();   // 0x00000001404CD3B0
 
 } // namespace internal
 
@@ -131,7 +131,7 @@ struct UTF8 {
     }
 };
 // the recorded body, for what it does with the stream
-// 0x0000000140480E10
+// 0x00000001404CD240
 template void UTF8<char>::Encode(StackStream<char>& os, unsigned codepoint);
 
 enum ParseErrorCode {
@@ -158,7 +158,7 @@ struct ParseResult {
 #define RAPIDJSON_PARSE_ERROR_EARLY_RETURN_VOID if (HasParseError()) { return; }
 
 struct Handler {
-    __forceinline bool String(const char* str, SizeType length, bool copy) { (void)copy; return sub_0000000140480AE0((Writer_140480AE0*)this, str, length); }
+    __forceinline bool String(const char* str, SizeType length, bool copy) { (void)copy; return sub_00000001404CCF10((Writer_1404CCF10*)this, str, length); }
     __forceinline bool Key(const char* str, SizeType length, bool copy) { return String(str, length, copy); }
 };
 
@@ -209,7 +209,7 @@ public:
 
     template<typename SEncoding, typename TEncoding, typename InputStream, typename OutputStream>
     __forceinline void ParseStringToStream(InputStream& is, OutputStream& os) {
-        static const char escape[256] = {   // 0x0000000141648DB0
+        static const char escape[256] = {   // 0x0000000141735810
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, '"', 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '/',
@@ -285,7 +285,7 @@ public:
 
 } // namespace rapidjson
 
-// 0x0000000140756F00
+// 0x00000001407C7A70
 void rapidjson::GenericReader::ParseString(StringStream& is, Handler& handler, bool isKey)
 {
     internal::StreamLocalCopy<StringStream> copy(is);

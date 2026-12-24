@@ -1,86 +1,86 @@
-struct Item_140CB4170;
+struct Item_140D37580;
 
 // The chosen character's place in its list; bValid tells whether there is one.
-struct Selection_14047D860
+struct Selection_1404C9C90
 {
     unsigned long long nIndex;                         // 0x00
     bool bValid;                                       // 0x08
 };
 
-extern int g_0000000141C814A4;   // 0x0000000141C814A4
-extern Selection_14047D860 g_0000000141D26548;   // 0x0000000141D26548
-extern Selection_14047D860 g_0000000141D26570;   // 0x0000000141D26570
-extern void** g_0000000141D26558;   // 0x0000000141D26558
-extern unsigned long long g_0000000141D26560;   // 0x0000000141D26560
+extern int g_0000000141D706B0;   // 0x0000000141D706B0
+extern Selection_1404C9C90 g_0000000141E157C8;   // 0x0000000141E157C8
+extern Selection_1404C9C90 g_0000000141E157F0;   // 0x0000000141E157F0
+extern void** g_0000000141E157D8;   // 0x0000000141E157D8
+extern unsigned long long g_0000000141E157E0;   // 0x0000000141E157E0
 // iblis: differs the whole count; the other units read its low half
-extern void** g_0000000141D26598;   // 0x0000000141D26598
-extern unsigned long long g_0000000141D265A0;   // 0x0000000141D265A0
+extern void** g_0000000141E15818;   // 0x0000000141E15818
+extern unsigned long long g_0000000141E15820;   // 0x0000000141E15820
 // iblis: differs the whole count; the other units read its low half
 // A place in the characters of a mode.
-struct ItemRef_14047D860
+struct ItemRef_1404C9C90
 {
     int nMode;                      // 0x00
     unsigned long long nIndex;      // 0x08
 };
-inline int GetList_14047D030(int nMode)
+inline int GetList_1404C9460(int nMode)
 {
     if (nMode == 1)
         return 0;
     return 1;
 }
-inline const Selection_14047D860& GetSelection_14047D030(int nMode)
+inline const Selection_1404C9C90& GetSelection_1404C9460(int nMode)
 {
     if (nMode == 1)
-        return g_0000000141D26548;
-    return g_0000000141D26570;
+        return g_0000000141E157C8;
+    return g_0000000141E157F0;
 }
-inline unsigned long long GetCount_14047D030(int nList)
+inline unsigned long long GetCount_1404C9460(int nList)
 {
-    return nList == 0 ? g_0000000141D26560 : g_0000000141D265A0;
+    return nList == 0 ? g_0000000141E157E0 : g_0000000141E15820;
 }
-inline void** GetData_14047D030(int nList)
+inline void** GetData_1404C9460(int nList)
 {
-    return nList == 0 ? g_0000000141D26558 : g_0000000141D26598;
+    return nList == 0 ? g_0000000141E157D8 : g_0000000141E15818;
 }
-inline bool IsValid_14047D030(ItemRef_14047D860 tRef)
+inline bool IsValid_1404C9460(ItemRef_1404C9C90 tRef)
 {
-    return !(GetCount_14047D030(tRef.nMode) <= tRef.nIndex);
+    return !(GetCount_1404C9460(tRef.nMode) <= tRef.nIndex);
 }
-inline Item_140CB4170* GetEntry_14047D030(int nMode, unsigned long long nIndex)
+inline Item_140D37580* GetEntry_1404C9460(int nMode, unsigned long long nIndex)
 {
-    return (Item_140CB4170*)GetData_14047D030(nMode)[nIndex];
+    return (Item_140D37580*)GetData_1404C9460(nMode)[nIndex];
 }
-inline Item_140CB4170* Find_14047D030(ItemRef_14047D860 tRef)
+inline Item_140D37580* Find_1404C9460(ItemRef_1404C9C90 tRef)
 {
-    Item_140CB4170* pResult = nullptr;
-    if (IsValid_14047D030(tRef))
+    Item_140D37580* pResult = nullptr;
+    if (IsValid_1404C9460(tRef))
     {
-        if (Item_140CB4170* pEntry = GetEntry_14047D030(tRef.nMode, tRef.nIndex))
+        if (Item_140D37580* pEntry = GetEntry_1404C9460(tRef.nMode, tRef.nIndex))
             pResult = pEntry;
     }
     return pResult;
 }
-inline ItemRef_14047D860 MakeRef_14047D030(int nMode, const Selection_14047D860& tSelection)
+inline ItemRef_1404C9C90 MakeRef_1404C9460(int nMode, const Selection_1404C9C90& tSelection)
 {
-    ItemRef_14047D860 tRef = {nMode, tSelection.nIndex};
+    ItemRef_1404C9C90 tRef = {nMode, tSelection.nIndex};
     return tRef;
 }
 // The place of the mode's selected character, looked up in its list.
-inline Item_140CB4170* FindSelected_14047D030()
+inline Item_140D37580* FindSelected_1404C9460()
 {
-    const Selection_14047D860& tSelection = GetSelection_14047D030(g_0000000141C814A4);
+    const Selection_1404C9C90& tSelection = GetSelection_1404C9460(g_0000000141D706B0);
     if (tSelection.bValid)
     {
-        ItemRef_14047D860 tRef = MakeRef_14047D030(GetList_14047D030(g_0000000141C814A4), tSelection);
-        return Find_14047D030(tRef);
+        ItemRef_1404C9C90 tRef = MakeRef_1404C9460(GetList_1404C9460(g_0000000141D706B0), tSelection);
+        return Find_1404C9460(tRef);
     }
     return nullptr;
 }
 
 // The selected character of the current mode's list, or null when none is selected. Kept in this unit, equal to its own address,
 // so the compiler knows which registers it leaves alone, as link-time code generation did.
-// 0x000000014047D030
-static __declspec(noinline) Item_140CB4170* sub_000000014047D030(struct Owner_140CB4170*)
+// 0x00000001404C9460
+static __declspec(noinline) Item_140D37580* sub_00000001404C9460(struct Owner_140D37580*)
 {
-    return FindSelected_14047D030();
+    return FindSelected_1404C9460();
 }

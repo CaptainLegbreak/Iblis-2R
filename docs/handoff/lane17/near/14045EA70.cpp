@@ -33,7 +33,7 @@ struct D2StaticPathStrc
     int nX;                                 // 0x10
     int nPosY;                              // 0x14
 };
-struct AiControl_140413330
+struct AiControl_14045EA70
 {
     char p00[0x38];
     unsigned short nFlags;                  // 0x38
@@ -47,7 +47,7 @@ struct AiControl_140413330
 struct D2MonsterDataStrc
 {
     char p00[0x38];
-    AiControl_140413330* pAiControl;     // 0x38
+    AiControl_14045EA70* pAiControl;     // 0x38
 };
 struct UnitEvent
 {
@@ -119,7 +119,7 @@ struct Record_1401B7560
     char p118[0x78];
     int dwCalc[4];                          // 0x190
 };
-struct DataTables_140413330
+struct DataTables_14045EA70
 {
     char p0000[0x2D0];
     int nStatesTxtRecordCount;              // 0x02D0
@@ -128,14 +128,14 @@ struct DataTables_140413330
     char p0F9C[0x364];
     union { int nPetTypeCount; unsigned long long nPetTypeCount64; struct { unsigned long long n; int GetCount() const { return (int)n; } int size() const { return static_cast<int>(n); } } tPet; };                      // 0x1300
 };
-struct DataTablesSlot_140413330
+struct DataTablesSlot_14045EA70
 {
-    DataTables_140413330* pTables;       // 0x00
+    DataTables_14045EA70* pTables;       // 0x00
     void* pUnused;                          // 0x08
 };
-extern DataTablesSlot_140413330 g_aDataTables[];   // 0x0000000141D259C0
+extern DataTablesSlot_14045EA70 g_aDataTables[];   // 0x0000000141E14C40
 // iblis: differs the same records under the type names this unit uses
-struct Record_1400670E0
+struct Record_14006CAE0
 {
     char p00[0x54];
     short n54;                              // 0x54
@@ -143,7 +143,7 @@ struct Record_1400670E0
     signed char nSpawnY;                    // 0x57
     signed char nSpawnMode;                 // 0x58
 };
-Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
 struct D2SummonArgStrc
 {
     unsigned long long dwFlags;             // 0x00
@@ -163,7 +163,7 @@ struct AttachExtra
     void* p00;                              // 0x00
     int n08;                                // 0x08
 };
-struct SpawnArgs_1403E4640
+struct SpawnArgs_140430680
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -179,30 +179,30 @@ struct SpawnArgs_1403E4640
     int n34;                                // 0x34
     void* pExtra = nullptr;                 // 0x38
 };
-Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
-int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x000000014028D240
-void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
-D2ActiveRoomStrc* sub_0000000140255D60(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
-D2UnitStrc* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
-void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_140413330* pAiControl, int nAiState);   // 0x00000001403F5EB0
-void sub_000000014035F140(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x000000014035F140
-void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
-void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x00000001402EC310
-void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x00000001402C1610
+void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2UnitStrc* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
+void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, AiControl_14045EA70* pAiControl, int nAiState);   // 0x0000000140441530
+void sub_00000001403AAEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nUnused);   // 0x00000001403AAEE0
+void sub_0000000140335020(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x0000000140335020
+void EVENT_SetEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int n5, int n6, int n7);   // 0x0000000140336780
+void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
 // iblis: differs the game structure goes by one name in this unit
-void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x000000014034E540
+void Kill(void* pGame, void* pUnit, D2UnitStrc* pTarget, int nArg4);   // 0x0000000140399A60
 // iblis: differs the third argument is a unit here, its bits are not cut to an int
-void sub_0000000140318680(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140318680
-void sub_00000001403EAB20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EAB20
-static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-static __declspec(noinline) int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
-static __declspec(noinline) int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
-static __declspec(noinline) void sub_0000000140368F00(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);
-static __declspec(noinline) D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);
+void sub_0000000140363A00(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, int nArg4, int nArg5, AttachExtra* pExtra);   // 0x0000000140363A00
+void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001404367B0
+static __declspec(noinline) int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+static __declspec(noinline) int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
+static __declspec(noinline) int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+static __declspec(noinline) void sub_00000001403B4C30(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit);
+static __declspec(noinline) D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg);
 
-__forceinline DataTables_140413330* GetTables(unsigned char nVersion)
+__forceinline DataTables_14045EA70* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pTables;
@@ -255,10 +255,10 @@ inline D2UnitStrc* GetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit)
 
 // The verified bodies of the callees that get the address of a local, kept here so the compiler sees that they do not
 // keep it, as the original's whole-program build did.
-// 0x0000000140368A20
-static int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
+// 0x00000001403B4750
+static int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
 {
-    sub_000000014032D070(pGame, pUnit);
+    sub_0000000140378760(pGame, pUnit);
     D2DynamicPathStrc* pPath = GetPath(pUnit);
     D2UnitStrc* pTarget = GetPathTarget(pPath, pUnit);
     int nY = 0;
@@ -291,12 +291,12 @@ inline int GetMonsterCount(D2UnitStrc* pUnit)
     return g_aDataTables[pUnit->tableIndex].pTables->nMonsterCount;
 }
 
-// 0x00000001402502E0
-static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
+// 0x0000000140297F40
+static int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
 {
     if (bMonster && pUnit && pUnit->dwUnitType == 1)
     {
-        Record_1400670E0* pMonStats = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
+        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId);
         if (pMonStats)
         {
             const int nSpawn = pMonStats->n54;
@@ -315,7 +315,7 @@ static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int
     }
     else
     {
-        Record_1401B7560* pSkillsTxt = sub_0000000140067390(GetVersion(pUnit), nSkill);
+        Record_1401B7560* pSkillsTxt = sub_000000014006CD90(GetVersion(pUnit), nSkill);
         if (pSkillsTxt && pSkillsTxt->n110 >= 0 && pSkillsTxt->n110 < GetMonsterCount(pUnit))
         {
             if (pX)
@@ -334,7 +334,7 @@ static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int
     return -1;
 }
 
-inline AiControl_140413330* GetControl(D2UnitStrc* pUnit)
+inline AiControl_14045EA70* GetControl(D2UnitStrc* pUnit)
 {
     if (pUnit && pUnit->dwUnitType == 1)
     {
@@ -345,11 +345,11 @@ inline AiControl_140413330* GetControl(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-// 0x000000014036AB50
-static int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
+// 0x00000001403B6880
+static int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY)
 {
     const unsigned char nVersion = GetVersion(pUnit);
-    int nMonster = sub_00000001402502E0(pUnit, bMonster, nSkill, nUnused, pMode, pX, pY);
+    int nMonster = sub_0000000140297F40(pUnit, bMonster, nSkill, nUnused, pMode, pX, pY);
     if (!(nMonster >= 0 && nMonster < GetTables(nVersion)->nMonsterCount))
     {
         nMonster = GetControl(pUnit)->nMinion;
@@ -359,8 +359,8 @@ static int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int
     return nMonster;
 }
 
-// 0x000000014032BC10
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -381,7 +381,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -412,11 +412,11 @@ inline void Attach(D2GameStrc* pGame, D2UnitStrc* pTarget, D2UnitStrc* pUnit, in
     AttachExtra tExtra;
     tExtra.p00 = nullptr;
     tExtra.n08 = 0;
-    sub_0000000140318680(pGame, pTarget, pUnit, nArg4, nArg5, &tExtra);
+    sub_0000000140363A00(pGame, pTarget, pUnit, nArg4, nArg5, &tExtra);
 }
 
-// 0x0000000140368F00
-static void sub_0000000140368F00(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit)
+// 0x00000001403B4C30
+static void sub_00000001403B4C30(D2GameStrc* pGame, D2SummonArgStrc* pArgs, D2UnitStrc* pUnit)
 {
     if (!(pArgs->dwFlags & 8) && pUnit)
         pUnit->dwFlagEx |= 0x80000000;
@@ -455,7 +455,7 @@ inline int CheckState(D2UnitStrc* pUnit, int nState)
         return 0;
     return (pUnit->stats->aStates[nState >> 5] & (1u << (nState & 31))) != 0;
 }
-inline AiControl_140413330* GetAiControl(D2UnitStrc* pUnit)
+inline AiControl_14045EA70* GetAiControl(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType != 1)
         return nullptr;
@@ -467,7 +467,7 @@ inline void SetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit, int nOwnerId, int nOw
 {
     if (pUnit->dwUnitType != 1)
         return;
-    AiControl_140413330* pAiControl;
+    AiControl_14045EA70* pAiControl;
     if (!pUnit->pMonsterData)
         pAiControl = nullptr;
     else
@@ -486,12 +486,12 @@ __forceinline void EVENT_DeleteEvent(D2GameStrc* pGame, D2UnitStrc* pUnit, int n
     {
         pNext = pEvent->next;
         if (pEvent->type == nType)
-            sub_00000001402EB5B0(pGame, pEvent);
+            sub_0000000140335020(pGame, pEvent);
     }
 }
 inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned short nFlags)
 {
-    SpawnArgs_1403E4640 tArgs;
+    SpawnArgs_140430680 tArgs;
     tArgs.n18 = nClassId;
     tArgs.n1C = nMode;
     tArgs.n20 = 0;
@@ -506,8 +506,8 @@ inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int 
 }
 
 // Makes a pet from the call's arguments near its owner and starts its behaviour a second later.
-// 0x00000001403690A0
-static D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg)
+// 0x00000001403B4DD0
+static D2UnitStrc* sub_00000001403B4DD0(D2GameStrc* pGame, D2SummonArgStrc* pArg)
 {
     int nX;
     int nY;
@@ -517,9 +517,9 @@ static D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg
         nY = pArg->nY;
     }
     else
-        sub_0000000140368A20(pGame, pArg->pOwner, &nX, &nY);
+        sub_00000001403B4750(pGame, pArg->pOwner, &nX, &nY);
     D2ActiveRoomStrc* pOwnerRoom = UNITS_GetRoom(pArg->pOwner);
-    D2ActiveRoomStrc* pRoom = sub_0000000140255D60(pOwnerRoom, nX, nY);
+    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(pOwnerRoom, nX, nY);
     if (!pRoom)
         return nullptr;
     D2UnitStrc* pPet = SpawnMonster(pGame, pRoom, nX, nY, pArg->nMonster, pArg->nMode, -1, 66);
@@ -531,14 +531,14 @@ static D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg
         if (!pPet)
             return nullptr;
     }
-    sub_0000000140368F00(pGame, pArg, pPet);
+    sub_00000001403B4C30(pGame, pArg, pPet);
     pPet->dwFlagEx |= 0x20000;
     D2UnitStrc* pOwner = pArg->pOwner;
     const int nOwnerId = GetUnitId(pOwner);
     SetOwner(pGame, pPet, nOwnerId, GetUnitType(pOwner));
     D2_ASSERT(!CheckState(pPet, 54));
-    sub_00000001403F5EB0(pGame, pPet, GetAiControl(pPet), pArg->nAiState);
-    sub_000000014035F140(pGame, pPet, 0);
+    sub_0000000140441530(pGame, pPet, GetAiControl(pPet), pArg->nAiState);
+    sub_00000001403AAEE0(pGame, pPet, 0);
     EVENT_DeleteEvent(pGame, pPet, 2);
     EVENT_SetEvent(pGame, pPet, 2, pGame->dwGameFrame + 25, 0, 0, 0);
     return pPet;
@@ -554,26 +554,26 @@ struct D2ItemTypesTxt
     char p00[0xA];
     unsigned char nBodyLoc1;                // 0x0A
 };
-int sub_000000014040ED40(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014040ED40
-D2ItemsTxt* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
-D2ItemTypesTxt* sub_0000000140226B90(unsigned char nVersion, int nId);   // 0x0000000140226B90
-void sub_0000000140347870(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140347870
-void sub_0000000140237A30(D2UnitStrc* pUnit);   // 0x0000000140237A30
-void sub_0000000140262690(D2UnitStrc* pUnit);   // 0x0000000140262690
-bool sub_00000001402D2910(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char nBodyLoc);   // 0x00000001402D2910
-void sub_0000000140412DF0(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nOwnerGuid);   // 0x0000000140412DF0
-void sub_0000000140311970(Client* pClient, D2UnitStrc* pUnit);   // 0x0000000140311970
+int sub_000000014045A550(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014045A550
+D2ItemsTxt* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
+D2ItemTypesTxt* sub_000000014026DAD0(unsigned char nVersion, int nId);   // 0x000000014026DAD0
+void sub_0000000140392AF0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140392AF0
+void sub_000000014027E980(D2UnitStrc* pUnit);   // 0x000000014027E980
+void sub_00000001402AA400(D2UnitStrc* pUnit);   // 0x00000001402AA400
+bool sub_000000014031C3A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, unsigned char nBodyLoc);   // 0x000000014031C3A0
+void sub_000000014045E530(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nOwnerGuid);   // 0x000000014045E530
+void sub_000000014035CBC0(Client* pClient, D2UnitStrc* pUnit);   // 0x000000014035CBC0
 
 inline D2UnitStrc* GetTarget(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    sub_000000014032D070(pGame, pUnit);
+    sub_0000000140378760(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     return GetPathTarget(pUnit->pDynamicPath, pUnit);
 }
 inline unsigned int GetItemType(D2UnitStrc* pItem)
 {
-    D2ItemsTxt* pItemsTxt = sub_0000000140214DE0(pItem->tableIndex, pItem->dwClassId);
+    D2ItemsTxt* pItemsTxt = sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId);
     if (!pItemsTxt)
         return -1;
     return pItemsTxt->wType;
@@ -583,7 +583,7 @@ inline unsigned char GetBodyLoc(D2UnitStrc* pItem)
     if (!pItem || pItem->dwUnitType != 4)
         return 0;
     const int nType = GetItemType(pItem);
-    D2ItemTypesTxt* pItemTypesTxt = sub_0000000140226B90(pItem->tableIndex, nType);
+    D2ItemTypesTxt* pItemTypesTxt = sub_000000014026DAD0(pItem->tableIndex, nType);
     if (!pItemTypesTxt)
         return 0;
     return pItemTypesTxt->nBodyLoc1;
@@ -596,19 +596,19 @@ inline Client* GetClient(D2UnitStrc* pUnit)
 }
 
 // The necromancer's Iron Golem: takes the item on the ground, makes the golem where it lay and hands the item to it.
-// 0x0000000140413330
-int sub_0000000140413330(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
+// 0x000000014045EA70
+int sub_000000014045EA70(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel)
 {
-    if (!sub_000000014040ED40(pGame, pUnit))
+    if (!sub_000000014045A550(pGame, pUnit))
         return 0;
     if (pUnit)
         pUnit->dwFlagEx |= 0x40;
-    Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkill);
+    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkill);
     if (!nSkill)
         return 0;
     int nMode;
     // the fourth argument is never read, and the link removed it
-    const int nMonster = sub_000000014036AB50(pUnit, 0, nSkill, nSkill, &nMode, nullptr, nullptr);
+    const int nMonster = sub_00000001403B6880(pUnit, 0, nSkill, nSkill, &nMode, nullptr, nullptr);
     if (nMonster < 0)
         return 0;
     unsigned char nPetType = pSkillsTxt->nPetType;
@@ -625,21 +625,21 @@ int sub_0000000140413330(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     tArg.nX = GetX(pUnit);
     tArg.nY = GetY(pUnit);
     tArg.nPetType = nPetType;
-    tArg.nPetMax = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
+    tArg.nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->nPetMax, nSkill, nLevel);
     D2UnitStrc* pTarget = GetTarget(pGame, pUnit);
     const unsigned char nBodyLoc = GetBodyLoc(pTarget);
     tArg.nX = GetX(pTarget);
     tArg.nY = GetY(pTarget);
-    D2UnitStrc* pPet = sub_00000001403690A0(pGame, &tArg);
+    D2UnitStrc* pPet = sub_00000001403B4DD0(pGame, &tArg);
     if (!pPet)
         return 0;
-    sub_0000000140347870(pTarget->pGame, pTarget);
-    sub_0000000140237A30(pTarget);
-    sub_0000000140262690(pTarget);
-    const bool bEquipped = sub_00000001402D2910(pGame, pPet, pTarget, nBodyLoc);
+    sub_0000000140392AF0(pTarget->pGame, pTarget);
+    sub_000000014027E980(pTarget);
+    sub_00000001402AA400(pTarget);
+    const bool bEquipped = sub_000000014031C3A0(pGame, pPet, pTarget, nBodyLoc);
     D2_ASSERT(bEquipped);
-    sub_0000000140412DF0(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID);
-    sub_0000000140311970(GetClient(pUnit), pPet);
-    sub_00000001403EAB20(pGame, pPet, nullptr, pUnit->dwNodeIndex);
+    sub_000000014045E530(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID);
+    sub_000000014035CBC0(GetClient(pUnit), pPet);
+    sub_00000001404367B0(pGame, pPet, nullptr, pUnit->dwNodeIndex);
     return 1;
 }

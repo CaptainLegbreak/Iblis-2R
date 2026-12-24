@@ -1,20 +1,20 @@
 // iblis: std:c++17
 #include "D2Assert.h"
-extern "C" float ceilf(float); // 0x0000000141518C38
+extern "C" float ceilf(float); // 0x00000001415A72F8
 extern "C" void* memset(void*,int,unsigned long long);
 struct Unit;struct StatList;struct StatRecord;struct Room;
 struct Game{char pad0[0x104];unsigned char difficulty;char pad105;unsigned char version;char pad107[0x1D];int expansion;unsigned short flags;char pad12A[0x2106];Unit*players[128];Unit*monsters[128];Unit*objects[128];Unit*items[128];Unit*missiles[128];};
 struct Seed{unsigned low,high;};struct Coord{int x,y;};struct Path{unsigned short pad0,x,pad4,y;char pad8[0x18];Room*room;char pad28[0x20];unsigned flags;char pad4C[0xC];int kind;char pad5C[0xC];unsigned short collided;char pad6A[6];Unit*target;char pad78[0x28];int count;};struct StaticPath{char pad[0x10];Coord coord;};
 struct MissileData{char pad[0xC];short skill,level,total,pad12;float milliseconds;char pad18[0x18];int step;unsigned char triggered;};
 struct Unit{int type,classId;unsigned id;int mode;MissileData*data;char pad18[0x10];Seed seed;char pad30[8];union{Path*path;StaticPath*fixed;};char pad40[0x48];StatList*stats;char pad90[0x22];unsigned short sound;char padB4[4];Unit*soundTarget;char padC0[0x28];int ownerType,ownerId;char padF0[0x34];unsigned flags,flagsEx;int context;char pad130[0x28];Unit*next;char pad160[0x5D];unsigned char version;};
-struct Record_1400C5F30{char pad[0x3A];short sub;char pad3C[0xA];short hitSub;char pad48[0x10];short overlay;char pad5A[2];int param[5];int hitPar[12];char padA0[0xC];unsigned hitCalc;char padB0[0x20];unsigned hitFlags;unsigned short result;char padD6[0xF6];};
+struct Record_1400DD730{char pad[0x3A];short sub;char pad3C[0xA];short hitSub;char pad48[0x10];short overlay;char pad5A[2];int param[5];int hitPar[12];char padA0[0xC];unsigned hitCalc;char padB0[0x20];unsigned hitFlags;unsigned short result;char padD6[0xF6];};
 struct Skill{char pad[0x84];unsigned auraRange;char pad88[0x108];unsigned calc[4];char pad1A0[0x20];int lvlBase,lvlStep;};
-Record_1400C5F30* sub_00000001400C5F30(unsigned char,int); // 0x00000001400C5F30
-void* GetSkill(unsigned char,int); // 0x0000000140067390
+Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
+void* GetSkill(unsigned char,int); // 0x000000014006CD90
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
-Unit* Server(Game*,int,int); // 0x000000014032BC80
+Unit* Server(Game*,int,int); // 0x00000001403772D0
 // iblis: differs equivalent known gameplay game/unit prefixes and actualpointerresult/full3formals.
-int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x000000014028D240
+int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x00000001402C1610
 // iblis: differs equivalent actual ordinary ownerpointer andunsignedcalc bitrepresentation, fullfiveformals retained.
 inline unsigned ClassId(Unit*u){if(!u)return 0xFFFFFFFF;return u->classId;}
 // Non-original unsigned low32 ClassId representation preserves nullUINT_MAX conversion to actual intrecordindex.
@@ -46,7 +46,7 @@ struct IAllocator_415AEB00
     const IAllocator_415AEB00VTable* pVTable;
 };
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140B3AC60
+IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
 
 struct DamageCallbackObject
 {
@@ -54,7 +54,7 @@ struct DamageCallbackObject
 };
 
 struct Tagged14005F1C0;
-void sub_000000014005EF70(Tagged14005F1C0*); // 0x000000014005EF70
+void sub_000000014005F1C0(Tagged14005F1C0*); // 0x000000014005F1C0
 struct DamageCallbackStorage
 {
     union
@@ -80,7 +80,7 @@ struct DamageCallbackStorage
         if (auto* pObject = GetObject())
         {
             pObject->~DamageCallbackObject();
-            sub_000000014005EF70((Tagged14005F1C0*)this);
+            sub_000000014005F1C0((Tagged14005F1C0*)this);
         }
     }
 };
@@ -123,20 +123,20 @@ struct D2DamageStrc
 
 static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
 struct OptionalArea{void*begin;void*end;void*capacity;bool present;OptionalArea():present(false){}};
-void sub_0000000140397910(Game*, Unit*, Unit*, Unit*, D2DamageStrc*);   // 0x0000000140397910
-int ApplyArea(Game*,Unit*,int,int,int,D2DamageStrc*,int,const OptionalArea&); // 0x0000000140361C20
+void sub_00000001403EFEE0(Game*, Unit*, Unit*, Unit*, D2DamageStrc*);   // 0x00000001403EFEE0
+int ApplyArea(Game*,Unit*,int,int,int,D2DamageStrc*,int,const OptionalArea&); // 0x00000001403AD930
 // All directsourceknown ordinarymissile/fire/area roles; modernoptionalarea/full8args retained.
 inline int CastId(Unit*u){if(!u)return -1;return u->context;}
 inline void SetCastId(Unit*u,int value){if(u)u->context=value;}
 
-void sub_00000001403A23D0(Game* pGame, Unit* pUnit, int nMissile, int nRange, int nStep); // 0x00000001403A23D0
+void sub_00000001403FA980(Game* pGame, Unit* pUnit, int nMissile, int nRange, int nStep); // 0x00000001403FA980
 // iblis: differs the game and unit views of this unit
 
-// 2r-l39k: area hit (the 0x14039FEB0 shape) that then fans out sub-missiles through 0x1403A23D0.
-// 0x00000001403A25D0
-int sub_00000001403A25D0(Game*g,Unit*u,Unit*target)
+// 2r-l39k: area hit (the 0x1403F8460 shape) that then fans out sub-missiles through 0x1403FA980.
+// 0x00000001403FAB80
+int sub_00000001403FAB80(Game*g,Unit*u,Unit*target)
 {
-    const auto* row = sub_00000001400C5F30(g->version, (int)ClassId(u));
+    const auto* row = sub_00000001400DD730(g->version, (int)ClassId(u));
     if (!row)
         return 1;
     const int skill = SkillId(u);
@@ -157,7 +157,7 @@ int sub_00000001403A25D0(Game*g,Unit*u,Unit*target)
             range = 1;
     }
     D2DamageStrc damage = {};
-    sub_0000000140397910(g, nullptr, u, target, &damage);
+    sub_00000001403EFEE0(g, nullptr, u, target, &damage);
     damage.dwHitFlags |= row->hitFlags;
     damage.wResultFlags |= row->result;
     const int previous = CastId(owner);
@@ -175,7 +175,7 @@ int sub_00000001403A25D0(Game*g,Unit*u,Unit*target)
         int step = row->hitPar[1];
         if (step < 1)
             step = 1;
-        sub_00000001403A23D0(g, u, row->hitSub, value, step);
+        sub_00000001403FA980(g, u, row->hitSub, value, step);
     }
     return result;
 }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:37:17Z",
+  "released": "2026-12-24 08:48:40Z",
+  "reason": "EQUIVALENT; r8 and r9 swapped (owner and height)",
+  "compiles": 16,
+  "distance": 1007,
+  "last_problem": "sub_00000001402950C0: ours is 615 bytes, the original is 587",
+  "best": true
+ }
+]

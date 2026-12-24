@@ -40,8 +40,8 @@ inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
 
 // Puts a level at one of the eight places around the one it links to, on the next of them each time; the first is
 // rolled. 0 once every place has been tried.
-// 0x00000001402AE3E0
-int sub_00000001402AE3E0(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
+// 0x00000001402F61F0
+int sub_00000001402F61F0(void* pUnused, D2DrlgLevelLinkDataStrc* pLevelLinkData)
 {
     int nIteration = pLevelLinkData->nIteration;
     if (pLevelLinkData->nRand[1][nIteration] == -1)

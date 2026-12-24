@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:35:35",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "1 ACT5Q6_Callback08_MonsterKilled: ours is 1085 bytes, the original is 1198 with 4 LTCG dropped-argument setup(s) removed: ACT5Q6_Callback08_MonsterKilled: ours i",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 ACT5Q6_Callback08_MonsterKilled: ours is 1085 bytes, the original is 1198 with 4 LTCG dropped-argument setup(s) removed: ACT5Q6_Callback08_MonsterKilled: ours i"
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014105CF00",
+ "target": "Context_14105CF00::~Context_14105CF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_14105CF00, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator--, Ref_14105CF00::~Ref_14105CF00, Memory_14105CF00::~Memory_14105CF00, Buffer_14105CF00::~Buffer_14105CF00, Buffers_14105CF00::~Buffers_14105CF00, Items_14105CF00::~Items_14105CF00, Stream_14105CF00::~Stream_14105CF00, Part_14105CF00::~Part_14105CF00, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014105CF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "14bc38b01d5b827c52a59adc469bf7f927d531795524d1e099be807c92af9b88",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:47:15",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

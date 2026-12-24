@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 08:47:47",
+  "released": "2026-12-24 09:29:41",
   "compiles": 1,
   "distance": null,
   "last_problem": "0 sub_00000001407ACF60+0x85: import htons, but the original uses ws2_32.dll!#9 bodies not compared (no marker and not used by the target): VanishingLoop, Lock_140",

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:54:04Z",
+  "reason": "three of its callees are still open (0x1409B8910, 0x1409C44A0, 0x1409EB8D0)"
+ }
+]

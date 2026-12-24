@@ -49,40 +49,40 @@ struct Record_1401B7560
     char p00[0x190];
     int aCalc[4];                           // 0x190
 };
-Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
-struct Object_1401B5340;
-int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x000000014028D240
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
+Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+struct Object_1402019A0;
+int sub_00000001402C1610(unsigned char nVersion, Object_1402019A0* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x00000001402C1610
+D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140253420
+void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
 void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
+void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x0000000140336310
 // iblis: differs the same record under the type names this unit uses
-int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
+int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
 // iblis: differs the same record under the type names this unit uses
-void sub_00000001403F75D0(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x00000001403F75D0
+void sub_0000000140442C20(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140442C20
 // iblis: differs the same record under the type names this unit uses
-void sub_000000014032DCA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);   // 0x000000014032DCA0
+void sub_0000000140379390(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);   // 0x0000000140379390
 
-struct Tables_1403F79D0
+struct Tables_140443020
 {
     char p00[0x2D0];
     int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    Tables_1403F79D0* pDataTables;
+    Tables_140443020* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
-struct Record_140180910
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+struct Record_1401B75D0
 {
     char p00[0x12];
     unsigned char nStateFlags;              // 0x12
 };
-Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
-void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
+Record_1401B75D0* sub_00000001401B75D0(unsigned char nVersion, int nIndex);   // 0x00000001401B75D0
+void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 
-__forceinline Tables_1403F79D0* GetTables(unsigned char nVersion)
+__forceinline Tables_140443020* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
@@ -143,12 +143,12 @@ __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
                 const unsigned char nVersion = pUnit->tableIndex;
                 const unsigned long long nOffset = (GetTables(nVersion)->nStates + 31) / 32;
                 StateBits(pStats)[nIndex + nOffset] |= nMask;
-                Record_140180910* pRecord = sub_0000000140180910(nVersion, nState);
+                Record_1401B75D0* pRecord = sub_00000001401B75D0(nVersion, nState);
                 if (pRecord && (pRecord->nStateFlags & 2))
                     pUnit->secondaryFlags |= 8;
             }
         }
-        sub_0000000140262540(pUnit);
+        sub_00000001402AA2B0(pUnit);
     }
 }
 
@@ -177,17 +177,17 @@ inline D2StatListStrc* AddList(D2GameStrc* pGame, D2UnitStrc* pUnit, int nLength
 
 // A skill's do function: keeps the frame a monster may use it again, then gives the unit state 12 for 20 frames, or 7
 // more when it has the state already.
-// 0x00000001403F79D0
-int sub_00000001403F79D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
+// 0x0000000140443020
+int sub_0000000140443020(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    Record_1401B7560* pRecord = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
+    Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
     if (!pRecord)
         return 0;
     D2UsedSkillStrc* pUsed = GetUsedSkill(pUnit);
     D2_ASSERT(pUsed);
     if (pUnit->dwUnitType == 1)
     {
-        int nLength = sub_000000014028D240(pGame->nItemsTxtVersion, reinterpret_cast<Object_1401B5340*>(pUnit), pRecord->aCalc[1], nSkillId, nSkillLevel);
+        int nLength = sub_00000001402C1610(pGame->nItemsTxtVersion, reinterpret_cast<Object_1402019A0*>(pUnit), pRecord->aCalc[1], nSkillId, nSkillLevel);
         if (nLength < 1)
             nLength = 1;
         pUsed->nParam2 = pGame->frame + nLength;
@@ -202,7 +202,7 @@ int sub_00000001403F79D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         Event(pGame, pUnit, 12, nFrame + 20, nullptr, 0, 0, 0);
         Merge(pUnit, pNew, 1);
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pNew, 350, nSkillId, 0);
-        sub_0000000140255AD0(pNew, sub_00000001403F75D0);
+        sub_0000000140255AD0(pNew, sub_0000000140442C20);
         pNew->nStateId = 12;
         EnableState(pUnit, 12);
         return 1;
@@ -210,6 +210,6 @@ int sub_00000001403F79D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         const int nExpiry = pGame->frame + 7;
         SetExpiry(pList, nExpiry);
         Event(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
-        sub_000000014032DCA0(pGame, pUnit, 8);
+        sub_0000000140379390(pGame, pUnit, 8);
         return 1;
 }

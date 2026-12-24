@@ -58,17 +58,17 @@ struct D2SeedStrc
     unsigned int nHighSeed;                 // 0x04
 };
 struct StatList;
-struct AiControl_14040FEA0
+struct AiControl_14045B670
 {
     char p00[0x60];
     D2GameStrc* pGame;                      // 0x60
     int nOwnerId;                           // 0x68
     int nOwnerType;                         // 0x6C
 };
-struct MonsterData_14040FEA0
+struct MonsterData_14045B670
 {
     char p00[0x38];
-    AiControl_14040FEA0* pAiControl;        // 0x38
+    AiControl_14045B670* pAiControl;        // 0x38
     char p40[8];
     int nValue;                             // 0x48
     int nKind;                              // 0x4C
@@ -79,7 +79,7 @@ struct D2UnitStrc
     int dwClassId;                          // 0x004
     int dwUnitId;                           // 0x008
     int mode;                               // 0x00C
-    MonsterData_14040FEA0* pMonsterData;    // 0x010
+    MonsterData_14045B670* pMonsterData;    // 0x010
     char p18[0x10];
     D2SeedStrc pSeed;                       // 0x028
     char p30[0x58];
@@ -96,9 +96,9 @@ struct D2UnitStrc
     char p150[0x6D];
     unsigned char nTableIndex;              // 0x1BD
 };
-void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
-void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x00000001403EABE0
-D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
+void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
+void sub_0000000140436870(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x0000000140436870
+D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0
 
 struct D2CurseArgStrc
 {
@@ -122,7 +122,7 @@ struct D2ItemStatCostTxt
     char p00[5];
     unsigned char nFlags;                   // 0x05
 };
-D2ItemStatCostTxt* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
+D2ItemStatCostTxt* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
 
 struct D2CurseStrc
 {
@@ -136,16 +136,16 @@ struct D2CurseStrc
     int nState;                             // 0x24
     void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
 };
-StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140363230
-int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
-int sub_000000014020BB00(StatList* pStatList, int nKey, D2ItemStatCostTxt* pRecord);   // 0x000000014020BB00
-void sub_000000014036AFD0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x000000014036AFD0
+StatList* ApplyState(D2CurseStrc* pCurse);   // 0x00000001403AEF40
+int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
+int sub_0000000140250EA0(StatList* pStatList, int nKey, D2ItemStatCostTxt* pRecord);   // 0x0000000140250EA0
+void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x00000001403B6D00
 
 inline unsigned char GetVersion(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->nTableIndex; }
 inline int GetStatOr(unsigned char nVersion, StatList* pStatList, int nStat, int nDefault)
 {
-    if (D2ItemStatCostTxt* pRecord = sub_00000001400DD5D0(nVersion, nStat))
-        if (const int nValue = sub_000000014020BB00(pStatList, nStat << 16, pRecord))
+    if (D2ItemStatCostTxt* pRecord = sub_00000001400F94C0(nVersion, nStat))
+        if (const int nValue = sub_0000000140250EA0(pStatList, nStat << 16, pRecord))
             return nValue;
     return nDefault;
 }
@@ -155,7 +155,7 @@ inline D2UnitStrc* GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return nullptr;
     if (!(pUnit->secondaryFlags & 0x400))
         return nullptr;
-    return sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
+    return sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 inline D2UnitStrc* GetCaster(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
@@ -170,7 +170,7 @@ inline D2UnitStrc* GetOwner2(D2CurseArgStrc* pArgs, D2UnitStrc* pUnit)
         return nullptr;
     if (!(pUnit->secondaryFlags & 0x400))
         return nullptr;
-    return sub_000000014032BC80(pArgs->pGame, pUnit->nOwnerType, pUnit->nOwnerId);
+    return sub_00000001403772D0(pArgs->pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
 {
@@ -179,20 +179,20 @@ inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
         return GetOwner2(pArgs, pUnit);
     return pUnit;
 }
-void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
-void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x00000001403EABE0
+void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
+void sub_0000000140436870(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x0000000140436870
 
 inline int GetStat(unsigned char nVersion, StatList* pStatList, int nStat, int nLayer)
 {
-    D2ItemStatCostTxt* pRecord = sub_00000001400DD5D0(nVersion, nStat);
+    D2ItemStatCostTxt* pRecord = sub_00000001400F94C0(nVersion, nStat);
     if (!pRecord)
         return 0;
-    return sub_000000014020BB00(pStatList, (nStat << 16) + nLayer, pRecord);
+    return sub_0000000140250EA0(pStatList, (nStat << 16) + nLayer, pRecord);
 }
 
 typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
-void sub_000000014041B5C0(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x000000014041B5C0
-StatList* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
+void sub_0000000140466D20(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
+StatList* sub_0000000140254A60(D2UnitStrc* pUnit, int nState);   // 0x0000000140254A60
 struct D2LinkedCurseStrc
 {
     int n00;                                // 0x00
@@ -206,8 +206,8 @@ inline unsigned int IdOf(D2UnitStrc* pUnit) { if (!pUnit) return -1; return pUni
 inline unsigned int GetOwnerGuidU(D2UnitStrc* pUnit) { unsigned int n = -1; if (pUnit) n = pUnit->dwOwnerGUID; return n; }
 
 // Puts a skill's target state on one unit for another, and writes each of the two into the other's state list.
-// 0x000000014040AF10
-void sub_000000014040AF10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, const D2LinkedCurseStrc* pArgs)
+// 0x0000000140456710
+void sub_0000000140456710(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, const D2LinkedCurseStrc* pArgs)
 {
     D2CurseStrc tCurse = {};
     tCurse.pUnit = pUnit;
@@ -225,11 +225,11 @@ void sub_000000014040AF10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTar
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 350, pArgs->nSkillId, 0);
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 351, pArgs->nSkillLevel, 0);
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 202, nGuid, 0);
-        sub_000000014041B5C0(pUnit, pStatList, pArgs->pSkillsTxtRecord, pArgs->nSkillId, pArgs->nSkillLevel);
-        sub_000000014036AFD0(pGame, pTarget, pArgs->nSkillId, pArgs->nSkillLevel, nGuid, nGuid, pArgs->pSkillsTxtRecord->wAuraState, nullptr, pArgs->pSkillsTxtRecord->wAuraEvent, pArgs->pSkillsTxtRecord->wAuraEventFunc, pArgs->nSkillLevel);
+        sub_0000000140466D20(pUnit, pStatList, pArgs->pSkillsTxtRecord, pArgs->nSkillId, pArgs->nSkillLevel);
+        sub_00000001403B6D00(pGame, pTarget, pArgs->nSkillId, pArgs->nSkillLevel, nGuid, nGuid, pArgs->pSkillsTxtRecord->wAuraState, nullptr, pArgs->pSkillsTxtRecord->wAuraEvent, pArgs->pSkillsTxtRecord->wAuraEventFunc, pArgs->nSkillLevel);
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 353, TypeOf(pUnit), 0);
         STATLIST_SetStatValue(pGame->nItemsTxtVersion, pStatList, 354, IdOf(pUnit), 0);
-        StatList* pSourceList = sub_000000014020EC20(pUnit, pArgs->pSkillsTxtRecord->wAuraState);
+        StatList* pSourceList = sub_0000000140254A60(pUnit, pArgs->pSkillsTxtRecord->wAuraState);
         if (pSourceList)
         {
             unsigned short nCount = static_cast<unsigned short>(GetStat(GetVersion(pUnit), pSourceList, 84, 0));

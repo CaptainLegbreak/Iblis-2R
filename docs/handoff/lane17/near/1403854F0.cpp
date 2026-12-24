@@ -49,16 +49,16 @@ struct D2UnitStrc
     char pE0[0x78];
     D2UnitStrc* pListNext;                  // 0x158
 };
-unsigned short PartyId(void* pUnkD8, D2UnitStrc* pUnit);   // 0x00000001403330E0
-void sub_0000000140311970(D2ClientStrc* pClient, D2UnitStrc* pUnit);   // 0x0000000140311970
-void sub_0000000140319B20(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140319B20
-void sub_00000001402EC000(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pfn, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
-static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
+unsigned short PartyId(void* pUnkD8, D2UnitStrc* pUnit);   // 0x000000014037E960
+void sub_000000014035CBC0(D2ClientStrc* pClient, D2UnitStrc* pUnit);   // 0x000000014035CBC0
+void sub_0000000140364EA0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140364EA0
+void sub_0000000140336310(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pfn, int nArg6, int nArg7, int nArg8);   // 0x0000000140336310
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
 // The verified bucket lookup, kept here so the compiler sees which registers it leaves alone, as the original's
 // whole-program build did.
-// 0x000000014032BC10
-static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
+// 0x0000000140377260
+static D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
     switch (nUnitType)
     {
@@ -79,7 +79,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nUnitType, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
-    D2UnitStrc** ppList = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
     if (!ppList)
         return nullptr;
     for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
@@ -119,7 +119,7 @@ inline void ForEach(D2GameStrc* pGame, unsigned short nPartyId, D2UnitStrc* pPla
         {
             D2UnitStrc* pMember = FindUnit(pGame, 0, p->nUnitId);
             if (pMember && pMember != pPlayer)
-                sub_0000000140311970(pClient, pMember);
+                sub_000000014035CBC0(pClient, pMember);
         }
 }
 inline void SendParty(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc* pPlayer)
@@ -135,13 +135,13 @@ inline void SendParty2(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2ClientStrc* pCl
         ForEach(pGame, nPartyId, pPlayer, pClient);
 }
 
-// 0x0000000140339C80
-void sub_0000000140339C80(D2GameStrc* pGame, D2UnitStrc* pPlayer)
+// 0x00000001403854F0
+void sub_00000001403854F0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
     D2ClientStrc* pClient = GetClient(pPlayer);
     const unsigned short nPartyId = GetPartyId(pPlayer);
     if (nPartyId != 0xFFFF)
         ForEach(pGame, nPartyId, pPlayer, pClient);
-    sub_0000000140319B20(pGame, pPlayer);
-    sub_00000001402EC000(pGame, pPlayer, 11, pGame->nFrame + 30, nullptr, 0, 0, 0);
+    sub_0000000140364EA0(pGame, pPlayer);
+    sub_0000000140336310(pGame, pPlayer, 11, pGame->nFrame + 30, nullptr, 0, 0, 0);
 }

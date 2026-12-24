@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A1210",
+ "target": "sub_00000001403A1210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Packet_140313310::Packet_140313310, UNITS_GetCastId, UNITS_GetUnitId, UNITS_GetUnitType, MISSILE_GetSkill, <lambda_6927e41f3bb9ef25d55ec6a178e9e71d>::<lambda_6927e41f3bb9ef25d55ec6a178e9e71d>"
+ ],
+ "functions_verified": [
+  "0x00000001403A1210"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x26d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9de8ad65b5e5a990218aef54f68b038da38be5d072e6aa082aae1c25213704be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 09:04:19",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:00:04Z",
+   "released": "2026-12-23 22:07:23Z",
+   "reason": "logic right; ours copies the captured parameters (rdx, r9, arg5) to new locals where the original takes the addresses of their home/stack slots; see NOTES",
+   "compiles": 7,
+   "distance": 1014,
+   "last_problem": "sub_00000001403A1210: ours is 630 bytes, the original is 644",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}
