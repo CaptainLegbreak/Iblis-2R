@@ -1,5 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-18 18:53:20
-
-Identity: unique anchored srvhit-table slot15, full primary MissMode.cpp1506 and verified93847unpaired45E460. Whole hit-submissile46/owner/coords/skill/level/cast/create flow matches; known ordinary direct dependencies only. Actual record152B, no extra fields/padding.
-Seven bounded meaningful source probes, all scratch: nestedSkill/combinedLevel446/native456; qualified existing Level-data read462; both nested441; both literal combined461; combinedSkill/nestedLevel458; full literal93847 coordinate locals (Y initialized0 beforeX)459; same coordinate locals+nestedSkill444. No exact. Closest length458 is NOT isolated2byte difference: native uses ECX sharedzero, EDX Xswitch and RDX path; near uses EDX zero/ECX Xswitch/RCX path, and Skill/Level shared-kind/null-data CFG differs. Native stores Skill zero before second data-pointer reload; early CSE either deletes it or duplicates kind checks. Explicit qualified read unsuccessful, no volatile stores or fake uses. Actual original/getter variants preserved privately; stock best retained independently.
