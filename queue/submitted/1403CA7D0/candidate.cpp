@@ -41,9 +41,13 @@ struct D2QuestEventStrc
 
 D2BitBufferStrc* sub_00000001402C4E80(Game* pGame, D2UnitStrc* pUnit);   // 0x00000001402C4E80
 // iblis: differs the verified tree names the game struct both Game and D2GameStrc; this unit uses Game (LogQuest's prototype)
-void DeleteItem(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
-void LogQuest(Game* pGame, const char* szMessage, int nArg2, int nArg3);   // 0x000000014031BB80
-extern int questDebug;   // 0x0000000141D70684
+void QUESTS_DeleteItemEx(Game* pGame, D2UnitStrc* pUnit, uint32_t dwCode, D2QuestEventStrc* pEvent);   // 0x000000014031BC90
+// iblis: differs the same object, seen through the types this unit names
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
 
 inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -82,7 +86,7 @@ void ACT1Q3_SetRewardGranted(Game* pGame, D2UnitStrc* pUnit)
 
     D2QuestEventStrc tEvent;
     tEvent.unk0x01 = 0;
-    DeleteItem(pGame, pUnit, ' mdh', &tEvent);
+    QUESTS_DeleteItemEx(pGame, pUnit, ' mdh', &tEvent);
 
     D2_ASSERT(pQuestFlags);
 
@@ -94,16 +98,7 @@ void ACT1Q3_SetRewardGranted(Game* pGame, D2UnitStrc* pUnit)
         D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 3);
         D2_ASSERT(pQuestData);
 
-        // The store sits between the questDebug compare and its branch in the original: written in both arms, the
-        // compiler hoists it there (one store before the if puts it ahead of the compare).
-        if ((*(int32_t*)&questDebug))
-        {
-            pQuestData->bActive = 0;
-            LogQuest(pGame, "deactivated tools of trade", 0x1A, 4);
-        }
-        else
-        {
-            pQuestData->bActive = 0;
-        }
+        pQuestData->bActive = 0;
+        QUESTS_StateDebug(reinterpret_cast<QuestGame_14031BB80*>(pGame), "deactivated tools of trade");
     }
 }
