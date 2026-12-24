@@ -1,8 +1,6 @@
 // iblis: std:c++17
 #include <new>
 #include <xmmintrin.h>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -50,6 +48,7 @@ public:
     }
 };
 
+
 template <class T> struct SharedRef
 {
     T* pObject;            // 0x00
@@ -69,12 +68,8 @@ template <class T> struct SharedRef
     }
     ~SharedRef()
     {
-        RefCount* const pCount = pRefCount;
-        if (pCount != nullptr)
-        {
-            if (pObject) { _ReadWriteBarrier(); }   // non-original, no code: one more use of the reference picks its register
-            pCount->Release();
-        }
+        if (pRefCount)
+            pRefCount->Release();
     }
     void Swap(SharedRef& o)
     {
