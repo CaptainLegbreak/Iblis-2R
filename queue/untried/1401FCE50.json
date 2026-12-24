@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "time": "2026-12-24 05:24:28Z",
+  "reason": "Fullsource/currentsafetyHOLD: new8zeroed-result array postprocessing unconditionally writes through Type3/Data getter ornull; no supported factory postcondition proves every nonnull resultvalidData3. Exact132740 onlyopaque1316E0wrapper; no assumed invariant or candidate/compile. SeeNOTES."
+ }
+]
