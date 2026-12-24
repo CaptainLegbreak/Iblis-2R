@@ -27,9 +27,9 @@ struct D2MonUModTxt
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1468];
-    D2MonUModTxt* pMonUModTxt;              // 0x1468
-    unsigned long long nMonUModTxtRecordCount; // 0x1470
+    char unk0x0000[0x1448];
+    D2MonUModTxt* pMonUModTxt;              // 0x1448
+    unsigned long long nMonUModTxtRecordCount; // 0x1450
 };
 struct D2DataTablesSlotStrc
 {
@@ -38,18 +38,46 @@ struct D2DataTablesSlotStrc
 };
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    int aHeader[8];                         // 0x00
+    Style_140377340 tStyle;                 // 0x20
+    int aRest[2];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x58];
+    union
+    {
+        Block_140377340 tBlock;             // 0x58
+        struct { char unk0x58[0x18]; unsigned char nFlags; };   // 0x70
+    };
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 
 // The hash map from a modifier's id to what is added to its pick weight.
 struct Node_1403D7030
 {
     Node_1403D7030* pNext;                  // 0x00
-    unsigned char nKey;                     // 0x08
-    char unk0x09[3];
+    int nKey;                               // 0x08
     int nValue;                             // 0x0C
 };
 struct Map_1403D7030
@@ -67,7 +95,7 @@ struct Map_1403D7030
         return k;
     }
 
-    Node_1403D7030* Find(const unsigned char& nKey) const
+    Node_1403D7030* Find(const int& nKey) const
     {
         if (!pBuckets)
             return nullptr;
@@ -87,56 +115,24 @@ extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
 int sub_00000001403D6A20(D2UnitStrc* pUnit, const D2MonUModTxt* pRecord, int bIgnoreLevel);   // 0x00000001403D6A20
 
-struct Block_140377340
-{
-    char aHeader[0x14];      // 0x00
-    Style_140377340 tStyle;  // 0x14
-    char aRest[0x3C - 0x1C]; // 0x1C (0x3C bytes in all)
-};
 
-struct Data_140377340
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    char pad0[0x30];
-    unsigned char nFlags;    // 0x30
-    char pad31[0x78 - 0x31];
-    Block_140377340 tBlock;  // 0x78
-};
-
-struct Unit_140377340
-{
-    int nType;               // 0x00
-    char pad4[0x10 - 4];
-    Data_140377340* pData;   // 0x10
-};
-
-struct Defaults_140377340
-{
-    char pad0[0x101];
-    unsigned char nThird;    // 0x101
-    char pad102[0x104 - 0x102];
-    unsigned char nFirst;    // 0x104
-    char pad105;
-    unsigned char nSecond;   // 0x106
-    char pad107;
-    int nValue;              // 0x108
-};
-
-// The style for a unit, with its body because the caller uses the registers it leaves alone: a type-1 unit whose data has
-// flag 4 set uses its own, everything else the defaults.
-// 0x0000000140377340
-static __declspec(noinline) Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnitArg)
-{
-    Defaults_140377340* pDefaults = (Defaults_140377340*)pGame;
-    Unit_140377340* pUnit = (Unit_140377340*)pUnitArg;
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
-    tStyle.nThird = pDefaults->nThird;
     tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
     tStyle.nValue = pDefaults->nValue;
-    if (pUnit && pUnit->nType == 1 && pUnit->pData && (pUnit->pData->nFlags & 4))
+    if (pUnit && pUnit->dwUnitType == 1)
     {
-        Block_140377340 tBlock = pUnit->pData->tBlock;
-        return tBlock.tStyle;
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
     }
     return tStyle;
 }
@@ -184,11 +180,11 @@ inline D2SeedStrc* UNITS_GetSeed(D2UnitStrc* pUnit)
 // Picks a random modifier for a champion: the weight of each allowed one is its pick weight for the difficulty plus what
 // the map adds for it. Returns 0 when nothing can be picked.
 // 0x00000001403D7030
-unsigned char sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const Map_1403D7030* pBonus)
+int sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const Map_1403D7030* pBonus)
 {
     if (!pGame)
         return 0;
-    const Style_140377340 tStyle = sub_0000000140377340(pGame, pUnit);
+    const Style_140377340 tStyle = GetStyle(pGame, pUnit);
     const unsigned char nDifficulty = tStyle.nFirst;
     if (nDifficulty >= 3)
         return 0;
@@ -206,7 +202,7 @@ unsigned char sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const M
     {
         if (!pRecord->bChampion)
             continue;
-        const unsigned char nUMod = static_cast<unsigned char>(i);
+        const int nUMod = i;
         int nWeight = pRecord->nPick[nDifficulty];
         const Node_1403D7030* pNode = pBonus->Find(nUMod);
         if (pNode)
@@ -225,7 +221,7 @@ unsigned char sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const M
     for (int i = 0; i < nChoices; ++i)
     {
         if (nRoll < aChoices[i].nWeight)
-            return static_cast<unsigned char>(aChoices[i].nUMod);
+            return aChoices[i].nUMod;
         nRoll -= aChoices[i].nWeight;
     }
     return 0;
