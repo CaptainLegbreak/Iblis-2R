@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:04:08Z",
+  "released": "2026-12-24 01:46:57Z",
+  "reason": "Right length; registers differ because the link knew the callee 0x14137A340 (parameters read late from the stack, so they are integers or handles, not pointers). Blocked on the body of 0x14137A340: its best source in queue/attempted has two neighbouring instructions swapped. Define it in this unit with internal linkage once it matches.",
+  "compiles": 9,
+  "distance": 1050,
+  "last_problem": "Registry_141314AE0::sub_0000000141314AE0+0x38: g_pAllocator is marked 0x141f2e780 but the original uses 0x102cdae29. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo",
+  "best": true
+ }
+]
