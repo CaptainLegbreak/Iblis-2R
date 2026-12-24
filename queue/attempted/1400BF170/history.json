@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:29:01Z",
+  "released": "2026-12-24 01:34:02Z",
+  "reason": "Firstcomplete ItemAnim2480 source; threebodies1388to2492to2476normalized, finalexact130frame but41RNG/arg/tableidx groups. Readonlyequiv refusesrealatomic source, no workaround",
+  "compiles": 3,
+  "distance": 1076,
+  "last_problem": "sub_00000001400BF170: ours is 2556 bytes, the original is 2480",
+  "best": true
+ }
+]
