@@ -1,3 +1,4 @@
+#include "D2Assert.h"
 #include <cstdint>
 
 struct Unit {
@@ -24,9 +25,8 @@ int sub_000000014022D1B0(Unit* item)
     if (!item || item->type != 4)
         return 0;
     D2ItemsTxt* record = ((D2ItemsTxt*)sub_0000000140214DE0(item->tableIndex, item->classId));
-    int type = -1;
-    if (record)
-        type = record->itemType;
+    D2_ASSERT(record);
+    int type = record->itemType;
     ItemTypeRecord* data = sub_0000000140226B90(item->tableIndex, type);
     if (data)
         return data->field_20 < 8;

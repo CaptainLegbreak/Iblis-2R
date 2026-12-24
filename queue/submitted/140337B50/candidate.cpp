@@ -101,11 +101,9 @@ __declspec(noalias) bool sub_00000001402D8700(D2UnitStrc* pUnit, void* pArg2, It
 struct D2DataTablesStrc
 {
     char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
 };
 struct D2DataTablesSlotStrc
 {
-    D2DataTablesStrc* pTables;              // 0x00
     void* pUnused;                          // 0x08
 };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
@@ -142,7 +140,7 @@ struct ItemTypeRecord
 ItemTypeRecord* sub_0000000140226B90(unsigned char nVersion, int nId);   // 0x0000000140226B90
 int IsA(D2UnitStrc* pItem, int wType);   // 0x000000014022CD00
 // iblis: differs the same object under the type this unit uses
-void sub_00000001402D45A0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x00000001402D45A0
+void ITEMMODE_BreakItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pItem);   // 0x00000001402D45A0
 D2UnitStrc* sub_00000001402416D0(Inventory_140240250* pInventory, int wType, D2UnitStrc* pAfter);   // 0x00000001402416D0
 void sub_00000001402E4020(D2GameStrc* pGame, D2UnitStrc* pItem);   // 0x00000001402E4020
 D2PathPointStrc sub_0000000140237840(D2UnitStrc* pUnit);   // 0x0000000140237840
@@ -263,9 +261,8 @@ __forceinline int ITEMS_GetItemType(D2UnitStrc* pItem)
     if (pItem->dwUnitType != 4)
         return 0;
     Record_140214DE0* pRecord = ITEMS_GetRecord(pItem);
-    int nType = -1;
-    if (pRecord)
-        nType = pRecord->wType;
+    D2_ASSERT(pRecord);
+    int nType = pRecord->wType;
     return nType;
 }
 
@@ -399,7 +396,7 @@ void sub_0000000140337B50(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pI
     {
         if (ITEMS_CheckItemFlag(pItem, 0x100))
             return;
-        sub_00000001402D45A0(pGame, pPlayer, pItem);
+        ITEMMODE_BreakItem(pGame, pPlayer, pItem);
         return;
     }
 

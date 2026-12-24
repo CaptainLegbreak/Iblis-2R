@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014022D1B0",
+ "target": "sub_000000014022D1B0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014022D1B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x61",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c38ac34fea76c7e21c2be8e6ab4997b2b9a823924fbf8abb497b8bbc1f810b96",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:47:15",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "Codex",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014022D1B0: ours is 94 bytes, the original is 120",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014022D1B0: ours is 94 bytes, the original is 120"
+  }
+ ]
+}

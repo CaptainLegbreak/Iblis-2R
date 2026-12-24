@@ -1,4 +1,5 @@
 // Iblis-Codex: SKILLS_IsItemAllowedForSkill (Source/D2Common/SKILLS/Skills.cpp).
+#include "D2Assert.h"
 #include <stdint.h>
 
 struct Record_140214DE0
@@ -40,7 +41,7 @@ struct SkillRecord
     short nEType[2][2];                     // 0x44
 };
 
-int IsA(void* pItem, int nType);   // 0x000000014022CD00
+int ITEMSIsA(void* pItem, int nType);   // 0x000000014022CD00
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140214DE0
 ItemTypeRecord* sub_0000000140226B90(uint8_t nVersion, int nId);   // 0x0000000140226B90
 int STATLIST_UnitGetItemStatOrSkillStatValue(D2UnitStrc* unit, int stat, unsigned short layer);   // 0x000000014020E7C0
@@ -55,9 +56,8 @@ __forceinline int ITEMS_GetAmmoType(Unit* pItem)
     if (!pItem || pItem->type != 4)
         return 0;
     Record_140214DE0* const pRecord = sub_0000000140214DE0(pItem->tableIndex, pItem->classId);
-    int nType = -1;
-    if (pRecord)
-        nType = pRecord->wType;
+    D2_ASSERT(pRecord);
+    int nType = pRecord->wType;
     ItemTypeRecord* const pType = sub_0000000140226B90(pItem->tableIndex, nType);
     return pType ? pType->field_0C : 0;
 }
@@ -92,9 +92,9 @@ int sub_0000000140249720(Unit* pItem, Unit* pUnit, SkillRecord* pSkill, int nTyp
         if (pSkill->nEType[nType][0] <= 0 && pSkill->nIType[nType][0] <= 0)
             return 1;
         if ((pSkill->nIType[0][0] == 0x2D || pSkill->nIType[0][0] == 0x2E || pSkill->nIType[0][0] == 0x44)
-            && pSkill->nIType[1][0] <= 0 && !IsA(nullptr, 0x2D) && !IsA(pUnit, 0x2D))
+            && pSkill->nIType[1][0] <= 0 && !ITEMSIsA(nullptr, 0x2D) && !ITEMSIsA(pUnit, 0x2D))
             return 1;
-        if (pSkill->nIType[0][0] == 0x44 && pSkill->nIType[1][0] <= 0 && !IsA(nullptr, 0x2D) && !IsA(pUnit, 0x2D))
+        if (pSkill->nIType[0][0] == 0x44 && pSkill->nIType[1][0] <= 0 && !ITEMSIsA(nullptr, 0x2D) && !ITEMSIsA(pUnit, 0x2D))
             return 1;
         return 0;
     }
@@ -105,7 +105,7 @@ int sub_0000000140249720(Unit* pItem, Unit* pUnit, SkillRecord* pSkill, int nTyp
     {
         if (*pEType <= 0)
             break;
-        if (IsA(pItem, *pEType))
+        if (ITEMSIsA(pItem, *pEType))
             return 0;
     }
     i = 0;
@@ -115,7 +115,7 @@ int sub_0000000140249720(Unit* pItem, Unit* pUnit, SkillRecord* pSkill, int nTyp
     {
         if (*pIType <= 0)
             return i == 0;
-        if (IsA(pItem, *pIType))
+        if (ITEMSIsA(pItem, *pIType))
         {
             if (ITEMS_CheckItemFlag(pItem, 0x4000) || ITEMS_CheckItemFlag(pItem, 0x100))
                 {
@@ -129,7 +129,7 @@ int sub_0000000140249720(Unit* pItem, Unit* pUnit, SkillRecord* pSkill, int nTyp
                     return 1;
                 if (!pSkill->id && STATLIST_UnitGetItemStatOrSkillStatValue(Cast(pItem), 0x9D, 0))
                     return 1;
-                if (!pUnit || !IsA(pUnit, sub_00000001402273E0(pItem)))
+                if (!pUnit || !ITEMSIsA(pUnit, sub_00000001402273E0(pItem)))
                     return 0;
                 if (!pSkill->id && STATLIST_UnitGetItemStatOrSkillStatValue(Cast(pUnit), 0x9D, 0))
                     return 1;
