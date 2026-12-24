@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:46:54Z",
+  "released": "2026-12-24 04:52:49Z",
+  "reason": "Complete extractedItems1536..1695 basecomponent, exact32B680wrapper provesqualitytail separate; currentactual3dataset/item/drop slots independentlymatched1D3670. All13asserts andfullhelpers preserved. Two fullbodies2018normalized/native2200, definedDWORDnegation inert; equivrefusesjumpdata. Archived,noEQUAL.",
+  "compiles": 2,
+  "distance": 1091,
+  "last_problem": "InitItemBaseStats: ours is 2109 bytes, the original is 2200",
+  "best": true
+ }
+]
