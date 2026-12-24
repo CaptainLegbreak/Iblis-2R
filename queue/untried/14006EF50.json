@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-24 02:45:01Z",
   "reason": "Arxan woven in: junk bytes at 0x14006F010..0x14006F055 inside the room lookup (decoded pointer path), probably belongs in build/protected.json"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-24 04:01:04Z",
+  "reason": "protected: junk code of the protection sits in the middle of it (0x14006F010-0x14006F050), like the other protected functions"
  }
 ]
