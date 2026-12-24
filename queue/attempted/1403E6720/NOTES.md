@@ -1,0 +1,7 @@
+
+## 2r-mkh0 (esk), 2026-12-24 03:57:31Z
+
+# Door operation
+Complete ObjMode.cpp1338..1382 +Units846 coordinate source/D2Path.h realStaticPath Coord union +Collisn988/997 boundingBox/CheckSize +SUnit607 sound wrapper. All direct API roles known; Key31D990 remains opaque2slots, no sender/unknown child body. Full original2callback inputs retained (second unused incurrent).
+Currentlocal adaptations preserved: signed64 cooldown via actualGetTickCount64 import and Unit.lastTick138; onlymodes0/2/6 active; cooldown/unknownmode return0; oldmode5 and explicitopeningFreeCollisionPath operation absentretail. Keyfailure actualsound23 with ushortB2/ownerB8/Refresh+flags400. Closingfullrectangle/pixel tests8180 and8000, actualCachedSize getters178..184, mode0block-path and timestamp/assert inventory preserved. No guessed parameter slots, qualifiers/barriers or extra checks. All THREE currentretailasserts retained; no classic-only cache assertion added.
+Firstcompleteprimary-coordinate source1027raw/1006normalized/native987. ONE source-type probe copies real StaticPath.coords value as whole8B object, validfullD2Path union header, worsens1061raw/1040normalized. Both physical source snapshots preserved: candidate.cpp/best.cpp firstpreferred, probe-coord-value1040.cpp second. Restoredpreferredfirst source without redundant compile. No EQUAL/equivalence or nearbyte claim. All helper bodies markedunused bystockstatus may be inlined; no standaloneparity/clobberclaim. No table extraction, protection/network implementation or tool/optimization changes.
