@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140810040",
+ "target": "sub_0000000140810040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_140810040::Data, Release, Value_140810040::operator==, Enum_140810040::FindName, Enum_140810040::FindValue"
+ ],
+ "functions_verified": [
+  "0x0000000140810040"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcc",
+   "callee": "0x0000000140817EA0",
+   "name": "sub_0000000140817EA0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "855e1129149b69ecadb232236ea0e45fc4207202a1e29d3a969e2cf57c43ab32",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:59:59",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
