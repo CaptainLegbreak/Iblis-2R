@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413349A0",
+ "target": "Items_1413349A0::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, GetAllocator, Vector_1413349A0::Allocate, Vector_1413349A0::MoveRange, Vector_1413349A0::Reallocate, Vector_1413349A0::Reserve, Vector_1413349A0::PushBack, Counts_1413349A0::Counts_1413349A0, Counts_1413349A0::Release, Take, List_1413349A0::List_1413349A0, Names_1413349A0::Names_1413349A0, Group_1413349A0::Group_1413349A0, Texts_1413349A0::Texts_1413349A0, Item_1413349A0::Item_1413349A0, Item_1413349A0::~Item_1413349A0, CountedItem_1413349A0::CountedItem_1413349A0, MakeItem, UItem_1413349A0::?$SharedRef::?$SharedRef, UItem_1413349A0::?$SharedRef::?$SharedRef, UItem_1413349A0::?$SharedRef::~?$SharedRef, UItem_1413349A0::?$SharedRef::operator=, Pair_1413349A0::Pair_1413349A0, CompareText, FindLink, ItemMap_1413349A0::Insert, ItemMap_1413349A0::operator[], Scratch::Scratch, Scratch::~Scratch, EntryIterator::EntryIterator, EntryIterator::operator*, EntryIterator::operator++, EntryIterator::operator!=, Info_1413349A0::begin, Info_1413349A0::end"
+ ],
+ "functions_verified": [
+  "0x00000001413349A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a8bebe2e238902057f9a253e352f6e4f449dae0f2d6cc4244c2dc5c4515a088f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:45:33",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
