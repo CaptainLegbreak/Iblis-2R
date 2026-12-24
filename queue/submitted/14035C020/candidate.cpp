@@ -1,3 +1,4 @@
+#include <cstring>
 // 0x000000014035C020  send packet 0x21 (a unit's skill level) to the unit's client, or its owner's client for a monster
 #include "D2Assert.h"
 
@@ -72,6 +73,7 @@ void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 #pragma pack(push, 1)
 struct Packet0x21_14035C020
 {
+    void SetUnitType(int n) { nUnitType = (unsigned char)n; }
     unsigned char nHeader;                  // 0x00
     unsigned char nUnitType;                // 0x01
     unsigned char nFlag;                    // 0x02
@@ -85,9 +87,28 @@ struct Packet0x21_14035C020
 
 struct ClientId_14035C020 { int nClientId; };
 
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
+struct Sel { int t; int id; };
+inline void SetByte(unsigned char& b, const int& n) { b = (unsigned char)n; }
+inline int GetSwitch(D2UnitStrc* p) { switch (p->dwUnitType) { case 0: return 0; case 1: return 1; case 2: return 2; case 3: return 3; case 4: return 4; case 5: return 5; } return p->dwUnitType; }
+inline int GetUnitType(D2UnitStrc* pUnit)
+{
+    return pUnit ? pUnit->dwUnitType : 6;
+}
+
 // 0x000000014035C020
 void sub_000000014035C020(Target_14035EB80* pClient, D2UnitStrc* pUnit, unsigned short nSkillId, unsigned char nBaseLevel, unsigned char nFlag)
 {
+    ParamHold<unsigned short> t_nSkillId(nSkillId);
     if (!pUnit)
         return;
     if (!pClient)
@@ -105,18 +126,20 @@ void sub_000000014035C020(Target_14035EB80* pClient, D2UnitStrc* pUnit, unsigned
             return;
     }
     Packet0x21_14035C020 tPacket;
-    tPacket.nUnitType = (unsigned char)pUnit->dwUnitType;
+    unsigned int nType = pUnit->dwUnitType;
+    unsigned int& r = nType;
+    tPacket.nUnitType = (unsigned char)r;
     tPacket.nFlag = nFlag;
     tPacket.dwUnitId = pUnit->dwUnitId;
     tPacket.nHeader = 0x21;
-    tPacket.nSkillId = nSkillId;
+    tPacket.nSkillId = t_nSkillId.v;
     tPacket.nBaseLevel = nBaseLevel;
     D2SkillStrc_14035C020* pSkill = nullptr;
     if (pUnit->pSkills)
     {
         for (pSkill = pUnit->pSkills->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
         {
-            if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == -1)
+            if (pSkill->pSkillsTxt->nSkillId == t_nSkillId.v && pSkill->nOwnerGUID == -1)
                 break;
         }
     }
@@ -131,6 +154,7 @@ void sub_000000014035C020(Target_14035EB80* pClient, D2UnitStrc* pUnit, unsigned
         tPacket.nPad = 0;
     }
     sub_000000014035FA10(pClient);
+    const int nClientId = ((ClientId_14035C020*)pClient)->nClientId;
     StringRange_14035EB80 tRange = { (const char*)&tPacket, (const char*)&tPacket + sizeof(tPacket) };
-    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(((ClientId_14035C020*)pClient)->nClientId, &tRange);
+    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(nClientId, &tRange);
 }
