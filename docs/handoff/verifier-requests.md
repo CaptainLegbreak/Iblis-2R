@@ -50,6 +50,9 @@ How it works:
 - 2026-12-24 03:40, 2r-l40k (lane 40), `argument`: 0x140526F40 argument 3 (r9), for 0x1406D83A0 (586 bytes, a text drawer; not attempted yet).
   Its four calls (0x14050C927, 0x140663B7F, 0x1406D82C3, 0x1406D8554) never set r9, and the recorded body (queue/matched/140526F40) names
   the parameter n4 and never uses it. No jump to it was checked.
+- 2026-12-24 04:30, 2r-c104 (verifier), **for the owner**: 0x140145530 (402 bytes, docs/handoff/verifier/waiting/140145530.cpp) is byte-equal when it passes the unit's mode (`pUnit->mode`) for argument 1 of 0x1400E2A20, and two
+  registers off with 0. The callee's body overwrites that argument with the unit's current mode before it reads it, so the mode is the likely value, but no caller shows it and the rule allows only 0 or nullptr then. It
+  is my own function, so I don't decide it. The entry itself (0x1400E2A20 argument 1, 90 calls, none sets it) is in the table; with 0 it can be used now.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what

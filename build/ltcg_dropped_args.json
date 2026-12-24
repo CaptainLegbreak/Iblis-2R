@@ -5076,6 +5076,15 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never reads rcx. None of the three calls (all in 0x14031FDB0) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:35)."
+  },
+  "0x00000001400E2A20": {
+   "name": "sub_00000001400E2A20",
+   "dropped": [
+    1
+   ],
+   "sites": 90,
+   "manual": true,
+   "evidence": "An int the body stores in its home slot on entry and writes again (+0x4B) before the first read, on every path. None of the 90 calls sets edx for it. The recorded definition declares it (`nMode`). The value isn't known: pass 0 and say so. Passed by the verifier (2r-c104, Dec 24 04:30)."
   }
  }
 }

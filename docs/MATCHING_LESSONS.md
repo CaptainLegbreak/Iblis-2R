@@ -5103,6 +5103,13 @@ From UnitSnd.cpp: 0x1401425C0, 0x140142EC0, 0x140143FD0 and 0x140141670 (matched
 - **MINIMUM as a macro** (0x140141DA0): the last comparison is finished before the next `if`; as an inline function it sinks past it.
 - **Pointer to one of two members** (0x140141670): `if (p) { if (bFlag) return &p->tA; return &p->tB; } return nullptr;` gives the two `add`s;
   testing `!p` first gives a cmov.
+- **The type tested again right after `if (type == 0)`** (0x1401456D0): the compiler keeps the second test inside an inlined helper when the first one is a range, `(unsigned int)pUnit->dwUnitType <= 0`; after `== 0` it
+  drops it. It didn't help 0x140143630, where the type is 4.
+- **Early return of a flag test against `&&`** (0x1401456D0): `if (!p) return 0; return (p->dwFlags & n) != 0;` as an `int` helper puts a table's address behind the null test and gives each `return 0` its own epilogue;
+  `return p && (p->dwFlags & n)` loads the address at the top of the function.
+- **A temporary cleared member by member in xmm0 and xmm1, no memset** (0x140145530): `*p = Record{};` on a class without a constructor of its own. `Record()` clears the whole object with memset, and a hand-written
+  constructor joins size and capacity into one constant.
+- **Two saved registers swapped and nothing else**: look at the prototypes of the callees first. A dropped argument the source doesn't pass is a use the original had when registers were handed out.
 
 ## Follower AI functions: registers and stack places by structure (2r-l22d, 2026-12-24)
 
