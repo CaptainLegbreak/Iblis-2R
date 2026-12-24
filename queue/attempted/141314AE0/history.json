@@ -9,5 +9,16 @@
   "distance": 1050,
   "last_problem": "Registry_141314AE0::sub_0000000141314AE0+0x38: g_pAllocator is marked 0x141f2e780 but the original uses 0x102cdae29. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo",
   "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:30:48Z",
+  "released": "2026-12-24 04:07:38Z",
+  "reason": "21 bytes: only r14 and r15 are swapped for the whole function (the allocator table's address and the second block in r14, the holder in r15). The body of 0x14137A340 is in the unit now, in a namespace, and stack parameters 4 to 10 are integers (unsigned long long), which gives the right length and everything else. Tried 12 forms of the shared pointers' assignment and swap, locals, empty loops; a 240 s walk gave nothing.",
+  "compiles": 14,
+  "distance": 21,
+  "last_problem": "Registry_141314AE0::sub_0000000141314AE0: 21 byte(s) differ, first at +0x29: ours 3d 00 00 00 00 48 89 4c / original 35 aa 3f 47 00 48 89 4c",
+  "best": true
  }
 ]
