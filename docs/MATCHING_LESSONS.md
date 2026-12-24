@@ -4951,6 +4951,15 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **A pointer's destructor runs before a member object's** in a free routine: the member at a lower offset is a struct with
   its own destructor, freed after the later array member (reverse declaration order), inside `D2_DELETE_OBJECT` (0x1403AAC60).
 
+- **BGSAccountStorage lookups** (0x140C4B390, 0x140C4B200, both equal at once): copy the shape of 0x140C4B0E0 / 0x140C45CE0
+  (the protobuf handle key with set_id, set_limit(100), set_kind(0x4F5349), the Bind/Callable comparator for 0x140C51170,
+  `goto Done` after each success, one log call with the chosen message). Only the entry field offsets, the insert callee and
+  the message change between siblings.
+- **An optional that the image keeps next to the /GS cookie** (0x140C4A610): hold the value in `alignas(16) char
+  aStorage[sizeof(T)]`, not in a union; a union member is not treated as a GS buffer and lands below the other locals.
+- **EnTT view each() that reads the driving pool's component through the sparse set** (0x140535BE0): make that component
+  `const` in the view's type; `__declspec(noalias)` on the visit's callee lets the two copies of the visit share one slot.
+
 ### Game items lane notes (2r-l35k, 2026-12-23)
 
 - **`lea eax,[n-1]; test n,eax` and later `lea edx,[n-1]; and edx,seed` in a limited seed roll** (the image computes `n - 1` twice,
