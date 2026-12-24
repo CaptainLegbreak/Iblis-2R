@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141342AC0",
+ "target": "Loader_141342AC0::Load",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new, GetAllocator, RefCount_0000000140847080::ReleaseWeak, RefCount_0000000140847080::Release, Shared_141342AC0::Shared_141342AC0, Shared_141342AC0::Shared_141342AC0, Shared_141342AC0::Shared_141342AC0, Shared_141342AC0::Swap, Shared_141342AC0::operator=, Shared_141342AC0::~Shared_141342AC0, Hash_141342AC0, Files_141342AC0::FindLink, Files_141342AC0::Insert, Files_141342AC0::operator[], MakeFile_141342AC0"
+ ],
+ "functions_verified": [
+  "0x0000000141342AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "79164271fc5c92a9f740d147dccd5a3a3d43cfd9f1cc02a582c60e18f4f938e8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:37:05",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
