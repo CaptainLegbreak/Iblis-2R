@@ -77,7 +77,6 @@ inline bool HasMove(D2UnitStrc* u)
     default:
         return false;
     }
-    return false;
 }
 // Complete primary Skills.cpp2256. Modern dataset-leading callback ABI differs from old callback declaration in 1BC660; old state/list remain formal but unused.
 // 0x00000001401850D0
