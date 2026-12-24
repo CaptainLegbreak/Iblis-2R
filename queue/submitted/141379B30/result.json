@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141379B30",
+ "target": "OnMessage::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, Host_1413465A0::~Host_1413465A0, Entry_14137A280::SetFrom, Entry_14137A280::~Entry_14137A280"
+ ],
+ "functions_verified": [
+  "0x0000000141379B30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eba1f51ced3fdc1afc4086dfec80d9a5b2aac43b88bfbffbab244890c608342b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:28:55",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
