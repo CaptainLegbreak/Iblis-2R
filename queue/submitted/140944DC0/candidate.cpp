@@ -123,7 +123,9 @@ struct Batch_140944DC0
 };
 
 bool sub_000000014094DBE0(const Material_140944DC0& tMaterial, const View_140944DC0<void*>& tViews, Request_140944DC0& tRequest, bool bSort);   // 0x000000014094DBE0
+// iblis: differs the same object under the type this unit uses
 bool sub_000000014094DDE0(const Material_140944DC0& tMaterial, const View_140944DC0<void*>& tViews, Request_140944DC0& tRequest, bool bSort);   // 0x000000014094DDE0
+// iblis: differs the same object under the type this unit uses
 
 // Works out what the batch needs for its items and views, then gets the buffers for it. Returns false when a step
 // fails, or when the batch needs views and there are none.
