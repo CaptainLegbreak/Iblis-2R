@@ -73,3 +73,12 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
 - Rank 18 `1409E6B90`: FreeType `sfnt_init_face`, 2292 B; EQUAL 2292/2292, 626/626; audit passed; submitted and matched by verifier.
 - Rank 19 `1408B6500`: `Owner_1408B6500::SwapAt`, 471 B; best DIFF 471/471, 95/95.
 - Rank 20 `14136FD50`: `sub_000000014136FD50`, 615 B; real attempt DIFF 612/615, 149/152 (recorded at start of Round 30).
+
+## Round 30 results
+
+- Job 1 leftovers closed: `14136FD50` real attempt DIFF 612/615, 149/152; Round 29 results written; `1409E6B90` matched by verifier; consistency rebuilt and pushed.
+- Job 2 targets worked in order: rank 21 `14150DBB0`, rank 22 `1401BD6F0`, rank 24 `14012D0F0`. Rank 23 `140FBCB90` was skipped because it is already matched.
+  - rank 21 `14150DBB0`: `Wrapper_14150DBB0::GetInstallationId`, 429 B; best DIFF 420/429, 103/115.
+  - rank 22 `1401BD6F0`: `sub_00000001401BD6F0`, 409 B; EQUAL 409/409, 112/112 (1 LTCG dropped-argument setup); audit passed; submitted.
+  - rank 24 `14012D0F0`: `sub_000000014012D0F0`, 1129 B; best DIFF 1128/1129, 317/323.
+- Job 3 near misses `1409F6750` and `140B3D330` left closed; no tiny fix found in Round 29 retries.
