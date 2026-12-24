@@ -1,9 +1,9 @@
 #include "D2Assert.h"
 #include <cstring>
 
-extern "C" float ceilf(float);
+extern "C" float ceilf(float);   // 0x0000000141518C38
 
-struct D2SeedStrc { unsigned nLow, nHigh; };
+struct D2SeedStrc { unsigned nLowSeed, nHighSeed; };
 struct D2CoordStrc { int nX, nY; };
 struct D2DynamicPathStrc { unsigned short wPad0, wX, wPad4, wY; char pad08[8]; unsigned short wTargetX, wTargetY; };
 struct D2StaticPathStrc { char pad00[0x10]; D2CoordStrc tCoord; };
@@ -13,12 +13,12 @@ struct D2MissileDataStrc
     char pad00[0xE];
     short nSkillLevel;
     char pad10[4];
-    float fMilliseconds;
+    float flCurrentFrame;
     char pad18[0x18];
     int nTargetX;
     int nTargetY;
     int nValue38;
-    int nValue3C;
+    int tWave;
     char pad40[0x10];
     D2MissileHitInfoStrc tHitInfo;
 };
@@ -35,7 +35,7 @@ struct D2UnitStrc
     char pad30[8];
     union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
     char pad40[0x48];
-    StatList* pStatListEx;
+    StatList* stats;
     char pad90[0x12D];
     unsigned char nVersion;
 };
@@ -127,16 +127,18 @@ inline int UNITS_GetTargetY(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath->wTargetY;
 }
 
-inline unsigned UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
-        return 0xFFFFFFFF;
+        return -1;
     return pUnit->dwUnitId;
 }
 
 inline int UNITS_GetUnitType(D2UnitStrc* pUnit)
 {
-    return pUnit ? pUnit->dwUnitType : 6;
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
 }
 
 inline int MISSILE_GetClassId(D2UnitStrc* pUnit)
@@ -152,48 +154,69 @@ inline int MISSILE_GetCurrentFrame(D2UnitStrc* pUnit)
     {
         D2MissileDataStrc* pData = pUnit->pMissileData;
         if (pData)
-            return (int)ceilf(pData->fMilliseconds / 40.0f);
+            return (int)ceilf(pData->flCurrentFrame / 40.0f);
     }
     return 0;
 }
 
 inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
 {
-    if (pUnit && pUnit->dwUnitType == 3)
-    {
-        D2MissileDataStrc* pData = pUnit->pMissileData;
-        if (pData)
-            return pData->nSkillLevel;
-    }
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nSkillLevel;
 }
+
+struct MissileDataRef { D2MissileDataStrc* pData; };
 
 inline int* MISSILE_GetTargetX(D2UnitStrc* pUnit)
 {
-    if (pUnit->dwUnitType == 3 && pUnit->pMissileData)
-        return &pUnit->pMissileData->nTargetX;
+    if (pUnit && pUnit->dwUnitType == 3)
+    {
+        D2MissileDataStrc* pData = pUnit->pMissileData;
+        if (!pData)
+            return nullptr;
+        return &pData->nTargetX;
+    }
     return nullptr;
 }
 
 inline int* MISSILE_GetTargetY(D2UnitStrc* pUnit)
 {
-    if (pUnit->dwUnitType == 3 && pUnit->pMissileData)
-        return &pUnit->pMissileData->nTargetY;
+    if (pUnit && pUnit->dwUnitType == 3)
+    {
+        MissileDataRef tRef = { pUnit->pMissileData };
+        if (!tRef.pData)
+            return nullptr;
+        return &tRef.pData->nTargetY;
+
+    }
     return nullptr;
 }
 
-inline int MISSILE_GetValue3C(D2UnitStrc* pUnit)
+inline int MISSILE_GetWave(D2UnitStrc* pUnit)
 {
-    if (pUnit->dwUnitType == 3 && pUnit->pMissileData)
-        return pUnit->pMissileData->nValue3C;
-    return 0;
+    int nValue = 0;
+
+    if (pUnit && pUnit->dwUnitType == 3)
+    {
+        D2MissileDataStrc* pData = pUnit->pMissileData;
+        if (pData)
+            nValue = pData->tWave;
+    }
+    return nValue;
 }
 
 inline int MISSILE_GetValue38(D2UnitStrc* pUnit)
 {
-    if (pUnit->dwUnitType == 3 && pUnit->pMissileData)
-        return pUnit->pMissileData->nValue38;
-    return 0;
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nValue38;
 }
 
 inline D2MissileHitInfoStrc* MISSILE_GetHitInfo(D2UnitStrc* pUnit)
@@ -205,13 +228,19 @@ inline D2MissileHitInfoStrc* MISSILE_GetHitInfo(D2UnitStrc* pUnit)
 
 inline int STATLIST_GetUnitStatUnsigned(D2UnitStrc* pUnit, int nStatId, int nLayer)
 {
-    StatList* pStatList = pUnit->pStatListEx;
+    StatList* pStatList = pUnit->stats;
     if (!pStatList)
         return 0;
     StatRecord* pRecord = sub_00000001400DD5D0(pUnit->nVersion, nStatId);
     if (!pRecord)
         return 0;
     return sub_000000014020BB70(pStatList, (nStatId << 16) | (nLayer & 0xFFFF), pRecord);
+}
+
+inline void CopyInt(int* pTo, const int* pFrom)
+{
+    if (pFrom)
+        *pTo = *pFrom;
 }
 
 struct MissilePacketBuilder_1403A14A0
@@ -253,18 +282,27 @@ void MissilePacketBuilder_1403A14A0::operator()(Owner_1403AF910* pClient) const
             tEntry.nSourceId = 0xFFFFFFFF;
             tEntry.nSourceType = 6;
         }
-        tEntry.nTargetId = UNITS_GetUnitId(rpTarget);
-        tEntry.nTargetType = UNITS_GetUnitType(rpTarget);
+        if (rpTarget)
+        {
+            tEntry.nTargetId = UNITS_GetUnitId(rpTarget);
+            tEntry.nTargetType = UNITS_GetUnitType(rpTarget);
+        }
+        else
+        {
+            tEntry.nTargetId = 0xFFFFFFFF;
+            tEntry.nTargetType = 6;
+        }
         tEntry.nFrames = MISSILE_GetCurrentFrame(pMissile);
         tEntry.nSkillLevel = MISSILE_GetLevel(pMissile);
         tEntry.nStat = STATLIST_GetUnitStatUnsigned(pMissile, 328, 0);
-        if (int* pTargetX = MISSILE_GetTargetX(pMissile))
-            tEntry.nTargetX = *pTargetX;
-        if (int* pTargetY = MISSILE_GetTargetY(pMissile))
-            tEntry.nTargetY = *pTargetY;
-        tEntry.nValue3C = MISSILE_GetValue3C(pMissile);
+        const D2UnitStrc* pcMissile = pMissile;
+        CopyInt(&tEntry.nTargetX, MISSILE_GetTargetX(const_cast<D2UnitStrc*>(pcMissile)));
+        CopyInt(&tEntry.nTargetY, MISSILE_GetTargetY(const_cast<D2UnitStrc*>(pcMissile)));
+        tEntry.nValue3C = MISSILE_GetWave(pMissile);
+
         tEntry.nValue38 = MISSILE_GetValue38(pMissile);
-        tEntry.tSeed = pMissile->pSeed;
+        tEntry.tSeed.nLowSeed = pMissile->pSeed.nLowSeed;
+        tEntry.tSeed.nHighSeed = pMissile->pSeed.nHighSeed;
         if (D2MissileHitInfoStrc* pHitInfo = MISSILE_GetHitInfo(pMissile))
             tEntry.tHitInfo = *pHitInfo;
     }

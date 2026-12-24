@@ -1,0 +1,77 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403A14A0",
+ "target": "MissilePacketBuilder_1403A14A0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetX, UNITS_GetY, UNITS_GetTargetX, UNITS_GetTargetY, UNITS_GetUnitId, UNITS_GetUnitType, MISSILE_GetClassId, MISSILE_GetCurrentFrame, MISSILE_GetLevel, MISSILE_GetTargetX, MISSILE_GetTargetY, MISSILE_GetWave, MISSILE_GetValue38, MISSILE_GetHitInfo, STATLIST_GetUnitStatUnsigned, CopyInt"
+ ],
+ "functions_verified": [
+  "0x00000001403A14A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3a5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3cb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3f1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "434544b427d11ffe76d94bb7388c8495adfb32ecb7ffb4a845627c45fc984d8d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:41:27",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:14:50Z",
+   "released": "2026-12-23 21:36:48Z",
+   "reason": "lambda operator() packet builder; close: rbp/rsi swapped throughout and the null paths of the +0x30/+0x34 pointer getters laid out differently; layout and getters in best source/NOTES",
+   "compiles": 27,
+   "distance": 1011,
+   "last_problem": "MissilePacketBuilder_1403A14A0::operator(): ours is 1037 bytes, the original is 1018",
+   "best": true
+  },
+  {
+   "chat": "2r-l39k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:00:04Z",
+   "released": "2026-12-23 22:07:23Z",
+   "reason": "one instruction short of equivalent: original keeps the unit type in ecx before the +0x30/+0x34/+0x3C getters and hoists a zero into eax; getter forms in NOTES",
+   "compiles": 118,
+   "distance": 1011,
+   "last_problem": "MissilePacketBuilder_1403A14A0::operator(): ours is 1037 bytes, the original is 1018"
+  }
+ ]
+}
