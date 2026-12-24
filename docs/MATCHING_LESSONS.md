@@ -4969,6 +4969,21 @@ return sub_14026E6D0(pItem) != 4
   leave it out of line: `__forceinline`.
 - `!p ? 0xFFFFFFFF : p->dwClassId` puts the null block first; `p ? p->dwClassId : 0xFFFFFFFF` puts it last.
 
+## Client packets that move an item (29 callers of 0x140321300, 50 KB)
+
+(2r-8osc, 2026-12-23: 0x14034ABF0, 0x140341D90, 0x1403443E0, 0x1403441B0, 0x14034B0F0, 0x1403445B0, 0x140345CD0, 0x14034DC10; start from `queue/submitted/1403441B0`.)
+
+- `D2_ASSERT(nSize == sizeof(tPacket)); Packet tPacket; memcpy(&tPacket, pPacket, nSize);`, with a packed struct. An assignment from `*pPacket` keeps the packet in registers.
+- The places are 16-byte records (mode, page, a point of two words, body location) **with a default constructor that means "on the cursor"**: 4, 0xFF, 0, 0, 0 in that order
+  (0x14028A520 is the same constructor out of line). `ItemPosition tFrom; ItemPosition tTo;` and then every field of the other one assigned, in order. This settles the
+  stack slots: with `= { ... }` both places and the packet come out in the wrong order, and no amount of reordering, scoping or padding fixes it. **Dead stores of a constructor
+  count in the order of the stack slots**, so when only the slots are wrong, look for a default constructor.
+- Two places: `ItemPosition aFrom[2]; ItemPosition aTo[2];`. An element written after one that keeps its default needs its default fields written out again (`aTo[1].nMode = 4; ...`) to get the original's
+  store order. A page or point used by both arrays is read into a local after `ItemPosition aFrom[2];`, not before.
+- The unit lookup needs 0x140377260's body in the unit (`static __declspec(noinline)`), or r8d is reloaded from a saved register.
+- "Mark for update": `if (pUnit) { SetFlag(pUnit, 1); if (pUnit->dwUnitType == 0) SetFlag(pUnit, 2); }` where SetFlag tests the unit itself: gives `or dword [rdi+128h], 1` twice instead of one load.
+  31 open functions have it.
+
 ## The search for the weapon in hand, inlined (0x140286D50 for component 5)
 
 (2r-8osc, 2026-12-23: 0x140280BD0, 0x1402826C0, 0x140289020; still open and with the same loop: 0x140113EF0, 0x140114350, 0x1400C12C0, 0x1400C4BA0, 0x14027FE50, 0x140573230.)
