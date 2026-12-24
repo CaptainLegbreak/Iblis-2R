@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:09:53Z",
+  "released": "2026-12-24 00:39:23Z",
+  "reason": "4 bytes: only xmm1 and xmm2 are swapped in the vectorised sum (the original adds the first 16 bytes to xmm1, ours to xmm2). Found: C++17, the sum over two pointers with the start value as an argument, the average in a local before the message's reference. Tried int and unsigned samples and sums, five spellings of the addition, std::accumulate, an empty loop, a 200 s walk (680 sources): the same 4 bytes",
+  "compiles": 10,
+  "distance": 4,
+  "last_problem": "Pinger::Finish: 4 byte(s) differ, first at +0x7e: ours d2 0f 57 c9 f3 0f 6f 01 / original c9 0f 57 d2 f3 0f 6f 01",
+  "best": true
+ }
+]
