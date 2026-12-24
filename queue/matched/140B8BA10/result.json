@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140B8BA10",
  "target": "sub_0000000140B8BA10",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "sub_0000000140B8BA10+0x64: g_000000014164B0D0 is marked 0x14164b0d0 but the original uses 0x1416697b8 bodies not compared (no marker and not used by the target)",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B8BA10+0x64: g_000000014164B0D0 is marked 0x14164b0d0 but the original uses 0x1416697b8 bodies not compared (no marker and not used by the target)"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:01:11"
 }
