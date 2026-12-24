@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141301D90",
+ "target": "get_iterator_parameters",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001412ECB30",
+  "0x0000000141301D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4ebee2756f8c6984212dce944417236ce6c77ea79af653bc8a1b0a56b8704c9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:28:51",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l23w",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it"
+  }
+ ]
+}
