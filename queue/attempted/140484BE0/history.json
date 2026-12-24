@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:28:12Z",
+  "released": "2026-12-24 01:50:48Z",
+  "reason": "9.8: Left: nPointBonus should be at [rsp+20h] (ours takes the free home slot 98h, which moves four other slots), and one of three copies of the resist sum adds fire and light the other way round.",
+  "compiles": 5,
+  "distance": 1037,
+  "last_problem": "sub_0000000140484BE0: ours is 2290 bytes, the original is 2253",
+  "best": true
+ }
+]

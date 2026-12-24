@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "sub_000000014044B990: ours is 1576 bytes, the original is 1565",
   "best": true
+ },
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:28:12Z",
+  "released": "2026-12-24 01:50:48Z",
+  "reason": "9.0: Left: pInventory should be in rbp, and nBodyLoc and pOther both in rdi; one lea has its operands the other way round.",
+  "compiles": 10,
+  "distance": 1011,
+  "last_problem": "sub_000000014044B990: ours is 1576 bytes, the original is 1565"
  }
 ]
