@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:20:25Z",
+  "released": "2026-12-24 02:24:10Z",
+  "reason": "Complete primary damage-percent1269 then1245normalized/native1204 via realprivateShift272+229data EQUAL; mainbroadphase. Full callback/API slots/asserts retained, stockunused variants not manuallyadopted, no nearhitclaim.",
+  "compiles": 2,
+  "distance": 1086,
+  "last_problem": "ITEMMODS_AssignDamagePercent: ours is 1290 bytes, the original is 1204",
+  "best": true
+ }
+]
