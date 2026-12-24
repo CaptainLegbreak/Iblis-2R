@@ -1,0 +1,8 @@
+
+## 2r-mkh0 (esk), 2026-12-24 03:12:38Z
+
+# Basic aura callback
+Full SkilPal.cpp460..559 and D2GameAux.h natural Aura/Curse/BasicArgs antecedents. Full owned current1890 body audited, local modern6-cache/deadline block adapted explicitly. Every directAPI independently known: ApplyStateEffect3AEF40, ShortenPoison47DED0 (CORRECTED from mistaken earlier penalty name), Penalty45AA40 fullSkillNec812 four-slot canonicalAPI, stat/state/anim/records and existing expiry252850 allopaque. No protected body read/reconstruction or network implementation.
+Actual modern Args used fields: state0,skill4,level8,modifierC,duration10,6stats14,6values4C,affected84,list88,passive90,callback98; intervening observed opaque storage kept unnamed gaps, no fabricated14-element extent. StatList cached6 IDs48/deadline60 are initialized by actual known253420 default-value source (Bounds/field60 zero) before fresh-list reads. ListIdC owner check setsdeadline andselected IDs; expired cachedstats fullyprocessed/cleared. All six current retailassert conditions retained.
+Validated-ID proof: exactF94C0 returns element forid>=0<U64tablecount. Caller IDs positive and<signedlowDWORD ofsame count. Thus old-cachebranch recordaccess uses actual validtable element; no inventednon-null invariant or dropped callercheck. Table pointer valid as actual initialized gameplay table.
+Two full faithful source bodies1915raw/1873normalized versus1890. Second restores actual source separate stat/value pointer traversal with legal6-array extents, identicaloutput. No EQUAL/equivalence claim, no RA/qualifier/barrier/ABI omission. Four-slot remove callback ABI retained; passiveexpiry/free APIs opaqueunchanged. No new source ownership/productionverify.
