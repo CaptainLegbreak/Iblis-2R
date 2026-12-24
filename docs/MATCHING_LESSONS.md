@@ -4905,6 +4905,18 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
 - **A type or id that ours replaces by the constant it was just compared with** (`mov [rsp+34h], 3`, original `mov [rsp+44h], edx`): the unit pointer is captured by reference in a lambda (`[&]`) somewhere in the function.
 - **DATATBLS_ApplyRatio** with `const int&` for multiplier and divisor, and the maximum as `a >= b ? a : b`, solved 0x1403A7AF0. Tried over the 43 released sources that have the ratio, it changes only 0x140338B40 (45 to 39
   instructions off); in the others the helper's form isn't what differs.
+**Missile packets: lambdas, repeated getters and flags (2r-l39k, 2026-12-24)**
+
+- **The original takes addresses of its parameters' home and stack slots, ours copies them to new locals at the top** (0x1403A1210, 644 bytes, from many off to equal at once): a real `[&]` lambda captures the parameters. Where the
+  lambda's body is a function of its own with a named closure, create `const auto fnCaptures = [&]() { return Builder{ tPacket, nBatch, ppMissiles, pSource, pTarget }; };` and call the body through
+  `reinterpret_cast<const Builder&>(fnCaptures)`.
+- **A constructor called per element of a local array**: declare it in the struct with its marker on the member (`Entry();   // 0x...`). The same works for `void operator()(...) const;   // 0x...`.
+- **Three getters in a row that test the unit's type** (0x1403A14A0): try each getter's form apart, not one form for all. What decides: `if (!(type == 3)) return 0; int nValue = 0; if (pData) nValue = ...; return nValue;` gives
+  `mov eax, zero` before the test and a second zero for the early exits; the unit's type stays in a register only when one of the getters reads it through the inlined `UNITS_GetUnitType` (`if (!p) return 6; return type;`);
+  `return pData ? &pData->nField : nullptr` in the nested form gives a `cmov` that the direct returns don't.
+- **A flag that ours keeps in the shared zero register**: as the only member of a small struct with a default value (`struct TownFlag { int bInTown = 0; };`) it gets a register of its own (0x1403AD180, 25 to 7 bytes off).
+- **A reloaded pointer tested again** (`rpTarget` read once per use): `if (rpTarget) { id = GetId(rpTarget); type = GetType(rpTarget); } else { id = 0xFFFFFFFF; type = 6; }`.
+- When many registers are renamed, rank the variants with register names masked first: the right shape shows long before the registers fall into place.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
