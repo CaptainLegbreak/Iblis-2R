@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140946BB0",
+ "target": "Batch_140946BB0::Setup",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Request_140946BB0::UseStreams, Request_140946BB0::Clear, ?0PEAX, ?0PEAUItem_140946BB0, ?0QEAUItem_140946BB0"
+ ],
+ "functions_verified": [
+  "0x0000000140946BB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1b9",
+   "callee": "0x00000001409CA5E0",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  },
+  {
+   "at": "+0x1b1",
+   "callee": "0x00000001409CA5E0",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 2",
+   "bytes": "c744242002000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1f4661c7168e1f604a1ca04a5a55a3e72f789d3feb4d3ceb7d59e842871922a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:54:49",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "",
+   "released": "2026-12-23 18:40:50",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: 2 for argument 4 of 0x1409CA5E0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: 2 for argument 4 of 0x1409CA5E0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}
