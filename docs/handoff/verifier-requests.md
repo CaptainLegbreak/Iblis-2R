@@ -37,6 +37,9 @@ How it works:
   call or a return still ends the search. For 0x1403D7E50 (1,371 bytes, docs/handoff/lane26/waiting/, with the line above): it fills a large struct between that store and the call. All 160 recorded callers of a
   function with an unused stack argument stay byte-equal; stackargs_test, ltcg_tabletest and ltcg_tailtest pass; three wrong versions of 0x1403D7E50 (another constant, another radius, two arguments swapped) stay DIFF.
   ltcg_layouttest fails at step 7 (0x1403BE620 INCONSISTENT) on main as well, without this change. Merging needs the owner's yes, which I don't have.
+- 2026-12-24 03:25, 2r-l34k, `argument`: 0x14013DAA0 argument 1 (rdx, `tUnread` in the recorded definition), for 0x140138630 (571 bytes, byte-equal with it; source in queue/attempted/140138630)
+  and later 0x140138340. The body stores rdx in its home slot, never reads it, and overwrites that slot at 0x14013DB79 before the first read. Its only two calls, 0x14013856A and 0x1401387C1, set rcx and
+  r8 and leave rdx. It is the same component setter as 0x140183930 above.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
