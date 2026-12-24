@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140202720",
+ "target": "sub_0000000140202720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables, Value"
+ ],
+ "functions_verified": [
+  "0x0000000140202720"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x182",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "012f804afe2fd6ba5b3d5026a1b686c9b496e67da450c0b77178f45fc9f6b5be",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:07:32",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:06:07",
+   "released": "2026-12-19 16:12:51",
+   "reason": "Wholeliteralprimary394normalized/native409; nativeflagfalseandinvalidstatefallbackduplicated, sourcemerged; earlystate/tableRA.3boundedsemanticbodies nohit, exacthelperchainreused honestly, firstsourceembeddedNOTES.",
+   "compiles": 3,
+   "distance": 1001,
+   "last_problem": "sub_0000000140202720: ours is 408 bytes, the original is 409",
+   "best": true
+  }
+ ]
+}
