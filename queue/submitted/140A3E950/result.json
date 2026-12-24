@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140A3E950",
+ "target": "Device_140A3E950::CreateOcclusionQueryPool",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, Error_140A48600::Error_140A48600, Error_140A48600::Error_140A48600, SetError_140A48600, MakeError_140A48600, ExtraList_140A3E950::ExtraList_140A3E950, OcclusionQueryPool_140A3E950::OcclusionQueryPool_140A3E950, <lambda_ddd17e811d3056603a0fc623d8f32a20>::operator(), <lambda_ddd17e811d3056603a0fc623d8f32a20>::<lambda_ddd17e811d3056603a0fc623d8f32a20>, V<lambda_ddd17e811d3056603a0fc623d8f32a20>::?$Guard_140A24400::?$Guard_140A24400, V<lambda_ddd17e811d3056603a0fc623d8f32a20>::?$Guard_140A24400::~?$Guard_140A24400, V<lambda_ddd17e811d3056603a0fc623d8f32a20>::?$Guard_140A24400::Dismiss"
+ ],
+ "functions_verified": [
+  "0x0000000140A3E950"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e0c2facc2e151f7ad92c7554d2c4c66caef4ccde666ef5f65bb379fcf390b6ec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:54:57",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 2,
+ "history": []
+}
