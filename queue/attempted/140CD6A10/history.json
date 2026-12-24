@@ -40,5 +40,15 @@
   "distance": null,
   "last_problem": "the bytes match, but it still reads or writes through a hand-written volatile. That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it",
   "reason": "verifier (claude) sent it back: the bytes match, but it still reads or writes through a hand-written volatile. That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:15Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; without the hand-written volatile it differs, also with noalias on every callee",
+  "compiles": 4,
+  "distance": 0,
+  "last_problem": "sub_0000000140CD6A10: ours is 432 bytes, the original is 431"
  }
 ]

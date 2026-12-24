@@ -70,5 +70,15 @@
   "distance": null,
   "last_problem": "the bytes match, but the empty loop stands after the return, so it is unreachable code, which isn't allowed (docs/handoff/verifier.md, section 5): resubmit with a loop that is reached, or once it is equal without it",
   "reason": "verifier (claude) sent it back: the bytes match, but the empty loop stands after the return, so it is unreachable code, which isn't allowed (docs/handoff/verifier.md, section 5): resubmit with a loop that is reached, or once it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:24Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; not equal in the allowed form",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "sub_0000000141507120: 18 byte(s) differ, first at +0x42: ours 4c 8b c0 48 8b c3 48 8b / original 48 8b c8 48 8b c3 48 8b"
  }
 ]

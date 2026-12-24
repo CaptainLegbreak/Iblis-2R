@@ -29,5 +29,15 @@
   "distance": null,
   "last_problem": "the bytes match only when argument 4 of 0x14041EFA0 is dropped, and that entry failed the review (docs/handoff/verifier.md, section 6): resubmit once it is equal without it",
   "reason": "verifier (claude) sent it back: the bytes match only when argument 4 of 0x14041EFA0 is dropped, and that entry failed the review (docs/handoff/verifier.md, section 6): resubmit once it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:24Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; not equal in the allowed form",
+  "compiles": 18,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): UAgreedItem_14041CF60::?$Array_14041CF60::?$Array_14041CF60, UAgreedItem_14041CF60::?$Array_14041CF60::~?$Array_14041CF60, UAgreedItem_14041CF60::?$Array_14041CF60::begin, UAgreedItem_14041CF60::?$Array_14041CF60::end, IsFree_14041CF60::IsF"
  }
 ]

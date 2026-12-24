@@ -60,5 +60,15 @@
   "distance": null,
   "last_problem": "the bytes match, but the three locals sourcePickedFile, sourceOffset and sourceFlags are never used: take them out (the parameters can stay, with a line that nothing reads them) and submit it again once it is still equal",
   "reason": "verifier (claude) sent it back: the bytes match, but the three locals sourcePickedFile, sourceOffset and sourceFlags are never used: take them out (the parameters can stay, with a line that nothing reads them) and submit it again once it is still equal"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:15Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; without the three unused locals it is 20 bytes shorter (696 of 716); an empty loop or noalias does not bring it back",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "sub_00000001402F3F10: ours is 696 bytes, the original is 716"
  }
 ]

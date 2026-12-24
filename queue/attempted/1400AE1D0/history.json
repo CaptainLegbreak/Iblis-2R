@@ -29,5 +29,15 @@
   "distance": null,
   "last_problem": "the bytes match, but _ReadWriteBarrier() is still in the target or in a helper that ends up in it. That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it",
   "reason": "verifier (claude) sent it back: the bytes match, but _ReadWriteBarrier() is still in the target or in a helper that ends up in it. That steers the compiler, which the owner has ruled out (docs/handoff/verifier.md, section 5), and it was sent back for this before: resubmit once it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:15Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; without the barrier it differs. Tried in its place: nothing, an empty loop, and both with noalias on every callee",
+  "compiles": 5,
+  "distance": 0,
+  "last_problem": "sub_00000001400AE1D0: ours is 444 bytes, the original is 447"
  }
 ]

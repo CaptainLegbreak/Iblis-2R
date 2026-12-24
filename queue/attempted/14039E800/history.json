@@ -18,5 +18,16 @@
   "distance": null,
   "last_problem": "the bytes match, but its own GetSkillLevel has hand-written volatile reads. The owner allows that read in one place: include Source/Include/D2R/SkillLevel.h and use it instead of the copy, then submit it again",
   "reason": "verifier (claude) sent it back: the bytes match, but its own GetSkillLevel has hand-written volatile reads. The owner allows that read in one place: include Source/Include/D2R/SkillLevel.h and use it instead of the copy, then submit it again"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:15Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; without the hand-written volatile it differs, also with noalias on every callee",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "sub_000000014039E800: ours is 1617 bytes, the original is 1604",
+  "best": true
  }
 ]

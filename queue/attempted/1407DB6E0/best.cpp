@@ -84,7 +84,7 @@ bool List_1407DB8D0::InsertFixed(Item_1407DB8D0* pItem, long long nIndex)
         Free_1407DB8D0(ppItems);
         ppItems = ppNew;
         nCapacity = nNew;
-        _ReadWriteBarrier();
+        
     }
     if (nMoving > 0)
     {
