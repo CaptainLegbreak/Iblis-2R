@@ -97,6 +97,7 @@ struct D2UnitStrc
     unsigned char nTableIndex;              // 0x1BD
 };
 void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
+// iblis: differs the callers in this build zero-extend the second argument from one byte
 void sub_0000000140436870(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x0000000140436870
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0
 
@@ -123,6 +124,7 @@ struct D2ItemStatCostTxt
     unsigned char nFlags;                   // 0x05
 };
 D2ItemStatCostTxt* sub_00000001400F94C0(unsigned char nVersion, int nStat);   // 0x00000001400F94C0
+// iblis: differs the same objects under the type names this unit uses
 
 struct D2CurseStrc
 {
@@ -136,9 +138,12 @@ struct D2CurseStrc
     int nState;                             // 0x24
     void (*pStateRemoveCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nState);   // 0x28
 };
-StatList* ApplyState(D2CurseStrc* pCurse);   // 0x00000001403AEF40
+// Not in the original source: noalias. The link had the callee's body and knew that it leaves the caller's memory alone.
+__declspec(noalias) StatList* ApplyState(D2CurseStrc* pCurse);   // 0x00000001403AEF40
+// iblis: differs this unit names the list by its own prefix of it
 int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
 int sub_0000000140250EA0(StatList* pStatList, int nKey, D2ItemStatCostTxt* pRecord);   // 0x0000000140250EA0
+// iblis: differs the same objects under the type names this unit uses
 void sub_00000001403B6D00(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nOwnerGuid, int nUnused5, int nState, D2UnitStrc* pOwner, const short* pEvents, const short* pFunctions, int nUnused10);   // 0x00000001403B6D00
 
 inline unsigned char GetVersion(D2UnitStrc* pUnit) { if (!pUnit) return 0; return pUnit->nTableIndex; }
@@ -179,7 +184,6 @@ inline D2UnitStrc* GetCaster(D2CurseArgStrc* pArgs)
         return GetOwner2(pArgs, pUnit);
     return pUnit;
 }
-void sub_0000000140379F40(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x0000000140379F40
 void sub_0000000140436870(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x0000000140436870
 
 inline int GetStat(unsigned char nVersion, StatList* pStatList, int nStat, int nLayer)
@@ -192,7 +196,9 @@ inline int GetStat(unsigned char nVersion, StatList* pStatList, int nStat, int n
 
 typedef int (*CURSECALLBACK)(D2UnitStrc* pUnit, void* pArg);
 void sub_0000000140466D20(D2UnitStrc* pUnit, StatList* pStatList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x0000000140466D20
+// iblis: differs the same objects under the type names this unit uses
 StatList* sub_0000000140254A60(D2UnitStrc* pUnit, int nState);   // 0x0000000140254A60
+// iblis: differs the same objects under the type names this unit uses
 struct D2LinkedCurseStrc
 {
     int n00;                                // 0x00
