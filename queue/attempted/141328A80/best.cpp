@@ -26,8 +26,11 @@ struct Text_141328A80
     Text_141328A80(const char* szText, unsigned long long nLength) { sub_000000014005CDA0(this, szText, nLength); }
     ~Text_141328A80()
     {
-        if (nCapacity >= 0)
-            sub_0000000140BB4BD0()->Free(pData);
+        if (!(static_cast<unsigned long long>(nCapacity) & 0x8000000000000000ull))
+        {
+            char* p = pData;
+            sub_0000000140BB4BD0()->Free(p);
+        }
     }
 };
 
@@ -48,10 +51,12 @@ struct Owner_141328A80
 };
 
 // Writes the owner's name to the stream, followed by its suffix when asked.
+template<class T> struct ParamHold { T v; ParamHold(T p) : v(p) {} };
 // 0x0000000141328A80
 void sub_0000000141328A80(Owner_141328A80* pThis, sub_0000000140326C60_Stream* pStream, const bool* pUnused, const bool* pWithSuffix)
 {
-    bool bUnused = *pUnused;
+    ParamHold<const bool*> t_pUnused(pUnused);
+    bool bUnused = *t_pUnused.v;
     bool bWithSuffix = *pWithSuffix;
     Text_141328A80 tText(pThis->pInfo->pName, pThis->pInfo->nNameLength);
     if (bWithSuffix)
