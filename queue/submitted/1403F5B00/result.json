@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F5B00",
+ "target": "MISSMODE_SrvDo27_Tornado",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, D2_Max, SKILLS_EvalCalc"
+ ],
+ "functions_verified": [
+  "0x00000001403F5B00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e5129042e6b25d7f25ba62a85e7bdc18bcd73d6773a741e579a49fe804d113ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:07:16",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:31:13",
+   "released": "2026-12-18 18:35:43",
+   "reason": "New full supported45A540 proves ordinary extracted pulse helper; fourprobes362/364 then364/364 but skill-owner-period GPR roles and prefix phase differ. Real full4args retained; no exact or callee-body claim",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "MISSMODE_SrvDo27_Tornado+0x71: GetSkills is marked 0x14006cd90 but the original uses 0xc5883c00",
+   "best": true
+  }
+ ]
+}
