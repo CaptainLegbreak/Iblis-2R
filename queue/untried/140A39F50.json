@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:40:38Z",
+  "reason": "dx12 descriptor copy from a paged staging heap (the page allocator inlined three times, a lock and 0x140A39500 flush in the retry); matched callees 140A20CF0, 140A39500, 140A3A680 give the types"
+ }
+]
