@@ -1,0 +1,55 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140492A80",
+ "target": "sub_0000000140492A80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_WalkToTargetUnitWithFlags, DATATBLS_GetDataTables, MONSTERS_GetPathInfo, QUESTS_GetQuestData, StateBits, GetVersion, EnableState, D2GAME_EVENTS_Delete, UNITS_GetPath, SUNIT_RemoveUnitFromGame, ACT5Q6_OpenWorldStoneChamber"
+ ],
+ "functions_verified": [
+  "0x0000000140492A80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2f2",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x318",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x33e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3d034789a2eaad5b343fc54cf8cd9da552cea79309c9a9ac69988fd72110b41c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:46:23",
+ "contributor": "claude",
+ "chat": "2r-l19c",
+ "attempts": 1,
+ "history": []
+}
