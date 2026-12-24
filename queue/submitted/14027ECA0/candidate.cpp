@@ -34,20 +34,21 @@ struct Array_14027EEE0
 struct Record_14027ECA0
 {
     int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    Array_1402201C0 tFirst;           // 0x18
-    Array_14027EEE0 tSecond;          // 0x58
+    int n01;                                // 0x04
+    int n04;                                // 0x08
+    int n08;                                // 0x0C
+    int n0C;                                // 0x10
+    int n10;                                // 0x14
+    int n14;                                // 0x18
+    Array_1402201C0 tFirst;           // 0x1C
+    Array_14027EEE0 tSecond;          // 0x5C
 
     Record_14027ECA0(const Record_14027ECA0& tOther);
 };
 
 // 0x000000014027ECA0
 Record_14027ECA0::Record_14027ECA0(const Record_14027ECA0& tOther)
-    : n00(tOther.n00), n04(tOther.n04), n08(tOther.n08), n0C(tOther.n0C), n10(tOther.n10), n14(tOther.n14),
+    : n00(tOther.n00), n01(tOther.n01), n04(tOther.n04), n08(tOther.n08), n0C(tOther.n0C), n10(tOther.n10), n14(tOther.n14),
       tFirst(tOther.tFirst), tSecond(tOther.tSecond)
 {
 }

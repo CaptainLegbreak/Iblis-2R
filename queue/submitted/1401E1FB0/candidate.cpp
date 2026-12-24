@@ -10,7 +10,7 @@ extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 struct Base_1401E1FB0
 {
     virtual void Slot0();
-    char unk0x008[0x5D8 - 0x08];
+    char unk0x008[0x5D8 - 0x8];
 
     Base_1401E1FB0(void* pFirst, void* pSecond);   // 0x00000001401B06B0
 };
@@ -27,7 +27,7 @@ struct String_1401E1FB0
     char* pData;                            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
-    char aBuffer[0x10];                     // 0x18
+    char aBuffer[0x10];                    // 0x18
 
     __forceinline String_1401E1FB0()
     {
@@ -37,17 +37,14 @@ struct String_1401E1FB0
         pData[0] = 0;
     }
 };
-struct Object_140227350;
-void sub_0000000140227350(Object_140227350* pObject);   // 0x0000000140227350
 
 struct Object_1401E1FB0 : Base_1401E1FB0
 {
     String_1401E1FB0 tText;                 // 0x5D8
-    void (*pfnDelete)(Object_140227350*);   // 0x600
+    void* p600;                             // 0x600
     void* p608;                             // 0x608
-    void* p610;                             // 0x610
-    float f618;                             // 0x618
-    Control_1401E1FB0 tCount;               // 0x620
+    float f610;                             // 0x610
+    Control_1401E1FB0 tCount;               // 0x618
 
     void Slot0() override;                  // 0x00000001401E1D00
     static void* operator new(unsigned long long nSize) noexcept
@@ -56,12 +53,12 @@ struct Object_1401E1FB0 : Base_1401E1FB0
     }
 
     __forceinline Object_1401E1FB0(void* pFirst, void* pSecond)
-        : Base_1401E1FB0(pFirst, pSecond), pfnDelete(sub_0000000140227350), p608(nullptr), p610(nullptr), f618(0.2f), tCount("countText", this)
+        : Base_1401E1FB0(pFirst, pSecond), p600(nullptr), p608(nullptr), f610(0.2f), tCount("countText", this)
     {
     }
 };
 
-// Makes the object from the game heap: its base with the two arguments, an empty text, an owned pointer with its deleter
+// Makes the object from the game heap: its base with the two arguments, an empty text, two null members
 // and the count text's control.
 // 0x00000001401E1FB0
 Object_1401E1FB0* sub_00000001401E1FB0(void* pOwner, void* pFirst, void* pSecond)

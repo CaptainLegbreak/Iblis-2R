@@ -1,7 +1,7 @@
 #include "D2Assert.h"
 // Complete actual Codex ItemTbls.cpp689 DATATBLS_ItemParamLinker, independently anchored by supportedRunes t1param callback.
 // Modern callback keeps dataset,text,record,offset; unused legacy position/row/column are absent from this current parser API.
-struct Tables{char p0[0x1F0];void*skills;char p1[0x2E0-0x1F8];void*states;char p2[0x1420-0x2E8];void*monTypes;};
+struct Tables{char p0[0x2A8];void*states;char p1[0x11C8 - 0x2B0];void*skills;char p2[0x1400 - 0x11D0];void*monTypes;};
 struct D2DataTablesSlotStrc{Tables*tables;void*other;};extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 // iblis: differs same actual16B dataset slots with partial linker fields corroborated by whole source-known parser.
 int sub_00000001407622C0(void*,const char*); // 0x00000001407622C0

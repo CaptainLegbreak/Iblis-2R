@@ -7,6 +7,8 @@ struct Holder_1401F80B0 { char pad[0x70]; Owner* pOwner; };
 Item* sub_0000000140211B60(unsigned char a, Owner* o, int nId);   // 0x0000000140211B60
 // iblis: differs this unit passes the version byte it got through as the first argument
 
+extern Holder_1401F80B0* g_0000000141C790A8;   // 0x0000000141C790A8
+
 inline Item* FindItem_1401F76E0(unsigned char a, Owner* o, int nId)
 {
     for (Item* p = o->pFirst; p; p = p->pNext)
@@ -43,9 +45,10 @@ struct Param2_1401F76E0 { int value; };
 // Finds (or creates) the level by id, looks up the room at the given spot in it, starting from the hint room's own
 // room when that room is in the same level, and counts a room that is not loaded yet.
 // 0x00000001401F76E0
-void sub_00000001401F76E0(unsigned char nVersion, Holder_1401F80B0* pHolder, Param2_1401F76E0 nLevelId_p, int nX, int nY, Room_1401F76E0* pHint)
+void sub_00000001401F76E0(unsigned char nVersion, void* pUnused, Param2_1401F76E0 nLevelId_p, int nX, int nY, Room_1401F76E0* pHint)
 {
     int nLevelId = nLevelId_p.value;
+    Holder_1401F80B0* pHolder = g_0000000141C790A8;
     D2_ASSERT(pHolder);
     RoomEx_1401F76E0* pHintRoom = pHint ? pHint->pRoomEx : nullptr;
     Owner* pDrlg = pHolder->pOwner;

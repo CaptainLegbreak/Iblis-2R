@@ -1,8 +1,7 @@
 struct Entry_083750
 {
-    int nId;
-    int nPad;
-    void* pData;
+    int nId;                                // 0x00
+    int unk0x04[4];
 };
 
 struct Settings_077F30

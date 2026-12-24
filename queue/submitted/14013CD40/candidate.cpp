@@ -94,8 +94,8 @@ inline int sub_00000001401406C0(HashMap_1401406C0* pMap, unsigned long long nKey
 
 struct D2DataTablesStrc
 {
-    char pad000[0x2D0];
-    int nFlagCount;                          // 0x2D0
+    char pad000[0x298];
+    int nFlagCount;                          // 0x298
 };
 
 struct D2DataTablesSlotStrc
@@ -116,15 +116,15 @@ struct PlayerData_14013CD40
 {
     char pad000[0x1C];
     int n1C;                                // 0x1C
-    char pad020[0xB48 - 0x20];
-    unsigned int dwFlags;                   // 0xB48
+    char pad020[0xB08 - 0x20];
+    unsigned int dwFlags;                   // 0xB08
 };
 
 struct Unit;
 struct UnitView_14013CD40
 {
     int nType;                              // 0x000
-    char pad004[0x88 - 0x04];
+    char pad004[0x88 - 0x4];
     PlayerData_14013CD40* pData;            // 0x088
     char pad090[0x1BD - 0x90];
     unsigned char nVersion;                 // 0x1BD
@@ -133,8 +133,9 @@ struct D2UnitStrc;
 
 Unit* sub_000000014013CE60();   // 0x000000014013CE60
 // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.
-__declspec(noalias) bool sub_000000014016B4D0(D2UnitStrc* pUnit);   // 0x000000014016B4D0
-bool sub_00000001400A03E0(int nId);   // 0x00000001400A03E0
+__declspec(noalias) bool sub_000000014013D0D0(D2UnitStrc* pUnit);   // 0x000000014013D0D0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 struct Request_14013D160
 {
     int nUnitId;                            // 0x00
@@ -143,7 +144,7 @@ struct Request_14013D160
 bool sub_000000014013D160(unsigned char,Unit*,Request_14013D160*); // 0x000000014013D160
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
 
-// Opens the unit's panel: hands off to 0x14016B4D0 for a player-side unit whose data carries flag 0x20000 on a new
+// Opens the unit's panel: hands off to 0x14013D0D0 for a player-side unit whose data carries flag 0x20000 on a new
 // enough data table; otherwise, when panel 0x18 is available, opens tab 4 with the remembered position if there is
 // one.
 // non-original: stands for inlined code of the original that has a small byte buffer the compiler drops again. With such a
@@ -173,11 +174,11 @@ bool sub_000000014013CD40(Unit* pUnit)
         {
             PlayerData_14013CD40* pData = pOwner->pData;
             if (pData && pData->n1C < 0 && (pData->dwFlags & 0x20000))
-                return sub_000000014016B4D0((D2UnitStrc*)pUnit);
+                return sub_000000014013D0D0((D2UnitStrc*)pUnit);
         }
         break;
     }
-    if (!sub_00000001400A03E0(0x18))
+    if (!IsFeatureEnabled(0x18))
         return false;
     void* pTable = g_0000000141E076B0;
     const unsigned long long nKey = 0x8D4D18A675312BD4ull;

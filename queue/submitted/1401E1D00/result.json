@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E1D00",
+ "target": "sub_00000001401E1D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_1401E1D00::Free"
+ ],
+ "functions_verified": [
+  "0x00000001401E1D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "20275de75dcad481db8c9a6d04c7cb64fdf8442756b9f0ef486be698318ed1d6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:06:40",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001401E1D00: ours is 181 bytes, the original is 180 bodies not compared (no marker and not used by the target): Buffer_1401E1D00::Free",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001401E1D00: ours is 181 bytes, the original is 180 bodies not compared (no marker and not used by the target): Buffer_1401E1D00::Free"
+  }
+ ]
+}
