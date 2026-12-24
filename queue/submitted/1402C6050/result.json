@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402C6050",
+ "target": "ReadDifficulty::Read",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, JsonValue::Begin, JsonValue::End, JsonValue::IsInt, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, ReadInt, ReadBool, GetObject, ReadIntOf, UniqueModPool::EmplaceBack"
+ ],
+ "functions_verified": [
+  "0x00000001402C6050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cd4ed64751bc076034e79f80720b6aa1f62e5aeb3c07556beeeec79ad1b10212",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:20:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
