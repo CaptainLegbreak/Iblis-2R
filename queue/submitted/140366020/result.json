@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140366020",
+ "target": "QUESTS_QuestInit",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, operator new, FOG_AllocPool, QUESTS_InitQuestData, SEED_InitSeed, SEED_InitLowSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140366020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7554af1400dd587fc9571678a73de29de9ff9c6e0c82e7611784bf119a18eddd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:53:34",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": []
+}
