@@ -20,5 +20,5 @@ struct Unk1412D9840
 // 0x00000001412D9840
 void sub_00000001412D9840(Unk1412D9840* pThis)
 {
-    pThis->pOwner->tSink.Write(0x600000009, "");
+    pThis->pOwner->tSink.Write(0x600000009, "[INTERNAL] Failed to start session with D2R-Services [Connection Failed]");
 }

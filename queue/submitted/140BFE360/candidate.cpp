@@ -46,6 +46,7 @@ struct IListener_140BFE360
     virtual void Slot5();
     virtual void Slot6();
     virtual void Slot7();
+    virtual void Added0();
     virtual void OnRequest(IRequest_140BFE360* pRequest);
 };
 

@@ -42,14 +42,14 @@ struct Owner_1412D8DE0
     View_1412D8DE0* pView;                  // 0x20
     char pad28[0x18];
     Listener_1412D8DE0 listener;            // 0x40
-    char pad48[0x368 - 0x48];
-    bool bPending;                          // 0x368
+    char pad48[0x360 - 0x48];
+    bool bPending;                          // 0x360
 };
 
 // 0x00000001412D8DE0
 void sub_00000001412D8DE0(Owner_1412D8DE0* pOwner, const Event_1412D8DE0* pEvent)
 {
-    pOwner->listener.Notify(0x300000000ull + pEvent->nId, "");
+    pOwner->listener.Notify(0x300000000ull + pEvent->nId, "[INTERNAL] Session with D2R services unexpectedly ended.");
     pOwner->bPending = false;
     pOwner->pView->Refresh();
 }

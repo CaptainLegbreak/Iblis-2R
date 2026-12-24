@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BDC930",
+ "target": "Vector_140BDC930::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1407496C0::String_1407496C0, String_1407496C0::~String_1407496C0, Text_140BDC930::Clear, Tail_140BDC930::Tail_140BDC930, Tail_140BDC930::Tail_140BDC930, Tail_140BDC930::~Tail_140BDC930, Item_140BDC930::Item_140BDC930, Item_140BDC930::~Item_140BDC930, Item_140BDC930::Item_140BDC930, ??_GItem_140BDC930@@QEAAPEAXI@Z, Vector_140BDC930::Allocate, Vector_140BDC930::MoveRange, Vector_140BDC930::DestroyRange, Vector_140BDC930::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140BDC930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2e9b7e5031914f06e6ed1468c8ca74fef09404c6fad0e4ffd235c089c1dc8f1d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:40:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:35:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Vector_140BDC930::Add: 10 byte(s) differ, first at +0xd2: ours 30 48 8d 8f 60 fe ff ff / original 50 48 8d 8f 80 fe ff ff bodies not compared (no marker and not",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Vector_140BDC930::Add: 10 byte(s) differ, first at +0xd2: ours 30 48 8d 8f 60 fe ff ff / original 50 48 8d 8f 80 fe ff ff bodies not compared (no marker and not"
+  }
+ ]
+}

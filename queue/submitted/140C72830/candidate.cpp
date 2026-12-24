@@ -28,8 +28,7 @@ struct Panel_140C72830
     char pad052[0x168 - 0x52];
     Widget_140C72830* pButtonA;             // 0x168
     Widget_140C72830* pButtonB;             // 0x170
-    char pad178[0x180 - 0x178];
-    Widget_140C72830* pOverlay;             // 0x180
+    Widget_140C72830* pOverlay;             // 0x178
 };
 
 struct Object_140C4D2B0;

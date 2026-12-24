@@ -19,7 +19,7 @@ extern EnumTypeBase g_0000000141F72640;
 // 0x0000000140632D20
 EnumTypeBase* sub_0000000140632D20()
 {
-    sub_00000001405F5C60(&g_0000000141F72640, "LootFilterRuleType", 0, nullptr);
+    sub_00000001405F5C60(&g_0000000141F72640, "RuleDetailListType", 0, nullptr);
     g_0000000141F72640.pVtbl = &g_0000000141657100;
     return &g_0000000141F72640;
 }

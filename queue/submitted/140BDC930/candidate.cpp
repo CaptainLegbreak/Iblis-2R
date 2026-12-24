@@ -78,7 +78,7 @@ struct Tail_140BDC930
     Text_140BDC930 tFirst;                  // 0x008
     alignas(8) Optional_140BDC930<0x28> tSecond;       // 0x030
     alignas(8) Optional_140BDC930<8> tCount;           // 0x060
-    alignas(8) Optional_140BDC930<0x120> tBlock;       // 0x070
+    alignas(8) Optional_140BDC930<0x100> tBlock;       // 0x070
     alignas(8) Optional_140BDC930<4> tIndex;           // 0x198
 
     __forceinline Tail_140BDC930()
