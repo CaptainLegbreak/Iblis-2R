@@ -67,12 +67,15 @@ namespace Panel { Widget* UI_FindDescendantByName(Widget*, const char*); } // 0x
 WidgetType* sub_000000014066FAD0(); // 0x14066FAD0
 // iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 void sub_0000000140670C80(Widget* pWidget, int nIndex, const String_140035890& tText);   // 0x0000000140670C80
+// iblis: differs the string by reference and by pointer is the same argument, seen through the types this unit names
 void sub_0000000140670F90(Widget* pWidget, int nIndex);   // 0x0000000140670F90
+// iblis: differs the same object, seen through the types this unit names
 
 struct Map;
 unsigned char sub_0000000140D4F460(const Map* m);   // 0x0000000140D4F460
 // iblis: differs read here as the state byte it returns, compared with 7
 extern Map* g_0000000141EF6918;   // 0x0000000141EF6918
+// iblis: differs the same object, seen through the types this unit names
 
 inline Widget* CastWidget_140D4EEC0(Widget* widget)
 {
@@ -112,12 +115,23 @@ struct Options_140D4EEC0 : Widget
 };
 
 // Shows the game-version toggle's state and sets the legend's text to match.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x0000000140D4EEC0
 void Options_140D4EEC0::sub_0000000140D4EEC0(bool bOn)
 {
-    bExpansion = bOn;
-    pToggle->SetChecked(bOn);
-    pToggle->SetEnabled(bOn);
+    ParamHold<bool> t_bOn(bOn);
+    bExpansion = t_bOn.v;
+    pToggle->SetChecked(t_bOn.v);
+    pToggle->SetEnabled(t_bOn.v);
     Widget* pLegend = CastWidget_140D4EEC0(Panel::UI_FindDescendantByName(this, "CharacterOptionsLegend"));
     if (!pLegend)
         return;
