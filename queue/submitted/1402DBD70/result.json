@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402DBD70",
+ "target": "sub_00000001402DBD70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): X, Y"
+ ],
+ "functions_verified": [
+  "0x00000001402DBD70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e53de49152ddc94251291a8c3b7d60dcaaf121111dfa6f19773413445db788fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:32:21",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 19:04:05",
+   "released": "2026-12-16 19:16:38",
+   "reason": "Coordinate-sourcePOD return152 vs160 B: differentunit/type/zero registers andfoldednull stores/defaultreturn. TruePATH bodies, fieldzeroing, unionview/outadapter unchanged; ctorchangesABI rejected. SourceinNOTES.",
+   "compiles": 5,
+   "distance": null,
+   "last_problem": "sub_00000001402DBD70: ours ends after 152 bytes, but the original continues (next byte 24)"
+  }
+ ]
+}
