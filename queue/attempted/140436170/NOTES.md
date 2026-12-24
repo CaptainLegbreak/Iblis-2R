@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-24 02:59:50Z
+
+# Hellforge reward: full bounded primary attempt
+Whole a4q3.cpp486..526, Quests.cpp570 GetGlobalSeed, a4q3.cpp477 Roll and complete source7gem/11rune arrays. Actualtwo input function and current flattened reward field view documented in candidate (no originalclassidentity claim); modern version!=1 expansion branch retained. All seven actual retailasserts kept (fourquestcontrol seed checks, threeunit checks); complete seven DropItemAtUnit inputslots retained inclnullptr,-1,0 and full8 Event inputs. Opaque ordinary APIs only, no networking implementation/callback body/new table-slot inspection.
+Two source bodies1024raw/949normalized(native953), then signed bounded gemindex/source composition +Limited calls complete Roll helper1033raw/958normalized. Signedindex repaired native MOVSXD; all modulo7/11 accesses remain within sourceproven arrays. Current source preserves actual RNG public hierarchy; no volatile/flag/checker changes. Remaining differences broad in assertion scheduling, seed publication, global image-base addressing and saved registers, not just a meaningful4/5byte gap. Stock equiv.py refused2instructions onlyours/1onlynative; no filing/EQUAL/helperparity claim. Normal stock handling alone explored dropped-stack-argument variants; source still has all7 slots, no manual API shortening or carrier guesses.
+First-source949.cpp retained, current candidate complete. Rotate aftertwo source launches; do not repeat seed/register/case grammar without new source evidence.
