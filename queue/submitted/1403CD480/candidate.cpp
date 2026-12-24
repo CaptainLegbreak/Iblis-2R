@@ -5,9 +5,13 @@ struct Quest {
     unsigned char state;
     bool active;
 };
-extern int questDebug; // 0x141D70684
-void LogQuest(D2GameStrc*, const char*, int, int); // 0x14031BB80
-void VisitPlayer(); // 0x1403CB890
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct D2UnitStrc;
+int VisitPlayer(D2GameStrc* arg1, D2UnitStrc* arg2, void* arg3);   // 0x00000001403CB890
 struct D2UnitStrc;
 struct D2GameStrc;
 struct D2UnitStrc;
@@ -23,8 +27,7 @@ D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pAr
 // 0x1403CD480
 void ACT1Q4_Callback04_ItemPickedUp(Quest* quest, void* event)
 {
-    if (questDebug)
-        LogQuest(quest->game, "cairn stone item acquired", 25, 4);
+    QUESTS_StateDebug(reinterpret_cast<QuestGame_14031BB80*>(quest->game), "cairn stone item acquired");
     if (quest->active)
         SUNIT_IterateUnitsOfType(quest->game, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*,void*)>(VisitPlayer));
 }
