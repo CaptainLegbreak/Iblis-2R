@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:55:48Z",
+  "released": "2026-12-24 08:07:43Z",
+  "reason": "6 diff lines left: the address of the global is built once before the cmp in the original; NOTES.md and best.cpp hold the near-match",
+  "compiles": 166,
+  "distance": 1004,
+  "last_problem": "sub_00000001409C8C60+0x99: g_0000000141E532A0 is marked 0x141e532a0 but the original uses 0x1405bd4f6",
+  "best": true
+ }
+]
