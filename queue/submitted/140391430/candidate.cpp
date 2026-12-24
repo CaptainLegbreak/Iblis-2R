@@ -123,8 +123,9 @@ __forceinline void SendPacketV_140391430(Client_140391430* pClient, unsigned cha
 
 // Operates the quest's object: sends the player on to level 0x6D when the quest's flags allow it, else makes the player speak.
 // 0x0000000140391430
-int sub_0000000140391430(ObjectOperation_140391430* pOperation)
+int sub_0000000140391430(ObjectOperation_140391430* p_pOperation)
 {
+    ObjectOperation_140391430*& pOperation = p_pOperation;   // non-original: read through a reference, for the register and home-slot order
     if (!pOperation->pObject || pOperation->pObject->mode != 2)
         return 0;
     int nResult = 0;

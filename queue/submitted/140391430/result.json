@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140391430",
+ "target": "sub_0000000140391430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindQuest_140391430, SetFlag_140391430, Speak_140391430, Send_140391430"
+ ],
+ "functions_verified": [
+  "0x0000000140391430"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x18b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b1",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "43238693d61fab8041e8ebc53d812d240d2564be87a4ccdc21495f5c9fbcc7b9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:04:28",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "2026-12-23 19:49:30Z",
+   "released": "2026-12-23 20:00:07Z",
+   "reason": "Waits for the home-slot change 57c6cbcd3c: EQUAL with it in a scratch copy (r14 and the two-byte packet change home slots together), two halts' dropped text argument as reviewed. Source kept.",
+   "compiles": 4,
+   "distance": 1014,
+   "last_problem": "sub_0000000140391430: ours is 463 bytes, the original is 449",
+   "best": true
+  }
+ ]
+}
