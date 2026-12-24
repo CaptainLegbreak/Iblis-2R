@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014130FFA0",
+ "target": "Registry_14130FFA0::sub_000000014130FFA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::Slot_141314010, Slot_141314010::~Slot_141314010, Slot_141314010::operator=, Slot_141314010::Get, MakeCallback, RefCount_141313C50::RefCount_141313C50, RefCount_141313C50::IncrementIfNonZero, RefCount_141313C50::Release, ServiceCount_14130FFA0::ServiceCount_14130FFA0, UService_14130FFA0::?$SharedRef::?$SharedRef, UService_14130FFA0::?$SharedRef::?$SharedRef, UService_14130FFA0::?$SharedRef::~?$SharedRef, UService_14130FFA0::?$SharedRef::Swap, UService_14130FFA0::?$SharedRef::operator=, Holder_14130FFA0::Holder_14130FFA0, Holder_14130FFA0::~Holder_14130FFA0, Text_141313CF0::~Text_141313CF0, ObjectRef_14130FFA0::ObjectRef_14130FFA0, UHolder_14130FFA0::?$SharedRef::?$SharedRef, UHolder_14130FFA0::?$SharedRef::?$SharedRef, UHolder_14130FFA0::?$SharedRef::~?$SharedRef, Owner_141313C50::Owner_141313C50, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x000000014130FFA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b10be52ac7b6a9106e61f93e7663000a9f5e57840faebcd1dd94ddde0a2de2f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:09:17",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
