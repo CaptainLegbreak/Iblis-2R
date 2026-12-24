@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403879E0",
+ "target": "sub_00000001403879E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BITMANIP_GetBitState, QUESTRECORD_GetQuestState, UNITS_GetClassId, UNITS_GetUnitId, QUESTS_CheckPlayerGUID"
+ ],
+ "functions_verified": [
+  "0x00000001403879E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x163",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9c5d006c12ac907a6b4dafcbdc658f0b427a35fbed9ca67a53cfd93e1cdf29f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:15:38",
+ "contributor": "claude",
+ "chat": "2r-l26c",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 12:04:05",
+   "released": "2026-12-13 12:06:16",
+   "reason": "Source logic exact in work/1403879E0/candidate.cpp (32-bit nBit with file-scope masks gives retail's bit-test forms; table {-1,0,1,2,3,4}; NPC 515 gets 5 for index 2 once quest 36 state 4). Only difference: rdx/r8 swapped between the GUID (with its -1 default) and the GUID count; tried GUID helper inline, ternary, for/do-while loops, statement order; no change.",
+   "compiles": 12,
+   "distance": 1003,
+   "last_problem": "sub_00000001403879E0: ours is 383 bytes, the original is 378",
+   "best": true
+  }
+ ]
+}
