@@ -9,5 +9,15 @@
   "distance": 1011,
   "last_problem": "sub_00000001401A8090: ours is 424 bytes, the original is 328",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:36:20Z",
+  "released": "2026-12-24 02:38:11Z",
+  "reason": "with arg 3 dropped: 324 vs 328, colours phi'd in registers and stored after the join, original stores them per branch into the outgoing slots; tried per-branch calls, direct roll args; see NOTES update",
+  "compiles": 16,
+  "distance": 1011,
+  "last_problem": "sub_00000001401A8090: ours is 424 bytes, the original is 328"
  }
 ]
