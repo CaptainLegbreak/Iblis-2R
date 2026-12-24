@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E57D0",
+ "target": "sub_00000001412E57D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412E57D0::~Callback_1412E57D0, Now_1412E57D0, ImplBase_1412E57D0::ImplBase_1412E57D0, Impl_1412E57D0::Impl_1412E57D0, Callback2_1412E57D0::Callback2_1412E57D0, Callback2_1412E57D0::~Callback2_1412E57D0"
+ ],
+ "functions_verified": [
+  "0x00000001412E57D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e251f18210fce25bd0472e87838d0517ca6b0909ace0f13bc349b26c3deeb9d2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:29:40",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412E57D0: 3 byte(s) differ, first at +0x21: ours e0 01 00 00 00 48 8b e9 / original d0 01 00 00 00 48 8b e9 bodies not compared (no marker and not u",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001412E57D0: 3 byte(s) differ, first at +0x21: ours e0 01 00 00 00 48 8b e9 / original d0 01 00 00 00 48 8b e9 bodies not compared (no marker and not u"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

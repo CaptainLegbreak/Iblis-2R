@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014042CFB0",
+ "target": "SKILLS_SrvDo095_MonInferno",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, sub_00000001401B89A0_GetMissilesTxtCount, UNITS_GetUsedSkill, STATES_CheckState, EVENT_DeleteEvent, Max"
+ ],
+ "functions_verified": [
+  "0x000000014042CFB0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x369",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x38f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3b5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b2f0573ceb02761daedda53a7bc0ce147935437060ea74cad30bf9cd7502c0a8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:27:24",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "SKILLS_SrvDo095_MonInferno: ours is 979 bytes, the original is 958 with 3 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo095_MonInferno: 1 byte(s) differ, ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: SKILLS_SrvDo095_MonInferno: ours is 979 bytes, the original is 958 with 3 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo095_MonInferno: 1 byte(s) differ, "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

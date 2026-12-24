@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140816800",
+ "target": "sub_0000000140816800",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140816800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "107e907d9ff768b3271b4d3655f47062f0276c6f9462929121711ef4705fb4c7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:28:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140816800: 3 byte(s) differ, first at +0x2b: ours 40 ce 01 00 ff 90 40 02 / original 58 ce 01 00 ff 90 40 02",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140816800: 3 byte(s) differ, first at +0x2b: ours 40 ce 01 00 ff 90 40 02 / original 58 ce 01 00 ff 90 40 02"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

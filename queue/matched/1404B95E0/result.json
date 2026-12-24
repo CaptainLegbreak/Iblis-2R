@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404B95E0",
+ "target": "sub_00000001404B95E0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B95E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6e1404c09461f8d896ad4f4a0e688e2bfdd69901b64a5fdfb8bb80526fccc2b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:27:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001404B95E0: 1 byte(s) differ, first at +0x2b: ours c0 ee 00 00 ff ff ff ff / original d8 ee 00 00 ff ff ff ff",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001404B95E0: 1 byte(s) differ, first at +0x2b: ours c0 ee 00 00 ff ff ff ff / original d8 ee 00 00 ff ff ff ff"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

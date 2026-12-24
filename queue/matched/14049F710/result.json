@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014049F710",
+ "target": "Panel_14049F710::GetParams",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GameParams_14049F710::GameParams_14049F710, std::I::?$optional::operator*, ??B?$optional@I@std@@QEBA_NXZ, QUESTS_GetRecord, value_or, CopyText, forward"
+ ],
+ "functions_verified": [
+  "0x000000014049F710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2be509a6d20f3014148d0734f9a9a1259341f5ff99a994c7ec2559e51a5332da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:27:55",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Panel_14049F710::GetParams: 2 byte(s) differ, first at +0x1b6: ours 48 04 00 00 44 8d 7f 3d / original 40 04 00 00 44 8d 7f 3d bodies not compared (no marker an",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Panel_14049F710::GetParams: 2 byte(s) differ, first at +0x1b6: ours 48 04 00 00 44 8d 7f 3d / original 40 04 00 00 44 8d 7f 3d bodies not compared (no marker an"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

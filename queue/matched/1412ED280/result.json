@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412ED280",
+ "target": "Closure_1412ED280::sub_00000001412ED280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412ED280::~Callback_1412ED280, Address_1412BF430::~Address_1412BF430, Service_1412ED280::GetPort, Service_1412ED280::Restart, ImplBase_1412ED280::ImplBase_1412ED280, Impl_1412ED280::Impl_1412ED280, Callback2_1412ED280::Callback2_1412ED280, Callback2_1412ED280::~Callback2_1412ED280"
+ ],
+ "functions_verified": [
+  "0x00000001412ED280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "92c60e90d583eb4ef9b78148cf3fd0e640e462d5bb18da4dde2bac78ffb2e84f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:30:03",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Closure_1412ED280::sub_00000001412ED280: 5 byte(s) differ, first at +0x52: ours 90 03 00 00 e8 00 00 00 / original 80 03 00 00 e8 65 6c 00 bodies not compared (",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Closure_1412ED280::sub_00000001412ED280: 5 byte(s) differ, first at +0x52: ours 90 03 00 00 e8 00 00 00 / original 80 03 00 00 e8 65 6c 00 bodies not compared ("
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

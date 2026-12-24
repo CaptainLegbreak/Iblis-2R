@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014042A2D0",
+ "target": "UnholyBolt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Data, ClassId, Chain, Context"
+ ],
+ "functions_verified": [
+  "0x000000014042A2D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x166",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x18c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "98c219a262c648123c5e1902af623c506c05140bdc42fbf619291b6349b5b5e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:27:03",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "UnholyBolt: ours is 426 bytes, the original is 412 with 2 LTCG dropped-argument setup(s) removed: UnholyBolt: 2 byte(s) differ, first at +0xbb: ours 98 0f 00 00",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: UnholyBolt: ours is 426 bytes, the original is 412 with 2 LTCG dropped-argument setup(s) removed: UnholyBolt: 2 byte(s) differ, first at +0xbb: ours 98 0f 00 00"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

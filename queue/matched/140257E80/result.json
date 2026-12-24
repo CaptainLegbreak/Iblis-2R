@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140257E80",
+ "target": "DATATBLS_LoadLevelDefsBin",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables, FreeVector, Append, Portal, GetLevelsCount, InitPortalLevels"
+ ],
+ "functions_verified": [
+  "0x0000000140257E80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x94f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "11c166288d991752f42bcf4ec95fd068f0141452115b3d74049247845ef115c1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:23:51",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "DATATBLS_LoadLevelDefsBin: ours is 2413 bytes, the original is 2406 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadLevelDefsBin: 2 byte(s) differ, ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadLevelDefsBin: ours is 2413 bytes, the original is 2406 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadLevelDefsBin: 2 byte(s) differ, "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

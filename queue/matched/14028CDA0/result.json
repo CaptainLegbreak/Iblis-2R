@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028CDA0",
+ "target": "sub_000000014028CDA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_GetHighestLevelSkillFromSkillId, SKILLS_GetSkillLevel, SKILLS_CapSkillLevel"
+ ],
+ "functions_verified": [
+  "0x000000014028CDA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x12a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f9292f8208f37f478db705c8c1184b379faa9dd9bf25c6e0d74c8c994d21cd2e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:25",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014028CDA0: ours is 328 bytes, the original is 321 with 1 LTCG dropped-argument setup(s) removed: sub_000000014028CDA0: 5 byte(s) differ, first at +0x",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014028CDA0: ours is 328 bytes, the original is 321 with 1 LTCG dropped-argument setup(s) removed: sub_000000014028CDA0: 5 byte(s) differ, first at +0x"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

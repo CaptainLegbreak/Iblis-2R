@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412EB2D0",
+ "target": "OnMessage::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_141311330::Text_141311330, Text_141311330::~Text_141311330, Host_1412BF8B0::~Host_1412BF8B0, Entry_1412EBA20::SetFrom, Entry_1412EBA20::~Entry_1412EBA20"
+ ],
+ "functions_verified": [
+  "0x00000001412EB2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e047cf3e8d6937981556c6837f9b23697383078c43dcb8a1480290b58641da53",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:30:02",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "OnMessage::Invoke: 1 byte(s) differ, first at +0x32: ours e8 03 00 00 00 0f 84 00 / original e0 03 00 00 00 0f 84 00 bodies not compared (no marker and not used",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: OnMessage::Invoke: 1 byte(s) differ, first at +0x32: ours e8 03 00 00 00 0f 84 00 / original e0 03 00 00 00 0f 84 00 bodies not compared (no marker and not used"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014029B150",
+ "target": "DATATBLS_LoadOverlayTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2VectorStrc::D2VectorStrc, Callback::Functor::Functor, Callback::Callback, FreeVector"
+ ],
+ "functions_verified": [
+  "0x000000014029B150"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5bd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "408ce981da966efe97c178a12f1c6e1c0f4ff29b5480d6c6daba009340d93347",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "DATATBLS_LoadOverlayTxt: ours is 1499 bytes, the original is 1492 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadOverlayTxt: 2 byte(s) differ, firs",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadOverlayTxt: ours is 1499 bytes, the original is 1492 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadOverlayTxt: 2 byte(s) differ, firs"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}

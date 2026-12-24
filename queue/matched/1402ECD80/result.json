@@ -1,0 +1,84 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402ECD80",
+ "target": "sub_00000001402ECD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SendRemove, GetPlayer"
+ ],
+ "functions_verified": [
+  "0x00000001402ECD80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x172",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x198",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1be",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6428da9e74162f4f16c395a29c20d0e17a26d8596ce3b3a240b6b8206b8c72e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:35:35",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001402ECD80: ours is 514 bytes, the original is 479 with 5 LTCG dropped-argument setup(s) removed: sub_00000001402ECD80: 1 byte(s) differ, first at +0x",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001402ECD80: ours is 514 bytes, the original is 479 with 5 LTCG dropped-argument setup(s) removed: sub_00000001402ECD80: 1 byte(s) differ, first at +0x"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:33:17"
+}
