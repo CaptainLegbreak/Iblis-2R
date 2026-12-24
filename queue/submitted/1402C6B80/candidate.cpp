@@ -1,35 +1,61 @@
 // iblis: std:c++17
 #include <new>
-// A JSON value: its size and capacity, and a 48-bit pointer to what it holds; the top 16 bits are its flags.
-struct Value
+struct JsonValue
+{
+    union { int nInt; unsigned long long nData; };   // 0x00
+    unsigned short an08[3];                 // 0x08
+    unsigned short nFlags;                  // 0x0E
+
+    __forceinline JsonValue* Begin() const { return reinterpret_cast<JsonValue*>(*reinterpret_cast<const unsigned long long*>(an08) & 0xFFFFFFFFFFFFull); }
+    __forceinline JsonValue* End() const { return Begin() + *reinterpret_cast<const unsigned int*>(this); }
+
+    __forceinline int GetInt() const { return nInt; }
+    __forceinline bool IsInt() const { return (nFlags >> 5) & 1; }
+};
+struct JsonMember
+{
+    JsonValue name;                         // 0x00
+    JsonValue value;                        // 0x10
+};
+struct JsonObject
 {
     unsigned int nSize;                     // 0x00
     unsigned int nCapacity;                 // 0x04
-    unsigned long long nPointer : 48;       // 0x08
-    unsigned long long nFlags : 16;
+    unsigned long long nMembers;            // 0x08
+};
+JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
+// iblis: differs the member function with the address of its result written out
+struct It
+{
+    JsonMember* p;
 
-    __forceinline bool IsInt() const { return (((const unsigned short*)this)[7] & 0x20) != 0; }
-    __forceinline int GetInt() const { return *(const int*)this; }
-    __forceinline const Value* Begin() const { return (const Value*)nPointer; }
-    __forceinline const Value* End() const { return Begin() + nSize; }
+    It() {}
+    It(JsonMember* q) : p(q) {}
+    It(const It& o) : p(o.p) {}
+    bool operator==(const It& o) const { return p == o.p; }
+    bool operator!=(It o) const { return p != o.p; }
+    JsonMember* operator->() const { return p; }
 };
-struct Member
+static __forceinline It Find(JsonObject* pObject, const char* szName)
 {
-    Value tName;                            // 0x00
-    Value tValue;                           // 0x10
-};
-struct MemberIterator
+    It tOut;
+    return It(*reinterpret_cast<It*>(FindMember(pObject, &tOut.p, szName)));
+}
+static __forceinline It MemberEnd(JsonObject* pObject) { return It(reinterpret_cast<JsonMember*>(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize); }
+static __forceinline int ReadInt(JsonObject* pObject, const char* szName)
 {
-    Member* pMember;                        // 0x00
-
-    MemberIterator(const MemberIterator& t) : pMember(t.pMember) {}
-};
-struct ObjectValue : Value
+    It t = Find(pObject, szName);
+    if (t == MemberEnd(pObject))
+        return 0;
+    return t->value.IsInt() ? t->value.nInt : 0;
+}
+static __forceinline bool ReadBool(JsonObject* pObject, const char* szName)
 {
-    __forceinline const Member* MemberEnd() const { return (const Member*)nPointer + nSize; }
-    MemberIterator sub_0000000140069470(const char* pName);   // 0x0000000140069470
-    // iblis: differs the same member function, seen through the types this unit names
-};
+    const It t = Find(pObject, szName);
+    if (t != MemberEnd(pObject))
+        return t->value.nFlags == 10;
+    return false;
+}
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -84,7 +110,7 @@ struct Vector_1402C7A70
 };
 void sub_00000001402C2F30(void* pUnused, const char* szFormat, ...);   // 0x00000001402C2F30
 struct Difficulty;
-bool sub_00000001402C6310(void* pContext, Object* pObject, const Value* pValue);   // 0x00000001402C6310
+bool sub_00000001402C6310(void* pContext, Object* pObject, const JsonValue* pValue);   // 0x00000001402C6310
 struct ZonesConfig
 {
     char unk0x000[0x238];
@@ -97,39 +123,27 @@ struct ReadZoneGroup
     ZonesConfig* pConfig;                   // 0x08
     void* pContext;                         // 0x10
 
-    void Read(ObjectValue& tGroup) const;
+    void Read(JsonObject& tGroup) const;
 };
-__forceinline bool Find(ObjectValue& tObject, const char* szName, const Member*& pFound)
+__forceinline bool HasArray(JsonObject* pObject, const char* szName)
 {
-    const MemberIterator& t = tObject.sub_0000000140069470(szName);
-    const Member* const pEnd = tObject.MemberEnd();
-    pFound = t.pMember;
-    return pFound != pEnd;
-}
-__forceinline int GetIntOr0(ObjectValue& tObject, const char* szName)
-{
-    const Member* iter;
-    if (!Find(tObject, szName, iter) || !iter->tValue.IsInt())
-        return 0;
-    return iter->tValue.GetInt();
-}
-__forceinline bool HasArray(ObjectValue& tObject, const char* szName)
-{
-    const Member* iter;
-    return Find(tObject, szName, iter) && iter->tValue.nSize != 0;
+    It t = Find(pObject, szName);
+    if (t == MemberEnd(pObject))
+        return false;
+    return t->value.nInt != 0;
 }
 
 // Reads one group of desecrated zones: its id, then every zone in it. A group without an id or zones is skipped.
 // 0x00000001402C6B80
-void ReadZoneGroup::Read(ObjectValue& tGroup) const
+void ReadZoneGroup::Read(JsonObject& tGroup) const
 {
-    const int groupId = GetIntOr0(tGroup, "group_id");
+    const int groupId = ReadInt(&tGroup, "group_id");
     if (groupId == 0)
     {
         sub_00000001402C2F30(pLog, "Invalid desecrated zone group id %d. Skipping.", groupId);
         return;
     }
-    if (!HasArray(tGroup, "zones"))
+    if (!HasArray(&tGroup, "zones"))
     {
         sub_00000001402C2F30(pLog, "Empty or non-existant zone array for zone group %d. Skipping.", groupId);
         return;
@@ -137,11 +151,11 @@ void ReadZoneGroup::Read(ObjectValue& tGroup) const
     Entry_1402C7A70& tEntry = pConfig->m_groups.EmplaceBack();
     tEntry.n00 = groupId;
     void* const pZoneContext = pContext;
-    const Member* iter;
-    if (Find(tGroup, "zones", iter))
+    const It iter = Find(&tGroup, "zones");
+    if (iter != MemberEnd(&tGroup))
     {
-        const Value& tZones = iter->tValue;
-        for (const Value* p = tZones.Begin(), *pEnd = tZones.End(); p != pEnd; ++p)
+        const JsonValue& tZones = iter->value;
+        for (const JsonValue* p = tZones.Begin(), *pEnd = tZones.End(); p != pEnd; ++p)
         {
             Object tZone;
             if (sub_00000001402C6310(pZoneContext, &tZone, p))
