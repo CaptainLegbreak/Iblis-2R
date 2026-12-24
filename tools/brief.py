@@ -277,6 +277,24 @@ def d2r93847_section(vk):
     return out + ['']
 
 
+def r91923_section(vk):
+    p = os.path.join(ROOT, 'build', 'r91923.json')
+    d = json.load(open(p)) if os.path.exists(p) else {}
+    twin, e = d.get('pairs', {}).get(vk), d.get('debug', {}).get(vk)
+    if not twin and not e:
+        return []
+    out = ['## D2R 91923 (patch 3.1.1, the second target)', '']
+    if twin:
+        out += ['- the same code is at %s there, so a match counts for both builds' % twin]
+    if e:
+        out += ['- what its Debug build says (a good hint, right about nine times in ten):']
+        out += ['  - name: `%s`' % e['name']] if e.get('name') else []
+        out += ['  - source file: %s' % e['file']] if e.get('file') else []
+        out += ['  - its asserts, with Blizzard\'s own names: '] if e.get('asserts') else []
+        out += ['    - line %d: `%s`' % (n, x) for n, x in e.get('asserts', [])]
+    return out + ['']
+
+
 def w3r_section(vk):
     p = os.path.join(ROOT, 'build', 'w3r_names.json')
     f = json.load(open(p))['functions'].get(vk) if os.path.exists(p) else None
@@ -477,6 +495,7 @@ def main():
         out += ['## Asserts', '', 'The calls to FOG_GetReturnAddress, FOG_DisplayHalt and exit are the retail '
                 '`D2_ASSERT(expr)` (Source/Include/D2Assert.h): include it and write the assert, not the calls.', '']
     out += d2r93847_section(va_key(va))
+    out += r91923_section(va_key(va))
     out += w3r_section(va_key(va))
     out += codex_reference(va, row, size)
     if examples:

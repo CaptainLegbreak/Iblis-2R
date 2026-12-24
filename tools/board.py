@@ -38,6 +38,9 @@ for state, info in st.values():
 if per_day:
     print('  KB verified per day (UTC): ' + ', '.join('%s %s' % (d[5:], format(n // 1000, ',')) for d, n in sorted(per_day.items())[-7:])
           + '; %s KB left' % format((total_bytes - vbytes) // 1000, ','))
+_both = [v for v in shared() if v in targets]
+print('  also right for build 91923, whose code is the same there: %d verified, %d still open (docs/BUILD91923.md)'
+      % (sum(v in verified for v in _both), sum(v not in verified for v in _both)))
 eq = [va_key(f) for f in (os.listdir(os.path.join(ROOT, 'queue', 'equivalent')) if os.path.isdir(os.path.join(ROOT, 'queue', 'equivalent')) else [])
       if len(f) == 9]
 eq = [v for v in eq if v in targets and v not in verified]

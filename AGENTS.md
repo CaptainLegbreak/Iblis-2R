@@ -184,6 +184,9 @@ so never go looking for that project: it is not public and you don't need it.
   `build/start_values.json`).
 - `build/w3r_names.json` names functions whose code Warcraft III: Reforged shares (blz containers, PopcornFX, FMOD, Direct3D
   code). The brief shows them.
+- 91923 is the project's second target (docs/BUILD91923.md): 95032 judges every submission, and a function whose code is the
+  same in both counts for both. The brief's 91923 section shows the twin, and what its Debug build says: source file, asserts with
+  Blizzard's own names, sometimes the function's name.
 - The images and symbol files are never in this repository, and nobody needs them to match.
 
 ## Keep working
