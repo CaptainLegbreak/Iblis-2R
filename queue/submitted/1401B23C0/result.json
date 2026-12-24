@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401B23C0",
+ "target": "sub_00000001401B23C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivial_dummy_type, CLIENT_FindUnit, GetPage_1401B23C0, UseOnFirstSlot_1401B23C0, UPosition_1401B23C0::?$_Optional_destruct_base::?$_Optional_destruct_base, UPosition_1401B23C0::?$_Optional_construct_base::?$_Optional_construct_base, UPosition_1401B23C0::?$optional::?$optional"
+ ],
+ "functions_verified": [
+  "0x00000001401B23C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "554763551547665c59b8a473463e0ed88eca51507e7ac077deb262a7e8d6d60d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:02:51",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_00000001401B23C0: ours is 202 bytes, the original is 217 bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivia",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001401B23C0: ours is 202 bytes, the original is 217 bodies not compared (no marker and not used by the target): std::_Nontrivial_dummy_type::_Nontrivia"
+  }
+ ]
+}

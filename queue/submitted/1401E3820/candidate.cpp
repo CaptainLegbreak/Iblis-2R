@@ -50,10 +50,8 @@ struct Manager_1401E3820
     virtual void Slot2();
     virtual void Slot3();
     virtual void Send(Event_1401E3820* pEvent);
-    char pad008[0xD0 - 0x08];
+    char pad008[0xD0 - 0x8];
     void* p0D0;                             // 0x0D0
-    char pad0D8;
-    bool bD9;                               // 0x0D9
 };
 
 struct UI;
@@ -74,7 +72,8 @@ struct Unit_1401E3820
     unsigned int nFlags2;                   // 0x128
 };
 
-bool sub_00000001400A03E0(int nPanel);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 bool sub_000000014008FC90(int nPanel, int nMode, bool bNotify);   // 0x000000014008FC90
 void sub_000000014008F820(int nPanel);   // 0x000000014008F820
 void sub_000000014008FB30(int nPanel);   // 0x000000014008FB30
@@ -102,7 +101,7 @@ enum
 // Opens, closes or toggles a panel, remembers its state while the player is alive, and tells the panel manager.
 static __forceinline bool SetPanel_1401E3820(int nPanel, int nMode, bool bNotify)
 {
-    const bool bWasOpen = sub_00000001400A03E0(nPanel);
+    const bool bWasOpen = IsFeatureEnabled(nPanel);
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1 && (nPanel == 0x1D || nPanel == 0x1E))
         return false;
     if (!sub_000000014008FC90(nPanel, nMode, true))
@@ -123,7 +122,7 @@ static __forceinline bool SetPanel_1401E3820(int nPanel, int nMode, bool bNotify
             g_0000000141DDF000[nPanel] = !bWasOpen;
         break;
     }
-    const bool bOpen = sub_00000001400A03E0(nPanel);
+    const bool bOpen = IsFeatureEnabled(nPanel);
     if (!bWasOpen && bOpen)
         sub_000000014008F820(nPanel);
     else if (bWasOpen && !bOpen)
@@ -160,7 +159,7 @@ static __forceinline bool SetPanel_1401E3820(int nPanel, int nMode, bool bNotify
         unsigned long long nHash;
         if (bOpen)
         {
-            nHash = 0xaf64024c86022d1eull;
+            nHash = 0xAF63FE4C86022652ull;
             szAction = "OpenPanel";
         }
         else

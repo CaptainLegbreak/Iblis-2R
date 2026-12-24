@@ -28,7 +28,18 @@ struct String_14007A040
     }
 };
 struct D2UnitStrc;
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 struct Inventory_1401D9C10
@@ -88,7 +99,7 @@ void sub_00000001401D9C10(Tooltip_1401D9C10* pTooltip)
 {
     if (pTooltip->nUnitId == -1 && pTooltip->nUnitType == 6)
         return;
-    D2UnitStrc* pItem = sub_0000000140067470(pTooltip->nUnitId, pTooltip->nUnitType);
+    D2UnitStrc* pItem = CLIENT_FindUnit(pTooltip->nUnitId, pTooltip->nUnitType);
     if (!pItem)
         return;
     pTooltip->tText.clear();
