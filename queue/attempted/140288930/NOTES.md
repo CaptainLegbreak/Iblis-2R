@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 05:56:33
-
-Actual D2MOO INVENTORY_UpdateWeaponGUIDOnRemoval0063D2B0 adapted. Candidate getter defaultinline outlined unexpectedly (210B); forceinline recovers duplicate body-slot grid lookups283B. Actual ITEMS_CanBeEquipped body270B combines flags; labelled DWORD memcmp flag boundary297B materializes both AND values but leaves SETNE/TESTAL. Explicit negative CanEquip guards withcached initial inventorysignature288B, stronger native-like control flow but still different read/branch/operand shape. Six probes, automatic best297/293B by rawlength4; it is not a bytewise4-diff claim. Final288B source separately retained at D:\D2Matching\Iblis-2R\codex-campaign-20261216\lanes0709\288930-explicit-guards.cpp. Native flags use separate data-pointer loads plus AND EAX100/ECX4000 and initial signatureECX cached through body dispatch; ordinary optimizer merges/reorders these. No exact claim.
