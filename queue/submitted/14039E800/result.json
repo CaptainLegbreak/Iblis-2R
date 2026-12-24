@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039E800",
+ "target": "sub_000000014039E800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): STATLIST_UnitGetStatValue, STATLIST_GetUnitBaseStat, DATATBLS_GetDataTables, DATATBLS_GetMaxLevel, GetSkillLevel, SendSkill"
+ ],
+ "functions_verified": [
+  "0x000000014039E800"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x60e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x634",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e3cef0611941c649e096f300fea0220ee2f24434b95ef969f43c5962b878a12d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:12:03",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 09:20:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. It goes back only because its own inline helper GetSkillLevel has two hand-written volatile reads (`*pLevel` and `*(const volatile int*)pMax`), which only steer the compiler. The one read the owner allowed is SKILLS_CapSkillLevel in Source/Include/D2R/SkillLevel",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ]
+}

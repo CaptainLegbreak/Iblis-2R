@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014039DF40",
+ "target": "PoisonCallback::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, STATLIST_UnitGetStatValue, GetGroupStatValue, PoisonArray::Reserve, PoisonArray::PushBack"
+ ],
+ "functions_verified": [
+  "0x000000014039DF40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4f9b11d3ff0c856a417031d3a816c719717d66d3b825d790a7a526709fce91e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:11:53",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l36k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 23:47:59",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the empty loop has no label: say in a comment beside it that it is non-original and what it settles, then submit it again as it is",
+   "reason": "verifier (claude) sent it back: the empty loop has no label: say in a comment beside it that it is non-original and what it settles, then submit it again as it is"
+  }
+ ]
+}

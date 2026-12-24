@@ -1,0 +1,94 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404665B0",
+ "target": "sub_00000001404665B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2SummonArgStrc::D2SummonArgStrc, GetTables, GetTarget, GetUnitType, GetPlayerData, SetTargetId, SetTargetType, GetOwnerId"
+ ],
+ "functions_verified": [
+  "0x00000001404665B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x265",
+   "callee": "0x000000014028FEF0",
+   "name": "sub_000000014028FEF0",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x64",
+   "callee": "0x00000001403B6880",
+   "name": "",
+   "argument": 4,
+   "removed": "lea r9, [rdi - 1]",
+   "bytes": "4c8d4fff"
+  },
+  {
+   "at": "+0x297",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2bd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "49b032b415a91f9a6ac4d1bc0f5c03d0ad8a96281deca5d0bca9af52d967505c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:12:15",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l18v",
+   "contributor": "claude",
+   "claimed": "2026-12-23 04:40:23Z",
+   "released": "2026-12-23 04:54:04Z",
+   "reason": "same code but for registers, a cmovne/cmove turned round at the owner's target, and the target's type loaded one step early",
+   "compiles": 1,
+   "distance": 1030,
+   "last_problem": "sub_00000001404665B0: ours is 774 bytes, the original is 744",
+   "best": true
+  },
+  {
+   "chat": "2r-l17k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 18:40:50",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: reinterpret_cast<void*>(-1) for argument 3 of 0x1403B6880, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the origi",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: reinterpret_cast<void*>(-1) for argument 3 of 0x1403B6880, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}

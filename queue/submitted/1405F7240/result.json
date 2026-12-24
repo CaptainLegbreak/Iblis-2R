@@ -1,0 +1,62 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405F7240",
+ "target": "sub_00000001405F7240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::RefCount, RefCount::IncrementIfNonZero, RefCount::AddWeak, RefCount::ReleaseWeak, RefCount::Release, Path::~Path, Name::Name, UResource::?$WeakRef::?$WeakRef, UResource::?$WeakRef::?$WeakRef, UResource::?$WeakRef::?$WeakRef, UResource::?$WeakRef::~?$WeakRef, UResource::?$WeakRef::operator=, UResource::?$WeakRef::Swap, UResource::?$EnableShared::?$EnableShared, UResource::?$EnableShared::~?$EnableShared, Resource::Resource, $0BA::$0MAA::?$FixedArray::?$FixedArray, $03::$0COA::?$FixedArray::?$FixedArray, Resource::~Resource, ResourceBlock::ResourceBlock, LoadResult::LoadResult, UResource::?$SharedRef::?$SharedRef, UResource::?$SharedRef::?$SharedRef, UResource::?$SharedRef::?$SharedRef, UResource::?$SharedRef::?$SharedRef, UResource::?$SharedRef::~?$SharedRef, UResource::?$SharedRef::Swap, UResource::?$SharedRef::operator=, LoadResult::~LoadResult, ScopedLock::ScopedLock, ScopedLock::~ScopedLock, MakeResource"
+ ],
+ "functions_verified": [
+  "0x00000001405F7240",
+  "0x000000014064AC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x273",
+   "callee": "0x00000001405BAE20",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6d5d79a185b4f2c7e33be1bee502eae440eb8c8cd40d83543fcbfc2661e57103",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:12:00",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l14a",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 22:56:44Z",
+   "released": "2026-12-22 22:59:47Z",
+   "reason": "equal only with the block's two counts as volatile fields, which the rules don't allow; without it the same code with rbp/rsi/rdi/r12/r14 permuted (1 byte short). Tried std::atomic in all loop forms, decrement forms, const refs, one- and two-edit search",
+   "compiles": 25,
+   "distance": 0,
+   "last_problem": "sub_00000001405F7240: ours is 903 bytes, the original is 904",
+   "best": true
+  },
+  {
+   "chat": "2r-l12x",
+   "contributor": "claude-lane12",
+   "claimed": "2026-12-23 04:54:28Z",
+   "released": "2026-12-23 05:10:57Z",
+   "reason": "equal with the block's weak count declared volatile (never read here, two separate stores in the image); waits for a ruling; source in lane12/wip/1405F7240.waits-ruling.cpp",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::RefCount, RefCount::IncrementIfNonZero, RefCount::AddWeak, RefC"
+  }
+ ]
+}
