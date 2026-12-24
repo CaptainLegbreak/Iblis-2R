@@ -1,0 +1,103 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140840690",
+ "target": "sub_0000000140840690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ObjectRef_14083F070::~ObjectRef_14083F070, Acquired_14083F070::~Acquired_14083F070, CompareText, FindText, CountText"
+ ],
+ "functions_verified": [
+  "0x0000000140840690"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d8",
+   "callee": "0x0000000140844460",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x1ef",
+   "callee": "0x00000001408447A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x206",
+   "callee": "0x0000000140844B00",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x21d",
+   "callee": "0x0000000140844E60",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x234",
+   "callee": "0x00000001408451C0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x24b",
+   "callee": "0x0000000140845700",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x266",
+   "callee": "0x0000000140845A50",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x27d",
+   "callee": "0x0000000140845E30",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x294",
+   "callee": "0x00000001408461F0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cf8e190d335245e8e7ce204a0e1fe61c0f693eb8bf58358cefd98e4f0297eae5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:57:13",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 3,
+ "history": []
+}

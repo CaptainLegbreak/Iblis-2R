@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140840520",
+ "target": "sub_0000000140840520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Count_140840520::Count_140840520, Object_14083F070::Object_14083F070, ObjectRef_14083F070::ObjectRef_14083F070, ObjectRef_14083F070::ObjectRef_14083F070, ObjectRef_14083F070::Set, ObjectRef_14083F070::~ObjectRef_14083F070, Acquired_14083F070::~Acquired_14083F070, ToLower_14083F070, HashText_14083F070, Slot, Make"
+ ],
+ "functions_verified": [
+  "0x0000000140840520"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6d",
+   "callee": "0x0000000140842A40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x108",
+   "callee": "0x0000000140842A40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3de70bc32e5abc86803286e83879f3dc105db08882540229aedb3e5e63f352fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:57:13",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 5,
+ "history": []
+}

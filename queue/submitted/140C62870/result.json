@@ -1,0 +1,34 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C62870",
+ "target": "sub_0000000140C62870",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C62870::String_140C62870, String_140C62870::~String_140C62870, Initializer_140C62870::Initializer_140C62870, GetConsole_140C62870"
+ ],
+ "functions_verified": [
+  "0x0000000140C60CC0",
+  "0x0000000140C62870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "moved the static guard's initialiser inline at +0xbf (54 bytes)",
+  "the initialiser at +0xc1 shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3e66383b166643593f77e430c6622c7b66394264be71beeff0b292ebb6c9a477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-24 01:57:14",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": []
+}
