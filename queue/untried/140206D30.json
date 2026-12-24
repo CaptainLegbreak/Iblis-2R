@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 02:34:20Z",
+  "reason": "SKILLDESC_EvaluateForEachWeapon, but its first 0xB0 bytes are an inlined anti-tamper check (pointer-range test on g_141D68230, nibble tables at 0x141717CC8/CE8, calls 0x140078480/0x140078490 and a deliberate null read) that no matched source reproduces yet."
+ }
+]
