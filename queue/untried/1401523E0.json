@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:51:45Z",
+  "reason": "13 of its 17 callees are open (client view/light code); lane 38 took a smaller one instead"
+ }
+]
