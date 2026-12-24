@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001411F4310",
+ "target": "thunk:vdtor:bgs::protocol::connection::v1::DisconnectRequest",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x00000001411F4310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "167052a2a418697131e3a16e83152eb20825ea61b19a0b072522798c65278e2d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:52:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7DisconnectRequest@v1@connection@protocol@bgs@@6B@+0x18: bgs::protocol::connection::v1::DisconnectRequest::Clear is marked 0x141278e00 but the original ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7DisconnectRequest@v1@connection@protocol@bgs@@6B@+0x18: bgs::protocol::connection::v1::DisconnectRequest::Clear is marked 0x141278e00 but the original "
+  }
+ ]
+}
