@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:10:10Z",
+  "released": "2026-12-24 04:12:51Z",
+  "reason": "Complete Monster.cpp1806 collision/path/motion source hierarchy, four actual tile assertions, known opaque ResetGfxMotion. Two fullports both1194normalized/native1202; full nullable GetGfx hierarchy inert. Readonly equiv refuses4ours/8native instructions; source archived, no EQUAL.",
+  "compiles": 2,
+  "distance": 1020,
+  "last_problem": "MONSTER_UpdateCollisionForMode: ours is 1222 bytes, the original is 1202",
+  "best": true
+ }
+]
