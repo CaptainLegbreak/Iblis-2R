@@ -90,9 +90,8 @@ struct Visit_1405442A0
         Handle_14089E520 tObject;
         if (pObject)
             tObject = pView->sub_00000001404EB430(pObject->nId, true);
-        // non-original: the last two arguments stand for values that the original's calls don't show (7 and not 0
-        // only keeps our compiler from putting a zero into a register for them)
-        sub_000000014059F2F0(pObject, tObject, tFirst, 7, false);
+        // non-original: the last two arguments are unknown; the original's calls don't show them
+        sub_000000014059F2F0(pObject, tObject, tFirst, 0, false);
     }
 };
 
