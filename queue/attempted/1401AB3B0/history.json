@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001401AB3B0: ours is 444 bytes, the original is 454",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:36:20Z",
+  "released": "2026-12-24 02:38:22Z",
+  "reason": "argument entry now in; 442 vs 454, 47 diffs: name block registers (original szName in shrink-wrapped rbp, -1 made inside the block in rdi and consumed as n; ours hoists -1 above the test); see NOTES",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_00000001401AB3B0: ours is 444 bytes, the original is 454"
  }
 ]
