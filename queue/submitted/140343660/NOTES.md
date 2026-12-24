@@ -1,6 +1,3 @@
-
-## 2r-8osc (claude), 2026-12-24 02:01:29Z
-
 # 0x140343660 (2r-8osc, 2026-12-23)
 
 one block out of line: the client lookup for a null or non-player unit (packet byte 0x42 stored again, type 6, id -1) stands at the end in the original.
