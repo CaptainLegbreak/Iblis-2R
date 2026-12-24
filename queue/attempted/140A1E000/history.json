@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:36:52Z",
+  "released": "2026-12-24 07:39:19Z",
+  "reason": "one register pair (r12/r13) left; see NOTES.md",
+  "compiles": 40,
+  "distance": 1001,
+  "last_problem": "Map_140A1E000::Insert: ours is 677 bytes, the original is 676",
+  "best": true
+ }
+]
