@@ -13,8 +13,10 @@ struct IAllocator_415AEB00
 };
 
 IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-String_140035890* sub_000000014005F130(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005F130
+struct String_140035890
+{
+    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+};
 void sub_0000000140A6BF50();   // 0x0000000140A6BF50
 
 struct IAllocator
@@ -119,7 +121,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130(reinterpret_cast<String_140035890*>(&message_), szText, N - 1);
+        reinterpret_cast<String_140035890*>(&message_)->append(szText, N - 1);
         return *this;
     }
 
@@ -296,7 +298,7 @@ struct GeneratedMessageReflection_140712050
 };
 
 // protobuf_AddDesc of the file.
-void protobuf_AddDesc_141288510();   // 0x0000000141288510
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();   // 0x0000000141288510
 // the offsets of a message's fields, and of a oneof's fields in its default instance
 #define MESSAGE_FIELD_OFFSET(TYPE, FIELD) \
     static_cast<int>(reinterpret_cast<const char*>(&reinterpret_cast<const TYPE*>(16)->FIELD) - reinterpret_cast<const char*>(16))
@@ -319,7 +321,7 @@ extern Deletable_141288440* g_0000000141E10370;   // 0x0000000141E10370
 namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
 extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonOptions_reflection_;   // 0x0000000141F67A88
 extern void* LogonRecord_descriptor_;   // 0x0000000141F67A80
-extern Deletable_141288440* g_0000000141E10368;   // 0x0000000141E10368
+extern Deletable_141288440* LogonRecord_default_instance_;   // 0x0000000141E10368
 extern int g_000000014174B8D0[];   // 0x000000014174B8D0
 extern const ::google::protobuf::internal::GeneratedMessageReflection* LogonRecord_reflection_;   // 0x0000000141F67AA0
 extern void* LogonQueueState_descriptor_;   // 0x0000000141F67AB0
@@ -331,7 +333,7 @@ extern int g_00000001417519E0[];   // 0x00000001417519E0
 // 0x0000000141287E90
 void sub_0000000141287E90()
 {
-    protobuf_AddDesc_141288510();
+    protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fauthentication_types_2eproto();
     const DescriptorPool_140712050* pool = DescriptorPool_140712050::generated_pool();
     const FileDescriptor_140712050* file = pool->FindFileByName(ProtoName_140712050("bgs/low/pb/client/api/client/v2/authentication_types.proto"));
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\authentication_types.pb.cc"
@@ -354,7 +356,7 @@ void sub_0000000141287E90()
     LogonOptions_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection1;
     LogonRecord_descriptor_ = pDescriptor1;
     GeneratedMessageReflection_140712050* pReflection3 = new GeneratedMessageReflection_140712050(
-        (const Descriptor_140712050* const&)LogonRecord_descriptor_, (Message_140712050* const&)g_0000000141E10368, (const int*)g_000000014174B8D0, 0x10, 0x8, -1, 0x58);
+        (const Descriptor_140712050* const&)LogonRecord_descriptor_, (Message_140712050* const&)LogonRecord_default_instance_, (const int*)g_000000014174B8D0, 0x10, 0x8, -1, 0x58);
     void* pDescriptor3 = (void*)file->message_type(2);
     LogonRecord_reflection_ = (const ::google::protobuf::internal::GeneratedMessageReflection*)pReflection3;
     LogonQueueState_descriptor_ = pDescriptor3;
