@@ -5105,3 +5105,22 @@ Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for
 - **An options struct by value with two bools**: `struct { bool a; bool b; }` with a constructor that sets both (0x141348CE0).
 - **A real stream class with a virtual base**: `#pragma vtordisp(off)` and a wrapper whose constructor is out of line drop the hidden "most derived" argument (0x141342840, still open by 16 stack bytes).
 - **A function's listing that stops at a jump table**: compare the whole section, the extent of the object's symbol ends at the table's label.
+
+## Network code, fifth round: named maps, growth and values in blocks (2r-cx7a, 2026-12-23)
+
+- **operator[] of a string-keyed map, inlined**: take the shape of 0x1407CED70 as it stands (`FindLink`, `Insert` as a member, `struct { nSize; pData; } tText`, the pair built with placement new). Written as one
+  loop in the operator, the reload of the bucket's address lands in rbx instead of rbp, and no change of the loop alone moves it (0x1413345C0, 0x1413349A0).
+- **Growth of a vector by one, inlined** (`lea rax,[rdx+rcx]; cmp; cmovae; lea; mov rax,<new>; xor rax,<old>`): `if (nHalf + nCapacity < nWanted) nNew = nWanted; else nNew = nHalf + nCapacity;` with `nNew` declared
+  without a value, then a separate `Reallocate(nNew)`. A `const nNew = a ? b : c` swaps the two operands of the `xor`. The first operand of the `lea` needed one empty loop in front as well.
+- **A block zeroed whole before its strings are constructed** (`movups` over the whole object, and none of them trimmed): `T* p = (T*)memset(&t, 0, sizeof(t)); for (int i = 0; i < N; ++i) construct(p + i);`. Without the
+  loop the compiler trims the zeroing to what the constructors leave.
+- **Pointer parameters copied to locals and no cookie**: a string with an inline buffer that was optimised away. A scoped local of such a type (constructor and destructor inline) brings the copies back.
+  A stack parameter that is read late, at its use, in such a function is not a plain pointer: it is an integer or a handle (0x141314AE0).
+- **A range-for over a list of pointers**: an iterator class with `operator*` returning a reference; a raw `T**` loop had all four registers of the loop rotated (0x1413349A0).
+- **Order of a shared pointer's assignment** (`mov [p],obj; mov old,[p+8]; mov [p+8],rep`): exchange the count through a small inline function, `Take(Counts*& a, Counts* b)`; no volatile needed.
+- **A register saved in a parameter's home slot although the parameter is used**: the link knew the callee. Put its verified body into the unit with internal linkage (a class in an unnamed namespace with a noinline constructor,
+  the definition with its marker outside). A throwaway body shows in one compile whether the callee is the cause (0x1413AE1A0 with 0x1413AE490; 0x1413102F0 with 0x141341930).
+- **Service factories in 0x14131xxxx**: model 0x141312E60. Set the service's fields through the derived object's `this`, in one flat base; a sub-base's own constructor splits the addressing over two registers.
+- `for (;;) { ...; return; }` after an early `X(); return;` gives the tail call without a frame pointer (0x141368F60). `pPart ? pPart : nullptr` moves a base pointer's `lea` to the prologue (0x1413AE490).
+- **Protobuf MergeFrom with repeated fields**: the disabled `GOOGLE_DCHECK_GE/LT` in `Get()` use up temporaries' flags; write them for the first list only (0x1413CD0A0).
+- Open: the order of two independent stores, a vtable or pointer against a zero (0x1413AE490, 0x14130ED70: 4 bytes each). Forty forms and three walks did nothing; it needs a new idea, not more of the same.

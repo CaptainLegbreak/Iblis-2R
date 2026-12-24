@@ -748,3 +748,7 @@ the register up, and submit.py refuses the match.
 - 2026-12-23 (chat 2r-cx7a), network code, fourth round: submitted 14132E2F0, 141357920, 141335910, 141388050, 14136EBC0, 14132C580, 14132C810, 14138F000, 141344340, 1413395C0, 14138D600, 141374A50, 141356EB0, 141356F40,
   14139BB90, 14132BE00, 1413B2D80, 141379B30. Equal, waiting for an argument review: 1413389F0 (0x140B760A0), 14138F1C0 (0x1413B2D80), 141340DE0 (0x14081BDD0). One byte: 14134A5B0, 141399F90 (both the order of base and index in an address).
   Close: 141376080 (4 bytes), 141340ED0 and 14131FE00 (registers), 141377230 (home slots, another length), 1413AB650, 1413A8E90, 14136F2A0, 14139D2E0. 141352460 has Arxan bytes in it (+0x40).
+
+## 2026-12-23 — 2r-cx7a, network services: what unlocks what
+Submitted 14 functions of 0x14130F000-0x1413CD000. These bodies unlock released ones: 0x141330EA0 (788 B, untried) for 0x141313450; 0x141350000 (1,788 B, untried) for 0x141312880 and its twin 0x1413ADEC0;
+0x14137A340 for 0x141314AE0; 0x1413AE490 (4 bytes left) for 0x1413AE1A0; branch cx7a-homeslot-r11 for 0x1413102F0. 0x1413ADEC0's recorded source is only a starter, not a real attempt: start from 0x141312880's.
