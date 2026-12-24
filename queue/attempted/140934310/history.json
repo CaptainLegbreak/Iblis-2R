@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:46:04Z",
+  "released": "2026-12-24 23:46:22Z",
+  "reason": "Byte-equal (EnTT traverse, one component and three excluded) once 0x140933F10 argument 0 (rcx) is in build/ltcg_dropped_args.json; asked in docs/handoff/verifier-requests.md. Submit as is then.",
+  "compiles": 7,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): Visit_140934310::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end,",
+  "best": true
+ }
+]
