@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "MISSMODE_SrvHit24_PantherPotOrange: ours is 800 bytes, the original is 797",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:24:31Z",
+  "reason": "one pair of instructions in the other order: the setup of 0x1403EFEE0's dropped argument 1 still counts when our compiler schedules; needs a left-out pass that also takes callees with stack arguments, see NOTES",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit24_PantherPotOrange: ours is 800 bytes, the original is 797"
  }
 ]
