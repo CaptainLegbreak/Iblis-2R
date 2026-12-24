@@ -91,3 +91,11 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
   - rank 26 `140D0FD30`: `sub_0000000140D0FD30`, 637 B; best DIFF 630/637, 147/154.
   - rank 29 `140CE3700`: `sub_0000000140CE3700`, 705 B; best DIFF 692/705, 169/172.
 - Verifier check: `1401BD6F0` now matched by the verifier (fifth confirmed close from the ranking scan).
+
+## Round 32 results
+
+- Worked vtable_nbr2 ranks 30-32:
+  - rank 30 `1403B72B0`: `sub_00000001403B72B0`, 950 B; best DIFF 952/950, 241/244 (2 LTCG dropped-argument removals). Not within the operand-pairing condition because instruction counts are not equal.
+  - rank 31 `140B3BCF0`: `sub_0000000140B3BCF0`, 379 B; best DIFF 362/379, 99/100.
+  - rank 32 `1401BD3E0`: `sub_00000001401BD3E0`, 606 B; EQUAL 606/606, 158/158 (2 LTCG); audit passed; submitted.
+- Built vtable_nbr3: gap limit 40%, accepts the second-nearest matched slot when it is the close one, drops matched/occupied/worked. Result: 65 new distinct functions in 56 tables (76 slots; 23 via second-nearest).
