@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "MISSMODE_SrvDo28_Volcano: ours is 1079 bytes, the original is 1060",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:27:10Z",
+  "released": "2026-12-24 08:27:22Z",
+  "reason": "Volcano: rolls as Limited(nMax - nMin + 1) + nMin; first half nearly right; left: the original does both limited rolls in each branch (3 imuls), ours joins them, and registers. Walk best 644 of 723",
+  "compiles": 24,
+  "distance": 1002,
+  "last_problem": "MISSMODE_SrvDo28_Volcano: ours is 1065 bytes, the original is 1060",
+  "best": true
  }
 ]
