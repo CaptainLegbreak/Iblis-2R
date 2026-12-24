@@ -535,7 +535,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ChangedInputMethod
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_user_data)   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ChangedInputMethod::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -578,7 +578,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMeth
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.input_method_usage)
   return input_method_usage_ != NULL ? *input_method_usage_ : *default_instance_->input_method_usage_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014068BB60
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_input_method_usage)   // retail keeps this accessor at 0x000000014068BB60
 inline ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage* ChangedInputMethod::mutable_input_method_usage() {
   set_has_input_method_usage();
   if (input_method_usage_ == NULL) input_method_usage_ = new ::Blizzard::Telemetry::Fenway::Client::ChangedInputMethod_InputMethodUsage;
@@ -621,7 +621,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ChangedInputMet
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001404E5770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChangedInputMethod_game_context)   // retail keeps this accessor at 0x00000001404E5770
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ChangedInputMethod::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

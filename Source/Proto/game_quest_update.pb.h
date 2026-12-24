@@ -238,7 +238,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -247,7 +247,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_quest_progress_details();
   static const int kQuestProgressDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails& quest_progress_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* mutable_quest_progress_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* mutable_quest_progress_details();   // 0x00000001400787B0
   inline ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* release_quest_progress_details();
   inline void set_allocated_quest_progress_details(::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* quest_progress_details);
 
@@ -268,7 +268,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -277,7 +277,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -286,7 +286,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -295,7 +295,7 @@ class QuestUpdate : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -505,12 +505,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& QuestUpdate::user_
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_user_data   // retail also has this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* QuestUpdate::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* QuestUpdate::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -546,12 +548,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDet
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.quest_progress_details)
   return quest_progress_details_ != NULL ? *quest_progress_details_ : *default_instance_->quest_progress_details_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_quest_progress_details   // retail also has this accessor at 0x00000001400787B0
 inline ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* QuestUpdate::mutable_quest_progress_details() {
   set_has_quest_progress_details();
   if (quest_progress_details_ == NULL) quest_progress_details_ = new ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.quest_progress_details)
   return quest_progress_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* QuestUpdate::release_quest_progress_details() {
   clear_has_quest_progress_details();
   ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* temp = quest_progress_details_;
@@ -617,12 +621,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& QuestUpdate:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_inventory_state   // retail also has this accessor at 0x0000000140721C60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* QuestUpdate::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.inventory_state)
   return inventory_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* QuestUpdate::release_inventory_state() {
   clear_has_inventory_state();
   ::Blizzard::Telemetry::Fenway::Client::InventoryState* temp = inventory_state_;
@@ -658,12 +664,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& QuestUpdate::ski
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_skill_state   // retail also has this accessor at 0x0000000140721D00
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* QuestUpdate::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.skill_state)
   return skill_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* QuestUpdate::release_skill_state() {
   clear_has_skill_state();
   ::Blizzard::Telemetry::Fenway::Client::SkillState* temp = skill_state_;
@@ -699,12 +707,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& QuestUpdat
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_character_details   // retail also has this accessor at 0x0000000140721DA0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* QuestUpdate::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* QuestUpdate::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;
@@ -740,12 +750,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& QuestUpdate::ga
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestUpdate.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_QuestUpdate_game_context   // retail also has this accessor at 0x0000000140721E60
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* QuestUpdate::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* QuestUpdate::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

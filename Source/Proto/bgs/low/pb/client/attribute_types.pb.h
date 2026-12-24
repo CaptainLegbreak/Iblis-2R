@@ -170,7 +170,7 @@ class Variant : public ::google::protobuf::Message {
   inline void set_message_value(const ::google::protobuf::string& value);
   inline void set_message_value(const char* value);
   inline void set_message_value(const void* value, size_t size);
-  inline ::google::protobuf::string* mutable_message_value();
+  inline ::google::protobuf::string* mutable_message_value();   // 0x00000001411450E0
   inline ::google::protobuf::string* release_message_value();
   inline void set_allocated_message_value(::google::protobuf::string* message_value);
 
@@ -198,7 +198,7 @@ class Variant : public ::google::protobuf::Message {
   inline void clear_entity_id_value();
   static const int kEntityIdValueFieldNumber = 10;
   inline const ::bgs::protocol::EntityId& entity_id_value() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id_value();
+  inline ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x0000000141145180
   inline ::bgs::protocol::EntityId* release_entity_id_value();
   inline void set_allocated_entity_id_value(::bgs::protocol::EntityId* entity_id_value);
 
@@ -732,6 +732,7 @@ inline void Variant::set_message_value(const void* value, size_t size) {
   message_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.message_value)
 }
+#ifndef IBLIS_KEPT_Variant_message_value   // retail also has this accessor at 0x00000001411450E0
 inline ::google::protobuf::string* Variant::mutable_message_value() {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -740,6 +741,7 @@ inline ::google::protobuf::string* Variant::mutable_message_value() {
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.message_value)
   return message_value_;
 }
+#endif
 inline ::google::protobuf::string* Variant::release_message_value() {
   clear_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -882,12 +884,14 @@ inline const ::bgs::protocol::EntityId& Variant::entity_id_value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Variant.entity_id_value)
   return entity_id_value_ != NULL ? *entity_id_value_ : *default_instance_->entity_id_value_;
 }
+#ifndef IBLIS_KEPT_Variant_entity_id_value   // retail also has this accessor at 0x0000000141145180
 inline ::bgs::protocol::EntityId* Variant::mutable_entity_id_value() {
   set_has_entity_id_value();
   if (entity_id_value_ == NULL) entity_id_value_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.Variant.entity_id_value)
   return entity_id_value_;
 }
+#endif
 inline ::bgs::protocol::EntityId* Variant::release_entity_id_value() {
   clear_has_entity_id_value();
   ::bgs::protocol::EntityId* temp = entity_id_value_;

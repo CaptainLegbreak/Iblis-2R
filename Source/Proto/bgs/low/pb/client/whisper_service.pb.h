@@ -357,7 +357,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -366,7 +366,7 @@ class SendWhisperRequest : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::SendOptions& whisper() const;
-  inline ::bgs::protocol::whisper::v1::SendOptions* mutable_whisper();
+  inline ::bgs::protocol::whisper::v1::SendOptions* mutable_whisper();   // 0x000000014111FFE0
   inline ::bgs::protocol::whisper::v1::SendOptions* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::SendOptions* whisper);
 
@@ -820,7 +820,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& agent_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_agent_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::AccountId* agent_id);
 
@@ -829,7 +829,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x00000001411200A0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -838,7 +838,7 @@ class GetWhisperMessagesRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 3;
   inline const ::bgs::protocol::GetEventOptions& options() const;
-  inline ::bgs::protocol::GetEventOptions* mutable_options();
+  inline ::bgs::protocol::GetEventOptions* mutable_options();   // 0x0000000141120130
   inline ::bgs::protocol::GetEventOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::GetEventOptions* options);
 
@@ -1106,12 +1106,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SendWhisperRequest::agent_
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SendWhisperRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_SendWhisperRequest_agent_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* SendWhisperRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendWhisperRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SendWhisperRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1147,12 +1149,14 @@ inline const ::bgs::protocol::whisper::v1::SendOptions& SendWhisperRequest::whis
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SendWhisperRequest.whisper)
   return whisper_ != NULL ? *whisper_ : *default_instance_->whisper_;
 }
+#ifndef IBLIS_KEPT_SendWhisperRequest_whisper   // retail also has this accessor at 0x000000014111FFE0
 inline ::bgs::protocol::whisper::v1::SendOptions* SendWhisperRequest::mutable_whisper() {
   set_has_whisper();
   if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::SendOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendWhisperRequest.whisper)
   return whisper_;
 }
+#endif
 inline ::bgs::protocol::whisper::v1::SendOptions* SendWhisperRequest::release_whisper() {
   clear_has_whisper();
   ::bgs::protocol::whisper::v1::SendOptions* temp = whisper_;
@@ -1192,7 +1196,7 @@ inline const ::bgs::protocol::whisper::v1::Whisper& SendWhisperResponse::whisper
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SendWhisperResponse.whisper)
   return whisper_ != NULL ? *whisper_ : *default_instance_->whisper_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141257600
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendWhisperResponse_whisper)   // retail keeps this accessor at 0x0000000141257600
 inline ::bgs::protocol::whisper::v1::Whisper* SendWhisperResponse::mutable_whisper() {
   set_has_whisper();
   if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::Whisper;
@@ -1522,12 +1526,14 @@ inline const ::bgs::protocol::account::v1::AccountId& GetWhisperMessagesRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_GetWhisperMessagesRequest_agent_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* GetWhisperMessagesRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* GetWhisperMessagesRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::AccountId* temp = agent_id_;
@@ -1563,12 +1569,14 @@ inline const ::bgs::protocol::account::v1::AccountId& GetWhisperMessagesRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_GetWhisperMessagesRequest_target_id   // retail also has this accessor at 0x00000001411200A0
 inline ::bgs::protocol::account::v1::AccountId* GetWhisperMessagesRequest::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* GetWhisperMessagesRequest::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::account::v1::AccountId* temp = target_id_;
@@ -1604,12 +1612,14 @@ inline const ::bgs::protocol::GetEventOptions& GetWhisperMessagesRequest::option
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_GetWhisperMessagesRequest_options   // retail also has this accessor at 0x0000000141120130
 inline ::bgs::protocol::GetEventOptions* GetWhisperMessagesRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::GetEventOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::GetEventOptions* GetWhisperMessagesRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::GetEventOptions* temp = options_;

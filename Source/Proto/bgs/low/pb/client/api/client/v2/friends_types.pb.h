@@ -653,7 +653,7 @@ class ReceivedInvitation : public ::google::protobuf::Message {
   inline void clear_inviter();
   static const int kInviterFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::UserDescription& inviter() const;
-  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_inviter();
+  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_inviter();   // 0x00000001411CF7B0
   inline ::bgs::protocol::friends::v2::client::UserDescription* release_inviter();
   inline void set_allocated_inviter(::bgs::protocol::friends::v2::client::UserDescription* inviter);
 
@@ -662,7 +662,7 @@ class ReceivedInvitation : public ::google::protobuf::Message {
   inline void clear_invitee() PROTOBUF_DEPRECATED;
   static const int kInviteeFieldNumber = 3;
   inline const ::bgs::protocol::friends::v2::client::UserDescription& invitee() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_invitee() PROTOBUF_DEPRECATED;
+  inline ::bgs::protocol::friends::v2::client::UserDescription* mutable_invitee() PROTOBUF_DEPRECATED;   // 0x00000001411CF870
   inline ::bgs::protocol::friends::v2::client::UserDescription* release_invitee() PROTOBUF_DEPRECATED;
   inline void set_allocated_invitee(::bgs::protocol::friends::v2::client::UserDescription* invitee) PROTOBUF_DEPRECATED;
 
@@ -2161,12 +2161,14 @@ inline const ::bgs::protocol::friends::v2::client::UserDescription& ReceivedInvi
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.ReceivedInvitation.inviter)
   return inviter_ != NULL ? *inviter_ : *default_instance_->inviter_;
 }
+#ifndef IBLIS_KEPT_ReceivedInvitation_inviter   // retail also has this accessor at 0x00000001411CF7B0
 inline ::bgs::protocol::friends::v2::client::UserDescription* ReceivedInvitation::mutable_inviter() {
   set_has_inviter();
   if (inviter_ == NULL) inviter_ = new ::bgs::protocol::friends::v2::client::UserDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.ReceivedInvitation.inviter)
   return inviter_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::UserDescription* ReceivedInvitation::release_inviter() {
   clear_has_inviter();
   ::bgs::protocol::friends::v2::client::UserDescription* temp = inviter_;
@@ -2202,12 +2204,14 @@ inline const ::bgs::protocol::friends::v2::client::UserDescription& ReceivedInvi
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.ReceivedInvitation.invitee)
   return invitee_ != NULL ? *invitee_ : *default_instance_->invitee_;
 }
+#ifndef IBLIS_KEPT_ReceivedInvitation_invitee   // retail also has this accessor at 0x00000001411CF870
 inline ::bgs::protocol::friends::v2::client::UserDescription* ReceivedInvitation::mutable_invitee() {
   set_has_invitee();
   if (invitee_ == NULL) invitee_ = new ::bgs::protocol::friends::v2::client::UserDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.ReceivedInvitation.invitee)
   return invitee_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::UserDescription* ReceivedInvitation::release_invitee() {
   clear_has_invitee();
   ::bgs::protocol::friends::v2::client::UserDescription* temp = invitee_;

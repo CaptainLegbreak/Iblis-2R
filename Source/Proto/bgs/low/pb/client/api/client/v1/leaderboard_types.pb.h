@@ -197,7 +197,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_user();
   static const int kUserFieldNumber = 1;
   inline const ::bgs::protocol::account::v2::Identity& user() const;
-  inline ::bgs::protocol::account::v2::Identity* mutable_user();
+  inline ::bgs::protocol::account::v2::Identity* mutable_user();   // 0x0000000141205B80
   inline ::bgs::protocol::account::v2::Identity* release_user();
   inline void set_allocated_user(::bgs::protocol::account::v2::Identity* user);
 
@@ -256,7 +256,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_score();
   static const int kScoreFieldNumber = 7;
   inline const ::bgs::protocol::leaderboard::v1::client::Score& score() const;
-  inline ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();
+  inline ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();   // 0x0000000141205C10
   inline ::bgs::protocol::leaderboard::v1::client::Score* release_score();
   inline void set_allocated_score(::bgs::protocol::leaderboard::v1::client::Score* score);
 
@@ -449,12 +449,14 @@ inline const ::bgs::protocol::account::v2::Identity& Rank::user() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.leaderboard.v1.client.Rank.user)
   return user_ != NULL ? *user_ : *default_instance_->user_;
 }
+#ifndef IBLIS_KEPT_Rank_user   // retail also has this accessor at 0x0000000141205B80
 inline ::bgs::protocol::account::v2::Identity* Rank::mutable_user() {
   set_has_user();
   if (user_ == NULL) user_ = new ::bgs::protocol::account::v2::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.user)
   return user_;
 }
+#endif
 inline ::bgs::protocol::account::v2::Identity* Rank::release_user() {
   clear_has_user();
   ::bgs::protocol::account::v2::Identity* temp = user_;
@@ -766,12 +768,14 @@ inline const ::bgs::protocol::leaderboard::v1::client::Score& Rank::score() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.leaderboard.v1.client.Rank.score)
   return score_ != NULL ? *score_ : *default_instance_->score_;
 }
+#ifndef IBLIS_KEPT_Rank_score   // retail also has this accessor at 0x0000000141205C10
 inline ::bgs::protocol::leaderboard::v1::client::Score* Rank::mutable_score() {
   set_has_score();
   if (score_ == NULL) score_ = new ::bgs::protocol::leaderboard::v1::client::Score;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.leaderboard.v1.client.Rank.score)
   return score_;
 }
+#endif
 inline ::bgs::protocol::leaderboard::v1::client::Score* Rank::release_score() {
   clear_has_score();
   ::bgs::protocol::leaderboard::v1::client::Score* temp = score_;

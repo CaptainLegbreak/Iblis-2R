@@ -107,7 +107,7 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -116,7 +116,7 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x00000001411036F0
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -125,7 +125,7 @@ class ChannelStateChangedNotification : public ::google::protobuf::Message {
   inline void clear_assignment();
   static const int kAssignmentFieldNumber = 4;
   inline const ::bgs::protocol::channel::v2::ChannelStateAssignment& assignment() const;
-  inline ::bgs::protocol::channel::v2::ChannelStateAssignment* mutable_assignment();
+  inline ::bgs::protocol::channel::v2::ChannelStateAssignment* mutable_assignment();   // 0x0000000141262670
   inline ::bgs::protocol::channel::v2::ChannelStateAssignment* release_assignment();
   inline void set_allocated_assignment(::bgs::protocol::channel::v2::ChannelStateAssignment* assignment);
 
@@ -318,7 +318,7 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -327,7 +327,7 @@ class MemberRemovedNotification : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x00000001411036F0
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -624,12 +624,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelStateChange
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_ChannelStateChangedNotification_agent_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelStateChangedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelStateChangedNotification::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;
@@ -665,12 +667,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& ChannelStateChangedNotific
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
+#ifndef IBLIS_KEPT_ChannelStateChangedNotification_channel_id   // retail also has this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelStateChangedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.channel_id)
   return channel_id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelStateChangedNotification::release_channel_id() {
   clear_has_channel_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = channel_id_;
@@ -706,12 +710,14 @@ inline const ::bgs::protocol::channel::v2::ChannelStateAssignment& ChannelStateC
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.assignment)
   return assignment_ != NULL ? *assignment_ : *default_instance_->assignment_;
 }
+#ifndef IBLIS_KEPT_ChannelStateChangedNotification_assignment   // retail also has this accessor at 0x0000000141262670
 inline ::bgs::protocol::channel::v2::ChannelStateAssignment* ChannelStateChangedNotification::mutable_assignment() {
   set_has_assignment();
   if (assignment_ == NULL) assignment_ = new ::bgs::protocol::channel::v2::ChannelStateAssignment;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.server.ChannelStateChangedNotification.assignment)
   return assignment_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelStateAssignment* ChannelStateChangedNotification::release_assignment() {
   clear_has_assignment();
   ::bgs::protocol::channel::v2::ChannelStateAssignment* temp = assignment_;
@@ -751,7 +757,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberAddedNotific
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberAddedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberAddedNotification_agent_id)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberAddedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -794,7 +800,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& MemberAddedNotification::c
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberAddedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411036F0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberAddedNotification_channel_id)   // retail keeps this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* MemberAddedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -871,12 +877,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberRemovedNotif
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberRemovedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_MemberRemovedNotification_agent_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberRemovedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.server.MemberRemovedNotification.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberRemovedNotification::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;
@@ -912,12 +920,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& MemberRemovedNotification:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberRemovedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
+#ifndef IBLIS_KEPT_MemberRemovedNotification_channel_id   // retail also has this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* MemberRemovedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.server.MemberRemovedNotification.channel_id)
   return channel_id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* MemberRemovedNotification::release_channel_id() {
   clear_has_channel_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = channel_id_;
@@ -1041,7 +1051,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberStateChanged
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberStateChangedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberStateChangedNotification_agent_id)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberStateChangedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -1084,7 +1094,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& MemberStateChangedNotifica
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberStateChangedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411036F0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberStateChangedNotification_channel_id)   // retail keeps this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* MemberStateChangedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -1161,7 +1171,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& MemberRoleChangedN
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberRoleChangedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberRoleChangedNotification_agent_id)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* MemberRoleChangedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -1204,7 +1214,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& MemberRoleChangedNotificat
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.server.MemberRoleChangedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411036F0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_MemberRoleChangedNotification_channel_id)   // retail keeps this accessor at 0x00000001411036F0
 inline ::bgs::protocol::channel::v2::ChannelId* MemberRoleChangedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;

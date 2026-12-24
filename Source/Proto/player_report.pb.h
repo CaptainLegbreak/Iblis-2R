@@ -126,7 +126,7 @@ class PlayerReport : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140747070
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -135,7 +135,7 @@ class PlayerReport : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140747130
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -342,12 +342,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& PlayerReport::user
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerReport.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_PlayerReport_user_data   // retail also has this accessor at 0x0000000140747070
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* PlayerReport::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerReport.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* PlayerReport::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -383,12 +385,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& PlayerRepo
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerReport.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_PlayerReport_character_details   // retail also has this accessor at 0x0000000140747130
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* PlayerReport::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerReport.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* PlayerReport::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;

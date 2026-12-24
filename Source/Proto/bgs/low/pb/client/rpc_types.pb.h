@@ -1160,7 +1160,7 @@ inline const ::bgs::protocol::ProcessId& ObjectAddress::host() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.ObjectAddress.host)
   return host_ != NULL ? *host_ : *default_instance_->host_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141199C50
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ObjectAddress_host)   // retail keeps this accessor at 0x0000000141199C50
 inline ::bgs::protocol::ProcessId* ObjectAddress::mutable_host() {
   set_has_host();
   if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;
@@ -1235,7 +1235,7 @@ inline const ::bgs::protocol::ObjectAddress& ErrorInfo::object_address() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.ErrorInfo.object_address)
   return object_address_ != NULL ? *object_address_ : *default_instance_->object_address_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001412696E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ErrorInfo_object_address)   // retail keeps this accessor at 0x00000001412696E0
 inline ::bgs::protocol::ObjectAddress* ErrorInfo::mutable_object_address() {
   set_has_object_address();
   if (object_address_ == NULL) object_address_ = new ::bgs::protocol::ObjectAddress;

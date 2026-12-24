@@ -265,7 +265,7 @@ class GameContext : public ::google::protobuf::Message {
   inline void clear_current_level();
   static const int kCurrentLevelFieldNumber = 9;
   inline const ::Blizzard::Telemetry::Fenway::Client::Level& current_level() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();
+  inline ::Blizzard::Telemetry::Fenway::Client::Level* mutable_current_level();   // 0x000000014073E4E0
   inline ::Blizzard::Telemetry::Fenway::Client::Level* release_current_level();
   inline void set_allocated_current_level(::Blizzard::Telemetry::Fenway::Client::Level* current_level);
 
@@ -842,12 +842,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Level& GameContext::current_
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.GameContext.current_level)
   return current_level_ != NULL ? *current_level_ : *default_instance_->current_level_;
 }
+#ifndef IBLIS_KEPT_GameContext_current_level   // retail also has this accessor at 0x000000014073E4E0
 inline ::Blizzard::Telemetry::Fenway::Client::Level* GameContext::mutable_current_level() {
   set_has_current_level();
   if (current_level_ == NULL) current_level_ = new ::Blizzard::Telemetry::Fenway::Client::Level;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameContext.current_level)
   return current_level_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::Level* GameContext::release_current_level() {
   clear_has_current_level();
   ::Blizzard::Telemetry::Fenway::Client::Level* temp = current_level_;

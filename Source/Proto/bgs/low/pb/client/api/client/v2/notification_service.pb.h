@@ -148,7 +148,7 @@ inline const ::bgs::protocol::notification::v2::client::SendNotificationOptions&
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.SendNotificationRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014111EBF0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendNotificationRequest_options)   // retail keeps this accessor at 0x000000014111EBF0
 inline ::bgs::protocol::notification::v2::client::SendNotificationOptions* SendNotificationRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::notification::v2::client::SendNotificationOptions;

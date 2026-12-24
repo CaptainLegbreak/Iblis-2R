@@ -462,7 +462,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_size();
+  inline ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -628,7 +628,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::SignedIntRange& limits() const;
-  inline ::bgs::protocol::SignedIntRange* mutable_limits();
+  inline ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x000000014128DF60
   inline ::bgs::protocol::SignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::SignedIntRange* limits);
 
@@ -722,7 +722,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& limits() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_limits();
+  inline ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::UnsignedIntRange* limits);
 
@@ -816,7 +816,7 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::FloatRange& limits() const;
-  inline ::bgs::protocol::FloatRange* mutable_limits();
+  inline ::bgs::protocol::FloatRange* mutable_limits();   // 0x000000014128DFF0
   inline ::bgs::protocol::FloatRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::FloatRange* limits);
 
@@ -910,7 +910,7 @@ class StringFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  inline ::bgs::protocol::UnsignedIntRange* mutable_size();
+  inline ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -1711,12 +1711,14 @@ inline const ::bgs::protocol::UnsignedIntRange& RepeatedFieldRestriction::size()
   // @@protoc_insertion_point(field_get:bgs.protocol.RepeatedFieldRestriction.size)
   return size_ != NULL ? *size_ : *default_instance_->size_;
 }
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_size   // retail also has this accessor at 0x000000014128D920
 inline ::bgs::protocol::UnsignedIntRange* RepeatedFieldRestriction::mutable_size() {
   set_has_size();
   if (size_ == NULL) size_ = new ::bgs::protocol::UnsignedIntRange;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.RepeatedFieldRestriction.size)
   return size_;
 }
+#endif
 inline ::bgs::protocol::UnsignedIntRange* RepeatedFieldRestriction::release_size() {
   clear_has_size();
   ::bgs::protocol::UnsignedIntRange* temp = size_;
@@ -2047,12 +2049,14 @@ inline const ::bgs::protocol::SignedIntRange& SignedFieldRestriction::limits() c
   // @@protoc_insertion_point(field_get:bgs.protocol.SignedFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
+#ifndef IBLIS_KEPT_SignedFieldRestriction_limits   // retail also has this accessor at 0x000000014128DF60
 inline ::bgs::protocol::SignedIntRange* SignedFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::SignedIntRange;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.SignedFieldRestriction.limits)
   return limits_;
 }
+#endif
 inline ::bgs::protocol::SignedIntRange* SignedFieldRestriction::release_limits() {
   clear_has_limits();
   ::bgs::protocol::SignedIntRange* temp = limits_;
@@ -2122,12 +2126,14 @@ inline const ::bgs::protocol::UnsignedIntRange& UnsignedFieldRestriction::limits
   // @@protoc_insertion_point(field_get:bgs.protocol.UnsignedFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
+#ifndef IBLIS_KEPT_UnsignedFieldRestriction_limits   // retail also has this accessor at 0x000000014128D920
 inline ::bgs::protocol::UnsignedIntRange* UnsignedFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::UnsignedIntRange;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.UnsignedFieldRestriction.limits)
   return limits_;
 }
+#endif
 inline ::bgs::protocol::UnsignedIntRange* UnsignedFieldRestriction::release_limits() {
   clear_has_limits();
   ::bgs::protocol::UnsignedIntRange* temp = limits_;
@@ -2197,12 +2203,14 @@ inline const ::bgs::protocol::FloatRange& FloatFieldRestriction::limits() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.FloatFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
+#ifndef IBLIS_KEPT_FloatFieldRestriction_limits   // retail also has this accessor at 0x000000014128DFF0
 inline ::bgs::protocol::FloatRange* FloatFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::FloatRange;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.FloatFieldRestriction.limits)
   return limits_;
 }
+#endif
 inline ::bgs::protocol::FloatRange* FloatFieldRestriction::release_limits() {
   clear_has_limits();
   ::bgs::protocol::FloatRange* temp = limits_;
@@ -2272,12 +2280,14 @@ inline const ::bgs::protocol::UnsignedIntRange& StringFieldRestriction::size() c
   // @@protoc_insertion_point(field_get:bgs.protocol.StringFieldRestriction.size)
   return size_ != NULL ? *size_ : *default_instance_->size_;
 }
+#ifndef IBLIS_KEPT_StringFieldRestriction_size   // retail also has this accessor at 0x000000014128D920
 inline ::bgs::protocol::UnsignedIntRange* StringFieldRestriction::mutable_size() {
   set_has_size();
   if (size_ == NULL) size_ = new ::bgs::protocol::UnsignedIntRange;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.StringFieldRestriction.size)
   return size_;
 }
+#endif
 inline ::bgs::protocol::UnsignedIntRange* StringFieldRestriction::release_size() {
   clear_has_size();
   ::bgs::protocol::UnsignedIntRange* temp = size_;

@@ -108,7 +108,7 @@ class WhisperNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_subscriber_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::AccountId* subscriber_id);
 
@@ -117,7 +117,7 @@ class WhisperNotification : public ::google::protobuf::Message {
   inline void clear_whisper();
   static const int kWhisperFieldNumber = 2;
   inline const ::bgs::protocol::whisper::v1::Whisper& whisper() const;
-  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();
+  inline ::bgs::protocol::whisper::v1::Whisper* mutable_whisper();   // 0x00000001411FE540
   inline ::bgs::protocol::whisper::v1::Whisper* release_whisper();
   inline void set_allocated_whisper(::bgs::protocol::whisper::v1::Whisper* whisper);
 
@@ -676,12 +676,14 @@ inline const ::bgs::protocol::account::v1::AccountId& WhisperNotification::subsc
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.WhisperNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_WhisperNotification_subscriber_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* WhisperNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* WhisperNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::AccountId* temp = subscriber_id_;
@@ -717,12 +719,14 @@ inline const ::bgs::protocol::whisper::v1::Whisper& WhisperNotification::whisper
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.WhisperNotification.whisper)
   return whisper_ != NULL ? *whisper_ : *default_instance_->whisper_;
 }
+#ifndef IBLIS_KEPT_WhisperNotification_whisper   // retail also has this accessor at 0x00000001411FE540
 inline ::bgs::protocol::whisper::v1::Whisper* WhisperNotification::mutable_whisper() {
   set_has_whisper();
   if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::Whisper;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperNotification.whisper)
   return whisper_;
 }
+#endif
 inline ::bgs::protocol::whisper::v1::Whisper* WhisperNotification::release_whisper() {
   clear_has_whisper();
   ::bgs::protocol::whisper::v1::Whisper* temp = whisper_;

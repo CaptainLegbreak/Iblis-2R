@@ -196,7 +196,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& LoadingScreenUp
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014072B3E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_game_context)   // retail keeps this accessor at 0x000000014072B3E0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* LoadingScreenUpdated::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -239,7 +239,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& LoadingScreenUpd
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.cpu_details)
   return cpu_details_ != NULL ? *cpu_details_ : *default_instance_->cpu_details_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014072B450
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_cpu_details)   // retail keeps this accessor at 0x000000014072B450
 inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* LoadingScreenUpdated::mutable_cpu_details() {
   set_has_cpu_details();
   if (cpu_details_ == NULL) cpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::CpuDetails;
@@ -282,7 +282,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& LoadingScreenUpd
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.gpu_details)
   return gpu_details_ != NULL ? *gpu_details_ : *default_instance_->gpu_details_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014072B500
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_gpu_details)   // retail keeps this accessor at 0x000000014072B500
 inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* LoadingScreenUpdated::mutable_gpu_details() {
   set_has_gpu_details();
   if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
@@ -325,7 +325,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& LoadingScreen
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.memory_details)
   return memory_details_ != NULL ? *memory_details_ : *default_instance_->memory_details_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014072B5C0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_memory_details)   // retail keeps this accessor at 0x000000014072B5C0
 inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* LoadingScreenUpdated::mutable_memory_details() {
   set_has_memory_details();
   if (memory_details_ == NULL) memory_details_ = new ::Blizzard::Telemetry::Fenway::Client::MemoryDetails;

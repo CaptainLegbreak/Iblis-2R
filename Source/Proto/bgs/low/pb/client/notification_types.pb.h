@@ -106,7 +106,7 @@ class Target : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::TargetIdentity& identity() const;
-  inline ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();
+  inline ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x000000014111E820
   inline ::bgs::protocol::notification::v1::TargetIdentity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::notification::v1::TargetIdentity* identity);
 
@@ -399,7 +399,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& sender_id() const;
-  inline ::bgs::protocol::EntityId* mutable_sender_id();
+  inline ::bgs::protocol::EntityId* mutable_sender_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::EntityId* sender_id);
 
@@ -408,7 +408,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& target_id() const;
-  inline ::bgs::protocol::EntityId* mutable_target_id();
+  inline ::bgs::protocol::EntityId* mutable_target_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::EntityId* target_id);
 
@@ -441,7 +441,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_account_id();
   static const int kSenderAccountIdFieldNumber = 5;
   inline const ::bgs::protocol::EntityId& sender_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_sender_account_id();
+  inline ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x0000000141252530
   inline ::bgs::protocol::EntityId* release_sender_account_id();
   inline void set_allocated_sender_account_id(::bgs::protocol::EntityId* sender_account_id);
 
@@ -450,7 +450,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_account_id();
   static const int kTargetAccountIdFieldNumber = 6;
   inline const ::bgs::protocol::EntityId& target_account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_target_account_id();
+  inline ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x000000014111E940
   inline ::bgs::protocol::EntityId* release_target_account_id();
   inline void set_allocated_target_account_id(::bgs::protocol::EntityId* target_account_id);
 
@@ -483,7 +483,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_forwarding_identity();
   static const int kForwardingIdentityFieldNumber = 10;
   inline const ::bgs::protocol::account::v1::Identity& forwarding_identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();   // 0x00000001412525C0
   inline ::bgs::protocol::account::v1::Identity* release_forwarding_identity();
   inline void set_allocated_forwarding_identity(::bgs::protocol::account::v1::Identity* forwarding_identity);
 
@@ -551,12 +551,14 @@ inline const ::bgs::protocol::notification::v1::TargetIdentity& Target::identity
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Target.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_Target_identity   // retail also has this accessor at 0x000000014111E820
 inline ::bgs::protocol::notification::v1::TargetIdentity* Target::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::notification::v1::TargetIdentity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Target.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::notification::v1::TargetIdentity* Target::release_identity() {
   clear_has_identity();
   ::bgs::protocol::notification::v1::TargetIdentity* temp = identity_;
@@ -788,7 +790,7 @@ inline const ::bgs::protocol::account::v1::Identity& Subscription::subscriber() 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Subscription.subscriber)
   return subscriber_ != NULL ? *subscriber_ : *default_instance_->subscriber_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001412524A0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Subscription_subscriber)   // retail keeps this accessor at 0x00000001412524A0
 inline ::bgs::protocol::account::v1::Identity* Subscription::mutable_subscriber() {
   set_has_subscriber();
   if (subscriber_ == NULL) subscriber_ = new ::bgs::protocol::account::v1::Identity;
@@ -859,12 +861,14 @@ inline const ::bgs::protocol::EntityId& Notification::sender_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.sender_id)
   return sender_id_ != NULL ? *sender_id_ : *default_instance_->sender_id_;
 }
+#ifndef IBLIS_KEPT_Notification_sender_id   // retail also has this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* Notification::mutable_sender_id() {
   set_has_sender_id();
   if (sender_id_ == NULL) sender_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.sender_id)
   return sender_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* Notification::release_sender_id() {
   clear_has_sender_id();
   ::bgs::protocol::EntityId* temp = sender_id_;
@@ -900,12 +904,14 @@ inline const ::bgs::protocol::EntityId& Notification::target_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_Notification_target_id   // retail also has this accessor at 0x000000014111E8B0
 inline ::bgs::protocol::EntityId* Notification::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* Notification::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::EntityId* temp = target_id_;
@@ -1047,12 +1053,14 @@ inline const ::bgs::protocol::EntityId& Notification::sender_account_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.sender_account_id)
   return sender_account_id_ != NULL ? *sender_account_id_ : *default_instance_->sender_account_id_;
 }
+#ifndef IBLIS_KEPT_Notification_sender_account_id   // retail also has this accessor at 0x0000000141252530
 inline ::bgs::protocol::EntityId* Notification::mutable_sender_account_id() {
   set_has_sender_account_id();
   if (sender_account_id_ == NULL) sender_account_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.sender_account_id)
   return sender_account_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* Notification::release_sender_account_id() {
   clear_has_sender_account_id();
   ::bgs::protocol::EntityId* temp = sender_account_id_;
@@ -1088,12 +1096,14 @@ inline const ::bgs::protocol::EntityId& Notification::target_account_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.target_account_id)
   return target_account_id_ != NULL ? *target_account_id_ : *default_instance_->target_account_id_;
 }
+#ifndef IBLIS_KEPT_Notification_target_account_id   // retail also has this accessor at 0x000000014111E940
 inline ::bgs::protocol::EntityId* Notification::mutable_target_account_id() {
   set_has_target_account_id();
   if (target_account_id_ == NULL) target_account_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.target_account_id)
   return target_account_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* Notification::release_target_account_id() {
   clear_has_target_account_id();
   ::bgs::protocol::EntityId* temp = target_account_id_;
@@ -1281,12 +1291,14 @@ inline const ::bgs::protocol::account::v1::Identity& Notification::forwarding_id
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.forwarding_identity)
   return forwarding_identity_ != NULL ? *forwarding_identity_ : *default_instance_->forwarding_identity_;
 }
+#ifndef IBLIS_KEPT_Notification_forwarding_identity   // retail also has this accessor at 0x00000001412525C0
 inline ::bgs::protocol::account::v1::Identity* Notification::mutable_forwarding_identity() {
   set_has_forwarding_identity();
   if (forwarding_identity_ == NULL) forwarding_identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.forwarding_identity)
   return forwarding_identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* Notification::release_forwarding_identity() {
   clear_has_forwarding_identity();
   ::bgs::protocol::account::v1::Identity* temp = forwarding_identity_;

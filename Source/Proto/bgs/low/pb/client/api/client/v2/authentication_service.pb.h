@@ -143,7 +143,7 @@ class LogonRequest : public ::google::protobuf::Message {
   inline void clear_logon_options();
   static const int kLogonOptionsFieldNumber = 10;
   inline const ::bgs::protocol::authentication::v2::client::LogonOptions& logon_options() const;
-  inline ::bgs::protocol::authentication::v2::client::LogonOptions* mutable_logon_options();
+  inline ::bgs::protocol::authentication::v2::client::LogonOptions* mutable_logon_options();   // 0x000000014113BA50
   inline ::bgs::protocol::authentication::v2::client::LogonOptions* release_logon_options();
   inline void set_allocated_logon_options(::bgs::protocol::authentication::v2::client::LogonOptions* logon_options);
 
@@ -648,12 +648,14 @@ inline const ::bgs::protocol::authentication::v2::client::LogonOptions& LogonReq
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v2.client.LogonRequest.logon_options)
   return logon_options_ != NULL ? *logon_options_ : *default_instance_->logon_options_;
 }
+#ifndef IBLIS_KEPT_LogonRequest_logon_options   // retail also has this accessor at 0x000000014113BA50
 inline ::bgs::protocol::authentication::v2::client::LogonOptions* LogonRequest::mutable_logon_options() {
   set_has_logon_options();
   if (logon_options_ == NULL) logon_options_ = new ::bgs::protocol::authentication::v2::client::LogonOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonRequest.logon_options)
   return logon_options_;
 }
+#endif
 inline ::bgs::protocol::authentication::v2::client::LogonOptions* LogonRequest::release_logon_options() {
   clear_has_logon_options();
   ::bgs::protocol::authentication::v2::client::LogonOptions* temp = logon_options_;

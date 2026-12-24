@@ -442,7 +442,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -451,7 +451,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x000000014075D320
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -474,7 +474,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_unique_bonuses();
   static const int kUniqueBonusesFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& unique_bonuses() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();
+  inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x000000014075D3C0
   inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* release_unique_bonuses();
   inline void set_allocated_unique_bonuses(::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* unique_bonuses);
 
@@ -985,12 +985,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& AttackerState::s
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
+#ifndef IBLIS_KEPT_AttackerState_skill_state   // retail also has this accessor at 0x0000000140727B60
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* AttackerState::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AttackerState.skill_state)
   return skill_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* AttackerState::release_skill_state() {
   clear_has_skill_state();
   ::Blizzard::Telemetry::Fenway::Client::SkillState* temp = skill_state_;
@@ -1026,12 +1028,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& AttackerStat
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
+#ifndef IBLIS_KEPT_AttackerState_inventory_state   // retail also has this accessor at 0x000000014075D320
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* AttackerState::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AttackerState.inventory_state)
   return inventory_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* AttackerState::release_inventory_state() {
   clear_has_inventory_state();
   ::Blizzard::Telemetry::Fenway::Client::InventoryState* temp = inventory_state_;
@@ -1117,12 +1121,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& AttackerSt
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.unique_bonuses)
   return unique_bonuses_ != NULL ? *unique_bonuses_ : *default_instance_->unique_bonuses_;
 }
+#ifndef IBLIS_KEPT_AttackerState_unique_bonuses   // retail also has this accessor at 0x000000014075D3C0
 inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* AttackerState::mutable_unique_bonuses() {
   set_has_unique_bonuses();
   if (unique_bonuses_ == NULL) unique_bonuses_ = new ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AttackerState.unique_bonuses)
   return unique_bonuses_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* AttackerState::release_unique_bonuses() {
   clear_has_unique_bonuses();
   ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* temp = unique_bonuses_;

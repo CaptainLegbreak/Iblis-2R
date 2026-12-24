@@ -472,7 +472,7 @@ class AccountReference : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x00000001411705B0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -1402,7 +1402,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();
+  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -1411,7 +1411,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_account_options();
   static const int kAccountOptionsFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::AccountFieldOptions& account_options() const;
-  inline ::bgs::protocol::account::v1::AccountFieldOptions* mutable_account_options();
+  inline ::bgs::protocol::account::v1::AccountFieldOptions* mutable_account_options();   // 0x0000000141170640
   inline ::bgs::protocol::account::v1::AccountFieldOptions* release_account_options();
   inline void set_allocated_account_options(::bgs::protocol::account::v1::AccountFieldOptions* account_options);
 
@@ -1420,7 +1420,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_account_tags();
   static const int kAccountTagsFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::AccountFieldTags& account_tags() const;
-  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();
+  inline ::bgs::protocol::account::v1::AccountFieldTags* mutable_account_tags();   // 0x00000001411706D0
   inline ::bgs::protocol::account::v1::AccountFieldTags* release_account_tags();
   inline void set_allocated_account_tags(::bgs::protocol::account::v1::AccountFieldTags* account_tags);
 
@@ -1429,7 +1429,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_game_account_options();
   static const int kGameAccountOptionsFieldNumber = 5;
   inline const ::bgs::protocol::account::v1::GameAccountFieldOptions& game_account_options() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_game_account_options();
+  inline ::bgs::protocol::account::v1::GameAccountFieldOptions* mutable_game_account_options();   // 0x0000000141170780
   inline ::bgs::protocol::account::v1::GameAccountFieldOptions* release_game_account_options();
   inline void set_allocated_game_account_options(::bgs::protocol::account::v1::GameAccountFieldOptions* game_account_options);
 
@@ -1438,7 +1438,7 @@ class SubscriberReference : public ::google::protobuf::Message {
   inline void clear_game_account_tags();
   static const int kGameAccountTagsFieldNumber = 6;
   inline const ::bgs::protocol::account::v1::GameAccountFieldTags& game_account_tags() const;
-  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();
+  inline ::bgs::protocol::account::v1::GameAccountFieldTags* mutable_game_account_tags();   // 0x0000000141170810
   inline ::bgs::protocol::account::v1::GameAccountFieldTags* release_game_account_tags();
   inline void set_allocated_game_account_tags(::bgs::protocol::account::v1::GameAccountFieldTags* game_account_tags);
 
@@ -1788,7 +1788,7 @@ class AccountLevelInfo : public ::google::protobuf::Message {
   inline void clear_opt_ins();
   static const int kOptInsFieldNumber = 22;
   inline const ::bgs::protocol::account::v1::OptIns& opt_ins() const;
-  inline ::bgs::protocol::account::v1::OptIns* mutable_opt_ins();
+  inline ::bgs::protocol::account::v1::OptIns* mutable_opt_ins();   // 0x00000001411708A0
   inline ::bgs::protocol::account::v1::OptIns* release_opt_ins();
   inline void set_allocated_opt_ins(::bgs::protocol::account::v1::OptIns* opt_ins);
 
@@ -2924,7 +2924,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();
+  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x0000000141170930
   inline ::bgs::protocol::account::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::account::v1::GameSessionLocation* location);
 
@@ -2961,7 +2961,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();
+  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x00000001411709F0
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -3080,7 +3080,7 @@ class GameSessionUpdateInfo : public ::google::protobuf::Message {
   inline void clear_cais();
   static const int kCaisFieldNumber = 8;
   inline const ::bgs::protocol::account::v1::CAIS& cais() const;
-  inline ::bgs::protocol::account::v1::CAIS* mutable_cais();
+  inline ::bgs::protocol::account::v1::CAIS* mutable_cais();   // 0x0000000141170AA0
   inline ::bgs::protocol::account::v1::CAIS* release_cais();
   inline void set_allocated_cais(::bgs::protocol::account::v1::CAIS* cais);
 
@@ -3589,7 +3589,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_privacy_info();
   static const int kPrivacyInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::PrivacyInfo& privacy_info() const;
-  inline ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();
+  inline ::bgs::protocol::account::v1::PrivacyInfo* mutable_privacy_info();   // 0x0000000141170B30
   inline ::bgs::protocol::account::v1::PrivacyInfo* release_privacy_info();
   inline void set_allocated_privacy_info(::bgs::protocol::account::v1::PrivacyInfo* privacy_info);
 
@@ -3598,7 +3598,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_parental_control_info();
   static const int kParentalControlInfoFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::ParentalControlInfo& parental_control_info() const;
-  inline ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();
+  inline ::bgs::protocol::account::v1::ParentalControlInfo* mutable_parental_control_info();   // 0x0000000141170BC0
   inline ::bgs::protocol::account::v1::ParentalControlInfo* release_parental_control_info();
   inline void set_allocated_parental_control_info(::bgs::protocol::account::v1::ParentalControlInfo* parental_control_info);
 
@@ -3643,7 +3643,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_security_status();
   static const int kSecurityStatusFieldNumber = 8;
   inline const ::bgs::protocol::account::v1::SecurityStatus& security_status() const;
-  inline ::bgs::protocol::account::v1::SecurityStatus* mutable_security_status();
+  inline ::bgs::protocol::account::v1::SecurityStatus* mutable_security_status();   // 0x0000000141170C80
   inline ::bgs::protocol::account::v1::SecurityStatus* release_security_status();
   inline void set_allocated_security_status(::bgs::protocol::account::v1::SecurityStatus* security_status);
 
@@ -3652,7 +3652,7 @@ class AccountState : public ::google::protobuf::Message {
   inline void clear_government_curfew();
   static const int kGovernmentCurfewFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::PlayScheduleRestriction& government_curfew() const;
-  inline ::bgs::protocol::account::v1::PlayScheduleRestriction* mutable_government_curfew();
+  inline ::bgs::protocol::account::v1::PlayScheduleRestriction* mutable_government_curfew();   // 0x0000000141170D10
   inline ::bgs::protocol::account::v1::PlayScheduleRestriction* release_government_curfew();
   inline void set_allocated_government_curfew(::bgs::protocol::account::v1::PlayScheduleRestriction* government_curfew);
 
@@ -3841,7 +3841,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_level_info();
   static const int kGameLevelInfoFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameLevelInfo& game_level_info() const;
-  inline ::bgs::protocol::account::v1::GameLevelInfo* mutable_game_level_info();
+  inline ::bgs::protocol::account::v1::GameLevelInfo* mutable_game_level_info();   // 0x0000000141170F40
   inline ::bgs::protocol::account::v1::GameLevelInfo* release_game_level_info();
   inline void set_allocated_game_level_info(::bgs::protocol::account::v1::GameLevelInfo* game_level_info);
 
@@ -3850,7 +3850,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_time_info();
   static const int kGameTimeInfoFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameTimeInfo& game_time_info() const;
-  inline ::bgs::protocol::account::v1::GameTimeInfo* mutable_game_time_info();
+  inline ::bgs::protocol::account::v1::GameTimeInfo* mutable_game_time_info();   // 0x0000000141171000
   inline ::bgs::protocol::account::v1::GameTimeInfo* release_game_time_info();
   inline void set_allocated_game_time_info(::bgs::protocol::account::v1::GameTimeInfo* game_time_info);
 
@@ -3859,7 +3859,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_game_status();
   static const int kGameStatusFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::GameStatus& game_status() const;
-  inline ::bgs::protocol::account::v1::GameStatus* mutable_game_status();
+  inline ::bgs::protocol::account::v1::GameStatus* mutable_game_status();   // 0x0000000141171090
   inline ::bgs::protocol::account::v1::GameStatus* release_game_status();
   inline void set_allocated_game_status(::bgs::protocol::account::v1::GameStatus* game_status);
 
@@ -3868,7 +3868,7 @@ class GameAccountState : public ::google::protobuf::Message {
   inline void clear_raf_info();
   static const int kRafInfoFieldNumber = 4;
   inline const ::bgs::protocol::account::v1::RAFInfo& raf_info() const;
-  inline ::bgs::protocol::account::v1::RAFInfo* mutable_raf_info();
+  inline ::bgs::protocol::account::v1::RAFInfo* mutable_raf_info();   // 0x0000000141171120
   inline ::bgs::protocol::account::v1::RAFInfo* release_raf_info();
   inline void set_allocated_raf_info(::bgs::protocol::account::v1::RAFInfo* raf_info);
 
@@ -4610,7 +4610,7 @@ class AccountInfo : public ::google::protobuf::Message {
   inline void clear_privacy_setting();
   static const int kPrivacySettingFieldNumber = 16;
   inline const ::bgs::protocol::account::v1::AccountPrivacySetting& privacy_setting() const;
-  inline ::bgs::protocol::account::v1::AccountPrivacySetting* mutable_privacy_setting();
+  inline ::bgs::protocol::account::v1::AccountPrivacySetting* mutable_privacy_setting();   // 0x0000000141171390
   inline ::bgs::protocol::account::v1::AccountPrivacySetting* release_privacy_setting();
   inline void set_allocated_privacy_setting(::bgs::protocol::account::v1::AccountPrivacySetting* privacy_setting);
 
@@ -4825,7 +4825,7 @@ class AccountPlatformRestrictionInfo : public ::google::protobuf::Message {
   inline void clear_squelched();
   static const int kSquelchedFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::RestrictionStatus& squelched() const;
-  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_squelched();
+  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_squelched();   // 0x0000000141171420
   inline ::bgs::protocol::account::v1::RestrictionStatus* release_squelched();
   inline void set_allocated_squelched(::bgs::protocol::account::v1::RestrictionStatus* squelched);
 
@@ -4834,7 +4834,7 @@ class AccountPlatformRestrictionInfo : public ::google::protobuf::Message {
   inline void clear_legal_country_feature_restrictions_applied();
   static const int kLegalCountryFeatureRestrictionsAppliedFieldNumber = 3;
   inline const ::bgs::protocol::account::v1::RestrictionStatus& legal_country_feature_restrictions_applied() const;
-  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_legal_country_feature_restrictions_applied();
+  inline ::bgs::protocol::account::v1::RestrictionStatus* mutable_legal_country_feature_restrictions_applied();   // 0x00000001411714B0
   inline ::bgs::protocol::account::v1::RestrictionStatus* release_legal_country_feature_restrictions_applied();
   inline void set_allocated_legal_country_feature_restrictions_applied(::bgs::protocol::account::v1::RestrictionStatus* legal_country_feature_restrictions_applied);
 
@@ -5139,12 +5139,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& AccountReference::
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountReference.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
+#ifndef IBLIS_KEPT_AccountReference_handle   // retail also has this accessor at 0x00000001411705B0
 inline ::bgs::protocol::account::v1::GameAccountHandle* AccountReference::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountReference.handle)
   return handle_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* AccountReference::release_handle() {
   clear_has_handle();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = handle_;
@@ -6184,12 +6186,14 @@ inline const ::bgs::protocol::EntityId& SubscriberReference::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.SubscriberReference.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
+#ifndef IBLIS_KEPT_SubscriberReference_entity_id   // retail also has this accessor at 0x000000014111E8B0
 inline ::bgs::protocol::EntityId* SubscriberReference::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.SubscriberReference.entity_id)
   return entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* SubscriberReference::release_entity_id() {
   clear_has_entity_id();
   ::bgs::protocol::EntityId* temp = entity_id_;
@@ -6225,12 +6229,14 @@ inline const ::bgs::protocol::account::v1::AccountFieldOptions& SubscriberRefere
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.SubscriberReference.account_options)
   return account_options_ != NULL ? *account_options_ : *default_instance_->account_options_;
 }
+#ifndef IBLIS_KEPT_SubscriberReference_account_options   // retail also has this accessor at 0x0000000141170640
 inline ::bgs::protocol::account::v1::AccountFieldOptions* SubscriberReference::mutable_account_options() {
   set_has_account_options();
   if (account_options_ == NULL) account_options_ = new ::bgs::protocol::account::v1::AccountFieldOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.SubscriberReference.account_options)
   return account_options_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountFieldOptions* SubscriberReference::release_account_options() {
   clear_has_account_options();
   ::bgs::protocol::account::v1::AccountFieldOptions* temp = account_options_;
@@ -6266,12 +6272,14 @@ inline const ::bgs::protocol::account::v1::AccountFieldTags& SubscriberReference
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.SubscriberReference.account_tags)
   return account_tags_ != NULL ? *account_tags_ : *default_instance_->account_tags_;
 }
+#ifndef IBLIS_KEPT_SubscriberReference_account_tags   // retail also has this accessor at 0x00000001411706D0
 inline ::bgs::protocol::account::v1::AccountFieldTags* SubscriberReference::mutable_account_tags() {
   set_has_account_tags();
   if (account_tags_ == NULL) account_tags_ = new ::bgs::protocol::account::v1::AccountFieldTags;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.SubscriberReference.account_tags)
   return account_tags_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountFieldTags* SubscriberReference::release_account_tags() {
   clear_has_account_tags();
   ::bgs::protocol::account::v1::AccountFieldTags* temp = account_tags_;
@@ -6307,12 +6315,14 @@ inline const ::bgs::protocol::account::v1::GameAccountFieldOptions& SubscriberRe
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.SubscriberReference.game_account_options)
   return game_account_options_ != NULL ? *game_account_options_ : *default_instance_->game_account_options_;
 }
+#ifndef IBLIS_KEPT_SubscriberReference_game_account_options   // retail also has this accessor at 0x0000000141170780
 inline ::bgs::protocol::account::v1::GameAccountFieldOptions* SubscriberReference::mutable_game_account_options() {
   set_has_game_account_options();
   if (game_account_options_ == NULL) game_account_options_ = new ::bgs::protocol::account::v1::GameAccountFieldOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.SubscriberReference.game_account_options)
   return game_account_options_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountFieldOptions* SubscriberReference::release_game_account_options() {
   clear_has_game_account_options();
   ::bgs::protocol::account::v1::GameAccountFieldOptions* temp = game_account_options_;
@@ -6348,12 +6358,14 @@ inline const ::bgs::protocol::account::v1::GameAccountFieldTags& SubscriberRefer
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.SubscriberReference.game_account_tags)
   return game_account_tags_ != NULL ? *game_account_tags_ : *default_instance_->game_account_tags_;
 }
+#ifndef IBLIS_KEPT_SubscriberReference_game_account_tags   // retail also has this accessor at 0x0000000141170810
 inline ::bgs::protocol::account::v1::GameAccountFieldTags* SubscriberReference::mutable_game_account_tags() {
   set_has_game_account_tags();
   if (game_account_tags_ == NULL) game_account_tags_ = new ::bgs::protocol::account::v1::GameAccountFieldTags;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.SubscriberReference.game_account_tags)
   return game_account_tags_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountFieldTags* SubscriberReference::release_game_account_tags() {
   clear_has_game_account_tags();
   ::bgs::protocol::account::v1::GameAccountFieldTags* temp = game_account_tags_;
@@ -7202,12 +7214,14 @@ inline const ::bgs::protocol::account::v1::OptIns& AccountLevelInfo::opt_ins() c
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountLevelInfo.opt_ins)
   return opt_ins_ != NULL ? *opt_ins_ : *default_instance_->opt_ins_;
 }
+#ifndef IBLIS_KEPT_AccountLevelInfo_opt_ins   // retail also has this accessor at 0x00000001411708A0
 inline ::bgs::protocol::account::v1::OptIns* AccountLevelInfo::mutable_opt_ins() {
   set_has_opt_ins();
   if (opt_ins_ == NULL) opt_ins_ = new ::bgs::protocol::account::v1::OptIns;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountLevelInfo.opt_ins)
   return opt_ins_;
 }
+#endif
 inline ::bgs::protocol::account::v1::OptIns* AccountLevelInfo::release_opt_ins() {
   clear_has_opt_ins();
   ::bgs::protocol::account::v1::OptIns* temp = opt_ins_;
@@ -8466,12 +8480,14 @@ inline const ::bgs::protocol::account::v1::GameSessionLocation& GameSessionInfo:
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameSessionInfo.location)
   return location_ != NULL ? *location_ : *default_instance_->location_;
 }
+#ifndef IBLIS_KEPT_GameSessionInfo_location   // retail also has this accessor at 0x0000000141170930
 inline ::bgs::protocol::account::v1::GameSessionLocation* GameSessionInfo::mutable_location() {
   set_has_location();
   if (location_ == NULL) location_ = new ::bgs::protocol::account::v1::GameSessionLocation;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionInfo.location)
   return location_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameSessionLocation* GameSessionInfo::release_location() {
   clear_has_location();
   ::bgs::protocol::account::v1::GameSessionLocation* temp = location_;
@@ -8603,12 +8619,14 @@ inline const ::bgs::protocol::account::v1::IgrId& GameSessionInfo::igr_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameSessionInfo.igr_id)
   return igr_id_ != NULL ? *igr_id_ : *default_instance_->igr_id_;
 }
+#ifndef IBLIS_KEPT_GameSessionInfo_igr_id   // retail also has this accessor at 0x00000001411709F0
 inline ::bgs::protocol::account::v1::IgrId* GameSessionInfo::mutable_igr_id() {
   set_has_igr_id();
   if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::account::v1::IgrId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionInfo.igr_id)
   return igr_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::IgrId* GameSessionInfo::release_igr_id() {
   clear_has_igr_id();
   ::bgs::protocol::account::v1::IgrId* temp = igr_id_;
@@ -8696,12 +8714,14 @@ inline const ::bgs::protocol::account::v1::CAIS& GameSessionUpdateInfo::cais() c
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameSessionUpdateInfo.cais)
   return cais_ != NULL ? *cais_ : *default_instance_->cais_;
 }
+#ifndef IBLIS_KEPT_GameSessionUpdateInfo_cais   // retail also has this accessor at 0x0000000141170AA0
 inline ::bgs::protocol::account::v1::CAIS* GameSessionUpdateInfo::mutable_cais() {
   set_has_cais();
   if (cais_ == NULL) cais_ = new ::bgs::protocol::account::v1::CAIS;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionUpdateInfo.cais)
   return cais_;
 }
+#endif
 inline ::bgs::protocol::account::v1::CAIS* GameSessionUpdateInfo::release_cais() {
   clear_has_cais();
   ::bgs::protocol::account::v1::CAIS* temp = cais_;
@@ -9220,12 +9240,14 @@ inline const ::bgs::protocol::account::v1::PrivacyInfo& AccountState::privacy_in
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.privacy_info)
   return privacy_info_ != NULL ? *privacy_info_ : *default_instance_->privacy_info_;
 }
+#ifndef IBLIS_KEPT_AccountState_privacy_info   // retail also has this accessor at 0x0000000141170B30
 inline ::bgs::protocol::account::v1::PrivacyInfo* AccountState::mutable_privacy_info() {
   set_has_privacy_info();
   if (privacy_info_ == NULL) privacy_info_ = new ::bgs::protocol::account::v1::PrivacyInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.privacy_info)
   return privacy_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::PrivacyInfo* AccountState::release_privacy_info() {
   clear_has_privacy_info();
   ::bgs::protocol::account::v1::PrivacyInfo* temp = privacy_info_;
@@ -9261,12 +9283,14 @@ inline const ::bgs::protocol::account::v1::ParentalControlInfo& AccountState::pa
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.parental_control_info)
   return parental_control_info_ != NULL ? *parental_control_info_ : *default_instance_->parental_control_info_;
 }
+#ifndef IBLIS_KEPT_AccountState_parental_control_info   // retail also has this accessor at 0x0000000141170BC0
 inline ::bgs::protocol::account::v1::ParentalControlInfo* AccountState::mutable_parental_control_info() {
   set_has_parental_control_info();
   if (parental_control_info_ == NULL) parental_control_info_ = new ::bgs::protocol::account::v1::ParentalControlInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.parental_control_info)
   return parental_control_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::ParentalControlInfo* AccountState::release_parental_control_info() {
   clear_has_parental_control_info();
   ::bgs::protocol::account::v1::ParentalControlInfo* temp = parental_control_info_;
@@ -9392,12 +9416,14 @@ inline const ::bgs::protocol::account::v1::SecurityStatus& AccountState::securit
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.security_status)
   return security_status_ != NULL ? *security_status_ : *default_instance_->security_status_;
 }
+#ifndef IBLIS_KEPT_AccountState_security_status   // retail also has this accessor at 0x0000000141170C80
 inline ::bgs::protocol::account::v1::SecurityStatus* AccountState::mutable_security_status() {
   set_has_security_status();
   if (security_status_ == NULL) security_status_ = new ::bgs::protocol::account::v1::SecurityStatus;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.security_status)
   return security_status_;
 }
+#endif
 inline ::bgs::protocol::account::v1::SecurityStatus* AccountState::release_security_status() {
   clear_has_security_status();
   ::bgs::protocol::account::v1::SecurityStatus* temp = security_status_;
@@ -9433,12 +9459,14 @@ inline const ::bgs::protocol::account::v1::PlayScheduleRestriction& AccountState
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountState.government_curfew)
   return government_curfew_ != NULL ? *government_curfew_ : *default_instance_->government_curfew_;
 }
+#ifndef IBLIS_KEPT_AccountState_government_curfew   // retail also has this accessor at 0x0000000141170D10
 inline ::bgs::protocol::account::v1::PlayScheduleRestriction* AccountState::mutable_government_curfew() {
   set_has_government_curfew();
   if (government_curfew_ == NULL) government_curfew_ = new ::bgs::protocol::account::v1::PlayScheduleRestriction;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.government_curfew)
   return government_curfew_;
 }
+#endif
 inline ::bgs::protocol::account::v1::PlayScheduleRestriction* AccountState::release_government_curfew() {
   clear_has_government_curfew();
   ::bgs::protocol::account::v1::PlayScheduleRestriction* temp = government_curfew_;
@@ -9564,12 +9592,14 @@ inline const ::bgs::protocol::account::v1::GameLevelInfo& GameAccountState::game
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameAccountState.game_level_info)
   return game_level_info_ != NULL ? *game_level_info_ : *default_instance_->game_level_info_;
 }
+#ifndef IBLIS_KEPT_GameAccountState_game_level_info   // retail also has this accessor at 0x0000000141170F40
 inline ::bgs::protocol::account::v1::GameLevelInfo* GameAccountState::mutable_game_level_info() {
   set_has_game_level_info();
   if (game_level_info_ == NULL) game_level_info_ = new ::bgs::protocol::account::v1::GameLevelInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountState.game_level_info)
   return game_level_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameLevelInfo* GameAccountState::release_game_level_info() {
   clear_has_game_level_info();
   ::bgs::protocol::account::v1::GameLevelInfo* temp = game_level_info_;
@@ -9605,12 +9635,14 @@ inline const ::bgs::protocol::account::v1::GameTimeInfo& GameAccountState::game_
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameAccountState.game_time_info)
   return game_time_info_ != NULL ? *game_time_info_ : *default_instance_->game_time_info_;
 }
+#ifndef IBLIS_KEPT_GameAccountState_game_time_info   // retail also has this accessor at 0x0000000141171000
 inline ::bgs::protocol::account::v1::GameTimeInfo* GameAccountState::mutable_game_time_info() {
   set_has_game_time_info();
   if (game_time_info_ == NULL) game_time_info_ = new ::bgs::protocol::account::v1::GameTimeInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountState.game_time_info)
   return game_time_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameTimeInfo* GameAccountState::release_game_time_info() {
   clear_has_game_time_info();
   ::bgs::protocol::account::v1::GameTimeInfo* temp = game_time_info_;
@@ -9646,12 +9678,14 @@ inline const ::bgs::protocol::account::v1::GameStatus& GameAccountState::game_st
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameAccountState.game_status)
   return game_status_ != NULL ? *game_status_ : *default_instance_->game_status_;
 }
+#ifndef IBLIS_KEPT_GameAccountState_game_status   // retail also has this accessor at 0x0000000141171090
 inline ::bgs::protocol::account::v1::GameStatus* GameAccountState::mutable_game_status() {
   set_has_game_status();
   if (game_status_ == NULL) game_status_ = new ::bgs::protocol::account::v1::GameStatus;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountState.game_status)
   return game_status_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameStatus* GameAccountState::release_game_status() {
   clear_has_game_status();
   ::bgs::protocol::account::v1::GameStatus* temp = game_status_;
@@ -9687,12 +9721,14 @@ inline const ::bgs::protocol::account::v1::RAFInfo& GameAccountState::raf_info()
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.GameAccountState.raf_info)
   return raf_info_ != NULL ? *raf_info_ : *default_instance_->raf_info_;
 }
+#ifndef IBLIS_KEPT_GameAccountState_raf_info   // retail also has this accessor at 0x0000000141171120
 inline ::bgs::protocol::account::v1::RAFInfo* GameAccountState::mutable_raf_info() {
   set_has_raf_info();
   if (raf_info_ == NULL) raf_info_ = new ::bgs::protocol::account::v1::RAFInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountState.raf_info)
   return raf_info_;
 }
+#endif
 inline ::bgs::protocol::account::v1::RAFInfo* GameAccountState::release_raf_info() {
   clear_has_raf_info();
   ::bgs::protocol::account::v1::RAFInfo* temp = raf_info_;
@@ -11009,12 +11045,14 @@ inline const ::bgs::protocol::account::v1::AccountPrivacySetting& AccountInfo::p
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountInfo.privacy_setting)
   return privacy_setting_ != NULL ? *privacy_setting_ : *default_instance_->privacy_setting_;
 }
+#ifndef IBLIS_KEPT_AccountInfo_privacy_setting   // retail also has this accessor at 0x0000000141171390
 inline ::bgs::protocol::account::v1::AccountPrivacySetting* AccountInfo::mutable_privacy_setting() {
   set_has_privacy_setting();
   if (privacy_setting_ == NULL) privacy_setting_ = new ::bgs::protocol::account::v1::AccountPrivacySetting;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountInfo.privacy_setting)
   return privacy_setting_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountPrivacySetting* AccountInfo::release_privacy_setting() {
   clear_has_privacy_setting();
   ::bgs::protocol::account::v1::AccountPrivacySetting* temp = privacy_setting_;
@@ -11106,12 +11144,14 @@ inline const ::bgs::protocol::account::v1::RestrictionStatus& AccountPlatformRes
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountPlatformRestrictionInfo.squelched)
   return squelched_ != NULL ? *squelched_ : *default_instance_->squelched_;
 }
+#ifndef IBLIS_KEPT_AccountPlatformRestrictionInfo_squelched   // retail also has this accessor at 0x0000000141171420
 inline ::bgs::protocol::account::v1::RestrictionStatus* AccountPlatformRestrictionInfo::mutable_squelched() {
   set_has_squelched();
   if (squelched_ == NULL) squelched_ = new ::bgs::protocol::account::v1::RestrictionStatus;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountPlatformRestrictionInfo.squelched)
   return squelched_;
 }
+#endif
 inline ::bgs::protocol::account::v1::RestrictionStatus* AccountPlatformRestrictionInfo::release_squelched() {
   clear_has_squelched();
   ::bgs::protocol::account::v1::RestrictionStatus* temp = squelched_;
@@ -11147,12 +11187,14 @@ inline const ::bgs::protocol::account::v1::RestrictionStatus& AccountPlatformRes
   // @@protoc_insertion_point(field_get:bgs.protocol.account.v1.AccountPlatformRestrictionInfo.legal_country_feature_restrictions_applied)
   return legal_country_feature_restrictions_applied_ != NULL ? *legal_country_feature_restrictions_applied_ : *default_instance_->legal_country_feature_restrictions_applied_;
 }
+#ifndef IBLIS_KEPT_AccountPlatformRestrictionInfo_legal_country_feature_restrictions_applied   // retail also has this accessor at 0x00000001411714B0
 inline ::bgs::protocol::account::v1::RestrictionStatus* AccountPlatformRestrictionInfo::mutable_legal_country_feature_restrictions_applied() {
   set_has_legal_country_feature_restrictions_applied();
   if (legal_country_feature_restrictions_applied_ == NULL) legal_country_feature_restrictions_applied_ = new ::bgs::protocol::account::v1::RestrictionStatus;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountPlatformRestrictionInfo.legal_country_feature_restrictions_applied)
   return legal_country_feature_restrictions_applied_;
 }
+#endif
 inline ::bgs::protocol::account::v1::RestrictionStatus* AccountPlatformRestrictionInfo::release_legal_country_feature_restrictions_applied() {
   clear_has_legal_country_feature_restrictions_applied();
   ::bgs::protocol::account::v1::RestrictionStatus* temp = legal_country_feature_restrictions_applied_;

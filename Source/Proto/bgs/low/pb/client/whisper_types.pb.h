@@ -106,7 +106,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& sender_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_sender_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_sender_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::account::v1::AccountId* sender_id);
 
@@ -115,7 +115,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_recipient_id();
   static const int kRecipientIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::AccountId& recipient_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_recipient_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_recipient_id();   // 0x00000001411200A0
   inline ::bgs::protocol::account::v1::AccountId* release_recipient_id();
   inline void set_allocated_recipient_id(::bgs::protocol::account::v1::AccountId* recipient_id);
 
@@ -162,7 +162,7 @@ class Whisper : public ::google::protobuf::Message {
   inline void clear_message_id();
   static const int kMessageIdFieldNumber = 8;
   inline const ::bgs::protocol::MessageId& message_id() const;
-  inline ::bgs::protocol::MessageId* mutable_message_id();
+  inline ::bgs::protocol::MessageId* mutable_message_id();   // 0x0000000141202460
   inline ::bgs::protocol::MessageId* release_message_id();
   inline void set_allocated_message_id(::bgs::protocol::MessageId* message_id);
 
@@ -259,7 +259,7 @@ class WhisperView : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& sender_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_sender_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_sender_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::account::v1::AccountId* sender_id);
 
@@ -268,7 +268,7 @@ class WhisperView : public ::google::protobuf::Message {
   inline void clear_view_marker();
   static const int kViewMarkerFieldNumber = 2;
   inline const ::bgs::protocol::ViewMarker& view_marker() const;
-  inline ::bgs::protocol::ViewMarker* mutable_view_marker();
+  inline ::bgs::protocol::ViewMarker* mutable_view_marker();   // 0x00000001412024F0
   inline ::bgs::protocol::ViewMarker* release_view_marker();
   inline void set_allocated_view_marker(::bgs::protocol::ViewMarker* view_marker);
 
@@ -367,7 +367,7 @@ class SendOptions : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::AccountId& target_id() const;
-  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();
+  inline ::bgs::protocol::account::v1::AccountId* mutable_target_id();   // 0x0000000140C356E0
   inline ::bgs::protocol::account::v1::AccountId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::account::v1::AccountId* target_id);
 
@@ -428,12 +428,14 @@ inline const ::bgs::protocol::account::v1::AccountId& Whisper::sender_id() const
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.Whisper.sender_id)
   return sender_id_ != NULL ? *sender_id_ : *default_instance_->sender_id_;
 }
+#ifndef IBLIS_KEPT_Whisper_sender_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* Whisper::mutable_sender_id() {
   set_has_sender_id();
   if (sender_id_ == NULL) sender_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.Whisper.sender_id)
   return sender_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* Whisper::release_sender_id() {
   clear_has_sender_id();
   ::bgs::protocol::account::v1::AccountId* temp = sender_id_;
@@ -469,12 +471,14 @@ inline const ::bgs::protocol::account::v1::AccountId& Whisper::recipient_id() co
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.Whisper.recipient_id)
   return recipient_id_ != NULL ? *recipient_id_ : *default_instance_->recipient_id_;
 }
+#ifndef IBLIS_KEPT_Whisper_recipient_id   // retail also has this accessor at 0x00000001411200A0
 inline ::bgs::protocol::account::v1::AccountId* Whisper::mutable_recipient_id() {
   set_has_recipient_id();
   if (recipient_id_ == NULL) recipient_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.Whisper.recipient_id)
   return recipient_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* Whisper::release_recipient_id() {
   clear_has_recipient_id();
   ::bgs::protocol::account::v1::AccountId* temp = recipient_id_;
@@ -664,12 +668,14 @@ inline const ::bgs::protocol::MessageId& Whisper::message_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.Whisper.message_id)
   return message_id_ != NULL ? *message_id_ : *default_instance_->message_id_;
 }
+#ifndef IBLIS_KEPT_Whisper_message_id   // retail also has this accessor at 0x0000000141202460
 inline ::bgs::protocol::MessageId* Whisper::mutable_message_id() {
   set_has_message_id();
   if (message_id_ == NULL) message_id_ = new ::bgs::protocol::MessageId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.Whisper.message_id)
   return message_id_;
 }
+#endif
 inline ::bgs::protocol::MessageId* Whisper::release_message_id() {
   clear_has_message_id();
   ::bgs::protocol::MessageId* temp = message_id_;
@@ -709,12 +715,14 @@ inline const ::bgs::protocol::account::v1::AccountId& WhisperView::sender_id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.WhisperView.sender_id)
   return sender_id_ != NULL ? *sender_id_ : *default_instance_->sender_id_;
 }
+#ifndef IBLIS_KEPT_WhisperView_sender_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* WhisperView::mutable_sender_id() {
   set_has_sender_id();
   if (sender_id_ == NULL) sender_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperView.sender_id)
   return sender_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* WhisperView::release_sender_id() {
   clear_has_sender_id();
   ::bgs::protocol::account::v1::AccountId* temp = sender_id_;
@@ -750,12 +758,14 @@ inline const ::bgs::protocol::ViewMarker& WhisperView::view_marker() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.WhisperView.view_marker)
   return view_marker_ != NULL ? *view_marker_ : *default_instance_->view_marker_;
 }
+#ifndef IBLIS_KEPT_WhisperView_view_marker   // retail also has this accessor at 0x00000001412024F0
 inline ::bgs::protocol::ViewMarker* WhisperView::mutable_view_marker() {
   set_has_view_marker();
   if (view_marker_ == NULL) view_marker_ = new ::bgs::protocol::ViewMarker;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperView.view_marker)
   return view_marker_;
 }
+#endif
 inline ::bgs::protocol::ViewMarker* WhisperView::release_view_marker() {
   clear_has_view_marker();
   ::bgs::protocol::ViewMarker* temp = view_marker_;
@@ -871,12 +881,14 @@ inline const ::bgs::protocol::account::v1::AccountId& SendOptions::target_id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.whisper.v1.SendOptions.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
+#ifndef IBLIS_KEPT_SendOptions_target_id   // retail also has this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* SendOptions::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.SendOptions.target_id)
   return target_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::AccountId* SendOptions::release_target_id() {
   clear_has_target_id();
   ::bgs::protocol::account::v1::AccountId* temp = target_id_;

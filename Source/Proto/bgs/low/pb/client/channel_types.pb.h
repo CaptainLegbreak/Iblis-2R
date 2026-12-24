@@ -267,7 +267,7 @@ class ListChannelsOptions : public ::google::protobuf::Message {
   inline void clear_attribute_filter();
   static const int kAttributeFilterFieldNumber = 7;
   inline const ::bgs::protocol::AttributeFilter& attribute_filter() const;
-  inline ::bgs::protocol::AttributeFilter* mutable_attribute_filter();
+  inline ::bgs::protocol::AttributeFilter* mutable_attribute_filter();   // 0x0000000141296D70
   inline ::bgs::protocol::AttributeFilter* release_attribute_filter();
   inline void set_allocated_attribute_filter(::bgs::protocol::AttributeFilter* attribute_filter);
 
@@ -381,7 +381,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& channel_id() const;
-  inline ::bgs::protocol::EntityId* mutable_channel_id();
+  inline ::bgs::protocol::EntityId* mutable_channel_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::EntityId* channel_id);
 
@@ -484,7 +484,7 @@ class ChannelInfo : public ::google::protobuf::Message {
   inline void clear_description();
   static const int kDescriptionFieldNumber = 1;
   inline const ::bgs::protocol::channel::v1::ChannelDescription& description() const;
-  inline ::bgs::protocol::channel::v1::ChannelDescription* mutable_description();
+  inline ::bgs::protocol::channel::v1::ChannelDescription* mutable_description();   // 0x0000000141296E00
   inline ::bgs::protocol::channel::v1::ChannelDescription* release_description();
   inline void set_allocated_description(::bgs::protocol::channel::v1::ChannelDescription* description);
 
@@ -908,7 +908,7 @@ class MemberState : public ::google::protobuf::Message {
   inline void clear_info();
   static const int kInfoFieldNumber = 4;
   inline const ::bgs::protocol::channel::v1::MemberAccountInfo& info() const;
-  inline ::bgs::protocol::channel::v1::MemberAccountInfo* mutable_info();
+  inline ::bgs::protocol::channel::v1::MemberAccountInfo* mutable_info();   // 0x0000000141296E90
   inline ::bgs::protocol::channel::v1::MemberAccountInfo* release_info();
   inline void set_allocated_info(::bgs::protocol::channel::v1::MemberAccountInfo* info);
 
@@ -995,7 +995,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::Identity& identity() const;
-  inline ::bgs::protocol::Identity* mutable_identity();
+  inline ::bgs::protocol::Identity* mutable_identity();   // 0x0000000141296F40
   inline ::bgs::protocol::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::Identity* identity);
 
@@ -1004,7 +1004,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 2;
   inline const ::bgs::protocol::channel::v1::MemberState& state() const;
-  inline ::bgs::protocol::channel::v1::MemberState* mutable_state();
+  inline ::bgs::protocol::channel::v1::MemberState* mutable_state();   // 0x0000000141296FD0
   inline ::bgs::protocol::channel::v1::MemberState* release_state();
   inline void set_allocated_state(::bgs::protocol::channel::v1::MemberState* state);
 
@@ -1388,12 +1388,14 @@ inline const ::bgs::protocol::AttributeFilter& ListChannelsOptions::attribute_fi
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ListChannelsOptions.attribute_filter)
   return attribute_filter_ != NULL ? *attribute_filter_ : *default_instance_->attribute_filter_;
 }
+#ifndef IBLIS_KEPT_ListChannelsOptions_attribute_filter   // retail also has this accessor at 0x0000000141296D70
 inline ::bgs::protocol::AttributeFilter* ListChannelsOptions::mutable_attribute_filter() {
   set_has_attribute_filter();
   if (attribute_filter_ == NULL) attribute_filter_ = new ::bgs::protocol::AttributeFilter;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ListChannelsOptions.attribute_filter)
   return attribute_filter_;
 }
+#endif
 inline ::bgs::protocol::AttributeFilter* ListChannelsOptions::release_attribute_filter() {
   clear_has_attribute_filter();
   ::bgs::protocol::AttributeFilter* temp = attribute_filter_;
@@ -1509,12 +1511,14 @@ inline const ::bgs::protocol::EntityId& ChannelDescription::channel_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ChannelDescription.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
+#ifndef IBLIS_KEPT_ChannelDescription_channel_id   // retail also has this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* ChannelDescription::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelDescription.channel_id)
   return channel_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* ChannelDescription::release_channel_id() {
   clear_has_channel_id();
   ::bgs::protocol::EntityId* temp = channel_id_;
@@ -1619,12 +1623,14 @@ inline const ::bgs::protocol::channel::v1::ChannelDescription& ChannelInfo::desc
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ChannelInfo.description)
   return description_ != NULL ? *description_ : *default_instance_->description_;
 }
+#ifndef IBLIS_KEPT_ChannelInfo_description   // retail also has this accessor at 0x0000000141296E00
 inline ::bgs::protocol::channel::v1::ChannelDescription* ChannelInfo::mutable_description() {
   set_has_description();
   if (description_ == NULL) description_ = new ::bgs::protocol::channel::v1::ChannelDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelInfo.description)
   return description_;
 }
+#endif
 inline ::bgs::protocol::channel::v1::ChannelDescription* ChannelInfo::release_description() {
   clear_has_description();
   ::bgs::protocol::channel::v1::ChannelDescription* temp = description_;
@@ -2219,12 +2225,14 @@ inline const ::bgs::protocol::channel::v1::MemberAccountInfo& MemberState::info(
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.MemberState.info)
   return info_ != NULL ? *info_ : *default_instance_->info_;
 }
+#ifndef IBLIS_KEPT_MemberState_info   // retail also has this accessor at 0x0000000141296E90
 inline ::bgs::protocol::channel::v1::MemberAccountInfo* MemberState::mutable_info() {
   set_has_info();
   if (info_ == NULL) info_ = new ::bgs::protocol::channel::v1::MemberAccountInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.MemberState.info)
   return info_;
 }
+#endif
 inline ::bgs::protocol::channel::v1::MemberAccountInfo* MemberState::release_info() {
   clear_has_info();
   ::bgs::protocol::channel::v1::MemberAccountInfo* temp = info_;
@@ -2264,12 +2272,14 @@ inline const ::bgs::protocol::Identity& Member::identity() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.Member.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_Member_identity   // retail also has this accessor at 0x0000000141296F40
 inline ::bgs::protocol::Identity* Member::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.Member.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::Identity* Member::release_identity() {
   clear_has_identity();
   ::bgs::protocol::Identity* temp = identity_;
@@ -2305,12 +2315,14 @@ inline const ::bgs::protocol::channel::v1::MemberState& Member::state() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.Member.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_Member_state   // retail also has this accessor at 0x0000000141296FD0
 inline ::bgs::protocol::channel::v1::MemberState* Member::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::channel::v1::MemberState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.Member.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::channel::v1::MemberState* Member::release_state() {
   clear_has_state();
   ::bgs::protocol::channel::v1::MemberState* temp = state_;
@@ -2350,7 +2362,7 @@ inline const ::bgs::protocol::account::v1::AccountId& SubscriberId::account() co
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.SubscriberId.account)
   return account_ != NULL ? *account_ : *default_instance_->account_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C356E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscriberId_account)   // retail keeps this accessor at 0x0000000140C356E0
 inline ::bgs::protocol::account::v1::AccountId* SubscriberId::mutable_account() {
   set_has_account();
   if (account_ == NULL) account_ = new ::bgs::protocol::account::v1::AccountId;
@@ -2393,7 +2405,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SubscriberId::game
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.SubscriberId.game_account)
   return game_account_ != NULL ? *game_account_ : *default_instance_->game_account_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscriberId_game_account)   // retail keeps this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* SubscriberId::mutable_game_account() {
   set_has_game_account();
   if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -2436,7 +2448,7 @@ inline const ::bgs::protocol::ProcessId& SubscriberId::process() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.SubscriberId.process)
   return process_ != NULL ? *process_ : *default_instance_->process_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141297070
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscriberId_process)   // retail keeps this accessor at 0x0000000141297070
 inline ::bgs::protocol::ProcessId* SubscriberId::mutable_process() {
   set_has_process();
   if (process_ == NULL) process_ = new ::bgs::protocol::ProcessId;

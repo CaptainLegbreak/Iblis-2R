@@ -1122,7 +1122,7 @@ class SendInvitationRequest : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 1;
   inline const ::bgs::protocol::friends::v2::client::SendInvitationTarget& target() const;
-  inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* mutable_target();
+  inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* mutable_target();   // 0x00000001411110E0
   inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* release_target();
   inline void set_allocated_target(::bgs::protocol::friends::v2::client::SendInvitationTarget* target);
 
@@ -1131,7 +1131,7 @@ class SendInvitationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::SendInvitationOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* mutable_options();
+  inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* mutable_options();   // 0x00000001411111A0
   inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::SendInvitationOptions* options);
 
@@ -1370,7 +1370,7 @@ class AcceptInvitationRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::AcceptInvitationOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* mutable_options();
+  inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* mutable_options();   // 0x000000014123AEA0
   inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::AcceptInvitationOptions* options);
 
@@ -1619,7 +1619,7 @@ class UpdateFriendStateRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions& options() const;
-  inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* mutable_options();
+  inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* mutable_options();   // 0x0000000141111230
   inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* options);
 
@@ -1848,7 +1848,7 @@ inline const ::bgs::protocol::friends::v2::client::GetFriendsOptions& GetFriends
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.GetFriendsRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014123AE10
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetFriendsRequest_options)   // retail keeps this accessor at 0x000000014123AE10
 inline ::bgs::protocol::friends::v2::client::GetFriendsOptions* GetFriendsRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::GetFriendsOptions;
@@ -2143,12 +2143,14 @@ inline const ::bgs::protocol::friends::v2::client::SendInvitationTarget& SendInv
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.SendInvitationRequest.target)
   return target_ != NULL ? *target_ : *default_instance_->target_;
 }
+#ifndef IBLIS_KEPT_SendInvitationRequest_target   // retail also has this accessor at 0x00000001411110E0
 inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* SendInvitationRequest::mutable_target() {
   set_has_target();
   if (target_ == NULL) target_ = new ::bgs::protocol::friends::v2::client::SendInvitationTarget;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.SendInvitationRequest.target)
   return target_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::SendInvitationTarget* SendInvitationRequest::release_target() {
   clear_has_target();
   ::bgs::protocol::friends::v2::client::SendInvitationTarget* temp = target_;
@@ -2184,12 +2186,14 @@ inline const ::bgs::protocol::friends::v2::client::SendInvitationOptions& SendIn
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.SendInvitationRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_SendInvitationRequest_options   // retail also has this accessor at 0x00000001411111A0
 inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* SendInvitationRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::SendInvitationOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.SendInvitationRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::SendInvitationOptions* SendInvitationRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::friends::v2::client::SendInvitationOptions* temp = options_;
@@ -2285,12 +2289,14 @@ inline const ::bgs::protocol::friends::v2::client::AcceptInvitationOptions& Acce
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.AcceptInvitationRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_AcceptInvitationRequest_options   // retail also has this accessor at 0x000000014123AEA0
 inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* AcceptInvitationRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::AcceptInvitationOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.AcceptInvitationRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* AcceptInvitationRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* temp = options_;
@@ -2410,12 +2416,14 @@ inline const ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions& Upd
   // @@protoc_insertion_point(field_get:bgs.protocol.friends.v2.client.UpdateFriendStateRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_UpdateFriendStateRequest_options   // retail also has this accessor at 0x0000000141111230
 inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* UpdateFriendStateRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.UpdateFriendStateRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* UpdateFriendStateRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* temp = options_;

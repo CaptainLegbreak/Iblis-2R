@@ -249,7 +249,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& BGSLoginAttempt::u
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BGSLoginAttempt.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140711E90
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BGSLoginAttempt_user_data)   // retail keeps this accessor at 0x0000000140711E90
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BGSLoginAttempt::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

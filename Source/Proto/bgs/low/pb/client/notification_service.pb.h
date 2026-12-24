@@ -265,7 +265,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::Target& target() const;
-  inline ::bgs::protocol::notification::v1::Target* mutable_target();
+  inline ::bgs::protocol::notification::v1::Target* mutable_target();   // 0x000000014111EA60
   inline ::bgs::protocol::notification::v1::Target* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v1::Target* target);
 
@@ -274,7 +274,7 @@ class PublishRequest : public ::google::protobuf::Message {
   inline void clear_notification();
   static const int kNotificationFieldNumber = 2;
   inline const ::bgs::protocol::notification::v1::Notification& notification() const;
-  inline ::bgs::protocol::notification::v1::Notification* mutable_notification();
+  inline ::bgs::protocol::notification::v1::Notification* mutable_notification();   // 0x000000014111EB20
   inline ::bgs::protocol::notification::v1::Notification* release_notification();
   inline void set_allocated_notification(::bgs::protocol::notification::v1::Notification* notification);
 
@@ -413,12 +413,14 @@ inline const ::bgs::protocol::notification::v1::Target& PublishRequest::target()
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.PublishRequest.target)
   return target_ != NULL ? *target_ : *default_instance_->target_;
 }
+#ifndef IBLIS_KEPT_PublishRequest_target   // retail also has this accessor at 0x000000014111EA60
 inline ::bgs::protocol::notification::v1::Target* PublishRequest::mutable_target() {
   set_has_target();
   if (target_ == NULL) target_ = new ::bgs::protocol::notification::v1::Target;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.PublishRequest.target)
   return target_;
 }
+#endif
 inline ::bgs::protocol::notification::v1::Target* PublishRequest::release_target() {
   clear_has_target();
   ::bgs::protocol::notification::v1::Target* temp = target_;
@@ -454,12 +456,14 @@ inline const ::bgs::protocol::notification::v1::Notification& PublishRequest::no
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.PublishRequest.notification)
   return notification_ != NULL ? *notification_ : *default_instance_->notification_;
 }
+#ifndef IBLIS_KEPT_PublishRequest_notification   // retail also has this accessor at 0x000000014111EB20
 inline ::bgs::protocol::notification::v1::Notification* PublishRequest::mutable_notification() {
   set_has_notification();
   if (notification_ == NULL) notification_ = new ::bgs::protocol::notification::v1::Notification;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.PublishRequest.notification)
   return notification_;
 }
+#endif
 inline ::bgs::protocol::notification::v1::Notification* PublishRequest::release_notification() {
   clear_has_notification();
   ::bgs::protocol::notification::v1::Notification* temp = notification_;

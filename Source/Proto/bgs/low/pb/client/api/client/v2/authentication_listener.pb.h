@@ -111,7 +111,7 @@ class LogonCompleteNotification : public ::google::protobuf::Message {
   inline void clear_record();
   static const int kRecordFieldNumber = 2;
   inline const ::bgs::protocol::authentication::v2::client::LogonRecord& record() const;
-  inline ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();
+  inline ::bgs::protocol::authentication::v2::client::LogonRecord* mutable_record();   // 0x000000014128ABD0
   inline ::bgs::protocol::authentication::v2::client::LogonRecord* release_record();
   inline void set_allocated_record(::bgs::protocol::authentication::v2::client::LogonRecord* record);
 
@@ -195,7 +195,7 @@ class LogonQueueUpdateNotification : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 1;
   inline const ::bgs::protocol::authentication::v2::client::LogonQueueState& state() const;
-  inline ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();
+  inline ::bgs::protocol::authentication::v2::client::LogonQueueState* mutable_state();   // 0x000000014128AC90
   inline ::bgs::protocol::authentication::v2::client::LogonQueueState* release_state();
   inline void set_allocated_state(::bgs::protocol::authentication::v2::client::LogonQueueState* state);
 
@@ -379,12 +379,14 @@ inline const ::bgs::protocol::authentication::v2::client::LogonRecord& LogonComp
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v2.client.LogonCompleteNotification.record)
   return record_ != NULL ? *record_ : *default_instance_->record_;
 }
+#ifndef IBLIS_KEPT_LogonCompleteNotification_record   // retail also has this accessor at 0x000000014128ABD0
 inline ::bgs::protocol::authentication::v2::client::LogonRecord* LogonCompleteNotification::mutable_record() {
   set_has_record();
   if (record_ == NULL) record_ = new ::bgs::protocol::authentication::v2::client::LogonRecord;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonCompleteNotification.record)
   return record_;
 }
+#endif
 inline ::bgs::protocol::authentication::v2::client::LogonRecord* LogonCompleteNotification::release_record() {
   clear_has_record();
   ::bgs::protocol::authentication::v2::client::LogonRecord* temp = record_;
@@ -424,12 +426,14 @@ inline const ::bgs::protocol::authentication::v2::client::LogonQueueState& Logon
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_LogonQueueUpdateNotification_state   // retail also has this accessor at 0x000000014128AC90
 inline ::bgs::protocol::authentication::v2::client::LogonQueueState* LogonQueueUpdateNotification::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::authentication::v2::client::LogonQueueState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::authentication::v2::client::LogonQueueState* LogonQueueUpdateNotification::release_state() {
   clear_has_state();
   ::bgs::protocol::authentication::v2::client::LogonQueueState* temp = state_;

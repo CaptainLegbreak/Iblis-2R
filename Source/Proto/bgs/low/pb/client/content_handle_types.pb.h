@@ -501,7 +501,7 @@ inline const ::bgs::protocol::ContentHandle& TitleIconContentHandle::content_han
   // @@protoc_insertion_point(field_get:bgs.protocol.TitleIconContentHandle.content_handle)
   return content_handle_ != NULL ? *content_handle_ : *default_instance_->content_handle_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141226560
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_TitleIconContentHandle_content_handle)   // retail keeps this accessor at 0x0000000141226560
 inline ::bgs::protocol::ContentHandle* TitleIconContentHandle::mutable_content_handle() {
   set_has_content_handle();
   if (content_handle_ == NULL) content_handle_ = new ::bgs::protocol::ContentHandle;

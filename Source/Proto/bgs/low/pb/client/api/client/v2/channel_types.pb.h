@@ -320,7 +320,7 @@ class RoleAssignment : public ::google::protobuf::Message {
   inline void clear_member_id();
   static const int kMemberIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& member_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_member_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_member_id();
   inline void set_allocated_member_id(::bgs::protocol::account::v1::GameAccountHandle* member_id);
 
@@ -603,7 +603,7 @@ class Member : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_id();
   inline void set_allocated_id(::bgs::protocol::account::v1::GameAccountHandle* id);
 
@@ -751,7 +751,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -791,7 +791,7 @@ class CreateChannelOptions : public ::google::protobuf::Message {
   inline void clear_member();
   static const int kMemberFieldNumber = 5;
   inline const ::bgs::protocol::channel::v2::CreateMemberOptions& member() const;
-  inline ::bgs::protocol::channel::v2::CreateMemberOptions* mutable_member();
+  inline ::bgs::protocol::channel::v2::CreateMemberOptions* mutable_member();   // 0x0000000140C60BF0
   inline ::bgs::protocol::channel::v2::CreateMemberOptions* release_member();
   inline void set_allocated_member(::bgs::protocol::channel::v2::CreateMemberOptions* member);
 
@@ -882,7 +882,7 @@ class PublicChannelType : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1074,7 +1074,7 @@ class FindChannelOptions : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000140C60B30
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1303,7 +1303,7 @@ class ChannelMessage : public ::google::protobuf::Message {
   inline void clear_author_id();
   static const int kAuthorIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& author_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_author_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_author_id();
   inline void set_allocated_author_id(::bgs::protocol::account::v1::GameAccountHandle* author_id);
 
@@ -1547,7 +1547,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000141103540
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1556,7 +1556,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141199CE0
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -1620,7 +1620,7 @@ class Channel : public ::google::protobuf::Message {
   inline void clear_role_set();
   static const int kRoleSetFieldNumber = 8;
   inline const ::bgs::protocol::channel::ChannelRoleSet& role_set() const;
-  inline ::bgs::protocol::channel::ChannelRoleSet* mutable_role_set();
+  inline ::bgs::protocol::channel::ChannelRoleSet* mutable_role_set();   // 0x0000000141199DA0
   inline ::bgs::protocol::channel::ChannelRoleSet* release_role_set();
   inline void set_allocated_role_set(::bgs::protocol::channel::ChannelRoleSet* role_set);
 
@@ -1741,7 +1741,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_id();
   static const int kIdFieldNumber = 1;
   inline const ::bgs::protocol::channel::v2::ChannelId& id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_id();   // 0x0000000141103540
   inline ::bgs::protocol::channel::v2::ChannelId* release_id();
   inline void set_allocated_id(::bgs::protocol::channel::v2::ChannelId* id);
 
@@ -1750,7 +1750,7 @@ class ChannelDescription : public ::google::protobuf::Message {
   inline void clear_type();
   static const int kTypeFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::UniqueChannelType& type() const;
-  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();
+  inline ::bgs::protocol::channel::v2::UniqueChannelType* mutable_type();   // 0x0000000141199CE0
   inline ::bgs::protocol::channel::v2::UniqueChannelType* release_type();
   inline void set_allocated_type(::bgs::protocol::channel::v2::UniqueChannelType* type);
 
@@ -2304,7 +2304,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_inviter();
   static const int kInviterFieldNumber = 2;
   inline const ::bgs::protocol::channel::v2::MemberDescription& inviter() const;
-  inline ::bgs::protocol::channel::v2::MemberDescription* mutable_inviter();
+  inline ::bgs::protocol::channel::v2::MemberDescription* mutable_inviter();   // 0x0000000141199F70
   inline ::bgs::protocol::channel::v2::MemberDescription* release_inviter();
   inline void set_allocated_inviter(::bgs::protocol::channel::v2::MemberDescription* inviter);
 
@@ -2313,7 +2313,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_invitee();
   static const int kInviteeFieldNumber = 3;
   inline const ::bgs::protocol::channel::v2::MemberDescription& invitee() const;
-  inline ::bgs::protocol::channel::v2::MemberDescription* mutable_invitee();
+  inline ::bgs::protocol::channel::v2::MemberDescription* mutable_invitee();   // 0x000000014119A030
   inline ::bgs::protocol::channel::v2::MemberDescription* release_invitee();
   inline void set_allocated_invitee(::bgs::protocol::channel::v2::MemberDescription* invitee);
 
@@ -2331,7 +2331,7 @@ class ChannelInvitation : public ::google::protobuf::Message {
   inline void clear_slot();
   static const int kSlotFieldNumber = 5;
   inline const ::bgs::protocol::channel::v2::ChannelSlot& slot() const;
-  inline ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();
+  inline ::bgs::protocol::channel::v2::ChannelSlot* mutable_slot();   // 0x000000014119A0F0
   inline ::bgs::protocol::channel::v2::ChannelSlot* release_slot();
   inline void set_allocated_slot(::bgs::protocol::channel::v2::ChannelSlot* slot);
 
@@ -2629,7 +2629,7 @@ inline const ::bgs::protocol::ProcessId& ChannelId::host() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelId.host)
   return host_ != NULL ? *host_ : *default_instance_->host_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141199C50
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChannelId_host)   // retail keeps this accessor at 0x0000000141199C50
 inline ::bgs::protocol::ProcessId* ChannelId::mutable_host() {
   set_has_host();
   if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;
@@ -2828,12 +2828,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& RoleAssignment::me
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.RoleAssignment.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
+#ifndef IBLIS_KEPT_RoleAssignment_member_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* RoleAssignment::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.RoleAssignment.member_id)
   return member_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* RoleAssignment::release_member_id() {
   clear_has_member_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = member_id_;
@@ -2978,7 +2980,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& CreateMemberOption
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateMemberOptions.member_id)
   return member_id_ != NULL ? *member_id_ : *default_instance_->member_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CreateMemberOptions_member_id)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* CreateMemberOptions::mutable_member_id() {
   set_has_member_id();
   if (member_id_ == NULL) member_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3055,12 +3057,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& Member::id() const
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Member.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
+#ifndef IBLIS_KEPT_Member_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* Member::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Member.id)
   return id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* Member::release_id() {
   clear_has_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = id_;
@@ -3336,12 +3340,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& CreateChannelOptio
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateChannelOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifndef IBLIS_KEPT_CreateChannelOptions_type   // retail also has this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* CreateChannelOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.CreateChannelOptions.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* CreateChannelOptions::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -3508,12 +3514,14 @@ inline const ::bgs::protocol::channel::v2::CreateMemberOptions& CreateChannelOpt
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.CreateChannelOptions.member)
   return member_ != NULL ? *member_ : *default_instance_->member_;
 }
+#ifndef IBLIS_KEPT_CreateChannelOptions_member   // retail also has this accessor at 0x0000000140C60BF0
 inline ::bgs::protocol::channel::v2::CreateMemberOptions* CreateChannelOptions::mutable_member() {
   set_has_member();
   if (member_ == NULL) member_ = new ::bgs::protocol::channel::v2::CreateMemberOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.CreateChannelOptions.member)
   return member_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::CreateMemberOptions* CreateChannelOptions::release_member() {
   clear_has_member();
   ::bgs::protocol::channel::v2::CreateMemberOptions* temp = member_;
@@ -3553,12 +3561,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& PublicChannelType:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.PublicChannelType.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifndef IBLIS_KEPT_PublicChannelType_type   // retail also has this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* PublicChannelType::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.PublicChannelType.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* PublicChannelType::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -3750,7 +3760,7 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& GetPublicChannelTy
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.GetPublicChannelTypesOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60B30
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetPublicChannelTypesOptions_type)   // retail keeps this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* GetPublicChannelTypesOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
@@ -3797,12 +3807,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& FindChannelOptions
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.FindChannelOptions.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifndef IBLIS_KEPT_FindChannelOptions_type   // retail also has this accessor at 0x0000000140C60B30
 inline ::bgs::protocol::channel::v2::UniqueChannelType* FindChannelOptions::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.FindChannelOptions.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* FindChannelOptions::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -4112,12 +4124,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelMessage::au
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelMessage.author_id)
   return author_id_ != NULL ? *author_id_ : *default_instance_->author_id_;
 }
+#ifndef IBLIS_KEPT_ChannelMessage_author_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelMessage::mutable_author_id() {
   set_has_author_id();
   if (author_id_ == NULL) author_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelMessage.author_id)
   return author_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelMessage::release_author_id() {
   clear_has_author_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = author_id_;
@@ -4451,12 +4465,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& Channel::id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
+#ifndef IBLIS_KEPT_Channel_id   // retail also has this accessor at 0x0000000141103540
 inline ::bgs::protocol::channel::v2::ChannelId* Channel::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Channel.id)
   return id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* Channel::release_id() {
   clear_has_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = id_;
@@ -4492,12 +4508,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& Channel::type() co
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifndef IBLIS_KEPT_Channel_type   // retail also has this accessor at 0x0000000141199CE0
 inline ::bgs::protocol::channel::v2::UniqueChannelType* Channel::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Channel.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* Channel::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -4724,12 +4742,14 @@ inline const ::bgs::protocol::channel::ChannelRoleSet& Channel::role_set() const
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Channel.role_set)
   return role_set_ != NULL ? *role_set_ : *default_instance_->role_set_;
 }
+#ifndef IBLIS_KEPT_Channel_role_set   // retail also has this accessor at 0x0000000141199DA0
 inline ::bgs::protocol::channel::ChannelRoleSet* Channel::mutable_role_set() {
   set_has_role_set();
   if (role_set_ == NULL) role_set_ = new ::bgs::protocol::channel::ChannelRoleSet;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Channel.role_set)
   return role_set_;
 }
+#endif
 inline ::bgs::protocol::channel::ChannelRoleSet* Channel::release_role_set() {
   clear_has_role_set();
   ::bgs::protocol::channel::ChannelRoleSet* temp = role_set_;
@@ -4821,12 +4841,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& ChannelDescription::id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelDescription.id)
   return id_ != NULL ? *id_ : *default_instance_->id_;
 }
+#ifndef IBLIS_KEPT_ChannelDescription_id   // retail also has this accessor at 0x0000000141103540
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelDescription::mutable_id() {
   set_has_id();
   if (id_ == NULL) id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelDescription.id)
   return id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelDescription::release_id() {
   clear_has_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = id_;
@@ -4862,12 +4884,14 @@ inline const ::bgs::protocol::channel::v2::UniqueChannelType& ChannelDescription
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelDescription.type)
   return type_ != NULL ? *type_ : *default_instance_->type_;
 }
+#ifndef IBLIS_KEPT_ChannelDescription_type   // retail also has this accessor at 0x0000000141199CE0
 inline ::bgs::protocol::channel::v2::UniqueChannelType* ChannelDescription::mutable_type() {
   set_has_type();
   if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelDescription.type)
   return type_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::UniqueChannelType* ChannelDescription::release_type() {
   clear_has_type();
   ::bgs::protocol::channel::v2::UniqueChannelType* temp = type_;
@@ -5230,7 +5254,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& SendInvitationOptions::cha
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_channel_id)   // retail keeps this accessor at 0x0000000141103540
 inline ::bgs::protocol::channel::v2::ChannelId* SendInvitationOptions::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5273,7 +5297,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendInvitationOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_target_id)   // retail keeps this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendInvitationOptions::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5316,7 +5340,7 @@ inline const ::bgs::protocol::channel::v2::ChannelSlot& SendInvitationOptions::s
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendInvitationOptions.slot)
   return slot_ != NULL ? *slot_ : *default_instance_->slot_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411035D0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendInvitationOptions_slot)   // retail keeps this accessor at 0x00000001411035D0
 inline ::bgs::protocol::channel::v2::ChannelSlot* SendInvitationOptions::mutable_slot() {
   set_has_slot();
   if (slot_ == NULL) slot_ = new ::bgs::protocol::channel::v2::ChannelSlot;
@@ -5532,12 +5556,14 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& ChannelInvitation:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.inviter)
   return inviter_ != NULL ? *inviter_ : *default_instance_->inviter_;
 }
+#ifndef IBLIS_KEPT_ChannelInvitation_inviter   // retail also has this accessor at 0x0000000141199F70
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::mutable_inviter() {
   set_has_inviter();
   if (inviter_ == NULL) inviter_ = new ::bgs::protocol::channel::v2::MemberDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelInvitation.inviter)
   return inviter_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::release_inviter() {
   clear_has_inviter();
   ::bgs::protocol::channel::v2::MemberDescription* temp = inviter_;
@@ -5573,12 +5599,14 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& ChannelInvitation:
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.invitee)
   return invitee_ != NULL ? *invitee_ : *default_instance_->invitee_;
 }
+#ifndef IBLIS_KEPT_ChannelInvitation_invitee   // retail also has this accessor at 0x000000014119A030
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::mutable_invitee() {
   set_has_invitee();
   if (invitee_ == NULL) invitee_ = new ::bgs::protocol::channel::v2::MemberDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelInvitation.invitee)
   return invitee_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::MemberDescription* ChannelInvitation::release_invitee() {
   clear_has_invitee();
   ::bgs::protocol::channel::v2::MemberDescription* temp = invitee_;
@@ -5655,12 +5683,14 @@ inline const ::bgs::protocol::channel::v2::ChannelSlot& ChannelInvitation::slot(
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.ChannelInvitation.slot)
   return slot_ != NULL ? *slot_ : *default_instance_->slot_;
 }
+#ifndef IBLIS_KEPT_ChannelInvitation_slot   // retail also has this accessor at 0x000000014119A0F0
 inline ::bgs::protocol::channel::v2::ChannelSlot* ChannelInvitation::mutable_slot() {
   set_has_slot();
   if (slot_ == NULL) slot_ = new ::bgs::protocol::channel::v2::ChannelSlot;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.ChannelInvitation.slot)
   return slot_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelSlot* ChannelInvitation::release_slot() {
   clear_has_slot();
   ::bgs::protocol::channel::v2::ChannelSlot* temp = slot_;
@@ -5748,7 +5778,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& SendSuggestionOptions::cha
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_channel_id)   // retail keeps this accessor at 0x0000000141103540
 inline ::bgs::protocol::channel::v2::ChannelId* SendSuggestionOptions::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5791,7 +5821,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendSuggestionOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_target_id)   // retail keeps this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendSuggestionOptions::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5834,7 +5864,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SendSuggestionOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.SendSuggestionOptions.approval_id)
   return approval_id_ != NULL ? *approval_id_ : *default_instance_->approval_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141103660
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SendSuggestionOptions_approval_id)   // retail keeps this accessor at 0x0000000141103660
 inline ::bgs::protocol::account::v1::GameAccountHandle* SendSuggestionOptions::mutable_approval_id() {
   set_has_approval_id();
   if (approval_id_ == NULL) approval_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -5881,7 +5911,7 @@ inline const ::bgs::protocol::channel::v2::ChannelId& Suggestion::channel_id() c
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141103540
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_channel_id)   // retail keeps this accessor at 0x0000000141103540
 inline ::bgs::protocol::channel::v2::ChannelId* Suggestion::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
@@ -5924,7 +5954,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& Suggestion::sugges
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.suggester)
   return suggester_ != NULL ? *suggester_ : *default_instance_->suggester_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141199F70
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggester)   // retail keeps this accessor at 0x0000000141199F70
 inline ::bgs::protocol::channel::v2::MemberDescription* Suggestion::mutable_suggester() {
   set_has_suggester();
   if (suggester_ == NULL) suggester_ = new ::bgs::protocol::channel::v2::MemberDescription;
@@ -5967,7 +5997,7 @@ inline const ::bgs::protocol::channel::v2::MemberDescription& Suggestion::sugges
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.Suggestion.suggestee)
   return suggestee_ != NULL ? *suggestee_ : *default_instance_->suggestee_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014119A030
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Suggestion_suggestee)   // retail keeps this accessor at 0x000000014119A030
 inline ::bgs::protocol::channel::v2::MemberDescription* Suggestion::mutable_suggestee() {
   set_has_suggestee();
   if (suggestee_ == NULL) suggestee_ = new ::bgs::protocol::channel::v2::MemberDescription;

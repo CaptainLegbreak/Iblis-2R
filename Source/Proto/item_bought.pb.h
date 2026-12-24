@@ -193,7 +193,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ItemBought::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemBought.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemBought_user_data)   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemBought::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -236,7 +236,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& ItemBought::ite
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemBought.item_details)
   return item_details_ != NULL ? *item_details_ : *default_instance_->item_details_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140172040
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemBought_item_details)   // retail keeps this accessor at 0x0000000140172040
 inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* ItemBought::mutable_item_details() {
   set_has_item_details();
   if (item_details_ == NULL) item_details_ = new ::Blizzard::Telemetry::Fenway::Client::ItemDetails;
@@ -279,7 +279,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ItemBought::gam
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemBought.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001404E5770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemBought_game_context)   // retail keeps this accessor at 0x00000001404E5770
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemBought::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

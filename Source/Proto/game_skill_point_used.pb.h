@@ -190,7 +190,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -199,7 +199,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_skill_update_details();
   static const int kSkillUpdateDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails& skill_update_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* mutable_skill_update_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* mutable_skill_update_details();   // 0x0000000140D71070
   inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* release_skill_update_details();
   inline void set_allocated_skill_update_details(::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* skill_update_details);
 
@@ -220,7 +220,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -229,7 +229,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -238,7 +238,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -247,7 +247,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -309,7 +309,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Skill& SkillPointUsed_SkillU
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.SkillUpdateDetails.updated_skill)
   return updated_skill_ != NULL ? *updated_skill_ : *default_instance_->updated_skill_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140D70FB0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SkillPointUsed_SkillUpdateDetails_updated_skill)   // retail keeps this accessor at 0x0000000140D70FB0
 inline ::Blizzard::Telemetry::Fenway::Client::Skill* SkillPointUsed_SkillUpdateDetails::mutable_updated_skill() {
   set_has_updated_skill();
   if (updated_skill_ == NULL) updated_skill_ = new ::Blizzard::Telemetry::Fenway::Client::Skill;
@@ -356,12 +356,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& SkillPointUsed::us
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_user_data   // retail also has this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* SkillPointUsed::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* SkillPointUsed::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;
@@ -397,12 +399,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDe
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_update_details)
   return skill_update_details_ != NULL ? *skill_update_details_ : *default_instance_->skill_update_details_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_skill_update_details   // retail also has this accessor at 0x0000000140D71070
 inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* SkillPointUsed::mutable_skill_update_details() {
   set_has_skill_update_details();
   if (skill_update_details_ == NULL) skill_update_details_ = new ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_update_details)
   return skill_update_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* SkillPointUsed::release_skill_update_details() {
   clear_has_skill_update_details();
   ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* temp = skill_update_details_;
@@ -468,12 +472,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& SkillPointUs
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_inventory_state   // retail also has this accessor at 0x0000000140721C60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* SkillPointUsed::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.inventory_state)
   return inventory_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* SkillPointUsed::release_inventory_state() {
   clear_has_inventory_state();
   ::Blizzard::Telemetry::Fenway::Client::InventoryState* temp = inventory_state_;
@@ -509,12 +515,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& SkillPointUsed::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_skill_state   // retail also has this accessor at 0x0000000140721D00
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* SkillPointUsed::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_state)
   return skill_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* SkillPointUsed::release_skill_state() {
   clear_has_skill_state();
   ::Blizzard::Telemetry::Fenway::Client::SkillState* temp = skill_state_;
@@ -550,12 +558,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& SkillPoint
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_character_details   // retail also has this accessor at 0x0000000140721DA0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* SkillPointUsed::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* SkillPointUsed::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;
@@ -591,12 +601,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& SkillPointUsed:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_SkillPointUsed_game_context   // retail also has this accessor at 0x0000000140721E60
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* SkillPointUsed::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* SkillPointUsed::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;

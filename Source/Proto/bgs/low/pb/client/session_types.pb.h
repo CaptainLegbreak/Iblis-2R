@@ -246,7 +246,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_handle();
   static const int kHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& handle() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_handle();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_handle();
   inline void set_allocated_handle(::bgs::protocol::account::v1::GameAccountHandle* handle);
 
@@ -288,7 +288,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 6;
   inline const ::bgs::protocol::account::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();
+  inline ::bgs::protocol::account::v1::GameSessionLocation* mutable_location();   // 0x000000014129F7C0
   inline ::bgs::protocol::account::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::account::v1::GameSessionLocation* location);
 
@@ -311,7 +311,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::account::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();
+  inline ::bgs::protocol::account::v1::IgrId* mutable_igr_id();   // 0x000000014129F880
   inline ::bgs::protocol::account::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::account::v1::IgrId* igr_id);
 
@@ -574,7 +574,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_location();
   static const int kLocationFieldNumber = 4;
   inline const ::bgs::protocol::session::v1::GameSessionLocation& location() const;
-  inline ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();
+  inline ::bgs::protocol::session::v1::GameSessionLocation* mutable_location();   // 0x000000014129F930
   inline ::bgs::protocol::session::v1::GameSessionLocation* release_location();
   inline void set_allocated_location(::bgs::protocol::session::v1::GameSessionLocation* location);
 
@@ -611,7 +611,7 @@ class GameSessionInfo : public ::google::protobuf::Message {
   inline void clear_igr_id();
   static const int kIgrIdFieldNumber = 9;
   inline const ::bgs::protocol::session::v1::IgrId& igr_id() const;
-  inline ::bgs::protocol::session::v1::IgrId* mutable_igr_id();
+  inline ::bgs::protocol::session::v1::IgrId* mutable_igr_id();   // 0x000000014129F9F0
   inline ::bgs::protocol::session::v1::IgrId* release_igr_id();
   inline void set_allocated_igr_id(::bgs::protocol::session::v1::IgrId* igr_id);
 
@@ -975,12 +975,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& SessionState::hand
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
+#ifndef IBLIS_KEPT_SessionState_handle   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* SessionState::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.handle)
   return handle_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* SessionState::release_handle() {
   clear_has_handle();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = handle_;
@@ -1164,12 +1166,14 @@ inline const ::bgs::protocol::account::v1::GameSessionLocation& SessionState::lo
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.location)
   return location_ != NULL ? *location_ : *default_instance_->location_;
 }
+#ifndef IBLIS_KEPT_SessionState_location   // retail also has this accessor at 0x000000014129F7C0
 inline ::bgs::protocol::account::v1::GameSessionLocation* SessionState::mutable_location() {
   set_has_location();
   if (location_ == NULL) location_ = new ::bgs::protocol::account::v1::GameSessionLocation;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.location)
   return location_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameSessionLocation* SessionState::release_location() {
   clear_has_location();
   ::bgs::protocol::account::v1::GameSessionLocation* temp = location_;
@@ -1253,12 +1257,14 @@ inline const ::bgs::protocol::account::v1::IgrId& SessionState::igr_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionState.igr_id)
   return igr_id_ != NULL ? *igr_id_ : *default_instance_->igr_id_;
 }
+#ifndef IBLIS_KEPT_SessionState_igr_id   // retail also has this accessor at 0x000000014129F880
 inline ::bgs::protocol::account::v1::IgrId* SessionState::mutable_igr_id() {
   set_has_igr_id();
   if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::account::v1::IgrId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionState.igr_id)
   return igr_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::IgrId* SessionState::release_igr_id() {
   clear_has_igr_id();
   ::bgs::protocol::account::v1::IgrId* temp = igr_id_;
@@ -1615,12 +1621,14 @@ inline const ::bgs::protocol::session::v1::GameSessionLocation& GameSessionInfo:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GameSessionInfo.location)
   return location_ != NULL ? *location_ : *default_instance_->location_;
 }
+#ifndef IBLIS_KEPT_GameSessionInfo_location   // retail also has this accessor at 0x000000014129F930
 inline ::bgs::protocol::session::v1::GameSessionLocation* GameSessionInfo::mutable_location() {
   set_has_location();
   if (location_ == NULL) location_ = new ::bgs::protocol::session::v1::GameSessionLocation;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GameSessionInfo.location)
   return location_;
 }
+#endif
 inline ::bgs::protocol::session::v1::GameSessionLocation* GameSessionInfo::release_location() {
   clear_has_location();
   ::bgs::protocol::session::v1::GameSessionLocation* temp = location_;
@@ -1752,12 +1760,14 @@ inline const ::bgs::protocol::session::v1::IgrId& GameSessionInfo::igr_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GameSessionInfo.igr_id)
   return igr_id_ != NULL ? *igr_id_ : *default_instance_->igr_id_;
 }
+#ifndef IBLIS_KEPT_GameSessionInfo_igr_id   // retail also has this accessor at 0x000000014129F9F0
 inline ::bgs::protocol::session::v1::IgrId* GameSessionInfo::mutable_igr_id() {
   set_has_igr_id();
   if (igr_id_ == NULL) igr_id_ = new ::bgs::protocol::session::v1::IgrId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GameSessionInfo.igr_id)
   return igr_id_;
 }
+#endif
 inline ::bgs::protocol::session::v1::IgrId* GameSessionInfo::release_igr_id() {
   clear_has_igr_id();
   ::bgs::protocol::session::v1::IgrId* temp = igr_id_;

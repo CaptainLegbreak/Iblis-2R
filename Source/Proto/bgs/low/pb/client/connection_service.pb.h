@@ -241,7 +241,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_client_id();
   static const int kClientIdFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& client_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_client_id();
+  inline ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141199C50
   inline ::bgs::protocol::ProcessId* release_client_id();
   inline void set_allocated_client_id(::bgs::protocol::ProcessId* client_id);
 
@@ -250,7 +250,7 @@ class ConnectRequest : public ::google::protobuf::Message {
   inline void clear_bind_request();
   static const int kBindRequestFieldNumber = 2;
   inline const ::bgs::protocol::connection::v1::BindRequest& bind_request() const;
-  inline ::bgs::protocol::connection::v1::BindRequest* mutable_bind_request();
+  inline ::bgs::protocol::connection::v1::BindRequest* mutable_bind_request();   // 0x0000000141271BE0
   inline ::bgs::protocol::connection::v1::BindRequest* release_bind_request();
   inline void set_allocated_bind_request(::bgs::protocol::connection::v1::BindRequest* bind_request);
 
@@ -448,7 +448,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_server_id();
   static const int kServerIdFieldNumber = 1;
   inline const ::bgs::protocol::ProcessId& server_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_server_id();
+  inline ::bgs::protocol::ProcessId* mutable_server_id();   // 0x0000000141199C50
   inline ::bgs::protocol::ProcessId* release_server_id();
   inline void set_allocated_server_id(::bgs::protocol::ProcessId* server_id);
 
@@ -457,7 +457,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_client_id();
   static const int kClientIdFieldNumber = 2;
   inline const ::bgs::protocol::ProcessId& client_id() const;
-  inline ::bgs::protocol::ProcessId* mutable_client_id();
+  inline ::bgs::protocol::ProcessId* mutable_client_id();   // 0x0000000141271C90
   inline ::bgs::protocol::ProcessId* release_client_id();
   inline void set_allocated_client_id(::bgs::protocol::ProcessId* client_id);
 
@@ -473,7 +473,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_bind_response();
   static const int kBindResponseFieldNumber = 4;
   inline const ::bgs::protocol::connection::v1::BindResponse& bind_response() const;
-  inline ::bgs::protocol::connection::v1::BindResponse* mutable_bind_response();
+  inline ::bgs::protocol::connection::v1::BindResponse* mutable_bind_response();   // 0x0000000141271D20
   inline ::bgs::protocol::connection::v1::BindResponse* release_bind_response();
   inline void set_allocated_bind_response(::bgs::protocol::connection::v1::BindResponse* bind_response);
 
@@ -482,7 +482,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_content_handle_array();
   static const int kContentHandleArrayFieldNumber = 5;
   inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& content_handle_array() const;
-  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_content_handle_array();
+  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_content_handle_array();   // 0x0000000141271DB0
   inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* release_content_handle_array();
   inline void set_allocated_content_handle_array(::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* content_handle_array);
 
@@ -505,7 +505,7 @@ class ConnectResponse : public ::google::protobuf::Message {
   inline void clear_binary_content_handle_array();
   static const int kBinaryContentHandleArrayFieldNumber = 8;
   inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& binary_content_handle_array() const;
-  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_binary_content_handle_array();
+  inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* mutable_binary_content_handle_array();   // 0x0000000141271E40
   inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* release_binary_content_handle_array();
   inline void set_allocated_binary_content_handle_array(::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* binary_content_handle_array);
 
@@ -952,7 +952,7 @@ class EchoRequest : public ::google::protobuf::Message {
   inline void clear_forward();
   static const int kForwardFieldNumber = 4;
   inline const ::bgs::protocol::ProcessId& forward() const;
-  inline ::bgs::protocol::ProcessId* mutable_forward();
+  inline ::bgs::protocol::ProcessId* mutable_forward();   // 0x0000000141271ED0
   inline ::bgs::protocol::ProcessId* release_forward();
   inline void set_allocated_forward(::bgs::protocol::ProcessId* forward);
 
@@ -1526,12 +1526,14 @@ inline const ::bgs::protocol::ProcessId& ConnectRequest::client_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectRequest.client_id)
   return client_id_ != NULL ? *client_id_ : *default_instance_->client_id_;
 }
+#ifndef IBLIS_KEPT_ConnectRequest_client_id   // retail also has this accessor at 0x0000000141199C50
 inline ::bgs::protocol::ProcessId* ConnectRequest::mutable_client_id() {
   set_has_client_id();
   if (client_id_ == NULL) client_id_ = new ::bgs::protocol::ProcessId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectRequest.client_id)
   return client_id_;
 }
+#endif
 inline ::bgs::protocol::ProcessId* ConnectRequest::release_client_id() {
   clear_has_client_id();
   ::bgs::protocol::ProcessId* temp = client_id_;
@@ -1567,12 +1569,14 @@ inline const ::bgs::protocol::connection::v1::BindRequest& ConnectRequest::bind_
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectRequest.bind_request)
   return bind_request_ != NULL ? *bind_request_ : *default_instance_->bind_request_;
 }
+#ifndef IBLIS_KEPT_ConnectRequest_bind_request   // retail also has this accessor at 0x0000000141271BE0
 inline ::bgs::protocol::connection::v1::BindRequest* ConnectRequest::mutable_bind_request() {
   set_has_bind_request();
   if (bind_request_ == NULL) bind_request_ = new ::bgs::protocol::connection::v1::BindRequest;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectRequest.bind_request)
   return bind_request_;
 }
+#endif
 inline ::bgs::protocol::connection::v1::BindRequest* ConnectRequest::release_bind_request() {
   clear_has_bind_request();
   ::bgs::protocol::connection::v1::BindRequest* temp = bind_request_;
@@ -1736,12 +1740,14 @@ inline const ::bgs::protocol::ProcessId& ConnectResponse::server_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectResponse.server_id)
   return server_id_ != NULL ? *server_id_ : *default_instance_->server_id_;
 }
+#ifndef IBLIS_KEPT_ConnectResponse_server_id   // retail also has this accessor at 0x0000000141199C50
 inline ::bgs::protocol::ProcessId* ConnectResponse::mutable_server_id() {
   set_has_server_id();
   if (server_id_ == NULL) server_id_ = new ::bgs::protocol::ProcessId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.server_id)
   return server_id_;
 }
+#endif
 inline ::bgs::protocol::ProcessId* ConnectResponse::release_server_id() {
   clear_has_server_id();
   ::bgs::protocol::ProcessId* temp = server_id_;
@@ -1777,12 +1783,14 @@ inline const ::bgs::protocol::ProcessId& ConnectResponse::client_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectResponse.client_id)
   return client_id_ != NULL ? *client_id_ : *default_instance_->client_id_;
 }
+#ifndef IBLIS_KEPT_ConnectResponse_client_id   // retail also has this accessor at 0x0000000141271C90
 inline ::bgs::protocol::ProcessId* ConnectResponse::mutable_client_id() {
   set_has_client_id();
   if (client_id_ == NULL) client_id_ = new ::bgs::protocol::ProcessId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.client_id)
   return client_id_;
 }
+#endif
 inline ::bgs::protocol::ProcessId* ConnectResponse::release_client_id() {
   clear_has_client_id();
   ::bgs::protocol::ProcessId* temp = client_id_;
@@ -1842,12 +1850,14 @@ inline const ::bgs::protocol::connection::v1::BindResponse& ConnectResponse::bin
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectResponse.bind_response)
   return bind_response_ != NULL ? *bind_response_ : *default_instance_->bind_response_;
 }
+#ifndef IBLIS_KEPT_ConnectResponse_bind_response   // retail also has this accessor at 0x0000000141271D20
 inline ::bgs::protocol::connection::v1::BindResponse* ConnectResponse::mutable_bind_response() {
   set_has_bind_response();
   if (bind_response_ == NULL) bind_response_ = new ::bgs::protocol::connection::v1::BindResponse;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.bind_response)
   return bind_response_;
 }
+#endif
 inline ::bgs::protocol::connection::v1::BindResponse* ConnectResponse::release_bind_response() {
   clear_has_bind_response();
   ::bgs::protocol::connection::v1::BindResponse* temp = bind_response_;
@@ -1883,12 +1893,14 @@ inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& 
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectResponse.content_handle_array)
   return content_handle_array_ != NULL ? *content_handle_array_ : *default_instance_->content_handle_array_;
 }
+#ifndef IBLIS_KEPT_ConnectResponse_content_handle_array   // retail also has this accessor at 0x0000000141271DB0
 inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* ConnectResponse::mutable_content_handle_array() {
   set_has_content_handle_array();
   if (content_handle_array_ == NULL) content_handle_array_ = new ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.content_handle_array)
   return content_handle_array_;
 }
+#endif
 inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* ConnectResponse::release_content_handle_array() {
   clear_has_content_handle_array();
   ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* temp = content_handle_array_;
@@ -1972,12 +1984,14 @@ inline const ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles& 
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.ConnectResponse.binary_content_handle_array)
   return binary_content_handle_array_ != NULL ? *binary_content_handle_array_ : *default_instance_->binary_content_handle_array_;
 }
+#ifndef IBLIS_KEPT_ConnectResponse_binary_content_handle_array   // retail also has this accessor at 0x0000000141271E40
 inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* ConnectResponse::mutable_binary_content_handle_array() {
   set_has_binary_content_handle_array();
   if (binary_content_handle_array_ == NULL) binary_content_handle_array_ = new ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.binary_content_handle_array)
   return binary_content_handle_array_;
 }
+#endif
 inline ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* ConnectResponse::release_binary_content_handle_array() {
   clear_has_binary_content_handle_array();
   ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* temp = binary_content_handle_array_;
@@ -2451,12 +2465,14 @@ inline const ::bgs::protocol::ProcessId& EchoRequest::forward() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.connection.v1.EchoRequest.forward)
   return forward_ != NULL ? *forward_ : *default_instance_->forward_;
 }
+#ifndef IBLIS_KEPT_EchoRequest_forward   // retail also has this accessor at 0x0000000141271ED0
 inline ::bgs::protocol::ProcessId* EchoRequest::mutable_forward() {
   set_has_forward();
   if (forward_ == NULL) forward_ = new ::bgs::protocol::ProcessId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.EchoRequest.forward)
   return forward_;
 }
+#endif
 inline ::bgs::protocol::ProcessId* EchoRequest::release_forward() {
   clear_has_forward();
   ::bgs::protocol::ProcessId* temp = forward_;

@@ -173,7 +173,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& CharacterConverted
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_user_data)   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* CharacterConverted::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -216,7 +216,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& CharacterC
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001404E56B0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_character_details)   // retail keeps this accessor at 0x00000001404E56B0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* CharacterConverted::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -259,7 +259,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& CharacterConver
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CharacterConverted.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001404E5770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_CharacterConverted_game_context)   // retail keeps this accessor at 0x00000001404E5770
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* CharacterConverted::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

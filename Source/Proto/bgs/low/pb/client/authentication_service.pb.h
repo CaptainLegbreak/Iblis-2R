@@ -366,7 +366,7 @@ class LogonResult : public ::google::protobuf::Message {
   inline void clear_account_id();
   static const int kAccountIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& account_id() const;
-  inline ::bgs::protocol::EntityId* mutable_account_id();
+  inline ::bgs::protocol::EntityId* mutable_account_id();   // 0x00000001411C8B00
   inline ::bgs::protocol::EntityId* release_account_id();
   inline void set_allocated_account_id(::bgs::protocol::EntityId* account_id);
 
@@ -952,7 +952,7 @@ class VersionInfoNotification : public ::google::protobuf::Message {
   inline void clear_version_info();
   static const int kVersionInfoFieldNumber = 1;
   inline const ::bgs::protocol::authentication::v1::VersionInfo& version_info() const;
-  inline ::bgs::protocol::authentication::v1::VersionInfo* mutable_version_info();
+  inline ::bgs::protocol::authentication::v1::VersionInfo* mutable_version_info();   // 0x00000001411C8B90
   inline ::bgs::protocol::authentication::v1::VersionInfo* release_version_info();
   inline void set_allocated_version_info(::bgs::protocol::authentication::v1::VersionInfo* version_info);
 
@@ -2105,12 +2105,14 @@ inline const ::bgs::protocol::EntityId& LogonResult::account_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v1.LogonResult.account_id)
   return account_id_ != NULL ? *account_id_ : *default_instance_->account_id_;
 }
+#ifndef IBLIS_KEPT_LogonResult_account_id   // retail also has this accessor at 0x00000001411C8B00
 inline ::bgs::protocol::EntityId* LogonResult::mutable_account_id() {
   set_has_account_id();
   if (account_id_ == NULL) account_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v1.LogonResult.account_id)
   return account_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* LogonResult::release_account_id() {
   clear_has_account_id();
   ::bgs::protocol::EntityId* temp = account_id_;
@@ -2946,12 +2948,14 @@ inline const ::bgs::protocol::authentication::v1::VersionInfo& VersionInfoNotifi
   // @@protoc_insertion_point(field_get:bgs.protocol.authentication.v1.VersionInfoNotification.version_info)
   return version_info_ != NULL ? *version_info_ : *default_instance_->version_info_;
 }
+#ifndef IBLIS_KEPT_VersionInfoNotification_version_info   // retail also has this accessor at 0x00000001411C8B90
 inline ::bgs::protocol::authentication::v1::VersionInfo* VersionInfoNotification::mutable_version_info() {
   set_has_version_info();
   if (version_info_ == NULL) version_info_ = new ::bgs::protocol::authentication::v1::VersionInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v1.VersionInfoNotification.version_info)
   return version_info_;
 }
+#endif
 inline ::bgs::protocol::authentication::v1::VersionInfo* VersionInfoNotification::release_version_info() {
   clear_has_version_info();
   ::bgs::protocol::authentication::v1::VersionInfo* temp = version_info_;

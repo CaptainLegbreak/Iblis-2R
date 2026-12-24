@@ -123,7 +123,7 @@ class CreateSessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -189,7 +189,7 @@ class CreateSessionRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 8;
   inline const ::bgs::protocol::session::v1::SessionOptions& options() const;
-  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();
+  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4B30
   inline ::bgs::protocol::session::v1::SessionOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::session::v1::SessionOptions* options);
 
@@ -425,7 +425,7 @@ class UpdateSessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -434,7 +434,7 @@ class UpdateSessionRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::session::v1::SessionOptions& options() const;
-  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();
+  inline ::bgs::protocol::session::v1::SessionOptions* mutable_options();   // 0x00000001411B4BC0
   inline ::bgs::protocol::session::v1::SessionOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::session::v1::SessionOptions* options);
 
@@ -533,7 +533,7 @@ class DestroySessionRequest : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -629,7 +629,7 @@ class GetSessionStateByBenefactorRequest : public ::google::protobuf::Message {
   inline void clear_benefactor_handle() PROTOBUF_DEPRECATED;
   static const int kBenefactorHandleFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& benefactor_handle() const PROTOBUF_DEPRECATED;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_benefactor_handle() PROTOBUF_DEPRECATED;   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_benefactor_handle() PROTOBUF_DEPRECATED;
   inline void set_allocated_benefactor_handle(::bgs::protocol::account::v1::GameAccountHandle* benefactor_handle) PROTOBUF_DEPRECATED;
 
@@ -1611,7 +1611,7 @@ class GetGameSessionInfoResponse : public ::google::protobuf::Message {
   inline void clear_session_info();
   static const int kSessionInfoFieldNumber = 1;
   inline const ::bgs::protocol::session::v1::GameSessionInfo& session_info() const;
-  inline ::bgs::protocol::session::v1::GameSessionInfo* mutable_session_info();
+  inline ::bgs::protocol::session::v1::GameSessionInfo* mutable_session_info();   // 0x00000001411B4D20
   inline ::bgs::protocol::session::v1::GameSessionInfo* release_session_info();
   inline void set_allocated_session_info(::bgs::protocol::session::v1::GameSessionInfo* session_info);
 
@@ -1692,7 +1692,7 @@ class SessionCreatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -1828,7 +1828,7 @@ class SessionDestroyedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -1944,7 +1944,7 @@ class SessionUpdatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2050,7 +2050,7 @@ class SessionGameTimeWarningNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2166,7 +2166,7 @@ class SessionQueueUpdatedNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2292,7 +2292,7 @@ class SessionQueueEndNotification : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::Identity& identity() const;
-  inline ::bgs::protocol::account::v1::Identity* mutable_identity();
+  inline ::bgs::protocol::account::v1::Identity* mutable_identity();   // 0x0000000140C35800
   inline ::bgs::protocol::account::v1::Identity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::account::v1::Identity* identity);
 
@@ -2363,12 +2363,14 @@ inline const ::bgs::protocol::account::v1::Identity& CreateSessionRequest::ident
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.CreateSessionRequest.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_CreateSessionRequest_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* CreateSessionRequest::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.CreateSessionRequest.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* CreateSessionRequest::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -2704,12 +2706,14 @@ inline const ::bgs::protocol::session::v1::SessionOptions& CreateSessionRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.CreateSessionRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_CreateSessionRequest_options   // retail also has this accessor at 0x00000001411B4B30
 inline ::bgs::protocol::session::v1::SessionOptions* CreateSessionRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::session::v1::SessionOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.CreateSessionRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::session::v1::SessionOptions* CreateSessionRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::session::v1::SessionOptions* temp = options_;
@@ -3029,12 +3033,14 @@ inline const ::bgs::protocol::account::v1::Identity& UpdateSessionRequest::ident
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.UpdateSessionRequest.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_UpdateSessionRequest_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* UpdateSessionRequest::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.UpdateSessionRequest.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* UpdateSessionRequest::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -3070,12 +3076,14 @@ inline const ::bgs::protocol::session::v1::SessionOptions& UpdateSessionRequest:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.UpdateSessionRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_UpdateSessionRequest_options   // retail also has this accessor at 0x00000001411B4BC0
 inline ::bgs::protocol::session::v1::SessionOptions* UpdateSessionRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::session::v1::SessionOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.UpdateSessionRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::session::v1::SessionOptions* UpdateSessionRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::session::v1::SessionOptions* temp = options_;
@@ -3191,12 +3199,14 @@ inline const ::bgs::protocol::account::v1::Identity& DestroySessionRequest::iden
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.DestroySessionRequest.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_DestroySessionRequest_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* DestroySessionRequest::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.DestroySessionRequest.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* DestroySessionRequest::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -3312,12 +3322,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSessionStateByB
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateByBenefactorRequest.benefactor_handle)
   return benefactor_handle_ != NULL ? *benefactor_handle_ : *default_instance_->benefactor_handle_;
 }
+#ifndef IBLIS_KEPT_GetSessionStateByBenefactorRequest_benefactor_handle   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateByBenefactorRequest::mutable_benefactor_handle() {
   set_has_benefactor_handle();
   if (benefactor_handle_ == NULL) benefactor_handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GetSessionStateByBenefactorRequest.benefactor_handle)
   return benefactor_handle_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateByBenefactorRequest::release_benefactor_handle() {
   clear_has_benefactor_handle();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = benefactor_handle_;
@@ -3457,7 +3469,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSessionStateByB
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateByBenefactorResponse.benefactor_handle)
   return benefactor_handle_ != NULL ? *benefactor_handle_ : *default_instance_->benefactor_handle_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetSessionStateByBenefactorResponse_benefactor_handle)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateByBenefactorResponse::mutable_benefactor_handle() {
   set_has_benefactor_handle();
   if (benefactor_handle_ == NULL) benefactor_handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3626,7 +3638,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSessionStateReq
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateRequest.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetSessionStateRequest_handle)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateRequest::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3697,7 +3709,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& GetSessionStateRes
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateResponse.handle)
   return handle_ != NULL ? *handle_ : *default_instance_->handle_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetSessionStateResponse_handle)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* GetSessionStateResponse::mutable_handle() {
   set_has_handle();
   if (handle_ == NULL) handle_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -3740,7 +3752,7 @@ inline const ::bgs::protocol::session::v1::SessionState& GetSessionStateResponse
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetSessionStateResponse.session)
   return session_ != NULL ? *session_ : *default_instance_->session_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411B4C50
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_GetSessionStateResponse_session)   // retail keeps this accessor at 0x00000001411B4C50
 inline ::bgs::protocol::session::v1::SessionState* GetSessionStateResponse::mutable_session() {
   set_has_session();
   if (session_ == NULL) session_ = new ::bgs::protocol::session::v1::SessionState;
@@ -4141,12 +4153,14 @@ inline const ::bgs::protocol::session::v1::GameSessionInfo& GetGameSessionInfoRe
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.GetGameSessionInfoResponse.session_info)
   return session_info_ != NULL ? *session_info_ : *default_instance_->session_info_;
 }
+#ifndef IBLIS_KEPT_GetGameSessionInfoResponse_session_info   // retail also has this accessor at 0x00000001411B4D20
 inline ::bgs::protocol::session::v1::GameSessionInfo* GetGameSessionInfoResponse::mutable_session_info() {
   set_has_session_info();
   if (session_info_ == NULL) session_info_ = new ::bgs::protocol::session::v1::GameSessionInfo;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.GetGameSessionInfoResponse.session_info)
   return session_info_;
 }
+#endif
 inline ::bgs::protocol::session::v1::GameSessionInfo* GetGameSessionInfoResponse::release_session_info() {
   clear_has_session_info();
   ::bgs::protocol::session::v1::GameSessionInfo* temp = session_info_;
@@ -4186,12 +4200,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionCreatedNotification:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionCreatedNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionCreatedNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionCreatedNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionCreatedNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionCreatedNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -4483,12 +4499,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionDestroyedNotificatio
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionDestroyedNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionDestroyedNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionDestroyedNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionDestroyedNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionDestroyedNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -4652,12 +4670,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionUpdatedNotification:
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionUpdatedNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionUpdatedNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionUpdatedNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionUpdatedNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionUpdatedNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -4797,12 +4817,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionGameTimeWarningNotif
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionGameTimeWarningNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionGameTimeWarningNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionGameTimeWarningNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionGameTimeWarningNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionGameTimeWarningNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -4966,12 +4988,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionQueueUpdatedNotifica
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionQueueUpdatedNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionQueueUpdatedNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionQueueUpdatedNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionQueueUpdatedNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionQueueUpdatedNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;
@@ -5159,12 +5183,14 @@ inline const ::bgs::protocol::account::v1::Identity& SessionQueueEndNotification
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v1.SessionQueueEndNotification.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
+#ifndef IBLIS_KEPT_SessionQueueEndNotification_identity   // retail also has this accessor at 0x0000000140C35800
 inline ::bgs::protocol::account::v1::Identity* SessionQueueEndNotification::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.SessionQueueEndNotification.identity)
   return identity_;
 }
+#endif
 inline ::bgs::protocol::account::v1::Identity* SessionQueueEndNotification::release_identity() {
   clear_has_identity();
   ::bgs::protocol::account::v1::Identity* temp = identity_;

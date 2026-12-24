@@ -203,7 +203,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_act_session_details();
   static const int kActSessionDetailsFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails& act_session_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* mutable_act_session_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* mutable_act_session_details();   // 0x000000014072CA50
   inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* release_act_session_details();
   inline void set_allocated_act_session_details(::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* act_session_details);
 
@@ -224,7 +224,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140727AC0
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -233,7 +233,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();
+  inline ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -242,7 +242,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();
+  inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140727C00
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -251,7 +251,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();
+  inline ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140727CC0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -260,7 +260,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();
+  inline ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140729470
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -426,12 +426,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails& Boss
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.act_session_details)
   return act_session_details_ != NULL ? *act_session_details_ : *default_instance_->act_session_details_;
 }
+#ifndef IBLIS_KEPT_BossKilled_act_session_details   // retail also has this accessor at 0x000000014072CA50
 inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* BossKilled::mutable_act_session_details() {
   set_has_act_session_details();
   if (act_session_details_ == NULL) act_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.act_session_details)
   return act_session_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* BossKilled::release_act_session_details() {
   clear_has_act_session_details();
   ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* temp = act_session_details_;
@@ -497,12 +499,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& BossKilled::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
+#ifndef IBLIS_KEPT_BossKilled_inventory_state   // retail also has this accessor at 0x0000000140727AC0
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* BossKilled::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.inventory_state)
   return inventory_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* BossKilled::release_inventory_state() {
   clear_has_inventory_state();
   ::Blizzard::Telemetry::Fenway::Client::InventoryState* temp = inventory_state_;
@@ -538,12 +542,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& BossKilled::skil
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
+#ifndef IBLIS_KEPT_BossKilled_skill_state   // retail also has this accessor at 0x0000000140727B60
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* BossKilled::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.skill_state)
   return skill_state_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* BossKilled::release_skill_state() {
   clear_has_skill_state();
   ::Blizzard::Telemetry::Fenway::Client::SkillState* temp = skill_state_;
@@ -579,12 +585,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& BossKilled
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
+#ifndef IBLIS_KEPT_BossKilled_character_details   // retail also has this accessor at 0x0000000140727C00
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* BossKilled::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.character_details)
   return character_details_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* BossKilled::release_character_details() {
   clear_has_character_details();
   ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* temp = character_details_;
@@ -620,12 +628,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& BossKilled::gam
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
+#ifndef IBLIS_KEPT_BossKilled_game_context   // retail also has this accessor at 0x0000000140727CC0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* BossKilled::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.game_context)
   return game_context_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* BossKilled::release_game_context() {
   clear_has_game_context();
   ::Blizzard::Telemetry::Fenway::Client::GameContext* temp = game_context_;
@@ -661,12 +671,14 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& BossKilled::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
+#ifndef IBLIS_KEPT_BossKilled_user_data   // retail also has this accessor at 0x0000000140729470
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BossKilled::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
   // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.user_data)
   return user_data_;
 }
+#endif
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BossKilled::release_user_data() {
   clear_has_user_data();
   ::Blizzard::Telemetry::Fenway::Client::UserData* temp = user_data_;

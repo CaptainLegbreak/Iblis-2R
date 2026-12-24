@@ -200,7 +200,7 @@ inline const ::bgs::protocol::ProcessId& ChannelId::host() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v1.ChannelId.host)
   return host_ != NULL ? *host_ : *default_instance_->host_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000141128AF0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChannelId_host)   // retail keeps this accessor at 0x0000000141128AF0
 inline ::bgs::protocol::ProcessId* ChannelId::mutable_host() {
   set_has_host();
   if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;

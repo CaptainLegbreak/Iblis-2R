@@ -428,7 +428,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_thumbnail();
   static const int kThumbnailFieldNumber = 4;
   inline const ::bgs::protocol::EmbedImage& thumbnail() const;
-  inline ::bgs::protocol::EmbedImage* mutable_thumbnail();
+  inline ::bgs::protocol::EmbedImage* mutable_thumbnail();   // 0x00000001412A7D90
   inline ::bgs::protocol::EmbedImage* release_thumbnail();
   inline void set_allocated_thumbnail(::bgs::protocol::EmbedImage* thumbnail);
 
@@ -437,7 +437,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_provider();
   static const int kProviderFieldNumber = 5;
   inline const ::bgs::protocol::Provider& provider() const;
-  inline ::bgs::protocol::Provider* mutable_provider();
+  inline ::bgs::protocol::Provider* mutable_provider();   // 0x00000001412A7E50
   inline ::bgs::protocol::Provider* release_provider();
   inline void set_allocated_provider(::bgs::protocol::Provider* provider);
 
@@ -458,7 +458,7 @@ class EmbedInfo : public ::google::protobuf::Message {
   inline void clear_html();
   static const int kHtmlFieldNumber = 8;
   inline const ::bgs::protocol::EmbedHTML& html() const;
-  inline ::bgs::protocol::EmbedHTML* mutable_html();
+  inline ::bgs::protocol::EmbedHTML* mutable_html();   // 0x00000001412A7F00
   inline ::bgs::protocol::EmbedHTML* release_html();
   inline void set_allocated_html(::bgs::protocol::EmbedHTML* html);
 
@@ -1086,12 +1086,14 @@ inline const ::bgs::protocol::EmbedImage& EmbedInfo::thumbnail() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.thumbnail)
   return thumbnail_ != NULL ? *thumbnail_ : *default_instance_->thumbnail_;
 }
+#ifndef IBLIS_KEPT_EmbedInfo_thumbnail   // retail also has this accessor at 0x00000001412A7D90
 inline ::bgs::protocol::EmbedImage* EmbedInfo::mutable_thumbnail() {
   set_has_thumbnail();
   if (thumbnail_ == NULL) thumbnail_ = new ::bgs::protocol::EmbedImage;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.thumbnail)
   return thumbnail_;
 }
+#endif
 inline ::bgs::protocol::EmbedImage* EmbedInfo::release_thumbnail() {
   clear_has_thumbnail();
   ::bgs::protocol::EmbedImage* temp = thumbnail_;
@@ -1127,12 +1129,14 @@ inline const ::bgs::protocol::Provider& EmbedInfo::provider() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.provider)
   return provider_ != NULL ? *provider_ : *default_instance_->provider_;
 }
+#ifndef IBLIS_KEPT_EmbedInfo_provider   // retail also has this accessor at 0x00000001412A7E50
 inline ::bgs::protocol::Provider* EmbedInfo::mutable_provider() {
   set_has_provider();
   if (provider_ == NULL) provider_ = new ::bgs::protocol::Provider;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.provider)
   return provider_;
 }
+#endif
 inline ::bgs::protocol::Provider* EmbedInfo::release_provider() {
   clear_has_provider();
   ::bgs::protocol::Provider* temp = provider_;
@@ -1244,12 +1248,14 @@ inline const ::bgs::protocol::EmbedHTML& EmbedInfo::html() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.EmbedInfo.html)
   return html_ != NULL ? *html_ : *default_instance_->html_;
 }
+#ifndef IBLIS_KEPT_EmbedInfo_html   // retail also has this accessor at 0x00000001412A7F00
 inline ::bgs::protocol::EmbedHTML* EmbedInfo::mutable_html() {
   set_has_html();
   if (html_ == NULL) html_ = new ::bgs::protocol::EmbedHTML;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.EmbedInfo.html)
   return html_;
 }
+#endif
 inline ::bgs::protocol::EmbedHTML* EmbedInfo::release_html() {
   clear_has_html();
   ::bgs::protocol::EmbedHTML* temp = html_;

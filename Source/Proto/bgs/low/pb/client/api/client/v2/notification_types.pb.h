@@ -308,7 +308,7 @@ class SendNotificationOptions : public ::google::protobuf::Message {
   inline void clear_filter();
   static const int kFilterFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::Filter& filter() const;
-  inline ::bgs::protocol::notification::v2::client::Filter* mutable_filter();
+  inline ::bgs::protocol::notification::v2::client::Filter* mutable_filter();   // 0x000000014124BF90
   inline ::bgs::protocol::notification::v2::client::Filter* release_filter();
   inline void set_allocated_filter(::bgs::protocol::notification::v2::client::Filter* filter);
 
@@ -420,7 +420,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender();
   static const int kSenderFieldNumber = 2;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& sender() const;
-  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();
+  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_sender();   // 0x000000014124C020
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_sender();
   inline void set_allocated_sender(::bgs::protocol::notification::v2::client::UserDescription* sender);
 
@@ -429,7 +429,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target();
   static const int kTargetFieldNumber = 3;
   inline const ::bgs::protocol::notification::v2::client::UserDescription& target() const;
-  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();
+  inline ::bgs::protocol::notification::v2::client::UserDescription* mutable_target();   // 0x000000014124C0B0
   inline ::bgs::protocol::notification::v2::client::UserDescription* release_target();
   inline void set_allocated_target(::bgs::protocol::notification::v2::client::UserDescription* target);
 
@@ -717,12 +717,14 @@ inline const ::bgs::protocol::notification::v2::client::Filter& SendNotification
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.SendNotificationOptions.filter)
   return filter_ != NULL ? *filter_ : *default_instance_->filter_;
 }
+#ifndef IBLIS_KEPT_SendNotificationOptions_filter   // retail also has this accessor at 0x000000014124BF90
 inline ::bgs::protocol::notification::v2::client::Filter* SendNotificationOptions::mutable_filter() {
   set_has_filter();
   if (filter_ == NULL) filter_ = new ::bgs::protocol::notification::v2::client::Filter;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.SendNotificationOptions.filter)
   return filter_;
 }
+#endif
 inline ::bgs::protocol::notification::v2::client::Filter* SendNotificationOptions::release_filter() {
   clear_has_filter();
   ::bgs::protocol::notification::v2::client::Filter* temp = filter_;
@@ -868,12 +870,14 @@ inline const ::bgs::protocol::notification::v2::client::UserDescription& Notific
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.Notification.sender)
   return sender_ != NULL ? *sender_ : *default_instance_->sender_;
 }
+#ifndef IBLIS_KEPT_Notification_sender   // retail also has this accessor at 0x000000014124C020
 inline ::bgs::protocol::notification::v2::client::UserDescription* Notification::mutable_sender() {
   set_has_sender();
   if (sender_ == NULL) sender_ = new ::bgs::protocol::notification::v2::client::UserDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.Notification.sender)
   return sender_;
 }
+#endif
 inline ::bgs::protocol::notification::v2::client::UserDescription* Notification::release_sender() {
   clear_has_sender();
   ::bgs::protocol::notification::v2::client::UserDescription* temp = sender_;
@@ -909,12 +913,14 @@ inline const ::bgs::protocol::notification::v2::client::UserDescription& Notific
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v2.client.Notification.target)
   return target_ != NULL ? *target_ : *default_instance_->target_;
 }
+#ifndef IBLIS_KEPT_Notification_target   // retail also has this accessor at 0x000000014124C0B0
 inline ::bgs::protocol::notification::v2::client::UserDescription* Notification::mutable_target() {
   set_has_target();
   if (target_ == NULL) target_ = new ::bgs::protocol::notification::v2::client::UserDescription;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.Notification.target)
   return target_;
 }
+#endif
 inline ::bgs::protocol::notification::v2::client::UserDescription* Notification::release_target() {
   clear_has_target();
   ::bgs::protocol::notification::v2::client::UserDescription* temp = target_;

@@ -110,7 +110,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  inline ::bgs::protocol::EntityId* mutable_agent_id();
+  inline ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -119,7 +119,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  inline ::bgs::protocol::EntityId* mutable_entity_id();
+  inline ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -646,7 +646,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  inline ::bgs::protocol::EntityId* mutable_agent_id();
+  inline ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -1018,12 +1018,14 @@ inline const ::bgs::protocol::EntityId& SubscribeRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_SubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* SubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.SubscribeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* SubscribeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::EntityId* temp = agent_id_;
@@ -1059,12 +1061,14 @@ inline const ::bgs::protocol::EntityId& SubscribeRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
+#ifndef IBLIS_KEPT_SubscribeRequest_entity_id   // retail also has this accessor at 0x000000014111E8B0
 inline ::bgs::protocol::EntityId* SubscribeRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.SubscribeRequest.entity_id)
   return entity_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* SubscribeRequest::release_entity_id() {
   clear_has_entity_id();
   ::bgs::protocol::EntityId* temp = entity_id_;
@@ -1188,7 +1192,7 @@ inline const ::bgs::protocol::EntityId& UnsubscribeRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UnsubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* UnsubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1231,7 +1235,7 @@ inline const ::bgs::protocol::EntityId& UnsubscribeRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UnsubscribeRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014111E8B0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_entity_id)   // retail keeps this accessor at 0x000000014111E8B0
 inline ::bgs::protocol::EntityId* UnsubscribeRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1302,7 +1306,7 @@ inline const ::bgs::protocol::EntityId& UpdateRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UpdateRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_entity_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* UpdateRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1399,7 +1403,7 @@ inline const ::bgs::protocol::EntityId& UpdateRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UpdateRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014121C5E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_agent_id)   // retail keeps this accessor at 0x000000014121C5E0
 inline ::bgs::protocol::EntityId* UpdateRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1446,7 +1450,7 @@ inline const ::bgs::protocol::EntityId& QueryRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.QueryRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_entity_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* QueryRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1519,7 +1523,7 @@ inline const ::bgs::protocol::EntityId& QueryRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.QueryRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014121C670
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_agent_id)   // retail keeps this accessor at 0x000000014121C670
 inline ::bgs::protocol::EntityId* QueryRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1600,12 +1604,14 @@ inline const ::bgs::protocol::EntityId& BatchSubscribeRequest::agent_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.BatchSubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_BatchSubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* BatchSubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.BatchSubscribeRequest.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::EntityId* BatchSubscribeRequest::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::EntityId* temp = agent_id_;
@@ -1759,7 +1765,7 @@ inline const ::bgs::protocol::EntityId& SubscribeResult::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeResult.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscribeResult_entity_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* SubscribeResult::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1864,7 +1870,7 @@ inline const ::bgs::protocol::EntityId& BatchUnsubscribeRequest::agent_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.BatchUnsubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BatchUnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* BatchUnsubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;

@@ -516,7 +516,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -525,7 +525,7 @@ class ChannelAddedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000140C35770
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -621,7 +621,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -630,7 +630,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000140C35770
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -639,7 +639,7 @@ class ChannelRemovedNotification : public ::google::protobuf::Message {
   inline void clear_channel_id();
   static const int kChannelIdFieldNumber = 4;
   inline const ::bgs::protocol::channel::v2::ChannelId& channel_id() const;
-  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();
+  inline ::bgs::protocol::channel::v2::ChannelId* mutable_channel_id();   // 0x00000001411DC540
   inline ::bgs::protocol::channel::v2::ChannelId* release_channel_id();
   inline void set_allocated_channel_id(::bgs::protocol::channel::v2::ChannelId* channel_id);
 
@@ -841,7 +841,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& agent_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_agent_id();   // 0x0000000140C60AA0
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::account::v1::GameAccountHandle* agent_id);
 
@@ -850,7 +850,7 @@ class ReceivedInvitationRemovedNotification : public ::google::protobuf::Message
   inline void clear_subscriber_id();
   static const int kSubscriberIdFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::GameAccountHandle& subscriber_id() const;
-  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();
+  inline ::bgs::protocol::account::v1::GameAccountHandle* mutable_subscriber_id();   // 0x0000000140C35770
   inline ::bgs::protocol::account::v1::GameAccountHandle* release_subscriber_id();
   inline void set_allocated_subscriber_id(::bgs::protocol::account::v1::GameAccountHandle* subscriber_id);
 
@@ -1144,12 +1144,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelAddedNotifi
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelAddedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_ChannelAddedNotification_agent_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelAddedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelAddedNotification.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelAddedNotification::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;
@@ -1185,12 +1187,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelAddedNotifi
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelAddedNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_ChannelAddedNotification_subscriber_id   // retail also has this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelAddedNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelAddedNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelAddedNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = subscriber_id_;
@@ -1271,12 +1275,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelRemovedNoti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_ChannelRemovedNotification_agent_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelRemovedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelRemovedNotification::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;
@@ -1312,12 +1318,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ChannelRemovedNoti
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_ChannelRemovedNotification_subscriber_id   // retail also has this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelRemovedNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ChannelRemovedNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = subscriber_id_;
@@ -1353,12 +1361,14 @@ inline const ::bgs::protocol::channel::v2::ChannelId& ChannelRemovedNotification
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.channel_id)
   return channel_id_ != NULL ? *channel_id_ : *default_instance_->channel_id_;
 }
+#ifndef IBLIS_KEPT_ChannelRemovedNotification_channel_id   // retail also has this accessor at 0x00000001411DC540
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelRemovedNotification::mutable_channel_id() {
   set_has_channel_id();
   if (channel_id_ == NULL) channel_id_ = new ::bgs::protocol::channel::v2::ChannelId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ChannelRemovedNotification.channel_id)
   return channel_id_;
 }
+#endif
 inline ::bgs::protocol::channel::v2::ChannelId* ChannelRemovedNotification::release_channel_id() {
   clear_has_channel_id();
   ::bgs::protocol::channel::v2::ChannelId* temp = channel_id_;
@@ -1423,7 +1433,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ReceivedInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ReceivedInvitationAddedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C60AA0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ReceivedInvitationAddedNotification_agent_id)   // retail keeps this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationAddedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -1466,7 +1476,7 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ReceivedInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ReceivedInvitationAddedNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C35770
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ReceivedInvitationAddedNotification_subscriber_id)   // retail keeps this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationAddedNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
@@ -1509,7 +1519,7 @@ inline const ::bgs::protocol::channel::v2::ChannelInvitation& ReceivedInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ReceivedInvitationAddedNotification.invitation)
   return invitation_ != NULL ? *invitation_ : *default_instance_->invitation_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001411F8BB0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ReceivedInvitationAddedNotification_invitation)   // retail keeps this accessor at 0x00000001411F8BB0
 inline ::bgs::protocol::channel::v2::ChannelInvitation* ReceivedInvitationAddedNotification::mutable_invitation() {
   set_has_invitation();
   if (invitation_ == NULL) invitation_ = new ::bgs::protocol::channel::v2::ChannelInvitation;
@@ -1556,12 +1566,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ReceivedInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
+#ifndef IBLIS_KEPT_ReceivedInvitationRemovedNotification_agent_id   // retail also has this accessor at 0x0000000140C60AA0
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationRemovedNotification::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification.agent_id)
   return agent_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationRemovedNotification::release_agent_id() {
   clear_has_agent_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = agent_id_;
@@ -1597,12 +1609,14 @@ inline const ::bgs::protocol::account::v1::GameAccountHandle& ReceivedInvitation
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification.subscriber_id)
   return subscriber_id_ != NULL ? *subscriber_id_ : *default_instance_->subscriber_id_;
 }
+#ifndef IBLIS_KEPT_ReceivedInvitationRemovedNotification_subscriber_id   // retail also has this accessor at 0x0000000140C35770
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationRemovedNotification::mutable_subscriber_id() {
   set_has_subscriber_id();
   if (subscriber_id_ == NULL) subscriber_id_ = new ::bgs::protocol::account::v1::GameAccountHandle;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification.subscriber_id)
   return subscriber_id_;
 }
+#endif
 inline ::bgs::protocol::account::v1::GameAccountHandle* ReceivedInvitationRemovedNotification::release_subscriber_id() {
   clear_has_subscriber_id();
   ::bgs::protocol::account::v1::GameAccountHandle* temp = subscriber_id_;

@@ -5,6 +5,11 @@
 #pragma once
 #include "google/protobuf/io/coded_stream.h"
 
+// PopLimit: the compiler decides, unless a unit says link-time code generation inlined it (__forceinline).
+#ifndef IBLIS_POP_LIMIT
+#define IBLIS_POP_LIMIT inline
+#endif
+
 namespace google {
 namespace protobuf {
 namespace io {
@@ -77,7 +82,7 @@ inline bool CodedInputStream::ReadVarint32Fallback(uint32* value) {
   }
 }
 
-inline void CodedInputStream::RecomputeBufferLimits() {
+IBLIS_POP_LIMIT void CodedInputStream::RecomputeBufferLimits() {
   buffer_end_ += buffer_size_after_limit_;
   int closest_limit = min(current_limit_, total_bytes_limit_);
   if (closest_limit < total_bytes_read_) {
@@ -90,7 +95,7 @@ inline void CodedInputStream::RecomputeBufferLimits() {
   }
 }
 
-inline void CodedInputStream::PopLimit(Limit limit) {
+IBLIS_POP_LIMIT void CodedInputStream::PopLimit(Limit limit) {
   // The limit passed in is actually the *old* limit, which we returned from
   // PushLimit().
   current_limit_ = limit;

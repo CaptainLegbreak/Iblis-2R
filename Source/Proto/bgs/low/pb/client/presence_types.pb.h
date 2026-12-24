@@ -335,7 +335,7 @@ class Field : public ::google::protobuf::Message {
   inline void clear_key();
   static const int kKeyFieldNumber = 1;
   inline const ::bgs::protocol::presence::v1::FieldKey& key() const;
-  inline ::bgs::protocol::presence::v1::FieldKey* mutable_key();
+  inline ::bgs::protocol::presence::v1::FieldKey* mutable_key();   // 0x0000000140C0C3E0
   inline ::bgs::protocol::presence::v1::FieldKey* release_key();
   inline void set_allocated_key(::bgs::protocol::presence::v1::FieldKey* key);
 
@@ -344,7 +344,7 @@ class Field : public ::google::protobuf::Message {
   inline void clear_value();
   static const int kValueFieldNumber = 2;
   inline const ::bgs::protocol::Variant& value() const;
-  inline ::bgs::protocol::Variant* mutable_value();
+  inline ::bgs::protocol::Variant* mutable_value();   // 0x0000000140C0C470
   inline ::bgs::protocol::Variant* release_value();
   inline void set_allocated_value(::bgs::protocol::Variant* value);
 
@@ -886,12 +886,14 @@ inline const ::bgs::protocol::presence::v1::FieldKey& Field::key() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.Field.key)
   return key_ != NULL ? *key_ : *default_instance_->key_;
 }
+#ifndef IBLIS_KEPT_Field_key   // retail also has this accessor at 0x0000000140C0C3E0
 inline ::bgs::protocol::presence::v1::FieldKey* Field::mutable_key() {
   set_has_key();
   if (key_ == NULL) key_ = new ::bgs::protocol::presence::v1::FieldKey;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.Field.key)
   return key_;
 }
+#endif
 inline ::bgs::protocol::presence::v1::FieldKey* Field::release_key() {
   clear_has_key();
   ::bgs::protocol::presence::v1::FieldKey* temp = key_;
@@ -927,12 +929,14 @@ inline const ::bgs::protocol::Variant& Field::value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.Field.value)
   return value_ != NULL ? *value_ : *default_instance_->value_;
 }
+#ifndef IBLIS_KEPT_Field_value   // retail also has this accessor at 0x0000000140C0C470
 inline ::bgs::protocol::Variant* Field::mutable_value() {
   set_has_value();
   if (value_ == NULL) value_ = new ::bgs::protocol::Variant;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.Field.value)
   return value_;
 }
+#endif
 inline ::bgs::protocol::Variant* Field::release_value() {
   clear_has_value();
   ::bgs::protocol::Variant* temp = value_;
@@ -972,7 +976,7 @@ inline const ::bgs::protocol::presence::v1::Field& FieldOperation::field() const
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.FieldOperation.field)
   return field_ != NULL ? *field_ : *default_instance_->field_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410ED3D0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_FieldOperation_field)   // retail keeps this accessor at 0x00000001410ED3D0
 inline ::bgs::protocol::presence::v1::Field* FieldOperation::mutable_field() {
   set_has_field();
   if (field_ == NULL) field_ = new ::bgs::protocol::presence::v1::Field;
@@ -1044,7 +1048,7 @@ inline const ::bgs::protocol::EntityId& PresenceState::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.PresenceState.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_PresenceState_entity_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* PresenceState::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1121,7 +1125,7 @@ inline const ::bgs::protocol::EntityId& ChannelState::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.ChannelState.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ChannelState_entity_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* ChannelState::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;

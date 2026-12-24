@@ -477,7 +477,7 @@ class AddRecentPlayersRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions& options() const;
-  inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* mutable_options();
+  inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* mutable_options();   // 0x0000000141122F30
   inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* options);
 
@@ -558,7 +558,7 @@ class ClearRecentPlayersRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions& options() const;
-  inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();
+  inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* mutable_options();   // 0x0000000141122FC0
   inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* options);
 
@@ -706,12 +706,14 @@ inline const ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOption
   // @@protoc_insertion_point(field_get:bgs.protocol.recent_players.v1.client.AddRecentPlayersRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_AddRecentPlayersRequest_options   // retail also has this accessor at 0x0000000141122F30
 inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* AddRecentPlayersRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.AddRecentPlayersRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* AddRecentPlayersRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* temp = options_;
@@ -751,12 +753,14 @@ inline const ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOpti
   // @@protoc_insertion_point(field_get:bgs.protocol.recent_players.v1.client.ClearRecentPlayersRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_ClearRecentPlayersRequest_options   // retail also has this accessor at 0x0000000141122FC0
 inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* ClearRecentPlayersRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.ClearRecentPlayersRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* ClearRecentPlayersRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* temp = options_;

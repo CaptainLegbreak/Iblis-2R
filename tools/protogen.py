@@ -140,6 +140,8 @@ def tailored(va):
     explained = {a for a, _ in known.values()} | set(own.values()) | set(WRITERS) | LIBRARY
     new = [a for a in dict.fromkeys(called) if a not in explained]
     new = [a for a in new if functions().get(va_key(a), {}).get('state') != 'middleware']
+    if fn == 'ReadMessageNoVirtual':
+        new = [a for a in new if role(a) == ('read',)]
 
     def subs(c):
         m = BY_CLASS[c]
@@ -178,6 +180,116 @@ def tailored(va):
             todo = more
         out.append((list(decls.values()), done))
     return out
+
+
+def enum_checks(va):
+    """The X_IsValid functions a parser uses, as forced inline: their text is in the .pb.cc of the enum's file."""
+    c = NAMES['functions'][va_key(va)]['name'].rsplit('::', 1)[0]
+    text = function_text(open(header(c)[:-1] + 'cc', encoding='utf-8').read(), c.split('::')[-1], 'MergePartialFromCodedStream')[1] or ''
+    out = []
+    for q in dict.fromkeys(re.findall(r'::([\w:]+_IsValid)\(value\)', text)):
+        ns, n = q.rsplit('::', 1)
+        if n not in ENUMS:
+            for d, _, fs in os.walk(PROTO):
+                for f in fs:
+                    if f.endswith('.pb.cc'):
+                        t = open(os.path.join(d, f), encoding='utf-8').read()
+                        for m in re.finditer(r'^bool (\w+_IsValid)\(int value\) \{\n.*?^\}\n', t, re.M | re.S):
+                            ENUMS.setdefault(m.group(1), []).append((re.findall(r'^namespace (\w+) \{', t, re.M), m.group(0)))
+        for space, body in ENUMS.get(n, ()):
+            if '::'.join(space) == ns:
+                out += ['namespace %s {' % x for x in space] + ['__forceinline ' + body.rstrip()] + ['}'] * len(space) + ['']
+                break
+    return out
+
+
+ENUMS = {}
+ADDS = {}
+
+
+def known_adds():
+    """RepeatedPtrField<T>::Add's copies: element type -> address, from the sources that match."""
+    if not ADDS:
+        ADDS['google::protobuf::string'] = 0x140690780
+        for f in glob.glob(os.path.join(Q, 'matched', '*', 'candidate.cpp')) + [os.path.join(WORK, '_protogen', short(v), 'candidate.cpp') for v in EQUAL]:
+            text = open(f, encoding='utf-8', errors='replace').read() if os.path.exists(f) else ''
+            for m in re.finditer(r'RepeatedPtrField< ::([\w:]+)>::Add\(\);\s*// (0x[0-9A-F]{16})', text):
+                ADDS.setdefault(m.group(1), int(m.group(2), 16))
+    return ADDS
+
+
+def accessors(va, subs=()):
+    """What a parser's calls say of the accessors it uses: [(switches, declarations of the RepeatedPtrField<T>::Add it calls)]"""
+    c0, called = NAMES['functions'][va_key(va)]['name'].rsplit('::', 1)[0], calls(va)
+    defs, repeated = [], []
+    for c in (c0,) + tuple(subs):
+        cls, m = c.split('::')[-1], BY_CLASS[c]
+        hd = open(header(c), encoding='utf-8').read()
+        for f, a in re.findall(r'^#ifndef IBLIS_KEPT_%s_(\w+)   // [^\n]*(0x[0-9A-F]{16})' % cls, hd, re.M):
+            if int(a, 16) in called:
+                defs.append('IBLIS_KEPT_%s_%s' % (cls, f))
+        for f, a in re.findall(r'^#if [^\n]*IBLIS_INLINED_%s_(\w+)\)   // [^\n]*(0x[0-9A-F]{16})' % cls, hd, re.M):
+            if int(a, 16) not in called:
+                defs.append('IBLIS_INLINED_%s_%s' % (cls, f))
+        text = function_text(open(header(c)[:-1] + 'cc', encoding='utf-8').read(), cls,
+                             'MergePartialFromCodedStream')[1] or ''
+        types = dict((f, t) for t, f in re.findall(r'^inline ::([\w:]+)\* %s::add_(\w+)\(\)' % cls, hd, re.M))
+        repeated += [types[f] for f in re.findall(r'\badd_(\w+)\(\)', text) if f in types]
+    repeated = list(dict.fromkeys(repeated))
+    known = known_adds()
+    kept = [(t, known[t]) for t in repeated if known.get(t) in called]
+    left = [t for t in repeated if t not in known]
+    new = [a for a in dict.fromkeys(called) if role(a) == ('add',) and a not in known.values()]
+    out = []
+    for pick in itertools.islice(itertools.combinations(left, min(len(new), len(left))), 4):
+        out.append((defs, ['template <> ::%s* RepeatedPtrField< ::%s>::Add();   // 0x%016X' % (t, t, a) for t, a in kept + list(zip(pick, new))]))
+    return out
+
+
+def declare_adds(adds):
+    out = ['#include "google/protobuf/repeated_field.h"', '// kept out of line by link-time code generation']
+    for t in (re.search(r'< ::([\w:]+)>', a).group(1) for a in adds):
+        if t != 'google::protobuf::string':
+            ns, cls = t.rsplit('::', 1)
+            out.append(' '.join('namespace %s {' % n for n in ns.split('::')) + ' class %s; ' % cls + '}' * len(ns.split('::')))
+    return out + ['namespace google {', 'namespace protobuf {'] + list(adds) + ['}  // namespace protobuf', '}  // namespace google', '']
+
+
+ROLES = {}
+
+
+def role(t):
+    """What an unnamed callee of a parser is, from its first instructions and calls: ('mutable', has-bit number), ('add',) for
+    RepeatedPtrField<T>::Add, ('read',) for ReadMessageNoVirtual<T>, or None."""
+    import capstone
+    if t not in ROLES:
+        ROLES[t] = None
+        f = functions().get(va_key(t))
+        if f and f['state'] not in ('middleware', 'missing', 'protected', 'stub') and f['size'] > 40:
+            head = list(itertools.islice(capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64).disasm(IMG.read(t - BASE, 64), t), 8))
+            for i in head:
+                m = re.fullmatch(r'dword ptr \[rcx \+ (0x1[0-9a-f])\], (\w+)', i.op_str)
+                if i.mnemonic == 'or' and m and bin(int(m.group(2), 0)).count('1') == 1:
+                    ROLES[t] = ('mutable', (int(m.group(1), 16) - 0x10) * 8 + int(m.group(2), 0).bit_length() - 1)
+                    break
+            else:
+                c = calls(t)
+                if 0x140A6AE90 in c and len(c) >= 2:
+                    ROLES[t] = ('read',)
+                elif 0x140A692E0 in c:
+                    ROLES[t] = ('add',)
+    return ROLES[t]
+
+
+def header(c):
+    return os.path.join(PROTO, BY_CLASS[c]['file'][:-6] + '.pb.h')
+
+
+def has_bits(c):
+    """has-bit number -> field name"""
+    s = open(header(c), encoding='utf-8').read()
+    return {int(w) * 32 + int(b, 16).bit_length() - 1: f for f, w, b in
+            re.findall(r'^inline void %s::set_has_(\w+)\(\) \{\n  _has_bits_\[(\d+)\] \|= (0x[0-9a-f]+)u;' % c.split('::')[-1], s, re.M)}
 
 
 FIELDS = {}
@@ -223,7 +335,39 @@ def read_once(text, c, again=()):
     return '\n'.join(lines)
 
 
-def draft(va, variant, inline=(), decls=None, once=False, direct=False):
+REPEATED_CLEAR = 0x1407245B0       # RepeatedPtrField<T>::Clear of every message type: the linker folded them
+
+
+def repeated_messages(va, subs):
+    """The element types of the lists of messages a Clear empties, in order, those of the sub-messages inlined into it first."""
+    out = []
+    for c in tuple(subs) + (NAMES['functions'][va_key(va)]['name'].rsplit('::', 1)[0],):
+        cls, hd = c.split('::')[-1], open(header(c), encoding='utf-8').read()
+        types = dict((f, t) for t, f in re.findall(r'^inline ::([\w:]+)\* %s::add_(\w+)\(\)' % cls, hd, re.M))
+        text = function_text(open(header(c)[:-1] + 'cc', encoding='utf-8').read(), cls, 'Clear')[1] or ''
+        out += [types[f] for f in re.findall(r'^ *(\w+)_\.Clear\(\);', text, re.M) if types.get(f) in BY_CLASS]
+    return out
+
+
+def cleared(va):
+    """The sub-messages whose Clear was inlined into a message's Clear, innermost first: those whose own the original does not call."""
+    called = set(calls(va))
+    own = {f['name'].rsplit('::', 1)[0]: int(a, 16) for a, f in NAMES['functions'].items() if f.get('name', '').endswith('::Clear')}
+    out = []
+
+    def visit(c, deep):
+        cc = open(header(c)[:-1] + 'cc', encoding='utf-8').read()
+        text = function_text(cc, c.split('::')[-1], 'Clear')[1] or ''
+        for t in dict.fromkeys(re.findall(r'->::([\w:]+)::Clear\(\)', text)):
+            if t in BY_CLASS and own.get(t) not in called and t not in out and os.path.exists(header(t)):
+                if deep < 4:
+                    visit(t, deep + 1)
+                out.append(t)
+    visit(NAMES['functions'][va_key(va)]['name'].rsplit('::', 1)[0], 0)
+    return tuple(out)
+
+
+def draft(va, variant, inline=(), decls=None, once=False, direct=False, adds=(), checks=()):
     va = va_key(va)
     e = NAMES['functions'][va]
     msg = NAMES['messages'][e['message']]
@@ -240,6 +384,8 @@ def draft(va, variant, inline=(), decls=None, once=False, direct=False):
     if defs or local:
         out.append('// The switches below are what link-time code generation did here, not part of the source.')
     out += ['#define ' + d for d in defs] + (['#define IBLIS_LOCAL'] if local else [])
+    if adds:
+        out += declare_adds(adds)
     out += ['#include "%s.pb.h"' % base]
     if name in ('MergeFrom', 'GetMetadata'):
         out += ['#include "google/protobuf/generated_message_reflection.h"', '#include "google/protobuf/reflection_ops.h"']
@@ -250,7 +396,8 @@ def draft(va, variant, inline=(), decls=None, once=False, direct=False):
     elif spec:
         out.append('#include "%s.ltcg.h"' % base)
     out.append('')
-    parts = []
+    if checks:
+        out += ['// the enum checks, inlined here by link-time code generation'] + list(checks)
     if local and name in ('New', '~'):
         out += ['namespace %s {' % n for n in ns.split('::')]
         out += ['// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew',
@@ -350,6 +497,8 @@ def work(va):
                     for a in NEW if not (b[2] == 0 and a[2] and known is not None and b != ([], 0, 0) and 'IBLIS_DTOR ' + NOINLINE not in b[0])]
         if known is None:
             return va, kind, 'WAITS', 'its class\'s deleting destructor has no matching variant yet, and the vtable holds it'
+    if kind == 'New' and 0x140713320 in calls(va):          # GetEmptyString, kept out of line
+        variants = [(d + ['IBLIS_KEPT_EMPTY_STRING'], a, b) for d, a, b in variants]
     if kind == 'SerializeWithCachedSizesToArray':          # its calls say which field writers were kept; the others were inlined
         kept = ['IBLIS_KEPT_' + WRITERS[t] for t in dict.fromkeys(calls(va)) if t in WRITERS]
         variants = variants + [(['IBLIS_WRITER ' + FORCE] + kept + d, a, b) for d, a, b in variants if 'IBLIS_PLAIN' not in d]
@@ -359,6 +508,17 @@ def work(va):
             w = ['IBLIS_WRITER ' + FORCE] + kept if kind.startswith('Serialize') else []
             bases = [w, []] if kind != 'MergePartialFromCodedStream' else [['IBLIS_PLAIN'], [], ['IBLIS_READ']]
             ways = tailored(va)
+            if kind == 'MergePartialFromCodedStream':
+                checks = enum_checks(va)
+                pop = ['IBLIS_POP_LIMIT ' + FORCE]          # PopLimit too
+                fast = 0x140A6AFF0 in calls(va)            # ReadVarint32FromArray: the slow path of ReadVarint32 was inlined
+                bases = [['IBLIS_READ'] + pop, []] if fast else [['IBLIS_PLAIN'], []]
+                for l, b in ((0, bases[0]), (0, bases[1]), (1, bases[0])):
+                    for decls, subs in ways:
+                        for defs, adds in accessors(va, subs):
+                            jobs.append(((b + defs + MSG(FORCE), 1, l), tuple(subs), decls, False, False, adds, checks))
+                            if checks and l == 0:
+                                jobs.append(jobs[-1][:-1] + ((),))
             helped = lambda decls: tuple(re.search(r'< ::([\w:]+)>', d).group(1) for d in decls)
             for b in bases:
                 for decls, subs in ways:
@@ -371,8 +531,15 @@ def work(va):
         except (KeyError, ValueError, AttributeError, StopIteration) as x:
             print(va, 'not tailored: %s: %s' % (type(x).__name__, x), flush=True)
     if kind == 'Clear':
-        subs = [c for c in callees(va) if c in BY_CLASS][:4]
-        jobs += [(v, pick, None) for v in variants for n in range(1, len(subs) + 1) for pick in itertools.combinations(subs, n)]
+        pick = cleared(va)
+        lists = repeated_messages(va, pick)
+        n = calls(va).count(REPEATED_CLEAR)
+        jobs = []
+        if 0 < n < len(lists):                              # some lists' Clear called, others' inlined
+            for some in itertools.islice(itertools.combinations(dict.fromkeys(lists), min(n, len(set(lists)))), 8):
+                adds = ['template <> void RepeatedPtrField< ::%s>::Clear();   // 0x%016X' % (t, REPEATED_CLEAR) for t in some]
+                jobs += [(([], 0, l), pick, None, False, False, adds) for l in (0, 1)]
+        jobs += [(v, pick, None) for v in variants] + [(v, (), None) for v in variants if pick]
     order = sorted(range(len(jobs)), key=lambda i: (i not in HINTS.get(va, ()), kind in HELPER and jobs[i][2] is None))
     for i in order[:TRIES or None]:
         v, inline, decls, *how = jobs[i]
@@ -418,7 +585,7 @@ def candidates(kind=None):
     for va, e in NAMES['functions'].items():
         k = '~' if e.get('kind') == 'deleting destructor' else (e.get('name') or '').split('::')[-1]
         m = NAMES['messages'].get(e.get('message'))
-        if k in VARIANTS and (not kind or k == kind) and m and os.path.exists(os.path.join(PROTO, m['file'][:-6] + '.pb.cc')):
+        if k in VARIANTS and (not kind or k == kind or kind == 'New' and k == '~') and m and os.path.exists(os.path.join(PROTO, m['file'][:-6] + '.pb.cc')):
             yield va
 
 

@@ -186,7 +186,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& ItemTransmogrified
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_user_data)   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* ItemTransmogrified::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -229,7 +229,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& ItemTransmogrif
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001407363E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_game_context)   // retail keeps this accessor at 0x00000001407363E0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* ItemTransmogrified::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -302,7 +302,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::ItemDetails& ItemTransmogrif
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.ItemTransmogrified.output_item)
   return output_item_ != NULL ? *output_item_ : *default_instance_->output_item_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140140D30
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_ItemTransmogrified_output_item)   // retail keeps this accessor at 0x0000000140140D30
 inline ::Blizzard::Telemetry::Fenway::Client::ItemDetails* ItemTransmogrified::mutable_output_item() {
   set_has_output_item();
   if (output_item_ == NULL) output_item_ = new ::Blizzard::Telemetry::Fenway::Client::ItemDetails;

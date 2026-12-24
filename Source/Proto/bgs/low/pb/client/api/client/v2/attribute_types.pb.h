@@ -792,7 +792,7 @@ inline const ::bgs::protocol::v2::Variant& Attribute::value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.v2.Attribute.value)
   return value_ != NULL ? *value_ : *default_instance_->value_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140C302D0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Attribute_value)   // retail keeps this accessor at 0x0000000140C302D0
 inline ::bgs::protocol::v2::Variant* Attribute::mutable_value() {
   set_has_value();
   if (value_ == NULL) value_ = new ::bgs::protocol::v2::Variant;

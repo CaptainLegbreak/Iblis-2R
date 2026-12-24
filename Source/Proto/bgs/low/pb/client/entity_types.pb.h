@@ -299,7 +299,7 @@ inline const ::bgs::protocol::EntityId& Identity::account_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Identity.account_id)
   return account_id_ != NULL ? *account_id_ : *default_instance_->account_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Identity_account_id)   // retail keeps this accessor at 0x00000001410E8580
 inline ::bgs::protocol::EntityId* Identity::mutable_account_id() {
   set_has_account_id();
   if (account_id_ == NULL) account_id_ = new ::bgs::protocol::EntityId;
@@ -342,7 +342,7 @@ inline const ::bgs::protocol::EntityId& Identity::game_account_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Identity.game_account_id)
   return game_account_id_ != NULL ? *game_account_id_ : *default_instance_->game_account_id_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x000000014111E8B0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Identity_game_account_id)   // retail keeps this accessor at 0x000000014111E8B0
 inline ::bgs::protocol::EntityId* Identity::mutable_game_account_id() {
   set_has_game_account_id();
   if (game_account_id_ == NULL) game_account_id_ = new ::bgs::protocol::EntityId;

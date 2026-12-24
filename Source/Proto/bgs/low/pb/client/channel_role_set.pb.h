@@ -327,7 +327,7 @@ class ChannelRole : public ::google::protobuf::Message {
   inline void clear_state();
   static const int kStateFieldNumber = 2;
   inline const ::bgs::protocol::RoleState& state() const;
-  inline ::bgs::protocol::RoleState* mutable_state();
+  inline ::bgs::protocol::RoleState* mutable_state();   // 0x0000000141236080
   inline ::bgs::protocol::RoleState* release_state();
   inline void set_allocated_state(::bgs::protocol::RoleState* state);
 
@@ -336,7 +336,7 @@ class ChannelRole : public ::google::protobuf::Message {
   inline void clear_privilege();
   static const int kPrivilegeFieldNumber = 3;
   inline const ::bgs::protocol::channel::ChannelPrivilegeSet& privilege() const;
-  inline ::bgs::protocol::channel::ChannelPrivilegeSet* mutable_privilege();
+  inline ::bgs::protocol::channel::ChannelPrivilegeSet* mutable_privilege();   // 0x0000000141236150
   inline ::bgs::protocol::channel::ChannelPrivilegeSet* release_privilege();
   inline void set_allocated_privilege(::bgs::protocol::channel::ChannelPrivilegeSet* privilege);
 
@@ -887,12 +887,14 @@ inline const ::bgs::protocol::RoleState& ChannelRole::state() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.ChannelRole.state)
   return state_ != NULL ? *state_ : *default_instance_->state_;
 }
+#ifndef IBLIS_KEPT_ChannelRole_state   // retail also has this accessor at 0x0000000141236080
 inline ::bgs::protocol::RoleState* ChannelRole::mutable_state() {
   set_has_state();
   if (state_ == NULL) state_ = new ::bgs::protocol::RoleState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.ChannelRole.state)
   return state_;
 }
+#endif
 inline ::bgs::protocol::RoleState* ChannelRole::release_state() {
   clear_has_state();
   ::bgs::protocol::RoleState* temp = state_;
@@ -928,12 +930,14 @@ inline const ::bgs::protocol::channel::ChannelPrivilegeSet& ChannelRole::privile
   // @@protoc_insertion_point(field_get:bgs.protocol.channel.ChannelRole.privilege)
   return privilege_ != NULL ? *privilege_ : *default_instance_->privilege_;
 }
+#ifndef IBLIS_KEPT_ChannelRole_privilege   // retail also has this accessor at 0x0000000141236150
 inline ::bgs::protocol::channel::ChannelPrivilegeSet* ChannelRole::mutable_privilege() {
   set_has_privilege();
   if (privilege_ == NULL) privilege_ = new ::bgs::protocol::channel::ChannelPrivilegeSet;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.ChannelRole.privilege)
   return privilege_;
 }
+#endif
 inline ::bgs::protocol::channel::ChannelPrivilegeSet* ChannelRole::release_privilege() {
   clear_has_privilege();
   ::bgs::protocol::channel::ChannelPrivilegeSet* temp = privilege_;

@@ -477,7 +477,7 @@ class BlockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::BlockPlayerOptions& options() const;
-  inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();
+  inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* mutable_options();   // 0x00000001410F7FE0
   inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::BlockPlayerOptions* options);
 
@@ -558,7 +558,7 @@ class UnblockPlayerRequest : public ::google::protobuf::Message {
   inline void clear_options();
   static const int kOptionsFieldNumber = 2;
   inline const ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions& options() const;
-  inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();
+  inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* mutable_options();   // 0x00000001410F8070
   inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* release_options();
   inline void set_allocated_options(::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* options);
 
@@ -706,12 +706,14 @@ inline const ::bgs::protocol::block_list::v1::client::BlockPlayerOptions& BlockP
   // @@protoc_insertion_point(field_get:bgs.protocol.block_list.v1.client.BlockPlayerRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_BlockPlayerRequest_options   // retail also has this accessor at 0x00000001410F7FE0
 inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* BlockPlayerRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::block_list::v1::client::BlockPlayerOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.BlockPlayerRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* BlockPlayerRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::block_list::v1::client::BlockPlayerOptions* temp = options_;
@@ -751,12 +753,14 @@ inline const ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions& Unbl
   // @@protoc_insertion_point(field_get:bgs.protocol.block_list.v1.client.UnblockPlayerRequest.options)
   return options_ != NULL ? *options_ : *default_instance_->options_;
 }
+#ifndef IBLIS_KEPT_UnblockPlayerRequest_options   // retail also has this accessor at 0x00000001410F8070
 inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* UnblockPlayerRequest::mutable_options() {
   set_has_options();
   if (options_ == NULL) options_ = new ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.UnblockPlayerRequest.options)
   return options_;
 }
+#endif
 inline ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* UnblockPlayerRequest::release_options() {
   clear_has_options();
   ::bgs::protocol::block_list::v1::client::UnblockPlayerOptions* temp = options_;

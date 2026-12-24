@@ -542,7 +542,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& SettingsUpdated::u
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_user_data)   // retail keeps this accessor at 0x0000000140718AE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* SettingsUpdated::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -585,7 +585,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOptio
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.setting_option)
   return setting_option_ != NULL ? *setting_option_ : *default_instance_->setting_option_;
 }
-#ifdef IBLIS_OUT_OF_LINE   // retail keeps this accessor at 0x0000000140064EF0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SettingsUpdated_setting_option)   // retail keeps this accessor at 0x0000000140064EF0
 inline ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* SettingsUpdated::mutable_setting_option() {
   set_has_setting_option();
   if (setting_option_ == NULL) setting_option_ = new ::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption;

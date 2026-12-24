@@ -622,7 +622,7 @@ class BillingState : public ::google::protobuf::Message {
   inline void clear_benefactor();
   static const int kBenefactorFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::BenefactorState& benefactor() const;
-  inline ::bgs::protocol::session::v2::client::BenefactorState* mutable_benefactor();
+  inline ::bgs::protocol::session::v2::client::BenefactorState* mutable_benefactor();   // 0x000000014127B470
   inline ::bgs::protocol::session::v2::client::BenefactorState* release_benefactor();
   inline void set_allocated_benefactor(::bgs::protocol::session::v2::client::BenefactorState* benefactor);
 
@@ -852,7 +852,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_session_id();
   static const int kSessionIdFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::SessionId& session_id() const;
-  inline ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();
+  inline ::bgs::protocol::session::v2::client::SessionId* mutable_session_id();   // 0x000000014127B500
   inline ::bgs::protocol::session::v2::client::SessionId* release_session_id();
   inline void set_allocated_session_id(::bgs::protocol::session::v2::client::SessionId* session_id);
 
@@ -868,7 +868,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_billing();
   static const int kBillingFieldNumber = 3;
   inline const ::bgs::protocol::session::v2::client::BillingState& billing() const;
-  inline ::bgs::protocol::session::v2::client::BillingState* mutable_billing();
+  inline ::bgs::protocol::session::v2::client::BillingState* mutable_billing();   // 0x000000014127B5B0
   inline ::bgs::protocol::session::v2::client::BillingState* release_billing();
   inline void set_allocated_billing(::bgs::protocol::session::v2::client::BillingState* billing);
 
@@ -877,7 +877,7 @@ class SessionState : public ::google::protobuf::Message {
   inline void clear_constraint();
   static const int kConstraintFieldNumber = 4;
   inline const ::bgs::protocol::session::v2::client::SessionConstraint& constraint() const;
-  inline ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();
+  inline ::bgs::protocol::session::v2::client::SessionConstraint* mutable_constraint();   // 0x000000014127B640
   inline ::bgs::protocol::session::v2::client::SessionConstraint* release_constraint();
   inline void set_allocated_constraint(::bgs::protocol::session::v2::client::SessionConstraint* constraint);
 
@@ -1074,7 +1074,7 @@ class BenefactorState : public ::google::protobuf::Message {
   inline void clear_benefactor_id();
   static const int kBenefactorIdFieldNumber = 1;
   inline const ::bgs::protocol::session::v2::client::BenefactorId& benefactor_id() const;
-  inline ::bgs::protocol::session::v2::client::BenefactorId* mutable_benefactor_id();
+  inline ::bgs::protocol::session::v2::client::BenefactorId* mutable_benefactor_id();   // 0x000000014127B6D0
   inline ::bgs::protocol::session::v2::client::BenefactorId* release_benefactor_id();
   inline void set_allocated_benefactor_id(::bgs::protocol::session::v2::client::BenefactorId* benefactor_id);
 
@@ -2128,12 +2128,14 @@ inline const ::bgs::protocol::session::v2::client::BenefactorState& BillingState
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.BillingState.benefactor)
   return benefactor_ != NULL ? *benefactor_ : *default_instance_->benefactor_;
 }
+#ifndef IBLIS_KEPT_BillingState_benefactor   // retail also has this accessor at 0x000000014127B470
 inline ::bgs::protocol::session::v2::client::BenefactorState* BillingState::mutable_benefactor() {
   set_has_benefactor();
   if (benefactor_ == NULL) benefactor_ = new ::bgs::protocol::session::v2::client::BenefactorState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.BillingState.benefactor)
   return benefactor_;
 }
+#endif
 inline ::bgs::protocol::session::v2::client::BenefactorState* BillingState::release_benefactor() {
   clear_has_benefactor();
   ::bgs::protocol::session::v2::client::BenefactorState* temp = benefactor_;
@@ -2369,12 +2371,14 @@ inline const ::bgs::protocol::session::v2::client::SessionId& SessionState::sess
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.SessionState.session_id)
   return session_id_ != NULL ? *session_id_ : *default_instance_->session_id_;
 }
+#ifndef IBLIS_KEPT_SessionState_session_id   // retail also has this accessor at 0x000000014127B500
 inline ::bgs::protocol::session::v2::client::SessionId* SessionState::mutable_session_id() {
   set_has_session_id();
   if (session_id_ == NULL) session_id_ = new ::bgs::protocol::session::v2::client::SessionId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionState.session_id)
   return session_id_;
 }
+#endif
 inline ::bgs::protocol::session::v2::client::SessionId* SessionState::release_session_id() {
   clear_has_session_id();
   ::bgs::protocol::session::v2::client::SessionId* temp = session_id_;
@@ -2434,12 +2438,14 @@ inline const ::bgs::protocol::session::v2::client::BillingState& SessionState::b
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.SessionState.billing)
   return billing_ != NULL ? *billing_ : *default_instance_->billing_;
 }
+#ifndef IBLIS_KEPT_SessionState_billing   // retail also has this accessor at 0x000000014127B5B0
 inline ::bgs::protocol::session::v2::client::BillingState* SessionState::mutable_billing() {
   set_has_billing();
   if (billing_ == NULL) billing_ = new ::bgs::protocol::session::v2::client::BillingState;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionState.billing)
   return billing_;
 }
+#endif
 inline ::bgs::protocol::session::v2::client::BillingState* SessionState::release_billing() {
   clear_has_billing();
   ::bgs::protocol::session::v2::client::BillingState* temp = billing_;
@@ -2475,12 +2481,14 @@ inline const ::bgs::protocol::session::v2::client::SessionConstraint& SessionSta
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.SessionState.constraint)
   return constraint_ != NULL ? *constraint_ : *default_instance_->constraint_;
 }
+#ifndef IBLIS_KEPT_SessionState_constraint   // retail also has this accessor at 0x000000014127B640
 inline ::bgs::protocol::session::v2::client::SessionConstraint* SessionState::mutable_constraint() {
   set_has_constraint();
   if (constraint_ == NULL) constraint_ = new ::bgs::protocol::session::v2::client::SessionConstraint;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionState.constraint)
   return constraint_;
 }
+#endif
 inline ::bgs::protocol::session::v2::client::SessionConstraint* SessionState::release_constraint() {
   clear_has_constraint();
   ::bgs::protocol::session::v2::client::SessionConstraint* temp = constraint_;
@@ -2630,12 +2638,14 @@ inline const ::bgs::protocol::session::v2::client::BenefactorId& BenefactorState
   // @@protoc_insertion_point(field_get:bgs.protocol.session.v2.client.BenefactorState.benefactor_id)
   return benefactor_id_ != NULL ? *benefactor_id_ : *default_instance_->benefactor_id_;
 }
+#ifndef IBLIS_KEPT_BenefactorState_benefactor_id   // retail also has this accessor at 0x000000014127B6D0
 inline ::bgs::protocol::session::v2::client::BenefactorId* BenefactorState::mutable_benefactor_id() {
   set_has_benefactor_id();
   if (benefactor_id_ == NULL) benefactor_id_ = new ::bgs::protocol::session::v2::client::BenefactorId;
   // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.BenefactorState.benefactor_id)
   return benefactor_id_;
 }
+#endif
 inline ::bgs::protocol::session::v2::client::BenefactorId* BenefactorState::release_benefactor_id() {
   clear_has_benefactor_id();
   ::bgs::protocol::session::v2::client::BenefactorId* temp = benefactor_id_;
