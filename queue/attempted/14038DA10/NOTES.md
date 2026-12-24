@@ -1,0 +1,10 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-24 05:16:33Z
+
+Full pure source-positive A5Q5 ScrollMessage callback. Identity: high Codex pair/full primary Quests/a5q5.cpp604..639; complete ActivateAncientStatues314..341, QuestRecord27, Units GetRoom and known wrappers. Full current1290 read before port; modern Quest extension flattened into header fields21/2C/30/31/34/50/60/64, source NPC/message roles/quest flags/callback constants corroborated. No wire payload or protected implementation in this target.
+Both actual target inputs retained. All seven ordinary direct roles opaque: ChangeMode27F320 int return (ignored), QuestFlags30DF30 two pointers, Event336310 eight inputs, StateDebug367AF0 two, UnitHashBucket377260 three, UnitIterate378CE0 four plus exact primary callbacks at38D2D0/38D8F0 address-only. The three local statue pointers are each assigned and checked before any second loop consumption. Current removed source collision-reset operation is not reconstructed. GetRoom complete verified body source retained; all seven actual retail asserts remain (Game and six QuestRecord checks).
+Two substantive full source ports:
+1.1338raw/1289 normalized vs1290, overguarded nullable static-path room helper. Readonly equiv refuses11ours18native, not equivalent. Snapshot guarded-room-baseline.cpp is preserved as diagnostic, not preferred fidelity.
+2.1323raw/1274 normalized vs1290, corrected full source GetRoom from exact27EBF0: asserts Unit, static path room direct, nullable dynamic path. Correct full source preferred. All external API bodies remain opaque, including hash bucket, so no invented preservation/unknown R8/R9/R10/R11 carrier; compiler homes around opaque lookup are accepted as a negative result.
+No EQUAL/equivalent/private helper parity counted. Stock automatically considered dropped setup variants, never manually adopted. No flags/barriers/fake carrier/padding or broad source grammar. Bounded two full bodies then release.
+Source set-bit local explicitly preserves observed 32-bit quest*16 wrapping then sign-extension before constant state addition; raw borrowed BitBuffer has no invented extent/capacity.
