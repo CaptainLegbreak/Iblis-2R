@@ -36,7 +36,18 @@ struct Array_14013E9E0
     unsigned long long nSize;           // 0x08
 };
 
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 void* GetPlayerData(Unit* pUnit);   // 0x0000000140236970
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int GetTotal(StatList* pStatList, int nStat, StatRecord* pRecord);   // 0x000000014020BB70
@@ -77,11 +88,11 @@ int sub_000000014013E9E0(Array_14013E9E0* pArray)
     int** pEnd = pArray->pData + pArray->nSize;
     for (int** pp = pArray->pData; pp != pEnd; ++pp)
     {
-        Unit* pUnit = sub_0000000140067470(**pp, 0);
+        Unit* pUnit = CLIENT_FindUnit(**pp, 0);
         if (!pUnit)
             continue;
         int nLeaderId = GetLeaderId(static_cast<Inventory_14013E9E0*>(GetPlayerData(pUnit)));
-        if (IsMember(sub_0000000140067470(nLeaderId, 0), pUnit->id))
+        if (IsMember(CLIENT_FindUnit(nLeaderId, 0), pUnit->id))
             nTotal += GetStat(pUnit, 15);
     }
     return nTotal;

@@ -52,7 +52,18 @@ extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140214DE0
 int sub_00000001400AE610(Unit* p);   // 0x00000001400AE610
 int sub_00000001402385C0(D2UnitStrc* pUnit, unsigned char nForm, int bFlag);   // 0x00000001402385C0
@@ -93,7 +104,7 @@ bool sub_000000014013D160(uint8_t nSlot, Unit* pTarget, Request_14013D160* pRequ
         uint8_t nBodyLoc = (pView->nType == 4 && pView->pItemData) ? pView->pItemData->nBodyLoc : 0xFF;
         if (nBodyLoc != nSlot && bAllowed)
         {
-            Unit* pUnit = pRequest->bPending ? sub_0000000140067470(pRequest->nUnitId, 0) : sub_000000014006B290(g_PlayerIndex);
+            Unit* pUnit = pRequest->bPending ? CLIENT_FindUnit(pRequest->nUnitId, 0) : sub_000000014006B290(g_PlayerIndex);
             Settings_077F30* pSettings = g_0000000141D22448;
             int nValue = sub_00000001402385C0((D2UnitStrc*)pUnit, nSlot, pSettings ? pSettings->n5C != 1 : 1);
 
