@@ -77,14 +77,14 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p000[0xF98];
-    int nMonStatsTxtRecordCount;            // 0xF98
-    char pF9C[0x4CC];
-    D2MonUModTxt* pMonUModTxt;              // 0x1468
-    unsigned long long nMonUModTxtRecordCount;// 0x1470
-    char p1478[0xA0];
-    D2DifficultyLevelsTxt* pDifficultyLevelsTxt;// 0x1518
-    int nDifficultyLevelsTxtRecordCount;    // 0x1520
+    char p000[0xF60];
+    int nMonStatsTxtRecordCount;            // 0xF60
+    char pF64[0x4E4];
+    D2MonUModTxt* pMonUModTxt;              // 0x1448
+    unsigned long long nMonUModTxtRecordCount;// 0x1450
+    char p1458[0xA0];
+    D2DifficultyLevelsTxt* pDifficultyLevelsTxt;// 0x14F8
+    int nDifficultyLevelsTxtRecordCount;    // 0x1500
 };
 struct D2DataTablesSlotStrc
 {
@@ -96,10 +96,39 @@ struct StatRecord;
 struct StatList;
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    int aHeader[8];                         // 0x00
+    Style_140377340 tStyle;                 // 0x20
+    int aRest[3];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x58];
+    union
+    {
+        Block_140377340 tBlock;             // 0x58
+        struct { char unk0x58[0x18]; unsigned char nFlags; };   // 0x70
+    };
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 struct D2MonUModTxt
 {
@@ -107,7 +136,28 @@ struct D2MonUModTxt
     int nConstant;                          // 0x1C
 };
 
-Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
+
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
+    Style_140377340 tStyle;
+    tStyle.nFirst = pDefaults->nFirst;
+    tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
+    tStyle.nValue = pDefaults->nValue;
+    if (pUnit && pUnit->dwUnitType == 1)
+    {
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
+    }
+    return tStyle;
+}
+
 void sub_000000014020E6B0(D2UnitStrc* pUnit, int nStat, int nValue);   // 0x000000014020E6B0
 
 struct D2DifficultyLevelsTxt
@@ -222,7 +272,7 @@ inline short CUNIT_ValidateMonsterId(unsigned char nVersion, int nMonsterId)
 
 // Makes a champion or possessed monster stronger: damage and to-hit from its mod constants, and its speed by kind.
 // 0x00000001403D8960
-void MONSTERUNIQUE_ApplyMonsterPenalty(D2UnitStrc* pUnit, unsigned char nMode, int bApply)
+void MONSTERUNIQUE_ApplyMonsterPenalty(D2UnitStrc* pUnit, int nMode, int bApply)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return;
@@ -233,7 +283,7 @@ void MONSTERUNIQUE_ApplyMonsterPenalty(D2UnitStrc* pUnit, unsigned char nMode, i
     D2MonStatsTxt* pMonStatsTxtRecord = sub_00000001400670E0(nVersion, pUnit->dwClassId);
     if (!pMonStatsTxtRecord || !bApply)
         return;
-    const unsigned char nDifficulty = sub_0000000140377340(pGame, pUnit).nFirst;
+    const unsigned char nDifficulty = GetStyle(pGame, pUnit).nFirst;
     int nDamage = GetMonUModConstant(nVersion, 11);
     int nToHit = GetMonUModConstant(nVersion, 10);
     D2DifficultyLevelsTxt* pDifficulty = GetDifficultyLevelsTxtRecord(nVersion, nDifficulty);
