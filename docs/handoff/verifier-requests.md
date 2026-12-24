@@ -198,3 +198,5 @@ How it works:
   `48 85 C0 74 1A` against `EB 18 0F 1F 00`, the same length because the jump is followed by the loop's alignment. Is this a layout choice of the profile-guided build that match.py could fold, like the
   static guards? The others: 0x1401BB1C0, 0x1401BB3F0, 0x1401BB660 (all three inline the same list search), 0x14033DFC0, 0x1400CD2E0, 0x1403B61A0, 0x14033E200, 0x140318140, 0x1400EDD70, 0x14048DB10,
   0x1404B1FC0, 0x14048A310 (twice), 0x140CF7990.
+- 2026-12-23 (chat 2r-8osc), `argument`: `0x000000014033E200` argument 5 ([rsp+28h]), for 0x14033E820. Its two callers, 0x14033E820 and 0x140385130, set [rsp+20h], [rsp+30h] and [rsp+38h] and not
+  [rsp+28h]. Please check the body, which isn't recorded yet. (The source in docs/handoff/lane8osc/waiting/14035FEE0.cpp now passes 0 for its unused argument, as your rule asks; still equal.)

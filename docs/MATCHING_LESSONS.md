@@ -4949,3 +4949,16 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **An array index that isn't converted twice** (`movsxd r15; lea rbx,[r8+44h]; lea rbx,[rbx+r15*4]`): the member is two-dimensional, `nEType[2][2]` (0x140290690).
 - **Two statements for the first item type and the rest**: leaving a list walk with `break` on the wrong unit type, before the next pointer is read, removes the second type test (0x14031DD40).
 - **0x14036AF70 has eight parameters**; the last two and the first are dropped. Declare all eight when the caller's frame is 0x10 larger than six give (0x14036BC40, 0x140440E00, both open).
+
+## Two flag tests that load the item data twice, and -1 as an unsigned constant (2r-8osc, 2026-12-23)
+
+- **`mov rax,[item+10h]; test rax,rax; je; mov eax,[rax+18h]; and eax,100h; jne; mov rax,[item+10h]; mov ecx,[rax+18h]; and ecx,4000h`** (the second load
+  without a null test) is ITEMS_CheckItemFlag inlined twice in this form, returning int:
+  `if (pItem->type == 4 && pItem->pItemData) return pItem->pItemData->flags & nFlag; return 0;`
+  Returning unsigned, going through a data getter, or testing the item for null in it all merge the loads or repeat the tests. Solved 0x14033DD90, 0x1402884A0, 0x140275A00 and 0x140290690;
+  0x1402069A0 is left with two swapped registers. Notes that say "reloads pItemData" mean this.
+- **`mov edx,0FFFFFFFFh` where ours has `lea edx,[rcx-1]`** (the null arm of `!p ? -1 : p->dwClassId`): write the constant as unsigned, `0xFFFFFFFF` (0x1400C3580). It also keeps the id
+  apart from the asserts' `exit(-1)`, which otherwise share a register with it (0x1403C5170).
+- **A search loop followed by `jmp assert; found: test p,p; jne`**: leave the loop with `break` when found, and return null from inside the loop when the list ends
+  (0x14033DD90, with a labelled empty loop before that return).
+- **The store through the out pointer after the other one** (`*body = 5; *out = item;`): swap the two statements before trying anything larger (0x1402884A0).
