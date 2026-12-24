@@ -37,12 +37,31 @@ struct D2QuestDataStrc{char p0[8];D2GameStrc*pGame;unsigned char p10,bNotIntro,p
 using QUESTUNITITERATE=int(*)(D2GameStrc*,D2UnitStrc*,void*);
 void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x0000000140238380
 // iblis: differs actual typed unit prefix shares the physical pointer ABI of canonical Unit aliases.
-void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x000000014031BB80
-// iblis: differs actual typed quest prefix has the same pointer ABI as canonical quest aliases.
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
 // iblis: differs source-backed generic gameplay callback signature and typed game prefix have the same pointer ABI as legacy void-callback declarations.
 int CallbackStatus(D2GameStrc*,D2UnitStrc*); // 0x00000001403CA0C0
 // Actual QUESTS.CPP1032 helper, also proven by submitted426A40/424DE0.
 inline void QUESTS_UnitIterate(D2QuestDataStrc*q,int state,D2UnitStrc*u,QUESTUNITITERATE cb,bool iterate){q->nState=(unsigned char)state;if(iterate){D2_ASSERT(cb);SUNIT_IterateUnitsOfType(q->pGame,0,u,cb);}}
 // 0x00000001403CACC0
-void ACT1Q3_ResetMalus(D2QuestDataStrc*q){if(!q->bNotIntro)return;auto ex=&q->tQuestDataEx;if(--ex->nMalusCountdown||ex->nMalusObjectMode!=2)return;ex->nMalusObjectMode=0;/* non-original compiler publication boundary retains the observed store before initialized flag read. */_ReadWriteBarrier();if(!ex->bMalusInitialized)return;QUESTS_StateDebug(q,3);q->nStatusFlags=1;QUESTS_UnitIterate(q,1,nullptr,reinterpret_cast<QUESTUNITITERATE>(CallbackStatus),true);ex->unused08=0;if(ex->bMalusInitialized==1){auto malus=SUNIT_GetServerUnit(q->pGame,2,ex->nMalusGUID);if(malus&&malus->cls==108){UNITS_ChangeAnimMode(malus,0);return;}ex->bMalusInitialized=0;}}
+void ACT1Q3_ResetMalus(D2QuestDataStrc*q){if(!q->bNotIntro)return;auto ex=&q->tQuestDataEx;if(--ex->nMalusCountdown||ex->nMalusObjectMode!=2)return;ex->nMalusObjectMode=0;/* non-original compiler publication boundary retains the observed store before initialized flag read. */_ReadWriteBarrier();if(!ex->bMalusInitialized)return;QUESTS_SetState_Inline(q,3);q->nStatusFlags=1;QUESTS_UnitIterate(q,1,nullptr,reinterpret_cast<QUESTUNITITERATE>(CallbackStatus),true);ex->unused08=0;if(ex->bMalusInitialized==1){auto malus=SUNIT_GetServerUnit(q->pGame,2,ex->nMalusGUID);if(malus&&malus->cls==108){UNITS_ChangeAnimMode(malus,0);return;}ex->bMalusInitialized=0;}}
