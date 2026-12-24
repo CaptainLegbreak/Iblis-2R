@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1EB40",
+ "target": "sub_0000000140C1EB40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit, Message_140C1EB40::set_place, Message_140C1EB40::set_body_loc, GetInvPage, GetBodyLoc, GetExtra, GetHireling"
+ ],
+ "functions_verified": [
+  "0x0000000140C1EB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "891095ff00e1cd34e3b54830cec1cde7b61da2d5500c3f5dd2a320a9e19a37fe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:03:17",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140C1EB40: ours is 364 bytes, the original is 380 bodies not compared (no marker and not used by the target): Message_140C1EB40::set_place, Message_1",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140C1EB40: ours is 364 bytes, the original is 380 bodies not compared (no marker and not used by the target): Message_140C1EB40::set_place, Message_1"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:05:00"
+}

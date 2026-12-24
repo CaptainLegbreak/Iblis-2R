@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C6D100",
+ "target": "sub_0000000140C6D100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140C6D100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "90eecb7ec321875e4de3fa5cc0760a4eadd29db154bdecd4f240c312fc385dec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:03:42",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140C6D100: ours is 87 bytes, the original is 103",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140C6D100: ours is 87 bytes, the original is 103"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:05:00"
+}

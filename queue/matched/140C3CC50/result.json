@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3CC50",
+ "target": "sub_0000000140C3CC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_140C3CC50, Event_140C3CC50::Event_140C3CC50, Event_140C3CC50::~Event_140C3CC50, IsFeatureEnabled, SetPanel_140C3CC50, GetVersion_140C3CC50, GetAct_140C3CC50, UpdateChildren_140C3CC50"
+ ],
+ "functions_verified": [
+  "0x0000000140C3CC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "78b72d3d47b41f19467d28d95a5b4721efa5fcfd83dd57b5a15c521c525c8097",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:03:18",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "3 sub_0000000140C3CC50: ours is 661 bytes, the original is 570 bodies not compared (no marker and not used by the target): HashName_140C3CC50, Event_140C3CC50::Ev",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 3 sub_0000000140C3CC50: ours is 661 bytes, the original is 570 bodies not compared (no marker and not used by the target): HashName_140C3CC50, Event_140C3CC50::Ev"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:05:00"
+}

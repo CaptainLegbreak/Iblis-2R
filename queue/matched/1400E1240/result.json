@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400E1240",
+ "target": "sub_00000001400E1240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit"
+ ],
+ "functions_verified": [
+  "0x00000001400E1240"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4a",
+   "callee": "0x0000000140248F70",
+   "name": "",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0",
+   "bytes": "c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b948ff30fc6610b1176d2f8ae75e24bad10e0f3be7a82ed2113f79bcd4c5252c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:00:51",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_00000001400E1240: ours is 73 bytes, the original is 90 with 1 LTCG dropped-argument setup(s) removed: sub_00000001400E1240: ours is 65 bytes, the original i",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001400E1240: ours is 73 bytes, the original is 90 with 1 LTCG dropped-argument setup(s) removed: sub_00000001400E1240: ours is 65 bytes, the original i"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:05:00"
+}
