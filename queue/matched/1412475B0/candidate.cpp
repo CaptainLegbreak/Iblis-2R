@@ -1,79 +1,68 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::friends::v2::client::SentInvitationAddedNotification::MergePartialFromCodedStream, as protoc wrote it in friends_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace friends { namespace v2 { namespace client { class SentInvitation; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::friends::v2::client::SentInvitation* RepeatedPtrField< ::bgs::protocol::friends::v2::client::SentInvitation>::Add();   // 0x0000000141244530
+}  // namespace protobuf
+}  // namespace google
 
-class Message_1411D4E10;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_141244530
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000141243710(::google::protobuf::io::CodedInputStream* input, Message_1411D4E10* value);   // 0x0000000141243710
-struct Message_141244530;
-Message_141244530* sub_0000000141244530(RepeatedPtrField_141244530* pField);   // 0x0000000141244530
+#include "bgs/low/pb/client/api/client/v2/friends_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x00000001412474B0 (its deleting destructor)
-class Object_1412474B0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_1411D4E10* add_field2() { return ((Message_1411D4E10*)sub_0000000141244530(&field2_)); }
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_1412474B0();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::friends::v2::client::SentInvitation>(io::CodedInputStream* input_arg, ::bgs::protocol::friends::v2::client::SentInvitation* value);   // 0x0000000141243710
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    RepeatedPtrField_141244530 field2_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001412475B0
-bool Object_1412474B0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::friends::v2::client::SentInvitationAddedNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.friends.v2.client.SentInvitationAddedNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 field1 = 1;
+      // optional uint64 agent_account_id = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &agent_account_id_)));
+          set_has_agent_account_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_invitations;
         break;
       }
 
-      // repeated Message_1411D4E10 field2 = 2;
+      // repeated .bgs.protocol.friends.v2.client.SentInvitation invitations = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000141243710(input, add_field2()));
+         parse_invitations:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_invitations()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_invitations;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -92,8 +81,10 @@ bool Object_1412474B0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.friends.v2.client.SentInvitationAddedNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.friends.v2.client.SentInvitationAddedNotification)
   return false;
 #undef DO_
 }

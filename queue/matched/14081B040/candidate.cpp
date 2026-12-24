@@ -1,45 +1,58 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::FieldOptions::New, as protoc wrote it in telemetry_extensions.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "telemetry_extensions.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static FieldOptions* FieldOptions_default_instance_;   // 0x0000000141DEA140
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141758678[];   // 0x0000000141758678
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::FieldOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  mapped_type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  elastic_analyzer_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  realtime_ = false;
+  elastic_path_move_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  crm_field_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with four strings and a flag.
-struct Msg_14081B040
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pA;          // 0x18
-    ProtoString_1413B9650* pB;          // 0x20
-    ProtoString_1413B9650* pC;          // 0x28
-    ProtoString_1413B9650* pD;          // 0x30
-    bool bFlag;                         // 0x38
+IBLIS_CTOR Blizzard::Telemetry::FieldOptions::FieldOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.FieldOptions)
+}
 
-    Msg_14081B040() : pVtbl(g_0000000141758678), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        pA = pEmpty;
-        pB = pEmpty;
-        pC = pEmpty;
-        pD = pEmpty;
-        bFlag = false;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::FieldOptions::SharedDtor() {
+  if (mapped_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete mapped_type_;
+  }
+  if (elastic_analyzer_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete elastic_analyzer_;
+  }
+  if (elastic_path_move_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete elastic_path_move_;
+  }
+  if (crm_field_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete crm_field_name_;
+  }
+  if (this != FieldOptions_default_instance_) {
+  }
+}
 
-// Creates a new message with the default allocator; null when the allocation fails.
+IBLIS_DTOR Blizzard::Telemetry::FieldOptions::~FieldOptions() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.FieldOptions)
+  SharedDtor();
+}
+
 // 0x000000014081B040
-Msg_14081B040* sub_000000014081B040()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_14081B040), 0x10);
-    return pMemory ? new (pMemory) Msg_14081B040() : 0;
+Blizzard::Telemetry::FieldOptions* Blizzard::Telemetry::FieldOptions::New() const {
+  return new FieldOptions;
 }

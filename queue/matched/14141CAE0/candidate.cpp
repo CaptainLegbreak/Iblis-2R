@@ -1,51 +1,31 @@
-extern const char g_0000000141810230[];   // 0x0000000141810230
+// classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::New, as protoc wrote it in limited_time_event_common.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "rpc_external/v1/limited_time_event_common.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Allocates a message object from the default allocator and constructs it empty.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_14123D900
-{
-    Object_14123D900() : pVtbl(g_0000000141810230), p08(0)
-    {
-        p18 = 0;
-        p20 = 0;
-        n28 = 0;
-        p10 = 0;
-        p30 = 0;
-    }
+IBLIS_SHCTOR void classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::SharedCtor() {
+  _cached_size_ = 0;
+  end_epoch_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    int n28;                                // 0x28
-    void* p30;                              // 0x30
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+IBLIS_CTOR classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::LimitedTimeEventStatus()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventStatus)
+}
+
+IBLIS_SHDTOR void classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::~LimitedTimeEventStatus() {
+  // @@protoc_insertion_point(destructor:classic.protocol.common_client.v1.limited_time_event.LimitedTimeEventStatus)
+  SharedDtor();
+}
 
 // 0x000000014141CAE0
-Object_14123D900* sub_000000014141CAE0()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x38, 0x10)) Object_14123D900();
+classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus* classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventStatus::New() const {
+  return new LimitedTimeEventStatus;
 }

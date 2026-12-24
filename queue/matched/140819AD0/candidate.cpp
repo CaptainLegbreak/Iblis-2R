@@ -1,48 +1,55 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::MessageOptions::New, as protoc wrote it in telemetry_extensions.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "telemetry_extensions.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static MessageOptions* MessageOptions_default_instance_;   // 0x0000000141DEA288
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_0000000141758478[];   // 0x0000000141758478
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::MessageOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  realtime_ = false;
+  longterm_ = false;
+  metric_set_ = false;
+  metric_ = false;
+  entity_time_series_ = false;
+  logging_ = false;
+  attribution_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  crm_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with two string fields, an int and two bools.
-struct Msg_140819AD0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    int n18;                            // 0x18
-    bool b1C;                           // 0x1C
-    bool b1D;                           // 0x1D
-    ProtoString_1413B9650* pString20;   // 0x20
-    ProtoString_1413B9650* pString28;   // 0x28
+IBLIS_CTOR Blizzard::Telemetry::MessageOptions::MessageOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.MessageOptions)
+}
 
-    Msg_140819AD0() : pVtbl(g_0000000141758478), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pString20 = pEmpty;
-        pString28 = pEmpty;
-        n18 = 0;
-        b1C = false;
-        b1D = false;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::MessageOptions::SharedDtor() {
+  if (attribution_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete attribution_;
+  }
+  if (crm_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete crm_;
+  }
+  if (this != MessageOptions_default_instance_) {
+  }
+}
 
-// Creates a new message with the default allocator.
+IBLIS_DTOR Blizzard::Telemetry::MessageOptions::~MessageOptions() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.MessageOptions)
+  SharedDtor();
+}
+
 // 0x0000000140819AD0
-Msg_140819AD0* sub_0000000140819AD0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_140819AD0), 0x10);
-    Msg_140819AD0* pMsg = 0;
-    if (pMemory)
-        pMsg = new (pMemory) Msg_140819AD0();
-    return pMsg;
+Blizzard::Telemetry::MessageOptions* Blizzard::Telemetry::MessageOptions::New() const {
+  return new MessageOptions;
 }

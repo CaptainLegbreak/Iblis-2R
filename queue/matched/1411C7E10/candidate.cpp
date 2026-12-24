@@ -1,114 +1,27 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::v2::Attribute::Clear, as protoc wrote it in attribute_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct UnknownField_1411C7E10
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_1411C7E10
-{
-    UnknownField_1411C7E10* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1411C7E10
-{
-    UnknownFields_1411C7E10* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Child_1411C7E10
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411C7E10 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-
-    void ClearValue();   // 0x00000001411C6FE0
-
-    void Clear()
-    {
-        ClearValue();
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_1411C7E10
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1411C7E10 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;
-    Child_1411C7E10* pChild;
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
-
-// 0x00000001411C7E10
-void Message_1411C7E10::Clear()
-{
-    if (aHasBits[0] & 3)
-    {
-        if (HasBit(0) && pName != g_0000000141DEAF58)
-            pName->Clear();
-        if (HasBit(1) && pChild)
-            pChild->Clear();
-    }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+// attribute_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::v2::Variant::Clear() {
+  clear_type();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
 
+// 0x00000001411C7E10
+void bgs::protocol::v2::Attribute::Clear() {
+  if (_has_bits_[0 / 32] & 3) {
+    if (has_name()) {
+      if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_->clear();
+      }
+    }
+    if (has_value()) {
+      if (value_ != NULL) value_->::bgs::protocol::v2::Variant::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}

@@ -1,62 +1,60 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::UserData::New, as protoc wrote it in common_user_data.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "common_user_data.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174FBE8[];   // 0x000000014174FBE8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static UserData* UserData_default_instance_;   // 0x0000000141DDCE50
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140748DD0
-{
-    void* pFields;
-    UnknownFieldSet_140748DD0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::UserData::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  battlenet_id_ = 0u;
+  account_region_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  country_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  preferred_region_ = 0u;
+  platform_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  game_account_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x40 bytes.
-struct Message_140748DD0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140748DD0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    unsigned int n20;
-    unsigned int n24;
-    ProtoString_1413B9650* p28;
-    ProtoString_1413B9650* p30;
-    unsigned int n38;
-    unsigned int n3C;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::UserData::UserData()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.UserData)
+}
 
-    Message_140748DD0()
-        : pVtbl(g_000000014174FBE8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p28 = pEmpty;
-        p30 = pEmpty;
-        n20 = 0;
-        n24 = 0;
-        n38 = 0;
-        n3C = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UserData::SharedDtor() {
+  if (account_region_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete account_region_;
+  }
+  if (country_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete country_;
+  }
+  if (platform_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete platform_name_;
+  }
+  if (this != UserData_default_instance_) {
+  }
+}
 
-// New(): a fresh default message.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UserData::~UserData() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UserData)
+  SharedDtor();
+}
+
 // 0x0000000140748DD0
-Message_140748DD0* sub_0000000140748DD0()
-{
-    return new Message_140748DD0;
+Blizzard::Telemetry::Fenway::Client::UserData* Blizzard::Telemetry::Fenway::Client::UserData::New() const {
+  return new UserData;
 }

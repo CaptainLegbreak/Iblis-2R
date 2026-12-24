@@ -1,43 +1,58 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::New, as protoc wrote it in client_settings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "client_settings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SettingsUpdated_SettingOption* SettingsUpdated_SettingOption_default_instance_;   // 0x0000000141DDCD48
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014174A0A0[];   // 0x000000014174A0A0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  option_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  old_value_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  new_value_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  in_frontend_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with three string fields and a bool.
-struct Msg_000000014071D6D0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pA;          // 0x18
-    ProtoString_1413B9650* pB;          // 0x20
-    ProtoString_1413B9650* pC;          // 0x28
-    bool bD;                            // 0x30
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SettingsUpdated_SettingOption()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption)
+}
 
-    Msg_000000014071D6D0() : pVtbl(g_000000014174A0A0), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pA = pEmpty;
-        pB = pEmpty;
-        pC = pEmpty;
-        bD = false;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::SharedDtor() {
+  if (option_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete option_name_;
+  }
+  if (old_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete old_value_;
+  }
+  if (new_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete new_value_;
+  }
+  if (this != SettingsUpdated_SettingOption_default_instance_) {
+  }
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::~SettingsUpdated_SettingOption() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.SettingsUpdated.SettingOption)
+  SharedDtor();
+}
+
 // 0x000000014071D6D0
-Msg_000000014071D6D0* sub_000000014071D6D0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_000000014071D6D0), 0x10);
-    return pMemory ? new (pMemory) Msg_000000014071D6D0() : 0;
+Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption* Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::New() const {
+  return new SettingsUpdated_SettingOption;
 }

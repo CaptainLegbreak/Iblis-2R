@@ -1,469 +1,419 @@
-// A protobuf 2.6 message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
-// and accessors the original uses).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include <assert.h>
+// Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::MergePartialFromCodedStream, as protoc wrote it in performance_decrease_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_PerformanceDecreaseUpdate_game_context
+#define IBLIS_KEPT_PerformanceDecreaseUpdate_cpu_details
+#define IBLIS_KEPT_PerformanceDecreaseUpdate_gpu_details
+#define IBLIS_KEPT_PerformanceDecreaseUpdate_memory_details
+#define IBLIS_KEPT_PerformanceDecreaseUpdate_graphics_settings
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "performance_decrease_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Message_140C82D80
-{
-    void* MutableChild();   // 0x0000000140C82D80
-    // iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-};
-struct Msg_140724C10;
-bool sub_0000000140724C10(::google::protobuf::io::CodedInputStream* input, Msg_140724C10* value);   // 0x0000000140724C10
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_000000014072B3E0(void* pMessage);   // 0x000000014072B3E0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_140716E00;
-bool sub_0000000140716E00(::google::protobuf::io::CodedInputStream* input, Msg_140716E00* value);   // 0x0000000140716E00
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_000000014072B450(void* pMessage);   // 0x000000014072B450
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_140716F20;
-bool sub_0000000140716F20(::google::protobuf::io::CodedInputStream* input, Msg_140716F20* value);   // 0x0000000140716F20
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_000000014072B500(void* pMessage);   // 0x000000014072B500
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_140717040;
-bool sub_0000000140717040(::google::protobuf::io::CodedInputStream* input, Msg_140717040* value);   // 0x0000000140717040
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_000000014072B5C0(void* pMessage);   // 0x000000014072B5C0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_140717910;
-bool sub_0000000140717910(::google::protobuf::io::CodedInputStream* input, Msg_140717910* value);   // 0x0000000140717910
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-static __forceinline bool ReadFloat(::google::protobuf::io::CodedInputStream* input, float* value)
-{
-    ::google::protobuf::uint32 temp;
-    if (!sub_0000000140753F60(input, &temp)) return false;
-    *value = ::google::protobuf::internal::WireFormatLite::DecodeFloat(temp);
-    return true;
-}
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
+namespace google {
+namespace protobuf {
+namespace internal {
 
-struct Message_140D7B660
-{
-    const void* pVtbl;   // 0x00
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
-    ::google::protobuf::uint32 _has_bits_[1];   // 0x10
-    int _cached_size_;
-    Msg_140724C10* field1_;   // 0x18
-    Msg_140716E00* field2_;   // 0x20
-    Msg_140716F20* field3_;   // 0x28
-    Msg_140717040* field4_;   // 0x30
-    Msg_140717910* field5_;   // 0x38
-    bool field6_;   // 0x40
-    bool field7_;   // 0x41
-    bool field8_;   // 0x42
-    float field10_;   // 0x44
-    ::google::protobuf::uint64 field9_;   // 0x48
-    float field11_;   // 0x50
-    float field12_;   // 0x54
-    float field13_;   // 0x58
-    float field14_;   // 0x5C
-    float field15_;   // 0x60
-    float field16_;   // 0x64
-    float field17_;   // 0x68
-    float field18_;   // 0x6C
-    ::google::protobuf::uint64 field19_;   // 0x70
-    ::google::protobuf::uint64 field20_;   // 0x78
-    ::google::protobuf::uint64 field21_;   // 0x80
-    ::google::protobuf::uint64 field22_;   // 0x88
-    ::google::protobuf::uint64 field23_;   // 0x90
-    ::google::protobuf::uint32 field24_;   // 0x98
-    ::google::protobuf::uint32 field25_;   // 0x9C
-    float field26_;   // 0xA0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::GameContext>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::GameContext* value);   // 0x0000000140724C10
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::CpuDetails>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::CpuDetails* value);   // 0x0000000140716E00
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::GpuDetails>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::GpuDetails* value);   // 0x0000000140716F20
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::MemoryDetails>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* value);   // 0x0000000140717040
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* value);   // 0x0000000140717910
 
-    inline Msg_140724C10* mutable_field1() { return static_cast<Msg_140724C10*>(sub_000000014072B3E0(this)); }
-    inline Msg_140716E00* mutable_field2() { return static_cast<Msg_140716E00*>(sub_000000014072B450(this)); }
-    inline Msg_140716F20* mutable_field3() { return static_cast<Msg_140716F20*>(sub_000000014072B500(this)); }
-    inline Msg_140717040* mutable_field4() { return static_cast<Msg_140717040*>(sub_000000014072B5C0(this)); }
-    inline Msg_140717910* mutable_field5() { return static_cast<Msg_140717910*>(reinterpret_cast<Message_140C82D80*>(this)->MutableChild()); }
-    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
-    inline void set_has_field8() { _has_bits_[0] |= 0x00000080u; }
-    inline void set_has_field9() { _has_bits_[0] |= 0x00000100u; }
-    inline void set_has_field10() { _has_bits_[0] |= 0x00000200u; }
-    inline void set_has_field11() { _has_bits_[0] |= 0x00000400u; }
-    inline void set_has_field12() { _has_bits_[0] |= 0x00000800u; }
-    inline void set_has_field13() { _has_bits_[0] |= 0x00001000u; }
-    inline void set_has_field14() { _has_bits_[0] |= 0x00002000u; }
-    inline void set_has_field15() { _has_bits_[0] |= 0x00004000u; }
-    inline void set_has_field16() { _has_bits_[0] |= 0x00008000u; }
-    inline void set_has_field17() { _has_bits_[0] |= 0x00010000u; }
-    inline void set_has_field18() { _has_bits_[0] |= 0x00020000u; }
-    inline void set_has_field19() { _has_bits_[0] |= 0x00040000u; }
-    inline void set_has_field20() { _has_bits_[0] |= 0x00080000u; }
-    inline void set_has_field21() { _has_bits_[0] |= 0x00100000u; }
-    inline void set_has_field22() { _has_bits_[0] |= 0x00200000u; }
-    inline void set_has_field23() { _has_bits_[0] |= 0x00400000u; }
-    inline void set_has_field24() { _has_bits_[0] |= 0x00800000u; }
-    inline void set_has_field25() { _has_bits_[0] |= 0x01000000u; }
-    inline void set_has_field26() { _has_bits_[0] |= 0x02000000u; }
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000140D7B660
-bool sub_0000000140D7B660(Message_140D7B660* pThis, ::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::PerformanceDecreaseUpdate::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(16383);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // field 1 (msg)
+      // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_0000000140724C10(input, pThis->mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_game_context()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_cpu_details;
         break;
       }
 
-      // field 2 (msg)
+      // optional .Blizzard.Telemetry.Fenway.Client.CpuDetails cpu_details = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000140716E00(input, pThis->mutable_field2()));
+         parse_cpu_details:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_cpu_details()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_gpu_details;
         break;
       }
 
-      // field 3 (msg)
+      // optional .Blizzard.Telemetry.Fenway.Client.GpuDetails gpu_details = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_0000000140716F20(input, pThis->mutable_field3()));
+         parse_gpu_details:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_gpu_details()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(34)) goto parse_field4;
+        if (input->ExpectTag(34)) goto parse_memory_details;
         break;
       }
 
-      // field 4 (msg)
+      // optional .Blizzard.Telemetry.Fenway.Client.MemoryDetails memory_details = 4;
       case 4: {
         if (tag == 34) {
-         parse_field4:
-          DO_(sub_0000000140717040(input, pThis->mutable_field4()));
+         parse_memory_details:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_memory_details()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(42)) goto parse_field5;
+        if (input->ExpectTag(42)) goto parse_graphics_settings;
         break;
       }
 
-      // field 5 (msg)
+      // optional .Blizzard.Telemetry.Fenway.Client.GraphicsSettings graphics_settings = 5;
       case 5: {
         if (tag == 42) {
-         parse_field5:
-          DO_(sub_0000000140717910(input, pThis->mutable_field5()));
+         parse_graphics_settings:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_graphics_settings()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(48)) goto parse_field6;
+        if (input->ExpectTag(48)) goto parse_recovered;
         break;
       }
 
-      // field 6 (Bool)
+      // optional bool recovered = 6;
       case 6: {
         if (tag == 48) {
-         parse_field6:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_recovered:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &pThis->field6_))));
-          pThis->set_has_field6();
+                 input, &recovered_)));
+          set_has_recovered();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(56)) goto parse_field7;
+        if (input->ExpectTag(56)) goto parse_window_minimized;
         break;
       }
 
-      // field 7 (Bool)
+      // optional bool window_minimized = 7;
       case 7: {
         if (tag == 56) {
-         parse_field7:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_window_minimized:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &pThis->field7_))));
-          pThis->set_has_field7();
+                 input, &window_minimized_)));
+          set_has_window_minimized();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(64)) goto parse_field8;
+        if (input->ExpectTag(64)) goto parse_window_focus_dropped;
         break;
       }
 
-      // field 8 (Bool)
+      // optional bool window_focus_dropped = 8;
       case 8: {
         if (tag == 64) {
-         parse_field8:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_window_focus_dropped:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &pThis->field8_))));
-          pThis->set_has_field8();
+                 input, &window_focus_dropped_)));
+          set_has_window_focus_dropped();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(72)) goto parse_field9;
+        if (input->ExpectTag(72)) goto parse_hitch_duration_ms;
         break;
       }
 
-      // field 9 (UInt64)
+      // optional uint64 hitch_duration_ms = 9;
       case 9: {
         if (tag == 72) {
-         parse_field9:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_hitch_duration_ms:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field9_))));
-          pThis->set_has_field9();
+                 input, &hitch_duration_ms_)));
+          set_has_hitch_duration_ms();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(85)) goto parse_field10;
+        if (input->ExpectTag(85)) goto parse_frame_rate_min;
         break;
       }
 
-      // field 10 (Float)
+      // optional float frame_rate_min = 10;
       case 10: {
         if (tag == 85) {
-         parse_field10:
-          DO_((ReadFloat(input, &pThis->field10_)));
-          pThis->set_has_field10();
+         parse_frame_rate_min:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &frame_rate_min_)));
+          set_has_frame_rate_min();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(93)) goto parse_field11;
+        if (input->ExpectTag(93)) goto parse_frame_rate_max;
         break;
       }
 
-      // field 11 (Float)
+      // optional float frame_rate_max = 11;
       case 11: {
         if (tag == 93) {
-         parse_field11:
-          DO_((ReadFloat(input, &pThis->field11_)));
-          pThis->set_has_field11();
+         parse_frame_rate_max:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &frame_rate_max_)));
+          set_has_frame_rate_max();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(101)) goto parse_field12;
+        if (input->ExpectTag(101)) goto parse_frame_rate_avg;
         break;
       }
 
-      // field 12 (Float)
+      // optional float frame_rate_avg = 12;
       case 12: {
         if (tag == 101) {
-         parse_field12:
-          DO_((ReadFloat(input, &pThis->field12_)));
-          pThis->set_has_field12();
+         parse_frame_rate_avg:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &frame_rate_avg_)));
+          set_has_frame_rate_avg();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(109)) goto parse_field13;
+        if (input->ExpectTag(109)) goto parse_cpu_time_min;
         break;
       }
 
-      // field 13 (Float)
+      // optional float cpu_time_min = 13;
       case 13: {
         if (tag == 109) {
-         parse_field13:
-          DO_((ReadFloat(input, &pThis->field13_)));
-          pThis->set_has_field13();
+         parse_cpu_time_min:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &cpu_time_min_)));
+          set_has_cpu_time_min();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(117)) goto parse_field14;
+        if (input->ExpectTag(117)) goto parse_cpu_time_max;
         break;
       }
 
-      // field 14 (Float)
+      // optional float cpu_time_max = 14;
       case 14: {
         if (tag == 117) {
-         parse_field14:
-          DO_((ReadFloat(input, &pThis->field14_)));
-          pThis->set_has_field14();
+         parse_cpu_time_max:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &cpu_time_max_)));
+          set_has_cpu_time_max();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(125)) goto parse_field15;
+        if (input->ExpectTag(125)) goto parse_cpu_time_avg;
         break;
       }
 
-      // field 15 (Float)
+      // optional float cpu_time_avg = 15;
       case 15: {
         if (tag == 125) {
-         parse_field15:
-          DO_((ReadFloat(input, &pThis->field15_)));
-          pThis->set_has_field15();
+         parse_cpu_time_avg:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &cpu_time_avg_)));
+          set_has_cpu_time_avg();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(133)) goto parse_field16;
+        if (input->ExpectTag(133)) goto parse_gpu_time_min;
         break;
       }
 
-      // field 16 (Float)
+      // optional float gpu_time_min = 16;
       case 16: {
         if (tag == 133) {
-         parse_field16:
-          DO_((ReadFloat(input, &pThis->field16_)));
-          pThis->set_has_field16();
+         parse_gpu_time_min:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &gpu_time_min_)));
+          set_has_gpu_time_min();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(141)) goto parse_field17;
+        if (input->ExpectTag(141)) goto parse_gpu_time_max;
         break;
       }
 
-      // field 17 (Float)
+      // optional float gpu_time_max = 17;
       case 17: {
         if (tag == 141) {
-         parse_field17:
-          DO_((ReadFloat(input, &pThis->field17_)));
-          pThis->set_has_field17();
+         parse_gpu_time_max:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &gpu_time_max_)));
+          set_has_gpu_time_max();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(149)) goto parse_field18;
+        if (input->ExpectTag(149)) goto parse_gpu_time_avg;
         break;
       }
 
-      // field 18 (Float)
+      // optional float gpu_time_avg = 18;
       case 18: {
         if (tag == 149) {
-         parse_field18:
-          DO_((ReadFloat(input, &pThis->field18_)));
-          pThis->set_has_field18();
+         parse_gpu_time_avg:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &gpu_time_avg_)));
+          set_has_gpu_time_avg();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(152)) goto parse_field19;
+        if (input->ExpectTag(152)) goto parse_vram_avg_used;
         break;
       }
 
-      // field 19 (UInt64)
+      // optional uint64 vram_avg_used = 19;
       case 19: {
         if (tag == 152) {
-         parse_field19:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_vram_avg_used:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field19_))));
-          pThis->set_has_field19();
+                 input, &vram_avg_used_)));
+          set_has_vram_avg_used();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(160)) goto parse_field20;
+        if (input->ExpectTag(160)) goto parse_vram_min_used;
         break;
       }
 
-      // field 20 (UInt64)
+      // optional uint64 vram_min_used = 20;
       case 20: {
         if (tag == 160) {
-         parse_field20:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_vram_min_used:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field20_))));
-          pThis->set_has_field20();
+                 input, &vram_min_used_)));
+          set_has_vram_min_used();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(168)) goto parse_field21;
+        if (input->ExpectTag(168)) goto parse_vram_max_used;
         break;
       }
 
-      // field 21 (UInt64)
+      // optional uint64 vram_max_used = 21;
       case 21: {
         if (tag == 168) {
-         parse_field21:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_vram_max_used:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field21_))));
-          pThis->set_has_field21();
+                 input, &vram_max_used_)));
+          set_has_vram_max_used();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(176)) goto parse_field22;
+        if (input->ExpectTag(176)) goto parse_vram_budget;
         break;
       }
 
-      // field 22 (UInt64)
+      // optional uint64 vram_budget = 22;
       case 22: {
         if (tag == 176) {
-         parse_field22:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_vram_budget:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field22_))));
-          pThis->set_has_field22();
+                 input, &vram_budget_)));
+          set_has_vram_budget();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(184)) goto parse_field23;
+        if (input->ExpectTag(184)) goto parse_vram_total;
         break;
       }
 
-      // field 23 (UInt64)
+      // optional uint64 vram_total = 23;
       case 23: {
         if (tag == 184) {
-         parse_field23:
-          DO_(((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+         parse_vram_total:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &pThis->field23_))));
-          pThis->set_has_field23();
+                 input, &vram_total_)));
+          set_has_vram_total();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(192)) goto parse_field24;
+        if (input->ExpectTag(192)) goto parse_monsters_min_count;
         break;
       }
 
-      // field 24 (UInt32)
+      // optional uint32 monsters_min_count = 24;
       case 24: {
         if (tag == 192) {
-         parse_field24:
-          DO_((sub_0000000140711F50(input, &pThis->field24_)));
-          pThis->set_has_field24();
+         parse_monsters_min_count:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &monsters_min_count_)));
+          set_has_monsters_min_count();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(200)) goto parse_field25;
+        if (input->ExpectTag(200)) goto parse_monsters_max_count;
         break;
       }
 
-      // field 25 (UInt32)
+      // optional uint32 monsters_max_count = 25;
       case 25: {
         if (tag == 200) {
-         parse_field25:
-          DO_((sub_0000000140711F50(input, &pThis->field25_)));
-          pThis->set_has_field25();
+         parse_monsters_max_count:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &monsters_max_count_)));
+          set_has_monsters_max_count();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(213)) goto parse_field26;
+        if (input->ExpectTag(213)) goto parse_monsters_avg_count;
         break;
       }
 
-      // field 26 (Float)
+      // optional float monsters_avg_count = 26;
       case 26: {
         if (tag == 213) {
-         parse_field26:
-          DO_((ReadFloat(input, &pThis->field26_)));
-          pThis->set_has_field26();
+         parse_monsters_avg_count:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   float, ::google::protobuf::internal::WireFormatLite::TYPE_FLOAT>(
+                 input, &monsters_avg_count_)));
+          set_has_monsters_avg_count();
         } else {
           goto handle_unusual;
         }
@@ -479,14 +429,16 @@ bool sub_0000000140D7B660(Message_140D7B660* pThis, ::google::protobuf::io::Code
           goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, &pThis->_unknown_fields_));
+              input, tag, mutable_unknown_fields()));
         break;
       }
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.PerformanceDecreaseUpdate)
   return false;
 #undef DO_
 }

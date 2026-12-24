@@ -1,30 +1,21 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// Blizzard::Telemetry::Fenway::Client::Item::MergePartialFromCodedStream, as protoc wrote it in common_inventory_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "common_inventory_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "common_inventory_state.ltcg.h"
 
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-
-enum Object_14075B6A0_Field3 {
-  Object_14075B6A0_Field3_0 = 0,
-  Object_14075B6A0_Field3_1 = 1,
-  Object_14075B6A0_Field3_2 = 2,
-  Object_14075B6A0_Field3_3 = 3,
-  Object_14075B6A0_Field3_4 = 4,
-  Object_14075B6A0_Field3_5 = 5,
-  Object_14075B6A0_Field3_6 = 6,
-  Object_14075B6A0_Field3_7 = 7,
-  Object_14075B6A0_Field3_8 = 8,
-  Object_14075B6A0_Field3_9 = 9
-};
-
-inline bool Object_14075B6A0_Field3_IsValid(int value) {
+// the enum checks, inlined here by link-time code generation
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+__forceinline bool Item_Quality_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -41,20 +32,16 @@ inline bool Object_14075B6A0_Field3_IsValid(int value) {
       return false;
   }
 }
+}
+}
+}
+}
 
-enum Object_14075B6A0_Field4 {
-  Object_14075B6A0_Field4_0 = 0,
-  Object_14075B6A0_Field4_1 = 1,
-  Object_14075B6A0_Field4_2 = 2,
-  Object_14075B6A0_Field4_3 = 3,
-  Object_14075B6A0_Field4_4 = 4,
-  Object_14075B6A0_Field4_5 = 5,
-  Object_14075B6A0_Field4_6 = 6,
-  Object_14075B6A0_Field4_7 = 7,
-  Object_14075B6A0_Field4_8 = 8
-};
-
-inline bool Object_14075B6A0_Field4_IsValid(int value) {
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+__forceinline bool Item_Container_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -70,24 +57,16 @@ inline bool Object_14075B6A0_Field4_IsValid(int value) {
       return false;
   }
 }
+}
+}
+}
+}
 
-enum Object_14075B6A0_Field5 {
-  Object_14075B6A0_Field5_0 = 0,
-  Object_14075B6A0_Field5_1 = 1,
-  Object_14075B6A0_Field5_2 = 2,
-  Object_14075B6A0_Field5_3 = 3,
-  Object_14075B6A0_Field5_4 = 4,
-  Object_14075B6A0_Field5_5 = 5,
-  Object_14075B6A0_Field5_6 = 6,
-  Object_14075B6A0_Field5_7 = 7,
-  Object_14075B6A0_Field5_8 = 8,
-  Object_14075B6A0_Field5_9 = 9,
-  Object_14075B6A0_Field5_10 = 10,
-  Object_14075B6A0_Field5_11 = 11,
-  Object_14075B6A0_Field5_12 = 12
-};
-
-inline bool Object_14075B6A0_Field5_IsValid(int value) {
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+__forceinline bool Item_EquippedSlot_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -107,146 +86,101 @@ inline bool Object_14075B6A0_Field5_IsValid(int value) {
       return false;
   }
 }
-
-// the message whose vtable at slot 0 has 0x000000014075B6A0 (its deleting destructor)
-class Object_14075B6A0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field2() const { return *field2_; }
-    inline ::google::protobuf::string* mutable_field2() {
-      set_has_field2();
-      if (field2_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field2_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field2_;
-    }
-    inline void set_field3(Object_14075B6A0_Field3 value) {
-      assert(Object_14075B6A0_Field3_IsValid(value));
-      set_has_field3();
-      field3_ = value;
-    }
-    inline void set_field4(Object_14075B6A0_Field4 value) {
-      assert(Object_14075B6A0_Field4_IsValid(value));
-      set_has_field4();
-      field4_ = value;
-    }
-    inline void set_field5(Object_14075B6A0_Field5 value) {
-      assert(Object_14075B6A0_Field5_IsValid(value));
-      set_has_field5();
-      field5_ = value;
-    }
-
-    Object_14075B6A0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field2_;
-    ::google::protobuf::uint32 field1_;
-    Object_14075B6A0_Field3 field3_;
-    Object_14075B6A0_Field4 field4_;
-    Object_14075B6A0_Field5 field5_;
-};
+}
+}
+}
+}
 
 // 0x000000014075B8D0
-bool Object_14075B6A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::Item::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.Item)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint32 field1 = 1;
+      // optional uint32 id = 1;
       case 1: {
         if (tag == 8) {
-          DO_((sub_0000000140711F50(input, &field1_)));
-          set_has_field1();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &id_)));
+          set_has_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_item_code;
         break;
       }
 
-      // optional string field2 = 2;
+      // optional string item_code = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
+         parse_item_code:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field2()));
+                input, this->mutable_item_code()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field2(), ::google::protobuf::internal::WireFormat::PARSE, "field2"));
+            this->item_code(), ::google::protobuf::internal::WireFormat::PARSE, "item_code"));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_quality;
         break;
       }
 
-      // optional enum Object_14075B6A0_Field3 field3 = 3;
+      // optional .Blizzard.Telemetry.Fenway.Client.Item.Quality quality = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_quality:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_14075B6A0_Field3_IsValid(value)) {
-            set_field3(static_cast< Object_14075B6A0_Field3 >(value));
+          if (::Blizzard::Telemetry::Fenway::Client::Item_Quality_IsValid(value)) {
+            set_quality(static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Quality >(value));
           } else {
             mutable_unknown_fields()->AddVarint(3, value);
           }
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_container;
         break;
       }
 
-      // optional enum Object_14075B6A0_Field4 field4 = 4;
+      // optional .Blizzard.Telemetry.Fenway.Client.Item.Container container = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_container:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_14075B6A0_Field4_IsValid(value)) {
-            set_field4(static_cast< Object_14075B6A0_Field4 >(value));
+          if (::Blizzard::Telemetry::Fenway::Client::Item_Container_IsValid(value)) {
+            set_container(static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_Container >(value));
           } else {
             mutable_unknown_fields()->AddVarint(4, value);
           }
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(40)) goto parse_field5;
+        if (input->ExpectTag(40)) goto parse_equipped_slot;
         break;
       }
 
-      // optional enum Object_14075B6A0_Field5 field5 = 5;
+      // optional .Blizzard.Telemetry.Fenway.Client.Item.EquippedSlot equipped_slot = 5;
       case 5: {
         if (tag == 40) {
-         parse_field5:
+         parse_equipped_slot:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_14075B6A0_Field5_IsValid(value)) {
-            set_field5(static_cast< Object_14075B6A0_Field5 >(value));
+          if (::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot_IsValid(value)) {
+            set_equipped_slot(static_cast< ::Blizzard::Telemetry::Fenway::Client::Item_EquippedSlot >(value));
           } else {
             mutable_unknown_fields()->AddVarint(5, value);
           }
@@ -271,8 +205,10 @@ bool Object_14075B6A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.Item)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.Item)
   return false;
 #undef DO_
 }

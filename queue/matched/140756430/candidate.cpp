@@ -1,58 +1,53 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::GpuDetails::New, as protoc wrote it in settings_system_gpu.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "settings_system_gpu.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_0000000141751600[];   // 0x0000000141751600
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GpuDetails* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140756430
-{
-    void* pFields;
-    UnknownFieldSet_140756430() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  vendor_id_ = 0u;
+  device_id_ = 0u;
+  device_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  driver_version_ = GOOGLE_ULONGLONG(0);
+  video_memory_size_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_140756430
-{
-    const void* pVtbl;   // 0x00
-    UnknownFieldSet_140756430 tUnknownFields;   // 0x08
-    unsigned int aHasBits[1];   // 0x10
-    int nCachedSize;   // 0x14
-    int n18;   // 0x18
-    int n1C;   // 0x1C
-    ProtoString_1413B9650* pString20;   // 0x20
-    long long n28;   // 0x28
-    int n30;   // 0x30
-    char aPad34[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::GpuDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+}
 
-    Message_140756430()
-        : pVtbl(g_0000000141751600)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        pString20 = g_0000000141DEAF58;
-        nCachedSize = 0;
-        n18 = 0;
-        n1C = 0;
-        n28 = 0;
-        n30 = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedDtor() {
+  if (device_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete device_name_;
+  }
+  if (this != GpuDetails_default_instance_) {
+  }
+}
 
-// New(): a fresh message from the default allocator.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::~GpuDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+  SharedDtor();
+}
+
 // 0x0000000140756430
-Message_140756430* sub_0000000140756430(const Message_140756430* pPrototype)
-{
-    return new Message_140756430;
+Blizzard::Telemetry::Fenway::Client::GpuDetails* Blizzard::Telemetry::Fenway::Client::GpuDetails::New() const {
+  return new GpuDetails;
 }

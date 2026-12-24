@@ -1,198 +1,112 @@
-// Clears the message: its four inlined child messages, presence bits and unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::account::v1::GameAccountState::Clear, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// account_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::account::v1::GameLevelInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameLevelInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
+  if (_has_bits_[0 / 32] & 191) {
+    ZR_(is_trial_, program_);
+    if (has_name()) {
+      if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_->clear();
+      }
     }
-};
+    realm_permissions_ = 0u;
+  }
+  last_logout_time_ms_ = GOOGLE_ULONGLONG(0);
 
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownField_141187F90
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+  licenses_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
-struct UnknownFields_141187F90
-{
-    UnknownField_141187F90* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
+// account_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::account::v1::GameTimeInfo::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameTimeInfo*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct UnknownFieldSet_141187F90
-{
-    UnknownFields_141187F90* pFields;
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+  ZR_(play_time_expires_, is_recurring_subscription_);
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+// account_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::account::v1::GameStatus::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<GameStatus*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 63) {
+    ZR_(suspension_expires_, program_);
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
+
+// account_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::account::v1::RAFInfo::Clear() {
+  if (has_raf_info()) {
+    if (raf_info_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+      raf_info_->clear();
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;
-    int nCount;
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Child0_141187F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141187F90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    unsigned long long nValue18;            // 0x18
-    ProtoString_1413B9650* pName;           // 0x20
-    List_1407245B0 tList28;                 // 0x28
-    char pad38[0x8];                        // 0x38
-    unsigned long long nValue40;            // 0x40
-    int nValue48;                           // 0x48
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0xBF)
-        {
-            memset(&nValue18, 0, sizeof(nValue18));
-            if (HasBit(4) && pName != g_0000000141DEAF58)
-                pName->Clear();
-            nValue48 = 0;
-        }
-        nValue40 = 0;
-        sub_00000001407245B0(&tList28);
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Child1_141187F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141187F90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    char aValues18[11];                     // 0x18
-
-    void Clear()
-    {
-        memset(aValues18, 0, sizeof(aValues18));
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Child2_141187F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141187F90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    unsigned long long aValues18[2];        // 0x18
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0x3F)
-            memset(aValues18, 0, sizeof(aValues18));
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Child3_141187F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141187F90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;           // 0x18
-
-    void Clear()
-    {
-        if (aHasBits[0] & 1)
-        {
-            if (pName != g_0000000141DEAF58)
-                pName->Clear();
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_141187F90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141187F90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Child0_141187F90* pChild0;              // 0x18
-    Child1_141187F90* pChild1;              // 0x20
-    Child2_141187F90* pChild2;              // 0x28
-    Child3_141187F90* pChild3;              // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000141187F90
-void Message_141187F90::Clear()
-{
-    if (aHasBits[0] & 0xF)
-    {
-        if (HasBit(0) && pChild0)
-            pChild0->Clear();
-        if (HasBit(1) && pChild1)
-            pChild1->Clear();
-        if (HasBit(2) && pChild2)
-            pChild2->Clear();
-        if (HasBit(3) && pChild3)
-            pChild3->Clear();
+void bgs::protocol::account::v1::GameAccountState::Clear() {
+  if (_has_bits_[0 / 32] & 15) {
+    if (has_game_level_info()) {
+      if (game_level_info_ != NULL) game_level_info_->::bgs::protocol::account::v1::GameLevelInfo::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_game_time_info()) {
+      if (game_time_info_ != NULL) game_time_info_->::bgs::protocol::account::v1::GameTimeInfo::Clear();
+    }
+    if (has_game_status()) {
+      if (game_status_ != NULL) game_status_->::bgs::protocol::account::v1::GameStatus::Clear();
+    }
+    if (has_raf_info()) {
+      if (raf_info_ != NULL) raf_info_->::bgs::protocol::account::v1::RAFInfo::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

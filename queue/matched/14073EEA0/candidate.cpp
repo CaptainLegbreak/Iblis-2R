@@ -1,41 +1,50 @@
-#include "D2R/Allocator.h"
-// Ported by tools/clone_port.py from the verified 0x000000014118A5D0 (sub_000000014118A5D0): the same code once relocations are masked.
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::Level::New, as protoc wrote it in common_game_context.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "common_game_context.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Level* Level_default_instance_;   // 0x0000000141DDCE10
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014174E958[];   // 0x000000014174E958
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::Level::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = 0u;
+  name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with a string and an int field.
-struct Msg_000000014118A5D0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pName;       // 0x18
-    int nValue;                         // 0x20
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::Level::Level()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.Level)
+}
 
-    Msg_000000014118A5D0() : pVtbl(g_000000014174E958), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pName = pEmpty;
-        nValue = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::Level::SharedDtor() {
+  if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_;
+  }
+  if (this != Level_default_instance_) {
+  }
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::Level::~Level() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.Level)
+  SharedDtor();
+}
+
 // 0x000000014073EEA0
-Msg_000000014118A5D0* sub_000000014073EEA0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_000000014118A5D0), 0x10);
-    return pMemory ? new (pMemory) Msg_000000014118A5D0() : 0;
+Blizzard::Telemetry::Fenway::Client::Level* Blizzard::Telemetry::Fenway::Client::Level::New() const {
+  return new Level;
 }

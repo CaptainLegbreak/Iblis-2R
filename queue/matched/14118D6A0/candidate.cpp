@@ -1,61 +1,55 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::account::v1::AccountPlatformRestrictionInfo::MergePartialFromCodedStream, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_AccountPlatformRestrictionInfo_squelched
+#define IBLIS_KEPT_AccountPlatformRestrictionInfo_legal_country_feature_restrictions_applied
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14118D0B0;
-bool sub_0000000141191620(::google::protobuf::io::CodedInputStream* input, Message_14118D0B0* value);   // 0x0000000141191620
+namespace google {
+namespace protobuf {
+namespace internal {
 
-// the message whose vtable at slot 0 has 0x000000014118D4F0 (its deleting destructor)
-class Object_14118D4F0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_14118D0B0* mutable_field2();   // 0x0000000141171420
-    Message_14118D0B0* mutable_field3();   // 0x00000001411714B0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::RestrictionStatus>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::RestrictionStatus* value);   // 0x0000000141191620
 
-    Object_14118D4F0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118D0B0* field2_;
-    Message_14118D0B0* field3_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x000000014118D6A0
-bool Object_14118D4F0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::AccountPlatformRestrictionInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.AccountPlatformRestrictionInfo)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_14118D0B0 field2 = 2;
+      // optional .bgs.protocol.account.v1.RestrictionStatus squelched = 2;
       case 2: {
         if (tag == 18) {
-          DO_(sub_0000000141191620(input, mutable_field2()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_squelched()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_legal_country_feature_restrictions_applied;
         break;
       }
 
-      // optional Message_14118D0B0 field3 = 3;
+      // optional .bgs.protocol.account.v1.RestrictionStatus legal_country_feature_restrictions_applied = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_0000000141191620(input, mutable_field3()));
+         parse_legal_country_feature_restrictions_applied:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_legal_country_feature_restrictions_applied()));
         } else {
           goto handle_unusual;
         }
@@ -77,8 +71,10 @@ bool Object_14118D4F0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.AccountPlatformRestrictionInfo)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.AccountPlatformRestrictionInfo)
   return false;
 #undef DO_
 }

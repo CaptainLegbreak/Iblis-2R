@@ -1,339 +1,66 @@
-typedef unsigned char uint8;
-typedef signed char int8;
-typedef unsigned int uint32;
+// bgs::protocol::whisper::v1::SubscribeResponse::MergePartialFromCodedStream, as protoc wrote it in whisper_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace whisper { namespace v1 { class WhisperView; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::whisper::v1::WhisperView* RepeatedPtrField< ::bgs::protocol::whisper::v1::WhisperView>::Add();   // 0x000000014125D270
+}  // namespace protobuf
+}  // namespace google
 
-struct CodedInput_14122C5C0
-{
-    void* pUnk00;                           // 0x00
-    const uint8* pCur;                   // 0x08
-    const uint8* pEnd;               // 0x10
-    int nTotalBytesRead;                  // 0x18
-    int overflow_bytes_;                    // 0x1C
-    uint32 nLastTag;                       // 0x20
-    bool bLegitimateEnd;           // 0x24
-    bool aliasing_enabled_;                 // 0x25
-    int nCurrentLimit;                     // 0x28
-    int nBufferSizeAfterLimit;           // 0x2C
-    int total_bytes_limit_;                 // 0x30
-    int total_bytes_warning_threshold_;     // 0x34
-    int recursion_depth_;                   // 0x38
-    int recursion_limit_;                   // 0x3C
-};
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/whisper_service.ltcg.h"
 
-typedef CodedInput_14122C5C0 CodedInputStream;
-
-const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
-bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
-int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
-
-// std::pair, std::make_pair and std::min as the STL has them (units here take no STL headers)
-template <class T1, class T2>
-struct Pair_14071CA30
-{
-    T1 first;
-    T2 second;
-    Pair_14071CA30(const T1& a, const T2& b) : first(a), second(b) {}
-};
-
-template <class T1, class T2>
-inline Pair_14071CA30<T1, T2> MakePair_14071CA30(T1 a, T2 b)
-{
-    return Pair_14071CA30<T1, T2>(a, b);
-}
-
-template <class T>
-inline const T& Min_14071CA30(const T& a, const T& b)
-{
-    return (b < a) ? b : a;
-}
-
-static inline int BufferSize(CodedInputStream* input)
-{
-    return (int)(input->pEnd - input->pCur);
-}
-
-static inline void Advance(CodedInputStream* input, int amount)
-{
-    input->pCur += amount;
-}
-
-static inline bool ReadVarint64(CodedInputStream* input, unsigned long long* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return sub_0000000140A6B230(input, value);
-    }
-}
-
-static inline bool ReadVarint32Slow(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
-    return true;
-}
-
-static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, unsigned long long* result)
-{
-    if (!sub_0000000140A6B230(input, result))
-        return false;
-    *value = (uint32)*result;
-    return true;
-}
-
-static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
-{
-    // LTCG inlined this after the caller was optimised: the result comes back through a
-    // temporary, so the caller keeps its own copy in a register (not original form)
-    unsigned long long temp;
-    if (BufferSize(input) >= 10 ||
-        (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
-        if (end == nullptr)
-            return false;
-        *value = (uint32)temp;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        uint32 temp32;
-        bool result = ReadVarint32SlowInto(input, &temp32, &temp);
-        *value = temp32;
-        return result;
-    }
-}
-
-static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32Fallback(input, value);
-    }
-}
-
-static inline bool IncrementRecursionDepth(CodedInputStream* input)
-{
-    ++input->recursion_depth_;
-    return input->recursion_depth_ <= input->recursion_limit_;
-}
-
-static inline void DecrementRecursionDepth(CodedInputStream* input)
-{
-    if (input->recursion_depth_ > 0)
-        --input->recursion_depth_;
-}
-
-static inline bool ConsumedEntireMessage(CodedInputStream* input)
-{
-    return input->bLegitimateEnd;
-}
-
-static inline void RecomputeBufferLimits(CodedInputStream* input)
-{
-    input->pEnd += input->nBufferSizeAfterLimit;
-    int closest_limit = Min_14071CA30(input->nCurrentLimit, input->total_bytes_limit_);
-    if (closest_limit < input->nTotalBytesRead)
-    {
-        input->nBufferSizeAfterLimit = input->nTotalBytesRead - closest_limit;
-        input->pEnd -= input->nBufferSizeAfterLimit;
-    }
-    else
-    {
-        input->nBufferSizeAfterLimit = 0;
-    }
-}
-
-static inline void PopLimit(CodedInputStream* input, int limit)
-{
-    input->nCurrentLimit = limit;
-    RecomputeBufferLimits(input);
-    input->bLegitimateEnd = false;
-}
-
-unsigned int sub_0000000140A6B080(CodedInput_14122C5C0* pInput);   // 0x0000000140A6B080
-bool sub_0000000140A6C870(void* p1, unsigned int n2, void* p3);   // 0x0000000140A6C870
-// iblis: differs WireFormat::SkipField returns bool; the caller tests it
-
-static inline Pair_14071CA30<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
-{
-    if (input->pCur < input->pEnd)
-    {
-        if (static_cast<int8>(input->pCur[0]) > 0)
-        {
-            const uint32 kMax1ByteVarint = 0x7f;
-            uint32 tag = input->nLastTag = input->pCur[0];
-            Advance(input, 1);
-            return MakePair_14071CA30(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
-        }
-    }
-    input->nLastTag = sub_0000000140A6B080(input);
-    return MakePair_14071CA30(input->nLastTag, static_cast<uint32>(input->nLastTag - 1) < cutoff);
-}
-
-static inline bool ExpectAtEnd(CodedInputStream* input)
-{
-    if (input->pCur == input->pEnd &&
-        ((input->nBufferSizeAfterLimit != 0) ||
-         (input->nTotalBytesRead == input->nCurrentLimit)))
-    {
-        input->nLastTag = 0;
-        input->bLegitimateEnd = true;
-        return true;
-    }
-    return false;
-}
-
-static inline int GetTagFieldNumber(uint32 tag)
-{
-    return static_cast<int>(tag >> 3);
-}
-
-static inline int GetTagWireType(uint32 tag)
-{
-    return static_cast<int>(tag & 7);
-}
-
-static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
-{
-    if (input->pCur < input->pEnd && input->pCur[0] == expected)
-    {
-        Advance(input, 1);
-        return true;
-    }
-    return false;
-}
-
-struct Message_141259290;
-struct Message_14125D270;
-struct RepeatedPtrField_14125D270
-{
-    void* aWords[3];
-};
-Message_14125D270* sub_000000014125D270(RepeatedPtrField_14125D270* pField);   // 0x000000014125D270
-bool MergePartialFromCodedStream(Message_14125D270* pThis, CodedInput_14122C5C0* pInput);   // 0x0000000141204890
-const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
-// iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
-static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
-    return true;
-}
-static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* value)
-{
-    if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, value);
-        if (end == nullptr)
-            return false;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        return ReadVarint32SlowClean(input, value);
-    }
-}
-static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32FallbackClean(input, value);
-    }
-}
-static inline bool ReadMessage_141204890(CodedInputStream* input, Message_14125D270* value)
-{
-    uint32 length;
-    if (!ReadVarint32Clean(input, &length))
-        return false;
-    if (!IncrementRecursionDepth(input))
-        return false;
-    int limit = sub_0000000140A6AE90(input, length);
-    if (!MergePartialFromCodedStream(value, input))
-        return false;
-    if (!ConsumedEntireMessage(input))
-        return false;
-    PopLimit(input, limit);
-    DecrementRecursionDepth(input);
-    return true;
-}
-
-// A generated protobuf message (2.x).
-struct Message_141259290
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    uint32 aHasBits[1];                     // 0x10
-    int nCachedSize;                        // 0x14
-    RepeatedPtrField_14125D270 tField1;   // 0x18
-
-    bool MergePartialFromCodedStream(CodedInputStream* input);
-};
-
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x0000000141259290
-bool Message_141259290::MergePartialFromCodedStream(CodedInputStream* input)
-{
-    uint32 tag;
-    for (;;)
-    {
-        Pair_14071CA30<uint32, bool> p = ReadTagWithCutoff(input, 127);
-        tag = p.first;
-        if (!p.second) goto handle_unusual;
-        switch (GetTagFieldNumber(tag))
-        {
-        case 1:
-        {
-            if (tag == 10)
-            {
-            parse_f1:
-                DO_(ReadMessage_141204890(input, sub_000000014125D270(&tField1)));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 10)) goto parse_f1;
-            if (ExpectAtEnd(input)) goto success;
-            break;
+bool bgs::protocol::whisper::v1::SubscribeResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.whisper.v1.SubscribeResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // repeated .bgs.protocol.whisper.v1.WhisperView view = 1;
+      case 1: {
+        if (tag == 10) {
+         parse_view:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_view()));
+        } else {
+          goto handle_unusual;
         }
-        default:
-        {
-        handle_unusual:
-            if (tag == 0 || GetTagWireType(tag) == 4)
-                goto success;
-            DO_(sub_0000000140A6C870(input, tag, &pUnknownFields));
-            break;
-        }
-        }
-    }
-success:
-    return true;
-failure:
-    return false;
-}
-#undef DO_
+        if (input->ExpectTag(10)) goto parse_view;
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
 
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.whisper.v1.SubscribeResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.whisper.v1.SubscribeResponse)
+  return false;
+#undef DO_
+}

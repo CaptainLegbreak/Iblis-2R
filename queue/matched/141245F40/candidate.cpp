@@ -1,61 +1,31 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::friends::v2::client::FriendRemovedNotification::New, as protoc wrote it in friends_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/friends_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::FriendRemovedNotification::SharedCtor() {
+  _cached_size_ = 0;
+  agent_account_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417E4F50[];   // 0x00000001417E4F50
+IBLIS_CTOR bgs::protocol::friends::v2::client::FriendRemovedNotification::FriendRemovedNotification()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.FriendRemovedNotification)
+}
 
-struct sub_0000000141245F40_Object
-{
-    const void* pVtbl;   // 0x00
-    void* p08;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-    int n30;
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::FriendRemovedNotification::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    sub_0000000141245F40_Object()
-        : pVtbl(g_00000001417E4F50), p08(0)
-    {
-        p20 = 0;
-        p28 = 0;
-        n30 = 0;
-        p10 = 0;
-        p18 = 0;
-    }
-    // The class's allocation through the default allocator; it returns null on failure.
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::friends::v2::client::FriendRemovedNotification::~FriendRemovedNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.FriendRemovedNotification)
+  SharedDtor();
+}
 
-// Creates the object in memory from the default allocator (a factory's create).
 // 0x0000000141245F40
-sub_0000000141245F40_Object* sub_0000000141245F40()
-{
-    return new sub_0000000141245F40_Object;
+bgs::protocol::friends::v2::client::FriendRemovedNotification* bgs::protocol::friends::v2::client::FriendRemovedNotification::New() const {
+  return new FriendRemovedNotification;
 }

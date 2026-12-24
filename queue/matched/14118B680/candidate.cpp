@@ -1,93 +1,83 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::AccountInfo::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static AccountInfo* AccountInfo_default_instance_;   // 0x0000000141E0F820
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountInfo::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  battle_tag_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  email_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  phone_number_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  full_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  birthdate_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  country_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  default_currency_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  preferred_region_ = 0u;
+  ratings_board_minimum_age_ = 0u;
+  has_parental_control_ = false;
+  is_email_verified_ = false;
+  is_sms_protected_ = false;
+  is_headless_account_ = false;
+  is_employee_ = false;
+  is_test_account_ = false;
+  privacy_setting_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB6D8[];   // 0x00000001417CB6D8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::account::v1::AccountInfo::AccountInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountInfo)
+}
 
-struct UnknownFieldSet_14118B680
-{
-    void* pFields;
-    UnknownFieldSet_14118B680() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountInfo::SharedDtor() {
+  if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete battle_tag_;
+  }
+  if (email_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete email_;
+  }
+  if (phone_number_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete phone_number_;
+  }
+  if (full_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete full_name_;
+  }
+  if (birthdate_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete birthdate_;
+  }
+  if (country_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete country_;
+  }
+  if (default_currency_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete default_currency_;
+  }
+  if (this != AccountInfo_default_instance_) {
+    delete privacy_setting_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x68 bytes.
-struct Message_14118B680
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_14118B680 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    ProtoString_1413B9650* p20;
-    ProtoString_1413B9650* p28;
-    ProtoString_1413B9650* p30;
-    ProtoString_1413B9650* p38;
-    ProtoString_1413B9650* p40;
-    ProtoString_1413B9650* p48;
-    void* n50;
-    unsigned int n58;
-    unsigned short n5C;
-    unsigned char pad5E[0x2];
-    void* n60;
+IBLIS_DTOR bgs::protocol::account::v1::AccountInfo::~AccountInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountInfo)
+  SharedDtor();
+}
 
-    Message_14118B680()
-        : pVtbl(g_00000001417CB6D8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p20 = pEmpty;
-        p28 = pEmpty;
-        p30 = pEmpty;
-        p38 = pEmpty;
-        p40 = pEmpty;
-        p48 = pEmpty;
-        n50 = 0;
-        n58 = 0;
-        n5C = 0;
-        n60 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-// New(): a fresh default message.
 // 0x000000014118B680
-Message_14118B680* sub_000000014118B680()
-{
-    return new Message_14118B680;
+bgs::protocol::account::v1::AccountInfo* bgs::protocol::account::v1::AccountInfo::New() const {
+  return new AccountInfo;
 }

@@ -1,59 +1,56 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::New, as protoc wrote it in game_quest_reward_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417A6968[];   // 0x00000001417A6968
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static QuestRewardUpdate_QuestRewardDetails* QuestRewardUpdate_QuestRewardDetails_default_instance_;   // 0x0000000141DEB8E8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140D78CB0
-{
-    void* pFields;
-    UnknownFieldSet_140D78CB0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  quest_id_ = 0u;
+  quest_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  quest_reward_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  duration_owned_ms_ = GOOGLE_ULONGLONG(0);
+  used_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_140D78CB0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140D78CB0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    ProtoString_1413B9650* p20;
-    unsigned int n28;
-    unsigned char n2C;
-    unsigned char pad2D[0x3];
-    void* n30;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::QuestRewardUpdate_QuestRewardDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+}
 
-    Message_140D78CB0()
-        : pVtbl(g_00000001417A6968)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p20 = pEmpty;
-        n28 = 0;
-        n30 = 0;
-        n2C = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedDtor() {
+  if (quest_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_name_;
+  }
+  if (quest_reward_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_reward_;
+  }
+  if (this != QuestRewardUpdate_QuestRewardDetails_default_instance_) {
+  }
+}
 
-// New(): a fresh default message.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::~QuestRewardUpdate_QuestRewardDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+  SharedDtor();
+}
+
 // 0x0000000140D78CB0
-Message_140D78CB0* sub_0000000140D78CB0()
-{
-    return new Message_140D78CB0;
+Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::New() const {
+  return new QuestRewardUpdate_QuestRewardDetails;
 }

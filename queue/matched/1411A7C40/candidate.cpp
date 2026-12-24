@@ -1,92 +1,21 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v2::ChannelMembershipState::Clear, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace channel { namespace v2 { class ChannelInvitation; }}}}
+namespace google {
+namespace protobuf {
+template <> void RepeatedPtrField< ::bgs::protocol::channel::v2::ChannelInvitation>::Clear();   // 0x00000001407245B0
+}  // namespace protobuf
+}  // namespace google
 
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void Reset();
-};
-
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;   // 0x00
-    int nCount;                 // 0x08
-    int nCapacity;
-    int nAllocated;
-};
-
-void sub_00000001407245B0(List_1407245B0* pList);   // 0x00000001407245B0
-
-struct Message_1411A7C40
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    List_1407245B0 tFirst;
-    List_1407245B0 tSecond;
-
-    void Clear();
-};
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x00000001411A7C40
-void Message_1411A7C40::Clear()
-{
-    for (int i = 0; i < tFirst.nCount; ++i)
-        tFirst.ppItems[i]->Reset();
-    tFirst.nCount = 0;
-    sub_00000001407245B0(&tSecond);
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void bgs::protocol::channel::v2::ChannelMembershipState::Clear() {
+  description_.Clear();
+  invitation_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -1,63 +1,54 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::connection::v1::ConnectionMeteringContentHandles::MergePartialFromCodedStream, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { class ContentHandle; }}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::ContentHandle* RepeatedPtrField< ::bgs::protocol::ContentHandle>::Add();   // 0x000000014127A510
+}  // namespace protobuf
+}  // namespace google
 
-class Message_141227110;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000141228100(::google::protobuf::io::CodedInputStream* input, Message_141227110* value);   // 0x0000000141228100
-class Sub_141279DB0_1;
-Sub_141279DB0_1* sub_000000014127A510(RepeatedPtrField_14015C740* pField);   // 0x000000014127A510
-// iblis: differs Sub_141279DB0_1 and Message_141227110 are one message: Add() makes what the reader reads
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x0000000141274E40 (its deleting destructor)
-class Object_141274E40 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_141227110* add_field1() { return reinterpret_cast<Message_141227110*>(sub_000000014127A510(&field1_)); }
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_141274E40();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::ContentHandle>(io::CodedInputStream* input_arg, ::bgs::protocol::ContentHandle* value);   // 0x0000000141228100
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    RepeatedPtrField_14015C740 field1_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141274F30
-bool Object_141274E40::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::connection::v1::ConnectionMeteringContentHandles::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.connection.v1.ConnectionMeteringContentHandles)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // repeated Message_141227110 field1 = 1;
+      // repeated .bgs.protocol.ContentHandle content_handle = 1;
       case 1: {
         if (tag == 10) {
-         parse_field1:
-          DO_(sub_0000000141228100(input, add_field1()));
+         parse_content_handle:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_content_handle()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(10)) goto parse_field1;
+        if (input->ExpectTag(10)) goto parse_content_handle;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -76,8 +67,10 @@ bool Object_141274E40::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.connection.v1.ConnectionMeteringContentHandles)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.connection.v1.ConnectionMeteringContentHandles)
   return false;
 #undef DO_
 }

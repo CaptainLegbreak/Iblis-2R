@@ -1,66 +1,41 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141273890 (sub_0000000141273890): the same code once relocations are masked.
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::New, as protoc wrote it in leaderboard_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v1/leaderboard_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace leaderboard {
+namespace v1 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GetRanksByPositionRangeRequest* GetRanksByPositionRangeRequest_default_instance_;   // 0x0000000141E0FA98
+}  // namespace client
+}  // namespace v1
+}  // namespace leaderboard
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  leaderboard_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  start_position_ = GOOGLE_ULONGLONG(0);
+  end_position_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_00000001417CFC88[];   // 0x00000001417CFC88
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+IBLIS_CTOR bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::GetRanksByPositionRangeRequest()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.leaderboard.v1.client.GetRanksByPositionRangeRequest)
+}
 
-// A protobuf message with one string field and two pointer fields.
-struct Msg_141273890
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pString;     // 0x18
-    void* p20;                        // 0x20
-    void* p28;                          // 0x28
-
-    Msg_141273890() : pVtbl(g_00000001417CFC88), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pString = pEmpty;
-        p20 = 0;
-        p28 = 0;
-    }
-};
-
-// Creates a new message with the default allocator.
 // 0x00000001411B1C10
-Msg_141273890* sub_00000001411B1C10()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_141273890), 0x10);
-    return pMemory ? new (pMemory) Msg_141273890() : 0;
+bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest* bgs::protocol::leaderboard::v1::client::GetRanksByPositionRangeRequest::New() const {
+  return new GetRanksByPositionRangeRequest;
 }

@@ -1,152 +1,110 @@
-// Clears the message: its strings and child messages when set, its presence bits and its unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::EmbedInfo::Clear, as protoc wrote it in embed_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/embed_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// embed_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::EmbedImage::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<EmbedImage*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
+  if (_has_bits_[0 / 32] & 7) {
+    ZR_(width_, height_);
+    if (has_url()) {
+      if (url_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        url_->clear();
+      }
     }
-};
+  }
 
-// static: LTCG proved its address is never taken, so stores and calls keep it cached in r8.
-static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownField_1412AA220
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
-struct UnknownFields_1412AA220
-{
-    UnknownField_1412AA220* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_1412AA220
-{
-    UnknownFields_1412AA220* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+// embed_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::Provider::Clear() {
+  if (has_name()) {
+    if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+      name_->clear();
     }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+// embed_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::EmbedHTML::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<EmbedHTML*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 7) {
+    ZR_(width_, height_);
+    if (has_content()) {
+      if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        content_->clear();
+      }
     }
-};
+  }
 
-struct ChildA_1412AA220
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1412AA220 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;           // 0x18
-    unsigned long long nValue;              // 0x20
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-    __forceinline void Clear()
-    {
-        if (aHasBits[0] & 7)
-        {
-            memset(&nValue, 0, sizeof(nValue));
-            if ((aHasBits[0] & 1) && pName != g_0000000141DEAF58)
-                pName->Clear();
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct ChildB_1412AA220
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1412AA220 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;           // 0x18
-
-    void Clear()
-    {
-        if ((aHasBits[0] & 1) && pName != g_0000000141DEAF58)
-            pName->Clear();
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_1412AA220
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_1412AA220 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;          // 0x18
-    ProtoString_1413B9650* pSecond;         // 0x20
-    ProtoString_1413B9650* pThird;          // 0x28
-    ChildA_1412AA220* pChildA;              // 0x30
-    ChildB_1412AA220* pChildB;              // 0x38
-    ProtoString_1413B9650* pFourth;         // 0x40
-    ChildA_1412AA220* pChildC;              // 0x48
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x00000001412AA220
-void Message_1412AA220::Clear()
-{
-    if (aHasBits[0] & 0x7F)
-    {
-        if (HasBit(0) && pFirst != g_0000000141DEAF58)
-            pFirst->Clear();
-        if (HasBit(1) && pSecond != g_0000000141DEAF58)
-            pSecond->Clear();
-        if (HasBit(2) && pThird != g_0000000141DEAF58)
-            pThird->Clear();
-        if (HasBit(3) && pChildA)
-            pChildA->Clear();
-        if (HasBit(4) && pChildB)
-            pChildB->Clear();
-        if (HasBit(5) && pFourth != g_0000000141DEAF58)
-            pFourth->Clear();
-        if (HasBit(6) && pChildC)
-            pChildC->Clear();
+void bgs::protocol::EmbedInfo::Clear() {
+  if (_has_bits_[0 / 32] & 127) {
+    if (has_title()) {
+      if (title_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        title_->clear();
+      }
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_type()) {
+      if (type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        type_->clear();
+      }
+    }
+    if (has_original_url()) {
+      if (original_url_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        original_url_->clear();
+      }
+    }
+    if (has_thumbnail()) {
+      if (thumbnail_ != NULL) thumbnail_->::bgs::protocol::EmbedImage::Clear();
+    }
+    if (has_provider()) {
+      if (provider_ != NULL) provider_->::bgs::protocol::Provider::Clear();
+    }
+    if (has_description()) {
+      if (description_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        description_->clear();
+      }
+    }
+    if (has_html()) {
+      if (html_ != NULL) html_->::bgs::protocol::EmbedHTML::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

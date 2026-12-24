@@ -1,60 +1,49 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::account::v1::RAFInfo::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static RAFInfo* RAFInfo_default_instance_;   // 0x0000000141E0F830
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::RAFInfo::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  raf_info_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417CBA20[];   // 0x00000001417CBA20
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_CTOR bgs::protocol::account::v1::RAFInfo::RAFInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.RAFInfo)
+}
 
-// A protobuf message with one string field.
-struct Msg_0000000141182E30
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pName;       // 0x18
+IBLIS_SHDTOR void bgs::protocol::account::v1::RAFInfo::SharedDtor() {
+  if (raf_info_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete raf_info_;
+  }
+  if (this != RAFInfo_default_instance_) {
+  }
+}
 
-    Msg_0000000141182E30() : pVtbl(g_00000001417CBA20), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pName = pEmpty;
-    }
-};
+IBLIS_DTOR bgs::protocol::account::v1::RAFInfo::~RAFInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.RAFInfo)
+  SharedDtor();
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
 // 0x0000000141182E30
-Msg_0000000141182E30* sub_0000000141182E30()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_0000000141182E30), 0x10);
-    return pMemory ? new (pMemory) Msg_0000000141182E30() : 0;
+bgs::protocol::account::v1::RAFInfo* bgs::protocol::account::v1::RAFInfo::New() const {
+  return new RAFInfo;
 }

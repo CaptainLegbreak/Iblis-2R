@@ -1,41 +1,55 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::New, as protoc wrote it in client_keybindings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "client_keybindings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static KeybindingsUpdated_KeybindingCommand* KeybindingsUpdated_KeybindingCommand_default_instance_;   // 0x0000000141DDCDE8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_000000014174DAD8[];   // 0x000000014174DAD8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  command_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  command_type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  old_value_ = 0u;
+  new_value_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with one 8-byte scalar and two string fields.
-struct Msg_0000000140738400
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pFirst;      // 0x18
-    ProtoString_1413B9650* pSecond;     // 0x20
-    long long nValue;                   // 0x28
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::KeybindingsUpdated_KeybindingCommand()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand)
+}
 
-    Msg_0000000140738400() : pVtbl(g_000000014174DAD8), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pFirst = pEmpty;
-        pSecond = pEmpty;
-        nValue = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::SharedDtor() {
+  if (command_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete command_name_;
+  }
+  if (command_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete command_type_;
+  }
+  if (this != KeybindingsUpdated_KeybindingCommand_default_instance_) {
+  }
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::~KeybindingsUpdated_KeybindingCommand() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.KeybindingsUpdated.KeybindingCommand)
+  SharedDtor();
+}
+
 // 0x0000000140738400
-Msg_0000000140738400* sub_0000000140738400()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_0000000140738400), 0x10);
-    return pMemory ? new (pMemory) Msg_0000000140738400() : 0;
+Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand* Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::New() const {
+  return new KeybindingsUpdated_KeybindingCommand;
 }

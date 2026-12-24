@@ -1,39 +1,46 @@
-#include "D2R/Allocator.h"
-// Creates an empty message (a string field set to the shared empty string and one bool) from the default allocator.
-#include <cstring>
+// Blizzard::Telemetry::LogMessageOptions::New, as protoc wrote it in telemetry_extensions.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "telemetry_extensions.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417585E0[];   // 0x00000001417585E0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static LogMessageOptions* LogMessageOptions_default_instance_;   // 0x0000000141DEA148
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct Message_14081A840
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;           // 0x18
-    bool bFlag;                             // 0x20
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::LogMessageOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  grok_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  is_json_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-inline Message_14081A840* Construct(void* pMemory)
-{
-    Message_14081A840* pMessage = static_cast<Message_14081A840*>(pMemory);
-    pMessage->pVtbl = g_00000001417585E0;
-    pMessage->pMetadata = nullptr;
-    sub_0000000140713320();
-    ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-    pMessage->nCachedSize = 0;
-    pMessage->pName = pEmpty;
-    pMessage->bFlag = false;
-    memset(&pMessage->nHasBits, 0, sizeof(pMessage->nHasBits));
-    return pMessage;
+IBLIS_CTOR Blizzard::Telemetry::LogMessageOptions::LogMessageOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.LogMessageOptions)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::LogMessageOptions::SharedDtor() {
+  if (grok_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete grok_;
+  }
+  if (this != LogMessageOptions_default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::LogMessageOptions::~LogMessageOptions() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.LogMessageOptions)
+  SharedDtor();
 }
 
 // 0x000000014081A840
-Message_14081A840* sub_000000014081A840()
-{
-    void* pMemory = GetAllocator()->Allocate(0x28, 0x10);
-    return pMemory ? Construct(pMemory) : nullptr;
+Blizzard::Telemetry::LogMessageOptions* Blizzard::Telemetry::LogMessageOptions::New() const {
+  return new LogMessageOptions;
 }

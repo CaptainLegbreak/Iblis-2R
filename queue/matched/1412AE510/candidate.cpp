@@ -1,58 +1,46 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::presence::v1::SubscribeNotification::New, as protoc wrote it in presence_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/presence_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace presence {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SubscribeNotification* SubscribeNotification_default_instance_;   // 0x0000000141E104C8
+}  // namespace v1
+}  // namespace presence
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::presence::v1::SubscribeNotification::SharedCtor() {
+  _cached_size_ = 0;
+  subscriber_id_ = NULL;
+  subscriber_program_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F2AE0[];   // 0x00000001417F2AE0
+IBLIS_CTOR bgs::protocol::presence::v1::SubscribeNotification::SubscribeNotification()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.presence.v1.SubscribeNotification)
+}
 
-struct Object_1412AE510
-{
-    const void* pVtbl;                  // 0x00
-    void* p08;                          // 0x08
-    void* p10;                          // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    int n30;                            // 0x30
-    int n38 alignas(8);                 // 0x38
+IBLIS_SHDTOR void bgs::protocol::presence::v1::SubscribeNotification::SharedDtor() {
+  if (this != SubscribeNotification_default_instance_) {
+    delete subscriber_id_;
+  }
+}
 
-    Object_1412AE510() : pVtbl(g_00000001417F2AE0), p08(0)
-    {
-        p20 = 0;
-        p28 = 0;
-        n30 = 0;
-        p10 = 0;
-        p18 = 0;
-        n38 = 0;
-    }
-};
+IBLIS_DTOR bgs::protocol::presence::v1::SubscribeNotification::~SubscribeNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.SubscribeNotification)
+  SharedDtor();
+}
 
-// Creates the object in memory from the default allocator.
 // 0x00000001412AE510
-Object_1412AE510* sub_00000001412AE510()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Object_1412AE510), 0x10);
-    return pMemory ? new (pMemory) Object_1412AE510() : 0;
+bgs::protocol::presence::v1::SubscribeNotification* bgs::protocol::presence::v1::SubscribeNotification::New() const {
+  return new SubscribeNotification;
 }

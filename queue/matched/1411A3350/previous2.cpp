@@ -1,0 +1,68 @@
+#include <intrin.h>
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+inline IAllocator* GetAllocator()
+{
+    IAllocator* pAllocator = g_pAllocator;
+    if (!pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        pAllocator = (IAllocator*)&g_DefaultAllocator;
+        g_pAllocator = pAllocator;
+    }
+    return pAllocator;
+}
+struct ProtoString_1413B9650;
+ProtoString_1413B9650* sub_0000000140713320(); // 0x0000000140713320
+// iblis: differs verified initializer returns the default pointer; this caller discards it.
+extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
+extern const char g_00000001417CEE00[]; // 0x00000001417CEE00
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+struct UnknownFieldSet_1411A3350
+{
+    void* pFields;
+    UnknownFieldSet_1411A3350() : pFields(nullptr) {}
+};
+struct Repeated_1411A3350
+{
+    void* pElements;
+    int n08;
+    int n0C;
+    int n10;
+    Repeated_1411A3350() : pElements(0), n08(0), n0C(0), n10(0) {}
+};
+struct Message_1411A3350
+{
+    const void* pVtbl;
+    UnknownFieldSet_1411A3350 tUnknownFields;
+    unsigned int aHasBits[1];
+    int nCachedSize;
+    ProtoString_1413B9650* p18;
+    Repeated_1411A3350 tRepeated20;
+    Message_1411A3350() : pVtbl(g_00000001417CEE00) { SharedCtor(); }
+    void SharedCtor()
+    {
+        sub_0000000140713320();
+        _ReadWriteBarrier();
+        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p18 = pEmpty;
+    }
+    static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+};
+// 0x00000001411A3350
+Message_1411A3350* sub_00000001411A3350() { return new Message_1411A3350; }

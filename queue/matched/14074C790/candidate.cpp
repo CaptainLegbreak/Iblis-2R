@@ -1,37 +1,49 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::New, as protoc wrote it in settings_game_global_creation.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "settings_game_global_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GlobalGameCreationSettings* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417501F8[];   // 0x00000001417501F8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  item_drop_spacing_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with one string field.
-struct Msg_000000014074C790
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pName;       // 0x18
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::GlobalGameCreationSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+}
 
-    Msg_000000014074C790() : pVtbl(g_00000001417501F8), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pName = pEmpty;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedDtor() {
+  if (item_drop_spacing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete item_drop_spacing_;
+  }
+  if (this != GlobalGameCreationSettings_default_instance_) {
+  }
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::~GlobalGameCreationSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+  SharedDtor();
+}
+
 // 0x000000014074C790
-Msg_000000014074C790* sub_000000014074C790()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_000000014074C790), 0x10);
-    return pMemory ? new (pMemory) Msg_000000014074C790() : 0;
+Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::New() const {
+  return new GlobalGameCreationSettings;
 }

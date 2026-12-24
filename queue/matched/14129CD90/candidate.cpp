@@ -1,63 +1,46 @@
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v1::MemberState::New, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The inlined operator new: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static MemberState* MemberState_default_instance_;   // 0x0000000141E10430
+}  // namespace v1
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v1::MemberState::SharedCtor() {
+  _cached_size_ = 0;
+  privileges_ = GOOGLE_ULONGLONG(0);
+  info_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417F0010[];   // 0x00000001417F0010
+IBLIS_CTOR bgs::protocol::channel::v1::MemberState::MemberState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v1.MemberState)
+}
 
-struct Object_14129CD90
-{
-    void** pVtbl;                           // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    int n28;                                // 0x28
-    void* p30;                              // 0x30
-    void* p38;                              // 0x38
-    void* p40;                              // 0x40 (left as allocated)
-    void* p48;                              // 0x48
-    void* p50;                              // 0x50
+IBLIS_SHDTOR void bgs::protocol::channel::v1::MemberState::SharedDtor() {
+  if (this != MemberState_default_instance_) {
+    delete info_;
+  }
+}
 
-    Object_14129CD90()
-    {
-        pVtbl = g_00000001417F0010;
-        p08 = nullptr;
-        p18 = nullptr;
-        p20 = nullptr;
-        n28 = 0;
-        p30 = nullptr;
-        p38 = nullptr;
-        p10 = nullptr;
-        p48 = nullptr;
-        p50 = nullptr;
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v1::MemberState::~MemberState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v1.MemberState)
+  SharedDtor();
+}
 
-// Allocates and constructs the object on the default allocator.
 // 0x000000014129CD90
-Object_14129CD90* sub_000000014129CD90()
-{
-    void* pMemory = GetAllocator()->Alloc(sizeof(Object_14129CD90), 0x10);
-    return new (pMemory) Object_14129CD90;
+bgs::protocol::channel::v1::MemberState* bgs::protocol::channel::v1::MemberState::New() const {
+  return new MemberState;
 }

@@ -1,66 +1,31 @@
-typedef unsigned long long size_t;
+// bgs::protocol::channel::v2::ChannelStateOptions::New, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/server/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// The default allocator, set up on first use.
-inline IAllocator* GetAllocator()
-{
-	if (!g_pAllocator)
-	{
-		g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-		g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-	}
-	return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::channel::v2::ChannelStateOptions::SharedCtor() {
+  _cached_size_ = 0;
+  privacy_level_ = 1;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F4EA0[];   // 0x00000001417F4EA0
+IBLIS_CTOR bgs::protocol::channel::v2::ChannelStateOptions::ChannelStateOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.ChannelStateOptions)
+}
 
-struct ObjectStrc_1412BADD0
-{
-	const void* pVtbl;                     // +0x00
-	void* pUnk08;                          // +0x08
-	void* pUnk10;                          // +0x10
-	void* pUnk18;                          // +0x18
-	void* pUnk20;                          // +0x20
-	int nUnk28;                            // +0x28
-	unsigned char pad2C[0x4];
-	volatile int nUnk30;                            // +0x30
-	unsigned char pad34[0x4];
+IBLIS_SHDTOR void bgs::protocol::channel::v2::ChannelStateOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-	ObjectStrc_1412BADD0()
-	{
-		pVtbl = (char*)g_00000001417F4EA0;
-		pUnk08 = nullptr;
-		pUnk18 = nullptr;
-		pUnk20 = nullptr;
-		nUnk28 = 0;
-		pUnk10 = nullptr;
-		nUnk30 = 0x1;
-	}
+IBLIS_DTOR bgs::protocol::channel::v2::ChannelStateOptions::~ChannelStateOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.ChannelStateOptions)
+  SharedDtor();
+}
 
-	static void* operator new(size_t nSize) noexcept
-	{
-		return GetAllocator()->Allocate(nSize, 16);
-	}
-};
-
-// Allocates and constructs the object; its constructor is inlined.
 // 0x00000001412BADD0
-ObjectStrc_1412BADD0* sub_00000001412BADD0()
-{
-	return new ObjectStrc_1412BADD0();
+bgs::protocol::channel::v2::ChannelStateOptions* bgs::protocol::channel::v2::ChannelStateOptions::New() const {
+  return new ChannelStateOptions;
 }

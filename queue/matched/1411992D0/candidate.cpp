@@ -1,34 +1,38 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::AttributeFilter::MergePartialFromCodedStream, as protoc wrote it in attribute_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { class Attribute; }}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::Attribute* RepeatedPtrField< ::bgs::protocol::Attribute>::Add();   // 0x000000014111FB90
+}  // namespace protobuf
+}  // namespace google
 
-class Message_141198C10;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct Array_140A692E0
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000141199900(::google::protobuf::io::CodedInputStream* input, Message_141198C10* value);   // 0x0000000141199900
-struct Message_140C31730;
-Message_140C31730* sub_000000014111FB90(Array_140A692E0* pField);   // 0x000000014111FB90
+#include "bgs/low/pb/client/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-enum Object_1411991D0_Field1 {
-  Object_1411991D0_Field1_0 = 0,
-  Object_1411991D0_Field1_1 = 1,
-  Object_1411991D0_Field1_2 = 2,
-  Object_1411991D0_Field1_3 = 3
-};
+namespace google {
+namespace protobuf {
+namespace internal {
 
-inline bool Object_1411991D0_Field1_IsValid(int value) {
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::Attribute>(io::CodedInputStream* input_arg, ::bgs::protocol::Attribute* value);   // 0x0000000141199900
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+// the enum checks, inlined here by link-time code generation
+namespace bgs {
+namespace protocol {
+__forceinline bool AttributeFilter_Operation_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -39,71 +43,49 @@ inline bool Object_1411991D0_Field1_IsValid(int value) {
       return false;
   }
 }
-
-// the message whose vtable at slot 0 has 0x00000001411991D0 (its deleting destructor)
-class Object_1411991D0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline void set_field1(Object_1411991D0_Field1 value) {
-      assert(Object_1411991D0_Field1_IsValid(value));
-      set_has_field1();
-      field1_ = value;
-    }
-    inline Message_141198C10* add_field2() { return ((Message_141198C10*)sub_000000014111FB90(&field2_)); }
-
-    Object_1411991D0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Array_140A692E0 field2_;
-    Object_1411991D0_Field1 field1_;
-};
+}
+}
 
 // 0x00000001411992D0
-bool Object_1411991D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::AttributeFilter::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.AttributeFilter)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional enum Object_1411991D0_Field1 field1 = 1;
+      // required .bgs.protocol.AttributeFilter.Operation op = 1;
       case 1: {
         if (tag == 8) {
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_1411991D0_Field1_IsValid(value)) {
-            set_field1(static_cast< Object_1411991D0_Field1 >(value));
+          if (::bgs::protocol::AttributeFilter_Operation_IsValid(value)) {
+            set_op(static_cast< ::bgs::protocol::AttributeFilter_Operation >(value));
           } else {
             mutable_unknown_fields()->AddVarint(1, value);
           }
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_attribute;
         break;
       }
 
-      // repeated Message_141198C10 field2 = 2;
+      // repeated .bgs.protocol.Attribute attribute = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000141199900(input, add_field2()));
+         parse_attribute:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_attribute()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_attribute;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -122,8 +104,10 @@ bool Object_1411991D0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.AttributeFilter)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.AttributeFilter)
   return false;
 #undef DO_
 }

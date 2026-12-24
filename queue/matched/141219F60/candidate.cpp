@@ -1,93 +1,81 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::account::v1::GameAccountNotification::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace account { namespace v1 { class GameAccountList; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::account::v1::GameAccountList* RepeatedPtrField< ::bgs::protocol::account::v1::GameAccountList>::Add();   // 0x0000000141191D20
+}  // namespace protobuf
+}  // namespace google
 
-class Message_141190A30;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_141191D20
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000141190A30(::google::protobuf::io::CodedInputStream* input, Message_141190A30* value);   // 0x0000000141190A30
-struct Message_141191D20;
-Message_141191D20* sub_0000000141191D20(RepeatedPtrField_141191D20* pField);   // 0x0000000141191D20
-class Message_141178960;
-bool sub_000000014118EC70(::google::protobuf::io::CodedInputStream* input, Message_141178960* value);   // 0x000000014118EC70
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x0000000141219DB0 (its deleting destructor)
-class Object_141219DB0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_141190A30* add_field1() { return ((Message_141190A30*)sub_0000000141191D20(&field1_)); }
-    Message_141178960* mutable_field3();   // 0x000000014120B500
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_141219DB0();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::GameAccountList>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::GameAccountList* value);   // 0x0000000141190A30
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::AccountFieldTags>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::AccountFieldTags* value);   // 0x000000014118EC70
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    RepeatedPtrField_141191D20 field1_;
-    ::google::protobuf::uint64 field2_;
-    Message_141178960* field3_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141219F60
-bool Object_141219DB0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::GameAccountNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.GameAccountNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // repeated Message_141190A30 field1 = 1;
+      // repeated .bgs.protocol.account.v1.GameAccountList game_accounts = 1;
       case 1: {
         if (tag == 10) {
-         parse_field1:
-          DO_(sub_0000000141190A30(input, add_field1()));
+         parse_game_accounts:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_game_accounts()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(10)) goto parse_field1;
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(10)) goto parse_game_accounts;
+        if (input->ExpectTag(16)) goto parse_subscriber_id;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 subscriber_id = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_subscriber_id:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &subscriber_id_)));
+          set_has_subscriber_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_account_tags;
         break;
       }
 
-      // optional Message_141178960 field3 = 3;
+      // optional .bgs.protocol.account.v1.AccountFieldTags account_tags = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_000000014118EC70(input, mutable_field3()));
+         parse_account_tags:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_account_tags()));
         } else {
           goto handle_unusual;
         }
@@ -109,8 +97,10 @@ bool Object_141219DB0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.GameAccountNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.GameAccountNotification)
   return false;
 #undef DO_
 }

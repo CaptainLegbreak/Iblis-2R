@@ -1,93 +1,81 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::notification::v1::Subscription::MergePartialFromCodedStream, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace notification { namespace v1 { class Target; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::notification::v1::Target* RepeatedPtrField< ::bgs::protocol::notification::v1::Target>::Add();   // 0x0000000141255E60
+}  // namespace protobuf
+}  // namespace google
 
-class Message_141253550;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_141255E60
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_0000000141252240(::google::protobuf::io::CodedInputStream* input, Message_141253550* value);   // 0x0000000141252240
-struct Message_141255E60;
-Message_141255E60* sub_0000000141255E60(RepeatedPtrField_141255E60* pField);   // 0x0000000141255E60
-class Message_1411C22D0;
-bool sub_00000001411C22D0(::google::protobuf::io::CodedInputStream* input, Message_1411C22D0* value);   // 0x00000001411C22D0
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x0000000141254180 (its deleting destructor)
-class Object_141254180 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_141253550* add_field1() { return ((Message_141253550*)sub_0000000141255E60(&field1_)); }
-    Message_1411C22D0* mutable_field2();   // 0x00000001412524A0
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_141254180();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::notification::v1::Target>(io::CodedInputStream* input_arg, ::bgs::protocol::notification::v1::Target* value);   // 0x0000000141252240
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::Identity>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::Identity* value);   // 0x00000001411C22D0
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    RepeatedPtrField_141255E60 field1_;
-    Message_1411C22D0* field2_;
-    bool field3_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141254360
-bool Object_141254180::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::notification::v1::Subscription::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.notification.v1.Subscription)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // repeated Message_141253550 field1 = 1;
+      // repeated .bgs.protocol.notification.v1.Target target = 1;
       case 1: {
         if (tag == 10) {
-         parse_field1:
-          DO_(sub_0000000141252240(input, add_field1()));
+         parse_target:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_target()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(10)) goto parse_field1;
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(10)) goto parse_target;
+        if (input->ExpectTag(18)) goto parse_subscriber;
         break;
       }
 
-      // optional Message_1411C22D0 field2 = 2;
+      // optional .bgs.protocol.account.v1.Identity subscriber = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_00000001411C22D0(input, mutable_field2()));
+         parse_subscriber:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_subscriber()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_delivery_required;
         break;
       }
 
-      // optional bool field3 = 3;
+      // optional bool delivery_required = 3 [deprecated = true];
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_delivery_required:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &delivery_required_)));
+          set_has_delivery_required();
         } else {
           goto handle_unusual;
         }
@@ -109,8 +97,10 @@ bool Object_141254180::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.notification.v1.Subscription)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.notification.v1.Subscription)
   return false;
 #undef DO_
 }

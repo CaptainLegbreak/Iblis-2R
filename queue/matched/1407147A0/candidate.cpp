@@ -1,41 +1,51 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::New, as protoc wrote it in client_game_closed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "client_game_closed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GameClientClosed_ClosingContext* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417491C0[];   // 0x00000001417491C0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  closed_at_ = GOOGLE_ULONGLONG(0);
+  duration_open_ms_ = GOOGLE_ULONGLONG(0);
+  location_closed_from_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A protobuf message with one string and two cleared pointers.
-struct Msg_1407147A0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    ProtoString_1413B9650* pText;       // 0x28
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::GameClientClosed_ClosingContext()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext)
+}
 
-    Msg_1407147A0() : pVtbl(g_00000001417491C0), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        pText = pEmpty;
-        p18 = 0;
-        p20 = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::SharedDtor() {
+  if (location_closed_from_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete location_closed_from_;
+  }
+  if (this != GameClientClosed_ClosingContext_default_instance_) {
+  }
+}
 
-// Creates a new message with the default allocator; null when the allocation fails.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::~GameClientClosed_ClosingContext() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext)
+  SharedDtor();
+}
+
 // 0x00000001407147A0
-Msg_1407147A0* sub_00000001407147A0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_1407147A0), 0x10);
-    return pMemory ? new (pMemory) Msg_1407147A0() : 0;
+Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::New() const {
+  return new GameClientClosed_ClosingContext;
 }

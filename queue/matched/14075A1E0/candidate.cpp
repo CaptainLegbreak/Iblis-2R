@@ -1,96 +1,83 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// Blizzard::Telemetry::Fenway::Client::SkillState::MergePartialFromCodedStream, as protoc wrote it in common_skill_state.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { class Skill; }}}}
+namespace google {
+namespace protobuf {
+template <> ::Blizzard::Telemetry::Fenway::Client::Skill* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::Skill>::Add();   // 0x000000014075ADA0
+}  // namespace protobuf
+}  // namespace google
 
-class Message_140759840;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14075ADA0
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_000000014075AA30(::google::protobuf::io::CodedInputStream* input, Message_140759840* value);   // 0x000000014075AA30
-struct Message_14075ADA0;
-Message_14075ADA0* sub_000000014075ADA0(RepeatedPtrField_14075ADA0* pField);   // 0x000000014075ADA0
+#include "common_skill_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x000000014075A040 (its deleting destructor)
-class Object_14075A040 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline Message_140759840* add_field3() { return ((Message_140759840*)sub_000000014075ADA0(&field3_)); }
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_14075A040();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::Skill>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::Skill* value);   // 0x000000014075AA30
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    ::google::protobuf::uint64 field2_;
-    RepeatedPtrField_14075ADA0 field3_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x000000014075A1E0
-bool Object_14075A040::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool Blizzard::Telemetry::Fenway::Client::SkillState::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.SkillState)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 field1 = 1;
+      // optional uint64 skill_points_used = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &skill_points_used_)));
+          set_has_skill_points_used();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_skill_points_available;
         break;
       }
 
-      // optional uint64 field2 = 2;
+      // optional uint64 skill_points_available = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_skill_points_available:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &skill_points_available_)));
+          set_has_skill_points_available();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_skills;
         break;
       }
 
-      // repeated Message_140759840 field3 = 3;
+      // repeated .Blizzard.Telemetry.Fenway.Client.Skill skills = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_000000014075AA30(input, add_field3()));
+         parse_skills:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_skills()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_skills;
         if (input->ExpectAtEnd()) goto success;
         break;
       }
@@ -109,8 +96,10 @@ bool Object_14075A040::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.SkillState)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.SkillState)
   return false;
 #undef DO_
 }

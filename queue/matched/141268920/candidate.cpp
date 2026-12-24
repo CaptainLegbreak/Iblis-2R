@@ -1,67 +1,34 @@
-typedef unsigned long long size_t;
+// bgs::protocol::config::RPCMeterConfig::New, as protoc wrote it in rpc_config.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_config.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// The default allocator, set up on first use.
-inline IAllocator* GetAllocator()
-{
-	if (!g_pAllocator)
-	{
-		g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-		g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-	}
-	return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::config::RPCMeterConfig::SharedCtor() {
+  _cached_size_ = 0;
+  income_per_second_ = 1u;
+  initial_balance_ = 0u;
+  cap_balance_ = 0u;
+  startup_period_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E9970[];   // 0x00000001417E9970
+IBLIS_CTOR bgs::protocol::config::RPCMeterConfig::RPCMeterConfig()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.config.RPCMeterConfig)
+}
 
-struct ObjectStrc_141268920
-{
-	const void* pVtbl;                     // +0x00
-	void* pUnk08;                          // +0x08
-	void* pUnk10;                          // +0x10
-	void* pUnk18;                          // +0x18
-	void* pUnk20;                          // +0x20
-	int nUnk28;                            // +0x28
-	unsigned char pad2C[0x4];
-	volatile unsigned long long nUnk30;             // +0x30
-	void* pUnk38;                          // +0x38
+IBLIS_SHDTOR void bgs::protocol::config::RPCMeterConfig::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-	ObjectStrc_141268920()
-	{
-		pVtbl = (char*)g_00000001417E9970;
-		pUnk08 = nullptr;
-		pUnk18 = nullptr;
-		pUnk20 = nullptr;
-		nUnk28 = 0;
-		pUnk10 = nullptr;
-		nUnk30 = 0x1ull;
-		pUnk38 = nullptr;
-	}
+IBLIS_DTOR bgs::protocol::config::RPCMeterConfig::~RPCMeterConfig() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.config.RPCMeterConfig)
+  SharedDtor();
+}
 
-	static void* operator new(size_t nSize) noexcept
-	{
-		return GetAllocator()->Allocate(nSize, 16);
-	}
-};
-
-// Allocates and constructs the object; its constructor is inlined.
 // 0x0000000141268920
-ObjectStrc_141268920* sub_0000000141268920()
-{
-	return new ObjectStrc_141268920();
+bgs::protocol::config::RPCMeterConfig* bgs::protocol::config::RPCMeterConfig::New() const {
+  return new RPCMeterConfig;
 }

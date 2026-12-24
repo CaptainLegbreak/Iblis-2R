@@ -1,0 +1,93 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001417CB6D8[];   // 0x00000001417CB6D8
+struct ProtoString_1413B9650;
+// the shared empty string
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+// GetEmptyString(): makes sure the shared empty string exists.
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+
+struct UnknownFieldSet_14118B680
+{
+    void* pFields;
+    UnknownFieldSet_14118B680() : pFields(nullptr) {}
+};
+
+// A generated protobuf (2.x) message, 0x68 bytes.
+struct Message_14118B680
+{
+    const void* pVtbl;                         // 0x00
+    UnknownFieldSet_14118B680 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x10
+    int nCachedSize;                           // 0x14
+    ProtoString_1413B9650* p18;
+    ProtoString_1413B9650* p20;
+    ProtoString_1413B9650* p28;
+    ProtoString_1413B9650* p30;
+    ProtoString_1413B9650* p38;
+    ProtoString_1413B9650* p40;
+    ProtoString_1413B9650* p48;
+    void* n50;
+    unsigned int n58;
+    unsigned short n5C;
+    unsigned char pad5E[0x2];
+    void* n60;
+
+    Message_14118B680()
+        : pVtbl(g_00000001417CB6D8)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        sub_0000000140713320();
+        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p18 = pEmpty;
+        p20 = pEmpty;
+        p28 = pEmpty;
+        p30 = pEmpty;
+        p38 = pEmpty;
+        p40 = pEmpty;
+        p48 = pEmpty;
+        n50 = 0;
+        n58 = 0;
+        n5C = 0;
+        n60 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+// New(): a fresh default message.
+// 0x000000014118B680
+Message_14118B680* sub_000000014118B680()
+{
+    return new Message_14118B680;
+}

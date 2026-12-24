@@ -1,179 +1,67 @@
-// Clears the message: its child messages when set, its repeated field, its presence bits and its unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::Clear, as protoc wrote it in game_quest_reward_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#define IBLIS_LOCAL
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// game_quest_reward_update.pb.cc, inlined here by link-time code generation
+__forceinline void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<QuestRewardUpdate_QuestRewardDetails*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField_140D79A20
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_140D79A20
-{
-    UnknownField_140D79A20* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_140D79A20
-{
-    UnknownFields_140D79A20* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+  if (_has_bits_[0 / 32] & 31) {
+    ZR_(quest_id_, duration_owned_ms_);
+    if (has_quest_name()) {
+      if (quest_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        quest_name_->clear();
+      }
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+    if (has_quest_reward()) {
+      if (quest_reward_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        quest_reward_->clear();
+      }
     }
-};
+  }
 
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;   // 0x00
-    int nCount;                 // 0x08
-    int nAllocated;             // 0x0C
-    int nTotal;                 // 0x10
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Message_140748E70
-{
-    void Clear();   // 0x0000000140748E70
-};
-
-struct Message_14075C670
-{
-    void Clear();   // 0x000000014075C670
-};
-
-struct Message_14075A140
-{
-    void Clear();   // 0x000000014075A140
-};
-
-struct Message_14073D910
-{
-    void Clear();   // 0x000000014073D910
-};
-
-struct Message_14073F9D0
-{
-    void Clear();   // 0x000000014073F9D0
-};
-
-struct Child_140D79A20
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_140D79A20 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;          // 0x18
-    ProtoString_1413B9650* pSecond;         // 0x20
-    unsigned long long nThird;              // 0x28
-    unsigned long long nFourth;             // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0x1F)
-        {
-            auto* pEmpty = g_0000000141DEAF58;
-            memset(&nThird, 0, reinterpret_cast<char*>(&nFourth) - reinterpret_cast<char*>(&nThird) + sizeof(nFourth));
-            if (HasBit(1) && pFirst != pEmpty)
-                pFirst->Clear();
-            if (HasBit(2) && pSecond != pEmpty)
-                pSecond->Clear();
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_140D79A20
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_140D79A20 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Message_140748E70* pFirst;              // 0x18
-    Child_140D79A20* pSecond;               // 0x20
-    List_1407245B0 tList;                   // 0x28
-    Message_14075C670* pFourth;             // 0x40
-    Message_14075A140* pFifth;              // 0x48
-    Message_14073D910* pSixth;              // 0x50
-    Message_14073F9D0* pSeventh;            // 0x58
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000140D79A20
-void Message_140D79A20::Clear()
-{
-    if (aHasBits[0] & 0x7B)
-    {
-        if (HasBit(0) && pFirst)
-            pFirst->Clear();
-        if (HasBit(1) && pSecond)
-            pSecond->Clear();
-        if (HasBit(3) && pFourth)
-            pFourth->Clear();
-        if (HasBit(4) && pFifth)
-            pFifth->Clear();
-        if (HasBit(5) && pSixth)
-            pSixth->Clear();
-        if (HasBit(6) && pSeventh)
-            pSeventh->Clear();
+void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::Clear() {
+  if (_has_bits_[0 / 32] & 123) {
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
     }
-    sub_00000001407245B0(&tList);
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_quest_reward_details()) {
+      if (quest_reward_details_ != NULL) quest_reward_details_->::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::Clear();
+    }
+    if (has_inventory_state()) {
+      if (inventory_state_ != NULL) inventory_state_->::Blizzard::Telemetry::Fenway::Client::InventoryState::Clear();
+    }
+    if (has_skill_state()) {
+      if (skill_state_ != NULL) skill_state_->::Blizzard::Telemetry::Fenway::Client::SkillState::Clear();
+    }
+    if (has_character_details()) {
+      if (character_details_ != NULL) character_details_->::Blizzard::Telemetry::Fenway::Client::CharacterDetails::Clear();
+    }
+    if (has_game_context()) {
+      if (game_context_ != NULL) game_context_->::Blizzard::Telemetry::Fenway::Client::GameContext::Clear();
+    }
+  }
+  stats_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

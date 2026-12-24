@@ -1,57 +1,40 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::New, as protoc wrote it in item_chronicle_added.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "item_chronicle_added.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174CF38[];   // 0x000000014174CF38
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ItemChronicleAdded* ItemChronicleAdded_default_instance_;   // 0x0000000141DDCDC8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_1407320E0
-{
-    void* pFields;
-    UnknownFieldSet_1407320E0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  user_data_ = NULL;
+  entry_id_ = 0u;
+  entry_type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  game_context_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_1407320E0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1407320E0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    void* n28;
-    unsigned int n30;
-    unsigned char pad34[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::ItemChronicleAdded()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded)
+}
 
-    Message_1407320E0()
-        : pVtbl(g_000000014174CF38)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n18 = 0;
-        n30 = 0;
-        n28 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-// New(): a fresh default message.
 // 0x00000001407320E0
-Message_1407320E0* sub_00000001407320E0()
-{
-    return new Message_1407320E0;
+Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded* Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::New() const {
+  return new ItemChronicleAdded;
 }

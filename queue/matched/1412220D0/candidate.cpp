@@ -1,53 +1,46 @@
-extern void* g_00000001417E0AC0[];   // 0x00000001417E0AC0
+// bgs::protocol::presence::v1::BatchUnsubscribeRequest::New, as protoc wrote it in presence_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/presence_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Allocates a message object from the default allocator and constructs it empty.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_14121FA30
-{
-    Object_14121FA30() : pVtbl(g_00000001417E0AC0), p08(0)
-    {
-        p20 = 0;
-        p28 = 0;
-        n30 = 0;
-        p10 = 0;
-        p18 = 0;
-        p38 = 0;
-    }
+namespace bgs {
+namespace protocol {
+namespace presence {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BatchUnsubscribeRequest* BatchUnsubscribeRequest_default_instance_;   // 0x0000000141E0FF70
+}  // namespace v1
+}  // namespace presence
+}  // namespace protocol
+}  // namespace bgs
 
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    int n30;                                // 0x30
-    void* p38;                              // 0x38
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+IBLIS_SHCTOR void bgs::protocol::presence::v1::BatchUnsubscribeRequest::SharedCtor() {
+  _cached_size_ = 0;
+  agent_id_ = NULL;
+  object_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::presence::v1::BatchUnsubscribeRequest::BatchUnsubscribeRequest()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.presence.v1.BatchUnsubscribeRequest)
+}
+
+IBLIS_SHDTOR void bgs::protocol::presence::v1::BatchUnsubscribeRequest::SharedDtor() {
+  if (this != BatchUnsubscribeRequest_default_instance_) {
+    delete agent_id_;
+  }
+}
+
+IBLIS_DTOR bgs::protocol::presence::v1::BatchUnsubscribeRequest::~BatchUnsubscribeRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.BatchUnsubscribeRequest)
+  SharedDtor();
+}
 
 // 0x00000001412220D0
-Object_14121FA30* sub_00000001412220D0()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x40, 0x10)) Object_14121FA30();
+bgs::protocol::presence::v1::BatchUnsubscribeRequest* bgs::protocol::presence::v1::BatchUnsubscribeRequest::New() const {
+  return new BatchUnsubscribeRequest;
 }

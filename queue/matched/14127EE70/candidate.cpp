@@ -1,127 +1,63 @@
-// Clears the message: its scalar block, nested inlined child messages, presence bits and unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::session::v2::client::BillingState::Clear, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// session_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::session::v2::client::BenefactorId::Clear() {
+  clear_type();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+// session_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::session::v2::client::BenefactorState::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<BenefactorState*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-struct UnknownField_14127EE70
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_14127EE70
-{
-    UnknownField_14127EE70* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_14127EE70
-{
-    UnknownFields_14127EE70* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+  if (_has_bits_[0 / 32] & 15) {
+    ZR_(registered_location_, igr_paid_);
+    if (has_benefactor_id()) {
+      if (benefactor_id_ != NULL) benefactor_id_->::bgs::protocol::session::v2::client::BenefactorId::Clear();
     }
+  }
 
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct Owner_141280C90;
-
-struct Owner_141280C90
-{
-    void Reset();   // 0x0000000141280C90
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_14127EE70 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-
-    void Clear()
-    {
-        this->Reset();
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Child_14127EE70
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_14127EE70 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Owner_141280C90* pGrandChild;      // 0x18
-    unsigned char aFlags20[3];              // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear()
-    {
-        if (aHasBits[0] & 0x0F)
-        {
-            memset(aFlags20, 0, sizeof(aFlags20));
-            if (HasBit(0) && pGrandChild)
-                pGrandChild->Clear();
-        }
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_14127EE70
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_14127EE70 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    Child_14127EE70* pChild;                // 0x18
-    unsigned int aValues20[4];              // 0x20
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x000000014127EE70
-void Message_14127EE70::Clear()
-{
-    if (aHasBits[0] & 0x7F)
-    {
-        memset(aValues20, 0, sizeof(aValues20));
-        if (HasBit(0) && pChild)
-            pChild->Clear();
+void bgs::protocol::session::v2::client::BillingState::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<BillingState*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 127) {
+    ZR_(billing_enabled_, expire_time_ms_);
+    if (has_benefactor()) {
+      if (benefactor_ != NULL) benefactor_->::bgs::protocol::session::v2::client::BenefactorState::Clear();
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

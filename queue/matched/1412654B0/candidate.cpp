@@ -1,53 +1,49 @@
-extern const char g_00000001417E9498[];   // 0x00000001417E9498
+// bgs::protocol::channel::v2::server::MemberStateChangedNotification::New, as protoc wrote it in channel_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/server/v2/channel_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Allocates a message object from the default allocator and constructs it empty.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Object_1412654B0
-{
-    Object_1412654B0() : pVtbl(g_00000001417E9498), p08(0)
-    {
-        p28 = 0;
-        p30 = 0;
-        n38 = 0;
-        p10 = 0;
-        p18 = 0;
-        p20 = 0;
-    }
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+namespace server {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static MemberStateChangedNotification* MemberStateChangedNotification_default_instance_;   // 0x0000000141E10210
+}  // namespace server
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-    int n38;                                // 0x38
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+IBLIS_SHCTOR void bgs::protocol::channel::v2::server::MemberStateChangedNotification::SharedCtor() {
+  _cached_size_ = 0;
+  agent_id_ = NULL;
+  channel_id_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::channel::v2::server::MemberStateChangedNotification::MemberStateChangedNotification()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.server.MemberStateChangedNotification)
+}
+
+IBLIS_SHDTOR void bgs::protocol::channel::v2::server::MemberStateChangedNotification::SharedDtor() {
+  if (this != MemberStateChangedNotification_default_instance_) {
+    delete agent_id_;
+    delete channel_id_;
+  }
+}
+
+IBLIS_DTOR bgs::protocol::channel::v2::server::MemberStateChangedNotification::~MemberStateChangedNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.server.MemberStateChangedNotification)
+  SharedDtor();
+}
 
 // 0x00000001412654B0
-Object_1412654B0* sub_00000001412654B0()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x40, 0x10)) Object_1412654B0();
+bgs::protocol::channel::v2::server::MemberStateChangedNotification* bgs::protocol::channel::v2::server::MemberStateChangedNotification::New() const {
+  return new MemberStateChangedNotification;
 }

@@ -1,56 +1,40 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::PlayerReport::New, as protoc wrote it in player_report.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "player_report.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174F9E8[];   // 0x000000014174F9E8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static PlayerReport* PlayerReport_default_instance_;   // 0x0000000141DDCE48
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140747A40
-{
-    void* pFields;
-    UnknownFieldSet_140747A40() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::PlayerReport::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  category_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  description_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  user_data_ = NULL;
+  character_details_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_140747A40
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140747A40 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    ProtoString_1413B9650* p20;
-    void* n28;
-    void* n30;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::PlayerReport::PlayerReport()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.PlayerReport)
+}
 
-    Message_140747A40()
-        : pVtbl(g_000000014174F9E8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p20 = pEmpty;
-        n28 = 0;
-        n30 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-// New(): a fresh default message.
 // 0x0000000140747A40
-Message_140747A40* sub_0000000140747A40()
-{
-    return new Message_140747A40;
+Blizzard::Telemetry::Fenway::Client::PlayerReport* Blizzard::Telemetry::Fenway::Client::PlayerReport::New() const {
+  return new PlayerReport;
 }

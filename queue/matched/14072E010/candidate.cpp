@@ -1,461 +1,170 @@
-typedef unsigned char uint8;
-typedef signed char int8;
-typedef unsigned int uint32;
+// Blizzard::Telemetry::Fenway::Client::BossKilled::MergePartialFromCodedStream, as protoc wrote it in game_boss_killed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#define IBLIS_KEPT_BossKilled_act_session_details
+#define IBLIS_KEPT_BossKilled_inventory_state
+#define IBLIS_KEPT_BossKilled_skill_state
+#define IBLIS_KEPT_BossKilled_character_details
+#define IBLIS_KEPT_BossKilled_game_context
+#define IBLIS_KEPT_BossKilled_user_data
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { class StatEntry; }}}}
+namespace google {
+namespace protobuf {
+template <> ::Blizzard::Telemetry::Fenway::Client::StatEntry* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::StatEntry>::Add();   // 0x0000000140725700
+}  // namespace protobuf
+}  // namespace google
 
-struct CodedInput_14122C5C0
-{
-    void* pUnk00;                           // 0x00
-    const uint8* pCur;                   // 0x08
-    const uint8* pEnd;               // 0x10
-    int nTotalBytesRead;                  // 0x18
-    int overflow_bytes_;                    // 0x1C
-    uint32 nLastTag;                       // 0x20
-    bool bLegitimateEnd;           // 0x24
-    bool aliasing_enabled_;                 // 0x25
-    int nCurrentLimit;                     // 0x28
-    int nBufferSizeAfterLimit;           // 0x2C
-    int total_bytes_limit_;                 // 0x30
-    int total_bytes_warning_threshold_;     // 0x34
-    int recursion_depth_;                   // 0x38
-    int recursion_limit_;                   // 0x3C
-};
+#include "game_boss_killed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef CodedInput_14122C5C0 CodedInputStream;
+namespace google {
+namespace protobuf {
+namespace internal {
 
-const uint8* ReadVarint32FromArray(const uint8* buffer, unsigned long long* value);                   // 0x0000000140A6AFF0
-bool sub_0000000140A6B230(void* input, unsigned long long* value);                        // 0x0000000140A6B230
-int sub_0000000140A6AE90(CodedInputStream* input, int byte_limit);                        // 0x0000000140A6AE90
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::StatEntry>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::StatEntry* value);   // 0x0000000140724790
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::InventoryState>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::InventoryState* value);   // 0x00000001407248B0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::SkillState>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::SkillState* value);   // 0x00000001407249D0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::CharacterDetails>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* value);   // 0x0000000140724AF0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::GameContext>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::GameContext* value);   // 0x0000000140724C10
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::Blizzard::Telemetry::Fenway::Client::UserData>(io::CodedInputStream* input_arg, ::Blizzard::Telemetry::Fenway::Client::UserData* value);   // 0x00000001407130C0
 
-// std::pair, std::make_pair and std::min as the STL has them (units here take no STL headers)
-template <class T1, class T2>
-struct Pair_14071CA30
-{
-    T1 first;
-    T2 second;
-    Pair_14071CA30(const T1& a, const T2& b) : first(a), second(b) {}
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
-template <class T1, class T2>
-inline Pair_14071CA30<T1, T2> MakePair_14071CA30(T1 a, T2 b)
-{
-    return Pair_14071CA30<T1, T2>(a, b);
-}
-
-template <class T>
-inline const T& Min_14071CA30(const T& a, const T& b)
-{
-    return (b < a) ? b : a;
-}
-
-static inline int BufferSize(CodedInputStream* input)
-{
-    return (int)(input->pEnd - input->pCur);
-}
-
-static inline void Advance(CodedInputStream* input, int amount)
-{
-    input->pCur += amount;
-}
-
-static inline bool ReadVarint64(CodedInputStream* input, unsigned long long* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return sub_0000000140A6B230(input, value);
-    }
-}
-
-static inline bool ReadVarint32Slow(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
-    return true;
-}
-
-static inline bool ReadVarint32SlowInto(CodedInputStream* input, uint32* value, unsigned long long* result)
-{
-    if (!sub_0000000140A6B230(input, result))
-        return false;
-    *value = (uint32)*result;
-    return true;
-}
-
-static inline bool ReadVarint32Fallback(CodedInputStream* input, uint32* value)
-{
-    // LTCG inlined this after the caller was optimised: the result comes back through a
-    // temporary, so the caller keeps its own copy in a register (not original form)
-    unsigned long long temp;
-    if (BufferSize(input) >= 10 ||
-        (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, &temp);
-        if (end == nullptr)
-            return false;
-        *value = (uint32)temp;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        uint32 temp32;
-        bool result = ReadVarint32SlowInto(input, &temp32, &temp);
-        *value = temp32;
-        return result;
-    }
-}
-
-static inline bool ReadVarint32(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32Fallback(input, value);
-    }
-}
-
-static inline bool IncrementRecursionDepth(CodedInputStream* input)
-{
-    ++input->recursion_depth_;
-    return input->recursion_depth_ <= input->recursion_limit_;
-}
-
-static inline void DecrementRecursionDepth(CodedInputStream* input)
-{
-    if (input->recursion_depth_ > 0)
-        --input->recursion_depth_;
-}
-
-static inline bool ConsumedEntireMessage(CodedInputStream* input)
-{
-    return input->bLegitimateEnd;
-}
-
-static inline void RecomputeBufferLimits(CodedInputStream* input)
-{
-    input->pEnd += input->nBufferSizeAfterLimit;
-    int closest_limit = Min_14071CA30(input->nCurrentLimit, input->total_bytes_limit_);
-    if (closest_limit < input->nTotalBytesRead)
-    {
-        input->nBufferSizeAfterLimit = input->nTotalBytesRead - closest_limit;
-        input->pEnd -= input->nBufferSizeAfterLimit;
-    }
-    else
-    {
-        input->nBufferSizeAfterLimit = 0;
-    }
-}
-
-static inline void PopLimit(CodedInputStream* input, int limit)
-{
-    input->nCurrentLimit = limit;
-    RecomputeBufferLimits(input);
-    input->bLegitimateEnd = false;
-}
-
-unsigned int sub_0000000140A6B080(CodedInput_14122C5C0* pInput);   // 0x0000000140A6B080
-bool sub_0000000140A6C870(void* p1, unsigned int n2, void* p3);   // 0x0000000140A6C870
-// iblis: differs WireFormat::SkipField returns bool; the caller tests it
-
-static inline Pair_14071CA30<uint32, bool> ReadTagWithCutoff(CodedInputStream* input, uint32 cutoff)
-{
-    if (input->pCur < input->pEnd)
-    {
-        if (static_cast<int8>(input->pCur[0]) > 0)
-        {
-            const uint32 kMax1ByteVarint = 0x7f;
-            uint32 tag = input->nLastTag = input->pCur[0];
-            Advance(input, 1);
-            return MakePair_14071CA30(tag, cutoff >= kMax1ByteVarint || tag <= cutoff);
-        }
-    }
-    input->nLastTag = sub_0000000140A6B080(input);
-    return MakePair_14071CA30(input->nLastTag, static_cast<uint32>(input->nLastTag - 1) < cutoff);
-}
-
-static inline bool ExpectAtEnd(CodedInputStream* input)
-{
-    if (input->pCur == input->pEnd &&
-        ((input->nBufferSizeAfterLimit != 0) ||
-         (input->nTotalBytesRead == input->nCurrentLimit)))
-    {
-        input->nLastTag = 0;
-        input->bLegitimateEnd = true;
-        return true;
-    }
-    return false;
-}
-
-static inline int GetTagFieldNumber(uint32 tag)
-{
-    return static_cast<int>(tag >> 3);
-}
-
-static inline int GetTagWireType(uint32 tag)
-{
-    return static_cast<int>(tag & 7);
-}
-
-static inline bool ExpectTag(CodedInputStream* input, uint32 expected)
-{
-    if (input->pCur < input->pEnd && input->pCur[0] == expected)
-    {
-        Advance(input, 1);
-        return true;
-    }
-    return false;
-}
-
-struct Owner_140727C00;
-struct Message_14072CA50;
-struct Owner_14072CA50;
-Message_14072CA50* sub_000000014072CA50(Owner_14072CA50* pThis);   // 0x000000014072CA50
-namespace google { namespace protobuf { namespace io { class CodedInputStream; } } }
-struct Object_14072D3F0
-{
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014072D610
-};
-const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value);   // 0x0000000140A6AFF0
-// iblis: differs ReadVarint32FromArray, declared here with the uint32 result it has in protobuf's source
-static inline bool ReadVarint32SlowClean(CodedInputStream* input, uint32* value)
-{
-    unsigned long long result;
-    if (!sub_0000000140A6B230(input, &result))
-        return false;
-    *value = (uint32)result;
-    return true;
-}
-static inline bool ReadVarint32FallbackClean(CodedInputStream* input, uint32* value)
-{
-    if (BufferSize(input) >= 10 || (input->pEnd > input->pCur && !(input->pEnd[-1] & 0x80)))
-    {
-        const uint8* end = ReadVarint32FromArray(input->pCur, value);
-        if (end == nullptr)
-            return false;
-        input->pCur = end;
-        return true;
-    }
-    else
-    {
-        return ReadVarint32SlowClean(input, value);
-    }
-}
-static inline bool ReadVarint32Clean(CodedInputStream* input, uint32* value)
-{
-    if (input->pCur < input->pEnd && *input->pCur < 0x80)
-    {
-        *value = *input->pCur;
-        Advance(input, 1);
-        return true;
-    }
-    else
-    {
-        return ReadVarint32FallbackClean(input, value);
-    }
-}
-static inline bool ReadMessage_14072D610(CodedInputStream* input, Object_14072D3F0* value)
-{
-    uint32 length;
-    if (!ReadVarint32Clean(input, &length))
-        return false;
-    if (!IncrementRecursionDepth(input))
-        return false;
-    int limit = sub_0000000140A6AE90(input, length);
-    if (!value->MergePartialFromCodedStream(reinterpret_cast<::google::protobuf::io::CodedInputStream*>(input)))
-        return false;
-    if (!ConsumedEntireMessage(input))
-        return false;
-    PopLimit(input, limit);
-    DecrementRecursionDepth(input);
-    return true;
-}
-struct Message_140725700;
-struct Message_140758630;
-struct RepeatedPtrField_140725700
-{
-    void* aWords[3];
-};
-Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField);   // 0x0000000140725700
-bool sub_0000000140724790(CodedInput_14122C5C0* input, Message_140758630* value);   // 0x0000000140724790
-struct SubMessage_140727AC0;
-struct Message_140727AC0;
-struct Message_14075C6F0;
-SubMessage_140727AC0* sub_0000000140727AC0(Message_140727AC0* pThis);   // 0x0000000140727AC0
-bool sub_00000001407248B0(CodedInput_14122C5C0* input, Message_14075C6F0* value);   // 0x00000001407248B0
-struct SubMessage_140727B60;
-struct Message_140727B60;
-struct Message_14075A1E0;
-SubMessage_140727B60* sub_0000000140727B60(Message_140727B60* pThis);   // 0x0000000140727B60
-bool sub_00000001407249D0(CodedInput_14122C5C0* input, Message_14075A1E0* value);   // 0x00000001407249D0
-struct Message_1411DC480;
-struct Message_14073D9F0;
-Message_1411DC480* sub_0000000140727C00(Owner_140727C00* pThis);   // 0x0000000140727C00
-bool sub_0000000140724AF0(CodedInput_14122C5C0* input, Message_14073D9F0* value);   // 0x0000000140724AF0
-struct sub_000000014073F6D0_Msg;
-struct Message_140727CC0;
-struct Message_14073FB60;
-sub_000000014073F6D0_Msg* sub_0000000140727CC0(Message_140727CC0* pThis);   // 0x0000000140727CC0
-bool sub_0000000140724C10(CodedInput_14122C5C0* input, Message_14073FB60* value);   // 0x0000000140724C10
-struct Message_140729470;
-struct Owner_140729470;
-struct Message_140748F50;
-Message_140729470* sub_0000000140729470(Owner_140729470* pThis);   // 0x0000000140729470
-bool sub_00000001407130C0(CodedInput_14122C5C0* input, Message_140748F50* value);   // 0x00000001407130C0
-
-// A generated protobuf message (2.x).
-struct Owner_140727C00
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    uint32 aHasBits[1];                     // 0x10
-    int nCachedSize;                        // 0x14
-    Message_14072CA50* pField1;   // 0x18
-    RepeatedPtrField_140725700 tField2;   // 0x20
-    SubMessage_140727AC0* pField3;   // 0x38
-    SubMessage_140727B60* pField4;   // 0x40
-    Message_1411DC480* pField5;   // 0x48
-    sub_000000014073F6D0_Msg* pField6;   // 0x50
-    Message_140729470* pField7;   // 0x58
-
-    bool MergePartialFromCodedStream(CodedInputStream* input);
-};
-
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
 // 0x000000014072E010
-bool Owner_140727C00::MergePartialFromCodedStream(CodedInputStream* input)
-{
-    uint32 tag;
-    for (;;)
-    {
-        Pair_14071CA30<uint32, bool> p = ReadTagWithCutoff(input, 127);
-        tag = p.first;
-        if (!p.second) goto handle_unusual;
-        switch (GetTagFieldNumber(tag))
-        {
-        case 1:
-        {
-            if (tag == 10)
-            {
-                DO_(ReadMessage_14072D610(input, reinterpret_cast<Object_14072D3F0*>(sub_000000014072CA50(reinterpret_cast<Owner_14072CA50*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 18)) goto parse_f2;
-            break;
+bool Blizzard::Telemetry::Fenway::Client::BossKilled::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:Blizzard.Telemetry.Fenway.Client.BossKilled)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails act_session_details = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_act_session_details()));
+        } else {
+          goto handle_unusual;
         }
-        case 2:
-        {
-            if (tag == 18)
-            {
-            parse_f2:
-                DO_(sub_0000000140724790(input, reinterpret_cast<Message_140758630*>(sub_0000000140725700(&tField2))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 18)) goto parse_f2;
-            if (ExpectTag(input, 26)) goto parse_f3;
-            break;
-        }
-        case 3:
-        {
-            if (tag == 26)
-            {
-            parse_f3:
-                DO_(sub_00000001407248B0(input, reinterpret_cast<Message_14075C6F0*>(sub_0000000140727AC0(reinterpret_cast<Message_140727AC0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 34)) goto parse_f4;
-            break;
-        }
-        case 4:
-        {
-            if (tag == 34)
-            {
-            parse_f4:
-                DO_(sub_00000001407249D0(input, reinterpret_cast<Message_14075A1E0*>(sub_0000000140727B60(reinterpret_cast<Message_140727B60*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 42)) goto parse_f5;
-            break;
-        }
-        case 5:
-        {
-            if (tag == 42)
-            {
-            parse_f5:
-                DO_(sub_0000000140724AF0(input, reinterpret_cast<Message_14073D9F0*>(sub_0000000140727C00(this))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 50)) goto parse_f6;
-            break;
-        }
-        case 6:
-        {
-            if (tag == 50)
-            {
-            parse_f6:
-                DO_(sub_0000000140724C10(input, reinterpret_cast<Message_14073FB60*>(sub_0000000140727CC0(reinterpret_cast<Message_140727CC0*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectTag(input, 58)) goto parse_f7;
-            break;
-        }
-        case 7:
-        {
-            if (tag == 58)
-            {
-            parse_f7:
-                DO_(sub_00000001407130C0(input, reinterpret_cast<Message_140748F50*>(sub_0000000140729470(reinterpret_cast<Owner_140729470*>(this)))));
-            }
-            else
-            {
-                goto handle_unusual;
-            }
-            if (ExpectAtEnd(input)) goto success;
-            break;
-        }
-        default:
-        {
-        handle_unusual:
-            if (tag == 0 || GetTagWireType(tag) == 4)
-                goto success;
-            DO_(sub_0000000140A6C870(input, tag, &pUnknownFields));
-            break;
-        }
-        }
-    }
-success:
-    return true;
-failure:
-    return false;
-}
-#undef DO_
+        if (input->ExpectTag(18)) goto parse_stats;
+        break;
+      }
 
+      // repeated .Blizzard.Telemetry.Fenway.Client.StatEntry stats = 2;
+      case 2: {
+        if (tag == 18) {
+         parse_stats:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_stats()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(18)) goto parse_stats;
+        if (input->ExpectTag(26)) goto parse_inventory_state;
+        break;
+      }
+
+      // optional .Blizzard.Telemetry.Fenway.Client.InventoryState inventory_state = 3;
+      case 3: {
+        if (tag == 26) {
+         parse_inventory_state:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_inventory_state()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(34)) goto parse_skill_state;
+        break;
+      }
+
+      // optional .Blizzard.Telemetry.Fenway.Client.SkillState skill_state = 4;
+      case 4: {
+        if (tag == 34) {
+         parse_skill_state:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_skill_state()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(42)) goto parse_character_details;
+        break;
+      }
+
+      // optional .Blizzard.Telemetry.Fenway.Client.CharacterDetails character_details = 5;
+      case 5: {
+        if (tag == 42) {
+         parse_character_details:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_character_details()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(50)) goto parse_game_context;
+        break;
+      }
+
+      // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 6;
+      case 6: {
+        if (tag == 50) {
+         parse_game_context:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_game_context()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(58)) goto parse_user_data;
+        break;
+      }
+
+      // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 7;
+      case 7: {
+        if (tag == 58) {
+         parse_user_data:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_user_data()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:Blizzard.Telemetry.Fenway.Client.BossKilled)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:Blizzard.Telemetry.Fenway.Client.BossKilled)
+  return false;
+#undef DO_
+}

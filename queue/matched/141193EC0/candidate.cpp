@@ -1,63 +1,57 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::presence::v1::Field::MergePartialFromCodedStream, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_Field_key
+#define IBLIS_KEPT_Field_value
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_141193500;
-bool sub_0000000141196120(::google::protobuf::io::CodedInputStream* input, Message_141193500* value);   // 0x0000000141196120
-class Message_141197AF0;
-bool sub_0000000141196240(::google::protobuf::io::CodedInputStream* input, Message_141197AF0* value);   // 0x0000000141196240
+namespace google {
+namespace protobuf {
+namespace internal {
 
-// the message whose vtable at slot 0 has 0x0000000141193C60 (its deleting destructor)
-class Object_141193C60 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_141193500* mutable_field1();   // 0x0000000140C0C3E0
-    Message_141197AF0* mutable_field2();   // 0x0000000140C0C470
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::presence::v1::FieldKey>(io::CodedInputStream* input_arg, ::bgs::protocol::presence::v1::FieldKey* value);   // 0x0000000141196120
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::Variant>(io::CodedInputStream* input_arg, ::bgs::protocol::Variant* value);   // 0x0000000141196240
 
-    Object_141193C60();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_141193500* field1_;
-    Message_141197AF0* field2_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141193EC0
-bool Object_141193C60::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::presence::v1::Field::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.presence.v1.Field)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_141193500 field1 = 1;
+      // required .bgs.protocol.presence.v1.FieldKey key = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_0000000141196120(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_key()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_value;
         break;
       }
 
-      // optional Message_141197AF0 field2 = 2;
+      // required .bgs.protocol.Variant value = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000141196240(input, mutable_field2()));
+         parse_value:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_value()));
         } else {
           goto handle_unusual;
         }
@@ -79,8 +73,10 @@ bool Object_141193C60::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.presence.v1.Field)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.presence.v1.Field)
   return false;
 #undef DO_
 }

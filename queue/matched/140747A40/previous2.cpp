@@ -1,0 +1,56 @@
+#include "D2R/Allocator.h"
+#include <cstring>
+
+extern const char g_000000014174F9E8[];   // 0x000000014174F9E8
+struct ProtoString_1413B9650;
+// the shared empty string
+extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+// GetEmptyString(): makes sure the shared empty string exists.
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+
+struct UnknownFieldSet_140747A40
+{
+    void* pFields;
+    UnknownFieldSet_140747A40() : pFields(nullptr) {}
+};
+
+// A generated protobuf (2.x) message, 0x38 bytes.
+struct Message_140747A40
+{
+    const void* pVtbl;                         // 0x00
+    UnknownFieldSet_140747A40 tUnknownFields;  // 0x08
+    unsigned int aHasBits[1];                  // 0x10
+    int nCachedSize;                           // 0x14
+    ProtoString_1413B9650* p18;
+    ProtoString_1413B9650* p20;
+    void* n28;
+    void* n30;
+
+    Message_140747A40()
+        : pVtbl(g_000000014174F9E8)
+    {
+        SharedCtor();
+    }
+    void SharedCtor()
+    {
+        sub_0000000140713320();
+        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p18 = pEmpty;
+        p20 = pEmpty;
+        n28 = 0;
+        n30 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+// New(): a fresh default message.
+// 0x0000000140747A40
+Message_140747A40* sub_0000000140747A40()
+{
+    return new Message_140747A40;
+}
