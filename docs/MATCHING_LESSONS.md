@@ -5198,3 +5198,25 @@ Solved with these: 0x14045DB10, 0x1401D0580, 0x140C1E0A0, 0x140C0AF70, 0x14013F6
 - **A value read from a slot and written back to the same slot**: two different locals share it, `Point tAt = {nX, nY};` after the out arguments' last use (0x1401D0580).
 - **A condition named first**, `const bool b = x && y && z; if (b)`, brings back a zero the image keeps in a register (0x14045DB10, 2,592 bytes).
 - **`cmovne r8,rax` with the zero in r8** for `p ? p + n : nullptr`: write `!p ? nullptr : p->field` (0x1401AB3B0).
+
+## Client packets that move an item, second round (2r-8osc, 2026-12-24)
+
+Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355FB0, 0x140383420; waiting for one argument each: 0x140344850, 0x14031C3A0.
+
+- **`__declspec(noalias)` on 0x140321300** settled the last registers and store order of three packets at once (0x140345F60, 0x140356680, 0x140385660; the last one needs it on 0x14031A990 and 0x140321BF0 too).
+  Put it on every callee of a near miss first; when it matches, take the marks off again one by one.
+- **`cmovb` for a page only after the point was built**: a place is set by a helper, `SetGridPosition(tFrom, GetPacketPage(tPacket.nPage), MakePoint(tPacket.nPoint))`. The compiler works the arguments out from
+  the right, so the point comes first. When the pages are compared later in saved registers, read them back into locals before the next call, `const int nFromPage = tFrom.nPage;` (0x140356680).
+- **A flag tested as `movzx eax,[p+147h]; test eax,eax`** where ours has `cmp [p+147h],0`: `return Keep(!p ? 0 : p->bFlag);` with `Keep` the way through a vector register,
+  `_mm_cvtsi128_si32(_mm_cvtsi32_si128(n))`. It leaves no code but stops the compiler from folding the value into the test, or from knowing that a null pointer is 0 (`mov ecx,-1` and not `lea ecx,[rdi-1]`).
+  With `Keep` in a unit a packed struct on the stack is copied with movups; `alignas(16)` on the copy gives movaps back (0x140355FB0).
+- **`mov eax,-1` on a path where a register is known to be 0** (ours: `lea eax,[rdi-1]`): an unsigned variable set to `0xFFFFFFFF` (0x1403470E0).
+- **A block for a null pointer that still sets its values and tests a known null client**: `return pUnit ? pUnit->pClient : Keep(nullptr);` in the client getter, and `if (!pUnit) { type = 6; id = -1; } else {...}` (0x1403470E0).
+- **Two 2-byte out arguments with their places swapped**: put the out argument in a struct of 4 bytes (`{ unsigned short nValue; unsigned short nPad; }`), it then gets the higher place (0x140355FB0).
+- **A load that sits before the test of another argument**: pass the id by `const int&` and read it into a local behind the test (0x140355FB0).
+- **A saved register held by the wrong long-lived value in a loop**: an int of its own around the loop's condition, `Hold(!IsBeltable(pItem))` with `int n = b; int& r = n; return r;` (0x140355FB0, 0x140383420).
+- **A value and its zero in each other's registers**: move the block that makes the value into a helper that returns it early, `const int bHasItems = ITEMS_HasItems(pItem);`, and not `int b = 0; if (...) b = 1;` (0x140344850).
+- **The unit's fields read again after each store into a local place** (`cmp [rdi],4` where the image keeps the type in r8d): a `__restrict` copy of the pointer for that one call. When the image reads them again after
+  the next call, the copy must come through `Keep` too, or the compiler gives both pointers the same promise (0x140383420).
+- **`add eax,-4` before a jump table**, ours `sub eax,4`: `switch (nQuality - 4) { case 0: ... }` (0x140383420).
+

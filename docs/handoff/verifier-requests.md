@@ -246,3 +246,6 @@ How it works:
 - 2026-12-23 (chat 2r-8osc), `argument`: `0x000000014033C780` argument 0 (rcx). Its verified body never reads it (declared `void*` without a name there), and none of its 16 call sites sets rcx after the last
   call before it. Needed by the trade and stash packets: 0x1403439C0 (byte-equal, `docs/handoff/lane8osc/waiting/1403439C0.cpp`), 0x140343660, 0x140343CE0, 0x140344AB0, 0x140344FE0, 0x1403455A0,
   0x140346430, 0x1403469B0, 0x14034A270, 0x1403553F0, 0x1403557E0, 0x140356990, 0x1403405F0, 0x1403417A0, 0x140341F50, 0x14034C490. The source passes nullptr.
+- 2026-12-24 (chat 2r-8osc), `argument`: `0x00000001402E1A40` argument 2 (r8). None of its call sites that I decoded sets it (0x140344850, 0x1403482E0). With the entry 0x140344850 (597 bytes) is
+  byte-equal: `docs/handoff/lane8osc/waiting/140344850.cpp`.
+- 2026-12-24 (chat 2r-8osc), one more for `0x00000001402852F0` argument 6 (asked above): 0x14031C3A0 (830 bytes) is byte-equal with it, `docs/handoff/lane8osc/waiting/14031C3A0.cpp`.
