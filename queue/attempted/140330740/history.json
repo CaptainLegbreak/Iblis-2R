@@ -9,5 +9,15 @@
   "distance": 1021,
   "last_problem": "D2GAME_DropItem: ours is 901 bytes, the original is 880",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:39:58Z",
+  "released": "2026-12-24 02:46:55Z",
+  "reason": "8 bytes left: r8b/stack-arg setup order before 0x14035D020; see NOTES",
+  "compiles": 26,
+  "distance": 1021,
+  "last_problem": "D2GAME_DropItem: ours is 901 bytes, the original is 880"
  }
 ]
