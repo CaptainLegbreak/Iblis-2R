@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_0000000140383FD0: ours is 291 bytes, the original is 306",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:57:07Z",
+  "released": "2026-12-24 02:40:30Z",
+  "reason": "297 vs 306: second stat read (28) in the int-value-0 nested form puts the bonus in edi like the original; left: shift=8 is hoisted before that read and the original's second bonus copy in r14 is missing (putting shift after the read shrinks it to 289); walk.py 240 s nothing clean",
+  "compiles": 10,
+  "distance": 1007,
+  "last_problem": "sub_0000000140383FD0: ours is 297 bytes, the original is 306"
  }
 ]
