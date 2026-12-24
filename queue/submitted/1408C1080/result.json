@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C1080",
+ "target": "Array_1408C1080::Array_1408C1080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Allocate_1408C1080, MoveIterator_1408C1080::MoveIterator_1408C1080, MoveIterator_1408C1080::operator*, MoveIterator_1408C1080::operator++, MoveIterator_1408C1080::operator!=, MoveIterator_1408C1080::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001408C1080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "02ae17e57ebf3768854e1824d66eeea52c59fe91ea23d421aa640c2bbf7d9f00",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:48:07",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cz7q",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:43:58",
+   "released": "2026-12-20 12:50:37",
+   "reason": "register choice (this in rsi vs ours rcx/rdi) and the steal branch's folded 0x12C store order; see notes",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "IntVector_1408C1080::IntVector_1408C1080: ours is 286 bytes, the original is 283",
+   "best": true
+  }
+ ]
+}

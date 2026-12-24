@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C026F0",
+ "target": "sub_0000000140C026F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GCallbacks_1407D6BD0@@QEAAPEAXI@Z, HashKey, Find, Erase"
+ ],
+ "functions_verified": [
+  "0x0000000140C026F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "34f64db72389d5522e002a75b56ec35d4193ab35865e7e3f665ba87932f77f06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:48:20",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": []
+}
