@@ -12,7 +12,7 @@ struct D2ItemDataStrc
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x00
-    char _unk0x04[0x10 - 0x04];
+    char _unk0x04[0x10 - 0x4];
     D2ItemDataStrc* pItemData;              // 0x10
     char _unk0x18[0x1BD - 0x18];
     unsigned char nDataSet;                 // 0x1BD
@@ -20,10 +20,10 @@ struct D2UnitStrc
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x14F0];
-    unsigned char nStatShift;               // 0x14F0
-    char _unk0x14F1[0x14F4 - 0x14F1];
-    unsigned int skillMask;                // 0x14F4
+    char _unk0x00[0x14D0];
+    unsigned char nStatShift;               // 0x14D0
+    char _unk0x14F1[0x14D4 - 0x14D1];
+    unsigned int skillMask;                // 0x14D4
 };
 
 struct D2DataTablesSlotStrc
@@ -53,11 +53,22 @@ extern int g_PlayerIndex;   // 0x0000000141DD2314
 
 unsigned int sub_000000014075C540(BitReader_1400E1060* pReader, unsigned long long nBits);   // 0x000000014075C540
 // iblis: differs the bit count is passed as a 64-bit value here
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 D2UnitStrc* sub_000000014006B290(int nUnitId);   // 0x000000014006B290
-int sub_00000001400AC1A0(D2UnitStrc* pUnit, int nSkill, int nLevel, int nCharges);   // 0x00000001400AC1A0
+int ITEM_SetChargedSkill(D2UnitStrc* pUnit, int nSkill, int nLevel, int nCharges);   // 0x00000001400AC1A0
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
-void sub_00000001400A7280(D2UnitStrc* pUnit);   // 0x00000001400A7280
+void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit);   // 0x00000001400A7280
 
 inline D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem)
 {
@@ -93,7 +104,7 @@ inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 
 inline void ITEM_UpdateItemStat(int nItemId, unsigned char bSet, int nStat, int nValue, unsigned short nLayer)
 {
-    D2UnitStrc* pItem = sub_0000000140067470(nItemId, 4);
+    D2UnitStrc* pItem = CLIENT_FindUnit(nItemId, 4);
     if (!pItem)
         return;
 
@@ -101,7 +112,7 @@ inline void ITEM_UpdateItemStat(int nItemId, unsigned char bSet, int nStat, int 
     if (nStat == 0xCC)
     {
         if (sub_000000014006B290(g_PlayerIndex))
-            sub_00000001400AC1A0(pItem, nLayer >> pDataTables->nStatShift, nLayer & pDataTables->skillMask, (unsigned char)nValue);
+            ITEM_SetChargedSkill(pItem, nLayer >> pDataTables->nStatShift, nLayer & pDataTables->skillMask, (unsigned char)nValue);
         return;
     }
 
@@ -113,7 +124,7 @@ inline void ITEM_UpdateItemStat(int nItemId, unsigned char bSet, int nStat, int 
 
     if (nStat != 0x46)
     {
-        sub_00000001400A7280(sub_000000014006B290(g_PlayerIndex));
+        ITEM_RefreshEquippedItems(sub_000000014006B290(g_PlayerIndex));
         return;
     }
 
