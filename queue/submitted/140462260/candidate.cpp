@@ -62,15 +62,15 @@ struct D2StatListStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
-    char unk0x2D4[0x310 - 0x2D4];
-    const unsigned int* pStateMask_310;     // 0x310
-    const unsigned int* pStateMask_318;     // 0x318
-    char unk0x320[0x410 - 0x320];
-    const unsigned int* pAiTable;     // 0x410
-    char unk0x418[0xF98 - 0x418];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
+    char unk0x2D4[0x2D8 - 0x29C];
+    const unsigned int* pStateMask_310;     // 0x2D8
+    const unsigned int* pStateMask_318;     // 0x2E0
+    char unk0x320[0x3D8 - 0x2E8];
+    const unsigned int* pAiTable;     // 0x3D8
+    char unk0x418[0xF60 - 0x3E0];
+    int nMonStatsTxtRecordCount;            // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
@@ -147,7 +147,7 @@ inline short MONSTERS_GetValidBaseId(D2GameStrc* pGame, D2UnitStrc* pUnit)
 }
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {

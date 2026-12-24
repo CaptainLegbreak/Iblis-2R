@@ -27,7 +27,7 @@ struct D2PathStrc
     unsigned short nXPos;                   // 0x02
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
-    char unk0x08[0x70 - 0x08];
+    char unk0x08[0x70 - 0x8];
     struct D2UnitStrc* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
@@ -70,14 +70,14 @@ struct D2MonStatsTxt
 struct D2AiControlStrc
 {
     int nState;                             // 0x00
-    char unk0x04[0x44 - 0x04];
+    char unk0x04[0x44 - 0x4];
     int dwAiParam[3];                       // 0x44
     struct AiCommand* pCommands;            // 0x50
 };
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     D2UnitStrc* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
@@ -89,15 +89,15 @@ struct D2AiTickParamStrc
 void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
-inline void AITACTICS_UseSkill(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY)
+int AITACTICS_UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+inline void AITACTICS_UseSkill_Inline(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMode, int nSkillId, D2UnitStrc* pTarget, int nX, int nY)
 {
-    UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
+    AITACTICS_UseSkill((Game*)pGame, (Unit*)pUnit, nMode, nSkillId, (Unit*)pTarget, nX, nY, 0);
 }
 struct D2StaticPathStrc
 {
     void* pRoom;                            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     int nXPos;                              // 0x10
     int nYPos;                              // 0x14
 };
@@ -142,7 +142,7 @@ inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
 struct D2QuestDataStrc
 {
     int id;                                 // 0x000
-    char unk0x04[0x2C - 0x04];
+    char unk0x04[0x2C - 0x4];
     unsigned int nMonsterId;                // 0x02C
     char unk0x30;                           // 0x030
     unsigned char exitHandled;                // 0x031
@@ -171,12 +171,12 @@ struct D2StatListStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
-    char unk0x2D4[0xF98 - 0x2D4];
-    int nMonStatsTxtRecordCount;            // 0xF98
-    char unk0xF9C[0x1500 - 0xF9C];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
+    char unk0x2D4[0xF60 - 0x29C];
+    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0xF9C[0x14C8 - 0xF64];
+    int* pLimit_1500;                       // 0x14C8
 };
 struct D2DataTablesSlotStrc
 {
@@ -196,7 +196,7 @@ inline int MONSTERS_ValidateMonsterId(unsigned char nVersion, int nMonsterId)
 }
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
@@ -255,5 +255,5 @@ void sub_0000000140445A60(D2GameStrc* pGame, D2UnitStrc* pUnit)
         return;
     }
     DUNGEON_SetRoomFlag(UNITS_GetRoom(pUnit));
-    AITACTICS_UseSkill(pGame, pUnit, 4, 302, nullptr, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
+    AITACTICS_UseSkill_Inline(pGame, pUnit, 4, 302, nullptr, CLIENTS_GetUnitX(pUnit), CLIENTS_GetUnitY(pUnit));
 }
