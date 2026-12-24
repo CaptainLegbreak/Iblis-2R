@@ -31,7 +31,7 @@ struct String_1400357E0
 };
 
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
-void sub_00000001412A3200(void* pObject, String_1400357E0* pName, int nFlags);   // 0x00000001412A3200
+void sub_00000001412A3200(void* pObject, String_1400357E0* pName);   // 0x00000001412A3200
 void sub_000000014154C5B0();   // 0x000000014154C5B0
 extern char g_0000000141DCE1A0[];   // 0x0000000141DCE1A0
 
@@ -42,7 +42,7 @@ void sub_000000014005A6B0()
     {
         String_1400357E0 tName;
         sub_000000014005CDB0(&tName, "Main", 4);
-        sub_00000001412A3200(g_0000000141DCE1A0, &tName, 1);
+        sub_00000001412A3200(g_0000000141DCE1A0, &tName);
     }
     atexit(sub_000000014154C5B0);
 }

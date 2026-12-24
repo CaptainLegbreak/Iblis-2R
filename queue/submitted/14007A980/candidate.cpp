@@ -39,7 +39,7 @@ struct Entry_140078AF0
         unsigned char bHeap : 1;            // 0x00: the callable lives on the heap
         unsigned long long nCallable;
     };
-    unsigned char pad08[0x2C - 0x08];
+    unsigned char pad08[0x2C - 0x8];
     bool bRunning;                          // 0x2C
 
     Step_14007A980* Callable()
@@ -67,7 +67,7 @@ struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 struct State_140759B70;
 State_140759B70* sub_0000000140759B70();   // 0x0000000140759B70
-void sub_000000014075A470(void* pThis, bool bValue);   // 0x000000014075A470
+void sub_000000014075A470(void* pThis);   // 0x000000014075A470
 
 // Runs the chain of steps from the handle, each step handing over the next, until one is already running or none is
 // left; then yields briefly (unless the game state is 5 or 7), signals the manager and returns the last handle.
@@ -86,8 +86,8 @@ Handle_140078AF0 sub_000000014007A980(Handle_140078AF0 tHandle)
     } while (tHandle.nId);
     if (!g_000000014189D3E8 && ((g_0000000141C7909C - 5) & ~2))
         Sleep(10);
-    (*reinterpret_cast<Notifier_14007A980**>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x508778))->Notify(1);
+    (*reinterpret_cast<Notifier_14007A980**>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x508748))->Notify(1);
     void* pTimer = ((void*)sub_0000000140759B70());
-    sub_000000014075A470(pTimer, false);
+    sub_000000014075A470(pTimer);
     return static_cast<Handle_140078AF0&&>(tHandle);
 }

@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014007A980",
+ "target": "sub_000000014007A980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_140078AF0::Handle_140078AF0, Handle_140078AF0::operator=, Handle_140078AF0::~Handle_140078AF0, Entry_140078AF0::Callable, RunStep"
+ ],
+ "functions_verified": [
+  "0x000000014007A980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "315ff864ba098988f3608776f7612ea6b8889c73e830b6c00951b7c193ca55c4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 18:37:18",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014007A980: ours is 250 bytes, the original is 248 bodies not compared (no marker and not used by the target): Handle_140078AF0::Handle_140078AF0, Han",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014007A980: ours is 250 bytes, the original is 248 bodies not compared (no marker and not used by the target): Handle_140078AF0::Handle_140078AF0, Han"
+  }
+ ]
+}

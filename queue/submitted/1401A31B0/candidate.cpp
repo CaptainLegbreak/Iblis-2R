@@ -97,7 +97,7 @@ void sub_00000001400909B0(int nPanel, int nMode);   // 0x00000001400909B0
 void sub_000000014014DB10(int nUnitId);   // 0x000000014014DB10
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 Widget* sub_0000000140156960();   // 0x0000000140156960
 void sub_00000001406016E0(Handler_1406016E0* pThis, int nValue);   // 0x00000001406016E0
 extern bool g_0000000141D2592C;   // 0x0000000141D2592C
@@ -140,7 +140,7 @@ void sub_00000001401A31B0(Widget* pPanel)
     }
     if (g_0000000141DCF25F)
     {
-        sub_00000001405FED20(static_cast<Owner_1405FED20*>(g_0000000141E076A8->group), reinterpret_cast<IObject_1405FED20*>(pPanel));
+        sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(pPanel));
         Widget* pInventory = sub_0000000140156960();
         if (pInventory && pInventory->pTarget0x440)
             sub_00000001406016E0(pInventory->pTarget0x440, 3);

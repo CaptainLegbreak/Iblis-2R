@@ -112,7 +112,7 @@ __forceinline void* HeldItem_140165E50(int nPlayer)
 }
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 void sub_00000001400909B0(int nPanel, int nMode);   // 0x00000001400909B0
 struct Grid_140165E50
@@ -161,7 +161,7 @@ void sub_0000000140165E50(Widget* pPanel)
     }
     if (g_0000000141DCF25F)
     {
-        sub_00000001405FED20(static_cast<Owner_1405FED20*>(g_0000000141E076A8->group), reinterpret_cast<IObject_1405FED20*>(pPanel));
+        sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(pPanel));
         Event_140165E50 tOverlay;
         CLOSE_PANEL(tOverlay, "ControllerOverlay");
     }

@@ -31,7 +31,7 @@ struct String_1400357E0
 };
 
 void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
-void sub_00000001412A3200(void* pObject, String_1400357E0* pName, int nFlags);   // 0x00000001412A3200
+void sub_00000001412A3200(void* pObject, String_1400357E0* pName);   // 0x00000001412A3200
 void sub_000000014154C630();   // 0x000000014154C630
 extern char g_0000000141DCE1D8[];   // 0x0000000141DCE1D8
 
@@ -42,7 +42,7 @@ void sub_000000014005A750()
     {
         String_1400357E0 tName;
         sub_000000014005CDB0(&tName, "Telemetry", 9);
-        sub_00000001412A3200(g_0000000141DCE1D8, &tName, 1);
+        sub_00000001412A3200(g_0000000141DCE1D8, &tName);
     }
     atexit(sub_000000014154C630);
 }
