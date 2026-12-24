@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014013BFC0",
  "target": "sub_000000014013BFC0",
  "problems": [
@@ -41,5 +41,7 @@
    "last_problem": "0 the bytes are equal, but ?1??GetInput_14013BFC0::s_tObject would start at 0x141e99e90 (sub_000000014013BFC0+0x7d) and at 0x141e99ea0 (??__Fs_tObject@?1??GetInpu",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 the bytes are equal, but ?1??GetInput_14013BFC0::s_tObject would start at 0x141e99e90 (sub_000000014013BFC0+0x7d) and at 0x141e99ea0 (??__Fs_tObject@?1??GetInpu"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 13:55:45"
 }
