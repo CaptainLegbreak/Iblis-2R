@@ -5320,3 +5320,15 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **A 12-byte constant copied with both loads first** (`movsd xmm0; mov eax; movsd; mov`): return it by value from an inline function as { double, int } with a constructor (0x1407C8DD0).
 - **`movaps`, not `movdqa`, for a copied vector of four floats**: read it with `_mm_load_ps` (0x14082AFE0).
 - **`sub ebx, edi` where the image has `cmp ebx, edi`** at the end of an inlined string compare: `(int)nLeft - (int)nRight` tested through a named int (0x140682400).
+
+## UI panels and constructors, from a reference build's statement order (2r-cx7a, 2026-12-23)
+
+- **A string handed back by value and used through a reference** (`const Text& tName = pFilter->GetName(n);`) reads its fields from the stack slot before the next object is built; a named copy reads them late, one that is filled
+  through an out-parameter swaps the two last arguments (0x140CB5CA0, 0x140CCB490, 0x140CF6D70).
+- **A flag bit tested in memory** (`test byte ptr [g], 4`): let the inline test return the `int` (`return g & 4;`), not a `bool`, which gives `shr; test al, 1` (0x140190CB0).
+- **A global's test before the store in front of it** (`cmp byte ptr [g], 0; mov [this+x], reg; je`): the link knew that the store can't reach the global. Written as the store in both branches of the `if` it is equal;
+  `__restrict` on `this` also does it, but reorders every struct copy in the function (0x14065BBC0).
+- **Index arithmetic after the other argument** (`mov edx, eax; movzx ecx, dil; add rdx, rdx; lea rax, [table]`): look the entry up in an inline function that takes the index as `unsigned int` (0x140CDA5E0).
+- **Two locals in home slots beyond the four register parameters**: the function has a fifth parameter, and the source reuses it as the local whose address is passed (0x1403A3BF0; its loop's entry test is still open).
+- **A value that stays in r9 across a call to `GetRect`**: the link knew the callee; define its verified body in the unit in an unnamed namespace, `__declspec(noinline)` (0x140D03A00).
+- **A lock taken before the callback is built**: build the callable inside the locked scope, not as an argument, and call the lock functions directly; a guard object swaps two registers (0x141330EA0).
