@@ -31,10 +31,10 @@ struct Record_14035F8F0
 struct Table_140761FF0;
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x258];
-    Table_140761FF0* pItemCodes;            // 0x258
-    char unk0x0260[0x15C0 - 0x260];
-    Record_14035F8F0* pItems;               // 0x15C0
+    char unk0x0000[0x220];
+    Table_140761FF0* pItemCodes;            // 0x220
+    char unk0x0260[0x15A0 - 0x228];
+    Record_14035F8F0* pItems;               // 0x15A0
 };
 
 struct D2DataTablesSlotStrc
@@ -54,7 +54,7 @@ extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 int sub_0000000140761FF0(const Table_140761FF0* pTable, unsigned int nKey);   // 0x0000000140761FF0
 // Arguments 6, 8, 9 and 10 of 0x1402E3E60 are never read, so the link dropped them, and what the original passed is not known: 0 stands for them.
-D2UnitStrc* sub_00000001402E3E60(D2UnitStrc* pUnit, int nItemId, D2GameStrc* pGame, int nSpawnType, int nQuality, int bNoSockets, int bNoEthereal, int nItemLevel, int nArg9, unsigned int nSeed, unsigned int nItemSeed);   // 0x00000001402E3E60
+D2UnitStrc* D2GAME_CreateItemUnit(D2UnitStrc* pUnit, int nItemId, D2GameStrc* pGame, int nSpawnType, int nQuality, int bNoSockets, int bNoEthereal, int nItemLevel, int nArg9, unsigned int nSeed, unsigned int nItemSeed);   // 0x00000001402E3E60
 int sub_000000014020FB70(D2UnitStrc* pUnit);   // 0x000000014020FB70
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 bool sub_00000001402D2910(D2GameStrc* pGame, D2UnitStrc* pMonster, D2UnitStrc* pItem, uint8_t nBodyLoc);   // 0x00000001402D2910
@@ -94,7 +94,7 @@ void sub_000000014035F8F0(D2GameStrc* pGame, D2UnitStrc* pMonster, D2MonsterEqui
         return;
     if (!pItemCode->nBodyLoc)
         return;
-    D2UnitStrc* pItem = sub_00000001402E3E60(pMonster, nItemId, pGame, 4, nQuality, 1, 0, nItemLevel, 0, 0, 0);
+    D2UnitStrc* pItem = D2GAME_CreateItemUnit(pMonster, nItemId, pGame, 4, nQuality, 1, 0, nItemLevel, 0, 0, 0);
     if (!pItem)
         return;
     ITEMS_SetItemFlag(pItem, 0x1000);

@@ -9,8 +9,8 @@ struct D2StatListExStrc
 {
     char unk0x00[0x1C];
     int dwFlags;                            // 0x01C
-    char unk0x20[0xB10];
-    unsigned int aStateBits[8];             // 0xB30
+    char unk0x20[0xAD0];
+    unsigned int aStateBits[8];             // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -25,8 +25,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x0[0x2D0];
-    int nFlagCount;                         // 0x2D0
+    char unk0x0[0x298];
+    int nFlagCount;                         // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -93,6 +93,7 @@ struct D2DamageStatTableStrc
 struct Unit;
 int sub_000000014020E750(Unit* unit, int stat, unsigned short layer);   // 0x000000014020E750
 int sub_000000014034AFA0(D2DamageInfoStrc* pDamageInfo, D2DamageStatTableStrc* pRecord, int nResist);   // 0x000000014034AFA0
+// iblis: differs the same parameters, under the types this unit uses
 int sub_000000014034B1B0(D2DamageInfoStrc* pDamageInfo, D2DamageStatTableStrc* pRecord, int nResist);   // 0x000000014034B1B0
 
 inline int STATLIST_GetStat(D2UnitStrc* pUnit, int nStat)

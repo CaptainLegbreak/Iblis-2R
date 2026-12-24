@@ -38,10 +38,10 @@ struct D2MonRegDataStrc
 
 struct D2MonsterRegionStrc
 {
-    char unk0x00[0x1C];
-    unsigned char nMonCount;                // 0x1C
+    char unk0x00[0x10];
+    unsigned char nMonCount;                // 0x10
     char unk0x1D[0x3];
-    D2MonRegDataStrc pMonData[13];          // 0x20
+    D2MonRegDataStrc pMonData[13];          // 0x14
 
     D2MonRegDataStrc* begin() { return pMonData; }
     D2MonRegDataStrc* end() { return pMonData + nMonCount; }
@@ -91,13 +91,14 @@ void* sub_00000001403966E0(D2ObjOperateFnStrc* pOp, int nQuality);   // 0x000000
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
 struct D2TxtRecord_0000000140254330;
 D2TxtRecord_0000000140254330* sub_0000000140254330(unsigned char nVersion, unsigned int nObjectId);   // 0x0000000140254330
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x00000001402EC000
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 struct Linked_140067150;
 Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nMonsterId);   // 0x0000000140067150
 void* sub_00000001403DF370(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, void* pCoords, int nMonsterId, int nArg5, int nArg6, int nArg7, int nArg8, short nArg9);   // 0x00000001403DF370
 struct D2UnitStrc_140236B10;
 unsigned char sub_0000000140236B10(D2UnitStrc_140236B10* pUnit);   // 0x0000000140236B10
+// iblis: differs the same parameters, under the types this unit uses
 struct Context;
 void sub_000000014038EF70(Context* pOp, unsigned char nTrap);   // 0x000000014038EF70
 
@@ -141,7 +142,7 @@ int OBJECTS_OperateFunction68_EvilUrn(D2ObjOperateFnStrc* pOp)
     {
         UNITS_ChangeAnimMode(pOp->hObject, 1);
         const D2ObjectsTxt* pObjectsTxtRecord = reinterpret_cast<const D2ObjectsTxt*>(sub_0000000140254330(pOp->pGame->nItemsTxtVersion, pOp->nObjectIdx));
-        Event(pOp->pGame, pOp->hObject, 1, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->frame + 1, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pOp->pGame, pOp->hObject, 1, (pObjectsTxtRecord->dwFrameCnt[1] >> 8) + pOp->pGame->frame + 1, nullptr, 0, 0, 0);
         if (SEED_RollRandomNumber(pOp->pSeed) % 255 <= pObjectsTxtRecord->dwParm7)
         {
             const int nLevelId = DUNGEON_GetLevelIdFromRoom(UNITS_GetRoom(pOp->hObject));

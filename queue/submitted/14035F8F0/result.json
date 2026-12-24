@@ -1,0 +1,110 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014035F8F0",
+ "target": "sub_000000014035F8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_GetItemRecordFromItemCode, ITEMS_SetItemFlag"
+ ],
+ "functions_verified": [
+  "0x000000014035F8F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc5",
+   "callee": "0x00000001402E3E60",
+   "name": "D2GAME_CreateItemUnit",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0xc5",
+   "callee": "0x00000001402E3E60",
+   "name": "D2GAME_CreateItemUnit",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0xc5",
+   "callee": "0x00000001402E3E60",
+   "name": "D2GAME_CreateItemUnit",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0xc5",
+   "callee": "0x00000001402E3E60",
+   "name": "D2GAME_CreateItemUnit",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x144",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x16a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x190",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1b6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1162b8857b31a6c134e3518174bf490100767b940ad2156ba3e4d7932a5d8af9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:37:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014035F8F0: ours is 486 bytes, the original is 440 with 8 LTCG dropped-argument setup(s) removed: sub_000000014035F8F0: ours is 442 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014035F8F0: ours is 486 bytes, the original is 440 with 8 LTCG dropped-argument setup(s) removed: sub_000000014035F8F0: ours is 442 bytes, the origina"
+  }
+ ]
+}

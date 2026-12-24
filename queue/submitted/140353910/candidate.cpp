@@ -32,10 +32,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x0[0x11F0];
-    int nSkillCount;              // 0x11F0
-    char unk0x11F4[0x1500 - 0x11F4];
-    const int* pLimit_1500;                 // 0x1500
+    char unk0x0[0x11B8];
+    int nSkillCount;              // 0x11B8
+    char unk0x11F4[0x14E0 - 0x11BC];
+    const int* pLimit_1500;                 // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -145,7 +145,7 @@ D2PetInfo_363FA0* sub_0000000140318C20(Unit_363FA0* unit, int guid);   // 0x0000
 D2HirelingTxt* sub_000000014026DD20(unsigned char nType, int bAlt, int nId, int nLevel);   // 0x000000014026DD20
 // iblis: differs the same object, seen through the types this unit names
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-void sub_0000000140369A60(Unit* pUnit, int nSkillId, int nSkillLevel, int bRemove);   // 0x0000000140369A60
+void D2GAME_SetSkills(Unit* pUnit, int nSkillId, int nSkillLevel, int bRemove);   // 0x0000000140369A60
 
 // The helpers defined inline have no call here: the link inlined them (bodies from the verified 0x140352060).
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
@@ -336,7 +336,7 @@ void MONSTERAI_UpdateMercStatsAndSkills(D2GameStrc* pGame, D2UnitStrc* pPlayer, 
             nSkillLevel = nSkillLevel > 0 ? nSkillLevel : 0;
             if (nSkillLevel > 0)
             {
-                sub_0000000140369A60(reinterpret_cast<Unit*>(pHireling), nSkillId, nSkillLevel, 0);
+                D2GAME_SetSkills(reinterpret_cast<Unit*>(pHireling), nSkillId, nSkillLevel, 0);
             }
         }
     }

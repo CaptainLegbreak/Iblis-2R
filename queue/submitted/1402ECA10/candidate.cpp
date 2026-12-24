@@ -59,7 +59,7 @@ __declspec(noinline) D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit)
 }
 } }
 #include "D2Assert.h"
-struct Unit;struct Level{char u0[0x1f8];int id;};struct RoomEx{char u0[0x90];Level*level;};struct Room{char u0[0x18];RoomEx*extra;};struct ObjectRegion{char u0[0x1c];short trapId;};struct ObjectControl{char u0[0x68];ObjectRegion*regions[1024];};struct MonsterData{short id;char u2[0x32];};struct MonsterRegion{char u0[0x1c];unsigned char count;char u1d[3];MonsterData data[1];};struct Game{char u0[0x106];unsigned char version;char u107[0xc9];MonsterRegion*monsterRegions[1024];ObjectControl*objects;};struct Context{Game*game;Unit*object;};struct Tables{char u0[0xf98];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*other;};
+struct Unit;struct Level{char u0[0x1f8];int id;};struct RoomEx{char u0[0x90];Level*level;};struct Room{char u0[0x18];RoomEx*extra;};struct ObjectRegion{char u0[0x1c];short trapId;};struct ObjectControl{char u0[0x68];ObjectRegion*regions[1024];};struct MonsterData{short id;char u2[0x32];};struct MonsterRegion{char u0[0x10];unsigned char count;char u1d[3];MonsterData data[1];};struct Game{char u0[0x106];unsigned char version;char u107[0xc9];MonsterRegion*monsterRegions[1024];ObjectControl*objects;};struct Context{Game*game;Unit*object;};struct Tables{char u0[0xF60];int count;};struct D2DataTablesSlotStrc{Tables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline Room* call_140237CA0(Unit* a0) { return (Room*)callee_140237CA0::UNITS_GetRoom((callee_140237CA0::D2UnitStrc*)a0); }
 unsigned char DATATBLS_GetActFromLevel(unsigned char,int); // 0x0000000140212520

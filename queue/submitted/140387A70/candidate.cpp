@@ -37,8 +37,8 @@ struct Record_1400670E0
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0xF90];
-    Record_1400670E0* pRecords_1368;        // 0xF90
+    char unk0x00[0xF58];
+    Record_1400670E0* pRecords_1368;        // 0xF58
     unsigned long long nRecords_1368;
 };
 
@@ -67,10 +67,10 @@ __forceinline Record_1400670E0* GetMonsterRecord(uint8_t nVersion, int nId)
 
 struct Record14029FB60
 {
-    char ab00[0x45];                        // 0x00
-    uint8_t nMonsters;                      // 0x45
-    char ab46[0x64];                        // 0x46
-    short anMonsters[0x75];                 // 0xAA
+    char ab00[0x3D];                        // 0x00
+    uint8_t nMonsters;                      // 0x3D
+    char ab46[0x64];                        // 0x3E
+    short anMonsters[0x75];                 // 0xA2
 };
 Record14029FB60* sub_0000000140257E10(unsigned char nSlot, int nId);   // 0x0000000140257E10
 
@@ -91,13 +91,13 @@ struct RegionMonster_140387A70
 
 struct Region_140387A70
 {
-    char ab000[0x1C];                       // 0x000
-    uint8_t nMonsters;                      // 0x01C
-    uint8_t nTotalRarity;                   // 0x01D
-    char ab01E[2];                          // 0x01E
-    RegionMonster_140387A70 aMonsters[13];  // 0x020
-    char ab2C4[8];                          // 0x2C4
-    int nLevel;                             // 0x2CC
+    char ab000[0x10];                       // 0x000
+    uint8_t nMonsters;                      // 0x010
+    uint8_t nTotalRarity;                   // 0x011
+    char ab01E[2];                          // 0x012
+    RegionMonster_140387A70 aMonsters[13];  // 0x014
+    char ab2C4[8];                          // 0x2B8
+    int nLevel;                             // 0x2C0
 };
 
 struct D2RoomStrc
