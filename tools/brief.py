@@ -477,6 +477,7 @@ def main():
         out += ['## Asserts', '', 'The calls to FOG_GetReturnAddress, FOG_DisplayHalt and exit are the retail '
                 '`D2_ASSERT(expr)` (Source/Include/D2Assert.h): include it and write the assert, not the calls.', '']
     out += d2r93847_section(va_key(va))
+    out += w3r_section(va_key(va))
     out += codex_reference(va, row, size)
     if examples:
         out += ['## Verified functions of similar size', '']
