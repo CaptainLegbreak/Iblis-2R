@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:59:33Z",
+  "released": "2026-12-24 02:02:45Z",
+  "reason": "Complete current8input spawn port with realSpawnArgs64 and20bounded trials; low-first1023/literalprimaryhigh-first1037 versus991 broad scheduling/frame residue. All source-known APIs opaque, no further grammar.",
+  "compiles": 2,
+  "distance": 1032,
+  "last_problem": "sub_00000001403D45F0: ours is 1037 bytes, the original is 991",
+  "best": true
+ }
+]
