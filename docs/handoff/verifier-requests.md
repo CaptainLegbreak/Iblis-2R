@@ -56,6 +56,12 @@ How it works:
   call or a return still ends the search. For 0x1403D7E50 (1,371 bytes, docs/handoff/lane26/waiting/, with the line above): it fills a large struct between that store and the call. All 160 recorded callers of a
   function with an unused stack argument stay byte-equal; stackargs_test, ltcg_tabletest and ltcg_tailtest pass; three wrong versions of 0x1403D7E50 (another constant, another radius, two arguments swapped) stay DIFF.
   ltcg_layouttest fails at step 7 (0x1403BE620 INCONSISTENT) on main as well, without this change. Merging needs the owner's yes, which I don't have.
+- 2026-12-24 05:40, 2r-l24p (lane 24), `argument`: 0x1400BDC60 arguments 3, 4 and 5 (r9, [rsp+20h], [rsp+28h]), for 0x1400C1EF0 and later 0x1400C1CD0, 0x1400C2390 and 0x1400C4BA0. The recorded definition
+  declares them (`pUnused4`, `pUnused5`, `nUnused6`) and never uses them; the body writes r9 before it reads it and of the stack arguments reads only [rsp+E0h], which is argument 6. All four calls,
+  0x1400C1D4D, 0x1400C210F, 0x1400C245F and 0x1400C4EDC, set rcx, rdx, r8 and [rsp+30h] and leave those three. No jump to it and no address of it in the code.
+- 2026-12-24 05:40, 2r-l24p, `argument`: 0x1402E1A40 argument 2 (r8), for 0x140344850 (597 bytes). The body (207 bytes, recorded) reads cl, edx and r9; its one use of r8 is a write (`mov r8, rax`, 0x1402E1AF8). It is
+  only in ltcg_proved_args.json today. All nine calls set ecx, edx and r9 and leave r8, each behind another call: 0x14016D802, 0x14016D849, 0x14028767A, 0x140288179, 0x14031F461, 0x14034490A, 0x140348BC8, 0x140381238,
+  0x14038124E. No jump to it and no address of it in the code.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
