@@ -9,11 +9,11 @@ struct D2PathOwnerStrc { char pad00[0x100]; D2PathTargetStrc* pTarget; };
 struct D2DynamicPathStrc
 {
     char pad00[0x40];
-    D2PathOwnerStrc* pOwner;
+    D2PathOwnerStrc* pUnit;
     char pad48[4];
     int nPathType;
     char pad50[0x50];
-    int nVelocity;
+    int bCollisionValid;
     char padA4[4];
     int nMaxVelocity;
 };
@@ -21,11 +21,11 @@ struct D2UnitStrc
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
-    int dwAnimMode;
+    int mode;
     char pad10[0x28];
     D2DynamicPathStrc* pDynamicPath;
     char pad40[0xE4];
-    unsigned dwFlags, dwFlagEx;
+    unsigned dwFlagEx, secondaryFlags;
 };
 struct D2GameStrc { char pad00[0x106]; unsigned char nVersion; };
 struct Record_1400DD730 { char pad00[0x5C]; int nHitPar5C; };
@@ -50,16 +50,16 @@ inline int SUNIT_IsDead(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return 1;
-    if (pUnit->dwFlags & 0x10000)
+    if (pUnit->dwFlagEx & 0x10000)
         return 1;
     switch (pUnit->dwUnitType)
     {
     case 0:
-        return pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 17;
+        return pUnit->mode == 0 || pUnit->mode == 17;
     case 1:
-        return pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 12;
+        return pUnit->mode == 0 || pUnit->mode == 12;
     default:
-        if (pUnit->dwFlagEx & 0x4000000)
+        if (pUnit->secondaryFlags & 0x4000000)
             return 1;
         return 0;
     }
@@ -86,10 +86,14 @@ inline int DRLG_IsTownLevel(int nLevelId)
     return 0;
 }
 
+// non-original: a one-member struct by value, for the register order.
+template <typename T_> struct Hold_140402880 { T_ p; };
+
 // Homes in on the target the missile picks; stops at the target, or ends where the target is a town or (with HitPar) dead.
 // 0x0000000140402880
-int sub_0000000140402880(D2GameStrc* pGame, D2UnitStrc* pMissile)
+int sub_0000000140402880(D2GameStrc* pGame, Hold_140402880<D2UnitStrc*> p_pMissile)
 {
+    D2UnitStrc* pMissile = p_pMissile.p;
     Record_1400DD730* pMissilesTxtRecord = sub_00000001400DD730(pGame->nVersion, MISSILE_GetClassId(pMissile));
     if (!pMissilesTxtRecord)
         return 2;
@@ -106,27 +110,26 @@ int sub_0000000140402880(D2GameStrc* pGame, D2UnitStrc* pMissile)
     }
     else
     {
-        D2UnitStrc* pUnit = pTarget;
-        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+        D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pTarget);
         if (!pRoom || DRLG_IsTownLevel(pRoom->pDrlgRoom->pLevel->nLevelId))
             return 2;
 
-        if (nHitPar > 0 && SUNIT_IsDead(pUnit))
+        if (nHitPar > 0 && SUNIT_IsDead(pTarget))
         {
             sub_0000000140404DA0(pGame, pMissile, nullptr, 1);
             return 2;
         }
 
-        sub_00000001403F4790(nullptr, pMissile, pUnit);
+        sub_00000001403F4790(nullptr, pMissile, pTarget);
         D2DynamicPathStrc* pPath = UNITS_GetDynamicPath(pMissile);
         if (pPath)
         {
-            D2PathOwnerStrc* pOwner = pPath->pOwner;
-            if (!pOwner || !pOwner->pTarget || !pOwner->pTarget->pInfo || !(pOwner->pTarget->pInfo->dwFlags & 0x1000))
+            D2PathOwnerStrc* pUnit = pPath->pUnit;
+            if (!pUnit || !pUnit->pTarget || !pUnit->pTarget->pInfo || !(pUnit->pTarget->pInfo->dwFlags & 0x1000))
             {
-                if (pPath->nVelocity)
+                if (pPath->bCollisionValid)
                     pPath->nPathType = 15;
-                pPath->nVelocity = 0;
+                pPath->bCollisionValid = 0;
                 pPath->nMaxVelocity = 0;
             }
         }
