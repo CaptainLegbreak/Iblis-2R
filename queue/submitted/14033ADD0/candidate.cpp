@@ -71,7 +71,27 @@ D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc*,D2UnitStrc*); // 0x00000001402
 void QUESTRECORD_ResetIntermediateStateFlags(D2BitBufferStrc*,int); // 0x0000000140281390
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
 struct Quest;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 struct Owner_14031C510;
 void QUESTS_UnitIterate(Owner_14031C510*, int, void*, int(*)(D2GameStrc*,D2UnitStrc*,void*), char); // 0x000000014031C510
 void sub_0000000140320230(D2GameStrc*,D2UnitStrc*,D2UnitStrc*); // 0x0000000140320230
@@ -88,8 +108,9 @@ __forceinline void QUESTRECORD_SetQuestState(D2BitBufferStrc*b,int q,int n){unsi
 inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc*g,int id){if(g->count>=32)return;for(int i=0;i<g->count;++i)if(g->nPlayerGUIDs[i]==id)return;g->nPlayerGUIDs[g->count++]=id;}
 
 // 0x000000014033ADD0
-void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* p_pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    D2QuestDataStrc*& pQuestData = p_pQuestData;   // non-original: read through a reference, for the register and home-slot order
     D2Act5Quest1Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
     if (pQuestArg->nNPCNo != 0x1FF)
@@ -101,7 +122,7 @@ void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     if (nMessageIndex == 20077)
     {
         pQuestDataEx->bLarzukStartActivated = 1;
-        QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
+        QUESTS_SetState_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 2);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(CallbackStart));
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
@@ -117,7 +138,7 @@ void ACT5Q1_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuest, 5);
         if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 13) && pQuestData->nInitNo != 5)
         {
-            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
+            QUESTS_SetState_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 5);
             pQuestData->pfnCallback(pQuestData);
             pQuestData->nStatusFlags = 0;
             QUESTS_UnitIterate(reinterpret_cast<Owner_14031C510*>(pQuestData), 13, nullptr, reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(CallbackEnd), 1);
