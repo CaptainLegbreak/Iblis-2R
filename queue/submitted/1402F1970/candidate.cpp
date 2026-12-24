@@ -40,8 +40,9 @@ extern const Placement g_000000014172FD20[32]={
 // 0x00000001402F1970
 void sub_00000001402F1970(Level* pLevel)
 {
-    Preset* pPreset = 0;
-    for (Room* pDrlgRoom = pLevel->ptRoomFirst; pDrlgRoom; pDrlgRoom = pDrlgRoom->pDrlgRoomNext)
+    Room* pDrlgRoom = pLevel->ptRoomFirst;
+    Preset* pPreset = nullptr;
+    for (; pDrlgRoom; pDrlgRoom = pDrlgRoom->pDrlgRoomNext)
     {
         pPreset = pDrlgRoom->pMaze;
         if (pPreset->nLevelPrest > 428)
