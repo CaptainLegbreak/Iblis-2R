@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:41:33Z",
+  "released": "2026-12-24 07:55:13Z",
+  "reason": "Same instructions; only rsi and rdi are swapped (the original keeps the key in rsi and the new node in rdi). It also needs 0x1405BC140:0 in the dropped-argument table: with it, equiv.py says equivalent. Without the load-factor test our registers are right, as in the twin 0x1408519A0, so the float code costs the node its priority; four more uses of the node give the right registers too. Tried ~500 forms: inline helpers, map as one struct, both returns, shared pointer constructors, casts, order of the stores.",
+  "compiles": 16,
+  "distance": 1002,
+  "last_problem": "sub_00000001405BAE20: ours is 383 bytes, the original is 375",
+  "best": true
+ }
+]
