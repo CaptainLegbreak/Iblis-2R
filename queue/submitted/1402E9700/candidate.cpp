@@ -58,7 +58,7 @@ struct D2DrlgPresetRoomStrc
 struct D2DrlgLevelStrc
 {
     char _unk0x00[0x1F8];
-    int eLevelId;                           // +0x1F8
+    int nLevelId;                           // +0x1F8
 };
 
 struct D2SeedStrc
@@ -75,7 +75,7 @@ struct D2DrlgRoomStrc
     char _unk0x48[0x50 - 0x48];
     unsigned int dwFlags;                   // +0x50
     char _unk0x54[0x90 - 0x54];
-    D2DrlgLevelStrc* ptDrlgLevel;           // +0x90
+    D2DrlgLevelStrc* pLevel;           // +0x90
 };
 
 struct D2DataTablesStrc
@@ -156,7 +156,7 @@ void DRLGPRESET_SpawnHardcodedPresetUnits(uint8_t nVersion, D2DrlgRoomStrc* pDrl
         case 5:
         case 6:
         case 7:
-            if (pDrlgRoom->ptDrlgLevel->eLevelId == 2 && pDrlgMap->nPickedFile == 3)
+            if (pDrlgRoom->pLevel->nLevelId == 2 && pDrlgMap->nPickedFile == 3)
             {
                 DRLGPRESET_AddNaviPresetUnit(nVersion, pDrlgMap);
             }

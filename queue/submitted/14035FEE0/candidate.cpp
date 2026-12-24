@@ -165,6 +165,6 @@ D2UnitStrc* sub_000000014035FEE0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, voi
         sub_00000001403767C0(2, 0x232, CLIENTS_GetUnitX(pMonster), CLIENTS_GetUnitY(pMonster), pGame, pRoom, 1, 0, 0, nullptr);
 
     for (int nCount = nMin + SEED_RollLimitedRandomNumber(&pMonster->tSeed, nMax - nMin + 1); nCount > 0; --nCount)
-        sub_0000000140430750(pGame, pCoordList, pMonster, nMonsterId, 1, 3, 0x10);
+        sub_0000000140430750(pGame, pCoordList, pMonster, nMonsterId, 0, 3, 0x10);
     return pMonster;
 }

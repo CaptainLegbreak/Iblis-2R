@@ -73,7 +73,9 @@ void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
 
 int sub_000000014033C780(void* pUnused, D2UnitStrc* pActor, D2UnitStrc* pTarget, int nMode, bool bFlag);   // 0x000000014033C780
 bool sub_0000000140321BF0(D2UnitStrc* pUnit, void* pArg2, ItemPosition* pPosition, void* pArg4, int* pItemIds, unsigned long long nArg6, unsigned long long nItems, bool bArg8);   // 0x0000000140321BF0
+// iblis: differs the same object under the type this unit uses
 bool sub_000000014031A990(D2UnitStrc* pUnit, ItemPosition* pPosition, int* pItemIds, int nItems, bool bArg5);   // 0x000000014031A990
+// iblis: differs the same object under the type this unit uses
 
 struct D2DataTablesStrc
 {
@@ -95,12 +97,13 @@ struct Inventory
 {
     unsigned int signature;                 // 0x00
     char unk0x04[0x3C];
-    void* pCursorItem;                      // 0x40
+    void* cursor;                      // 0x40
 };
 Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
 int sub_000000014027F560(D2UnitStrc* pUnit, unsigned char nPage, int bExpansion);   // 0x000000014027F560
 void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 int sub_0000000140286420(void* pInventory, D2UnitStrc* pItem, int nGrid, int* pX, int* pY, unsigned char nPage);   // 0x0000000140286420
+// iblis: differs the same object under the type this unit uses
 
 // Its body in view (non-original): the link knew that it leaves r8 and r9 alone.
 static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)   // 0x0000000140377260
@@ -239,7 +242,7 @@ inline int CheckState(D2UnitStrc* pUnit, int nState)
 inline void* INVENTORY_GetCursorItem(Inventory* pInventory)
 {
     if (pInventory && pInventory->signature == 0x1020304)
-        return pInventory->pCursorItem;
+        return pInventory->cursor;
     return nullptr;
 }
 
