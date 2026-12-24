@@ -9,5 +9,15 @@
   "distance": 67,
   "last_problem": "sub_0000000140533CB0: 67 byte(s) differ, first at +0xa: ours 0f 57 c0 48 8d 51 30 45 / original 45 33 c9 4c 8d 41 30 0f",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:55:39Z",
+  "released": "2026-12-24 08:55:50Z",
+  "reason": "The published header's view_iterator{} (source uses it): every step is there; ours reads last from memory at both compares, the original keeps it in rdi from the start (15 instructions off). Tried noalias on valid(), six loop forms, a local copy of last.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_0000000140533CB0: ours is 228 bytes, the original is 196"
  }
 ]
