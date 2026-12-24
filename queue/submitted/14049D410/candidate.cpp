@@ -132,14 +132,14 @@ EnumType_0000000140122310* sub_000000014049D410()
             g_0000000141C3CC80[8].tSize.nCountOffset = -1;
             g_0000000141C3CC80[9].szName = "shiftStatusIconPosition1";
             g_0000000141C3CC80[9].nKind = 4;
-            g_0000000141C3CC80[9].nOffset = 0x460;
+            g_0000000141C3CC80[9].nOffset = 0x458;
             g_0000000141C3CC80[9].pType = (const void*)sub_00000001405F6130("IntPoint");
             g_0000000141C3CC80[9].tSize.nSize = 8;
             g_0000000141C3CC80[9].tSize.nCountSize = -1;
             g_0000000141C3CC80[9].tSize.nCountOffset = -1;
             g_0000000141C3CC80[10].szName = "shiftStatusIconPosition2";
             g_0000000141C3CC80[10].nKind = 4;
-            g_0000000141C3CC80[10].nOffset = 0x468;
+            g_0000000141C3CC80[10].nOffset = 0x460;
             g_0000000141C3CC80[10].pType = (const void*)sub_00000001405F6130("IntPoint");
             g_0000000141C3CC80[10].tSize.nSize = 8;
             g_0000000141C3CC80[10].tSize.nCountSize = -1;

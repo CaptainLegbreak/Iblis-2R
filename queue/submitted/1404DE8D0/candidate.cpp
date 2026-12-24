@@ -18,12 +18,12 @@ struct Record_1404DE8D0
 
 struct D2DataTables_1404DE8D0
 {
-    char a000[0x2C8];
-    Record_1404DE8D0* pRecords;             // 0x2C8
-    unsigned long long nRecords;            // 0x2D0
-    char a2D8[0x500 - 0x2D8];
-    short* pIds;                            // 0x500
-    unsigned long long nIds;                // 0x508
+    char a000[0x290];
+    Record_1404DE8D0* pRecords;             // 0x290
+    unsigned long long nRecords;            // 0x298
+    char a2D8[0x4C8 - 0x2A0];
+    short* pIds;                            // 0x4C8
+    unsigned long long nIds;                // 0x4D0
 };
 
 struct D2DataTablesSlotStrc { D2DataTables_1404DE8D0* tables; void* other; };

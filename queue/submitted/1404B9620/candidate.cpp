@@ -12,10 +12,10 @@ struct Scene_1404B9620
 
 struct Game_1404B9620
 {
-	char pad0000[0x2DB8];
-	Scene_1404B9620* pScene;   // +0x2DB8
-	char pad2DC0[0xC128];
-	int nState;                // +0xEEE8
+	char pad0000[0x2DA0];
+	Scene_1404B9620* pScene;   // +0x2DA0
+	char pad2DC0[0xC130];
+	int nState;                // +0xEED8
 };
 
 Game_1404B9620* sub_00000001407EA880();   // 0x00000001407EA880

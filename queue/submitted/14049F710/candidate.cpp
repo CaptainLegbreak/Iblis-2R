@@ -68,14 +68,14 @@ struct Panel_14049F710
     int nDifficulty;                        // 0x38C
     char unk0x390[0x98];
     CheckBox_14049F710* pTerrorZones;       // 0x428
-    char unk0x430[0x18];
-    TextBox_14049F710* pName;               // 0x448
-    TextBox_14049F710* pPassword;           // 0x450
+    char unk0x430[0x10];
+    TextBox_14049F710* pName;               // 0x440
+    TextBox_14049F710* pPassword;           // 0x448
     char unk0x458[0x30];
-    SpinBox_14049F710* pMaxPlayers;         // 0x488
-    SpinBox_14049F710* pMaxLevel;           // 0x490
-    CheckBox_14049F710* pLimitLevel;        // 0x498
-    int nMode;                              // 0x4A0
+    SpinBox_14049F710* pMaxPlayers;         // 0x480
+    SpinBox_14049F710* pMaxLevel;           // 0x488
+    CheckBox_14049F710* pLimitLevel;        // 0x490
+    int nMode;                              // 0x498
 
     GameParams_14049F710 GetParams() const;
 };

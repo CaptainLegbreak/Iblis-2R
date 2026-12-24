@@ -15,9 +15,9 @@ struct Game_0000000140803F60
 
 struct Screen_0000000140803F60
 {
-    char pad000000[0x2DB8];
-    Game_0000000140803F60* pGame;                   // 0x002DB8
-    char pad002DC0[0x1267B0 - 0x2DC0];
+    char pad000000[0x2DA0];
+    Game_0000000140803F60* pGame;                   // 0x002DA0
+    char pad002DC0[0x1267A0 - 0x2DA8];
     Object_88BA30* aFirst[2];                       // 0x1267B0
     Object_88BA30* aSecond[2];                      // 0x1267C0
 };

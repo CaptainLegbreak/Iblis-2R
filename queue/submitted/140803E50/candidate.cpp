@@ -60,9 +60,9 @@ struct Loader_140803E50
 };
 struct Session_140803E50
 {
-    char pad0000[0x2DB8];
-    char* pGame;                            // 0x2DB8
-    char pad2DC0[0x1267A0 - 0x2DC0];
+    char pad0000[0x2DA0];
+    char* pGame;                            // 0x2DA0
+    char pad2DC0[0x126790 - 0x2DA8];
     Loader_140803E50 tLoader;               // 0x1267A0
     Owner_99CB80* pResources;               // 0x1267A8
     char pad1267B0[0x20];

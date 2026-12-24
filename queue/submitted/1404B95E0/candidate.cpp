@@ -12,10 +12,10 @@ struct Link_1404B95E0
 
 struct Game_1404B95E0
 {
-    char pad0[0x2DB8];
-    Link_1404B95E0* pLink;   // 0x2DB8
-    char pad2DC0[0xEEE8 - 0x2DC0];
-    int nSelected;           // 0xEEE8
+    char pad0[0x2DA0];
+    Link_1404B95E0* pLink;   // 0x2DA0
+    char pad2DC0[0xEED8 - 0x2DA8];
+    int nSelected;           // 0xEED8
 };
 
 struct Interface_1404B95E0
