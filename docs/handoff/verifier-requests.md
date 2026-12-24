@@ -51,6 +51,9 @@ How it works:
 - 2026-12-24 05:15, 2r-c104 (verifier), **for the owner**: scrambled constants. 28 functions store a constant on the stack, read it back at once and unscramble it (`mov [rsp+x], imm32; mov eax, [rsp+x]; add/ror/xor`). No
   compiler keeps that store and load without a volatile local, so the original had one. Two are recorded with it (0x140192DD0, 0x1401926F0, from before the ruling); 26 are open, 0x1400F3660 among them, byte-equal and waiting
   (docs/handoff/verifier/waiting/1400F3660.cpp). The rule on hand-written volatiles has no exception for it yet, so please don't submit one until the owner has said yes.
+- 2026-12-24 07:45, 2r-l31k, `tool`, no code from me, only the case: a dropped register argument of a callee that also takes arguments on the stack. tools/regargs.py on lane24-left-out refuses it, and our setup of
+  the argument moves the call's other setups. Two functions wait for nothing else: 0x1400CDA60 (346 bytes, 0x140097E80:3, four instructions of the call in another order) and 0x1401AB3B0 (454 bytes, 0x1401AAD70:1,
+  one `mov r9d, 9` behind a stack store and not in front). Both entries are in the table; sources in queue/attempted. A change to the judge needs the owner's yes, which I don't have.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
