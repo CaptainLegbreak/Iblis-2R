@@ -37,7 +37,9 @@ extern const int gaIdaStar_PointCacheHashMaskY[128];   // 0x00000001416431F0
 extern const int gaIdaStar_PointCacheHashMaskX[128];   // 0x00000001416433F0
 
 void sub_00000001402FBD00(D2PathFoWallNodeStrc* pNode, D2PathFoWallNodeStrc* pParent, D2PathInfoStrc* pPathInfo, D2PathPointStrc tPoint, short nDistance);   // 0x00000001402FBD00
-void sub_00000001402FBC70(D2PathFoWallContextStrc* pContext, D2PathFoWallNodeStrc* pNode);   // 0x00000001402FBC70
+struct Table_1402FBC70;
+struct Node_1402FBC70;
+void sub_00000001402FBC70(Table_1402FBC70* pContext, Node_1402FBC70* pNode);   // 0x00000001402FBC70
 
 inline D2PathFoWallNodeStrc* PATH_AStar_GetNodeFromPendingCache(D2PathFoWallContextStrc* pContext, D2PathPointStrc tPathPoint)
 {
@@ -178,11 +180,10 @@ int sub_00000001402FBFF0(D2PathInfoStrc* pPathInfo, D2PathFoWallContextStrc* pCo
         return 0;
     }
 
-    const unsigned short nHeuristic = PATH_AStar_HeuristicInline(tNewPointCoord, tTargetCoord);
+    pNewNode->nHeuristicDistanceToTarget = PATH_AStar_HeuristicInline(tNewPointCoord, tTargetCoord);
     pNewNode->tPoint = tNewPointCoord;
-    pNewNode->nHeuristicDistanceToTarget = nHeuristic;
     sub_00000001402FBD00(pNewNode, pCurrentNode, pPathInfo, tNewPointCoord, nNewPointDistance);
-    sub_00000001402FBC70(pContext, pNewNode);
+    sub_00000001402FBC70((Table_1402FBC70*)pContext, (Node_1402FBC70*)pNewNode);
     PATH_AStar_AddChildToNode(pCurrentNode, pNewNode);
     return 1;
 }
