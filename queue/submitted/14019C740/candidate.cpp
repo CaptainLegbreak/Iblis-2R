@@ -161,7 +161,8 @@ void sub_000000014019C740(Widget* pPanel)
     g_0000000141D705E8 = nAct;
     sub_000000014019E2D0(pPanel, nAct);
     sub_000000014019DE70(pPanel);
-    sub_000000014019E720(pPanel, pPanel->nValue168);
+    // 0x000000014019E720 never reads its first argument and no call sets it, so the original value is not known
+    sub_000000014019E720(nullptr, pPanel->nValue168);
     if (g_0000000141EBE4B7)
     {
         auto nEvent = sub_00000001400649B0("penPanel", 0xaf64024c86022d1eull);

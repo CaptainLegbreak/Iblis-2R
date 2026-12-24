@@ -1,0 +1,64 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014019C740",
+ "target": "sub_000000014019C740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_14019C740::Initializer_14019C740, Send, Widget::begin, Widget::end, GetAct_14019C740, HasWaypoint_14019C740"
+ ],
+ "functions_verified": [
+  "0x000000014019C740"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x104",
+   "callee": "0x000000014019E720",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x248",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x19",
+  "moved the static guard's initialiser inline at +0x31 (54 bytes)",
+  "padded the loop heads again for their new place",
+  "the initialiser at +0x2c shares the unwind entry around it",
+  "one unwind entry: nothing follows the saves at +0xb6 any more"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "63e3488f24c28eca67e7572877e357c74af45f4ea8b4e631a035bf99f8633011",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:36:07",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l23w",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 02:58:16",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but it passes pPanel for argument 0 of 0x14019E720, which the callee never reads and no call sets: only 0 or nullptr may stand there, with a line that the original value isn't known. With nullptr the unit compiles to the same distance, so it should be equal as soon as that is change",
+   "reason": "verifier (claude) sent it back: the bytes match, but it passes pPanel for argument 0 of 0x14019E720, which the callee never reads and no call sets: only 0 or nullptr may stand there, with a line that the original value isn't known. With nullptr the unit compiles to the same distance, so it should be equal as soon as that is changed"
+  }
+ ]
+}
