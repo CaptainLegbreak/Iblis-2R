@@ -9,5 +9,15 @@
   "distance": 1006,
   "last_problem": "MISSMODE_SrvHit20_LightningFury: ours is 823 bytes, the original is 790",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:04:48Z",
+  "released": "2026-12-24 03:15:21Z",
+  "reason": "whole logic in place with the dropped arguments of 0x1403ACFE0; registers only: the original hoists a zero into esi and shares it with the y position, ours doesn't (NOTES.md)",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "MISSMODE_SrvHit20_LightningFury: ours is 798 bytes, the original is 790"
  }
 ]
