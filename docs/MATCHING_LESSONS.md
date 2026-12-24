@@ -5163,6 +5163,9 @@ From UnitSnd.cpp: 0x1401425C0, 0x140142EC0, 0x140143FD0 and 0x140141670 (matched
 - **Two cases of a switch that end in the same code** (0x140145A10): write the calls out in each case. The compiler merges them later, but it counts the uses of each value before that, which decides the saved registers (r14
   and r15 here).
 - **Look for the 1.14d body of an inlined routine by its constants** (0x140145A10): `grep 0x37400` in Iblis-Codex found the whole perspective transform, and its own order of steps was equal at once.
+- **`xor edi,edi` before the first null test** (0x1400F3660), where ours saves rdi later: a variable is set to 0 at the top of the function. The place of a first value also moves saved registers (0x14031F9E0).
+- **`return 0` in its own place against a value read behind the function's end** (0x14027C790): two early returns, `if (!p || p->nType != 4) return 0; if (!p->pData) return 0; return p->pData->dwFlags;`.
+- **A lookup that isn't duplicated for the path where the item is known** (0x140273FC0): the flag helper returns the masked bit (`dwFlags & 0x80000000`), not `dwFlags < 0`.
 
 ## Follower AI functions: registers and stack places by structure (2r-l22d, 2026-12-24)
 

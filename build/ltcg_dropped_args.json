@@ -5085,6 +5085,15 @@
    "sites": 90,
    "manual": true,
    "evidence": "An int the body stores in its home slot on entry and writes again (+0x4B) before the first read, on every path. None of the 90 calls sets edx for it. The recorded definition declares it (`nMode`). The value isn't known: pass 0 and say so. Passed by the verifier (2r-c104, Dec 24 04:30)."
+  },
+  "0x000000014051C4A0": {
+   "name": "sub_000000014051C4A0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The table object of its neighbours 0x14051C350 and 0x14051C660. The body never reads rcx, and neither call (0x1400A2874, 0x14051CAA5) sets it. Pass the object itself, as the two neighbours get it at the same place; it needs no made-up value. Passed by the verifier (2r-c104, Dec 24 05:15)."
   }
  }
 }
