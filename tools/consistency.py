@@ -23,7 +23,7 @@ the line after it: `// iblis: differs <why>`. The dispute is listed in docs/CONS
   consistency.py --build     rebuild build/registry.json and docs/CONSISTENCY.md from queue/matched (owner side)
   consistency.py <file.cpp>  check one source against the registry (match.py does this for every candidate)
 """
-import collections, csv, json, os, re, sys
+import collections, csv, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
@@ -388,7 +388,7 @@ def unified(proto):
 
 # Names verified units gave a library's own class before its header was in Source/Include: the same type as the
 # class the header declares (each proved by its members or its code, as noted).
-LIBRARY_TYPES = {
+LIBRARY_TYPES = {'string': 'String_140035890', 'google::protobuf::string': 'String_140035890',   # its typedef, stubs/common.h
     # protobuf 2.6.1's io::CodedInputStream (Source/Include/google/protobuf/io/coded_stream.h): its members at the
     # offsets coded_stream.h gives them (0x1413F6D60 and its clones), ReadLittleEndian32's fallback (0x140753F60)
     'CodedInput_14122C5C0': 'google::protobuf::io::CodedInputStream',
@@ -429,6 +429,10 @@ def blizzard_names():
         for names in d.get('file_symbols', {}).values():
             for n, va in names.items():
                 _BLIZZARD[va_key(va)].add(n)
+        # the linker folded equal accessors of several classes: each header's name for the one copy is right
+        for f in glob.glob(os.path.join(ROOT, 'Source', 'Proto', '**', '*.pb.h'), recursive=True):
+            for n, va in re.findall(r'\b(mutable_\w+)\(\)[^\n]*;\s*// (0x[0-9A-F]{16})', open(f, encoding='utf-8').read()):
+                _BLIZZARD[va].add(n)
     return _BLIZZARD
 
 
