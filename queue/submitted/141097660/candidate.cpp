@@ -14,7 +14,6 @@ extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRW
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
-    unsigned long long nValue;
 };
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 struct Storage_14006E5A0 { unsigned long long aWords[5]; };
@@ -53,7 +52,7 @@ struct Function : Slot
     }
 };
 struct Array_C2D740;
-void sub_0000000140BB2850(Array_C2D740* pArray, unsigned long long nCapacity);   // 0x0000000140BB2850
+void sub_0000000141094FA0(void* pVector, const void* pElement);   // 0x0000000141094FA0
 struct FunctionArray
 {
     Function* pData;                        // 0x00
@@ -63,10 +62,7 @@ struct FunctionArray
 
     __forceinline void PushBack(const Function& t)
     {
-        if (nSize == nCapacity)
-            sub_0000000140BB2850((Array_C2D740*)this, nCapacity + 1);
-        new (pData + nSize) Function(t);
-        ++nSize;
+        sub_0000000141094FA0(this, &t);
     }
 };
 // What has to run on the service's own thread.

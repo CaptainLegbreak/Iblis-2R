@@ -1,4 +1,4 @@
-// 0x0000000141093580  registers a friends listener callback: binds the owner and a message copy, queues it under the lock
+// 0x0000000141093410  registers a friends listener callback: binds the owner and a message copy, queues it under the lock
 #include "D2R/Allocator.h"
 #include "google/protobuf/message.h"
 
@@ -28,7 +28,7 @@ void sub_000000014005EF70(Tagged14005F1C0*);   // 0x000000014005EF70
 struct Storage_14006E5A0 { unsigned long long aWords[5]; };
 Storage_14006E5A0* sub_000000014006E5A0(Storage_14006E5A0*, Storage_14006E5A0*);   // 0x000000014006E5A0
 struct Array_C2D740;
-void sub_0000000140BB2850(Array_C2D740*, unsigned long long);   // 0x0000000140BB2850
+void sub_0000000141094FA0(void* pVector, const void* pElement);   // 0x0000000141094FA0
 struct Array_1406B4820;
 __declspec(noalias) void sub_00000001406B4820(Array_1406B4820*);   // 0x00000001406B4820
 
@@ -45,15 +45,15 @@ struct Array_1406B4820
 };
 
 // The typed MergeFrom, under the name its own unit gives the message.
-struct Message_00000001411C33E0
+struct Message_00000001411C3000
 {
     // noalias (here and on the two destructors' callees) is non-original: the link saw that none of them keeps its argument.
-    __declspec(noalias) void MergeFrom(const Message_00000001411C33E0& from);   // 0x00000001411C33E0
+    __declspec(noalias) void MergeFrom(const Message_00000001411C3000& from);   // 0x00000001411C3000
 };
 
-extern void* g_00000001416F7A40[];   // 0x00000001416F7A40
+extern void* g_00000001416F7B70[];   // 0x00000001416F7B70
 
-struct FriendMessage_141093580
+struct FriendMessage_141093410
 {
     void** pVtbl;                                          // 0x00
     ::google::protobuf::UnknownFieldSet tUnknown;           // 0x08
@@ -62,13 +62,13 @@ struct FriendMessage_141093580
     unsigned long long nField1;                             // 0x18
     Array_1406B4820 tField2;                                // 0x20
 
-    FriendMessage_141093580() : pVtbl(g_00000001416F7A40) { SharedCtor(); }
-    FriendMessage_141093580(const FriendMessage_141093580& from) : pVtbl(g_00000001416F7A40)
+    FriendMessage_141093410() : pVtbl(g_00000001416F7B70) { SharedCtor(); }
+    FriendMessage_141093410(const FriendMessage_141093410& from) : pVtbl(g_00000001416F7B70)
     {
         SharedCtor();
-        ((Message_00000001411C33E0*)this)->MergeFrom((const Message_00000001411C33E0&)from);
+        ((Message_00000001411C3000*)this)->MergeFrom((const Message_00000001411C3000&)from);
     }
-    ~FriendMessage_141093580() { pVtbl = g_00000001416F7A40; }
+    ~FriendMessage_141093410() { pVtbl = g_00000001416F7B70; }
     void SharedCtor()
     {
         nCachedSize = 0;
@@ -77,12 +77,12 @@ struct FriendMessage_141093580
     }
 };
 
-struct Lambda_141093580
+struct Lambda_141093410
 {
     void* pOwner;                           // 0x00
-    FriendMessage_141093580 tMessage;      // 0x08
+    FriendMessage_141093410 tMessage;      // 0x08
 
-    Lambda_141093580(void* p, const FriendMessage_141093580& m) : pOwner(p), tMessage(m) {}
+    Lambda_141093410(void* p, const FriendMessage_141093410& m) : pOwner(p), tMessage(m) {}
 };
 
 // Slot 0 stands for the compiler's deleting destructor.
@@ -96,14 +96,14 @@ struct FunctionImplBase
     virtual void* GetCallable() = 0;
 };
 
-struct FunctionImpl_141093580 : FunctionImplBase, Lambda_141093580
+struct FunctionImpl_141093410 : FunctionImplBase, Lambda_141093410
 {
-    FunctionImpl_141093580(const Lambda_141093580& f) : Lambda_141093580(f) {}
+    FunctionImpl_141093410(const Lambda_141093410& f) : Lambda_141093410(f) {}
     void* Destroy(unsigned int nFlags) override;
-    void Invoke() override;                                  // 0x0000000141095E40
+    void Invoke() override;                                  // 0x00000001410960B0
     void GetTypeInfo() override;                             // 0x0000000140141730
-    FunctionImplBase* CopyTo(void* pWhere) const override;   // 0x0000000141095DD0
-    FunctionImplBase* MoveTo(void* pWhere) override;         // 0x0000000141095DD0
+    FunctionImplBase* CopyTo(void* pWhere) const override;   // 0x0000000141096040
+    FunctionImplBase* MoveTo(void* pWhere) override;         // 0x0000000141096040
     void* GetCallable() override;                            // 0x000000014005F0E0
 };
 
@@ -111,14 +111,14 @@ struct FunctionImpl_141093580 : FunctionImplBase, Lambda_141093580
 struct DestroyMarkers
 {
     friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F160
-    friend void* FunctionImpl_141093580::Destroy(unsigned int nFlags);   // 0x0000000141099F30
+    friend void* FunctionImpl_141093410::Destroy(unsigned int nFlags);   // 0x0000000141099EB0
 };
 
 struct Target_Callback { virtual void Destroy(int); };
 struct Callback : Storage_14006E5A0
 {
     Callback(const Callback& source) { aWords[0] = 1; sub_000000014006E5A0(this, const_cast<Callback*>(&source)); }
-    __forceinline Callback(Lambda_141093580 f)
+    __forceinline Callback(Lambda_141093410 f)
     {
         aWords[0] = 1;
         IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
@@ -126,7 +126,7 @@ struct Callback : Storage_14006E5A0
         void* pMemory = pfnAlloc(pAllocator, 0x48, 0x10);
         if (pMemory != this)
             aWords[0] = (unsigned long long)pMemory | 1;
-        new (pMemory) FunctionImpl_141093580(f);
+        new (pMemory) FunctionImpl_141093410(f);
     }
     ~Callback()
     {
@@ -142,24 +142,21 @@ struct Callback : Storage_14006E5A0
 struct Array_134D420 { Callback* data; unsigned long long size, capacity : 63, notOwned : 1;
     void PushBack(const Callback& v)
     {
-        if (size == capacity)
-            sub_0000000140BB2850(reinterpret_cast<Array_C2D740*>(this), capacity + 1);
-        new (data + size) Callback(v);
-        ++size;
+        sub_0000000141094FA0(this, &v);
     }
 };
-struct Lock_141093580
+struct Lock_141093410
 {
     _RTL_SRWLOCK* p;
-    Lock_141093580(_RTL_SRWLOCK* q) : p(q) { AcquireSRWLockExclusive(p); }
-    ~Lock_141093580() { ReleaseSRWLockExclusive(p); }
+    Lock_141093410(_RTL_SRWLOCK* q) : p(q) { AcquireSRWLockExclusive(p); }
+    ~Lock_141093410() { ReleaseSRWLockExclusive(p); }
 };
-struct Owner_141093580
+struct Owner_141093410
 {
     char prefix[0x3B8];
     _RTL_SRWLOCK lock;                      // 0x3B8
     Array_134D420 array;                    // 0x3C0
-    void sub_0000000141093580(void* pUnused, const FriendMessage_141093580& tMessage);
+    void sub_0000000141093410(void* pUnused, const FriendMessage_141093410& tMessage);
     __forceinline void Post(const Callback& v)
     {
         AcquireSRWLockExclusive(&lock);
@@ -169,9 +166,9 @@ struct Owner_141093580
 };
 
 // Queues a callback that holds the owner and a copy of the message.
-// 0x0000000141093580
-void Owner_141093580::sub_0000000141093580(void* pUnused, const FriendMessage_141093580& tMessage)
+// 0x0000000141093410
+void Owner_141093410::sub_0000000141093410(void* pUnused, const FriendMessage_141093410& tMessage)
 {
-    Callback tCallback(Lambda_141093580(this, tMessage));
+    Callback tCallback(Lambda_141093410(this, tMessage));
     Post(tCallback);
 }
