@@ -87,12 +87,12 @@ struct sub_0000000141373680_Target
 {
     char unk0x00[0x18];
     Timers_1412E57D0* pTimers;             // 0x18
-    char unk0x20[0xC8 - 0x20];
-    int nInterval;                          // 0xC8  milliseconds
-    char unk0xCC[0x198 - 0xCC];
-    unsigned long long nLast;               // 0x198 nanoseconds
-    char unk0x1A0[0x1C8 - 0x1A0];
-    unsigned long long nTimer;              // 0x1C8
+    char unk0x20[0xD0 - 0x20];
+    int nInterval;                          // 0xD0  milliseconds
+    char unk0xCC[0x1A0 - 0xD4];
+    unsigned long long nLast;               // 0x1A0 nanoseconds
+    char unk0x1A0[0x1D0 - 0x1A8];
+    unsigned long long nTimer;              // 0x1D0
 };
 struct Bound_1412E57D0
 {

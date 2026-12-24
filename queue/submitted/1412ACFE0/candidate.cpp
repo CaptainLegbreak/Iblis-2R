@@ -102,14 +102,14 @@ struct Registry_1412ACFE0
     Owner_1412ACFE0* pOwner;                // 0x18
     char pad20[0x08];
     Handler_1412ACFE0 tHandler;             // 0x28
-    char pad30[0x28];
-    bool bActive;                           // 0x58
+    char pad30[0x30];
+    bool bActive;                           // 0x60
     char pad59[0x07];
-    void* pKey;                             // 0x60
+    void* pKey;                             // 0x68
     char pad68[0x08];
-    void* pPending;                         // 0x70
+    void* pPending;                         // 0x78
     char pad78[0x08];
-    Buckets_1412ACFE0 tTable;               // 0x80
+    Buckets_1412ACFE0 tTable;               // 0x88
 
     void sub_00000001412ACFE0();
 };

@@ -125,12 +125,12 @@ struct Browser_1412AD260
     char unk0x00[0x20];
     void* pFilter;                          // 0x20
     Events_1412AD260 tEvents;              // 0x28
-    char unk0x30[0x68 - 0x30];
-    void* p68;                              // 0x68
-    unsigned long long nItems;              // 0x70
-    char unk0x78[0xA0 - 0x78];
-    unsigned long long nLastId;             // 0xA0
-    char tIds[0x20];                        // 0xA8
+    char unk0x30[0x70 - 0x30];
+    void* p68;                              // 0x70
+    unsigned long long nItems;              // 0x78
+    char unk0x78[0xA8 - 0x80];
+    unsigned long long nLastId;             // 0xA8
+    char tIds[0x20];                        // 0xB0
 };
 
 // A device was found: gives its guid a number the first time, keeps it, and says that it is new or has changed.

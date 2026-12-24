@@ -142,10 +142,10 @@ struct Object_1412D8540
     virtual void Slot3();
     virtual bool IsReady();
 
-    char a008[0x2D8];                       // 0x008
-    Repeated_1412D8540<const String_1400357E0> tNames;   // 0x2E0
-    char a2F0[0x58];                        // 0x2F0
-    Repeated_1412D8540<const Attribute_1412D8540> tAttributes;   // 0x348
+    char a008[0x2E0];                       // 0x008
+    Repeated_1412D8540<const String_1400357E0> tNames;   // 0x2E8
+    char a2F0[0x58];                        // 0x2F8
+    Repeated_1412D8540<const Attribute_1412D8540> tAttributes;   // 0x350
 
     bool HasGroup();
 };

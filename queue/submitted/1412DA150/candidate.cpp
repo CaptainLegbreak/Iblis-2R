@@ -64,7 +64,7 @@ void sub_0000000141298C60(Owner_0000000141298C60* pThis);   // 0x0000000141298C6
 
 struct MemberA_1412DA150
 {
-    char data[0x28];
+    char data[0x30];
 
     __forceinline ~MemberA_1412DA150() { Member_14006EFD0((D2BucketTable*)this); }
 };

@@ -202,7 +202,7 @@ struct Table4_1412E4D50
 };
 struct Table2_1412E4D50
 {
-    char a00[0x48];                         // 0x00
+    char a00[0x50];                         // 0x00
 
     ~Table2_1412E4D50() { Member_14006EFD0(reinterpret_cast<D2BucketTable*>(this)); }
 };

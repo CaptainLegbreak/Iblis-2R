@@ -165,11 +165,11 @@ struct Service_1412DE300
 {
     char unk0x00[0x30];
     Listener_1412DE300 tListener;          // 0x30
-    char unk0x38[0x60 - 0x38];
-    State_1412DE300 tState;                // 0x60
-    Text_1412DE300 tName;                  // 0xA8
-    char unk0xB8[0xD0 - 0xB8];
-    Callback_1412DE300 tOnStop;            // 0xD0
+    char unk0x38[0x68 - 0x38];
+    State_1412DE300 tState;                // 0x68
+    Text_1412DE300 tName;                  // 0xB0
+    char unk0xB8[0xD8 - 0xC0];
+    Callback_1412DE300 tOnStop;            // 0xD8
 };
 
 // Answers with an empty message, clears the state and calls whoever waits for the stop, once.
