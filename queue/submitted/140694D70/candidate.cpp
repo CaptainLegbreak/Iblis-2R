@@ -1,5 +1,4 @@
 // iblis: std:c++17
-#include <intrin.h>
 #include <cstdint>
 #include <tuple>
 
@@ -13,16 +12,21 @@ struct Visit_140694D70
     void operator()(First_140694D70& tFirst, Second_140694D70& tSecond) const;
 };
 
+// The references that the walk hands to the visitor, as std::tuple lays them out.
+struct Pack_140694D70
+{
+    Second_140694D70* pSecond;                 // 0x00
+    First_140694D70* pFirst;                   // 0x08
+};
+
 // std::apply for the visitor, which the original keeps out of line.
-// noalias (non-original): link-time code generation knew that it keeps no pointer to the pack.
-__declspec(noalias) void sub_0000000140695F70(Visit_140694D70& tVisit, std::tuple<First_140694D70&, Second_140694D70&>&& tPack);   // 0x0000000140695F70
+// The pack is taken by value: link-time code generation knew that nothing keeps its address.
+void sub_0000000140695F70(Visit_140694D70& tVisit, Pack_140694D70 tPack);   // 0x0000000140695F70
 namespace std
 {
 inline void apply(Visit_140694D70& tVisit, std::tuple<First_140694D70&, Second_140694D70&>&& tPack)
 {
-    sub_0000000140695F70(tVisit, std::move(tPack));
-    // non-original: the visitor may still write to the pools, so nothing read from them survives the call.
-    _ReadWriteBarrier();
+    sub_0000000140695F70(tVisit, reinterpret_cast<Pack_140694D70&>(tPack));
 }
 }
 

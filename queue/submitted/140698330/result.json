@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140698330",
+ "target": "sub_0000000140698330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UComponent_14052D920::?$type_seq::value, UComponent_1406966B0::?$type_seq::value, entt::W4entity::?$basic_registry::Upool_data::?$vector::size, entt::W4entity::?$basic_registry::Upool_data::?$vector::operator[], Filter_140698330::Has, has, has, try_get, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_140527DF0::?$vector::operator[], try_get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_14051EBB0::?$vector::operator[], try_get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UComponent_140687D60::?$vector::operator[], ?8W4entity, as_const, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, <lambda_b8dc63eb23e458b3bcf5328ccd54618b>::<lambda_b8dc63eb23e458b3bcf5328ccd54618b>, assure, ?R$$CBU?$sigh_storage_mixin, <lambda_25632101712d9c4298747661a6f0a498>::<lambda_25632101712d9c4298747661a6f0a498>, assure, ?R$$CBU?$sigh_storage_mixin, ?8W4entity, entt::W4entity::V?$basic_sparse_set::?$unique_ptr::get, ??B?$unique_ptr@V?$basic_sparse_set@W4entity@entt@@@entt@@U?$default_delete@V?$basic_sparse_set@W4entity@entt@@@entt@@@std@@@std@@QEBA_NXZ, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x0000000140698330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "33cf91a94869017d44304ee7eca356b4f4ad3eb16ca704962ca95ec86cf469bb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 13:53:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}

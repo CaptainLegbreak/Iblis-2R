@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001405E6730",
+ "target": "sub_00000001405E6730",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Object_14006EFD0::Object_14006EFD0, Object_14006EFD0::~Object_14006EFD0"
+ ],
+ "functions_verified": [
+  "0x00000001405E6730",
+  "0x00000001415222E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x3e",
+  "moved the static guard's initialiser inline at +0x56 (50 bytes)",
+  "padded the loop heads again for their new place"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ee2e3ba8d02ac45e351fc2b85833b1d06a1e0be6c0e8e2618bf5280a6d9deacb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 13:53:49",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 the bytes are equal, but ?1??sub_00000001405E6730::s_tObject would start at 0x141e99e90 (??__Fs_tObject@?1??sub_00000001405E6730@@YAXXZ@YAXXZ+0x1e) and at 0x141",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 the bytes are equal, but ?1??sub_00000001405E6730::s_tObject would start at 0x141e99e90 (??__Fs_tObject@?1??sub_00000001405E6730@@YAXXZ@YAXXZ+0x1e) and at 0x141"
+  }
+ ]
+}

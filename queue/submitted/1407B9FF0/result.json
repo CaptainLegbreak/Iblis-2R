@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407B9FF0",
+ "target": "sub_00000001407B9FF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UComponent_140696650::?$type_seq::value, UComponent_1405C8AC0::?$type_seq::value, UComponent_1405C8A00::?$type_seq::value, as_const, entt::W4entity::?$basic_registry::Upool_data::?$vector::size, entt::W4entity::?$basic_registry::Upool_data::?$vector::operator[], has, has, has, <lambda_d05b4b42742a89064085657ad188d27a>::<lambda_d05b4b42742a89064085657ad188d27a>, assure, ?R$$CBU?$sigh_storage_mixin, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], <lambda_b0847c26ab66510322a26c2a1e0078cf>::<lambda_b0847c26ab66510322a26c2a1e0078cf>, assure, ?R$$CBU?$sigh_storage_mixin, <lambda_8012c08444b04760ffa5aa10867debc7>::<lambda_8012c08444b04760ffa5aa10867debc7>, assure, ?R$$CBU?$sigh_storage_mixin, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, entt::W4entity::V?$basic_sparse_set::?$unique_ptr::get, ??B?$unique_ptr@V?$basic_sparse_set@W4entity@entt@@@entt@@U?$default_delete@V?$basic_sparse_set@W4entity@entt@@@entt@@@std@@@std@@QEBA_NXZ, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x00000001407B9FF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6b2cb7b4b127eb24ff9a5839165d5851730e4f6c8ddc20532974a04b2c6be329",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 13:53:57",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}

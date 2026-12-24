@@ -17,6 +17,7 @@ struct Object_14006EFD0
     Object_14006EFD0() { sub_0000000140135760(); }
     bool sub_0000000140135CA0(int nValue);   // 0x0000000140135CA0
     Element_14006EFD0 aElements[8];         // 0x000
+    char _unk0xE40[0x10];                   // 0xE40
     Member_14006EFD0 tMember;               // 0xE50
 };
 

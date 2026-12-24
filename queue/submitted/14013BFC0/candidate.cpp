@@ -16,6 +16,7 @@ struct Object_14013BFC0
 {
     Object_14013BFC0() { sub_0000000140135760(); }
     Element_14013BFC0 aElements[8];         // 0x000
+    char _unk0xE40[0x10];                   // 0xE40
     Member_14013BFC0 tMember;               // 0xE50
 };
 
