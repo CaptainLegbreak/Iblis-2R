@@ -9,5 +9,15 @@
   "distance": 37,
   "last_problem": "sub_00000001402256E0: 37 byte(s) differ, first at +0x1ef: ours 93 a4 01 00 00 48 89 93 / original 83 00 02 00 00 48 89 93",
   "best": true
+ },
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:16:08Z",
+  "released": "2026-12-24 02:37:19Z",
+  "reason": "one store's place: the second string's pointer goes right after the second style's zeroed ints (NOTES.md)",
+  "compiles": 2,
+  "distance": 37,
+  "last_problem": "sub_00000001402256E0: 37 byte(s) differ, first at +0x1ef: ours 93 a4 01 00 00 48 89 93 / original 83 00 02 00 00 48 89 93"
  }
 ]
