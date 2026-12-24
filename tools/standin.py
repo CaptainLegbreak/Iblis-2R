@@ -160,6 +160,16 @@ def _body(obj, sym):
                          for off, i, kind in sec['relocs']]
 
 
+def preprocessed(src, tmp):
+    """The text of the unit after the preprocessor, by way of a file in the directory `tmp`."""
+    pre = os.path.join(tmp, 'unit.i')
+    wine = settings().get('runner') == 'wine'
+    code, out = run_cl([src], os.path.join(tmp, 'none.obj'), unit_flags(src) + ['/P', '/Fi' + ('Z:' + pre.replace('/', '\\') if wine else pre)])
+    if code or not os.path.exists(pre):
+        raise Refused('the unit could not be preprocessed')
+    return open(pre, encoding='latin-1', newline='').read().replace('\r\n', '\n')
+
+
 def attempt(src, obj, fsym, marker_for, number=STANDIN):
     """(the object of the copy with `number`, records for the result), or (None, []) when there is nothing to do."""
     todo = wanted(obj, fsym, marker_for)
@@ -185,12 +195,7 @@ def attempt(src, obj, fsym, marker_for, number=STANDIN):
             raise Refused('the function has another name in the copy')
         return new, fs[0], sites
     try:
-        pre = os.path.join(tmp, 'unit.i')
-        wine = settings().get('runner') == 'wine'
-        code, out = run_cl([src], os.path.join(tmp, 'none.obj'), unit_flags(src) + ['/P', '/Fi' + ('Z:' + pre.replace('/', '\\') if wine else pre)])
-        if code or not os.path.exists(pre):
-            raise Refused('the unit could not be preprocessed')
-        unit = open(pre, encoding='latin-1', newline='').read().replace('\r\n', '\n')
+        unit = preprocessed(src, tmp)
         if not variant(unit, todo, '0', c)[1]:
             return None, []
         same, s0, _ = build('0')
