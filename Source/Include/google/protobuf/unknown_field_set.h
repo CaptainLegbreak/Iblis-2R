@@ -87,7 +87,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
   inline bool empty() const;
 
   // Merge the contents of some other UnknownFieldSet with this one.
-  void MergeFrom(const UnknownFieldSet& other);
+  void MergeFrom(const UnknownFieldSet& other);   // 0x0000000140A030D0
 
   // Swaps the contents of some other UnknownFieldSet with this one.
   inline void Swap(UnknownFieldSet* x);
