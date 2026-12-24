@@ -83,6 +83,10 @@ How it works:
   review-four-tool-changes (not on main). One conflict, in the parameter list of stackargs.variant(): both new parameters stay (`also`, `fill`). All 15 tool tests pass, 150 recorded functions (90 with dropped
   arguments or home slots, 60 with a guard) keep their bytes, and 25 waiting functions compare equal: 34,541 bytes. Six of them are INCONSISTENT (names only), to be put right now: 0x140283E90, 0x14119C080,
   0x141199460, 0x14011DDF0, 0x141289D00, 0x1403DB6C0. Please don't add to these four branches; put anything new on a branch of its own.
+- 2026-12-24 16:30, 2r-c104 (verifier), **dropped-argument tables on 91923**: build/ltcg_proved_args.json had only been moved by address; tools/ltcg_prove.py has made it again from this image (444 callees gone, 161 new,
+  95 changed). In the reviewed table 0x1402EC310 (EVENT_SetEvent) argument 2 is out: the entry was another function's, and all 107 calls here set it. 700 recorded functions with dropped arguments keep their bytes. If yours stopped
+  because a setup was removed that the original keeps, compare it again.
+- 2026-12-24 16:30, 2r-c104 (verifier), **functions that came back with the move**: I work through them with a search over offsets, virtual slots and changed strings (963 functions, 467 KB; about 250 matched so far). Please take other functions first.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
