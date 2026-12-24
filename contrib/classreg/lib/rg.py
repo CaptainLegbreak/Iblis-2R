@@ -1,5 +1,5 @@
 import sys; pass
-_a=sys.argv[1:]; sys.argv=['x','1410FA190']
+_a=sys.argv[1:]; sys.argv=['x','141075DF0']
 import io,contextlib
 with contextlib.redirect_stdout(io.StringIO()): import dasm
 import capstone
@@ -30,7 +30,7 @@ def events(va):
         off=i.address-va; o=i.operands; mn=i.mnemonic
         if mn=='call':
             t=o[0].imm if o[0].type==X86_OP_IMM else rd(o[0],i)
-            if t==0x14156ED20: continue
+            if t==0x1414E06E0: continue
             ctr+=1
             ev.append((off,'call',t,{r:R.get(r,('?',r)) for r in('rcx','rdx','r8','r9')},ctr))
             for r in('rcx','rdx','r8','r9','r10','r11'): R.pop(r,None)
@@ -63,7 +63,7 @@ def events(va):
             ev.append((off,'op',mn+' '+i.op_str))
             if o and o[0].type==X86_OP_REG and i.reg_name(o[0].reg) in RN: R.pop(RN[i.reg_name(o[0].reg)],None)
     return ev
-A7=0x1407E2F70; ADD=0x1407ECDB0
+A7=0x140771E50; ADD=0x14077BC90
 def f(v):
     if v[0]=='addr':
         s=cs(v[1]); return repr(s) if len(s)>1 and s.isprintable() else '%X'%v[1]

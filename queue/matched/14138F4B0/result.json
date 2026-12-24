@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014138F4B0",
+ "target": "Message_000000014138F4B0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, Message_000000014138F4B0::has_18, Message_000000014138F4B0::set_18, Message_000000014138F4B0::has_20, Message_000000014138F4B0::set_20, ?6$0CC"
+ ],
+ "functions_verified": [
+  "0x000000014138F4B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0c75bc937595b812042fd10705198c9690662944a1328e1b973bb655e75ad877",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:40:17",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fc35",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gy06",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 09:49:28",
+   "released": "2026-12-19 09:51:02",
+   "reason": "cloud family run left it held after compile: DIFF: Message_000000014138F4B0::MergeFrom: ours is 361 bytes, the original is 363",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "Message_000000014138F4B0::MergeFrom: ours is 361 bytes, the original is 363",
+   "best": true
+  },
+  {
+   "chat": "2r-gy07",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:03:19",
+   "released": "2026-12-19 10:05:15",
+   "reason": "cloud family run left it held after compile: DIFF: Message_000000014138F4B0::MergeFrom: ours is 361 bytes, the original is 363",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "Message_000000014138F4B0::MergeFrom: ours is 361 bytes, the original is 363"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:25:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:44:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

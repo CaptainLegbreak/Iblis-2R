@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405B9830",
+ "target": "sub_00000001405B9830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1405B9830::StringView_1405B9830, TypeInfo_1405B9830::TypeInfo_1405B9830, GetTypeInfo_1405B9830, Object_1405B9830::Object_1405B9830"
+ ],
+ "functions_verified": [
+  "0x00000001405B9830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (225 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "49252e49f30a3af8aec0a826513863afb34d06557dc2dd79c7baeb9af4c2f5ac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:53:50",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

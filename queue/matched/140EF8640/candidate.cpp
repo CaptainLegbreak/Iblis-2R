@@ -1,72 +1,76 @@
-struct SmallArray_00000001407ECC80
+// Rebuilds the object's annotations: resets it (0x140786190), collects the references named by its key (+0x150,
+// +0x158) with 0x140EFBF40, sets its "Annotations" field (index looked up once) to an empty list, releases each
+// collected reference, then finishes with 0x140EE4D60.
+struct RefCounted_140778900;
+struct RefArray_140778900;
+void sub_0000000140778900(RefArray_140778900* pArray);   // 0x0000000140778900
+struct RefArray_140778900
 {
-    unsigned int nBits;   // bits 0-30: size, bit 31: storage is on the heap
-    union
-    {
-        struct
-        {
-            void* pHeap;               // 0x08
-            int nHeapCapacity;         // 0x10
-        };
-        long long aInline[1];          // 0x08
-    };
+    RefCounted_140778900** pData;           // 0x00
+    unsigned int nCount;                    // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    RefArray_140778900() : pData(nullptr), nCount(0), nCapacity(0) {}
+    ~RefArray_140778900() { sub_0000000140778900(this); }
 };
 
-struct Set_0000000140EE9210
+struct View_140EE30B0{const char*p;unsigned n;};
+unsigned sub_0000000140EF5DB0(const View_140EE30B0* key);   // 0x0000000140EF5DB0
+
+struct Key_140EF8640
 {
-    char _pad0[8];
-    unsigned int nCount;   // 0x08
-    char _pad1[8];
-    unsigned int nCapacity;   // 0x14
+    void* pData;                            // 0x00
+    unsigned int nSize;                     // 0x08
 };
 
-struct SetIterator_0000000140EF8640
+struct Class_140EF8640
 {
-    Set_0000000140EE9210* pSet;   // 0x00
-    unsigned int nHeader;   // 0x08, inline array of visited slots
-    unsigned int nPad; void* pHeap; void* apStorage[0x20];
-    void* pContext;   // 0x118
-    void (*pfnCallback)(void* pContext, void* pArg);   // 0x120
-    unsigned int nIndex;   // 0x128
-    unsigned int nEnd;   // 0x12C
+    char pad00[0x30];
+    void** ppFields;                        // 0x30
 };
 
-struct Owner_0000000140EF8640
+struct Object_140EF8640
 {
-    char _pad0[0x60];
-    void* pArg;   // 0x60
-    Set_0000000140EE9210 tSet;   // 0x68
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual Class_140EF8640* GetClass();    // 0x28
+    char pad08[0x148];
+    void* pKey;                             // 0x150
+    unsigned int nKey;                      // 0x158
 };
 
-// iblis: differs placeholder prototypes for the iterator helpers
-void sub_00000001407F3920(SmallArray_00000001407ECC80* pArray, unsigned int nCount);   // 0x00000001407F3920
-bool sub_0000000140EF86E0(SetIterator_0000000140EF8640* pIt);   // 0x0000000140EF86E0
-void sub_00000001407ECC80(SmallArray_00000001407ECC80* pArray);   // 0x00000001407ECC80
-// non-original: the barriers keep the iterator stores in the original order
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+void sub_0000000140786190(Object_140EF8640* pObject, int nFlags);   // 0x0000000140786190
+void sub_0000000140EFBF40(RefArray_140778900* pResult, const Key_140EF8640& tKey);   // 0x0000000140EFBF40
+void sub_00000001407854A0(Object_140EF8640* pObject, void* pField, RefArray_140778900* pValue);   // 0x00000001407854A0
+void sub_000000014077B5F0(RefCounted_140778900* pItem);   // 0x000000014077B5F0
+void sub_0000000140EE4D60(Object_140EF8640* pObject);   // 0x0000000140EE4D60
 
 // 0x0000000140EF8640
-bool sub_0000000140EF8640(Owner_0000000140EF8640* pOwner)
+void sub_0000000140EF8640(Object_140EF8640* pObject)
 {
-    Set_0000000140EE9210* pSet = &pOwner->tSet;
-    void* pArg = pOwner->pArg;
-    if (pSet->nCount == 0)
-        return true;
-    SetIterator_0000000140EF8640 it;
-    it.pSet = pSet;
-    _ReadWriteBarrier();
-    it.nHeader = 0;
-    it.pContext = 0;
-    it.pfnCallback = 0;
-    it.nIndex = 0;
-    _ReadWriteBarrier();
-    it.nEnd = pSet->nCapacity;
-    _ReadWriteBarrier();
-    if (it.pSet->nCount > 0x10)
-        sub_00000001407F3920((SmallArray_00000001407ECC80*)&it.nHeader, it.pSet->nCount);
-    while (sub_0000000140EF86E0(&it))
-        it.pfnCallback(it.pContext, pArg);
-    sub_00000001407ECC80((SmallArray_00000001407ECC80*)&it.nHeader);
-    return true;
+    sub_0000000140786190(pObject, 0);
+    RefArray_140778900 tItems;
+    sub_0000000140EFBF40(&tItems, Key_140EF8640{ pObject->pKey, pObject->nKey });
+    {
+        RefArray_140778900 tEmpty;
+        static unsigned s_nIndex = [] { View_140EE30B0 tName; tName.n = 11; tName.p = "Annotations"; return sub_0000000140EF5DB0(&tName); }();
+        unsigned nIndex = s_nIndex;
+        sub_00000001407854A0(pObject, pObject->GetClass()->ppFields[nIndex], &tEmpty);
+    }
+    unsigned int nCount = tItems.nCount;
+    if (nCount)
+    {
+        RefCounted_140778900** pItem = tItems.pData;
+        unsigned long long n = nCount;
+        do
+        {
+            if (*pItem)
+                sub_000000014077B5F0(*pItem);
+            ++pItem;
+        } while (--n);
+    }
+    sub_0000000140EE4D60(pObject);
 }

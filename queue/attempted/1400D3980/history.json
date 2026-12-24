@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:34:47",
+  "released": "2026-12-17 06:37:34",
+  "reason": "Three grounded result/flag helper variants141/native166, native retains trueBPL across calls and duplicated20B slot LEAs, source constant-folds result/addressing.",
+  "compiles": 3,
+  "distance": 1025,
+  "last_problem": "sub_00000001400D3980: ours is 141 bytes, the original is 166",
+  "best": true
+ }
+]

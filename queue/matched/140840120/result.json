@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140840120",
+ "target": "View_140840120::Each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::PEAI::PEAIV?$allocator::?$vector::size, std::PEAI::PEAIV?$allocator::?$vector::operator[], std::I::IV?$allocator::?$vector::size, std::I::IV?$allocator::?$vector::operator[], Set_140840120::Iterator::operator++, Set_140840120::Iterator::operator*, Set_140840120::Iterator::operator!=, Set_140840120::begin, Set_140840120::end, Set_140840120::Page, Set_140840120::Offset, Set_140840120::IsNull, Set_140840120::Contains, Set_140840120::Index, Func_140840120::operator(), get, UComponentA_140840120::?$vector::operator[], UComponentA_140840120::?$Pool_140840120::Components, UComponentA_140840120::?$Pool_140840120::Get, move, Traverse, get, UComponentB_140840120::?$vector::operator[], UComponentB_140840120::?$Pool_140840120::Components, UComponentB_140840120::?$Pool_140840120::Get, Traverse, UComponentA_140840120::?$Pool_140840120::Iterator::operator++, UComponentA_140840120::?$Pool_140840120::Iterator::operator*, Contains, forward_as_tuple, forward_as_tuple, tuple_cat, get, UComponentB_140840120::?$Pool_140840120::Iterator::operator++, UComponentB_140840120::?$Pool_140840120::Iterator::operator*, Contains, forward, ?0AEAUComponentA_140840120, forward, ?0AEAUComponentB_140840120, forward, forward, forward_as_tuple, _Tuple_cat, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, ?0AEAUComponentA_140840120, ?0U_Exact_args_t, ?0AEAUComponentA_140840120, ?0AEAUComponentB_140840120, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140840120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50d81da93dea762dc672618f77558ebbaa9bb48540a0774a2a8de0314ccafc49",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:03:02",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:47:07Z",
+   "released": "2026-12-22 03:57:12Z",
+   "reason": "register assignment (out pointer kept in rdx in original); same length",
+   "compiles": 7,
+   "distance": 259,
+   "last_problem": "sub_0000000140840120: 259 byte(s) differ, first at +0x2: ours 74 24 10 57 4c 8b 51 08 / original 5c 24 10 57 4c 8b 49 18",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

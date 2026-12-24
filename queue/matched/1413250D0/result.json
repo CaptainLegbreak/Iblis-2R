@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413250D0",
+ "target": "sub_00000001413250D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_1413250D0::ReleaseWeak, Shared_1413250D0::Release, Slot_1413250D0::Get, ClearSlot, FreeString"
+ ],
+ "functions_verified": [
+  "0x00000001413250D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7f13208fd348caf2c038837eb7eaf06921f5da1b02aa9d67423a527c714a2014",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 18:04:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:31:21"
+}

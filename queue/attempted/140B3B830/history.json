@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:53:57",
+  "released": "2026-12-16 21:02:34",
+  "reason": "Five-input handler source234 B vs240 B;41-byte best is labelled unproven sixth-spill-home diagnostic, not canonical ABI; honest source in NOTES",
+  "compiles": 6,
+  "distance": 41,
+  "last_problem": "sub_0000000140B3B830: ours is 316 bytes, the original is 240",
+  "best": true
+ }
+]

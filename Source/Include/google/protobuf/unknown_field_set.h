@@ -75,7 +75,7 @@ class UnknownField;                 // below
 class LIBPROTOBUF_EXPORT UnknownFieldSet {
  public:
   UnknownFieldSet() : fields_(NULL) {}
-  ~UnknownFieldSet();   // 0x0000000140A7CCF0
+  ~UnknownFieldSet();   // 0x0000000140A02FE0
 
   // Remove all fields.
   inline void Clear();
@@ -101,7 +101,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
   int SpaceUsed() const;
 
   // Returns the number of fields present in the UnknownFieldSet.
-  inline int field_count() const;   // out of line in this image (0x140A6C3E0): wire_format_ltcg.h
+  inline int field_count() const;   // out of line in this image (0x1409F26D0): wire_format_ltcg.h
 
   // For field_count's out-of-line copy (wire_format_ltcg.h).
   inline bool empty_fields() const { return fields_ == NULL; }
@@ -116,7 +116,7 @@ class LIBPROTOBUF_EXPORT UnknownFieldSet {
 
   // Adding fields ---------------------------------------------------
 
-  void AddVarint(int number, uint64 value);   // 0x0000000140A7D050
+  void AddVarint(int number, uint64 value);   // 0x0000000140A03340
   void AddFixed32(int number, uint32 value);
   void AddFixed64(int number, uint64 value);
   void AddLengthDelimited(int number, const string& value);
@@ -201,7 +201,7 @@ class LIBPROTOBUF_EXPORT UnknownField {
   friend class UnknownFieldSet;
 
   // If this UnknownField contains a pointer, delete it.
-  void Delete();   // 0x0000000140A7D770
+  void Delete();   // 0x0000000140A03A60
 
   // Make a deep copy of any pointers in this UnknownField.
   void DeepCopy();

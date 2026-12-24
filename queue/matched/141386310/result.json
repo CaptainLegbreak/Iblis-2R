@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141386310",
+ "target": "Message_141386310::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtended, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt64NoTag, google::protobuf::internal::WireFormatLite::WriteInt32, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteUInt64, google::protobuf::internal::WireFormatLite::WriteMessage, Message_141386310::has_field1, Message_141386310::field1, Message_141386310::has_field2, Message_141386310::field2, Message_141386310::has_field3, Message_141386310::field3, Message_141386310::has_field4, Message_141386310::field4, Message_141386310::has_field5, Message_141386310::field5, Message_141386310::has_field9, Message_141386310::field9, Message_141386310::has_field11, Message_141386310::field11, Message_141386310::has_field12, Message_141386310::field12, Message_141386310::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000141386310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "32183b4cad7fc888a88cce88ad4f23e3be58cf731b7f09d7ee4a82bd40c15d70",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:47:45",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

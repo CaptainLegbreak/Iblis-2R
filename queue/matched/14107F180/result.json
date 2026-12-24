@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107F180",
+ "target": "sub_000000014107F180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Value_14107F180::Value_14107F180"
+ ],
+ "functions_verified": [
+  "0x000000014107F180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e1abac8f1f27efbeb0c2977aea9cafe7d158058b0e71369847c8a8f60a67359c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:41:44",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:31:46Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

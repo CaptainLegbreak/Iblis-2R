@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014151EBD0",
+ "target": "sub_000000014151EBD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_14151EBD0, Buffer_14151EBD0::~Buffer_14151EBD0, Handle_14151EBD0::~Handle_14151EBD0, Object_14151EBD0::MemberHolder::~MemberHolder, Object_14151EBD0::~Object_14151EBD0, ??_GObject_14151EBD0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014151EBD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "83522a921126d6824205a314225d4608b3d13869ddcf2ed408b30939aec7e0bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:01:48",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l2k7",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-16 00:11:02",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:09:01"
+}

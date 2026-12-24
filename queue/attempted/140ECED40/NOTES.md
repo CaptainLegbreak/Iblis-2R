@@ -1,0 +1,1 @@
+140ECED40 vs matched 14094FAB0: both attempts DIFF (391 B ours vs 397 B target). Exact diff: target resizes an 8-byte shared-ref array at [rcx] (size [rcx+8], capacity [rcx+0xc]) using alloc/free hooks 0x141CF8050/0x141CF8068 and returns bool; ours is the object destructor dropping five Ref members at 0x120..0x140 and calling 0x140940BC0. False neighbour. Released.

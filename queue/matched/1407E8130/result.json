@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E8130",
+ "target": "sub_00000001407E8130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_00000001405A5060::Data, Shared_00000001405A5060::Length, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_1407E8130::Ref_1407E8130, Ref_1407E8130::~Ref_1407E8130, Ref_1407E8130::operator->, Text_1407E8130::Text_1407E8130, Text_1407E8130::Text_1407E8130, Text_1407E8130::Data, Text_1407E8130::Length, Text_1407E8130::operator=, Text_1407E8130::~Text_1407E8130, ??_GText_1407E8130@@QEAAPEAXI@Z, TextView_140FFEEA0::TextView_140FFEEA0, TextView_140FFEEA0::TextView_140FFEEA0, TextView_140FFEEA0::TextView_140FFEEA0, Make, Name_1407E8130::Name_1407E8130, Name_1407E8130::Name_1407E8130, Name_1407E8130::~Name_1407E8130, Given_1407E8130::Given_1407E8130, Given_1407E8130::Given_1407E8130, Given_1407E8130::~Given_1407E8130, Value_1407E8130::Value_1407E8130, Value_1407E8130::Value_1407E8130, Value_1407E8130::~Value_1407E8130, Reallocate, UGiven_1407E8130::?$Values_1407E8130::?$Values_1407E8130, UGiven_1407E8130::?$Values_1407E8130::SetCapacity, UGiven_1407E8130::?$Values_1407E8130::Grow, UGiven_1407E8130::?$Values_1407E8130::Add, UValue_1407E8130::?$Values_1407E8130::?$Values_1407E8130, UValue_1407E8130::?$Values_1407E8130::SetCapacity, UValue_1407E8130::?$Values_1407E8130::Grow, UValue_1407E8130::?$Values_1407E8130::Add, Declaration_1407E8130::Declaration_1407E8130, HeldText_1407E8130::HeldText_1407E8130, HeldText_1407E8130::~HeldText_1407E8130, SharedPtr_140FFEEA0::SharedPtr_140FFEEA0, SharedPtr_140FFEEA0::~SharedPtr_140FFEEA0, Symbol_140FFEEA0::Symbol_140FFEEA0, Mangled_140FFEEA0::Mangled_140FFEEA0, Mangled_140FFEEA0::~Mangled_140FFEEA0, Link, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E8130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "586cbaf7befd199d8b02728e316a514058f0b0930a85040e51f7ad778472367b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 08:56:51",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "x",
+   "contributor": "claude-cloud-l14",
+   "claimed": "2026-12-22 22:26:36Z",
+   "released": "2026-12-23 06:33:34Z",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

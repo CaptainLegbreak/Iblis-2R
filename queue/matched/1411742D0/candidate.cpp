@@ -1,0 +1,77 @@
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001416E0C70[];   // 0x00000001416E0C70
+
+// A generated message, 0x48 bytes, every field zeroed by its constructor.
+struct SubMessage_1411742D0
+{
+    const void* pVtbl;   // 0x00
+    void* n08;
+    void* n10;
+    void* n18;
+    void* n20;
+    unsigned int n28;
+    unsigned char pad2C[0x4];
+    void* n30;
+    void* n38;
+    unsigned int n40;
+    unsigned char pad44[0x4];
+
+    SubMessage_1411742D0()
+    {
+        pVtbl = g_00000001416E0C70;
+        n08 = 0;
+        n18 = 0;
+        n20 = 0;
+        n28 = 0;
+        n30 = 0;
+        n38 = 0;
+        n40 = 0;
+        n10 = 0;
+    }
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+struct Message_1411742D0
+{
+    void* pVtbl;                            // 0x00
+    unsigned char pad08[0x8];
+    unsigned int nHasBits;                  // 0x10
+    unsigned char pad14[0x4];
+    SubMessage_1411742D0* pSub;                    // 0x18
+};
+
+// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
+// 0x00000001411742D0
+SubMessage_1411742D0* sub_00000001411742D0(Message_1411742D0* pThis)
+{
+    pThis->nHasBits |= 0x1;
+    if (pThis->pSub == 0)
+        pThis->pSub = new SubMessage_1411742D0;
+    return pThis->pSub;
+}

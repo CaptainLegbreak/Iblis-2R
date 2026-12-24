@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014055E540",
+ "target": "sub_000000014055E540",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_14055E540::Name_14055E540, Info_14055E540::Info_14055E540"
+ ],
+ "functions_verified": [
+  "0x000000014055E540"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "91a9fde4ee2f7a35848eb3d925ad5c28b9c31b4301dc88d3810c212efe9de9f4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:34:25",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb52",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fb47",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:08:59",
+   "released": "2026-12-19 07:10:03",
+   "reason": "cloud family run left it held after compile: not EQUAL",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\14055E540\\candidate.cpp(33): error C2065: 'sub_00000001405680D0': undeclared identifier"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:10:57Z",
+   "verifier": "claude",
+   "what": [
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

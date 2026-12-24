@@ -191,7 +191,7 @@ A_('decmemb',memb(dec(T3)))
 # real shared_ptr
 a=T3.index(f'struct {RC}\n'); c=T3.index(f'{M} sub_',a)
 real=T3[:a]+f'typedef std::shared_ptr<void> {M};\n'+T3[c:]
-real=real.replace('#include <new>\n','#include <new>\n#include <memory>\n').replace('extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0\n','extern "C" void* memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001415714E0\n')
+real=real.replace('#include <new>\n','#include <new>\n#include <memory>\n').replace('extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001414E2EA0\n','extern "C" void* memcpy(void* pDest, const void* pSrc, size_t nSize);   // 0x00000001414E2EA0\n')
 A_('real',real)
 A_('real17','// iblis: std:c++17\n'+real)
 A_('realauto',real.replace(' auto tNew = fn(*p); *pOut = static_cast<decltype(tNew)&&>(tNew);',' *pOut = fn(*p);'))

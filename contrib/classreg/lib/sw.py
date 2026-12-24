@@ -1,9 +1,9 @@
 # settings of a bool member (0x80 bytes) and how they are joined; text pieces for hand-made candidates
 import sys; sys.path[:0]=[__import__('os').path.dirname(__import__('os').path.abspath(__file__))]
 import join,rgen,re
-FREE='''typedef void (*Free_141DE7278)(void* pMemory, int nFlags);
-extern Free_141DE7278 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+FREE='''typedef void (*Free_141CF8068)(void* pMemory, int nFlags);
+extern Free_141CF8068 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called with the same (pointer, flags) pair as the free hook; the extra flags argument is ignored
 
 '''
@@ -24,10 +24,10 @@ struct EntryArray
     {
         if (pData)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pData, 0);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pData, 0);
             else
-                sub_00000001407E3030(pData, 0);
+                sub_0000000140771F10(pData, 0);
             pData = 0;
         }
     }
@@ -48,13 +48,13 @@ struct SwitchSettings : Settings
         nFlags = 4;
         p60 = &tEntries;
     }
-    SwitchSettings(const SwitchSettings& tOther);   // 0x0000000140F07850
+    SwitchSettings(const SwitchSettings& tOther);   // 0x0000000140E83520
 
     // These settings joined with others, as a new object.
     SwitchSettings With(const Settings& tOther) const
     {
         SwitchSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 };

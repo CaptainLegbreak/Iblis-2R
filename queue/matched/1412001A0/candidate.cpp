@@ -1,0 +1,102 @@
+// The same shape as verified 0x1411B60C0 (Client_1411B60C0::Run), with a reply message holding one sub-message.
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message, hands the reply to this object's callback with the request's target, then destroys it.
+
+extern const char g_0000000141700C98[];   // 0x0000000141700C98
+void sub_0000000140A02FE0(void* p0);   // 0x0000000140A02FE0
+
+struct Deletable_00000001406A4420
+{
+    virtual ~Deletable_00000001406A4420();
+};
+
+// The reply message, built empty on the stack: one sub-message field.
+struct Reply_1412001A0
+{
+    const void* pVtbl;                      // 0x00
+    void* pMetadata;                        // 0x08
+    unsigned int aHasBits[1];               // 0x10
+    int nCachedSize;                        // 0x14
+    Deletable_00000001406A4420* pChild;     // 0x18
+    int n20;                                // 0x20
+
+    static Reply_1412001A0* default_instance_;   // 0x0000000141D21158
+
+    Reply_1412001A0() : pVtbl(g_0000000141700C98), pMetadata(nullptr)
+    {
+        aHasBits[0] = 0;
+        nCachedSize = 0;
+        n20 = 0;
+        pChild = nullptr;
+    }
+    ~Reply_1412001A0()
+    {
+        pVtbl = g_0000000141700C98;
+        if (this != default_instance_ && pChild)
+            delete pChild;
+        sub_0000000140A02FE0(&pMetadata);
+    }
+};
+
+struct Service_1411B60C0
+{
+    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+    virtual void Request(int nFirst, int nSecond, int nKind, void* pData, Reply_1412001A0* pReply);   // slot 5
+};
+struct EventSinkHolder
+{
+    Service_1411B60C0* pSink;
+};
+extern EventSinkHolder g_0000000141DCD1E8;   // 0x0000000141DCD1E8
+
+struct ICallable_1411B60C0
+{
+    virtual void Slot0();
+    virtual void Invoke(void* pTarget, Reply_1412001A0* pReply);
+};
+
+// A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
+struct Function_1411B60C0
+{
+    union
+    {
+        unsigned long long nStorage;        // 0x00
+        unsigned char bOnHeap : 1;          // 0x00
+    };
+
+    ICallable_1411B60C0* Get() { return bOnHeap ? (ICallable_1411B60C0*)(nStorage & ~1ull) : (ICallable_1411B60C0*)this; }
+};
+
+struct Target_1411B60C0
+{
+    char _unk0x00[0x70];
+    void* pTarget;                          // 0x70
+};
+
+struct Request_1411B60C0
+{
+    int nKind;                              // 0x00
+    char _unk0x04[4];
+    Target_1411B60C0* pTarget;              // 0x08
+    char _unk0x10[8];
+    void* pData;                            // 0x18
+};
+
+struct Client_1411B60C0
+{
+    char _unk0x00[8];
+    int nFirst;                             // 0x08
+    int nSecond;                            // 0x0C
+    Function_1411B60C0 tCallback;           // 0x10
+
+    void sub_00000001412001A0(Request_1411B60C0* pRequest);
+};
+
+// 0x00000001412001A0
+void Client_1411B60C0::sub_00000001412001A0(Request_1411B60C0* pRequest)
+{
+    Reply_1412001A0 tReply;
+    g_0000000141DCD1E8.pSink->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply);
+    void* pTarget = pRequest->pTarget->pTarget;
+    tCallback.Get()->Invoke(pTarget, &tReply);
+}

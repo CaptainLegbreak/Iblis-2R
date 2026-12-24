@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CD030",
+ "target": "StreamBuf_1412CD030::StreamBuf_1412CD030",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::locale::locale, GetAllocator, operator new, StreamBuf_1412CD030::setp, StreamBuf_1412CD030::setg, StreamBuf_1412CD030::_Init"
+ ],
+ "functions_verified": [
+  "0x00000001412CD030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "047fadc77958d6b6b7cce60dd8b1c03ad1a7b2ea03c2857aeefc2f7be5d7c6f8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:01:51",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:08:31",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

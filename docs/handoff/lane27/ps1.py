@@ -1,4 +1,4 @@
-# second group of point searches, from the recorded 0x14101DC80
+# second group of point searches, from the recorded 0x140F999B0
 import re
 R='/home/claude/iblis-2r/'
 EQ0='''    for (unsigned int i = 0; i < 3; ++i)
@@ -17,8 +17,8 @@ EQ1='''    const int* p = &a.x;
 '''
 def intfind(s):
     for a,b in ((EQ0,EQ1),('            return nullptr;','            return -1;'),('    if (pSlot->nCell < 0)\n        return nullptr;\n    return pSlot;','    return pSlot->nCell;'),
-      ('    const CellSlot_14102AF00* FindCell(','    int FindCell('),('__forceinline const CellSlot_14102AF00* PointGrid','__forceinline int PointGrid'),
-      ('''                    const CellSlot_14102AF00* pSlot = pGrid->FindCell(tKey, nMask);
+      ('    const CellSlot_140FA6C30* FindCell(','    int FindCell('),('__forceinline const CellSlot_140FA6C30* PointGrid','__forceinline int PointGrid'),
+      ('''                    const CellSlot_140FA6C30* pSlot = pGrid->FindCell(tKey, nMask);
                     if (!pSlot)
                         continue;
                     const int nCell = pSlot->nCell;
@@ -30,14 +30,14 @@ def intfind(s):
         s=s.replace(a,b)
     return s
 def fb40():
-    s=open(R+'queue/matched/14101DC80/candidate.cpp').read(); va='14102FB40'
-    s=s.replace('14101DC80',va)
+    s=open(R+'queue/matched/140F999B0/candidate.cpp').read(); va='140FAB870'
+    s=s.replace('140F999B0',va)
     i=s.index('struct V3\n'); j=s.index('// An index into an array')
-    s=s[:i]+f'''Vec_{va}* sub_000000014102A520(Vec_{va}* p);   // 0x000000014102A520
+    s=s[:i]+f'''Vec_{va}* sub_0000000140FA6250(Vec_{va}* p);   // 0x0000000140FA6250
 __forceinline Vec_{va} Default()
 {{
     Vec_{va} t;
-    return *sub_000000014102A520(&t);
+    return *sub_0000000140FA6250(&t);
 }}
 
 '''+s[j:]
@@ -60,7 +60,7 @@ __forceinline Vec_{va} Default()
     float* pDistances;                      // 0x48
     unsigned int nPending;                  // 0x50
 
-    void Flush(unsigned int nPending);   // 0x0000000141033770
+    void Flush(unsigned int nPending);   // 0x0000000140FAF4A0
 
     __forceinline void Finish()
     {{
@@ -83,9 +83,9 @@ __forceinline Vec_{va} Default()
 }};
 '''+s[j:]
     s=s.replace('Directions_','Weighted_').replace('// Adds up the directions away from every point inside a radius of a position, weighted by its value, 64 at a time.','// Averages the value of every point inside a radius of a position, weighted by a curve over the distance, 64 at a time.')
-    s=s.replace('                    const __m128 vTiny = g_00000001418247D0;\n','')
+    s=s.replace('                    const __m128 vTiny = g_0000000141737B10;\n','')
     i=s.index('                        const Float4 vOffset = vPosition'); j=s.index('                        {\n',i)
-    s=s[:i]+'''                        __m128 v = _mm_sub_ps(_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_14102AF00()), vPosition.m);
+    s=s[:i]+'''                        __m128 v = _mm_sub_ps(_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_140FA6C30()), vPosition.m);
                         v = _mm_mul_ps(v, v);
                         const __m128 vDistance = _mm_add_ss(_mm_add_ss(v, _mm_shuffle_ps(v, v, 0x55)), _mm_movehl_ps(v, v));
                         if (_mm_ucomigt_ss(vRadiusSq, vDistance))
@@ -100,22 +100,22 @@ __forceinline Vec_{va} Default()
     s='// iblis: fp:fast\n'+intfind(s)
     open(R+f'work/{va}/a.cpp','w').write(s)
 if __name__=='__main__': fb40()
-D520='''extern float g_0000000142068548;   // 0x0000000142068548
+D520='''extern float g_0000000141F78F58;   // 0x0000000141F78F58
 
-// 0x000000014102A520
-static __declspec(noinline) float* sub_000000014102A520(float* pResult)
+// 0x0000000140FA6250
+static __declspec(noinline) float* sub_0000000140FA6250(float* pResult)
 {
-    *pResult = g_0000000142068548;
+    *pResult = g_0000000141F78F58;
     return pResult;
 }
 __forceinline Vec_VA Default()
 {
     Vec_VA t;
-    return *(const Vec_VA*)sub_000000014102A520((float*)&t);
+    return *(const Vec_VA*)sub_0000000140FA6250((float*)&t);
 }
 '''
-def b260(src='14102C560',add='for (unsigned int i = 0; i < 1; ++i) a[i] += t.a[i];'):
-    va='14102B260'
+def b260(src='140FA8290',add='for (unsigned int i = 0; i < 1; ++i) a[i] += t.a[i];'):
+    va='140FA6F90'
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
     i=s.index(f'struct Vec_{va}\n'); j=s.index('};\n',i)+3
     s=s[:i]+f'''struct Vec_{va}
@@ -143,7 +143,7 @@ def cut2(s,a,b,new):
     i=s.index(a); j=s.index(b,i); return s[:i]+new+s[j:]
 STEP0='    unsigned int nStep = 0;\n    nHash &= nMask;\n'; STEP1='    nHash &= nMask;\n    unsigned int nStep = 0;\n'
 def d640():
-    src='14102E920'; va='14102D640'
+    src='140FAA650'; va='140FA9370'
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
     s=cut2(s,f'struct Vec_{va}\n','struct Index_' if 'struct Index_' in s[s.index(f'struct Vec_{va}\n'):] else '// An index',f'''struct Vec_{va}
 {{
@@ -157,32 +157,32 @@ static __forceinline float MinOf(float a, float b) {{ return _mm_cvtss_f32(_mm_m
 static __forceinline float MaxOf(float a, float b) {{ return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b))); }}
 
 // The smaller of the two.
-// 0x0000000141033920
-static __declspec(noinline) Vec_{va} sub_0000000141033920(const Vec_{va}& tA, const Vec_{va}& tB)
+// 0x0000000140FAF650
+static __declspec(noinline) Vec_{va} sub_0000000140FAF650(const Vec_{va}& tA, const Vec_{va}& tB)
 {{
     return Vec_{va}(MinOf(tA.fValue, tB.fValue));
 }}
 
 // The larger of the two.
-// 0x0000000141033940
-static __declspec(noinline) Vec_{va} sub_0000000141033940(const Vec_{va}& tA, const Vec_{va}& tB)
+// 0x0000000140FAF670
+static __declspec(noinline) Vec_{va} sub_0000000140FAF670(const Vec_{va}& tA, const Vec_{va}& tB)
 {{
     return Vec_{va}(MaxOf(tA.fValue, tB.fValue));
 }}
 
 ''')
     s=s.replace('            nMin.n = 0;\n            nMax.n = 0;\n','            nMin = Default();\n            nMax = Default();\n')
-    s=s.replace('nMin = Min(nValue, nMin);','nMin = sub_0000000141033920(nMin, nValue);').replace('nMax = Max(nValue, nMax);','nMax = sub_0000000141033940(nMax, nValue);')
+    s=s.replace('nMin = Min(nValue, nMin);','nMin = sub_0000000140FAF650(nMin, nValue);').replace('nMax = Max(nValue, nMax);','nMax = sub_0000000140FAF670(nMax, nValue);')
     s=s.replace('nMin','tMin').replace('nMax','tMax').replace('nValue = tView','tValue = tView').replace(', nValue)',', tValue)').replace('largest integer','largest value')
     return s
 def dflt(va,N):
     if N==1: return D520.replace('VA',va)
-    G='extern float g_0000000142068548;   // 0x0000000142068548\n'
+    G='extern float g_0000000141F78F58;   // 0x0000000141F78F58\n'
     if N==3: return G+f'''
-// 0x0000000141022680
-static __declspec(noinline) Vec_{va}* sub_0000000141022680(Vec_{va}* p)
+// 0x0000000140F9E3B0
+static __declspec(noinline) Vec_{va}* sub_0000000140F9E3B0(Vec_{va}* p)
 {{
-    float v = g_0000000142068548;
+    float v = g_0000000141F78F58;
     p->x = v;
     p->y = v;
     p->z = v;
@@ -191,23 +191,23 @@ static __declspec(noinline) Vec_{va}* sub_0000000141022680(Vec_{va}* p)
 __forceinline Vec_{va} Default()
 {{
     Vec_{va} t;
-    return *sub_0000000141022680(&t);
+    return *sub_0000000140F9E3B0(&t);
 }}
 '''
     if N==4: return G+f'''
-// 0x000000014102A540
-static __declspec(noinline) Vec_{va} sub_000000014102A540()
+// 0x0000000140FA6270
+static __declspec(noinline) Vec_{va} sub_0000000140FA6270()
 {{
     Vec_{va} tResult;
-    _mm_storeu_ps(&tResult.x, _mm_set1_ps(g_0000000142068548));
+    _mm_storeu_ps(&tResult.x, _mm_set1_ps(g_0000000141F78F58));
     return tResult;
 }}
-__forceinline Vec_{va} Default() {{ return sub_000000014102A540(); }}
+__forceinline Vec_{va} Default() {{ return sub_0000000140FA6270(); }}
 '''
 def bounds(va,N):
-    src='14102E920'; C='xyzw'[:N]
+    src='140FAA650'; C='xyzw'[:N]
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
-    a,b={3:('0000000140943F50','0000000140943F90'),4:('0000000140F5CB70','0000000140F5CBC0')}[N]
+    a,b={3:('00000001408D2620','00000001408D2660'),4:('0000000140ED8840','0000000140ED8890')}[N]
     f=lambda n,ad,w,m:f'''
 // The component-wise {w} of the two.
 // 0x{ad}
@@ -232,16 +232,16 @@ static __forceinline float MaxOf(float a, float b) { return _mm_cvtss_f32(_mm_ma
     g(f'const Storages_{va}*','pSource',8); g(f'Index_{va}','tStream',4)
     return s[:i]+L+'\n'+s[j:]
 BOFF={}
-C0='    if (pGrid->nPoints != 0 && sub_0000000140932EE0(pPosition) && IsFinite_14102AF00(fRadius) && fRadius != 0.0f)\n    {\n'
+C0='    if (pGrid->nPoints != 0 && sub_00000001408C1670(pPosition) && IsFinite_140FA6C30(fRadius) && fRadius != 0.0f)\n    {\n'
 RR='    {\n        pSink->Finish();\n        return;\n    }\n'
 def eq(s,k):
     a,b=(EQ0,EQ1) if EQ0 in s else (EQ1,EQ0)
     cur=0 if EQ0 in s else 1
     return s if cur==k else s.replace(a,b)
 def early(s,k):
-    e1='    if (pGrid->nPoints == 0)\n'+RR+'    if (!sub_0000000140932EE0(pPosition) || !IsFinite_14102AF00(fRadius) || fRadius == 0.0f)\n'+RR+'    {\n'
+    e1='    if (pGrid->nPoints == 0)\n'+RR+'    if (!sub_00000001408C1670(pPosition) || !IsFinite_140FA6C30(fRadius) || fRadius == 0.0f)\n'+RR+'    {\n'
     e2='    if (pGrid->nPoints == 0)\n'+RR+C0.replace('pGrid->nPoints != 0 && ','')
-    e3='    if (pGrid->nPoints == 0 || !sub_0000000140932EE0(pPosition) || !IsFinite_14102AF00(fRadius) || fRadius == 0.0f)\n'+RR+'    {\n'
+    e3='    if (pGrid->nPoints == 0 || !sub_00000001408C1670(pPosition) || !IsFinite_140FA6C30(fRadius) || fRadius == 0.0f)\n'+RR+'    {\n'
     F=[C0,e1,e2,e3]; cur=[x for x in F if x in s]; assert cur,'early'
     return s.replace(cur[0],F[k])
 def defdirect(s,va,k):
@@ -280,14 +280,14 @@ def toggles(s,va):
     add('h',('        nHash = (nHash + nStep) & nMask;\n','        nHash += nStep;\n        nHash &= nMask;\n')); add('h',('        nHash += nStep;\n        nHash &= nMask;\n','        nHash = (nHash + nStep) & nMask;\n'))
     add('vr',(f'const View_{va}<Vec_{va}> tView',f'const View_{va}<Vec_{va}>& tView')); add('vr',(f'const View_{va}<Vec_{va}>& tView',f'const View_{va}<Vec_{va}> tView'))
     add('it',('inline const T& operator[]','inline T operator[]'))
-    add('cp',('const Cell_14102AF00& tCell = pGrid->pCells[(unsigned int)nCell];','const Cell_14102AF00* const pCell = &pGrid->pCells[(unsigned int)nCell];'),('tCell.','pCell->'))
-    add('cp',('const Cell_14102AF00* const pCell = &pGrid->pCells[(unsigned int)nCell];','const Cell_14102AF00& tCell = pGrid->pCells[(unsigned int)nCell];'),('pCell->pPoints','tCell.pPoints'),('pCell->nPoints','tCell.nPoints'))
+    add('cp',('const Cell_140FA6C30& tCell = pGrid->pCells[(unsigned int)nCell];','const Cell_140FA6C30* const pCell = &pGrid->pCells[(unsigned int)nCell];'),('tCell.','pCell->'))
+    add('cp',('const Cell_140FA6C30* const pCell = &pGrid->pCells[(unsigned int)nCell];','const Cell_140FA6C30& tCell = pGrid->pCells[(unsigned int)nCell];'),('pCell->pPoints','tCell.pPoints'),('pCell->nPoints','tCell.nPoints'))
     add('eq',(EQ0,EQ1)); add('eq',(EQ1,EQ0))
     add('ls',('        Store(&tLow, FloorToInt(vLow));\n        Store(&tHigh, FloorToInt(vHigh));\n','        const Int4 nLow = FloorToInt(vLow);\n        const Int4 nHigh = FloorToInt(vHigh);\n        Store(&tLow, nLow);\n        Store(&tHigh, nHigh);\n'))
     add('rl',('vRadius + vCell','vCell + vRadius')); add('rl',('vCell + vRadius','vRadius + vCell'))
-    for x in ('_mm_and_ps(Mask3_14102AF00(), *pPoint)','_mm_and_ps(*pPoint, Mask3_14102AF00())'):
-        add('an',(x,'_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_14102AF00())'))
-    add('kd',('        CellKey_14102AF00 tKey;\n'+L+H,L+H+'        CellKey_14102AF00 tKey;\n'))
+    for x in ('_mm_and_ps(Mask3_140FA6C30(), *pPoint)','_mm_and_ps(*pPoint, Mask3_140FA6C30())'):
+        add('an',(x,'_mm_and_ps(_mm_loadu_ps((const float*)pPoint), Mask3_140FA6C30())'))
+    add('kd',('        CellKey_140FA6C30 tKey;\n'+L+H,L+H+'        CellKey_140FA6C30 tKey;\n'))
     D=f'''                            const Decoded_{va} t = Decode(pSink->pRefs->Find(nPoint));
                             const unsigned int nElement = t.nElement;
                             const unsigned int nStorage = t.nStorage;
@@ -304,9 +304,9 @@ def app(s,r):
     for a,b in r: s=s.replace(a,b)
     return s
 def b740():
-    src='14102C560'; va='14102B740'; V=f'Vec_{va}'
+    src='140FA8290'; va='140FA7470'; V=f'Vec_{va}'
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
-    s=cut2(s,f'struct {V}\n','struct Index_',f'''extern float g_0000000142068548;   // 0x0000000142068548
+    s=cut2(s,f'struct {V}\n','struct Index_',f'''extern float g_0000000141F78F58;   // 0x0000000141F78F58
 struct {V}
 {{
     float a[2];
@@ -340,14 +340,14 @@ struct {V}
         }}
         else
         {{
-            tMean = {V}(g_0000000142068548);
-            tSum = {V}(g_0000000142068548);
+            tMean = {V}(g_0000000141F78F58);
+            tSum = {V}(g_0000000141F78F58);
         }}
     }}'''+s[j:]
     s=s.replace('Adds up the integers of','Adds up the pairs of values of')
     return app(s,toggles(s,va)['st'])
 def ibounds(va,N,minm=0,ctor=1,defm=0,idx=1):
-    src='14102E920'; V=f'Vec_{va}'
+    src='140FAA650'; V=f'Vec_{va}'
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
     A=(lambda x,i:f'{x}[{i}]') if idx else (lambda x,i:f'{x}.a[{i}]')
     vec=f'''struct {V}
@@ -368,14 +368,14 @@ def ibounds(va,N,minm=0,ctor=1,defm=0,idx=1):
     vec+=fn('Min',bm)+fn('Max',bx)
     if N==4:
         vec+=f'''
-// 0x0000000141032140
-static __declspec(noinline) {V} sub_0000000141032140()
+// 0x0000000140FADE70
+static __declspec(noinline) {V} sub_0000000140FADE70()
 {{
     {V} t;
     _mm_storeu_ps((float*)t.a, _mm_setzero_ps());
     return t;
 }}
-__forceinline {V} Default() {{ return sub_0000000141032140(); }}
+__forceinline {V} Default() {{ return sub_0000000140FADE70(); }}
 '''
     else:
         z='\n'.join(f'    t.a[{i}] = 0;' for i in range(N)) if defm==0 else f'    for (unsigned int i = 0; i < {N}; ++i)\n        t.a[i] = 0;' if defm==1 else f'    t = {V}();'
@@ -392,7 +392,7 @@ __forceinline {V} Default() {{ return sub_0000000141032140(); }}
     g(f'const Handles_{va}*','pRefs',8); g(f'const Storages_{va}*','pSource',8); g(f'Index_{va}','tStream',4)
     return s[:i]+L+'\n'+s[j:]
 def d780():
-    src='14101DC80'; va='14101D780'
+    src='140F999B0'; va='140F994B0'
     s=open(R+f'queue/matched/{src}/candidate.cpp').read().replace(src,va)
     s=cut2(s,'__forceinline void Store3(','__forceinline Float4 LoadFloat4','''__forceinline void Store3(V3* p, __m128 v)
 {
@@ -424,7 +424,7 @@ __forceinline Float4 InverseSqrt(const Float4& v)
         if (nTotal == 0)
         {{
             V3 tDefault;
-            tTotal = *sub_0000000141022680(&tDefault);
+            tTotal = *sub_0000000140F9E3B0(&tDefault);
         }}
     }}
 }};

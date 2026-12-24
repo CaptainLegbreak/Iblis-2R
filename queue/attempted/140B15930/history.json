@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l8q4",
+  "contributor": "claude",
+  "claimed": "2026-12-16 15:04:58",
+  "released": "2026-12-16 20:02:42",
+  "reason": "Lane stopped. Near miss: hash-table walk returning entry->pInfo->pResult->pValue for the first node with a result, stopping at a node without an entry. Best is 150 of 152 bytes: original tests the bucket count 32-bit and keeps i+1 in ecx during the bucket scan (next-bucket index with post-increment?). Details in NOTES.md.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140B15930: ours ends after 108 bytes, but the original continues (next byte c2)"
+ }
+]

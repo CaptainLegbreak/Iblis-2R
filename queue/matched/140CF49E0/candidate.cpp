@@ -1,22 +1,56 @@
-// Hashes this source file's path (__FILE__ including its terminator), skipping the path separators.
-// The binary is an LTCG specialization of the path hash with __FILE__ propagated in; the byte being hashed lives in
-// the dead first argument's home slot, which the 8-byte parameter reproduces.
-unsigned long long sub_0000000140078500(unsigned long long nHash, const unsigned char* pByte);   // 0x0000000140078500
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::New, as protoc wrote it in game_quest_reward_update.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static QuestRewardUpdate_QuestRewardDetails* QuestRewardUpdate_QuestRewardDetails_default_instance_;   // 0x0000000141CFC6B8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  quest_id_ = 0u;
+  quest_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  quest_reward_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  duration_owned_ms_ = GOOGLE_ULONGLONG(0);
+  used_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::QuestRewardUpdate_QuestRewardDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedDtor() {
+  if (quest_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_name_;
+  }
+  if (quest_reward_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_reward_;
+  }
+  if (this != QuestRewardUpdate_QuestRewardDetails_default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::~QuestRewardUpdate_QuestRewardDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+  SharedDtor();
+}
 
 // 0x0000000140CF49E0
-unsigned long long sub_0000000140CF49E0(unsigned long long nByte)
-{
-    unsigned long long nHash = 0x7C68A63F07621115ull;
-#define PATH_140CF49E0 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SettingsPanel.cpp"
-    const char* aPath = PATH_140CF49E0;
-    for (unsigned long long i = 0; i < sizeof(PATH_140CF49E0); ++i)
-    {
-        if (aPath[i] != '/' && aPath[i] != '\\')
-        {
-            unsigned char* pByte = reinterpret_cast<unsigned char*>(&nByte);
-            *pByte = aPath[i];
-            sub_0000000140078500(nHash, pByte);
-        }
-    }
-    return nHash;
+Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::New() const {
+  return new QuestRewardUpdate_QuestRewardDetails;
 }

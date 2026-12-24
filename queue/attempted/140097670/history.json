@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:09:53",
+  "released": "2026-12-12 22:12:57",
+  "reason": "same size and shape (int arg, if/else 1/0); only the test of *pValue is scheduled before the global store in the original, ours after; tried 9 orderings",
+  "compiles": 13,
+  "distance": 1003,
+  "last_problem": "sub_0000000140097670+0x9: g_0000000141D26BB8 is marked 0x141d26bb8 but the original uses 0x116f1381a",
+  "best": true
+ },
+ {
+  "chat": "2r-t04a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:50:28",
+  "released": "2026-12-16 14:04:13",
+  "reason": "diff at +0x04..+0x15 (53B same size): original loads *pValue into ecx and tests before store/load; ours uses eax and hoists g_141D26BB8; tried C++17, switch, volatile, _ReadWriteBarrier, member/lambda/struct/enum/return variants (see NOTES.md)",
+  "compiles": 31,
+  "distance": 1001,
+  "last_problem": "sub_0000000140097670+0x9: g_0000000141D26BB8 is marked 0x141d26bb8 but the original uses 0x116f1381a",
+  "best": true
+ }
+]

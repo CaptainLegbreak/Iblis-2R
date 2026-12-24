@@ -2,12 +2,12 @@
 """Checks the names two functions at one address may have (FOLDED_NAMES in tools/consistency.py). Run after any change
 to it.
 
-1. The image backs the entry: 0x1415377D0 allocates with new[], its unwind code calls 0x1405B4DA0, and with the entry the
+1. The image backs the entry: 0x1414A9190 allocates with new[], its unwind code calls 0x1405462D0, and with the entry the
    library's own source is EQUAL. Without the entry the same source is INCONSISTENT over the name and nothing else.
-2. Taken: `operator delete` and `operator delete[]` at 0x1405B4DA0.
-3. Must fail: any other name there, `operator delete[]` at another address that has a name, and at 0x1405B4DA0 itself
+2. Taken: `operator delete` and `operator delete[]` at 0x1405462D0.
+3. Must fail: any other name there, `operator delete[]` at another address that has a name, and at 0x1405462D0 itself
    `operator delete[]` with another prototype (unless a `differs` line says why, as ever).
-4. Over every verified unit, the entry takes away no complaint but one about `operator delete[]` at 0x1405B4DA0, and adds none.
+4. Over every verified unit, the entry takes away no complaint but one about `operator delete[]` at 0x1405462D0, and adds none.
 """
 import os, shutil, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 from common import *
 import consistency as C, match
 
-VA, OTHER = '0x00000001405B4DA0', '0x0000000140BB4BD0'       # OTHER: a verified function with a name of its own
+VA, OTHER = '0x00000001405462D0', '0x0000000140B3AC60'       # OTHER: a verified function with a name of its own
 fails, tmp = [], tempfile.mkdtemp(prefix='iblis-folded-test-')
 reg, img, entry = C.registry(), Image(settings()['image']), dict(C.FOLDED_NAMES)
 
@@ -23,7 +23,7 @@ reg, img, entry = C.registry(), Image(settings()['image']), dict(C.FOLDED_NAMES)
 def run(source):
     p = os.path.join(tmp, 'candidate.cpp')
     open(p, 'w').write(source)
-    return match.run_build(va_key('1415377D0'), p, img, False, 'unit')
+    return match.run_build(va_key('1414A9190'), p, img, False, 'unit')
 
 
 def said(line, va=VA):
@@ -33,7 +33,7 @@ def said(line, va=VA):
 
 
 try:
-    source = open(os.path.join(HERE, 'consistency_tests', 'folded_1415377D0.cpp')).read()
+    source = open(os.path.join(HERE, 'consistency_tests', 'folded_1414A9190.cpp')).read()
     r = run(source)
     if r['status'] != 'EQUAL':
         fails.append('1: with the entry: %s %s' % (r['status'], r['problems'][:2]))
@@ -73,7 +73,7 @@ try:
             continue
         text = open(p, errors='replace').read()
         n += 1
-        if 'delete' not in text and '1405B4DA0' not in text.upper():
+        if 'delete' not in text and '1405462D0' not in text.upper():
             continue                # the entry is only read for this address
         with_entry = C.check(p, reg=reg)
         C.FOLDED_NAMES.clear()

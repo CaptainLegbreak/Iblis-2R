@@ -1,22 +1,101 @@
 #include "D2Assert.h"
-struct Unit{unsigned type,classId;int id;unsigned mode;};struct Quest;struct Room;
-struct Control{Quest*first;};struct Game{char gap[0x106];unsigned char version;char gap107[0x69];unsigned frame;char gap174[0x2064];Control*control;};
-struct Op{Game*game;Unit*object;Room*room;};
-struct Quest{int id,pad4;Game*game;unsigned char act,notIntro;char gap12[0x4e];int alphaGuid;unsigned char timer,portal;char gap66[6];unsigned char stonesActive,activate;char gap6E[2];unsigned char completed;char gap71[0xc];unsigned char stoneActive[5];char gap82[0x28e];Quest*next;};
-__forceinline Quest* GetQuest(Game*g,int id){if(!g->control)return nullptr;for(auto q=g->control->first;q;q=q->next)if(q->id==id)return q;return nullptr;}
 
-using Timer=bool(*)(Game*,Quest*);
-void QUESTS_CreateTimer(Quest*,Timer,int); // 0x00000001403669E0
-// iblis: differs equivalent actual game/quest prefix and canonical bool-returning three-slot timer contract.
-void UNITS_ChangeAnimMode(Unit*,int); // 0x000000014027F320
-// iblis: differs equivalent actual Unit prefix, complete two-slot gameplay mode setter.
-bool OpenPortal(Game*,Quest*); // 0x0000000140425460
-// Complete primary ACT1Q4_OpenPortalToTristram role and exact existing callback reference, body opaque unchanged.
-__forceinline int ClassId(Unit*u){if(!u)return -1;return u->classId;}
-__forceinline int Id(Unit*u){if(!u)return -1;return u->id;}
-// Full primarya1q4.cpp1346, named init table6 independently anchored by27/16/54 controls. No unknown helper bodies.
+struct Inventory
+{
+    unsigned int signature;                 // 0x00
+};
+struct Unit
+{
+    int type;                               // 0x000
+    int kind;                               // 0x004
+    char unk0x08[0x1B5];
+    unsigned char nItemsTxtVersion;         // 0x1BD
+};
+struct Grid
+{
+    char pad[0x18];
+    Unit** slots;                           // 0x18
+};
+struct Info;
+struct GridInfo;
+extern GridInfo g_GridInfo;   // 0x00000001418A6950
+struct Record_140214DE0
+{
+    char unk0x000[0x124];
+    unsigned char nBodyLoc;                 // 0x124
+};
+
+bool sub_0000000140239C30(Unit* pUnit);   // 0x0000000140239C30
+struct Unit_140236970;
+void* sub_0000000140236970(Unit_140236970* pUnit);   // 0x0000000140236970
+Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info);   // 0x000000014023E110
+Unit* sub_000000014023FBB0(Inventory* pInventory);   // 0x000000014023FBB0
+Unit* INVENTORY_GetCompositItem(Inventory* pInventory, unsigned char nBodyLoc);   // 0x000000014023FD90
+unsigned short sub_000000014022D2B0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014022D2B0
+Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
+void sub_000000014023CC80(Unit* pUnit, Unit* pItem);   // 0x000000014023CC80
+int sub_00000001404260D0(Unit* pUnit, Unit* pItem);   // 0x00000001404260D0
+struct Unit_14023D4E0;
+int sub_000000014023D330(Unit_14023D4E0* pUnit);   // 0x000000014023D330
+void* Weapon(void* pUnit);   // 0x000000014023B720
+
+inline unsigned char ITEMS_GetBodyLoc(Unit* pItem)
+{
+    D2_ASSERT(pItem->type == 4);
+    Record_140214DE0* pItemsTxt = sub_0000000140214DE0(pItem->nItemsTxtVersion, pItem->kind);
+    D2_ASSERT(pItemsTxt);
+    return pItemsTxt->nBodyLoc;
+}
+
+inline Unit* INVENTORY_GetMainWeapon(Inventory* pInventory)
+{
+    if (!pInventory)
+        return nullptr;
+    if (pInventory->signature != 0x1020304)
+        return nullptr;
+    Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
+    if (!pGrid)
+        return nullptr;
+    Unit* pWeapon = sub_000000014023FBB0(pInventory);
+    for (int i = 0; i < 11; ++i)
+    {
+        Unit* pItem = pGrid->slots[i];
+        if (!pItem)
+            continue;
+        const int nItemType = sub_000000014022D2B0(pItem->nItemsTxtVersion, pItem->kind);
+        if (nItemType == 2 || nItemType == 3 || nItemType == 12)
+        {
+            if (pItem == pWeapon)
+                return pItem;
+        }
+        else if (ITEMS_GetBodyLoc(pItem) == 5)
+        {
+            return pItem;
+        }
+    }
+    return nullptr;
+}
+
+// The rating of the unit's weapon, or the mean of both when it fights with two; leaves the unit on its own weapon.
 // 0x0000000140426320
-void OBJECTS_InitFunction06_CairnStone(Op*op){auto q=GetQuest(op->game,4);if(q){auto object=op->object;int classId=-1;if(object)classId=object->classId;if(q->notIntro&&!q->stonesActive){if(q->activate){UNITS_ChangeAnimMode(object,2);}else if(q->completed){UNITS_ChangeAnimMode(object,2);}else{int index=classId-17;if(q->stoneActive[index]==1){q->stoneActive[index]=0;UNITS_ChangeAnimMode(op->object,0);}}return;}q->stonesActive=0;if(!q->portal&&classId==17){q->alphaGuid=Id(op->object);if(!q->timer){q->timer=1;QUESTS_CreateTimer(q,OpenPortal,1);}}UNITS_ChangeAnimMode(op->object,2);}else{if(op->object&&op->object->mode==2)return;UNITS_ChangeAnimMode(op->object,2);}}
-
-
-
+int sub_0000000140426320(Unit* pUnit)
+{
+    int nResult;
+    if (sub_0000000140239C30(pUnit))
+    {
+        Inventory* pInventory = reinterpret_cast<Inventory*>(sub_0000000140236970(reinterpret_cast<Unit_140236970*>(pUnit)));
+        Unit* pFirst = INVENTORY_GetMainWeapon(pInventory);
+        Unit* pSecond = INVENTORY_GetCompositItem(pInventory, 6);
+        sub_000000014023CC80(pUnit, pFirst);
+        nResult = sub_00000001404260D0(pUnit, pFirst);
+        sub_000000014023CC80(pUnit, pSecond);
+        nResult = (nResult + sub_00000001404260D0(pUnit, pSecond) + 1) / 2;
+        if (sub_000000014023D330(reinterpret_cast<Unit_14023D4E0*>(pUnit)))
+            sub_000000014023CC80(pUnit, reinterpret_cast<Unit*>(Weapon(reinterpret_cast<void*>(pUnit))));
+    }
+    else
+    {
+        nResult = sub_00000001404260D0(pUnit, reinterpret_cast<Unit*>(Weapon(reinterpret_cast<void*>(pUnit))));
+    }
+    return nResult;
+}

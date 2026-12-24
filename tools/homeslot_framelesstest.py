@@ -3,7 +3,7 @@
 
   homeslot_framelesstest.py
 
-0x140EC51D0 saves rbx in the third home slot where a unit picks the first, and never moves rsp.
+0x140E40F00 saves rbx in the third home slot where a unit picks the first, and never moves rsp.
 1. The right source: EQUAL, by moving that one save and restore and their unwind code.
 2. Must fail: the same with the frameless rule switched off.
 3. Must fail, with the original changed: the restore reads another slot; the save is outside the home slots; another register
@@ -20,7 +20,7 @@ from common import *
 import homeslot
 import match
 
-VA = 0x140EC51D0
+VA = 0x140E40F00
 SRC = os.path.join(HERE, 'homeslot_tests', 'frameless_%X.cpp' % VA)
 img = Image(settings()['image'])
 plain_read, frameless, normalise = img.read, homeslot._frameless, homeslot.normalise

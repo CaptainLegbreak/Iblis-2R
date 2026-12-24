@@ -1,0 +1,43 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:07:57Z",
+  "released": "2026-12-21 22:08:37Z",
+  "reason": "protobuf size function, tools/pbdecode.py drafts: plain: DIFF Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, De; ipra: DIFF Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllo",
+  "compiles": 3,
+  "distance": 25,
+  "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8",
+  "best": true
+ },
+ {
+  "chat": "2r-23xb",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-22 00:27:01Z",
+  "released": "2026-12-22 00:37:56Z",
+  "reason": "best.cpp (protoc 2.6.1 ByteSize) is right but for the last field 0x78 (2 + LengthDelimitedSize of an inlined sub-message ByteSize): MSVC adds it as (total+varint)+(size+2), the original as total+2+(varint+size). 3 instructions, 1 byte longer, so later jumps shift. Tried MessageSizeNoVirtual, a local for the size, explicit VarintSize32+size, swapped operands",
+  "compiles": 6,
+  "distance": 25,
+  "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 02:28:01Z",
+  "released": "2026-12-22 02:30:27Z",
+  "reason": "tools/pbdecode.py draft, no mode EQUAL, nothing tried by hand: Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8",
+  "compiles": 10,
+  "distance": 25,
+  "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 08:48:05Z",
+  "released": "2026-12-22 08:49:44Z",
+  "reason": "drafted by tools/pbdecode.py; 25 bytes left from +0x320 on: one instruction is a byte longer in ours",
+  "compiles": 2,
+  "distance": 25,
+  "last_problem": "Message_1410F9A60::ByteSize: 25 byte(s) differ, first at +0x320: ours 4c 01 00 00 8b c1 c1 e8 / original 4b 01 00 00 8b c1 c1 e8"
+ }
+]

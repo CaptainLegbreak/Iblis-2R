@@ -8,17 +8,14 @@
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "e032a1eee79c47f160dbc72493854fe8230faec52e9c9ff5dfbfc73b4c31ebdd",
+ "source_sha256": "662f95154a98a5d68ca1370e4620526c069a5ba057fb74581c05e7ee194c7ff8",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 02:46:23",
- "contributor": "claude-cloud",
- "chat": "2r-q7hd",
- "attempts": 2,
+ "time": "2026-12-11 20:12:20",
+ "contributor": "claude",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 02:48:07"
+ "verified": "2026-12-12 23:25:57"
 }

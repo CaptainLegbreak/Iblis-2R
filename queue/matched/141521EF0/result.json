@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141521EF0",
+ "target": "sub_0000000141521EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141521EF0::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141521EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "432cfa9cc1633d0dcd1da7cba3f659cd4e576f4d961e3387912ef9afe1ba64f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:24:37",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:20:58",
+   "released": "2026-12-12 23:22:22",
+   "reason": "Same body as matched 141525300, but ours keeps an unreachable rbx restore block (72 vs 67 bytes). Tried early return, if-block, direct argument and a bitfield flag.",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "sub_0000000141521EF0: ours is 72 bytes, the original is 67",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:07:08"
+}

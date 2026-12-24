@@ -1,6 +1,6 @@
 import sys,os,itertools
 def src(va,n,op,cond='c',st='u',ordr='ABD',T=None):
-    F={'min':'Min','max':'Max'}[op]; T=T or {'min':0x140ED1D10,'max':0x140ED1ED0}[op]
+    F={'min':'Min','max':'Max'}[op]; T=T or {'min':0x140E4DA40,'max':0x140E4DC00}[op]
     C={'c':f"(nStrideB == sizeof(int) * {n} || nStrideB == 0)",'d':f"(nStrideB == 0 || nStrideB == sizeof(int) * {n})"}[cond]
     G={'min':"Load(b), Load(a)",'max':"Load(a), Load(b)"}[op]
     A={'D':"        pDest = (int*)((char*)pDest + nDestStride);\n",'A':"        pA = (const int*)((const char*)pA + nStrideA);\n",'B':"        pB = (const int*)((const char*)pB + nStrideB);\n"}
@@ -49,5 +49,5 @@ void sub_{va:016X}(int* pDest, unsigned int nDestStride, const int* pA, unsigned
 }}
 '''
 if __name__=='__main__':
-    for va,n,op in((0x140EBA610,3,'min'),(0x140EBA740,3,'max'),(0x140EBA870,4,'min'),(0x140EBA9F0,4,'max')):
+    for va,n,op in((0x140E36340,3,'min'),(0x140E36470,3,'max'),(0x140E365A0,4,'min'),(0x140E36720,4,'max')):
         for c,s,o in itertools.product('cd','us',[''.join(p) for p in itertools.permutations('ABD')]): open(f'/tmp/b/x_{va:X}_{c}{s}{o}.cpp','w').write(src(va,n,op,c,s,o))

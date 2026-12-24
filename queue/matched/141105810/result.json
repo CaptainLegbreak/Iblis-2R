@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141105810",
+ "target": "sub_0000000141105810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Message_1411FC0C0::Message_1411FC0C0"
+ ],
+ "functions_verified": [
+  "0x0000000141105810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "634c8072303a5c44efbc9f5b3ebbbe955824a1a4db7d9965366d5c297105f232",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:46:00",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 12:19:14",
+   "released": "2026-12-13 13:00:00",
+   "reason": "rbx/rdi swap only (ours keeps the new object in rdi); tried null-checked placement, out-of-class ctor, inline allocator getter",
+   "compiles": 5,
+   "distance": 16,
+   "last_problem": "sub_0000000141105810: 16 byte(s) differ, first at +0x1: ours 57 48 83 ec 20 48 8b 0d / original 53 48 83 ec 20 48 8b 0d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

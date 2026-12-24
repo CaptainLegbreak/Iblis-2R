@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 11:14:46Z",
+  "reason": "SRW-locked registry update with vcalls into a container (0x140819EF0, 0x14093B610); needs the container type"
+ }
+]

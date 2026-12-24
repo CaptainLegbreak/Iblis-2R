@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107F7D0",
+ "target": "KeyHash_14107F7D0::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_14107F7D0::Inner, Mix_14107F7D0, Combine_14107F7D0, HashInner_14107F7D0"
+ ],
+ "functions_verified": [
+  "0x000000014107F7D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "06fd3c4e5529fbb3fe561a9384b3a28421d9291a540b323fd388b1cf2a7ee74d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:59:21",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:08:31",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

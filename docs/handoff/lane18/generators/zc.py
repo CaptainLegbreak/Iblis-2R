@@ -3,13 +3,13 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='140909900'; s=open(f'{W}{v}/b3.cpp').read()
+v='1408982E0'; s=open(f'{W}{v}/b3.cpp').read()
 i=s.index("    Pairs_%s* pMap = pPairs;"%v); j=s.rindex("}")
 def tail(end,hint): return f'''    if (pFound != {end})
     {{
         {hint} = pFound;
         const unsigned int nEntity = pFound->nEntity;
-        if (!sub_00000001409030F0(pSystem, nEntity, pArgument, sub_0000000140909A50((Registry_1405A7C50*)pPairs->pRegistry, nEntity)))
+        if (!sub_0000000140891B50(pSystem, nEntity, pArgument, sub_0000000140898430((Registry_140539320*)pPairs->pRegistry, nEntity)))
             Remove(pPairs->pRegistry, nEntity);
     }}
 '''

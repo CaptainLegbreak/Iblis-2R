@@ -70,27 +70,27 @@ class BGSDisconnect : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSDisconnect* New() const;   // 0x0000000140721640
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140721940
+  BGSDisconnect* New() const;   // 0x00000001406B1940
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406B1C40
   void CopyFrom(const BGSDisconnect& from);
   void MergeFrom(const BGSDisconnect& from);
-  void Clear();   // 0x000000014071F490
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406AF790
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140721870
+  int ByteSize() const;   // 0x00000001406B1B70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071F520
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AF820
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407216B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407217D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406B19B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406B1AD0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140721C30
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406B1F30
 
   // nested types ----------------------------------------------------
 
@@ -140,7 +140,7 @@ class BGSDisconnect : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5fdisconnect_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSDisconnect* default_instance_;   // 0x0000000141DDCD60
+  static BGSDisconnect* default_instance_;   // 0x0000000141CEDB50
 };
 // ===================================================================
 

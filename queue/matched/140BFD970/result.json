@@ -1,24 +1,19 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140BFD970",
- "target": "stbi__gif_load",
+ "target": "sub_0000000140BFD970",
  "problems": [],
  "functions_verified": [
   "0x0000000140BFD970"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "homeslot": [],
- "imports": {},
- "source_sha256": "32322c84977f6b2f4a7a0f33b4ff09ba34cb449beae9f237f78dc82877a901c1",
+ "source_sha256": "887d4bbd9659d0f43228509153b0dcedd0f180e196a0804282ce8a4fe2f9c123",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 05:04:40",
+ "time": "2026-12-11 15:02:52",
  "contributor": "claude",
- "chat": "2r-fr7q",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:23:34"
+ "verified": "2026-12-11 18:41:26"
 }

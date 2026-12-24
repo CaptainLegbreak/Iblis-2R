@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "4 Message_000000014133E990::MergeFrom: ours is 1708 bytes, the original is 1511 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 Message_000000014133E990::MergeFrom: ours is 1708 bytes, the original is 1511 bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMer"
+ }
+]

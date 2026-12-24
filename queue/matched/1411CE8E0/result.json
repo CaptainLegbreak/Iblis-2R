@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411CE8E0",
+ "target": "sub_00000001411CE8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1411CE8E0, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_1411CE8E0::~Base_1411CE8E0"
+ ],
+ "functions_verified": [
+  "0x00000001411CE8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "936adeaf7daf9aa5a691c79c06c1feafb957bfad3f32495728497c2229481987",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 20:18:56",
+ "contributor": "claude",
+ "chat": "2r-twin5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 20:35:05",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

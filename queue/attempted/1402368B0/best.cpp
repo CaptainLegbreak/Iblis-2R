@@ -1,0 +1,4 @@
+#include "D2Assert.h"
+struct Record{char pad[0x20];short types[7];short tail;};struct Tables{char pad[0x278];Record*records;unsigned long long count;};struct Entry{Tables*table;void*other;};extern Entry g_0000000141D259C0[]; // 0x0000000141D259C0
+// 0x00000001402368B0
+bool sub_00000001402368B0(unsigned char version,int id,int type){if(static_cast<unsigned short>(static_cast<unsigned>(id)>>16))return false;D2_ASSERT(version>=1&&version<=3);long long index=static_cast<short>(id);if(index<0)return false;auto table=g_0000000141D259C0[version].table;if(static_cast<unsigned long long>(index)>=table->count)return false;if(index==27){if(type==21||type==23)return true;}else if(index==28){if(type==22||type==24)return true;}else if(index==242&&type==152)return true;auto&record=table->records[index];for(auto p=record.types;p!=record.types+7;++p)if(*p==type)return true;return false;}

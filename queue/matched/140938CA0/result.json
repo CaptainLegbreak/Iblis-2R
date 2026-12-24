@@ -1,0 +1,64 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140938CA0",
+ "target": "Vector_140938CA0::Place",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, List_140938CA0::List_140938CA0, List_140938CA0::~List_140938CA0, List_140938CA0::Free, List_140938CA0::operator=, Item_140938CA0::Item_140938CA0, Item_140938CA0::operator=, Item_140938CA0::~Item_140938CA0, Vector_140938CA0::Allocate, Vector_140938CA0::Reserve, Vector_140938CA0::MoveBackward"
+ ],
+ "functions_verified": [
+  "0x0000000140938CA0",
+  "0x0000000140939110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8e91a8d284f22c8596f20af70022ebb48b15e852f6e5e9180afc615dc3d389c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 20:00:58",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:58:36Z",
+   "released": "2026-12-22 11:46:55Z",
+   "reason": "block order (append before insert) and the gap/temporary stack slots; logic complete, see NOTES.md",
+   "compiles": 161,
+   "distance": 1012,
+   "last_problem": "Map_140938CA0::sub_0000000140938CA0: ours is 615 bytes, the original is 597",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:18:14",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

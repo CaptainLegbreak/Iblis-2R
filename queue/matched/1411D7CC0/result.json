@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411D7CC0",
+ "target": "Message_1411D7E40::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteInt32ToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteBoolToArray, google::protobuf::internal::?A0x46cbe4ae::Inline_WriteStringToArray, google::protobuf::internal::?A0x46cbe4ae::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x46cbe4ae::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x46cbe4ae::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x46cbe4ae::WireFormatLite_WriteDoubleToArray, Message_1411D8780::has_field_18, Message_1411D8780::field_18, Message_1411D8780::has_field_20, Message_1411D8780::field_20, Message_1411D8780::has_field_28, Message_1411D8780::field_28, Message_1411D8780::has_field_2c, Message_1411D8780::field_2c, Message_1411D8780::unknown_fields, Message_1411D8780::SerializeWithCachedSizesToArray, Message_1411D8780::GetCachedSize, WriteMessageNoVirtualToArray, Message_1411D7E40::has_field_18, Message_1411D7E40::field_18, Message_1411D7E40::has_field_20, Message_1411D7E40::field_20, Message_1411D7E40::has_field_28, Message_1411D7E40::field_28, Message_1411D7E40::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x00000001411D7CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d834ecf7a12c7bcf432af3681ff4bdb534b4fbe60843160b5e686d0d785e6369",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:48:11",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:51:26",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-21 23:54:04",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x00000001406A22E0",
+    "0x00000001406A9F70",
+    "0x00000001409F1CA0",
+    "0x00000001409F1DD0",
+    "0x00000001411D7CC0"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

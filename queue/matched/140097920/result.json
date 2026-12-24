@@ -7,30 +7,13 @@
   "0x0000000140097920"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "homeslot": [],
- "imports": {},
- "source_sha256": "20e55992a3dcdff12cc623429db4ea089b5208f191bfcd409978e2b242e79e47",
+ "source_sha256": "3f4f6de3b9bd7b8a6fa006e0a9459f93e5e7b5fbe7591bbaf803a8f001b94dc4",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 09:08:57",
+ "time": "2026-12-11 15:00:36",
  "contributor": "claude",
- "chat": "2r-iale",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 09:09:22",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:51:40Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-11 18:30:20"
 }

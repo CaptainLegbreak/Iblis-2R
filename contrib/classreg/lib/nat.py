@@ -11,7 +11,7 @@ struct Method
 };
 
 '''
-SETTINGS='''void* sub_00000001403264A0(void* pValue);   // 0x00000001403264A0
+SETTINGS='''void* sub_00000001402DCFB0(void* pValue);   // 0x00000001402DCFB0
 
 %s// A call to make: the object and the function.
 struct Handler
@@ -28,7 +28,7 @@ struct Handler
     // Calls the member function on the object itself: nothing but the adjustment is known yet.
     void Set(Method tMethod)
     {
-        void* pResult = sub_00000001403264A0((void*)(long long)tMethod.nAdjust);
+        void* pResult = sub_00000001402DCFB0((void*)(long long)tMethod.nAdjust);
         Method tAgain = tMethod;
         pObject = pResult;
         pfnCall = tAgain.pfnCall;
@@ -53,16 +53,16 @@ struct Settings
 
 '''%METHOD
 FN={
-'Caption':('0x0000000140F6BC30','The settings that hold a caption.','Settings','const char* szCaption','    tSettings.szCaption = szCaption;\n'),
-'Kind':('0x0000000140F6BC70','The settings that hold a kind.','Settings','int nKind','    tSettings.n50 = nKind;\n    tSettings.nFlags = 8;\n'),
-'Hidden':('0x0000000140F6BCB0','The settings that hold only the flag 16.','Settings','','    tSettings.nFlags = 16;\n'),
-'OnValue08':('0x0000000140F5C290','The settings that hold the handler at +0x08.','Settings','Method tMethod','    tSettings.tHandler08.Set(tMethod);\n'),
-'OnValue38':('0x0000000140F5C310','The settings that hold the handler at +0x38.','Settings','Method tMethod','    tSettings.tHandler38.Set(tMethod);\n'),
-'StartValue':('0x0000000140F6BE30','The settings of a number member that starts with a value.','NumberSettings','const float& tValue','    tSettings.aLimits[2] = tValue;\n    tSettings.nFlags = 4;\n'),
-'LowestValue':('0x0000000140F6BE80','The settings of a number member with a smallest value.','NumberSettings','const float& tValue','    tSettings.aLimits[0] = tValue;\n    tSettings.nFlags = 1;\n'),
+'Caption':('0x0000000140EE7900','The settings that hold a caption.','Settings','const char* szCaption','    tSettings.szCaption = szCaption;\n'),
+'Kind':('0x0000000140EE7940','The settings that hold a kind.','Settings','int nKind','    tSettings.n50 = nKind;\n    tSettings.nFlags = 8;\n'),
+'Hidden':('0x0000000140EE7980','The settings that hold only the flag 16.','Settings','','    tSettings.nFlags = 16;\n'),
+'OnValue08':('0x0000000140ED7F60','The settings that hold the handler at +0x08.','Settings','Method tMethod','    tSettings.tHandler08.Set(tMethod);\n'),
+'OnValue38':('0x0000000140ED7FE0','The settings that hold the handler at +0x38.','Settings','Method tMethod','    tSettings.tHandler38.Set(tMethod);\n'),
+'StartValue':('0x0000000140EE7B00','The settings of a number member that starts with a value.','NumberSettings','const float& tValue','    tSettings.aLimits[2] = tValue;\n    tSettings.nFlags = 4;\n'),
+'LowestValue':('0x0000000140EE7B50','The settings of a number member with a smallest value.','NumberSettings','const float& tValue','    tSettings.aLimits[0] = tValue;\n    tSettings.nFlags = 1;\n'),
 'StartInt':(None,'The settings of a whole number member that starts with a value.','IntSettings','const int& nValue','    tSettings.aLimits[2] = nValue;\n    tSettings.nFlags = 4;\n'),
 'LowestInt':(None,'The settings of a whole number member with a smallest value.','IntSettings','const int& nValue','    tSettings.aLimits[0] = nValue;\n    tSettings.nFlags = 1;\n'),
-'StartSwitch':('0x0000000140F6BD30','The settings of an on/off member with its first value.','SwitchSettings','const bool& bValue','    tSettings.aFlags[2] = bValue;\n    tSettings.nFlags = 4;\n'),
+'StartSwitch':('0x0000000140EE7A00','The settings of an on/off member with its first value.','SwitchSettings','const bool& bValue','    tSettings.aFlags[2] = bValue;\n    tSettings.nFlags = 4;\n'),
 'StartVec2':(None,'The settings of a member of two numbers that starts with a value.','Vec2Settings','const Vec2& tValue','    tSettings.aLimits[2] = tValue;\n    tSettings.nFlags = 4;\n'),
 'LowestVec2':(None,'The settings of a member of two numbers with a smallest value.','Vec2Settings','const Vec2& tValue','    tSettings.aLimits[0] = tValue;\n    tSettings.nFlags = 1;\n'),
 'StartVec4':(None,'The settings of a member of four numbers that starts with a value.','Vec4Settings','const Vec4& tValue','    tSettings.aLimits[2] = tValue;\n    tSettings.nFlags = 4;\n'),
@@ -88,11 +88,11 @@ struct EntryArray
 '''
 # name: (value type, first member after the base, copy, join, apply, with-any, with-same, destructor, comment, own constructor)
 KIND={
-'SwitchSettings':('bool aFlags[3];                     // 0x68','// 0x70','0x0000000140F07850','140F07D70','0x0000000140F07290','0x0000000140F07260',None,'0x0000000140F028E0','The settings of an on/off member: its values and their names.',None,'EntryArray'),
-'NumberSettings':('float aLimits[3];                   // 0x68','// 0x78','0x0000000140F075D0','140F07AF0','0x0000000140F07240','0x0000000140F07210','0x0000000140F072B0','0x00000001407EA2B0','The settings of a number member: its smallest, largest and first value.',None,'EntryArray'),
-'IntSettings':('int aLimits[3];                     // 0x68','// 0x78','0x0000000140F075D0','140F07AF0','0x0000000140F07240','0x0000000140F07210','0x0000000140F072B0','0x00000001407EA2B0','The same for a whole number.',None,'EntryArray'),
-'Vec2Settings':('Vec2 aLimits[3];                    // 0x68','// 0x80','0x0000000140F97910','140F97A70',None,None,None,'0x0000000140F5D010','The settings of a member of two numbers.','0x0000000140F5D350','EntryArray'),
-'Vec4Settings':('Vec4 aLimits[3];                    // 0x68','// 0x98','0x0000000140F801A0','140F803B0',None,None,None,'0x0000000140F5CFC0','The settings of a member of four numbers.','0x0000000140F5D2B0','EntryArray'),
+'SwitchSettings':('bool aFlags[3];                     // 0x68','// 0x70','0x0000000140E83520','140E83A40','0x0000000140E82F60','0x0000000140E82F30',None,'0x0000000140E7E5B0','The settings of an on/off member: its values and their names.',None,'EntryArray'),
+'NumberSettings':('float aLimits[3];                   // 0x68','// 0x78','0x0000000140E832A0','140E837C0','0x0000000140E82F10','0x0000000140E82EE0','0x0000000140E82F80','0x0000000140779190','The settings of a number member: its smallest, largest and first value.',None,'EntryArray'),
+'IntSettings':('int aLimits[3];                     // 0x68','// 0x78','0x0000000140E832A0','140E837C0','0x0000000140E82F10','0x0000000140E82EE0','0x0000000140E82F80','0x0000000140779190','The same for a whole number.',None,'EntryArray'),
+'Vec2Settings':('Vec2 aLimits[3];                    // 0x68','// 0x80','0x0000000140F135E0','140F13740',None,None,None,'0x0000000140ED8CE0','The settings of a member of two numbers.','0x0000000140ED9020','EntryArray'),
+'Vec4Settings':('Vec4 aLimits[3];                    // 0x68','// 0x98','0x0000000140EFBE70','140EFC080',None,None,None,'0x0000000140ED8C90','The settings of a member of four numbers.','0x0000000140ED8F80','EntryArray'),
 }
 ALIGN=True
 VALS={'Vec2Settings':'''// Two numbers of one value.
@@ -121,11 +121,11 @@ def kind(T,b):
     s+='    %s();   // %s\n'%(T,own) if own else '    %s() : Settings(&tEntries) {}\n'%T
     s+='    %s(const %s& tOther);   // %s\n    ~%s();   // %s\n};\n'%(T,T,cp,T,dt)
     if 'void sub_0000000%s('%jn not in b: s+='struct Settings_%s;\nvoid sub_0000000%s(Settings_%s* pThis, Settings_%s* pOther);   // 0x0000000%s\n'%(jn,jn,jn,jn,jn)
-    s+='\n// These settings joined with others that any member has, as a new object.\n%sinline %s operator<<(const %s& tFirst, const Settings& tSecond)\n{\n    %s tResult(tFirst);\n    sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tSecond);\n    return tResult;\n}\n'%('// %s\n'%wa if wa else '',T,T,T)
+    s+='\n// These settings joined with others that any member has, as a new object.\n%sinline %s operator<<(const %s& tFirst, const Settings& tSecond)\n{\n    %s tResult(tFirst);\n    sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tSecond);\n    return tResult;\n}\n'%('// %s\n'%wa if wa else '',T,T,T)
     s+='// The same with settings of the same kind.\n%sinline %s operator>>(const %s& tFirst, const %s& tSecond)\n{\n    %s tResult(tFirst);\n    sub_0000000%s((Settings_%s*)&tResult, (Settings_%s*)&tSecond);\n    return tResult;\n}\n'%('// %s\n'%ws if ws else '',T,T,T,T,jn,jn,jn)
     s+='// Joins the settings with the member\'s own.\n%sinline MemberInfo* MemberInfo::Apply(const %s& tSettings)\n{\n    sub_0000000%s((Settings_%s*)((char*)this + 0x40), (Settings_%s*)&tSettings);\n    return this;\n}\n\n'%('// %s\n'%ap if ap else '',T,jn,jn,jn)
     return s
-ADDF={'sub_0000000140F07190':('AddNumber','0x0000000140F07190','Member_140F07A50','number'),'sub_0000000140F07110':('AddSwitch','0x0000000140F07110','Member_140F079B0','on/off')}
+ADDF={'sub_0000000140E82E60':('AddNumber','0x0000000140E82E60','Member_140E83720','number'),'sub_0000000140E82DE0':('AddSwitch','0x0000000140E82DE0','Member_140E83680','on/off')}
 def expr(b):
     q=r'"(?:[^"\\]|\\.)*"'
     b=re.sub(r'\.With\((?=(?:Number|Int|Switch|Vec\d)Settings\()',' >> (',b); b=b.replace('.With(',' << (')
@@ -134,8 +134,8 @@ def expr(b):
     b=re.sub(r'(?:LateHandler|sub_0000000140F5C)(?:310|38)\((?:\(void\*\))?(sub_\w+)\)',r'OnValue38(METH(\1))',b); b=re.sub(r'(?:LateHandler|sub_0000000140F5C)(?:290|08)\((?:\(void\*\))?(sub_\w+)\)',r'OnValue08(METH(\1))',b)
     b=re.sub(r'(?<![A-Za-z])Settings\((\d+)\)',r'Kind(\1)',b).replace('LateKind(','Kind(').replace('LateHidden(','Hidden(').replace('Settings(HIDDEN)','Hidden()')
     for T,n in (('Number','Value'),('Int','Int'),('Vec2','Vec2'),('Vec4','Vec4')): b=b.replace(T+'Settings(2, ','Start%s('%n).replace(T+'Settings(0, ','Lowest%s('%n)
-    b=b.replace('sub_0000000140F6BE30(','StartValue(').replace('sub_0000000140F6BE80(','LowestValue('); b=re.sub(r'(?:SwitchSettings|LateSwitch|sub_0000000140F6BD30)\(','StartSwitch(',b)
-    b=re.sub(r'->sub_0000000140F07(?:240|290)\(','->Apply(',b); b=b.replace('->sub_0000000140F072E0(','->Apply(')
+    b=b.replace('sub_0000000140EE7B00(','StartValue(').replace('sub_0000000140EE7B50(','LowestValue('); b=re.sub(r'(?:SwitchSettings|LateSwitch|sub_0000000140EE7A00)\(','StartSwitch(',b)
+    b=re.sub(r'->sub_0000000140F07(?:240|290)\(','->Apply(',b); b=b.replace('->sub_0000000140E82FB0(','->Apply(')
     # parentheses that only held an operand of With
     out='';i=0;st=[]
     while i<len(b):
@@ -155,7 +155,7 @@ def expr(b):
 def nat(t):
     i=t.index(REG); h,b=t[:i],t[i:]
     b=expr(b)
-    j=h.index('void* sub_00000001403264A0(void* pValue);') if 'void* sub_00000001403264A0(void* pValue);' in h else h.index('struct Handler\n')
+    j=h.index('void* sub_00000001402DCFB0(void* pValue);') if 'void* sub_00000001402DCFB0(void* pValue);' in h else h.index('struct Handler\n')
     pre=h[:j]; rest=h[j:]
     cb=''.join(l+'\n' for l in rest.split('\n') if re.match(r'[\w* ]+ sub_\w+\([^)]*\);   // 0x',l) and re.search(r'\b'+re.search(r'sub_\w+',l).group(0)+r'\b',b))
     # the member's own list of functions
@@ -171,11 +171,11 @@ def nat(t):
             b=b.replace(s+'(',n+'(').replace('Add<%s>("'%T,n+'("'); decl+='    MemberInfo* %s(const char* szName, void* pValue);\n'%n
             adds+='// Adds %s member after this one.\n// %s\ninline MemberInfo* MemberInfo::%s(const char* szName, void* pValue)\n{\n    return Add<%s>(szName, pValue);\n}\n\n'%('an on/off' if d!='number' else 'a number',va,n,T)
     pre=pre[:a]+decl+cat+ap+pre[z:]
-    for x in ('140F07AF0','140F07D70'): pre=re.sub(r'struct Settings_%s;\nvoid sub_0000000%s\([^\n]*\n\n?'%(x,x),'',pre)
+    for x in ('140E837C0','140E83A40'): pre=re.sub(r'struct Settings_%s;\nvoid sub_0000000%s\([^\n]*\n\n?'%(x,x),'',pre)
     pre=pre.replace('__forceinline MemberInfo* Add(','MemberInfo* Add(').replace('template <class T>\n__forceinline MemberInfo* AddFirst(','template <class T>\ninline MemberInfo* AddFirst(')
     s=pre+cb+SETTINGS
     if Ts and Ts[0]=='':
-        s+='inline MemberInfo* MemberInfo::Apply(const Settings& tSettings)\n{\n    sub_00000001407EED70((Settings_1407EED70*)((char*)this + 0x40), (const Settings_1407EED70*)&tSettings);\n    return this;\n}\n\n'; Ts=Ts[1:]
+        s+='inline MemberInfo* MemberInfo::Apply(const Settings& tSettings)\n{\n    sub_000000014077DC50((Settings_14077DC50*)((char*)this + 0x40), (const Settings_14077DC50*)&tSettings);\n    return this;\n}\n\n'; Ts=Ts[1:]
     if Ts: s+=ENTRY
     for T in Ts: s+=kind(T,s)
     for k in FN:

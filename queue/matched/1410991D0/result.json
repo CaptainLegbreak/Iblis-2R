@@ -1,52 +1,45 @@
 {
  "status": "MATCHED",
  "va": "0x00000001410991D0",
- "target": "Registry_1410991D0::Registry_1410991D0",
+ "target": "sub_00000001410991D0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Free_140F3DD50, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F3DD50::Data, Text_140F3DD50::Length, UText_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UText_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, Name_140F3DD50::Data, Name_140F3DD50::Length, Name_140F3DD50::~Name_140F3DD50, Name_140F3DD50::Name_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::?$Ref_140F3DD50, UShared_0000000140614050::?$Ref_140F3DD50::~?$Ref_140F3DD50, Value_140F3DD50::~Value_140F3DD50, Value_140F3DD50::Value_140F3DD50, Link_140F3DD50::Link_140F3DD50, NodeBase_140F3DD50::NodeBase_140F3DD50, Node_140F3DD50::Node_140F3DD50, Allocate_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::Table_140F3DD50, Table_140F3DD50::~Table_140F3DD50, Table_140F3DD50::Rehash, HashOf_140F3DD50, Set_140F3DD50, InsertAfter_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, ULink_140F3DD50::?$Ref_140F3DD50::Assign, UNode_140F3DD50::?$Ref_140F3DD50::?$Ref_140F3DD50, UNode_140F3DD50::?$Ref_140F3DD50::~?$Ref_140F3DD50, SpinGuard_1410991D0::SpinGuard_1410991D0, SpinGuard_1410991D0::~SpinGuard_1410991D0, Event_1410991D0::Add, Lock_1410991D0::Lock_1410991D0, RegistryBase_1410991D0::RegistryBase_1410991D0, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+  "bodies not compared (no marker and not used by the target): CopyBound_1410991D0"
  ],
  "functions_verified": [
-  "0x00000001407E6270",
-  "0x00000001407FD730",
-  "0x0000000140F3DD50",
   "0x00000001410991D0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "a92373d3f4d4741f34ded152fb2d42f36b34afc7ab596da12638ebbae5739eb3",
+ "source_sha256": "1ff0cafbe6fa8fadd704881d0f519beb4cb29cfe419e34c7d76a1dd6e4d16cd3",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-23 03:52:17",
- "contributor": "claude",
- "chat": "2r-n5kt",
- "attempts": 2,
+ "std": "c++14",
+ "time": "2026-12-13 12:12:57",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 05:26:48",
+ "verified": "2026-12-13 14:03:06",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
+   "verified": "2026-12-22T21:35:00Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "names"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "onetype",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-23T06:10:24Z",
+   "verified": "2026-12-23T00:55:46Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "callees' signatures"
    ],
    "replaced": "previous2.cpp"
   }

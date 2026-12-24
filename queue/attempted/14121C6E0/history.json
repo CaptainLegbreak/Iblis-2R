@@ -1,0 +1,93 @@
+[
+ {
+  "chat": "2r-9zy1",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:18:52",
+  "released": "2026-12-20 11:19:56",
+  "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAlloca",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
+  "best": true
+ },
+ {
+  "chat": "2r-hard01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 06:53:11Z",
+  "released": "2026-12-21 07:06:26Z",
+  "reason": "2 bytes in data $LN109: pop rbp vs pop rsi in one cold block; rest equal, see ATTEMPTS",
+  "compiles": 4,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:20:20Z",
+  "released": "2026-12-21 09:51:04Z",
+  "reason": "whole 1664-byte pbgen body matches except jump-table base in rbp vs original rsi (prologue, lea, two epilogue pops); see NOTES.md",
+  "compiles": 11,
+  "distance": 2,
+  "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\14121C6E0\\candidate.cpp(88): error C2374: 'p': redefinition; multiple initialization"
+ },
+ {
+  "chat": "2r-lf04",
+  "contributor": "claude",
+  "claimed": "2026-12-21 11:31:55Z",
+  "released": "2026-12-21 11:32:33Z",
+  "reason": "jump-table base register differs: original keeps it in rsi, ours in rbp (2 bytes in push/pop); body otherwise instruction-for-instruction equal. Tried for(;;), while(true), tag=0, auto p, C++17 (C++17 changes the body more). Needs a source form that makes the allocator pick rsi instead of rbp.",
+  "compiles": 16,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-cm01",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:51:24Z",
+  "released": "2026-12-21 13:08:08Z",
+  "reason": "close-miss sweep: tried 12 forms; jump-table base still rbp vs original rsi, 2 bytes in cold epilogue pops. See work/scan/close_miss_forms.md",
+  "compiles": 17,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:00:02Z",
+  "released": "2026-12-22 03:00:32Z",
+  "reason": "generator draft only: data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
+  "compiles": 3,
+  "distance": 2,
+  "last_problem": "data $LN111: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:40:08Z",
+  "released": "2026-12-22 03:40:26Z",
+  "reason": "protoc-form draft: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
+  "compiles": 5,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-22 04:05:40Z",
+  "released": "2026-12-22 04:06:00Z",
+  "reason": "protoc-form draft: data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b",
+  "compiles": 8,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ },
+ {
+  "chat": "2r-l27b",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:24:40Z",
+  "released": "2026-12-23 13:54:24Z",
+  "reason": "one register: the original keeps the jump table base in rsi, every draft rbp; internal linkage of the allocator pointer (which closed five other parsers) changes nothing here",
+  "compiles": 1,
+  "distance": 2,
+  "last_problem": "data $LN109: 2 byte(s) differ, first at +0x81: ours 5d 5b c3 85 d2 74 ee 8b / original 5e 5b c3 85 d2 74 ee 8b"
+ }
+]

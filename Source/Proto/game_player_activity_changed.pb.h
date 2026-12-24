@@ -76,27 +76,27 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  PlayerActivityChanged_SegmentDetails* New() const;   // 0x0000000140D69CD0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D69DB0
+  PlayerActivityChanged_SegmentDetails* New() const;   // 0x0000000140CE5A70
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CE5AE0
   void CopyFrom(const PlayerActivityChanged_SegmentDetails& from);
   void MergeFrom(const PlayerActivityChanged_SegmentDetails& from);
-  void Clear();   // 0x0000000140D69D40
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406B6490
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140726470
+  int ByteSize() const;   // 0x00000001406B6770
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140726200
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406B6500
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140726360
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140726400
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406B6660
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406B6700
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D6A060
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CE5D90
 
   // nested types ----------------------------------------------------
 
@@ -134,14 +134,14 @@ class PlayerActivityChanged_SegmentDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged_SegmentDetails* default_instance_;   // 0x0000000141DEB880
+  static PlayerActivityChanged_SegmentDetails* default_instance_;   // 0x0000000141CFC658
 };
 // -------------------------------------------------------------------
 
 class PlayerActivityChanged : public ::google::protobuf::Message {
  public:
   PlayerActivityChanged();
-  virtual ~PlayerActivityChanged();   // 0x0000000140D6A0F0
+  virtual ~PlayerActivityChanged();   // 0x0000000140CE5E20
 
   PlayerActivityChanged(const PlayerActivityChanged& from);
 
@@ -165,27 +165,27 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PlayerActivityChanged* New() const;   // 0x0000000140D6A1A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D6AE60
+  PlayerActivityChanged* New() const;   // 0x0000000140CE5ED0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CE6B90
   void CopyFrom(const PlayerActivityChanged& from);
   void MergeFrom(const PlayerActivityChanged& from);
-  void Clear();   // 0x0000000140726950
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406B6C50
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D6ABD0
+  int ByteSize() const;   // 0x0000000140CE6900
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D6A230
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CE5F60
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D6A5F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D6A9E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CE6320
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CE6710
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D6B220
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CE6F50
 
   // nested types ----------------------------------------------------
 
@@ -198,7 +198,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -207,7 +207,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_segment_details();
   static const int kSegmentDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails& segment_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* mutable_segment_details();   // 0x0000000140D69300
+  ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* mutable_segment_details();   // 0x0000000140CE50A0
   inline ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* release_segment_details();
   inline void set_allocated_segment_details(::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* segment_details);
 
@@ -228,7 +228,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B1F60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -237,7 +237,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B2000
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -246,7 +246,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B20A0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -255,7 +255,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -290,7 +290,7 @@ class PlayerActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fplayer_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerActivityChanged* default_instance_;   // 0x0000000141DEB888
+  static PlayerActivityChanged* default_instance_;   // 0x0000000141CFC650
 };
 // ===================================================================
 
@@ -369,7 +369,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& PlayerActivityChan
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_PlayerActivityChanged_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* PlayerActivityChanged::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -412,7 +412,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_Segmen
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.segment_details)
   return segment_details_ != NULL ? *segment_details_ : *default_instance_->segment_details_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_segment_details   // retail also has this accessor at 0x0000000140D69300
+#ifndef IBLIS_KEPT_PlayerActivityChanged_segment_details   // retail also has this accessor at 0x0000000140CE50A0
 inline ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* PlayerActivityChanged::mutable_segment_details() {
   set_has_segment_details();
   if (segment_details_ == NULL) segment_details_ = new ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails;
@@ -485,7 +485,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& PlayerActivi
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_inventory_state   // retail also has this accessor at 0x0000000140721C60
+#ifndef IBLIS_KEPT_PlayerActivityChanged_inventory_state   // retail also has this accessor at 0x00000001406B1F60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* PlayerActivityChanged::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -528,7 +528,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& PlayerActivityCh
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_skill_state   // retail also has this accessor at 0x0000000140721D00
+#ifndef IBLIS_KEPT_PlayerActivityChanged_skill_state   // retail also has this accessor at 0x00000001406B2000
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* PlayerActivityChanged::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -571,7 +571,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& PlayerActi
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_character_details   // retail also has this accessor at 0x0000000140721DA0
+#ifndef IBLIS_KEPT_PlayerActivityChanged_character_details   // retail also has this accessor at 0x00000001406B20A0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* PlayerActivityChanged::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -614,7 +614,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& PlayerActivityC
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_PlayerActivityChanged_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_PlayerActivityChanged_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* PlayerActivityChanged::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

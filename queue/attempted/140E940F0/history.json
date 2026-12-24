@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:12:38",
+  "released": "2026-12-17 07:16:23",
+  "reason": "Three descriptor decode/constructor sources165/163/159 vs166; broad ID/mode and metadata offset/base setup despite near size. Closest165 firstsource restored.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "sub_0000000140E940F0: ours is 159 bytes, the original is 166",
+  "best": true
+ }
+]

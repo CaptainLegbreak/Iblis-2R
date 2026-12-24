@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D0E30",
+ "target": "sub_00000001405D0E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1405D0E30::Name_1405D0E30, Info_1405D0E30::Info_1405D0E30"
+ ],
+ "functions_verified": [
+  "0x00000001405D0E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "40844054a3c9c86f2808847d9e9b1d4eccb9dd8b4c521f787f35a6aa6fe48ad9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:46:56",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb62",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fb61",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:31:13",
+   "released": "2026-12-19 07:32:23",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-fb60",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:35:16",
+   "released": "2026-12-19 07:37:39",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

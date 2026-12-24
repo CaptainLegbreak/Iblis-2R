@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EA7B0",
+ "target": "Message_1406EA7B0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1406EA7B0::HasFields, WriteTagToArray, RepeatedPtrFieldBase::size, UItem_1406EA7B0::?$RepeatedPtrField::Get, Message_1406EA7B0::HasBit, Message_1406EA7B0::items_size, Message_1406EA7B0::items, Get"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406EA7B0",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "86b960487c04b1f27aea777dda06b35d3f26a51484d768ebf2b3c8aca0dd1fa3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:25:26",
+ "contributor": "claude",
+ "chat": "2r-m3s1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

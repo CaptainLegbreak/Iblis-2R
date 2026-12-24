@@ -75,27 +75,27 @@ class Target : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Target* New() const;   // 0x0000000141253390
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141253A80
+  Target* New() const;   // 0x00000001411CE9F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CF0E0
   void CopyFrom(const Target& from);
   void MergeFrom(const Target& from);
-  void Clear();   // 0x0000000141253420
-  bool IsInitialized() const;   // 0x0000000141253BC0
+  void Clear();   // 0x00000001411CEA80
+  bool IsInitialized() const;   // 0x00000001411CF220
 
-  int ByteSize() const;   // 0x0000000141253910
+  int ByteSize() const;   // 0x00000001411CEF70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141253550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CEBB0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141253710
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412537F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CED70
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CEE50
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141253C00
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CF260
 
   // nested types ----------------------------------------------------
 
@@ -106,7 +106,7 @@ class Target : public ::google::protobuf::Message {
   inline void clear_identity();
   static const int kIdentityFieldNumber = 1;
   inline const ::bgs::protocol::notification::v1::TargetIdentity& identity() const;
-  ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x000000014111E820
+  ::bgs::protocol::notification::v1::TargetIdentity* mutable_identity();   // 0x000000014109A0F0
   inline ::bgs::protocol::notification::v1::TargetIdentity* release_identity();
   inline void set_allocated_identity(::bgs::protocol::notification::v1::TargetIdentity* identity);
 
@@ -140,7 +140,7 @@ class Target : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Target* default_instance_;   // 0x0000000141E10158
+  static Target* default_instance_;   // 0x0000000141D20F28
 };
 // -------------------------------------------------------------------
 
@@ -171,27 +171,27 @@ class TargetIdentity : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  TargetIdentity* New() const;   // 0x0000000141253CD0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141253FA0
+  TargetIdentity* New() const;   // 0x00000001411CF330
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CF600
   void CopyFrom(const TargetIdentity& from);
   void MergeFrom(const TargetIdentity& from);
-  void Clear();   // 0x00000001411775B0
-  bool IsInitialized() const;   // 0x00000001412540E0
+  void Clear();   // 0x00000001410F3100
+  bool IsInitialized() const;   // 0x00000001411CF740
 
-  int ByteSize() const;   // 0x0000000141253F20
+  int ByteSize() const;   // 0x00000001411CF580
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141177650
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001410F31A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141253D40
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141253E90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CF3A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CF4F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141254150
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411CF7B0
 
   // nested types ----------------------------------------------------
 
@@ -233,7 +233,7 @@ class TargetIdentity : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static TargetIdentity* default_instance_;   // 0x0000000141E10150
+  static TargetIdentity* default_instance_;   // 0x0000000141D20F30
 };
 // -------------------------------------------------------------------
 
@@ -264,27 +264,27 @@ class Subscription : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Subscription* New() const;   // 0x0000000141254220
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412548A0
+  Subscription* New() const;   // 0x00000001411CF880
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411CFF00
   void CopyFrom(const Subscription& from);
   void MergeFrom(const Subscription& from);
-  void Clear();   // 0x00000001412542A0
-  bool IsInitialized() const;   // 0x00000001412549E0
+  void Clear();   // 0x00000001411CF900
+  bool IsInitialized() const;   // 0x00000001411D0040
 
-  int ByteSize() const;   // 0x00000001412547A0
+  int ByteSize() const;   // 0x00000001411CFE00
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141254360
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411CF9C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141254520
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412546D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411CFB80
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411CFD30
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141254A60
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411D00C0
 
   // nested types ----------------------------------------------------
 
@@ -307,7 +307,7 @@ class Subscription : public ::google::protobuf::Message {
   inline void clear_subscriber();
   static const int kSubscriberFieldNumber = 2;
   inline const ::bgs::protocol::account::v1::Identity& subscriber() const;
-  ::bgs::protocol::account::v1::Identity* mutable_subscriber();   // 0x00000001412524A0
+  ::bgs::protocol::account::v1::Identity* mutable_subscriber();   // 0x00000001411CDB00
   inline ::bgs::protocol::account::v1::Identity* release_subscriber();
   inline void set_allocated_subscriber(::bgs::protocol::account::v1::Identity* subscriber);
 
@@ -337,7 +337,7 @@ class Subscription : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Subscription* default_instance_;   // 0x0000000141E10140
+  static Subscription* default_instance_;   // 0x0000000141D20F20
 };
 // -------------------------------------------------------------------
 
@@ -368,27 +368,27 @@ class Notification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Notification* New() const;   // 0x0000000141254CD0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141255BC0
+  Notification* New() const;   // 0x00000001411D0330
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411D1220
   void CopyFrom(const Notification& from);
   void MergeFrom(const Notification& from);
-  void Clear();   // 0x0000000141254D90
-  bool IsInitialized() const;   // 0x0000000141255D00
+  void Clear();   // 0x00000001411D03F0
+  bool IsInitialized() const;   // 0x00000001411D1360
 
-  int ByteSize() const;   // 0x0000000141255990
+  int ByteSize() const;   // 0x00000001411D0FF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141254F10
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411D0570
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412553F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412557C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411D0A50
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411D0E20
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
-  void SharedDtor();   // 0x0000000141254B10
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SharedDtor();   // 0x00000001411D0170
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141255E30
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411D1490
 
   // nested types ----------------------------------------------------
 
@@ -399,7 +399,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_id();
   static const int kSenderIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& sender_id() const;
-  ::bgs::protocol::EntityId* mutable_sender_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_sender_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_sender_id();
   inline void set_allocated_sender_id(::bgs::protocol::EntityId* sender_id);
 
@@ -408,7 +408,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_id();
   static const int kTargetIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& target_id() const;
-  ::bgs::protocol::EntityId* mutable_target_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_target_id();   // 0x000000014109A180
   inline ::bgs::protocol::EntityId* release_target_id();
   inline void set_allocated_target_id(::bgs::protocol::EntityId* target_id);
 
@@ -441,7 +441,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_sender_account_id();
   static const int kSenderAccountIdFieldNumber = 5;
   inline const ::bgs::protocol::EntityId& sender_account_id() const;
-  ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x0000000141252530
+  ::bgs::protocol::EntityId* mutable_sender_account_id();   // 0x00000001411CDB90
   inline ::bgs::protocol::EntityId* release_sender_account_id();
   inline void set_allocated_sender_account_id(::bgs::protocol::EntityId* sender_account_id);
 
@@ -450,7 +450,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_target_account_id();
   static const int kTargetAccountIdFieldNumber = 6;
   inline const ::bgs::protocol::EntityId& target_account_id() const;
-  ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x000000014111E940
+  ::bgs::protocol::EntityId* mutable_target_account_id();   // 0x000000014109A210
   inline ::bgs::protocol::EntityId* release_target_account_id();
   inline void set_allocated_target_account_id(::bgs::protocol::EntityId* target_account_id);
 
@@ -483,7 +483,7 @@ class Notification : public ::google::protobuf::Message {
   inline void clear_forwarding_identity();
   static const int kForwardingIdentityFieldNumber = 10;
   inline const ::bgs::protocol::account::v1::Identity& forwarding_identity() const;
-  ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();   // 0x00000001412525C0
+  ::bgs::protocol::account::v1::Identity* mutable_forwarding_identity();   // 0x00000001411CDC20
   inline ::bgs::protocol::account::v1::Identity* release_forwarding_identity();
   inline void set_allocated_forwarding_identity(::bgs::protocol::account::v1::Identity* forwarding_identity);
 
@@ -524,7 +524,7 @@ class Notification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fnotification_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Notification* default_instance_;   // 0x0000000141E10148
+  static Notification* default_instance_;   // 0x0000000141D20F18
 };
 // ===================================================================
 
@@ -551,7 +551,7 @@ inline const ::bgs::protocol::notification::v1::TargetIdentity& Target::identity
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Target.identity)
   return identity_ != NULL ? *identity_ : *default_instance_->identity_;
 }
-#ifndef IBLIS_KEPT_Target_identity   // retail also has this accessor at 0x000000014111E820
+#ifndef IBLIS_KEPT_Target_identity   // retail also has this accessor at 0x000000014109A0F0
 inline ::bgs::protocol::notification::v1::TargetIdentity* Target::mutable_identity() {
   set_has_identity();
   if (identity_ == NULL) identity_ = new ::bgs::protocol::notification::v1::TargetIdentity;
@@ -790,7 +790,7 @@ inline const ::bgs::protocol::account::v1::Identity& Subscription::subscriber() 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Subscription.subscriber)
   return subscriber_ != NULL ? *subscriber_ : *default_instance_->subscriber_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Subscription_subscriber)   // retail keeps this accessor at 0x00000001412524A0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_Subscription_subscriber)   // retail keeps this accessor at 0x00000001411CDB00
 inline ::bgs::protocol::account::v1::Identity* Subscription::mutable_subscriber() {
   set_has_subscriber();
   if (subscriber_ == NULL) subscriber_ = new ::bgs::protocol::account::v1::Identity;
@@ -861,7 +861,7 @@ inline const ::bgs::protocol::EntityId& Notification::sender_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.sender_id)
   return sender_id_ != NULL ? *sender_id_ : *default_instance_->sender_id_;
 }
-#ifndef IBLIS_KEPT_Notification_sender_id   // retail also has this accessor at 0x00000001410E8580
+#ifndef IBLIS_KEPT_Notification_sender_id   // retail also has this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* Notification::mutable_sender_id() {
   set_has_sender_id();
   if (sender_id_ == NULL) sender_id_ = new ::bgs::protocol::EntityId;
@@ -904,7 +904,7 @@ inline const ::bgs::protocol::EntityId& Notification::target_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.target_id)
   return target_id_ != NULL ? *target_id_ : *default_instance_->target_id_;
 }
-#ifndef IBLIS_KEPT_Notification_target_id   // retail also has this accessor at 0x000000014111E8B0
+#ifndef IBLIS_KEPT_Notification_target_id   // retail also has this accessor at 0x000000014109A180
 inline ::bgs::protocol::EntityId* Notification::mutable_target_id() {
   set_has_target_id();
   if (target_id_ == NULL) target_id_ = new ::bgs::protocol::EntityId;
@@ -1053,7 +1053,7 @@ inline const ::bgs::protocol::EntityId& Notification::sender_account_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.sender_account_id)
   return sender_account_id_ != NULL ? *sender_account_id_ : *default_instance_->sender_account_id_;
 }
-#ifndef IBLIS_KEPT_Notification_sender_account_id   // retail also has this accessor at 0x0000000141252530
+#ifndef IBLIS_KEPT_Notification_sender_account_id   // retail also has this accessor at 0x00000001411CDB90
 inline ::bgs::protocol::EntityId* Notification::mutable_sender_account_id() {
   set_has_sender_account_id();
   if (sender_account_id_ == NULL) sender_account_id_ = new ::bgs::protocol::EntityId;
@@ -1096,7 +1096,7 @@ inline const ::bgs::protocol::EntityId& Notification::target_account_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.target_account_id)
   return target_account_id_ != NULL ? *target_account_id_ : *default_instance_->target_account_id_;
 }
-#ifndef IBLIS_KEPT_Notification_target_account_id   // retail also has this accessor at 0x000000014111E940
+#ifndef IBLIS_KEPT_Notification_target_account_id   // retail also has this accessor at 0x000000014109A210
 inline ::bgs::protocol::EntityId* Notification::mutable_target_account_id() {
   set_has_target_account_id();
   if (target_account_id_ == NULL) target_account_id_ = new ::bgs::protocol::EntityId;
@@ -1291,7 +1291,7 @@ inline const ::bgs::protocol::account::v1::Identity& Notification::forwarding_id
   // @@protoc_insertion_point(field_get:bgs.protocol.notification.v1.Notification.forwarding_identity)
   return forwarding_identity_ != NULL ? *forwarding_identity_ : *default_instance_->forwarding_identity_;
 }
-#ifndef IBLIS_KEPT_Notification_forwarding_identity   // retail also has this accessor at 0x00000001412525C0
+#ifndef IBLIS_KEPT_Notification_forwarding_identity   // retail also has this accessor at 0x00000001411CDC20
 inline ::bgs::protocol::account::v1::Identity* Notification::mutable_forwarding_identity() {
   set_has_forwarding_identity();
   if (forwarding_identity_ == NULL) forwarding_identity_ = new ::bgs::protocol::account::v1::Identity;

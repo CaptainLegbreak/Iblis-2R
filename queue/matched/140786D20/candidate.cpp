@@ -1,0 +1,199 @@
+// Removes an entry from a map by name: finds its node in the name's bucket (hash, then text),
+// unlinks it, points the bucket at the following node when the bucket started with it, moves the first-used
+// bucket index past emptied buckets and counts one entry fewer. Returns whether the name was there.
+
+#include <emmintrin.h>
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" long _InterlockedIncrement(long volatile* pAddend);
+#pragma intrinsic(_InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedIncrement)
+
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
+
+struct Shared_00000001405A5060
+{
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;                    // 0x08
+};
+
+struct SharedRef_00000001405A5060
+{
+    Shared_00000001405A5060* pShared;
+};
+void sub_00000001405AD780(SharedRef_00000001405A5060* pRef, Shared_00000001405A5060* pShared);   // 0x00000001405AD780
+
+inline void Release_140786D20(Shared_00000001405A5060* pShared)
+{
+    if (pShared && _InterlockedExchangeAdd(&pShared->nRefs, -1) == 1)
+    {
+        pShared->Destroy(0);
+        if (g_0000000141CF8068)
+            g_0000000141CF8068(pShared, 0);
+        else
+            sub_0000000140771F10(pShared, 0);
+    }
+}
+
+// A shared string's block: flags with the length, then the text in place, or a pointer to it when the top flag is set.
+struct TextBlock_140774530
+{
+    unsigned char aHeader[16];                // 0x00
+    unsigned int nFlags;                      // 0x10, length in the low 30 bits
+    unsigned char pad14[12];
+    union                                     // 0x20
+    {
+        const char* pExternal;
+        char aStorage[16];
+    };
+
+    int GetLength() const { return nFlags & 0x3FFFFFFF; }
+    const char* GetData() const
+    {
+        const char* pText = aStorage;
+        if (nFlags & 0x80000000)
+            pText = pExternal;
+        return pText;
+    }
+};
+
+struct Text_140774530
+{
+    const TextBlock_140774530* pBlock;
+};
+
+// Compares n bytes, 16 at a time; pA is aligned.
+inline bool EqualBytes_140774530(const char* pB, const char* pA, int n)
+{
+    if (pA == pB)
+        return true;
+    if (*pA != *pB)
+        return false;
+    const __m128i* pBlockA = (const __m128i*)pA;
+    const __unaligned __m128i* pBlockB = (const __unaligned __m128i*)pB;
+    while (n >= 16)
+    {
+        if (_mm_movemask_epi8(_mm_cmpeq_epi8(*pBlockA, *pBlockB)) != 0xFFFF)
+            return false;
+        n -= 16;
+        ++pBlockA;
+        ++pBlockB;
+    }
+    if (n == 0)
+        return true;
+    return ~(_mm_movemask_epi8(_mm_cmpeq_epi8(*pBlockA, *pBlockB)) | (0xFFFFFFFFu << n)) == 0;
+}
+
+// Tells whether two shared strings hold the same text; a missing one equals an empty one.
+// 0x0000000140774530
+static __declspec(noinline) bool sub_0000000140774530(const Text_140774530& tA, const Text_140774530& tB)
+{
+    const TextBlock_140774530* pA = tA.pBlock;
+    const TextBlock_140774530* pB = tB.pBlock;
+    if ((bool)((pA != nullptr) & (pB != nullptr)))
+    {
+        const char* pTextA = pA->GetData();
+        const char* pTextB = pB->GetData();
+        if (pA->GetLength() != pB->GetLength())
+            return false;
+        return EqualBytes_140774530(pTextB, pTextA, pA->GetLength());
+    }
+    if (pA != nullptr)
+        return *pA->GetData() == 0;
+    if (pB != nullptr)
+        return *pB->GetData() == 0;
+    return true;
+}
+
+unsigned int sub_00000001407762A0(const void* key, unsigned int len, unsigned int seed);   // 0x00000001407762A0
+
+struct Node_7EF8F0;
+void sub_000000014077E7D0(Node_7EF8F0* p);   // 0x000000014077E7D0
+
+struct EntryNode_140786D20 : Shared_00000001405A5060
+{
+    EntryNode_140786D20* pNext;             // 0x10
+    void* p18;                              // 0x18
+    Text_140774530 tName;                   // 0x20
+    unsigned int nHash;                     // 0x28
+};
+
+struct EntryMap_140786D20
+{
+    unsigned int nBuckets;                  // 0x00
+    EntryNode_140786D20** ppBuckets;        // 0x08
+    unsigned int nFirstUsed;                // 0x10
+    unsigned int nCount;                    // 0x14
+};
+
+
+struct LocalRef_140786D20
+{
+    EntryNode_140786D20* p;
+    LocalRef_140786D20(EntryNode_140786D20* pShared)
+        : p(pShared)
+    {
+        if (p)
+            _InterlockedIncrement(&p->nRefs);
+    }
+    ~LocalRef_140786D20()
+    {
+        Release_140786D20(p);
+    }
+};
+
+// The length of a shared text, 0 for none.
+__forceinline unsigned int Length_140786D20(const Text_140774530& t) { return t.pBlock ? t.pBlock->nFlags & 0x3FFFFFFF : 0; }
+// The characters of a shared text, which are in place or elsewhere, or null for none.
+__forceinline const char* Data_140786D20(const Text_140774530& t)
+{
+    const char* pText = nullptr;
+    if (t.pBlock)
+    {
+        pText = t.pBlock->aStorage;
+        if ((int)t.pBlock->nFlags < 0)
+            pText = *(const char* const*)pText;
+    }
+    return pText;
+}
+
+__forceinline EntryNode_140786D20* Find_140786D20(EntryNode_140786D20* pNode, unsigned int nHash, const Text_140774530& tName)
+{
+    for (; pNode; pNode = pNode->pNext)
+    {
+        if (pNode->nHash == nHash && sub_0000000140774530(pNode->tName, tName))
+            break;
+    }
+    return pNode;
+}
+// 0x0000000140786D20
+bool sub_0000000140786D20(EntryMap_140786D20* pMap, const Text_140774530& tName)
+{
+    const unsigned int nLength = Length_140786D20(tName);
+    const char* pText = Data_140786D20(tName);
+    const unsigned int nHash = sub_00000001407762A0(pText, nLength, nLength);
+    const unsigned int nIndex = nHash & (pMap->nBuckets - 1);
+
+    EntryNode_140786D20* pNode = Find_140786D20(pMap->ppBuckets[nIndex], nHash, tName);
+    if (!pNode)
+        return false;
+
+    {
+        LocalRef_140786D20 tNext(pNode->pNext);
+        sub_000000014077E7D0((Node_7EF8F0*)pNode);
+        if (pNode == pMap->ppBuckets[nIndex])
+            sub_00000001405AD780((SharedRef_00000001405A5060*)&pMap->ppBuckets[nIndex], tNext.p);
+    }
+
+    if (nIndex == pMap->nFirstUsed && !pMap->ppBuckets[nIndex])
+    {
+        unsigned int i = nIndex + 1;
+        while (i != pMap->nBuckets && !pMap->ppBuckets[i])
+            ++i;
+        pMap->nFirstUsed = i;
+    }
+    --pMap->nCount;
+    return true;
+}

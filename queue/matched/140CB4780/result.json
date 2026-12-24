@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CB4780",
+ "target": "sub_0000000140CB4780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140CB4780"
+ ],
+ "functions_verified": [
+  "0x0000000140CB4780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61bc22daebd1188dddfec5e5739403d46c15757a4fb12205f8ef8e7a506f4573",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:52:32",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 8,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

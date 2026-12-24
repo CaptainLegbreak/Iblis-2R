@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140496060",
+ "target": "sub_0000000140496060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTile_140496060"
+ ],
+ "functions_verified": [
+  "0x0000000140496060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a8e2fcdd57a23c73a27e5d5960601491093655eb15c3b7ff9f5f3c6abe99c0f9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:14:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}

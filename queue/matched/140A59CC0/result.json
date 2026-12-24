@@ -2,25 +2,21 @@
  "status": "MATCHED",
  "va": "0x0000000140A59CC0",
  "target": "sub_0000000140A59CC0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): IsViewOf_140A596F0, SetSlot_140A596F0"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140A59CC0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "b18dcc971de6e908556ebd9636cf8b30118d6c22b16bb15fbdbebfb798d5b88e",
+ "source_sha256": "68760c9d3e28db9470b5e74fe089a122460547b320b2b277a5351cfdb42e7033",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 00:59:54",
+ "time": "2026-12-12 05:55:16",
  "contributor": "claude",
- "chat": "2r-5d28",
- "attempts": 2,
+ "chat": "2r-whbo",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 01:01:57"
+ "verified": "2026-12-12 23:52:40"
 }

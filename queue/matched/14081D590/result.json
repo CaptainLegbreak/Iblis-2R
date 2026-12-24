@@ -3,43 +3,24 @@
  "va": "0x000000014081D590",
  "target": "sub_000000014081D590",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_14081D590::BasicAny_14081D590, BasicAny_14081D590::BasicAny_14081D590, BasicAny_14081D590::BasicAny_14081D590, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_14081D590::~MetaHandle_14081D590"
  ],
  "functions_verified": [
   "0x000000014081D590"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "982de0a6ec14a15e41eb0e79d4657617ae41a2b5c58ab05d6af9d8226a614332",
+ "source_sha256": "ba42ef779dd96af3def6f1fe1a29d13c5b8bf2aa4fe47cca62acd259e8d12a1e",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-11 20:21:55",
+ "std": "c++17",
+ "time": "2026-12-21 04:22:40",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-6yyw",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:52:40",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:27:55Z",
-   "verifier": "claude",
-   "what": [
-    "allocator classes (D2R/Allocator.h)"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:31Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-20 21:39:00"
 }

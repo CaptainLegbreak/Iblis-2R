@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:55:24",
+  "released": "2026-12-12 05:58:07",
+  "reason": "byte swap of pBytes[i] and pBytes[j]: original loads pBytes[j] before forming either address; plain, reference, local-copy and template swap forms all schedule differently; best 15",
+  "compiles": 12,
+  "distance": 15,
+  "last_problem": "sub_00000001405076C0: 15 byte(s) differ, first at +0x4: ours 4a 8d 0c 00 4c 8d 0c 10 / original 42 0f b6 0c 00 48 03 d0",
+  "best": true
+ }
+]

@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141355430",
+ "target": "Factory_1413610A0::sub_0000000141355430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, RefCountObj_1413610A0::RefCountObj_1413610A0"
+ ],
+ "functions_verified": [
+  "0x0000000141355430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5dcbe58b86f61e523222691a1cc82cd390d6cfde6f84d3424d7f901428794d3c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:20:00",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:58:47",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

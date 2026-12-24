@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:40:20Z",
+  "released": "2026-12-22 18:45:46Z",
+  "reason": "register choice only (client rsi/node rdi swapped, header zero shared); notes in NOTES.md",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "sub_00000001403B3AA0: ours is 409 bytes, the original is 404",
+  "best": true
+ },
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 15:14:30Z",
+  "released": "2026-12-23 15:18:18Z",
+  "reason": "every instruction and stack slot equal now (quest log helpers in blocks of their own); only rsi/rdi swapped between the client and the found quest",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001403B3AA0: ours is 411 bytes, the original is 404"
+ }
+]

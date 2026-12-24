@@ -1,19 +1,54 @@
-// bgs::protocol::UnsignedIntRange::~UnsignedIntRange, as protoc wrote it in range.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/global_extensions/range.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-IBLIS_SHDTOR void bgs::protocol::UnsignedIntRange::SharedDtor() {
-  if (this != default_instance_) {
-  }
+struct HashNode_1412C3290
+{
+    HashNode_1412C3290* pNext;              // 0x00
+    unsigned long long nKey;                // 0x08
+};
+
+struct HashTable_1412C3290
+{
+    unsigned long long nBucketCount;        // 0x00
+    HashNode_1412C3290** ppBuckets;         // 0x08
+    unsigned long long nSize;               // 0x10
+};
+
+static __forceinline unsigned long long HashKey_1412C3290(unsigned long long nKey)
+{
+    unsigned long long h = nKey;
+    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
+    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
+    return h ^ (h >> 33);
 }
 
-IBLIS_DTOR bgs::protocol::UnsignedIntRange::~UnsignedIntRange() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.UnsignedIntRange)
-  SharedDtor();
+// Removes the entry for *pKey from a blz chained hash table and frees its node; returns 1 if one was removed, else 0.
+// 0x00000001412C3290
+int sub_00000001412C3290(HashTable_1412C3290* pTable, const unsigned long long* pKey)
+{
+    if (!pTable->ppBuckets)
+        return 0;
+    unsigned long long nKey = *pKey;
+    HashNode_1412C3290** ppLink = &pTable->ppBuckets[HashKey_1412C3290(nKey) & (pTable->nBucketCount - 1)];
+    for (HashNode_1412C3290* pIter = *ppLink; pIter; pIter = pIter->pNext)
+    {
+        if (nKey == pIter->nKey)
+            break;
+        ppLink = &pIter->pNext;
+    }
+    HashNode_1412C3290* pNode = *ppLink;
+    if (!pNode)
+        return 0;
+    HashNode_1412C3290* pNext = pNode->pNext;
+    sub_0000000140B3AC60()->Free(pNode);
+    *ppLink = pNext;
+    --pTable->nSize;
+    return 1;
 }
-
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-bgs::protocol::UnsignedIntRange::UnsignedIntRange() {}
-
-// 0x00000001412C3290 thunk vdtor:bgs::protocol::UnsignedIntRange

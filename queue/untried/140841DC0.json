@@ -1,0 +1,38 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 06:59:41Z",
+  "reason": "1 KB, not attempted this pass (chat 2r-c9q2 worked rapidjson reader family instead)"
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:59:01Z",
+  "reason": "952 B EnTT system function, not started here"
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "time": "2026-12-22 14:29:36Z",
+  "reason": "large EnTT system function, read only: remove<> of a page/sparse pool and a view iterator inlined, callee 0x1405AD340 open"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:15:31Z",
+  "reason": "not started; making room to submit released functions that compare EQUAL with the current tools"
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "time": "2026-12-23 20:06:32Z",
+  "reason": "claimed for a Codex batch, not attempted; the earlier notes stand"
+ },
+ {
+  "chat": "2r-l5ja",
+  "contributor": "review",
+  "time": "2026-12-23 20:32:16Z",
+  "reason": "claimed by mistake during a repo review, never compiled"
+ }
+]

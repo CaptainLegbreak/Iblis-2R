@@ -1,0 +1,37 @@
+// Move constructor of a UTF-16 string with a 16-character inline buffer: takes over owned storage and leaves the source empty
+// on its own buffer; storage the source does not own (top bit of the capacity word) is copied instead.
+
+struct Array_A2CEF0;
+void sub_00000001409B9FE0(Array_A2CEF0* pString, const wchar_t* pText, unsigned long long nLength);   // 0x00000001409B9FE0
+
+struct String_0000000140B472D0
+{
+    wchar_t* pData;                              // 0x00
+    unsigned long long nSize;                   // 0x08
+    unsigned long long nCapacity : 63;          // 0x10
+    unsigned long long bNotOwned : 1;
+    wchar_t aBuffer[16];                             // 0x18
+
+    String_0000000140B472D0(String_0000000140B472D0&& other);
+};
+
+// 0x0000000140B472D0
+String_0000000140B472D0::String_0000000140B472D0(String_0000000140B472D0&& other)
+{
+    if (!other.bNotOwned)
+    {
+        pData = other.pData;
+        bNotOwned = 0;
+        nSize = other.nSize;
+        nCapacity = other.nCapacity;
+        other.pData = other.aBuffer;
+        other.nSize = 0;
+        other.nCapacity = 15;
+        other.bNotOwned = 1;
+        other.pData[0] = 0;
+    }
+    else
+    {
+        sub_00000001409B9FE0(reinterpret_cast<Array_A2CEF0*>(this), other.pData, other.nSize);
+    }
+}

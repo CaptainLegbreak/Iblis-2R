@@ -17,7 +17,7 @@ try:
 except ImportError:
     die('brief.py needs capstone: pip install capstone')
 
-RETAIL_ASSERT = {0x1407C0760, 0x1407C0350, 0x1415765C8}   # Source/Include/D2Assert.h: FOG_GetReturnAddress, FOG_DisplayHalt, exit
+RETAIL_ASSERT = {0x14074FF70, 0x14074FB60, 0x1414E7F88}   # Source/Include/D2Assert.h: FOG_GetReturnAddress, FOG_DisplayHalt, exit
 ASSERT_LAMBDA = bytes.fromhex('4889542410 4c89442418 4c894c2420')   # spills rdx, r8, r9: a '(...)' lambda
 UNWIND_OPS = {0: 'push', 1: 'alloc_large', 2: 'alloc_small', 3: 'set_fpreg', 4: 'save_nonvol', 5: 'save_nonvol_far',
               8: 'save_xmm128', 9: 'save_xmm128_far', 10: 'push_machframe'}
@@ -278,21 +278,21 @@ def d2r93847_section(vk):
 
 
 def r91923_section(vk):
-    p = os.path.join(ROOT, 'build', 'r91923.json')
-    d = json.load(open(p)) if os.path.exists(p) else {}
-    twin, e = d.get('pairs', {}).get(vk), d.get('debug', {}).get(vk)
-    if not twin and not e:
-        return []
-    out = ['## D2R 91923 (patch 3.1.1, the second target)', '']
-    if twin:
-        out += ['- the same code is at %s there, so a match counts for both builds' % twin]
+    def table(n):
+        p = os.path.join(ROOT, 'build', n)
+        return json.load(open(p)) if os.path.exists(p) else {}
+    e, old = table('debug91923.json').get('debug', {}).get(vk), table('r95032.json')
+    out = []
     if e:
-        out += ['- what its Debug build says (a good hint, right about nine times in ten):']
-        out += ['  - name: `%s`' % e['name']] if e.get('name') else []
-        out += ['  - source file: %s' % e['file']] if e.get('file') else []
-        out += ['  - its asserts, with Blizzard\'s own names: '] if e.get('asserts') else []
-        out += ['    - line %d: `%s`' % (n, x) for n, x in e.get('asserts', [])]
-    return out + ['']
+        out += ['## What the Debug build says', '', 'A good hint, right about nine times in ten:', '']
+        out += ['- name: `%s`' % e['name']] if e.get('name') else []
+        out += ['- source file: %s' % e['file']] if e.get('file') else []
+        out += ['- its asserts, with Blizzard\'s own names:'] if e.get('asserts') else []
+        out += ['  - line %d: `%s`' % (n, x) for n, x in e.get('asserts', [])] + ['']
+    if vk in old.get('changed', {}):
+        out += ['Build 95032 has another version of this function (%s there). If that one was solved, `candidate.cpp` starts from it.'
+                % old['changed'][vk], '']
+    return out
 
 
 def w3r_section(vk):

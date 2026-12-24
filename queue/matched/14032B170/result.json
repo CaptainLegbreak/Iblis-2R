@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032B170",
+ "target": "sub_000000014032B170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_14032B170::Get"
+ ],
+ "functions_verified": [
+  "0x000000014032B170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c2724013f8b185e621db41bdf7bde09042837bf137b899b0524ccf3485dd5e4e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:22:45",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 22:55:33"
+}

@@ -2,21 +2,25 @@
  "status": "MATCHED",
  "va": "0x000000014136E5A0",
  "target": "sub_000000014136E5A0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14007FF80::Get, PayloadSlot_141095C00::PayloadSlot_141095C00, PayloadSlot_141095C00::~PayloadSlot_141095C00, PayloadSlot_141095C00::Clear, PayloadSlot_141095C00::Assign, PayloadSlot_141095C00::SwapIn"
+ ],
  "functions_verified": [
   "0x000000014136E5A0"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "56c684bd7b008804560700ff942d3235f8cf9c6ab9977c81f0e986e2eee3ccc6",
+ "source_sha256": "6f789cf0b73154938e7d82efcc05dffb52dcdbc6d57b3476694d34b3c8a4db1e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:22:48",
+ "time": "2026-12-21 15:05:29",
  "contributor": "claude",
- "chat": "2r-7a4c",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-21 23:38:56"
 }

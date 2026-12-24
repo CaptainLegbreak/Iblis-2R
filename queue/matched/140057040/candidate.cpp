@@ -1,9 +1,10 @@
-extern int g_0000000141D38140;   // 0x0000000141D38140
-extern int g_0000000142621D40;   // 0x0000000142621D40
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-// A dynamic initializer (the compiler's ??__E symbol): one global initialized from another.
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141549D80();   // 0x0000000141549D80
+
 // 0x0000000140057040
 void sub_0000000140057040()
 {
-    g_0000000142621D40 = g_0000000141D38140;
+    atexit(sub_0000000141549D80);
 }

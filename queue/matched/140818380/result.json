@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140818380",
+ "target": "sub_0000000140818380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_140818380::StringView_140818380, TypeInfo_140818380::TypeInfo_140818380, GetTypeInfo_140818380, Object_140818380::Object_140818380"
+ ],
+ "functions_verified": [
+  "0x0000000140818380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "38e1a624f6b781aba6a7b06a87409b5a19f67d6ae3d21e93ba510b5f72c53884",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:07:19",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 12:24:02",
+   "released": "2026-12-17 12:24:47",
+   "reason": "type-descriptor singleton (thread-safe static init with _Init_thread_header, two id-counter calls, movdqa/qword stores into the static); the static's layout and store scheduling aren't reproducible from source here",
+   "compiles": 1,
+   "distance": 1267,
+   "last_problem": "sub_0000000140818380: ours is 3 bytes, the original is 270",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

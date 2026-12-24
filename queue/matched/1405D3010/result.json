@@ -3,7 +3,7 @@
  "va": "0x00000001405D3010",
  "target": "sub_00000001405D3010",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1405D3010::Name_1405D3010, Info_1405D3010::Info_1405D3010"
+  "bodies not compared (no marker and not used by the target): operator new, String_14025D300::String_14025D300, String_14025D300::~String_14025D300, Lambda_1405D3010::Lambda_1405D3010, Lambda_1405D3010::Lambda_1405D3010, Lambda_1405D3010::~Lambda_1405D3010, move, Callable_1405D3010::Callable_1405D3010, move, Function_1405D3010::Function_1405D3010, Function_1405D3010::Reset, Function_1405D3010::~Function_1405D3010, Function_1405D3010::Set, Request_1405D3010::Request_1405D3010, Request_1405D3010::~Request_1405D3010, RefCount_00000001407D5F40::IncrefNz, Handle_1405D3010::Handle_1405D3010, Handle_1405D3010::~Handle_1405D3010, Loaded_14074A160::~Loaded_14074A160"
  ],
  "functions_verified": [
   "0x00000001405D3010"
@@ -11,27 +11,40 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "4c5cdd3ad708a9795969fb6e0bbf7da74049c3ea8960e245b636cd1a0216e0df",
+ "source_sha256": "20f7bc4bc06aa968e64c8e2b8c4118ba8d149012115685518e831c6b8f04977f",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-19 07:24:29",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb59",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:03:51",
+ "contributor": "claude",
+ "chat": "2r-l11q",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16",
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-19T22:13:29Z",
+   "verified": "2026-12-23T00:10:58Z",
    "verifier": "claude",
    "what": [
-    "protos"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

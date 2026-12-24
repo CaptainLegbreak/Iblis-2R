@@ -1,34 +1,23 @@
-int sub_00000001405BA4D0();   // 0x00000001405BA4D0
-
-struct Span
+struct Entry_1405C91B0
 {
-    void* pFirst;
-    unsigned long long nSecond;
+    unsigned char aData[0x60];  // 0x00
 };
 
-struct Record
+class Array_1405C91B0
 {
-    int n0;
-    int n4;
-    Span tSpan;
+public:
+    char pad00[0x38];           // 0x00
+    Entry_1405C91B0* pBegin;     // 0x38
+    Entry_1405C91B0* pEnd;       // 0x40
+
+    void sub_00000001405C91B0(unsigned long long nIndex);
 };
 
-inline Span EmptySpan()
-{
-    Span tSpan;
-    tSpan.pFirst = nullptr;
-    tSpan.nSecond = 0;
-    return tSpan;
-}
-
+// Moves the last entry into the given slot and drops the last.
 // 0x00000001405C91B0
-Record* sub_00000001405C91B0(Record* pRecord)
+void Array_1405C91B0::sub_00000001405C91B0(unsigned long long nIndex)
 {
-    int n0 = sub_00000001405BA4D0();
-    int n4 = sub_00000001405BA4D0();
-    pRecord->n0 = n0;
-    Span tSpan = EmptySpan();
-    pRecord->n4 = n4;
-    pRecord->tSpan = tSpan;
-    return pRecord;
+    const Entry_1405C91B0 tLast = pEnd[-1];
+    pBegin[nIndex] = tLast;
+    --pEnd;
 }

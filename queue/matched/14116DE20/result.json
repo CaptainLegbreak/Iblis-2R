@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014116DE20",
+ "target": "sub_000000014116DE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_14116DE20::~Member08_14116DE20, ??_GMember08_14116DE20@@QEAAPEAXI@Z, Member30_14116DE20::~Member30_14116DE20, ??_GMember30_14116DE20@@QEAAPEAXI@Z, Base_14116DE20::~Base_14116DE20"
+ ],
+ "functions_verified": [
+  "0x000000014116DE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a66e93eb13d1a41835b03ac4e5edccb667b927384653bf7c5e24dcae96175191",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:54:04",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

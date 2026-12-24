@@ -3,11 +3,11 @@
 VA=$1; OID=$2; NAME=$3; P=sub_$VA
 cat <<CPP
 // Builds an object-identifier / algorithm-name pair of small-buffer strings.
-class String_00000001407C3580
+class String_00000001407529B0
 {
 public:
-    String_00000001407C3580(const char* szText);
-    String_00000001407C3580* Assign(const char* szText, unsigned long long nLength);   // 0x00000001407C3660
+    String_00000001407529B0(const char* szText);
+    String_00000001407529B0* Assign(const char* szText, unsigned long long nLength);   // 0x0000000140752A90
 
     char aBuffer[16];
     unsigned long long nSize;
@@ -16,12 +16,12 @@ public:
 
 struct ${P}_Pair
 {
-    String_00000001407C3580 tOid;     // 0x00
-    String_00000001407C3580 tName;    // 0x20
+    String_00000001407529B0 tOid;     // 0x00
+    String_00000001407529B0 tName;    // 0x20
 };
 
 // std::string(const char*, size_t): empty, then assign.
-inline void String_Construct(String_00000001407C3580* pString, const char* szText, unsigned long long nLength)
+inline void String_Construct(String_00000001407529B0* pString, const char* szText, unsigned long long nLength)
 {
     pString->nSize = 0;
     pString->nCapacity = 15;

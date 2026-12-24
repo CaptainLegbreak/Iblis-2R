@@ -7,34 +7,16 @@
   "0x000000014027FCF0"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0xb1",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  },
-  {
-   "at": "+0xd7",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
- "pgo": [],
+ "ltcg": [],
  "imports": {},
- "source_sha256": "1e18ce5274d1b1ebdc14dbf57afdf701907cd2a77dac0ab593f2538c424a6e9f",
+ "source_sha256": "9784639c3c3377bce1eb293a7448a7d7f2077586ad37ff5d01d0e8bbbc2df48e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 00:12:32",
- "contributor": "esk",
- "chat": "2r-lanes0709-esk",
- "attempts": 1,
+ "time": "2026-12-13 00:40:52",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 4,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:37:37"
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
 }

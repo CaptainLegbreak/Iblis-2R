@@ -1,27 +1,34 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411C8AD0",
- "target": "sub_00000001411C8AD0",
- "problems": [],
+ "target": "Object_1411C8AD0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt32NoTag, google::protobuf::internal::WireFormatLite::WriteUInt32, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, Object_1411C8AD0::has_field1, Object_1411C8AD0::field1, Object_1411C8AD0::has_field2, Object_1411C8AD0::field2, Object_1411C8AD0::value_case, Object_1411C8AD0::unknown_fields"
+ ],
  "functions_verified": [
   "0x00000001411C8AD0"
  ],
  "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "8e5d5252783a3122e0a5bf3222dda10311034542b257f7b17186faac29b8fa84",
+ "source_sha256": "16082378089b6069473880ce8f9edf594a2e7bc94c0e137cc68a4d03e326df88",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:39:04",
- "contributor": "claude",
+ "opt": null,
+ "time": "2026-12-21 23:23:28",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verified": "2026-12-21 23:38:56",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:09:24Z",
+   "verified": "2026-12-22T13:14:54Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

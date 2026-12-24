@@ -16,10 +16,10 @@ from common import *
 import pbdecode as D
 from pbdecode import OBJ, STACK, SPAN, member_page, element_array, element_page
 
-WRITE_RAW = 0x140A6B840
-WRITE_VARINT32, WRITE_VARINT64, WRITE_FIXED64 = 0x140A6BA30, 0x140A6BC10, 0x140A6B8F0
-WHOLE = {0x140A7C490: 'Fixed32', 0x140A7C520: 'Float', 0x140A7C5C0: 'String', 0x140A7C730: 'StringMaybeAliased',
-         0x140A7C8A0: 'Bytes', 0x140A7CA10: 'BytesMaybeAliased'}
+WRITE_RAW = 0x1409F1B30
+WRITE_VARINT32, WRITE_VARINT64, WRITE_FIXED64 = 0x1409F1D20, 0x1409F1F00, 0x1409F1BE0
+WHOLE = {0x140A02780: 'Fixed32', 0x140A02810: 'Float', 0x140A028B0: 'String', 0x140A02A20: 'StringMaybeAliased',
+         0x140A02B90: 'Bytes', 0x140A02D00: 'BytesMaybeAliased'}
 OUT, VTBL = 0x40000000, 0x48000000
 CTYPE = {'Int32': '::google::protobuf::int32', 'UInt32': '::google::protobuf::uint32', 'SInt32': '::google::protobuf::int32',
          'UInt64': '::google::protobuf::uint64', 'SInt64': '::google::protobuf::int64', 'Bool': 'bool',
@@ -335,7 +335,7 @@ def slots(va, slot):
         while i >= 0:
             if i % 8 == 0 and i >= 8 * slot:
                 s = [struct.unpack_from('<Q', data, i - 8 * slot + 8 * k)[0] - pbgen.DUMP_BASE for k in range(12)]
-                if s[11] == 0x140711E80:
+                if s[11] == 0x1406A2180:
                     return s
             i = data.find(need, i + 1)
     raise ValueError('0x%X is not slot %d of a message vtable' % (va, slot))

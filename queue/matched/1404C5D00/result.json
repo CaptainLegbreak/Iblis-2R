@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C5D00",
+ "target": "sub_00000001404C5D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_5345A0::Shared_5345A0, Element_1404C6780::Element_1404C6780, move, move"
+ ],
+ "functions_verified": [
+  "0x00000001404C5D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad19215f3186bd02438e6428befd5ee099aeb0cf217f7edbc604fb7e13cdfd90",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:23:21",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

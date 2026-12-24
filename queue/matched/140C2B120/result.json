@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C2B120",
+ "target": "sub_0000000140C2B120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Entry_140C2C4E0::Reset, Queue_140C2C4E0::Front"
+ ],
+ "functions_verified": [
+  "0x0000000140C2B120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ac033dcaaa86f9ceb535cf0c42e2e2573dab35597ecf09ea8436bca2425664e1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:07:15",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:02:52Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

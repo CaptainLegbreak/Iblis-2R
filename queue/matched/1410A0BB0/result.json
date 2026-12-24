@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A0BB0",
+ "target": "sub_00000001410A0BB0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001410A0BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "cacff57eb91cad64093810070dc60bcb3cf8b045302470554401eb6451a0d810",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 11:13:48",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

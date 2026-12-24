@@ -1,15 +1,14 @@
 {
  "image": {
-  "version": "Diablo II Resurrected build 95032 (patch 3.4, Reign of the Warlock), retail D2R.exe",
-  "file": "d2r95032.pe",
-  "file_note": "95032 image with the 105 previously-zero code pages filled from a verified static decode of the retail .text (non-.text sections unchanged from the dump-derived image).",
-  "sha256": "67053568747a927b8e3faa43eecbe535965e6ff4a7d74f243a0278c34f25d377",
+  "version": "Diablo II Resurrected build 91923 (patch 3.1.1), Release D2R.exe",
+  "file": "d2r91923.exe",
+  "file_note": "The unprotected Release program Blizzard published, unchanged.",
+  "sha256": "820f0ef2debb0cb2df0c575a84500c188bcf53839598d55782f788683c6a2a05",
   "architecture": "x86-64",
   "image_base": "0x0000000140000000",
-  "size_of_image": "0x0279C000",
-  "pe_timestamp": "0x6AD81202",
-  "runtime_base": "0x00007FF76C4C0000",
-  "runtime_base_note": "The image's absolute pointers (.rdata vtables and tables, the TLS directory) hold the address the image was loaded at, not 0x140000000: pointer - runtime_base + image_base is the address in this image's terms. Code is RIP-relative and unaffected. Found by the load config's cookie pointer (tools/survey.py) and by 42,762 pointers landing on function starts."
+  "size_of_image": "0x026AA000",
+  "pe_timestamp": "0x69A77601",
+  "size": 31191248
  },
  "reference": {
   "d2moo": "https://github.com/ThePhrozenKeep/D2MOO",
@@ -17,18 +16,16 @@
   "image": "D2R.exe build 95032 (retail, patch 3.4)"
  },
  "stats": {
-  "total_functions": 57333,
-  "code_bytes": 22334080,
-  "stray_continuations": 304,
-  "functions_with_source_file": 61,
-  "source_files": 13,
+  "total_functions": 56727,
+  "code_bytes": 21748147,
+  "stray_continuations": 133,
+  "functions_with_source_file": 1,
+  "source_files": 1,
   "states": {
-   "middleware": 5669,
-   "missing": 1,
-   "named_unfiled": 5471,
-   "protected": 269,
-   "stub": 49,
-   "unattributed": 45874
+   "middleware": 5663,
+   "named_unfiled": 6874,
+   "stub": 1,
+   "unattributed": 44189
   }
  },
  "toolchain": {
@@ -90,21 +87,21 @@
   "fp_models_note": "A unit declaring \"// iblis: fp:fast\" is compiled with /fp:fast: 124 functions compare floats for equality without the parity branch /fp:precise always emits, and none of them mixes the two. Decided for the owner, 2026-12-21."
  },
  "known_symbols": {
-  "__security_cookie": "0x000000014198B178",
-  "__security_check_cookie": "0x000000014156DEB0",
-  "__GSHandlerCheck": "0x000000014156EC14",
-  "__GSHandlerCheck_SEH": "0x00000001415A5908",
-  "__CxxFrameHandler3": "0x0000000141570D7C",
-  "__CxxFrameHandler4": "0x0000000141570E04",
-  "__report_rangecheckfailure": "0x000000014156E750",
-  "_Init_thread_header": "0x000000014156E2CC",
-  "_Init_thread_footer": "0x000000014156E26C",
-  "_Init_thread_epoch": "0x000000014182CC88",
-  "_tls_index": "0x0000000141D66028",
-  "__GSHandlerCheck_EH4": "0x000000014156ED74",
-  "__GSHandlerCheck_EH": "0x000000014156EC90",
-  "__C_specific_handler": "0x000000014156F43C",
-  "__std_terminate": "0x00000001415710D0"
+  "__security_cookie": "0x000000014189C178",
+  "__security_check_cookie": "0x00000001414DF870",
+  "__GSHandlerCheck": "0x00000001414E05D4",
+  "__GSHandlerCheck_SEH": "0x0000000141517248",
+  "__CxxFrameHandler3": "0x00000001414E273C",
+  "__CxxFrameHandler4": "0x00000001414E27C4",
+  "__report_rangecheckfailure": "0x00000001414E0110",
+  "_Init_thread_header": "0x00000001414DFC8C",
+  "_Init_thread_footer": "0x00000001414DFC2C",
+  "_Init_thread_epoch": "0x000000014173FF88",
+  "_tls_index": "0x0000000141C76E28",
+  "__GSHandlerCheck_EH4": "0x00000001414E0734",
+  "__GSHandlerCheck_EH": "0x00000001414E0650",
+  "__C_specific_handler": "0x00000001414E0DFC",
+  "__std_terminate": "0x00000001414E2A90"
  },
  "verifiers": [
   "legbreak",

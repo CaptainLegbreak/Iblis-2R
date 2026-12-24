@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141164B40",
+ "target": "Object_141164B40::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, Object_141164B40::has_field_18, Object_141164B40::field_18, Object_141164B40::has_field_20, Object_141164B40::field_20, Object_141164B40::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000141164B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "86fe4efe734f1dfffbe843ebd707d43e04994a722de719100a68860f17bee692",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:18:30",
+ "contributor": "claude-cloud",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

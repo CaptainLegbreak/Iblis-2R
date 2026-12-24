@@ -3,34 +3,23 @@
  "va": "0x0000000140C104D0",
  "target": "sub_0000000140C104D0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Bound_140C104D0::CopyFrom"
+  "bodies not compared (no marker and not used by the target): Owner_140C104D0::Slots::begin, Owner_140C104D0::Slots::end"
  ],
  "functions_verified": [
   "0x0000000140C104D0"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "25b6ed17b56cb11cc1d783da5e24eea594674318105a17d4b69fe3515aa2b8b5",
+ "source_sha256": "357ade1c5d56e6a185ef8daa48092861027f39fef2d951931412afc545ec09e1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 00:55:07",
+ "time": "2026-12-14 15:16:01",
  "contributor": "claude",
- "chat": "2r-8hpw",
- "attempts": 2,
+ "chat": "2r-l10k",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:58:41",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:43:57Z",
-   "verifier": "claude",
-   "what": [
-    "new"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 22:49:45"
 }

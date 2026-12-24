@@ -1,25 +1,35 @@
-// True when the record's level for the given id lies in [+0x14, +0x18).
-void* sub_0000000140ACF530(int* pnIndex);   // 0x0000000140ACF530
-unsigned short sub_0000000140ACE010(void* pRecord, int nId);   // 0x0000000140ACE010
+// 0x0000000140AE1770  lane 2r-djd1
+// Removes one key from an object's keyed set under the object's lock; returns 6 when the object is missing or not
+// active, 0 otherwise.
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-struct Record140AE1770
+struct Result_140AE1D90
 {
-    char unk0x00[0x14];
-    unsigned short nMin;        // 0x14
-    char unk0x16[0x02];
-    unsigned short nMax;        // 0x18
+    void* pNode;
+    bool bDone;
+};
+
+void sub_0000000140AE1D90(void* pSet, Result_140AE1D90* pResult, void* const* pKey);   // 0x0000000140AE1D90
+
+struct Object_140AE1770
+{
+    char unk0x00[0xC];
+    volatile bool bActive;             // +0x0C
+    char unk0x0D[0xB8 - 0xD];
+    _RTL_SRWLOCK tLock;         // +0xB8
+    char tSet[0x8];             // +0xC0
 };
 
 // 0x0000000140AE1770
-bool sub_0000000140AE1770(void* pUnused, int nId, void* pUnused2)
+int sub_0000000140AE1770(Object_140AE1770* pObject, void* pKey)
 {
-    Record140AE1770* pRecord = 0;
-    int nIndex = 0;
-    Record140AE1770** ppRecord = (Record140AE1770**)sub_0000000140ACF530(&nIndex);
-    if (ppRecord)
-        pRecord = *ppRecord;
-    if (nIndex > 0)
-        return false;
-    unsigned short nValue = sub_0000000140ACE010(pRecord, nId);
-    return pRecord->nMin <= nValue && nValue < pRecord->nMax;
+    if (!pObject || !pObject->bActive)
+        return 6;
+    AcquireSRWLockExclusive(&pObject->tLock);
+    Result_140AE1D90 tResult;
+    sub_0000000140AE1D90(pObject->tSet, &tResult, &pKey);
+    ReleaseSRWLockExclusive(&pObject->tLock);
+    return 0;
 }

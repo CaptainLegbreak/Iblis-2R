@@ -1,14 +1,11 @@
 {
  "status": "MATCHED",
  "va": "0x000000014119E1D0",
- "target": "Message_14119E1D0::ByteSize",
+ "target": "RepeatedPtrField_14119E1D0::MergeFrom",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::io::?A0x0c3a369f::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14119E1D0::has_field_18, Message_14119E1D0::field_18, Message_14119E1D0::field_20_size, Message_14119E1D0::field_20, Message_14119E1D0::unknown_fields, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, RepeatedPtrField_14119E1D0::Get, ?6$0CD"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
   "0x000000014119E1D0"
  ],
  "restored": [],
@@ -16,26 +13,47 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "81bff85a6b5f604dcdb764eeaf3f5d12c76542a52c60216fa2a9010032a9e787",
+ "source_sha256": "574a6705710e0c441a0ad345b5cc3b83b2d22b059bfa3bd92051190fe110b3ba",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-21 14:21:33",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:05:52",
  "contributor": "claude",
- "chat": "2r-9zy1",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27",
+ "verified": "2026-12-22 00:19:10",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T13:09:01Z",
+   "verified": "2026-12-22T21:37:55Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

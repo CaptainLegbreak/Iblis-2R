@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014014EAF0",
+ "target": "MessageVector_14014EAF0::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Msg_14014EAF0::Msg_14014EAF0, Msg_14014EAF0::Msg_14014EAF0, Msg_14014EAF0::SharedCtor, Message_14014F450::Message_14014F450, Message_14014F450::Message_14014F450, MessageVector_14014EAF0::Begin, MessageVector_14014EAF0::End, MessageVector_14014EAF0::Erase"
+ ],
+ "functions_verified": [
+  "0x000000014014EAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d333afc4035370fd4507089654103984d198c8881dfa9fc885737d7c52d70aa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:50:28",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:31:02",
+   "released": "2026-12-20 11:37:58",
+   "reason": "only the empty starter compiled; not studied this session (lane 2r-cx7a ending the round)",
+   "compiles": 1,
+   "distance": 1557,
+   "last_problem": "sub_000000014014EAF0: ours is 3 bytes, the original is 560",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

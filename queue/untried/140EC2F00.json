@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-21 05:30:17Z",
+  "reason": "same pool-destructor template as 140EC2C20 (only the slot count/size/destructor differ); blocked on the timed backoff loop, see work/140EC2C20/NOTES.md and its best source"
+ }
+]

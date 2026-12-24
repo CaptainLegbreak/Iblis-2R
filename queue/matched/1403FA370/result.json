@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FA370",
+ "target": "sub_00000001403FA370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TargetField, SetTargetX, Context, MissileCount, SetSkillFlag"
+ ],
+ "functions_verified": [
+  "0x00000001403FA370"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x141",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "65539fdf3f10279f89ad93f53779907a5072dbb9f087f0123f0cf64dbaf292c0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:35:40",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

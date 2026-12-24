@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:38:49",
+  "released": "2026-12-17 05:55:16",
+  "reason": "PGO439/427 B after both real allocator guard initializers; hoisted TLS-index load plus owner/capacity roles differ, six compiles incl corrected header conflict, no normalizer bypass",
+  "compiles": 6,
+  "distance": 1012,
+  "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x92 (51 bytes); moved the static guard's initialiser inline at +0x121 (51 bytes); padded the loop heads again for their new place): sub_0000000140AB1B60: ours is 439 bytes, the original is 427",
+  "best": true
+ }
+]

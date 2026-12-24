@@ -1,84 +1,64 @@
-struct PathPoint_140220930
+// Move assignment of an array: takes the other array's storage when that array owns it, else copies its elements.
+struct IAllocator_415AEB00;
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
+struct Allocator_140220930;
+struct AllocatorVtbl_140220930
 {
-    unsigned short wOffsetX;                // 0x00
-    unsigned short wPosX;                   // 0x02
-    unsigned short wOffsetY;                // 0x04
-    unsigned short wPosY;                   // 0x06
+    void* pfnSlot0;
+    void* (*pfnAllocate)(Allocator_140220930* pThis, unsigned long long nSize, unsigned long long nAlign);
 };
-
-struct DynamicPath_140220930
+struct Allocator_140220930
 {
-    PathPoint_140220930 tGameCoords;            // 0x00
+    AllocatorVtbl_140220930* pVtbl;
 };
-
-struct D2StaticPathStrc
+struct Element_140220930
 {
-    void* pRoom;                            // 0x00
-    int nTargetX;                           // 0x08
-    int nTargetY;                           // 0x0C
-    int nXPos;                              // 0x10
-    int nYPos;                              // 0x14
+    unsigned long long aWords[4];
 };
-
-struct D2UnitStrc
+struct Array_140220930
 {
-    int dwUnitType;                         // 0x00
-    char pad0x04[0x34];
+    Element_140220930* pData;                 // 0x00
+    unsigned long long nSize;   // 0x08
     union
     {
-        DynamicPath_140220930* pDynamicPath;    // 0x38
-        D2StaticPathStrc* pStaticPath;      // 0x38
+        struct
+        {
+            unsigned long long nCapacity : 63; // 0x10
+            unsigned long long bNotOwned : 1;
+        };
+        unsigned long long nCapacityWord;
     };
 };
 
-struct D2CoordStrc
-{
-    int nX;                                 // 0x00
-    int nY;                                 // 0x04
-};
-
-enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
-
-inline int UNITS_GetXPosition_140220930(D2UnitStrc* pUnit)
-{
-    switch (pUnit->dwUnitType)
-    {
-    case UNIT_OBJECT:
-    case UNIT_ITEM:
-    case UNIT_TILE:
-        return pUnit->pStaticPath->nXPos;
-    default:
-        if (pUnit->pDynamicPath)
-            return pUnit->pDynamicPath->tGameCoords.wPosX;
-        else
-            return 0;
-    }
-}
-
-inline int UNITS_GetYPosition_140220930(D2UnitStrc* pUnit)
-{
-    switch (pUnit->dwUnitType)
-    {
-    case UNIT_OBJECT:
-    case UNIT_ITEM:
-    case UNIT_TILE:
-        return pUnit->pStaticPath->nYPos;
-    default:
-        return pUnit->pDynamicPath ? pUnit->pDynamicPath->tGameCoords.wPosY : 0;
-    }
-}
-
-struct Owner_140220930
-{
-    D2CoordStrc sub_0000000140220930(D2UnitStrc* pUnit);
-};
-
-// Returns the unit's coordinates (static path for objects, items and tiles; the dynamic path otherwise). `this` is unused.
 // 0x0000000140220930
-D2CoordStrc Owner_140220930::sub_0000000140220930(D2UnitStrc* pUnit)
+void sub_0000000140220930(Array_140220930* pThis, Array_140220930* pOther)
 {
-    D2CoordStrc tCoords;
-    tCoords.nX = UNITS_GetXPosition_140220930(pUnit);
-    tCoords.nY = UNITS_GetYPosition_140220930(pUnit);
-    return tCoords;
+    if (!pOther->bNotOwned)
+    {
+        pThis->pData = pOther->pData;
+        pThis->bNotOwned = 0;
+        pThis->nSize = pOther->nSize;
+        pThis->nCapacity = pOther->nCapacity;
+        pOther->pData = nullptr;
+        pOther->nSize = 0;
+        pOther->nCapacity = 0;
+        return;
+    }
+    pThis->nSize = 0;
+    struct WpFirst { Element_140220930* v; } pFirst_; pFirst_.v = pOther->pData; Element_140220930*& pFirst = pFirst_.v;
+    struct { Element_140220930* v; } pLastHeld; // non-original: a one-member struct decides the register
+    pLastHeld.v = pFirst + pOther->nSize;
+    unsigned long long nCount = pLastHeld.v - pFirst;
+    if (nCount > pThis->nCapacity || !pThis->bNotOwned)
+    {
+        Allocator_140220930* pAllocator = (Allocator_140220930*)sub_0000000140B3AC60();
+        void* (*pfnAllocate)(Allocator_140220930*, unsigned long long, unsigned long long) = pAllocator->pVtbl->pfnAllocate;
+        pThis->pData = (Element_140220930*)pfnAllocate(pAllocator, nCount * sizeof(Element_140220930), 0x10);
+        pThis->bNotOwned = 0;
+        pThis->nCapacity = nCount;
+    }
+    Element_140220930* pDest = pThis->pData;
+    for (; pFirst != pLastHeld.v; ++pFirst, ++pDest)
+        *pDest = *pFirst;
+    pThis->nSize = nCount;
 }

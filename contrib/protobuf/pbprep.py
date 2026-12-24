@@ -13,7 +13,7 @@ for h in ('message_lite.h','repeated_field.h','generated_message_util.h','wire_f
 # unknown_field_set.h: Blizzard's vector, the inlined ClearFallback, field_count out of line
 s=fix(open(S+'unknown_field_set.h').read())
 s=s.replace('#include <vector>','#include <vector>\n#include "D2R/BlzVector.h"').replace('vector<UnknownField>* fields_','::BlzVector<UnknownField>* fields_')
-s=s.replace('  inline int field_count() const;','''  inline int field_count() const;   // out of line in this image (0x140A6C3E0): wire_format_ltcg.h
+s=s.replace('  inline int field_count() const;','''  inline int field_count() const;   // out of line in this image (0x1409F26D0): wire_format_ltcg.h
 
   // For field_count's out-of-line copy (wire_format_ltcg.h).
   inline bool empty_fields() const { return fields_ == NULL; }
@@ -22,7 +22,7 @@ s=s.replace('''inline int UnknownFieldSet::field_count() const {
   return (fields_ == NULL) ? 0 : fields_->size();
 }
 ''','')
-s=s.replace('  ~UnknownFieldSet();','  ~UnknownFieldSet();   // 0x0000000140A7CCF0').replace('  void Delete();','  void Delete();   // 0x0000000140A7D770').replace('  void AddVarint(int number, uint64 value);','  void AddVarint(int number, uint64 value);   // 0x0000000140A7D050')
+s=s.replace('  ~UnknownFieldSet();','  ~UnknownFieldSet();   // 0x0000000140A02FE0').replace('  void Delete();','  void Delete();   // 0x0000000140A03A60').replace('  void AddVarint(int number, uint64 value);','  void AddVarint(int number, uint64 value);   // 0x0000000140A03340')
 s=s.replace('inline bool UnknownFieldSet::empty() const','''// unknown_field_set.cc's, inlined into every generated Clear by LTCG
 inline void UnknownFieldSet::ClearFallback() {
   GOOGLE_DCHECK(fields_ != NULL);
@@ -135,14 +135,14 @@ ma=s.index('class LIBPROTOBUF_EXPORT Mutex {');mb=s.index('// MutexLock(mu) acqu
 s=s.replace('  LogMessage(LogLevel level, const char* filename, int line);\n  ~LogMessage();','  LogMessage(LogLevel level, const char* filename, int line)\n    : level_(level), filename_(filename), line_(line) {}\n  ~LogMessage() {}')
 s=s.replace('  LogMessage& operator<<(const char* value);','  inline LogMessage& operator<<(const char* value) { message_.append(value, strlen(value)); return *this; }')
 s=s.replace('  void operator=(LogMessage& other);','  inline void operator=(LogMessage& other) { other.Finish(); }')
-s=re.sub(r'\bstd::string message_','::String_140035890 message_',s).replace('const std::string& value','const ::String_140035890& value')
+s=re.sub(r'\bstd::string message_','::String_1400357E0 message_',s).replace('const std::string& value','const ::String_1400357E0& value')
 fin="""
 // log_handler_, the silencer's count and the mutex of common.cc
-typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_140035890& message);
-extern LogHandlerInternal* log_handler_;   // 0x0000000141D0CF58
-extern int log_silencer_count_;   // 0x0000000141DEAF70
-extern Mutex* log_silencer_count_mutex_;   // 0x0000000141F25B98
-void InitLogSilencerCountOnce();   // 0x0000000140A6BF50
+typedef void LogHandlerInternal(LogLevel level, const char* filename, int line, const ::String_1400357E0& message);
+extern LogHandlerInternal* log_handler_;   // 0x0000000141C1E0A8
+extern int log_silencer_count_;   // 0x0000000141CFBD50
+extern Mutex* log_silencer_count_mutex_;   // 0x0000000141E36928
+void InitLogSilencerCountOnce();   // 0x00000001409F2240
 
 inline void LogMessage::Finish() {
   bool suppress = false;
@@ -176,8 +176,8 @@ open(O+'stubs/common.h','w').write(s)
 b=open(B+'base/Source/Include/D2R/BlzString.h').read()
 b=b.replace('#pragma once\n','#pragma once\n#include <string.h>\n',1)
 b=b.replace('    void clear();\n','#ifdef IBLIS_GENERATED\n    void clear() { pData[0] = 0; nSize = 0; }\n#else\n    void clear();\n#endif\n')
-b=b.replace('    String_140035890& assign(const char* pText, unsigned long long nLength);','    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x000000014005CDA0\n    String_140035890& assign(const char* pText) { return assign(pText, strlen(pText)); }\n    String_140035890& assign(const String_140035890& t) { return *this = t; }\n    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130\n    String_140035890(const char* pText) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, strlen(pText)); }\n    String_140035890(const char* pText, unsigned long long nLength) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, nLength); }\n    ~String_140035890() { if ((long long)nCapacity >= 0) { char* pText = pData; D2_GetAllocator()->Free(pText); } }')
-b=b.replace('struct String_140035890\n','IAllocator* D2_GetAllocator();   // 0x0000000140BB4BD0\n\nstruct String_140035890\n',1)
+b=b.replace('    String_1400357E0& assign(const char* pText, unsigned long long nLength);','    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x000000014005CDB0\n    String_1400357E0& assign(const char* pText) { return assign(pText, strlen(pText)); }\n    String_1400357E0& assign(const String_1400357E0& t) { return *this = t; }\n    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0\n    String_1400357E0(const char* pText) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, strlen(pText)); }\n    String_1400357E0(const char* pText, unsigned long long nLength) { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000Full; *pData = 0; assign(pText, nLength); }\n    ~String_1400357E0() { if ((long long)nCapacity >= 0) { char* pText = pData; D2_GetAllocator()->Free(pText); } }')
+b=b.replace('struct String_1400357E0\n','IAllocator* D2_GetAllocator();   // 0x0000000140B3AC60\n\nstruct String_1400357E0\n',1)
 open(B+'ov/D2R/BlzString.h','w').write(b)
 shutil.copy(B+'base/Source/Include/D2R/Allocator.h',B+'ov/D2R/Allocator.h')
 s=open(O+'message.h').read()
@@ -282,11 +282,11 @@ for t in ('pt','pl','pm'):
             s=s.replace('#include "google/protobuf/generated_ltcg.h"\n\n','#include "google/protobuf/generated_ltcg.h"\n#include "%s"\n'%(f[:-5]+'ltcg.h'),1);open(p,'w').write(s)
 
 s=open(O+'io/coded_stream.h').read()
-s,n=re.subn(r'(  bool ReadLittleEndian64Fallback\(uint64\* value\);)$',r'\1   // 0x0000000140A6C3F0',s,flags=re.M);
-s=re.sub(r'(  bool ReadLittleEndian32Fallback\(uint32\* value\);)$',r'\1   // 0x0000000140753F60',s,flags=re.M)
+s,n=re.subn(r'(  bool ReadLittleEndian64Fallback\(uint64\* value\);)$',r'\1   // 0x00000001409F26E0',s,flags=re.M);
+s=re.sub(r'(  bool ReadLittleEndian32Fallback\(uint32\* value\);)$',r'\1   // 0x00000001406E4260',s,flags=re.M)
 open(O+'io/coded_stream.h','w').write(s)
 p=O+'reflection_ops.h';s=open(p).read()
-s,n=re.subn(r'(  static void Merge\(const Message& from, Message\* to\);)',r'\1   // 0x0000000140A70290',s);assert n==1
+s,n=re.subn(r'(  static void Merge\(const Message& from, Message\* to\);)',r'\1   // 0x00000001409F6580',s);assert n==1
 open(p,'w').write(s)
 
 p=O+'repeated_field.h';s=open(p).read()
@@ -305,5 +305,5 @@ namespace google {''',1)
 open(p,'w').write(s)
 
 p=O+'wire_format_lite.h';s=open(p).read()
-s,n=re.subn(r'(  static inline uint8\* Write(?:String|Bytes)ToArray\(\n[^;]*;)',r'\1   // 0x0000000140713C40',s);assert n==2,n
+s,n=re.subn(r'(  static inline uint8\* Write(?:String|Bytes)ToArray\(\n[^;]*;)',r'\1   // 0x00000001406A3F40',s);assert n==2,n
 open(p,'w').write(s)

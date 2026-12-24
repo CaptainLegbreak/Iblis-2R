@@ -7,27 +7,19 @@
   "0x000000014038B1D0"
  ],
  "restored": [],
- "source_sha256": "c4a825d0d9b4c2282802f5e71e44d3275071b46cda4371cefd1d51797a136e6f",
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "cf50bdbfa93cd8d8d677d756bafb14414823d1ea750db8270fb0ae5cccc77133",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:22:22",
- "contributor": "Codex",
- "chat": "2r-ij91",
+ "time": "2026-12-12 06:41:03",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:30:20",
+ "verified": "2026-12-12 23:25:57",
  "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:09:59Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
   {
    "contributor": "signatures",
    "chat": null,
@@ -36,7 +28,7 @@
    "what": [
     "callees' signatures"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous1.cpp"
   }
  ]
 }

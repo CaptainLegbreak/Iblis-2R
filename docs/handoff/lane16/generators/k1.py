@@ -1,7 +1,7 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); from has import H
 B2='    const bool bHas = pText && *pText;\n    if (bHas)\n        nHas = 1;'; B1='    if (pText && *pText)\n        nHas = 1;'
 def g88():
-    V='140F88940'
+    V='140F04610'
     HD='''// A shared text, after its count and length.
 struct Shared_@
 {
@@ -22,18 +22,18 @@ struct Text_@
 {
     Shared_@* p;                    // 0x00
 };
-void sub_00000001407E4FE0(Text_@* pText);   // 0x00000001407E4FE0
-void sub_00000001407E4C80(Text_@* pText);   // 0x00000001407E4C80
-void sub_00000001407F01C0(char* pText);   // 0x00000001407F01C0
+void sub_0000000140773EC0(Text_@* pText);   // 0x0000000140773EC0
+void sub_0000000140773B60(Text_@* pText);   // 0x0000000140773B60
+void sub_000000014077F0A0(char* pText);   // 0x000000014077F0A0
 
 // Changes the characters of a text in place, once the text is its own.
 __forceinline void Fix_@(Text_@& t)
 {
     if (HasText_@(t.p))
     {
-        sub_00000001407E4FE0(&t);
-        sub_00000001407F01C0(Write_@(t.p));
-        sub_00000001407E4C80(&t);
+        sub_0000000140773EC0(&t);
+        sub_000000014077F0A0(Write_@(t.p));
+        sub_0000000140773B60(&t);
     }
 }
 struct Named_@
@@ -52,8 +52,8 @@ struct Named_@
 };
 
 // Puts the paths of a thing in order, each in place.
-// 0x0000000140F88940
-bool sub_0000000140F88940(Named_@* pNamed)
+// 0x0000000140F04610
+bool sub_0000000140F04610(Named_@* pNamed)
 {
     pNamed->nFlags &= ~8;
     Fix_@(pNamed->t68);

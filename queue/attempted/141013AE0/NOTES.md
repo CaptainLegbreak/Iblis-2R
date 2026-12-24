@@ -1,0 +1,1 @@
+Twin SSE interpolation kernels: 1410118E0 reads node fields +0x28/+0x34 and child +8/+0x14; 141012140 reads +0x38/+0x44 and +0x18/+0x24; 141013AE0 reads +0x78/+0x84 and reorders index/pixel loads in the inner loop.

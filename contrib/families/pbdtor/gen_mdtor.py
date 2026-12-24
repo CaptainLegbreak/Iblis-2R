@@ -8,7 +8,7 @@ X=img.capstone.x86; md=img.md
 va=int(sys.argv[1],16); style=sys.argv[2] if len(sys.argv)>2 else 'a'
 n=asg.size(va); I=list(md.disasm(img.rd(va,n),va))
 reg=json.load(open('build/registry.json')); A={**reg['functions'],**reg['data']}
-EMPTY,BASE=0x141DEAF58,0x14176C5F0
+EMPTY,BASE=0x141CFBD30,0x14167F0C8
 def rip(i):
     for o in i.operands:
         if o.type==X.X86_OP_MEM and o.mem.base==X.X86_REG_RIP: return i.address+i.size+o.mem.disp
@@ -58,12 +58,12 @@ for k,i in enumerate(I):
 assert vt,'no vtable'
 if '-p' in sys.argv: print(hex(vt),[tuple(hex(z) if isinstance(z,int) else z for z in a) for a in acts],flags); sys.exit()
 V='%X'%va
-base=[a for a in acts if a[0]=='B' or (a[0]=='C' and a[1]==0x140A7CCF0)]; mem=[a for a in acts if a not in base]
-src=open('queue/matched/1407146B0/candidate.cpp').read()
-head=src[:src.index('extern const char g_00000001417491C0')]
+base=[a for a in acts if a[0]=='B' or (a[0]=='C' and a[1]==0x140A02FE0)]; mem=[a for a in acts if a not in base]
+src=open('queue/matched/1406A49B0/candidate.cpp').read()
+head=src[:src.index('extern const char g_000000014165C5C0')]
 _e=A.get('0x%016X'%vt); _t=(_e or {}).get('proto') or 'char[]'
 vn=(_e['name'].split('::')[-1] if _e else 'g_%016X'%vt)
-decl='extern %s%s %s[];   // 0x%016X\nextern const char g_000000014176C5F0[];   // 0x000000014176C5F0\n'%('const ' if _t=='char[]' and 'const' not in ((_e or {}).get('text') or 'const') or _t=='char[]' else '',_t[:-2],vn,vt)
+decl='extern %s%s %s[];   // 0x%016X\nextern const char g_000000014167F0C8[];   // 0x000000014167F0C8\n'%('const ' if _t=='char[]' and 'const' not in ((_e or {}).get('text') or 'const') or _t=='char[]' else '',_t[:-2],vn,vt)
 seen=set(); names={}
 def fn(a):
     e=A.get('0x%016X'%a)
@@ -79,7 +79,7 @@ def fn(a):
     return names[a]
 fields={}
 for a in mem:
-    if a[0]=='S': fields[a[1]]='    ProtoString_1413B9650* p%X;'%a[1]
+    if a[0]=='S': fields[a[1]]='    ProtoString_14132B2C0* p%X;'%a[1]
     elif a[0]=='D': fields[a[1]]='    void* p%X;'%a[1]
     elif a[0]=='M': fields[a[2]]='    SubMessage_%s* p%X;'%(V,a[2])
     elif a[0]=='C': fields[a[2]]='    char a%X[8];'%a[2]
@@ -96,8 +96,8 @@ body=[]
 VS='pVtbl = %s;'%vn
 def act(a,first):
     if a[0]=='S':
-        if first and style=='a': return '        // non-original: the class\'s vtable store, written once per branch so it stays after the first string check\n        if (p%X != g_0000000141DEAF58)\n        {\n            %s\n            delete p%X;\n        }\n        else\n            %s\n'%(a[1],VS,a[1],VS)
-        return '        if (p%X != g_0000000141DEAF58)\n            delete p%X;\n'%(a[1],a[1])
+        if first and style=='a': return '        // non-original: the class\'s vtable store, written once per branch so it stays after the first string check\n        if (p%X != g_0000000141CFBD30)\n        {\n            %s\n            delete p%X;\n        }\n        else\n            %s\n'%(a[1],VS,a[1],VS)
+        return '        if (p%X != g_0000000141CFBD30)\n            delete p%X;\n'%(a[1],a[1])
     if a[0]=='D': return '        ::operator delete(p%X, (unsigned long long)8);\n'%a[1]
     if a[0]=='C' and fn(a[1])[0] is None: c=fn(a[1])[1]; return '        ((%s*)a%X)->~%s();\n'%(c,a[2],c)
     if a[0]=='C': f,p=fn(a[1]); return '        %s((%s)a%X);\n'%(f,p,a[2])
@@ -113,11 +113,11 @@ while k<len(mem):
     body.append(act(a,k==0)); k+=1
 bf=[]; bb=[]; end=8
 for a in base:
-    if a[0]=='B': bf.append('    ProtoString_1413B9650 tUnknownFields;   // 0x08\n    char aBuffer20[0x10];                   // 0x20\n'); end=0x30
-    else: bf.append('    char aMetadata[0x10];   // 0x08\n'); bb.append('        %s((%s)aMetadata);\n'%fn(0x140A7CCF0)); end=0x18
+    if a[0]=='B': bf.append('    ProtoString_14132B2C0 tUnknownFields;   // 0x08\n    char aBuffer20[0x10];                   // 0x20\n'); end=0x30
+    else: bf.append('    char aMetadata[0x10];   // 0x08\n'); bb.append('        %s((%s)aMetadata);\n'%fn(0x140A02FE0)); end=0x18
 s=head+decl
 strbase=any(a[0]=='B' for a in base)
-s+='\n// The base message: its destructor leaves the base vtable.\nstruct Base_%s\n{\n    const void* pVtbl;   // 0x00\n%s\n    ~Base_%s()\n    {\n%s        pVtbl = g_000000014176C5F0;\n    }\n};\n'%(V,'' if strbase else ''.join(bf),V,''.join(bb))
+s+='\n// The base message: its destructor leaves the base vtable.\nstruct Base_%s\n{\n    const void* pVtbl;   // 0x00\n%s\n    ~Base_%s()\n    {\n%s        pVtbl = g_000000014167F0C8;\n    }\n};\n'%(V,'' if strbase else ''.join(bf),V,''.join(bb))
 s+='\n// A generated message.\nstruct Message_%s : Base_%s\n{\n'%(V,V)
 if strbase: s+=''.join(bf)
 cur=end if base else 8

@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140344580",
+ "target": "sub_0000000140344580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mode, FindQuest, Sound"
+ ],
+ "functions_verified": [
+  "0x0000000140344580"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x173",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x199",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f057868d4205c8ee78ea03e18970280583b40072f4f275ef7ce5773c9e4d2211",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:10:14",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

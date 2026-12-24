@@ -2,7 +2,7 @@
 """Checks for headers.py's aliases and for the header it leaves behind. Run after changing it.
 
 Nine small units in a temp tree stand in for queue/matched; nothing in the repo is touched.
-1. An alias of a type from a namespace (0x140562220's `using ... = entt::...`) stays out, also when a proved member has
+1. An alias of a type from a namespace (0x1404F37C0's `using ... = entt::...`) stays out, also when a proved member has
    that type: the type gets a definition by size alone and the header compiles. Plain aliases, function pointers, pointers to members
    and an alias that names a type inside one of the unit's own structs still go in.
    `Size` stays the plain type in a member whose own source defines it so, though another source has a struct Size, and

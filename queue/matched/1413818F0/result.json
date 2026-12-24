@@ -3,32 +3,36 @@
  "va": "0x00000001413818F0",
  "target": "sub_00000001413818F0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): String_140035890::String_140035890, String_140035890::~String_140035890, Guard_1413818F0::Guard_1413818F0, Guard_1413818F0::~Guard_1413818F0, Address_141346120::Address_141346120, Address_141346120::~Address_141346120, Hash_1413818F0::operator(), Find_1413818F0, Erase_1413818F0"
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141397950, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_141397950::~Base_141397950"
  ],
  "functions_verified": [
   "0x00000001413818F0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [
-  "callee-saved register home slots moved to the original's (rbp home +0x8 -> +0x10, rsi home +0x10 -> +0x18, r14 home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
- ],
- "standin": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "df36079e53ce03e7f0be5987dd67c24917d35b645049d185f8ffae8f5104bc9f",
+ "source_sha256": "6ac3c2a66ccfd16360277019265b0ce7faaf05a1fbc9675ca300cec35cd52ea7",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-23 19:39:49",
+ "time": "2026-12-20 13:13:07",
  "contributor": "claude",
- "chat": "2r-l25r",
- "attempts": 3,
+ "chat": "2r-sjtr",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 19:52:45"
+ "verified": "2026-12-20 13:22:31",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

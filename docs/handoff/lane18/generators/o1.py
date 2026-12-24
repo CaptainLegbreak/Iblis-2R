@@ -1,5 +1,5 @@
 from atom import w
-v='140BC5FB0'
+v='140B4BC10'
 B={
 'p0':"inline bool IsUpper(unsigned int c) { return c >= 'A' && c <= 'Z'; }",
 'p1':"inline bool IsUpper(unsigned int c) { return !(c < 'A' || c > 'Z'); }",
@@ -31,4 +31,4 @@ C={'0':'''    int n1, n2;
 for p,b in B.items():
     for l,q in L.items():
         for c,t in C.items():
-            w(v,f'a{p}{l}{c}',b+"\n"+q+f"\n\n// Compares two texts without regard to the case of the letters A to Z.\n// 0x0000000140BC5FB0\nint sub_0000000140BC5FB0(const char* sz1, const char* sz2)\n{{\n{t}\n}}\n")
+            w(v,f'a{p}{l}{c}',b+"\n"+q+f"\n\n// Compares two texts without regard to the case of the letters A to Z.\n// 0x0000000140B4BC10\nint sub_0000000140B4BC10(const char* sz1, const char* sz2)\n{{\n{t}\n}}\n")

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110B6B0",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xc5daa0c5::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_14110B6B0::has_field_20, Message_14110B6B0::field_20, Message_14110B6B0::has_field_18, Message_14110B6B0::field_18, Message_14110B6B0::unknown_fields, Message_14110B6B0::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x000000014110B6B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "796e4127dad06f3bbd9f15fd161f1926a8521dac2992f2ed2828a24418add374",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:16:37",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-19 23:31:24",
+   "released": "2026-12-19 23:42:54",
+   "reason": "LTCG register use across calls; notes in NOTES.md",
+   "compiles": 1,
+   "distance": 1015,
+   "last_problem": "sub_000000014110B6B0: ours is 230 bytes, the original is 215",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

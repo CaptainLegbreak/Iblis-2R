@@ -1,7 +1,7 @@
 // Bodies from protobuf v2.6.1's io/coded_stream.cc (BSD-3-Clause, Google Inc.) that link-time code generation
 // inlined into the image's callers (ReadVarint32's fallback, PopLimit): include this after coded_stream.h in a unit
-// whose code has them inline. ReadVarint32FromArray stays out of line at 0x140A6AFF0, but is
-// defined here so the compiler knows the registers it leaves alone, as LTCG did (0x140711F50).
+// whose code has them inline. ReadVarint32FromArray stays out of line at 0x1409F12E0, but is
+// defined here so the compiler knows the registers it leaves alone, as LTCG did (0x1406A2250).
 #pragma once
 #include "google/protobuf/io/coded_stream.h"
 
@@ -19,7 +19,7 @@ namespace {
 static const int kMaxVarintBytes = 10;
 static const int kMaxVarint32Bytes = 5;
 
-// 0x0000000140A6AFF0
+// 0x00000001409F12E0
 __declspec(noinline) const uint8* ReadVarint32FromArray(const uint8* buffer, uint32* value)
 {
   // Fast path:  We have enough bytes left in the buffer to guarantee that

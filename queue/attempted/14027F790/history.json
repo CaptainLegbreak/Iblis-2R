@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Object_14027F790::Object_14027F790+0xb4: sub_0000000140B3AC60 is marked 0x140b3ac60 but the original uses 0x1b62ef5cb. That is outside the image: not a real tar",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Object_14027F790::Object_14027F790+0xb4: sub_0000000140B3AC60 is marked 0x140b3ac60 but the original uses 0x1b62ef5cb. That is outside the image: not a real tar"
+ }
+]

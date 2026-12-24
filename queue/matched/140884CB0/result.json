@@ -1,0 +1,80 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140884CB0",
+ "target": "sub_0000000140884CB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, MoveBound_1408E1EE0"
+ ],
+ "functions_verified": [
+  "0x0000000140884CB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5b5e52e1d73842bf8e5c1ba19e11faa55f76eddb0434c6eebf02c8ca4a763a91",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:28:56",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:25:33",
+   "released": "2026-12-13 07:27:00",
+   "reason": "constructor from a payload: the original saves rbx, rsi and rdi but never uses rbx (restores it straight after the call); ours saves only rbx and rdi (10 bytes short). Body and order otherwise match",
+   "compiles": 1,
+   "distance": 1010,
+   "last_problem": "sub_0000000140884CB0: ours is 84 bytes, the original is 94",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:11:51",
+   "released": "2026-12-19 03:12:04",
+   "reason": "clone_port from twin 0x00000001408E1EE0: INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:14: global g_000000014162BCF0 is declared void*[] here but char[] by its declarations in 51 unit(s); use tha",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:34:00Z",
+   "verifier": "claude",
+   "what": [
+    "new"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

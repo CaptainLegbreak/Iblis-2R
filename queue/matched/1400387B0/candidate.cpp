@@ -1,19 +1,14 @@
-extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
+// Written by port/gen2.py from the disassembly.
 
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK* pLock);
-
-extern _RTL_SRWLOCK g_0000000141A87EE0;   // 0x0000000141A87EE0
-struct FaceAllocator_1406CEB50;
-extern FaceAllocator_1406CEB50 g_0000000141A87EB8;   // 0x0000000141A87EB8
-extern void* g_000000014173CB78[];   // 0x000000014173CB78
-void sub_00000001415B6660();   // 0x00000001415B6660
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141527FC0();   // 0x0000000141527FC0
+extern String_1400357E0 g_00000001419991A8;   // 0x00000001419991A8
 
 // 0x00000001400387B0
-int sub_00000001400387B0()
+void sub_00000001400387B0()
 {
-	InitializeSRWLock(&g_0000000141A87EE0);
-	// The allocator's vtable is stored after its lock is set up.
-	*reinterpret_cast<const void**>(&g_0000000141A87EB8) = (const char*)g_000000014173CB78;
-	return atexit(sub_00000001415B6660);
+    sub_000000014005CDB0(&g_00000001419991A8, "Trade", 5);
+    atexit(sub_0000000141527FC0);
 }

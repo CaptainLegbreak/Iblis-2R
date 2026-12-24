@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x000000014118AA80",
- "target": "Message_000000014118AA80::MergeFrom",
+ "target": "Object_14118A900::MergePartialFromCodedStream",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, Object_14118A900::mutable_unknown_fields, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
  ],
  "functions_verified": [
   "0x000000014118AA80"
@@ -11,22 +11,35 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "0f48602f9920fce33cb43d20a529ecab7be77bd10d43f5f026936d3f5b8c5293",
+ "source_sha256": "50d527b9e45dd6a6b0a3b2c0c909779d5e0da814dd18807cdd21421bbb74a139",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 08:28:02",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx19",
+ "time": "2026-12-20 11:23:05",
+ "contributor": "claude",
+ "chat": "2r-hard01",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 03:14:49",
+   "released": "2026-12-20 03:14:57",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md): candidate.cpp:17: 0x0000000140BBA6D0 is Owner_140BBA6D0::GetChild in the verified tree; declare it under that name",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 11:24:55",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:07:09Z",
+   "verified": "2026-12-23T21:33:37Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

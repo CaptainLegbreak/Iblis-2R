@@ -1,9 +1,0 @@
-[
- {
-  "time": "2026-12-23 20:31:38",
-  "scratch": false,
-  "status": "EQUAL",
-  "distance": 0,
-  "first_problem": "bodies not compared (no marker and not used by the target): FT_Stream_Pos, FT_Stream_ReadUShort, FT_Stream_ReadULong, FT_Stream_Seek, FT_Stream_Skip, ft_mem_qalloc, ft_mem_alloc, FT_Get_Module_inline, ft_module_get_service, cplusplus_typeof"
- }
-]

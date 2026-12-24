@@ -3,7 +3,7 @@ ns={};exec(open('/home/claude/s/zM.py').read(),ns)
 base=[(l,x) for l,x in zip(ns['LAB'],ns['TEXTS']) if '|sw0|' in l and l.endswith('|') ]
 TEXTS=[];LAB=[]
 def f2(x,fn):
-    i=x.index("Iterator_140183680 Find2("); j=x.index("struct Slot_140183680"); return x[:i]+fn(x[i:j])+x[j:]
+    i=x.index("Iterator_14014ED20 Find2("); j=x.index("struct Slot_14014ED20"); return x[:i]+fn(x[i:j])+x[j:]
 def K(x,mode):
     if mode==0: return x
     if mode in(1,2,3,4):
@@ -13,15 +13,15 @@ def K(x,mode):
         return f2(x,g)
     if mode in(5,6):
         ty={5:'unsigned long long nKey',6:'const unsigned long long nKey'}[mode]
-        return x.replace("Iterator_140183680 Find2(const unsigned long long& nKey)","Iterator_140183680 Find2(%s)"%ty)
+        return x.replace("Iterator_14014ED20 Find2(const unsigned long long& nKey)","Iterator_14014ED20 Find2(%s)"%ty)
     if mode==7:  # wrapped key all through
-        x=x.replace('unsigned long long nKey, Slot_140183680& tNew)','W<unsigned long long> nKey, Slot_140183680& tNew)').replace('(pMap, 0x825996A80BE4B12Eull, tNew)','(pMap, W<unsigned long long>{0x825996A80BE4B12Eull}, tNew)')
-        i=x.index('GetOrAdd_140183680(Map'); return x[:i]+x[i:].replace('Find(nKey)','Find(nKey.v)').replace('Find2(nKey)','Find2(nKey.v)').replace('F9010(nKey,','F9010(nKey.v,')
+        x=x.replace('unsigned long long nKey, Slot_14014ED20& tNew)','W<unsigned long long> nKey, Slot_14014ED20& tNew)').replace('(pMap, 0x825996A80BE4B12Eull, tNew)','(pMap, W<unsigned long long>{0x825996A80BE4B12Eull}, tNew)')
+        i=x.index('GetOrAdd_14014ED20(Map'); return x[:i]+x[i:].replace('Find(nKey)','Find(nKey.v)').replace('Find2(nKey)','Find2(nKey.v)').replace('F9010(nKey,','F9010(nKey.v,')
 def B(x,m):
     if m==0: return x
-    a=re.search(r"nBucket = Hash_140183680\((\w+(?:\.v)?)\) & \((\S+) - 1\);",x[x.index('Find2(const') if 'Find2(const' in x else x.index('Find2(unsigned'):])
-    if m==1: return f2(x,lambda f:f.replace(a[0],"nBucket = Hash_140183680(%s);\n        nBucket &= %s - 1;"%(a[1],a[2])))
-    if m==2: return f2(x,lambda f:f.replace(a[0],"nBucket = (%s - 1) & Hash_140183680(%s);"%(a[2],a[1])))
+    a=re.search(r"nBucket = Hash_14014ED20\((\w+(?:\.v)?)\) & \((\S+) - 1\);",x[x.index('Find2(const') if 'Find2(const' in x else x.index('Find2(unsigned'):])
+    if m==1: return f2(x,lambda f:f.replace(a[0],"nBucket = Hash_14014ED20(%s);\n        nBucket &= %s - 1;"%(a[1],a[2])))
+    if m==2: return f2(x,lambda f:f.replace(a[0],"nBucket = (%s - 1) & Hash_14014ED20(%s);"%(a[2],a[1])))
 def P(x,m):
     if m==0: return x
     if m==1: return f2(x,lambda f:re.sub(r"(\S+) = \{?&(\S+)\[nBucket\]\}?;",lambda k:k[0].replace('&%s[nBucket]'%k[2],'%s + nBucket'%k[2]),f))

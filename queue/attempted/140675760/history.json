@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 02:23:57Z",
+  "released": "2026-12-22 02:29:17Z",
+  "reason": "shape and frame match; element pointer folding and key-load order differ; see NOTES",
+  "compiles": 9,
+  "distance": 1005,
+  "last_problem": "sub_0000000140675760+0x7b: g_0000000141D3A190 is marked 0x141d3a190 but the original uses 0xcbba5c5f",
+  "best": true
+ }
+]

@@ -2,28 +2,35 @@
  "status": "MATCHED",
  "va": "0x0000000140C6BE60",
  "target": "sub_0000000140C6BE60",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C6BE60::Destroy"
+ ],
  "functions_verified": [
   "0x0000000140C6BE60"
  ],
  "restored": [],
- "source_sha256": "331db18507c22518f8c848571445ccba0c2cfc3ba32c9adb3f12c55fc8de2f89",
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4b1bad85d85bd63b66d6ba151ff75e6f4399e79c4f87ebead4b87b2982d5e2eb",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:02:51",
+ "time": "2026-12-21 03:40:44",
  "contributor": "claude",
+ "chat": "2r-fla4",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verified": "2026-12-20 21:23:34",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T00:31:28Z",
+   "verified": "2026-12-23T06:08:14Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   }

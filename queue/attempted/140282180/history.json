@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 00:56:49",
+  "released": "2026-12-17 01:01:18",
+  "reason": "163B28operand differences self/writecursor registerroles; explicitnextsearch restoresnativealgorithm shape from STL158B. Genericpredicate variant inert.",
+  "compiles": 3,
+  "distance": 28,
+  "last_problem": "sub_0000000140282180: 28 byte(s) differ, first at +0x2: ours 74 24 10 57 48 83 ec 20 / original 5c 24 10 56 48 83 ec 20",
+  "best": true
+ }
+]

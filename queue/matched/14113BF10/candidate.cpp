@@ -1,9 +1,13 @@
-// Accessor shape read from the disassembly.
-
-void sub_0000000141130F70(void* a0);   // 0x0000000141130F70
+// bgs::protocol::session::v1::SessionUpdatedNotification::IsInitialized, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014113BF10
-void sub_000000014113BF10(void* p0, void* p1, void* p2)
-{
-    sub_0000000141130F70(p2);
+bool bgs::protocol::session::v1::SessionUpdatedNotification::IsInitialized() const {
+
+  if (has_identity()) {
+    if (!this->identity().IsInitialized()) return false;
+  }
+  return true;
 }

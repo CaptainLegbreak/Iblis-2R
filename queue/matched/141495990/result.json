@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141495990",
+ "target": "Message_141495990::Message_141495990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LiteString_141495990::LiteString_141495990, RepeatedPtrField_141495990::RepeatedPtrField_141495990, Message_141495990::SharedCtor"
+ ],
+ "functions_verified": [
+  "0x0000000141495990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "331fb368787e2f81d7e9846e64e404a22c075db8bfce4e8048d14a02a2e276b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:47:31",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

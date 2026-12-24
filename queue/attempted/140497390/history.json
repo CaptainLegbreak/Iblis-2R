@@ -1,0 +1,44 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 18:24:19Z",
+  "released": "2026-12-22 18:49:00Z",
+  "reason": "same case as 0x140C04C40: home slots under a /GS cookie; tried parameter types and helper forms",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140497390: ours is 331 bytes, the original is 346",
+  "best": true
+ },
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:37:15Z",
+  "released": "2026-12-23 03:48:24Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:44:05Z",
+  "released": "2026-12-24 03:49:12Z",
+  "reason": "frame and size right now; eax/rcx in the first end pointer and one lea left, see NOTES.md",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "data ??_C@_07EJMBNAEG@license@ would sit at 0x164a2c862, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 05:11:17Z",
+  "released": "2026-12-24 06:09:26Z",
+  "reason": "13 instructions in the second look-up: the original loads the found member into the object's register (mov rbx,[rsp+20h] right after mov rcx,[rbx+8]) and addresses its value as [rbx+10h]/[rbx+18h] each time; ours computes lea rbx,[rcx+10h] once. An EndOfValue() member on JsonMember gives the right instructions, but then the member sits in rsi and the mask in rbp (341 bytes). Tried: one variable for object and member, the verified body of 0x140066420 in the unit, a 240 s walk",
+  "compiles": 60,
+  "distance": 1001,
+  "last_problem": "sub_0000000140497390: ours is 348 bytes, the original is 346",
+  "best": true
+ }
+]

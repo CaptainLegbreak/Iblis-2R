@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F4750",
+ "target": "Message_1410F4C10::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteLittleEndian32, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteFixed32NoTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::internal::Inline_WriteFixed32, Message_1410F4C10::has_field_18, Message_1410F4C10::field_18, Message_1410F4C10::has_field_1c, Message_1410F4C10::field_1c, Message_1410F4C10::has_field_50, Message_1410F4C10::field_50, Message_1410F4C10::field_20_size, Message_1410F4C10::field_20, Message_1410F4C10::field_38_size, Message_1410F4C10::field_38, Message_1410F4C10::field_58_size, Message_1410F4C10::field_58, Message_1410F4C10::has_field_54, Message_1410F4C10::field_54, Message_1410F4C10::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001410F4750"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "efafa44fecf86f80cf7bf4c51bab43b9ac58931c0eee5bbbc7cc0d778ee0096a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:13:50",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:14:18"
+}

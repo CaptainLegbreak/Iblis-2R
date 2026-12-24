@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014009E9A0",
+ "target": "sub_000000014009E9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer::Initializer"
+ ],
+ "functions_verified": [
+  "0x000000014009E9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (366 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "8653f78b253170c794a51de3644effe2934c92feb8b9f8b51a3d04d41e1aaae1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:08:08",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14009E9A0\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

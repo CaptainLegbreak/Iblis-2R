@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cz7q",
+  "contributor": "claude",
+  "claimed": "2026-12-20 13:16:49",
+  "released": "2026-12-20 13:18:34",
+  "reason": "store/load scheduling between the frees (prev null store after next loads in original); first free exact (see notes)",
+  "compiles": 6,
+  "distance": null,
+  "last_problem": "sub_000000014076CD90+0x5a: g_0000000141E3F510 is marked 0x141e3f510 but the original uses 0x13fb10f61"
+ }
+]

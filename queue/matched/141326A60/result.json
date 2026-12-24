@@ -2,21 +2,37 @@
  "status": "MATCHED",
  "va": "0x0000000141326A60",
  "target": "sub_0000000141326A60",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14007FF80::Get, PayloadSlot_141095C00::PayloadSlot_141095C00, PayloadSlot_141095C00::~PayloadSlot_141095C00, PayloadSlot_141095C00::Clear, PayloadSlot_141095C00::Assign, PayloadSlot_141095C00::SwapIn"
+ ],
  "functions_verified": [
   "0x0000000141326A60"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "a173268271a91924dae59ee98841c9357491dfaab811f66e7af0e5a763b932a3",
+ "source_sha256": "fa15d247edb5f59bf13831f439e52675113eef3cac2b9d026ae786f6142a56b4",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 22:34:39",
+ "time": "2026-12-21 14:53:38",
  "contributor": "claude",
- "chat": "2r-w2zu",
- "attempts": 3,
- "history": [],
+ "chat": "2r-cx7a",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:27:30Z",
+   "released": "2026-12-21 22:32:10Z",
+   "reason": "command group loader: port of 0x140BC1320 did not match: DIFF   sub_0000000141326A60: ours is 3 bytes, the original is 404",
+   "compiles": 1,
+   "distance": 1401,
+   "last_problem": "sub_0000000141326A60: ours is 3 bytes, the original is 404",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-21 23:19:27"
 }

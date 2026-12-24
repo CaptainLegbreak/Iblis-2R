@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ABA480",
+ "target": "Map_140ABA480::sub_0000000140ABA480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mix_140ABA480"
+ ],
+ "functions_verified": [
+  "0x0000000140ABA480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2759763f9c0156803ee21ed9daff70e7b8180db8074ea037cf38d8aa5a87cfbb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:01:15",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

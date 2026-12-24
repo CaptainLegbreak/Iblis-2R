@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 06:02:46Z",
+  "released": "2026-12-22 06:04:06Z",
+  "reason": "Near miss 483 vs 563: entt::internal::setter for a one-byte enum member (Result_1407FA670 at +0), same source as 140684420 with markers resolve 140818E20 (folded with the enum's), type_seq 140562010, allow_cast 1405CA540, try_cast<const> 1405CD0E0. The image inlined one of the two type_seq<Type> calls (its magic static g_141E7E6C8, guard g_141E7F024, counter g_141E7D6F4) and kept the other as a call to 140562010; our unit calls it twice.",
+  "compiles": 1,
+  "distance": 1080,
+  "last_problem": "setter: ours is 483 bytes, the original is 563",
+  "best": true
+ }
+]

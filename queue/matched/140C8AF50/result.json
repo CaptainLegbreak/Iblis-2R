@@ -2,43 +2,38 @@
  "status": "MATCHED",
  "va": "0x0000000140C8AF50",
  "target": "sub_0000000140C8AF50",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C8AF50::Destroy"
+ ],
  "functions_verified": [
   "0x0000000140C8AF50"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "1f383184aa80a9c217ed79ce6ef9ddea11947e1ec57101f8b65db2a8d02675f2",
+ "source_sha256": "8b0fdf89317d251a87301b8a5e3867fedeea58e86eef8a448146c86ee171d531",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 07:18:18",
+ "opt": null,
+ "time": "2026-12-22 01:33:13",
  "contributor": "claude",
- "chat": "2r-6yyw",
+ "chat": "wider3",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:39",
+ "verified": "2026-12-21 17:40:37",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-22T21:27:48Z",
+   "verified": "2026-12-23T06:08:14Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

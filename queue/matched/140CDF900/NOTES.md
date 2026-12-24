@@ -1,0 +1,1 @@
+EQUAL158B shared-control construction. Allocates32B aligned16, initializes strong/weak1, vtable1732A70, owned pointer and actual D60240 deleter. Canonical definition prototype D2Object140CDBFE0Strc* applied to function-pointer type after consistency feedback. Guarded documented original image; recovered pages excluded.

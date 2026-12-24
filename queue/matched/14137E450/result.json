@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014137E450",
+ "target": "Message_14137E450::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt64NoTag, google::protobuf::internal::WireFormatLite::WriteUInt64, google::protobuf::internal::WireFormatLite::WriteMessage, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_14137E450::has_field1, Message_14137E450::field1, Message_14137E450::field2_size, Message_14137E450::field2, Message_14137E450::unknown_fields, google::protobuf::VMessageLite::?$RepeatedPtrField::size, google::protobuf::VMessageLite::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x000000014137E450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4e2b0e514f89d91cebbc131cf5242f70b716cf1443d5eb109300e92ba13b1efc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:37:43",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:33:58Z",
+   "released": "2026-12-21 03:42:48Z",
+   "reason": "body matches; push-style prologue (homes 1-2 untouched), same as 141359DB0",
+   "compiles": 3,
+   "distance": 1008,
+   "last_problem": "Message_14137E450::SerializeWithCachedSizes: ours is 184 bytes, the original is 176",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

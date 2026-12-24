@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-20 01:04:51",
+  "released": "2026-12-20 01:11:27",
+  "reason": "return-value register (ecx vs eax) in the final cmov",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x12195edf6",
+  "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:33:03Z",
+  "released": "2026-12-23 05:49:54Z",
+  "reason": "Same length now, only the result register: retail moves the call's result to ecx and has 122 in eax (mov ecx,eax; mov eax,7Ah; test ecx,ecx; cmovne eax,[g]), ours has the 122 in ecx and moves it to eax at the end. 220 forms of the select and the single result variable, 1000 asmclimb trials.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B53C30+0x8d: g_000000014157AB8C is marked 0x14157ab8c but the original uses 0x12195edf6. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

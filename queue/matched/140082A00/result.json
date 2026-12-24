@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140082A00",
+ "target": "sub_0000000140082A00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Stack_140082A00::Stack_140082A00, Stack_140082A00::~Stack_140082A00, Stack_140082A00::PushChar, StringBuffer_140082A00::StringBuffer_140082A00, StringBuffer_140082A00::GetString, StringBuffer_140082A00::~StringBuffer_140082A00, Writer_140082A00::Writer_140082A00, Writer_140082A00::~Writer_140082A00, PrettyWriter_140085640::PrettyWriter_140085640, PrettyWriter_140085640::~PrettyWriter_140085640, OptionalDocument_140082A00::Get, OptionalDocument_140082A00::~OptionalDocument_140082A00, String_140082A00::String_140082A00, String_140082A00::~String_140082A00"
+ ],
+ "functions_verified": [
+  "0x0000000140082A00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf9",
+   "callee": "0x0000000140080280",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f29049cb4c99d5239517b3855b259ba3de34239eec66bbb7a9d5b090cc5a0607",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 17:48:53",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:07:43"
+}

@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405E20E0",
+ "target": "sub_00000001405E20E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_1405E20E0, Release_1405E20E0, Ref_1405E20E0::Ref_1405E20E0, Ref_1405E20E0::~Ref_1405E20E0"
+ ],
+ "functions_verified": [
+  "0x00000001405E20E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3d4ed729dc4bf7bffcf1f5ed4baaaff4c9a33d7b076882fea0a7e8c17221abac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:04:27",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:06:12"
+}

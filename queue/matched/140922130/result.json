@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140922130",
+ "target": "Obj_140922130::Run",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DroppedBuffer_140922130"
+ ],
+ "functions_verified": [
+  "0x0000000140922130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x23",
+   "callee": "0x0000000140925430",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2",
+   "tail": true
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x20 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c9f252c4eb164e9e7b15e957f0fd32680cd933207b589d49308e752981346986",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:54:15",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:10:08",
+   "released": "2026-12-12 22:14:27",
+   "reason": "Tail call leaves rdx unset (dead argument removed by whole-program optimization)",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000140922130: ours is 58 bytes, the original is 53",
+   "best": true
+  },
+  {
+   "chat": "2r-t05a",
+   "contributor": "claude",
+   "claimed": "2026-12-16 13:51:48",
+   "released": "2026-12-16 14:09:00",
+   "reason": "LTCG dropped arg 2 (rdx) on tail-jmp to 0x140925430 (0/2 sites set rdx; callee overwrites rdx at +0x31); not in ltcg_dropped_args.json and ltcg.py only strips call, not jmp (55 vs 53 B + rbx/rdi swap)",
+   "compiles": 2,
+   "distance": 1002,
+   "last_problem": "Obj_140922130::Run: ours is 55 bytes, the original is 53",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

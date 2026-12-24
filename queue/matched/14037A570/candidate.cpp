@@ -1,39 +1,31 @@
-struct Game;
-struct PlayerData {
-    unsigned char reserved[448];
-    int pending;
-    int duration;
-};
-struct Event {
-    unsigned char type;
-    unsigned char reserved[55];
-    Event* next;
-    unsigned char padding[8];
-    void* callback;
-};
+struct StatList;
+struct StatRecord;
 struct Unit {
-    int type;
-    unsigned char reserved[12];
-    PlayerData* player;
-    unsigned char padding[304];
-    Event* events;
+    unsigned char reserved[136];
+    StatList* stats;
+    unsigned char padding[301];
+    unsigned char tableIndex;
 };
-struct Game_140335020;
-struct Unit_140335020;
-void sub_0000000140335020(Game_140335020* pGame, Unit_140335020* pUnit);   // 0x0000000140335020
+StatRecord* sub_00000001400DD5D0(unsigned char, int); // 0x1400DD5D0
+int sub_000000014020BB70(StatList*, int, StatRecord*); // 0x14020BB70
+
+struct Game {
+    unsigned char reserved[262];
+    unsigned char tableIndex;
+};
+int ITEMS_GetFileIndex(Unit*); // 0x14022CEE0
 
 // 0x14037A570
-int sub_000000014037A570(Game* game, Unit* unit)
+bool sub_000000014037A570(Game* game, Unit*, Unit* item)
 {
-    if (!unit || unit->type != 0 || !unit->player)
-        return 0;
-    PlayerData* data = unit->player;
-    data->duration = data->pending = 0;
-    for (Event* event = unit->events; event; ) {
-        Event* next = event->next;
-        if (event->type == 14 && reinterpret_cast<void*>(&sub_000000014037A570) == event->callback)
-            sub_0000000140335020((Game_140335020*)game, (Unit_140335020*)event);
-        event = next;
-    }
-    return 1;
+    int stat = ITEMS_GetFileIndex(item);
+    if (!sub_00000001400DD5D0(game->tableIndex, stat) || !item)
+        return false;
+    StatList* stats = item->stats;
+    if (!stats)
+        return false;
+    StatRecord* record = sub_00000001400DD5D0(item->tableIndex, 71);
+    if (record && sub_000000014020BB70(stats, 71 << 16, record))
+        return true;
+    return false;
 }

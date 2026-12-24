@@ -1,6 +1,6 @@
 # extras: named value ctor, With(Settings), Category(), Annotations
 def names(s):
-    k='    NumberSettings(const NumberSettings& tOther);   // 0x0000000140F075D0\n'; assert k in s
+    k='    NumberSettings(const NumberSettings& tOther);   // 0x0000000140E832A0\n'; assert k in s
     s=s.replace(k,'''    NumberSettings(const char* szName, int nValue) : Settings(&tEntries) { tEntries.PushBack(Entry(szName, nValue)); }
 '''+k+'''''',1)
     i=s.index('struct EntryArray\n{'); j=s.index('struct Entry',i-400)
@@ -12,8 +12,8 @@ struct Entry
 
     Entry(const char* szNameIn, int nValueIn) : szName(szNameIn), nValue(nValueIn) {}
 };
-struct Array_140816520;
-bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x0000000140816520
+struct Array_1407A5400;
+bool sub_00000001407A5400(Array_1407A5400* pArray, unsigned int nCount);   // 0x00000001407A5400
 '''+s[i:]
     s=s.replace('''    EntryArray() : pData(0), nSize(0), nCapacity(0) {}
 ''','''    EntryArray() : pData(0), nSize(0), nCapacity(0) {}
@@ -32,7 +32,7 @@ bool sub_0000000140816520(Array_140816520* pArray, unsigned int nCount);   // 0x
                 if (nNew < nNeeded)
                     return;
             }
-            if (!sub_0000000140816520((Array_140816520*)this, nNew))
+            if (!sub_00000001407A5400((Array_1407A5400*)this, nNew))
                 return;
         }
         nSize = nOld + 1;
@@ -52,7 +52,7 @@ def cat(s):
     __forceinline MemberInfo* Add(''',1)
     import re
     return re.sub(r'    pLast->pClass->szCategory = ("(?:[^"\\\\]|\\\\.)*");',r'    pLast = pLast->Category(\1);',s)
-ANN='    MemberInfo* sub_0000000140F80050(const char* szNameIn, void* pValueIn);   // 0x0000000140F80050\n'
+ANN='    MemberInfo* sub_0000000140EFBD20(const char* szNameIn, void* pValueIn);   // 0x0000000140EFBD20\n'
 def ann(s,off):
     s=s.replace('    // Joins the settings with the member',ANN+'\n    // Joins the settings with the member',1)
-    return s.replace('    pClass->Finish(','    pLast = pLast->sub_0000000140F80050("Annotations", pObject + 0x%X);\n    pClass->Finish('%off,1)
+    return s.replace('    pClass->Finish(','    pLast = pLast->sub_0000000140EFBD20("Annotations", pObject + 0x%X);\n    pClass->Finish('%off,1)

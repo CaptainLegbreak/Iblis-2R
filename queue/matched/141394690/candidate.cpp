@@ -1,3 +1,8 @@
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(noreturn) void __cdecl abort();
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
@@ -6,58 +11,279 @@ struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
 
-typedef unsigned long long Size;
-
-struct Node_141394690
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+struct String_1400357E0
 {
-    Node_141394690* pNext;          // 0x00
-    unsigned long long nKey;        // 0x08
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+};
+void sub_00000001409F2240();   // 0x00000001409F2240
+
+struct ProtobufMessage_ProtoMerge
+{
 };
 
-struct Owner_141394690
-{
-    unsigned char pad000[0x138];
-    Size nBuckets;                  // 0x138
-    Node_141394690** ppBuckets;     // 0x140
-    Size nCount;                    // 0x148
-};
+void sub_00000001409F6580(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x00000001409F6580
 
-static inline Size Hash_141394690(unsigned long long nKey)
-{
-    Size h = nKey;
-    h = (h ^ (h >> 33)) * 0xFF51AFD7ED558CCDull;
-    h = (h ^ (h >> 33)) * 0xC4CEB9FE1A85EC53ull;
-    return h ^ (h >> 33);
-}
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
 
-static __forceinline Node_141394690** Locate_141394690(Node_141394690** ppLink, unsigned long long nKey)
+struct ProtobufMutex_ProtoMerge
 {
-    Node_141394690* pNode = *ppLink;
-    while (pNode)
+    CRITICAL_SECTION* pInternal;
+
+    void Lock()
     {
-        if (nKey == pNode->nKey)
-            break;
-        ppLink = &pNode->pNext;
-        pNode = pNode->pNext;
+        EnterCriticalSection(pInternal);
     }
-    return ppLink;
+
+    void Unlock()
+    {
+        LeaveCriticalSection(pInternal);
+    }
+};
+
+struct ProtobufMutexLock_ProtoMerge
+{
+    ProtobufMutex_ProtoMerge* pMutex;
+
+    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
+        : pMutex(pMutex_)
+    {
+        pMutex->Lock();
+    }
+
+    ~ProtobufMutexLock_ProtoMerge()
+    {
+        pMutex->Unlock();
+    }
+};
+
+struct ProtoString_ProtoMerge
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    ProtoString_ProtoMerge()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
+    }
+
+    ~ProtoString_ProtoMerge()
+    {
+        if ((long long)nCapacity >= 0)
+        {
+            char* pDataCopy = pData;
+            sub_0000000140B3AC60()->Free(pDataCopy);
+        }
+    }
+};
+
+struct LogMessage_ProtoMerge
+{
+    int level_;
+    const char* filename_;
+    int line_;
+    ProtoString_ProtoMerge message_;
+
+    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }
+
+    ~LogMessage_ProtoMerge()
+    {
+    }
+
+    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        ((String_1400357E0*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        return *this;
+    }
+
+    void Finish();
+};
+
+struct LogFinisher_ProtoMerge
+{
+    void operator=(LogMessage_ProtoMerge& tMessage)
+    {
+        tMessage.Finish();
+    }
+};
+
+typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
+                                           const ProtoString_ProtoMerge& tMessage);
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
+
+inline void LogMessage_ProtoMerge::Finish()
+{
+    bool suppress = false;
+
+    if (level_ != 3)
+    {
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
+    }
+
+    if (!suppress)
+    {
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
+    }
+
+    if (level_ == 3)
+    {
+        abort();
+    }
 }
 
-// Removes the entry with the key from the owner's hash set at +0x138, if present.
+#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct ProtoString_14132B2C0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aInline[0x10];
+    ProtoString_14132B2C0()
+    {
+        nSize = 0;
+        pData = aInline;
+        nCapacity = 0x800000000000000FULL;
+        aInline[0] = 0;
+    }
+};
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+struct ProtoString_Typed
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+    void Append(const ProtoString_Typed& from)
+    {
+        ((String_1400357E0*)this)->append((const char*)from.pData, from.nSize);
+    }
+};
+
+struct Message_140BF2C00;
+struct RepeatedPtrField_1413952D0;
+struct RepeatedPtrField_141395450;
+struct RepeatedPtrField_1413952D0
+{
+    void MergeFrom(const RepeatedPtrField_1413952D0& other);   // 0x00000001413952D0
+};
+struct RepeatedPtrField_141395450
+{
+    void MergeFrom(const RepeatedPtrField_141395450& other);   // 0x0000000141395450
+};
+void sub_0000000140BF2C00(Message_140BF2C00* pThis, const ProtoString_14132B2C0* pValue);   // 0x0000000140BF2C00
+
+struct Message_0000000141394690
+{
+    unsigned char head[8];                      // 0x00
+    ProtoString_Typed field_8;                  // 0x08
+    unsigned int has_bits;                      // 0x30
+    unsigned char pad_34[0x4];
+    unsigned int f_38;                          // 0x38
+    unsigned int f_3C;                          // 0x3C
+    ProtoString_14132B2C0* f_40;                // 0x40
+    void* f_48;                                 // 0x48
+    unsigned char f_50[0x18];                   // 0x50
+    unsigned char f_68[0x18];                   // 0x68
+    unsigned char f_80;                         // 0x80
+
+    bool has_48() const { return (has_bits & 0x10u) != 0; }
+    bool has_80() const { return (has_bits & 0x8u) != 0; }
+    bool has_40() const { return (has_bits & 0x4u) != 0; }
+    bool has_3C() const { return (has_bits & 0x2u) != 0; }
+    bool has_38() const { return (has_bits & 0x1u) != 0; }
+    void set_38(unsigned int value) { has_bits |= 0x1u; f_38 = value; }
+    void set_3C(unsigned int value) { has_bits |= 0x2u; f_3C = value; }
+    void set_40(ProtoString_14132B2C0* pValue)
+    {
+        has_bits |= 0x4u;
+        if (f_40 == g_0000000141CFBD30)
+        {
+            f_40 = new (GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10)) ProtoString_14132B2C0();
+        }
+        ProtoString_14132B2C0* pString = f_40;
+        if (pString != pValue)
+        {
+            ((String_1400357E0*)pString)->assign(pValue->pData, pValue->nSize);
+        }
+    }
+    void set_80(unsigned char value) { has_bits |= 0x8u; f_80 = value; }
+
+    void MergeFrom(const Message_0000000141394690& from);
+};
+
+// protobuf's generated MergeFrom: takes every field that is set in the other message.
 // 0x0000000141394690
-void sub_0000000141394690(Owner_141394690* pThis, unsigned long long nKey)
+void Message_0000000141394690::MergeFrom(const Message_0000000141394690& from)
 {
-    if (!pThis->ppBuckets)
-        return;
-    Node_141394690** ppLink = Locate_141394690(&pThis->ppBuckets[Hash_141394690(nKey) & (pThis->nBuckets - 1)], nKey);
-    Node_141394690* pNode = *ppLink;
-    if (pNode)
+#line 1058 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_local\\rpc_local\\v1\\player.pb.cc"
+    GOOGLE_CHECK_NE(&from, this);
+    ((RepeatedPtrField_141395450*)&f_50)->MergeFrom(*(const RepeatedPtrField_141395450*)&from.f_50);
+    ((RepeatedPtrField_1413952D0*)&f_68)->MergeFrom(*(const RepeatedPtrField_1413952D0*)&from.f_68);
+    if (from.has_bits & 0xFFu)
     {
-        Node_141394690* pNext = pNode->pNext;
-        sub_0000000140BB4BD0()->Free(pNode);
-        *ppLink = pNext;
-        --pThis->nCount;
+        if (from.has_38())
+        {
+            set_38(from.f_38);
+        }
+        if (from.has_3C())
+        {
+            set_3C(from.f_3C);
+        }
+        if (from.has_40())
+        {
+            set_40(from.f_40);
+        }
+        if (from.has_80())
+        {
+            set_80(from.f_80);
+        }
+        if (from.has_48())
+        {
+            sub_0000000140BF2C00((Message_140BF2C00*)this, (const ProtoString_14132B2C0*)from.f_48);
+        }
     }
+    field_8.Append(from.field_8);
 }

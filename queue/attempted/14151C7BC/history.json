@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:43:29",
+  "released": "2026-12-12 06:44:05",
+  "reason": "compiler-generated exception unwind funclet (push rbp; mov rbp,rdx establisher frame; sized operator delete of a frame member), emitted with its parent's /EH cleanup; can't be written as a standalone definition (same as the 2r-fla4 precedent)",
+  "compiles": 1,
+  "distance": 1026,
+  "last_problem": "sub_000000014151C7BC: ours is 3 bytes, the original is 29",
+  "best": true
+ }
+]

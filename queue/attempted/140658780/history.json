@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:33:53Z",
+  "released": "2026-12-22 12:48:25Z",
+  "reason": "first attempt, close; see NOTES.md",
+  "compiles": 2,
+  "distance": 1011,
+  "last_problem": "sub_0000000140658780: ours is 202 bytes, the original is 213",
+  "best": true
+ },
+ {
+  "chat": "2r-l10m",
+  "contributor": "claude-lane10",
+  "claimed": "2026-12-23 04:16:00Z",
+  "released": "2026-12-23 04:16:38Z",
+  "reason": "one byte differs: the second size temporary needs its own slot (0x58, ours shares 0x48 with the first)",
+  "compiles": 11,
+  "distance": 1,
+  "last_problem": "Panel_140658780::GetScreenRect: ours is 204 bytes, the original is 213",
+  "best": true
+ }
+]

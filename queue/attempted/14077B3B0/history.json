@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:05:51Z",
+  "released": "2026-12-22 03:06:01Z",
+  "reason": "236 of 234 bytes. The original keeps the realloc's result and tests it again after storing the pointer and capacity of the global array (0x141D3AF70), with the free path returning null into that same test; ours threads both away. Tried SetCapacity returning bool and the pointer, with the hooks inline.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014077B3B0: ours is 236 bytes, the original is 234",
+  "best": true
+ }
+]

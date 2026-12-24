@@ -1,17 +1,44 @@
-struct RTL_SRWLOCK{void*Ptr;};
-extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(RTL_SRWLOCK*);
-extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(RTL_SRWLOCK*);
-extern RTL_SRWLOCK* g_0000000141DDCEE8; // 0x0000000141DDCEE8
-struct Item;
-extern Item** g_00000001419966F8; // 0x00000001419966F8
-void sub_00000001407684B0(Item*); // 0x00000001407684B0
-struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-using FreeHook_14076D490=void(*)(void*);
-extern FreeHook_14076D490 g_0000000141EF86A0; // 0x0000000141EF86A0
-// Non-original selected readonly volatile table snapshot preserves observed table-before-lock read order; names inferred, preserves observed optional lock and original early return behavior, table reload after destruction/free.
+struct Node_140766BC0
+{
+    Node_140766BC0* pNext;                      // 0x00
+    unsigned long long nKey;                    // 0x08
+    void* pValue;                               // 0x10
+};
+
+struct Map_140766B20
+{
+    unsigned long long nBuckets;                // 0x00
+    Node_140766BC0** pBuckets;                  // 0x08
+
+    static unsigned long long Hash(unsigned long long k)
+    {
+        k ^= k >> 33;
+        k *= 0xFF51AFD7ED558CCDull;
+        k ^= k >> 33;
+        k *= 0xC4CEB9FE1A85EC53ull;
+        k ^= k >> 33;
+        return k;
+    }
+
+    Node_140766BC0* Find(unsigned long long nKey) const
+    {
+        if (!pBuckets)
+            return 0;
+        Node_140766BC0** ppSlot = &pBuckets[Hash(nKey) & (nBuckets - 1)];
+        for (Node_140766BC0* pNode = *ppSlot; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
+            ppSlot = &pNode->pNext;
+        return *ppSlot;
+    }
+};
+
+int sub_00000001407677E0(void* pValue, void* pArg, bool bFlag);   // 0x00000001407677E0
+extern Map_140766B20 g_0000000141C1C038;   // 0x0000000141C1C038
+
 // 0x0000000140766BC0
-void sub_0000000140766BC0(unsigned short index){if(g_0000000141DDCEE8)AcquireSRWLockExclusive(g_0000000141DDCEE8);if(2048>index){if(g_00000001419966F8[index]){sub_00000001407684B0(g_00000001419966F8[index]);auto item=g_00000001419966F8[index];if(g_0000000141EF86A0)g_0000000141EF86A0(item);else sub_0000000140BB4BD0()->Free(item);auto table=*reinterpret_cast<Item**volatile const*>(&g_00000001419966F8);auto lock=g_0000000141DDCEE8;table[index]=nullptr;if(lock)ReleaseSRWLockExclusive(lock);}}}
-
-
-
+int sub_0000000140766BC0(unsigned long long nKey, void* pArg)
+{
+    Node_140766BC0* pNode = g_0000000141C1C038.Find(nKey);
+    if (!pNode)
+        return 2;
+    return sub_00000001407677E0(pNode->pValue, pArg, false);
+}

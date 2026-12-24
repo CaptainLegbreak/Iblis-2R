@@ -2,40 +2,21 @@
  "status": "MATCHED",
  "va": "0x000000014152CD50",
  "target": "sub_000000014152CD50",
- "problems": [
-  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, HasBit"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014152CD50"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "8498fb7ba13be14494c86f1c28ae448ea7b276efe9ebd131c3e30ec1a33b5cfa",
+ "source_sha256": "74574e5ef97d93872a4fd7d476c745a3414db51e24d69b95256f2af3d3b88bfa",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 01:36:03",
+ "time": "2026-12-12 23:37:21",
  "contributor": "claude",
- "chat": "2r-8osc",
- "attempts": 6,
+ "chat": "2r-w2zu",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 09:57:45",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T01:25:03Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-13 00:58:41"
 }

@@ -7,13 +7,27 @@
   "0x000000014003F740"
  ],
  "restored": [],
- "source_sha256": "b70e8a1ebaeff788eb0165a55d86054af4e53bcf1fcc051431ed399fb9fb086f",
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "ab4390b157b2cc82ef71f807616ecdc22a4343b34af7a7f3a26851810c9f70fd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:36:54",
+ "time": "2026-12-11 20:20:43",
  "contributor": "claude",
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:19:37"
+ "verified": "2026-12-12 07:14:39",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

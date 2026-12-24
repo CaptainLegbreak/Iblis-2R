@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014037B660",
+ "target": "sub_000000014037B660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stat, DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::Reset, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::D2DamageStrc, D2DamageStrc::~D2DamageStrc, NextContext, HitContextScope::HitContextScope, HitContextScope::~HitContextScope"
+ ],
+ "functions_verified": [
+  "0x000000014037B660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "448ba771f76b572d22b9b6e3ea476599eaaf64f5ce68bcf86fc1af2ddc5958d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:35:32",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

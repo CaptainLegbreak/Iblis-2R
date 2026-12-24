@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:57:00Z",
+  "released": "2026-12-21 05:08:10Z",
+  "reason": "2 bytes: graph/visited registers swapped (r15/rbp); best v2 258 vs 256; see NOTES.md",
+  "compiles": 6,
+  "distance": 1002,
+  "last_problem": "sub_000000014072BE80: ours is 258 bytes, the original is 256",
+  "best": true
+ }
+]

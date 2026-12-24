@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141355E90",
+ "target": "Object_141355E90::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x3869f9a5::ReadVarint32FromArray, Object_14112FB60::has_field2, Object_14112FB60::field2, Object_14112FB60::field1_size, Object_14112FB60::field1, Object_14112FB60::unknown_fields, MessageSizeNoVirtual, MessageSizeNoVirtual, Object_141355E90::has_field1, Object_141355E90::field1, Object_141355E90::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x0000000141355E90",
+  "0x000000014138E060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "sub_000000014138E060: callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))",
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "76d28ae5da3e2081ff73d6e67b607b6a35aa2fc60b2ddc9fc26e3d7a8cddc996",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:07:43",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:19:10"
+}

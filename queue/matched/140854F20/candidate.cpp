@@ -1,40 +1,23 @@
-extern "C" double fabs(double);
-#pragma intrinsic(fabs)
-
-struct Vector3_140854F20
+// The virtual copy of a callable: base vtable, captured state, derived vtable.
+struct Block_0000000140854F20_8
 {
-    float x;                                // 0x00
-    float y;                                // 0x04
-    float z;                                // 0x08
+    void* aValues[21];
 };
 
-struct Vector2_140854F20
+extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
+extern void* g_000000014166CB00[];   // 0x000000014166CB00
+
+struct Callable_0000000140854F20
 {
-    float x;
-    float y;
+    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
+    Block_0000000140854F20_8 tBlock_8;
 };
 
-inline float Abs_140854F20(float f)
-{
-    return (float)fabs(f);
-}
-
-inline float Sign_140854F20(float f)
-{
-    return f >= 0.0f ? 1.0f : -1.0f;
-}
-
-// Encodes a direction into two octahedral coordinates: projects it onto the octahedron and folds the lower half
-// over the diagonals.
 // 0x0000000140854F20
-Vector2_140854F20 sub_0000000140854F20(const Vector3_140854F20* pDirection)
+Callable_0000000140854F20* sub_0000000140854F20(const Callable_0000000140854F20* pThis, Callable_0000000140854F20* pWhere)
 {
-    float fScale = 1.0f / (Abs_140854F20(pDirection->x) + Abs_140854F20(pDirection->y) + Abs_140854F20(pDirection->z));
-    float z = pDirection->z * fScale;
-    float x = pDirection->x * fScale;
-    float y = pDirection->y * fScale;
-    float fU = z >= 0.0f ? x : (1.0f - Abs_140854F20(y)) * Sign_140854F20(x);
-    float fV = z >= 0.0f ? y : (1.0f - Abs_140854F20(x)) * Sign_140854F20(y);
-    Vector2_140854F20 tResult = { fU, fV };
-    return tResult;
+    pWhere->pVtbl = g_000000014162B7F8;
+    pWhere->tBlock_8 = pThis->tBlock_8;
+    pWhere->pVtbl = g_000000014166CB00;
+    return pWhere;
 }

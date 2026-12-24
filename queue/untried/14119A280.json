@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-mid1",
+  "contributor": "claude",
+  "time": "2026-12-21 12:41:18Z",
+  "reason": "not attempted: protobuf-style size probe calling open 14110AD10 and middleware protobuf helpers; other size functions have helper/register mismatches"
+ }
+]

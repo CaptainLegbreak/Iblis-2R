@@ -1,0 +1,24 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014109CE70",
+ "target": "sub_000000014109CE70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CallbackHolder_14109CE70::IsSet, CallbackHolder_14109CE70::Get"
+ ],
+ "functions_verified": [
+  "0x000000014109CE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "7c1a34c1cb05327fff16759184943aaef868e60fc954147c23d55f1971ae1e60",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:04:07",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:05:56"
+}

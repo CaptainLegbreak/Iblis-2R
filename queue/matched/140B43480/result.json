@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B43480",
+ "target": "sub_0000000140B43480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ControlConstruct_140B43480, TlsfCreate_140B43480, TlsfAddPool_140B43480"
+ ],
+ "functions_verified": [
+  "0x0000000140B43480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2bf82555bcdb1abe8304115bee916243240a58d28f49fdabd8e8b6955809944e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:52:11",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

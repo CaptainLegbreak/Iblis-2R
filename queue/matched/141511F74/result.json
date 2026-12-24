@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141511F74",
+ "target": "sub_0000000141511F74",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141511F74"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e4546ba5687adbab32306a2b7ece7bad1336e352ddaccd07c584e11e818b58f3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:46:37",
+ "contributor": "claude",
+ "chat": "2r-loc06",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:03:11",
+   "released": "2026-12-12 06:03:29",
+   "reason": "Microsoft C/C++ runtime library code (0x141540000-0x1415AFFFF range), not game source; same as the 2r-8hy5 precedent",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141511F74: ours ends after 3 bytes, but the original continues (next byte 00)"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:51:48",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:44Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

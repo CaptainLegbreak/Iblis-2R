@@ -1,29 +1,47 @@
 {
  "status": "MATCHED",
  "va": "0x000000014111C1A0",
- "target": "sub_000000014111C1A0",
- "problems": [],
+ "target": "Message_14111C1A0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_14132B2C0::Clear, Message_14111C1A0::HasBit"
+ ],
  "functions_verified": [
   "0x000000014111C1A0"
  ],
  "restored": [],
- "source_sha256": "369465c797739cfa0eb3e3b2f4f7de8a9ae0a69f82fa1702c0ca63784b33e1fe",
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3a81dc38ea97284a73d29951c3a0617c0b456ac6fbb5b2ccf9c1e926382e2ba",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:03:36",
+ "time": "2026-12-20 18:34:10",
  "contributor": "claude",
+ "chat": "2r-lf04",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-c29q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verified": "2026-12-20 21:09:06",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T00:55:46Z",
+   "verified": "2026-12-22T20:34:02Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

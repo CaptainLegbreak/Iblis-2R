@@ -3,44 +3,49 @@
  "va": "0x00000001406576B0",
  "target": "sub_00000001406576B0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Member08_1406576B0::~Member08_1406576B0, Base_1406576B0::~Base_1406576B0, Message_1406576B0::~Message_1406576B0, ??_GMessage_1406576B0@@QEAAPEAXI@Z"
+  "bodies not compared (no marker and not used by the target): operator new, String_1406576B0::String_1406576B0, Member_1406576B0::Member_1406576B0, Object_1406576B0::Object_1406576B0"
  ],
  "functions_verified": [
   "0x00000001406576B0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "2b33726969d23439d051e0be0a92f2f76cb6bd9509e96f21d936e9a859ba948e",
+ "source_sha256": "33549484ea465096213b9a70cf7e0c61b3618a22e4905681a85bb1adfae5c61e",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-16 09:59:07",
- "contributor": "claude-cloud-c3",
- "chat": "2r-c3m5",
+ "opt": null,
+ "time": "2026-12-22 18:22:07",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-l4k9",
-   "contributor": "claude-cloud-l4",
-   "claimed": "",
-   "released": "2026-12-13 13:25:18",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:33:03Z",
+   "released": "2026-12-22 11:37:52Z",
+   "reason": "store scheduling only (+0x110 zero store hoisted above the member vtable store); 16 orderings tried, see NOTES.md",
+   "compiles": 18,
+   "distance": 21,
+   "last_problem": "sub_00000001406576B0+0xc8: g_00000001416338B0 is marked 0x1416338b0 but the original uses 0x1406c71f4",
+   "best": true
   }
  ],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-22T21:13:51Z",
+   "verified": "2026-12-23T06:06:33Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   }

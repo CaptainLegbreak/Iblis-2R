@@ -1,0 +1,45 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:23:39Z",
+  "released": "2026-12-21 12:28:36Z",
+  "reason": "Path-table rehash (engine hash map, globals 0x141C1C440..628). Logic and calls match; 78 diff lines left, all from the original homing rcx at entry ('this' folded to the global by LTCG), which shifts home-slot use and register choice. Note: the inline 0x9A-char string buffer must not be a char array or /GS adds a cookie the original lacks.",
+  "compiles": 7,
+  "distance": 1006,
+  "last_problem": "sub_00000001407E1230: ours is 892 bytes, the original is 885",
+  "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:25:38Z",
+  "released": "2026-12-22 11:36:57Z",
+  "reason": "same 885 bytes except the entry: the image homes rcx (mov [rsp+8],rcx, never read again: 'this', folded to the global by the link after it was spilled), and that shifts the three home slots. An access that keeps the store, (void)*(void* volatile*)&pUnused, puts every slot right but adds one load. Besides that: the chain swap's rcx/rdx roles (13 instructions with the volatile read). What got it here: a barrier after the old table's load, the text pointer copied before the hash and used by Free, the hash helper noalias, a named slot index",
+  "compiles": 9,
+  "distance": 1004,
+  "last_problem": "sub_00000001407E1230+0xc: g_0000000141C1C450 has no address marker, and the original's field here gives 0xcbcd23f0. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look",
+  "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-22 14:40:14Z",
+  "released": "2026-12-22 14:47:37Z",
+  "reason": "looks like a dropped argument (rcx homed and never read); 1 byte of size off, see NOTES.md",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001407E1230: ours is 886 bytes, the original is 885",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:40:53Z",
+  "released": "2026-12-22 22:33:07Z",
+  "reason": "Lower-casing solved (if (cLower == backslash) cLower = '/'; *p = cLower;), and the count read once per test through a volatile. Left: rcx homed by the first instruction (writing the parameter to itself gives the slot but later), rax/rcx swapped in the chain move, the order of the two global loads at the loop's end.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001407E1230: ours is 906 bytes, the original is 885"
+ }
+]

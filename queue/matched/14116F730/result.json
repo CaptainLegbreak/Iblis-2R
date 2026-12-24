@@ -1,23 +1,38 @@
 {
  "status": "MATCHED",
  "va": "0x000000014116F730",
- "target": "sub_000000014116F730",
- "problems": [],
+ "target": "Object_14116F730::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, Object_14116F730::has_field_18, Object_14116F730::field_18, Object_14116F730::has_field_20, Object_14116F730::field_20, Object_14116F730::has_field_28, Object_14116F730::field_28, Object_14116F730::has_field_30, Object_14116F730::field_30, Object_14116F730::unknown_fields"
+ ],
  "functions_verified": [
   "0x000000014116F730"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "9cb8aa62520e89f5d51b466e5049aaf239dc9b59fa451ed63280aed007d3cf30",
+ "source_sha256": "236e6f10c053e7314276fa625ee70d666fc656c507a06fd405da6dbfcce4eca1",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:45:15",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "opt": null,
+ "time": "2026-12-22 01:22:06",
+ "contributor": "claude-cloud",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 14:03:06"
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:17Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

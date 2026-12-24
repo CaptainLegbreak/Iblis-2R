@@ -2,37 +2,40 @@
  "status": "MATCHED",
  "va": "0x000000014059AA90",
  "target": "sub_000000014059AA90",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsTown_14059AA90"
+ ],
  "functions_verified": [
   "0x000000014059AA90"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0xd",
-  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
- ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "e74eed9ac8ea3cec9874d815e9366d798448473893f33cab82b5d6ca330aa928",
+ "source_sha256": "53950a9980d3ccc629af250a7ec5a95a164651d32b5b92fb5aed23b59994b3af",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 09:12:19",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "opt": null,
+ "time": "2026-12-22 18:47:41",
+ "contributor": "claude",
+ "chat": "2r-m15k",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-fr7q",
+   "chat": "2r-cl07",
    "contributor": "claude",
-   "claimed": "2026-12-13 07:40:46",
-   "released": "2026-12-13 07:41:16",
-   "reason": "thread-safe static type-id counter (static int s = g_141F6C978++): guard reads _Init_thread_epoch via SECREL/TLS index fixed at link time; park per MATCHING_LESSONS Thread-safe statics",
-   "compiles": 1,
-   "distance": 1009,
-   "last_problem": "sub_000000014059AA90: ours is 105 bytes, the original is 96",
+   "claimed": "2026-12-22 10:53:25Z",
+   "released": "2026-12-22 10:59:46Z",
+   "reason": "same branches; block placement of the shared true/false exits differs (301 vs 287)",
+   "compiles": 7,
+   "distance": 1014,
+   "last_problem": "sub_000000014059AA90: ours is 301 bytes, the original is 287",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-13 10:40:38"
+ "verified": "2026-12-22 18:48:25"
 }

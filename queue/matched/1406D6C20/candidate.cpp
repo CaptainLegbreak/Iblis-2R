@@ -1,164 +1,49 @@
-#include <string.h>
+// Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::ByteSize, as protoc wrote it in client_changed_input_method.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "client_changed_input_method.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "client_changed_input_method.ltcg.h"
 
-// A UTF-8 decoder's state between bytes.
-struct Utf8State_140BC9980
-{
-    unsigned int nValue : 24;
-    unsigned int nUnused : 2;
-    unsigned int nIndex : 2;                // continuation bytes read, from 1 once the lead byte is in
-    unsigned int nLeft : 2;                 // continuation bytes to come
-
-    int Fail()
-    {
-        nIndex = 0;
-        nLeft = 0;
-        return 3;
-    }
-};
-
-// Takes one byte: 0 when a character is complete (stored in *pCodePoint), 1 when more bytes are needed, 3 for a
-// byte or a character that isn't valid.
-// 0x0000000140BC9980
-static __declspec(noinline) int sub_0000000140BC9980(unsigned char nByte, unsigned int* pCodePoint, int* pState)
-{
-    Utf8State_140BC9980& tState = *(Utf8State_140BC9980*)pState;
-    switch (tState.nIndex)
-    {
-    case 0:
-        if ((nByte & 0x80) == 0)
-        {
-            tState.nValue = nByte;
-            tState.nLeft = 0;
-        }
-        else if ((nByte & 0xE0) == 0xC0)
-        {
-            if (nByte < 0xC2)
-                return 3;
-            tState.nValue = nByte & 0x1F;
-            tState.nLeft = 1;
-        }
-        else if ((nByte & 0xF0) == 0xE0)
-        {
-            tState.nValue = nByte & 0x0F;
-            tState.nLeft = 2;
-        }
-        else if ((nByte & 0xF8) == 0xF0)
-        {
-            if (nByte >= 0xF5)
-                return 3;
-            tState.nValue = nByte & 0x07;
-            tState.nLeft = 3;
-        }
-        else
-        {
-            return 3;
-        }
-        if (!tState.nLeft)
-        {
-            *pCodePoint = tState.nValue;
-            return 0;
-        }
-        tState.nIndex = 1;
-        return 1;
-    case 1:
-        switch (tState.nLeft)
-        {
-        case 1:
-            if (tState.nValue < 2)
-            {
-            Bad:
-                return tState.Fail();
-            }
-            break;
-        case 2:
-            if (tState.nValue == 0 && nByte < 0xA0)
-                goto Bad;
-            if (tState.nValue == 0xD)
-            {
-                if (nByte < 0xA0)
-                    break;
-                goto Bad;
-            }
-            break;
-        case 3:
-            if (tState.nValue == 0 && nByte < 0x90)
-                goto Bad;
-            if (tState.nValue == 4 && nByte >= 0x90)
-                goto Bad;
-            break;
-        }
-        break;
-    }
-    if (tState.nLeft)
-    {
-        if ((nByte & 0xC0) != 0x80)
-        {
-            return tState.Fail();
-        }
-        tState.nValue = tState.nValue << 6 | nByte & 0x3F;
-        ++tState.nIndex;
-        --tState.nLeft;
-        if (tState.nLeft)
-            return 1;
-    }
-    tState.nIndex = 0;
-    const unsigned int nChar = tState.nValue;
-    if (nChar < 0x110000 && ((nChar & 0xFFFE) == 0xFFFE || nChar >= 0xFDD0 && nChar <= 0xFDEF))
-        return 3;
-    *pCodePoint = nChar;
-    return 0;
-}
-
-struct View_1406D6C20
-{
-    const char* pText;
-    unsigned long long nLength;
-    View_1406D6C20 Sub(unsigned long long n) const { return View_1406D6C20{ pText + n, nLength - n }; }
-    const char* End() const { return pText + nLength; }
-};
-
-// Takes the next UTF-8 character off the text; U+FFFD for a byte that can't be part of one, or at the end.
-__forceinline unsigned int TakeChar_1406D6C20(View_1406D6C20& tText)
-{
-    const char*& pText = tText.pText;
-    const char* p = pText;
-    unsigned int nResult;
-    unsigned int nChar;
-    int nState = 0;
-    bool bFirst = true;
-    while (p != tText.End())
-    {
-        const char* const pByte = p;
-        switch (sub_0000000140BC9980((unsigned char)*p, &nChar, &nState))
-        {
-        case 0:
-            ++p;
-            nResult = nChar;
-            goto Done;
-        case 1:
-            ++p;
-            bFirst = false;
-            break;
-        case 3:
-            ++p;
-            p = !bFirst ? pByte : p;
-            nResult = 0xFFFD;
-            goto Done;
-        }
-    }
-    nResult = 0xFFFD;
-Done:
-    const unsigned long long nTaken = p - pText;
-    tText = tText.Sub(nTaken);
-    return nResult;
-}
-
-// Whether the text starts with a color tag: U+E07E and one of the 39 characters from '0' on.
 // 0x00000001406D6C20
-bool sub_00000001406D6C20(const char* pText)
-{
-    View_1406D6C20 tText = { pText, strlen(pText) };
-    const unsigned int nMark = TakeChar_1406D6C20(tText);
-    const unsigned int nColor = TakeChar_1406D6C20(tText);
-    return nMark == 0xE07E && nColor >= '0' && nColor <= 'V';
+int Blizzard::Telemetry::Fenway::Client::ChangedInputMethod::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const ChangedInputMethod* default_instance = default_instance_;
+    // optional .Blizzard.Telemetry.Fenway.Client.UserData user_data = 1;
+    if (has_user_data()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (user_data_ != NULL ? *user_data_ : *default_instance->user_data_));
+    }
+
+    // optional .Blizzard.Telemetry.Fenway.Client.ChangedInputMethod.InputMethodUsage input_method_usage = 2;
+    if (has_input_method_usage()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (input_method_usage_ != NULL ? *input_method_usage_ : *default_instance->input_method_usage_));
+    }
+
+    // optional .Blizzard.Telemetry.Fenway.Client.GameContext game_context = 3;
+    if (has_game_context()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (game_context_ != NULL ? *game_context_ : *default_instance->game_context_));
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

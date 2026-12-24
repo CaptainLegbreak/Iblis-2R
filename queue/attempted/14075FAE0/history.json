@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:14:51",
+  "released": "2026-12-11 18:16:48",
+  "reason": "D2R rewrite (932 B, __chkstk frame): validates the format (\"Bad message: format string is '%s'\" via sub_14005FAE0), timestamps with the g_141C2D868 clock, builds the line with sub_140B4BB80/sub_140B4E020 and memcpy, writes through sub_140760970/sub_140760A90 under a lock; not the 1.14d body",
+  "compiles": 1,
+  "distance": 1929,
+  "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932",
+  "best": true
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-13 08:07:54",
+  "released": "2026-12-13 08:08:49",
+  "reason": "recompiled the previous best only (no new progress this pass); see the earlier note in ATTEMPTS.md for what blocks it",
+  "compiles": 1,
+  "distance": 1929,
+  "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932"
+ },
+ {
+  "chat": "2r-big1",
+  "contributor": "claude",
+  "claimed": "2026-12-21 09:51:56Z",
+  "released": "2026-12-21 10:04:44Z",
+  "reason": "codex draft does not match the rewritten D2R body and compile-fails; full disassembly rebuild needed; see NOTES.md",
+  "compiles": 2,
+  "distance": 1929,
+  "last_problem": "LOGMANAGER_WriteLogV: ours is 3 bytes, the original is 932"
+ }
+]

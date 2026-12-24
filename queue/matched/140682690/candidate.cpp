@@ -1,139 +1,96 @@
-#include "D2R/Allocator.h"
-
-unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash);   // 0x00000001400649B0
-struct Buffer_1406577E0;
-void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-struct IAllocator_00000001415B6610;
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-
-struct Event_140682690
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    unsigned long long nManager;
-    unsigned long long nEvent;
-    void* pData;
-    bool bFlag;
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-struct Manager_140682690
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Send(Event_140682690* pMessage);
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-struct UI;
-extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
-
-inline unsigned long long HashName(const char* pName)
+enum AnyOperation_1404D9D30
 {
-    return sub_00000001400649B0(pName + 1, (0xCBF29CE484222325ull ^ (unsigned char)*pName) * 0x100000001B3ull);
-}
-
-inline void Send(Event_140682690* pMessage)
-{
-    auto pReceiver = reinterpret_cast<Manager_140682690*>(g_0000000141EF6910);
-    if (pReceiver)
-        pReceiver->Send(pMessage);
-    if (pMessage->pData)
-        reinterpret_cast<IAllocator*>((char*)&g_0000000141A87F18)->Free(pMessage->pData);
-}
-
-struct EnumType_000000014014D5A0
-{
-    void* pVtbl;                                // 0x00
-    void* p08;                                  // 0x08
-    EnumType_000000014014D5A0* pBase;           // 0x10
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
 };
-EnumType_000000014014D5A0* sub_000000014067EB70();   // 0x000000014067EB70
 
-struct Widget
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Update();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual EnumType_000000014014D5A0* GetType();
-    char unk0x08[0x48];
-    bool active;                          // 0x50
-    char unk0x51[7];
-    Widget** begin;                    // 0x58
-    unsigned long long count;           // 0x60
-};
-Widget* sub_000000014068FC60(UI*, const char*);   // 0x000000014068FC60
-struct D2Object140D33A80Strc;
-struct Entry_0000000140667550;
-struct Object_0000000140667550;
-Entry_0000000140667550* UI_FindDescendantByName(Object_0000000140667550* pObject, const char* szName);   // 0x0000000140667550
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
 
-inline Widget* AsList(Widget* pWidget)
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
 {
-    if (pWidget)
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
     {
-        EnumType_000000014014D5A0* pWanted = sub_000000014067EB70();
-        for (EnumType_000000014014D5A0* pType = pWidget->GetType(); pType; pType = pType->pBase)
-        {
-            if (pType == pWanted)
-                return pWidget;
-        }
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
     }
-    pWidget = nullptr;
-    return pWidget;
-}
-
-struct ImePanel_140682690 : Widget
-{
-    char unk0x68[0xa20 - 0x68];
-    bool bActive;                           // 0xa20
-    char unk0xa21[0xa44 - 0xa21];
-    bool bComposing;                        // 0xa44
-    char unk0xa45[0xc44 - 0xa45];
-    bool bReading;                          // 0xc44
-    char unk0xc45[0x1042 - 0xc45];
-    bool bCandidates;                       // 0x1042
-    char unk0x1043[0x1280 - 0x1043];
-    Widget* pCandidateList;                 // 0x1280
 };
 
-// When the input method is active, clears its composition state, opens the candidate list panel and caches its list,
-// then refreshes every visible child.
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140682690
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_1406887A0;
+const void* sub_00000001406887A0(const Any_1406887A0* pAny);   // 0x00000001406887A0
+struct MetaAny_1406886A0;
+bool sub_00000001406886A0(MetaAny_1406886A0* pAny);   // 0x00000001406886A0
+struct Any_140686970;
+const void* sub_0000000140686970(const Any_140686970* pAny);   // 0x0000000140686970
+
+// A two-float vector with a member-wise assignment.
+struct Vector2
+{
+    float x, y;
+
+    Vector2& operator=(const Vector2& other)
+    {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+
+// The class as this setter sees it: the member at 0x100.
+struct Class_140682690
+{
+    char aUnknown00[0x100];
+    Vector2 tMember;
+};
+
 // 0x0000000140682690
-void sub_0000000140682690(ImePanel_140682690* pPanel)
+bool sub_0000000140682690(MetaHandle_140682690 tInstance, MetaAny_1404D9D30 tValue)
 {
-    if (pPanel->bActive)
+    Class_140682690* pClass = (Class_140682690*)sub_00000001406887A0(reinterpret_cast<const Any_1406887A0*>(&tInstance.tAny));
+    if (pClass && sub_00000001406886A0(reinterpret_cast<MetaAny_1406886A0*>(&tValue)))
     {
-        pPanel->bComposing = false;
-        pPanel->bReading = false;
-        pPanel->bCandidates = false;
-        auto nAction = HashName("OpenPanel");
-        auto nTarget = HashName("PanelManager");
-        Event_140682690 tEvent;
-        tEvent.pData = nullptr;
-        tEvent.bFlag = true;
-        tEvent.nManager = nTarget;
-        tEvent.nEvent = nAction;
-        sub_00000001406577E0(reinterpret_cast<Buffer_1406577E0*>(&tEvent), "CandidateListPanel", sizeof("CandidateListPanel"));
-        tEvent.bFlag = true;
-        Send(&tEvent);
-        if (g_0000000141EF6910)
-        {
-            Widget* pList = sub_000000014068FC60(g_0000000141EF6910, "CandidateListPanel");
-            if (pList)
-                pPanel->pCandidateList = AsList((Widget*)((void*)UI_FindDescendantByName((Object_0000000140667550*)((D2Object140D33A80Strc*)pList), "IMECandidateList")));
-        }
+        const Vector2 tCast = *static_cast<const Vector2*>(sub_0000000140686970(reinterpret_cast<const Any_140686970*>(&tValue)));
+        pClass->tMember = tCast;
+        return true;
     }
-    Widget** ppEnd = pPanel->begin + pPanel->count;
-    for (Widget** ppChild = pPanel->begin; ppChild != ppEnd; ++ppChild)
-    {
-        if ((*ppChild)->active)
-            (*ppChild)->Update();
-    }
+    return false;
 }

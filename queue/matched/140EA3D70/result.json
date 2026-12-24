@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EA3D70",
+ "target": "sub_0000000140EA3D70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ImagePlane_140EA3D70::GetRows, ImageFormatPlane_140EA3D70::GetRows"
+ ],
+ "functions_verified": [
+  "0x0000000140EA3D70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "05881c747d05a3423fd378a379f492e4ac8efe2cefeabf03830aa7987ad92922",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:37:33",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06"
+}

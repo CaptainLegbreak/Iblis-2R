@@ -2,36 +2,21 @@
  "status": "MATCHED",
  "va": "0x0000000141526720",
  "target": "sub_0000000141526720",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, InlineString16::InlineString16, Object_0000000141526720::Object_0000000141526720"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000141526720"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "71ce226c7c01c0061d71194456031698dc977e5f22ea39987cf37691965c1df5",
+ "source_sha256": "df8f3724ee3aad1c5de8ac4e10f6ce90d3afc00104b376858b48ae89ef0fcb15",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 13:46:43",
+ "time": "2026-12-12 22:28:14",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
+ "chat": "2r-lym7",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-16 00:11:02",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:53:15Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-13 00:58:41"
 }

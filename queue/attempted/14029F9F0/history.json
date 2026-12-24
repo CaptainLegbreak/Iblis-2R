@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:01:03Z",
+  "released": "2026-12-23 22:13:09Z",
+  "reason": "DIFF 6 bytes (588): combined_ds1.bin load request; only the register save slots are one home slot higher than the image's; see NOTES",
+  "compiles": 8,
+  "distance": 6,
+  "last_problem": "sub_000000014029F9F0: 6 byte(s) differ, first at +0x6: ours 20 55 49 8d ab d8 fe ff / original 18 55 49 8d ab d8 fe ff",
+  "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 05:07:36",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but IncrefNz() has a _ReadWriteBarrier() that ends up in the target. If it stands for an atomic load, load the count itself through its volatile field, the one the lock cmpxchg works on (`long n = nUses;`), and submit again once that is equal",
+  "reason": "verifier (claude) sent it back: the bytes match, but IncrefNz() has a _ReadWriteBarrier() that ends up in the target. If it stands for an atomic load, load the count itself through its volatile field, the one the lock cmpxchg works on (`long n = nUses;`), and submit again once that is equal"
+ }
+]

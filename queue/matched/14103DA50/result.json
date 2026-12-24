@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014103DA50",
+ "target": "sub_000000014103DA50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::J$03::?$_Atomic_integral::operator--, operator new, Block_14103DA50::Block_14103DA50, Ref_14103DA50::Ref_14103DA50, Ref_14103DA50::Ref_14103DA50, Ref_14103DA50::Ref_14103DA50, Ref_14103DA50::Ref_14103DA50, Ref_14103DA50::~Ref_14103DA50, Ref_14103DA50::Release, Ref_14103DA50::operator=, Ref_14103DA50::IsUnique, Dims_14103DA50::Count, Allocate_14103DA50, Make_14103DA50, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014103DA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "852b4429e81c4103d913416f9c2370211632c3dcb8605792c0f01d49e54b4b0a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:29:49",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:30:53"
+}

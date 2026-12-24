@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AE720",
+ "target": "sub_00000001412AE720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Map_1412AE720::Map_1412AE720, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Object_141393BB0_1412AE720::Object_141393BB0_1412AE720, Array_1412AE720::Array_1412AE720, Table_1412AE720::Table_1412AE720, First_1412AE720::First_1412AE720, Second_1412AE720::Second_1412AE720, Pointer_1412AE720::Pointer_1412AE720, Tail_1412AE720::Tail_1412AE720, State_1412AE720::State_1412AE720, State_1412AE720::~State_1412AE720, Counts_1412AE720::Counts_1412AE720, BlockBase_1412AE720::BlockBase_1412AE720, StateBlock_1412AE720::StateBlock_1412AE720"
+ ],
+ "functions_verified": [
+  "0x00000001412AE720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9ad2f49994b7009d3ab24a500b7a79c431102068c710f8d9ff49dbdb0c318ec7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:49:33",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

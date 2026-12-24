@@ -1,32 +1,33 @@
-// bgs::protocol::channel::v2::ChannelSlot::New, as protoc wrote it in channel_types.pb.cc
+// bgs::protocol::block_list::v1::client::SubscribeResponse::ByteSize, as protoc wrote it in block_list_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/block_list_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
-
-IBLIS_SHCTOR void bgs::protocol::channel::v2::ChannelSlot::SharedCtor() {
-  _cached_size_ = 0;
-  reserved_ = false;
-  rejoin_ = false;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::channel::v2::ChannelSlot::ChannelSlot()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.ChannelSlot)
-}
-
-IBLIS_SHDTOR void bgs::protocol::channel::v2::ChannelSlot::SharedDtor() {
-  if (this != default_instance_) {
-  }
-}
-
-IBLIS_DTOR bgs::protocol::channel::v2::ChannelSlot::~ChannelSlot() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.ChannelSlot)
-  SharedDtor();
-}
+#include "bgs/low/pb/client/api/client/v1/block_list_service.ltcg.h"
 
 // 0x00000001411A8470
-bgs::protocol::channel::v2::ChannelSlot* bgs::protocol::channel::v2::ChannelSlot::New() const {
-  return new ChannelSlot;
+int bgs::protocol::block_list::v1::client::SubscribeResponse::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // optional .bgs.protocol.block_list.v1.client.BlockListState state = 1;
+    if (has_state()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          this->state());
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }

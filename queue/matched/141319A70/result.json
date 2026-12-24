@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141319A70",
+ "target": "sub_0000000141319A70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_141319A70::AddUse, RefCount_141319A70::Release, SocketRef_141319A70::SocketRef_141319A70, SocketRef_141319A70::~SocketRef_141319A70, Pair_141319A70::~Pair_141319A70, Node_141319A70::~Node_141319A70, ??_GNode_141319A70@@QEAAPEAXI@Z, Iterator_141319A70::operator++, Iterator_141319A70::SkipEmpty, ExpiryCheck_14131A620::operator(), Map_141319A70::Begin, Map_141319A70::End, Map_141319A70::Erase"
+ ],
+ "functions_verified": [
+  "0x0000000141319A70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84a9801e25f55009e9843016a3669655f70689f98c3d7cc9051f0222b7b1f52c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 15:15:09",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

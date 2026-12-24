@@ -3,7 +3,7 @@
  "va": "0x00000001411FB1C0",
  "target": "sub_00000001411FB1C0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411FB1C0::Object_1411FB1C0, operator new"
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_140CE8660::Object_140CE8660, operator new"
  ],
  "functions_verified": [
   "0x00000001411FB1C0"
@@ -12,33 +12,21 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "764cf8868b6891f0a2e5ce53857dcade4459c270984ed6da76df2655d73d2734",
+ "source_sha256": "eab202235e3bf5bbdbf4730150959c87bc0c2d00f42a93430cb67f2716f5d915",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 16:30:17",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
- "attempts": 2,
- "history": [
-  {
-   "chat": "2r-s48u",
-   "contributor": "claude-cloud-l2",
-   "claimed": "2026-12-13 10:53:12",
-   "released": "2026-12-13 10:53:49",
-   "reason": "alloc-and-construct null-return family: 98/102, only the null return differs; see NOTES.md",
-   "compiles": 1,
-   "distance": 1004,
-   "last_problem": "sub_00000001411FB1C0: ours is 98 bytes, the original is 102",
-   "best": true
-  }
- ],
+ "time": "2026-12-13 23:31:34",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 16:44:36",
+ "verified": "2026-12-15 23:33:46",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:13:17Z",
+   "verified": "2026-12-22T13:16:16Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

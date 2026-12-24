@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:10:08",
+  "released": "2026-12-12 22:14:22",
+  "reason": "state==1||state==3 kept as two compares in the original; every source form folds them into one lea/test",
+  "compiles": 9,
+  "distance": 47,
+  "last_problem": "sub_00000001404A2250: ours ends after 40 bytes, but the original continues (next byte 01)",
+  "best": true
+ },
+ {
+  "chat": "2r-t05a",
+  "contributor": "claude",
+  "claimed": "2026-12-16 13:51:48",
+  "released": "2026-12-16 14:05:34",
+  "reason": "IsConnected() || (nState==3 && !pResult) gives 52/53 B with dead cmp 3, but folds 1||3 to lea/test and swaps cmp 2 jne/ret; see NOTES.md",
+  "compiles": 26,
+  "distance": 48,
+  "last_problem": "sub_00000001404A2250: ours ends after 40 bytes, but the original continues (next byte 01)"
+ }
+]

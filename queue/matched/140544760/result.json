@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140544760",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Visit_140544760::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UX0_140544760@@@2@$$CBUC0_140544760@@UC1_140544760@@$$CBUC2_140544760@@$$CBUC3_140544760@@$$CBUC4_140544760@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::begin, UC1_140544760::?$vector::operator[], get, entt::W4entity::?$basic_storage::get, UC0_140544760::?$vector::operator[], get_as_tuple, forward_as_tuple, get, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, UC2_140544760::?$vector::operator[], get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, UC3_140544760::?$vector::operator[], get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, UC4_140544760::?$vector::operator[], get_as_tuple, forward_as_tuple, UC1_140544760::?$storage_iterator::?$storage_iterator, UC1_140544760::?$storage_iterator::operator++, UC1_140544760::?$storage_iterator::operator->, UC1_140544760::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, get, get, get, invoke, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEBUC0_140544760, forward, ?0AEAUC1_140544760, forward, ?0AEBUC2_140544760, forward, ?0AEBUC3_140544760, forward, ?0AEBUC4_140544760, forward, forward, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, get, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEBUC0_140544760, ?0AEAUC1_140544760, ?0AEBUC2_140544760, ?0AEBUC3_140544760, ?0AEBUC4_140544760, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140544760"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x217",
+   "callee": "0x00000001404FF6B0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x20e",
+   "callee": "0x00000001404FF6B0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5819d1a8a2574010aad4dc6dfcb2ce394807fab86b0e56e57bfd9253b7a8b19e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:03:07",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

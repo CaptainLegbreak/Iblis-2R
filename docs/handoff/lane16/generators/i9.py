@@ -11,13 +11,13 @@ def e3():
         for h in(1,3): yield k+str(h),cast(s,h)
         yield k+'0',s.replace('++nRefs;','nRefs++;')
 def d8():
-    s=open('/root/s/tx/1410D8860.cpp').read()
+    s=open('/root/s/tx/141054590.cpp').read()
     s=s.replace('extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);\nextern "C" long _InterlockedIncrement(long volatile* pAddend);\n#pragma intrinsic(_InterlockedExchangeAdd)\n#pragma intrinsic(_InterlockedIncrement)\n','#include <atomic>\n')
     a=s
     for std in(0,1):
       for inc in('++*(std::atomic<int>*)&tRef.p->nRefs;','(*(std::atomic<int>*)&tRef.p->nRefs)++;'):
         t=s.replace('_InterlockedIncrement(&tRef.p->nRefs);',inc).replace('_InterlockedExchangeAdd(&pShared->nRefs, -1) == 1','(*(std::atomic<int>*)&pShared->nRefs)-- == 1')
         if std: t='// iblis: std:c++17\n'+t
-        t2=t.replace('    Tag_1410D8860 tTag;\n','').replace('&tRef, tTag, pArg5','&tRef, pArg5').replace('const Tag_1410D8860& tTag, ','')
+        t2=t.replace('    Tag_141054590 tTag;\n','').replace('&tRef, tTag, pArg5','&tRef, pArg5').replace('const Tag_141054590& tTag, ','')
         yield '%d%d'%(std,inc[0]=='('),t
         yield '%d%dn'%(std,inc[0]=='('),t2

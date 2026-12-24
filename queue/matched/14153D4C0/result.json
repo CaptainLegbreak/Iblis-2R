@@ -2,26 +2,36 @@
  "status": "MATCHED",
  "va": "0x000000014153D4C0",
  "target": "sub_000000014153D4C0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_000000014153D4C0::Guard::~Guard"
+ ],
  "functions_verified": [
   "0x000000014153D4C0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "12d9c1c69bca5618598665d6491a94fce5d81bb565f57ac6a7cd8ae1117a60fb",
+ "source_sha256": "c464df6461b2467debd8d31137ddd3919ce71d34f31730751b33aacd33f85bea",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 01:01:10",
- "contributor": "claude",
- "chat": "2r-twin2",
+ "time": "2026-12-18 22:14:03",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb07",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 01:04:13"
+ "verified": "2026-12-19 02:00:22",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

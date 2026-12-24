@@ -3,49 +3,88 @@
  "va": "0x00000001411CD1B0",
  "target": "Message_1411CD1B0::Serialize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Metadata_1411CD1B0::HasFields, WriteVarint32ToArray, WriteTagToArray"
+  "bodies not compared (no marker and not used by the target): Metadata_1411CD1B0::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteMessageToArray, Message_1411CD1B0::HasBit, Message_1411CD1B0::sub2"
  ],
  "functions_verified": [
-  "0x0000000140719C70",
-  "0x0000000140A6B9B0",
+  "0x00000001409F1CA0",
   "0x00000001411CD1B0"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x26",
+   "callee": "0x00000001411CD9C0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 1",
+   "bytes": "b901000000"
+  }
+ ],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "ae68ceb108c94fba249007fcbbcb6edb0a45340e0ccf92fca4908da6021dbab1",
+ "source_sha256": "e915a88cd10268db3560146f6b41537fc9d164bfb13bd66c0492cc0fc80d1c85",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 14:27:57",
+ "time": "2026-12-20 19:24:58",
  "contributor": "claude",
- "chat": "2r-m2s1",
+ "chat": "2r-mm21",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-ri6x",
+   "chat": "2r-m2sg",
    "contributor": "claude",
-   "claimed": "2026-12-12 23:41:35",
-   "released": "2026-12-12 23:44:51",
-   "reason": "original keeps this in volatile r10 across the field-writer call (cross-module register knowledge)",
-   "compiles": 1,
-   "distance": 1001,
-   "last_problem": "Message_1411CD1B0::sub_00000001411CD1B0: ours is 73 bytes, the original is 72",
+   "claimed": "2026-12-16 15:12:18",
+   "released": "2026-12-16 15:16:17",
+   "reason": "blocked on LTCG dropped arg: callee 0x1411CD9C0 never reads rcx and none of its 3 call sites sets it; EQUAL with a manual dropped [0] entry added in memory, otherwise only our mov ecx,1 differs. Owner: add 0x1411CD9C0 dropped [0] to build/ltcg_dropped_args.json",
+   "compiles": 4,
+   "distance": 0,
+   "last_problem": "Message_1411CD1B0::Serialize: ours is 170 bytes, the original is 165",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 23:21:45",
+ "verified": "2026-12-20 21:09:05",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-20T00:03:44Z",
+   "verified": "2026-12-22T21:40:55Z",
    "verifier": "claude",
    "what": [
-    "protobuf name: Message_1411CD1B0::Serialize -> SerializeWithCachedSizesToArray"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous4.cpp"
   }
  ]
 }

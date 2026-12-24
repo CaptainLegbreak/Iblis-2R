@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 20:30:00",
+  "released": "2026-12-18 20:34:05",
+  "reason": "Full primary curving ring;8bounded probes769/native776 with multiple NV/frame/seed/array roles; no seven-byte nearhit. Current unconditional loop/mode3; new source mechanism needed.",
+  "compiles": 8,
+  "distance": 1005,
+  "last_problem": "sub_00000001403FEC40: ours is 769 bytes, the original is 776",
+  "best": true
+ }
+]

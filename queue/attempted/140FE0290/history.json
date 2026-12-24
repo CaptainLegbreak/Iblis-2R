@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:46:08Z",
+  "released": "2026-12-21 05:55:44Z",
+  "reason": "inner loop not unrolled + GS-protected stack temporary in the original; ours unrolls with no cookie (see NOTES.md)",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_0000000140FE0290: ours is 412 bytes, the original is 286",
+  "best": true
+ }
+]

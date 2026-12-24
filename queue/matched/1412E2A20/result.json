@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E2A20",
+ "target": "Map_1412E2A20::sub_00000001412E2A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1412E2A20::Iterator_1412E2A20, <lambda_4b89e04631073316a00ffff1b005ef16>::operator(), <lambda_4b89e04631073316a00ffff1b005ef16>::<lambda_4b89e04631073316a00ffff1b005ef16>"
+ ],
+ "functions_verified": [
+  "0x00000001412E2A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1077f25dae095148d0310a2310ee8aac81a20c8a366168075886b5442b14899e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:51:28",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 02:24:33",
+   "released": "2026-12-17 02:27:15",
+   "reason": "164 vs 169: sibling of 0x1404A44E0 (key by value, map at +0x18); empty path in the original zeroes rcx and copies end into r8, and buckets/count/index sit in r10/r9/r11 (ours r11/r10/r9)",
+   "compiles": 10,
+   "distance": 163,
+   "last_problem": "Map_1412E2A20::sub_00000001412E2A20: ours ends after 164 bytes, but the original continues (next byte 10)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:53:01"
+}

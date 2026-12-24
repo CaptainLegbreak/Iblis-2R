@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:56:36",
+  "released": "2026-12-16 23:59:50",
+  "reason": "blocked on actual full BCBEF0 transform body: native retains R10/output and noGS, opaque176vs159; full verified99BB90 restoresR9",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_0000000140867C80: ours is 176 bytes, the original is 159",
+  "best": true
+ }
+]

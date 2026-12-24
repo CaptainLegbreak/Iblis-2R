@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014135CB40",
+ "target": "sub_000000014135CB40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_14135CB40::LiteString_14135CB40, Message_14135CB40::Message_14135CB40, Message_14135CB40::SharedCtor, Message_14135CB40::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014135CB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2cadf87f4226870c37f467c04c4ff30c467a7826579cf233c6ed139a5425f301",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:07:12",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-15 23:58:47",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 from atom import w,W
-v='1410F0E70'; s=open(f'{W}{v}/a1.cpp').read()
+v='14106CB90'; s=open(f'{W}{v}/a1.cpp').read()
 def rep(s,a,b,c=1):
     assert a in s,a[:80]
     return s.replace(a,b)

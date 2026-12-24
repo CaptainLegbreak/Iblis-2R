@@ -6,7 +6,7 @@ pe=common.Image('/home/claude/image/d2r95032.pe'); md=capstone.Cs(capstone.CS_AR
 F=common.functions(); R=[]
 for k,f in F.items():
     a=int(k,16)
-    if not 0x140EB0E20<=a<0x140ED5F90: continue
+    if not 0x140E2CB50<=a<0x140E51CC0: continue
     v='%X'%a; st='M' if os.path.exists(f'queue/matched/{v}') or os.path.exists(f'queue/submitted/{v}') else 'A' if os.path.exists(f'queue/attempted/{v}') else 'U' if os.path.exists(f'queue/untried/{v}.json') else '-'
     if os.path.exists(f'queue/claimed/{v}.json'): st='C'
     I=list(md.disasm(pe.read(a-0x140000000,f['size']),a)); ops=[i.mnemonic for i in I]

@@ -1,40 +1,16 @@
-extern "C" unsigned long long strlen(const char* pString);
-
-// FNV-1a over a string, one character a step (the compiler folds the first step into the seed at each call).
-// 0x00000001400649B0
-inline unsigned long long sub_00000001400649B0(const char* pString, unsigned long long nHash)
-{
-    return *pString ? sub_00000001400649B0(pString + 1, (nHash ^ (unsigned char)*pString) * 0x100000001B3ull) : nHash;
-}
-
-inline unsigned long long HashName(const char* pName)
-{
-    return sub_00000001400649B0(pName, 0xCBF29CE484222325ull);
-}
-
-struct Buffer_1406577E0;
-void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
-
-// A UI message: its target and action names' hashes and a copied payload.
-struct Message_140690FC0
-{
-    unsigned long long nAction;     // 0x00
-    unsigned long long nTarget;     // 0x08
-    void* pData;                    // 0x10
-    bool bFlag;                     // 0x18
-};
-
-struct UI
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void Slot1();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Post(Message_140690FC0* pMessage);
+    virtual void Free(void* pMemory);
 };
-extern UI* g_0000000141EF6910;   // 0x0000000141EF6910
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct Allocator_140690FC0
+void sub_0000000140063C80(void*, int);   // 0x0000000140063C80
+// iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
+struct IAllocator_0000000141527E90
 {
     virtual void Slot0();
     virtual void Slot1();
@@ -42,35 +18,123 @@ struct Allocator_140690FC0
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-// the allocator, declared opaque so its virtual call is not devirtualized (as 0x1406577E0)
-struct IAllocator_00000001415B6610;
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
 
-struct Widget_140656180;
-struct Manager_140656180;
-struct Widget;
-Widget* sub_0000000140657640();   // 0x0000000140657640
-void sub_0000000140692720(Widget* owner,const char* text);   // 0x0000000140692720
+struct Owner_140186870;
+void sub_0000000140186700(Owner_140186870* pObject);   // 0x0000000140186700
 
-// Asks the panel manager to open the blocking panel, then hands the widget to the manager when there is one.
-// 0x0000000140656180
-void sub_0000000140656180(Widget_140656180* pWidget)
+extern void* g_0000000141659AE8[];   // 0x0000000141659AE8
+extern void* g_00000001416580B0[];   // 0x00000001416580B0
+struct Widget_1406569E0;
+extern Widget_1406569E0* g_0000000141E07B48;   // 0x0000000141E07B48
+void sub_00000001401865C0(void* pObject);   // 0x00000001401865C0
+
+// An inline-buffer string member.
+struct SmallString_140656180
 {
+    char* pData;
+    unsigned long long nSize;
+    long long nCapacity;                    // negative: inline storage
+    char aInline[16];
+
+    ~SmallString_140656180()
     {
-        Message_140690FC0 tMessage;
-        unsigned long long nTarget = HashName("OpenPanel");
-        unsigned long long nAction = HashName("PanelManager");
-        tMessage.pData = nullptr;
-        tMessage.bFlag = true;
-        tMessage.nAction = nAction;
-        tMessage.nTarget = nTarget;
-        sub_00000001406577E0((Buffer_1406577E0*)&tMessage, "BlockingPanel", sizeof("BlockingPanel"));
-        tMessage.bFlag = true;
-        if (g_0000000141EF6910)
-            g_0000000141EF6910->Post(&tMessage);
-        if (tMessage.pData)
-            reinterpret_cast<Allocator_140690FC0*>((char*)&g_0000000141A87F18)->Free(tMessage.pData);
+        if (nCapacity >= 0)
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
     }
-    if (Manager_140656180* pManager = ((Manager_140656180*)sub_0000000140657640()))
-        sub_0000000140692720((Widget*)pManager, (const char*)pWidget);
+};
+
+struct sub_000000014005CC00_Handle;
+void sub_000000014005CC00(sub_000000014005CC00_Handle* pThis);   // 0x000000014005CC00
+void sub_00000001405F4490(char* pThis);   // 0x00000001405F4490
+// iblis: differs called as a destructor here, with only the object (the other units disagree on its parameters too)
+
+// A 0x28-byte member with an out-of-line destructor.
+struct Entry_140656180
+{
+    char aData[0x28];
+    ~Entry_140656180() { sub_000000014005CC00(reinterpret_cast<sub_000000014005CC00_Handle*>(this)); }
+};
+
+struct Tail_140656180
+{
+    char aData[0x30];
+    ~Tail_140656180() { sub_00000001405F4490(aData); }
+};
+
+struct Base_140656180
+{
+    const void* pVtbl;                      // 0x00
+    char unk008[0xA88 - 0x8];
+
+    ~Base_140656180()
+    {
+        sub_0000000140186700(reinterpret_cast<Owner_140186870*>(this));
+    }
+};
+
+// A 0x140-byte part with an out-of-line destructor.
+struct Part_140656180
+{
+    char aData[0x140];
+    ~Part_140656180() { sub_00000001401865C0(this); }
+};
+
+struct Panel_140656180 : Part_140656180
+{
+    Part_140656180 tFirst;                  // +0x140
+    Part_140656180 tSecond;                 // +0x280
+
+    ~Panel_140656180()
+    {
+        *reinterpret_cast<void**>(this) = g_00000001416580B0;
+    }
+};
+
+// A buffer from the global allocator, freed if set.
+struct Buffer_140656180
+{
+    void* pData;
+    ~Buffer_140656180()
+    {
+        if (pData)
+            (&g_0000000141998D18)->Free(pData);
+    }
+};
+
+struct Object_140656180 : Base_140656180
+{
+    Panel_140656180 tPanel;                 // 0xA88
+    char unkE48[0xE70 - 0xE48];
+    Buffer_140656180 tBuffer;               // 0xE70
+    char unkE78[0xE80 - 0xE78];
+    Entry_140656180 aEntries[250];          // 0xE80
+    char unk3590[0x35A0 - 0x3590];
+    SmallString_140656180 tName;            // 0x35A0
+
+    ~Object_140656180()
+    {
+        pVtbl = g_0000000141659AE8;
+        if (((void*)g_0000000141E07B48) == this)
+            g_0000000141E07B48 = (Widget_1406569E0*)nullptr;
+    }
+};
+
+// Deleting destructor: clears the current-object global if it is this one, destroys the members and the base,
+// then frees the object if asked.
+// 0x0000000140656180
+Object_140656180* sub_0000000140656180(Object_140656180* pThis, unsigned int nFlags)
+{
+    pThis->~Object_140656180();
+    if (nFlags & 1)
+    {
+        if (!(nFlags & 4))
+            (&g_0000000141998D18)->Free(pThis);
+        else
+            sub_0000000140063C80(pThis, 0x35C8);
+    }
+    return pThis;
 }

@@ -1,13 +1,13 @@
 # setter.py VA trycast_va member_off member_type  -> work/VA/candidate.cpp (EnTT meta_setter<Type, &Type::member>)
 import sys
 va,tc,off,mtype=sys.argv[1],sys.argv[2].upper(),int(sys.argv[3],16),sys.argv[4]
-anyt=sys.argv[5] if len(sys.argv)>5 else 'Any_1405A46B0'
-allow=sys.argv[6].upper() if len(sys.argv)>6 else '140548580'
-allowt=sys.argv[7] if len(sys.argv)>7 else 'MetaAny_140548580'
-cast=sys.argv[8].upper() if len(sys.argv)>8 else '140548CE0'
-castt=sys.argv[9] if len(sys.argv)>9 else 'Any_140548CE0'
+anyt=sys.argv[5] if len(sys.argv)>5 else 'Any_140535D80'
+allow=sys.argv[6].upper() if len(sys.argv)>6 else '1404D9D30'
+allowt=sys.argv[7] if len(sys.argv)>7 else 'MetaAny_1404D9D30'
+cast=sys.argv[8].upper() if len(sys.argv)>8 else '1404DA490'
+castt=sys.argv[9] if len(sys.argv)>9 else 'Any_1404DA490'
 pad=('    char aUnknown00[%#x];\n'%off) if off else ''
-allowdecl='' if allowt=='MetaAny_140548580' else 'struct %s;\n'%allowt
+allowdecl='' if allowt=='MetaAny_1404D9D30' else 'struct %s;\n'%allowt
 pre=''
 if mtype=='Value16':
     pre='// A 16-byte value copied whole.\nstruct Value16\n{\n    float aValues[4];\n};\n\n'
@@ -28,47 +28,47 @@ if mtype in ('long long','double') and off % 8:
 src=f'''// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
 // store the value's cast into the member. Both arguments are taken by value and destroyed here.
 // iblis: std:c++17
-struct StringView_140548580
+struct StringView_1404D9D30
 {{
     const char* szData;
     unsigned long long nLength;
 }};
-struct TypeInfo_140548580
+struct TypeInfo_1404D9D30
 {{
     unsigned int nIndex;            // 0x00
     unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
+    StringView_1404D9D30 tName;     // 0x08
 }};
 
-struct MetaAny_140548580;
+struct MetaAny_1404D9D30;
 
 // The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
+struct TypeNode_1404D9D30
 {{
-    TypeInfo_140548580 tInfo;       // 0x00
+    TypeInfo_1404D9D30 tInfo;       // 0x00
     void* apUnk18[15];
     void (*pfnDtor)(void* pInstance);   // 0x90
 }};
 
-enum AnyOperation_140548580
+enum AnyOperation_1404D9D30
 {{
     ANY_OP_DESTROY = 2,
     ANY_OP_REF = 4,
     ANY_OP_GET = 5,
 }};
 
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
 
 // meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
+struct MetaAny_1404D9D30
 {{
-    AnyVtable_140548580 pfnVtable;  // 0x00
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
     void* pStorage08;               // 0x08
     void* pStorage10;               // 0x10
     void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
+    TypeNode_1404D9D30* pNode;      // 0x20
 
-    __forceinline ~MetaAny_140548580()
+    __forceinline ~MetaAny_1404D9D30()
     {{
         if (pNode && pNode->pfnDtor)
             pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
@@ -79,7 +79,7 @@ struct MetaAny_140548580
 // meta_handle: a meta_any that refers to the instance.
 struct MetaHandle_{va}
 {{
-    MetaAny_140548580 tAny;
+    MetaAny_1404D9D30 tAny;
 }};
 
 struct {anyt};
@@ -95,7 +95,7 @@ const void* sub_0000000{cast}(const {castt}* pAny);   // 0x0000000{cast}
 }};
 {packoff}
 // 0x0000000{va}
-bool sub_0000000{va}(MetaHandle_{va} tInstance, MetaAny_140548580 tValue)
+bool sub_0000000{va}(MetaHandle_{va} tInstance, MetaAny_1404D9D30 tValue)
 {{
     Class_{va}* pClass = (Class_{va}*)sub_0000000{tc}(reinterpret_cast<const {anyt}*>(&tInstance.tAny));
     if (pClass && sub_0000000{allow}(reinterpret_cast<{allowt}*>(&tValue)))

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:09:03Z",
+  "released": "2026-12-24 02:47:38Z",
+  "reason": "All instructions right; saved registers and the store order of the setup block differ. Original: zero r12, pTaken r13, pGiven r15. Same shape as 0x1402F1F70 (gotos, nResult, undo labels that fall through). noalias on the three callees changes nothing.",
+  "compiles": 21,
+  "distance": 1027,
+  "last_problem": "sub_00000001402F1CD0: ours is 684 bytes, the original is 657",
+  "best": true
+ }
+]

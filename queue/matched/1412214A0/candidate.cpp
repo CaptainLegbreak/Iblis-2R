@@ -1,46 +1,23 @@
-// bgs::protocol::presence::v1::SubscribeResult::New, as protoc wrote it in presence_service.pb.cc
+// bgs::protocol::InvitationParams::GetMetadata, as protoc wrote it in invitation_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "bgs/low/pb/client/presence_service.pb.h"
+#include "bgs/low/pb/client/invitation_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace presence {
-namespace v1 {
-// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static SubscribeResult* SubscribeResult_default_instance_;   // 0x0000000141E0FF88
-}  // namespace v1
-}  // namespace presence
+extern const ::google::protobuf::Descriptor* InvitationParams_descriptor_;   // 0x0000000141E78A68
+extern const ::google::protobuf::internal::GeneratedMessageReflection* InvitationParams_reflection_;   // 0x0000000141E78A70
+void protobuf_AssignDescriptorsOnce();   // 0x000000014121F820
 }  // namespace protocol
 }  // namespace bgs
 
-IBLIS_SHCTOR void bgs::protocol::presence::v1::SubscribeResult::SharedCtor() {
-  _cached_size_ = 0;
-  entity_id_ = NULL;
-  result_ = 0u;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::presence::v1::SubscribeResult::SubscribeResult()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.presence.v1.SubscribeResult)
-}
-
-IBLIS_SHDTOR void bgs::protocol::presence::v1::SubscribeResult::SharedDtor() {
-  if (this != SubscribeResult_default_instance_) {
-    delete entity_id_;
-  }
-}
-
-IBLIS_DTOR bgs::protocol::presence::v1::SubscribeResult::~SubscribeResult() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.SubscribeResult)
-  SharedDtor();
-}
-
 // 0x00000001412214A0
-bgs::protocol::presence::v1::SubscribeResult* bgs::protocol::presence::v1::SubscribeResult::New() const {
-  return new SubscribeResult;
+::google::protobuf::Metadata bgs::protocol::InvitationParams::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = InvitationParams_descriptor_;
+  metadata.reflection = InvitationParams_reflection_;
+  return metadata;
 }

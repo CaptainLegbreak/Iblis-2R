@@ -87,27 +87,27 @@ class GetEventOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GetEventOptions* New() const;   // 0x0000000141256C40
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141257240
+  GetEventOptions* New() const;   // 0x00000001411D22A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411D28A0
   void CopyFrom(const GetEventOptions& from);
   void MergeFrom(const GetEventOptions& from);
-  void Clear();   // 0x0000000141256CB0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001411D2310
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141257140
+  int ByteSize() const;   // 0x00000001411D27A0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141256D20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411D2380
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141256F90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141257080
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411D25F0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411D26E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141257380
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411D29E0
 
   // nested types ----------------------------------------------------
 
@@ -165,7 +165,7 @@ class GetEventOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static GetEventOptions* default_instance_;   // 0x0000000141E10160
+  static GetEventOptions* default_instance_;   // 0x0000000141D20F40
 };
 // -------------------------------------------------------------------
 
@@ -196,27 +196,27 @@ class ViewMarker : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ViewMarker* New() const;   // 0x0000000141257420
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141257490
+  ViewMarker* New() const;   // 0x00000001411D2A80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411D2AF0
   void CopyFrom(const ViewMarker& from);
   void MergeFrom(const ViewMarker& from);
-  void Clear();   // 0x000000014123FC90
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001410F52F0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014123FF50
+  int ByteSize() const;   // 0x00000001411BB5B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014123FD00
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411BB360
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014123FE50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014123FEE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411BB4B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411BB540
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412575D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411D2C30
 
   // nested types ----------------------------------------------------
 
@@ -254,7 +254,7 @@ class ViewMarker : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fevent_5fview_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ViewMarker* default_instance_;   // 0x0000000141E10168
+  static ViewMarker* default_instance_;   // 0x0000000141D20F38
 };
 // ===================================================================
 

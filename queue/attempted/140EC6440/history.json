@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:41:15Z",
+  "released": "2026-12-21 04:43:45Z",
+  "reason": "8 bytes off: everything matches with the infinity vector returned by value (no /GS cookie); the original copies it load8/store8/load4/store4 (aliasing order of a pointer result), which the pointer-returning form gives only together with a /GS cookie the original lacks (tried union with a pointer, a ctor'd temp)",
+  "compiles": 7,
+  "distance": 8,
+  "last_problem": "sub_0000000140EC6440: 8 byte(s) differ, first at +0x1d: ours 8b 50 08 f2 0f 11 03 89 / original f2 0f 11 03 8b 40 08 89",
+  "best": true
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140782640",
+ "target": "ReadGuard_140782640::ReadGuard_140782640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Elapsed_140782640, Backoff_140782640, ReadWriteLock_140782640::TryLockRead, ReadWriteLock_140782640::LockRead, ReadWriteLock_140782640::LockReadSlow"
+ ],
+ "functions_verified": [
+  "0x0000000140782640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "SwitchToThread": "0x000000014154E6E0"
+ },
+ "source_sha256": "43dcde7103ac265be425b7a52d2b706e6e3113414c9336f7f60d679c63560c95",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:37:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 17:48:42",
+   "released": "2026-12-16 17:56:29",
+   "reason": "Spin guard266B vs229B: MSVC peels timestamp delay iteration and schedules delay count after first RDTSC. Counter-by-reference fixes registers; positive clamp ternary fixes CMOVGE, but loop shapes/helpers flatten identically. Seven compiles; notes.",
+   "compiles": 7,
+   "distance": 1037,
+   "last_problem": "sub_0000000140782640: ours is 266 bytes, the original is 229",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

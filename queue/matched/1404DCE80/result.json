@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404DCE80",
+ "target": "Request_1404DCE80::Request_1404DCE80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_1404DCE80::IncrefNz, SharedPtr_1404DCE80::~SharedPtr_1404DCE80, Handle_1404DCE80::Handle_1404DCE80"
+ ],
+ "functions_verified": [
+  "0x00000001404DCE80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1f13f16ee4141f7265fc5711eef232be498ab7f96544c1e9337dc2e75bfad2a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:52:58",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:53:29"
+}

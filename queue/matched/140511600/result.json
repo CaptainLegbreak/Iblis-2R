@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140511600",
+ "target": "Registry_140511600::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_140511600::ZeroV, Vector_140511600::Zero, SparseSet_140511600::SparseSet_140511600, Pool_140511600::Pool_140511600, Allocate_140511600, StorageVtable_140511600::StorageVtable_140511600, PolyStorage_140511600::GetVtable, PolyStorage_140511600::PolyStorage_140511600, PolyStorage_140511600::~PolyStorage_140511600, PolyStorage_140511600::operator=, PoolData_140511600::Reset, PoolVector_140511600::size"
+ ],
+ "functions_verified": [
+  "0x0000000140511600"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x148",
+  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "102c25a980b2e63199f94a1231f98ced4aa7b45d6d0721f9dc37bf6dc35ddf45",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 16:05:57",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:19:10",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

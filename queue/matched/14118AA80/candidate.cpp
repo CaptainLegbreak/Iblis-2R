@@ -1,20 +1,65 @@
-// bgs::protocol::account::v1::IgrAddress::MergeFrom, as protoc wrote it in account_types.pb.cc
+// bgs::protocol::account::v1::ResolveAccountResponse::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_types.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::AccountId>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::AccountId* value);   // 0x0000000141109D90
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
 // 0x000000014118AA80
-#line 14304 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\account_types.pb.cc"
-void bgs::protocol::account::v1::IgrAddress::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const IgrAddress* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const IgrAddress*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+bool bgs::protocol::account::v1::ResolveAccountResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.ResolveAccountResponse)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional .bgs.protocol.account.v1.AccountId id = 12;
+      case 12: {
+        if (tag == 98) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_id()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
   }
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.ResolveAccountResponse)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.ResolveAccountResponse)
+  return false;
+#undef DO_
 }

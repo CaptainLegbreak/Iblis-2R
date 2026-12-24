@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FE610",
+ "target": "Object_1410FDF80::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0x69042068::ReadVarint32FromArray, Object_1410FDF80::has_field4, Object_1410FDF80::has_field5, Object_1410FDF80::has_field6, Object_1410FDF80::field6, Object_1410FDF80::has_field7, Object_1410FDF80::has_field8, Object_1410FDF80::has_field9, Object_1410FDF80::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001410FE610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24bdaeaf620d372c96c7572e7a1a257861f9bfa43d7b2a68b50b267249e9f59c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:17:49",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:25:20",
+   "released": "2026-12-19 21:29:02",
+   "reason": "LTCG size function (no saved registers, r8d/r9 across call), same family as 0x1410F1F20",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_00000001410FE610: ours is 147 bytes, the original is 153",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

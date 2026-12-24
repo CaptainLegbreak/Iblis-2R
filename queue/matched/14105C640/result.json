@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014105C640",
+ "target": "sub_000000014105C640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RSqrt_140E51BF0, Vec3_14105C640::operator-, Vec3_14105C640::operator+, Vec3_14105C640::operator*, Vec3_14105C640::Dot"
+ ],
+ "functions_verified": [
+  "0x0000000140E51BF0",
+  "0x000000014105C640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1e28171d3338a9c1a0fcb76b62d2658166d16ef75d766aae213a4339e428cc04",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:05:34",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26"
+}

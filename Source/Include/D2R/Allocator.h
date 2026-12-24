@@ -1,11 +1,11 @@
 // The game's allocator interface. Every operator new and delete goes through the current allocator; the first use
-// installs the default one, which takes aligned blocks from the C runtime heap. Proved by 0x00000001405B4DA0
-// (operator delete) with the vtables at 0x0000000141788AB8 (DefaultAllocator) and 0x000000014173CBA8 (IAllocator),
-// whose slot 0 is the compiler-made deleting destructor at 0x000000014064AC10.
+// installs the default one, which takes aligned blocks from the C runtime heap. Proved by 0x00000001405462D0
+// (operator delete) with the vtables at 0x000000014169B820 (DefaultAllocator) and 0x000000014164FF38 (IAllocator),
+// whose slot 0 is the compiler-made deleting destructor at 0x00000001405DB460.
 #pragma once
 #include <new>
 
-extern "C" int __cdecl _purecall();   // 0x000000014156F44C
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 
 struct IAllocator
 {
@@ -19,15 +19,15 @@ struct IAllocator
 
 struct DefaultAllocator : IAllocator
 {
-    void* Allocate(size_t nSize, size_t nAlignment) override;                     // 0x0000000140BBCFD0
-    void* Reallocate(void* pMemory, size_t nSize, size_t nAlignment) override;    // 0x0000000140BBD020
-    int Slot3() override;                                                          // 0x0000000140087430
-    void Free(void* pMemory) override;                                             // 0x0000000140BBD100
-    size_t GetSize(void* pMemory) override;                                        // 0x0000000140BBD110
+    void* Allocate(size_t nSize, size_t nAlignment) override;                     // 0x0000000140B42F80
+    void* Reallocate(void* pMemory, size_t nSize, size_t nAlignment) override;    // 0x0000000140B42FD0
+    int Slot3() override;                                                          // 0x0000000140078600
+    void Free(void* pMemory) override;                                             // 0x0000000140B430B0
+    size_t GetSize(void* pMemory) override;                                        // 0x0000000140B430C0
 };
 
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;              // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;              // 0x0000000141E3F510
 
 inline IAllocator* GetAllocator()
 {
@@ -38,7 +38,7 @@ inline IAllocator* GetAllocator()
 
 // Sized delete, which the compiler calls from deleting destructors. The image has no out-of-line copy: LTCG
 // inlined it everywhere, so a unit's copy is never compared. It checks for null like the unsized one
-// (0x1405B4DA0): the check shows where a deleting destructor calls an out-of-line destructor (0x14006BA10), and
+// (0x1405462D0): the check shows where a deleting destructor calls an out-of-line destructor (0x1400661F0), and
 // folds away where an inline destructor has stored through the pointer first.
 void operator delete(void* pMemory, size_t nSize) noexcept
 {

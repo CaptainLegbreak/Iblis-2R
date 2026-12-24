@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:05:28",
+  "released": "2026-12-12 23:08:46",
+  "reason": "original reloads the tagged pointer; ours CSEs it (see NOTES)",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_00000001410C34C0: ours is 60 bytes, the original is 63",
+  "best": true
+ }
+]

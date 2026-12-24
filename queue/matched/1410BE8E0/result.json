@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410BE8E0",
+ "target": "sub_00000001410BE8E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001410BE8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1e8c4428cb8e3e7e50cd6ab01694b964733beb6bf4d26f0c92c0cc72805051de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:23:04",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

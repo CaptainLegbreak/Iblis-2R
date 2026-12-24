@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405FEA90",
+ "target": "Widget_1405FEA90::~Widget_1405FEA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, String_1400357E0::~String_1400357E0, ClearSelection"
+ ],
+ "functions_verified": [
+  "0x00000001405FEA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f72bcc32afd71889e4a3823551ebc1ba4447d431a6d8b5f3a20ca14a152d472d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 19:05:12",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

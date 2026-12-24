@@ -1,58 +1,40 @@
-// blz::function's CopyTo: copies the implementation object into the destination's inline storage. The callable is a base
-// of the implementation, so its captures are copied between the two vtable stores. CopyTo and MoveTo share this code.
-#include <new>
-
-typedef unsigned long long size_t;
-
-struct FunctionStorage
+struct Block_1408CA840
 {
-	unsigned long long aStorage[8];
+    float aValues[6];
 };
 
-// Slot 0 stands for the compiler's deleting destructor.
-struct FunctionImplBase
+struct Array_1408C1E40;
+void sub_0000000140958F50(char* pBase);   // 0x0000000140958F50
+
+__declspec(align(16))
+extern Block_1408CA840 g_0000000141EA7150;   // 0x0000000141EA7150
+
+struct Array_1408C1E40
 {
-	virtual void* Destroy(unsigned int nFlags);
-	virtual void Invoke() = 0;
-	virtual void GetTypeInfo() = 0;
-	virtual FunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
-	virtual FunctionImplBase* MoveTo(FunctionStorage& tWhere) = 0;
-	virtual void* GetCallable() = 0;
+    void Clear();   // 0x00000001408C1E40
+    char pad0[1];
 };
 
-struct Captures16_1408C6160
+struct Owner_1408C6160
 {
-	unsigned long long a[2];
+    char pad0[0x278];
+    int nCount;              // 0x278
+    char pad27C[0x280 - 0x27C];
+    Array_1408C1E40 tState;  // 0x280
+    char pad281[0x314 - 0x281];
+    int nIndex;              // 0x314
+    Block_1408CA840 tBlock;  // 0x318
+    char pad330[0x334 - 0x330];
+    bool bDirty;             // 0x334
 };
-
-struct Callable_1408C6160
-{
-	Captures16_1408C6160 tCapture0;        // +0x00
-	Callable_1408C6160(const Callable_1408C6160& tOther) : tCapture0(tOther.tCapture0) {}
-};
-
-struct FunctionImpl_1408C6160 : FunctionImplBase, Callable_1408C6160
-{
-	FunctionImpl_1408C6160(const Callable_1408C6160& tCallable) : Callable_1408C6160(static_cast<const Callable_1408C6160&>(tCallable)) {}
-	void* Destroy(unsigned int nFlags) override;
-	void Invoke() override;   // 0x00000001408C6180
-	void GetTypeInfo() override;   // 0x000000014005F2E0
-	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
-	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x00000001408C6160
-	void* GetCallable() override;   // 0x000000014005F300
-};
-
-// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
-struct DestroyMarkers
-{
-	friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F380
-	friend void* FunctionImpl_1408C6160::Destroy(unsigned int nFlags);   // 0x000000014005F330
-};
-
-extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 
 // 0x00000001408C6160
-FunctionImplBase* FunctionImpl_1408C6160::CopyTo(FunctionStorage& tWhere) const
+void sub_00000001408C6160(Owner_1408C6160* pOwner)
 {
-	return ::new (&tWhere) FunctionImpl_1408C6160(static_cast<const Callable_1408C6160&>(*this));
+    sub_0000000140958F50((char*)pOwner + 8);
+    pOwner->bDirty = true;
+    pOwner->nIndex = 0;
+    pOwner->tBlock = g_0000000141EA7150;
+    pOwner->nCount = 0;
+    (&pOwner->tState)->Clear();
 }

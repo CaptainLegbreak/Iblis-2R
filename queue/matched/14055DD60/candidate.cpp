@@ -1,71 +1,55 @@
-struct Delegate_14055DD60
+struct Storage_0000000140567980;
+struct Storage_140567980;
+void* sub_0000000140567980(int nOp, Storage_140567980* pSrc, void* pDst);   // 0x0000000140567980
+
+int sub_000000014056BBE0();   // 0x000000014056BBE0
+
+struct Name_14055DD60
 {
-    void (*pFn)(void* pInstance, void* pRegistry, unsigned int nEntity);   // 0x00
-    void* pInstance;                                                       // 0x08
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+
+    Name_14055DD60() : pData(nullptr), nSize(0) {}
+};
+struct Info_14055DD60
+{
+    int nTypeId;                            // 0x00
+    int nSignatureId;                       // 0x04
+    Name_14055DD60 tName;                          // 0x08
+
+    Info_14055DD60(int nSignature, int nType, Name_14055DD60 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
+};
+struct Storage_14055DD60
+{
+    void* pfManager;                        // 0x00
+    void* pFunctor;                         // 0x08
 };
 
-// The 12-byte component, value-initialised when added.
-#include <new>
-#pragma pack(push, 4)
-struct Pair_14055DD60 { double a[1]; };
-struct Component_14055DD60
-{
-    Pair_14055DD60 p;                   // 0x00
-    int n;                              // 0x08
-
-    Component_14055DD60() : p(), n(0) {}
-    Component_14055DD60(const Pair_14055DD60& a, int b) : p(a), n(b) {}
-    Component_14055DD60(Component_14055DD60&& tOther) noexcept : Component_14055DD60(tOther.p, tOther.n) {}
-};
-#pragma pack(pop)
-
-struct Vector_14055DD60
-{
-    Component_14055DD60* pBegin;
-    Component_14055DD60* pEnd;
-    Component_14055DD60* pCapacity;
-
-    Component_14055DD60* Reallocate(Component_14055DD60* pWhere, Component_14055DD60&& tValue);   // 0x00000001405B5F10
-};
-
-// Paged sparse set of entities with one component per entity, and the delegates told when one is added.
-struct Pool_14055DD60
-{
-    char _unk0x00[0x8];
-    unsigned int** ppPages;             // 0x08
-    char _unk0x10[0x28];
-    Vector_14055DD60 tValues;           // 0x38
-    Delegate_14055DD60* pBegin;         // 0x50
-    Delegate_14055DD60* pEnd;           // 0x58
-};
-
-struct Registry_14055DD60
-{
-    Pool_14055DD60& Assure();   // 0x00000001405918A0
-};
-
-void sub_00000001405394F0(Pool_14055DD60* pPool, int nEntity);   // 0x00000001405394F0
-// iblis: differs the sparse-set insert other units declared on their own pool views
-
-// EnTT emplace: adds a value-initialised component for nEntity, tells the delegates and returns the component.
+// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
+// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
 // 0x000000014055DD60
-Component_14055DD60* sub_000000014055DD60(Registry_14055DD60* pRegistry, unsigned int nEntity)
+void* sub_000000014055DD60(int nOp, Storage_14055DD60* pSrc, void* pDst)
 {
-    Pool_14055DD60* pPool = &pRegistry->Assure();
+    switch (nOp)
     {
-        Component_14055DD60 tNew;
-        Vector_14055DD60* v = &pPool->tValues;
-        if (v->pEnd != pPool->tValues.pCapacity)
-        {
-            ::new ((void*)v->pEnd) Component_14055DD60(static_cast<Component_14055DD60&&>(tNew));
-            ++v->pEnd;
-        }
-        else
-            v->Reallocate(v->pEnd, static_cast<Component_14055DD60&&>(tNew));
+    case 6:
+    case 7:
+        static_cast<Storage_14055DD60*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_000000014055DD60 : (void*)&sub_0000000140567980;
+        // fall through
+    case 0:
+    case 1:
+        static_cast<Storage_14055DD60*>(pDst)->pFunctor = pSrc->pFunctor;
+        return nullptr;
+    case 3:
+        return pSrc->pFunctor == pDst ? pDst : nullptr;
+    case 4:
+    case 5:
+        return pSrc->pFunctor;
+    case 8:
+    {
+        *static_cast<Info_14055DD60*>(pDst) = Info_14055DD60(sub_000000014056BBE0(), sub_000000014056BBE0(), Name_14055DD60());
+        return nullptr;
     }
-    sub_00000001405394F0(pPool, nEntity);
-    Delegate_14055DD60* pEnd = pPool->pEnd;
-    for (Delegate_14055DD60* pDelegate = pPool->pBegin; pDelegate != pEnd; ++pDelegate)
-        pDelegate->pFn(pDelegate->pInstance, pRegistry, nEntity);
-    return &pPool->tValues.pBegin[pPool->ppPages[(nEntity >> 8) & 0xFFF][nEntity & 0xFF]];
+    }
+    return nullptr;
 }

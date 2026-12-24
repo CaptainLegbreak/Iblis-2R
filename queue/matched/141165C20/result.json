@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141165C20",
+ "target": "sub_0000000141165C20",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141165C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b331df5adc7aaa47f3bb9f76a659b88b04ab4c55918a09195d558f1a983570c4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:22:44",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:20:21",
+   "reason": "Protobuf-style message dtor (twin of 141163FE0): plain struct gives 115 vs 110 B because MSVC won't hoist the default-instance cmp above the vtable store; needs a real polymorphic class (real vptr store), whose ~20 virtuals would need definitions with markers.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141165C20: ours is 115 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

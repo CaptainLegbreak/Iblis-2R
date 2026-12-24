@@ -1,44 +1,134 @@
-struct Any_1405C4280;
-
-struct TypeQuery_1405C4280
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    int nKind;                              // 0x00
-    int nTypeId;                            // 0x04
-    struct { void* p0; void* p8; } tData;   // 0x08
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-typedef void* (*Manager_1405C4280)(int nOp, Any_1405C4280* pAny, TypeQuery_1405C4280* pQuery);
+struct MetaAny_1404D9D30;
 
-// A type-erased value: its first field is the manager that answers queries about the held value.
-struct Any_1405C4280
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    Manager_1405C4280 pfnManager;           // 0x00
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-int sub_00000001405D9B30();   // 0x00000001405D9B30
-struct D2EventDispatcher;
-void sub_00000001405C1D50(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001405C1D50
-
-inline void* Cast_1405C4280(Any_1405C4280* pAny)
+enum AnyOperation_1404D9D30
 {
-    void* pValue = nullptr;
-    TypeQuery_1405C4280 tQuery;
-    tQuery.nKind = 0;
-    tQuery.nTypeId = 0;
-    tQuery.tData = {};
-    pAny->pfnManager(8, pAny, &tQuery);
-    sub_00000001405D9B30();
-    if (tQuery.nTypeId == sub_00000001405D9B30())
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA7E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA7E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6A90;
+Object_1404D6A90* sub_00000001404D6A90();   // 0x00000001404D6A90
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_1405C4280
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_1405C4280(MoveTag)
     {
-        Manager_1405C4280 pfnManager = pAny->pfnManager;
-        pValue = pfnManager(4, pAny, nullptr);
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
     }
-    return pValue;
+    __forceinline BasicAny_1405C4280()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_1405C4280(const float& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA7E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) float(tValue);
+    }
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_1405C4280
+{
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_1405C4280(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const float& tValue)
+        : BasicAny_1405C4280(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6A90())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_1405C4280(BasicAny_1405C4280::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_1405C4280
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_1405CA8B0;
+const void* sub_00000001405CA8B0(const Any_1405CA8B0* pAny);   // 0x00000001405CA8B0
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_1405C4280
+{
+    char aUnknown00[0x4C];
+    float tMember;
+};
+
+// 0x00000001405C4280
+MetaAny_1404D9D30 sub_00000001405C4280(MetaHandle_1405C4280 tInstance)
+{
+    const Class_1405C4280* pClass = (const Class_1405C4280*)sub_00000001405CA8B0(reinterpret_cast<const Any_1405CA8B0*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
 
-// Gets the held value when its type matches and passes it on with the three arguments.
-// 0x00000001405C4280
-void sub_00000001405C4280(Any_1405C4280* pAny, void* pArg1, void* pArg2, void* pArg3)
-{
-    sub_00000001405C1D50((D2EventDispatcher*)(Cast_1405C4280(pAny)), pArg1, (const int*)pArg2, (const int*)pArg3);
-}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AFC570",
+ "target": "sub_0000000140AFC570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindValue_140AFC570"
+ ],
+ "functions_verified": [
+  "0x0000000140AFC570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bb95a0d49d40b001bcb45a178c6957f3e35900f1b75c958b1721336e5419dc5c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:02:06",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

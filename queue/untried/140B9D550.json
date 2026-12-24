@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-24 07:42:21Z",
+  "reason": "needs 0x140B911F0 argument 1 in the table (requested); with 0x80 and 0x10 as the ruling asks, mov r8d and add rcx come in the other order"
+ }
+]

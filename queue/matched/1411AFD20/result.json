@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411AFD20",
+ "target": "Handler_1411AFD20::sub_00000001411AFD20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Error_1411AFD20::Error_1411AFD20, Error_1411AFD20::Error_1411AFD20, Error_1411AFD20::~Error_1411AFD20, Metadata_1411AFD20::Metadata_1411AFD20, Metadata_1411AFD20::~Metadata_1411AFD20, Repeated_1411AFD20::Repeated_1411AFD20, Repeated_1411AFD20::~Repeated_1411AFD20, Response_1411AFD20::Response_1411AFD20, Response_1411AFD20::~Response_1411AFD20, Header_1411AFD20::HasDetail, XUError_1411AFD20::?$Function_1411AFD20::Get, XUError_1411AFD20::?$Function_1411AFD20::operator(), _NPEAXUResponse_1411AFD20::?$Function_1411AFD20::Get, _NPEAXUResponse_1411AFD20::?$Function_1411AFD20::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001411AFD20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "178a8a0b3aaccdee2e708ff61bf8f66f7da7fe7cceb2d87c7ce80bb54a4fe55a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:30:45",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "va": "0x00000001402950C0",
+ "target": "sub_00000001402950C0",
+ "bytes": 587,
+ "instructions": 157,
+ "states": 34,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "time": "2026-12-24 08:48:33Z"
+}

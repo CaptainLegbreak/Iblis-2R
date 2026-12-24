@@ -1,0 +1,18 @@
+{
+ "va": "0x000000014042FCE0",
+ "target": "sub_000000014042FCE0",
+ "bytes": 1392,
+ "instructions": 367,
+ "states": 41,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "time": "2026-12-24 08:16:16Z"
+}

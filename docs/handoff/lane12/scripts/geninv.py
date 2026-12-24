@@ -49,7 +49,7 @@ def body(v,d,mode=0,extra=None):
       while d['calls'] and j+1<len(items):
           if items[j][1]==8 and items[j+1][1]==4 and items[j+1][0]==items[j][0]+8: items[j:j+2]=[(items[j][0],12,'')]
           j+=1
-      ends={0x140237810:0x58,0x140111C30:0xB8,0x140548BD0:0x48}
+      ends={0x1401F2B60:0x58,0x1400F2880:0xB8,0x1404DA380:0x48}
       if len(items)==1 and items[0][1]=='call' and items[0][2] not in ends:
         mem.append('    %s(const %s& other);   // 0x%s'%(val,val,A(items[0][2]))); mem.append('NEW'); mem.append('    unsigned long long aData[%d];'%(size//8))
       else:
@@ -86,7 +86,7 @@ def body(v,d,mode=0,extra=None):
 
 // D2R/Allocator.h's allocator with the current-allocator pointer local to this file: the link knew that nobody takes its
 // address, so the load moves above the stores into the result.
-extern "C" int __cdecl _purecall();   // 0x000000014156F44C
+extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 // iblis: differs the compiler declares it this way itself
 
 struct IAllocator
@@ -101,15 +101,15 @@ struct IAllocator
 
 struct DefaultAllocator : IAllocator
 {{
-    void* Allocate(size_t nSize, size_t nAlignment) override;                     // 0x0000000140BBCFD0
-    void* Reallocate(void* pMemory, size_t nSize, size_t nAlignment) override;    // 0x0000000140BBD020
-    int Slot3() override;                                                          // 0x0000000140087430
-    void Free(void* pMemory) override;                                             // 0x0000000140BBD100
-    size_t GetSize(void* pMemory) override;                                        // 0x0000000140BBD110
+    void* Allocate(size_t nSize, size_t nAlignment) override;                     // 0x0000000140B42F80
+    void* Reallocate(void* pMemory, size_t nSize, size_t nAlignment) override;    // 0x0000000140B42FD0
+    int Slot3() override;                                                          // 0x0000000140078600
+    void Free(void* pMemory) override;                                             // 0x0000000140B430B0
+    size_t GetSize(void* pMemory) override;                                        // 0x0000000140B430C0
 }};
 
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-static IAllocator* g_pAllocator;              // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+static IAllocator* g_pAllocator;              // 0x0000000141E3F510
 
 inline IAllocator* GetAllocator()
 {{

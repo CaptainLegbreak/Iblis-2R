@@ -6,12 +6,12 @@ from pbmsg import *
 import re
 ST='''// non-original: internal linkage tells the compiler what link-time code generation knew, that no pointer reaches this global.
 struct IAllocator;
-static IAllocator* g_pAllocator;   // 0x0000000141F2E780
+static IAllocator* g_pAllocator;   // 0x0000000141E3F510
 '''
-RU='''bool sub_0000000140736280(%sio::CodedInputStream* input, %sRepeatedField< %suint32>* values);   // 0x0000000140736280
+RU='''bool sub_00000001406C6580(%sio::CodedInputStream* input, %sRepeatedField< %suint32>* values);   // 0x00000001406C6580
 namespace google {
 namespace protobuf {
-template <> void RepeatedField<uint32>::Reserve(int new_size);   // 0x0000000140735FB0
+template <> void RepeatedField<uint32>::Reserve(int new_size);   // 0x00000001406C62B0
 }  // namespace protobuf
 }  // namespace google
 
@@ -22,11 +22,11 @@ static inline bool ReadRepeatedPrimitive(int tag_size, %suint32 tag, %sio::Coded
 {
   (void)tag_size;  // unused.
   %suint32 value;
-  if (!sub_0000000140711F50(input, &value)) return false;
+  if (!sub_00000001406A2250(input, &value)) return false;
   values->Add(value);
   int elements_already_reserved = values->Capacity() - values->size();
   while (elements_already_reserved > 0 && input->ExpectTag(tag)) {
-    if (!sub_0000000140711F50(input, &value)) return false;
+    if (!sub_00000001406A2250(input, &value)) return false;
     values->AddAlreadyReserved(value);
     elements_already_reserved--;
   }
@@ -34,8 +34,8 @@ static inline bool ReadRepeatedPrimitive(int tag_size, %suint32 tag, %sio::Coded
 }
 
 '''.replace('%s',P)
-LITE=open('/home/claude/iblis-2r/queue/matched/1413BAC80/candidate.cpp').read()
-LITE=LITE[LITE.index("// the string output stream's function table"):LITE.index('struct Msg_00000001413B9F80')]
+LITE=open('/home/claude/iblis-2r/queue/matched/14132C8F0/candidate.cpp').read()
+LITE=LITE[LITE.index("// the string output stream's function table"):LITE.index('struct Msg_000000014132BBF0')]
 WT={'u32':0,'i32':0,'b':0,'str':2,'bytes':2,'fx32':5,'msg':2,'rmsg':2,'rstr':2,'ru32':0,'i64':0,'u64':0}
 SZ={'u32':4,'i32':4,'b':1,'str':8,'bytes':8,'fx32':4,'msg':8,'ru32':16,'rmsg':24,'rstr':24,'i64':8,'u64':8}
 CT={'u32':P+'uint32','i32':P+'int32','b':'bool','str':P+'string*','bytes':P+'string*','fx32':P+'uint32','msg':'void*','rstr':P+'RepeatedPtrField< '+P+'string>','ru32':P+'RepeatedField< '+P+'uint32>','i64':P+'int64','u64':P+'uint64'}
@@ -53,9 +53,9 @@ def gen(va,fields,has,lite=False,decl='',static=True,utf8=True,this='pThis',abou
         mem.append((f['o'],CT.get(k,f.get('ty')),f'field{n}_',f.get('sz',SZ[k])))
         rep=0
         if k in('u32','i32'):
-            fn={'u32':'sub_0000000140711F50','i32':'sub_000000014071FC60'}[k]
+            fn={'u32':'sub_00000001406A2250','i32':'sub_00000001406AFF60'}[k]
             b=[f'          DO_({fn}(input, &{d}));','          '+setb(f)]
-        elif k=='fx32': b=[f'          DO_(sub_0000000140753F60(input, &{d}));','          '+setb(f)]
+        elif k=='fx32': b=[f'          DO_(sub_00000001406E4260(input, &{d}));','          '+setb(f)]
         elif k in('b','i64','u64'): b=[prim(CT[k],{'b':'TYPE_BOOL','i64':'TYPE_INT64','u64':'TYPE_UINT64'}[k],d),'          '+setb(f)]
         elif k in('str','bytes'):
             b=[f'          DO_({WL}::Read{"String" if k=="str" else "Bytes"}(\n                input, pThis->mutable_field{n}()));']
@@ -74,7 +74,7 @@ def gen(va,fields,has,lite=False,decl='',static=True,utf8=True,this='pThis',abou
     }}
 '''
         elif k=='rstr':
-            rep=1; F.append((n,f'repeated string field{n}',[(t,[f'          DO_({WL}::ReadString(\n                input, reinterpret_cast<{P}string*>(sub_0000000140690780(reinterpret_cast<RepeatedPtrField_140690780*>(&{d})))));']+([f'          DO_({P}internal::WireFormat::VerifyUTF8StringNamedField(\n            pThis->field{n}(pThis->field{n}_size() - 1), {P}internal::WireFormat::PARSE, "field{n}"));'] if f.get('utf8',utf8) else []))],1))
+            rep=1; F.append((n,f'repeated string field{n}',[(t,[f'          DO_({WL}::ReadString(\n                input, reinterpret_cast<{P}string*>(sub_0000000140620C60(reinterpret_cast<RepeatedPtrField_140620C60*>(&{d})))));']+([f'          DO_({P}internal::WireFormat::VerifyUTF8StringNamedField(\n            pThis->field{n}(pThis->field{n}_size() - 1), {P}internal::WireFormat::PARSE, "field{n}"));'] if f.get('utf8',utf8) else []))],1))
             acc+=f'''
     inline int field{n}_size() const {{ return field{n}_.size(); }}
     inline const {P}string& field{n}(int index) const {{ GOOGLE_DCHECK_GE(index, 0); ElementAt tElement(field{n}_.data(), index); return *tElement; }}
@@ -82,7 +82,7 @@ def gen(va,fields,has,lite=False,decl='',static=True,utf8=True,this='pThis',abou
             continue
         elif k in('msg','rmsg'): b=[f'          DO_({f["rd"]});']; rep=k=='rmsg'
         elif k=='ru32':
-            rep=1; F.append((n,f'repeated uint32 field{n}',[(t,[f'          DO_((ReadRepeatedPrimitive(1, {t}, input, &{d})));']),(t+2,[f'          DO_((sub_0000000140736280(input, &{d})));'])],1)); continue
+            rep=1; F.append((n,f'repeated uint32 field{n}',[(t,[f'          DO_((ReadRepeatedPrimitive(1, {t}, input, &{d})));']),(t+2,[f'          DO_((sub_00000001406C6580(input, &{d})));'])],1)); continue
         F.append((n,('repeated ' if rep else 'optional ')+{'u32':'uint32','i32':'int32','b':'bool','str':'string','fx32':'fixed32','msg':'message','rmsg':'message'}.get(k,k)+f' field{n}',[(t,b)],rep))
     mem.sort(key=lambda m:m[0]); lay='';pos=8; q=0
     for o,t,nm,s in mem:
@@ -90,9 +90,9 @@ def gen(va,fields,has,lite=False,decl='',static=True,utf8=True,this='pThis',abou
         lay+=f'    {t} {nm};'.ljust(60)+f'// 0x{o:02X}\n'; pos=o+s
     h=HEAD+((LT.replace('#undef inline\n',TAIL.split('\n')[0]+'\n#undef inline\n')+TAIL.split('\n',1)[1]) if ltcg and fi else (LT if ltcg else '')+TAIL)
     pro=''
-    if need&{'u32','ru32','raw'}: pro+=f'bool sub_0000000140711F50({P}io::CodedInputStream* input, {P}uint32* value);   // 0x0000000140711F50\n'
-    if 'i32' in need: pro+=f'bool sub_000000014071FC60({P}io::CodedInputStream* input, {P}int32* value);   // 0x000000014071FC60\n'
-    if 'fx32' in need: pro+=f'bool sub_0000000140753F60({P}io::CodedInputStream* input, {P}uint32* value);   // 0x0000000140753F60\n'
+    if need&{'u32','ru32','raw'}: pro+=f'bool sub_00000001406A2250({P}io::CodedInputStream* input, {P}uint32* value);   // 0x00000001406A2250\n'
+    if 'i32' in need: pro+=f'bool sub_00000001406AFF60({P}io::CodedInputStream* input, {P}int32* value);   // 0x00000001406AFF60\n'
+    if 'fx32' in need: pro+=f'bool sub_00000001406E4260({P}io::CodedInputStream* input, {P}uint32* value);   // 0x00000001406E4260\n'
     if 'ru32' in need: pro+=RU
     if lite: pro+=LITE
     if 'rstr' in need: pro+=f'''// inferred: the last string is reached through an object that holds the array and the index (the array is loaded first)
@@ -103,9 +103,9 @@ struct ElementAt
     ElementAt(const {P}string* const* pp, int n) : ppElements(pp), nIndex(n) {{}}
     const {P}string& operator*() const {{ return *ppElements[nIndex]; }}
 }};
-struct ProtoString_1413B9650;
-struct RepeatedPtrField_140690780;
-ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_140690780* pField);   // 0x0000000140690780
+struct ProtoString_14132B2C0;
+struct RepeatedPtrField_140620C60;
+ProtoString_14132B2C0* sub_0000000140620C60(RepeatedPtrField_140620C60* pField);   // 0x0000000140620C60
 '''
     s=(ST if static else '')+h+pro+decl
     s+=f'''
@@ -118,7 +118,7 @@ ProtoString_1413B9650* sub_0000000140690780(RepeatedPtrField_140690780* pField);
 '''
     p=parser(sig or f'bool sub_{int(va,16):016X}(Message_{va}* pThis, {P}io::CodedInputStream* input)',F,unk or f'&pThis->_unknown_fields_')
     if lite:
-        p=re.sub(r'DO_\(::google::protobuf::internal::WireFormat::SkipField\(\n +input, tag, .*?\)\);','DO_(sub_0000000140A7C0B0(input, tag, &tUnknown));',p)
-        p=p.replace('{\n#define DO_','{\n    StringOutput_1413D2BF0 tUnknownString;\n    tUnknownString.pVtbl = g_00000001417708F0;\n    tUnknownString.pTarget = &pThis->pMetadata;\n    CodedOutput_1413D2BF0 tUnknown(&tUnknownString);\n#define DO_',1)
+        p=re.sub(r'DO_\(::google::protobuf::internal::WireFormat::SkipField\(\n +input, tag, .*?\)\);','DO_(sub_0000000140A023A0(input, tag, &tUnknown));',p)
+        p=p.replace('{\n#define DO_','{\n    StringOutput_141344420 tUnknownString;\n    tUnknownString.pVtbl = g_00000001416836C0;\n    tUnknownString.pTarget = &pThis->pMetadata;\n    CodedOutput_141344420 tUnknown(&tUnknownString);\n#define DO_',1)
     if skip: p=re.sub(r'(        \}\n)(        DO_\(::google::protobuf::internal::WireFormat::SkipField)',lambda m:m[1]+skip+m[2],p)
     open(f'/home/claude/iblis-2r/work/{va}/a.cpp','w').write(s+p)

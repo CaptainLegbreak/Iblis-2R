@@ -41,6 +41,6 @@ void sub_{va:016X}(float* pDest, unsigned int nDestStride, const float* pA, unsi
 '''
 if __name__=='__main__':
     import os
-    for va,n,op,t in((0x140EB9DA0,2,'min',0x140ED1A30),(0x140EB9E70,2,'max',0x140ED1BA0),(0x140EB9F40,3,'min',0x140ED1A30),(0x140EBA040,3,'max',0x140ED1BA0)):
+    for va,n,op,t in((0x140E35AD0,2,'min',0x140E4D760),(0x140E35BA0,2,'max',0x140E4D8D0),(0x140E35C70,3,'min',0x140E4D760),(0x140E35D70,3,'max',0x140E4D8D0)):
         d=f'/home/claude/iblis-2r/work/{va:X}'; os.makedirs(d,exist_ok=True)
         for sh in(0,1): open(f'{d}/g{sh}.cpp','w').write(gen(va,n,op,t,sh))

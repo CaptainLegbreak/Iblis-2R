@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404ABB40",
+ "target": "thunk:vcall:C_1404ABB40",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404ABB40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e83b3c784a602521b1bc7f924e9d0d0f06e153282a1f6053741f177ee843d442",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 01:36:56",
+ "contributor": "claude",
+ "chat": "2r-big1",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:38:50",
+   "released": "2026-12-11 19:40:44",
+   "reason": "compiler-generated vcall thunk (??_9); markers cannot name it; see NOTES.md",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_00000001404ABB40: 4 byte(s) differ, first at +0x3: ours 48 ff 60 08 / original ff 60 08 cc",
+   "best": true
+  },
+  {
+   "chat": "2r-hard01",
+   "contributor": "claude",
+   "claimed": "2026-12-21 06:53:11Z",
+   "released": "2026-12-21 07:06:48Z",
+   "reason": "compiler vcall thunk shape (mov rax,[rcx]; jmp [rax+8] without REX.W); marker cannot name a compiler thunk; needs tool convention, see NOTES",
+   "compiles": 3,
+   "distance": 4,
+   "last_problem": "sub_00000001404ABB40: 4 byte(s) differ, first at +0x3: ours 48 ff 60 08 / original ff 60 08 cc"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 01:48:50"
+}

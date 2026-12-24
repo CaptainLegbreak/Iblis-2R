@@ -1,0 +1,1 @@
+best.cpp is byte-equal. It only waits for argument 0 of 0x1406520A0 to be reviewed (its two callers, 0x1406513D0 and 0x140650FF0, set only rdx and r8; ltcg_proved_args.json lists it), then claim, match and submit.

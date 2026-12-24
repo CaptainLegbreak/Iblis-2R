@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC9710",
+ "target": "sub_0000000140CC9710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Message_140CC9710::Message_140CC9710, Message_140CC9710::~Message_140CC9710, Message_140CC9710::SetText, AnimationName_140CC94D0::AnimationName_140CC94D0, AnimationName_140CC94D0::~AnimationName_140CC94D0, SetFlags_140CC9710, operator new, AnimationNames_140CC9710::AnimationNames_140CC9710, SetState_140CC9710"
+ ],
+ "functions_verified": [
+  "0x0000000140CC9710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3f22792d22a0e044c5ed825368a56c18afe1d23b72a78662b46158158e663287",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-24 02:04:38",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:45:20Z",
+   "released": "2026-12-22 18:47:34Z",
+   "reason": "485 vs 469 after match.py's PGO layout. Static: a function-local array of four 0x28-byte names whose constructor only calls 0x14005CDB0 (prefix stores fold to static data) and whose destructor is 0x14005CC00, as the atexit thunk 0x1415493B0 shows. Gaps: the original builds the lengths as lea r8d,[rdi+0x12] from the zero in edi (ours mov r8d,imm), and selects with cmove eax,edi (state==1 -> 0) where ours gives cmovne edx,eax (tried unsigned char, bool and int locals, if and ternary forms).",
+   "compiles": 6,
+   "distance": 1016,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x7f (149 bytes); padded the loop heads again for their new place): sub_0000000140CC9710: ours is 485 bytes, the original is 469",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

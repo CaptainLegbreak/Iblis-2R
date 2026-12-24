@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406491F0",
+ "target": "MessageVector_1406491F0::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetEmptyString_1406491F0, Msg_1406491F0::Msg_1406491F0, Msg_1406491F0::Msg_1406491F0, Msg_1406491F0::SharedCtor, Message_1406D7C00::Message_1406D7C00, Message_1406D7C00::Message_1406D7C00, DestroyRange_1406491F0, MessageVector_1406491F0::Begin, MessageVector_1406491F0::End, MessageVector_1406491F0::Erase"
+ ],
+ "functions_verified": [
+  "0x00000001406491F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fc6aa181f9ce35a7e4dc002edf13e5183b3c11caa418898342948c065c8a7afd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:53:41",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 """gencb.py: cube root streams of n floats, one shared helper"""
 HEAD='''#include <emmintrin.h>
 
-extern float g_0000000142068548;   // 0x0000000142068548
-extern const __m128 g_00000001416CEA90;   // 0x00000001416CEA90
+extern float g_0000000141F78F58;   // 0x0000000141F78F58
+extern const __m128 g_00000001415E6C70;   // 0x00000001415E6C70
 
-void sub_0000000140ED2B70(float* pDst, const float* pSrc, unsigned int nCount);   // 0x0000000140ED2B70
+void sub_0000000140E4E8A0(float* pDst, const float* pSrc, unsigned int nCount);   // 0x0000000140E4E8A0
 
 static __forceinline __m128 Set(float f)
 {
@@ -13,7 +13,7 @@ static __forceinline __m128 Set(float f)
 
 '''
 import re
-base=open('/home/claude/iblis-2r/work/140EBFBD0/id3.cpp').read()
+base=open('/home/claude/iblis-2r/work/140E3B900/id3.cpp').read()
 i=base.index('// Fast cube'); j=base.index('static __forceinline void CbrtStrided')
 CORE=base[i:j]
 def src(va,n,loop,core=CORE,xyzw="    return _mm_shuffle_ps(v, v, _MM_SHUFFLE(3, 2, 1, 0));"):
@@ -31,7 +31,7 @@ void sub_0000000{va}(float* pDst, unsigned int nDstStride, const float* pSrc, un
 {{
     if (nDstStride == sizeof(float){m})
     {{
-        sub_0000000140ED2B70(pDst, pSrc, nCount{m});
+        sub_0000000140E4E8A0(pDst, pSrc, nCount{m});
         return;
     }}
     const float* pEnd = (const float*)((const char*)pDst + nDstStride * nCount);

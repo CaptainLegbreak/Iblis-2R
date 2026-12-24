@@ -1,5 +1,5 @@
 from atom import w,W
-v='140C39440'
+v='140BBE410'
 def rep(s,a,b):
     assert a in s,a
     return s.replace(a,b)
@@ -19,6 +19,6 @@ for b in('e0','c20'):
        rep(s,"{ return GetAllocator()->Alloc(nSize, nAlignment); }","{ IAllocator* pAllocator = GetAllocator(); return pAllocator->Alloc(nSize, nAlignment); }"),
        rep(s,"{ nCount = 0; nBucketCount = 8;",": nCount(0) { nBucketCount = 8;"),
        "// iblis: eh:sc\n"+s,"// iblis: eh:a\n"+s,"// iblis: std:c++17\n"+s,
-       rep(s,"__forceinline Session_141125650(","Session_141125650(").replace(f"__forceinline Object_{v}(",f"Object_{v}("),
-       rep(s,"void Subscribe();   // 0x0000000141125650","__declspec(noalias) void Subscribe();   // 0x0000000141125650")]
+       rep(s,"__forceinline Session_1410A0F20(","Session_1410A0F20(").replace(f"__forceinline Object_{v}(",f"Object_{v}("),
+       rep(s,"void Subscribe();   // 0x00000001410A0F20","__declspec(noalias) void Subscribe();   // 0x00000001410A0F20")]
     for t in L: w(v,f'f{n:02d}',t); n+=1

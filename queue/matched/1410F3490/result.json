@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F3490",
+ "target": "Message_1410F3490::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x627afeae::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406A88E0::has_bit0, Message_1406A88E0::unknown_fields, Message_1406A88E0::ByteSize, Message_141109CA0::has_bit0, Message_141109CA0::has_bit1, Message_141109CA0::has_field_20, Message_141109CA0::field_20, Message_141109CA0::unknown_fields, Message_141109CA0::ByteSize, Message_1410F3490::has_field_18, Message_1410F3490::field_18, Message_1410F3490::has_field_20, Message_1410F3490::field_20, Message_1410F3490::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001410F3490",
+  "0x0000000141109CA0",
+  "0x00000001406A88E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a1420e418e1e0938b5d451371d28b2bc2041aaa17e698d2af8f0b27c3cf278e5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:03:44",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 07:08:53",
+   "released": "2026-12-14 07:12:09",
+   "reason": "generated protobuf ByteSizeLong (two optional sub-messages + unknown fields): the original keeps the default-instance pointer in r10 across the first size call (LTCG inter-procedural register use), which a unit compile cannot do",
+   "compiles": 1,
+   "distance": 1008,
+   "last_problem": "sub_00000001410F3490: ours is 136 bytes, the original is 128",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407AC470",
+ "target": "sub_00000001407AC470",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
+ "functions_verified": [
+  "0x00000001407AC470"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "982de0a6ec14a15e41eb0e79d4657617ae41a2b5c58ab05d6af9d8226a614332",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 20:21:55",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:27:55Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:37:31Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

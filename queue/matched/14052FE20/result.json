@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014052FE20",
+ "target": "Owner_14052FE20::Swap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SwapValues"
+ ],
+ "functions_verified": [
+  "0x000000014052FE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fc36d50f8ffd4baf0bb11aca246b6f5c6cd23bdd17ec0346a31abca03f8a5f00",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 23:15:29",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

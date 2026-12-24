@@ -14,4 +14,4 @@ for lo,hi in((0x70d00,0x71500),(0xed600,0xeda80)):
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_64); md.skipdata=True
 for a in(0x1400712f1-24,0x14007135b-20,0x1400ed7b7-24,0x1400ed860-20):
     print('--'); [print('%X %s %s'%(q[0],q[2],q[3])) for q in md.disasm_lite(D[X.off(a-B):X.off(a-B)+48],a)]
-print([ (f,F[f]) for f in (0x1407e3410,)])
+print([ (f,F[f]) for f in (0x1407722f0,)])

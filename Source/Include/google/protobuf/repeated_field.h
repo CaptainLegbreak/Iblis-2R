@@ -305,7 +305,7 @@ class LIBPROTOBUF_EXPORT RepeatedPtrFieldBase {
     allocated_size_ -= num;
   }
 
-  void Reserve(int new_size);   // 0x0000000140A692E0
+  void Reserve(int new_size);   // 0x00000001409EF5D0
 
   int Capacity() const;
 

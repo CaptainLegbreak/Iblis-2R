@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:25:27Z",
+  "released": "2026-12-21 22:28:02Z",
+  "reason": "String hash-set count(text): hash via sub_14005F960, bucket = hash & (nBuckets-1), chain compare memcmp(min len) then length difference. 41 diff lines: logic is right; the original keeps the bucket array in r14 and the set in rdi (pushes rdi/r14, saves rbx/rbp/rsi after the null check), ours needs one register less. Tried member-style this copy, index precompute, re-reading the buckets, and mask order.",
+  "compiles": 12,
+  "distance": 1012,
+  "last_problem": "sub_0000000140BB2620: ours is 159 bytes, the original is 171",
+  "best": true
+ }
+]

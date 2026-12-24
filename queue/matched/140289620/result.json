@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140289620",
+ "target": "ITEMMODS_PropertyFunc16",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140289620"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "667ede5e7946bdfdabd58de323b8bf7d2aa0bdd04eaf7fb69eb590bcb9050c69",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:19:22",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 16:29:56",
+   "released": "2026-12-18 16:31:25",
+   "reason": "Source-identified PropertyFunc16: faithful241/native239, sole extra XOR EDX,EDX at+CB for canonical reserved second nullptr argument of AddProperty2D1180. All other body instructions match. Need actual verified helper/drop evidence, no formal omission or arbitrary argument.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000140289620: ours is 241 bytes, the original is 239",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "1 sub_00000001412DF0B0: ours is 193 bytes, the original is 298 bodies not compared (no marker and not used by the target): Iterator_1412DF0B0::SkipEmpty, Iterator",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 sub_00000001412DF0B0: ours is 193 bytes, the original is 298 bodies not compared (no marker and not used by the target): Iterator_1412DF0B0::SkipEmpty, Iterator"
+ }
+]

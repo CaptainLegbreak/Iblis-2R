@@ -3,45 +3,70 @@
  "va": "0x0000000140C70590",
  "target": "sub_0000000140C70590",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer::~Buffer, ??_GBuffer@@QEAAPEAXI@Z"
+  "bodies not compared (no marker and not used by the target): MonsterHealthPanel_00000001401640B0::MonsterHealthPanel_00000001401640B0, MonsterHealthPanel_00000001401640B0::~MonsterHealthPanel_00000001401640B0"
  ],
  "functions_verified": [
-  "0x0000000140C70590"
+  "0x0000000140C70590",
+  "0x00000001415471E0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
  "imports": {},
- "source_sha256": "760f6acd172775a08212d01110ebe63a9b20b7da94df3ac5cb39d66101fb9f7d",
+ "source_sha256": "bfe64555139289dfd7555578b53e071051d80a390ca969a8db8dbaf3ba0c36ad",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 10:34:10",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-14 00:03:03",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "history": [
+  {
+   "chat": "2r-en5t",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-13 13:35:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T21:23:06Z",
+   "verified": "2026-12-23T00:36:31Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   },
   {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T05:13:07Z",
+   "verified": "2026-12-23T06:41:46Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous3.cpp"
   }
  ]
 }

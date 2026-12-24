@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E5A210",
+ "target": "sub_0000000140E5A210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, Slot_140E5A210::Slot_140E5A210, Lock_140E5A210::Lock_140E5A210, Pool_140E5A210::Pool_140E5A210"
+ ],
+ "functions_verified": [
+  "0x0000000140E5A210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3405f2a3297698731c82d3c47b4e2b2621d75b698b445c4ae67b3bfaef81edc3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 18:27:36",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:09:02Z",
+   "verifier": "claude",
+   "what": [
+    "new"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

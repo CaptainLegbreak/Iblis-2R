@@ -1,14 +1,11 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141196C00",
- "target": "WireFormatLite::MessageSizeNoVirtual",
+ "target": "sub_0000000141196C00",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x59c3fba9::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_141196C00::has_field_18, Message_141196C00::field_18, Message_141196C00::has_field_20, Message_141196C00::field_20, Message_141196C00::unknown_fields, Message_141196C00::ByteSize"
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_141196C00::UnknownFieldSet_141196C00, Message_141196C00::Message_141196C00, Message_141196C00::SharedCtor, Message_141196C00::operator new"
  ],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
   "0x0000000141196C00"
  ],
  "restored": [],
@@ -16,26 +13,57 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "3a87aea9c1db01ab020dabe65a02f9fa45d9b8c88b9d78a25f0c72cc2ce63f0d",
+ "source_sha256": "f2633b8cc2caec26c5837368dac8ee3b9711686ef0bae969ac53ba93552e8d87",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 14:17:55",
+ "time": "2026-12-20 19:29:51",
  "contributor": "claude",
- "chat": "2r-9zy1",
+ "chat": "2r-mm21",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-c2b4",
+   "contributor": "claude-cloud-c2",
+   "claimed": "",
+   "released": "2026-12-19 10:37:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-21 23:19:27",
+ "verified": "2026-12-20 21:09:05",
  "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
   {
    "contributor": "protohelpers",
    "chat": null,
-   "verified": "2026-12-24T02:02:29Z",
+   "verified": "2026-12-24T02:02:22Z",
    "verifier": "claude",
    "what": [
     "protobuf's own source"
    ],
-   "replaced": "previous1.cpp"
+   "replaced": "previous3.cpp"
   }
  ]
 }

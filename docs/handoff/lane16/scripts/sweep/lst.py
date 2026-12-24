@@ -5,7 +5,7 @@ add=dict(json.load(open('/root/sweep/add.json'))); r={x[0]:x for x in json.load(
 A=[l[0] for l in X.L]
 for a,n in sorted(add.items()):
     x=r[a]; i=bisect.bisect_right(A,a)
-    pfx=0x140EAF200<=a<0x140ED6000
+    pfx=0x140E2AF30<=a<0x140ED6000
     b=X.D[X.off(a-X.B)+n:X.off(a-X.B)+n+6].hex()
     if pfx and n>9 and len(x[5])>0 and set(b)<={'c'}: continue
     d=[q[2]+' '+q[3] for q in md.disasm_lite(X.D[X.off(a-X.B):X.off(a-X.B)+24],a)][:3]

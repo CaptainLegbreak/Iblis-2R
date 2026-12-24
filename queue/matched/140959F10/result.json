@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140959F10",
+ "target": "Deleter_140959F10::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_140959F10::~Buffer_140959F10, Object_140959F10::~Object_140959F10, ??_GObject_140959F10@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140959F10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "49895e5be08632cc0f75e7d4885fe754621b5210b5a40f5499624efc3391786c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:17:13",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

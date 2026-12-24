@@ -1,23 +1,38 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408D6EE0",
- "target": "sub_00000001408D6EE0",
- "problems": [],
+ "target": "Batch_1408D6EE0::Setup",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Request_1408D6EE0::UseStreams, Request_1408D6EE0::Clear, ?0PEAX, ?0PEAUItem_1408D6EE0, ?0QEAUItem_1408D6EE0"
+ ],
  "functions_verified": [
   "0x00000001408D6EE0"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x1b9",
+   "callee": "0x0000000140953020",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "620c8e54e3e13bc7428033a6c9e5b1a4d4d782980e5822405c860fdcb8220458",
+ "source_sha256": "dfe8e69c5975aa0ccac9799d3dbc19f2ad34711683f39281ccb142b8ab87846b",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 10:07:49",
- "contributor": "claude-cloud-l3",
- "chat": "2r-djd1",
+ "opt": null,
+ "time": "2026-12-22 12:37:01",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:22:52"
+ "verified": "2026-12-22 12:42:25"
 }

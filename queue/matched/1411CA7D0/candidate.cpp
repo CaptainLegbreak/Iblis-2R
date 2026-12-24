@@ -1,0 +1,29 @@
+// bgs::protocol::notification::v2::client::Notification::GetMetadata, as protoc wrote it in notification_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* Notification_descriptor_;   // 0x0000000141E782F0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Notification_reflection_;   // 0x0000000141E782E8
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411C7CD0
+}  // namespace client
+}  // namespace v2
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
+
+// 0x00000001411CA7D0
+::google::protobuf::Metadata bgs::protocol::notification::v2::client::Notification::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = Notification_descriptor_;
+  metadata.reflection = Notification_reflection_;
+  return metadata;
+}

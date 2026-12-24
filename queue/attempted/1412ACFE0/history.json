@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Registry_1412ACFE0::sub_00000001412ACFE0: 3 byte(s) differ, first at +0x1d: ours 60 48 8b 01 ff 50 30 45 / original 68 48 8b 01 ff 50 30 45 bodies not compared ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Registry_1412ACFE0::sub_00000001412ACFE0: 3 byte(s) differ, first at +0x1d: ours 60 48 8b 01 ff 50 30 45 / original 68 48 8b 01 ff 50 30 45 bodies not compared "
+ }
+]

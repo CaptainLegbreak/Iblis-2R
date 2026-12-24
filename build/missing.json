@@ -1,19 +1,5 @@
 {
  "note": "Code pages that are all zeros in the image, and every function that touches one. Not targets until an image with those pages filled in is surveyed (tools/survey.py).",
  "pages": [],
- "functions": {
-  "0x000000014141D510": {
-   "length": 1236,
-   "zero_runs": [
-    [
-     "0x000000014141D874",
-     368
-    ]
-   ],
-   "pages": [
-    "0x000000014141D000"
-   ],
-   "whole": false
-  }
- }
+ "functions": {}
 }

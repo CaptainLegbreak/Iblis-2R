@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "12 sub_0000000141352F20: ours is 658 bytes, the original is 642 bodies not compared (no marker and not used by the target): String_141352F20::String_141352F20, Str",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 12 sub_0000000141352F20: ours is 658 bytes, the original is 642 bodies not compared (no marker and not used by the target): String_141352F20::String_141352F20, Str"
+ }
+]

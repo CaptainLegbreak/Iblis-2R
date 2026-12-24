@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110A900",
+ "target": "sub_000000014110A900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406ACD30, PopLimit"
+ ],
+ "functions_verified": [
+  "0x000000014110A900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b36aa4c117fab5be3904eb75dd08e71c329860642c4f1a2b213bfd61e06a15a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:18:06",
+ "contributor": "claude",
+ "chat": "2r-qa7k",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

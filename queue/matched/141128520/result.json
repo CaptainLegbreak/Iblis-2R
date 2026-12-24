@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141128520",
+ "target": "sub_0000000141128520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141128520::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_141128520::HasBit, Message_141128520::Serialize"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x0000000141128520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3662797c1c4c84bd484fafe3dc448d84d7ddf88825f5555d7fdec05f97de8c02",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:47:50",
+ "contributor": "claude",
+ "chat": "2r-m3sb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

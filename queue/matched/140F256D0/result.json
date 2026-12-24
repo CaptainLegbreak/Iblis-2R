@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F256D0",
+ "target": "Handler_140F256D0::Reload",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140F256D0, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Drop, Shared_00000001405A5060::Kill, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140F256D0::Data, Text_140F256D0::Length, Name_140F256D0::Name_140F256D0, UText_140F256D0::?$Ref_140F256D0::?$Ref_140F256D0, UText_140F256D0::?$Ref_140F256D0::~?$Ref_140F256D0, Name_140F256D0::Data, Name_140F256D0::IsEmpty, Name_140F256D0::Hash, Name_140F256D0::Length, Name_140F256D0::~Name_140F256D0, Resource_140F256D0::Take, UResource_140F256D0::?$Ref_140F256D0::?$Ref_140F256D0, UResource_140F256D0::?$Ref_140F256D0::?$Ref_140F256D0, UResource_140F256D0::?$Ref_140F256D0::~?$Ref_140F256D0, UResource_140F256D0::?$Ref_140F256D0::Clear, Allocate_140F256D0, TextBlock_140774530::GetLength, TextBlock_140774530::GetData, EqualBytes_140774530, Table_140F256D0::FindNode, Path_140F256D0::Path_140F256D0, Path_140F256D0::~Path_140F256D0, Section_140F256D0::Lock, Section_140F256D0::Unlock, Guard_140F256D0::Guard_140F256D0, Guard_140F256D0::~Guard_140F256D0, New_140F256D0, Handler_140F256D0::Section, Handler_140F256D0::FindLocked, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140774530",
+  "0x0000000140F256D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "560cdf070c7697bea5cfc1c88314a4cf17dc813e2b599e88bbb0b5fba142e605",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:35:29",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

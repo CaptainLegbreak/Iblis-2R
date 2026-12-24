@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C07C0",
+ "target": "sub_00000001410C07C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate_00000001410C07C0"
+ ],
+ "functions_verified": [
+  "0x00000001410C07C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0ff6657eb4cae6d4c204ba3e8e2208ecee3af171f727db826788c180fc526ff6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 13:23:26",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41"
+}

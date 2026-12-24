@@ -3,7 +3,7 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='14111F640'; s=open(f'{W}{v}/a0.cpp').read()
+v='14109AF10'; s=open(f'{W}{v}/a0.cpp').read()
 BD='''    EnterCriticalSection(&tLock);
     tCallbacks.Clear();
     LeaveCriticalSection(&tLock);
@@ -20,7 +20,7 @@ struct Owner_{v}
 '''
 i=s.index('            for (unsigned long long i = 0;'); j=s.index('        nSize = 0;',i); LOOP=s[i:j]
 LS=[LOOP,LOOP.replace('Node* pNode = ppBuckets[i];\n                while (pNode)\n                {','for (Node* pNode = ppBuckets[i]; pNode;)\n                {'),
- LOOP.replace('pNode->~Node();\n                    sub_0000000140BB4BD0()->Free(pNode);','Release(pNode);')]
+ LOOP.replace('pNode->~Node();\n                    sub_0000000140B3AC60()->Free(pNode);','Release(pNode);')]
 BS=[BD,f'    Guard_{v} tGuard(tLock);\n    tCallbacks.Clear();\n',f'    {{\n        Guard_{v} tGuard(tLock);\n        tCallbacks.Clear();\n    }}\n','    ClearCallbacks();\n']
 n=0
 for (li,l),b in itertools.product(enumerate(LS),BS):
@@ -28,7 +28,7 @@ for (li,l),b in itertools.product(enumerate(LS),BS):
     if li==2: t=t.replace('    __forceinline void Clear()','''    static __forceinline void Release(Node* pNode)
     {
         pNode->~Node();
-        sub_0000000140BB4BD0()->Free(pNode);
+        sub_0000000140B3AC60()->Free(pNode);
     }
     __forceinline void Clear()''',1)
     if 'ClearC' in b: t=t.replace(f'    void sub_0000000{v}(int nChannel);\n',f'    __forceinline void ClearCallbacks()\n    {{\n        Guard_{v} tGuard(tLock);\n        tCallbacks.Clear();\n    }}\n    void sub_0000000{v}(int nChannel);\n')
@@ -44,47 +44,47 @@ add(rep(s1,LOOP,LOOP.replace('ppBuckets[i] = nullptr;','ppBuckets[i] = pNode;'))
 add(rep(s1,CB,f'    Guard_{v} tGuard(tLock);\n    Map_{v}<CallbackNode_{v}>& tMap = tCallbacks;\n    tMap.Clear();\n'))
 add(rep(s1,CB,f'    Guard_{v} tGuard(tLock);\n    Clear_{v}(tCallbacks);\n').replace(f'struct Guard_{v}\n',f'__forceinline void Clear_{v}(Map_{v}<CallbackNode_{v}>& tMap) {{ tMap.Clear(); }}\n\nstruct Guard_{v}\n',1))
 R=f'    Remove_{v}(nChannel, 0x2362BECDC0000001ull);\n'
-add(rep(s1,R,f'    {{\n        Key_1410F8740 tKey = {{ 0x2362BECDC0000001ull }};\n        Remove_{v}(nChannel, tKey);\n    }}\n').replace('unsigned long long nId)','const Key_1410F8740& tKey)').replace('            Key_1410F8740 tKey = { nId };\n',''))
+add(rep(s1,R,f'    {{\n        Key_1410743A0 tKey = {{ 0x2362BECDC0000001ull }};\n        Remove_{v}(nChannel, tKey);\n    }}\n').replace('unsigned long long nId)','const Key_1410743A0& tKey)').replace('            Key_1410743A0 tKey = { nId };\n',''))
 add(rep(s1,LOOP,LOOP.replace('ppBuckets[i]','(*this)[i]')).replace('    __forceinline void Clear()','    Node*& operator[](unsigned long long n) { return ppBuckets[n]; }\n    __forceinline void Clear()',1))
 add(rep(s1,LOOP,LOOP.replace('i < nBucketCount','i < Buckets()')).replace('    __forceinline void Clear()','    unsigned long long Buckets() const { return nBucketCount; }\n    __forceinline void Clear()',1))
 add(rep(s1,'        if (ppBuckets)\n        {\n'+LOOP.rstrip(' '),'        if (ppBuckets)\n            ClearBuckets();\n#if 0\n{\n'+LOOP+'#endif\n').replace('#if 0\n{','#if 0') if 0 else s1)
 add('// iblis: std:c++17\n'+s1)
-v2='1411201C0'; q=open(f'{W}{v2}/a0.cpp').read()
+v2='14109BA90'; q=open(f'{W}{v2}/a0.cpp').read()
 i=q.index('struct Owned_'); j=q.index('struct Base_')
-w(v2,'b0',q[:i]+'''struct Table_1411223D0;
-struct Deleter_1411223D0
+w(v2,'b0',q[:i]+'''struct Table_14109DCA0;
+struct Deleter_14109DCA0
 {
-    void operator()(Table_1411223D0* pTable) const;   // 0x00000001411223D0
+    void operator()(Table_14109DCA0* pTable) const;   // 0x000000014109DCA0
 };
-struct Owned_1411201C0 : Deleter_1411223D0
+struct Owned_14109BA90 : Deleter_14109DCA0
 {
-    Table_1411223D0* p;
+    Table_14109DCA0* p;
 
-    __forceinline ~Owned_1411201C0()
+    __forceinline ~Owned_14109BA90()
     {
-        Table_1411223D0* pTable = p;
+        Table_14109DCA0* pTable = p;
         if (pTable)
             (*this)(pTable);
     }
 };
 '''+q[j:])
 b=open(f'{W}{v2}/b0.cpp').read()
-O='''        Table_1411223D0* pTable = p;
+O='''        Table_14109DCA0* pTable = p;
         if (pTable)
             (*this)(pTable);
 '''
 for n_,x in enumerate(['''        if (p)
-            Deleter_1411223D0()(p);
-''','''        Table_1411223D0* pTable = p;
+            Deleter_14109DCA0()(p);
+''','''        Table_14109DCA0* pTable = p;
         if (pTable)
-            Deleter_1411223D0()(pTable);
+            Deleter_14109DCA0()(pTable);
 ''','''        if (p)
             (*this)(p);
-''','''        Deleter_1411223D0& tDeleter = *this;
+''','''        Deleter_14109DCA0& tDeleter = *this;
         if (p != nullptr)
             tDeleter(p);
 ''']): w(v2,f'c{n_}',rep(b,O,x))
-v='14111F640'
+v='14109AF10'
 L=f'''struct Guard_{v}
 {{
     CRITICAL_SECTION* pSection;

@@ -3,7 +3,7 @@ from aip import *
 W=sys.argv[1:]
 def F(va,*a,**k):
     if not W or va in W: FN(va,*a,**k)
-F('1404B3650','A pet that attacks in combat and otherwise walks to its target, each at a set chance, or stalls.',['TCA','CTA','CAT','ACT'],'''
+F('140467B50','A pet that attacks in combat and otherwise walks to its target, each at a set chance, or stalls.',['TCA','CTA','CAT','ACT'],'''
     if (@CB@)
     {
         if (AI_RollPercentage(pUnit) < 80)

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F67DA0",
+ "target": "sub_0000000140F67DA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F67DA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fbdc931bb482c4a1415519b41de956c09816ec2b10b2af683739d4d58ef62db4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:20:49",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 6,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:20:20",
+   "released": "2026-12-14 09:27:30",
+   "reason": "register allocation (source view in rbx with a save); logic and size match",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "sub_0000000140F67DA0+0x40: memcpy is marked 0x1414e2ea0 but the original uses 0x17443c10c"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00"
+}

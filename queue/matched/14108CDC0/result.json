@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108CDC0",
+ "target": "sub_000000014108CDC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Metadata_14108CDC0::Metadata_14108CDC0, Repeated_14108CDC0::Repeated_14108CDC0, Msg_14108CDC0::Msg_14108CDC0"
+ ],
+ "functions_verified": [
+  "0x000000014108CDC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b919c97487e6702f0f23d1527ac4713ff2c2ee3fe5e19fe3284c9e8d30cd22ed",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:46:36",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

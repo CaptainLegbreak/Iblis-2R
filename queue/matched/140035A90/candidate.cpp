@@ -1,41 +1,26 @@
-// 0x0000000140035A90  dynamic initializer: a global array of 3 int values
-// copied from an initializer list into memory from the default allocator, freed at exit.
-
-#include <cstring>
-
-#pragma function(memcpy)
-extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
-
-struct sub_0000000140035A90_Allocator;
-typedef void* (*sub_0000000140035A90_AllocFn)(sub_0000000140035A90_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
-struct sub_0000000140035A90_AllocatorVtbl
+// A dynamic initializer: stands for the compiler's ??__E symbol of a float global initialised with the SSE square
+// root of 6 divided by 24 (plain sqrtss, no errno path, so an SSE intrinsic rather than sqrtf).
+union __declspec(intrin_type) __declspec(align(16)) __m128
 {
-    void* pfnSlot0;
-    sub_0000000140035A90_AllocFn pfnAlloc;   // 0x08
-};
-struct sub_0000000140035A90_Allocator
-{
-    sub_0000000140035A90_AllocatorVtbl* pVtbl;
+    float m128_f32[4];
+    unsigned __int64 m128_u64[2];
+    __int8 m128_i8[16];
+    __int16 m128_i16[8];
+    __int32 m128_i32[4];
+    __int64 m128_i64[2];
+    unsigned __int8 m128_u8[16];
+    unsigned __int16 m128_u16[8];
+    unsigned __int32 m128_u32[4];
 };
 
-sub_0000000140035A90_Allocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-// iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
-void sub_00000001415B4920();   // 0x00000001415B4920
+extern "C" __m128 _mm_set_ss(float fValue);
+extern "C" __m128 _mm_sqrt_ss(__m128 vValue);
+extern "C" float _mm_cvtss_f32(__m128 vValue);
 
-extern void* g_0000000141E16908;   // 0x0000000141E16908
-extern unsigned long long g_0000000141E16910;   // 0x0000000141E16910
-extern unsigned long long g_0000000141E16918;   // 0x0000000141E16918
+extern float g_0000000141D276B8;   // 0x0000000141D276B8
 
 // 0x0000000140035A90
 void sub_0000000140035A90()
 {
-    int aInit[3] = { 0x6, 0x18, 0xE0 };
-    sub_0000000140035A90_Allocator* pAllocator = sub_0000000140BB4BD0();
-    sub_0000000140035A90_AllocFn pfnAlloc = pAllocator->pVtbl->pfnAlloc;
-    int* pData = (int*)pfnAlloc(pAllocator, sizeof(aInit), 0x10);
-    g_0000000141E16908 = pData;
-    g_0000000141E16918 = 3;
-    memcpy(pData, aInit, sizeof(aInit));
-    g_0000000141E16910 = 3;
-    atexit(sub_00000001415B4920);
+    g_0000000141D276B8 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(6.0f))) / 24.0f;
 }

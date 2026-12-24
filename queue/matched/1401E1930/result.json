@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E1930",
+ "target": "sub_00000001401E1930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash, FindLink, GetNode"
+ ],
+ "functions_verified": [
+  "0x00000001401E1930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fb2a6a0a808105e7b80b06014b99b5cb03cd5740270637b4ab9cb098ad669ee6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 10:11:05",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1401E1930\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'new': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

@@ -120,7 +120,7 @@ def judge(va,f):
     m=re.search(r'(\d+) byte\(s\) differ',t); q=re.search(r'ours is (\d+) bytes, the original is (\d+)',t)
     return (0 if o[0].startswith(('EQUAL','INCONS')) else int(m[1]) if m else 1000+abs(int(q[1])-int(q[2])) if q else 5000),o[0],t
 def one(va,src,tries=5):
-    skip={'140BB4BD0'}                      # the allocator getter: its one-time start needs a tolerance only the target gets
+    skip={'140B3AC60'}                      # the allocator getter: its one-time start needs a tolerance only the target gets
     f=f'work/{va}/spliced.cpp'; os.makedirs(os.path.dirname(f),exist_ok=True)
     for _ in range(tries):
         s,u=splice(src,skip=skip)

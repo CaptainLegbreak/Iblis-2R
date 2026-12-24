@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141123500",
+ "target": "sub_0000000141123500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Object_141123500::Object_141123500"
+ ],
+ "functions_verified": [
+  "0x0000000141123500"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9b5349a06e1181d2c5d14ead95e2ef1367202db1e57aa3c495c838641a2ef449",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 13:01:34",
+ "contributor": "claude-cloud9",
+ "chat": "2r-d6o7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:21:06",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:34:02Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

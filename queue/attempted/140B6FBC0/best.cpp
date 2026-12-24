@@ -1,0 +1,19 @@
+// 0x0000000140B6FBC0  (starter written by tools/brief.py)
+
+// Declare every callee and global with a trailing marker; fix the signatures.
+void sub_0000000140B6FAA0();   // 0x0000000140B6FAA0
+void sub_0000000140B6FAE0();   // 0x0000000140B6FAE0
+void sub_0000000140B70EA0();   // 0x0000000140B70EA0
+void sub_0000000140B70ED0();   // 0x0000000140B70ED0
+void ERRORMANAGER_EnumModulesPsapi();   // 0x0000000140B72960
+extern int g_000000014189C178;   // 0x000000014189C178
+extern int g_0000000141FA5400;   // 0x0000000141FA5400
+extern int g_0000000141FA5408;   // 0x0000000141FA5408
+extern int g_0000000141FA5430;   // 0x0000000141FA5430
+extern int g_0000000141FA5440;   // 0x0000000141FA5440
+extern int g_0000000141FA5448;   // 0x0000000141FA5448
+
+// 0x0000000140B6FBC0
+void ERRORMANAGER_FormatModule()
+{
+}

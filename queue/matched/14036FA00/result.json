@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014036FA00",
+ "target": "sub_000000014036FA00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Control_14036FA00::Control_14036FA00"
+ ],
+ "functions_verified": [
+  "0x000000014036FA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1d57d5adce8ed6e96d24640e0b2f3493f24c23a711f2f485ad7a9075fe402f5e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:44:13",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

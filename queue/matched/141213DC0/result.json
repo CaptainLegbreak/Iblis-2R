@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141213DC0",
+ "target": "Message_141213DC0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141213DC0::HasFields, RepeatedPtrFieldBase::size, USub_141213DC0::?$RepeatedPtrField::Get, Message_141213DC0::unknown_fields, Message_141213DC0::items_size, Message_141213DC0::items, Get"
+ ],
+ "functions_verified": [
+  "0x0000000141213DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "88ba5960f6ea37e8fbdc48b5b0299f70b45d5cf8af823736ba7135315b48fe68",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 20:29:59",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 14:08:30",
+   "released": "2026-12-14 14:14:07",
+   "reason": "regalloc: original keeps the output pointer in rdx across the loop and spills to r8/r9 home slots; structure matches (see NOTES.md)",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_0000000141213DC0: ours is 155 bytes, the original is 142",
+   "best": true
+  },
+  {
+   "chat": "2r-m2sb",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05"
+}

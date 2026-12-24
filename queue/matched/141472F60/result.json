@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141472F60",
+ "target": "sub_0000000141472F60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tree_141472F60::Tree_141472F60, Tree_141472F60::FixHeader, Tree_141472F60::Swap, Swap_141472F60, Swap_141472F60"
+ ],
+ "functions_verified": [
+  "0x0000000141472F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a15fed869e1cdc295a369ac00e2dc5a73a7a8c37c2976048025ac92e40982d87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:40:43",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:48:38"
+}

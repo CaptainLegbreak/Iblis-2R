@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "freebuff-cloud",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Object_140078550::~Object_140078550: 9 byte(s) differ, first at +0x10: ours 58 48 69 57 60 e0 00 00 / original 60 48 69 57 68 d0 00 00 bodies not compared (no m",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Object_140078550::~Object_140078550: 9 byte(s) differ, first at +0x10: ours 58 48 69 57 60 e0 00 00 / original 60 48 69 57 68 d0 00 00 bodies not compared (no m"
+ }
+]

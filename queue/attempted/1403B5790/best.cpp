@@ -1,158 +1,368 @@
 #include "D2Assert.h"
 
-struct D2UnitStrc;
+struct D2CoordStrc
+{
+    int nX;                                 // 0x00
+    int nY;                                 // 0x04
+};
 
+struct D2UnitStrc;
+struct D2QuestDataStrc;
+struct Inventory;
+struct D2ActiveRoomStrc;
+struct D2DynamicPathStrc;
+struct UnitHolder;
+struct D2StaticPathStrc;
+struct StatRecord;
+struct D2TextHeaderStrc;
+struct D2ClientStrc;
+struct StatList;
+struct D2BitBufferStrc
+{
+    unsigned char* pBuffer;                 // 0x00
+};
+struct D2QuestInfoStrc
+{
+    D2QuestDataStrc* pLastQuest;            // 0x000
+    int bExecuting;                         // 0x008
+    int bPickedSet;                         // 0x00C
+    D2BitBufferStrc* pQuestFlags;           // 0x010
+};
 struct D2GameStrc
 {
-    char _unk0x00[0x16C];
-    int nSkillUseCounter;                   // 0x16C
+    char p000[0x104];
+    unsigned char nDifficulty;              // 0x104
+    char p105[0x1];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char p107[0x20D1];
+    D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
-
-struct D2SkillsTxtId
+struct D2PlayerDataStrc
 {
-    short nSkillId;                         // 0x00
+    char p000[0x40];
+    D2BitBufferStrc* pQuestData[3];         // 0x040
+    char p058[0x98];
+    D2ClientStrc* pClient;                  // 0x0F0
+    int dwInteractId;                       // 0x0F8
 };
-
-struct D2SkillStrc
-{
-    D2SkillsTxtId* pSkillsTxt;              // 0x00
-    D2SkillStrc* pNextSkill;                // 0x08
-    char _unk0x10[0x38 - 0x10];
-    int nSkillLevel;                        // 0x38
-    char _unk0x3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
-    char _unk0x48[0x4C - 0x48];
-    int bExcludeFromHighest;                // 0x4C
-};
-
-struct D2SkillListStrc
-{
-    D2SkillStrc* pFirstSkill;               // 0x00
-};
-
 struct D2UnitStrc
 {
-    int dwUnitType;                         // 0x00
-    char _unk0x04[0xD8 - 0x04];
-    D2GameStrc* pGame;                      // 0xD8
-    char _unk0xE0[0x100 - 0xE0];
-    D2SkillListStrc* pSkills;               // 0x100
-    char _unk0x108[0x12C - 0x108];
-    int dwOwnerGUID;                        // 0x12C
-    char _unk0x130[0x1BD - 0x130];
-    unsigned char nDataSet;                 // 0x1BD
+    int dwUnitType;                         // 0x000
+    int dwClassId;                          // 0x004
+    int id;                                 // 0x008
+    char p00C[0x4];
+    D2PlayerDataStrc* pPlayerData;          // 0x010
+    char p018[0x20];
+    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };// 0x038
+    char p040[0x48];
+    StatList* stats;                        // 0x088
+    char p090[0x48];
+    void* pUnkD8;                           // 0x0D8
+    char p0E0[0x44];
+    unsigned int dwFlagEx;                  // 0x124
+    char p128[0x30];
+    D2UnitStrc* pListNext;                  // 0x158
+    D2UnitStrc* pRoomNext;                  // 0x160
+    char p168[0x55];
+    unsigned char tableIndex;               // 0x1BD
+};
+struct D2QuestArgStrc
+{
+    D2GameStrc* pGame;                      // 0x000
+    char p008[0x8];
+    D2UnitStrc* pTarget;                    // 0x010
+    D2UnitStrc* pPlayer;                    // 0x018
+    char p020[0x8];
+    D2TextHeaderStrc* pTextControl;         // 0x028
+};
+struct D2QuestGUIDStrc
+{
+    int dwPlayerGUIDs[32];                  // 0x00
+    unsigned short nGUIDCount;              // 0x80
+};
+struct D2Act2Quest4Strc
+{
+    char p000[0x10];
+    bool bJerhynStartInitialized;           // 0x010
+    bool bJerhynPalaceInitialized;          // 0x011
+    char p012[0x1];
+    bool bJerhynTeleportedToPalace;         // 0x013
+    char p014[0x1];
+    bool bHaremBlockerInitialized;          // 0x015
+    bool abJerhynHaremWalk[2];              // 0x016
+    bool bJerhynInPalace;                   // 0x018
+    bool bJerhynCoordinatesStored;          // 0x019
+    char p01A[0x2];
+    bool bGuardAtPost;                      // 0x01C
+    bool bGuardSteppedAside;                // 0x01D
+    bool bPlayerCloseToHaremBlocker;        // 0x01E
+    char p01F[0x1];
+    int nPlayerCloseToHaremBlockerGUID;     // 0x020
+    D2CoordStrc tHaremBlockerCoords;        // 0x024
+    D2CoordStrc tJerhynCoords;              // 0x02C
+    char p034[0x8];
+    int nHaremBlockerGUID;                  // 0x03C
+    int nJerhynGUID;                        // 0x040
+};
+struct D2QuestDataStrc
+{
+    int id;                                 // 0x000
+    char p004[0x4];
+    D2GameStrc* pGame;                      // 0x008
+    char p010[0x1];
+    bool bNotIntro;                         // 0x011
+    char p012[0x2];
+    unsigned char fState;                   // 0x014
+    char p015[0x3];
+    int nTargetQuest;                       // 0x018
+    unsigned char nStatusFlags;             // 0x01C
+    char p01D[0x1CB];
+    D2QuestGUIDStrc tPlayerGUIDs;           // 0x1E8
+    char p26C[0x4];
+    void (*pfCallback[16])(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);// 0x270
+    int nQuest;                             // 0x2F0
+    int nQuest2;                            // 0x2F4
+    char p2F8[0x10];
+    void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
+    D2QuestDataStrc* pNext;                 // 0x310
+};
+using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+struct D2DrlgLevelStrc
+{
+    char p000[0x1F8];
+    int nLevelId;                           // 0x1F8
+};
+struct D2DrlgRoomStrc
+{
+    char p000[0x50];
+    unsigned int dwFlags;                   // 0x050
+    char p054[0x3C];
+    D2DrlgLevelStrc* pLevel;                // 0x090
+};
+struct D2ActiveRoomStrc
+{
+    D2ActiveRoomStrc** ppRoomList;          // 0x000
+    char p008[0x10];
+    D2DrlgRoomStrc* pDrlgRoom;              // 0x018
+    char p020[0x20];
+    int nNumRooms;                          // 0x040
+    char p044[0x64];
+    D2UnitStrc* pUnitFirst;                 // 0x0A8
+};
+struct D2DynamicPathStrc
+{
+    char p000[0x2];
+    unsigned short wPosX;                   // 0x002
+    char p004[0x2];
+    unsigned short wPosY;                   // 0x006
+};
+struct D2StaticPathStrc
+{
+    char p000[0x10];
+    union { D2CoordStrc tCoord; struct { int nX; int nY; }; };// 0x010
+};
+struct SpawnArgs_1403E4640
+{
+    D2GameStrc* pGame;                      // 0x00
+    D2ActiveRoomStrc* pRoom;                // 0x08
+    void* p10;                              // 0x10
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    unsigned int n20;                       // 0x20
+    int nX;                                 // 0x24
+    int nY;                                 // 0x28
+    int n2C;                                // 0x2C
+    unsigned short n30;                     // 0x30
+    void* p38;                              // 0x38
+};
+void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
+void sub_000000014031FB80(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom, int nArg7, int nArg8);   // 0x000000014031FB80
+void sub_0000000140354090(D2UnitStrc* pUnit, bool bValue);   // 0x0000000140354090
+int sub_00000001402C4210(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);   // 0x00000001402C4210
+void sub_00000001402F48B0(D2GameStrc* pGame, UnitCallback pfnCallback, D2UnitStrc* pUnit, void* pArg);   // 0x00000001402F48B0
+void sub_000000014032A3A0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
+struct D2ClientStrc
+{
+    char p000[0x2A8];
+    D2UnitStrc* pPlayer;                    // 0x2A8
+};
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x0000000140255D60
+
+struct UnitLists_14032BC10
+{
+    char p0000[0x2230];
+    D2UnitStrc* pPlayerList[128];           // 0x2230
+    D2UnitStrc* pMonsterList[128];          // 0x2630
+    D2UnitStrc* pObjectList[128];           // 0x2A30
+    D2UnitStrc* pItemList[128];             // 0x2E30
+    D2UnitStrc* pMissileList[128];          // 0x3230
 };
 
-struct Record_1401B7560
+// 0x000000014032BC10
+static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)
 {
-    char _unk0x00[0x24];
-    unsigned char nFlags[4];                // 0x24
-    char _unk0x28[0x4C - 0x28];
-    short wSrvDoFunc;                       // 0x4C
-};
-
-struct D2DataTablesStrc
-{
-    char _unk0x00[0x11F0];
-    int nSkillsTxtRecordCount;              // 0x11F0
-};
-
-struct D2DataTablesSlotStrc
-{
-    D2DataTablesStrc* pDataTables;          // 0x00
-    void* pUnused08;                        // 0x08
-};
-
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-typedef int (*SKILLDOFUNCTION)(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);
-
-extern SKILLDOFUNCTION g_000000014164C710[];   // 0x000000014164C710
-void sub_000000014028FEF0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove);   // 0x000000014028FEF0
-void sub_000000014028F7C0(D2UnitStrc* pUnit, bool bRefresh);   // 0x000000014028F7C0
-void sub_00000001403640F0(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001403640F0
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
-
-// The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
-__forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
-{
-    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_aDataTables[nVersion].pDataTables;
-}
-
-inline unsigned char UNITS_GetDataSet(const D2UnitStrc* pUnit)
-{
-    if (!pUnit)
+    UnitLists_14032BC10* pLists = reinterpret_cast<UnitLists_14032BC10*>(pGame);
+    switch (nUnitType)
     {
-        return 0;
-    }
-    return pUnit->nDataSet;
-}
-
-inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
-{
-    if (!pUnit->pSkills)
-    {
-        return nullptr;
-    }
-
-    for (D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
-    {
-        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
-        {
-            return pSkill;
-        }
+    case 0:
+        return &pLists->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pLists->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pLists->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pLists->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pLists->pItemList[nUnitGUID & 0x7F];
     }
     return nullptr;
 }
 
-inline int GAME_GetNextCastId(D2GameStrc* pGame)
+inline D2Act2Quest4Strc* GetDataEx(D2QuestDataStrc* pQuestData)
 {
-    int nCastId = -1;
-    if (pGame)
+    return reinterpret_cast<D2Act2Quest4Strc*>(reinterpret_cast<char*>(pQuestData) + 0x20);
+}
+
+inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
+{
+    D2QuestInfoStrc* pQuestControl = pGame->pQuestControl;
+    D2_ASSERT(nQuestId >= 0);
+    if (!pQuestControl)
+        return nullptr;
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->pNext)
     {
-        nCastId = pGame->nSkillUseCounter == 0x7FFFFFFE ? 1 : pGame->nSkillUseCounter + 1;
-        pGame->nSkillUseCounter = nCastId;
+        if (pQuestData->id == nQuestId)
+            return pQuestData;
     }
-    return nCastId;
+    return nullptr;
 }
 
-inline void SKILLS_RunDoFunction(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, SKILLDOFUNCTION pfDo)
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitId)
 {
-    const int nCastId = pUnit->dwOwnerGUID;
-    pUnit->dwOwnerGUID = GAME_GetNextCastId(pUnit->pGame);
-    pfDo(pUnit->pGame, pUnit, nSkillId, nSkillLevel);
-    pUnit->dwOwnerGUID = nCastId;
-}
-
-// Gives a unit a skill at a level; a skill marked for it runs its server function at once.
-// After Iblis-Codex's D2GAME_SetSkills.
-// 0x00000001403B5790
-void D2GAME_SetSkills(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove)
-{
-    const unsigned char nDataSet = UNITS_GetDataSet(pUnit);
-    if (nSkillId >= 0 && nSkillId < DATATBLS_GetDataTables(nDataSet)->nSkillsTxtRecordCount)
+    D2_ASSERT(pGame);
+    D2UnitStrc** ppUnit = sub_000000014032BC10(nUnitType, pGame, nUnitId);
+    if (!ppUnit)
+        return nullptr;
+    for (D2UnitStrc* pUnit = *ppUnit; pUnit; pUnit = pUnit->pListNext)
     {
-        sub_000000014028FEF0(pUnit, nSkillId, nSkillLevel, bRemove);
-        sub_000000014028F7C0(pUnit, true);
-        D2_ASSERT(pUnit);
-        if (pUnit->dwUnitType == 0)
-        {
-            sub_00000001403640F0(pUnit->pGame, pUnit);
-        }
+        if (pUnit->id == nUnitId)
+            return pUnit;
+    }
+    return nullptr;
+}
 
-        Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(nDataSet, nSkillId);
-        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, nSkillId, -1);
-        if (pSkill && pSkillsTxtRecord && (pSkillsTxtRecord->nFlags[0] & 0x10))
+__forceinline unsigned long long MONSTERAI_CountInteractUnits(D2UnitStrc* pUnit)
+{
+    unsigned long long nCount = 0;
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    D2_ASSERT(pRoom);
+    unsigned int nNear = pRoom->nNumRooms;
+    D2ActiveRoomStrc** ppNear = pRoom->ppRoomList;
+    for (unsigned int i = 0; i < nNear; ++i)
+    {
+        D2ActiveRoomStrc* pNear = ppNear[i];
+        D2_ASSERT(pNear);
+        for (D2UnitStrc* p = pNear->pUnitFirst; p; p = p->pRoomNext)
         {
-            const short nFunction = pSkillsTxtRecord->wSrvDoFunc;
-            if (nFunction >= 0 && nFunction < 91)
+            if (p->dwUnitType == 0)
             {
-                SKILLDOFUNCTION pfDo = g_000000014164C710[nFunction];
-                if (pfDo)
+                D2PlayerDataStrc* pData = p->pPlayerData;
+                if (pData->pClient && pData->pClient->pPlayer == p)
                 {
-                    SKILLS_RunDoFunction(pUnit->pGame, pUnit, nSkillId, pSkill->nSkillLevel, pfDo);
+                    int nId = -1;
+                    if (pUnit)
+                        nId = pUnit->id;
+                    if (pData->dwInteractId == nId)
+                        ++nCount;
                 }
             }
+        }
+    }
+    return nCount;
+}
+
+inline bool MONSTERAI_HasInteractUnit(D2UnitStrc* pUnit)
+{
+    const unsigned long long nCount = MONSTERAI_CountInteractUnits(pUnit);
+    sub_0000000140354090(pUnit, true);
+    return nCount != 0;
+}
+
+inline void GAME_RemoveUnit(D2UnitStrc* pUnit, D2GameStrc* pGame)
+{
+    sub_00000001402F48B0(pGame, sub_00000001402C4210, pUnit, nullptr);
+    sub_000000014032A3A0(pGame, pUnit);
+}
+
+inline void QUESTS_GetFreePosition(D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord, int nSize, int nMask, D2ActiveRoomStrc** ppFreeRoom)
+{
+    // the first and the last two arguments are never read and the link removed them, so their values here are not known
+    sub_000000014031FB80(nullptr, pRoom, pCoord, nSize, nMask, ppFreeRoom, 0, 0);
+}
+
+inline D2UnitStrc* SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nClassId, int nMode, int n2C, unsigned int nUnitId, unsigned short nFlags)
+{
+    SpawnArgs_1403E4640 t;
+    t.p38 = nullptr;
+    t.n20 = nUnitId;
+    t.n18 = nClassId;
+    t.n1C = nMode;
+    t.pRoom = pRoom;
+    t.pGame = pGame;
+    t.n2C = n2C;
+    t.p10 = nullptr;
+    t.n30 = nFlags;
+    t.nX = nX;
+    t.nY = nY;
+    return static_cast<D2UnitStrc*>(Spawn(&t));
+}
+
+inline bool ACT2Q6_IsJerhynTalkDone(D2GameStrc* pGame)
+{
+    D2QuestDataStrc* pQuestData = QUESTS_GetQuestData(pGame, 13);
+    if (!pQuestData || !pQuestData->bNotIntro || pQuestData->fState >= 2)
+        return true;
+    return false;
+}
+
+// ACT2Q4_InitializeJerhynMonster (1.14d, body from Iblis-Codex): puts Jerhyn in front of his palace.
+// 0x00000001403B5790
+void sub_00000001403B5790(D2QuestDataStrc* pQuestData, D2ActiveRoomStrc* pFreeRoom, D2ActiveRoomStrc* pRoom, D2CoordStrc* pCoord)
+{
+    D2Act2Quest4Strc* pQuestDataEx = GetDataEx(pQuestData);
+    if (pQuestDataEx->bJerhynStartInitialized == 1)
+    {
+        D2UnitStrc* pUnit = SUNIT_GetServerUnit(pQuestData->pGame, 1, pQuestDataEx->nJerhynGUID);
+        if (pUnit)
+        {
+            if (MONSTERAI_HasInteractUnit(pUnit))
+                return;
+            GAME_RemoveUnit(pUnit, pQuestData->pGame);
+            pQuestDataEx->bJerhynStartInitialized = false;
+        }
+    }
+    if (pQuestDataEx->bJerhynPalaceInitialized == 1)
+        return;
+    const int nX = pCoord->nX;
+    pCoord->nX = ACT2Q6_IsJerhynTalkDone(pQuestData->pGame) ? nX + 15 : nX - 10;
+    pCoord->nY -= 3;
+    pFreeRoom = COLLISION_GetRoomBySubTileCoordinates(pRoom, pCoord->nX, pCoord->nY);
+    QUESTS_GetFreePosition(pRoom, pCoord, 3, 0x100, &pFreeRoom);
+    D2ActiveRoomStrc* pSpawnRoom = pFreeRoom;
+    D2UnitStrc* pNpc = SpawnMonster(pQuestData->pGame, pSpawnRoom, pCoord->nX, pCoord->nY, 201, 1, -1, 0, 0);
+    if (!pNpc)
+        pNpc = SpawnMonster(pQuestData->pGame, pSpawnRoom, pCoord->nX, pCoord->nY, 201, 1, 2, 0, 0);
+    if (pNpc)
+    {
+        pNpc->dwFlagEx |= 0x3000000;
+        pQuestDataEx->bJerhynPalaceInitialized = true;
+        if (!pQuestDataEx->bJerhynCoordinatesStored)
+        {
+            pQuestDataEx->bJerhynCoordinatesStored = true;
+            pQuestDataEx->tJerhynCoords.nX = pCoord->nX;
+            pQuestDataEx->tJerhynCoords.nY = pCoord->nY;
         }
     }
 }

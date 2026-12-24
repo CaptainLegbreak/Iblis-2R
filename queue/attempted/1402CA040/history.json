@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "PLRSAVE_CreateNewPlayer: ours is 570 bytes, the original is 549 with 3 LTCG dropped-argument setup(s) removed: PLRSAVE_CreateNewPlayer: 4 byte(s) differ, first ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: PLRSAVE_CreateNewPlayer: ours is 570 bytes, the original is 549 with 3 LTCG dropped-argument setup(s) removed: PLRSAVE_CreateNewPlayer: 4 byte(s) differ, first "
+ }
+]

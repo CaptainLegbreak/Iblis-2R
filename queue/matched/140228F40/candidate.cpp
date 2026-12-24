@@ -1,19 +1,30 @@
-// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
-// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
+#include "D2Assert.h"
 
-struct Object_1406657F0
+typedef unsigned char uint8_t;
+typedef unsigned int uint32_t;
+
+struct Record_140214DE0
 {
-    virtual ~Object_1406657F0();   // 0x00000001406657F0
+    char data[0x1C0];
 };
 
-struct Object_140228F40 : Object_1406657F0
+struct Item_140228F40
 {
-    Object_140228F40();
-    ~Object_140228F40() override {}
+    int nUnitType;                 // 0x00
+    int nClassId;                  // 0x04
+    unsigned char pad08[0x1B5];
+    unsigned char nVersion;        // 0x1BD
 };
 
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_140228F40::Object_140228F40() {}
+Record_140214DE0* sub_0000000140214DE0(uint8_t nVersion, uint32_t nIndex);   // 0x0000000140214DE0
 
-// 0x0000000140228F40 thunk vdtor:Object_140228F40
+// Returns the byte at 0x139 of the item's items.txt record.
+// 0x0000000140228F40
+unsigned char sub_0000000140228F40(Item_140228F40* pItem)
+{
+    D2_ASSERT(pItem);
+    D2_ASSERT(pItem->nUnitType == 4);
+    Record_140214DE0* pRecord = sub_0000000140214DE0(pItem->nVersion, pItem->nClassId);
+    D2_ASSERT(pRecord);
+    return pRecord->data[0x139];
+}

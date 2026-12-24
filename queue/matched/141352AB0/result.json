@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141352AB0",
- "target": "Rpc_141352AB0::Rpc_141352AB0",
+ "target": "sub_0000000141352AB0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Text_141352AB0::Text_141352AB0, Text_141352AB0::~Text_141352AB0, ConfigVar_141352AB0::ConfigVar_141352AB0, Table_141352AB0::Table_141352AB0"
+  "bodies not compared (no marker and not used by the target): String_141352AB0::String_141352AB0, String_141352AB0::String_141352AB0, String_141352AB0::~String_141352AB0, String_141352AB0::Compare, MessageLite_141352AB0::MessageLite_141352AB0, MessageLite_141352AB0::~MessageLite_141352AB0, Message_141352AB0::Message_141352AB0, Message_141352AB0::SharedCtor, NameOf_141352AB0, NameDirect_141352AB0, Compare_141352AB0, IsSameType_141352AB0, Status_141352AB0::Status_141352AB0, Callback_141352AB0::Get, Callback_141352AB0::IsEmpty, Callback_141352AB0::operator()"
  ],
  "functions_verified": [
   "0x0000000141352AB0"
@@ -14,16 +14,28 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "145e9d1299d6fbf074ad368aef55bd5b5672d89d6bc8e5e6d0be2dc420cdf0fa",
+ "source_sha256": "1b8699b81f99fc8d0fe9d4b90d1a3619d02aa760bc388a4849d024c3ed8bedfb",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++17",
+ "std": "c++14",
  "opt": null,
- "time": "2026-12-22 12:50:07",
- "contributor": "claude",
- "chat": "2r-cl12",
+ "time": "2026-12-22 08:48:31",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 13:22:38"
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

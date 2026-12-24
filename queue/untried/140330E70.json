@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l38k",
-  "contributor": "claude",
-  "time": "2026-12-24 07:34:33Z",
-  "reason": "lane 38 is closing (context full); only codex_convert's draft was run (D2R adds a lot: 435 vs 1287 B for 0x1402949F0, 695 vs 1037 B for 0x1400EDD70)"
- }
-]

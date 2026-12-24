@@ -1,42 +1,71 @@
 {
  "status": "MATCHED",
  "va": "0x00000001403650A0",
- "target": "sub_00000001403650A0",
+ "target": "SKILLS_SrvDo001_Attack_LeftHandSwing",
  "problems": [
-  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, UnitArray_1403650A0::UnitArray_1403650A0, UnitArray_1403650A0::~UnitArray_1403650A0, UnitArray_1403650A0::PushBack, UnitArray_1403650A0::begin, UnitArray_1403650A0::end"
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::GetObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_GetTargetUnit, STATLIST_GetStatValue, SUNITDMG_GetDamageFromUnits, Total, CheckWeapon"
  ],
  "functions_verified": [
-  "0x00000001403650A0",
-  "0x0000000140377260"
+  "0x00000001403650A0"
  ],
  "restored": [],
  "ltcg": [
   {
-   "at": "+0x1a7",
-   "callee": "0x00000001407C0350",
+   "at": "+0x391",
+   "callee": "0x0000000140362FD0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x4ab",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4d1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4f7",
+   "callee": "0x000000014074FB60",
    "name": "FOG_DisplayHalt",
    "argument": 2,
    "removed": "lea rdx, [rip]",
    "bytes": "488d1500000000"
   }
  ],
- "ltcg_unreviewed": [],
+ "ltcg_unreviewed": [
+  {
+   "callee": "0x0000000140362FD0",
+   "argument0": 2,
+   "status": "not reviewed"
+  }
+ ],
  "pgo": [],
  "homeslot": [],
  "standin": [],
  "imports": {},
- "source_sha256": "54e6c5392baca897026ae847fc626a94baa9541deb40163fbb415da8fdea4591",
+ "source_sha256": "5245a914dca2ce47db2351edaeae60cc9261f80974cacfae4b2750fbce27c9fb",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
  "tls": null,
  "tls_unneeded": null,
- "time": "2026-12-23 19:16:56",
- "contributor": "claude-lane21",
- "chat": "2r-l21a",
- "attempts": 1,
+ "time": "2026-12-23 14:25:26",
+ "contributor": "claude",
+ "chat": "2r-vt25",
+ "attempts": 4,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 19:52:44"
+ "verified": "2026-12-23 22:48:00"
 }

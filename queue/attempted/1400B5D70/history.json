@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:28:20Z",
+  "released": "2026-12-24 03:31:14Z",
+  "reason": "logic agrees with Codex UNITMODE_TryMonsterAction (case 11/18/45 = skill by id 0, owner -1); 41 of 168 instructions off: original keeps the image base in rdi, loaded twice (switch, refresh) and shrink-wraps rdi, ours hoists one lea into r15; and the null of the by-id loop is not threaded past the pSkill test in the original. 180 shapes tried with helper/goto/return forms",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001400B5D70: ours is 585 bytes, the original is 577",
+  "best": true
+ }
+]

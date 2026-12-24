@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140789FE0",
+ "target": "sub_0000000140789FE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mask4_140789FE0::Mask4_140789FE0, Mask4_140789FE0::Any"
+ ],
+ "functions_verified": [
+  "0x0000000140789FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "73abefcae101b36e1e9885adc4b44f214306405cb1acfa8ab51cb9c843a6e899",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:59:09",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:59:54"
+}

@@ -3,7 +3,7 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='1404665B0'; s=open(f'{W}{v}/b0.cpp').read()
+v='14041AE50'; s=open(f'{W}{v}/b0.cpp').read()
 A="inline int GetOwnerId(D2UnitStrc* pUnit) \n{\n    int nId = -1;\n    if (pUnit)\n        nId = pUnit->dwOwnerGUID;\n    return nId;\n}"; assert A in s
 AV=[A,A.replace("int nId = -1","unsigned int nId = 0xFFFFFFFF"),A.replace("int GetOwnerId","unsigned int GetOwnerId").replace("int nId = -1","unsigned int nId = 0xFFFFFFFFu")]
 i=s.index("    D2UnitStrc* pTarget = nullptr;\n    if (pPath)"); j=s.index("}\ninline void SetTargetId"); G=s[i:j]
@@ -15,7 +15,7 @@ S2='''inline void SetTargetType2(D2UnitStrc* pUnit, const int& rType)
     const int nType = rType;
     if (pUnit->dwUnitType != 0 || !pUnit->pData)
         return;
-    ((PlayerData_1404665B0*)pUnit->pData)->nTargetType = nType;
+    ((PlayerData_14041AE50*)pUnit->pData)->nTargetType = nType;
 }
 
 '''

@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 02:05:05Z",
+  "reason": "EnTT registry remove<T>, same code as 0x1405353A0; builds on another chat's unverified EnTT assure<T>"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 02:11:29Z",
+  "reason": "EnTT sparse_set/storage remove with on_destroy signal (template library code, twin of 0x1405353A0); left alone until the owner decides whether EnTT template instances are targets"
+ }
+]

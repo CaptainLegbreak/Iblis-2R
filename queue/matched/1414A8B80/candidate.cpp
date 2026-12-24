@@ -1,0 +1,146 @@
+// Json::Value::operator[] const from the published source of JsonCpp 0.5.0 (src/lib_json/json_value.cpp),
+// with its classes cut down to what is used here. It is JsonCpp's own code, not a reconstruction.
+// JsonCpp 0.5.0 is in the public domain. Its class is Json::Value; the names here are the ones the other units use.
+// iblis: eh:sc
+
+#include <cstring>
+#include <map>
+
+struct IAllocator
+{
+    virtual void Slot0();
+    virtual void* Allocate(size_t nSize, size_t nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+// The game's operator new, inlined everywhere by link-time code generation.
+inline void* __cdecl operator new(size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
+inline void* __cdecl operator new[](size_t nSize) { return GetAllocator()->Allocate(nSize, 16); }
+void __cdecl operator delete(void* pMemory) noexcept;   // 0x00000001405462D0
+inline void __cdecl operator delete[](void* pMemory) noexcept { operator delete(pMemory); }
+
+enum ValueType
+{
+    nullValue = 0,
+    intValue,
+    uintValue,
+    realValue,
+    stringValue,
+    booleanValue,
+    arrayValue,
+    objectValue
+};
+
+enum CommentPlacement
+{
+    commentBefore = 0,
+    commentAfterOnSameLine,
+    commentAfter,
+    numberOfCommentPlacement
+};
+
+#define JSON_ASSERT_UNREACHABLE
+
+struct Handler_1414A7F20
+{
+    virtual ~Handler_1414A7F20();
+    virtual char* makeMemberName(const char* memberName);                      // 0x08
+    virtual void releaseMemberName(char* memberName);                          // 0x10
+    virtual char* duplicateStringValue(const char* value, unsigned int length = 0xFFFFFFFF);   // 0x18
+    virtual void releaseStringValue(char* value);                              // 0x20
+};
+Handler_1414A7F20** sub_00000001414A7E10();   // 0x00000001414A7E10
+// iblis: differs JsonCpp prototype; this unit spells the record types its own way
+inline Handler_1414A7F20* valueAllocator() { return *sub_00000001414A7E10(); }
+
+class JsonValue_1412DD920;
+
+class CZString
+{
+public:
+    enum DuplicationPolicy
+    {
+        noDuplication = 0,
+        duplicate,
+        duplicateOnCopy
+    };
+    CZString(int index) : cstr_(0), index_(index) {}
+    CZString(const char* cstr, DuplicationPolicy allocate)
+        : cstr_(allocate == duplicate ? valueAllocator()->makeMemberName(cstr) : cstr), index_(allocate)
+    {
+    }
+    ~CZString()
+    {
+        if (cstr_ && index_ == duplicate)
+            valueAllocator()->releaseMemberName(const_cast<char*>(cstr_));
+    }
+    bool operator<(const CZString& other) const
+    {
+        if (cstr_)
+            return strcmp(cstr_, other.cstr_) < 0;
+        return index_ < other.index_;
+    }
+
+    const char* cstr_;                 // 0x00
+    int index_;                        // 0x08
+};
+
+typedef std::map<CZString, JsonValue_1412DD920> ObjectValues;
+typedef unsigned int UInt;
+#define JSON_ASSERT(condition)
+
+class JsonValue_1412DD920
+{
+public:
+    ~JsonValue_1412DD920();   // 0x00000001414A83A0
+    const JsonValue_1412DD920& operator[](UInt index) const;
+
+private:
+    union ValueHolder
+    {
+        int int_;
+        unsigned int uint_;
+        double real_;
+        bool bool_;
+        char* string_;
+        ObjectValues* map_;
+    } value_;                  // 0x00
+    ValueType type_ : 8;       // 0x08
+    int allocated_ : 1;
+    void* comments_;    // 0x10
+};
+
+extern JsonValue_1412DD920 g_0000000141DCF2B0;   // 0x0000000141DCF2B0
+
+// 0x00000001414A8B80
+const JsonValue_1412DD920 & JsonValue_1412DD920::operator[](UInt index) const
+{
+   JSON_ASSERT(type_ == nullValue  ||  type_ == arrayValue);
+   if (type_ == nullValue)
+      return g_0000000141DCF2B0;
+   CZString key(index);
+   ObjectValues::const_iterator it = value_.map_->find(key);
+   if (it == value_.map_->end())
+      return g_0000000141DCF2B0;
+   return (*it).second;
+}

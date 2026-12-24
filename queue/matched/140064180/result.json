@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140064180",
+ "target": "sub_0000000140064180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner::Current"
+ ],
+ "functions_verified": [
+  "0x0000000140064180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "05e6266c351c11f6ae4f2f2646d4c5ffc663cf8da125a444af97cb4ca05f697b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 10:55:09",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

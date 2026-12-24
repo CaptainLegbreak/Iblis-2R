@@ -6,7 +6,7 @@
 
 The instructions before the test may come in any order; the source stores the vtable, calls the destructor (of the
 object or of a member at +N) and stores the base vtable. The allocator globals and types are the verified ones
-(0x14005D740). Not every member of the cluster is handled: gen exits 1 for any other shape.
+(0x14005D720). Not every member of the cluster is handled: gen exits 1 for any other shape.
 
   python contrib/families/deleting_dtor.py scan     open VAs, one per line (for grind.py --list)
   python contrib/families/deleting_dtor.py gen VA   the candidate source on stdout
@@ -15,7 +15,7 @@ import json, os, re, sys
 import capstone
 from familylib import image, functions, taken, short, full, BASE, ROOT, names_csv_map
 
-ALLOC, DEFAULT, DEFVTBL = 0x141F2E780, 0x141F2E6B8, 0x141788AB8
+ALLOC, DEFAULT, DEFVTBL = 0x141E3F510, 0x141E3F448, 0x14169B820
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 _reg = None
 
@@ -85,9 +85,9 @@ def gen(va, vt, call, off, base):
              'struct IAllocator', '{', '    virtual void Slot0();', '    virtual void Slot1();', '    virtual void Slot2();',
              '    virtual void Slot3();', '    virtual void Free(void* pMemory);', '};',
              'struct DefaultAllocator', '{', '    const void* pVtbl;', '};',
-             'extern const char g_0000000141788AB8[];   // 0x0000000141788AB8',
-             'extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8',
-             'extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780']
+             'extern const char g_000000014169B820[];   // 0x000000014169B820',
+             'extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448',
+             'extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510']
     if vt or base:
         lines += ['struct Object', '{', '    const void* pVtbl;', '};']
     T = 'Object' if (vt or base) else 'void'
@@ -123,10 +123,10 @@ def gen(va, vt, call, off, base):
     lines.append('    %s(%s);' % (callee, arg))
     if base:
         lines.append('    pObject->pVtbl = g_%s;' % full(base))
-    lines += ['    if (nFlags & 1)', '    {', '        IAllocator* pAllocator = g_0000000141F2E780;',
-              '        if (!pAllocator)', '        {', '            g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;',
-              '            pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);',
-              '            g_0000000141F2E780 = pAllocator;', '        }', '        if (pObject)',
+    lines += ['    if (nFlags & 1)', '    {', '        IAllocator* pAllocator = g_0000000141E3F510;',
+              '        if (!pAllocator)', '        {', '            g_0000000141E3F448.pVtbl = g_000000014169B820;',
+              '            pAllocator = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);',
+              '            g_0000000141E3F510 = pAllocator;', '        }', '        if (pObject)',
               '            pAllocator->Free(pObject);', '    }', '    return pObject;', '}']
     return '\n'.join(lines)
 

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-21 22:52:06Z",
+  "released": "2026-12-21 22:59:55Z",
+  "reason": "zero constant hoisted into r15 across the AddRef call; original keeps immediates (likely LTCG)",
+  "compiles": 15,
+  "distance": 1001,
+  "last_problem": "Factory_1409CB450::Create: ours is 196 bytes, the original is 207",
+  "best": true
+ }
+]

@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F1E90",
+ "target": "Message_1410F1E90::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1410F1E90::HasFields, WriteVarint32ToArray, WriteTagToArray, WriteLittleEndian32ToArray, Message_1410F1E90::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001409F2A10",
+  "0x00000001410F1E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "92d6342c4519a49f915c5c4b712bddddff29264cc0854249b775f37d9f58bfc2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:56:52",
+ "contributor": "claude",
+ "chat": "2r-m2s9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 09:28:42",
+   "released": "2026-12-14 09:30:35",
+   "reason": "LTCG register knowledge (this kept in r10/r11 across calls)",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_00000001410F1E90: ours is 126 bytes, the original is 130",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_1410F1E90::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

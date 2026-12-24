@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406EEC00",
+ "target": "Message_1406EEC00::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::io::?A0x10571f38::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406EEC00::has_bit0, Message_1406EEC00::has_bit1, Message_1406EEC00::has_bit2, Message_1406EEC00::has_bit3, Message_1406EEC00::has_bit4, Message_1406EEC00::has_bit5, Message_1406EEC00::has_bit6, Message_1406EEC00::has_bit7, Message_1406EEC00::has_bit8, Message_1406EEC00::has_bit9, Message_1406EEC00::has_bit10, Message_1406EEC00::has_bit11, Message_1406EEC00::has_bit12, Message_1406EEC00::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406EEC00",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "725a07730ac69addd3797178649f7780ce2ee4e406b2ce0be7c5b4882bdf716d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:03:07",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:46:18Z",
+   "released": "2026-12-21 04:48:43Z",
+   "reason": "IPRA: total kept in r8 across the unknown-field Size() call (0x1409F32A0); see NOTES.md",
+   "compiles": 1,
+   "distance": 1041,
+   "last_problem": "sub_00000001406EEC00: ours is 209 bytes, the original is 250",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

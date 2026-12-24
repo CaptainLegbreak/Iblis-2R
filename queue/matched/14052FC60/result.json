@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014052FC60",
+ "target": "sub_000000014052FC60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallVector_14052FC60::SmallVector_14052FC60, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014052FC60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "521c2e64409462fad18a39afbc3c614461f50044175f4509fc1350b99c5657e4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:04:47",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

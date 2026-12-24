@@ -1,8 +1,7 @@
-// iblis: std:c++17
-extern "C" void _ReadWriteBarrier();
-// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
-
-void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
+// The generated registration of one protobuf file: checks that the library is starting up, registers the encoded
+// file and its messages, builds the default instances and links them. Written by a generator from the disassembly.
+#include "D2R/Allocator.h"
+#include <cstring>
 
 struct CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
@@ -18,22 +17,16 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-struct String_140035890
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+struct String_1400357E0
 {
-    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+void sub_00000001409F2240();   // 0x00000001409F2240
 
-struct ProtobufMessage_ProtoMerge
-{
-};
-
-void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x0000000140A70290
-
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
 
 struct ProtobufMutex_ProtoMerge
 {
@@ -86,7 +79,7 @@ struct ProtoString_ProtoMerge
         if ((long long)nCapacity >= 0)
         {
             char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            sub_0000000140B3AC60()->Free(pDataCopy);
         }
     }
 };
@@ -110,7 +103,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        ((String_1400357E0*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
         return *this;
     }
 
@@ -127,7 +120,7 @@ struct LogFinisher_ProtoMerge
 
 typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
                                            const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
 
 inline void LogMessage_ProtoMerge::Finish()
 {
@@ -135,14 +128,14 @@ inline void LogMessage_ProtoMerge::Finish()
 
     if (level_ != 3)
     {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
     }
 
     if (!suppress)
     {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
     }
 
     if (level_ == 3)
@@ -155,54 +148,108 @@ inline void LogMessage_ProtoMerge::Finish()
 #define GOOGLE_CHECK(EXPRESSION) \
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-// Written by contrib/families/protobuf_mergefrom_message.py from the disassembly.
+namespace google { namespace protobuf { namespace internal {
+extern bool g_0000000141CFAF16;   // 0x0000000141CFAF16
+extern bool g_0000000141CFAF15;   // 0x0000000141CFAF15
+inline bool IsStartupProtobufLibraryStarted() { return g_0000000141CFAF16; }
+inline bool IsStartupProtobufLibraryComplete() { return g_0000000141CFAF15; }
+} } }
 
-struct Message_000000014122A690;
-
-struct Object_14122A4E0;
-struct Owner_1410F8070
+struct Message_14122E7E0;
+struct Deletable_000000014122E420;
+struct ProtoString_14132B2C0;
+struct Constructed_14122E7E0;
+struct Constructed_14122E7E0
 {
-    Object_14122A4E0* GetObject();   // 0x00000001410F8070
+    Constructed_14122E7E0();   // 0x000000014122E7E0
+    // iblis: differs a constructor: the caller uses the object it returns
+    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
+    char aData[0x88];
 };
-struct Message_000000014122A690
-{
-    void MergeFrom(const Message_000000014122A690& from);
-};
-static const char* const s_marker_000000014122A690 = "Message_000000014122A690::MergeFrom(";   // 0x000000014122A690
+extern const char g_0000000141706090[];   // 0x0000000141706090
+void* sub_000000014122E3A0(void* p1, void* p2);   // 0x000000014122E3A0
+// file-local here: the link knew that nobody takes the address of a default instance pointer
+static Deletable_000000014122E420* g_0000000141D212C8;   // 0x0000000141D212C8
+extern const char g_0000000141706398[];   // 0x0000000141706398
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+static ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+static Deletable_000000014122E420* RoleState_default_instance_;   // 0x0000000141D212C0
+void sub_00000001409F2570(void (*pfnShutdown)());   // 0x00000001409F2570
+void sub_000000014122E420();   // 0x000000014122E420
 
-struct Deletable_000000014122BDE0;
-extern Deletable_000000014122BDE0* UnblockPlayerRequest_default_instance_;   // 0x0000000141E10000
-
-struct Default_0000000141E10000
+void sub_0000000140A06B30(const void* pEncoded, int nSize);   // 0x0000000140A06B30
+void* sub_00000001409F0070();   // 0x00000001409F0070
+void sub_00000001409F0110(void* pFactory, const char* szFile, void (*pfnRegister)(void*, void*));   // 0x00000001409F0110
+inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister)(void*, void*))
 {
-    unsigned char pad_0[24];
-    void* f_18;
-};
+    void* pFactory = sub_00000001409F0070();
+    sub_00000001409F0110(pFactory, szFile, pfnRegister);
+}
 
-struct Message_000000014122E490
+
+struct Object2_14122E490
 {
-    unsigned char head[8];
-    unsigned char internal_metadata[8];
-    unsigned int has_bits;
-    unsigned char pad_14[4];
-    void* f_18;
-    bool has_18() const { return (has_bits & 1u) != 0; }
-    void MergeFrom(const Message_000000014122E490& from);
+    const void* pVtbl;
+    void* p08;
+    unsigned aHasBits[1];
+    int nCachedSize;
+    void* p18;
+    void* p20;
+    void* p28;
+    char pad30[0x4];
+    short n34;
+    char pad36[0x2];
+    int n38;
+    char pad3C[0x4];
+    void* p40;
+    void* p48;
+    char pad50[0x8];
+    void* p58;
+    void* p60;
+    char pad68[0x8];
+    void* p70;
+    void* p78;
+    char pad80[0x8];
+    Object2_14122E490()
+    {
+        pVtbl = g_0000000141706398;
+        p08 = nullptr;
+        p20 = nullptr;
+        p28 = nullptr;
+        p40 = nullptr;
+        p48 = nullptr;
+        p58 = nullptr;
+        p60 = nullptr;
+        p70 = nullptr;
+        p78 = nullptr;
+        ::google::protobuf::internal::GetEmptyString();
+        ProtoString_14132B2C0* pEmpty = g_0000000141CFBD30;
+        nCachedSize = 0;
+        memset(aHasBits, 0, sizeof(aHasBits));
+        p18 = (void*)pEmpty;
+        n34 = 0;
+        n38 = 0;
+    }
+    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
 };
 
 // 0x000000014122E490
-void Message_000000014122E490::MergeFrom(const Message_000000014122E490& from)
+void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2frole_types_2eproto()
 {
-#line 1676 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\block_list_service.pb.cc"
-    GOOGLE_CHECK_NE(&from, this);
-    const unsigned int nBits = from.has_bits;
-    if (nBits & 0xffu)
-    {
-        _ReadWriteBarrier();
-        if (nBits & 1u)
-        {
-            reinterpret_cast<Message_000000014122A690*>(reinterpret_cast<Owner_1410F8070*>(this)->GetObject())->MergeFrom(*reinterpret_cast<Message_000000014122A690*>(from.f_18 ? from.f_18 : reinterpret_cast<Default_0000000141E10000*>((void*)UnblockPlayerRequest_default_instance_)->f_18));
-        }
-    }
-    sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);
+    static bool already_here = false;
+    if (already_here)
+        return;
+    already_here = true;
+
+#line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\role_types.pb.cc"
+    GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());
+#line 123
+    GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());
+    sub_0000000140A06B30(g_0000000141706090, 448);
+    InternalRegisterGeneratedFile("bgs/low/pb/client/role_types.proto", (void (*)(void*, void*))&sub_000000014122E3A0);
+    g_0000000141D212C8 = (Deletable_000000014122E420*)new Constructed_14122E7E0;
+    RoleState_default_instance_ = (Deletable_000000014122E420*)new Object2_14122E490;
+    sub_00000001409F2570(&sub_000000014122E420);
 }

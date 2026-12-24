@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-23 04:39:36Z",
+  "released": "2026-12-23 05:15:34Z",
+  "reason": "already submitted by chat 2r-l18v; mine was equal too, nothing left to do",
+  "compiles": 11,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): STATLIST_GetStatValue, DATATBLS_GetDataTables",
+  "best": true
+ },
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001403FDD50: ours is 454 bytes, the original is 440 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403FDD50: 1 byte(s) differ, first at +0x",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403FDD50: ours is 454 bytes, the original is 440 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403FDD50: 1 byte(s) differ, first at +0x"
+ }
+]

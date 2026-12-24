@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140766EE0",
+ "target": "sub_140766EE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey"
+ ],
+ "functions_verified": [
+  "0x0000000140766EE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "81db513737fd54adc2764c1264dbc7c8efcbb83a49d477f0ac0f6315b9dfd5bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 13:38:39",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 13:44:03",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-twin1",
+   "verified": "2026-12-21 23:11:55",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x0000000140766EE0"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

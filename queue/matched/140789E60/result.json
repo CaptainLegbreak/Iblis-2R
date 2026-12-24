@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140789E60",
+ "target": "sub_0000000140789E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Mask2_140789E60::Mask2_140789E60, Mask2_140789E60::Any, operator<"
+ ],
+ "functions_verified": [
+  "0x0000000140789E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ab51551fe7ff6237e53c21c9aa5257b9d98bb04f920ad207877a37a6f683dba6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:03:17",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:04:20"
+}

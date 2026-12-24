@@ -2,22 +2,23 @@
  "status": "MATCHED",
  "va": "0x0000000140528A30",
  "target": "sub_0000000140528A30",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer_140528A30"
+ ],
  "functions_verified": [
   "0x0000000140528A30"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "c860ff107d12207ac88b4a782212fb0ba11f88f573887749b440c6d3ac0f61fc",
+ "source_sha256": "0a998826bf54d58219040c571054e0aa70d625ff576be223d79af66bfcb9fa62",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 22:32:27",
+ "time": "2026-12-13 07:15:10",
  "contributor": "claude",
- "chat": "2r-pty9",
+ "chat": "2r-whbo",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 14:52:06"
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39"
 }

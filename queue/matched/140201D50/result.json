@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140201D50",
+ "target": "sub_0000000140201D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array::Array, Array::Append, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x0000000140201D50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x144",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2cfe3f598851e7f509120d5c82e291a2d4a616df860d02e87989604d14001488",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:54:46",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

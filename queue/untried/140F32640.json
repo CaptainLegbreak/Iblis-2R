@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fresh2",
+  "contributor": "claude",
+  "time": "2026-12-21 10:47:20Z",
+  "reason": "Reconstructed lock/global branch and field init; stopped at call 14077DE40 where original omits unused first argument register (LTCG dropped-arg, not in build/ltcg_dropped_args.json)"
+ }
+]

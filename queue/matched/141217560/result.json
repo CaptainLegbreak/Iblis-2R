@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141217560",
+ "target": "Message_141217560::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32SignExtendedToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::internal::?A0xa29ebe86::Inline_WriteInt32ToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteBoolToArray, google::protobuf::internal::?A0xa29ebe86::Inline_WriteStringToArray, google::protobuf::internal::?A0xa29ebe86::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xa29ebe86::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xa29ebe86::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xa29ebe86::WireFormatLite_WriteDoubleToArray, Message_1412207D0::GetCachedSize, Message_141217560::has_field1, Message_141217560::field1, Message_141217560::has_field2, Message_141217560::field2, Message_141217560::field3_size, Message_141217560::field3, Message_141217560::field4_size, Message_141217560::field4, Message_141217560::has_field6, Message_141217560::field6, Message_141217560::has_field7, Message_141217560::field7, Message_141217560::has_field8, Message_141217560::field8, Message_141217560::has_field10, Message_141217560::field10, Message_141217560::has_field11, Message_141217560::field11, Message_141217560::has_field13, Message_141217560::field13, Message_141217560::unknown_fields, VMessage_141115360::?$RepeatedPtrField::size, VMessage_141115360::?$RepeatedPtrField::Get, VMessage_1412207D0::?$RepeatedPtrField::size, VMessage_1412207D0::?$RepeatedPtrField::Get, WriteMessageNoVirtualToArray, Get, Get, cast, cast"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141217560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "e22d1b7be6ff96122c8b19ffe8e45cedc0fdb589a30d416b4a9158756908df8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:40:34",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 01:15:07Z",
+   "released": "2026-12-22 01:16:02Z",
+   "reason": "protobuf draft from tools/pbtoarray.py, all modes: ValueError: no caller of 0x141217560 shows what its message is",
+   "compiles": 5,
+   "distance": 1544,
+   "last_problem": "sub_0000000141217560: ours is 3 bytes, the original is 547",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

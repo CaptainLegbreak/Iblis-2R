@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:23:11Z",
+  "released": "2026-12-21 07:31:29Z",
+  "reason": "logic matches (std::find key search, byte tag test); only registers differ: original keeps list count/data in r11/rdi and nLevel in r10 across the call to 0x140BBF590 (LTCG callee register knowledge), so it saves one register fewer (no push r15). Lessons say unreproducible standalone.",
+  "compiles": 4,
+  "distance": 1006,
+  "last_problem": "sub_0000000140BA7E90: ours is 617 bytes, the original is 623",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-21 23:56:31Z",
+  "released": "2026-12-21 23:59:42Z",
+  "reason": "r8-r11 part fixed with lane 1 technique, same size; key search loop threading and register naming differ (likely PGO)",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_0000000140BA7E90+0x34: sub_0000000140BA7030 is marked 0x140ba7030 but the original uses 0x189c22b89"
+ }
+]

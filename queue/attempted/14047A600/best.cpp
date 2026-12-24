@@ -1,170 +1,220 @@
-#include "D2Assert.h"
-// Full SkillMonst.cpp1929..2029 +Skills4118 damage flags. Modern crossing frames/velocity-lock/path fields from owned identified body.
-struct StatList;struct StatRecord;struct D2UnitStrc;
-struct Skill{char p0[0x14];unsigned flags;char p18[0x14];int targetType,targetId;};
-struct SkillList{Skill*first;char p8[0x10];Skill*used;};
-struct Path{char p0[0x40];D2UnitStrc*unit;unsigned flags;int step,type,oldType;char p58[0x48];int velocity;char pA4[4];int maxVelocity;char pAC[0x18];int directionOffset;};
-struct D2UnitStrc{int type,cls,id,mode;char p10[0x28];Path*path;char p40[0xc];int seqFrame,seqFrameCopy;char p54[8];int currentFrame,previousFrame,frameCount;char p68[2];unsigned char actionFrame;char p6b[0x1d];StatList*stats;char p90[0x70];SkillList*skills;char p108[0xb5];unsigned char version;};
-struct D2GameStrc{char p0[0x106];unsigned char version;};
-struct SkillRow{char p0[0x29];unsigned char flags29;char p2a[0x15c];unsigned short result;unsigned hitFlags;int hitClass,calc0;char p194[0x24];int param[6];};
-struct IAllocator_415AEB00;
-struct IAllocator_415AEB00VTable
-{
-    void (*pReserved[4])();
-    void (*pfFree)(IAllocator_415AEB00*, void*);
-};
+// iblis: std:c++17
+#include <new>
+#include <cstring>
 
 struct IAllocator_415AEB00
 {
-    const IAllocator_415AEB00VTable* pVTable;
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-IAllocator_415AEB00* FOG_GetAllocator(); // 0x0000000140BB4BD0
+extern "C" long _InterlockedExchangeAdd(long volatile* pnValue, long nAdd);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-struct DamageCallbackObject
+struct RefCount_14047A600
 {
-    virtual ~DamageCallbackObject();
-};
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
 
-struct DamageCallbackStorage
-{
-    union
-    {
-        unsigned char aInlineData[0x28];
-        unsigned long long nTaggedObject;
-    };
+    volatile long nUses;                    // 0x08
+    volatile long nWeaks;                   // 0x0C
 
-    __forceinline DamageCallbackStorage() : aInlineData{}
+    __forceinline void Decwref()
     {
-        nTaggedObject = 1;
+        long nOld = _InterlockedExchangeAdd(&nWeaks, -1);
+        if (nOld - 1 == 0)
+            DeleteThis();
     }
-
-    __forceinline DamageCallbackObject* GetObject()
+    __forceinline void Decref()
     {
-        if (nTaggedObject & 1)
-            return reinterpret_cast<DamageCallbackObject*>(nTaggedObject & ~1ull);
-        return reinterpret_cast<DamageCallbackObject*>(this);
-    }
-
-    void Reset();
-
-    __forceinline ~DamageCallbackStorage()
-    {
-        if (auto* pObject = GetObject())
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
         {
-            pObject->~DamageCallbackObject();
-            Reset();
+            Destroy();
+            Decwref();
         }
     }
 };
 
-struct Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0*); // 0x000000014005F1C0
-inline void DamageCallbackStorage::Reset(){sub_000000014005F1C0((Tagged14005F1C0*)this);}
-struct DamageListEntry { int words[3]; };
+struct D2CriticalSectionStrc;
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(D2CriticalSectionStrc* pSection);
 
-struct DamageList
+struct D2LockStrc
 {
-    DamageListEntry* pData;
-    unsigned long long nSize;
-    long long nCapacity;
-    DamageListEntry aInline[16];
+    D2CriticalSectionStrc* pSection;
+};
+struct Target_140080350;
 
-    __forceinline DamageList()
-        : pData(aInline), nSize(0), nCapacity(-9223372036854775807LL + 15) {}
+// A folder of the store: the section that guards it, shared, and its files.
+struct File_14047A600 : D2LockStrc
+{
+    RefCount_14047A600* pRep;               // 0x08
+    Target_140080350* pContents;            // 0x10
 
-    __forceinline ~DamageList()
+    __forceinline ~File_14047A600()
     {
-        if (nCapacity >= 0)
-        {
-            void* const pAllocation = pData;
-            IAllocator_415AEB00* const pAllocator = FOG_GetAllocator();
-            pAllocator->pVTable->pfFree(pAllocator, pAllocation);
-            pData = nullptr;
-        }
+        if (pRep)
+            pRep->Decref();
+    }
+};
+struct Store_14047A600
+{
+    File_14047A600 sub_000000014075ABC0(int nFolder, const char* szName);   // 0x000000014075ABC0
+};
+void sub_0000000140759C80(Store_14047A600* pStore, bool bWait);   // 0x0000000140759C80
+struct State_140759B70;
+State_140759B70* sub_0000000140759B70();   // 0x0000000140759B70
+void sub_0000000140080280(D2LockStrc* pUnused, D2LockStrc& tLock);   // 0x0000000140080280
+// iblis: differs the first argument is unused and the linker dropped it, so the real value can't be known; this view passes the lock itself, as 0x140080350 does
+struct Buffer_14075C6F0
+{
+    char unk0x00[0x58];
+    int nKind;                              // 0x58
+    long long nTime;                        // 0x60
+};
+Buffer_14075C6F0* sub_0000000140758CE0(Target_140080350* pContents, const char* szName, bool bQuiet);   // 0x0000000140758CE0
+Buffer_14075C6F0* sub_0000000140758E30(Target_140080350* pContents, const char* szName, bool bQuiet);   // 0x0000000140758E30
+// iblis: differs the same object under the type this unit uses
+int sub_000000014047DFE0(char* szBuffer, const char* szFormat, ...);   // 0x000000014047DFE0
+
+// A string whose first characters are kept in place; the top bit of its capacity marks storage it does not own.
+struct StringBase
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bNotOwned : 1;
+    char aBuffer[0x10];                     // 0x18
+
+    StringBase() {}
+};
+template <unsigned int N>
+struct FixedString : StringBase
+{
+    char aMore[N - 0x10];                   // 0x28
+
+    __forceinline FixedString()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0xF;
+        bNotOwned = 1;
+        pData[0] = '\0';
+        nCapacity = N - 1;
+        bNotOwned = 1;
     }
 };
 
-// Non-original physical scalar-range zero views retained from the complete supported Damage class.
-// Layout independently corroborated by current exact3991D0 copy source; no helper rework.
-struct D2DamageStrc
+struct Entry_14047E1D0
 {
-    union
-    {
-        struct
-        {
-            unsigned int dwHitFlags;                 // +0x00
-            unsigned short wResultFlags;             // +0x04
-            unsigned short wExtra;                   // +0x06
-            int _unk0x08[4];
-            int nTickCount;                          // +0x18  (dwPhysDamage in Iblis-Codex; the verified tree's name)
-            int dwEnDmgPct;                          // +0x1C
-            int dwFireDamage;                        // +0x20
-        };
-        int aHead[0x10] = {};
-    };
-    DamageList damageList;                           // +0x40
-    union
-    {
-        struct
-        {
-            int _unk0x118;
-            int dwFrzLen;
-            int _unk0x120[9];
-            int nEffectParam;                        // +0x144  (dwHitClass in Iblis-Codex; the verified tree's name)
-            bool bEffectEnabled;                     // +0x148
-            unsigned char nConvType;                 // +0x149
-            int dwConvPct;                           // +0x14C
-            int _unk0x150[2];
-        };
-        int aTail[0x10] = {};
-    };
-    DamageCallbackStorage callback;                  // +0x158
-
-    D2DamageStrc() = default;
-    __forceinline ~D2DamageStrc() {}
+    unsigned long long nId;                 // 0x000
+    FixedString<0x100> tName;               // 0x008
+    FixedString<0x400> tPath;               // 0x120
+    long long nTime;                        // 0x538
 };
-
-static_assert(sizeof(D2DamageStrc) == 0x180, "x64 damage layout");
-SkillRow*Record(unsigned char,int); // 0x000000014006CD90
-StatRecord*FindRecord(unsigned char,int); // 0x00000001400F94C0
-int Total(StatList*,int,StatRecord*); // 0x0000000140250F10
-int Formula(unsigned char,D2UnitStrc*,int,int,int); // 0x00000001402C1610
-int CalcPath(Path*,D2UnitStrc*,int,int); // 0x000000014026B2A0
-D2UnitStrc*ServerUnit(D2GameStrc*,int,int); // 0x00000001403772D0
-int Melee(D2UnitStrc*,D2UnitStrc*,int,int); // 0x0000000140283680
-int ToHit(D2UnitStrc*,int,int); // 0x0000000140292CD0
-unsigned short GetResult(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,bool,int); // 0x000000014039BD10
-void Physical(D2UnitStrc*,D2DamageStrc*,int,int); // 0x00000001403B5D90
-void Element(D2UnitStrc*,D2DamageStrc*,int,int); // 0x00000001403B5C20
-void Execute(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,int,D2DamageStrc*); // 0x0000000140398940
-void MissileDamage(D2GameStrc*,D2UnitStrc*,D2UnitStrc*,D2DamageStrc*); // 0x000000014039A0C0
-__forceinline Skill*Used(D2UnitStrc*u){D2_ASSERT(u);if(u->skills)return u->skills->used;return nullptr;}
-__forceinline int Stat(D2UnitStrc*u,int id){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto row=FindRecord(u->version,id);if(!row)return 0;return Total(list,id<<16,row);}
-__forceinline void AnimationFrame(D2UnitStrc*u,int frame){D2_ASSERT(u);int next=(frame<<8)+(u->seqFrame&255);u->seqFrame=next;u->seqFrameCopy=next;}
-__forceinline Path*DynamicPath(D2UnitStrc*u){D2_ASSERT(u);D2_ASSERT(u->type!=5);return u->path;}
-// Actual supplied modern ratio (28D5F0.cpp30): explicit unsigned wrapping products retained.
-static __forceinline int Ratio(int nValue, int nMultiplier, int nDivisor)
+struct Less_14047E1D0
 {
-    if (!nDivisor)
-        return 0;
-    if (nValue > 0x100000)
+    bool operator()(const Entry_14047E1D0& a, const Entry_14047E1D0& b) const { return a.nId < b.nId; }
+};
+void sub_000000014047E780(Entry_14047E1D0* first, Entry_14047E1D0* last, Entry_14047E1D0* pBuffer, Less_14047E1D0 compare);   // 0x000000014047E780
+void sub_000000014047E150(Entry_14047E1D0* pFirst, Entry_14047E1D0* pLast);   // 0x000000014047E150
+// iblis: differs the same object under the type this unit uses
+
+struct Array_141525470
+{
+    Entry_14047E1D0* pData;                 // 0x00
+    unsigned long long nCount;              // 0x08
+
+    __forceinline Entry_14047E1D0* begin() { return pData; }
+    __forceinline Entry_14047E1D0* end() { return pData + nCount; }
+};
+extern Array_141525470 g_000000014190A440;   // 0x000000014190A440
+extern int g_PlayerIndex;   // 0x0000000141DD2314
+
+struct D2FileTimeStrc
+{
+    unsigned int dwLowDateTime;
+    unsigned int dwHighDateTime;
+};
+union D2LargeIntegerStrc
+{
+    struct
     {
-        if ((nValue >> 4) < nDivisor)
-            return static_cast<int>(nMultiplier * static_cast<long long>(nValue) / nDivisor);
-        return static_cast<int>(static_cast<unsigned int>(nMultiplier) * static_cast<unsigned int>(nValue / nDivisor));
-    }
-    if (nMultiplier > 0x10000)
-    {
-        if ((nMultiplier >> 4) < nDivisor)
-            return static_cast<int>(nMultiplier * static_cast<long long>(nValue) / nDivisor);
-        return static_cast<int>(static_cast<unsigned int>(nValue) * static_cast<unsigned int>(nMultiplier / nDivisor));
-    }
-    return static_cast<int>(static_cast<unsigned int>(nMultiplier) * static_cast<unsigned int>(nValue)) / nDivisor;
+        unsigned int dwLowPart;
+        unsigned int dwHighPart;
+    };
+    long long nQuadPart;
+};
+typedef void (*D2GetSystemTimeFn)(D2FileTimeStrc*);
+extern D2GetSystemTimeFn g_0000000141C2D868;   // 0x0000000141C2D868
+
+// non-original: the loop runs once; it keeps the product from being spread over the difference, as the original's
+// late inlining did.
+inline long long GetSystemTimeNanoseconds()
+{
+    D2FileTimeStrc tTime;
+    g_0000000141C2D868(&tTime);
+    D2LargeIntegerStrc tValue;
+    tValue.dwHighPart = tTime.dwHighDateTime;
+    tValue.dwLowPart = tTime.dwLowDateTime;
+    long long nTime = 0;
+    const long long nTicks = tValue.nQuadPart - 116444736000000000ll;
+    for (int i = 0; i < 1; ++i)
+        nTime += nTicks * 100;
+    return nTime;
 }
 
-__forceinline void SetVelocity(Path*p,int value){if(p){auto owner=p->unit;if(owner&&owner->skills){auto skill=owner->skills->used;if(skill&&(skill->flags&0x1000))return;}if(value!=p->velocity)p->step=15;p->velocity=value;p->maxVelocity=value;}}
-__forceinline void SetAStar(Path*p){p->flags=(p->flags&0xfff819ffu)|0x1900;p->type=1;p->directionOffset=0;D2_ASSERT(p->oldType!=11);D2_ASSERT(p->oldType!=8);}
-__forceinline void DamageFlags(D2GameStrc*g,D2UnitStrc*u,D2UnitStrc*t,SkillRow*r,int id,int level,D2DamageStrc*d){if(!(r->result&1)){d->wResultFlags=GetResult(g,u,t,ToHit(u,id,level),(r->flags29&1)!=0,0);if(d->wResultFlags&1)d->wResultFlags|=r->result;}else d->wResultFlags=r->result;}
+inline void SortEntries(Entry_14047E1D0* first, Entry_14047E1D0* last)
+{
+    const long long nCount = last - first;
+    if (nCount > 1)
+    {
+        IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+        void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long)>(pAllocator))[1];
+        Entry_14047E1D0* const pBuffer = static_cast<Entry_14047E1D0*>(pfnAlloc(pAllocator, nCount * sizeof(Entry_14047E1D0), 16));
+        Entry_14047E1D0* const pBufferEnd = pBuffer + nCount;
+        for (Entry_14047E1D0* pEntry = pBuffer; pEntry != pBufferEnd; ++pEntry)
+            new (pEntry) Entry_14047E1D0();
+        sub_000000014047E780(first, last, pBuffer, {});
+        sub_000000014047E150(pBuffer, pBufferEnd);
+        sub_0000000140B3AC60()->Free(pBuffer);
+    }
+}
+
+// Reads when each character's controller layout was last used, noting it now for those that have none, and sorts them.
 // 0x000000014047A600
-int SKILLS_SrvDo103_DiabRun(D2GameStrc*g,D2UnitStrc*u,int id,int level){auto row=Record(g->version,id);if(!row)return 0;auto skill=Used(u);if(!skill)return 0;if(skill->flags&2){skill->flags=0;u->frameCount=row->param[0]<<8;AnimationFrame(u,row->param[1]);return 1;}int previous=u->previousFrame>>8;if(previous<row->param[2]&&(u->currentFrame>>8)>=row->param[2]){auto path=DynamicPath(u);if(!path)return 0;int base=Formula(g->version,u,row->calc0,id,level)<<8;if(base<=256)base=256;int percent=Stat(u,67);SetVelocity(path,Ratio(base,percent,100));SetAStar(path);CalcPath(path,u,0,1);skill->flags=1;return 1;}if(previous<row->param[3]&&(u->currentFrame>>8)>=row->param[3]){u->frameCount=row->param[4]<<8;AnimationFrame(u,row->param[5]);return 1;}if(u->actionFrame==1){auto target=ServerUnit(g,skill->targetType,skill->targetId);if(target&&Melee(u,target,0,0)){u->actionFrame=0;D2DamageStrc damage;DamageFlags(g,u,target,row,id,level,&damage);if(damage.wResultFlags&1){damage.dwHitFlags=row->hitFlags|0x20;if(row->hitClass)damage.nEffectParam=row->hitClass;Physical(u,&damage,id,level);Element(u,&damage,id,level);Execute(g,u,target,1,&damage);if(!Stat(target,6))damage.wResultFlags|=2;MissileDamage(g,u,target,&damage);}}}return 1;}
+void sub_000000014047A600()
+{
+    Store_14047A600* const pStore = static_cast<Store_14047A600*>(((void*)sub_0000000140759B70()));
+    sub_0000000140759C80(pStore, true);
+    char szFile[66] = {};
+    File_14047A600 tFile = static_cast<Store_14047A600*>(((void*)sub_0000000140759B70()))->sub_000000014075ABC0(g_PlayerIndex, "Settings");
+    for (Entry_14047E1D0& tEntry : g_000000014190A440)
+    {
+        tEntry.nTime = GetSystemTimeNanoseconds();
+        sub_000000014047DFE0(szFile, "%s.ctlo", tEntry.tName.pData);
+        sub_0000000140080280(&tFile, tFile);
+        Target_140080350* const pContents = tFile.pContents;
+        Buffer_14075C6F0* pBuffer = sub_0000000140758E30(pContents, szFile, true);
+        if (!pBuffer)
+        {
+            sub_000000014047DFE0(szFile, "%s%llu.ctlo", tEntry.tName.pData, tEntry.nId);
+            pBuffer = sub_0000000140758E30(pContents, szFile, true);
+        }
+        if (!pBuffer)
+        {
+            pBuffer = sub_0000000140758CE0(pContents, szFile, false);
+            pBuffer->nTime = tEntry.nTime;
+            pBuffer->nKind = 4;
+        }
+        else
+            tEntry.nTime = pBuffer->nTime;
+        LeaveCriticalSection(tFile.pSection);
+    }
+    SortEntries(g_000000014190A440.begin(), g_000000014190A440.end());
+}

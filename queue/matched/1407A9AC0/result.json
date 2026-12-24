@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407A9AC0",
+ "target": "Message_1407A9AC0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1407A9AC0::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406ACF80",
+  "0x00000001407A9AC0",
+  "0x00000001409F1CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "da9ae1626bf1ca555d31397c34431e9c52c45c81727d33e8d160d5109a9991d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:46:33",
+ "contributor": "claude",
+ "chat": "2r-m2s6",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 11:12:33",
+   "released": "2026-12-13 11:17:42",
+   "reason": "protobuf-style serialize; only the target register differs: the original holds the output pointer in r8 from entry (mov r8, rdx hoisted before the first test) and passes it back in rdx to the tail call; ours keeps it in rdx. Tried a local copy, a ternary tail, an inline (deterministic, target) helper (that gives r8 but copies twice: 104 vs 103)",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "Message_1407A9AC0::Serialize+0x39: sub_00000001406ACF80 is marked 0x1406acf80 but the original uses 0x1010cf91c",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:27:55Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

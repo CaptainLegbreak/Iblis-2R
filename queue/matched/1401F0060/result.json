@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F0060",
+ "target": "sub_00000001401F0060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer1401F0060::Initializer1401F0060"
+ ],
+ "functions_verified": [
+  "0x00000001401F0060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (56 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fd630b7a3e1ffea123d248c527b8a7ccd371e70b0307f45de2c1256d7e96572f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 11:24:00",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:40:35",
+   "released": "2026-12-13 07:47:20",
+   "reason": "function-local static (thread-safe guard + atexit): original drops the _tls_index load (TLS index 0 under LTCG), same as the type-id accessor family",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001401F0060: ours is 98 bytes, the original is 100",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 11:37:55"
+}

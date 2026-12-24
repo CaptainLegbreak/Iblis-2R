@@ -1,0 +1,20 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-21 23:24:25Z",
+  "reason": "ICU u_isdigit (UTrie2 lookup): third-party, should be marked middleware"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-21 23:45:57Z",
+  "reason": "ICU code, not game code: u_isdigit, a UTrie2 16-bit lookup (lead-surrogate offset 0x140, index-1 offset 0x820) testing general category == 9 (decimal digit); only callers 0x140A4A370 and 0x140A68130 are marked ICU. Do not match; it belongs with the ICU third-party marks"
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 01:54:58Z",
+  "reason": "ICU u_isdigit; waiting on the third-party mark"
+ }
+]

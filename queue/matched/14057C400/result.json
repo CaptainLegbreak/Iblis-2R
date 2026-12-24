@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014057C400",
+ "target": "sub_000000014057C400",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014057C400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "898ed6ad7c979c275455e7bfcf4dfa900d7dff688357684167b468f97b6ffda0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:31:09",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fupq",
+   "contributor": "claude",
+   "claimed": "2026-12-21 00:01:13",
+   "released": "2026-12-21 00:03:59",
+   "reason": "fresh 93847 medium-confidence port compiled but differs (LTCG inlined lambdas/asserts/profiler scope, larger size); not matched in scan",
+   "compiles": 1,
+   "distance": 1053,
+   "last_problem": "sub_000000014057C400_Rehash: ours is 512 bytes, the original is 459",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38"
+}

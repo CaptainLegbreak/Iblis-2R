@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140941920",
+ "target": "sub_0000000140941920",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_9B4570"
+ ],
+ "functions_verified": [
+  "0x0000000140941920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d466e0733f6ac49d6d6af9560fccbeeb75507a83f73f111c6261295fb57ac470",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:09:59",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

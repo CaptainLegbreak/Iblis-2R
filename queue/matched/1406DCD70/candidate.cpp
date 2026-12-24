@@ -1,0 +1,30 @@
+// Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SerializeWithCachedSizesToArray, as protoc wrote it in game_completed_respec.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "game_completed_respec.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "game_completed_respec.ltcg.h"
+
+// 0x00000001406DCD70
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+  // optional string respec_method = 1;
+  if (has_respec_method()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->respec_method(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+  return target;
+}

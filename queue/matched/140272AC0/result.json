@@ -1,0 +1,100 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140272AC0",
+ "target": "DATATBLS_LoadMonSeqTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x0000000140272AC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2e6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "541aa3ad8b260e413f3b2eb8ecaf378641b6cf6ec31700b79f16314ba11977c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:13:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 18:14:51",
+   "released": "2026-12-11 18:15:48",
+   "reason": "same DATATBLS loader frame as 0x14021A860 (functor+engine vector); blocked on the D2BinFieldStrc table zero-store merging; see queue/attempted/14021A860/NOTES.md",
+   "compiles": 1,
+   "distance": 1762,
+   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 3 bytes, the original is 765",
+   "best": true
+  },
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:06:38",
+   "released": "2026-12-13 08:09:34",
+   "reason": "Same frame as DATATBLS_LoadLowQualityItemsTxt (0x14021A860): still blocked on its D2BinFieldStrc table init (our adjacent zero qwords merge into movdqa; the original stores each from a zero register). Seen in 0x140259E00: the original stores every field name pointer first, then the other fields, with type and length merged into one qword constant (mov qword [rbp-0x58], 2), so its store merging stops at 8 bytes. Solve 0x14021A860 first.",
+   "compiles": 1,
+   "distance": 1762,
+   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 3 bytes, the original is 765"
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 13:04:22",
+   "released": "2026-12-17 13:07:17",
+   "reason": "Complete gameplay sequence table lifecycle/postprocess replaces empty starter;3compiles normalized749/765. Selected scalar/rowctor boundary inert. No callback padding. NOTES/fullsource preserved.",
+   "compiles": 3,
+   "distance": 1009,
+   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 756 bytes, the original is 765",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 04:02:27",
+   "released": "2026-12-19 04:07:18",
+   "reason": "Fresh actual40B callback and allocation snapshot lifetime restores exact frame; clean772raw/765normalized, schema SIMD offset/link merges and count reload phase differ. Qualified schema/row barrier bounded probes, no EQUAL; full notes/source preserved.",
+   "compiles": 9,
+   "distance": 1007,
+   "last_problem": "DATATBLS_LoadMonSeqTxt: ours is 788 bytes, the original is 765",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

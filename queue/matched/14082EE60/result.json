@@ -3,7 +3,7 @@
  "va": "0x000000014082EE60",
  "target": "sub_000000014082EE60",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_14082EE60::~MetaHandle_14082EE60"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_14082EE60::~MetaHandle_14082EE60"
  ],
  "functions_verified": [
   "0x000000014082EE60"
@@ -13,14 +13,14 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "05ec839bf0ea307df1c1a89046004588dcf73b6ea841aca841baaa8ee6f5aded",
+ "source_sha256": "6e581a147e1c90519da770f33f09d2157d1918de81f8b2107bdd407e62790f12",
  "cl": "19.28.29924",
  "std": "c++17",
- "time": "2026-12-20 13:51:41",
+ "time": "2026-12-20 13:09:38",
  "contributor": "claude",
  "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 16:26:20"
+ "verifier": "claude",
+ "verified": "2026-12-20 13:22:31"
 }

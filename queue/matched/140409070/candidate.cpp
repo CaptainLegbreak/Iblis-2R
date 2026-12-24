@@ -1,237 +1,157 @@
 #include "D2Assert.h"
 
-struct D2UnitStrc;
-struct D2QuestDataStrc;
-struct Inventory;
-struct D2ClientStrc;
-struct StatList;
-struct D2BitBufferStrc
-{
-    unsigned char* pBuffer;                 // 0x00
-};
-struct D2QuestInfoStrc
-{
-    D2QuestDataStrc* pLastQuest;            // 0x000
-    int bExecuting;                         // 0x008
-    int bPickedSet;                         // 0x00C
-    D2BitBufferStrc* pQuestFlags;           // 0x010
-};
 struct D2GameStrc
 {
-    char p000[0x104];
-    unsigned char nDifficulty;              // 0x104
-    char p105[0x1];
+    char unk0x00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
-    char p107[0x20D1];
-    D2QuestInfoStrc* pQuestControl;         // 0x21D8
+};
+struct D2UnitStrc;
+struct D2PlayerPetStrc
+{
+    char unk0x00[0x4];
+    int nUnitGUID;                          // 0x04
+    char unk0x08[0x10];
+    D2PlayerPetStrc* pNext;                 // 0x18
+};
+struct D2PlayerPetHeadStrc;
+struct Record_140316D60
+{
+    D2PlayerPetStrc* pFirstPet;             // 0x00
+    char unk0x08[0x8];
+    D2PlayerPetHeadStrc* pHead;             // 0x10
+    Record_140316D60* pNext;                // 0x18
+};
+struct D2PlayerPetHeadStrc
+{
+    char unk0x00[0x10];
+    Record_140316D60* pFirst;               // 0x10
 };
 struct D2PlayerDataStrc
 {
-    char p000[0xF0];
-    D2ClientStrc* pClient;                  // 0x0F0
+    char unk0x00[0x98];
+    Record_140316D60** pPetList;              // 0x98
+};
+struct D2DynamicPathStrc
+{
+    char unk0x00[0x70];
+    D2UnitStrc* pTargetUnit;                // 0x70
 };
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x000
-    int dwClassId;                          // 0x004
-    int id;                                 // 0x008
-    char p00C[0x4];
+    char unk0x04[0x4];
+    int dwUnitId;                           // 0x008
+    char unk0x0C[0x4];
     D2PlayerDataStrc* pPlayerData;          // 0x010
-    char p018[0x70];
-    StatList* stats;                        // 0x088
-    char p090[0x48];
-    void* pUnkD8;                           // 0x0D8
-    char p0E0[0xDD];
-    unsigned char tableIndex;               // 0x1BD
+    char unk0x18[0x20];
+    D2DynamicPathStrc* pDynamicPath;        // 0x038
+    char unk0x40[0x17D];
+    unsigned char nItemsTxtVersion;         // 0x1BD
 };
-struct D2QuestArgStrc
+struct D2SkillsTxt
 {
-    D2GameStrc* pGame;                      // 0x000
-    char p008[0x8];
-    D2UnitStrc* pTarget;                    // 0x010
-    D2UnitStrc* pPlayer;                    // 0x018
-    char p020[0x8];
-    unsigned short nNPCNo;                  // 0x028
-    char p02A[0x6];
-    unsigned short nMessageIndex;           // 0x030
+    char unk0x000[0x112];
+    signed char nPetType;                   // 0x112
 };
-struct D2QuestGUIDStrc
+struct D2DataTablesStrc
 {
-    int dwPlayerGUIDs[32];                  // 0x00
-    unsigned short nGUIDCount;              // 0x80
+    char unk0x0000[0x12E0];
+    int nPetTypeCount;                      // 0x1300
 };
-struct D2QuestDataStrc
+struct D2DataTablesSlotStrc
 {
-    int id;                                 // 0x000
-    char p004[0x4];
-    D2GameStrc* pGame;                      // 0x008
-    char p010[0x1];
-    bool bNotIntro;                         // 0x011
-    char p012[0x2];
-    unsigned char fState;                   // 0x014
-    char p015[0x3];
-    int nTargetQuest;                             // 0x018
-    unsigned char nStatusFlags;             // 0x01C
-    char p01D[0x1CB];
-    D2QuestGUIDStrc players;           // 0x1E8
-    char p26C[0x4];
-    void (*pfCallback[16])(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg);// 0x270
-    int nQuest;                             // 0x2F0
-    int nQuest2;                            // 0x2F4
-    char p2F8[0x10];
-    void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
-    D2QuestDataStrc* next;                 // 0x310
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
 };
-using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
-D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
-// iblis: differs the same objects under the type names this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x0000000140367AF0
-void sub_0000000140367870(D2QuestDataStrc* pQuestData, int nState, void* pArg, UnitCallback pfnCallback, char nIterate);   // 0x0000000140367870
-// iblis: differs the same objects under the type names this unit uses
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x0000000140378CE0
-void sub_000000014036B620(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x000000014036B620
-int sub_0000000140408FC0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140408FC0
-int sub_0000000140408E30(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140408E30
-
-// 0x000000014165ABB0
-const unsigned int g_dwBitMasks[32] =
+inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
-    0x1, 0x2, 0x4, 0x8, 0x10, 0x20, 0x40, 0x80,
-    0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x4000, 0x8000,
-    0x10000, 0x20000, 0x40000, 0x80000, 0x100000, 0x200000, 0x400000, 0x800000,
-    0x1000000, 0x2000000, 0x4000000, 0x8000000, 0x10000000, 0x20000000, 0x40000000, 0x80000000
-};
-
-// 0x000000014165AC60
-const unsigned int g_dwInverseBitMasks[32] =
-{
-    0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFB, 0xFFFFFFF7, 0xFFFFFFEF, 0xFFFFFFDF, 0xFFFFFFBF, 0xFFFFFF7F,
-    0xFFFFFEFF, 0xFFFFFDFF, 0xFFFFFBFF, 0xFFFFF7FF, 0xFFFFEFFF, 0xFFFFDFFF, 0xFFFFBFFF, 0xFFFF7FFF,
-    0xFFFEFFFF, 0xFFFDFFFF, 0xFFFBFFFF, 0xFFF7FFFF, 0xFFEFFFFF, 0xFFDFFFFF, 0xFFBFFFFF, 0xFF7FFFFF,
-    0xFEFFFFFF, 0xFDFFFFFF, 0xFBFFFFFF, 0xF7FFFFFF, 0xEFFFFFFF, 0xDFFFFFFF, 0xBFFFFFFF, 0x7FFFFFFF
-};
-
-inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
-{
-    D2_ASSERT(pQuestFlags);
-    const long long nBit = static_cast<long long>(16 * nQuest) + nState;
-    return (pQuestFlags->pBuffer[nBit >> 3] & g_dwBitMasks[nBit & 7]) != 0;
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
 }
 
-inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+struct Record_1401B7560;
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+Record_140316D60* sub_0000000140316D60(unsigned char nVersion, Record_140316D60** ppRecords, int nIndex);   // 0x0000000140316D60
+int sub_00000001403188F0(D2UnitStrc* pPlayer, int nUnitGUID);   // 0x00000001403188F0
+
+inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    D2_ASSERT(pQuestFlags);
-    unsigned char* pBuffer = pQuestFlags->pBuffer;
-    const long long nBit = static_cast<long long>(16 * nQuest) + nState;
-    pBuffer[nBit >> 3] |= g_dwBitMasks[nBit & 7];
+    sub_000000014032D070(pGame, pUnit);
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
+    D2UnitStrc* pTarget = pPath ? pPath->pTargetUnit : nullptr;
+    return pTarget != pUnit ? pTarget : nullptr;
 }
 
-inline void QUESTRECORD_ClearQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+__forceinline bool DATATBLS_IsPetType(D2GameStrc* pGame, int nPetType)
 {
-    D2_ASSERT(pQuestFlags);
-    unsigned char* pBuffer = pQuestFlags->pBuffer;
-    const long long nBit = static_cast<long long>(16 * nQuest) + nState;
-    pBuffer[nBit >> 3] &= g_dwInverseBitMasks[nBit & 7];
+    return nPetType > 0 && nPetType < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nPetTypeCount;
 }
 
-inline void QUESTS_SetGlobalState(D2GameStrc* pGame, int nQuest, int nState)
+__forceinline bool DATATBLS_IsPetType(D2GameStrc* pGame, signed char nPetType)
 {
-    D2_ASSERT(pGame->pQuestControl->bPickedSet);
-    QUESTRECORD_SetQuestState(pGame->pQuestControl->pQuestFlags, nQuest, nState);
+    return nPetType > 0 && nPetType < DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nPetTypeCount;
 }
 
-inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
+inline Record_140316D60* PLAYERPETS_GetPets(D2UnitStrc* pPlayer, int nPetType)
 {
-    D2QuestInfoStrc* pQuestControl = pGame->pQuestControl;
-    D2_ASSERT(nQuestId >= 0);
-    if (!pQuestControl)
+    D2_ASSERT(pPlayer->dwUnitType == 0);
+    if (!pPlayer->pPlayerData)
         return nullptr;
-    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->next)
+    if (!pPlayer->pPlayerData->pPetList)
+        return nullptr;
+    return sub_0000000140316D60(pPlayer->nItemsTxtVersion, pPlayer->pPlayerData->pPetList, nPetType);
+}
+
+inline D2PlayerPetStrc* PLAYERPETS_FindPet(Record_140316D60* pPets, int nUnitGUID)
+{
+    for (D2PlayerPetStrc* pPet = pPets->pFirstPet; pPet; pPet = pPet->pNext)
     {
-        if (pQuestData->id == nQuestId)
-            return pQuestData;
+        if (pPet->nUnitGUID == nUnitGUID)
+            return pPet;
     }
     return nullptr;
 }
 
-inline unsigned int UNITS_GetUnitId(D2UnitStrc* pUnit)
+inline int PLAYERPETS_HasPet(D2UnitStrc* pPlayer, int nUnitGUID, int nPetType)
 {
-    unsigned int nId = -1;
-    if (pUnit)
-        nId = pUnit->id;
-    return nId;
-}
-
-inline void QUESTS_AddPlayerGUID(D2QuestGUIDStrc* pList, int nPlayerGUID)
-{
-    if (pList->nGUIDCount >= 32)
-        return;
-    for (int i = 0; i < pList->nGUIDCount; ++i)
+    Record_140316D60* pPets = PLAYERPETS_GetPets(pPlayer, nPetType);
+    if (!pPets)
+        return 0;
+    if (PLAYERPETS_FindPet(pPets, nUnitGUID))
+        return 1;
+    if (!pPets->pHead)
+        return 0;
+    for (Record_140316D60* pOther = pPets->pHead->pFirst; pOther; pOther = pOther->pNext)
     {
-        if (pList->dwPlayerGUIDs[i] == nPlayerGUID)
-            return;
+        if (pOther != pPets && PLAYERPETS_FindPet(pOther, nUnitGUID))
+            return 1;
     }
-    pList->dwPlayerGUIDs[pList->nGUIDCount] = nPlayerGUID;
-    ++pList->nGUIDCount;
+    return 0;
 }
 
-struct D2Act2Quest1Strc
-{
-    char p000[0x10];
-    bool bAtmaActivated;                    // 0x10
-    char p011[0x7];
-    bool bRewardPending;                    // 0x18
-};
-
-inline D2Act2Quest1Strc* GetDataEx(D2QuestDataStrc* pQuestData)
-{
-    return reinterpret_cast<D2Act2Quest1Strc*>(reinterpret_cast<char*>(pQuestData) + 0x20);
-}
-
-// ACT2Q1_Callback11_ScrollMessage (1.14d 0x00598A70, body from Iblis-Codex): what a player has just heard from Atma. Her first message starts the
-// quest, her last one closes it.
+// Whether the unit that a player points at is a pet of theirs, of the skill's pet type when it names one.
 // 0x0000000140409070
-void sub_0000000140409070(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+int sub_0000000140409070(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
-    const unsigned short nNPCNo = pQuestArg->nNPCNo;
-    const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
-    D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
-    if (nNPCNo != 176)
-        return;
-    if (nMessageIndex == 304)
+    D2SkillsTxt* pSkillsTxt = reinterpret_cast<D2SkillsTxt*>(sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId));
+    if (!pSkillsTxt)
+        return 0;
+    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    if (!pTarget)
+        return 0;
+    if (DATATBLS_IsPetType(pGame, pSkillsTxt->nPetType))
     {
-        GetDataEx(pQuestData)->bAtmaActivated = true;
-        QUESTS_StateDebug(pQuestData, 2);
-        SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<UnitCallback>(sub_0000000140408FC0));
-        sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
+        if (PLAYERPETS_HasPet(pUnit, pTarget->dwUnitId, pSkillsTxt->nPetType))
+            return 1;
+        return 0;
     }
-    else if (nMessageIndex == 334)
-    {
-        if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 1) != 1)
-            return;
-        if (QUESTRECORD_GetQuestState(pQuestFlags, pQuestData->nQuest, 13))
-        {
-            if (pQuestData->fState != 5)
-            {
-                pQuestData->nStatusFlags = 0;
-                sub_0000000140367870(pQuestData, 13, nullptr, reinterpret_cast<UnitCallback>(sub_0000000140408E30), 1);
-                pQuestData->pfCallback[2] = nullptr;
-                QUESTS_StateDebug(pQuestData, 5);
-                pQuestData->pfSeqFilter(pQuestData);
-            }
-            if (!pQuestData->bNotIntro)
-                QUESTS_SetGlobalState(pQuestData->pGame, 9, 13);
-        }
-        else if (GetDataEx(pQuestData)->bRewardPending)
-        {
-            D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, pQuestData->nTargetQuest);
-            if (pQuest)
-                pQuest->pfSeqFilter(pQuest);
-        }
-        QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuest, 0);
-        QUESTRECORD_ClearQuestState(pQuestFlags, pQuestData->nQuest, 1);
-        QUESTS_AddPlayerGUID(&pQuestData->players, UNITS_GetUnitId(pQuestArg->pPlayer));
-        sub_000000014036B620(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
-    }
+    const int nPetType = sub_00000001403188F0(pUnit, pTarget->dwUnitId);
+    if (DATATBLS_IsPetType(pGame, nPetType))
+        return 1;
+    return 0;
 }

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Vector_14027E140::EmplaceBack: 27 byte(s) differ, first at +0x87: ours 68 02 00 00 48 8b 08 41 / original 98 02 00 00 48 8b 08 41 bodies not compared (no marker",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Vector_14027E140::EmplaceBack: 27 byte(s) differ, first at +0x87: ours 68 02 00 00 48 8b 08 41 / original 98 02 00 00 48 8b 08 41 bodies not compared (no marker"
+ }
+]

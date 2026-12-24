@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140860460",
+ "target": "ViewIter_140860460::valid",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::PEAI::PEAIV?$allocator::?$vector::size, std::PEAI::PEAIV?$allocator::?$vector::operator[], Sparse_1404C61B0::page, Sparse_1404C61B0::offset, Sparse_1404C61B0::contains, PEBUSparse_1404C61B0::?$array::begin, PEBUSparse_1404C61B0::?$array::end, PEBUSparse_1404C61B0::?$array::cbegin, PEBUSparse_1404C61B0::?$array::cend, PEBUSparse_1404C61B0::?$_Array_const_iterator::?$_Array_const_iterator, PEBUSparse_1404C61B0::?$_Array_const_iterator::_Unwrapped, <lambda_2f0546e0662971b6a9396aff69bfe897>::operator(), <lambda_2f0546e0662971b6a9396aff69bfe897>::<lambda_2f0546e0662971b6a9396aff69bfe897>, all_of, get, get, get, _Adl_verify_range, _Get_unwrapped"
+ ],
+ "functions_verified": [
+  "0x0000000140860460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a6164111977eb9b4e9767d85db6f1cc93f4b798b5a050b53d884845d7b4581a0",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-20 14:23:25",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20"
+}

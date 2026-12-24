@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141392A30",
+ "target": "sub_0000000141392A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141392A30, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_141392A30::~Base_141392A30, Message_141392A30::~Message_141392A30, ??_GMessage_141392A30@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141392A30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e30f558638775e6f42ed76695800d10ba922cd20505038d49daa3c4172c6a321",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 20:21:28",
+ "contributor": "claude",
+ "chat": "2r-twin5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 20:42:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

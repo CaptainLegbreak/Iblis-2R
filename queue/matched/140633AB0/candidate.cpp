@@ -1,81 +1,64 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
-// iblis: std:c++17
-struct StringView_140548580
+struct Node_140633AB0
 {
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140548580
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
+    Node_140633AB0* pNext;                    // 0x00
+    const char* pName;                 // 0x08
+    char unk0x10[0x30 - 0x10];
+    int nId;                           // 0x30
 };
 
-struct MetaAny_140548580;
-
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
+struct Map_140C449D0
 {
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
+    unsigned long long nBuckets;       // 0x00
+    Node_140633AB0** ppBuckets;               // 0x08
 };
 
-enum AnyOperation_140548580
+struct Iterator_140633AB0
 {
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
-};
+    Node_140633AB0* pNode;
+    Node_140633AB0** ppBucket;
+    Node_140633AB0** ppEnd;
 
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
-
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
+    Iterator_140633AB0(Map_140C449D0* pTable) : pNode(0), ppBucket(0), ppEnd(0)
     {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+        if (pTable->ppBuckets)
+        {
+            ppBucket = pTable->ppBuckets;
+            ppEnd = pTable->ppBuckets + pTable->nBuckets;
+            pNode = *ppBucket;
+            if (pNode <= (Node_140633AB0*)0)
+                SkipEmpty();
+        }
+    }
+
+    void SkipEmpty()
+    {
+        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
+        {
+            pNode = *ppBucket;
+            if (pNode)
+                break;
+        }
+    }
+
+    void Next()
+    {
+        if (pNode > (Node_140633AB0*)0)
+            pNode = pNode->pNext;
+        if (!pNode)
+            SkipEmpty();
     }
 };
 
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_140633AB0
-{
-    MetaAny_140548580 tAny;
-};
+Map_140C449D0* sub_0000000140C449D0();   // 0x0000000140C449D0
 
-struct Any_14063A140;
-const void* sub_000000014063A140(const Any_14063A140* pAny);   // 0x000000014063A140
-bool sub_0000000140548580(MetaAny_140548580* pAny);   // 0x0000000140548580
-struct Any_140548CE0;
-const void* sub_0000000140548CE0(const Any_140548CE0* pAny);   // 0x0000000140548CE0
-
-// The class as this setter sees it: the member at 0x4c.
-struct Class_140633AB0
-{
-    char aUnknown00[0x4c];
-    int tMember;
-};
-
+// Returns the name of the table entry with the given id, or an empty string.
 // 0x0000000140633AB0
-bool sub_0000000140633AB0(MetaHandle_140633AB0 tInstance, MetaAny_140548580 tValue)
+const char* sub_0000000140633AB0(void* pUnused, int nId)
 {
-    Class_140633AB0* pClass = (Class_140633AB0*)sub_000000014063A140(reinterpret_cast<const Any_14063A140*>(&tInstance.tAny));
-    if (pClass && sub_0000000140548580(&tValue))
+    for (Iterator_140633AB0 it(sub_0000000140C449D0()); it.pNode; it.Next())
     {
-        pClass->tMember = *static_cast<const int*>(sub_0000000140548CE0(reinterpret_cast<const Any_140548CE0*>(&tValue)));
-        return true;
+        if (it.pNode->nId == nId)
+            return it.pNode->pName;
     }
-    return false;
+    return "";
 }

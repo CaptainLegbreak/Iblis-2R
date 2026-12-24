@@ -1,53 +1,90 @@
-#include <type_traits>
-#include <intrin.h>
-#include <cstddef>
-struct Panel_1406732B0;
-Panel_1406732B0* sub_00000001406732B0(Panel_1406732B0* p0, const char* p1, void* p2);   // 0x00000001406732B0
-void* Control_1406B9CE0(void*, void*, void*); // 0x00000001402256E0
-extern void* g_000000014173F398[];               // 0x000000014173F398
-extern char g_0000000141EBE4B7;   // 0x0000000141EBE4B7
-struct Widget_1406773B0
+// Returns a function-local static type descriptor, built on first use: its type info and then its fields, two of
+// which point back at this accessor. Written by contrib/families/typedesc.py.
+struct StringView_1406773B0
 {
-    void* vptr;
-    char gap8[0x450];
-    bool enabled;
-    char gap459[0xff];
-    void* data;
-    void* end;
-    void* cap;
-    char text[0x52];
-    bool textEnabled;
-    char gap5C3[0x89];
-    unsigned a, b;
-    char gap654[0x14];
-    bool c;
-    char gap669[3];
-    unsigned d;
-    char gap670[0x130];
-    void* x;
-    void* y;
-    void* z;
+    const char* szData;
+    unsigned long long nLength;
+
+    StringView_1406773B0() : szData(nullptr), nLength(0) {}
 };
-// non-original: labelled compiler publication phase after vptr and eager snapshot of process policy before member initialization.
-// Inferred widget constructor; pointer fields/layout grounded by native stores, original class identity unknown.
-// 0x00000001406773B0
-Widget_1406773B0* sub_00000001406773B0(Widget_1406773B0* self, void* a, void* b)
+
+struct TypeInfo_1406773B0
 {
-    ((void*)sub_00000001406732B0((Panel_1406732B0*)self, (const char*)a, b));
-    self->vptr = g_000000014173F398;
-    // non-original: a volatile store, which keeps its place and its register
-    *(std::remove_reference_t<decltype((self->data))> volatile*)&self->data = nullptr;
-    self->end = nullptr;
-    self->cap = nullptr;
-    Control_1406B9CE0(self->text, const_cast<char*>("Text"), self);
-    auto initialize = [self]()
-    {self->x=nullptr;self->y=nullptr;self->z=nullptr;self->a=0;self->b=1;self->c=true;self->d=1;self->textEnabled=true;_ReadWriteBarrier(); };
-    if ((*(unsigned char*)&g_0000000141EBE4B7))
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1406773B0 tName;     // 0x08
+
+    TypeInfo_1406773B0(unsigned int nIndexIn, unsigned int nIdIn, StringView_1406773B0 tNameIn)
+        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
+};
+
+int sub_0000000140685D50();   // 0x0000000140685D50
+
+// The type's info: its index and id (both from the shared counter, taken once) and an empty name.
+__forceinline TypeInfo_1406773B0 GetTypeInfo_1406773B0()
+{
+    const unsigned int nIndex = sub_0000000140685D50();
+    const unsigned int nId = sub_0000000140685D50();
+    return TypeInfo_1406773B0(nIndex, nId, StringView_1406773B0());
+}
+int sub_0000000140078600();   // 0x0000000140078600
+
+struct Object_1406773B0;
+Object_1406773B0* sub_00000001406773B0();
+
+typedef int (*Callback_1406773B0)();
+typedef Object_1406773B0* (*Accessor_1406773B0)();
+
+struct Object_1406773B0
+{
+    TypeInfo_1406773B0 typeInfo;            // 0x00
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    unsigned long long n30;                 // 0x30
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    short n44;                              // 0x44
+    unsigned long long n48;                 // 0x48
+    Callback_1406773B0 pfn50;               // 0x50
+    Accessor_1406773B0 pfn58;               // 0x58
+    Accessor_1406773B0 pfn60;               // 0x60
+    unsigned long long n68;                 // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    unsigned long long n90;                 // 0x90
+
+    __forceinline Object_1406773B0()
+        : typeInfo(GetTypeInfo_1406773B0())
     {
-        initialize();
-        self->enabled = true;
+        n18 = 0;
+        p20 = nullptr;
+        p28 = nullptr;
+        n30 = 0x4;
+        n38 = 0;
+        n3C = 0x10000;
+        n40 = 0x0;
+        n44 = 0;
+        n48 = 0;
+        pfn50 = sub_0000000140078600;
+        pfn58 = sub_00000001406773B0;
+        pfn60 = sub_00000001406773B0;
+        n68 = 0;
+        p70 = nullptr;
+        p78 = nullptr;
+        p80 = nullptr;
+        p88 = nullptr;
+        n90 = 0;
     }
-    else
-        initialize();
-    return self;
+};
+
+// 0x00000001406773B0
+Object_1406773B0* sub_00000001406773B0()
+{
+    static Object_1406773B0 s_object;
+    return &s_object;
 }

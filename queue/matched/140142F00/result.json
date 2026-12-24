@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140142F00",
+ "target": "sub_0000000140142F00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140142F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7d087c4b0b4f0fc5d5f57771cee672e91e167d35d5be2d6f232dbe7687f8df7e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:18:46",
+ "contributor": "claude",
+ "chat": "2r-twin2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 23:52:47",
+   "released": "2026-12-17 00:04:07",
+   "reason": "164/161B: metadata OR folds/memory-OR instead of preserving initial highbit15 RCX for OR31 in each arm; manual strlen exactloop, five grounded probes incl63/1bitfields and snapshots.",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_0000000140142F00: ours is 177 bytes, the original is 161",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 14:31:02",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

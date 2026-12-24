@@ -1,39 +1,32 @@
 {
  "status": "MATCHED",
  "va": "0x00000001410F79A0",
- "target": "RequestImpl_1410F79A0::Invoke",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_1410F79A0, FunctionImplBase::FunctionImplBase, Function_1410F79A0::Get, Function_1410F79A0::Function_1410F79A0, Function_1410F79A0::Function_1410F79A0, Function_1410F79A0::~Function_1410F79A0, Callable_1410F79A0::Callable_1410F79A0, Callable_1410F79A0::Callable_1410F79A0, Callable_1410F79A0::~Callable_1410F79A0, FunctionImpl_1410F79A0::FunctionImpl_1410F79A0, Send_1410F79A0, ?0UFunctionImpl_1410F79A0"
- ],
+ "target": "sub_00000001410F79A0",
+ "problems": [],
  "functions_verified": [
   "0x00000001410F79A0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "75a7cc07546e877d384ac603eaf516e60800ad3a13d643d4dfc4d364dd39f226",
+ "source_sha256": "54b5a1c449550da3db7e94acfae43b3558871074c0ab855dda5decc2c25912c4",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 02:27:48",
+ "time": "2026-12-12 22:22:13",
  "contributor": "claude",
- "chat": "2r-cx7a",
- "attempts": 1,
+ "chat": "2r-uct3",
+ "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 10:41:54",
+ "verified": "2026-12-13 00:05:56",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T00:49:41Z",
+   "verified": "2026-12-22T13:07:09Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

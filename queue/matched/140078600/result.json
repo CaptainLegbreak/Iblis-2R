@@ -7,38 +7,25 @@
   "0x0000000140078600"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x6a",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
- "pgo": [],
- "imports": {},
- "source_sha256": "d350c46ea2149d3f840b9cd08d3429ecb0352519bfd891ad89cfe9f10ba4c6c2",
+ "source_sha256": "eff7f66f5e29e900eeed4229a08517d5dbdc08dc52f32d7bc9dba291512c8566",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 03:59:32",
- "contributor": "esk",
- "chat": "2r-lanes0406-esk",
+ "time": "2026-12-11 13:51:28",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-14 07:21:41",
-   "released": "2026-12-14 07:25:47",
-   "reason": "instruction scheduling: assert range check placed before the index load",
-   "compiles": 11,
-   "distance": 1005,
-   "last_problem": "sub_0000000140078600: ours is 137 bytes, the original is 129",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 03:57:28"
+ "verified": "2026-12-11 18:30:20",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T03:26:09Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

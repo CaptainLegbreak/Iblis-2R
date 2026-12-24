@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405EBAF0",
+ "target": "sub_00000001405EBAF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Base_1405EBAF0::Base_1405EBAF0, Derived_1405EBAF0::Derived_1405EBAF0, String_1405EBAF0::Init, Object_1405EBAF0::Object_1405EBAF0"
+ ],
+ "functions_verified": [
+  "0x00000001405EBAF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "270fec4d704f4cfd518f5340ea521739be0236bb27ff9f0d8abe6e6bba5f8f3b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:05:42",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

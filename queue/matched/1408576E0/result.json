@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408576E0",
+ "target": "sub_00000001408576E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Name_1408576E0::Name_1408576E0, Info_1408576E0::Info_1408576E0"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001408576E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9585752a7712426a387e4acc894eb8446ec713a760c1eb4d690406165cba4db3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:04:17",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:05:22"
+}

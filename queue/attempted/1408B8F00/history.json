@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 22:04:55",
+  "released": "2026-12-19 22:13:42",
+  "reason": "register assignment only: original keeps the object in rbx from entry, ours in r8 (value lands in rbx). Logic, reload of the second array and loop shape match. See NOTES.md",
+  "compiles": 6,
+  "distance": 1014,
+  "last_problem": "sub_00000001408B8F00: ours is 364 bytes, the original is 334",
+  "best": true
+ }
+]

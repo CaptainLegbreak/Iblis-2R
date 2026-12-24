@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D6D80",
+ "target": "sub_00000001407D6D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Captures_1407D6D80::Captures_1407D6D80, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001407D6D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5eff36953a5f71d9616e5cc3932488b4142b926087dfd91b5b87fa07a1fd11db",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:03:07",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:52:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:33:53Z",
+   "verifier": "claude",
+   "what": [
+    "new"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

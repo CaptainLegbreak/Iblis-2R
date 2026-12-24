@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DBD10",
+ "target": "Deletable_00000001411DA7B0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Deletable_00000001411DA7B0::Field"
+ ],
+ "functions_verified": [
+  "0x00000001411DBD10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "9703a16b264b9c23b89d334453789f9a618cf8f122b23c298b0bb8b095fb5728",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:40:31",
+ "contributor": "claude",
+ "chat": "2r-y25v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:41:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

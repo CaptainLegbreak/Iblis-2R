@@ -1,7 +1,7 @@
 """python3 gen_link.py VA... : source for a function that links several built-in script functions, read from the image"""
 import sys,re; sys.path.insert(0,'/root/s/eq'); import bind,auto,ovl
-P=open('/home/claude/iblis-2r/queue/matched/141083170/candidate.cpp').read()
-a=P.index('struct D2Args14061D930Strc;'); b=P.index('__forceinline bool Link('); c=P.index('// Gives the compiler of the scripts the code of two')
+P=open('/home/claude/iblis-2r/queue/matched/140FFEEA0/candidate.cpp').read()
+a=P.index('struct D2Args1405ADFD0Strc;'); b=P.index('__forceinline bool Link('); c=P.index('// Gives the compiler of the scripts the code of two')
 CONST={'extra':{}}
 def protos(addrs):
     """prototype lines, and for each address its parameter types"""
@@ -55,17 +55,17 @@ def make(va,mode='true'):
         return '(void*)(%s (*)(%s))&sub_0000000%s'%(sig[ad][0],sig[ad][1] if n==0 else TY[n-1],ad)
     sc={}
     for l in L: sc[l['scope']]=1
-    V=lambda t,n:'TextView_141083170{ nullptr, 0 }' if t is None else 'TextView_141083170{ "%s", %d }'%(t,n[1] if n else len(t))
-    body='// Gives the compiler of the scripts the code of %d built-in functions. False when any could not be added.\n// 0x0000000%s\nbool sub_0000000%s()\n{\n    Definition_141083170 tDefinition;\n'%(len(L),va,va)
+    V=lambda t,n:'TextView_140FFEEA0{ nullptr, 0 }' if t is None else 'TextView_140FFEEA0{ "%s", %d }'%(t,n[1] if n else len(t))
+    body='// Gives the compiler of the scripts the code of %d built-in functions. False when any could not be added.\n// 0x0000000%s\nbool sub_0000000%s()\n{\n    Definition_140FFEEA0 tDefinition;\n'%(len(L),va,va)
     one=None
-    if len(sc)==1 and L[0]['scope'] is not None: one='tScope'; body+='    const TextView_141083170 tScope = %s;\n'%V(L[0]['scope'],L[0]['slen'])[len('TextView_141083170'):]
+    if len(sc)==1 and L[0]['scope'] is not None: one='tScope'; body+='    const TextView_140FFEEA0 tScope = %s;\n'%V(L[0]['scope'],L[0]['slen'])[len('TextView_140FFEEA0'):]
     if mode=='true': body+='    bool bLinked = true;\n'
     H=P[:a]; sf=False
     for n,l in enumerate(L):
         if l['newu'] and l['newf']: body+='    tDefinition.tBinding.Set(%s, %s);\n'%(ref('unpack',l),ref('fn',l))
         elif l['newf']: sf=True; body+='    tDefinition.tBinding.SetFunction(%s);\n'%ref('fn',l)
-        elif l['newu']: body+='    tDefinition.tBinding.pUnpack = %s;\n'%ref('unpack',l)+('    tDefinition.tBinding.nIndex = g_0000000141D38140;\n' if l['newi'] else '')
-        elif l['newi']: body+='    tDefinition.tBinding.nIndex = g_0000000141D38140;\n'
+        elif l['newu']: body+='    tDefinition.tBinding.pUnpack = %s;\n'%ref('unpack',l)+('    tDefinition.tBinding.nIndex = g_0000000141C48F60;\n' if l['newi'] else '')
+        elif l['newi']: body+='    tDefinition.tBinding.nIndex = g_0000000141C48F60;\n'
         if l['idx']==('i',0): body+='    tDefinition.tBinding.nIndex = 0;\n'
         ca='Link(%s, %s, tDefinition.tBinding)'%(one or V(l['scope'],l['slen']),V(l['name'],l['len']))
         if n==0 and mode=='first': body+='    const bool bFirst = %s;\n    bool bLinked = bFirst;\n'%ca
@@ -73,7 +73,7 @@ def make(va,mode='true'):
         elif n==1 and mode=='second': body+='    bool bLinked = %s;\n    bLinked &= bFirst;\n'%ca
         elif n==0 and mode=='base': body+='    bool bLinked = %s;\n'%ca
         else: body+='    bLinked &= %s;\n'%ca
-    if sf: H=H.replace('    __forceinline void Set(void* pNewUnpack','    __forceinline void SetFunction(void* pNewFunction)\n    {\n        pFunction = pNewFunction;\n        nIndex = g_0000000141D38140;\n    }\n    __forceinline void Set(void* pNewUnpack',1)
+    if sf: H=H.replace('    __forceinline void Set(void* pNewUnpack','    __forceinline void SetFunction(void* pNewFunction)\n    {\n        pFunction = pNewFunction;\n        nIndex = g_0000000141C48F60;\n    }\n    __forceinline void Set(void* pNewUnpack',1)
     return H+pr+'\n'+P[b:c]+body+'    return bLinked;\n}\n'
 VA=None
 def gen():

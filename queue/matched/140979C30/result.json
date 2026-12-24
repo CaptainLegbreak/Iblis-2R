@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140979C30",
+ "target": "sub_0000000140979C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_Seek, FT_Stream_ReadULong"
+ ],
+ "functions_verified": [
+  "0x0000000140979C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f4d12ba057ceba276e1f13cda9f0344612ceef10b5e1f505b5a607b9376a28b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:44:46",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:45:53"
+}

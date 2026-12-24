@@ -1,96 +1,98 @@
-struct String_140035890
+#include <cstring>
+#include <new>
+
+struct ProtoString_14132B2C0;
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+struct String_1400357E0;
+namespace google { namespace protobuf { namespace internal {
+const String_1400357E0& GetEmptyString();   // 0x00000001406A3620
+} } }
+extern void* g_00000001416B8E50[];   // 0x00000001416B8E50
+
+// protobuf's GetEmptyString: makes sure the shared empty string exists and returns it.
+inline ProtoString_14132B2C0* GetEmptyString()
 {
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
-    char aBuffer[16];                       // 0x18
-
-    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-    __forceinline String_140035890& operator=(const String_140035890& t) { return assign(t.pData, t.nSize); }
-};
-struct Value_140C05A70;
-Value_140C05A70* sub_0000000140C05A70(Value_140C05A70* pDest, const Value_140C05A70* pSource);   // 0x0000000140C05A70
-// iblis: differs an assignment: the place of the result there is the optional string it assigns to
-
-// A plain value that may be missing.
-template <class T> struct Optional_140C1A0A0
-{
-    T tValue;
-    bool bSet;
-
-    __forceinline Optional_140C1A0A0(const Optional_140C1A0A0& t) : bSet(t.bSet)
-    {
-        if (bSet)
-            tValue = t.tValue;
-    }
-    __forceinline void Swap(Optional_140C1A0A0& t)
-    {
-        if (bSet && t.bSet)
-        {
-            const T tOld = tValue;
-            tValue = t.tValue;
-            t.tValue = tOld;
-        }
-        else if (bSet)
-        {
-            t.tValue = tValue;
-            t.bSet = true;
-            bSet = false;
-        }
-        else if (t.bSet)
-        {
-            tValue = t.tValue;
-            bSet = true;
-            t.bSet = false;
-        }
-    }
-    __forceinline Optional_140C1A0A0& operator=(const Optional_140C1A0A0& t)
-    {
-        Optional_140C1A0A0 tTemp(t);
-        tTemp.Swap(*this);
-        return *this;
-    }
-};
-
-// Not original: a buffer whose only store is dropped. The game's build has a dead temporary of its own here, in the first two home slots.
-__forceinline void DroppedBuffer_140C1A0A0(int n)
-{
-    char aBuffer[16];
-    aBuffer[n & 15] = 0;
+    ::google::protobuf::internal::GetEmptyString();
+    return g_0000000141CFBD30;
 }
-struct Settings_140C1A0A0
-{
-    unsigned long long n00;                 // 0x00
-    bool b08;                               // 0x08
-    alignas(8) int n10;                     // 0x10
-    String_140035890 s18;                   // 0x18
-    String_140035890 s40;                   // 0x40
-    Optional_140C1A0A0<unsigned long long> t68;   // 0x68
-    char t78[0x30];                         // 0x78
-    Optional_140C1A0A0<unsigned long long> tA8;   // 0xA8
-    Optional_140C1A0A0<unsigned long long> tB8;   // 0xB8
-    Optional_140C1A0A0<unsigned long long> tC8;   // 0xC8
-    Optional_140C1A0A0<unsigned long long> tD8;   // 0xD8
 
-    Settings_140C1A0A0& operator=(const Settings_140C1A0A0& t);
+struct UnknownFieldSet_Message
+{
+    void* pFields;                          // 0x00
+    UnknownFieldSet_Message() : pFields(nullptr) {}
 };
 
-// Copy assignment.
-// 0x0000000140C1A0A0
-Settings_140C1A0A0& Settings_140C1A0A0::operator=(const Settings_140C1A0A0& t)
+struct RepeatedPtrField_Message
 {
-    n00 = t.n00;
-    b08 = t.b08;
-    n10 = t.n10;
-    s18 = t.s18;
-    s40 = t.s40;
-    t68 = t.t68;
-    DroppedBuffer_140C1A0A0(1);
-    sub_0000000140C05A70((Value_140C05A70*)t78, (const Value_140C05A70*)t.t78);
-    tA8 = t.tA8;
-    tB8 = t.tB8;
-    tC8 = t.tC8;
-    tD8 = t.tD8;
-    return *this;
+    void** ppElements;                      // 0x00
+    int nCurrent;                           // 0x08
+    int nAllocated;                         // 0x0C
+    int nTotal;                             // 0x10
+    RepeatedPtrField_Message() : ppElements(nullptr), nCurrent(0), nAllocated(0), nTotal(0) {}
+};
+
+struct Message_0000000140CF3A60
+{
+    const void* pVtbl;                      // 0x00
+    UnknownFieldSet_Message tUnknown;       // 0x08
+    unsigned int has_bits[1];               // 0x10
+    int _cached_size_;                      // 0x14
+    ProtoString_14132B2C0* f_18;            // 0x18
+    ProtoString_14132B2C0* f_20;            // 0x20
+    void* f_28;                             // 0x28
+    void* f_30;                             // 0x30
+    void* f_38;                             // 0x38
+    void* f_40;                             // 0x40
+    RepeatedPtrField_Message f_48;          // 0x48
+    void* f_60;                             // 0x60
+    void* f_68;                             // 0x68
+    void* f_70;                             // 0x70
+    void* f_78;                             // 0x78
+    void* f_80;                             // 0x80
+    void* f_88;                             // 0x88
+    void* f_90;                             // 0x90
+    void* f_98;                             // 0x98
+    void* f_A0;                             // 0xA0
+
+    Message_0000000140CF3A60(const Message_0000000140CF3A60& from) : pVtbl(g_00000001416B8E50)
+    {
+        SharedCtor();
+        MergeFrom(from);
+    }
+    void SharedCtor()
+    {
+        ProtoString_14132B2C0* pEmpty = GetEmptyString();
+        _cached_size_ = 0;
+        f_18 = pEmpty;
+        f_20 = pEmpty;
+        f_28 = nullptr;
+        f_30 = nullptr;
+        f_38 = nullptr;
+        f_40 = nullptr;
+        f_60 = nullptr;
+        f_68 = nullptr;
+        f_70 = nullptr;
+        f_78 = nullptr;
+        f_80 = nullptr;
+        f_88 = nullptr;
+        f_90 = nullptr;
+        f_98 = nullptr;
+        f_A0 = nullptr;
+        ::memset(has_bits, 0, sizeof(has_bits));
+    }
+    void MergeFrom(const Message_0000000140CF3A60& from);   // 0x0000000140CF3A60
+};
+
+// The user report with a number of its own beside it.
+struct Report_140C1A0A0
+{
+    Message_0000000140CF3A60 tMessage;      // 0x00
+    int nA8;                                // 0xA8
+};
+
+// Copies the report into the memory given.
+// 0x0000000140C1A0A0
+Report_140C1A0A0* sub_0000000140C1A0A0(Report_140C1A0A0* pTo, const Report_140C1A0A0& tFrom)
+{
+    return new (pTo) Report_140C1A0A0(tFrom);
 }

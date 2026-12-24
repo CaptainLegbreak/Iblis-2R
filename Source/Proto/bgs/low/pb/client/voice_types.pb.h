@@ -126,27 +126,27 @@ class VoiceCredentials : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  VoiceCredentials* New() const;   // 0x00000001412A7250
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412A7C20
+  VoiceCredentials* New() const;   // 0x0000000141222700
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412230D0
   void CopyFrom(const VoiceCredentials& from);
   void MergeFrom(const VoiceCredentials& from);
-  void Clear();   // 0x00000001412A72E0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141222790
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412A7A50
+  int ByteSize() const;   // 0x0000000141222F00
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412A73C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141222870
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412A7850
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412A7950
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141222D00
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141222E00
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412A7D60
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141223210
 
   // nested types ----------------------------------------------------
 
@@ -229,7 +229,7 @@ class VoiceCredentials : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fvoice_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static VoiceCredentials* default_instance_;   // 0x0000000141E10498
+  static VoiceCredentials* default_instance_;   // 0x0000000141D21270
 };
 // ===================================================================
 

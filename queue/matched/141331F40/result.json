@@ -2,21 +2,24 @@
  "status": "MATCHED",
  "va": "0x0000000141331F40",
  "target": "sub_0000000141331F40",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_141330F30::Clear, Child_141331F40::HasBit, Child_141331F40::Clear, RepeatedInt_141331F40::Clear, Message_141331F40::HasBit"
+ ],
  "functions_verified": [
   "0x0000000141331F40"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "b7933b2d156dce28834d4277debd8471637b1bab471d8a7759593e20c9edd8f3",
+ "source_sha256": "50c8d1f8d875f7c544a51792bec9e3411c788ebfa61984d090d03c07bf994c2b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:00:24",
+ "time": "2026-12-19 21:52:52",
  "contributor": "claude",
- "chat": "2r-whbo",
+ "chat": "2r-uct3",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-19 22:09:40"
 }

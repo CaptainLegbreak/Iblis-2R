@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407ECF20",
+ "target": "sub_00000001407ECF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1407ECF20::~Array_1407ECF20, ??_GArray_1407ECF20@@QEAAPEAXI@Z, Reference_1407ECF20::~Reference_1407ECF20"
+ ],
+ "functions_verified": [
+  "0x00000001407ECF20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "070d2be35ea12175ef46dc5570cac3a56bb108907b23affb38abd398d7c751a2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:50:32",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-21 22:29:34Z",
+   "released": "2026-12-21 22:42:46Z",
+   "reason": "15 bytes: register allocation for the slot-array end pointer and the -1 constant; layout and logic match",
+   "compiles": 4,
+   "distance": 1015,
+   "last_problem": "Object_1407ECF20::~Object_1407ECF20: ours is 200 bytes, the original is 215",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:51:03"
+}

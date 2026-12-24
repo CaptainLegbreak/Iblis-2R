@@ -1,28 +1,28 @@
 exec(open('docs/handoff/lane27/base.py').read())
 import re,os
 g=lambda v,f: open(f'work/{v}/{f}.cpp').read()
-v='1404EFE40'; s=g(v,'a')
-P='    Owner_1404EFE40* const pOwner = reinterpret_cast<Owner_1404EFE40*>(reinterpret_cast<char*>(this) - 8);\n'
+v='1404A2E40'; s=g(v,'a')
+P='    Owner_1404A2E40* const pOwner = reinterpret_cast<Owner_1404A2E40*>(reinterpret_cast<char*>(this) - 8);\n'
 s=S(s,(P,''),('    if (nState != 3)\n        return;\n','    if (nState != 3)\n        return;\n'+P))
 out(v,s,'final')
 # operator[] on the RB map
-for v,extra in (('14134D510','    void* p28;                              // 0x28\n    void* p30;                              // 0x30\n'),('1414F1420','    void* p28;                              // 0x28\n')):
-    s=g('140D1B660','n1')
-    val='struct Value_140D1B660\n{\n'+extra.replace('p28; ','p00; ').replace('// 0x28','// 0x00').replace('p30; ','p08; ').replace('// 0x30','// 0x08')+'};\n'
-    s=S(s,('struct MapNode_140D1B660\n{',val+'struct MapNode_140D1B660\n{'),
-     ('    alignas(8) unsigned char nKey;          // 0x20\n','    U64 nKey;                               // 0x20\n    Value_140D1B660 tValue;                 // 0x28\n'),
-     ('InsertResult_140D1B660 Insert(const','Value_140D1B660* Get(const'),('InsertResult_140D1B660 Map_140D1B660::Insert(const','Value_140D1B660* Map_140D1B660::Get(const'),
+for v,extra in (('1412C5FA0','    void* p28;                              // 0x28\n    void* p30;                              // 0x30\n'),('141462DF0','    void* p28;                              // 0x28\n')):
+    s=g('140C98990','n1')
+    val='struct Value_140C98990\n{\n'+extra.replace('p28; ','p00; ').replace('// 0x28','// 0x00').replace('p30; ','p08; ').replace('// 0x30','// 0x08')+'};\n'
+    s=S(s,('struct MapNode_140C98990\n{',val+'struct MapNode_140C98990\n{'),
+     ('    alignas(8) unsigned char nKey;          // 0x20\n','    U64 nKey;                               // 0x20\n    Value_140C98990 tValue;                 // 0x28\n'),
+     ('InsertResult_140C98990 Insert(const','Value_140C98990* Get(const'),('InsertResult_140C98990 Map_140C98990::Insert(const','Value_140C98990* Map_140C98990::Get(const'),
      ('        const unsigned char nKey = *pValue;\n        unsigned char nNodeKey;\n','        const U64 nKey = *pValue;\n        U64 nNodeKey;\n'),
-     ('        pNew->nKey = *pValue;\n','        pNew->nKey = *pValue;\n        pNew->tValue = Value_140D1B660();\n'),
-     ('        return InsertResult_140D1B660(pNew, true);','        return &pNew->tValue;'),('    return InsertResult_140D1B660(pExisting, false);','    return &pExisting->tValue;'))
+     ('        pNew->nKey = *pValue;\n','        pNew->nKey = *pValue;\n        pNew->tValue = Value_140C98990();\n'),
+     ('        return InsertResult_140C98990(pNew, true);','        return &pNew->tValue;'),('    return InsertResult_140C98990(pExisting, false);','    return &pExisting->tValue;'))
     s=s.replace('const unsigned char* pValue','const U64* pValue').replace('pValue','pKey')
     s=re.sub(r'// Adds a node for the byte.*','// The value for a key; a key that is not there gets a node with an empty value.',s)
-    out(v,s.replace('140D1B660',v),'a')
-# 14030D810
-v='14030D810'; s=rd('14061C150')
+    out(v,s.replace('140C98990',v),'a')
+# 1402C4900
+v='1402C4900'; s=rd('1405AC970')
 s=S(s,('    __m128 aValues[5];                      // 0x00\n','    int nValue;                             // 0x00\n'),('80-byte records','numbers'),('#include <xmmintrin.h>\n',''))
-out(v,s.replace('14061C150',v),'a')
-v='140EE8F80'; s=rd('140EF11D0')
+out(v,s.replace('1405AC970',v),'a')
+v='140E64C50'; s=rd('140E6CEA0')
 i=s.index('    __forceinline unsigned int GetMode()')
 s=s[:i]+'''    int nSamples;                           // 0x40
     char pad44[4];
@@ -59,10 +59,10 @@ s=s[:i]+'''    int nSamples;                           // 0x40
         }
         return nLayout;
     }
-    bool IsSame(const State_140EF11D0& tOther, const int& nPass) const;
+    bool IsSame(const State_140E6CEA0& tOther, const int& nPass) const;
 };
-// 0x0000000140EF11D0
-bool State_140EF11D0::IsSame(const State_140EF11D0& tOther, const int& nPass) const
+// 0x0000000140E6CEA0
+bool State_140E6CEA0::IsSame(const State_140E6CEA0& tOther, const int& nPass) const
 {
     if (tOther.bFirst != bFirst || tOther.bSecond != bSecond)
         return false;
@@ -92,13 +92,13 @@ bool State_140EF11D0::IsSame(const State_140EF11D0& tOther, const int& nPass) co
 }
 '''
 s=s.replace('    char pad30[0x10];\n    int nSamples;                           // 0x40\n    int nSamples;','    char pad30[0x10];\n    int nSamples;',1)
-out(v,s.replace('140EF11D0',v),'a')
-v='1401174E0'; s=rd('14011FEA0')
+out(v,s.replace('140E6CEA0',v),'a')
+v='1400F64D0'; s=rd('1400FF030')
 j=s.index('// Full primary Missile3417')
-s=s[:j]+'''__forceinline void ResetElapsed(Object140128690*u){if(!u||UnitType(u)!=3)return;auto d=u->data;if(!d)return;d->elapsed=d->total-(int)ceilf(d->current/40.0f);}
+s=s[:j]+'''__forceinline void ResetElapsed(Object140107760*u){if(!u||UnitType(u)!=3)return;auto d=u->data;if(!d)return;d->elapsed=d->total-(int)ceilf(d->current/40.0f);}
 // Starts a missile of the given kind at the unit when its path has been entered.
-// 0x00000001401174E0
-void sub_00000001401174E0(Object140128690* u, int nMissile, int nUnused, int bLocal)
+// 0x00000001400F64D0
+void sub_00000001400F64D0(Object140107760* u, int nMissile, int nUnused, int bLocal)
 {
     if (!Entered(Dynamic(u)))
         return;
@@ -113,7 +113,7 @@ void sub_00000001401174E0(Object140128690* u, int nMissile, int nUnused, int bLo
     p.level = Level(u);
     p.loops = 0;
     p.castId = Extra(u);
-    sub_00000001401316E0(&p, 0);
+    sub_0000000140110210(&p, 0);
     ResetElapsed(u);
 }
 '''

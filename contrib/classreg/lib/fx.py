@@ -2,7 +2,7 @@
 import re,random,time,mass,evs,xt
 E=evs.E
 C1='''    __forceinline MemberInfo(int nKindIn, ClassInfo* pClassIn, const char* szNameIn, void* pValueIn, void* pTraitsIn)
-        : pVtbl(g_00000001417320E0), %s(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
+        : pVtbl(g_0000000141645A60), %s(nKindIn), pValue(pValueIn), pTraits(pTraitsIn), pClass(pClassIn), tIndex(-1),
           szName(szNameIn), szCategory(pClassIn ? pClassIn->szCategory : 0)
     {
     }

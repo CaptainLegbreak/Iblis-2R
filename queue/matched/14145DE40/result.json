@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014145DE40",
+ "target": "Dispatcher_14145DE40::Dispatch",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Scope_14145DD10::Scope_14145DD10"
+ ],
+ "functions_verified": [
+  "0x000000014145DE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "658bd23be82e76c7f1e674782773b9d97562f0c0fcf82e8540535412c027db6f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:04:57",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

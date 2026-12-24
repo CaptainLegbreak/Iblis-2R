@@ -2,47 +2,47 @@
  "status": "MATCHED",
  "va": "0x0000000140228F40",
  "target": "sub_0000000140228F40",
- "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140228F40"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "8ca70e3af738adfb9c2bad7a3921a7cc1f341693a9f96421b74fee17347ee1c7",
- "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-13 23:29:45",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
- "attempts": 1,
- "history": [
+ "ltcg": [
   {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-12 23:25:57",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "at": "+0x36",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x5c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x82",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
   }
  ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7c92871cf9823aef8a7877910636a891f4bd2f3a1591dd4131029aee0160fc63",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:44:24",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 21:29:08",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:18:43Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 21:29:08"
 }

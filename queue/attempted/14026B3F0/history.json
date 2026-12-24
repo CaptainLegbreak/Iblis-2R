@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:48:34",
+  "released": "2026-12-11 18:49:19",
+  "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init store merging; see NOTES.md",
+  "compiles": 1,
+  "distance": 3367,
+  "last_problem": "DATATBLS_CompileTreasureClassExTxt: ours is 3 bytes, the original is 2370",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:49:20",
+  "released": "2026-12-19 13:59:39",
+  "reason": "Firstcomplete36column772B TCEx port2378/native2370,4launches/3bodies. Frame578/native558 andprob-index/loop/stackreuse phase differ,nottiny8B. TrueopaqueC2 constructor,actualRecordArg/mutableparser/newconditionmetadata preserved; fullsource/auditNOTES; callee374notexact.",
+  "compiles": 4,
+  "distance": 1008,
+  "last_problem": "DATATBLS_CompileTreasureClassExTxt: ours is 2378 bytes, the original is 2370",
+  "best": true
+ }
+]

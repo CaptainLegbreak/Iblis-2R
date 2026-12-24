@@ -1,40 +1,29 @@
-// bgs::protocol::session::v1::DestroySessionRequest::ByteSize, as protoc wrote it in session_service.pb.cc
+// bgs::protocol::friends::v2::client::GetReceivedInvitationsResponse::GetMetadata, as protoc wrote it in friends_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/session_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/session_service.ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* GetReceivedInvitationsResponse_descriptor_;   // 0x0000000141E78198
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetReceivedInvitationsResponse_reflection_;   // 0x0000000141E781E0
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411B7690
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x00000001411B9FD0
-int bgs::protocol::session::v1::DestroySessionRequest::ByteSize() const {
-  int total_size = 0;
-
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional .bgs.protocol.account.v1.Identity identity = 1;
-    if (has_identity()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          this->identity());
-    }
-
-    // optional string session_id = 2;
-    if (has_session_id()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->session_id());
-    }
-
-  }
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
-  }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
+::google::protobuf::Metadata bgs::protocol::friends::v2::client::GetReceivedInvitationsResponse::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = GetReceivedInvitationsResponse_descriptor_;
+  metadata.reflection = GetReceivedInvitationsResponse_reflection_;
+  return metadata;
 }

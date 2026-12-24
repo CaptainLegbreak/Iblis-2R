@@ -1,155 +1,91 @@
 #include <cstring>
-struct JsonMember;
-// A RapidJSON value: 16 bytes, the top 16 bits of its second word are flags.
-struct JsonValue
+
+struct IAllocator_415AEB00;
+struct IAllocatorVtbl_85FD60
 {
-    union { int nInt; unsigned int nUint; unsigned long long nData; };   // 0x00
-    union
-    {
-        unsigned long long nSecond;         // 0x08
-        struct
-        {
-            unsigned short an08[3];         // 0x08
-            unsigned short nFlags;          // 0x0E
-        };
-    };
-
-    bool IsBool() const { return (nFlags >> 3) & 1; }
-    bool IsTrue() const { return nFlags == 10; }
-    bool IsNumber() const { return (nFlags >> 4) & 1; }
-    bool IsInt() const { return (nFlags >> 5) & 1; }
-    bool IsUint() const { return (nFlags >> 6) & 1; }
-    bool IsString() const { return (nFlags >> 10) & 1; }
-    const char* GetString() const
-    {
-        return (nFlags & 0x1000) ? reinterpret_cast<const char*>(&nData) : (const char*)(*(const unsigned long long*)an08 & 0xFFFFFFFFFFFFull);
-    }
+    void* pSlots[4];
+    void (*Free)(IAllocator_415AEB00* pThis, void* pMemory);
 };
-struct JsonMember
-{
-    JsonValue name;                         // 0x00
-    JsonValue value;                        // 0x10
-};
-struct MemberIterator_140069470
-{
-    JsonMember* pMember;
-
-    MemberIterator_140069470() {}
-    MemberIterator_140069470(const MemberIterator_140069470& o) : pMember(o.pMember) {}
-    explicit MemberIterator_140069470(JsonMember* p) : pMember(p) {}
-    bool operator!=(MemberIterator_140069470 tOther) const { return pMember != tOther.pMember; }
-    JsonMember* operator->() const { return pMember; }
-};
-// The iterator over a constant object, made from the other one.
-struct ConstMemberIterator
-{
-    const JsonMember* pMember;
-
-    ConstMemberIterator() {}
-    explicit ConstMemberIterator(const JsonMember* p) : pMember(p) {}
-    ConstMemberIterator(const ConstMemberIterator& o) : pMember(o.pMember) {}
-    ConstMemberIterator(const MemberIterator_140069470& o) : pMember(o.pMember) {}
-    bool operator!=(ConstMemberIterator tOther) const { return pMember != tOther.pMember; }
-    const JsonMember* operator->() const { return pMember; }
-};
-// The iterator made from the one that FindMember returns.
-struct JsonIterator
-{
-    const JsonMember* pMember;
-
-    JsonIterator(const MemberIterator_140069470& o) : pMember(o.pMember) {}
-    bool operator!=(const JsonIterator& tOther) const { return pMember != tOther.pMember; }
-    const JsonMember* operator->() const { return pMember; }
-};
-struct Object_140069470
-{
-    unsigned int nCount;                    // 0x00
-    unsigned int nCapacity;                 // 0x04
-    unsigned long long nMembers;            // 0x08 (low 48 bits)
-
-    JsonMember* GetMembers() const { return (JsonMember*)(nMembers & 0xFFFFFFFFFFFFull); }
-    MemberIterator_140069470 MemberEnd() { return MemberIterator_140069470(GetMembers() + nCount); }
-    ConstMemberIterator MemberEnd() const { return ConstMemberIterator(GetMembers() + nCount); }
-    MemberIterator_140069470 FindMember(const char* pName);   // 0x0000000140069470
-    ConstMemberIterator FindMember(const char* pName) const { return const_cast<Object_140069470&>(*this).FindMember(pName); }
-};
-
-
 struct IAllocator_415AEB00
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    IAllocatorVtbl_85FD60* pVtbl;
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-// The head of every string; the capacity's top bit marks a string in its own buffer, which follows.
-struct StringHead
+struct String_1400357E0
 {
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
+    char aBuffer[16];               // 0x18
 
-    __forceinline ~StringHead()
+    ~String_1400357E0()
     {
         if (!(nCapacity & 0x8000000000000000ull))
         {
-            char* pOld = pData;
-            sub_0000000140BB4BD0()->Free(pOld);
+            char* pMemory = pData;
+            IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
+            pAllocator->pVtbl->Free(pAllocator, pMemory);
         }
     }
 };
-// A string with a buffer for 255 characters.
-struct LongString : StringHead
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+
+struct StringView_1401A9400
 {
-    char aBuffer[256];                      // 0x18
-
-    LongString(const char* szText);   // 0x000000014008D920
-    // iblis: differs the string's constructor, written as one
+    const char* pData;          // 0x00
+    unsigned long long nSize;   // 0x08
 };
-// A string with a buffer for 15 characters.
-struct String_000000014005D060 : StringHead
+void* sub_0000000140477D70(const StringView_1401A9400* pName);   // 0x0000000140477D70
+
+struct Widget;
+struct Screen_140C6CF70
 {
-    char aBuffer[16];                       // 0x18
-
-    String_000000014005D060(StringHead&& tOther);   // 0x000000014005D060
-    // iblis: differs it also takes over strings with longer buffers
+    char _unk0x00[0x440];
+    Widget* pWidget;            // 0x440
 };
-struct String_140088E90
+Widget* sub_0000000140156960();   // 0x0000000140156960
+void sub_00000001406013D0(Widget* pWidget, int nIndex, const String_1400357E0& tText);   // 0x00000001406013D0
+
+inline unsigned long long Length_140C80570(const char* psz)
 {
-    char aData[0x28];
+    if (*psz)
+        return strlen(psz);
+    return 0;
+}
 
-    void MoveFrom(String_140088E90& tOther);   // 0x0000000140088E90
-};
-struct String_140035890
+__forceinline const char* GetText_140C80570(StringView_1401A9400 tName)
 {
-    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-};
-
-// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
-// image saves a register there.
-template<class T>
-struct ParamHold
+    return (const char*)sub_0000000140477D70(&tName);
+}
+struct Item_140C80570
 {
-    T v;
-
-    ParamHold(T p) : v(p) {}
+    char unk0x000[0xA88];
+    bool bExpanded;                         // 0xA88
+};
+struct Object_140C80570
+{
+    char unk0x000[0x860];
+    Item_140C80570* pItem;                  // 0x860
 };
 
-// Reads the text called szName into a string; empties the string and gives false when there is none.
+// Sets the third of the controller prompts to expanding or collapsing the loot filter's category.
 // 0x0000000140C80570
-bool sub_0000000140C80570(Object_140069470* pObject, const char* szName, String_140088E90* pResult)
+void sub_0000000140C80570(Object_140C80570* pObject)
 {
-    ParamHold<const char*> tName(szName);
-    const JsonIterator tMember = pObject->FindMember(tName.v);
-    if (tMember.pMember != pObject->MemberEnd().pMember && tMember->value.IsString())
+    if (!pObject->pItem)
+        return;
+
+    Screen_140C6CF70* pScreen = (Screen_140C6CF70*)sub_0000000140156960();
+    if (pScreen)
     {
-        String_000000014005D060 tText(static_cast<StringHead&&>(LongString(tMember->value.GetString())));
-        pResult->MoveFrom(reinterpret_cast<String_140088E90&>(tText));
-        return true;
+        Widget* pWidget = pScreen->pWidget;
+        if (!pWidget)
+            return;
+        const char* pszText = !pObject->pItem->bExpanded ? GetText_140C80570({ "LootFilterExpandCategory", 0x18 })
+                                                       : GetText_140C80570({ "LootFilterCollapseCategory", 0x1a });
+        String_1400357E0 tText;
+        sub_000000014005CDB0(&tText, pszText, Length_140C80570(pszText));
+        sub_00000001406013D0(pWidget, 2, tText);
     }
-    reinterpret_cast<String_140035890*>(pResult)->assign(nullptr, 0);
-    return false;
 }

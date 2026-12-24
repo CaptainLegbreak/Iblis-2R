@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141338830",
+ "target": "Message_141338830::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UItem_141338830::?$RepeatedPtrField::size, UItem_141338830::?$RepeatedPtrField::Get, VarintSize32_141338830"
+ ],
+ "functions_verified": [
+  "0x0000000141338830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "226a6eaffe294b4d2c42ad00efed2a0cee002fd484257b9f583c6163cf25e535",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:29:26",
+ "contributor": "claude",
+ "chat": "2r-m2fb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:46:38",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

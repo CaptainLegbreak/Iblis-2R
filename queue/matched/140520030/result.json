@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140520030",
+ "target": "Registry_140520030::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, TypeIndex_140520030, Vector_140520030::ZeroV, Vector_140520030::Zero, SparseSet_140520030::SparseSet_140520030, Pool_140520030::Pool_140520030, Allocate_140520030, StorageVtable_140520030::StorageVtable_140520030, PolyStorage_140520030::GetVtable, PolyStorage_140520030::PolyStorage_140520030, PolyStorage_140520030::~PolyStorage_140520030, PolyStorage_140520030::operator=, PoolData_140520030::Reset, PoolVector_140520030::size"
+ ],
+ "functions_verified": [
+  "0x0000000140520030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1f",
+  "added the TLS slot to the epoch's offset at +0x25",
+  "moved the static guard's initialiser inline at +0x3a (57 bytes)",
+  "moved the static guard's initialiser inline at +0x15d (61 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f4e3e1e2d0cbe52d2e4a674283d548d36aea5ca867f50eec474be28044ccd56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:41:56",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

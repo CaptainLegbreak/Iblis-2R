@@ -1,0 +1,1 @@
+Twin parse/check: 140FE28E0 calls 140FE6EA0/140FE7000 and returns al=1; 140FE2A80 calls 140FE6BC0/140FE6D30 and returns ((byte*)[rsi]&0xfc)==0; same other callees 1402DCFB0/140FE3590/140FF7D50/cookie.

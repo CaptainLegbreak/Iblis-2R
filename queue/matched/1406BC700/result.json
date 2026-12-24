@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406BC700",
+ "target": "Object_1406BC030::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0x9f647d53::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x9f647d53::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x9f647d53::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x9f647d53::Inline_WriteBoolToArray, google::protobuf::internal::?A0x9f647d53::Inline_WriteStringToArray, google::protobuf::internal::?A0x9f647d53::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x9f647d53::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x9f647d53::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x9f647d53::WireFormatLite_WriteFixed32ToArray, Object_1406BC030::has_field_18, Object_1406BC030::field_18, Object_1406BC030::has_field_20, Object_1406BC030::field_20, Object_1406BC030::has_field_28, Object_1406BC030::field_28, Object_1406BC030::has_field_30, Object_1406BC030::field_30, Object_1406BC030::has_field_38, Object_1406BC030::field_38, Object_1406BC030::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406BC700",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1acd0286dea643a4077090c1e1f85a1a13bf61d2679279135bfc3e833e0dc0c0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:19:24",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

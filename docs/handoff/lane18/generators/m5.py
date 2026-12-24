@@ -1,6 +1,6 @@
 from atom import w
 import re
-v='140A2A9F0'
+v='1409B7DE0'
 s=open(f'/home/claude/iblis-2r/work/{v}/d100.cpp').read()
 a=s.index("    const unsigned int nFirsts"); b=s.index("    return tLayout;"); h,t=s[:a],s[b:]
 k=h.index("struct Builder_"); 

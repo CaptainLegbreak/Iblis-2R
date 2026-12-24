@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014115FDB0",
+ "target": "Message_14115FDB0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406ACD30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_14111E0C0"
+ ],
+ "functions_verified": [
+  "0x000000014115FDB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a10561ca135b3032c5fa93b4b77773897be918aff079446f98a1bce209442162",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 03:02:06",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,58 +1,81 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" char _InterlockedCompareExchange8(char volatile* pDestination, char nExchange, char nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedCompareExchange8)
-
-struct Resource_14091CE00
+// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
+// store the value's cast into the member. Both arguments are taken by value and destroyed here.
+// iblis: std:c++17
+struct StringView_1404D9D30
 {
-    char unk0x00[0xC4];
-    long volatile nRefCount;                // 0xC4
-    char volatile bStarted;                 // 0xC8
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-void sub_0000000140642980(Resource_14091CE00* pThis);   // 0x000000014091CE00
-void Release(Resource_14091CE00* pShared);   // 0x000000014091E930
-// iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
-struct Ref_000000014063F490
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    Ref_000000014063F490(Resource_14091CE00* p) : pShared(p)
-    {
-        if (pShared)
-            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
-    }
-    Ref_000000014063F490(const Ref_000000014063F490& other) : pShared(other.pShared)
-    {
-        if (pShared)
-            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
-    }
-    ~Ref_000000014063F490()
-    {
-        if (pShared)
-            Release(pShared);
-    }
-    Resource_14091CE00* pShared;
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-struct Owner_000000014063F490
+enum AnyOperation_1404D9D30
 {
-    void* pVtbl;
-    Resource_14091CE00* pShared;                   // 0x08
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+    ANY_OP_GET = 5,
 };
 
-static inline bool StartOnce_000000014063F490(Ref_000000014063F490 tRef)
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
+struct MetaAny_1404D9D30
 {
-    if (_InterlockedCompareExchange8(&tRef.pShared->bStarted, 1, 0) == 0)
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+    void* pVtable;                  // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline ~MetaAny_1404D9D30()
     {
-        sub_0000000140642980(tRef.pShared);
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_14083BF70
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_14084A8C0;
+const void* sub_000000014084A8C0(const Any_14084A8C0* pAny);   // 0x000000014084A8C0
+bool sub_00000001404D9D30(MetaAny_1404D9D30* pAny);   // 0x00000001404D9D30
+struct Any_1404DA490;
+const void* sub_00000001404DA490(const Any_1404DA490* pAny);   // 0x00000001404DA490
+
+// The class as this setter sees it: the member at 0x68.
+struct Class_14083BF70
+{
+    char aUnknown00[0x68];
+    int tMember;
+};
+
+// 0x000000014083BF70
+bool sub_000000014083BF70(MetaHandle_14083BF70 tInstance, MetaAny_1404D9D30 tValue)
+{
+    Class_14083BF70* pClass = (Class_14083BF70*)sub_000000014084A8C0(reinterpret_cast<const Any_14084A8C0*>(&tInstance.tAny));
+    if (pClass && sub_00000001404D9D30(&tValue))
+    {
+        pClass->tMember = *static_cast<const int*>(sub_00000001404DA490(reinterpret_cast<const Any_1404DA490*>(&tValue)));
         return true;
     }
     return false;
-}
-
-// Starts the owner's shared job the first time it is asked; returns whether this call started it.
-// 0x000000014083BF70
-bool sub_000000014083BF70(Owner_000000014063F490* pOwner)
-{
-    Ref_000000014063F490 tRef(pOwner->pShared);
-    return StartOnce_000000014063F490(tRef);
 }

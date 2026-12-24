@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141524A40",
+ "target": "sub_0000000141524A40",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141524A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6c1945c036df64eb372ffae36f319a24b0eb2660cf08379618df9f25758daa4b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:28:00",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:58:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-16 00:11:02",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:06:29",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

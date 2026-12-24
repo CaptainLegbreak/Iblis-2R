@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "AccountStorage_140B93570::sub_0000000140B93570: 10 byte(s) differ, first at +0x41: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not co",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: AccountStorage_140B93570::sub_0000000140B93570: 10 byte(s) differ, first at +0x41: ours 8b 80 9c 81 50 00 83 f8 / original 0f b6 80 9c 81 50 00 84 bodies not co"
+ }
+]

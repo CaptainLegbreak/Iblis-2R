@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C15680",
+ "target": "Ring_140C15680::sub_0000000140C15680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Repeated_140C15680::Repeated_140C15680, Msg_140C15680::SharedCtor, Msg_140C15680::sub_00000001406B7B10, Msg_140C15680::Msg_140C15680, Msg_140C15680::operator=, Element_140C15680::Element_140C15680, Element_140C15680::operator=, Element_140C15680::~Element_140C15680, Vector_140C15680::begin, Vector_140C15680::end, Vector_140C15680::resize, Swap, Rotate, Ring_140C15680::Next"
+ ],
+ "functions_verified": [
+  "0x0000000140C15680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "610caf566cbc8c3b46c2655caa85df9bf685dd484086dd637f17d0f670035eb2",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 20:34:51",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:27:48Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C2980",
+ "target": "Owner_1409C2980::Enqueue",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeRequest"
+ ],
+ "functions_verified": [
+  "0x00000001409C2980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "036b34d621882d6c9f70fb8b2b75e5e1ed255c66f125681831fb2d5f9f023b23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:41:48",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gg31",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:48:23",
+   "released": "2026-12-12 23:49:36",
+   "reason": "message-post family: rax frame and xmm temp copies",
+   "compiles": 1,
+   "distance": 1018,
+   "last_problem": "sub_00000001409C2980: ours is 56 bytes, the original is 74",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

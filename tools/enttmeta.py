@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 import pbgen
 
-SWAP, VOID_NODE, EMPTY, EMPTY_META = 0x1401AE050, 0x14057A070, 0x140087430, 0x14005F410
+SWAP, VOID_NODE, EMPTY, EMPTY_META = 0x140170700, 0x14050B660, 0x140078600, 0x140063C80
 WIDTH = {'byte': 1, 'word': 2, 'dword': 4, 'qword': 8, 'xmmword': 16}
 A = lambda x: '%016X' % x
 
@@ -268,7 +268,7 @@ def arg_kinds(width, name, floating):
 
 
 # the kind (its place in arg_kinds) that matched an argument type elsewhere, by the address of its allow_cast
-KNOWN = {0x1405A3DF0: 0, 0x1405A3EF0: 0, 0x1405A3FF0: 1, 0x1405A40F0: 2}
+KNOWN = {0x1405354C0: 0, 0x1405355C0: 0, 0x1405356C0: 1, 0x1405357C0: 2}
 
 
 def invoke(va, L):

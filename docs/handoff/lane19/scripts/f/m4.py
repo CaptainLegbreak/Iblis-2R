@@ -1,6 +1,6 @@
 import os
 VA=os.environ['VA_']; LIMIT=2500
-if VA=='1404B4090':
+if VA=='140468480':
     HEAD='''#include "D2Assert.h"
 struct D2MonsterDataStrc
 {
@@ -49,13 +49,13 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
-struct Record_14006CAE0
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
+struct Record_1400670E0
 {
     char unk0x00[0x3E];
     unsigned char nFlags3E;                 // 0x3E
 };
-Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
@@ -66,15 +66,15 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
 @VM@
 }
-__forceinline Record_14006CAE0* DATATBLS_GetMonStatsTxtRecord(unsigned char nVersion, int nId)
+__forceinline Record_1400670E0* DATATBLS_GetMonStatsTxtRecord(unsigned char nVersion, int nId)
 {
     if (nId < 0 || nId >= DATATBLS_GetDataTables(nVersion)->nMonStatsTxtRecordCount)
         return nullptr;
-    return sub_000000014006CAE0(nVersion, nId);
+    return sub_00000001400670E0(nVersion, nId);
 }
 __forceinline int MONSTERS_HasFlag20(unsigned char nVersion, int nId)
 {
-    Record_14006CAE0* pRecord = DATATBLS_GetMonStatsTxtRecord(nVersion, nId);
+    Record_1400670E0* pRecord = DATATBLS_GetMonStatsTxtRecord(nVersion, nId);
 @HF@
 }
 inline D2MonsterRegionStrc* GetRegion(D2GameStrc* pGame, D2UnitStrc* pUnit)
@@ -128,7 +128,7 @@ inline unsigned int AI_RollLimited(D2UnitStrc* pUnit, int nMax)
      GR=['    if (pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData)\n        return pGame->pMonReg[pUnit->pMonsterData->nOwnerIndex];\n    return pGame->pMonReg[0];','    int nLevelId = 0;\n    if (pUnit && pUnit->dwUnitType == 1 && pUnit->pMonsterData)\n        nLevelId = pUnit->pMonsterData->nOwnerIndex;\n    return pGame->pMonReg[nLevelId];','    D2MonsterDataStrc* pMonsterData = pUnit && pUnit->dwUnitType == 1 ? pUnit->pMonsterData : nullptr;\n    return pGame->pMonReg[pMonsterData ? pMonsterData->nOwnerIndex : 0];'],
      RT=['bool'],ID=['const int nMonsterId','int nMonsterId'],ID2=['const int nId','nMonsterId'],NN=['nId','nMonsterId'])
     KEEP=lambda c:c['ID2']==c['NN'] and (c['ID2']==0 or c['ID']==1)
-if VA=='14048FC40':
+if VA=='140444380':
     HEAD='''#include "D2Assert.h"
 struct D2GameStrc;
 struct D2UnitStrc
@@ -148,9 +148,9 @@ struct D2ActiveRoomStrc
     char unk0x00[0x80];
     D2DrlgCoordStrc tCoords;                // 0x80
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001402993D0(D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001402993D0
-int sub_000000014037DAF0(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, @AT@ nIndex);   // 0x000000014037DAF0
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_00000001402516B0(D2UnitStrc* pUnit, int* pX, int* pY);   // 0x00000001402516B0
+int sub_0000000140332430(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, @AT@ nIndex);   // 0x0000000140332430
 '''
     HEAD=HEAD.replace('@AT@',os.environ.get('AT_','short'))
     BODY='''inline int UNITS_GetClassId(D2UnitStrc* pUnit)
@@ -168,7 +168,7 @@ int Do(D2GameStrc* pGame, D2UnitStrc* pUnit)
 '''
     P='''    int nDirX = 0;
     int nDirY = 0;
-    sub_00000001402993D0(pUnit, &nDirX, &nDirY);
+    sub_00000001402516B0(pUnit, &nDirX, &nDirY);
     nDirX = -nDirX;
     nDirY = -nDirY;
     const int nIndex = UNITS_GetClassId(pUnit) - 19;
@@ -177,19 +177,19 @@ int Do(D2GameStrc* pGame, D2UnitStrc* pUnit)
     {
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
     }
     return nResult;''','''    for (int i = 0; !nResult && i < 3; ++i)
     {
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
     }
     return nResult;''']
     DD=['    const D2DrlgCoordStrc tCoords = pRoom->tCoords;\n    int nX = tCoords.nSubtileX;\n    int nY = tCoords.nSubtileY;\n','    D2DrlgCoordStrc tCoords = pRoom->tCoords;\n    int nX = tCoords.nSubtileX;\n    int nY = tCoords.nSubtileY;\n']
     AX=dict(X=[a+b for a in [DD[0]+'    int nResult = 0;\n'+P,'    int nResult = 0;\n'+DD[0]+P,P.replace('    const int nIndex','    int nResult = 0;\n    const int nIndex').replace('    int nDirX = 0;',DD[0]+'    int nDirX = 0;'),'    int nResult = 0;\n'+DD[0]+P.replace('const int nIndex','const short nIndex'),'    D2DrlgCoordStrc tCoords = pRoom->tCoords;\n    int nResult = 0;\n'+P] for b in Lp])
     for i in (8,9): AX['X'][i]=AX['X'][i].replace('nX, nY','tCoords.nSubtileX, tCoords.nSubtileY').replace('nX +=','tCoords.nSubtileX +=').replace('nY +=','tCoords.nSubtileY +=')
-if VA=='1404B4090':
+if VA=='140468480':
     i=BODY.index('inline unsigned int SEED_Roll'); j=BODY.index('// Picks which')
     BODY=BODY[:i]+'@RL@'+BODY[j:]
     E1=['0x6AC690C5ull * pUnit->pSeed.nLowSeed + pUnit->pSeed.nHighSeed']
@@ -202,7 +202,7 @@ if VA=='1404B4090':
         RL.append('inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)\n{\n    unsigned long long nSeed = %s;\n%s    return (unsigned int)nSeed;\n}\n'%(E1[0],st)+'inline unsigned int AI_RollLimited(D2UnitStrc* pUnit, %s nMax)\n{\n%s    if (%s)\n        return 0;\n    if (%s)\n        return AI_RollUnitSeed(pUnit) %% (unsigned int)nMax;\n    return AI_RollUnitSeed(pUnit) & (nMax - 1);\n}\n'%(tp,'    D2_ASSERT(pUnit);\n' if a==0 else '','nMax <= 0' if tp=='int' else '!nMax',c))
     for k in range(8,16): RL[k]=RL[k].replace('inline unsigned int AI_RollLimited(','inline unsigned int AI_RollLimited2(')+'inline unsigned int AI_RollLimited(D2UnitStrc* pUnit, int nMax)\n{\n    D2_ASSERT(pUnit);\n    return AI_RollLimited2(pUnit, nMax);\n}\n'
     AX['RL']=RL; AX['VM']=AX['VM'][1:]; AX['HF']=AX['HF'][:2]; AX['GR']=AX['GR'][1:]
-if VA=='14048FC40':
+if VA=='140444380':
     HEAD=HEAD.replace('    return pRoom','    return pRoom')+'''
 inline D2DrlgCoordStrc GetCoords(D2ActiveRoomStrc* pRoom) { return pRoom->tCoords; }
 inline void CopyCoords(D2ActiveRoomStrc* pRoom, D2DrlgCoordStrc* pCoords) { *pCoords = pRoom->tCoords; }
@@ -220,7 +220,7 @@ inline int UNITS_GetClassId(D2UnitStrc* pUnit)
 @XY@    int nResult = 0;
     int nDirX = 0;
     int nDirY = 0;
-    sub_00000001402993D0(pUnit, &nDirX, &nDirY);
+    sub_00000001402516B0(pUnit, &nDirX, &nDirY);
     nDirX = -nDirX;
     nDirY = -nDirY;
     const @IT@ nIndex = UNITS_GetClassId(pUnit) - 19;
@@ -231,7 +231,7 @@ inline int UNITS_GetClassId(D2UnitStrc* pUnit)
     {
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
     }
     return nResult;''','''    int i = 0;
     do
@@ -240,14 +240,14 @@ inline int UNITS_GetClassId(D2UnitStrc* pUnit)
             break;
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
         ++i;
     } while (!nResult);
     return nResult;''','''    for (int i = 0; !nResult && i < 3; ++i)
     {
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
     }
     return nResult;''','''    int i = 0;
     while (!nResult)
@@ -256,13 +256,13 @@ inline int UNITS_GetClassId(D2UnitStrc* pUnit)
             break;
         nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
-        nResult = sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex);
+        nResult = sub_0000000140332430(pGame, pRoom, nX, nY, nIndex);
         ++i;
     }
     return nResult;'''])
     AX['LP']=AX['LP']+[x.replace('nX','tCoords.nSubtileX').replace('nY','tCoords.nSubtileY') for x in AX['LP']]
     KEEP=lambda c:(c['LP']>=4)==(c['XY']==1)
-if VA=='1404B4090':
+if VA=='140468480':
     AX['RL']=AX['RL'][:1]+AX['RL'][4:5]+AX['RL'][8:9]
     AX['CA']=['    const int nIndex = AI_RollLimited(pUnit, pMonsterRegion->nMonCount);','    D2_ASSERT(pUnit);\n    const int nIndex = AI_RollLimited(pUnit, pMonsterRegion->nMonCount);','    const int nMonCount = pMonsterRegion->nMonCount;\n    const int nIndex = AI_RollLimited(pUnit, nMonCount);','    const int nIndex = RollRegion(pUnit, pMonsterRegion);']
     BODY=BODY.replace(AX['CA'][0],'@CA@').replace('// Picks which','''inline unsigned int RollRegion(D2UnitStrc* pUnit, D2MonsterRegionStrc* pMonsterRegion)
@@ -272,7 +272,7 @@ if VA=='1404B4090':
 }
 // Picks which''')
     AX['RL']+=[AX['RL'][0].replace('    D2_ASSERT(pUnit);\n','')]
-if VA=='14048FC40':
+if VA=='140444380':
     HEAD=HEAD.replace('''    int nSubtileHeight;                     // 0x0C
 ''','''    int nSubtileHeight;                     // 0x0C
     int nTileX;                             // 0x10
@@ -280,7 +280,7 @@ if VA=='14048FC40':
     int nTileWidth;                         // 0x18
     int nTileHeight;                        // 0x1C
 ''')
-if VA=='14048FC40':
+if VA=='140444380':
     i=HEAD.index('inline int UNITS_GetClassId'); HEAD=HEAD[:i]
     BODY='inline @CT@ UNITS_GetClassId(D2UnitStrc* pUnit)\n{\n@CI@\n}\n'+BODY
     AX['CT']=['int','unsigned int']
@@ -291,13 +291,13 @@ if VA=='14048FC40':
     AX['IX']=['const int nIndex = UNITS_GetClassId(pUnit) - 19;','const short nIndex = UNITS_GetClassId(pUnit) - 19;','short nIndex = (short)UNITS_GetClassId(pUnit);\n    nIndex -= 19;','const short nClassId = (short)UNITS_GetClassId(pUnit);\n    const int nIndex = nClassId - 19;']
     del AX['IT']; AX['CO']=AX['CO'][:2]
     KEEP=lambda c:(c['LP']>=4)==(c['XY']==1) and c['R1']==c['R2']
-if VA=='14048FC40':
+if VA=='140444380':
     AX['CT']=AX['CT'][1:]; AX['CI']=AX['CI'][3:4]; AX['IX']=AX['IX'][1:2]; AX['CO']=AX['CO'][:1]
     AX['R1']=AX['R1'][:1]; AX['R2']=AX['R2'][:1]
     st='''        nX += nDirX * tCoords.nSubtileWidth;
         nY += nDirY * tCoords.nSubtileHeight;
 '''
-    c='sub_000000014037DAF0(pGame, pRoom, nX, nY, nIndex)'
+    c='sub_0000000140332430(pGame, pRoom, nX, nY, nIndex)'
     AX['XY']=['    int nX = tCoords.nSubtileX;\n    int nY = tCoords.nSubtileY;\n','    int nY = tCoords.nSubtileY;\n    int nX = tCoords.nSubtileX;\n','    unsigned int nX = tCoords.nSubtileX;\n    unsigned int nY = tCoords.nSubtileY;\n','    int nX = tCoords.nSubtileX, nWidth = tCoords.nSubtileWidth, nHeight = tCoords.nSubtileHeight;\n    int nY = tCoords.nSubtileY;\n']
     AX['LP']=['    int i = 0;\n    do\n    {\n        if (i >= 3)\n            break;\n'+st+'        nResult = %s;\n        ++i;\n    } while (!nResult);\n    return nResult;'%c,
      '    for (int i = 0; i < 3; ++i)\n    {\n'+st+'        nResult = %s;\n        if (nResult)\n            break;\n    }\n    return nResult;'%c,

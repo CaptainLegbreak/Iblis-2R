@@ -1,25 +1,35 @@
-struct sub_00000001409DA680_Position
+struct sub_00000001409DA680_Command
 {
-    int nX;                                         // 0x00
-    int nY;                                         // 0x04
+    int nType;
+    int nSize;
 };
 
-struct Table_1409D9C90
+struct sub_00000001409DA680_State
 {
-    char pad0x000[0x148];
-    int nX;                                         // 0x148
-    int nY;                                         // 0x14C
+    void* pUnknown00;
+    int nUnknown08;
+    short nUnknown0C;
+
+    sub_00000001409DA680_State() : pUnknown00(nullptr), nUnknown08(0), nUnknown0C(0) {}
 };
 
-void sub_00000001409D9D50(Table_1409D9C90* pTable, int nKey, int nIndex);   // 0x00000001409D9D50
+struct sub_00000001409DA680_Object
+{
+    unsigned char aUnknown00[0x20];
+    unsigned char aBuffer[0x80 - 0x20];
+    sub_00000001409DA680_State state;
+};
+
+struct Arena_1409C7D30
+{
+    void* Allocate(unsigned int nSize, unsigned int nAlign);   // 0x00000001409C7D30
+};
 
 // 0x00000001409DA680
-int sub_00000001409DA680(sub_00000001409DA680_Position* pPosition, Table_1409D9C90* pUnit)
+void sub_00000001409DA680(sub_00000001409DA680_Object* pObject)
 {
-    int nX = pPosition->nX << 2;
-    int nY = pPosition->nY << 2;
-    sub_00000001409D9D50(pUnit, nX >> 8, nY >> 8);
-    pUnit->nY = nY;
-    pUnit->nX = nX;
-    return 0;
+    sub_00000001409DA680_Command* pCommand = static_cast<sub_00000001409DA680_Command*>(((Arena_1409C7D30*)(pObject->aBuffer))->Allocate(8, 8));
+    pCommand->nType = 0xD;
+    pCommand->nSize = 8;
+    pObject->state = sub_00000001409DA680_State();
 }

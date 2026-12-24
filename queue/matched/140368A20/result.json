@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140368A20",
+ "target": "sub_0000000140368A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX, GetY, UnitPath, TargetWord"
+ ],
+ "functions_verified": [
+  "0x0000000140368A20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xec",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x112",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1dad0fadd195d886f3fa1373174718cef9840d3e57362a7764dbe100e28053cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 20:24:21",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

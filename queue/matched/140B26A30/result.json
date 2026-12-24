@@ -2,21 +2,36 @@
  "status": "MATCHED",
  "va": "0x0000000140B26A30",
  "target": "sub_0000000140B26A30",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InetNtop4_140B26A30"
+ ],
  "functions_verified": [
   "0x0000000140B26A30"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "27b6d501d6b7eb98859ce5e3b84bc0e4ac6ed76a59a9a15b5d12dc3e8f8a4e69",
+ "source_sha256": "7a6d53c5352ff5aa9cfa3fb60463f1af6b4742c85a085c5adf0843aa6eb494cd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 05:37:08",
+ "time": "2026-12-17 12:27:42",
  "contributor": "claude",
- "chat": "2r-whbo",
- "attempts": 1,
+ "chat": "2r-gd5r",
+ "attempts": 2,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-13 00:02:27"
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:32Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

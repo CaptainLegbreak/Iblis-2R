@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409789C0",
+ "target": "sub_00000001409789C0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409789C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1591ffee32a7f8a3b8c45fc821a8accae6c30b95fd3ce6c435283a29690267ef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 22:41:49",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l7qx",
+   "contributor": "claude",
+   "claimed": "2026-12-16 10:05:07",
+   "released": "2026-12-16 15:06:03",
+   "reason": "base register table vs table+7 (1 byte); notes in NOTES.md",
+   "compiles": 13,
+   "distance": 97,
+   "last_problem": "sub_00000001409789C0: ours is 152 bytes, the original is 151",
+   "best": true
+  },
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 21:39:00",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\_verify\\1409789C0\\candidate.cpp(1): fatal error C1083: Cannot open include file: '/home/claude/scripts/ft/cmap14.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-iale",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

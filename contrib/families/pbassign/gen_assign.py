@@ -14,16 +14,16 @@ name=next(s for s in strs if s.endswith('.proto')); path=next(s for s in strs if
 line=next(i.operands[1].imm for i in I if re.match(r'dword ptr \[rsp \+ 0x40\], 0x',i.op_str))
 add=info['calls'][0]
 base=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'template.cpp')).read()
-base=base.replace('''struct Descriptor_140712050
+base=base.replace('''struct Descriptor_1406A2350
 {
     char unk0x00[0x38];
-};''','''struct Descriptor_140712050
+};''','''struct Descriptor_1406A2350
 {
     char unk0x00[0x50];
-    const Descriptor_140712050* nested_types_;      // 0x50
+    const Descriptor_1406A2350* nested_types_;      // 0x50
     char unk0x58[0x30];
 
-    const Descriptor_140712050* nested_type(int nIndex) const { return nested_types_ + nIndex; }
+    const Descriptor_1406A2350* nested_type(int nIndex) const { return nested_types_ + nIndex; }
 };''')
 decls=[]; seen={}
 def decl(a,deft):
@@ -48,12 +48,12 @@ def desc(v):
     k=0
     if v[0]=='+': k=v[2]; v=v[1]
     assert v[0]=='m' and v[2]==0x50 and k%0x88==0,v
-    if v[1]==('call',0x140A80A00): return 'file->message_type(%d)'%(k//0x88)
+    if v[1]==('call',0x140A06C70): return 'file->message_type(%d)'%(k//0x88)
     assert v[1][0]=='g',v
-    return '((const Descriptor_140712050*)%s)->nested_type(%d)'%(decl(v[1][1],'void*'),k//0x88)
+    return '((const Descriptor_1406A2350*)%s)->nested_type(%d)'%(decl(v[1][1],'void*'),k//0x88)
 last=None
 def imm(v): assert v[0]=='i'; return v[1]
-ev=[e for e in ev if e[0] not in(0x141F2E6B8,0x141F2E780)]
+ev=[e for e in ev if e[0] not in(0x141E3F448,0x141E3F510)]
 adds={}
 for k,e in enumerate(ev):
     if e[1][0]=='+':
@@ -69,16 +69,16 @@ def offs(a):
 def new_(v,sep=0):
     N=news[v[1]]
     d=decl(N[8][1],'void*'); f=decl(N[0x10][1],'void*'); o=offs(N[0x20][1])
-    assert 0x18 not in N and N[0]==('a',0x14176BFB8)
-    return 'GeneratedMessageReflection_140712050(\n        (const Descriptor_140712050* const&)%s, (Message_140712050* const&)%s, (const int*)%s, 0x%X, 0x%X, %d,\n        DescriptorPool_140712050::generated_pool(), sub_0000000140A69D80(), 0x%X)'%(d,f,o,imm(N[0x28]),imm(N[0x30]),sg(imm(N[0x34])),imm(N[0x38]))
+    assert 0x18 not in N and N[0]==('a',0x14167EDC8)
+    return 'GeneratedMessageReflection_1406A2350(\n        (const Descriptor_1406A2350* const&)%s, (Message_1406A2350* const&)%s, (const int*)%s, 0x%X, 0x%X, %d,\n        DescriptorPool_1406A2350::generated_pool(), sub_00000001409F0070(), 0x%X)'%(d,f,o,imm(N[0x28]),imm(N[0x30]),sg(imm(N[0x34])),imm(N[0x38]))
 while k<len(ev):
     g,v,a=ev[k]
     if v[0]=='new':
         nx=ev[k+1] if k+1<len(ev) else None
         if nx and nx[1]==('i',0) and nx[0]==g:
-            body.append('    void* pMemory = GeneratedMessageReflection_140712050::operator new(sizeof(GeneratedMessageReflection_140712050));\n    if (pMemory)\n        %s = new (pMemory) %s;\n    else\n        %s = nullptr;\n'%(decl(g,'void*'),new_(v),decl(g,'void*'))); k+=2; continue
+            body.append('    void* pMemory = GeneratedMessageReflection_1406A2350::operator new(sizeof(GeneratedMessageReflection_1406A2350));\n    if (pMemory)\n        %s = new (pMemory) %s;\n    else\n        %s = nullptr;\n'%(decl(g,'void*'),new_(v),decl(g,'void*'))); k+=2; continue
         if nx and adds.get(k+1):
-            body.append('    GeneratedMessageReflection_140712050* pReflection%d = new %s;\n    void* pDescriptor%d = (void*)%s;\n    %s = pReflection%d;\n    %s = pDescriptor%d;\n'%(k,new_(v),k,desc(nx[1]),decl(g,'void*'),k,decl(nx[0],'void*'),k)); k+=2; continue
+            body.append('    GeneratedMessageReflection_1406A2350* pReflection%d = new %s;\n    void* pDescriptor%d = (void*)%s;\n    %s = pReflection%d;\n    %s = pDescriptor%d;\n'%(k,new_(v),k,desc(nx[1]),decl(g,'void*'),k,decl(nx[0],'void*'),k)); k+=2; continue
         body.append('    %s = new %s;\n'%(decl(g,'void*'),new_(v)))
     else:
         body.append('    %s = (void*)%s;\n'%(decl(g,'void*'),desc(v)))
@@ -93,7 +93,7 @@ void sub_%016X();   // 0x%016X
 void sub_%016X()
 {
     sub_%016X();
-    const FileDescriptor_140712050* file = DescriptorPool_140712050::generated_pool()->FindFileByName(ProtoName_140712050("%s"));
+    const FileDescriptor_1406A2350* file = DescriptorPool_1406A2350::generated_pool()->FindFileByName(ProtoName_1406A2350("%s"));
 #line %d "%s"
     GOOGLE_CHECK(file != NULL);
 %s}

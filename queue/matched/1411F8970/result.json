@@ -1,59 +1,30 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411F8970",
- "target": "sub_00000001411F8970",
+ "target": "Message_1411F8970::SharedDtor",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_1411F8970::UnknownFieldSet_1411F8970, Message_1411F8970::Message_1411F8970, Message_1411F8970::SharedCtor, Message_1411F8970::operator new"
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x00000001411F8970"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "8a5056cd4bac92e66e969b7bed5ff49df506a36209289f0663c00a5ad4404a5d",
+ "source_sha256": "e966d9a72c2fee0baee7ab66b6cb0ebd6310ce5983d1d72c72ff6d9cafb9d099",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-20 19:32:41",
- "contributor": "claude",
- "chat": "2r-mm21",
+ "opt": null,
+ "time": "2026-12-22 08:44:27",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-c2b4",
-   "contributor": "claude-cloud-c2",
-   "claimed": "",
-   "released": "2026-12-15 23:21:45",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:09:06",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "protohelpers",
-   "chat": null,
-   "verified": "2026-12-24T02:02:22Z",
-   "verifier": "claude",
-   "what": [
-    "protobuf's own source"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-22 10:12:52"
 }

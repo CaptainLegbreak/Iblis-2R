@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B8C40",
+ "target": "Message_1406B9130::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, Message_1406B9130::has_field_18, Message_1406B9130::field_18, Message_1406B9130::field_20_size, Message_1406B9130::field_20, Message_1406B9130::has_field_38, Message_1406B9130::field_38, Message_1406B9130::has_field_40, Message_1406B9130::field_40, Message_1406B9130::has_field_48, Message_1406B9130::field_48, Message_1406B9130::has_field_50, Message_1406B9130::field_50, Message_1406B9130::unknown_fields, google::protobuf::VMessage::?$RepeatedPtrField::size, google::protobuf::VMessage::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001406B8C40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "57e8ec17b4bb6144856406784eaf77f031f5cc96c1f7d68d6c341c6d24ca81b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 14:57:30",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:28Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

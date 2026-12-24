@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014110EDD0",
+ "target": "Message_14110EDD0::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x000000014110EDD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "93d9f5455c9f228b7b48ce88ab3ab736c36a5cda7cf89de9cfe10f62f03502cf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 12:17:07",
+ "contributor": "claude",
+ "chat": "2r-g2q7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 08:08:16",
+   "released": "2026-12-13 08:10:14",
+   "reason": "reset-and-clear-list family: shared zero register for the state store and first loop index; see NOTES.md",
+   "compiles": 1,
+   "distance": 1021,
+   "last_problem": "sub_000000014110EDD0: ours is 118 bytes, the original is 97",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

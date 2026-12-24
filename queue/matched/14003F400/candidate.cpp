@@ -1,9 +1,10 @@
-extern "C" void* __cdecl _create_locale(int category, const char* locale);
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-extern void* g_0000000141E2A1F0; // 0x0000000141E2A1F0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014152BAE0();   // 0x000000014152BAE0
 
 // 0x000000014003F400
 void sub_000000014003F400()
 {
-    g_0000000141E2A1F0 = _create_locale(0, "C");
+    atexit(sub_000000014152BAE0);
 }

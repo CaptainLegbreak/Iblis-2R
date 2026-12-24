@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404D1040",
+ "target": "sub_00000001404D1040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cast_1404D1040"
+ ],
+ "functions_verified": [
+  "0x00000001404D1040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1a7611e5f5c082ef6ecb859b8dbe9b50237c86b95d663e3a9752367a6a28a280",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:48:00",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

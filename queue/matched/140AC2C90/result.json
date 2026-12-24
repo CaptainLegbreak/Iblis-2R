@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AC2C90",
+ "target": "sub_0000000140AC2C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Key_140AC2C90::operator==, Map_140AC2C90::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140AC2C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4c8b4141d206936579a6918b4f9c1a04eed773484c0fff3f179201fdaee6b0b7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:17:52",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:32Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

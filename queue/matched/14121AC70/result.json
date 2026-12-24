@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014121AC70",
+ "target": "sub_000000014121AC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14121AC70::UnknownFieldSet_14121AC70, Message_14121AC70::Message_14121AC70, Message_14121AC70::SharedCtor, Message_14121AC70::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014121AC70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4e936a417de38bf715d35fd1c33347a1fb77ee5921651da1ffbb9ee016bdfa7d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:23:51",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

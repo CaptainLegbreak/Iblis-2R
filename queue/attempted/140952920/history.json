@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:14:32Z",
+  "released": "2026-12-22 03:19:27Z",
+  "reason": "twin of 140952630 on the default allocator: same size; differs in the known BB4BD0 Allocate call shape (mov rcx,rax first, vtable in rax) and early-return block placement; source in work/",
+  "compiles": 4,
+  "distance": 1003,
+  "last_problem": "Array_140952920::sub_0000000140952920+0x48: sub_0000000140B3AC60 is marked 0x140b3ac60 but the original uses 0x1457f1704",
+  "best": true
+ }
+]

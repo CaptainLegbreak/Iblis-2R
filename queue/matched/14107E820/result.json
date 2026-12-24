@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014107E820",
+ "target": "Object_14107E820::~Object_14107E820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnedPtr_14107E820::~OwnedPtr_14107E820, Array_14107E820::~Array_14107E820, Member_14107E820::~Member_14107E820, Holder_14107E820::~Holder_14107E820"
+ ],
+ "functions_verified": [
+  "0x000000014107E820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a536dcc895100a815e66cbd1b3f41d7376262b09fce245e2ad1152dc9a074ba6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:06:00",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:13:46",
+   "released": "2026-12-13 16:15:11",
+   "reason": "register allocation only: original saves rsi and an unused rdi (100 vs 110)",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "Object_14107E820::~Object_14107E820: ours is 100 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

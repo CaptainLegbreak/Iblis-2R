@@ -3,35 +3,38 @@
  "va": "0x00000001406F22C0",
  "target": "sub_00000001406F22C0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_1406F22C0::~MetaHandle_1406F22C0, Vector2::operator="
+  "bodies not compared (no marker and not used by the target): At, UEntry_1406F22C0::?$ArrayView::operator[]"
  ],
  "functions_verified": [
   "0x00000001406F22C0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "a7be66ff33be66f585b3c8bab9eee57c7198de53ac418002c21cd3518ae8ecf3",
+ "source_sha256": "062ad1acfa5e422dc19217513ea07a1e04eaa584d7b9a939e65b925762d1a994",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-20 14:20:54",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:15:33",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-m15k",
+ "attempts": 1,
  "history": [
   {
-   "chat": "2r-cx7a",
-   "contributor": "claude",
-   "claimed": "2026-12-20 14:04:59",
-   "released": "2026-12-20 14:05:08",
-   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_00000001406F22C0: ours is 315 bytes, the original is 335",
-   "compiles": 1,
-   "distance": 1020,
-   "last_problem": "sub_00000001406F22C0: ours is 315 bytes, the original is 335",
-   "best": true
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 09:52:40",
+   "released": "2026-12-13 09:59:31",
+   "reason": "Twin of 0x1406F1EE0 (16-byte value at entry+0x60, default g_0000000141577DF0). Same leftover: the original keeps a separate index == -1 test before index < 0, which our compiler folds away, and compares 0x800 against the pool as cmp dx,ax; jbe. Solve 1406F1EE0 and this follows.",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "sub_00000001406F22C0+0x1a: g_00000001418A7498 is marked 0x1418a7498 but the original uses 0x145016bdf"
   }
  ],
- "verifier": "legbreak",
- "verified": "2026-12-20 17:03:05"
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
 }

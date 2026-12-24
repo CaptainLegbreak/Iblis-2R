@@ -1,29 +1,20 @@
-// bgs::protocol::friends::v2::client::UnsubscribeRequest::GetMetadata, as protoc wrote it in friends_service.pb.cc
+// bgs::protocol::challenge::v1::ChallengeExternalRequest::MergeFrom, as protoc wrote it in challenge_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "bgs/low/pb/client/challenge_service.pb.h"
 #include "google/protobuf/generated_message_reflection.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace bgs {
-namespace protocol {
-namespace friends {
-namespace v2 {
-namespace client {
-extern const ::google::protobuf::Descriptor* UnsubscribeRequest_descriptor_;   // 0x0000000141F67378
-extern const ::google::protobuf::internal::GeneratedMessageReflection* UnsubscribeRequest_reflection_;   // 0x0000000141F67400
-void protobuf_AssignDescriptorsOnce();   // 0x000000014123BF00
-}  // namespace client
-}  // namespace v2
-}  // namespace friends
-}  // namespace protocol
-}  // namespace bgs
-
 // 0x000000014123D600
-::google::protobuf::Metadata bgs::protocol::friends::v2::client::UnsubscribeRequest::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = UnsubscribeRequest_descriptor_;
-  metadata.reflection = UnsubscribeRequest_reflection_;
-  return metadata;
+#line 418 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\challenge_service.pb.cc"
+void bgs::protocol::challenge::v1::ChallengeExternalRequest::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const ChallengeExternalRequest* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const ChallengeExternalRequest*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
 }

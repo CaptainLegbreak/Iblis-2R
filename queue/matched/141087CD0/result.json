@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141087CD0",
+ "target": "sub_0000000141087CD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, UnknownFieldSet_Message::UnknownFieldSet_Message, Message_0000000141126600::Message_0000000141126600, Message_0000000141126600::SharedCtor"
+ ],
+ "functions_verified": [
+  "0x0000000141087CD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f949c9e3b9c2396465c02378a49968b02767e38bad28389fb1f6c04491672074",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:26:40",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 07:03:29Z",
+   "released": "2026-12-22 07:11:00Z",
+   "reason": "push_back(const Message&) for the vector of 0x141087F10 (alias-safe index, Reserve, construct, MergeFrom). 205 vs 207: this/value in rbx/rdi swapped, and our compile merges _cached_size_ and _has_bits_ into one 8-byte store; the image stores them apart. Source at d2r/lane1-near/141087CD0.cpp.",
+   "compiles": 8,
+   "distance": 1002,
+   "last_problem": "Vector_0000000141087F10::PushBack: ours is 205 bytes, the original is 207",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:28:14"
+}

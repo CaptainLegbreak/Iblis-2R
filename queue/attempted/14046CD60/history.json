@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud-l2",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 ?A0x301cac34::sub_000000014046CAD0_impl: 2 byte(s) differ, first at +0x39: ours 40 41 83 f9 01 48 89 50 / original 38 41 83 f9 01 48 89 50 bodies not compared (",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 ?A0x301cac34::sub_000000014046CAD0_impl: 2 byte(s) differ, first at +0x39: ours 40 41 83 f9 01 48 89 50 / original 38 41 83 f9 01 48 89 50 bodies not compared ("
+ }
+]

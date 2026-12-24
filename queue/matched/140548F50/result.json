@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140548F50",
+ "target": "sub_0000000140548F50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, PlainVector_140548F50::~PlainVector_140548F50, DenseVector_140548F50::~DenseVector_140548F50, SparseVector_140548F50::~SparseVector_140548F50, Storage_140548F50::~Storage_140548F50, ??_GStorage_140548F50@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140548F50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2df7f92bd23bb1bec36ce3733571090f36d691fd9e6b2bb79fef3896257e633a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:39:48",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

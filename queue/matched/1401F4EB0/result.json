@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F4EB0",
+ "target": "Table_1401F4EB0::Table_1401F4EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Link_1401F4EB0::Link_1401F4EB0, List_1401F4EB0::Terminate, List_1401F4EB0::List_1401F4EB0, List_1401F4EB0::SetLinkOffset, BucketArray_1401F4EB0::BucketArray_1401F4EB0"
+ ],
+ "functions_verified": [
+  "0x00000001401F4EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "340849150b359eab87040016a52a28cdc0bedeb78ba609da25973a9d2bfa56de",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:22:35",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 18:29:45",
+   "released": "2026-12-14 18:35:17",
+   "reason": "LTCG store scheduling: dead store and re-stores across sub_1401F5700 call",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "sub_00000001401F4EB0: ours is 137 bytes, the original is 144",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:15:39"
+}

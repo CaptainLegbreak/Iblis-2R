@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B7C430",
+ "target": "stbi__create_png_image",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__addsizes_valid, stbi__mul2sizes_valid, stbi__mad3sizes_valid, stbi__malloc_mad3"
+ ],
+ "functions_verified": [
+  "0x0000000140B7C430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c23cf73b58ac9500ebcb7c2f16f9750121b8e6b46fa9d8848dda4dd18c74971e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:01:15",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

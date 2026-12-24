@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:23:39Z",
+  "released": "2026-12-21 12:29:00Z",
+  "reason": "Not attempted beyond the starter: large (1548 B) D2 subsystem setup with a 0x9A-free short string, 37-entry table loop with bitfield tests, five inlined find-by-id list walks (+0x21d8 list, next at +0x310, call at +0x308) and asserts. Released to keep throughput on smaller functions.",
+  "compiles": 1,
+  "distance": 2545,
+  "last_problem": "sub_000000014031C8F0: ours is 3 bytes, the original is 1548",
+  "best": true
+ }
+]

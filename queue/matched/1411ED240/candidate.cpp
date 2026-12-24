@@ -1,52 +1,35 @@
-struct IMessage_1411ED240
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-};
+// bgs::protocol::connection::v1::ConnectRequest::mutable_bind_request, as protoc wrote it in connection_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ConnectRequest_bind_request
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417D9A28[];   // 0x00000001417D9A28
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-struct Base_1411ED240
-{
-    const void* pVtbl;
-    ~Base_1411ED240() { pVtbl = g_000000014176C5F0; }
-};
-
-struct Metadata_1411ED240
-{
-    void* pData;            // 0x08
-    ~Metadata_1411ED240() { sub_0000000140A7CCF0(this); }
-};
-
-struct Message_1411ED240 : Base_1411ED240
-{
-    Metadata_1411ED240 tMetadata;      // 0x08
-    char aUnk10[0x08];          // 0x10
-    IMessage_1411ED240* pFirst;        // 0x18
-    IMessage_1411ED240* pSecond;       // 0x20
-    ~Message_1411ED240();
-};
-
-extern Message_1411ED240* const DeclineInvitationRequest_default_instance_;   // 0x0000000141E0FDA8
-
-// Message destructor: frees the two owned sub-messages unless this is the default instance, then destroys the metadata.
-// 0x00000001411ED240
-void sub_00000001411ED240(Message_1411ED240* pMessage)
-{
-    pMessage->~Message_1411ED240();
+IBLIS_SHCTOR void bgs::protocol::connection::v1::BindRequest::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline Message_1411ED240::~Message_1411ED240()
-{
-    if (this == DeclineInvitationRequest_default_instance_)
-        pVtbl = g_00000001417D9A28;
-    else
-    {
-        pVtbl = g_00000001417D9A28;
-        if (pFirst)
-            pFirst->DeletingDestructor(1);
-        if (pSecond)
-            pSecond->DeletingDestructor(1);
-    }
+IBLIS_CTOR bgs::protocol::connection::v1::BindRequest::BindRequest()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.connection.v1.BindRequest)
+}
+
+IBLIS_SHDTOR void bgs::protocol::connection::v1::BindRequest::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::connection::v1::BindRequest::~BindRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.connection.v1.BindRequest)
+  SharedDtor();
+}
+
+// 0x00000001411ED240
+::bgs::protocol::connection::v1::BindRequest* bgs::protocol::connection::v1::ConnectRequest::mutable_bind_request() {
+  set_has_bind_request();
+  if (bind_request_ == NULL) bind_request_ = new ::bgs::protocol::connection::v1::BindRequest;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectRequest.bind_request)
+  return bind_request_;
 }

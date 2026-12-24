@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F98CF0",
+ "target": "sub_0000000140F98CF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator==, PointGrid_140FA6C30::FindCell, FloatBits_140FA6C30, IsFinite_140FA6C30, Mask1_140FA6C30, Load3_140FA6C30, Hash_140FA6C30, Float4::Float4, Float4::Float4, Float4::Min, Float4::Max, operator+, operator-, operator*, LoadFloat4, Int4::Int4, FloorToInt, Store, Clamp, Points_140F98CF0::Points_140F98CF0"
+ ],
+ "functions_verified": [
+  "0x0000000140776F10",
+  "0x00000001408C1670",
+  "0x0000000140F98CF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "42b5a3132bb87ff2f9c516c1eb61d41855dd5f19829587ab5ec657bb41a975b2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:41:57",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:42:36"
+}

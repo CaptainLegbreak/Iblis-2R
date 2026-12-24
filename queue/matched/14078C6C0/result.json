@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014078C6C0",
+ "target": "Table_14078C6C0::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_14078C6C0, Shared_00000001405A5060::Shared_00000001405A5060, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_14078C6C0::Data, Text_14078C6C0::Length, UText_14078C6C0::?$Ref_14078C6C0::?$Ref_14078C6C0, UText_14078C6C0::?$Ref_14078C6C0::~?$Ref_14078C6C0, Name_14078C6C0::Data, Name_14078C6C0::Length, Name_14078C6C0::~Name_14078C6C0, Name_14078C6C0::Name_14078C6C0, Value_14078C6C0::Value_14078C6C0, Link_14078C6C0::Link_14078C6C0, NodeBase_14078C6C0::NodeBase_14078C6C0, Node_14078C6C0::Node_14078C6C0, Allocate_14078C6C0, HashOf_14078C6C0, NodeRef_14077EC70::NodeRef_14077EC70, UNode_14078C6C0::?$Ref_14078C6C0::?$Ref_14078C6C0, UNode_14078C6C0::?$Ref_14078C6C0::~?$Ref_14078C6C0, ULink_14078C6C0::?$Ref_14078C6C0::Assign, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x000000014078C6C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ecba351e83cf0dbabd37bf3e26f69c0dc905bbb18ba6c600f92bd5c3b70d64ac",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:39:04",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411240C0",
+ "target": "Message_1411240C0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411240C0::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1411240C0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406ACF80",
+  "0x00000001409F1CA0",
+  "0x00000001411240C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "22b1b5291da432b0f84f4d20bf36e601adffcdab48ae6167aecefa7c7e041324",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:44:04",
+ "contributor": "claude",
+ "chat": "2r-m2s5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 10:21:38",
+   "released": "2026-12-13 10:22:27",
+   "reason": "same as 0x1406B6700: LTCG keeps the message in r10 (volatile) across the writer calls; see NOTES.md",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "sub_00000001411240C0: ours is 102 bytes, the original is 101",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_1411240C0::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

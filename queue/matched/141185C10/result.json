@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141185C10",
+ "target": "sub_0000000141185C10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_141186170::String_141186170, String_141186170::~String_141186170, StringView_141185C10::StringView_141185C10, Compare_141185C10, RpcResult_141185C10::RpcResult_141185C10, RpcResult_141185C10::~RpcResult_141185C10, Response_141185C10::Response_141185C10, Response_141185C10::~Response_141185C10, ParseArguments_141185C10::ParseArguments_141185C10, Parse_141185C10::Parse_141185C10, Parse_141185C10::Parse_141185C10, ParseCallable_141185C10::ParseCallable_141185C10, AllocPayload_141185C10, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Reserve, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Get, Payload_1412F4B00::operator(), Wrap_141185C10, ResponseHandler_141185C10::ResponseHandler_141185C10, ResponseHandler_141185C10::operator new, RepeatedField_141185C10::RepeatedField_141185C10, Message_1411E8CE0::Message_1411E8CE0, Message_1411E8CE0::SetToken"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141185C10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfd57618accd236967a30ab73420757dac7435d0623a3b1ee3d64595d58e6aff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:28:58",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:37:12",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

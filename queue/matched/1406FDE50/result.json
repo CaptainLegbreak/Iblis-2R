@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406FDE50",
+ "target": "Array_1406FDE50::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1406FD840, AllocMemory_1406FD840"
+ ],
+ "functions_verified": [
+  "0x00000001406FDE50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "43c9472494ce08a6bda7671e2cfa062a5d97491fb1857274d4f4f02134cd1c0e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:02:27",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:08:31",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

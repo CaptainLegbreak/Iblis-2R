@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014025D300",
+ "target": "String_14025D300::String_14025D300",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014025D300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3a8fffeca9ad3473392ae5518f59f065b1a71add597eb4dd0352761546fcc2e0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:57:28",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-16 20:43:22",
+   "released": "2026-12-16 20:50:24",
+   "reason": "String move constructor for a string with a 0x9A-char inline buffer (top bit of +0x10 marks the inline buffer). Steal and copy paths match. Unsolved: the original does not fold the opening capacity set; it reads the old +0x10, ands 0x800000000000000F, ors 0xF, then ors the top bit. Bitfields, plain masks and a union all fold it to a constant 0x800000000000000F store.",
+   "compiles": 5,
+   "distance": 1018,
+   "last_problem": "sub_000000014025D300: ours is 205 bytes, the original is 233",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:58:12",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

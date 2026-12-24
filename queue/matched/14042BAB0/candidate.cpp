@@ -1,0 +1,20 @@
+#include "D2Assert.h"
+struct Unit;struct Skill{char pad[0x14];int flags;};struct SkillList{char pad[0x18];Skill*used;};
+struct Path{char pad[0x34];int count;char pad38[0x10];unsigned flags;int unknown4C;int type,previous;char pad58[0x18];Unit*target;char pad78[0x44];unsigned char maxDistance,distance;char padBE[6];int directionOffset;};
+struct Unit{int type;char pad4[0x34];Path*path;char pad40[0xc0];SkillList*skills;};struct Game;
+void sub_000000014032D070(Game*,Unit*); // 0x000000014032D070
+// iblis: differs complete SUnit.cpp718 actual validation game/unit ABI; caller ignores result.
+void sub_0000000140225E40(Path*,int); // 0x0000000140225E40
+// iblis: differs the definition puts __restrict on the path; it changes nothing for a caller, so it is left out here
+void sub_0000000140224420(Path*,Unit*,int,int); // 0x0000000140224420
+// Actual four-slot retail path calculation adds final1, preserved; complete primary ordinary path calculation role.
+inline Path* UnitPath(Unit*u){D2_ASSERT(u);D2_ASSERT(u->type!=5);return u->path;}
+inline Skill* Used(Unit*u){if(!u)return nullptr;auto list=u->skills;if(!list)return nullptr;return list->used;}
+inline Unit* PathTarget(Path*p){return p?p->target:nullptr;}
+// Full actual SUnit.cpp754 getter includes refresh and exclusion before caller reloads its path.
+inline Unit* GetTarget(Game*g,Unit*u){sub_000000014032D070(g,u);Unit*target=PathTarget(UnitPath(u));return target!=u?target:nullptr;}
+// Full actual Path.cpp1896 AStar specialization. Type1 and known primary gaPathTypeFlags[1]=1900 / gaOffsetForPathType[1]=0.
+inline void AStar(Path*p){p->flags=0x1900|(p->flags&0xfff800ff);p->type=1;p->directionOffset=0;D2_ASSERT(p->previous!=11);D2_ASSERT(p->previous!=8);}
+// Complete primary SkillMonst.cpp863, anchored skill-start ordinal48.
+// 0x000000014042BAB0
+int sub_000000014042BAB0(Game*g,Unit*u,int skillId,int level){if(!GetTarget(g,u))return 0;auto path=u->path;if(!path)return 0;auto used=Used(u);if(!used)return 0;path->maxDistance=5;path->distance=5;sub_0000000140225E40(path,2);sub_0000000140224420(path,u,0,1);if(!path->count){AStar(path);sub_0000000140224420(path,u,0,1);if(!path->count)return 0;}used->flags=1;return 1;}

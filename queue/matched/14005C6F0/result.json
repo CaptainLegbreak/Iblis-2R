@@ -9,24 +9,23 @@
  "restored": [],
  "ltcg": [],
  "imports": {},
- "source_sha256": "da5e5850a13267bf68cc5aa35fb408bf6b5d3be74165ac3213d722823d4c7deb",
+ "source_sha256": "60662f1b55eced0aea9fad7840cb72f4df16b8d775ac223a94c801dad6f0c07d",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 19:06:05",
+ "time": "2026-12-11 20:21:34",
  "contributor": "claude",
- "chat": "2r-cl1",
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 19:17:09",
+ "verified": "2026-12-12 07:14:39",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "rename",
    "chat": null,
-   "verified": "2026-12-22T23:51:40Z",
+   "verified": "2026-12-22T20:44:01Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "names"
    ],
    "replaced": "previous1.cpp"
   }

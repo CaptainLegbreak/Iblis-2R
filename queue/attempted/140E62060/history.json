@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 21:05:48",
+  "released": "2026-12-19 21:11:57",
+  "reason": "quaternion+translation to matrix: expression trees match, GS cookie and stack right; float register allocation/scheduling differs (original never holds w in a register, skips xmm7)",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_0000000140E62060: ours is 530 bytes, the original is 531",
+  "best": true
+ }
+]

@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140588C20",
+ "target": "SparseSet_140588C20::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PackedVector_140588C20::pop_back, Iterator_140588C20::operator*, Iterator_140588C20::operator++, Iterator_140588C20::operator!=, Iterator_140588C20::operator-, SparseSet_140588C20::SparseRef, SparseSet_140588C20::Size, Distance_140588C20"
+ ],
+ "functions_verified": [
+  "0x0000000140588C20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "518cc2729a2f813572daf7eaeae94ebf3387ec31d9e99df8a3af828eacc8524d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 06:58:57",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:03:05",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:10:58Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE98B0",
+ "target": "Record_140AE98B0::Record_140AE98B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UObject_140AE98B0::?$SharedPtr_140AE98B0::?$SharedPtr_140AE98B0"
+ ],
+ "functions_verified": [
+  "0x0000000140AE98B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f65b2df94ee9203c4adf0a74289e0a67303200066e6b9cd1ce41d8ed9b730551",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:35:12",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:36:43"
+}

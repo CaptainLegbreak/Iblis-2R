@@ -1,0 +1,35 @@
+// bgs::protocol::channel::ChannelRoleSet::New, as protoc wrote it in channel_role_set.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace channel {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChannelRoleSet* ChannelRoleSet_default_instance_;   // 0x0000000141D20DF8
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::ChannelRoleSet::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR bgs::protocol::channel::ChannelRoleSet::ChannelRoleSet()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.ChannelRoleSet)
+}
+
+// 0x00000001411B4480
+bgs::protocol::channel::ChannelRoleSet* bgs::protocol::channel::ChannelRoleSet::New() const {
+  return new ChannelRoleSet;
+}

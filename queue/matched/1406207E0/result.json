@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406207E0",
+ "target": "MessageVector_1406207E0::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Msg_1406207E0::Msg_1406207E0, Msg_1406207E0::Msg_1406207E0, Msg_1406207E0::SharedCtor, Message_0000000140620BC0::Message_0000000140620BC0, Message_0000000140620BC0::Message_0000000140620BC0, MessageVector_1406207E0::Begin, MessageVector_1406207E0::End, MessageVector_1406207E0::Erase"
+ ],
+ "functions_verified": [
+  "0x00000001406207E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "535e3cf3d9bb832e7356b502d1c3acc19c76adaf278b713f0050ba28bb46e794",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:28:21",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

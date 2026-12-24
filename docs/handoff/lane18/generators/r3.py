@@ -2,11 +2,11 @@ from atom import w
 from r1 import src,FAM
 from r2 import fix
 import itertools
-v='14010CF60'; k,z=FAM[v]; X='_'+v
+v='1400EDBA0'; k,z=FAM[v]; X='_'+v
 N="    // non-original: stands for what the original build knew about this function: it leaves the memory of its callers alone.\n    __declspec(noalias) "
 GA='''    if (!g_pAllocator)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
         g_pAllocator = (IAllocator*)&g_DefaultAllocator;
     }
     return g_pAllocator;
@@ -38,7 +38,7 @@ def mk(i,g,f,na,c,par=0):
 '''][f]
     a=s.index("        if (!ppBuckets)\n"); b=s.index("    }\n};\n",a)
     s=s[:a]+pre+F+s[b:]
-    if na: s=s.replace("    InsertResult_1400F9010 Emplace(",N+"InsertResult_1400F9010 Emplace(")
+    if na: s=s.replace("    InsertResult_1400DD120 Emplace(",N+"InsertResult_1400DD120 Emplace(")
     if c: s=s.replace("Iterator_%s Find(const unsigned long long& nKey)"%v,"Iterator_%s Find(unsigned long long nKey)"%v)
     return s
 if __name__=='__main__':

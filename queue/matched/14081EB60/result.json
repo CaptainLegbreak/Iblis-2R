@@ -3,7 +3,7 @@
  "va": "0x000000014081EB60",
  "target": "sub_000000014081EB60",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Shared_14081EB60::AddRef, Shared_14081EB60::Release"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_14081EB60::BasicAny_14081EB60, BasicAny_14081EB60::BasicAny_14081EB60, BasicAny_14081EB60::BasicAny_14081EB60, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_14081EB60::~MetaHandle_14081EB60"
  ],
  "functions_verified": [
   "0x000000014081EB60"
@@ -11,15 +11,16 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "f80cb7f484e1729921e10c64601d8bf52964aac9116cee3261bc5efea61ddbab",
+ "source_sha256": "26a9174fba617cb73b1dd0ee2deee2247d992afcc482309d07e3c4665b26d7c9",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-13 12:16:08",
- "contributor": "claude-cloud",
- "chat": "2r-q7hd",
+ "std": "c++17",
+ "time": "2026-12-21 04:23:11",
+ "contributor": "claude",
+ "chat": "2r-6yyw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:22:52"
+ "verified": "2026-12-20 21:39:00"
 }

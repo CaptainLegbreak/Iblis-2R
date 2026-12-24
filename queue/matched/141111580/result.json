@@ -1,0 +1,82 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141111580",
+ "target": "Message_141111580::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141112480::HasFields, WriteVarint32ToArray, WriteVarint64ToArray, WriteVarint32SignExtendedToArray, WriteInt32ToArray, Message_141112480::HasBit, Message_141112480::Serialize, RepeatedPtrFieldBase::size, WriteBoolToArray, UMessage_141112480::?$RepeatedPtrField::Get, Message_141111580::HasBit, Message_141111580::sub, Get"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141111580",
+  "0x0000000141112480"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x0000000141112480",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e22904b7801c8d2bab1b585828e4c70dda8052181d241cf39f6374b6418e8ae7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 17:49:48",
+ "contributor": "claude",
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3s4",
+   "contributor": "claude",
+   "claimed": "2026-12-16 15:30:21",
+   "released": "2026-12-16 15:32:04",
+   "reason": "needs manual ltcg_dropped_args entry 0x0000000141112480 dropped [0] (constant field 2 propagated; none of its 4 call sites sets rcx); only diff is our mov ecx,2; EQUAL as-is with the entry added in memory",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Metadata_141112480::HasFields, WriteVarint32ToArray, WriteVarint64ToArray, WriteVarint32SignExtendedToArray, WriteInt32ToArray, Message_141112480::HasBit, Message_141112480::Serialize, RepeatedPtrFieldBase::size, WriteBoolToArray, UMessage_",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:06",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140160410",
+ "target": "sub_0000000140160410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ??_GWidget_1405FEA90@@QEAAPEAXI@Z, Initializer_140160410::Initializer_140160410, OptionalInt_140160410::Get, OptionalInt_140160410::Get, OptionalInt_140160410::OptionalInt_140160410, OptionalInt_140160410::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140160410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1f",
+  "gave the guard read at +0x2e the registers of the original",
+  "moved the static guard's initialiser inline at +0x40 (54 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ac4a6e4184ef470adfb01cad3deb4acfd9cc2bc1c184323bafe66c2a52b7328e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:03:46",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:11:52Z",
+   "released": "2026-12-22 11:14:34Z",
+   "reason": "Deleting dtor, sibling of 140C3ADE0 (same static guard 0x141E9AD00), candidate in work/ is right except register choice: the original's thread-epoch check uses edx=0x18 / rcx=[gs:58] (ours, like 140C3ADE0, uses ecx/r8) and loads owner+0xDC4 into ecx (ours eax). The 'if (!flag) flag=1' needs a volatile store to stay a branch (plain store becomes cmov). Putting the owner part in an inline setter did not move the registers.",
+   "compiles": 5,
+   "distance": 1013,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x28; moved the static guard's initialiser inline at +0x42 (54 bytes)): sub_0000000140160410+0x70: g_0000000141E9ACD0 is marked 0x141e9acd0 but the original uses 0x1881b964d. That is outside the image: not a real target, but other bytes read at our off",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

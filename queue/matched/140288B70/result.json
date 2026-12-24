@@ -1,22 +1,47 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140288B70",
- "target": "sub_0000000140288B70",
+ "target": "ITEMMODS_PropertyFunc24",
  "problems": [],
  "functions_verified": [
   "0x0000000140288B70"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "c4c8da966a03ccf00b184cf3b2f68593a2444e57f04a92aaab9b7c709af276e9",
+ "source_sha256": "897d36aa4aa4ab22f39a0f237113f580eb13358f27dfb609c92226137702e734",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:23:45",
- "contributor": "claude",
- "chat": "2r-fla4",
+ "time": "2026-12-18 23:18:15",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-12 23:25:57"
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 12:54:37",
+   "released": "2026-12-17 12:56:49",
+   "reason": "Sibling source177/native174: actual objectID word setup plus obsolete unused second callee formal causes extra setup; ID-forward probe178. Need real2D1180 body/drop evidence, no fabricated clobbers.",
+   "compiles": 2,
+   "distance": 1003,
+   "last_problem": "sub_0000000140288B70: ours is 178 bytes, the original is 174",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,38 +1,19 @@
-// Destroys each 0x68-byte element (0x140726810), then frees the storage when owned and clears the data pointer.
+// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
+// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
 
-struct IAllocator_415AEB00
+struct Object_1405F5EB0
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct Element_0000000140C8B510
-{
-    unsigned char aData[0x68];
-};
-struct Message_140726810;
-void sub_0000000140726810(Message_140726810* pMessage);   // 0x0000000140726810
-
-struct Array_0000000140C8B510
-{
-    Element_0000000140C8B510* pData;
-    unsigned long long nCount;
-    long long nCapacity;   // negative: storage not owned
+    virtual ~Object_1405F5EB0();   // 0x00000001405F5EB0
 };
 
-// 0x0000000140C8B510
-void sub_0000000140C8B510(Array_0000000140C8B510* pArray)
+struct Object_140C8B510 : Object_1405F5EB0
 {
-    for (Element_0000000140C8B510* p = pArray->pData, *pEnd = pArray->pData + pArray->nCount; p != pEnd; ++p)
-        sub_0000000140726810((Message_140726810*)p);
-    if (pArray->nCapacity >= 0)
-    {
-        void* pMemory = pArray->pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
-        pArray->pData = nullptr;
-    }
-}
+    Object_140C8B510();
+    ~Object_140C8B510() override {}
+};
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_140C8B510::Object_140C8B510() {}
+
+// 0x0000000140C8B510 thunk vdtor:Object_140C8B510

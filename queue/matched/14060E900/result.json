@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014060E900",
+ "target": "sub_000000014060E900",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014060E900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "924e0cd6d5c113a2febe949ddff26bb93e79beefcc44f2e8b18238d8ce47deb3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 07:08:00",
+ "contributor": "claude",
+ "chat": "2r-twin3",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 08:05:34",
+   "released": "2026-12-13 08:06:04",
+   "reason": "twin of 0x0000000141066010 re-addressed, not equal:  numbers that differ: 0x90->0x810, 0x80->0x800, 0x68->0x580, 0x58->0x570",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014060E900+0x61: sub_0000000141066070 is marked 0x141066070 but the original uses 0x140603e40"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 07:16:23"
+}

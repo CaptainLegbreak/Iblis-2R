@@ -10,24 +10,36 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "2b63dfd3a10cca61aa190eef154dfef7f69635c486d7f87da8be40822f8257b5",
+ "source_sha256": "0c47a8275cb63efe9bac7412c94d44330bb2479f860a64c3cbcc2cc6b93e64c6",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:08:10",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
+ "time": "2026-12-13 23:36:50",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:58:41",
+   "released": "2026-12-12 07:00:16",
+   "reason": "import slot 0x14154E540 needs a name first. AGENTS.md's example calls it InitializeCriticalSection (0x14002EB30), but every initializer through this slot registers an empty destructor (ret 0, e.g. 0x141527930), while those through 0x14154E880 (InitializeCriticalSection in 1414B74B0 and 14003B500) register one that calls another import (0x14152AEC0). That points to InitializeSRWLock here; owner should decide before anyone binds it. Body is otherwise init(&g) + atexit(dtor).",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-13 12:12:16",
+ "verified": "2026-12-15 21:29:08",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-19T21:34:19Z",
+   "verified": "2026-12-23T05:07:15Z",
    "verifier": "claude",
    "what": [
-    "cstring"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   }

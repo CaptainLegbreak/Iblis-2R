@@ -3,27 +3,35 @@
  "va": "0x000000014067D4C0",
  "target": "sub_000000014067D4C0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): IsConversion, IsFlag, IsLength, FindArgument"
+  "bodies not compared (no marker and not used by the target): MetaAny_1404D9D30::~MetaAny_1404D9D30, MetaHandle_14067D4C0::~MetaHandle_14067D4C0"
  ],
  "functions_verified": [
   "0x000000014067D4C0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "5a2fbe6fef299a4d385e32be5d108a36e9a46a761cb7f509babe641feaf94e79",
+ "source_sha256": "7bd823dafc15a8930f70889e11f8d704e2afa63cbda7426840cecec2fe8af8c7",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "time": "2026-12-22 17:38:09",
+ "std": "c++17",
+ "time": "2026-12-20 14:16:38",
  "contributor": "claude",
- "chat": "2r-l11q",
- "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 18:07:43"
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 13:59:23",
+   "released": "2026-12-20 13:59:53",
+   "reason": "meta_setter generator (chat 2r-cx7a) did not match: DIFF   sub_000000014067D4C0: ours is 317 bytes, the original is 325",
+   "compiles": 1,
+   "distance": 1008,
+   "last_problem": "sub_000000014067D4C0: ours is 317 bytes, the original is 325",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
 }

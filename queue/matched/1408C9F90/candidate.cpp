@@ -1,55 +1,77 @@
-struct Storage_00000001408CC220;
-struct Storage_1408CC220;
-void* sub_00000001408CC220(int nOp, Storage_1408CC220* pSrc, void* pDst);   // 0x00000001408CC220
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
 
-int sub_00000001408CCB40();   // 0x00000001408CCB40
+typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
+// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-struct Name_1408C9F90
+struct Shared_00000001405A5060
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1408C9F90() : pData(nullptr), nSize(0) {}
-};
-struct Info_1408C9F90
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1408C9F90 tName;                          // 0x08
-
-    Info_1408C9F90(int nSignature, int nType, Name_1408C9F90 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1408C9F90
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;   // 0x08
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+__forceinline void Free_1408C5EA0(void* pMemory)
+{
+    if (g_0000000141CF8068)
+        g_0000000141CF8068(pMemory, 0);
+    else
+        sub_0000000140771F10(pMemory, 0);
+}
+
+struct Object_1408CB2B0;
+void sub_00000001408CB2B0(Object_1408CB2B0* pObject);   // 0x00000001408CB2B0
+void sub_0000000140777760(void* pThis);   // 0x0000000140777760
+struct Object_1409568A0;
+void sub_000000014095C950(Object_1409568A0* pThis);   // 0x000000014095C950
+
+extern const char g_000000014166FEF8[];   // 0x000000014166FEF8
+extern const char g_0000000141670648[];   // 0x0000000141670648
+extern const char g_0000000141670118[];   // 0x0000000141670118
+
+// An object with two bases: an interface at the front and an Object_1409568A0 at 0x08.
+struct Object_1408CB1F0
+{
+    const void* pVtbl;                      // 0x000
+    const void* pBaseVtbl;                  // 0x008
+    char unk0x010[0x1f0];
+    void* pBuffer200;                       // 0x200
+    char unk0x208[0x68];
+    void* pBuffer270;                       // 0x270
+    char unk0x278[0x8];
+    char tSharedArray[0x10];                // 0x280
+    Shared_00000001405A5060* pShared;       // 0x290
+    char unk0x298[0x10];
+    char tInput[0x48];                      // 0x2A8
+
+    ~Object_1408CB1F0();
+};
+
+// The destructor: destroys the members from last to first, then the two bases.
 // 0x00000001408C9F90
-void* sub_00000001408C9F90(int nOp, Storage_1408C9F90* pSrc, void* pDst)
+Object_1408CB1F0::~Object_1408CB1F0()
 {
-    switch (nOp)
+    pVtbl = g_000000014166FEF8;
+    pBaseVtbl = g_0000000141670648;
+    sub_00000001408CB2B0((Object_1408CB2B0*)tInput);
+    Shared_00000001405A5060* pLast = pShared;
+    if (pLast && _InterlockedExchangeAdd(&pLast->nRefs, -1) == 1)
     {
-    case 6:
-    case 7:
-        static_cast<Storage_1408C9F90*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001408C9F90 : (void*)&sub_00000001408CC220;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1408C9F90*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 4:
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
+        pLast->Destroy(0);
+        Free_1408C5EA0(pLast);
+    }
+    sub_0000000140777760(tSharedArray);
+    if (pBuffer270)
     {
-        *static_cast<Info_1408C9F90*>(pDst) = Info_1408C9F90(sub_00000001408CCB40(), sub_00000001408CCB40(), Name_1408C9F90());
-        return nullptr;
+        Free_1408C5EA0(pBuffer270);
+        pBuffer270 = 0;
     }
+    if (pBuffer200)
+    {
+        Free_1408C5EA0(pBuffer200);
+        pBuffer200 = 0;
     }
-    return nullptr;
+    sub_000000014095C950((Object_1409568A0*)&pBaseVtbl);
+    pVtbl = g_0000000141670118;
 }

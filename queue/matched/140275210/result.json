@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140275210",
+ "target": "Array_140275210::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Array_140275210::Erase, Array_140275210::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140275210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3dd6220a1c80c0a55f965b1820959f25d42dd5e4c0ac56588315af8b6892b13c",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 22:46:16",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55"
+}

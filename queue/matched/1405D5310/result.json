@@ -2,9 +2,7 @@
  "status": "MATCHED",
  "va": "0x00000001405D5310",
  "target": "sub_00000001405D5310",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1405D5310::Name_1405D5310, Info_1405D5310::Info_1405D5310"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001405D5310"
  ],
@@ -12,26 +10,14 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "ba4c61217638e6f0794636dd50f3d67f8e8906aed23d3f01d4c1e2d736f98b95",
+ "source_sha256": "72b5cbcd21876dc6f685d94a7293864e666d3c66082e8ade13f7cf0c27dab5fd",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 07:28:48",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb58",
- "attempts": 1,
+ "time": "2026-12-17 06:26:31",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 2,
  "history": [],
  "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:13:33Z",
-   "verifier": "claude",
-   "what": [
-    "protos"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-19 10:07:40"
 }

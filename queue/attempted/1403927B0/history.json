@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:51:56Z",
+  "released": "2026-12-24 07:32:22Z",
+  "reason": "DIFF (one register pair): OBJECTS_OperateFunction02_Shrine D2R form; see NOTES",
+  "compiles": 15,
+  "distance": 1028,
+  "last_problem": "sub_00000001403927B0: ours is 1018 bytes, the original is 989",
+  "best": true
+ }
+]

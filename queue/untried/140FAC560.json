@@ -1,0 +1,38 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 07:01:14Z",
+  "reason": "1 KB, not attempted this pass (chat 2r-c9q2 worked rapidjson reader family instead)"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 09:06:14Z",
+  "reason": "not attempted by 2r-6yyw (large)"
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "time": "2026-12-22 11:55:33Z",
+  "reason": "in the PopcornFX range (0x140ED0000-0x1410F0000): probably library code, waits for the verifier's marking"
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "time": "2026-12-22 14:30:05Z",
+  "reason": "particle library range, twin shape of 0x140FAC150; not started"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-22 19:23:42Z",
+  "reason": "taking it up again later in a smaller batch"
+ },
+ {
+  "chat": "2r-cko0",
+  "contributor": "claude",
+  "time": "2026-12-22 19:35:50Z",
+  "reason": "claimed by mistake"
+ }
+]

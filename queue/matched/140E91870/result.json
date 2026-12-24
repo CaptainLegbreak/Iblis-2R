@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E91870",
+ "target": "sub_0000000140E91870",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404B9EB0",
+  "0x0000000140E91870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "469f0951b05ccc57f30cdd1c8337b643c969f4c96b4f392f6aa3f5f855e2bd13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:34:11",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:26:06",
+   "released": "2026-12-12 05:27:53",
+   "reason": "LTCG regalloc: original reuses volatile rcx (hidden result ptr) after the call to 0x1404B9EB0; not reproducible per unit",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "sub_0000000140E91870: ours is 33 bytes, the original is 24",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

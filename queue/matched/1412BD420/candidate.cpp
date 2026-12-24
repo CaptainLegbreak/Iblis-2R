@@ -1,50 +1,66 @@
-// 0x00000001412BD420  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
-// callable that wraps sub_00000001412BD0D0; a thread that finds it running sleeps until it finishes.
-
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
-
-struct sub_00000001407122B0_Callable;
-typedef void (*sub_00000001407122B0_InvokeFn)(sub_00000001407122B0_Callable* pThis);
-struct sub_00000001407122B0_CallableVtbl
+struct IAllocator
 {
-    void* pfnSlot0;
-    sub_00000001407122B0_InvokeFn pfnInvoke;   // 0x08
-};
-struct sub_00000001407122B0_Callable
-{
-    const sub_00000001407122B0_CallableVtbl* pVtbl;   // 0x00
-    void (*pfnTarget)();                              // 0x08
-    bool bDone;                                       // 0x10
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
 };
 
-void sub_00000001412BD0D0();   // 0x00000001412BD0D0
-extern const sub_00000001407122B0_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
-extern volatile long long g_0000000141F67EA0;   // 0x0000000141F67EA0
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+struct ProtoString_14132B2C0
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    unsigned long long nCapacity;       // 0x10
+    char aInline[16];                   // 0x18
+
+    ProtoString_14132B2C0()
+    {
+        nSize = 0;
+        pData = aInline;
+        nCapacity = 0x800000000000000Full;
+        pData[0] = 0;
+    }
+
+    static void* operator new(unsigned long long nSize) noexcept
+    {
+        return GetAllocator()->Allocate(nSize, 0x10);
+    }
+};
+
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+
+struct Msg_00000001412BD420
+{
+    unsigned char aPad00[0x30];         // 0x00
+    unsigned int nHasBits;              // 0x30
+    unsigned int nPad34;                // 0x34
+    ProtoString_14132B2C0* pStr;        // 0x38
+
+    ProtoString_14132B2C0* MutableStr();
+};
 
 // 0x00000001412BD420
-void sub_00000001412BD420(void* p1, void* p2)   // callers pass two arguments that it does not use
+ProtoString_14132B2C0* Msg_00000001412BD420::MutableStr()
 {
-    if (g_0000000141F67EA0 == 2)
-        return;
-    sub_00000001407122B0_Callable tCallable;
-    tCallable.pVtbl = &g_000000014176AF18;
-    tCallable.pfnTarget = sub_00000001412BD0D0;
-    tCallable.bDone = false;
-    if (g_0000000141F67EA0 == 2)
-        return;
-    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141F67EA0, 1, 0);
-    if (nPrevious == 0)
-    {
-        tCallable.pVtbl->pfnInvoke(&tCallable);
-        g_0000000141F67EA0 = 2;
-        return;
-    }
-    if (nPrevious != 1)
-        return;
-    do
-    {
-        Sleep(0);
-    } while (g_0000000141F67EA0 == 1);
+    nHasBits |= 1;
+    if (pStr == g_0000000141CFBD30)
+        pStr = new ProtoString_14132B2C0();
+    return pStr;
 }

@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l4k9",
-  "contributor": "claude-cloud-l4",
-  "time": "2026-12-21 23:10:14Z",
-  "reason": "waits on a dropped-args entry: its only call, to 0x141026770, never sets the eighth argument (index 7, stack rsp+0x38); verify-then-add requested"
- }
-]

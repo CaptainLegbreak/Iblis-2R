@@ -1,37 +1,30 @@
-struct IAllocator
+// The MonsterHealthPanel enum type: built on first use from its name, its descriptor's count and its entry table.
+struct EnumType_0000000140122310
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
+    EnumType_0000000140122310(const char* szName, long long nCount, const void* pEntries);   // 0x00000001405F5C60
+    ~EnumType_0000000140122310();   // 0x00000001405F5EB0
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
+void* sub_00000001405F6130(const char* szName);   // 0x00000001405F6130
+extern const char g_0000000141C468C0[];   // 0x0000000141C468C0
+extern const char g_00000001416ABCF8[];   // 0x00000001416ABCF8
+
+struct MonsterHealthPanel_00000001401640B0 : EnumType_0000000140122310
 {
-    if (!g_pAllocator)
+    MonsterHealthPanel_00000001401640B0() : EnumType_0000000140122310("LootFilterRuleDetailsPanel", ((long long)sub_00000001405F6130("Panel")), g_0000000141C468C0)
     {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+        pVtbl = g_00000001416ABCF8;
     }
-    return g_pAllocator;
-}
+    ~MonsterHealthPanel_00000001401640B0()
+    {
+        pVtbl = g_00000001416ABCF8;
+    }
+};
 
-struct IAllocator_415AEB00{virtual void Slot0();virtual void Slot1();virtual void Slot2();virtual void Slot3();virtual void Free(void*);};
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-extern const char g_00000001417320E0[];   // 0x00000001417320E0
-struct Buffer{void*data;unsigned long long size;long long capacity;char unknown18[64];~Buffer(){if(capacity>=0){auto memory=data;sub_0000000140BB4BD0()->Free(memory);}}};
-struct Owner{void**table;char base[0x28];Buffer a,b;};
-// Non-original explicit deleting-destructor view, two88Bbuffer members andactualbasevptrpublication.
 // 0x0000000140C70590
-Owner* sub_0000000140C70590(Owner*self,unsigned flags){self->b.~Buffer();self->a.~Buffer();self->table=reinterpret_cast<void**>((char*)g_00000001417320E0);if(flags&1)GetAllocator()->Free(self);return self;}
-
-
+EnumType_0000000140122310* sub_0000000140C70590()
+{
+    static MonsterHealthPanel_00000001401640B0 s_tType;
+    return &s_tType;
+}

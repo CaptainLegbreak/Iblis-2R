@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "time": "2026-12-24 09:04:57Z",
+  "reason": "type-erased callables and a hashed registry lookup; needs the 0x14005EF70/0x1400660D0 callable family first"
+ }
+]

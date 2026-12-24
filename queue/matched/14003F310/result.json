@@ -7,18 +7,13 @@
   "0x000000014003F310"
  ],
  "restored": [],
- "ltcg": [],
- "imports": {
-  "InitializeSRWLock": "0x00000001415DC548"
- },
- "source_sha256": "39f8b9da125b5e8da8b1468614bd9a460c7b29e18b44277be69d11b6d695e6c6",
+ "source_sha256": "9f3b751117bc802c7729ff321fc1b6becda4ae93f12b9e43a2229bef569cb343",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:59:25",
+ "time": "2026-12-11 14:36:32",
  "contributor": "claude",
- "chat": "2r-8hy5",
  "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:11:42"
+ "verified": "2026-12-11 18:19:37"
 }

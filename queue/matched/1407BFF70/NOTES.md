@@ -1,0 +1,3 @@
+entt::internal::invoke for a function returning const Result& (0xC8 bytes: string part 0x00..0xB8, then a counted handle {object, refcount} at 0xB8 whose
+copy takes a use with a compare-exchange loop). Same as 0x140829480 but for that handle, which is in this source.
+Left: null and the new object sit in rbx/rdi the other way round (ours keeps the object in rbx and needs one extra jump), 462 bytes against 460.

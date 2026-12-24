@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:46:51",
+  "released": "2026-12-11 18:47:30",
+  "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init store merging (layouts, ctors, pack, flags, real LTCG all merge); see NOTES.md",
+  "compiles": 1,
+  "distance": 2817,
+  "last_problem": "DATATBLS_LoadPetTypeTxt: ours is 3 bytes, the original is 1820",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 05:04:41",
+  "released": "2026-12-19 05:07:22",
+  "reason": "FIRST complete PetType current200B/typed40B source:1832native1820, row/result/hash expiredhomes438vs418 phase; actualRAII hash and full rowreturn threeboundedprobes. Knownhelpers retained, nofakepadding.",
+  "compiles": 3,
+  "distance": 1019,
+  "last_problem": "DATATBLS_LoadPetTypeTxt: ours is 1839 bytes, the original is 1820",
+  "best": true
+ }
+]

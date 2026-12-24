@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413A3410",
+ "target": "sub_00000001413A3410",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413A3410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b95c54f8d07d57fdf1b2455a216eb7d719b7d7679f2e940c5998bb45f9dd3c91",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 17:54:21",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:56:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:21Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

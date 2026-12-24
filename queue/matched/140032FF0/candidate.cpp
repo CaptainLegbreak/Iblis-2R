@@ -1,17 +1,10 @@
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-struct String_140823D10;
-String_140823D10* sub_0000000140823D10();   // 0x0000000140823D10
-struct Setting_00000001400A4060;
-Setting_00000001400A4060* sub_00000001401D5F60();   // 0x00000001401D5F60
-struct Element_1400A77F0;
-struct GrowArray_1400A77F0;
-Element_1400A77F0* sub_00000001400A77F0(GrowArray_1400A77F0* pArray, const Element_1400A77F0* pValue);   // 0x00000001400A77F0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141523810();   // 0x0000000141523810
 
 // 0x0000000140032FF0
 void sub_0000000140032FF0()
 {
-    void* pTable = ((void*)sub_0000000140823D10());
-    void* pKey = ((void*)sub_00000001401D5F60());
-    sub_00000001400A77F0((GrowArray_1400A77F0*)pTable, (const Element_1400A77F0*)&pKey);
+    atexit(sub_0000000141523810);
 }

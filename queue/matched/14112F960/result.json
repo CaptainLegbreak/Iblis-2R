@@ -1,0 +1,69 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014112F960",
+ "target": "sub_000000014112F960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Msg_1411EEEF0::Msg_1411EEEF0"
+ ],
+ "functions_verified": [
+  "0x000000014112F960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a8d66c13f1c06f2e037f28d19ee1546285c78fdb89734016227f389b5c25a64f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:49:22",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 13:59:51",
+   "released": "2026-12-14 14:04:24",
+   "reason": "protobuf New(): original zeroes the fields after the init call with immediate stores (mov qword [rbx+X],0) and the metadata store after the vtable lea via rbx; ours CSEs a zero register (xor eax,eax) and stores metadata via rax first. Same immediate-vs-register issue as 0x1410EC680; tried field orders, memset ranges, the null-check-free new form",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_000000014112F960: ours is 132 bytes, the original is 142",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

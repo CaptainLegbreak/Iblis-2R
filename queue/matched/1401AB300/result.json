@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401AB300",
+ "target": "sub_00000001401AB300",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): NotificationPanel_00000001401AB300::NotificationPanel_00000001401AB300, NotificationPanel_00000001401AB300::~NotificationPanel_00000001401AB300"
+ ],
+ "functions_verified": [
+  "0x00000001401AB300",
+  "0x0000000141523850"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "918bc2737b680250a85cc694c7e9ae4407a520e60d13d9e0b76f90da6863fbd7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:06:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-en5t",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 10:32:44",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

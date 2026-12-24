@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407CAE60",
+ "target": "sub_00000001407CAE60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_00000001405CFB20::Ref_00000001405CFB20, Ref_00000001405CFB20::Ref_00000001405CFB20, Ref_00000001405CFB20::~Ref_00000001405CFB20, StartOnce_00000001405CFB20"
+ ],
+ "functions_verified": [
+  "0x00000001407CAE60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a98dd264823bfa5b5e1c6c8e8da93a6d6fefce86d5ae41d176985d674a35445c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:35:37",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:22:07Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

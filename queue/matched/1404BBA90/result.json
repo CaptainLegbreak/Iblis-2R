@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404BBA90",
+ "target": "sub_00000001404BBA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UElement_1404C9A20::?$Vector_1404BBA90::~?$Vector_1404BBA90, UEntry_00000001404C99A0::?$Vector_1404BBA90::~?$Vector_1404BBA90, Owner_1404BBA90::~Owner_1404BBA90, ??_GOwner_1404BBA90@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001404BBA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "465c6c78a188fd2c5e9725ffc1e9aabea236bcb8894c6a9b84c704e3d5c1d850",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:15:44",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11"
+}

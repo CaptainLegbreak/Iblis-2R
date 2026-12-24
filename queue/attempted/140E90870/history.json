@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gg31",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:15:25",
+  "released": "2026-12-12 23:18:17",
+  "reason": "scheduling: original loads the first value before the row index",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_0000000140E90870+0x3: g_0000000141D1E8AC is marked 0x141d1e8ac but the original uses 0x1a4394fe8"
+ }
+]

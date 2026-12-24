@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014147F2D0",
+ "target": "sub_000000014147F2D0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014147F2D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0fb7b1109e642340f87ef4628287852a1789ea812875fedbef7c115bed7e78a8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:41:47",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:03:03",
+   "released": "2026-12-11 20:04:51",
+   "reason": "jmp through an unnamed import slot; name it first",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014147F2D0: ours ends after 3 bytes, but the original continues (next byte 31)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:09:44",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

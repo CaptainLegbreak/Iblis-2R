@@ -2,45 +2,45 @@
  "status": "MATCHED",
  "va": "0x0000000140C8CE30",
  "target": "sub_0000000140C8CE30",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator"
+ ],
  "functions_verified": [
   "0x0000000140C8CE30"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "fc9c1582405aadf20a13df3f80b9e4edd7f175ba5df4e3c86e01742493655a83",
+ "source_sha256": "db5af511b12b60337ea5f956ed713e74c062fbd9a78a9a03640fd3715b991ec3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 06:45:36",
+ "time": "2026-12-13 23:48:03",
  "contributor": "claude",
- "chat": "2r-twin2",
- "attempts": 3,
+ "chat": "2r-bulk1",
+ "attempts": 1,
  "history": [
   {
-   "chat": "2r-38pl",
-   "contributor": "claude-cloud",
-   "claimed": "2026-12-13 08:05:34",
-   "released": "2026-12-13 08:05:46",
-   "reason": "twin of 0x0000000140C8A690 re-addressed, not equal: sub_0000000140C8CE30: 2 byte(s) differ, first at +0xd: ours 98 00 00 00 48 8b d9 48 / original b8 00 00 00 48 8b d9 48 numbers that differ: 0x98->0xb8, 0x68->0x88, 0x88->0xa8, 0x60->0x80",
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:02:27",
    "compiles": 1,
-   "distance": 2,
-   "last_problem": "sub_0000000140C8CE30: 2 byte(s) differ, first at +0xd: ours 98 00 00 00 48 8b d9 48 / original b8 00 00 00 48 8b d9 48",
-   "best": true
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-21 14:48:23",
+ "verified": "2026-12-15 22:59:59",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T21:27:48Z",
+   "verified": "2026-12-19T22:19:04Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
   }

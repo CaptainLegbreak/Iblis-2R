@@ -63,7 +63,7 @@ inline void AIGENERAL_SendTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStr
     AiCommand tCommand;
     tCommand.nCommand = 1;
     @TY@
-    sub_00000001403399D0(pGame, pUnit, &tCommand);
+    sub_00000001402EEF70(pGame, pUnit, &tCommand);
 }
 ''',needs='command',limit=1600)
 if not W or '1404A5960' in W:
@@ -80,13 +80,13 @@ if not W or '1404A5960' in W:
         pAiControl->dwAiParam[0] = 0;
         return;
     }
-    sub_000000014027EC60(pUnit, pTarget);
+    sub_0000000140237D10(pUnit, pTarget);
     const int nTargetX = CLIENTS_GetUnitX(pTarget);
     const int nTargetY = CLIENTS_GetUnitY(pTarget);
     const int nUnitX = CLIENTS_GetUnitX(pUnit);
     const int nUnitY = CLIENTS_GetUnitY(pUnit);
 @DI@
-    UNITS_SetDirection(pUnit, gnDirections_141734044[gnDirections_14171F8E0[nDirection]]);
+    UNITS_SetDirection(pUnit, gnDirections_141734044[gnDirections_1416335F0[nDirection]]);
     if ((@DX@ < 6 || @DY@ < 6) && pMonStatsTxt->nSkill[0] >= 0 && nDistance < PARAM(0) && AI_RollPercentage(pUnit) < PARAM(1))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], pTarget, 0, 0);
@@ -102,17 +102,17 @@ if not W or '1404A5960' in W:
         nX = nUnitX;
     else
         nY = nUnitY;
-    const unsigned char nDirection = sub_0000000140281230(pUnit, nX, nY);''','''    int nX = nTargetX;
+    const unsigned char nDirection = sub_000000014023A290(pUnit, nX, nY);''','''    int nX = nTargetX;
     int nY = nTargetY;
     if (abs(nTargetX - nUnitX) < abs(nTargetY - nUnitY))
         nX = nUnitX;
     else
         nY = nUnitY;
-    const unsigned char nDirection = sub_0000000140281230(pUnit, nX, nY);'''],FD=['    const float fDirection = (float)(nDirection & 0x3F);','    const float fDirection = (float)(int)(unsigned char)(nDirection & 0x3F);']),okx=lambda c:c['DX']==c['DY']==c['DI'],
- extra='''void sub_000000014027EC60(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014027EC60
+    const unsigned char nDirection = sub_000000014023A290(pUnit, nX, nY);'''],FD=['    const float fDirection = (float)(nDirection & 0x3F);','    const float fDirection = (float)(int)(unsigned char)(nDirection & 0x3F);']),okx=lambda c:c['DX']==c['DY']==c['DI'],
+ extra='''void sub_0000000140237D10(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140237D10
 // iblis: differs its own unit names its parameters after this address; they are units
-unsigned char sub_0000000140281230(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140281230
-extern const unsigned char gnDirections_14171F8E0[256];   // 0x000000014171F8E0
+unsigned char sub_000000014023A290(D2UnitStrc* pUnit, int nX, int nY);   // 0x000000014023A290
+extern const unsigned char gnDirections_1416335F0[256];   // 0x00000001416335F0
 extern const unsigned char gnDirections_141734044[8];   // 0x0000000141734044
 inline void UNITS_SetDirection(D2UnitStrc* pUnit, unsigned char nDirection)
 {

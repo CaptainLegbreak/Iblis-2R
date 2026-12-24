@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001412E57D0: 3 byte(s) differ, first at +0x21: ours e0 01 00 00 00 48 8b e9 / original d0 01 00 00 00 48 8b e9 bodies not compared (no marker and not u",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001412E57D0: 3 byte(s) differ, first at +0x21: ours e0 01 00 00 00 48 8b e9 / original d0 01 00 00 00 48 8b e9 bodies not compared (no marker and not u"
+ }
+]

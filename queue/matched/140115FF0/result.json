@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140115FF0",
+ "target": "WARDENCLIENT_OpenTextPanel",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, Event_140115FF0::Event_140115FF0, Event_140115FF0::~Event_140115FF0, GetSelection, ResetMouseState, ClearSelection, CreatePopup"
+ ],
+ "functions_verified": [
+  "0x0000000140115FF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x182",
+   "callee": "0x00000001401184F0",
+   "name": "sub_00000001401184F0",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d14567ea4883ab8a1943bfdabc53f249cb10caeb20ab266082bfe7e3d07b0451",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:34:38",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 02:45:44Z",
+   "released": "2026-12-24 03:01:06Z",
+   "reason": "byte-equal once 0x1401184F0 argument 1 (rdx) is in build/ltcg_dropped_args.json; review requested in docs/handoff/verifier-requests.md (2r-l34k). Submit best.cpp after that.",
+   "compiles": 16,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): HashName, Event_140115FF0::Event_140115FF0, Event_140115FF0::~Event_140115FF0, GetSelection, ResetMouseState, ClearSelection, CreatePopup",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

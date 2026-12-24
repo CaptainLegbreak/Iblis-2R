@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408DBA10",
+ "target": "Batch_1408DBA10::Launch",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): X::?$Stream_1408DBA10::IsEmpty, IndexJob_1408DBA10::IsSorted, IndexJob_1408DBA10::GetScratchSize, Tasks_1408DBA10::Add, Align, GeometryJob_1408DBA10::IsValid, TexcoordJob_1408DBA10::IsValid, UField_1408DBA10::?$Stream_1408DBA10::IsEmpty, UField_1408DBA10::?$Stream_1408DBA10::Begin, UField_1408DBA10::?$Stream_1408DBA10::End, FieldJob_1408DBA10::IsValid, UField_1408DBA10::?$Iterator_1408DBA10::?$Iterator_1408DBA10, UField_1408DBA10::?$Iterator_1408DBA10::operator->, UField_1408DBA10::?$Iterator_1408DBA10::operator!=, UField_1408DBA10::?$Iterator_1408DBA10::operator++, View_1408DBA10::GetAxis, Scratch_1408DBA10::Reserve, Scratch_1408DBA10::Resize"
+ ],
+ "functions_verified": [
+  "0x00000001408DBA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "710a090c0417e0f9ac41e69b927c18a429295750a2712f2fd0213866d5a3bc0c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:01:21",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:58",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9E4C0",
+ "target": "Queue_140B9E4C0::Destroy",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140B9E4C0::String_140B9E4C0, String_140B9E4C0::~String_140B9E4C0, ??_GString_140B9E4C0@@QEAAPEAXI@Z, Entry_140B9E4C0::Entry_140B9E4C0, Entry_140B9E4C0::~Entry_140B9E4C0, LoadTop_140B9E4C0"
+ ],
+ "functions_verified": [
+  "0x0000000140B9E4C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1e3755bb2dda8e7ed0ded5129db97cc1cabc6fe9436dd71166bfb3fbcb2fe4b3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 10:44:44",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:49:45"
+}

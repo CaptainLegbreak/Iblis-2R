@@ -1,14 +1,10 @@
-// Written by port/gen2.py from the disassembly.
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415CB670();   // 0x00000001415CB670
-extern char g_0000000141E57E98[];   // 0x0000000141E57E98
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014153D010();   // 0x000000014153D010
 
 // 0x000000014004E0F0
 void sub_000000014004E0F0()
 {
-    sub_000000014005CDA0((String_140035890*)g_0000000141E57E98, "", 0);
-    atexit(sub_00000001415CB670);
+    atexit(sub_000000014153D010);
 }

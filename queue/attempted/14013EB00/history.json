@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 12:17:38",
+  "released": "2026-12-17 12:21:06",
+  "reason": "Logic and layout match (type 0/1 always, type 3 = missile needs tables+0x2D0 > 0xBA and pData flags; owner id at +0x48 under magic 0x1020304 vs the player's id). 3 bytes short: retail reloads the version into eax with mov eax,ecx before indexing, and its false path re-zeroes dil then movzx instead of xor al,al. Tried uint8/int/char/unsigned helper params, an inline GetVersion, and a set/clear result flag.",
+  "compiles": 11,
+  "distance": 1002,
+  "last_problem": "sub_000000014013EB00: ours is 262 bytes, the original is 265",
+  "best": true
+ },
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:52:42Z",
+  "released": "2026-12-23 22:55:06Z",
+  "reason": "no progress this session: tried an unsigned char version parameter (with and without an unsigned index or a byte assert) and a single-exit body with a candidate flag; neither gives the original's `mov eax,ecx` before the index nor the late `xor dil,dil` false path. The earlier best stands.",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_000000014013EB00: ours is 271 bytes, the original is 265"
+ }
+]

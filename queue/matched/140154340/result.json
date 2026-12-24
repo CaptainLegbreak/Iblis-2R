@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140154340",
+ "target": "sub_0000000140154340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetString, MemberIterator_140066420::MemberIterator_140066420, JsonIt::JsonIt, JsonIt::operator->, Object_140066420::GetMembers, Object_140066420::MemberEnd, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Length, PEBD::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x0000000140154340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7d0ae8d6de260b389a59365fa6101b0c40e3b2e28578cb612af2d02aff7c43c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:40:48",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-22 10:18:35Z",
+   "released": "2026-12-22 10:30:27Z",
+   "reason": "RapidJSON GetString(obj, name, out): FindMember (0x140066420, a member returning a non-trivial iterator through the hidden result pointer in rdx) != MemberEnd (members&0xFFFFFFFFFFFF + count*32) and value IsString (flags word at value+0xE, bit 10) -> out = String(GetString(), *p ? strlen : 0) via MoveFrom 88E90, temp freed, return true; else 69E00(out, 0, 0), return false. Remaining: the original derefs the returned iterator through rax after computing MemberEnd (count shl 5 first); ours reloads it from [rsp+0x20] and computes the base first; rbx is saved in rdx's home slot in the original, r9's in ours. Tried a named iterator, a reference to the temporary, .p on the temporary and a forced copy.",
+   "compiles": 13,
+   "distance": 1002,
+   "last_problem": "sub_0000000140154340: ours is 256 bytes, the original is 251",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

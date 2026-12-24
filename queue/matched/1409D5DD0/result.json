@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D5DD0",
+ "target": "sub_00000001409D5DD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetHeld_1409D5DD0, DestroyHeld_1409D5DD0, ReleaseHeld_1409D5DD0"
+ ],
+ "functions_verified": [
+  "0x00000001409D5DD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "367972ece2e53d59cd0a94a40639e6df998829a61a8bbd3cdfcd6c42e61e85ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:44:37",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

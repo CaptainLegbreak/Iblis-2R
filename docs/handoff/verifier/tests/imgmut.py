@@ -1,12 +1,12 @@
 import sys,os,random,collections; R='/tmp/oc'; sys.path.insert(0,R+'/tools'); os.chdir(R)
 from common import *
 import match,homeslot
-img=Image(settings()['image']); va=0x1407E32A0; cap=[]; N=homeslot.normalise; C=match.Comparer; cargs=[]
+img=Image(settings()['image']); va=0x140772180; cap=[]; N=homeslot.normalise; C=match.Comparer; cargs=[]
 def n(o,f,i,v): cap.append((o,f)); return N(o,f,i,v)
 class CC(C):
     def __init__(s,*a,**k): cargs.append(a); super().__init__(*a,**k)
 homeslot.normalise=n; match.Comparer=CC
-r=match.run_build(va_key(va),'tools/homeslot_tests/pushed_1407E32A0.cpp',img,False,'unit'); print(r['status'],len(cap))
+r=match.run_build(va_key(va),'tools/homeslot_tests/pushed_140772180.cpp',img,False,'unit'); print(r['status'],len(cap))
 o,f=cap[-1]; defs,refs=cargs[-1][2],cargs[-1][3]
 F=va-BASE; b,e,info=img.unwind(F); plain=img.read; patch={}
 def read(rva,n):

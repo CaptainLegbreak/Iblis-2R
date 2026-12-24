@@ -3,27 +3,35 @@
  "va": "0x0000000141530080",
  "target": "sub_0000000141530080",
  "problems": [
-  "bodies not compared (no marker and not used by the target): http_parse_host_char"
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141530080::Guard::~Guard"
  ],
  "functions_verified": [
   "0x0000000141530080"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "278c97a938cdbde7317ce34063dc1ec391daaee40b01162737c614f7d7439bd1",
+ "source_sha256": "ec6d1bf5a9ff1a86e647161c297d1aee54ab7000f85163f8d270762af6b46a29",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-23 14:32:00",
- "contributor": "claude",
- "chat": "2r-l25r",
+ "time": "2026-12-18 18:18:36",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb04",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 16:03:14"
+ "verified": "2026-12-19 02:04:30",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

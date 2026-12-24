@@ -3,7 +3,7 @@
  "va": "0x00000001411A2EC0",
  "target": "Message_00000001411A2EC0::MergeFrom",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, Message_00000001411A2EC0::has_28, Message_00000001411A2EC0::has_20, Message_00000001411A2EC0::has_1C, Message_00000001411A2EC0::has_18, Message_00000001411A2EC0::set_18, Message_00000001411A2EC0::set_1C, Message_00000001411A2EC0::set_20, Message_00000001411A2EC0::set_28, ?6$0CC"
  ],
  "functions_verified": [
   "0x00000001411A2EC0"
@@ -11,27 +11,49 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "cd4568b50a0ff3144b471bb79f450335ca1b038129cb61ece44c2ce2913a879e",
+ "source_sha256": "d387dad434db62465c73234086943b2dc8456d097aca8274b5e302cf0876ee81",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 08:32:28",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx19",
+ "opt": null,
+ "time": "2026-12-21 19:54:58",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:37:17",
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T13:09:01Z",
+   "verified": "2026-12-22T21:37:55Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
   }
  ]
 }

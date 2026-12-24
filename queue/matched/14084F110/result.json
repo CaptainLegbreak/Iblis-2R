@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084F110",
+ "target": "FunctionImpl_14084F110::CopyTo",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, SmallFunctionImplBase::SmallFunctionImplBase, Callable_14084F110::Callable_14084F110, FunctionImpl_14084F110::FunctionImpl_14084F110"
+ ],
+ "functions_verified": [
+  "0x000000014084F110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "2ac4fe4fe773eaa484b216ab2290e743e742fb4a87ed4e409f2d33baa0c9910a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:52:49",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-12 23:52:40",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:33:57Z",
+   "verifier": "claude",
+   "what": [
+    "new"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

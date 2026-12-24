@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413984D0",
+ "target": "Message_1413984D0::~Message_1413984D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ProtoString_14132B2C0::~ProtoString_14132B2C0, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, SmallString_141382E90::~SmallString_141382E90, Repeated_141382E90::~Repeated_141382E90, Base_141382E90::~Base_141382E90"
+ ],
+ "functions_verified": [
+  "0x00000001413984D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6482d051cbf48628df4fe5a54a83dcd288db0f0d26601bad7e0eac64dbc0869b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 14:34:03",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fc44",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 14:28:59",
+   "released": "2026-12-19 22:29:40",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

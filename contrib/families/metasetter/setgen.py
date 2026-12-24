@@ -4,7 +4,7 @@ va=sys.argv[1]
 L=[l[18:].split(';')[0].strip() for l in open(f'work/{va}/BRIEF.md') if re.match(r'^00000001[0-9A-F]{8}  ',l)]
 calls=[re.search(r'call 0x([0-9a-f]+)',l).group(1) for l in L if re.match(r'call 0x1',l)]
 tc=calls[0]
-# the store after the call to 0x140548ce0
+# the store after the call to 0x1404da490
 i=next(k for k,l in enumerate(L) if l.startswith('call 0x'+calls[2]))
 load,store=L[i+1],L[i+2]
 seq=L[i+1:i+5]
@@ -26,7 +26,7 @@ if t is None:
     print(va,'UNHANDLED',load,'|',store); sys.exit(1)
 import json
 r=json.load(open('build/registry.json'))['functions'].get('0x%016X'%int(tc,16))
-anyt='Any_1405A46B0'
+anyt='Any_140535D80'
 if r:
     mm=re.search(r'\((\w+) const\*\)',r['proto'])
     if mm: anyt=mm.group(1)
@@ -35,5 +35,5 @@ def ptype(a, default):
     if not e: return default
     mm=re.search(r'\((\w+)(?: const)?\*\)',e['proto'])
     return mm.group(1) if mm else default
-subprocess.run(['python3',__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'setter.py'),va,tc,off,t,anyt,calls[1],ptype(calls[1],'MetaAny_140548580'),calls[2],ptype(calls[2],'Any_140548CE0')])
+subprocess.run(['python3',__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'setter.py'),va,tc,off,t,anyt,calls[1],ptype(calls[1],'MetaAny_1404D9D30'),calls[2],ptype(calls[2],'Any_1404DA490')])
 print(va,tc,off,t,'|',load,'|',store)

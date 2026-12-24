@@ -1,7 +1,0 @@
-int sub_00000001401B7A20(void* pArg);   // 0x00000001401B7A20
-
-// 0x00000001401F6FA0
-int sub_00000001401F6FA0(void* pArg)
-{
-    return sub_00000001401B7A20(pArg) != 0;
-}

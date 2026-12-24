@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402A4D30",
+ "target": "sub_00000001402A4D30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GridValue"
+ ],
+ "functions_verified": [
+  "0x00000001402A4D30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8935a348babfee6d99609f513e4eaf8c39ef2dd55562b641709ebd227c0e8885",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 02:16:26",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

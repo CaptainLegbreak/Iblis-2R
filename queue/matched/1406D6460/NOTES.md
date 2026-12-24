@@ -1,0 +1,5 @@
+# 0x1406D6460
+
+Alloc-and-construct family member (0x30-byte object, vtable g_141662BA0). Everything matches except the null return:
+retail emits `xor ecx,ecx; mov eax,ecx`, which our non-LTCG build does not. Part of the 229-function family the
+coordinator asked lanes to pass over while the user decides; released, not skipped.

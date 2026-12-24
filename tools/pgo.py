@@ -23,7 +23,7 @@ again at its shortest form, as the compiler would. match.py tries it only after 
 only on a function that reads _tls_index or a $TSS guard, and records what it changed in the result.
 
 A switch's jump table (a static $LNnn label after the code) is data: when the initialiser moves, the table goes back
-at the next 4-byte boundary after the code, padded with 0x90, as the compiler places it (0x14083C0A0, 0x1408C72A0);
+at the next 4-byte boundary after the code, padded with 0x90, as the compiler places it (0x1407CAEE0, 0x140855DA0);
 its entries are still compared. Owner-approved, 2026-12-22.
 
 Where the plain layout still differs, match.py tries the other shapes the profile build gives the same guard, and the
@@ -240,7 +240,7 @@ def image_guards(code):
 
 def _guard_registers(insns, k, j, want, base, rel, replaced, shift, notes, start, sym_name):
     """The guard read's three scratch registers as the original has them. With the index folded, the profile build
-    allocates offset, slot and value afresh, and the unit build cannot tell which it takes (0x1407CCD80, 0x1407CC970 and
+    allocates offset, slot and value afresh, and the unit build cannot tell which it takes (0x14075BE60, 0x14075BA50 and
     tools/pgodiag.py). Only registers that hold nothing else there: each is volatile, unused by the instructions between,
     and dead afterwards."""
     def rels(i):
@@ -475,7 +475,7 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
     for k, ins in enumerate(insns):
         if ins.mnemonic != 'cmp' or k + 1 >= len(insns):
             continue
-        # the scheduler may put up to three movs between the compare and its branch (0x14053A910 loads a register there): a mov
+        # the scheduler may put up to three movs between the compare and its branch (0x1404CC070 loads a register there): a mov
         # changes no flag, and it stays where it is, so it runs on both paths with either layout
         at = k + 1
         while at < min(k + 4, len(insns) - 1) and insns[at].mnemonic == 'mov':
@@ -496,7 +496,7 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
         if T <= B or T not in by_addr:
             continue
         # `jg INIT ; jmp L ; C:` where INIT returns to C: the fall-through is only a jump, so the inverted guard takes its
-        # target (`jle L ; INIT ; C:`), as the profile build does (0x1407CCEB0)
+        # target (`jle L ; INIT ; C:`), as the profile build does (0x14075BF80)
         hop = None
         if thread and B in by_addr and (_branch(by_addr[B]) or ('',))[0] == 'jmp' and B in target \
                 and not any(t == B for t in target.values()):
@@ -824,7 +824,7 @@ def _merge_unwind(o2, fsym, notes, moved):
         if a is None or b is None:
             return False
         # UWOP_SAVE_NONVOL names its own place, so the order in which a list gives such saves doesn't matter, as long as no
-        # register is in it twice: the block at the end of the function lists them in the order it met them (0x140C62870)
+        # register is in it twice: the block at the end of the function lists them in the order it met them (0x140BE7460)
         def key(codes):
             own = [c for c in codes if c[0] in (4, 5)]
             if len({c[1] for c in own}) != len(own):
@@ -858,7 +858,7 @@ def _merge_unwind(o2, fsym, notes, moved):
 def _one_prologue(o2, fsym, notes, moved):
     """Join the root's unwind entry and the one chained to it, once nothing stands behind the saves any more. Saves made
     after an early test (shrink-wrapped) get an entry of their own only if code without them follows; here that was
-    the static's initialiser at the end of the function, and it has moved in front of them (0x14019C740). The compiler
+    the static's initialiser at the end of the function, and it has moved in front of them (0x140161410). The compiler
     then writes one entry whose prologue reaches to the last save. The joined entry is compared byte for byte, offsets
     included, like any other."""
     sec = o2.sections[fsym['sec'] - 1]

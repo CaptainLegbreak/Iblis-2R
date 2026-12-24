@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 Known_140067390::sub_0000000140067390: ours is 108 bytes, the original is 101 bodies not compared (no marker and not used by the target): Known_14028D240::Skill",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Known_140067390::sub_0000000140067390: ours is 108 bytes, the original is 101 bodies not compared (no marker and not used by the target): Known_14028D240::Skill"
+ }
+]

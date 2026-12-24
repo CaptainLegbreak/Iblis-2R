@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407AA6D0",
+ "target": "Object_1407A9D30::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xac9fa90c::ReadVarint32FromArray, Object_1407A9D30::has_field1, Object_1407A9D30::has_field100, Object_1407A9D30::has_field200, Object_1407A9D30::has_field300, Object_1407A9D30::has_field400, Object_1407A9D30::unknown_fields, Object_1407A9D30::field1, Object_1407A9D30::field100, Object_1407A9D30::field300, Object_1407A9D30::field400"
+ ],
+ "functions_verified": [
+  "0x00000001407AA6D0",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9ba1647a931b73624a09e6ad699bdf5b15c560e86d7c7b854e520a874d666c72",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:14:16",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:06:52Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

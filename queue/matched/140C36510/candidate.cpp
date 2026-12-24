@@ -1,0 +1,36 @@
+// Scalar deleting destructor: sets the vtable, runs the base destructor, then frees the object when asked (sized when flag 4 is set).
+
+class Heap_140C36510
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Free(void* pMemory);
+};
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+extern void* g_00000001416A6DC0[];   // 0x00000001416A6DC0
+
+struct Widget_1405FEA90
+{
+    ~Widget_1405FEA90();   // 0x00000001405FEA90
+};
+void sub_0000000140063C80(void* pMemory, unsigned long long nSize);   // 0x0000000140063C80
+// iblis: differs the stub definition takes no parameters; this caller passes the object and its size
+
+// 0x0000000140C36510
+void* sub_0000000140C36510(void* pObject, unsigned int nFlags)
+{
+    *(void***)pObject = g_00000001416A6DC0;
+    ((Widget_1405FEA90*)((char*)pObject))->~Widget_1405FEA90();
+    if (nFlags & 1)
+    {
+        if (!(nFlags & 4))
+            ((Heap_140C36510*)((char*)&g_0000000141998D18))->Free(pObject);
+        else
+            sub_0000000140063C80(pObject, 0x180);
+    }
+    return pObject;
+}

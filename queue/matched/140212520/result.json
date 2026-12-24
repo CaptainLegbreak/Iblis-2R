@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140212520",
+ "target": "DATATBLS_GetActFromLevel",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140212520"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "28e96558da3ec07434c19838b9e27c2e879791e28424b2086151592ea493a2f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:17:09",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ij91",
+   "contributor": "Codex",
+   "claimed": "2026-12-13 12:05:07",
+   "released": "2026-12-13 16:58:49",
+   "reason": "Reverse scan of the act table reproduced the control flow. After dropped-argument handling, ten bytes differ starting in loop alignment at +0x33.",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "DATATBLS_GetActFromLevel: ours is 141 bytes, the original is 134",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:39:07",
+   "released": "2026-12-18 22:40:38",
+   "reason": "Sourceidentity nowproven viaexact34DF00+primaryDrlg1118; twofreshowner safeuintindex/guardeddo-loop probes reproduce134normalized10NOP-encoding bytes vsnative4+9NOP at+33. No honest source fix/check/padding bypass; actualEQUALnotachieved.",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_0000000140212520: ours is 141 bytes, the original is 134"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35"
+}

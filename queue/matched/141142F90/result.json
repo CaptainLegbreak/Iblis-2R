@@ -1,48 +1,40 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141142F90",
- "target": "sub_0000000141142F90",
- "problems": [],
+ "target": "Message_141142F90::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141142F90::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
  "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001406ACF80",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
   "0x0000000141142F90"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "fa54dcf28f9cc36f185d2b6a989db94b780968a8610a5e17396a4038ac68cff4",
+ "source_sha256": "43d0c66ece8664abbe9d54a29931cf59dab6c6db17712a39af9de2f73729f92d",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 08:37:03",
+ "time": "2026-12-16 15:30:40",
  "contributor": "claude",
- "chat": "2r-qssz",
+ "chat": "2r-m3s3",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-14 03:54:21",
-   "released": "2026-12-14 03:57:12",
-   "reason": "one hoisted vbtable reload (scheduling); virtual-base ctor written by hand",
-   "compiles": 15,
-   "distance": 14,
-   "last_problem": "sub_0000000141142F90: 14 byte(s) differ, first at +0x28: ours 48 8b 03 44 89 81 88 00 / original 44 89 81 88 00 00 00 48",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 10:12:52",
+ "verified": "2026-12-15 23:21:45",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
+   "verified": "2026-12-23T21:33:31Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

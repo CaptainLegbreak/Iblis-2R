@@ -1,0 +1,3 @@
+struct Point{unsigned short x,y;};
+// 0x00000001402B56F0
+int sub_00000001402B56F0(Point previous,Point*out,const Point*input,int count,bool keepFirst){if(count<2){if(count==1){*out=*input;return 1;}return 0;}int start=0;if(keepFirst){*out=*input;start=1;previous=*input;}int result=start;Point*write=out+start;int i=start;const int last=count-1;int processed=start;int dx=int(input[i].x)-previous.x,dy=int(input[i].y)-previous.y;int skipped=0;for(;i<last;++i){int nx=int(input[i+1].x)-input[i].x,ny=int(input[i+1].y)-input[i].y;if(nx==dx&&ny==dy)++skipped;else if(skipped>0||dx==nx||dy==ny){*write++=input[i];++result;skipped=0;}else{skipped=1;nx=-2;}dx=nx;dy=ny;++processed;}if(processed<count)out[result++]=input[processed];return result;}

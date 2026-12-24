@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud-l2",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 data ??_7RegionTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::RegionTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50 bodie",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7RegionTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::RegionTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50 bodie"
+ }
+]

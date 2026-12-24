@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140536180",
+ "target": "sub_0000000140536180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140536180::TypeInfo_140536180, TypeInfo_140536180::TypeInfo_140536180, TypeInfo_140536180::operator==, GetTypeInfo_140536180, Any_140536180::Type, Any_140536180::Data, FindBase_140536180"
+ ],
+ "functions_verified": [
+  "0x0000000140536180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e8a0cdea59e1725d8735ed234c066502073d624d91681b32dacdb2bb1a0082d9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:11:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 22:02:40",
+   "released": "2026-12-19 22:09:19",
+   "reason": "cast family member, 2 bytes short like 0x1405CA640; best.cpp and notes kept",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000140536180: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:20:07"
+}

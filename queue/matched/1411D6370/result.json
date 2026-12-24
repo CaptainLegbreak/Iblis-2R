@@ -7,26 +7,50 @@
   "0x00000001411D6370"
  ],
  "restored": [],
+ "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "a4efcd642f260d50720918fa2f645278089ea85d34a75468ba570e85ed1182a1",
+ "source_sha256": "de969e911a3c9a4fc380700aabefda5d7bae5a53e61d932828d833d0bbdb86b8",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:39:11",
- "contributor": "claude",
+ "time": "2026-12-13 16:18:01",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:44:10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verified": "2026-12-13 16:40:46",
  "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:37:57Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  },
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:09:24Z",
+   "verified": "2026-12-22T13:02:07Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"
    ],
-   "replaced": "previous1.cpp"
+   "replaced": "previous2.cpp"
   }
  ]
 }

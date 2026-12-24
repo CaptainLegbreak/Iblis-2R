@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411E7290",
- "target": "Message_1411E7290::Clear",
+ "target": "sub_00000001411E7290",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtoString_1413B9650::Clear, UnknownFieldSet_1411E7290::ClearFallback, UnknownFieldSet_1411E7290::Clear, Child_1411E7290::HasBit, Child_1411E7290::Clear, Message_1411E7290::HasBit"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
   "0x00000001411E7290"
@@ -11,21 +11,20 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "6f2c8fced5a77b4e5bcee64613ae25eccb81da8b6640548b05849dedd7410adc",
+ "source_sha256": "bead7ed7f652102b0cab35cdf2e7d39d7c7923eefc837963b476edc195007530",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 18:05:32",
+ "time": "2026-12-13 23:55:58",
  "contributor": "claude",
- "chat": "2r-iale",
+ "chat": "2r-bulk1",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-m2c2",
+   "chat": null,
    "contributor": "claude",
    "claimed": "",
-   "released": "2026-12-15 23:21:45",
+   "released": "2026-12-13 00:44:10",
    "compiles": 1,
    "distance": null,
    "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
@@ -33,5 +32,37 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-20 21:09:06"
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:40Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:01:59Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
 }

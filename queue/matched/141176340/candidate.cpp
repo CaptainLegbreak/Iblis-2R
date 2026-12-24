@@ -1,39 +1,35 @@
-// bgs::protocol::account::v1::GameAccountHandle::SerializeWithCachedSizesToArray, as protoc wrote it in account_types.pb.cc
+// bgs::protocol::channel::v2::membership::UnsubscribeRequest::~UnsubscribeRequest, as protoc wrote it in channel_membership_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_WRITER __forceinline
-#define IBLIS_KEPT_Fixed32
-#define IBLIS_KEPT_UInt32
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/account_types.pb.h"
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
-#include "bgs/low/pb/client/account_types.ltcg.h"
 
-// 0x0000000141176340
-::google::protobuf::uint8* bgs::protocol::account::v1::GameAccountHandle::SerializeWithCachedSizesToArray(
-    ::google::protobuf::uint8* target) const {
-  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.GameAccountHandle)
-  // required fixed32 id = 1;
-  if (has_id()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteFixed32ToArray(1, this->id(), target);
-  }
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+namespace membership {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static UnsubscribeRequest* UnsubscribeRequest_default_instance_;   // 0x0000000141D20BD0
+}  // namespace membership
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-  // required fixed32 program = 2;
-  if (has_program()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteFixed32ToArray(2, this->program(), target);
+IBLIS_SHDTOR void bgs::protocol::channel::v2::membership::UnsubscribeRequest::SharedDtor() {
+  if (this != UnsubscribeRequest_default_instance_) {
+    delete agent_id_;
   }
-
-  // required uint32 region = 3;
-  if (has_region()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(3, this->region(), target);
-  }
-
-  if (!unknown_fields().empty()) {
-    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
-        unknown_fields(), target);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.GameAccountHandle)
-  return target;
 }
+
+IBLIS_DTOR bgs::protocol::channel::v2::membership::UnsubscribeRequest::~UnsubscribeRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.membership.UnsubscribeRequest)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::channel::v2::membership::UnsubscribeRequest::UnsubscribeRequest() {}
+
+// 0x0000000141176340 thunk vdtor:bgs::protocol::channel::v2::membership::UnsubscribeRequest

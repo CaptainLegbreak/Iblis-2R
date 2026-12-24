@@ -1,11 +1,11 @@
-HOOK='''typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
+HOOK='''typedef void (*Free_00000001405A5060)(void* pMemory, int nFlags);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nFlags);   // 0x0000000140771F10
 // iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
 
-typedef void* (*Realloc_0000000141041C90)(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);
-extern Realloc_0000000141041C90 g_0000000141DE7260;   // 0x0000000141DE7260
-void* sub_00000001407E2E00(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x00000001407E2E00
+typedef void* (*Realloc_0000000140FBD9C0)(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);
+extern Realloc_0000000140FBD9C0 g_0000000141CF8050;   // 0x0000000141CF8050
+void* sub_0000000140771CE0(void* pMemory, unsigned long long nSize, unsigned long long nAlign, int nFlags);   // 0x0000000140771CE0
 
 inline void* Reallocate(void* pMemory, unsigned long long nSize)
 {
@@ -13,20 +13,20 @@ inline void* Reallocate(void* pMemory, unsigned long long nSize)
     {
         if (pMemory)
         {
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(pMemory, (int)nSize);
+            if (g_0000000141CF8068)
+                g_0000000141CF8068(pMemory, (int)nSize);
             else
-                sub_00000001407E3030(pMemory, (int)nSize);
+                sub_0000000140771F10(pMemory, (int)nSize);
         }
         return nullptr;
     }
-    if (g_0000000141DE7260)
-        return g_0000000141DE7260(pMemory, nSize, 8, 0);
-    return sub_00000001407E2E00(pMemory, nSize, 8, 0);
+    if (g_0000000141CF8050)
+        return g_0000000141CF8050(pMemory, nSize, 8, 0);
+    return sub_0000000140771CE0(pMemory, nSize, 8, 0);
 }
 
 '''
-NONE='extern int g_0000000141D38140;   // 0x0000000141D38140\n\n'
+NONE='extern int g_0000000141C48F60;   // 0x0000000141C48F60\n\n'
 LOCK='''typedef struct _RTL_CRITICAL_SECTION
 {
     void* DebugInfo;
@@ -91,12 +91,12 @@ struct %s
             %s
         return nIndex;
     }
-'''%(value,'' if inside else n[4:],n if inside else '',grow.replace('NO','g_0000000141D38140'),'nIndex + 1' if inside else 'nNewSize',new)
+'''%(value,'' if inside else n[4:],n if inside else '',grow.replace('NO','g_0000000141C48F60'),'nIndex + 1' if inside else 'nNewSize',new)
     if inside=='g':
         i=o.index('        if (nIndex >= nCapacity)\n        {'); j=o.index('        nSize = nIndex + 1;')
         o=o[:i]+'''        unsigned int nNewSize = nIndex + 1;
         if (nIndex >= nCapacity && !Grow(nNewSize))
-            return g_0000000141D38140;
+            return g_0000000141C48F60;
         nSize = nNewSize;
 '''+o[j+len('        nSize = nIndex + 1;\n'):]
         o=o.replace('''

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Closure_140339DF0::operator(): ours is 932 bytes, the original is 912 with 2 LTCG dropped-argument setup(s) removed: Closure_140339DF0::operator(): ours is 916 ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Closure_140339DF0::operator(): ours is 932 bytes, the original is 912 with 2 LTCG dropped-argument setup(s) removed: Closure_140339DF0::operator(): ours is 916 "
+ }
+]

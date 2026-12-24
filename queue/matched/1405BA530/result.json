@@ -2,7 +2,9 @@
  "status": "MATCHED",
  "va": "0x00000001405BA530",
  "target": "sub_00000001405BA530",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_1405BA530::StringView_1405BA530, TypeInfo_1405BA530::TypeInfo_1405BA530, GetTypeInfo_1405BA530, Object_1405BA530::Object_1405BA530"
+ ],
  "functions_verified": [
   "0x00000001405BA530"
  ],
@@ -10,29 +12,17 @@
  "ltcg": [],
  "pgo": [
   "folded _tls_index to 0 at +0xd",
-  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
  ],
  "imports": {},
- "source_sha256": "03b5b99ab5e215948acfb1c6eb20d5fab524ce620aaa77a71425091eb77d114b",
+ "source_sha256": "ee01aab33c1fa371e4f456e14747a6183aa76ec7f4aed362135d2ea498371366",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 09:24:50",
- "contributor": "claude-cloud",
- "chat": "2r-t1d5",
+ "time": "2026-12-19 21:54:34",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-6yyw",
-   "contributor": "claude",
-   "claimed": "2026-12-13 07:47:34",
-   "released": "2026-12-13 07:47:46",
-   "reason": "type-id magic static: the original's thread-local slot index is folded to 0 by link-time code generation and the init epoch is read section-relative; ours loads the slot index",
-   "compiles": 1,
-   "distance": 1009,
-   "last_problem": "sub_00000001405BA530: ours is 105 bytes, the original is 96",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 10:40:38"
+ "verified": "2026-12-19 22:12:15"
 }

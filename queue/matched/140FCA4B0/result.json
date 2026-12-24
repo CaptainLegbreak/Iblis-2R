@@ -1,34 +1,42 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140FCA4B0",
- "target": "sub_0000000140FCA4B0",
- "problems": [],
+ "target": "Transform_140FCA4B0::SetAngles",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Snap_140FCA4B0"
+ ],
  "functions_verified": [
+  "0x00000001400AFBD0",
   "0x0000000140FCA4B0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "2516f5f7b6eb8b3d482a18b59b3f3eec35beece6ae1d1b96158b17a27ced3a02",
+ "source_sha256": "fa5b64f651bc98ae884ebd07c1bda8d3d13cdc3a399a26c3281cfc46c2000bf0",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 07:24:18",
- "contributor": "claude",
- "chat": "2r-whbo",
+ "opt": null,
+ "time": "2026-12-22 17:26:04",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-13 08:31:39",
- "reworks": [
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:49:41Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 04:14:53Z",
+   "released": "2026-12-22 04:33:05Z",
+   "reason": "snap near-zero Euler angles, degrees to radians, to quaternion, update: everything matches with 0x1400AFBD0 (fabs) put in the unit noinline (the image keeps rcx/rdx/xmm2-4 across it, LTCG), Snap as (abs >= 1e-8 ? f : 0) for X/Y and the if-form for Z. Left (3 bytes): the radians vector and the quaternion temp have swapped stack slots (image: vector at rsp+0x30, quaternion at +0x20). Tried declaration order, alignment, padded vector, helpers, by-value returns",
+   "compiles": 12,
+   "distance": 3,
+   "last_problem": "Transform_140FCA4B0::SetAngles: 3 byte(s) differ, first at +0x78: ours 20 e8 00 00 00 00 48 8d / original 30 e8 b2 d9 f9 ff 48 8d",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:17:25"
 }

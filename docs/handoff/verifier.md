@@ -57,14 +57,14 @@ Review every change before you use it. In the lanes' arrangement the coordinator
 Reviewed this morning:
 - The three merges 4a2f48c621, cbc651ea2e and 675f4340ec are line for line the reviewed commits 2552f8b42e, 0b6fbe3ef1 and 85b1901f49. All five test files pass on main.
 - c7adaba471: I traced all 189 functions in the image with separate code (scripts/newfn.py, newfn2.py). Every end agrees, nothing overlaps.
-- The seven records that a late submit had replaced (0x14006BA70, 0x140111770, 0x140188B50, 0x140188D20, 0x140188EF0, 0x1400ADE30, 0x1400AE000) are judged again and carry the stamp.
+- The seven records that a late submit had replaced (0x140066250, 0x1400F23C0, 0x140154440, 0x140154610, 0x1401547E0, 0x14009D0B0, 0x14009D280) are judged again and carry the stamp.
 - **d1b6ec213f (branch lane24-stackargs-names): pass, not merged, it waits for the user.** Test source only: stackargs_test fails on main in case 9 and passes with it.
 - **88285ec116 (branch lane24-tls-exe, `// iblis: tls:exe` = /GA for one unit): pass, not merged when this was written.**
   71,562 sources in the queue and the tests get the same switches as before. tls_test passes, and the consistency check compiles with the line's switch. I changed 40 random
-  bytes of 0x140132DA0 in the image, and every one was refused. With the line added, 1,341 of 1,357 recorded functions with a guard give the same bytes and 16 don't. Lane 14's 12
-  and lane 24's 16 are both right: 12 stop matching (0x14053B590, 0x140552310, 0x1405527D0, 0x140552BD0, 0x14058C790, 0x14058EA00, 0x140591AE0, 0x140591D10, 0x1406707C0,
-  0x14086E560, 0x14086FB00, 0x140870000), and four are DIFF without the line too (one static at two addresses, section 5). None of the 1,357 has the line, so none changes.
-  It frees 0x140132DA0, 0x1400E3490 and 0x140B30E20, all equal with it. One gap: only the author's logged run checks that the line is needed. verify.py doesn't.
+  bytes of 0x140111680 in the image, and every one was refused. With the line added, 1,341 of 1,357 recorded functions with a guard give the same bytes and 16 don't. Lane 14's 12
+  and lane 24's 16 are both right: 12 stop matching (0x1404CCCF0, 0x1404E3A60, 0x1404E3F20, 0x1404E4320, 0x14051DDC0, 0x140520030, 0x140523150, 0x140523380, 0x140600F10,
+  0x14086E560, 0x14086FB00, 0x1407FEDC0), and four are DIFF without the line too (one static at two addresses, section 5). None of the 1,357 has the line, so none changes.
+  It frees 0x140111680, 0x1400CBE80 and 0x140AB6E60, all equal with it. One gap: only the author's logged run checks that the line is needed. verify.py doesn't.
 
 ## 5. Standards
 A match counts when the plain unit build equals the image byte for byte, after the accepted passes only, and the source agrees with the verified tree.
@@ -74,8 +74,8 @@ A match counts when the plain unit build equals the image byte for byte, after t
 - A volatile write that never runs: back, also in a copied-in callee.
 - `x = x;`: back.
 - `__restrict` without evidence that the original had it: not recorded. A proof from all call sites isn't enough: the coordinator allowed that at 09:23 UTC and
-  withdrew it at 09:43, after 6990873224. A copied-in callee that has it counts too. 0x14061D580 was a one-off, because it only repeats a recorded declaration.
-- A volatile member or cast that only settles the order of stores: back (0x1405AD0C0, 0x1410F1760). My loop missed that form until 09:43. verify_safe_hold.py now
+  withdrew it at 09:43, after 6990873224. A copied-in callee that has it counts too. 0x1405ADC20 was a one-off, because it only repeats a recorded declaration.
+- A volatile member or cast that only settles the order of stores: back (0x14053E790, 0x14106D480). My loop missed that form until 09:43. verify_safe_hold.py now
   stops at every volatile that no `_Interlocked*` in the unit works on, reference counts aside.
 - Uninitialised, unused or unreachable code (the /W4 warnings in verify_safe_hold.py): back.
 - Library, protected and missing code: held, never a target. PopcornFX, FreeType, EnTT, RapidJSON, jsoncpp, libtommath and stb_image are targets.
@@ -92,13 +92,13 @@ A match counts when the plain unit build equals the image byte for byte, after t
 - A hand-written static guard where a real `static` isn't equal. Its destructor is only named by address, so it has to say so.
 - No rule on block order: a difference there is a difference.
 
-**Recorded with a known fault, they stay:** 0x140079D20, 0x14016A2B0, 0x140655FD0, 0x140656060 (one static at two addresses, so match.py calls them DIFF today),
-0x140172B80 and 0x14036BAF0 (self-store), and about 1,370 with a barrier or a volatile access from before the ruling.
+**Recorded with a known fault, they stay:** 0x14006EFD0, 0x14013BFC0, 0x1405E66A0, 0x1405E6730 (one static at two addresses, so match.py calls them DIFF today),
+0x140143DA0 and 0x140320700 (self-store), and about 1,370 with a barrier or a volatile access from before the ruling.
 
 **Proven locked writes:** +0x50819C (0x140C38AA5, 0x140C37D25, 0x140C387FF). +0x08 of the shared text (0x14061D0F3, 0x14061D107). +0xC8 of the job
-(0x14090DB3A, 0x14090DBB8). The last one covers 0x140906270 (recorded 00:04 UTC) and 0x1409061D0: 0x140919890 clears the same scene and, at 0x140919996,
-hands its +0x20 to 0x14090D6F0, the release that 0x14090DB20 uses on its job. So it's the same type.
-+0x2A of the thread pool's job (0x1407C173E, xchg in 0x1407C1620). It covers 0x140D44A00, whose source has to name the address.
+(0x14090DB3A, 0x14090DBB8). The last one covers 0x140894C60 (recorded 00:04 UTC) and 0x140894BC0: 0x1408A8280 clears the same scene and, at 0x140919996,
+hands its +0x20 to 0x14089C0D0, the release that 0x14089C500 uses on its job. So it's the same type.
++0x2A of the thread pool's job (0x1407C173E, xchg in 0x140750DD0). It covers 0x140CC15A0, whose source has to name the address.
 
 ## 6. Unused arguments (build/ltcg_dropped_args.json)
 The table isn't guarded. Read each commit to it. The user gave a standing yes: the verifier checks, lane 17 or its successor adds.
@@ -109,25 +109,25 @@ approved_args.json has what I passed (430 callees, 479 arguments), counted from 
 4. The callee's recorded definition must declare it (`this` is 0). Without a definition it can pass, and the definition must declare it later.
 5. `python3 -I approve.py 0xVA:index` notes the pass. A table entry without one holds its matches.
 
-- **Passed today and in the table:** 0x140F02E80 argument 2, 0x140806D20 arguments 4 and 5, 0x1400ACF00 argument 0, 0x140905E20 argument 0, 0x140C2B320 argument 0.
-- **Passed, for lane 26 to add:** 0x14044E510 argument 3 (three call sites: 0x1403A9D87, 0x14044ED40, 0x14045CFA8).
-- **Passed after another chat used it:** 0x140CAF2E0 argument 0 (one call site, 0x140CAEC12). Not in the reviewed table when this was written.
-- **Failed, in the table all the same:** 0x14039C240 argument 0 and 0x14041EFA0 argument 4. Matches on them are held (0x14041CF60).
-- **Failed:** 0x14101A300 a4, 0x14032CE10 a6, 0x14016F3F0 a0, 0x1405C0740 a0, 0x1406D3570 a3, 0x14044CA20 a7, and those in refused_args.json.
-- **Exceptions that stay:** 0x140365260 index 4, 0x140A6C870 index 1.
+- **Passed today and in the table:** 0x140E7EB50 argument 2, 0x140795C00 arguments 4 and 5, 0x14009C180 argument 0, 0x140894810 argument 0, 0x140BB0430 argument 0.
+- **Passed, for lane 26 to add:** 0x140402F00 argument 3 (three call sites: 0x1403A9D87, 0x14044ED40, 0x14045CFA8).
+- **Passed after another chat used it:** 0x140C32DE0 argument 0 (one call site, 0x140CAEC12). Not in the reviewed table when this was written.
+- **Failed, in the table all the same:** 0x140350D20 argument 0 and 0x1403C69D0 argument 4. Matches on them are held (0x1403C4970).
+- **Failed:** 0x140F96030 a4, 0x1402E3B40 a6, 0x140140CC0 a0, 0x140551CD0 a0, 0x1406637F0 a3, 0x140401410 a7, and those in refused_args.json.
+- **Exceptions that stay:** 0x140319DF0 index 4, 0x1409F2B60 index 1.
 - **Without a recorded definition:** 141 callees, in nodef.json. When one is submitted, check that it declares the argument.
 
 ## 7. What is held now, and why
-- **Four font functions wait in the queue and should go back to chat 2r-l21a:** 0x1409F7CF0, 0x140A0FD40, 0x1409F84C0, 0x1409F8310. Each carries a copied-in helper with
+- **Four font functions wait in the queue and should go back to chat 2r-l21a:** 0x1409850E0, 0x14099D130, 0x1409858B0, 0x140985700. Each carries a copied-in helper with
   `__restrict`. The bytes are equal. Lane 21 knows and won't send them in that form again. The stopped loop didn't send them back.
 - **Not restored:** the eight functions that 6990873224 reopened.
 - **SkillLevel.h is allowed** as the header stands, blob b56f48775236: its one volatile read and no other. The user said so (08:59:10 UTC Dec 23).
-- **0x141287E90:** never, as long as it has the barrier. **0x1410FA190, 0x1410EF090, 0x1410F8230:** only after 0x140C0FD50 is recorded.
-- **0x14117F6F0** needs a matcher change that nobody has built. **0x14026CD40, 0x1400E8E20:** `__restrict`.
-- **Sent back today, with a note each:** 0x14010FD50, 0x14045AF00 (the label beside the barrier has to name the second read: 0x14010FDF1, 0x14045AFDB), 0x14045B2A0 (equal
-  without its barrier), 0x14039E800 (two volatile reads of its own), 0x140B33F10, 0x14132A1B0, 0x140D44A00.
-- **Library code, sent back:** 0x140E2D270, 0x1411339F0, 0x14116A1E0, 0x141466E80, 0x14149ABD0, 0x14153D030. Lane 25 checked the marks, and all six are right.
-- **Recorded with a volatile read written by hand:** 0x1410BE640, 0x1410BE7B0, 0x1410C0AA0 (`IsUnique()`, all in 2286795fc5). Not judged by the stopped loop. Yours to decide.
+- **0x141203340:** never, as long as it has the barrier. **0x141075DF0, 0x14106ADB0, 0x141073E90:** only after 0x140B95090 is recorded.
+- **0x1410FB1D0** needs a matcher change that nobody has built. **0x140225E40, 0x1400D1920:** `__restrict`.
+- **Sent back today, with a note each:** 0x1400F09A0, 0x14040F700 (the label beside the barrier has to name the second read: 0x14010FDF1, 0x14045AFDB), 0x14040FAC0 (equal
+  without its barrier), 0x1403532C0 (two volatile reads of its own), 0x140AB9F50, 0x1412A3C00, 0x140CC15A0.
+- **Library code, sent back:** 0x140DA8FA0, 0x1410AF3B0, 0x1410E5D30, 0x1413D8840, 0x14140C5A0, 0x1414AE9F0. Lane 25 checked the marks, and all six are right.
+- **Recorded with a volatile read written by hand:** 0x14103A370, 0x14103A4E0, 0x14103C7D0 (`IsUnique()`, all in 2286795fc5). Not judged by the stopped loop. Yours to decide.
 - Never targets: 0x140022A50 to 0x1400241DC and the 106 open functions below (libvpx assembly).
 
 ## 8. Open for the verifier

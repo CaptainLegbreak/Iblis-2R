@@ -1,0 +1,79 @@
+// std::vector<T>::emplace_back with the game's allocator, its growth inlined.
+// iblis: std:c++17
+#define _HAS_EXCEPTIONS 0
+#include <vector>
+
+// The game's allocator object: Allocate is its second function, Free its fifth.
+struct Registry_14066C7B0
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+Registry_14066C7B0* sub_000000014066C7B0();   // 0x000000014066C7B0
+
+struct Element_140686760
+{
+    float a[11];
+    Element_140686760() {} Element_140686760(const Element_140686760&) = default;
+};
+
+struct Element_140686760;
+struct Vector_140686760
+{
+    void ChangeArray(Element_140686760*, unsigned long long, unsigned long long);   // 0x0000000140686760
+};
+// The standard allocator with the game's memory behind it.
+template <>
+class std::allocator<Element_140686760>
+{
+public:
+    typedef Element_140686760 value_type;
+    allocator() {}
+    Element_140686760* allocate(size_t n) { return static_cast<Element_140686760*>(sub_000000014066C7B0()->Allocate(n * sizeof(Element_140686760), alignof(Element_140686760))); }
+    void deallocate(Element_140686760* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
+    size_t max_size() const { return 0xFFFFFFFF; }
+    bool operator==(const allocator&) const { return true; }
+    bool operator!=(const allocator&) const { return false; }
+};
+template<> __forceinline Element_140686760* std::vector<Element_140686760>::_Umove(Element_140686760* pFirst, Element_140686760* pLast, Element_140686760* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
+template<> __forceinline void std::vector<Element_140686760>::_Umove_if_noexcept(Element_140686760* pFirst, Element_140686760* pLast, Element_140686760* pTo) 
+{
+    std::_Uninitialized_backout_al<std::allocator<Element_140686760>> tBackout{pTo, _Getal()};
+    for (; pFirst != pLast; ++pFirst)
+        tBackout._Emplace_back(*pFirst);
+    tBackout._Release();
+}
+template<> __forceinline void std::vector<Element_140686760>::_Change_array(Element_140686760* const pNew, const size_t nSize, const size_t nCapacity) { ((Vector_140686760*)this)->ChangeArray((Element_140686760*)pNew, nSize, nCapacity); }
+template<> [[noreturn]] void std::vector<Element_140686760>::_Xlength();   // 0x0000000140177220
+// iblis: differs the standard library's own name for it
+
+// The growth is inlined in the original; the compiler's own choice here is a call.
+template<> template<> __forceinline Element_140686760* std::vector<Element_140686760>::_Emplace_reallocate<const Element_140686760&>(Element_140686760* const pWhere, const Element_140686760& tValue)
+{
+    Element_140686760*& pFirst = _Mypair._Myval2._Myfirst;
+    Element_140686760*& pLast = _Mypair._Myval2._Mylast;
+    const size_t nWhere = static_cast<size_t>(pWhere - pFirst);
+    const size_t nOldSize = static_cast<size_t>(pLast - pFirst);
+    if (nOldSize == max_size())
+        _Xlength();
+    const size_t nNewSize = nOldSize + 1;
+    const size_t nNewCapacity = _Calculate_growth(nNewSize);
+    Element_140686760* const pNew = _Getal().allocate(nNewCapacity);
+    std::allocator_traits<std::allocator<Element_140686760>>::construct(_Getal(), pNew + nWhere, std::forward<const Element_140686760&>(tValue));
+    if (pWhere == pLast)
+        _Umove_if_noexcept(pFirst, pLast, pNew);
+    else
+    {
+        _Umove(pFirst, pWhere, pNew);
+        _Umove(pWhere, pLast, pNew + nWhere + 1);
+    }
+    _Change_array(pNew, nNewSize, nNewCapacity);
+    return pNew + nWhere;
+}
+
+template decltype(auto)
+// 0x0000000140689BE0
+std::vector<Element_140686760>::emplace_back<const Element_140686760&>(const Element_140686760& tValue);

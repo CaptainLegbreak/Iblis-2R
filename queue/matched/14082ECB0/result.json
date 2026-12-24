@@ -3,7 +3,7 @@
  "va": "0x000000014082ECB0",
  "target": "sub_000000014082ECB0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, BasicAny_14082ECB0::BasicAny_14082ECB0, BasicAny_14082ECB0::BasicAny_14082ECB0, BasicAny_14082ECB0::BasicAny_14082ECB0, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::MetaAny_140548580, MetaAny_140548580::~MetaAny_140548580, Swap_140548580, Swap_140548580, MetaHandle_14082ECB0::~MetaHandle_14082ECB0"
+  "bodies not compared (no marker and not used by the target): operator new, BasicAny_14082ECB0::BasicAny_14082ECB0, BasicAny_14082ECB0::BasicAny_14082ECB0, BasicAny_14082ECB0::BasicAny_14082ECB0, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_14082ECB0::~MetaHandle_14082ECB0"
  ],
  "functions_verified": [
   "0x000000014082ECB0"
@@ -13,14 +13,14 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "6d22ad2fb200974c3a1af8966a463a54990d78e3f0d28687dbdb3c93a9b37fc3",
+ "source_sha256": "c180ca2227cc546e1564b92fe4dd15aea4d1467297712e461536686fe60c6c06",
  "cl": "19.28.29924",
  "std": "c++17",
- "time": "2026-12-21 05:27:32",
+ "time": "2026-12-21 04:30:19",
  "contributor": "claude",
  "chat": "2r-6yyw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 21:39:01"
+ "verified": "2026-12-20 21:23:35"
 }

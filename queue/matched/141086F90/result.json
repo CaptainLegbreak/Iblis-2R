@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141086F90",
+ "target": "Service_141086F90::sub_0000000141086F90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_141086F90::Lock_141086F90, Lock_141086F90::~Lock_141086F90, MemberId_141086F90::operator==, Member_141086F90::HasId, Member_141086F90::GetId, Members_141086F90::begin, Members_141086F90::end, Object_141086F90::GetChannel, Object_141086F90::HasMember, Object_141086F90::GetMember, Channel_141086F90::FindMember, Channel_141086F90::Notify, Channel_141086F90::AddRef, Channel_141086F90::Release, Pointer_141086F90::Pointer_141086F90, Pointer_141086F90::Pointer_141086F90, Pointer_141086F90::~Pointer_141086F90, Service_141086F90::Find"
+ ],
+ "functions_verified": [
+  "0x0000000141086F90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d49909208c0d8bf2d8c4153646b0bc58c48bc9965565259144e57542eefaa8aa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:20:12",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23"
+}

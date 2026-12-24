@@ -1,11 +1,14 @@
-struct Setting_00000001400A4060;
-Setting_00000001400A4060* sub_0000000140171030();   // 0x0000000140171030
-int sub_0000000140823E40(void* pObject);   // 0x0000000140823E40
-extern int g_0000000141E28F1C;   // 0x0000000141E28F1C
+// Written by port/gen2.py from the disassembly.
 
-// Stands for the compiler's dynamic initializer (??__E) of the global.
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141528340();   // 0x0000000141528340
+extern String_1400357E0 g_0000000141999590;   // 0x0000000141999590
+
 // 0x00000001400389F0
 void sub_00000001400389F0()
 {
-	g_0000000141E28F1C = sub_0000000140823E40(((void*)sub_0000000140171030())) / 10;
+    sub_000000014005CDB0(&g_0000000141999590, "Trade", 5);
+    atexit(sub_0000000141528340);
 }

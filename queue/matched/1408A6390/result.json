@@ -1,26 +1,51 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408A6390",
- "target": "sub_00000001408A6390",
+ "target": "Vector_1408A6390::Add",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_1408A6390::~MetaHandle_1408A6390"
+  "bodies not compared (no marker and not used by the target): operator new, Slots_1408A6390::Slots_1408A6390, Slots_1408A6390::Slots_1408A6390, Item_1408A6390::Item_1408A6390, Item_1408A6390::Item_1408A6390, Vector_1408A6390::Allocate, Vector_1408A6390::MoveRange, Vector_1408A6390::Reserve"
  ],
  "functions_verified": [
   "0x00000001408A6390"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "2eab098dc7e8ade29bf5d52d2b70d2cfb37e9b9c28301942e49f44748b6d04eb",
+ "source_sha256": "5e4266c4345da9f2e832785c3b60cd6fb88e10b8d3c950590afa3d268e9c671c",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++17",
- "time": "2026-12-20 13:20:21",
+ "opt": null,
+ "time": "2026-12-22 10:03:33",
  "contributor": "claude",
- "chat": "2r-cx7a",
+ "chat": "2r-cl16",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 16:26:20"
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

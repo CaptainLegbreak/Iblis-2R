@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:37:58Z",
+  "released": "2026-12-22 18:08:09Z",
+  "reason": "Inlined 3-level constructor with a second base at +0x18: vptr pairs 0x14162FB10/0x141645A60, then 0x1416C26B8/0x1416C0F58, then 0x1416CB500/0x1416CB520, all kept in the image, with ~60 member zeroings (1.0f at 0x88, -1 at 0x58, 9 {ptr,int} pairs at 0xC0, a 16-byte pair copied from a zeroed stack temp at 0x158). Raw stores with volatile vptrs (sibling 0x140E5A020 style) let MSVC reorder and merge the member stores (0x2C/0x30 into one qword); matching it likely needs the real class hierarchy with declared virtuals so the base ctors' vptr stores and member order come out as the image has them.",
+  "compiles": 1,
+  "distance": 1022,
+  "last_problem": "sub_0000000140F2F2B0: ours is 357 bytes, the original is 379",
+  "best": true
+ }
+]

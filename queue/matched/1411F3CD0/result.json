@@ -1,43 +1,51 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411F3CD0",
- "target": "Message_1411F3CD0::MergePartialFromCodedStream",
- "problems": [
-  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_14071CA30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_14071CA30::?$Pair_14071CA30, MakePair_14071CA30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_1411A3E10"
- ],
+ "target": "sub_00000001411F3CD0",
+ "problems": [],
  "functions_verified": [
   "0x00000001411F3CD0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "71f5d8cdd8ce739d6c01625671a5709b381cd940a128a779923da7c8254ea176",
+ "source_sha256": "91c1c2902ffede9794e76c1c1d8f06c4e8c56074c8b0de97759ad6ce6b2e2f72",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 10:50:51",
- "contributor": "claude",
- "chat": "2r-c104",
+ "time": "2026-12-13 16:38:50",
+ "contributor": "claude-lane8",
+ "chat": "2r-s87y",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 12:22:16",
+ "history": [
+  {
+   "chat": null,
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-13 00:44:10",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 17:55:52",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-22T21:37:55Z",
+   "verified": "2026-12-19T22:38:01Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "real class: compiler-made deleting destructor (thunk vdtor)"
    ],
    "replaced": "previous1.cpp"
   },
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-24T00:54:13Z",
+   "verified": "2026-12-22T13:02:07Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

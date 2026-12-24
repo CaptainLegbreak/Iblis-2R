@@ -2,22 +2,33 @@
  "status": "MATCHED",
  "va": "0x00000001405CA190",
  "target": "sub_00000001405CA190",
- "problems": [
-  "bodies not compared (no marker and not used by the target): EmptySpan"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001405CA190"
  ],
  "restored": [],
  "ltcg": [],
  "imports": {},
- "source_sha256": "822d1178216f048eb1daa73551a310b89485701718ddce0ac0c511a828eb511b",
+ "source_sha256": "b95e2f76334876d679b6702c674071a73c38549c1d62d936a5ba370cab895d40",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 20:14:51",
+ "time": "2026-12-12 05:54:22",
  "contributor": "claude",
+ "chat": "2r-8hy5",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:25:57"
+ "verified": "2026-12-12 23:25:57",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:10:58Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

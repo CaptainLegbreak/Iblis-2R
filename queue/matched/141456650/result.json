@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141456650",
+ "target": "Owner_141456650::GetList",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): List_141456650::List_141456650"
+ ],
+ "functions_verified": [
+  "0x0000000141456650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "10c6980528244f54c7735564b27c571c8ac5912c6032c7a7dd71dbba8b9ef05e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 12:09:10",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47"
+}

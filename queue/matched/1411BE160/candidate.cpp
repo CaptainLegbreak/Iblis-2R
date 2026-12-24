@@ -1,45 +1,35 @@
-// bgs::protocol::session::v1::GetGameSessionInfoResponse::New, as protoc wrote it in session_service.pb.cc
+// bgs::protocol::friends::v2::client::UpdateFriendStateRequest::~UpdateFriendStateRequest, as protoc wrote it in friends_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
 #define IBLIS_LOCAL
-#include "bgs/low/pb/client/session_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace session {
-namespace v1 {
+namespace friends {
+namespace v2 {
+namespace client {
 // written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static GetGameSessionInfoResponse* GetGameSessionInfoResponse_default_instance_;   // 0x0000000141E0FAF8
-}  // namespace v1
-}  // namespace session
+static UpdateFriendStateRequest* UpdateFriendStateRequest_default_instance_;   // 0x0000000141D20E48
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
 }  // namespace protocol
 }  // namespace bgs
 
-IBLIS_SHCTOR void bgs::protocol::session::v1::GetGameSessionInfoResponse::SharedCtor() {
-  _cached_size_ = 0;
-  session_info_ = NULL;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::session::v1::GetGameSessionInfoResponse::GetGameSessionInfoResponse()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.GetGameSessionInfoResponse)
-}
-
-IBLIS_SHDTOR void bgs::protocol::session::v1::GetGameSessionInfoResponse::SharedDtor() {
-  if (this != GetGameSessionInfoResponse_default_instance_) {
-    delete session_info_;
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::UpdateFriendStateRequest::SharedDtor() {
+  if (this != UpdateFriendStateRequest_default_instance_) {
+    delete options_;
   }
 }
 
-IBLIS_DTOR bgs::protocol::session::v1::GetGameSessionInfoResponse::~GetGameSessionInfoResponse() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.GetGameSessionInfoResponse)
+IBLIS_DTOR bgs::protocol::friends::v2::client::UpdateFriendStateRequest::~UpdateFriendStateRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
   SharedDtor();
 }
 
-// 0x00000001411BE160
-bgs::protocol::session::v1::GetGameSessionInfoResponse* bgs::protocol::session::v1::GetGameSessionInfoResponse::New() const {
-  return new GetGameSessionInfoResponse;
-}
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::friends::v2::client::UpdateFriendStateRequest::UpdateFriendStateRequest() {}
+
+// 0x00000001411BE160 thunk vdtor:bgs::protocol::friends::v2::client::UpdateFriendStateRequest

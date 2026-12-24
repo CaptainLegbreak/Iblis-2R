@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407D2040",
+ "target": "Vector_1407D2040::PushBack",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::J$03::?$_Atomic_integral::fetch_add, Entry_1407D2040::Entry_1407D2040, Entry_1407D2040::Entry_1407D2040, Entry_1407D2040::~Entry_1407D2040, ??_GEntry_1407D2040@@QEAAPEAXI@Z, Vector_1407D2040::Reserve, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407D2040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "383f508fdc2d842e1a17fda2d6387a9175b1ab9f60062ed2caf6e5fe5086e8eb",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 04:31:58",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:16:53",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

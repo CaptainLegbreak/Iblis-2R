@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141454910",
+ "target": "sub_0000000141454910",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141454910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "AcquireSRWLockExclusive": "0x000000014154E9F8",
+  "ReleaseSRWLockExclusive": "0x000000014154EA00"
+ },
+ "source_sha256": "1e8a4e53f2ca0acad2c74b32cc5bbf3d1502a108b9e643b973df1eb2a24396cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:33:50",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:26:12",
+   "released": "2026-12-12 22:29:38",
+   "reason": "EQUAL with AcquireSRWLockExclusive/ReleaseSRWLockExclusive, but slots 0x14154E9F8/0x14154EA00 are unnamed (SRW likely, Exclusive vs Shared unconfirmed); candidate kept (see NOTES)",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:56:25"
+}

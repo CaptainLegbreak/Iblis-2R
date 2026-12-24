@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406367C0",
+ "target": "EnumType_1405F6E20::sub_00000001406367C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::Release, NameMap_1405F6E20::Find, NameMap_1405F6E20::End"
+ ],
+ "functions_verified": [
+  "0x00000001406367C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0d9e61451fe044f51cf1177bcbcd49486e702b40e1d8844cce708e9a5be6c7fc",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-21 14:23:02",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:15:45Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

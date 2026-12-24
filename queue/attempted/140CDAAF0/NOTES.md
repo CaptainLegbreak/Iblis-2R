@@ -1,0 +1,1 @@
+140CDAAF0 vs matched 1402A4480: both attempts DIFF. 532 vs 526 target (152 vs 148 ins). Exact diff: target is a 16-byte-element InsertGap (shl rdx,4, pointer fields at +8) that reads the output pointer first and calls CopyRange/MoveBackward; ours is the 4-byte Item InsertGap (sar rcx,2) with inline copy loops and different prologue. False type variant. Released.

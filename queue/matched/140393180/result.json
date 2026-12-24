@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140393180",
+ "target": "sub_0000000140393180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindOwner3EB720"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x0000000140393180"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ba0577c5c1791cbc5b1c22d6053f46ad1e6cbc62f19bdf42770c678021c3f0d7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 13:03:45",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

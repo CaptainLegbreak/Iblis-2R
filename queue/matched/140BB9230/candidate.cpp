@@ -1,0 +1,38 @@
+struct String_1400357E0
+{
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+};
+
+struct Record_140BB9230
+{
+	char aUnknown00[0x68];
+	int n68;                                // 0x68
+	char aUnknown6C[4];
+	char aString70[0x30];                   // 0x70
+	short nA0;                              // 0xA0
+	char aUnknownA2[6];
+	char* pBuffer;                          // 0xA8
+	unsigned long long nLength;             // 0xB0
+	char aUnknownB8[0x18];
+	int nD0;                                // 0xD0
+	char aUnknownD4[4];
+	char aStringD8[0x28];                   // 0xD8
+	short n100;                             // 0x100
+	char aUnknown102[2];
+	int n104;                               // 0x104
+};
+
+// Resets the record: both strings set to the empty text, the inline buffer emptied, the counters cleared.
+// 0x0000000140BB9230
+void sub_0000000140BB9230(Record_140BB9230* pThis)
+{
+	pThis->n68 = 0;
+	((String_1400357E0*)(pThis->aString70))->assign("", 0);
+	pThis->nA0 = 0;
+	pThis->pBuffer[0] = 0;
+	pThis->nLength = 0;
+	pThis->nD0 = 0;
+	((String_1400357E0*)(pThis->aStringD8))->assign("", 0);
+	pThis->n100 = 0;
+	pThis->n104 = 0;
+}

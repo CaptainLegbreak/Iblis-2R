@@ -1,18 +1,10 @@
-// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141719420[];   // 0x0000000141719420
+// Written by port/gen2.py from the disassembly.
 
-struct Callable
-{
-    void** pVtbl;
-    void* pCapture;
-};
+extern void* g_000000014162EBB0[];   // 0x000000014162EBB0
 
 // 0x000000014009A860
-Callable* sub_000000014009A860(const Callable* pThis, Callable* pWhere)
+void** sub_000000014009A860(void* pThis, void** pOut)
 {
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pCapture = pThis->pCapture;
-    pWhere->pVtbl = g_0000000141719420;
-    return pWhere;
+    *pOut = g_000000014162EBB0;
+    return pOut;
 }

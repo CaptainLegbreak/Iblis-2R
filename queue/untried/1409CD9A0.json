@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:36:59Z",
+  "reason": "pm_dx11 CreateRWBufferView, sibling of 0x1409CADD0; start from that function's best.cpp and NOTES.md (the same 16-byte frame hole above the description)"
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408DE280",
+ "target": "sub_00000001408DE280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Item_1408DE280::operator="
+ ],
+ "functions_verified": [
+  "0x00000001408DE280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ec3274dcbc73e5bb92b92a5c91fdad2a26476f35b85f4aa18c4380d31171b1e7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:16:30",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

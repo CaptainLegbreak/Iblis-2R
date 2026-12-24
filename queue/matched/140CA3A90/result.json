@@ -2,47 +2,21 @@
  "status": "MATCHED",
  "va": "0x0000000140CA3A90",
  "target": "sub_0000000140CA3A90",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Acquire_140CA3A90"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140CA3A90"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "6fc5576779811921497652ff0cb0ee958d6839f60ea0294a127523ad6551fc5a",
+ "source_sha256": "01262c969a0083a1ac9bca5e615d74504c3075ba373fb9f2726b07faf16403f4",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 12:13:52",
+ "time": "2026-12-13 00:11:39",
  "contributor": "claude",
- "chat": "2r-cz7q",
- "attempts": 2,
+ "chat": "2r-5d28",
+ "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 12:22:17",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:27:48Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:08:14Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verifier": "claude",
+ "verified": "2026-12-13 00:44:10"
 }

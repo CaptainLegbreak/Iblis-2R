@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C93B0",
+ "target": "Message_1406C93B0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406ACD30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, ReadVarint32SlowClean, ReadVarint32FallbackClean, ReadVarint32Clean, ReadMessage_1406C8850"
+ ],
+ "functions_verified": [
+  "0x00000001406C93B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "556e9aa00befb00503528109a1bf2cce86e1e9c7f5952ff3aa9efed552c48a09",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 10:50:08",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

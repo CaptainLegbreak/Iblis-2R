@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A3E20",
+ "target": "sub_00000001410A3E20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ByteRange_1410A3E20::Contains"
+ ],
+ "functions_verified": [
+  "0x00000001410A3E20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "568c67e93043ab4536e12fe6be4b7cac740955ac1689d9e4836a109250ccfff2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:57:00",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41"
+}

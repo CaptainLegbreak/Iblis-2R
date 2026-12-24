@@ -79,27 +79,27 @@ class SubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SubscribeRequest* New() const;   // 0x000000014121DB90
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121E380
+  SubscribeRequest* New() const;   // 0x0000000141199320
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141199B10
   void CopyFrom(const SubscribeRequest& from);
   void MergeFrom(const SubscribeRequest& from);
-  void Clear();   // 0x000000014121DC20
-  bool IsInitialized() const;   // 0x000000014121E4C0
+  void Clear();   // 0x00000001411993B0
+  bool IsInitialized() const;   // 0x0000000141199C50
 
-  int ByteSize() const;   // 0x000000014121E2A0
+  int ByteSize() const;   // 0x0000000141199A30
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121DCD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141199460
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121DF20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121E160
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411996B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411998F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121E570
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141199D00
 
   // nested types ----------------------------------------------------
 
@@ -110,7 +110,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -119,7 +119,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014109A180
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -177,7 +177,7 @@ class SubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeRequest* default_instance_;   // 0x0000000141E0FF68
+  static SubscribeRequest* default_instance_;   // 0x0000000141D20D38
 };
 // -------------------------------------------------------------------
 
@@ -208,27 +208,27 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UnsubscribeRequest* New() const;   // 0x000000014121E640
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121EBA0
+  UnsubscribeRequest* New() const;   // 0x0000000141199DD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119A330
   void CopyFrom(const UnsubscribeRequest& from);
   void MergeFrom(const UnsubscribeRequest& from);
-  void Clear();   // 0x000000014121E6B0
-  bool IsInitialized() const;   // 0x000000014121ECE0
+  void Clear();   // 0x0000000141199E40
+  bool IsInitialized() const;   // 0x000000014119A470
 
-  int ByteSize() const;   // 0x000000014121EAF0
+  int ByteSize() const;   // 0x000000014119A280
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121E750
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141199EE0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121E8C0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121EA40
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119A050
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119A1D0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121ED50
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119A4E0
 
   // nested types ----------------------------------------------------
 
@@ -239,7 +239,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -248,7 +248,7 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 2;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014111E8B0
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x000000014109A180
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -280,14 +280,14 @@ class UnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsubscribeRequest* default_instance_;   // 0x0000000141E0FF48
+  static UnsubscribeRequest* default_instance_;   // 0x0000000141D20D40
 };
 // -------------------------------------------------------------------
 
 class UpdateRequest : public ::google::protobuf::Message {
  public:
   UpdateRequest();
-  virtual ~UpdateRequest();   // 0x000000014121EDE0
+  virtual ~UpdateRequest();   // 0x000000014119A570
 
   UpdateRequest(const UpdateRequest& from);
 
@@ -311,27 +311,27 @@ class UpdateRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UpdateRequest* New() const;   // 0x000000014121EE50
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014121F580
+  UpdateRequest* New() const;   // 0x000000014119A5E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119AD10
   void CopyFrom(const UpdateRequest& from);
   void MergeFrom(const UpdateRequest& from);
-  void Clear();   // 0x000000014121EED0
-  bool IsInitialized() const;   // 0x000000014121F890
+  void Clear();   // 0x000000014119A660
+  bool IsInitialized() const;   // 0x000000014119B020
 
-  int ByteSize() const;   // 0x000000014121F4B0
+  int ByteSize() const;   // 0x000000014119AC40
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121EF80
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119A710
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121F180
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121F3B0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119A910
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119AB40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014121F930
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119B0C0
 
   // nested types ----------------------------------------------------
 
@@ -342,7 +342,7 @@ class UpdateRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -370,7 +370,7 @@ class UpdateRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 4;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x000000014121C5E0
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000141197D70
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -396,14 +396,14 @@ class UpdateRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static UpdateRequest* default_instance_;   // 0x0000000141E0FF58
+  static UpdateRequest* default_instance_;   // 0x0000000141D20D48
 };
 // -------------------------------------------------------------------
 
 class QueryRequest : public ::google::protobuf::Message {
  public:
   QueryRequest();
-  virtual ~QueryRequest();   // 0x000000014121F9C0
+  virtual ~QueryRequest();   // 0x000000014119B150
 
   QueryRequest(const QueryRequest& from);
 
@@ -427,27 +427,27 @@ class QueryRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  QueryRequest* New() const;   // 0x000000014121FA30
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141220060
+  QueryRequest* New() const;   // 0x000000014119B1C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119B7F0
   void CopyFrom(const QueryRequest& from);
   void MergeFrom(const QueryRequest& from);
-  void Clear();   // 0x000000014121FAB0
-  bool IsInitialized() const;   // 0x00000001412201A0
+  void Clear();   // 0x000000014119B240
+  bool IsInitialized() const;   // 0x000000014119B930
 
-  int ByteSize() const;   // 0x000000014121FFA0
+  int ByteSize() const;   // 0x000000014119B730
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014121FB50
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119B2E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014121FCD0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014121FEC0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119B460
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119B650
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141220240
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119B9D0
 
   // nested types ----------------------------------------------------
 
@@ -458,7 +458,7 @@ class QueryRequest : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -479,7 +479,7 @@ class QueryRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 3;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x000000014121C670
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x0000000141197E00
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -502,7 +502,7 @@ class QueryRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static QueryRequest* default_instance_;   // 0x0000000141E0FF60
+  static QueryRequest* default_instance_;   // 0x0000000141D20D58
 };
 // -------------------------------------------------------------------
 
@@ -533,27 +533,27 @@ class QueryResponse : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  QueryResponse* New() const;   // 0x00000001412202F0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141220550
+  QueryResponse* New() const;   // 0x000000014119BA80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119BCE0
   void CopyFrom(const QueryResponse& from);
   void MergeFrom(const QueryResponse& from);
-  void Clear();   // 0x0000000140A963A0
-  bool IsInitialized() const;   // 0x0000000140A969A0
+  void Clear();   // 0x0000000140A1C670
+  bool IsInitialized() const;   // 0x0000000140A1CC70
 
-  int ByteSize() const;   // 0x00000001412204D0
+  int ByteSize() const;   // 0x000000014119BC60
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141220360
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119BAF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120FFE0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141220450
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014118B7A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119BBE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141220690
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119BE20
 
   // nested types ----------------------------------------------------
 
@@ -584,14 +584,14 @@ class QueryResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static QueryResponse* default_instance_;   // 0x0000000141E0FF80
+  static QueryResponse* default_instance_;   // 0x0000000141D20D30
 };
 // -------------------------------------------------------------------
 
 class BatchSubscribeRequest : public ::google::protobuf::Message {
  public:
   BatchSubscribeRequest();
-  virtual ~BatchSubscribeRequest();   // 0x0000000141220720
+  virtual ~BatchSubscribeRequest();   // 0x000000014119BEB0
 
   BatchSubscribeRequest(const BatchSubscribeRequest& from);
 
@@ -615,27 +615,27 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BatchSubscribeRequest* New() const;   // 0x00000001412207C0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141221040
+  BatchSubscribeRequest* New() const;   // 0x000000014119BF50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119C7D0
   void CopyFrom(const BatchSubscribeRequest& from);
   void MergeFrom(const BatchSubscribeRequest& from);
-  void Clear();   // 0x0000000141220850
-  bool IsInitialized() const;   // 0x0000000141221330
+  void Clear();   // 0x000000014119BFE0
+  bool IsInitialized() const;   // 0x000000014119CAC0
 
-  int ByteSize() const;   // 0x0000000141220F50
+  int ByteSize() const;   // 0x000000014119C6E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412208F0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119C080
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141220B50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141220E00
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119C2E0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119C590
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412213E0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119CB70
 
   // nested types ----------------------------------------------------
 
@@ -646,7 +646,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -714,7 +714,7 @@ class BatchSubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchSubscribeRequest* default_instance_;   // 0x0000000141E0FF50
+  static BatchSubscribeRequest* default_instance_;   // 0x0000000141D20D50
 };
 // -------------------------------------------------------------------
 
@@ -745,27 +745,27 @@ class SubscribeResult : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SubscribeResult* New() const;   // 0x00000001412214A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412218D0
+  SubscribeResult* New() const;   // 0x000000014119CC30
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119D060
   void CopyFrom(const SubscribeResult& from);
   void MergeFrom(const SubscribeResult& from);
-  void Clear();   // 0x0000000141221510
-  bool IsInitialized() const;   // 0x0000000141221A10
+  void Clear();   // 0x000000014119CCA0
+  bool IsInitialized() const;   // 0x000000014119D1A0
 
-  int ByteSize() const;   // 0x0000000141221820
+  int ByteSize() const;   // 0x000000014119CFB0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412215A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119CD30
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412216B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412217A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119CE40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119CF30
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141221A50
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119D1E0
 
   // nested types ----------------------------------------------------
 
@@ -776,7 +776,7 @@ class SubscribeResult : public ::google::protobuf::Message {
   inline void clear_entity_id();
   static const int kEntityIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& entity_id() const;
-  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_entity_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_entity_id();
   inline void set_allocated_entity_id(::bgs::protocol::EntityId* entity_id);
 
@@ -805,7 +805,7 @@ class SubscribeResult : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static SubscribeResult* default_instance_;   // 0x0000000141E0FF88
+  static SubscribeResult* default_instance_;   // 0x0000000141D20D28
 };
 // -------------------------------------------------------------------
 
@@ -836,27 +836,27 @@ class BatchSubscribeResponse : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BatchSubscribeResponse* New() const;   // 0x0000000141221B00
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141221EC0
+  BatchSubscribeResponse* New() const;   // 0x000000014119D290
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119D650
   void CopyFrom(const BatchSubscribeResponse& from);
   void MergeFrom(const BatchSubscribeResponse& from);
-  void Clear();   // 0x0000000140A963A0
-  bool IsInitialized() const;   // 0x0000000140A969A0
+  void Clear();   // 0x0000000140A1C670
+  bool IsInitialized() const;   // 0x0000000140A1CC70
 
-  int ByteSize() const;   // 0x0000000141221D70
+  int ByteSize() const;   // 0x000000014119D500
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141221B70
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119D300
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A96630
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141221C60
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A1C900
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119D3F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141222000
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119D790
 
   // nested types ----------------------------------------------------
 
@@ -887,7 +887,7 @@ class BatchSubscribeResponse : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchSubscribeResponse* default_instance_;   // 0x0000000141E0FF78
+  static BatchSubscribeResponse* default_instance_;   // 0x0000000141D20D20
 };
 // -------------------------------------------------------------------
 
@@ -918,27 +918,27 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BatchUnsubscribeRequest* New() const;   // 0x00000001412220D0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412226B0
+  BatchUnsubscribeRequest* New() const;   // 0x000000014119D860
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014119DE40
   void CopyFrom(const BatchUnsubscribeRequest& from);
   void MergeFrom(const BatchUnsubscribeRequest& from);
-  void Clear();   // 0x0000000141222150
-  bool IsInitialized() const;   // 0x0000000141222990
+  void Clear();   // 0x000000014119D8E0
+  bool IsInitialized() const;   // 0x000000014119E120
 
-  int ByteSize() const;   // 0x00000001412225F0
+  int ByteSize() const;   // 0x000000014119DD80
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412221E0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014119D970
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141222380
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141222520
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014119DB10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014119DCB0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141222A10
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014119E1A0
 
   // nested types ----------------------------------------------------
 
@@ -949,7 +949,7 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
   inline void clear_agent_id();
   static const int kAgentIdFieldNumber = 1;
   inline const ::bgs::protocol::EntityId& agent_id() const;
-  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410E8580
+  ::bgs::protocol::EntityId* mutable_agent_id();   // 0x00000001410642B0
   inline ::bgs::protocol::EntityId* release_agent_id();
   inline void set_allocated_agent_id(::bgs::protocol::EntityId* agent_id);
 
@@ -991,7 +991,7 @@ class BatchUnsubscribeRequest : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fpresence_5fservice_2eproto();
 
   void InitAsDefaultInstance();
-  static BatchUnsubscribeRequest* default_instance_;   // 0x0000000141E0FF70
+  static BatchUnsubscribeRequest* default_instance_;   // 0x0000000141D20D60
 };
 // ===================================================================
 
@@ -1018,7 +1018,7 @@ inline const ::bgs::protocol::EntityId& SubscribeRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifndef IBLIS_KEPT_SubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410E8580
+#ifndef IBLIS_KEPT_SubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* SubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1061,7 +1061,7 @@ inline const ::bgs::protocol::EntityId& SubscribeRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#ifndef IBLIS_KEPT_SubscribeRequest_entity_id   // retail also has this accessor at 0x000000014111E8B0
+#ifndef IBLIS_KEPT_SubscribeRequest_entity_id   // retail also has this accessor at 0x000000014109A180
 inline ::bgs::protocol::EntityId* SubscribeRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1192,7 +1192,7 @@ inline const ::bgs::protocol::EntityId& UnsubscribeRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UnsubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* UnsubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1235,7 +1235,7 @@ inline const ::bgs::protocol::EntityId& UnsubscribeRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UnsubscribeRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_entity_id)   // retail keeps this accessor at 0x000000014111E8B0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UnsubscribeRequest_entity_id)   // retail keeps this accessor at 0x000000014109A180
 inline ::bgs::protocol::EntityId* UnsubscribeRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1306,7 +1306,7 @@ inline const ::bgs::protocol::EntityId& UpdateRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UpdateRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_entity_id)   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_entity_id)   // retail keeps this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* UpdateRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1403,7 +1403,7 @@ inline const ::bgs::protocol::EntityId& UpdateRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.UpdateRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_agent_id)   // retail keeps this accessor at 0x000000014121C5E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_UpdateRequest_agent_id)   // retail keeps this accessor at 0x0000000141197D70
 inline ::bgs::protocol::EntityId* UpdateRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1450,7 +1450,7 @@ inline const ::bgs::protocol::EntityId& QueryRequest::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.QueryRequest.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_entity_id)   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_entity_id)   // retail keeps this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* QueryRequest::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1523,7 +1523,7 @@ inline const ::bgs::protocol::EntityId& QueryRequest::agent_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.QueryRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_agent_id)   // retail keeps this accessor at 0x000000014121C670
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_QueryRequest_agent_id)   // retail keeps this accessor at 0x0000000141197E00
 inline ::bgs::protocol::EntityId* QueryRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1604,7 +1604,7 @@ inline const ::bgs::protocol::EntityId& BatchSubscribeRequest::agent_id() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.BatchSubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#ifndef IBLIS_KEPT_BatchSubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410E8580
+#ifndef IBLIS_KEPT_BatchSubscribeRequest_agent_id   // retail also has this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* BatchSubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;
@@ -1765,7 +1765,7 @@ inline const ::bgs::protocol::EntityId& SubscribeResult::entity_id() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.SubscribeResult.entity_id)
   return entity_id_ != NULL ? *entity_id_ : *default_instance_->entity_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscribeResult_entity_id)   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SubscribeResult_entity_id)   // retail keeps this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* SubscribeResult::mutable_entity_id() {
   set_has_entity_id();
   if (entity_id_ == NULL) entity_id_ = new ::bgs::protocol::EntityId;
@@ -1870,7 +1870,7 @@ inline const ::bgs::protocol::EntityId& BatchUnsubscribeRequest::agent_id() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.presence.v1.BatchUnsubscribeRequest.agent_id)
   return agent_id_ != NULL ? *agent_id_ : *default_instance_->agent_id_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BatchUnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410E8580
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BatchUnsubscribeRequest_agent_id)   // retail keeps this accessor at 0x00000001410642B0
 inline ::bgs::protocol::EntityId* BatchUnsubscribeRequest::mutable_agent_id() {
   set_has_agent_id();
   if (agent_id_ == NULL) agent_id_ = new ::bgs::protocol::EntityId;

@@ -1,15 +1,69 @@
-#include "D2Assert.h"
-struct D2GameStrc;struct Path{char pad[0xBF];unsigned char fieldBF;};
-struct AI48DA20{char p0[0x20];int param;char p24[4];unsigned char state;};
-struct Monster48DA20{char p0[0x40];AI48DA20* ai;};
-struct D2UnitStrc{int type;char p4[0xC];Monster48DA20* monster;char p18[0x20];Path* path;};
-struct ModeChange{int slot,value;D2UnitStrc* unit;unsigned long long field10;int x,y;unsigned char state,field21;unsigned short field22;unsigned field24;unsigned long long field28;};
-void sub_00000001403E5120(D2UnitStrc*,int,ModeChange*); // 0x00000001403E5120
-// iblis: differs same48-byte ModeChange view as verified42D4A0/42D560 game callers.
-int sub_00000001403E4A40(D2GameStrc*,ModeChange*,int); // 0x00000001403E4A40
-// iblis: differs verified42CB20 tests returnedEAX; this wrapper discards that same int result.
-inline AI48DA20* GetAI(D2UnitStrc* unit){if(unit&&unit->type==1&&unit->monster)return unit->monster->ai;return 0;}
-// Fourth incoming ABI slot is unused; fifth is the observed full32-bit mode input.
-// 0x000000014048DA20
-void sub_000000014048DA20(D2GameStrc* game,D2UnitStrc* unit,unsigned long long data,void* unused,int mode){if(mode==1)mode=7;auto ai=GetAI(unit);if(mode)ai->param=mode;ai->state=4;ModeChange state;sub_00000001403E5120(unit,2,&state);D2_ASSERT(unit);D2_ASSERT(unit->type!=5);if(unit->path)unit->path->fieldBF=0;state.field10=data;sub_00000001403E4A40(game,&state,1);}
+// The GameListPanel UI type: built on first use from its name, its base type and its table of properties.
+struct EnumType_0000000140122310
+{
+    EnumType_0000000140122310(const char* szName, long long nBase, const void* pProperties);   // 0x00000001405F5C60
+    ~EnumType_0000000140122310();   // 0x00000001405F5EB0
+    const void* pVtbl;
+};
 
+// Finds a type by its name.
+void* sub_00000001405F6130(const char* szName);   // 0x00000001405F6130
+extern char g_000000014164A370[];   // 0x000000014164A370
+
+struct GameListPanel_000000014048DA20 : EnumType_0000000140122310
+{
+    GameListPanel_000000014048DA20(const char* szName, long long nBase, const void* pProperties) : EnumType_0000000140122310(szName, nBase, pProperties)
+    {
+        pVtbl = g_000000014164A370;
+    }
+    ~GameListPanel_000000014048DA20()
+    {
+        pVtbl = g_000000014164A370;
+    }
+};
+
+// A property a layout file can set: where it is in the object and its type.
+struct PropertySize_1401AE120
+{
+    int nSize;                              // 0x00
+    int nCountSize;                         // 0x04
+    long long nCountOffset;                 // 0x08
+};
+struct Property_1401AE120
+{
+    const char* szName;                     // 0x00
+    int nKind;                              // 0x08
+    unsigned long long nOffset;             // 0x10
+    const void* pType;                      // 0x18
+    PropertySize_1401AE120 tSize;           // 0x20
+};
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+
+// A property's kind (int 0, bool 1, float 2, string 3). In the original this is a per-type function of another file that
+// the link inlined, after the compiler had moved the constant part of the table to static data: everything from here on
+// is stored at run time. non-original: the test on the next name's address stands for that call and leaves no code.
+__forceinline int RuntimeKind(int nKind, const char* szNext)
+{
+    if ((unsigned long long)szNext & 3)
+        _ReadWriteBarrier();
+    return nKind;
+}
+
+// The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
+// 0x000000014048DA20
+EnumType_0000000140122310* sub_000000014048DA20()
+{
+    static Property_1401AE120 s_aProperties[] = {
+        { nullptr, RuntimeKind(3, "defaultFilterTextColor"), 0x198, nullptr, { 0x28, 3, -1 } },
+        { "defaultFilterTextColor", 4, 0x10D8, (const void*)((long long)sub_00000001405F6130((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "noneFilterTextColor", 4, 0x10E8, (const void*)((long long)sub_00000001405F6130((const char*)("D2WinFontColor"))), { 0x10, -1, -1 } },
+        { "shiftStatusIconPosition1", 4, 0x1098, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "shiftStatusIconPosition2", 4, 0x10A0, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "pingBucket", 0, 0x1000, nullptr, { 4, 5, 0x1014 } },
+        { "sound", 3, 0x1018, nullptr, { 0x28, -1, -1 } },
+        { nullptr, 0, 0, nullptr, {} },
+    };
+    static GameListPanel_000000014048DA20 s_tType("GameListPanel", ((long long)sub_00000001405F6130((const char*)("Panel"))), s_aProperties);
+    return &s_tType;
+}

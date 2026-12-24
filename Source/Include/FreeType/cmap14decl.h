@@ -17,6 +17,6 @@ struct TT_CMapRec_FT
 typedef TT_CMapRec_FT* TT_CMap;
 #define TT_NEXT_ULONG FT_NEXT_ULONG
 // FreeType tt_cmap14_find_variant / char_map_def_binary / char_map_nondef_binary (ttcmap.c)
-FT_Byte* sub_00000001409EB670(FT_Byte* base, FT_UInt32 variantCode);   // 0x00000001409EB670
-FT_UInt sub_00000001409EB530(FT_Byte* base, FT_UInt32 char_code);   // 0x00000001409EB530
-FT_UInt sub_00000001409EB5D0(FT_Byte* base, FT_UInt32 char_code);   // 0x00000001409EB5D0
+FT_Byte* sub_0000000140978A60(FT_Byte* base, FT_UInt32 variantCode);   // 0x0000000140978A60
+FT_UInt sub_0000000140978920(FT_Byte* base, FT_UInt32 char_code);   // 0x0000000140978920
+FT_UInt sub_00000001409789C0(FT_Byte* base, FT_UInt32 char_code);   // 0x00000001409789C0

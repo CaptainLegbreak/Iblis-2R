@@ -19,9 +19,9 @@ import protobuf_mergefrom as pm
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-COND_STR = 0x1417487E8
-APPEND = 0x14005F130
-SKIP = {0x14156DEB0, 0x14157AA18}
+COND_STR = 0x14165BDF8
+APPEND = 0x14005EEE0
+SKIP = {0x1414DF870, 0x1414E816C}
 FORMS = ['method', 'call']
 
 
@@ -70,7 +70,7 @@ def parse(img, va, ln):
             t = int(i.op_str, 16)
             if t not in SKIP:
                 direct.add(t)
-    if direct not in ({APPEND, 0x140A6BF50, 0x140BB4BD0},):
+    if direct not in ({APPEND, 0x1409F2240, 0x140B3AC60},):
         return None
     if ai < 3:
         return None
@@ -184,7 +184,7 @@ struct ProtoString_Typed
     char aBuffer[16];
     %s
 };
-''' % ('void Append(const ProtoString_Typed& from)\n    {\n        sub_000000014005F130(this, from.pData, from.nSize);\n    }' if form == 'method' else '')
+''' % ('void Append(const ProtoString_Typed& from)\n    {\n        sub_000000014005EEE0(this, from.pData, from.nSize);\n    }' if form == 'method' else '')
     prefix = prefix + extra
     fields = parsed['fields']
     TYPES = {'u8': 'unsigned char', 'u16': 'unsigned short', 'u32': 'unsigned int',
@@ -234,7 +234,7 @@ struct ProtoString_Typed
     if form == 'method':
         lines.append('    field_8.Append(from.field_8);')
     else:
-        lines.append('    sub_000000014005F130(&this->field_8, from.field_8.pData, from.field_8.nSize);')
+        lines.append('    sub_000000014005EEE0(&this->field_8, from.field_8.pData, from.field_8.nSize);')
     lines.append('}')
     return prefix + '\n'.join(lines) + '\n'
 

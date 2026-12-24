@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B94D40",
+ "target": "Messages_140B94D40::Messages_140B94D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Message_140B94D40::Message_140B94D40"
+ ],
+ "functions_verified": [
+  "0x0000000140B94D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7307d7d096d0c27148d462379807b6863bc83f3dbd90cffedaaac33330f0052c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:06:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:07:12"
+}

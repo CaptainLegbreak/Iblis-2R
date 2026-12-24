@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141103290",
+ "target": "Message_1411CCDB0::sub_0000000141103290",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::sub_0000000141103290"
+ ],
+ "functions_verified": [
+  "0x0000000141103290"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "76b2c7ed38c9accb3412628020323a1b1ead742c27f53f9beb77f9346998a8f0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:50:43",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:40:18",
+   "released": "2026-12-15 13:27:10",
+   "reason": "Twin of 0x1410F3100 (callees 0x1411017C0/0x1410F4380); same single save-slot byte ([rsp+0x38] vs ours [rsp+0x30]).",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_0000000141103290: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  },
+  {
+   "chat": "2r-c13z",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:44:40",
+   "released": "2026-12-19 03:44:56",
+   "reason": "clone_port from twin 0x00000001411CCDB0: DIFF:   Message_1411CCDB0::sub_0000000141103290+0x1e: Clear is marked 0x1410f4380 but the original uses 0x1411017c0   bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Message_1411CCDB0::sub_0000000141103290+0x1e: Clear is marked 0x1410f4380 but the original uses 0x1411017c0",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:53:06",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

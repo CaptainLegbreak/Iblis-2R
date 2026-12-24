@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-gA01",
+  "contributor": "claude",
+  "time": "2026-12-21 08:28:57Z",
+  "reason": "group A immediate-zero store family: all source forms tested on 1406EE010 (memset local/fields, aggregate init/assign, small struct assign, base/derived, wrapper ctors, forceinline helpers, c++17) still coalesce zeros to one register or SSE; needs LTCG/PGO or cl 19.28.29914; see work/scan/zero_store"
+ }
+]

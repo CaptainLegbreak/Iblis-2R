@@ -1,0 +1,16 @@
+struct IProvider
+{
+    virtual void Slot0();
+    virtual void Get(void* pOut);
+};
+void protobuf_AddDesc_rpc_external_2fv1_2fstats_2eproto();   // 0x00000001413915F0
+extern IProvider* g_0000000141D21808;   // 0x0000000141D21808
+
+// 0x0000000141369F90
+void* sub_0000000141369F90(void* pThis, void* pOut)
+{
+    if (!g_0000000141D21808)
+        protobuf_AddDesc_rpc_external_2fv1_2fstats_2eproto();
+    g_0000000141D21808->Get(pOut);
+    return pOut;
+}

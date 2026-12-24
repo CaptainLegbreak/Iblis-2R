@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C6E70",
+ "target": "sub_00000001406C6E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_1406C6E70::~Member08_1406C6E70, Member28_1406C6E70::~Member28_1406C6E70, Base_1406C6E70::~Base_1406C6E70, Message_1406C6E70::~Message_1406C6E70, ??_GMessage_1406C6E70@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001406C6E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e40397e849bdb072573bb521d76c2d4bd983a9c9d87b48c4a3c60e0d7eca271d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 10:00:07",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 22:41:07",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

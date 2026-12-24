@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C26E10",
+ "target": "CodecEncodeSprite",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140C26E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "98fceb840f2c0a30d1ef33c100b57a3d2944aa9264f7bede74e26c29b9b82e39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 17:54:19",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:41:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:02:52Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

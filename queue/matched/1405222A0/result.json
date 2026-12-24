@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405222A0",
+ "target": "sub_00000001405222A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Text_1405222A0::~Text_1405222A0, Function_1405222A0::Clear, RefCount_00000001407D5F40::IncrefNz, Handle_1405222A0::Handle_1405222A0, Handle_1405222A0::Handle_1405222A0, Handle_1405222A0::~Handle_1405222A0, ??_GHandle_1405222A0@@QEAAPEAXI@Z, LoadRequest::LoadRequest, LoadRequest::~LoadRequest, Closure_1405222A0::Closure_1405222A0, Closure_1405222A0::~Closure_1405222A0, ClosureCopy_1405222A0::~ClosureCopy_1405222A0, Bound_1405222A0::Bound_1405222A0, Bound_1405222A0::~Bound_1405222A0, Holder_1405222A0::Holder_1405222A0, LoadRequest_1405222A0::LoadRequest_1405222A0, LoadRequest_1405222A0::~LoadRequest_1405222A0, LoadRequest_1405222A0::OnLoaded, Resource_14074A160::Resource_14074A160, Resource_14074A160::~Resource_14074A160, Loaded_14074A160::~Loaded_14074A160, Loader_140749CE0::LoadNow, GetLoader, ToLower_1405222A0, HashText_1405222A0, FindExtension_1405222A0, FindIn, Entries_1405222A0::Find, ObjectRef_1407CDF10::Get, ObjectRef_1407CDF10::~ObjectRef_1407CDF10, Acquired_1407CDF10::~Acquired_1407CDF10, LoadResult::~LoadResult"
+ ],
+ "functions_verified": [
+  "0x00000001405222A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8dcbe29e78fb29ab229168b6fa25dbe236884960645ff5ca6ed5ff08a87b84b7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:29:43",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl16",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 12:00:17",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014005EC10",
+ "target": "String_14005EC10::String_14005EC10",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014005EC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "00a128227286f9c5c19e9f20a3ac48803bacbf1323ebaf4ff1fd85e3f252ec23",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:05:51",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\14005EC10\\candidate.cpp(1): fatal error C1083: Cannot open include file: 'string.h': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-rv01",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 10:06:12",
+   "released": "2026-12-19 10:06:21",
+   "reason": "cloud recover: best.cpp recompile gave INCONSISTENT",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:35:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

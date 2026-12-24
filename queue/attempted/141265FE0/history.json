@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data reg_map: 4 byte(s) differ, first at +0x14: ours 00 00 00 00 / original 77 69 6e 33"
+ }
+]

@@ -17,13 +17,13 @@ CT=dict(
  cap2='    explicit Settings(const char* szCaptionIn) : nFlags(0)\n    {\n'+Z('08')+'        p48 = 0;\n'+Z('18')+'        n50 = 0;\n'+Z('28')+Z('38')+'        p60 = 0;\n        szCaption = szCaptionIn;\n    }\n',
  on=rgen.SC['on'], cpy=join.SCX['cpy'], cpyk=join.SCX['cpyk'], cpy38=join.SCX['cpy38'], copy=join.CP.rstrip('\n')+'\n',
  kind='    explicit Settings(int n)\n    {\n'+Z('08')+'        p48 = 0;\n'+Z('18')+'        n50 = n;\n'+Z('28')+'        nFlags = 8;\n'+Z('38')+Z('58')+'    }\n',
- cpyin=join.SCX['cpy'].replace('const Settings& tOther, void* pfnCall, void* pObject','const Settings& tOther, void* pfnCall').replace('Set(pObject, pfnCall)','Set(sub_00000001403264A0(0), pfnCall)').replace('// The settings of a handler, copied and then joined with others.','// The settings of a handler, joined with others.'),
+ cpyin=join.SCX['cpy'].replace('const Settings& tOther, void* pfnCall, void* pObject','const Settings& tOther, void* pfnCall').replace('Set(pObject, pfnCall)','Set(sub_00000001402DCFB0(0), pfnCall)').replace('// The settings of a handler, copied and then joined with others.','// The settings of a handler, joined with others.'),
 )
 WITH='''    // These settings joined with others, as a new object.
     Settings With(const Settings& tOther) const
     {
         Settings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
 '''
@@ -40,7 +40,7 @@ HC='    Handler() {}\n    Handler(const Handler& tOther) { pfnCall = tOther.pfnC
 def mk(va,M,ks,fns=(),opt=(),cxx=1,sws=0,w=0,extra=''):
     auto.OPT[:]=list(opt); s,_=auto.gen(va,w)
     i=s.index('// Registers the class'); bd=s[i:]
-    c=[x for x in ('void* sub_00000001403264A0(void* pValue);','struct Handler\n') if x in s]; hd=s[:min(s.index(x) for x in c)] if c else s[:i]
+    c=[x for x in ('void* sub_00000001402DCFB0(void* pValue);','struct Handler\n') if x in s]; hd=s[:min(s.index(x) for x in c)] if c else s[:i]
     if 'template <class T>\nstruct Holder' in s and 'struct Holder' not in hd: hd+='template <class T>\nstruct Holder\n{\n    T v;\n};\n\n'
     if '_mm' not in hd and '#include <emmintrin.h>' not in hd: hd=rgen.INC+hd
     if sws: hd=hd.replace('// The allocation hook when',sw.FREE+'// The allocation hook when',1)
@@ -55,7 +55,7 @@ def mk(va,M,ks,fns=(),opt=(),cxx=1,sws=0,w=0,extra=''):
     ST=join.ST%''.join(CT[k]+'\n' for k in ks)
     ST=ST[:ST.index('    // These settings joined')]+(WITH if 'copy' in ks else '')+'};\n\n'
     mid=rgen.V3264+fd+HND%(HC if 'copy' in ks else '')+ST+extra+(sw.LIST+SWT if sws else '')
-    if sws: mid+='struct Settings_140F07D70;\nvoid sub_0000000140F07D70(Settings_140F07D70* pThis, Settings_140F07D70* pOther);   // 0x0000000140F07D70\n\n'
+    if sws: mid+='struct Settings_140E83A40;\nvoid sub_0000000140E83A40(Settings_140E83A40* pThis, Settings_140E83A40* pOther);   // 0x0000000140E83A40\n\n'
     out=[]
     L=bd.split('\n')
     for l in L:
@@ -65,7 +65,7 @@ def mk(va,M,ks,fns=(),opt=(),cxx=1,sws=0,w=0,extra=''):
         if m:
             q=M.get(m.group(1) or m.group(2))
             for x in ([q] if isinstance(q,str) else q or []):
-                if x.startswith('SW '): out.append('    sub_0000000140F07D70((Settings_140F07D70*)((char*)pLast + 0x40), (Settings_140F07D70*)&%s);'%x[3:])
+                if x.startswith('SW '): out.append('    sub_0000000140E83A40((Settings_140E83A40*)((char*)pLast + 0x40), (Settings_140E83A40*)&%s);'%x[3:])
                 elif x.startswith('RAW '): out.append('    '+x[4:])
                 else: out.append('    pLast = pLast->Apply(%s);'%x)
     s=('// iblis: std:c++17\n' if cxx else '')+hd+mid+'\n'.join(out)
@@ -87,19 +87,19 @@ def chain(s,extra_scope=0):
 APS='''    // Joins the settings of an on/off member with this one's.
     MemberInfo* Apply(const struct SwitchSettings& tSettings)
     {
-        sub_0000000140F07D70((struct Settings_140F07D70*)((char*)this + 0x40), (struct Settings_140F07D70*)&tSettings);
+        sub_0000000140E83A40((struct Settings_140E83A40*)((char*)this + 0x40), (struct Settings_140E83A40*)&tSettings);
         return this;
     }
 
 '''
 def aps(s):
-    d='struct Settings_140F07D70;\nvoid sub_0000000140F07D70(Settings_140F07D70* pThis, Settings_140F07D70* pOther);   // 0x0000000140F07D70\n\n'
+    d='struct Settings_140E83A40;\nvoid sub_0000000140E83A40(Settings_140E83A40* pThis, Settings_140E83A40* pOther);   // 0x0000000140E83A40\n\n'
     s=s.replace(d,'',1); s=s.replace('// Copies every field',d+'// Copies every field',1)
     return s.replace('    template <class T>\n    __forceinline MemberInfo* Add(',APS+'    template <class T>\n    __forceinline MemberInfo* Add(',1)
 _z='        p48 = 0;\n        n50 = 0;\n        szCaption = 0;\n        p60 = 0;\n'
 CT.update(
  ncap='    explicit Settings(const char* szCaptionIn) : nFlags(0)\n    {\n'+N+_z.replace('szCaption = 0','szCaption = szCaptionIn')+'    }\n',
- non='    // Tells pfnCall of the changes; the object it is called on is none.\n    explicit Settings(void* pfnCall) : nFlags(0)\n    {\n'+N+_z+'        tHandler08.Set(sub_00000001403264A0(0), pfnCall);\n    }\n',
+ non='    // Tells pfnCall of the changes; the object it is called on is none.\n    explicit Settings(void* pfnCall) : nFlags(0)\n    {\n'+N+_z+'        tHandler08.Set(sub_00000001402DCFB0(0), pfnCall);\n    }\n',
  nkind='    explicit Settings(int n) : nFlags(8)\n    {\n'+N+_z.replace('n50 = 0','n50 = n')+'    }\n')
 FRO='''// The same with the settings of the member's own type on the right.
 inline SwitchSettings Settings::With(const SwitchSettings& tOther) const
@@ -124,19 +124,19 @@ struct alignas(16) NumberSettings : Settings
         nFlags = 1 << nWhich;
         p60 = &tEntries;
     }
-    NumberSettings(const NumberSettings& tOther);   // 0x0000000140F075D0
+    NumberSettings(const NumberSettings& tOther);   // 0x0000000140E832A0
 
     // These settings joined with others, as a new object.
     NumberSettings With(const Settings& tOther) const
     {
         NumberSettings tResult(*this);
-        sub_00000001407EED70((Settings_1407EED70*)&tResult, (const Settings_1407EED70*)&tOther);
+        sub_000000014077DC50((Settings_14077DC50*)&tResult, (const Settings_14077DC50*)&tOther);
         return tResult;
     }
     NumberSettings With(const NumberSettings& tOther) const
     {
         NumberSettings tResult(*this);
-        sub_0000000140F07AF0((Settings_140F07AF0*)&tResult, (Settings_140F07AF0*)&tOther);
+        sub_0000000140E837C0((Settings_140E837C0*)&tResult, (Settings_140E837C0*)&tOther);
         return tResult;
     }
 };
@@ -155,17 +155,17 @@ def constf(va,off):
 APN='''    // Joins the settings of a number member with this one's.
     MemberInfo* Apply(const struct NumberSettings& tSettings)
     {
-        sub_0000000140F07AF0((struct Settings_140F07AF0*)((char*)this + 0x40), (struct Settings_140F07AF0*)&tSettings);
+        sub_0000000140E837C0((struct Settings_140E837C0*)((char*)this + 0x40), (struct Settings_140E837C0*)&tSettings);
         return this;
     }
 
 '''
 def num(s,T='float'):
-    d='struct Settings_140F07AF0;\nvoid sub_0000000140F07AF0(Settings_140F07AF0* pThis, Settings_140F07AF0* pOther);   // 0x0000000140F07AF0\n\n'
+    d='struct Settings_140E837C0;\nvoid sub_0000000140E837C0(Settings_140E837C0* pThis, Settings_140E837C0* pOther);   // 0x0000000140E837C0\n\n'
     s=s.replace('// One reflected member.',d+'// One reflected member.',1)
     s=s.replace('// Registers the class with',(sw.LIST if 'struct EntryArray\n{' not in s else '')+NUM(T)+'// Registers the class with',1)
     if sw.FREE not in s: s=s.replace('// The allocation hook when',sw.FREE+'// The allocation hook when',1)
-    if 'struct Settings_1407EED70' not in s:
+    if 'struct Settings_14077DC50' not in s:
         for a in (WITH,re.search(r'    NumberSettings With\(const Settings& tOther\) const\n.*?\n    \}\n',s,re.S).group(0)): s=s.replace(a,'',1)
     return s.replace('    template <class T>\n    __forceinline MemberInfo* Add(',APN+'    template <class T>\n    __forceinline MemberInfo* Add(',1)
 CT['nat']+=CT['nat'].replace('    Settings() :','\n    explicit Settings(struct EntryArray* pEntries) :').replace('p60 = 0;','p60 = pEntries;')

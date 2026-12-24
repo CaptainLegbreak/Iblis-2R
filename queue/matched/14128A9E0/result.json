@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014128A9E0",
+ "target": "Registry_14128A9E0::sub_000000014128A9E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, ServiceBase_14128A9E0::ServiceBase_14128A9E0, Name_14128A9E0::Name_14128A9E0, ServiceMid_14128A9E0::ServiceMid_14128A9E0, Service_14128A9E0::Service_14128A9E0, ServiceCount_14128A9E0::ServiceCount_14128A9E0, UService_14128A9E0::?$SharedRef::?$SharedRef, UService_14128A9E0::?$SharedRef::?$SharedRef, UService_14128A9E0::?$SharedRef::~?$SharedRef, UService_14128A9E0::?$SharedRef::Swap, UService_14128A9E0::?$SharedRef::operator=, Holder_14128A9E0::Holder_14128A9E0, Holder_14128A9E0::~Holder_14128A9E0, Text_14128D760::~Text_14128D760, ObjectRef_14128A9E0::ObjectRef_14128A9E0, UHolder_14128A9E0::?$SharedRef::?$SharedRef, UHolder_14128A9E0::?$SharedRef::?$SharedRef, UHolder_14128A9E0::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x000000014128A9E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a2d610cba17fbda5f71716d76bf34abcbc158de1706118bfb7ab24582543ae10",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 04:12:54",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l10m",
+   "contributor": "claude-lane10",
+   "claimed": "2026-12-22 18:30:35Z",
+   "released": "2026-12-22 18:35:51Z",
+   "reason": "a port of 0x1412893F0 needs the same _ReadWriteBarrier() in the target; the service constructor's fields (three strings at +0x20, +0x48, +0x70 after 0x1412D1350) are worked out in the image",
+   "compiles": 2,
+   "distance": 1111,
+   "last_problem": "Registry_14128A9E0::sub_000000014128A9E0: ours is 717 bytes, the original is 828",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:29:24"
+}

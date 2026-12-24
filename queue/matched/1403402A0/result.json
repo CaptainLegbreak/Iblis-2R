@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403402A0",
+ "target": "sub_00000001403402A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindQuest, DataTables, MonsterId"
+ ],
+ "functions_verified": [
+  "0x00000001403402A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbf",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fdd55d2ed601347a1c67bbaf2da99993bc163ba121efcafca858025f5865f0e2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 22:18:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BB7220",
+ "target": "sub_0000000140BB7220",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BB7220"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a6ef65f00ca540910f971f143ae4efede8207f7171c8443e6e04708be280388",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:41:23",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:12:34",
+   "released": "2026-12-12 06:14:29",
+   "reason": "same family as 0x14006C8D0 and 0x1400A7F90: original loads the +0x08 function pointer into rax, then rcx=[rcx+0x10], then jmp rax. Member call, local copies, reinterpret_cast from void*, reference parameter all compile to mov rax,rcx; mov rcx,[rcx+0x10]; jmp [rax+8] (0x140AB6950 matches that form)",
+   "compiles": 5,
+   "distance": 9,
+   "last_problem": "sub_0000000140BB7220: 9 byte(s) differ, first at +0x2: ours c1 48 8b 49 10 48 ff 60 / original 41 08 48 8b 49 10 48 ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

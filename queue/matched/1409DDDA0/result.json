@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409DDDA0",
+ "target": "Writer_1409DDDA0::Flush",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409DDDA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e9d4d238c5416adb94d946d6d573c39261b4ae4e845622b483f66963437d0f33",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:30:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-19 21:18:28",
+   "released": "2026-12-19 21:19:04",
+   "reason": "zero-filled page in the image; nothing to match (see NOTES.md)",
+   "compiles": 1,
+   "distance": 1179,
+   "last_problem": "sub_00000001409DDDA0: ours is 3 bytes, the original is 182",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

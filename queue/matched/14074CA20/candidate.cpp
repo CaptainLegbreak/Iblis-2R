@@ -1,33 +1,37 @@
-// Writes a small generated message: its name as field 1 when present, then its unknown fields when it has any.
-struct String_14074CA20
+// A scalar deleting destructor: the destructor, then operator delete through the default allocator (inlined).
+struct IAllocator
 {
-    char* pData;               // 0x00
-    unsigned long long nSize;  // 0x08
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-
-struct Unknown_14074CA20
+struct DefaultAllocator
 {
-    void* p0;                  // 0x00
-    void* p8;                  // 0x08
+    const void* pVtbl;
 };
-
-struct Message_14074CA20
-{
-    void* pVtbl;                         // 0x00
-    Unknown_14074CA20* pUnknown;         // 0x08
-    unsigned int nHasBits;               // 0x10
-    char unk0x14[0x04];
-    String_14074CA20* pName;             // 0x18
-};
-
-void sub_0000000140A7C730(int nField, const String_14074CA20* pValue, void* pOutput);   // 0x0000000140A7C730
-void Forward(Unknown_14074CA20** ppUnknown, void* pOutput);   // 0x0000000140A6CB10
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+struct Object_14074B1A0;
+void sub_000000014074B1A0(Object_14074B1A0* pThis);   // 0x000000014074B1A0
 
 // 0x000000014074CA20
-void sub_000000014074CA20(Message_14074CA20* pThis, void* pOutput)
+void* sub_000000014074CA20(void* pObject, unsigned int nFlags)
 {
-    if (pThis->nHasBits & 1)
-        sub_0000000140A7C730(1, pThis->pName, pOutput);
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        Forward(&pThis->pUnknown, pOutput);
+    sub_000000014074B1A0(reinterpret_cast<Object_14074B1A0*>((char*)pObject + 0x8));
+    if (nFlags & 1)
+    {
+        IAllocator* pAllocator = g_pAllocator;
+        if (!pAllocator)
+        {
+            g_DefaultAllocator.pVtbl = g_000000014169B820;
+            pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+            g_pAllocator = pAllocator;
+        }
+        if (pObject)
+            pAllocator->Free(pObject);
+    }
+    return pObject;
 }

@@ -1,38 +1,29 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140542180",
- "target": "sub_0000000140542180",
- "problems": [],
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140542180::AddUseIfAlive, Shared_140542180::Shared_140542180, Weak_140542180::Lock, Visit_140542180::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UX0_140542180@@@2@UC0_140542180@@UC1_140542180@@UC2_140542180@@UC3_140542180@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::begin, UC2_140542180::?$vector::operator[], get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UC0_140542180::?$vector::operator[], get_as_tuple, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UC1_140542180::?$vector::operator[], get_as_tuple, forward_as_tuple, get, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UC3_140542180::?$vector::operator[], get_as_tuple, forward_as_tuple, UC2_140542180::?$storage_iterator::?$storage_iterator, UC2_140542180::?$storage_iterator::operator++, UC2_140542180::?$storage_iterator::operator->, UC2_140542180::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, get, get, invoke, as_const, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUC0_140542180, forward, ?0AEAUC1_140542180, forward, ?0AEAUC2_140542180, forward, ?0AEAUC3_140542180, forward, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUC0_140542180, ?0AEAUC1_140542180, ?0AEAUC2_140542180, ?0AEAUC3_140542180, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
  "functions_verified": [
   "0x0000000140542180"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0xd",
-  "moved the static guard's initialiser inline at +0x25 (53 bytes)"
- ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "dfca6b566ca52a352e600c5a5a3aca211d94f1433cf73a379608f08858dbcb8d",
+ "source_sha256": "55204db362b28982064517694de038129a842a08ac981bb600ae5250034872b7",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-13 09:06:37",
- "contributor": "claude-cloud",
- "chat": "2r-t1d5",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:45:54",
+ "contributor": "claude",
+ "chat": "2r-m19c",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-13 07:38:07",
-   "released": "2026-12-13 07:39:45",
-   "reason": "thread-safe function-local static id (static int s_nId = counter++): guard reads _Init_thread_epoch through SECREL, which match.py cannot compare yet (docs/MATCHING_LESSONS.md); ours is 105 bytes because it loads _tls_index where the original uses TLS slot 0. Intended source kept in best.cpp and NOTES.md",
-   "compiles": 3,
-   "distance": 1009,
-   "last_problem": "sub_0000000140542180: ours is 105 bytes, the original is 96",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 10:32:44"
+ "verified": "2026-12-22 12:00:17"
 }

@@ -76,27 +76,27 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CompletedRespec_RespecDetails* New() const;   // 0x0000000140D67CB0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D67D30
+  CompletedRespec_RespecDetails* New() const;   // 0x0000000140CE3A50
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CE3AD0
   void CopyFrom(const CompletedRespec_RespecDetails& from);
   void MergeFrom(const CompletedRespec_RespecDetails& from);
-  void Clear();   // 0x000000014074C810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DCB10
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074CAC0
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074C8A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074CA20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074CA70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DCD20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DCD70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D68060
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CE3E00
 
   // nested types ----------------------------------------------------
 
@@ -129,14 +129,14 @@ class CompletedRespec_RespecDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
   void InitAsDefaultInstance();
-  static CompletedRespec_RespecDetails* default_instance_;   // 0x0000000141DEB870
+  static CompletedRespec_RespecDetails* default_instance_;   // 0x0000000141CFC640
 };
 // -------------------------------------------------------------------
 
 class CompletedRespec : public ::google::protobuf::Message {
  public:
   CompletedRespec();
-  virtual ~CompletedRespec();   // 0x0000000140D680F0
+  virtual ~CompletedRespec();   // 0x0000000140CE3E90
 
   CompletedRespec(const CompletedRespec& from);
 
@@ -160,27 +160,27 @@ class CompletedRespec : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  CompletedRespec* New() const;   // 0x0000000140D681A0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D68F10
+  CompletedRespec* New() const;   // 0x0000000140CE3F40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CE4CB0
   void CopyFrom(const CompletedRespec& from);
   void MergeFrom(const CompletedRespec& from);
-  void Clear();   // 0x0000000140D68230
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CE3FD0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D68C50
+  int ByteSize() const;   // 0x0000000140CE49F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D683A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CE4140
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D68670
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D68A60
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CE4410
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CE4800
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D692D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CE5070
 
   // nested types ----------------------------------------------------
 
@@ -193,7 +193,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -202,7 +202,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_respec_details();
   static const int kRespecDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails& respec_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* mutable_respec_details();   // 0x0000000140D67230
+  ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* mutable_respec_details();   // 0x0000000140CE2FD0
   inline ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* release_respec_details();
   inline void set_allocated_respec_details(::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* respec_details);
 
@@ -211,7 +211,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140C82470
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140C06B40
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -232,7 +232,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x000000014075D320
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406ED620
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -241,7 +241,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140C82530
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140C06C00
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -250,7 +250,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -285,7 +285,7 @@ class CompletedRespec : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fcompleted_5frespec_2eproto();
 
   void InitAsDefaultInstance();
-  static CompletedRespec* default_instance_;   // 0x0000000141DEB878
+  static CompletedRespec* default_instance_;   // 0x0000000141CFC648
 };
 // ===================================================================
 
@@ -392,7 +392,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& CompletedRespec::u
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_CompletedRespec_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* CompletedRespec::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -435,7 +435,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetail
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.respec_details)
   return respec_details_ != NULL ? *respec_details_ : *default_instance_->respec_details_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_respec_details   // retail also has this accessor at 0x0000000140D67230
+#ifndef IBLIS_KEPT_CompletedRespec_respec_details   // retail also has this accessor at 0x0000000140CE2FD0
 inline ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* CompletedRespec::mutable_respec_details() {
   set_has_respec_details();
   if (respec_details_ == NULL) respec_details_ = new ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails;
@@ -478,7 +478,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& CompletedR
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_character_details   // retail also has this accessor at 0x0000000140C82470
+#ifndef IBLIS_KEPT_CompletedRespec_character_details   // retail also has this accessor at 0x0000000140C06B40
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* CompletedRespec::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -551,7 +551,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& CompletedRes
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_inventory_state   // retail also has this accessor at 0x000000014075D320
+#ifndef IBLIS_KEPT_CompletedRespec_inventory_state   // retail also has this accessor at 0x00000001406ED620
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* CompletedRespec::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -594,7 +594,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& CompletedRespec:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_skill_state   // retail also has this accessor at 0x0000000140C82530
+#ifndef IBLIS_KEPT_CompletedRespec_skill_state   // retail also has this accessor at 0x0000000140C06C00
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* CompletedRespec::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -637,7 +637,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& CompletedRespec
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.CompletedRespec.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_CompletedRespec_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_CompletedRespec_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* CompletedRespec::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

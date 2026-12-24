@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:17:57Z",
+  "released": "2026-12-24 08:22:44Z",
+  "reason": "near miss: frame 0x80 vs 0x90 (bound temp below the comparator, the two out-params in home slots) and rbx = &capture instead of this",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "Unsubscribed_140BD8580::operator(): ours is 473 bytes, the original is 470",
+  "best": true
+ }
+]

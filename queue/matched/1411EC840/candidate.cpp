@@ -1,11 +1,20 @@
-// bgs::protocol::channel::v2::AcceptInvitationRequest::~AcceptInvitationRequest, as protoc wrote it in channel_service.pb.cc
+// bgs::protocol::channel::v1::ChannelId::MergeFrom, as protoc wrote it in channel_id.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_DTOR __declspec(noinline)
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v1/channel_id.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-bgs::protocol::channel::v2::AcceptInvitationRequest::AcceptInvitationRequest() {}
-
-// 0x00000001411EC840 thunk vdtor:bgs::protocol::channel::v2::AcceptInvitationRequest
+// 0x00000001411EC840
+#line 406 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\channel_id.pb.cc"
+void bgs::protocol::channel::v1::ChannelId::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const ChannelId* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const ChannelId*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
+}

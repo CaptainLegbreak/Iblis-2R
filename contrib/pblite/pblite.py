@@ -5,9 +5,9 @@ R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); 
 import pbgen
 va=sys.argv[1].upper().replace('0X','').lstrip('0'); VA=int(va,16)
 ins=[(a,m,o) for a,m,o in pbgen.code(VA)]
-WR={0x140A7C490:('Fixed32','uint32',4),0x140A7C520:('Float','float',4),0x140A7C5C0:('String','string',8),0x140A7C8A0:('Bytes','string',8),
-    0x140A7C730:('StringMaybeAliased','string',8),0x140A7CA10:('BytesMaybeAliased','string',8)}
-TAGW,V64,RAW,LE64=0x140A6BA30,0x140A6BC10,0x140A6B840,0x140A6B8F0
+WR={0x140A02780:('Fixed32','uint32',4),0x140A02810:('Float','float',4),0x140A028B0:('String','string',8),0x140A02B90:('Bytes','string',8),
+    0x140A02A20:('StringMaybeAliased','string',8),0x140A02D00:('BytesMaybeAliased','string',8)}
+TAGW,V64,RAW,LE64=0x1409F1D20,0x1409F1F00,0x1409F1B30,0x1409F1BE0
 R32={}
 for q,d,w,b in [('rax','eax','ax','al'),('rbx','ebx','bx','bl'),('rcx','ecx','cx','cl'),('rdx','edx','dx','dl'),('rsi','esi','si','sil'),('rdi','edi','di','dil'),('rbp','ebp','bp','bpl')]+[('r%d'%i,'r%dd'%i,'r%dw'%i,'r%db'%i) for i in range(8,16)]:
     for x in (q,d,w,b): R32[x]=q

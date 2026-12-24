@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014006E4A0",
+ "target": "sub_000000014006E4A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Storage_14006E5A0::Storage_14006E5A0, Listener_14006E4A0::Listener_14006E4A0, Listener_14006E4A0::~Listener_14006E4A0, Listener_14006E4A0::Get, Listener_14006E4A0::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014006E4A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "13aaf73918ca31bc83f86af36f20094d170cb1c2e6c5a71836b6db29b820ec3c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 17:30:18",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:56:34"
+}

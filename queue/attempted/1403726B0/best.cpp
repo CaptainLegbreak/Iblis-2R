@@ -1,15 +1,96 @@
 #include "D2Assert.h"
-extern "C" void* memcpy(void*,const void*,unsigned long long);extern "C" void* memset(void*,int,unsigned long long);
-// Ordinary source-anchored Populate table141648180; full primaryObjects1510/1403/00551690.
-struct Seed{unsigned low,high;};struct Coords{int x,y,w,h,tx,ty,tw,th;};struct Room{char gap[0x80];Coords coords;Seed seed;};struct Control{Seed seed;};struct Game{char gap[0x106];unsigned char version;char gap107[0x20c9];Control*objects;};struct Unit{int type,index,id;unsigned mode;char gap10[0x114];unsigned flags;};struct Record{char gap[0x85];unsigned char selectable[8];char gap8D[3];int sizeX,sizeY;char tail[0xd0];};
-Record* GetObject(unsigned char,unsigned); // 0x000000014029C050
-// iblis: differs equivalent actual168B object-record pointer; source size90/94 and selectable85.
-Unit* CreateObject(Game*,unsigned,int,int,Room*); // 0x00000001403705B0
-void SpawnFlies(Game*,Unit*); // 0x0000000140371E30
-inline void RoomCoords(Room*r,Coords*c){D2_ASSERT(c);if(!r){memset(c,0,sizeof(*c));return;}memcpy(c,&r->coords,sizeof(*c));}
-inline unsigned Random(Seed*s){unsigned long long n=(unsigned long long)s->low*0x6AC690C5+s->high;s->low=(unsigned)n;s->high=(unsigned)(n>>32);return(unsigned)n;}
-inline unsigned RandomHi(Seed*s){unsigned long long n=(unsigned long long)s->high+(unsigned long long)s->low*0x6AC690C5;s->high=(unsigned)(n>>32);s->low=(unsigned)n;return(unsigned)n;}
-inline int Chance(Seed*s,unsigned short probability){if(RandomHi(s)%100>probability)return 0;return 1;}
-inline Unit* Common(Game*g,Room*r,unsigned char density,unsigned id,unsigned short probability){D2_ASSERT(g);D2_ASSERT(density<=128);auto record=GetObject(g->version,id);int sx=record->sizeX,sy=record->sizeY;Coords c;RoomCoords(r,&c);auto control=g->objects;if(!Chance(&control->seed,probability))return nullptr;int count=density*((c.w*c.h)>>7)>>8;Unit*object=nullptr;for(;count>0;--count){object=CreateObject(g,id,sx,sy,r);if(object){if(record->selectable[object->mode])object->flags|=2;else object->flags&=~2u;}}return object;}
+
+struct Seed_1403726B0
+{
+    unsigned int nLowSeed;                  // 0x00
+    unsigned int nHighSeed;                 // 0x04
+};
+
+__forceinline unsigned int SEED_RollRandomNumber(Seed_1403726B0* pSeed)
+{
+    unsigned long long n = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
+    pSeed->nHighSeed = (unsigned int)(n >> 32);
+    pSeed->nLowSeed = (unsigned int)n;
+    return (unsigned int)n;
+}
+
+__forceinline int SEED_RollLimitedRandomNumber(Seed_1403726B0* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    unsigned int nCount = nMax;
+    if (nCount & (nCount - 1))
+        return SEED_RollRandomNumber(pSeed) % nCount;
+    return SEED_RollRandomNumber(pSeed) & (nCount - 1);
+}
+
+// A drop table row: chances out of 100000 for the better qualities, and the item to make.
+struct Record_1403726B0
+{
+    char pad00[0x6C];
+    int nMagic;                             // 0x6C
+    int nRare;                              // 0x70
+    int nUnique;                            // 0x74
+    int n78;                                // 0x78
+    int n7C;                                // 0x7C
+    char pad80[0x04];
+};
+
+struct D2DataTablesStrc
+{
+    char unk0x0000[0x1518];
+    Record_1403726B0* pRecords_1518;        // 0x1518
+    int nRecords_1520;                      // 0x1520
+};
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused08;                        // 0x08
+};
+extern D2DataTablesSlotStrc g_0000000141D259C0[4];   // 0x0000000141D259C0
+
+struct D2GameStrc
+{
+    char pad000[0x104];
+    unsigned char nIndex;                   // 0x104
+    char pad105;
+    unsigned char nVersion;                 // 0x106
+};
+struct D2UnitStrc;
+
+int sub_0000000140376E10(D2GameStrc* pGame, int nA, int nB, int nC, int nD);   // 0x0000000140376E10
+int sub_00000001402E3E60(D2UnitStrc* pUnit, int nCode, D2GameStrc* pGame, int nKind, int nQuality, int n5, int n6, int n7);   // 0x00000001402E3E60
+
+static __forceinline Record_1403726B0* GetRecord(unsigned char nVersion, int nIndex)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    D2DataTablesStrc* pTables = g_0000000141D259C0[nVersion].pDataTables;
+    if (nIndex < 0)
+        nIndex = 0;
+    int nLast = pTables->nRecords_1520 - 1;
+    return &pTables->pRecords_1518[nIndex < nLast ? nIndex : nLast];
+}
+
+// Makes an item from the game's drop row, rolling its quality (magic by default, then rare, set or unique).
 // 0x00000001403726B0
-Unit* OBJECTS_PopulateFn6_RogueGuardCorpse(Game*g,Room*r,unsigned char density,unsigned id,unsigned short probability){auto object=Common(g,r,density,id,probability);if(object)SpawnFlies(g,object);return object;}
+int sub_00000001403726B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nA, int nB, Seed_1403726B0* pSeed)
+{
+    Record_1403726B0* pRecord = GetRecord(pGame->nVersion, pGame->nIndex);
+    if (!pRecord)
+        return 0;
+    int nTotal = pRecord->nMagic + pRecord->nRare + pRecord->nUnique;
+    int nCode = sub_0000000140376E10(pGame, nA, nB, pRecord->n78, pRecord->n7C);
+    int nQuality = 4;
+    if (nTotal > 0)
+    {
+        int nRoll = SEED_RollLimitedRandomNumber(pSeed, 100000);
+        if (nRoll < nTotal)
+        {
+            if (nRoll < pRecord->nUnique)
+                nQuality = 7;
+            else
+                nQuality = (nRoll >= pRecord->nUnique + pRecord->nRare) + 5;
+        }
+    }
+    return sub_00000001402E3E60(pUnit, nCode, pGame, 4, nQuality, 0, 0, nB);
+}

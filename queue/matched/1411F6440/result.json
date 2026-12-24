@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411F6440",
+ "target": "sub_00000001411F6440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteUInt64_00000001411F6440, WriteUInt32_00000001411F6440"
+ ],
+ "functions_verified": [
+  "0x00000001411F6440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a63cde5d2d3790a18b1d4c79d0dbc2091c4c9e86120202dd656c78aa371a992a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:43:23",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:16Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

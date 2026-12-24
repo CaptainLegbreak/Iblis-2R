@@ -1,4 +1,4 @@
-"""brief.py stops its disassembly where a function's jump tables start (0x14152DBA0 used to stop the tool: table bytes
+"""brief.py stops its disassembly where a function's jump tables start (0x14149F560 used to stop the tool: table bytes
 read as a call to an address outside the image). Reads the image only."""
 import sys
 import capstone
@@ -11,7 +11,7 @@ def main():
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     bad = 0
     # function -> where its tables start (None: it has none)
-    for va, want in ((0x14152DBA0, 0x14152FDA0), (0x140F600C0, 0x140F60664), (0x140FE21B0, None)):
+    for va, want in ((0x14149F560, 0x1414A1760), (0x140EDBD90, 0x140EDC334), (0x140F5DEE0, None)):
         size = functions()['0x%016X' % va]['size']
         got = brief.table_start(img, va, size)
         ok = got == (want or va + size)

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 01:46:55",
+  "released": "2026-12-19 01:52:13",
+  "reason": "Full UpdateTarget primary/current helpers629normalized/native631; remaining kind ECX/speedR8 vsnativekindR8/speedECX and angle setup phase. Six bounded source probes, true threeasserts/commondoor/nullpath CFG recovered; no exact.",
+  "compiles": 6,
+  "distance": 1015,
+  "last_problem": "sub_00000001402241A0: ours is 650 bytes, the original is 631",
+  "best": true
+ }
+]

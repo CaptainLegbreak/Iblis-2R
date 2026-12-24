@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FBBB50",
+ "target": "sub_0000000140FBBB50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140FBBB50::Value_140FBBB50, Stream_140FBBB50::Begin, Stream_140FBBB50::End, Op, Scale, Reduce"
+ ],
+ "functions_verified": [
+  "0x0000000140FBBB50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9283c4ef520fbf7951fe3425249f3f2a9911518b6b42df6e7467b4dcc7c986a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:50:52",
+ "contributor": "claude",
+ "chat": "2r-m14k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:36:59Z",
+   "released": "2026-12-21 04:38:37Z",
+   "reason": "hand-written SSE sum with a masked tail (table 0x1415E9BA0); scalar sketch only; see NOTES.md",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140FBBB50: ours ends after 236 bytes, but the original continues (next byte f3)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:17:27"
+}

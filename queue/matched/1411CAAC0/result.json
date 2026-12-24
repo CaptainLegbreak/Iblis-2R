@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411CAAC0",
+ "target": "WireFormatLite::MessageSizeNoVirtual",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int64Size, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x18f239d1::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1411CAAC0::has_field1, Message_1411CAAC0::field1, Message_1411CAAC0::unknown_fields, Message_1411CAAC0::ByteSize"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001411CAAC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "888cd1e38a415f8d2770948fd60daf8a0be61305ae4f341104dcb36d71f3b50d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:54:30",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:51:55",
+   "released": "2026-12-19 20:53:59",
+   "reason": "LTCG register allocation: size kept in r8d across calls, no saved registers; 17 bytes longer",
+   "compiles": 2,
+   "distance": 1017,
+   "last_problem": "sub_00000001411CAAC0: ours is 170 bytes, the original is 153",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:56:40"
+}

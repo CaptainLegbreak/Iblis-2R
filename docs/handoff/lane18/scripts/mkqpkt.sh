@@ -50,7 +50,7 @@ struct IEventSink_$VA
     virtual void Slot4();
     virtual void Send(int nTarget, ByteRange_$VA* pData);
 };
-extern char g_0000000141A04A30[];   // 0x0000000141A04A30
+extern char g_0000000141915830[];   // 0x0000000141915830
 
 // Quest-state packet (command 0x5D): 4-byte header and a trailing word, 6 bytes on the wire.
 struct QuestHeader_$VA
@@ -66,11 +66,11 @@ struct QuestPacket_$VA
     uint16_t nUnused;
 };
 
-struct Owner_14030DF30;
-struct Unit_14030DF30;
-void* sub_000000014030DF30(Owner_14030DF30* pOwner, Unit_14030DF30* pUnit);   // 0x000000014030DF30
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
-void sub_000000014035FA10(Client_$VA* pClient);   // 0x000000014035FA10
+struct Owner_1402C4E80;
+struct Unit_1402C4E80;
+void* sub_00000001402C4E80(Owner_1402C4E80* pOwner, Unit_1402C4E80* pUnit);   // 0x00000001402C4E80
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
+void sub_00000001403147B0(Client_$VA* pClient);   // 0x00000001403147B0
 
 inline int QuestRecord_GetBit(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
 {
@@ -83,7 +83,7 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
     D2_ASSERT(pUnit);
     pUnit->pSoundSync = pSoundUnit;
     pUnit->nSoundId = nSound;
-    sub_00000001402AA2B0(pUnit);
+    sub_0000000140262540(pUnit);
     pUnit->dwFlagEx |= 0x400;
 }
 
@@ -91,7 +91,7 @@ inline void SUNIT_AttachSound(D2UnitStrc* pUnit, int nSound, D2UnitStrc* pSoundU
 // 0x$VA
 int sub_$VA(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 {
-    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_000000014030DF30((Owner_14030DF30*)pGame, (Unit_14030DF30*)pPlayer);
+    D2BitBufferStrc* pQuestFlags = (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)pGame, (Unit_1402C4E80*)pPlayer);
     D2_ASSERT(pQuestFlags);
     if (QuestRecord_GetBit(pQuestFlags, $Q, 13))
     {
@@ -107,10 +107,10 @@ int sub_$VA(D2GameStrc* pGame, D2UnitStrc* pPlayer)
 
         if (pClient)
         {
-            sub_000000014035FA10(pClient);
+            sub_00000001403147B0(pClient);
             int nId = pClient->nId;
             ByteRange_$VA tData = { (const char*)&tPacket, (const char*)&tPacket + sizeof(tPacket) };
-            reinterpret_cast<IEventSink_$VA*>(g_0000000141A04A30)->Send(nId, &tData);
+            reinterpret_cast<IEventSink_$VA*>(g_0000000141915830)->Send(nId, &tData);
         }
 
         SUNIT_AttachSound(pPlayer, $S, pPlayer);

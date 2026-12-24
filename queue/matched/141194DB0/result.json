@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141194DB0",
- "target": "Message_0000000141194DB0::MergeFrom",
+ "target": "Message_141194DB0::Clear",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, Message_0000000141194DB0::has_18, Message_0000000141194DB0::has_20, Message_0000000141194DB0::set_20, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_141194DB0::ClearFallback, UnknownFieldSet_141194DB0::Clear, Message_141194DB0::HasBit"
  ],
  "functions_verified": [
   "0x0000000141194DB0"
@@ -13,56 +13,37 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "416fe2cb376a67ce6abb7440039da5a15178063125b34af5784db0e201dfab56",
+ "source_sha256": "02335c850d7ebb2abb3aae2e092183cfef0248a0f4e55590808f5fca6387b417",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-20 03:42:43",
+ "std": "c++14",
+ "time": "2026-12-20 18:11:39",
  "contributor": "claude",
- "chat": "2r-bf07",
+ "chat": "2r-iale",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 03:59:18",
+ "history": [
+  {
+   "chat": "2r-k7q9",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T21:35:00Z",
+   "verified": "2026-12-22T13:13:55Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:55:46Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous3.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T08:39:16Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous4.cpp"
   }
  ]
 }

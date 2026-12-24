@@ -1,36 +1,33 @@
 {
  "status": "MATCHED",
  "va": "0x000000014081A1F0",
- "target": "Object_140819980::SerializeWithCachedSizes",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteBool, Object_140819980::has_field_18, Object_140819980::field_18, Object_140819980::has_field_19, Object_140819980::field_19, Object_140819980::has_field_1a, Object_140819980::field_1a, Object_140819980::has_field_1b, Object_140819980::field_1b, Object_140819980::has_field_1c, Object_140819980::field_1c, Object_140819980::has_field_1d, Object_140819980::field_1d, Object_140819980::has_field_20, Object_140819980::field_20, Object_140819980::has_field_28, Object_140819980::field_28, Object_140819980::unknown_fields"
- ],
+ "target": "sub_000000014081A1F0",
+ "problems": [],
  "functions_verified": [
   "0x000000014081A1F0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "77ed88dccf0bb258080f8e0497313abf48a92ce1dc2e28167355f08cad564ce4",
+ "source_sha256": "5ff454e987ec384180f777c6a14dd5261660c881f592f2ca1200c59e3e987f0b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 15:14:44",
- "contributor": "claude",
- "chat": "2r-9zy1",
- "attempts": 1,
+ "time": "2026-12-13 13:58:00",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:38:56",
+ "verified": "2026-12-13 14:03:06",
  "reworks": [
   {
-   "contributor": "protogen",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T13:06:52Z",
+   "verified": "2026-12-23T00:22:07Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   }

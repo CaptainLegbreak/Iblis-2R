@@ -1,29 +1,35 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140CF10C0",
- "target": "sub_0000000140CF10C0",
- "problems": [],
+ "target": "Message_0000000140CF10C0::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+ ],
  "functions_verified": [
   "0x0000000140CF10C0"
  ],
  "restored": [],
- "source_sha256": "e5d6fc58c81d8ac6e6494981974503a37d08f6131c579043d6bfe0cccefc39e5",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94a26cbf1f7d11eef21609c08aec4e319509aad4338aac1afde416aab280c4ba",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:23:01",
- "contributor": "claude",
+ "time": "2026-12-19 08:20:27",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fx19",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-20T00:05:00Z",
+   "verified": "2026-12-22T13:06:52Z",
    "verifier": "claude",
    "what": [
-    "protos"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

@@ -1,0 +1,23 @@
+// Dynamic initializer for a global critical section followed by two zeroed ints; registers the destructor.
+// The import slot 0x14154E880 is InitializeCriticalSection: it takes one pointer, and every object it initializes
+// is 0x28 bytes (sizeof(CRITICAL_SECTION) on x64): here the next field sits at +0x28, and in other callers the
+// objects it initializes lie 0x28 apart or are followed by a field 0x28 further on.
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pCriticalSection);
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014152C060();   // 0x000000014152C060
+struct Locked14003F8E0
+{
+    char aCriticalSection[0x28];   // +0x00
+    int nFirst;                    // +0x28
+    int nSecond;                   // +0x2C
+};
+extern Locked14003F8E0 g_0000000141D5BDE0;   // 0x0000000141D5BDE0
+
+// 0x000000014003F830
+void sub_000000014003F830()
+{
+    InitializeCriticalSection(g_0000000141D5BDE0.aCriticalSection);
+    g_0000000141D5BDE0.nFirst = 0;
+    g_0000000141D5BDE0.nSecond = 0;
+    atexit(sub_000000014152C060);
+}

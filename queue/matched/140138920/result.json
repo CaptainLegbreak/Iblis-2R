@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140138920",
+ "target": "IntObjectMap_140138920::Emplace",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_140138920::Release, Owner_140138920::~Owner_140138920, ??_GOwner_140138920@@QEAAPEAXI@Z, Hash, FindLink, Iterator_140138920::Iterator_140138920, InsertResult_140138920::InsertResult_140138920"
+ ],
+ "functions_verified": [
+  "0x0000000140138920"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "90568015fd500c9f8aeb3e79457cc32637fa751d745e7627ae0dc1bde25d0ef7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 03:30:29",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 04:12:36"
+}

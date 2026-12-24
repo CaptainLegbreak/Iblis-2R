@@ -99,7 +99,7 @@ with multiprocessing.get_context('fork').Pool(4) as pool:
 STEER = re.compile(r'_ReadWriteBarrier\(\);|_ReadBarrier\(\);|_WriteBarrier\(\);|\*\s*\(\s*(?:const\s+)?[\w: ]*volatile\b[^)]*\*\s*\)|\*\s*(?:reinterpret_cast|const_cast)<[^>]*volatile[^>]*>|const_cast<volatile|\bvolatile \w+ \w+;')
 SELFSTORE = re.compile(r'(?<![\w.>:])(\*?\(?[A-Za-z_][\w.\[\]]*(?:->[\w.\[\]]+)*\)?)\s*=\s*\1\s*[;,)]')     # coordinator, 00:05 UTC Dec 23: no self-store in the target or its own inline helper
 def other_volatile(src):
-    """Lines with a volatile that no _Interlocked* of the unit works on (0x1405AD0C0's `void* volatile pD8;`, 0x1410F1760's `*(const void* volatile*)&pVtbl = `)."""
+    """Lines with a volatile that no _Interlocked* of the unit works on (0x14053E790's `void* volatile pD8;`, 0x14106D480's `*(const void* volatile*)&pVtbl = `)."""
     c = re.sub(r'//.*', '', src); c = re.sub(r'/\*.*?\*/', '', c, flags=re.S)
     c = re.sub(r'\b_Interlocked\w+\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)\s*(?=;)', lambda m: re.sub(r'\bvolatile\b', '', m.group(0)), c)       # prototypes and plain calls
     c = re.sub(r'\b_Interlocked\w+\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)', lambda m: re.sub(r'\bvolatile\b', '', m.group(0)), c)
@@ -123,11 +123,11 @@ for e, r in pre.items():
         continue
     # tools/tlssched.py: owner-approved 02:31 UTC Dec 22 (blob ffc328df47); no longer a reason to hold
     # the user's own yes, 06:02 UTC Dec 22 (cmsg_017QJYijD6GxpPLChZtKYwzDHeGmUvt1CV978wpNJ6rA7P): record exactly these 9
-    RELEASED = {'140189130', '1407C0570', '1407E82E0', '1407F3B20', '1407F3BE0', '1407F3CA0', '1407F3D50', '140804700', '140A15C00'}
+    RELEASED = {'140154A20', '14074FD80', '1407771C0', '140782A00', '140782AC0', '140782B80', '140782C30', '1407935E0', '1409A2FF0'}
     # (home-slot locals released by the user's yes above; the earlier RELEASED set is covered by it)
     if STATE.get(int(e, 16)) in ('middleware', 'protected', 'missing'):
         why[e] = why.get(e, '') + ' not a target: ' + STATE[int(e, 16)]     # library, protected or missing code ('stub' is a located game function with a placeholder name: a target, as in workqueue.NOT_TARGETS)
-    # 0x14061D580: coordinator, 05:17 UTC Dec 23, this one function only: it repeats the recorded declaration of 0x14076F9C0 and is equal without it
+    # 0x1405ADC20: coordinator, 05:17 UTC Dec 23, this one function only: it repeats the recorded declaration of 0x1406FFCC0 and is equal without it
     # coordinator, 09:23 UTC Dec 23: also with a full call-site proof that I checked myself (then its sha256 is in steer_ok.json)
     if STEEROK.get(e) != SHA[e] and '__restrict' in re.sub(r'//.*', '', open(os.path.join(sub, e, 'candidate.cpp'), errors='replace').read()):     # in the code, not in a comment
         why[e] = why.get(e, '') + ' __restrict'     # no evidence the original had it: the coordinator decides
@@ -142,7 +142,7 @@ for e, r in pre.items():
     # a barrier or volatile access written into the source: allowed only in a copied-in callee, or with evidence in the image (coordinator's rulings). I look at
     # each; steer_ok.json {VA: sha256} holds the sources that passed
     _src = open(os.path.join(sub, e, 'candidate.cpp'), errors='replace').read()
-    # a volatile global that the source only ever hands to _Interlocked*: the target's own locked instructions prove it (my look at 0x140F3C030, 04:0x UTC Dec 23)
+    # a volatile global that the source only ever hands to _Interlocked*: the target's own locked instructions prove it (my look at 0x140EB7D00, 04:0x UTC Dec 23)
     _steer = re.sub(r'//.*', '', _src)
     for _n in set(re.findall(r'\bextern volatile long (\w+);', _steer)):
         if not re.search(r'(?<!volatile long )\b%s\b' % _n, re.sub(r'_Interlocked\w+\(&%s\b' % _n, '', _steer)):

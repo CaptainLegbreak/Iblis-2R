@@ -1,40 +1,26 @@
-extern void* g_0000000141E16B90; // 0x0000000141E16B90
-// Registers a console setting and frees its temporary default text.
-struct IAllocator_415AEB00
+// A dynamic initializer: stands for the compiler's ??__E symbol of a float global initialised with the SSE square
+// root of 200 (the plain sqrtss, no errno path, so an SSE intrinsic rather than sqrtf).
+union __declspec(intrin_type) __declspec(align(16)) __m128
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-void* sub_00000001407CE660(const char* szName, const char* szDefault, int nFlags, const char* szHelp, float fMin, float fMax);   // 0x00000001407CE660
-
-// A string with a 16-byte inline buffer; the capacity's top bit marks storage it doesn't own.
-struct String_0000000140037770
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-    unsigned long long nCapacity;   // 0x10
-    char aInline[0x10];         // 0x18
+    float m128_f32[4];
+    unsigned __int64 m128_u64[2];
+    __int8 m128_i8[16];
+    __int16 m128_i16[8];
+    __int32 m128_i32[4];
+    __int64 m128_i64[2];
+    unsigned __int8 m128_u8[16];
+    unsigned __int16 m128_u16[8];
+    unsigned __int32 m128_u32[4];
 };
 
-void sub_0000000140BC5040(String_0000000140037770* pResult, int nValue);   // 0x0000000140BC5040
+extern "C" __m128 _mm_set_ss(float fValue);
+extern "C" __m128 _mm_sqrt_ss(__m128 vValue);
+extern "C" float _mm_cvtss_f32(__m128 vValue);
+
+extern float g_0000000141D278D4;   // 0x0000000141D278D4
 
 // 0x0000000140037300
 void sub_0000000140037300()
 {
-    String_0000000140037770 tDefault;
-    sub_0000000140BC5040(&tDefault, 1);
-    void* pSetting = sub_00000001407CE660("r_draw_floor", tDefault.pData, 0, "Draw/hide floors", 0.0f, 0.0f);
-    if ((tDefault.nCapacity & 0x8000000000000000ULL) == 0)
-    {
-        void* pMemory = tDefault.pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
-    }
-    g_0000000141E16B90 = pSetting;
+    g_0000000141D278D4 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(200.0f)));
 }
-
-

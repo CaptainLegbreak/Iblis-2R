@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:37:09",
+  "released": "2026-12-18 16:42:51",
+  "reason": "Actual PropertyFunc07 complete primary source1395raw/1381normalized vs1539native. Retail retains generic ApplyRatio high-value branches despite byte maxdamage; faithful local range inference removes them. Real lookup/record/stat helpers preserved. Needs genuine source-boundary evidence, no invented widening or guards.",
+  "compiles": 2,
+  "distance": 1144,
+  "last_problem": "sub_00000001402883A0: ours is 1395 bytes, the original is 1539",
+  "best": true
+ }
+]

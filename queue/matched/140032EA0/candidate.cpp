@@ -1,14 +1,17 @@
-// Written by port/gen2.py from the disassembly.
+// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B1AE0();   // 0x00000001415B1AE0
-extern String_140035890 g_00000001419EC8B8;   // 0x00000001419EC8B8
+struct String_1407B2BF0;
+String_1407B2BF0* sub_00000001407B2BF0();   // 0x00000001407B2BF0
+struct Setting_0000000140093760;
+Setting_0000000140093760* sub_0000000140193E70();   // 0x0000000140193E70
+struct Element_140096DD0;
+struct GrowArray_140096DD0;
+Element_140096DD0* sub_0000000140096DD0(GrowArray_140096DD0* pArray, const Element_140096DD0* pValue);   // 0x0000000140096DD0
 
 // 0x0000000140032EA0
 void sub_0000000140032EA0()
 {
-    sub_000000014005CDA0(&g_00000001419EC8B8, "Lobby", 5);
-    atexit(sub_00000001415B1AE0);
+    void* pTable = ((void*)sub_00000001407B2BF0());
+    void* pKey = ((void*)sub_0000000140193E70());
+    sub_0000000140096DD0((GrowArray_140096DD0*)pTable, (const Element_140096DD0*)&pKey);
 }

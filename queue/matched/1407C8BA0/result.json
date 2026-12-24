@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C8BA0",
+ "target": "sub_00000001407C8BA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Prefix_1407C8F60::Prefix_1407C8F60, Handle_1407C8BA0::Handle_1407C8BA0, Record_1407C8BA0::Record_1407C8BA0, move, uninitialized_move, _Adl_verify_range, _Get_unwrapped, _Idl_distance, _Get_unwrapped_n, _Uninitialized_move_unchecked, _Seek_wrapped, PEAURecord_1407C8BA0::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAURecord_1407C8BA0::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAURecord_1407C8BA0::?$_Uninitialized_backout::_Release, move, _Emplace_back, forward, _Destroy_range, forward, _Construct_in_place, addressof, _Voidify_iter"
+ ],
+ "functions_verified": [
+  "0x00000001407C8BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ea4529e08723343319cf0102acb5d110f60ccdaf3b483061d235027833224de3",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-16 21:09:10",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -3,7 +3,7 @@ _v=[a for a in sys.argv[1:] if not a.startswith('-')]; OPT=[a for a in sys.argv[
 import rg
 from rgen import *
 Q=__import__('os').path.abspath(__file__).rsplit('/contrib/',1)[0]+'/queue/matched/'
-STR={0x1407EA4E0:'StringMember',0x1407EA550:'IntMember'}
+STR={0x1407793C0:'StringMember',0x140779430:'IntMember'}
 def cstr(s): return '"'+s.replace('\\','\\\\').replace('"','\\"').replace('\n','\\n')+'"'
 def parse(va):
     ev=rg.events(va); out=[]; st=[]; cur=None; cls={}; prob=[]; stk={}; nal=0; nset=0; pend=[]
@@ -11,20 +11,20 @@ def parse(va):
         k=e[1]
         if k=='call':
             t,a=e[2],e[3]
-            if t==('g',0x141DE7268):
+            if t==('g',0x141CF8060):
                 nal+=1; cur=dict(size=a['rcx'][1] if a['rcx'][0]=='imm' else None); 
-            elif t==0x1407E2F70: pass
-            elif t==0x1407ECDB0:
+            elif t==0x140771E50: pass
+            elif t==0x14077BC90:
                 out.append(('add',cur)); cur=None; stk={}
-            elif t==0x1407ECE20: out.append(('finish',))
-            elif t==0x1407E3970: cur['slots']=1
-            elif t in(0x140F072B0,0x140F07210,0x140F69800,0x140F6BC30,0x140F6BCB0,0x140F6BC70,0x140F6BE30,0x140F6BE80,0x140F07240,0x140F69CE0,0x1407EEC90,0x1407E3050,0x140F028E0,0x140F02890,0x1407EA2B0): pass
-            elif t in(0x1407E4900,0x14061D0E0,0x1407EA790,0x140F696D0,0x140F69BA0,0x1407E9E90): pass
-            elif t==0x1403264A0: out.append(('none',)) ; 
-            elif t==0x1407EED70: pend.append(1); out.append(('merge',dict(stk),a['rcx'],a['rdx'])); 
-            elif t==0x14156DEB0: pass
+            elif t==0x14077BD00: out.append(('finish',))
+            elif t==0x140772850: cur['slots']=1
+            elif t in(0x140E82F80,0x140E82EE0,0x140EE54D0,0x140EE7900,0x140EE7980,0x140EE7940,0x140EE7B00,0x140EE7B50,0x140E82F10,0x140EE59B0,0x14077DB70,0x140771F30,0x140E7E5B0,0x140E7E560,0x140779190): pass
+            elif t in(0x1407737E0,0x1405AD780,0x140779670,0x140EE53A0,0x140EE5870,0x140778D70): pass
+            elif t==0x1402DCFB0: out.append(('none',)) ; 
+            elif t==0x14077DC50: pend.append(1); out.append(('merge',dict(stk),a['rcx'],a['rdx'])); 
+            elif t==0x1414DF870: pass
             elif isinstance(t,int) and a['r8'][0]=='addr' and cur is not None and 'ctor' not in cur: cur.update(ctor=t,name=rg.cs(a['r8'][1]),off=a['r9'])
-            elif t==0x140F80050: out.append(('sub',t,'Annotations',a['r8']))
+            elif t==0x140EFBD20: out.append(('sub',t,'Annotations',a['r8']))
             elif isinstance(t,int) and a['rdx'][0]=='addr': out.append(('sub',t,rg.cs(a['rdx'][1]),a['r8']))
             else: prob.append('%x call %s'%(e[0],'%X'%t if isinstance(t,int) else t)); out.append(('unk',t))
         elif k=='st':
@@ -99,13 +99,13 @@ def gen(va,w=0):
                 F2={k-m[2][1]:v for k,v in m[1].items()}; fn2=F2.get(0x10)
                 f2=fn2[1] if fn2 and fn2[0]=='addr' else 0
                 fns[f2]=1; needset|={'cap','cpy'}
-                S.append('pNone = sub_00000001403264A0(0);'); S.append('pLast = pLast->Apply(Settings(Settings(%s), (void*)sub_%016X, pNone));'%(cstr(capS) if capS else '0 /*?*/',f2)); i+=1; continue
+                S.append('pNone = sub_00000001402DCFB0(0);'); S.append('pLast = pLast->Apply(Settings(Settings(%s), (void*)sub_%016X, pNone));'%(cstr(capS) if capS else '0 /*?*/',f2)); i+=1; continue
             if fn and fn[0]=='addr' and none: fns[fn[1]]=1; needset.add('on'); S.append('pLast = pLast->Apply(Settings((void*)sub_%016X));'%fn[1])
             elif capS: needset.add('cap'); S.append('pLast = pLast->Apply(Settings(%s));'%cstr(capS))
             elif fl==8: needset|={'none','kind'}; S.append('pLast = pLast->Apply(Settings::Kind(0x%X));'%n50)
             else: prob.append('settings %s'%F); S.append('// settings %s'%{hex(k):rg.f(v) for k,v in F.items()})
         elif o[0]=='unk': S.append('// call %s'%('%X'%o[1] if isinstance(o[1],int) else o[1],))
-    if any(x.startswith('pNone =') for x in S): S[S.index('pNone = sub_00000001403264A0(0);')]='void* '+'pNone = sub_00000001403264A0(0);'
+    if any(x.startswith('pNone =') for x in S): S[S.index('pNone = sub_00000001402DCFB0(0);')]='void* '+'pNone = sub_00000001402DCFB0(0);'
     fd=''
     for f in sorted(fns):
         p=None

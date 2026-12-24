@@ -1,50 +1,65 @@
-int sub_00000001405D9890();   // 0x00000001405D9890
+// iblis: std:c++17
+// EnTT: basic_registry::remove_if_exists for a component without data: tells the destroy delegates, then takes the entity
+// out of the sparse set by moving the last one into its place.
+#include <vector>
 
-struct Name_1405D87E0
+struct Delegate_1405D87E0
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1405D87E0() : pData(nullptr), nSize(0) {}
-};
-struct Info_1405D87E0
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405D87E0 tName;                          // 0x08
-
-    Info_1405D87E0(int nSignature, int nType, Name_1405D87E0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1405D87E0
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    void (*pFn)(const void* pInstance, void* pRegistry, unsigned int nEntity);   // 0x00
+    const void* pInstance;                  // 0x08
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+class Pool_140521DF0
+{
+public:
+    virtual void Slot0();
+    virtual void SwapAndPop(unsigned int nPosition);
+
+    std::vector<unsigned int*> aSparse;     // 0x08
+    std::vector<unsigned int> aPacked;      // 0x20
+    std::vector<Delegate_1405D87E0> aOnConstruct;   // 0x38
+    std::vector<Delegate_1405D87E0> aOnDestroy;     // 0x50
+
+    static unsigned long long Page(unsigned int nEntity) { return (nEntity & 0xFFFFF) >> 8; }
+    static unsigned long long Offset(unsigned int nEntity) { return nEntity & 0xFF; }
+
+    bool Contains(unsigned int nEntity) const
+    {
+        const unsigned long long nPage = Page(nEntity);
+        return nPage < aSparse.size() && aSparse[nPage] && (aSparse[nPage][Offset(nEntity)] & 0xFFFFF) != 0xFFFFF;
+    }
+    void Erase(unsigned int nEntity)
+    {
+        unsigned int& nSlot = aSparse[Page(nEntity)][Offset(nEntity)];
+        const unsigned int nPosition = nSlot;
+        const unsigned int nLast = aPacked.back();
+        unsigned int& nOther = aSparse[Page(nLast)][Offset(nLast)];
+        nOther = (unsigned int)nPosition;
+        aPacked[nPosition] = nLast;
+        nSlot = 0xFFFFF;
+        aPacked.pop_back();
+        SwapAndPop(nPosition);
+    }
+    unsigned long long RemoveIf(void* pRegistry, unsigned int nEntity)
+    {
+        if (Contains(nEntity))
+        {
+            for (auto&& tDelegate : aOnDestroy)
+                tDelegate.pFn(tDelegate.pInstance, pRegistry, nEntity);
+            Erase(nEntity);
+            return 1;
+        }
+        return 0;
+    }
+};
+
+struct Registry_140521DF0
+{
+    Pool_140521DF0& Assure();   // 0x0000000140521DF0
+};
+
 // 0x00000001405D87E0
-void* sub_00000001405D87E0(int nOp, Storage_1405D87E0* pSrc, void* pDst)
+unsigned long long sub_00000001405D87E0(Registry_140521DF0* pRegistry, unsigned int nEntity)
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405D87E0*>(pDst)->pfManager = (void*)&sub_00000001405D87E0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405D87E0*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405D87E0*>(pDst) = Info_1405D87E0(sub_00000001405D9890(), sub_00000001405D9890(), Name_1405D87E0());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    return pRegistry->Assure().RemoveIf(pRegistry, nEntity);
 }

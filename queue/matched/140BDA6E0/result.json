@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BDA6E0",
+ "target": "Client_140BDA6E0::sub_0000000140BDA6E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, CallbackImplBase::CallbackImplBase, Function_14007FF80::Get, Function_14007FF80::Function_14007FF80, Function_14007FF80::Function_14007FF80, Function_14007FF80::~Function_14007FF80, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Named_140BDA6E0::Named_140BDA6E0, Named_140BDA6E0::Named_140BDA6E0, FunctionImpl_Named_140BDA6E0::FunctionImpl_Named_140BDA6E0, Arguments_140BDA6E0::Arguments_140BDA6E0, Arguments_140BDA6E0::Arguments_140BDA6E0, Bound_140BDA6E0::Bound_140BDA6E0, Bound_140BDA6E0::Bound_140BDA6E0, Bound_140BDA6E0::~Bound_140BDA6E0, FunctionImpl_Bound_140BDA6E0::FunctionImpl_Bound_140BDA6E0, Service_140BDA6E0::IsReady, Service_140BDA6E0::Post, ?0UFunctionImpl_Bound_140BDA6E0, Registry_140BDA6E0::Get, ?0UFunctionImpl_Named_140BDA6E0"
+ ],
+ "functions_verified": [
+  "0x0000000140BDA6E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9f9d4432505c08c50ae765e7d163088afba62639a0f0245917d976b3244548ee",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:47:39",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54"
+}

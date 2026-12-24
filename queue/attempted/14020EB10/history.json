@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:45:07",
+  "released": "2026-12-17 06:48:02",
+  "reason": "Three probes; genericErase284, true cachedcount suffix+DEC268 vs266, DWORDpackedkey270. Native ListRDI/countRBP/keyRBX/valueESI vsRBX/RSI/RDI/EBP, memcpy suffix algebra schedule differs. Precise operation evidence retained.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_000000014020EB10: ours is 270 bytes, the original is 266",
+  "best": true
+ }
+]

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014097A9F0",
+ "target": "sub_000000014097A9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_Stream_ExtractFrame_14097A9F0"
+ ],
+ "functions_verified": [
+  "0x000000014097A9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a7fb3034d35facd207193b8b6629e4509dd73ef261f7b36868250c1ede085c7e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 10:17:56",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

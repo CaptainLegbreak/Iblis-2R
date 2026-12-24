@@ -6,28 +6,28 @@ def rp(a,b):
     global s
     assert a in s,a; s=s.replace(a,b)
 i=s.index('#define RPC_ASSERT'); j=s.index('struct Object_'+N); s=s[:i]+'// iblis: differs its matched body ignores the three arguments every caller passes\n\n'+s[j:]
-rp('int nLine);   // 0x00000001413995E0\n// iblis','int nLine);   // 0x00000001413995E0\n// iblis')
+rp('int nLine);   // 0x000000014130A780\n// iblis','int nLine);   // 0x000000014130A780\n// iblis')
 i=s.index('// Installs the request')
 s=s[:i]+'''// Installs the request's callbacks: tCallback is what the answer goes to, over transport.
 // 0x0000000%s
-void Object_%s::Start(ITransport_%s* transport, Payload_1413832F0& tCallback)
+void Object_%s::Start(ITransport_%s* transport, Payload_1412F4B00& tCallback)
 {
-    IPayload_14008F8C0* callback = tCallback.Get();
+    IPayload_14007FF80* callback = tCallback.Get();
     if (callback)
     {
         if (transport)
         {
             Handler_%s tHandler(tCallback, transport);
-            tCallback30 = Payload_1413832F0(Fn30_%s());
-            tCallback58 = Payload_1413832F0(Fn58_%s());
+            tCallback30 = Payload_1412F4B00(Fn30_%s());
+            tCallback58 = Payload_1412F4B00(Fn58_%s());
             tCallback80 = tHandler;
             tCallbackD0 = FnD0_%s();
             tCallbackF8 = FnF8_%s();
             return;
         }
-        sub_00000001413995E0("ASSERT(transport)", "D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\src\\\\lib\\\\Rpc\\\\include\\\\Rpc\\\\Transport.h", 0x14B);
+        sub_000000014130A780("ASSERT(transport)", "D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\src\\\\lib\\\\Rpc\\\\include\\\\Rpc\\\\Transport.h", 0x14B);
     }
-    sub_00000001413995E0("ASSERT(callback)", "D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\src\\\\lib\\\\Rpc\\\\include\\\\Rpc\\\\Transport.h", 0x14A);
+    sub_000000014130A780("ASSERT(callback)", "D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\src\\\\lib\\\\Rpc\\\\include\\\\Rpc\\\\Transport.h", 0x14A);
 }
 '''%((N,)*8)
 rp('    // Owns the storage','\n    // Owns the storage')

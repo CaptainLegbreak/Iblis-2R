@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-22 12:02:41Z",
+  "released": "2026-12-22 12:18:09Z",
+  "reason": "time computed before the map insert in the original; ours sinks it after the call; logic matches",
+  "compiles": 5,
+  "distance": 1005,
+  "last_problem": "Request_1404A2700::sub_00000001404A2700: ours is 268 bytes, the original is 284",
+  "best": true
+ },
+ {
+  "chat": "2r-l12x",
+  "contributor": "claude-lane12",
+  "claimed": "2026-12-22 23:46:47Z",
+  "released": "2026-12-23 00:02:25Z",
+  "reason": "the time is worked out before the map call; reading the parts through references gets there (d2r/lane12/wip), the early return copy is left",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "Request_1404A2700::sub_00000001404A2700: ours is 279 bytes, the original is 284"
+ }
+]

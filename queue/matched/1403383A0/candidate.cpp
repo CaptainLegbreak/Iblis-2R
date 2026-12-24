@@ -1,0 +1,20 @@
+// Non-original partial player skill and inventory prefix layouts.
+struct Skill { short* data;char pad[0x44];int level;};struct Skills{void* p;Skill* first;Skill* second;};struct Unit{unsigned type;char pad[0xfc];Skills* skills;};
+void* GetPlayerData(Unit*); // 0x0000000140236970
+struct Inventory{unsigned signature;};struct Grid{char pad[0x18];Unit** slots;};struct GridInfo;
+extern GridInfo g_GridInfo; // 0x00000001418A6950
+struct Info;
+Grid* INVENTORY_GetGrid(Inventory* inventory,size_t index,const Info* info);   // 0x000000014023E110
+void sub_0000000140337B50(void*,Unit*,Unit*); // 0x0000000140337B50
+void sub_00000001403381C0(Unit*,int*); // 0x00000001403381C0
+inline Unit* Candidate(Inventory* inv,int slot){if(inv->signature!=0x1020304)return nullptr;auto grid=INVENTORY_GetGrid(inv, 0, (const Info*)&g_GridInfo);if(!grid)return nullptr;return grid->slots[slot];}
+// 0x00000001403383A0
+void sub_00000001403383A0(void* game,Unit* player){
+ if(!player)return;if(player->type!=0)return;auto inventory=(Inventory*)GetPlayerData(player);if(!inventory)return;
+ // Non-original pointer-bearing view of the four-field snapshot preserves retail non-buffer classification.
+union Snapshot{struct{int id2,id1,level2,level1;};void* pointerView;} values;auto skills=player->skills;auto first=skills->first;if(first){values.level1=first->level;values.id1=*first->data;}else{values.level1=-1;values.id1=0;}
+ auto second=skills->second;if(second){values.level2=second->level;values.id2=*second->data;}else{values.level2=-1;values.id2=0;}
+ auto item=Candidate(inventory,4);if(item)sub_0000000140337B50(game,player,item);
+ item=Candidate(inventory,5);if(item)sub_0000000140337B50(game,player,item);
+ sub_00000001403381C0(player,(int*)&values);
+}

@@ -1,30 +1,20 @@
-// bgs::protocol::session::v1::MarkSessionsAliveRequest::New, as protoc wrote it in session_service.pb.cc
+// bgs::protocol::friends::v2::client::ViewFriendsRequest::MergeFrom, as protoc wrote it in friends_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/session_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-IBLIS_SHCTOR void bgs::protocol::session::v1::MarkSessionsAliveRequest::SharedCtor() {
-  _cached_size_ = 0;
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-}
-
-IBLIS_CTOR bgs::protocol::session::v1::MarkSessionsAliveRequest::MarkSessionsAliveRequest()
-  : ::google::protobuf::Message() {
-  SharedCtor();
-  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.MarkSessionsAliveRequest)
-}
-
-IBLIS_SHDTOR void bgs::protocol::session::v1::MarkSessionsAliveRequest::SharedDtor() {
-  if (this != default_instance_) {
-  }
-}
-
-IBLIS_DTOR bgs::protocol::session::v1::MarkSessionsAliveRequest::~MarkSessionsAliveRequest() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.MarkSessionsAliveRequest)
-  SharedDtor();
-}
-
 // 0x00000001411BB610
-bgs::protocol::session::v1::MarkSessionsAliveRequest* bgs::protocol::session::v1::MarkSessionsAliveRequest::New() const {
-  return new MarkSessionsAliveRequest;
+#line 3138 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\friends_service.pb.cc"
+void bgs::protocol::friends::v2::client::ViewFriendsRequest::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const ViewFriendsRequest* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const ViewFriendsRequest*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
 }

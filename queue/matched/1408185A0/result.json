@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408185A0",
+ "target": "sub_00000001408185A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmptySpan_1408185A0, Descriptor_1408185A0::Descriptor_1408185A0"
+ ],
+ "functions_verified": [
+  "0x00000001408185A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "ea4ab8c3d1b2c136b5f7a1854d51f3562f4f2b0c83dac7f174e2fb0f6fe739c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:46:26",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

@@ -67,27 +67,27 @@ class BGSMessageOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSMessageOptions* New() const;   // 0x0000000141296B90
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141296C00
+  BGSMessageOptions* New() const;   // 0x0000000141212040
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412120B0
   void CopyFrom(const BGSMessageOptions& from);
   void MergeFrom(const BGSMessageOptions& from);
-  void Clear();   // 0x00000001411A84E0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141123E20
+  bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x000000014127D220
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A8550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141123E90
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A86D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A8780
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141124010
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411240C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141296D40
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412121F0
 
   // nested types ----------------------------------------------------
 
@@ -125,7 +125,7 @@ class BGSMessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2fmessage_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSMessageOptions* default_instance_;   // 0x0000000141E103F8
+  static BGSMessageOptions* default_instance_;   // 0x0000000141D211D0
 };
 // ===================================================================
 

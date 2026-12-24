@@ -1,0 +1,146 @@
+// Reads an int from a stream: skips the white space, reads a word into a fixed string and parses it as decimal.
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct String_1412A1C60
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aBuffer[16];                       // 0x18
+
+    String_1412A1C60()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000FULL;
+        *pData = 0;
+    }
+    ~String_1412A1C60()
+    {
+        if (!(nCapacity & 0x8000000000000000))
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
+    }
+};
+
+struct FixedString_1412A1C60 : String_1412A1C60
+{
+    char aFixed[32];                        // 0x28
+
+    FixedString_1412A1C60()
+    {
+        pData = aFixed;
+        nCapacity = 0x800000000000001FULL;
+        nSize = 0;
+        *pData = 0;
+    }
+};
+
+struct Ios_1412A1C60
+{
+    void* pVtbl;                            // 0x00
+    void* pBuffer;                          // 0x08
+    int nState;                             // 0x10
+
+    void Clear(int nNew)
+    {
+        nState = pBuffer ? nNew : nNew | 1;
+    }
+    void SetState(int nBits)
+    {
+        nState |= nBits;
+        if (!pBuffer)
+            nState |= 1;
+    }
+};
+
+struct IStream_1412A1C60 : virtual Ios_1412A1C60
+{
+};
+
+struct Sentry_1412A1C60
+{
+    bool bOk;                               // 0x00
+
+    Sentry_1412A1C60(IStream_1412A1C60& tStream, bool bNoSkip);   // 0x0000000140A36140
+};
+
+void sub_00000001410E5460(IStream_1412A1C60& tStream, String_1412A1C60& tText);   // 0x00000001410E5460
+void sub_00000001410E5350(IStream_1412A1C60& tStream, String_1412A1C60& tText);   // 0x00000001410E5350
+
+inline unsigned int ParseDecimal_1412A1C60(const char* pText, const char** ppEnd, bool* pbOverflow)
+{
+    const char* p = pText;
+    unsigned char c = *p++;
+    unsigned char cSign = c;
+    while (c == ' ' || (unsigned char)(c - 9) <= 4)
+    {
+        c = *p++;
+        cSign = c;
+    }
+    if (c == '+' || c == '-')
+        c = *p++;
+    bool bOverflow = false;
+    unsigned int nValue = 0;
+    for (;;)
+    {
+        int nDigit;
+        if ((unsigned char)(c - '0') <= 9)
+            nDigit = (char)c - '0';
+        else if ((unsigned char)(c - 'a') <= 25)
+            nDigit = (char)c - 'a' + 10;
+        else if ((unsigned char)(c - 'A') <= 25)
+            nDigit = (char)c - 'A' + 10;
+        else
+            break;
+        if ((unsigned int)nDigit >= 10)
+            break;
+        if (nValue < 0x19999999 || (nValue == 0x19999999 && (unsigned int)nDigit <= 5))
+            nValue = nValue * 10 + nDigit;
+        else
+            bOverflow = true;
+        c = *p++;
+    }
+    --p;
+    if (bOverflow)
+        nValue = 0xFFFFFFFF;
+    if (cSign == '-' && !bOverflow)
+        nValue = 0 - nValue;
+    *ppEnd = p;
+    *pbOverflow = bOverflow;
+    return nValue;
+}
+
+// 0x00000001412A1C60
+IStream_1412A1C60& sub_00000001412A1C60(IStream_1412A1C60& tStream, int& nValue)
+{
+    Sentry_1412A1C60 tSentry(tStream, false);
+    if (tSentry.bOk)
+    {
+        // non-original: the alignment keeps the string on an 8-byte stack slot, as in the image
+        __declspec(align(8)) FixedString_1412A1C60 tText;
+        sub_00000001410E5460(tStream, tText);
+        sub_00000001410E5350(tStream, tText);
+        const char* pEnd;
+        bool bOverflow;
+        nValue = ParseDecimal_1412A1C60(tText.pData, &pEnd, &bOverflow);
+        if (tText.nSize == 0 || pEnd != tText.pData + tText.nSize)
+        {
+            tStream.SetState(4);
+            nValue = 0;
+        }
+        if (bOverflow)
+            tStream.SetState(4);
+    }
+    return tStream;
+}

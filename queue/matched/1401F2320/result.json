@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F2320",
+ "target": "sub_00000001401F2320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetString, MemberIterator_140066420::MemberIterator_140066420, MemberIterator_140066420::operator!=, MemberIterator_140066420::operator->, Object_140066420::GetMembers, Object_140066420::MemberEnd, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Length, PEBD::?$ParamHold::?$ParamHold, PEAX::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x00000001401F2320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "05703d15986bfb8c3d0c1cbd2d2abf91708cb84979e302d12ae48aeae830c3d4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:40:28",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:37:53",
+   "released": "2026-12-17 11:40:52",
+   "reason": "Two probes255/265: rawflagshift and ushortbitfield both collapse native SHRAX10/TESTAL into memoryTEST400; Enditerator roles/strlenloop alignment differ. Stringlifetime/fallbackshape recovered, known inertflagfamily avoided.",
+   "compiles": 2,
+   "distance": 1010,
+   "last_problem": "sub_00000001401F2320: ours is 255 bytes, the original is 265",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

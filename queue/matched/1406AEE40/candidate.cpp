@@ -1,70 +1,215 @@
-// The RecyclingListWidget UI type: built on first use from its name, its base type and its table of properties.
-struct EnumType_000000014014D5A0
+// iblis: std:c++17
+// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
+
+void sub_0000000140A030D0(void* pTo, const void* pFrom);   // 0x0000000140A030D0
+
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(noreturn) void __cdecl abort();
+
+struct IAllocator_415AEB00
 {
-    EnumType_000000014014D5A0(const char* szName, long long nBase, const void* pProperties);   // 0x00000001406655A0
-    ~EnumType_000000014014D5A0();   // 0x00000001406657F0
-    const void* pVtbl;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
 
-// Finds a type by its name.
-void* sub_0000000140665A70(const char* szName);   // 0x0000000140665A70
-extern char g_0000000141744808[];   // 0x0000000141744808
-
-struct RecyclingListWidget_00000001406AEE40 : EnumType_000000014014D5A0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+struct String_1400357E0
 {
-    RecyclingListWidget_00000001406AEE40(const char* szName, long long nBase, const void* pProperties) : EnumType_000000014014D5A0(szName, nBase, pProperties)
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+};
+void sub_00000001409F2240();   // 0x00000001409F2240
+
+struct ProtobufMessage_ProtoMerge
+{
+};
+
+void sub_00000001409F6580(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x00000001409F6580
+
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
+
+struct ProtobufMutex_ProtoMerge
+{
+    CRITICAL_SECTION* pInternal;
+
+    void Lock()
     {
-        pVtbl = g_0000000141744808;
+        EnterCriticalSection(pInternal);
     }
-    ~RecyclingListWidget_00000001406AEE40()
+
+    void Unlock()
     {
-        pVtbl = g_0000000141744808;
+        LeaveCriticalSection(pInternal);
     }
 };
 
-// A property a layout file can set: where it is in the object and its type.
-struct PropertySize_1401F0850
+struct ProtobufMutexLock_ProtoMerge
 {
-    int nSize;                              // 0x00
-    int nCountSize;                         // 0x04
-    long long nCountOffset;                 // 0x08
-};
-struct Property_1401F0850
-{
-    const char* szName;                     // 0x00
-    int nKind;                              // 0x08
-    unsigned long long nOffset;             // 0x10
-    const void* pType;                      // 0x18
-    PropertySize_1401F0850 tSize;           // 0x20
-};
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+    ProtobufMutex_ProtoMerge* pMutex;
 
-// A property's kind (int 0, bool 1, float 2, string 3). In the original this is a per-type function of another file that
-// the link inlined, after the compiler had moved the constant part of the table to static data: everything from here on
-// is stored at run time. non-original: the test on the next name's address stands for that call and leaves no code.
-__forceinline int RuntimeKind(int nKind, const char* szNext)
+    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
+        : pMutex(pMutex_)
+    {
+        pMutex->Lock();
+    }
+
+    ~ProtobufMutexLock_ProtoMerge()
+    {
+        pMutex->Unlock();
+    }
+};
+
+struct ProtoString_ProtoMerge
 {
-    if ((unsigned long long)szNext & 3)
-        _ReadWriteBarrier();
-    return nKind;
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    ProtoString_ProtoMerge()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
+    }
+
+    ~ProtoString_ProtoMerge()
+    {
+        if ((long long)nCapacity >= 0)
+        {
+            char* pDataCopy = pData;
+            sub_0000000140B3AC60()->Free(pDataCopy);
+        }
+    }
+};
+
+struct LogMessage_ProtoMerge
+{
+    int level_;
+    const char* filename_;
+    int line_;
+    ProtoString_ProtoMerge message_;
+
+    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }
+
+    ~LogMessage_ProtoMerge()
+    {
+    }
+
+    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        ((String_1400357E0*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        return *this;
+    }
+
+    void Finish();
+};
+
+struct LogFinisher_ProtoMerge
+{
+    void operator=(LogMessage_ProtoMerge& tMessage)
+    {
+        tMessage.Finish();
+    }
+};
+
+typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
+                                           const ProtoString_ProtoMerge& tMessage);
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
+
+inline void LogMessage_ProtoMerge::Finish()
+{
+    bool suppress = false;
+
+    if (level_ != 3)
+    {
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
+    }
+
+    if (!suppress)
+    {
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
+    }
+
+    if (level_ == 3)
+    {
+        abort();
+    }
 }
 
-// The first property's name (and what is 0 before its type) is on a zero-filled page of the image, so it isn't known.
-// 0x00000001406AEE40
-EnumType_000000014014D5A0* sub_00000001406AEE40()
+#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+// Written by contrib/families/protobuf_mergefrom_message.py from the disassembly.
+
+struct Message_1406A8DE0;
+struct Owner_1406A8DE0;
+struct Message_14005FFF0;
+struct Owner_14005FFF0;
+struct Deletable_00000001406AD440;
+
+Message_1406A8DE0* sub_00000001406A8DE0(Owner_1406A8DE0* pThis);   // 0x00000001406A8DE0
+struct SubMerge_1406D9B30
 {
-    static Property_1401F0850 s_aProperties[] = {
-        { nullptr, RuntimeKind(2, "direction"), 0x174, nullptr, { 4, -1, -1 } },
-        { "direction", 5, 0xE0, (const void*)((long long)sub_0000000140665A70((const char*)("ListDirection"))), { 4, -1, -1 } },
-        { "offsetListOnNewItemAtEnd", 1, 0x1C8, nullptr, { 1, -1, -1 } },
-        { "selectorName", 3, 0xF0, nullptr, { 0x28, -1, -1 } },
-        { "itemSelectionMessage", 6, 0x120, nullptr, { 0x20, -1, -1 } },
-        { "isHoverList", 1, 0x16A, nullptr, { 1, -1, -1 } },
-        { "hasNestedFocusableWidgets", 1, 0x168, nullptr, { 1, -1, -1 } },
-        { "navigationWrapsList", 1, 0x169, nullptr, { 1, -1, -1 } },
-        { nullptr, 0, 0, nullptr, {} },
-    };
-    static RecyclingListWidget_00000001406AEE40 s_tType("RecyclingListWidget", ((long long)sub_0000000140665A70((const char*)("ScrollViewWidget"))), s_aProperties);
-    return &s_tType;
+    void MergeFrom(const void* pFrom);   // 0x00000001406D9B30
+};
+Message_14005FFF0* sub_000000014005FFF0(Owner_14005FFF0* pThis);   // 0x000000014005FFF0
+struct SubMerge_1406AE290
+{
+    void MergeFrom(const void* pFrom);   // 0x00000001406AE290
+};
+
+extern Deletable_00000001406AD440* SettingsUpdated_default_instance_;   // 0x0000000141CEDB30
+
+struct Default_141CEDB30
+{
+    unsigned char pad_0[24];
+    void* f_18;
+    void* f_20;
+};
+
+struct Message_00000001406AEE40
+{
+    unsigned char head[8];
+    unsigned char internal_metadata[8];
+    unsigned int has_bits;
+    unsigned char pad_14[4];
+    void* f_18;
+    void* f_20;
+    bool has_18() const { return (has_bits & 1u) != 0; }
+    bool has_20() const { return (has_bits & 2u) != 0; }
+    void MergeFrom(const Message_00000001406AEE40& from);
+};
+
+// 0x00000001406AEE40
+void Message_00000001406AEE40::MergeFrom(const Message_00000001406AEE40& from)
+{
+#line 745 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\protobuf\\D2Proto\\client_settings_updated.pb.cc"
+    GOOGLE_CHECK_NE(&from, this);
+    if (from.has_bits & 0xffu)
+    {
+        if (from.has_18())
+        {
+            reinterpret_cast<SubMerge_1406D9B30*>(sub_00000001406A8DE0(reinterpret_cast<Owner_1406A8DE0*>(this)))->MergeFrom(from.f_18 ? from.f_18 : reinterpret_cast<Default_141CEDB30*>(SettingsUpdated_default_instance_)->f_18);
+        }
+        if (from.has_20())
+        {
+            reinterpret_cast<SubMerge_1406AE290*>(sub_000000014005FFF0(reinterpret_cast<Owner_14005FFF0*>(this)))->MergeFrom(from.f_20 ? from.f_20 : reinterpret_cast<Default_141CEDB30*>(SettingsUpdated_default_instance_)->f_20);
+        }
+    }
+    sub_0000000140A030D0(&this->internal_metadata, &from.internal_metadata);
 }

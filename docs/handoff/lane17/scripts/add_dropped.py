@@ -1,5 +1,5 @@
 """add_dropped.py <repo> <entries.json>: insert reviewed entries at the end of build/ltcg_dropped_args.json (no re-sort).
-entries.json: {"0x140B2CA70": {"dropped":[2],"sites":13,"evidence":"..."}, ...}; merges into an existing entry."""
+entries.json: {"0x140AB29D0": {"dropped":[2],"sites":13,"evidence":"..."}, ...}; merges into an existing entry."""
 import json,sys
 p=sys.argv[1]+'/build/ltcg_dropped_args.json'
 raw=open(p,newline='').read(); d=json.loads(raw)

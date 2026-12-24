@@ -1,65 +1,78 @@
+struct _RTL_SRW141D640A8 { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRW141D640A8* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRW141D640A8* pLock);
 
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-template<class T> __forceinline T LoadB(const T& r) { _ReadWriteBarrier(); const T n = r; _ReadWriteBarrier(); return n; }
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-struct Shared_14095C300
+struct RBTree_14095C390
 {
-    long volatile nRefCount;                    // 0x00
-    unsigned char nType;                        // 0x04
+    RBTree_14095C390* pNext;
+    RBTree_14095C390* pFirst;
+    RBTree_14095C390* pLast;
 };
 
-void sub_000000014084CCB0(void* pObject);   // 0x000000014084CCB0
-
-// A counted reference; 0x14084CCB0 drops one reference.
-struct Ref_14095C300
+struct sub_00000001400452E0_LockedList
 {
-    Shared_14095C300* pShared;
+    _RTL_SRW141D640A8 lock;
+    RBTree_14095C390 head;
+    bool bFlag;
+    void* pUnknown28;
+};
 
-    Ref_14095C300(const Ref_14095C300& other) : pShared(other.pShared)
-    {
-        if (pShared)
-            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
-    }
+extern sub_00000001400452E0_LockedList g_0000000141D640A8; // 0x0000000141D640A8
+struct Global_14152F830 { void* pHead; };
+extern Global_14152F830 g_0000000141D640B0;   // 0x0000000141D640B0
+// The tree head, seen here under its own symbol: the find compares against it, the caller against the list member.
 
-    ~Ref_14095C300()
-    {
-        if (pShared)
-            sub_000000014084CCB0(pShared);
-    }
+struct Node_14095C300
+{
+    RBTree_14095C390 tLink;            // 0x00
+    char aUnk18[8];                             // 0x18
+    unsigned long long nKey;                    // 0x20
+    char aUnk28[0x140];                         // 0x28
+    int nRefs;                                  // 0x168
+};
 
-    Ref_14095C300& operator=(const Ref_14095C300& other)
+struct RBNode_1407AFBB0;
+RBNode_1407AFBB0* sub_000000014095C390(RBTree_14095C390* pTree, RBNode_1407AFBB0* pZ);   // 0x000000014095C390
+
+struct Iterator_14095C300 { RBTree_14095C390* pNode; };
+
+inline Iterator_14095C300 Find_14095C300(unsigned long long nKey)
+{
+    RBTree_14095C390* pHead = (RBTree_14095C390*)&g_0000000141D640B0;
+    RBTree_14095C390* pResult = pHead;
+    RBTree_14095C390* pNode = pHead->pNext;
+    while (pNode)
     {
-        Shared_14095C300* pNew = other.pShared;
-        if (pNew != pShared)
+        if (!(((Node_14095C300*)pNode)->nKey < nKey))
         {
-            if (pShared)
-                sub_000000014084CCB0(pShared);
-            pShared = pNew;
-            if (pNew)
-                _InterlockedExchangeAdd(&pNew->nRefCount, 1);
+            pResult = pNode;
+            pNode = pNode->pFirst;
         }
-        return *this;
+        else
+            pNode = pNode->pLast;
     }
-
-    void Reset()
-    {
-        if (pShared)
-            sub_000000014084CCB0(pShared);
-        pShared = nullptr;
-    }
-};
-
-extern Ref_14095C300 g_0000000141E4F6C8;   // 0x0000000141E4F6C8
-
-// Keeps the given object as the current one, or clears the current one when the object is of type 4.
-// 0x000000014095C300
-void sub_000000014095C300(Ref_14095C300 tRef)
-{
-    if (LoadB(tRef.pShared->nType) != 4)
-        g_0000000141E4F6C8 = tRef;
+    Iterator_14095C300 it;
+    if (pResult == pHead || nKey < ((Node_14095C300*)pResult)->nKey)
+        it.pNode = &g_0000000141D640A8.head;
     else
-        g_0000000141E4F6C8.Reset();
+        it.pNode = pResult;
+    return it;
+}
+
+// Drops one reference on the keyed node under the lock, erasing it at zero.
+// 0x000000014095C300
+void sub_000000014095C300(void* pOwner, unsigned long long nKey)
+{
+    AcquireSRWLockExclusive(&g_0000000141D640A8.lock);
+    if (nKey)
+    {
+        Iterator_14095C300 it = Find_14095C300(nKey);
+        RBTree_14095C390* pFound = it.pNode;
+        if (pFound != &g_0000000141D640A8.head)
+        {
+            if (--((Node_14095C300*)pFound)->nRefs == 0)
+                sub_000000014095C390((RBTree_14095C390*)&g_0000000141D640B0, (RBNode_1407AFBB0*)pFound);
+        }
+    }
+    ReleaseSRWLockExclusive(&g_0000000141D640A8.lock);
 }

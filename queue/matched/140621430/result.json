@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140621430",
+ "target": "sub_0000000140621430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x0000000140621430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce1652e34534fa12f1fd0a6ae5449d6e8e2993bde62a97b42976f07a38d74f56",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:15:47",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

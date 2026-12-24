@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 20:29:59",
+  "released": "2026-12-19 20:46:15",
+  "reason": "logic complete (GetTypeName split at last dot, SerializeAsString inlined, Send slot 4); differs in layout only: original is size-optimised like a cold PGO function (push prologue, 0x130 frame, flag bits kept for the first conditional's temporaries) while ours tail-duplicates the first conditional and uses a 0x158 frame; see NOTES.md",
+  "compiles": 3,
+  "distance": 1040,
+  "last_problem": "Sender_140BFDD10::SendMessage: ours is 724 bytes, the original is 684",
+  "best": true
+ }
+]

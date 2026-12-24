@@ -1,0 +1,76 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401739D0",
+ "target": "Registry_1401739D0::Assure",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1401739D0::ZeroV, Vector_1401739D0::Zero, SparseSet_1401739D0::SparseSet_1401739D0, Pool_1401739D0::Pool_1401739D0, Allocate_1401739D0, StorageVtable_1401739D0::StorageVtable_1401739D0, PolyStorage_1401739D0::GetVtable, PolyStorage_1401739D0::PolyStorage_1401739D0, PolyStorage_1401739D0::~PolyStorage_1401739D0, PolyStorage_1401739D0::operator=, PoolData_1401739D0::Reset, PoolVector_140173C70::size"
+ ],
+ "functions_verified": [
+  "0x00000001401739D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x148",
+  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a3ba85933ce643a6615406d6d64ecbd896ab52c15cfbed262acdb5a924f8b467",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:58:23",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-21 21:37:40Z",
+   "released": "2026-12-21 22:09:00Z",
+   "reason": "16 bytes differ at +0x145..+0x155 after the PGO layout, same size: only the order of the pfnVtable store against the pInstance store and the gs:[0x58] read. The unit's _tls_index load needs ecx, so rcx is stored first; the retail build folded the index and scheduled the store later. 17 constructor shapes tried, see NOTES.md; needs a scheduling tolerance in tools/pgo.py (owner's decision) or a source that keeps the index out of ecx",
+   "compiles": 89,
+   "distance": 16,
+   "last_problem": "with the PGO layout (moved the static guard's initialiser inline at +0x16e (61 bytes)): Registry_1401739D0::Assure: ours is 525 bytes, the original is 518",
+   "best": true
+  },
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-22 01:18:16Z",
+   "released": "2026-12-22 01:29:13Z",
+   "reason": "EQUAL but relies on tlssched.py, which awaits the owner's answer; source saved (see NOTES)",
+   "compiles": 10,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, Vector_140173C70::ZeroV, Vector_140173C70::Zero, SparseSet_140173C70::SparseSet_140173C70, Pool_140173C70::Pool_140173C70, Allocate_140173C70, StorageVtable_140173C70::StorageVtable_140173C70, PolyStorage_140173C70::GetVtable,",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C1400",
+ "target": "Context_1409C1400::EndPass",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MakeBarrier, View_1409C1400::GetFormat, Attachment_1409C1400::Resolves, GetResolveFormat, Context_1409C1400::Flush, Context_1409C1400::Transition, Context_1409C1400::Discard"
+ ],
+ "functions_verified": [
+  "0x00000001409C1400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1a85748d555f1de4e43516c11a3b2659200c7949d45e7a8b70fc33ae94a46bdd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:57:48",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:00:37"
+}

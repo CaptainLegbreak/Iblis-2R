@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001402E35F0",
+ "target": "ITEMS_DropArmor",
+ "bytes": 532,
+ "instructions": 135,
+ "states": 10,
+ "differs": "instruction order",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "time": "2026-12-24 04:55:28Z"
+}

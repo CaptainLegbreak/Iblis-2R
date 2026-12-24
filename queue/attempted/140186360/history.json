@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140186360: ours is 416 bytes, the original is 409 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140186360: 1 byte(s) differ, first at +0x7c: ours 44 ff 74 25 48 8b 5b 08 / original 4c ff 74 25 48 8b 5b 08",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140186360: ours is 416 bytes, the original is 409 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140186360: 1 byte(s) differ, first at +0x7c: ours 44 ff 74 25 48 8b 5b 08 / origi"
+ }
+]

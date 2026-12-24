@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C053A0",
+ "target": "sub_0000000140C053A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C053A0::String_140C053A0, String_140C053A0::~String_140C053A0, Owner_140C053A0::GetHandler"
+ ],
+ "functions_verified": [
+  "0x0000000140C053A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "679f3e48cfa5fbbb697e7fdbe1506e71d45f366e6420b01a5f14212cd3c117de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:04:10",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 22:49:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

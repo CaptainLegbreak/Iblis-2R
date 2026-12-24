@@ -1,5 +1,5 @@
 from atom import w,W
-v='141120780'; s=open(f'{W}{v}/a0.cpp').read()
+v='14109C050'; s=open(f'{W}{v}/a0.cpp').read()
 C=v+'C'
 i=s.index(f'            CallableInfo_{C} tInfo;'); j=s.index('            pHeld->CopyTo(pWhere);\n',i); OLD=s[i:j]
 H=f'            CallableInfo_{C} tInfo;\n            pHeld->GetInfo(&tInfo);\n'
@@ -13,7 +13,7 @@ P={
 'p0':pick(f'''const unsigned long long nSize = tInfo.nSize;
         if ({cond})
             return this;
-        void* pMemory = sub_0000000140BB4BD0()->Allocate(nSize, 0x10);
+        void* pMemory = sub_0000000140B3AC60()->Allocate(nSize, 0x10);
         if (pMemory != this)
             nValue = (unsigned long long)pMemory | 1;
         return pMemory;'''),
@@ -23,7 +23,7 @@ P={
             pWhere = this;
         else
         {{
-            pWhere = sub_0000000140BB4BD0()->Allocate(nSize, 0x10);
+            pWhere = sub_0000000140B3AC60()->Allocate(nSize, 0x10);
             if (pWhere != this)
                 nValue = (unsigned long long)pWhere | 1;
         }}
@@ -37,12 +37,12 @@ Q={
 'q0':'''            void* pWhere = this;
             if (!(%s))
             {
-                pWhere = sub_0000000140BB4BD0()->Allocate(nSize, 0x10);
+                pWhere = sub_0000000140B3AC60()->Allocate(nSize, 0x10);
                 if (pWhere != this)
                     nValue = (unsigned long long)pWhere | 1;
             }
 '''%cond,
-'q1':'''            void* pWhere = (%s) ? this : sub_0000000140BB4BD0()->Allocate(nSize, 0x10);
+'q1':'''            void* pWhere = (%s) ? this : sub_0000000140B3AC60()->Allocate(nSize, 0x10);
             if (pWhere != this)
                 nValue = (unsigned long long)pWhere | 1;
 '''%cond,
@@ -51,7 +51,7 @@ Q={
                 pWhere = this;
             else
             {
-                pWhere = sub_0000000140BB4BD0()->Allocate(nSize, 0x10);
+                pWhere = sub_0000000140B3AC60()->Allocate(nSize, 0x10);
                 if (pWhere != this)
                     nValue = (unsigned long long)pWhere | 1;
             }

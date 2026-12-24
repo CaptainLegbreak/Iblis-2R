@@ -19,19 +19,19 @@ STF='''@SI@ D2StatListStrc* STATLIST_GetStatListFromUnitAndFlag(D2UnitStrc* pUni
 @SL@}
 '''
 SLX=['    D2StatListStrc* pStats = pUnit->stats;\n    if (!pStats || pStats->nFlags >= 0)\n        return nullptr;\n    for (D2StatListStrc* pStatList = pStats->first; pStatList; pStatList = pStatList->pPrevious)\n    {\n        if (pStatList->nFlags & nFlag)\n            return pStatList;\n    }\n    return nullptr;\n', '    D2StatListStrc* pStats = pUnit->stats;\n    if (!pStats || pStats->nFlags >= 0)\n        return nullptr;\n    D2StatListStrc* pStatList = pStats->first;\n    while (pStatList)\n    {\n        if (pStatList->nFlags & nFlag)\n            break;\n        pStatList = pStatList->pPrevious;\n    }\n    return pStatList;\n', '    D2StatListStrc* pStats = pUnit->stats;\n    D2StatListStrc* pResult = nullptr;\n    if (pStats && pStats->nFlags < 0)\n    {\n        for (D2StatListStrc* pStatList = pStats->first; pStatList; pStatList = pStatList->pPrevious)\n        {\n            if (pStatList->nFlags & nFlag)\n            {\n                pResult = pStatList;\n                break;\n            }\n        }\n    }\n    return pResult;\n', '    D2StatListStrc* pStats = pUnit->stats;\n    if (pStats && pStats->nFlags < 0)\n    {\n        for (D2StatListStrc* pStatList = pStats->first; pStatList; pStatList = pStatList->pPrevious)\n        {\n            if (pStatList->nFlags & nFlag)\n                return pStatList;\n        }\n    }\n    return nullptr;\n', '    D2StatListStrc* pStats = pUnit->stats;\n    if (!pStats || pStats->nFlags >= 0)\n        return nullptr;\n    D2StatListStrc* pStatList = pStats->first;\n    if (!pStatList)\n        return nullptr;\n    while (!(pStatList->nFlags & nFlag))\n    {\n        pStatList = pStatList->pPrevious;\n        if (!pStatList)\n            return nullptr;\n    }\n    return pStatList;\n', '    D2StatListStrc* pStats = pUnit->stats;\n    if (!pStats)\n        return nullptr;\n    if (pStats->nFlags >= 0)\n        return nullptr;\n    D2StatListStrc* pStatList = pStats->first;\n    for (;;)\n    {\n        if (!pStatList)\n            return nullptr;\n        if (pStatList->nFlags & nFlag)\n            return pStatList;\n        pStatList = pStatList->pPrevious;\n    }\n']
-ML='''int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256210
+ML='''int STATLIST_GetMaxLifeFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FA50
 // iblis: differs the unit under the type name this unit uses
-int STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit);   // 0x0000000140256270
+int STATLIST_GetMaxManaFromUnit(D2UnitStrc* pUnit);   // 0x000000014020FAB0
 // iblis: differs the unit under the type name this unit uses
 '''
 CURSE='''    if (@PT@!STATLIST_GetStatListFromUnitAndFlag(pTarget, 0x20) && nDistance < PARAM(3) && CH(2))
     {
-        if (pMonStatsTxt->nSkill[0] > 0 && sub_0000000140281450(pTarget) >= PARAM(6))
+        if (pMonStatsTxt->nSkill[0] > 0 && sub_000000014023A4B0(pTarget) >= PARAM(6))
         {
             '''+US(0,0,'pTarget',0)+'''
             return;
         }
-        if (pMonStatsTxt->nSkill[1] > 0 && sub_0000000140281450(pUnit) <= PARAM(7))
+        if (pMonStatsTxt->nSkill[1] > 0 && sub_000000014023A4B0(pUnit) <= PARAM(7))
         {
             '''+US(0,1,'pTarget',0)+'''
             return;
@@ -65,7 +65,7 @@ F('1404ACF60','AITHINK_Fn118_Succubus: curses a near target by how it and she ar
     }
     if (pMonStatsTxt->nSkill[4] > 0 && PARAM(7) > 0)
     {
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
         if (pSeen && CH(7))
         {
             '''+US(0,4,'pSeen',0)+'''
@@ -94,7 +94,7 @@ F('1404AD3A0','AITHINK_Fn119_SuccubusWitch: curses a near target, keeps away fro
     {
     if (pMonStatsTxt->nSkill[4] >= 0 && PARAM(7) > 0 && CH(4))
     {
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &@DV@, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &@DV@, nullptr);
         if (pSeen && CH(7))
         {
             '''+US(0,4,'pSeen',0)+'''
@@ -105,7 +105,7 @@ F('1404AD3A0','AITHINK_Fn119_SuccubusWitch: curses a near target, keeps away fro
         return;
     if (pMonStatsTxt->nSkill[4] < 0)
     {
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &@DV@, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &@DV@, nullptr);
         if (pSeen && CH(4))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 9, pSeen);
@@ -133,7 +133,7 @@ F('1404AD3A0','AITHINK_Fn119_SuccubusWitch: curses a near target, keeps away fro
     }
     if (pMonStatsTxt->nSkill[4] >= 0 && PARAM(7) > 0 && CH(4))
     {
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &@DV@, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &@DV@, nullptr);
         if (pSeen && CH(7))
         {
             '''+US(0,4,'pSeen',0)+'''
@@ -144,7 +144,7 @@ F('1404AD3A0','AITHINK_Fn119_SuccubusWitch: curses a near target, keeps away fro
         return;
     if (pMonStatsTxt->nSkill[4] < 0)
     {
-        D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &@DV@, nullptr);
+        D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &@DV@, nullptr);
         if (pSeen && CH(4))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 9, pSeen);
@@ -159,7 +159,7 @@ F('1404AD3A0','AITHINK_Fn119_SuccubusWitch: curses a near target, keeps away fro
     if (@CHF@ < 50 && AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 6, 1))
         return;
     IDLE(PARAM(5));
-''']),needs='states selcol life attack walkf useskill',extra=STF+'int AITACTICS_WalkAwayFromTargetUnit(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent);   // 0x000000014042CD00\n',limit=800)
+''']),needs='states selcol life attack walkf useskill',extra=STF+'int AITACTICS_WalkAwayFromTargetUnit(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent);   // 0x00000001403D4F30\n',limit=800)
 CLAMP='''#define AI_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define AI_MAX(a, b) ((a) > (b) ? (a) : (b))
 inline int AI_Clamp(int nValue, int nLow, int nHigh)
@@ -167,19 +167,19 @@ inline int AI_Clamp(int nValue, int nLow, int nHigh)
 @CL@
 }
 '''
-SB='''int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x0000000140255080
+SB='''int STATLIST_GetUnitAlignment(D2UnitStrc* pUnit);   // 0x000000014020F240
 void sub_00000001404AC2E0();   // 0x00000001404AC2E0
 void sub_00000001404AC4B0(D2UnitStrc* pFound, D2UnitStrc* pUnit);   // 0x00000001404AC4B0
-int sub_00000001404134B0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001404134B0
+int sub_00000001403BB0D0(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x00000001403BB0D0
 struct Record_1401B7560
 {
     char unk0x00[0x1C8];
     int nMinimum;                           // 0x1C8
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);   // 0x000000014006CD90
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 inline int SKILLDESC_GetSkillParamFive(unsigned char nVersion, int nSkill)
 {
-    Record_1401B7560* pRecord = sub_000000014006CD90(nVersion, nSkill);
+    Record_1401B7560* pRecord = sub_0000000140067390(nVersion, nSkill);
     if (!pRecord)
         return 0;
     return pRecord->nMinimum;
@@ -188,7 +188,7 @@ inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     if (!(pUnit->secondaryFlags & 0x400))
         return nullptr;
-    return sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
+    return sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 inline int MONSTERS_IsDead(D2UnitStrc* pUnit)
 {
@@ -208,7 +208,7 @@ F('1404AC7D0','AITHINK_Fn115_SiegeBeast: takes a rider on when it has lost its o
     {
         D2AiFindArgsStrc tArgs;
         tArgs.nMaxDistance = PARAM(0) * PARAM(0);
-        D2UnitStrc* pTower = sub_0000000140414A50(pGame, pUnit, &tArgs, (void*)sub_00000001404AC2E0, 1);
+        D2UnitStrc* pTower = sub_00000001403BC5D0(pGame, pUnit, &tArgs, (void*)sub_00000001404AC2E0, 1);
         if (pTower)
             sub_00000001404AC4B0(pTower, pUnit);
     }
@@ -230,11 +230,11 @@ F('1404AC7D0','AITHINK_Fn115_SiegeBeast: takes a rider on when it has lost its o
         '''+US(0,0,'nullptr',0)+'''
         return;
     }
-    if (sub_00000001404134B0(pUnit, pTarget) && CH(5))
+    if (sub_00000001403BB0D0(pUnit, pTarget) && CH(5))
         AITACTICS_SetAiParam(pUnit, 0, @CV@, 0);
-    sub_000000014042D620(pGame, pUnit, pTarget, 2, 12, 0);
+    sub_00000001403D5850(pGame, pUnit, pTarget, 2, 12, 0);
 ''',extra=ARGS+CLAMP+SB,axes=dict(CV=['AI_Clamp(PARAM(6), 0, 127)','AI_MIN(AI_MAX(PARAM(6), 0), 127)','AI_MAX(AI_MIN(PARAM(6), 127), 0)','PARAM(6) <= 0 ? 0 : PARAM(6) >= 127 ? 127 : PARAM(6)','PARAM(6) > 0 ? PARAM(6) < 127 ? PARAM(6) : 127 : 0'],N1=[aip.LOC['N'],''],N2=['',aip.LOC['N']],CL=['    return AI_MIN(AI_MAX(nValue, nLow), nHigh);','    return AI_MAX(AI_MIN(nValue, nHigh), nLow);','    return nValue <= nLow ? nLow : nValue >= nHigh ? nHigh : nValue;','    if (nValue <= nLow)\n        return nLow;\n    if (nValue >= nHigh)\n        return nHigh;\n    return nValue;','    return nValue > nLow ? nValue < nHigh ? nValue : nHigh : nLow;']),okx=lambda c:c['N1']==c['N2'],needs='findcb attack server escape game useskill aiparam',limit=800)
-MEGA='''int sub_0000000140292180(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x0000000140292180
+MEGA='''int sub_000000014024B130(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x000000014024B130
 // iblis: differs the unit and its skill record under the type names this unit uses
 inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, short nSkillId, int nOwnerGUID)
 {
@@ -262,7 +262,7 @@ F('1404AB190','AITHINK_Fn089_Megademon: breathes on a target within its skill le
     else
     {
         if (bInferno)
-            sub_000000014029D1C0(pUnit, 12, 0);
+            sub_00000001402554A0(pUnit, 12, 0);
         if (bCombat)
         {
             if (pMonStatsTxt->nSkill[0] >= 0 && pGame->frame > pAiControl->dwAiParam[0] && CH(1))
@@ -291,4 +291,4 @@ F('1404AB190','AITHINK_Fn089_Megademon: breathes on a target within its skill le
         return;
     }
     IDLE(10);
-''',extra='void sub_000000014029D1C0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x000000014029D1C0\n',axes=dict(SR=['return StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31));','return (StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31))) != 0;'],LV=['    D2SkillStrc* pSkill;\n    int nSkillLevel;\n    if (pMonStatsTxt->nSkill[0] < 0 || !(pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1)) || (nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1)) <= 0)\n        nSkillLevel = 1;\n','    int nSkillLevel = 0;\n    if (pMonStatsTxt->nSkill[0] >= 0)\n    {\n        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1);\n        if (pSkill)\n            nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);\n    }\n    if (nSkillLevel <= 0)\n        nSkillLevel = 1;\n','    int nSkillLevel = 1;\n    if (pMonStatsTxt->nSkill[0] >= 0)\n    {\n        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1);\n        if (pSkill)\n            nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);\n        if (nSkillLevel <= 0)\n            nSkillLevel = 1;\n    }\n']),PRE=(H_STATE.replace('return (StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31))) != 0;','@SR@'),MEGA),needs='attack walkf game useskill skillrec states tables',limit=800)
+''',extra='void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0\n',axes=dict(SR=['return StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31));','return (StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31))) != 0;'],LV=['    D2SkillStrc* pSkill;\n    int nSkillLevel;\n    if (pMonStatsTxt->nSkill[0] < 0 || !(pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1)) || (nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1)) <= 0)\n        nSkillLevel = 1;\n','    int nSkillLevel = 0;\n    if (pMonStatsTxt->nSkill[0] >= 0)\n    {\n        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1);\n        if (pSkill)\n            nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);\n    }\n    if (nSkillLevel <= 0)\n        nSkillLevel = 1;\n','    int nSkillLevel = 1;\n    if (pMonStatsTxt->nSkill[0] >= 0)\n    {\n        D2SkillStrc* pSkill = SKILLS_GetSkillById(pUnit, pMonStatsTxt->nSkill[0], -1);\n        if (pSkill)\n            nSkillLevel = SKILLS_GetSkillLevel(pUnit, pSkill, 1);\n        if (nSkillLevel <= 0)\n            nSkillLevel = 1;\n    }\n']),PRE=(H_STATE.replace('return (StateBits(pStats)[unsigned(nState) >> 5] & (1u << (unsigned(nState) & 31))) != 0;','@SR@'),MEGA),needs='attack walkf game useskill skillrec states tables',limit=800)

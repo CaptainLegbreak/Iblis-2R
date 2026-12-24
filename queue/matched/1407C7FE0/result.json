@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407C7FE0",
+ "target": "Vector_1407C7FE0::ChangeArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocator_1407C7FE0::deallocate"
+ ],
+ "functions_verified": [
+  "0x00000001407C7FE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "462bcd9895668bdb59bc5e266d725750a4b14ee04fada4f979fd7bcbdf61b74a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:00:04",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 03:14:55",
+   "released": "2026-12-14 03:18:25",
+   "reason": "see NOTES.md",
+   "compiles": 5,
+   "distance": 10,
+   "last_problem": "sub_00000001407C7FE0: ours is 108 bytes, the original is 122",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

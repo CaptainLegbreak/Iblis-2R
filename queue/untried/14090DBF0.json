@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "time": "2026-12-21 05:47:12Z",
+  "reason": "looked at, not compiled: sets a two-byte state on a map entry keyed by the object (insert-or-find through the open 0x140926550, which returns {entry, inserted}); on a change it notifies through a virtual at +0x150 of the owner's +0x20 interface. Needs 0x140926550's types first"
+ },
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 03:31:53Z",
+  "reason": "skipped by lane 2r-6yyw"
+ }
+]

@@ -1,27 +1,21 @@
-// bgs::protocol::account::v1::AccountLicense::GetMetadata, as protoc wrote it in account_types.pb.cc
+// bgs::protocol::channel::v2::membership::SubscribeResponse::SerializeWithCachedSizes, as protoc wrote it in channel_membership_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_types.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace bgs {
-namespace protocol {
-namespace account {
-namespace v1 {
-extern const ::google::protobuf::Descriptor* AccountLicense_descriptor_;   // 0x0000000141F66350
-extern const ::google::protobuf::internal::GeneratedMessageReflection* AccountLicense_reflection_;   // 0x0000000141F66348
-void protobuf_AssignDescriptorsOnce();   // 0x0000000141173000
-}  // namespace v1
-}  // namespace account
-}  // namespace protocol
-}  // namespace bgs
-
 // 0x0000000141176000
-::google::protobuf::Metadata bgs::protocol::account::v1::AccountLicense::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = AccountLicense_descriptor_;
-  metadata.reflection = AccountLicense_reflection_;
-  return metadata;
+void bgs::protocol::channel::v2::membership::SubscribeResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.channel.v2.membership.SubscribeResponse)
+  // optional .bgs.protocol.channel.v2.ChannelMembershipState state = 1;
+  if (has_state()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->state(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.channel.v2.membership.SubscribeResponse)
 }

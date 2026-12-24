@@ -17,7 +17,7 @@ def jv(t):
         {
             unsigned int nTotal = nSize + nCount;
             if (nTotal > nCapacity)
-                sub_0000000140816520((Array_140816520*)this, nTotal);
+                sub_00000001407A5400((Array_1407A5400*)this, nTotal);
             for (unsigned int i = 0; i < nCount; ++i)
             {
                 Entry tEntry(tOther.pData[i].szName, tOther.pData[i].nValue);

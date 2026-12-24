@@ -1,27 +1,56 @@
-// bgs::protocol::session::v1::SessionDestroyedNotification::GetMetadata, as protoc wrote it in session_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/session_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// RepeatedPtrField<bgs::protocol::friends::v2::client::Friend>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace friends { namespace v2 { namespace client { class Friend; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::friends::v2::client::Friend* RepeatedPtrField< ::bgs::protocol::friends::v2::client::Friend>::Add();   // 0x00000001411BFD50
+}  // namespace protobuf
+}  // namespace google
+
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 namespace bgs {
 namespace protocol {
-namespace session {
-namespace v1 {
-extern const ::google::protobuf::Descriptor* SessionDestroyedNotification_descriptor_;   // 0x0000000141F668C0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionDestroyedNotification_reflection_;   // 0x0000000141F667E8
-void protobuf_AssignDescriptorsOnce();   // 0x00000001411B5FD0
-}  // namespace v1
-}  // namespace session
+namespace friends {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Friend* Friend_default_instance_;   // 0x0000000141D20A00
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
 }  // namespace protocol
 }  // namespace bgs
 
-// 0x00000001411BFD50
-::google::protobuf::Metadata bgs::protocol::session::v1::SessionDestroyedNotification::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = SessionDestroyedNotification_descriptor_;
-  metadata.reflection = SessionDestroyedNotification_reflection_;
-  return metadata;
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::Friend::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  level_ = 0u;
+  battle_tag_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  full_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  creation_time_s_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
+
+IBLIS_CTOR bgs::protocol::friends::v2::client::Friend::Friend()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.Friend)
+}
+
+namespace google {
+namespace protobuf {
+
+// 0x00000001411BFD50
+template <> ::bgs::protocol::friends::v2::client::Friend* RepeatedPtrField< ::bgs::protocol::friends::v2::client::Friend>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
+}
+
+}  // namespace protobuf
+}  // namespace google

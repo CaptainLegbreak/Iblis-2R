@@ -1,15 +1,15 @@
 import sys,itertools; sys.path.insert(0,'/root/s/tx'); import g1
 def dfd0():
     s=list(g1.dfd0())[0][1]
-    c=s[s.index('    if (tFound.nValue == g_'):s.index('    LeaveCriticalSection(&g_0000000141EBBD50);\n    return pResult;\n}')]
-    A='*pResult = Index_14108DFD0(pTable->tMap.pEntries[%s].nId);\n'; B='sub_000000014108E510(pTable, pResult, pName);\n'
+    c=s[s.index('    if (tFound.nValue == g_'):s.index('    LeaveCriticalSection(&g_0000000141DCC980);\n    return pResult;\n}')]
+    A='*pResult = Index_141009D00(pTable->tMap.pEntries[%s].nId);\n'; B='sub_000000014100A240(pTable, pResult, pName);\n'
     c=s[s.index('    if (tFound.nValue == g_'):s.rindex('    LeaveCriticalSection')]
     for i,x in enumerate(('(unsigned int)tFound.nValue','tFound.nValue','nIndex')):
         for k in(0,1,2):
-            n='    if (tFound.nValue != g_0000000141D38140)\n        '+A%x+'    else\n        '+B
-            if x=='nIndex': n='    if (tFound.nValue != g_0000000141D38140)\n    {\n        const unsigned int nIndex = tFound.nValue;\n        '+A%x+'    }\n    else\n        '+B
+            n='    if (tFound.nValue != g_0000000141C48F60)\n        '+A%x+'    else\n        '+B
+            if x=='nIndex': n='    if (tFound.nValue != g_0000000141C48F60)\n    {\n        const unsigned int nIndex = tFound.nValue;\n        '+A%x+'    }\n    else\n        '+B
             t=s.replace(c,n)
-            if k==1: t=t.replace('    Index_14108DFD0* sub','    Index_14108DFD0* sub'); t=t.replace('pTable->tMap.pEntries['+x+'].nId','pTable->tMap.Get('+x+')').replace('    Entry_14108DFD0* pEntries;              // 0x00\n','    Entry_14108DFD0* pEntries;              // 0x00\n    __forceinline int Get(unsigned int n) const { return pEntries[n].nId; }\n')
+            if k==1: t=t.replace('    Index_141009D00* sub','    Index_141009D00* sub'); t=t.replace('pTable->tMap.pEntries['+x+'].nId','pTable->tMap.Get('+x+')').replace('    Entry_141009D00* pEntries;              // 0x00\n','    Entry_141009D00* pEntries;              // 0x00\n    __forceinline int Get(unsigned int n) const { return pEntries[n].nId; }\n')
             if k==2: t=t.replace('pTable->tMap.pEntries['+x+'].nId','(&pTable->tMap.pEntries['+x+'])->nId')
             yield '%d%d'%(i,k),t
 def ec0():
@@ -32,7 +32,7 @@ def ec0():
                 unsigned char nEscaped = *pRead;
                 if (!nEscaped)
                     break;
-                unsigned char nMapped = g_0000000141DE7930[nEscaped];
+                unsigned char nMapped = g_0000000141CF8720[nEscaped];
                 ++pRead;
                 *pWrite++ = nMapped ? nMapped : nEscaped;
             }
@@ -46,7 +46,7 @@ def ec0():
                 unsigned char nEscaped = *pRead++;
                 if (!nEscaped)
                     break;
-                unsigned char nMapped = g_0000000141DE7930[nEscaped];
+                unsigned char nMapped = g_0000000141CF8720[nEscaped];
                 c = nMapped ? nMapped : nEscaped;
             }
             *pWrite++ = c;
@@ -63,7 +63,7 @@ def ec0():
                 if (!nEscaped)
                     break;
                 ++pRead;
-                unsigned char nMapped = g_0000000141DE7930[nEscaped];
+                unsigned char nMapped = g_0000000141CF8720[nEscaped];
                 *pWrite = nMapped ? nMapped : nEscaped;
             }
             ++pWrite;
@@ -86,7 +86,7 @@ def ec0():
             pText[nLength] = 0;
         }
 '''}
-    M='                unsigned char nMapped = g_0000000141DE7930[nEscaped];\n'
+    M='                unsigned char nMapped = g_0000000141CF8720[nEscaped];\n'
     for l,e,m in itertools.product(L,E,(0,1,2)):
         t=s.replace(s[i:j],L[l]).replace(e0,E[e])
         if m==1: t=t.replace('nMapped ? nMapped : nEscaped','nMapped == 0 ? nEscaped : nMapped')

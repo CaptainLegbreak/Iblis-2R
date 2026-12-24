@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F1BBF0",
+ "target": "Object_140F1BBF0::Object_140F1BBF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): First_140F1BBF0::First_140F1BBF0, Second_140F1BBF0::Second_140F1BBF0, Middle_140F1BBF0::Middle_140F1BBF0"
+ ],
+ "functions_verified": [
+  "0x0000000140F1BBF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7536e9f18899e2f00e8106a84a30066312fe5eb61adbeac5ab9149718e119d15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 18:35:17",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:25:46",
+   "released": "2026-12-17 00:29:25",
+   "reason": "159B stagedconstructor but first LEA/store order shiftsreloc; volatile prevents157B mergedfields; helper boundaries flat, needs actual baseIR",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "sub_0000000140F1BBF0+0xf: g_000000014162FB10 is marked 0x14162fb10 but the original uses 0x188fb887b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:37:02Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C3B50",
+ "target": "Record_1410C3B50::Record_1410C3B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, Array_6818C0::Array_6818C0, IncrementIfNonZero_140080350, StrongRef_1410C3B50::StrongRef_1410C3B50"
+ ],
+ "functions_verified": [
+  "0x00000001410C3B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2f2cd023108b83686a5be8927bc0b210ca088183b1df03cb5ea7683e60e7f83e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:18:40",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:20:39"
+}

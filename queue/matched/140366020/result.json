@@ -1,32 +1,35 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140366020",
- "target": "QUESTS_QuestInit",
- "problems": [
-  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, operator new, FOG_AllocPool, QUESTS_InitQuestData, SEED_InitSeed, SEED_InitLowSeed"
- ],
+ "target": "sub_0000000140366020",
+ "problems": [],
  "functions_verified": [
   "0x0000000140366020"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
- "standin": [],
  "imports": {},
- "source_sha256": "7554af1400dd587fc9571678a73de29de9ff9c6e0c82e7611784bf119a18eddd",
+ "source_sha256": "31fa4e0f6cd6079b6d586657a0154993891dd8b3418189a023e0aae2dd55db61",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-24 08:53:34",
- "contributor": "claude",
- "chat": "2r-l35k",
+ "time": "2026-12-14 18:57:57",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-24 09:17:50"
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

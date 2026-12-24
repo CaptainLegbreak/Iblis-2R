@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140178050",
+ "target": "sub_0000000140178050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_140178050::Name_140178050, Info_140178050::Info_140178050"
+ ],
+ "functions_verified": [
+  "0x0000000140178050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e9ae9cddb7894b948199a2723e235cdfb2aeaf3ae87325f1e57c2e87a26a7e73",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:31:41",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb51",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fb40",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:07:12",
+   "released": "2026-12-19 07:10:15",
+   "reason": "cloud family run left it held after compile: not EQUAL",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\140178050\\candidate.cpp(33): error C2065: 'sub_0000000140178620': undeclared identifier"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

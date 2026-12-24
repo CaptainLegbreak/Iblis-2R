@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409E3FB0",
+ "target": "UavState_1409E3FB0::Unbind",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindPending_1409E3FB0, UavState_1409E3FB0::SetSlot"
+ ],
+ "functions_verified": [
+  "0x00000001409E3FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a8807661cd2378fa2c84af9f38a53e27b1c820d5ad0eb8a3af1ded209ecebee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:13:37",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:14:41"
+}

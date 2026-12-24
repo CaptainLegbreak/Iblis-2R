@@ -5,7 +5,7 @@ go=cb10._go
 s=open('/root/cbw1.cpp').read()
 s=s.replace('void* memcpy','void* memcpy')
 i=s.index('struct CallableBase_'+N)
-s=s[:i]+'extern "C" int __cdecl _purecall();   // 0x000000014156F44C\n// iblis: differs the compiler declares it this way itself\n\n// The interface of the function objects a payload holds.\n'+s[i:]
+s=s[:i]+'extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C\n// iblis: differs the compiler declares it this way itself\n\n// The interface of the function objects a payload holds.\n'+s[i:]
 gi=s.index('    struct Guard {'); ge=s.index('\n',gi)+1
 G='''    // Owns the storage of a function object until the object has been constructed in it.
     struct Storage
@@ -18,7 +18,7 @@ G='''    // Owns the storage of a function object until the object has been cons
         {
             if (pWhere && pWhere != pInPlace)
             {
-                IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+                IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
                 pAllocator->pVtbl->Free(pAllocator, pWhere);
             }
         }

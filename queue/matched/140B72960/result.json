@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B72960",
+ "target": "ERRORMANAGER_EnumModulesPsapi",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ERRORMANAGER_EnumModulesPsapiInner, ERRORMANAGER_EnumModulesToolhelp"
+ ],
+ "functions_verified": [
+  "0x0000000140B72960"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x13b",
+   "callee": "0x0000000140B72780",
+   "name": "ERRORMANAGER_VisitModule",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x18b",
+   "callee": "0x0000000140B728D0",
+   "name": "ERRORMANAGER_EnumModulesLdr",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1c8",
+   "callee": "0x0000000140B72780",
+   "name": "ERRORMANAGER_VisitModule",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "imports": {
+  "CloseHandle": "0x000000014154EAA8",
+  "CreateToolhelp32Snapshot": "0x000000014154E4B0",
+  "FreeLibrary": "0x000000014154E868",
+  "GetCurrentProcess": "0x000000014154EA78",
+  "GetProcAddress": "0x000000014154EA80",
+  "LoadLibraryW": "0x000000014154E840",
+  "Module32FirstW": "0x000000014154E668",
+  "Module32NextW": "0x000000014154E670"
+ },
+ "source_sha256": "8527fcf088b12a2348b190575366755f649cd74f54aa8b287e1c6fb28e4dbbc7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 18:04:01",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:41:26"
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:33:45",
+  "released": "2026-12-17 09:37:10",
+  "reason": "237norm/native242 baseline, amount/client snapshot240, widened kind243. Native listRCX/recordRAX/IDEDX roles differ; actual packet consumesDL only so widenedtype not proved original.",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_00000001402CF0A0: ours is 257 bytes, the original is 242",
+  "best": true
+ }
+]

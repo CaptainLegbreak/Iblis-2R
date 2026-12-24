@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407CFF00",
+ "target": "Object_1407CFF00::~Object_1407CFF00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Owner_1407CFF00::~Owner_1407CFF00, ??_GOwner_1407CFF00@@QEAAPEAXI@Z, Array_1407CFF00::~Array_1407CFF00, ArrayA_1407CFF00::~ArrayA_1407CFF00, ArrayB_1407CFF00::~ArrayB_1407CFF00"
+ ],
+ "functions_verified": [
+  "0x00000001407CFF00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bae1fc69a212b5956e1dc83f01096269710a4f1d72301dfd1e0c90848af8629c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:10:39",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

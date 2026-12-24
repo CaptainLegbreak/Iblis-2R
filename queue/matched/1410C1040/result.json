@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410C1040",
+ "target": "Map_00000001410C1040::Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, GetEmptyString, UnknownFieldSet_Message::UnknownFieldSet_Message, RepeatedField_Message::RepeatedField_Message, Message_00000001411529D0::Message_00000001411529D0, Message_00000001411529D0::SharedCtor, HashKey, Map_00000001410C1040::FindLink, Map_00000001410C1040::Find, Map_00000001410C1040::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001410C1040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "44ca0436e643346e1557d03c12c0036275726bfcda0799cc1caba1cb0d7033a7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:10:30",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 05:53:26",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:14:36",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

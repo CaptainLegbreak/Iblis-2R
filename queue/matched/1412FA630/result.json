@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412FA630",
+ "target": "sub_00000001412FA630",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1412FA630::Text_1412FA630, Text_1412FA630::~Text_1412FA630, Slot_14007FF80::Get, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Guard_1412FA630::Guard_1412FA630, Guard_1412FA630::~Guard_1412FA630"
+ ],
+ "functions_verified": [
+  "0x00000001412FA630"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "004174aa2316fe32aab4591ddc51378fd27e7e96ead4cc3f691d5da20fb597cf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:03:39",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 19:52:45"
+}

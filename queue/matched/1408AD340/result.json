@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AD340",
+ "target": "Resource_1408AD340::Release",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, Name_1408AD340::Name_1408AD340, Name_1408AD340::~Name_1408AD340, Node_1408AD340::~Node_1408AD340, ??_GNode_1408AD340@@QEAAPEAXI@Z, Map_1408AD340::Erase, Lock_1408AD340::Lock_1408AD340, Lock_1408AD340::~Lock_1408AD340, Pool_1408AD340::Free, std::H$03::?$_Atomic_integral::fetch_add, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408AD340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85a2257357239f56164bc97b887afc3ce6f6e9dd3cfb56605ec6b45e88120446",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:09:16",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

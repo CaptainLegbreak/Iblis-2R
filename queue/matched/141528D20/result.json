@@ -1,29 +1,25 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141528D20",
- "target": "Message_141528D20::~Message_141528D20",
+ "target": "sub_0000000141528D20",
  "problems": [
-  "bodies not compared (no marker and not used by the target): __empty_global_delete, operator delete, __empty_global_delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtoString_1413B9650::~ProtoString_1413B9650, ProtoString_1413B9650::operator delete, ??_GProtoString_1413B9650@@QEAAPEAXI@Z"
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141528D20::Guard::~Guard"
  ],
  "functions_verified": [
-  "0x000000014064AC10",
   "0x0000000141528D20"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "d5f1d676c445a69deacb5c0256602d26a78ee7cc0906994ae0c7b9eb95145164",
+ "source_sha256": "af7c7e5e207c4dbb4a07aec9bd2a8156c2fb1ed72372e4bcc90594b1d9cbd266",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 08:08:36",
- "contributor": "claude-cloud-l14",
- "chat": "2r-l14a",
- "attempts": 2,
+ "time": "2026-12-18 18:12:51",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb04",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 09:57:45"
+ "verified": "2026-12-19 02:05:52"
 }

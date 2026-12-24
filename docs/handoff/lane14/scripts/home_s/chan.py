@@ -1,20 +1,20 @@
-# chan.py VA...: channel requests with a third message field (from the solved 0x141109E60)
+# chan.py VA...: channel requests with a third message field (from the solved 0x141085AA0)
 import subprocess,re,sys,os
 os.chdir('/home/claude/iblis-2r')
 for v in sys.argv[1:]:
-    subprocess.run(['nport',v,'141109E60'],capture_output=True); p=f'work/{v}/candidate.cpp'; t=open(p).read()
+    subprocess.run(['nport',v,'141085AA0'],capture_output=True); p=f'work/{v}/candidate.cpp'; t=open(p).read()
     D=subprocess.run(['dis',v,'1300'],capture_output=True,text=True).stdout
-    vt=re.search(r'lea rax, \[(1417\w{5})\]\n(?:.*\n){3,10}?\w+ call 0x140713320',D); m=re.search(r'call 0x140713320\n(?:.*\n){4,14}?\w+ call 0x(14\w{7})',D)
+    vt=re.search(r'lea rax, \[(1417\w{5})\]\n(?:.*\n){3,10}?\w+ call 0x1406A3620',D); m=re.search(r'call 0x1406A3620\n(?:.*\n){4,14}?\w+ call 0x(14\w{7})',D)
     if not vt:
         z=D[re.search(r'or dword \[rbp - 0x\w+\], 4\n',D).end():]
         vt=re.search(r'lea rcx, \[(1417\w{5})\]',z); m=re.search(r'mov rdx, r13\n(?:.*\n){1,2}?\w+ call 0x(14\w{7})',z); plain=1
     else: plain=0
     if not vt or not m: print(v,'no third message',bool(vt),bool(m)); continue
     vt=vt[1].upper(); cp=m[1].upper(); C='Third_'+v
-    cls=f'''void sub_0000000140713320();   // 0x0000000140713320
-struct ProtoString_1413B9650;
+    cls=f'''void sub_00000001406A3620();   // 0x00000001406A3620
+struct ProtoString_14132B2C0;
 // the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
 extern void* g_0000000{vt}[];   // 0x0000000{vt}
 struct {C}
 {{
@@ -22,7 +22,7 @@ struct {C}
     void* internal_metadata;                    // 0x08
     unsigned has_bits[1];                       // 0x10
     int nCachedSize;                            // 0x14
-    ProtoString_1413B9650* f_18;                // 0x18
+    ProtoString_14132B2C0* f_18;                // 0x18
     void* f_20;                                 // 0x20
     int f_28;                                   // 0x28
     int f_2c;                                   // 0x2C
@@ -30,10 +30,10 @@ struct {C}
 
     __forceinline {C}() : pVtbl((void**)g_0000000{vt}), internal_metadata(nullptr), f_20(nullptr), f_28(0), f_2c(0), f_30(0)
     {{
-        sub_0000000140713320();
+        sub_00000001406A3620();
         has_bits[0] = 0;
         nCachedSize = 0;
-        f_18 = g_0000000141DEAF58;
+        f_18 = g_0000000141CFBD30;
     }}
     NEWOP
     void CopyFrom(const {C}& from);   // 0x0000000{cp}
@@ -41,8 +41,8 @@ struct {C}
 
 '''
     if plain:
-        a=cls.index('void sub_0000000140713320'); b=cls.index('extern void* g_'); cls=cls[:a]+cls[b:]
-        cls=cls.replace('ProtoString_1413B9650* f_18;                //','void* f_18;                                 //').replace('    int f_30;                                   // 0x30\n','')
+        a=cls.index('void sub_00000001406A3620'); b=cls.index('extern void* g_'); cls=cls[:a]+cls[b:]
+        cls=cls.replace('ProtoString_14132B2C0* f_18;                //','void* f_18;                                 //').replace('    int f_30;                                   // 0x30\n','')
         k0=cls.index(', f_20(nullptr)'); k1=cls.index('    }\n',k0); cls=cls[:k0]+'''
     {
         has_bits[0] = 0;
@@ -80,6 +80,6 @@ struct {C}
     }}
 ''')
     a='                ((IMessage_%s*)f_20)->DeletingDestructor(1);\n'%v; assert a in t; t=t.replace(a,a+'            if (f_28)\n                ((IMessage_%s*)f_28)->DeletingDestructor(1);\n'%v)
-    t=t.replace('unsigned long long nValue, Function_14008F8C0&&',f'const {C}& tThird, Function_14008F8C0&&').replace('tRequest.set_28(nValue);','tRequest.mutable_28()->CopyFrom(tThird);')
+    t=t.replace('unsigned long long nValue, Function_14007FF80&&',f'const {C}& tThird, Function_14007FF80&&').replace('tRequest.set_28(nValue);','tRequest.mutable_28()->CopyFrom(tThird);')
     open(p,'w').write(t); print(v,vt,cp)
     print('\n'.join(l[:250] for l in subprocess.run(['mm',v],capture_output=True,text=True).stdout.split('\n')[1:3]))

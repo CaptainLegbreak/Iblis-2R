@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C20D20",
+ "target": "sub_0000000140C20D20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_0000000140C20D20::~SharedPtr_0000000140C20D20, Object_0000000140C20D20::~Object_0000000140C20D20, ??_GObject_0000000140C20D20@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140C20D20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bd7470a2bae4feef6c5ce7bd932d3139bc2f0f72b8541a44102b6bdb12dd5324",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:57:32",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:59:31"
+}

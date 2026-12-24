@@ -1,0 +1,73 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014031B7D0",
+ "target": "QUESTS_StatusCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTS_GetQuestData, UNITS_GetClient, QUESTS_UpdatePlayerFlags, ACT1Q1_GetMonstersToBeKilled, GetDataEx, ACT5Q2_GetBarbsToBeRescued, GetDataEx, DUNGEON_GetHoradricStaffTombLevelId, QUESTS_GetStatus, CLIENTS_SendPacketCopy, CLIENTS_SendPacket, CLIENTS_SendPacket"
+ ],
+ "functions_verified": [
+  "0x000000014031B7D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x49",
+   "callee": "0x00000001403130A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x64",
+   "callee": "0x00000001403130A0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x363",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x389",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3af",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e1b1f578708682ac22e8ba73e36ba8492301702abcfa564c38acc8d8e1e2fc16",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:20:16",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

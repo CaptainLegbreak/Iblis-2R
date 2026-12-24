@@ -1,5 +1,0 @@
-#include "D2Assert.h"
-struct Quest{int id;char pad[0x60];int result;unsigned char active;char pad2[0x2a7];Quest* next;};struct Control{Quest* first;};struct Game{char pad[0x21d8];Control* quests;};struct State{char pad[8];Game* game;char pad2[4];unsigned char phase;char pad3[0xa3];unsigned char seen;};struct Bits{unsigned char* data;};
-inline Quest* Find(Game* game){auto control=game->quests;if(!control)return nullptr;auto q=control->first;while(q){if(q->id==35)return q;q=q->next;}return nullptr;}
-// 0x140390DA0
-bool sub_0000000140390DA0(State* state,short id,void*,Bits* bits){if((unsigned short)(id-537)<=2){auto q=Find(state->game);if(q&&q->active&&!q->result&&state->phase==1&&!state->seen)return true;}D2_ASSERT(bits);auto data=bits->data;unsigned char flags=data[80];if(flags&1){switch(id){case 511:if(flags&16)goto no;break;case 512:if(data[81]&2)goto no;break;case 513:if(flags&64)goto no;break;case 515:if(data[81]&1)goto no;break;case 520:if(data[81]&4)goto no;if(flags&32)goto no;break;case 521:if(flags&128)goto no;break;default:goto no;}return true;}no:return false;}

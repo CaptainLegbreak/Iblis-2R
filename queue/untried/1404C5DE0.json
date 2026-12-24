@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:19:54Z",
+  "reason": "a sorted flat map's operator[] (lower_bound over 32-byte entries keyed by two ints, grow path through 0x1404CB370/0x1404CE2D0/0x1404C99A0 and an insert gap from 0x1404CAFE0 with a moved-from vector value); no matched sibling uses those helpers yet"
+ }
+]

@@ -1,5 +1,4 @@
 #include "D2Assert.h"
-#include <cstring>
 
 struct D2UnitStrc;
 struct D2GameStrc
@@ -7,7 +6,7 @@ struct D2GameStrc
     char p000[0x101];
     unsigned char nGameType;                // 0x101
     char p102[2];
-    unsigned char nSlot;              // 0x104
+    unsigned char nDifficulty;              // 0x104
     char p105;
     unsigned char nItemsTxtVersion;         // 0x106
     char p107;
@@ -24,30 +23,19 @@ struct D2StaticPathStrc
     int nX;                                 // 0x010
     int nY;                                 // 0x014
 };
-struct D2SkillUse
-{
-    int nSkillId;
-    int nSkillLevel;
-
-    D2SkillUse(int nId, int nLevel) : nSkillId(nId), nSkillLevel(nLevel) {}
-};
 struct D2StatListStrc;
 struct D2SkillListStrc;
-struct D2SeedStrc
-{
-    unsigned int nLowSeed;                  // 0x00
-    unsigned int nHighSeed;                 // 0x04
-};
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     char p008[0x20];
-    D2SeedStrc tSeed;                       // 0x028
+    unsigned int nSeedLow;                  // 0x028
+    unsigned int nSeedHigh;                 // 0x02C
     char p030[0x08];
     union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; }; // 0x038
     char p040[0x48];
-    D2StatListStrc* stats;                 // 0x088
+    D2StatListStrc* pStats;                 // 0x088
     char p090[0x70];
     D2SkillListStrc* pSkills;               // 0x100
     char p108[0x1C];
@@ -58,12 +46,12 @@ struct D2UnitStrc
     char p134[0x89];
     unsigned char tableIndex;               // 0x1BD
 };
-struct Record_1401B7560
+struct D2SkillsTxt
 {
     char p000[0x112];
     unsigned char nPetType;                 // 0x112
     char p113;
-    int nPetMax;                           // 0x114
+    int dwPetMax;                           // 0x114
 };
 struct D2DataTablesStrc
 {
@@ -83,144 +71,140 @@ struct D2MonStatsInitStrc
     char p008[0x30];
 };
 
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nSkill);  // 0x000000014006CD90
+D2SkillsTxt* sub_000000014006CD90(unsigned char nVersion, int nSkill);  // 0x000000014006CD90
 void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);       // 0x0000000140378760
 int sub_000000014045A750(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget); // 0x000000014045A750
 void sub_0000000140459D10(D2GameStrc* pGame, D2UnitStrc* pUnit);       // 0x0000000140459D10
-void SKILLS_RelocateRevivedTarget(D2GameStrc* pGame, unsigned long long tCoords, D2UnitStrc* pTarget, int nSkillId);   // 0x000000014045ED80
-// iblis: differs the coordinate pair is eight bytes in one register, and the callee writes it before it reads it
+void sub_000000014045ED80(D2GameStrc* pGame, D2UnitStrc* pTarget);     // 0x000000014045ED80
 void sub_00000001402B13B0(unsigned char nVersion, int nClassId, int bExpansion, int nDifficulty,
                           int nLevel, int nOne, D2MonStatsInitStrc* pInit, int nZero); // 0x00000001402B13B0
 struct Record_1400F94C0;
 Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nStat); // 0x00000001400F94C0
-int sub_0000000140250F10(D2StatListStrc* stats, int nLayerStat, Record_1400F94C0* pRecord); // 0x0000000140250F10
-// iblis: differs the same object, seen through the types this unit names
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer); // 0x0000000140254410
+int sub_0000000140250F10(D2StatListStrc* pStats, int nLayerStat, Record_1400F94C0* pRecord); // 0x0000000140250F10
+void sub_0000000140254410(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer); // 0x0000000140254410
 int sub_0000000140116EB0(int nValue, int nMultiplier, int nDivisor);   // 0x0000000140116EB0
 void sub_000000014045C8F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget,
                           int nSkill, int nLevel, int nOwnerGUID, int nZero); // 0x000000014045C8F0
-void SKILLS_InitializeRevivedMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkill, int nLevel); // 0x000000014045F050
+void sub_000000014045F050(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkill, int nLevel); // 0x000000014045F050
 int sub_00000001402C1610(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel); // 0x00000001402C1610
-struct AttachExtra
+struct SummonLocal
 {
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
+    int a, b, c;
 };
 void sub_0000000140363A00(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget,
-                          int nPetType, int nPetMax, AttachExtra* pExtra); // 0x0000000140363A00
-void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pTarget, void* pUnused, int nState); // 0x00000001404367B0
+                          int nPetType, int nPetMax, SummonLocal* pLocal); // 0x0000000140363A00
+void sub_00000001404367B0(D2GameStrc* pGame, D2UnitStrc* pTarget, int nUnused, int nNode); // 0x00000001404367B0
 void sub_000000014026BA30(D2UnitStrc* pTarget);                        // 0x000000014026BA30
 
-__forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
+static inline D2DataTablesStrc* GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pTables;
 }
 
-inline D2UnitStrc* SUNIT_GetTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUnit)
+// 0x000000014045F370
+int sub_000000014045F370(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
 {
+    D2SkillsTxt* pSkillsTxtRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
+    if (!nSkillId)
+        return 0;
+
+    unsigned char nPetType = pSkillsTxtRecord->nPetType;
+    const int nPetTypeCount = GetTables(pGame->nItemsTxtVersion)->nPetTypeTxtRecordCount;
+    if (nPetType >= nPetTypeCount)
+        nPetType = 0;
+
     sub_0000000140378760(pGame, pUnit);
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwUnitType != 5);
     D2DynamicPathStrc* pPath = pUnit->pDynamicPath;
     if (!pPath)
-        return nullptr;
+        return 0;
     D2UnitStrc* pTarget = pPath->pTargetUnit;
-    return pTarget != pUnit ? pTarget : nullptr;
-}
-
-__forceinline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStat)
-{
-    D2StatListStrc* pStatList = pUnit->stats;
-    if (!pStatList)
-        return 0;
-    Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStat);
-    if (!pRecord)
-        return 0;
-    return sub_0000000140250F10(pStatList, nStat << 16, pRecord);
-}
-
-inline unsigned long long SEED_RollRandomNumber(D2SeedStrc* pSeed)
-{
-    const unsigned long long nSeed = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
-    pSeed->nHighSeed = static_cast<unsigned int>(nSeed >> 32);
-    pSeed->nLowSeed = static_cast<unsigned int>(nSeed);
-    return nSeed;
-}
-
-inline int ITEMS_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
-{
-    if (nMax <= 0)
-        return 0;
-    if ((nMax - 1) & nMax)
-        return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) % static_cast<unsigned int>(nMax);
-    return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) & (nMax - 1);
-}
-
-inline int IsExpansion(D2GameStrc* pGame)
-{
-    if (pGame->nGameType || pGame->dwGameType)
-        return 1;
-    return 0;
-}
-
-// Revives a dead monster as the caster's pet (Iblis-Codex SKILLS_SrvDo058_Revive).
-// 0x000000014045F370
-int SKILLS_SrvDo058_Revive(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
-{
-    Record_1401B7560* pSkillsTxtRecord = sub_000000014006CD90(pGame->nItemsTxtVersion, nSkillId);
-    const D2SkillUse tUse(nSkillId, nSkillLevel);
-    if (!nSkillId)
-        return 0;
-
-    unsigned char nPetType = pSkillsTxtRecord->nPetType;
-    if (nPetType < 0 || nPetType >= GetTables(pGame->nItemsTxtVersion)->nPetTypeTxtRecordCount)
-        nPetType = 0;
-
-    D2UnitStrc* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
+    if (pTarget == pUnit)
+        pTarget = nullptr;
     if (!pTarget)
         return 0;
-    if (!sub_000000014045A750(pGame, nullptr, pTarget))
+
+    if (!sub_000000014045A750(pGame, pUnit, pTarget))
         return 0;
 
     sub_0000000140459D10(pGame, pUnit);
-    // the coordinates and the last argument are never read and the link removed them, so their values here are not known
-    SKILLS_RelocateRevivedTarget(pGame, 0, pTarget, 0);
+    sub_000000014045ED80(pGame, pTarget);
 
-    const int bExpansion = IsExpansion(pGame);
-    D2MonStatsInitStrc tMonStatsInit;
-    memset(&tMonStatsInit, 0, sizeof(tMonStatsInit));
-    sub_00000001402B13B0(pGame->nItemsTxtVersion, pTarget->dwClassId, bExpansion, pGame->nSlot,
-                         STATLIST_UnitGetStatValue(pTarget, 12), 1, &tMonStatsInit, 0);
+    const int bExpansion = (pGame->nGameType || pGame->dwGameType) ? 1 : 0;
+    D2MonStatsInitStrc tMonStatsInit = {};
 
-    const unsigned int nRoll = ITEMS_RollLimitedRandomNumber(&pTarget->tSeed, tMonStatsInit.nMaxHP - tMonStatsInit.nMinHP + 1);
-    const int nNewHp = (nRoll << 8) + (tMonStatsInit.nMinHP << 8);
-    STATLIST_SetUnitStat(pTarget, 7, nNewHp, 0);
-    STATLIST_SetUnitStat(pTarget, 6, nNewHp, 0);
-
-    const int nUnitLevel = STATLIST_UnitGetStatValue(pUnit, 12);
-    const int nTargetLevel = STATLIST_UnitGetStatValue(pTarget, 12);
-    if (nTargetLevel && nUnitLevel < nTargetLevel)
+    int nTargetLevel = 0;
+    if (pTarget->pStats)
     {
-        int nHitpoints = sub_0000000140116EB0(nNewHp, nUnitLevel, nTargetLevel);
-        if (nHitpoints < 1)
-            nHitpoints = 1;
-        STATLIST_SetUnitStat(pTarget, 7, nHitpoints, 0);
-        STATLIST_SetUnitStat(pTarget, 6, nHitpoints, 0);
-        STATLIST_SetUnitStat(pTarget, 12, nUnitLevel, 0);
+        Record_1400F94C0* pLevelRecord = sub_00000001400F94C0(pTarget->tableIndex, 0xC);
+        if (pLevelRecord)
+            nTargetLevel = sub_0000000140250F10(pTarget->pStats, 0xC0000, pLevelRecord);
     }
 
-    sub_000000014045C8F0(pGame, pUnit, pTarget, tUse.nSkillId, tUse.nSkillLevel, pUnit->dwOwnerGUID, 0);
-    SKILLS_InitializeRevivedMonster(pGame, pUnit, pTarget, tUse.nSkillId, tUse.nSkillLevel);
+    sub_00000001402B13B0(pGame->nItemsTxtVersion, pTarget->dwClassId, bExpansion,
+                         pGame->nDifficulty, nTargetLevel, 1, &tMonStatsInit, 0);
 
-    const int nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->nPetMax, tUse.nSkillId, tUse.nSkillLevel);
+    int nRange = tMonStatsInit.nMaxHP - tMonStatsInit.nMinHP + 1;
+    unsigned int nRolled = 0;
+    if (nRange > 0)
     {
-        AttachExtra tExtra;
-        tExtra.p00 = nullptr;
-        tExtra.n08 = 0;
-        sub_0000000140363A00(pGame, pUnit, pTarget, nPetType, nPetMax, &tExtra);
+        unsigned long long nSeed = (unsigned long long)pTarget->nSeedLow * 0x6AC690C5ull + pTarget->nSeedHigh;
+        pTarget->nSeedLow = (unsigned int)nSeed;
+        if (nRange & (nRange - 1))
+        {
+            pTarget->nSeedHigh = (unsigned int)(nSeed >> 32);
+            nRolled = (unsigned int)nSeed % (unsigned int)nRange;
+        }
+        else
+        {
+            pTarget->nSeedHigh = (unsigned int)(nSeed >> 32);
+            nRolled = (unsigned int)nSeed & (unsigned int)(nRange - 1);
+        }
     }
-    sub_00000001404367B0(pGame, pTarget, nullptr, pUnit->nNode);
+    else
+    {
+        nRolled = 0;
+    }
+
+    const int nNewHp = (int)((nRolled + (unsigned int)tMonStatsInit.nMinHP) << 8);
+    sub_0000000140254410(pTarget, 7, nNewHp, 0);
+    sub_0000000140254410(pTarget, 6, nNewHp, 0);
+
+    int nUnitLevel = 0;
+    if (pUnit->pStats)
+    {
+        Record_1400F94C0* pLevelRecord = sub_00000001400F94C0(pUnit->tableIndex, 0xC);
+        if (pLevelRecord)
+            nUnitLevel = sub_0000000140250F10(pUnit->pStats, 0xC0000, pLevelRecord);
+    }
+    int nTargetLevel2 = 0;
+    if (pTarget->pStats)
+    {
+        Record_1400F94C0* pLevelRecord = sub_00000001400F94C0(pTarget->tableIndex, 0xC);
+        if (pLevelRecord)
+        {
+            nTargetLevel2 = sub_0000000140250F10(pTarget->pStats, 0xC0000, pLevelRecord);
+            if (nTargetLevel2 && nUnitLevel < nTargetLevel2)
+            {
+                int nHitpoints = sub_0000000140116EB0(nNewHp, nUnitLevel, nTargetLevel2);
+                if (nHitpoints < 1)
+                    nHitpoints = 1;
+                sub_0000000140254410(pTarget, 7, nHitpoints, 0);
+                sub_0000000140254410(pTarget, 6, nHitpoints, 0);
+                sub_0000000140254410(pTarget, 0xC, nUnitLevel, 0);
+            }
+        }
+    }
+
+    sub_000000014045C8F0(pGame, pUnit, pTarget, nSkillId, nSkillLevel, pUnit->dwOwnerGUID, 0);
+    sub_000000014045F050(pGame, pUnit, pTarget, nSkillId, nSkillLevel);
+
+    const int nPetMax = sub_00000001402C1610(pGame->nItemsTxtVersion, pUnit, pSkillsTxtRecord->dwPetMax, nSkillId, nSkillLevel);
+    SummonLocal tLocal = {};
+    sub_0000000140363A00(pGame, pUnit, pTarget, nPetType, nPetMax, &tLocal);
+    sub_00000001404367B0(pGame, pTarget, 0, pUnit->nNode);
     sub_000000014026BA30(pTarget);
     return 1;
 }

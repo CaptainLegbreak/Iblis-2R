@@ -1,20 +1,44 @@
-#include "D2R/Allocator.h"
-extern const char g_000000014175D4E0[];   // 0x000000014175D4E0
-extern const char g_000000014175D6E8[];   // 0x000000014175D6E8
-struct Object_14093BDE0;
-void sub_000000014093BDE0(Object_14093BDE0* pThis);   // 0x000000014093BDE0
-
-// Scalar deleting destructor (compiler-made in the original): runs the destructor body, then frees the object when
-// asked to.
-// 0x00000001409321E0
-void* sub_00000001409321E0(void* pObject, unsigned int nFlags)
+struct IAllocator_415AEB00
 {
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject)) = g_000000014175D4E0;
-    *reinterpret_cast<const void**>(reinterpret_cast<char*>(pObject) + 0x8) = g_000000014175D6E8;
-    sub_000000014093BDE0((Object_14093BDE0*)pObject);
-    if (nFlags & 1)
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Member_140932400 { char _unk0x00[0x228]; };
+struct Element_1409321E0
+{
+    char _unk0x00[0x08];
+    Member_140932400 tMember;               // 0x08
+};
+void sub_0000000140932400(Member_140932400* pMember);   // 0x0000000140932400
+
+struct Array_1409321E0
+{
+    Element_1409321E0* pData;                     // 0x00
+    unsigned long long nCount;              // 0x08
+    long long nCapacity;                    // 0x10, negative: storage not owned
+};
+
+// Destroys the member at +0x08 of every 0x230-byte element, then frees the storage when the array owns it.
+struct Member_000000014152EE60;
+
+// 0x00000001409321E0
+void sub_00000001409321E0(Member_000000014152EE60* pMember)
+{
+    Array_1409321E0* pArray = (Array_1409321E0*)pMember;
+    Element_1409321E0* pElement = pArray->pData;
+    Element_1409321E0* pEnd = pElement + pArray->nCount;
+    for (; pElement != pEnd; ++pElement)
+        sub_0000000140932400(&pElement->tMember);
+
+    if (pArray->nCapacity >= 0)
     {
-        GetAllocator()->Free(pObject);
+        void* pMemory = pArray->pData;
+        sub_0000000140B3AC60()->Free(pMemory);
+        pArray->pData = nullptr;
     }
-    return pObject;
 }

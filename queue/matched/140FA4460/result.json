@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA4460",
+ "target": "sub_0000000140FA4460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Vec_140FA8F30::Vec_140FA8F30, Object_140FAE2D0::Object_140FAE2D0, Object_140FAE2D0::Reset, FindId_140FA4460, UVec_140FA8F30::?$Span_140FA4460::End, Advance_140FA4460, Advance_140FA4460"
+ ],
+ "functions_verified": [
+  "0x0000000140FA4460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "18e599ae7208477cdef69db0a0e6aba104688a038716b57e253d578ba03cc2b6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 09:57:22",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 11:38:27"
+}

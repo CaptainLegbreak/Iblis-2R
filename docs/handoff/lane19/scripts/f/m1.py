@@ -37,7 +37,7 @@ struct D2UnitStrc
     char unk0x00[0x28];
     D2SeedStrc pSeed;                       // 0x28
 };
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 '''
     BODY='''inline int DUNGEON_GetLevelIdFromRoom(D2ActiveRoomStrc* pRoom)
 {
@@ -100,9 +100,9 @@ if VA=='140489AC0':
     short nNpcClass;                        // 0x110
     signed char nPassive;                   // 0x112
 };
-Record_1401B7560* sub_000000014006CD90(unsigned char nVersion, int nId);   // 0x000000014006CD90
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 struct Owner;
-int sub_0000000140363C70(Owner*, int);   // 0x0000000140363C70
+int sub_00000001403188F0(Owner*, int);   // 0x00000001403188F0
 '''
     BODY=DT+'''inline int UNITS_GetClassId(D2UnitStrc* pUnit)
 {
@@ -119,7 +119,7 @@ int Do(D2GameStrc* pGame, Owner* pOwner, D2UnitStrc* pNpc, int nSkillId)
 }
 '''
     def ci(f): return ['    return pUnit ? pUnit->%s : -1;'%f,'    if (!pUnit)\n        return -1;\n    return pUnit->%s;'%f,'    if (pUnit)\n        return pUnit->%s;\n    return -1;'%f]
-    AX=dict(CI=ci('dwClassId'),UI=ci('dwUnitId'),X=['''    Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, nSkillId);
+    AX=dict(CI=ci('dwClassId'),UI=ci('dwUnitId'),X=['''    Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, nSkillId);
     if (!pRecord)
         return 0;
     if (!pRecord->nNpcClass)
@@ -129,9 +129,9 @@ int Do(D2GameStrc* pGame, Owner* pOwner, D2UnitStrc* pNpc, int nSkillId)
     const int nPassive = pRecord->nPassive;
     if (nPassive < 0 || nPassive >= DATATBLS_GetDataTables(pGame->nVersion)->nPassives || !pOwner)
         return 1;
-    if (sub_0000000140363C70(pOwner, UNITS_GetUnitId(pNpc)) != nPassive)
+    if (sub_00000001403188F0(pOwner, UNITS_GetUnitId(pNpc)) != nPassive)
         return 1;
-    return 0;''','''    Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, nSkillId);
+    return 0;''','''    Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, nSkillId);
     if (!pRecord)
         return 0;
     const int nNpcClass = pRecord->nNpcClass;
@@ -140,9 +140,9 @@ int Do(D2GameStrc* pGame, Owner* pOwner, D2UnitStrc* pNpc, int nSkillId)
     if (nNpcClass == @US@UNITS_GetClassId(pNpc))
         return 0;
     const int nPassive = pRecord->nPassive;
-    if (nPassive >= 0 && nPassive < DATATBLS_GetDataTables(pGame->nVersion)->nPassives && pOwner && sub_0000000140363C70(pOwner, UNITS_GetUnitId(pNpc)) == nPassive)
+    if (nPassive >= 0 && nPassive < DATATBLS_GetDataTables(pGame->nVersion)->nPassives && pOwner && sub_00000001403188F0(pOwner, UNITS_GetUnitId(pNpc)) == nPassive)
         return 0;
-    return 1;''','''    Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, nSkillId);
+    return 1;''','''    Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, nSkillId);
     if (pRecord)
     {
         const short nNpcClass = pRecord->nNpcClass;
@@ -153,7 +153,7 @@ int Do(D2GameStrc* pGame, Owner* pOwner, D2UnitStrc* pNpc, int nSkillId)
             const int nPassive = pRecord->nPassive;
             if (nPassive < 0 || nPassive >= DATATBLS_GetDataTables(pGame->nVersion)->nPassives || !pOwner)
                 return 1;
-            if (sub_0000000140363C70(pOwner, UNITS_GetUnitId(pNpc)) != nPassive)
+            if (sub_00000001403188F0(pOwner, UNITS_GetUnitId(pNpc)) != nPassive)
                 return 1;
         }
     }

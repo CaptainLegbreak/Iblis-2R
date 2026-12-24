@@ -1,0 +1,30 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140682E50",
+ "target": "entt::internal::getter",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::~meta_handle, entt::meta_handle::operator->, Value_140682E50::operator new, vtable_of, move, move, move, invoke, ?RAEBUValue_140682E50, forward, ?0AEBUValue_140682E50, ?0UValue_140682E50, ?0UValue_140682E50, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x00000001405DB460",
+  "0x0000000140682E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "85b8156782509d9ddc77c212b07303d0f065a983dd56e1f35f36f8b05ff3aabe",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:51:24",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:53:54"
+}

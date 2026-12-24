@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140508870",
+ "target": "List_140508870::Swap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14025D300::~String_14025D300, Table_140508870::Table_140508870, Table_140508870::operator=, Table_140508870::~Table_140508870, Item_140508870::Item_140508870, Item_140508870::~Item_140508870"
+ ],
+ "functions_verified": [
+  "0x0000000140508870"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b6f5089ed45ecfd1936e14da542dbe8afe7dbf48bf011b8a2d492db153ea511e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:55:16",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:00:17"
+}

@@ -1,66 +1,40 @@
-#include <atomic>
-// Locks the weak pointer at +0x18/+0x20 and, when the object is still alive, calls its slot 5 (+0x28); then drops
-// the temporary strong reference (destroying the object and the control block when they were the last).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
-struct RefCount_141396230
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Destroy();                     // 0x10
-    virtual void DeleteThis();                  // 0x18
-    std::atomic<int> nUses;                        // 0x08
-    std::atomic<int> nWeaks;                       // 0x0C
-
-    bool IncrefNz()
-    {
-        int nCount;
-        do
-        {
-            nCount = nUses.load();
-            if (nCount == 0)
-                return false;
-        } while (!nUses.compare_exchange_strong(nCount, nCount + 1));
-        return true;
-    }
-    void Decwref()
-    {
-        int nWeaksLeft = nWeaks.fetch_sub(1);
-        if (nWeaksLeft - 1 == 0)
-            DeleteThis();
-    }
-    void Decref()
-    {
-        if (nUses.fetch_sub(1) == 1)
-        {
-            Destroy();
-            Decwref();
-        }
-    }
-};
-struct Target_141396230
+struct IAllocator_415AEB00
 {
     virtual void Slot0();
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void Slot4();
-    virtual void Notify();                      // 0x28
-};
-struct Owner_141396230
-{
-    char aUnk00[0x18];
-    Target_141396230* pTarget;                     // 0x18
-    RefCount_141396230* pRep;                      // 0x20
+    virtual void Free(void* pMemory);
 };
 
-// 0x0000000141396230
-void sub_0000000141396230(Owner_141396230* pOwner)
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+extern void* g_0000000141723B98[];   // 0x0000000141723B98
+extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
+
+struct D2Object141396230Strc
 {
-    RefCount_141396230* pRep = pOwner->pRep;
-    if (!pRep || !pRep->IncrefNz())
-        return;
-    Target_141396230* pTarget = pOwner->pTarget;
-    if (pTarget)
-        pTarget->Notify();
-    pRep->Decref();
+    const void* pVTable;                // 0x00
+    void* pData;                        // 0x08
+    long long nSize;                    // 0x10
+    long long nCapacity;                // 0x18 (top bit: storage not owned)
+};
+
+// Destructor: frees the owned buffer between the derived and base vtable stores.
+// The vtable stores are volatile stores of marked globals because match.py cannot mark a vftable; the barrier
+// keeps the capacity test after the derived vtable store, where the constructor-order destructor has it.
+// 0x0000000141396230
+void sub_0000000141396230(D2Object141396230Strc* pObject)
+{
+    *(const void* volatile*)&pObject->pVTable = (const void*)g_0000000141723B98;
+    _ReadWriteBarrier();
+    if (pObject->nCapacity >= 0)
+    {
+        void* pData = pObject->pData;
+        sub_0000000140B3AC60()->Free(pData);
+    }
+    *(const void* volatile*)&pObject->pVTable = (const void*)((char*)g_000000014167F0C8);
 }

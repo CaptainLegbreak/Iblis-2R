@@ -2,7 +2,9 @@
  "status": "MATCHED",
  "va": "0x0000000140766BC0",
  "target": "sub_0000000140766BC0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Map_140766BC0::Hash, Map_140766BC0::Find"
+ ],
  "functions_verified": [
   "0x0000000140766BC0"
  ],
@@ -10,16 +12,16 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "66c39e50eb0ee21ede46c031e6f13e4cd1c9b31deaef9eb6d86fb32fb333657a",
+ "source_sha256": "5f878e081d8cda37d75d23b57a908313b22a5a6c749c821507ba399894ae5d17",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 10:06:48",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-16 14:21:59",
+ "contributor": "claude",
+ "chat": "2r-f15o",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
  "reworks": [
   {
    "contributor": "onetype",

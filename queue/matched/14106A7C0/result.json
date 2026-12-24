@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014106A7C0",
+ "target": "sub_000000014106A7C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14106A7C0::~Metadata_14106A7C0, MessageBase_14106A7C0::~MessageBase_14106A7C0, Message_00000001410F1350::Message_00000001410F1350, Message_00000001410F1350::~Message_00000001410F1350, Key_14106A7C0::Key_14106A7C0, Key_14106A7C0::~Key_14106A7C0"
+ ],
+ "functions_verified": [
+  "0x000000014106A7C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d2a38c4c9edc3b60818bef18001803411fff6b45167a8f84726852694473059b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 01:59:19",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 7,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:06"
+}

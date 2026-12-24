@@ -1,104 +1,63 @@
-// An enum value and its name, as handed to callers.
-struct Element_140150620
-{
-    const char* szName;                 // 0x00
-    int nValue;                         // 0x08
-};
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_graphics_settings, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameClientClosed_graphics_settings
+#include "client_game_closed.pb.h"
+#include "settings_game_graphics.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Array_140150620;
-void sub_0000000140150620(Array_140150620* pThis, unsigned long long nRequired);   // 0x0000000140150620
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GraphicsSettings::SharedCtor() {
+  _cached_size_ = 0;
+  screen_resolution_width_ = 0u;
+  screen_resolution_height_ = 0u;
+  game_resolution_width_ = 0u;
+  game_resolution_height_ = 0u;
+  lighting_quality_ = 0u;
+  legacy_blended_shadows_ = false;
+  legacy_perspective_ = false;
+  sd_gamma_ = 0;
+  hd_gamma_ = 0;
+  contrast_ = 0;
+  vsync_enabled_ = false;
+  framerate_cap_mode_ = 0u;
+  window_mode_ = 0u;
+  texture_quality_ = 0u;
+  texture_anisotropy_ = 0u;
+  ambient_occlusion_quality_ = 0u;
+  character_detail_quality_ = 0u;
+  environment_detail_quality_ = 0u;
+  atmospherics_quality_ = 0u;
+  transparency_quality_ = 0u;
+  shadow_quality_ = 0u;
+  anti_aliasing_mode_ = 0u;
+  hdr_brightness_ = 0;
+  dynamic_resolution_scaling_ = false;
+  frame_rate_target_ = 0u;
+  sharpening_weight_ = 0u;
+  hdr_max_luminance_ = 0u;
+  hdr_contrast_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct Array_140150620
-{
-    Element_140150620* pData;           // 0x00
-    unsigned long long nCount;          // 0x08
-    unsigned long long nCapacity : 63;  // 0x10
-    unsigned long long bNotOwned : 1;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GraphicsSettings::GraphicsSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GraphicsSettings)
+}
 
-    // The element may live in this array: it is found again by index after the storage grows.
-    void PushBack(const Element_140150620& tElement)
-    {
-        unsigned long long nIndex = &tElement - pData;
-        unsigned long long nOld = nCount;
-        unsigned long long nMax = nCapacity;
-        if (nOld == nMax)
-            sub_0000000140150620(this, nMax + 1);
-        if (nIndex < nCount)
-            pData[nCount] = pData[nIndex];
-        else
-            pData[nCount] = tElement;
-        ++nCount;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GraphicsSettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Node_1406A3D20
-{
-    Node_1406A3D20* pNext;              // 0x00
-    const char* szName;                 // 0x08
-    char aKey10[0x20];
-    int nValue;                         // 0x30
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GraphicsSettings::~GraphicsSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GraphicsSettings)
+  SharedDtor();
+}
 
-struct Map_140CBE550
-{
-    unsigned long long nBucketCount;    // 0x00
-    Node_1406A3D20** ppBuckets;         // 0x08
-    unsigned long long nCount;          // 0x10
-};
-Map_140CBE550* sub_0000000140CBE550();   // 0x0000000140CBE550
-
-// Walks every node of a map (the iterator of the verified 0x14013FFA0).
-struct Iterator_1406A3D20
-{
-    Node_1406A3D20* pNode;              // 0x00
-    Node_1406A3D20** ppBucket;          // 0x08
-    Node_1406A3D20** ppEnd;             // 0x10
-
-    void SkipEmpty()
-    {
-        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-        {
-            pNode = *ppBucket;
-            if (pNode)
-                break;
-        }
-    }
-    Iterator_1406A3D20& operator++()
-    {
-        if (pNode > (Node_1406A3D20*)0)
-            pNode = pNode->pNext;
-        if (!pNode)
-            SkipEmpty();
-        return *this;
-    }
-    bool operator!=(const Iterator_1406A3D20& other) const { return pNode != other.pNode; }
-};
-
-struct EnumType_1406A3D20
-{
-    void GetValues(Array_140150620* pValues);
-};
-
-// Appends every value of the enum with its name.
 // 0x00000001406A3D20
-void EnumType_1406A3D20::GetValues(Array_140150620* pValues)
-{
-    sub_0000000140150620(pValues, sub_0000000140CBE550()->nCount + pValues->nCount);
-    Map_140CBE550* pMap = sub_0000000140CBE550();
-    if (pMap->ppBuckets)
-    {
-        Iterator_1406A3D20 it;
-        it.pNode = *pMap->ppBuckets;
-        it.ppBucket = pMap->ppBuckets;
-        it.ppEnd = pMap->ppBuckets + pMap->nBucketCount;
-        if (it.pNode <= (Node_1406A3D20*)0)
-            it.SkipEmpty();
-        for (; it.pNode; ++it)
-        {
-            Element_140150620 tElement;
-            tElement.szName = it.pNode->szName;
-            tElement.nValue = it.pNode->nValue;
-            pValues->PushBack(tElement);
-        }
-    }
+::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_graphics_settings() {
+  set_has_graphics_settings();
+  if (graphics_settings_ == NULL) graphics_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.graphics_settings)
+  return graphics_settings_;
 }

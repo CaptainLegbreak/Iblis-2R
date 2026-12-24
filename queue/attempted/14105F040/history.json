@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 01:07:18",
+  "released": "2026-12-14 01:14:40",
+  "reason": "unused saved register (rdi pushed, this in rsi); logic exact; see NOTES.md",
+  "compiles": 8,
+  "distance": 1010,
+  "last_problem": "sub_000000014105F040: ours is 108 bytes, the original is 118",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:00:29Z",
+  "released": "2026-12-22 03:00:34Z",
+  "reason": "One register: the original keeps this in rsi, ours in rdi (4 bytes differ, all from that). Tried a member function and SetSize/Reserve as inline methods.",
+  "compiles": 5,
+  "distance": 4,
+  "last_problem": "sub_000000014105F040: 4 byte(s) differ, first at +0x14: ours f9 3b 59 30 76 32 8b 41 / original f1 3b 59 30 76 32 8b 41",
+  "best": true
+ }
+]

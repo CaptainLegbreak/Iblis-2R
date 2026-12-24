@@ -1,25 +1,41 @@
 #include "D2Assert.h"
-struct Game{char pad[0x106];unsigned char version;};struct DynamicPath{unsigned short pad0,x,pad4,y;char pad8[0x40];unsigned flags;};struct StaticPath{char pad[0x10];int x,y;};struct MissileData{char pad[0xC];short skill,level;};
-struct Unit{int type,classId,id,mode;MissileData*data;char pad18[0x20];union{DynamicPath*path;StaticPath*fixed;};char pad40[0xA8];int ownerType,ownerId;char padF0[0x38];unsigned flagsEx;int context;};
-struct Record_1400DD730{char pad[0x3A];short sub;char pad3C[0x20];int param[3];char pad68[0x164];};
-Record_1400DD730* sub_00000001400DD730(unsigned char,int); // 0x00000001400DD730
-int sub_00000001403F17D0(Game*,Unit*); // 0x00000001403F17D0
-// iblis: differs source-proven ordinary game/unit prefix and real collisionhandler int result, full twoformals retained.
-inline int Level(Unit*u){if(!u||u->type!=3)return 0;MissileData*d=u->data;if(!d)return 0;return d->level;}
-inline int SkillId(Unit*u){if(!u||u->type!=3)return 0;MissileData*d=u->data;if(!d)return 0;return d->skill;}
-inline unsigned ClassId(Unit*u){return !u?0xFFFFFFFF:(unsigned)u->classId;}
-void CreateCollision(Game*,Unit*,int,int,int,int); // 0x00000001403F2790
-// Current source-known CreateMissileWithCollisionCheck ABI:game,parent,range,rate,subMissile,mode. Allsix source operandsretained.
-Unit* Server(Game*,int,int); // 0x00000001403772D0
-// iblis: differs actual source-known game/unit pointers and pointer result, all3formals retained.
-inline Unit* Owner(Game*g,Unit*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return Server(g,u->ownerType,u->ownerId);}
-struct Skill{char pad[0x190];int calc[2];};
-struct Record_1401B7560;
-Record_1401B7560* GetSkill(unsigned char,int); // 0x000000014006CD90
-int Evaluate(unsigned char,Unit*,int,int,int); // 0x00000001402C1610
-// iblis: differs equivalent actual gameplay owner pointer view; full currentversion/owner/calc/id/level ABI.
-// Full primaryMissMode.cpp4546/005AEA60, anchored srvdo10; actual ordinary owner/skill helpers and both formula evaluations.
-// The original really tests `!row && row->sub < 0` (it reads row+0x3A when row is null: cmp word ptr [0x3a], ax).
-// 2r-l39k: matched with the unsigned null class id (mov edx,-1) and the early-return getters.
+struct D2GameStrc;
+struct D2BitBufferStrc
+{
+    unsigned char* pBuffer;
+};
+struct Unit_1403F2DC0
+{
+    int dwUnitType;                         // 0x00
+    char unk0x04[0xD8 - 0x04];
+    void* pD8;                              // 0xD8
+};
+D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, Unit_1403F2DC0* pPlayer);   // 0x00000001402C4E80
+// iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
+unsigned short PartyId(void* pD8, Unit_1403F2DC0* pPlayer);   // 0x00000001403330E0
+struct D2UnitStrc;
+void IterateParty(D2GameStrc* pGame, unsigned short nId, int (*pfnCallback)(D2GameStrc*, D2UnitStrc*), void* pArg);   // 0x0000000140332B40
+int sub_00000001403F2D10(D2GameStrc* pGame, Unit_1403F2DC0* pPlayer, void* pArg);   // 0x00000001403F2D10
+
+// QUESTRECORD_GetQuestState, inlined across files by LTCG.
+inline int QUESTRECORD_GetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, int nState)
+{
+    static const int gnMasks[8] = { 1, 2, 4, 8, 16, 32, 64, 128 };
+    const int nBit = nQuest * 16 + nState;
+    return (pQuestFlags->pBuffer[nBit >> 3] & gnMasks[nBit & 7]) != 0;
+}
+
+// Quest 21: once its state 13 is set, runs 0x1403F2D10 for the group the player unit belongs to.
 // 0x00000001403F2DC0
-int MISSMODE_SrvDo10_BlizzardCenter(Game*g,Unit*u){auto row=sub_00000001400DD730(g->version,(int)ClassId(u));if(!row&&row->sub<0)return 2;int skill=SkillId(u);auto record=(Skill*)GetSkill(g->version,skill);if(!record)return 2;int level=Level(u);const int calc0=record->calc[0];int range=Evaluate(g->version,Owner(g,u),calc0,skill,level);const int calc1=record->calc[1];int rate=Evaluate(g->version,Owner(g,u),calc1,skill,level);CreateCollision(g,u,range,rate,row->sub,5);return sub_00000001403F17D0(g,u);}
+int sub_00000001403F2DC0(D2GameStrc* pGame, Unit_1403F2DC0* pPlayer)
+{
+    D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pGame, pPlayer);
+    D2_ASSERT(pQuestFlags);
+    if (QUESTRECORD_GetQuestState(pQuestFlags, 21, 13) && pPlayer && pPlayer->pD8 && pPlayer->dwUnitType == 0)
+    {
+        unsigned short nId = PartyId(pPlayer->pD8, pPlayer);
+        if (nId != 0xFFFF)
+            IterateParty(pGame, nId, reinterpret_cast<int(*)(D2GameStrc*,D2UnitStrc*)>(sub_00000001403F2D10), nullptr);
+    }
+    return 0;
+}

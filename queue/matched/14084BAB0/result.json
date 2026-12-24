@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084BAB0",
+ "target": "Pools::sub_000000014084BAB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, WideString_000000014084FB80::~WideString_000000014084FB80, Lambda_14084BAB0::Lambda_14084BAB0, Lambda_14084BAB0::~Lambda_14084BAB0, move, Holder_14084BAB0::Holder_14084BAB0, move, Storage_14053E500::Storage_14053E500, Storage_14053E500::Set, JobBase_14084BAB0::JobBase_14084BAB0, String_14084BAB0::String_14084BAB0, Job_14084BAB0::Job_14084BAB0, SharedPointer_000000014066B3B0::SharedPointer_000000014066B3B0, Pools::Allocate"
+ ],
+ "functions_verified": [
+  "0x000000014084BAB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1e740645cd30d522956d73214e0055b1c350f144279e841a2ad38723ae633813",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:08:20",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

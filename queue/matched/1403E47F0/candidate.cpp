@@ -1,44 +1,8 @@
 #include "D2Assert.h"
-
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-
-struct Info_1403E47F0
-{
-    unsigned char aUnknown000[0x208];
-    unsigned char nLevel;           // 0x208
-};
-
-struct Holder_1403E47F0
-{
-    unsigned char aUnknown00[0x18];
-    Info_1403E47F0** ppInfo;        // 0x18
-};
-
-struct Object_1403E47F0
-{
-    unsigned char aUnknown000[0x40];
-    void* pOverride;                // 0x40
-    unsigned char aUnknown048[0x04];
-    int nPacked;                    // 0x4C
-    int nCurrent;                   // 0x50
-    unsigned char aUnknown054[0xAC];
-    Holder_1403E47F0* pHolder;      // 0x100
-};
-
-// Sets the high part of the packed value (keeping its low byte) unless overridden or the info level is 0 or 1.
+// Non-original partial active-room, generation flags and level prefixes.
+struct D2UnitStrc;struct D2GameStrc{char pad[0x106];unsigned char version;};struct Level{char p[0x1f8];int id;};struct RoomEx{char p[0x50];unsigned flags;char p2[0x3c];Level* level;};struct D2ActiveRoomStrc{char p[0x18];RoomEx* roomEx;};
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc*); // 0x0000000140237CA0
+short sub_00000001402514D0(unsigned char,D2ActiveRoomStrc*,int); // 0x00000001402514D0
+void* sub_00000001403E4640(D2GameStrc*,D2UnitStrc*,int,int,int,short); // 0x00000001403E4640
 // 0x00000001403E47F0
-void sub_00000001403E47F0(Object_1403E47F0* pObject, unsigned int nHigh)
-{
-    D2_ASSERT(pObject);
-    Info_1403E47F0* pInfo = pObject->pHolder && pObject->pHolder->ppInfo ? *pObject->pHolder->ppInfo : nullptr;
-    if (!pObject->pOverride && (!pInfo || pInfo->nLevel > 1))
-    {
-        int nValue = (unsigned char)pObject->nPacked;
-        // non-original: compiler barrier, keeps the sum in the register of the low byte
-        _ReadWriteBarrier();
-        nValue += nHigh << 8;
-        pObject->nPacked = nValue;
-        pObject->nCurrent = nValue;
-    }
-}
+void* sub_00000001403E47F0(D2GameStrc* game,D2UnitStrc* unit,int id,int flag,int value){auto room=UNITS_GetRoom(unit);if(!room)return nullptr;auto roomEx=room->roomEx;D2_ASSERT(roomEx);if((roomEx->flags&0x800000)||!roomEx->level->id)return nullptr;short adjusted=sub_00000001402514D0(game->version,room,id);return sub_00000001403E4640(game,unit,adjusted,flag,value,0);}

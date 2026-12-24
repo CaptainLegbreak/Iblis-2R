@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "time": "2026-12-21 22:25:00Z",
+  "reason": "2786-byte field loader: iterates 32-byte entries, FNV-1a hashes each name, looks it up in a hash chain at +0x80 or the provider list at +0x68 (sub_1405BB440), then switches on the low 3 bits of the type word (+6) with several large inlined paths (callbacks via 0x1406777F0, 0x140170700). Too large fo"
+ }
+]

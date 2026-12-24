@@ -2,28 +2,34 @@
  "status": "MATCHED",
  "va": "0x0000000140CF7180",
  "target": "sub_0000000140CF7180",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_140CF7180::Object_140CF7180, operator new"
+ ],
  "functions_verified": [
   "0x0000000140CF7180"
  ],
  "restored": [],
- "source_sha256": "af6f7d6cf45252b753aac47ee6e19e9073cb2a1ccf1abba4d314a7b18a800e29",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "512a38d494d798c21c3eecc06c9a5e9ece2739a15aeafe8a1ac290a35b731329",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:23:02",
- "contributor": "claude",
+ "time": "2026-12-13 16:35:11",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
+ "verified": "2026-12-13 16:44:36",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-20T00:05:00Z",
+   "verified": "2026-12-22T13:06:52Z",
    "verifier": "claude",
    "what": [
-    "protos"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

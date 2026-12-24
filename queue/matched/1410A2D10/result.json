@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410A2D10",
+ "target": "sub_00000001410A2D10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RepeatedField_1410A2D10::RepeatedField_1410A2D10, RepeatedPtrField_1410A2D10::RepeatedPtrField_1410A2D10, Message_000000014111BC80::Message_000000014111BC80, Message_000000014111BC80::Destroy"
+ ],
+ "functions_verified": [
+  "0x00000001410A2D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ea21b8433a6029578b4683bc30c7b7a37b317ac0736b0a2745286aefef3224a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:16:36",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

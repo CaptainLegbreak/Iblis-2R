@@ -1,33 +1,19 @@
-// The virtual copy of a callable that holds a counted reference: base vtable, captures, reference taken, derived vtable.
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
+// A compiler-made scalar deleting destructor: the class, a constructor the compiler emits its vtable from,
+// and its deleting destructor, which the judge compares with the image (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
 
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_0000000141791598[];   // 0x0000000141791598
-
-struct RefCounted_140C6FF00
+struct Object_1405F5EB0
 {
-    char unk0x00[0x0C];
-    long volatile nRefs;                    // 0x0C
+    virtual ~Object_1405F5EB0();   // 0x00000001405F5EB0
 };
 
-struct Callable_140C6FF00
+struct Object_140C6FF00 : Object_1405F5EB0
 {
-    void** pVtbl;                           // 0x00
-    void* pContext;                         // 0x08
-    RefCounted_140C6FF00* pShared;          // 0x10
-    void* pValue;                           // 0x18
+    Object_140C6FF00();
+    ~Object_140C6FF00() override {}
 };
 
-// 0x0000000140C6FF00
-Callable_140C6FF00* sub_0000000140C6FF00(const Callable_140C6FF00* pThis, Callable_140C6FF00* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pContext = pThis->pContext;
-    pWhere->pShared = pThis->pShared;
-    if (pWhere->pShared)
-        _InterlockedExchangeAdd(&pWhere->pShared->nRefs, 1);
-    pWhere->pValue = pThis->pValue;
-    pWhere->pVtbl = g_0000000141791598;
-    return pWhere;
-}
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_140C6FF00::Object_140C6FF00() {}
+
+// 0x0000000140C6FF00 thunk vdtor:Object_140C6FF00

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 07:20:10",
+  "released": "2026-12-17 07:26:25",
+  "reason": "Six grounded decoder probes;172/171 then176 native-length, but columnhoist CMOV direction/NV result-shift-count allocation and downcounter vsnativeupcounter differ. Typednode symbol load restores LEA scale8. Proven tablebaseF00 mustnotchange for offsetmisaligned relocerrors; no verified93847 source.",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_0000000140226C00+0x23: g_DecodeNodes is marked 0x14156e0a0 but the original uses 0x137b1dca1",
+  "best": true
+ }
+]

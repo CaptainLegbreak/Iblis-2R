@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141064820",
+ "target": "sub_0000000141064820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141064820::Metadata_141064820, Metadata_141064820::~Metadata_141064820, Repeated_141064820::Repeated_141064820, Repeated_141064820::~Repeated_141064820, Base_141064820::Base_141064820, AccountLevelInfo::AccountLevelInfo, AccountLevelInfo::~AccountLevelInfo, GetState, GetLevelInfo, Callback_141064820::OnHeap, Callback_141064820::Get, Callback_141064820::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141064820"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2d36fab88d7d10b72c341b641dd5d07dc3a6a7218b375dad2536f41545995db1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 00:29:16",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:30:45",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

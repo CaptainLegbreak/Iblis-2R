@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:31:49Z",
+  "released": "2026-12-23 22:47:35Z",
+  "reason": "DIFF 624 vs 625: the original keeps a zero in rdi from entry for every getter and the final parameter (NOTES.md)",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "sub_00000001403A4410: ours is 626 bytes, the original is 625",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:22:18Z",
+  "reason": "logic settled; r14/r15 swapped and the setup order at the 0x1403BD1C0 call, whose dropped arguments 3 and 4 move our stack store; needs lane 24's left-out pass, see NOTES",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvHit28_GrimWardScare: ours is 628 bytes, the original is 625"
+ }
+]

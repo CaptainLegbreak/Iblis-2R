@@ -1,101 +1,68 @@
-// iblis: tls:exe
-#include <new>
+#include "D2Assert.h"
+struct Unit {char padding[0x1BD];unsigned char tableIndex;};
+Unit* sub_000000014006B290(int); // 0x000000014006B290
+extern int g_PlayerIndex; // 0x0000000141DD2314
+extern unsigned char g_0000000141C78ABF;   // 0x0000000141C78ABF
+struct D2DataTablesStrc {char padding[0xF60];int nSkillsTxtRecordCount;};
+struct D2DataTablesSlotStrc {D2DataTablesStrc* pDataTables;void* pUnused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 
-struct IAllocator_415AEB00
+// One known skill entry (0x20 bytes).
+struct KnownSkill_1400E3490
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    short wSkillId;                         // 0x00
+    char pad0x02[0x17];
+    bool bSeen;                             // 0x19
+    char pad0x1A[0x06];
 };
-struct DefaultAllocator_140BB4BD0 : IAllocator_415AEB00
+extern void* g_0000000141D25648;   // 0x0000000141D25648
+extern unsigned long long g_0000000141D25650;   // 0x0000000141D25650
+
+#pragma pack(push, 2)
+struct Packet_1400E3490
 {
-    void Slot0() override;   // 0x000000014064AC10
-    void* Allocate(unsigned long long nSize, unsigned long long nAlign) override;   // 0x0000000140BB4A70
-    void Slot2() override;   // 0x0000000140BB4AB0
-    void Slot3() override;   // 0x0000000140BB4B20
-    void Free(void* pMemory) override;   // 0x0000000140BB4B60
-    virtual void Slot5();   // 0x0000000140BB4BA0
+    unsigned char nCmd;                     // 0x00
+    unsigned char nUnk01;                   // 0x01
+    short aSkills[12];                      // 0x02
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+#pragma pack(pop)
 
-extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
-
-// non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
-// isn't equal: the compiler lays the block behind the guard out at the end, where the retail build's profile kept it in place.
-// The footer stands in a namespace here, because under both plain names the compiler takes that block for one that hardly
-// ever runs and moves it to the end.
-namespace crt
+inline unsigned char GetPlayerVersion_1400E3490()
 {
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
-}
-extern IAllocator_415AEB00* g_0000000142093220;   // 0x0000000142093220
-extern int g_0000000142093228;   // 0x0000000142093228
-extern DefaultAllocator_140BB4BD0 g_0000000142093230;   // 0x0000000142093230
-
-// The body of 0x140BB4BD0, which the link built into this function: the process allocator, made on first use.
-__forceinline IAllocator_415AEB00* GetAllocator()
-{
-    if (g_0000000142093228 > _Init_thread_epoch)
+    if (sub_000000014006B290(g_PlayerIndex))
     {
-        _Init_thread_header(&g_0000000142093228);
-        if (g_0000000142093228 == -1)
-        {
-            g_0000000142093220 = new (&g_0000000142093230) DefaultAllocator_140BB4BD0();
-            crt::_Init_thread_footer(&g_0000000142093228);
-        }
+        Unit* pUnit = sub_000000014006B290(g_PlayerIndex);
+        if (!pUnit)
+            return 0;
+        return pUnit->tableIndex;
     }
-    return g_0000000142093220;
+    return g_0000000141C78ABF;
 }
 
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
-
-struct Entry_1400E3490
+inline D2DataTablesStrc* GetDataTables_1400E3490(unsigned char nVersion)
 {
-    Entry_1400E3490* pNext;                     // 0x00
-    unsigned char nFlags;                       // 0x08, bit 0: owns its buffer
-    unsigned int nSize;                         // 0x0C
-    char aUnk10[8];
-    void* pBuffer;                              // 0x18
-};
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
 
-struct State_1400E35C0
-{
-    void* p00;                                  // 0x00
-    void* pBuffer;                              // 0x08
-    unsigned int nSize;                         // 0x10
-    Entry_1400E3490* apBuckets[0x200];          // 0x18
-};
-
-extern unsigned int g_0000000141ED238C;   // 0x0000000141ED238C
-extern _RTL_SRWLOCK g_0000000141E11EA8;   // 0x0000000141E11EA8
-struct sub_0000000140BC7BB0_Object;
-extern sub_0000000140BC7BB0_Object g_0000000141E11E10;   // 0x0000000141E11E10
-void sub_0000000140BC8180(void* pList, char* pObject);   // 0x0000000140BC8180
-
-// Gives back every entry that owns its buffer, taking its size and header off the running total.
+// Marks every known skill that the packet lists (ids past the skill table are skipped).
 // 0x00000001400E3490
-void sub_00000001400E3490(State_1400E35C0* pState)
+void sub_00000001400E3490(const Packet_1400E3490* pPacket)
 {
-    for (int i = 0; i < 0x200; ++i)
+    Packet_1400E3490 tPacket = *pPacket;
+    unsigned char nVersion = GetPlayerVersion_1400E3490();
+    for (long long i = 0; i < 12; ++i)
     {
-        Entry_1400E3490* pEntry = pState->apBuckets[i];
-        while (pEntry)
+        D2DataTablesStrc* pTables = GetDataTables_1400E3490(nVersion);
+        short nSkillId = tPacket.aSkills[i];
+        if (nSkillId < pTables->nSkillsTxtRecordCount)
         {
-            Entry_1400E3490* pNext = pEntry->pNext;
-            if (pEntry->nFlags & 1)
+            for (unsigned long long j = 0; j < g_0000000141D25650; ++j)
             {
-                g_0000000141ED238C -= pEntry->nSize + 0x28;
-                GetAllocator()->Free(pEntry->pBuffer);
-                AcquireSRWLockExclusive(&g_0000000141E11EA8);
-                sub_0000000140BC8180(&g_0000000141E11E10, (char*)pEntry);
-                ReleaseSRWLockExclusive(&g_0000000141E11EA8);
+                KnownSkill_1400E3490* pSkills = (KnownSkill_1400E3490*)g_0000000141D25648;
+                if (pSkills[j].wSkillId == nSkillId)
+                    pSkills[j].bSeen = true;
             }
-            pEntry = pNext;
         }
     }
 }

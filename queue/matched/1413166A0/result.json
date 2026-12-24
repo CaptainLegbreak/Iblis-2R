@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413166A0",
+ "target": "Server_1413166A0::~Server_1413166A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callback_1413166A0::Get, Callback_1413166A0::~Callback_1413166A0, RefCount_1413166A0::Release, SharedPtr_1413166A0::~SharedPtr_1413166A0, String_1400357E0::~String_1400357E0, PendingMap_1413166A0::~PendingMap_1413166A0, ProtocolMap_1413166A0::~ProtocolMap_1413166A0, ThirdMap_1413166A0::~ThirdMap_1413166A0, PeerMap_1413166A0::~PeerMap_1413166A0, RouteMap_1413166A0::~RouteMap_1413166A0, Slot_1413166A0::~Slot_1413166A0, Owner_1413166A0::~Owner_1413166A0"
+ ],
+ "functions_verified": [
+  "0x00000001413166A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0843e718cb76a8fd7c59a8f917a79fff3950e9ff1dc4371d5c1e1544c474fe9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:52:42",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

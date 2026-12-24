@@ -1,124 +1,138 @@
-struct String_140035890
-{
-    char* pData;                    // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned long long nCapacity;   // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];               // 0x18
-};
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
+// iblis: std:c++17
+// Registers a protobuf service with the transport: its id and names, then each of its messages with the function that
+// fills in the message's callbacks.
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlign);
+    virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct Stats_141320320
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct String_1400357E0
 {
-    double dAverage;                    // 0x00
-    double dMin;                        // 0x08
-    double dMax;                        // 0x10
-    double dTotal;                      // 0x18
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10, the top bit is set while the text is in aBuffer
+    char aBuffer[16];                       // 0x18
+
+    String_1400357E0(const char* pText, unsigned long long nLength) { sub_000000014005CDB0(this, pText, nLength); }
+    ~String_1400357E0()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
+    }
 };
+
+struct ServiceInfo_141325980
+{
+    unsigned int nId;                       // 0x00
+    String_1400357E0 tName;                 // 0x08
+    String_1400357E0 tFullName;             // 0x30
+    String_1400357E0 tUnknown58;            // 0x58
+    bool bUnknown80;                        // 0x80
+};
+
+struct Object_1412CCED0;
+struct Object_141326A60;
+void sub_00000001412CCED0(Object_1412CCED0* pThis);   // 0x00000001412CCED0
+struct Slice_141324DE0
+{
+    const char* text;
+    unsigned long long length;
+};
+struct Owner_141324DE0
+{
+    unsigned int first;                     // 0x00
+    unsigned int second;                    // 0x04
+    char aUnknown08[0x120];
+
+    Owner_141324DE0(unsigned int nService, unsigned int nMethod, const Slice_141324DE0* pName);   // 0x0000000141324DE0
+    ~Owner_141324DE0() { sub_00000001412CCED0((Object_1412CCED0*)this); }
+};
+
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
     unsigned long long nValue;
 };
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-struct PayloadSlot_14111A250;
-void sub_000000014111A250(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOther);   // 0x000000014111A250
-extern const char g_0000000141745438[];   // 0x0000000141745438
-extern void* g_00000001417F7198[];   // 0x00000001417F7198
-extern void* g_00000001417F7A50[];   // 0x00000001417F7A50
-extern void* g_00000001417F7680[];   // 0x00000001417F7680
-extern void* g_00000001417F7990[];   // 0x00000001417F7990
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
-struct ICallable_141325980
+struct Callable_141325980
 {
     virtual void Destroy(int nFlags);
 };
-// A function object made from a method bound to its variable.  Bit 0 set means a heap pointer, clear means the object lives here.
-struct Bound_141325980
+extern void* g_0000000141717638[];   // 0x0000000141717638
+
+// The callback a message goes to: a function object in place that carries the service.
+struct Callback_141325980
 {
-    union { unsigned long long nValue; const void* pVtbl; unsigned char bOnHeap : 1; };
-    void* pOwner;
-    char aRest[0x18];
-    Bound_141325980(const void* pTable, void* p) { pVtbl = pTable; pOwner = p; }
-    ICallable_141325980* Get() { return bOnHeap ? (ICallable_141325980*)(nValue & ~1ull) : (ICallable_141325980*)this; }
-    ~Bound_141325980()
+    unsigned long long nValue;              // 0x00
+    void* pService;                         // 0x08
+    void* aUnused[3];                       // 0x10
+
+    Callback_141325980(void** pVtbl, void* pOwner) { nValue = (unsigned long long)pVtbl; pService = pOwner; }
+    ~Callback_141325980()
     {
-        ICallable_141325980* p = Get();
-        if (p)
+        Callable_141325980* pObject = (*(const unsigned char*)&nValue & 1) ? (Callable_141325980*)(nValue & ~1ull) : (Callable_141325980*)this;
+        if (pObject)
         {
-            p->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)this);
+            pObject->Destroy(0);
+            sub_000000014005EF70((Tagged14005F1C0*)&nValue);
         }
     }
 };
-struct Function_141325980 { unsigned long long nValue; char aStorage[0x20]; };
-struct Key_141325980 { const char* data; unsigned long long size; };
 
-struct VarBase_141325980
+struct ITransport_141325B70
 {
-    const void* pVtbl;                      // 0x00
-    char _unk0x08[0xB8 - 0x08];
-    Stats_141320320 tStats;                 // 0xB8
-    char _unk0xD8[0x120 - 0xD8];
-    int nMode;                              // 0x120
-    char _unk0x124[4];
-    Function_141325980 tPrint;              // 0x128
-    Function_141325980 tParse;              // 0x150
-    VarBase_141325980(const Key_141325980& tName, const Key_141325980& tHelp, const String_140035890& tType, const String_140035890& tKind, int nFlags);   // 0x000000014131EE40
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void AddService(const ServiceInfo_141325980& tInfo);
+    virtual void AddRequest(Owner_141324DE0& tMessage);
+    virtual void AddHandler(Owner_141324DE0& tMessage);
 };
-struct Text_141325980 : String_140035890
-{
-    Text_141325980(const char* p, unsigned long long n) { sub_000000014005CDA0(this, p, p[0] ? n : 0); }
-    ~Text_141325980() { if (!(nCapacity & 0x8000000000000000)) { char* pOld = pData; sub_0000000140BB4BD0()->Free(pOld); } }
-};
+void Start(Owner_141324DE0* pMessage, ITransport_141325B70* pTransport, Callback_141325980* pCallback);   // 0x0000000141325B70
+extern char g_0000000141717598[];   // 0x0000000141717598
 
-// The variable's flags, and its value where that has a class of its own: both are copied into the constructor's arguments.
-struct Flags_141325980
+// What every service has: its id and transport, and the call that announces its names.
+struct ServiceBase_141325980
 {
-    int n;
-    Flags_141325980(const Flags_141325980& tOther) : n(tOther.n) {}
-};
-struct Value_141325980
-{
-    long long n;
-    Value_141325980(const Value_141325980& tOther) : n(tOther.n) {}
-};
-// A console variable: its value and its default.
-struct Var_141325980 : VarBase_141325980
-{
-    long long nValue;                     // 0x178
-    long long nDefault;
-    __forceinline Var_141325980(const Key_141325980& tName, const Key_141325980& tHelp, Value_141325980 n, Flags_141325980 tFlags)
-        : VarBase_141325980(tName, tHelp, Text_141325980(g_0000000141745438, 4), Text_141325980(g_0000000141745438, 4), tFlags.n)
+    void** pVtbl;                           // 0x00
+    unsigned int nId;                       // 0x08
+    ITransport_141325B70* pTransport;       // 0x10
+
+    __forceinline ServiceBase_141325980(ITransport_141325B70* p, unsigned int n) : nId(n)
     {
-        pVtbl = g_00000001417F7A50;
-        nValue = n.n;
-        nDefault = n.n;
-        { Bound_141325980 t(g_00000001417F7680, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tPrint); }
-        { Bound_141325980 t(g_00000001417F7990, this); sub_000000014111A250((PayloadSlot_14111A250*)&t, (PayloadSlot_14111A250*)&tParse); }
+        // the original converts the pointer with its null test
+        if (p)
+            pTransport = p;
+        else
+            pTransport = nullptr;
+        pVtbl = (void**)g_0000000141717598;
+        pTransport->AddService(ServiceInfo_141325980{ n, String_1400357E0("terrorzones", 11), String_1400357E0("classic.protocol.external.v1.terror_zones.TerrorZones", 53), String_1400357E0("", 0), false });
     }
 };
-// The reference counts with the variable behind them, as a shared pointer allocates them together.
-struct Block_141325980
-{
-    const void* pVtbl;                      // 0x00
-    long nUses;                             // 0x08
-    long nWeaks;                            // 0x0C
-    Var_141325980 tVar;                     // 0x10
 
-    Block_141325980(const Key_141325980& tName, const Key_141325980& tHelp, const Value_141325980& n, const Flags_141325980& nFlags);
+struct Service_141325980 : ServiceBase_141325980
+{
+    Service_141325980(ITransport_141325B70* p);
 };
 
 // 0x0000000141325980
-Block_141325980::Block_141325980(const Key_141325980& tName, const Key_141325980& tHelp, const Value_141325980& n, const Flags_141325980& nFlags)
-    : pVtbl(g_00000001417F7198), nUses(1), nWeaks(1), tVar(tName, tHelp, n, nFlags)
+Service_141325980::Service_141325980(ITransport_141325B70* p) : ServiceBase_141325980(p, 0xF6E3A91)
 {
+    {
+        unsigned int nService = nId;
+        Owner_141324DE0 tMessage(nService, 0x4E76FE81, (const Slice_141324DE0*)&(const String_1400357E0&)String_1400357E0("TerrorZonesMessage", 18));
+        Start(&tMessage, pTransport, &(Callback_141325980&)Callback_141325980(g_0000000141717638, this));
+        pTransport->AddHandler(tMessage);
+    }
 }

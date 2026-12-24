@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ADA560",
+ "target": "Stream_140ADA560::Stream_140ADA560",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bytes_140ADA560::Bytes_140ADA560, Pointers_140ADA560::Pointers_140ADA560, List_140ADA560::List_140ADA560, Pool_140ADA560::Pool_140ADA560, Text_140ADA560::Text_140ADA560"
+ ],
+ "functions_verified": [
+  "0x0000000140ADA560"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d7fd50b4521479047ff0b4ff044f0f020807c35a233b60ecc086116a472eadc2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:36:03",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}

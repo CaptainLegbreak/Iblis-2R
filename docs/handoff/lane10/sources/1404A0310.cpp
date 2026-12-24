@@ -78,13 +78,13 @@ struct D2AiTickParamStrc
     char unk0x30[0x3C - 0x30];
     unsigned char nDifficulty;              // 0x3C
 };
-void sub_000000014042C5B0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x000000014042C5B0
+void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x000000014042C430
-void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760
-void sub_000000014042C680(Game* game, Unit* unit, int delay);   // 0x000000014042C680
-void SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);   // 0x0000000140399A60
+int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
+void sub_00000001403D48B0(Game* game, Unit* unit, int delay);   // 0x00000001403D48B0
+void SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);   // 0x000000014034E540
 inline D2UnitStrc* GetTargetUnit(D2PathStrc* pPath)
 {
     if (!pPath)
@@ -111,15 +111,15 @@ void sub_00000001404A0310(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     if (pMonStatsTxt->nSkill1 >= 0 && pAiControl->dwAiParam[0] != 1 && RollPercent(pUnit) < pMonStatsTxt->wAiParam[1][nDifficulty])
     {
         UseSkill((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->nSkill1Mode, pMonStatsTxt->nSkill1, (Unit*)pTarget, 0, 0, 0);
-        sub_000000014042C680((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->wAiParam[0][nDifficulty]);
+        sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->wAiParam[0][nDifficulty]);
         pAiControl->dwAiParam[0] = 1;
         return;
     }
     if (pAiControl->dwAiParam[0] == 1)
     {
-        sub_0000000140378760(pGame, pUnit);
+        sub_000000014032D070(pGame, pUnit);
         SUNITDMG_KillMonster(pGame, pUnit, GetPathTarget(pUnit), 1);
         return;
     }
-    sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[0][nDifficulty]);
+    sub_00000001403D47E0(pGame, pUnit, pMonStatsTxt->wAiParam[0][nDifficulty]);
 }

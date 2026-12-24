@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E81CC0",
+ "target": "CallbackList_140E81CC0::sub_0000000140E81CC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReadGuard_140782640::~ReadGuard_140782640, Callback_140E81B80::Callback_140E81B80, SmallArray_140782800::SmallArray_140782800, SmallArray_140782800::~SmallArray_140782800, SmallArray_140782800::IsHeap, SmallArray_140782800::Capacity, SmallArray_140782800::Reserve, Iterator_140E81CC0::Iterator_140E81CC0, Iterator_140E81CC0::~Iterator_140E81CC0"
+ ],
+ "functions_verified": [
+  "0x0000000140E81CC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3bb5d527120545921704f6fdee026617d011c38ae63565bdd4c4345cf8595a4d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:39:13",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

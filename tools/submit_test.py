@@ -2,7 +2,7 @@
 """Checks of what submit.py refuses. Run after changing tools/ltcg.py's tables, match.py's dropped-argument pass or
 submit.py's checks.
 
-The unit is 0x1400CDBC0, verified with reviewed entries. Its tables are swapped for temporary ones, nothing in build/
+The unit is 0x1400B6630, verified with reviewed entries. Its tables are swapped for temporary ones, nothing in build/
 is touched.
 1. With the reviewed table: EQUAL, nothing reported as not reviewed, and submit.py's check takes it.
 2. Must fail: the same entries moved from the reviewed table to the proved one. Still EQUAL, but the output and the result
@@ -24,7 +24,7 @@ sys.path.insert(0, HERE)
 from common import *
 import common, ltcg, match as M
 
-VA = '1400CDBC0'
+VA = '1400B6630'
 fails = []
 tmp = tempfile.mkdtemp()
 img = Image(settings()['image'])

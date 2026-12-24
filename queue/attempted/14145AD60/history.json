@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 08:29:11",
+  "released": "2026-12-17 08:38:45",
+  "reason": "Five probes,357/native359 not2diff: outputRSI/slotR14 swapped versus native, alloperational sequence matches. Actual CASsnapshot+TryIncrement fixesloop; member/iterator/stdpair inert. Rebalance456 and predecessor93 freshlyEQUAL eachreceipt. Simpler357 restored, no padding; NOTES.",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "Tree_14E9390::sub_000000014145AD60: ours is 357 bytes, the original is 359",
+  "best": true
+ }
+]

@@ -1,27 +1,14 @@
-struct sub_0000000141357860_Stream
+// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
+// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
+#include "D2R/Allocator.h"
+
+struct Object_141357860
 {
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual int Underflow();
-
-    unsigned char aUnknown08[0x30];
-    unsigned char** ppNext;
-    unsigned char aUnknown40[0x10];
-    int* pCount;
-
-    unsigned char* NextChar()
-    {
-        --*pCount;
-        return (*ppNext)++;
-    }
+    Object_141357860();
+    virtual ~Object_141357860();   // 0x00000001413578C0
 };
 
-// 0x0000000141357860
-int sub_0000000141357860(sub_0000000141357860_Stream* pStream)
-{
-    return pStream->Underflow() == -1 ? -1 : *pStream->NextChar();
-}
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+Object_141357860::Object_141357860() {}
+
+// 0x0000000141357860 thunk vdtor:Object_141357860

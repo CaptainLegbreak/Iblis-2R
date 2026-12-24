@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:30:25",
+  "released": "2026-12-17 09:36:25",
+  "reason": "346/native349: full byte-offset SHL vs folded scaled table operands;8 grounded event-lifetime/accessor/qualification probes, minimized no-qualifier source retained.",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "sub_000000014012A330: ours is 346 bytes, the original is 349",
+  "best": true
+ }
+]

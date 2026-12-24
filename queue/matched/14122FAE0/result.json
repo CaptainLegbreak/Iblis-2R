@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014122FAE0",
+ "target": "sub_000000014122FAE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_14122FAE0::UnknownFieldSet_14122FAE0, Repeated_14122FAE0_20::Repeated_14122FAE0_20, Repeated_14122FAE0_40::Repeated_14122FAE0_40, Repeated_14122FAE0_58::Repeated_14122FAE0_58, Repeated_14122FAE0_70::Repeated_14122FAE0_70, Message_14122FAE0::Message_14122FAE0, Message_14122FAE0::SharedCtor, Message_14122FAE0::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014122FAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "415f9e9afcfc71492bd526150e60d9531809c5bb1d10656b77d0e0fe7887bb88",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 13:48:52",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:46:38",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

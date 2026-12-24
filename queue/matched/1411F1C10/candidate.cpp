@@ -1,0 +1,19 @@
+// bgs::protocol::connection::v1::BoundService::~BoundService, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+IBLIS_SHDTOR void bgs::protocol::connection::v1::BoundService::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::connection::v1::BoundService::~BoundService() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.connection.v1.BoundService)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::connection::v1::BoundService::BoundService() {}
+
+// 0x00000001411F1C10 thunk vdtor:bgs::protocol::connection::v1::BoundService

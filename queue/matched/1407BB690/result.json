@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407BB690",
+ "target": "sub_00000001407BB690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Payload_14025E1B0::~Payload_14025E1B0, Payload_14025E1B0::operator=, Record::~Record, Record::Record"
+ ],
+ "functions_verified": [
+  "0x00000001407BB690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d2b13eef41c15d5c2ed90ae60af34a4e32cbf1aef358e4b79ec90520102a80a1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:42:11",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:22:07Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

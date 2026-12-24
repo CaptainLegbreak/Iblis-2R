@@ -1,0 +1,29 @@
+// bgs::protocol::session::v2::client::CreateOptions::GetMetadata, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v2 {
+namespace client {
+extern const ::google::protobuf::Descriptor* CreateOptions_descriptor_;   // 0x0000000141E78788
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateOptions_reflection_;   // 0x0000000141E78740
+void protobuf_AssignDescriptorsOnce();   // 0x00000001411F76E0
+}  // namespace client
+}  // namespace v2
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
+
+// 0x00000001411F8610
+::google::protobuf::Metadata bgs::protocol::session::v2::client::CreateOptions::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = CreateOptions_descriptor_;
+  metadata.reflection = CreateOptions_reflection_;
+  return metadata;
+}

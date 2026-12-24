@@ -1,5 +1,5 @@
 from atom import w,W
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/g5.cpp').read()
 a=s.index(f"        Node{X}** const ppFirst = ppBuckets;"); b=s.index("    }\n};\n",a)
 IDX="const unsigned long long nIndex = Hash(nKey) & (nBucketCount - 1);"
@@ -46,4 +46,4 @@ F=[f'''        if (!ppBuckets)
 for k,f in enumerate(F): w(v,f'i{k}',s[:a]+f+s[b:])
 # map as const, the key not const
 w(v,'i6',s.replace("    const unsigned long long nKey = 0x","    unsigned long long nKey = 0x"))
-w(v,'i7',s.replace("Iterator_14010CF60 it = tMap.Find(nKey);\n    if (!it.pNode)","if (!tMap.Find(nKey).pNode)").replace("        it = tMap.Find(nKey);\n    }\n","    }\n    Iterator_14010CF60 it = tMap.Find(nKey);\n"))
+w(v,'i7',s.replace("Iterator_1400EDBA0 it = tMap.Find(nKey);\n    if (!it.pNode)","if (!tMap.Find(nKey).pNode)").replace("        it = tMap.Find(nKey);\n    }\n","    }\n    Iterator_1400EDBA0 it = tMap.Find(nKey);\n"))

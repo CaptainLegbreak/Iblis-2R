@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141193EF0",
+ "target": "sub_0000000141193EF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_141193EF0::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_141193EF0"
+ ],
+ "functions_verified": [
+  "0x0000000141193EF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b85a4c521fc80ea38e7e198bc9fc6f5bb4dcaf5118ce765ccbb8848554024e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:05:14",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:41:16",
+   "released": "2026-12-19 23:47:34",
+   "reason": "home-slot/PGO save layout family (same as 140CED9E0), body identical",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000141193EF0+0x2d: g_0000000141D20C58 is marked 0x141cfc690 but the original uses 0x141d20c58"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:55Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:24:10Z",
+  "released": "2026-12-22 03:26:04Z",
+  "reason": "home-slot/register choice and the late-inlined timer schedule differ (220 vs 231); see NOTES.md",
+  "compiles": 3,
+  "distance": 1011,
+  "last_problem": "sub_00000001404D5F50: ours is 220 bytes, the original is 231",
+  "best": true
+ }
+]

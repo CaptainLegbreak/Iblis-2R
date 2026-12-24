@@ -9,7 +9,7 @@ double the table when it is too full. What differs is the key, the value, the re
   python3 tools/match.py <VA> --scratch --src <outdir>/<name>.cpp
 
 For a new function add a line to EXAMPLES:
-  variants(va, rehash va, key, value type, value definition)   key is 'str' (0x140064860 / 0x140069FB0) or an integer type
+  variants(va, rehash va, key, value type, value definition)   key is 'str' (0x14005F960 / 0x140064A60) or an integer type
   custom_key(...)                                              a struct key: its definition, its hash and its equality
 and match all the variants. What decides, in the order it mattered:
   - `cache` (the 0 or 1 in the name): is the bucket pointer kept in a register over the first rehash call, or read again?
@@ -20,7 +20,7 @@ and match all the variants. What decides, in the order it mattered:
   - the value: default member initialisers with `T()` clear the last field's 8 bytes first (`mov [node+0x48],rax` before the
     others); a constructor that sets the fields stores each one by itself, in its own order; an aggregate becomes xmm stores.
   - for string keys `nBucket = hash; nBucket &= nBuckets - 1;`, not one expression (which register holds the index).
-Inserts that return {iterator, inserted} are the other shape: start from 0x14116CD30 (integer key) or 0x140CAA0F0 (string key).
+Inserts that return {iterator, inserted} are the other shape: start from 0x1410E8880 (integer key) or 0x140C2E500 (string key).
 Written by 2r-qssz, 2026-12-22.
 """
 import os, re, sys
@@ -28,32 +28,32 @@ def c(s,a,b):
     assert a in s, a
     return s.replace(a,b)
 AL='''struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 struct AllocatorVtbl_@@
 {
     void* pfnSlot0;
     void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long);
 };
 '''
-STR='''struct String_140CA9E50
+STR='''struct String_140C2E2D0
 {
     const char* pData;                          // 0x00
     unsigned long long nSize;                   // 0x08
 };
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct String_140035890
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct String_1400357E0
 {
     char* pData;                                // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity;               // 0x10
     char aBuffer[0x10];                         // 0x18
 
-    String_140035890(const String_140CA9E50& t) { sub_000000014005CDA0(this, t.pData, t.nSize); }
+    String_1400357E0(const String_140C2E2D0& t) { sub_000000014005CDB0(this, t.pData, t.nSize); }
 };
-unsigned long long sub_0000000140064860(const void* key, unsigned long long len);   // 0x0000000140064860
-struct Node_140CA9E50;
-Node_140CA9E50** sub_0000000140069FB0(unsigned long long nIndex, Node_140CA9E50** ppBucket, const String_140CA9E50* pKey);   // 0x0000000140069FB0
+unsigned long long sub_000000014005F960(const void* key, unsigned long long len);   // 0x000000014005F960
+struct Node_140C2E2D0;
+Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
 
 '''
 HASH='''inline unsigned long long Hash_@@(const KT& tKey)
@@ -89,7 +89,7 @@ FIND='''inline Node_@@** FindLink_@@(Node_@@** ppLink, const KT& tKey)
 def src(V,rh,key,vtype,vdef,cache=1,comment='Returns the value kept under a key, made empty when there is none.',method=1,tail=None,copy='cf',found='g',kx='unsigned long long',vinit='()',types=None):
     """key: 'str' or a C type"""
     T='HashTable_'+rh if types is None else types; s='#include <new>\n'+AL+'\nstruct %s;\nvoid sub_0000000%s(%s* pMap, unsigned long long nRequested);   // 0x0000000%s\n\n'%(T,rh,T,rh)
-    if key=='str': s+=STR; KT='String_140CA9E50'; kf='String_140035890 tKey;'; ks=0x28
+    if key=='str': s+=STR; KT='String_140C2E2D0'; kf='String_1400357E0 tKey;'; ks=0x28
     else: s+=HASH.replace('KT',key).replace('KX',kx); KT=key; kf=key+' tKey;'
     s+=vdef.strip()+'\n\n'
     s+='''struct Pair_@@
@@ -109,7 +109,7 @@ struct Node_@@
     Pair_@@ tPair;                              // 0x08
 };
 
-'''.replace('CK','::new (static_cast<void*>(&tKey)) String_140035890(t);' if key=='str' else 'tKey = t;').replace('KF',kf).replace('KT',KT).replace('VTVI',vtype+vinit).replace('VT',vtype)
+'''.replace('CK','::new (static_cast<void*>(&tKey)) String_1400357E0(t);' if key=='str' else 'tKey = t;').replace('KF',kf).replace('KT',KT).replace('VTVI',vtype+vinit).replace('VT',vtype)
     if key!='str': s+=FIND.replace('KT',KT)
     s+='''// A chained hash map with a power-of-two bucket count.
 struct Map_@@
@@ -127,10 +127,10 @@ struct Map_@@
     if cache: b+='    Node_@@** ppFirst = ppBuckets;\n    if (!ppFirst)\n    {\n        sub_0000000RH(reinterpret_cast<TT*>(this), nBuckets);\n        ppFirst = ppBuckets;\n    }\n'
     else: b+='    if (!ppBuckets)\n        sub_0000000RH(reinterpret_cast<TT*>(this), nBuckets);\n'
     if key=='str':
-        b+='    unsigned long long nBucket = sub_0000000140064860(tKey.pData, tKey.nSize);\n    nBucket &= nBuckets - 1;\n    Node_@@** ppBucket = &B_B[nBucket];\n    Node_@@* pFound = *reinterpret_cast<Node_@@**>(sub_0000000140069FB0(nBucket, reinterpret_cast<Node_140CA9E50**>(ppBucket), &tKey));\n'
+        b+='    unsigned long long nBucket = sub_000000014005F960(tKey.pData, tKey.nSize);\n    nBucket &= nBuckets - 1;\n    Node_@@** ppBucket = &B_B[nBucket];\n    Node_@@* pFound = *reinterpret_cast<Node_@@**>(sub_0000000140064A60(nBucket, reinterpret_cast<Node_140C2E2D0**>(ppBucket), &tKey));\n'
     else:
         b+='    Node_@@** ppBucket = &B_B[Hash_@@(tKey) & (nBuckets - 1)];\n    Node_@@* pFound = *FindLink_@@(ppBucket, tKey);\n'
-    al='''        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
+    al='''        IAllocator_415AEB00* pAllocator = sub_0000000140B3AC60();
         void* (*pfnAllocate)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*reinterpret_cast<AllocatorVtbl_@@**>(pAllocator))->pfnAllocate;
         void* pMemory = pfnAllocate(pAllocator, sizeof(Node_@@), 16);
         VV = static_cast<Node_@@*>(pMemory);
@@ -253,12 +253,12 @@ struct Table_@@
 };'''
 EXAMPLES={
   # the rehash function's own parameter type goes in `types` when it is solved (the submit check compares the declarations)
-  '141324C40': lambda: variants('141324C40','140086D30','str','Value_@@',TWO_POINTERS,types='Set_140086D30'),
-  '141168140': lambda: variants('141168140','140097280','unsigned int','Value_@@',STRING,types='UIntHashTable_14008B260'),
-  '14115C930': lambda: variants('14115C930','140086D30','str','Table_@@',TABLE,types='Set_140086D30'),   # not equal yet
-  '14115A230': lambda: custom_key('14115A230','14115A400','Key_14115A230',   # not equal yet: the find loop
+  '14129E690': lambda: variants('14129E690','140077F70','str','Value_@@',TWO_POINTERS,types='Set_140077F70'),
+  '1410E3C90': lambda: variants('1410E3C90','140086C30','unsigned int','Value_@@',STRING,types='UIntHashTable_14007C1C0'),
+  '1410D8270': lambda: variants('1410D8270','140077F70','str','Table_@@',TABLE,types='Set_140077F70'),   # not equal yet
+  '1410D5B70': lambda: custom_key('1410D5B70','1410D5D40','Key_1410D5B70',   # not equal yet: the find loop
       'struct Key_@@\n{\n    unsigned int nFirst;                        // 0x00\n    unsigned int nSecond;                       // 0x04\n};\n'+MIX,
-      '    unsigned long long nSeed = 0;\n    Combine_14115A230(nSeed, tKey.nFirst);\n    Combine_14115A230(nSeed, tKey.nSecond);\n    return nSeed;',
+      '    unsigned long long nSeed = 0;\n    Combine_1410D5B70(nSeed, tKey.nFirst);\n    Combine_1410D5B70(nSeed, tKey.nSecond);\n    return nSeed;',
       'a.nFirst == b.nFirst && a.nSecond == b.nSecond', None, 'Table_@@', TABLE),
 }
 if __name__=='__main__':

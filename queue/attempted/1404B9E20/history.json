@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-ri6x",
+  "contributor": "claude",
+  "claimed": "2026-12-13 00:02:22",
+  "released": "2026-12-13 00:07:05",
+  "reason": "float spilled to the stack and copied back as an int for z; packed xy store matches but the spill is always optimized away",
+  "compiles": 6,
+  "distance": 1015,
+  "last_problem": "Bounds_1404B9E20::Bounds_1404B9E20: ours is 53 bytes, the original is 77",
+  "best": true
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406DB770",
+ "target": "Object_1406DA530::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xec371c95::ReadVarint32FromArray, Object_1406DA530::has_field1, Object_1406DA530::field1, Object_1406DA530::has_field2, Object_1406DA530::field2, Object_1406DA530::has_field3, Object_1406DA530::field3, Object_1406DA530::has_field4, Object_1406DA530::has_field5, Object_1406DA530::field5, Object_1406DA530::has_field6, Object_1406DA530::field6, Object_1406DA530::has_field7, Object_1406DA530::field7, Object_1406DA530::has_field8, Object_1406DA530::field8, Object_1406DA530::has_field9, Object_1406DA530::field9, Object_1406DA530::has_field10, Object_1406DA530::field10, Object_1406DA530::has_field11, Object_1406DA530::field11, Object_1406DA530::has_field12, Object_1406DA530::field12, Object_1406DA530::has_field13, Object_1406DA530::field13, Object_1406DA530::has_field14, Object_1406DA530::field14, Object_1406DA530::has_field15, Object_1406DA530::field15, Object_1406DA530::has_field16, Object_1406DA530::field16, Object_1406DA530::has_field17, Object_1406DA530::field17, Object_1406DA530::has_field18, Object_1406DA530::field18, Object_1406DA530::has_field19, Object_1406DA530::field19, Object_1406DA530::has_field20, Object_1406DA530::field20, Object_1406DA530::unknown_fields, Object_1406DA530::field4"
+ ],
+ "functions_verified": [
+  "0x00000001406DB770",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cbe624d3baf7aceff917c17c15f0d1a347e7a008197006d6a890d0f9873bede5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 14:10:06",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l7c7",
+   "contributor": "claude-cloud7",
+   "claimed": "2026-12-20 02:22:43",
+   "released": "2026-12-20 02:25:44",
+   "reason": "source complete; only LTCG IPRA register choice differs, see NOTES.md",
+   "compiles": 3,
+   "distance": 1056,
+   "last_problem": "Message_1406DB770::ByteSize: ours is 1626 bytes, the original is 1682",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:28Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

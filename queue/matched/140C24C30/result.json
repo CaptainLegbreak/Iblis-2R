@@ -1,30 +1,71 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140C24C30",
- "target": "Loader_140C24C30::sub_0000000140C24C30",
+ "target": "sub_0000000140C24C30",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, Optional_140C24C30::Optional_140C24C30, Value_140C24C30::operator new, Value_140C24C30::Value_140C24C30, RefCount_140C24C30::Release, Owner_140C24C30::Owner_140C24C30, Owner_140C24C30::operator new, Pointer_140C24C30::Pointer_140C24C30, Pointer_140C24C30::~Pointer_140C24C30, Pointer_140C24C30::Swap, Pointer_140C24C30::Reset"
+  "bodies not compared (no marker and not used by the target): String_140064800::~String_140064800, Function_140C24980::Function_140C24980, Function_140C24980::~Function_140C24980, RefCount_00000001407D5F40::IncrefNz, Handle_140C24980::Handle_140C24980, Handle_140C24980::~Handle_140C24980, Loaded_14074A160::~Loaded_14074A160, Loader_140749CE0::LoadNow, GetLoader, Request_140C24980::Request_140C24980, Request_140C24980::~Request_140C24980, Resource_140C24980::GetState, Touch, Map_140C24980::Hash, Map_140C24980::Link, Map_140C24980::Find, Map_140C24980::operator[]"
  ],
  "functions_verified": [
-  "0x000000014064AC10",
-  "0x0000000140C24C30"
+  "0x0000000140C24980",
+  "0x0000000140C24C30",
+  "0x0000000140C281F0"
  ],
  "restored": [],
- "ltcg": [],
- "ltcg_unreviewed": [],
+ "ltcg": [
+  {
+   "at": "+0x133",
+   "callee": "0x0000000140C25020",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "cdca0222cab3efd051b1f88436ec353962970b7707556c67ee4d85b38b6f9325",
+ "source_sha256": "dbabe7eb1484dcc88f38f5857ffbdabb0ad0a2c6854350e773b6678be442b3ee",
  "cl": "19.28.29924",
  "build": "unit",
- "std": "c++14",
+ "std": "c++17",
  "opt": null,
- "time": "2026-12-22 11:07:42",
+ "time": "2026-12-22 08:19:34",
  "contributor": "claude",
- "chat": "2r-m19c",
+ "chat": "2r-cl16",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 11:30:15"
+ "verified": "2026-12-22 08:33:40",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
 }

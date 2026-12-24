@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141353880",
+ "target": "sub_0000000141353880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141353880::String_141353880, String_141353880::String_141353880, String_141353880::~String_141353880, String_141353880::Compare, MessageLite_141353880::MessageLite_141353880, MessageLite_141353880::~MessageLite_141353880, RepeatedField_141353880::RepeatedField_141353880, RepeatedField_141353880::~RepeatedField_141353880, Message_141353880::Message_141353880, Message_141353880::SharedCtor, NameOf_141353880, NameDirect_141353880, Compare_141353880, IsSameType_141353880, Status_141353880::Status_141353880, Callback_141353880::Get, Callback_141353880::IsEmpty, Callback_141353880::operator()"
+ ],
+ "functions_verified": [
+  "0x0000000141353880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d1204e0988d0a1f140c1d0b9cf0f29254eb8324f7be94024292779a97cc432f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:51:12",
+ "contributor": "claude-lane12",
+ "chat": "2r-l12x",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

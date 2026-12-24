@@ -1,6 +1,6 @@
 from atom import w,W
 import re,random,glob,os
-v='1412B3B10'; s=open(f'{W}{v}/o.cpp').read()
+v='14122EFC0'; s=open(f'{W}{v}/o.cpp').read()
 s=re.sub(r'static __forceinline void VanishingCheck.*\n','',s)
 P=re.findall(r'VanishingCheck\(.*?\);',s); print(len(P))
 random.seed(5)

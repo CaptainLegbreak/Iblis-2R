@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-19 23:09:07",
+  "released": "2026-12-19 23:25:24",
+  "reason": "registers only: the original loads the angle again for the cosine before storing the sine. Globals and math match. See NOTES.md",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_0000000140E927F0+0x2f: g_00000001415E6BF0 is marked 0x1415e6bf0 but the original uses 0x14b06bf62"
+ }
+]

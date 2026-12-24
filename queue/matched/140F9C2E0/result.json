@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9C2E0",
+ "target": "sub_0000000140F9C2E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table_140F9C2E0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140F9C2E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06aef6e6eb0bac64d27faf760f3306df6a575460d4388561b55974a0cd13adef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:31:00",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:15:12",
+   "released": "2026-12-13 00:17:48",
+   "reason": "12 bytes: value loaded into ecx (original eax, with rcx=rbx set before the 5th-arg store), so all failure paths share mov rcx,rbx; the original's early exits jump past it. Tried &&, split early-out, nested ifs, value local, inline helpers, bool return, signed, C++17. Family of 4 (140F9B650 140F9C2E0 140F9C330 140F9CEC0).",
+   "compiles": 2,
+   "distance": 12,
+   "last_problem": "Binder_140F9C2E0::Bind: 12 byte(s) differ, first at +0xd: ours 2f 48 83 3a 00 74 29 48 / original 32 48 83 3a 00 74 2c 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

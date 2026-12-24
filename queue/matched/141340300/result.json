@@ -1,22 +1,47 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141340300",
- "target": "sub_0000000141340300",
- "problems": [],
+ "target": "Message_0000000141340300::MergeFrom",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ProtoString_Typed::Append, Message_0000000141340300::set_38, ?6$0CC"
+ ],
  "functions_verified": [
   "0x0000000141340300"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "56616294b982e0c7a8f5054ea328b53b79d74dae441cc5eb982bf3fb22edb70a",
+ "source_sha256": "5aa4bff631fca773d74ed5cf312875a692c25f5e744f6f9b2800a955e2f92b76",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 23:09:03",
- "contributor": "claude",
- "chat": "2r-pty9",
+ "time": "2026-12-19 09:48:51",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fs01",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:44:10"
+ "verified": "2026-12-19 02:11:31",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

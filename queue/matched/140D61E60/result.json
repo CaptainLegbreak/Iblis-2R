@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140D61E60",
+ "target": "sub_0000000140D61E60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FromLink_140D61E60"
+ ],
+ "functions_verified": [
+  "0x0000000140D61E60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "51f376efdabac6d28f13fc50d42442af28e069e4bcc391d2476e19bded8929fd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 23:19:02",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

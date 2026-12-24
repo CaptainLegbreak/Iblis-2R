@@ -1,0 +1,50 @@
+extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
+
+struct __declspec(align(16)) Pools
+{
+    bool bEnabled;                  // 0x000
+    void* pData;                    // 0x008
+    unsigned long long nCount;      // 0x010
+    unsigned long long nCapacity;   // 0x018, top bit set while pData is the inline storage
+    char aStorage[0x180];           // 0x020
+    void* pUnknown1A0;              // 0x1A0
+    const void* pTable;             // 0x1A8
+    void* pUnknown1B0;              // 0x1B0
+    void* pUnknown1B8;              // 0x1B8
+    void* pUnknown1C0;              // 0x1C0
+    void* pUnknown1C8;              // 0x1C8
+    void* pUnknown1D0;              // 0x1D0
+};
+
+extern const char g_00000001416671F8[];   // 0x00000001416671F8
+
+void sub_000000014152B410();   // 0x000000014152B410
+// iblis: differs the static's destructor; LTCG folded its this pointer to the global
+
+extern Pools g_0000000141F786F0;   // 0x0000000141F786F0
+
+struct Initializer_0000000140750C80
+{
+    Initializer_0000000140750C80()
+    {
+        g_0000000141F786F0.bEnabled = true;
+        g_0000000141F786F0.pData = g_0000000141F786F0.aStorage;
+        g_0000000141F786F0.nCount = 0;
+        g_0000000141F786F0.nCapacity = 0x8000000000000010ULL;
+        g_0000000141F786F0.pUnknown1A0 = 0;
+        g_0000000141F786F0.pTable = g_00000001416671F8;
+        g_0000000141F786F0.pUnknown1B0 = 0;
+        g_0000000141F786F0.pUnknown1B8 = 0;
+        g_0000000141F786F0.pUnknown1C0 = 0;
+        g_0000000141F786F0.pUnknown1D0 = 0;
+        atexit(sub_000000014152B410);
+    }
+};
+
+// Returns the shared object, building it on first use.
+// 0x0000000140750C80
+Pools* sub_0000000140750C80()
+{
+    static Initializer_0000000140750C80 s_tInit;
+    return &g_0000000141F786F0;
+}

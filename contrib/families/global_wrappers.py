@@ -1,10 +1,10 @@
 """Two tiny global-wrapper forms, both already verified in the matched queue:
 
 1) lea rcx, [rip+global]; jmp target       -> void sub_VA() { sub_TARGET(g_GLOBAL); }
-   (the autogen form used by e.g. 0x1415DADC0)
+   (the autogen form used by e.g. 0x14154C5A0)
 
 2) lea rax, [rip+target]; mov [rip+global], rax; ret
-   -> function-pointer dynamic initializer (the ??__E form used by e.g. 0x1415B5E60)
+   -> function-pointer dynamic initializer (the ??__E form used by e.g. 0x1415276E0)
 
   python contrib/families/global_wrappers.py scan
   python contrib/families/global_wrappers.py gen VA
@@ -22,7 +22,7 @@ def rip_target(i):
 
 
 def parse(img, va, ln):
-    if va in (0x1415DBC40, 0x1415DBD40):
+    if va in (0x14154D370, 0x14154D470):
         return None  # the matcher expects a longer original at this address
     ins = list(md.disasm(img.read(va - BASE, ln), va))
     if len(ins) == 2 and ln == 12:

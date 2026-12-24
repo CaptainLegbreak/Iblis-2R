@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140562350",
+ "target": "sub_0000000140562350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_GObject_14050EB30@@QEAAPEAXI@Z, DestroyRange_140562350, Deallocate_140562350"
+ ],
+ "functions_verified": [
+  "0x0000000140562350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6eb6ccfaa49289488fed5fcadd43b82692e4680e3603cf0c04e8cb891d97af81",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 18:39:25",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

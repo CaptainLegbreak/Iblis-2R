@@ -2,49 +2,43 @@
  "status": "MATCHED",
  "va": "0x00000001409BB4B0",
  "target": "sub_00000001409BB4B0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Free_1409BB4B0, Ref_1409BB4B0::~Ref_1409BB4B0, ??_GRef_1409BB4B0@@QEAAPEAXI@Z"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001409BB4B0"
  ],
  "restored": [],
- "ltcg": [
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1108a0500017ca101f36a7c8a70559536b0ff0e887220beb09f01ddec90f2ac0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:36:25",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
   {
-   "at": "+0x2e",
-   "callee": "0x00000001409C0F80",
-   "name": "",
-   "argument": 1,
-   "removed": "mov rcx, rbx",
-   "bytes": "488bcb"
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:10",
+   "released": "2026-12-12 05:09:07",
+   "reason": "adjustor thunk: add rcx,-0x20; jmp override; compiler-made for a secondary base at +0x20, no source definition",
+   "compiles": 3,
+   "distance": null,
+   "last_problem": "sub_00000001409BB4B0: ours ends after 3 bytes, but the original continues (next byte e0)"
   }
  ],
- "ltcg_unreviewed": [],
- "pgo": [],
- "homeslot": [
-  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 4 instruction(s), 2 unwind code(s))"
- ],
- "imports": {},
- "source_sha256": "3bdd8115d3940939d0d4aa4152f1f0deed518f9d2614254edb07ba7f72cd3b70",
- "cl": "19.28.29924",
- "build": "unit",
- "std": "c++14",
- "opt": null,
- "time": "2026-12-22 18:17:01",
- "contributor": "claude-lane13",
- "chat": "2r-l13k",
- "attempts": 1,
- "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 18:23:23",
+ "verified": "2026-12-15 22:49:45",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-23T05:13:07Z",
+   "verified": "2026-12-23T00:27:27Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   }

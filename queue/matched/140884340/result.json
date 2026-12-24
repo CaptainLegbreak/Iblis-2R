@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140884340",
+ "target": "sub_0000000140884340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_140884340::TypeInfo_140884340, TypeInfo_140884340::TypeInfo_140884340, TypeInfo_140884340::operator==, GetTypeInfo_140884340, Any_140884340::Type, Any_140884340::Data, FindBase_140884340"
+ ],
+ "functions_verified": [
+  "0x0000000140884340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c3f4c441dc023a7895c8778d1d9dbe15f3589c442bc30e7589650e98ae3f5afb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:14:06",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:13:00",
+   "released": "2026-12-19 22:14:25",
+   "reason": "217 of 219, same gap as 0x140535E60 (its port): descriptor pointer kept in rcx vs rax, movups vs movdqu/movaps for the held name zero and the descriptor copy. See 140535E60 notes.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000140884340: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:16:07"
+}

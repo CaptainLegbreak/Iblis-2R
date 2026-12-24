@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CA2370",
+ "target": "List_140CA2370::Merge",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Splice_140CA2370"
+ ],
+ "functions_verified": [
+  "0x0000000140CA2370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "bb0d6ee1cf1bf39e02a1781375e869c1bf04f24b032200a74c5b8e991d13ef1c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 01:55:24",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 01:56:53"
+}

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141521680",
+ "target": "sub_0000000141521680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141521680::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141521680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a3ac04070a07ea3b4d107e986da17c55acb7dc6b14ace5b7802fd12a0d1994c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:42:59",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:39:05",
+   "released": "2026-12-12 22:42:34",
+   "reason": "open cmp/jl string-buffer family: early-return form is 63 B vs 58 B (dead mov rbx restore before the shared exit); see NOTES.md and MATCHING_LESSONS",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141521680: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:08:20",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

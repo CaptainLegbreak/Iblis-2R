@@ -1,23 +1,21 @@
-typedef struct _RTL_CRITICAL_SECTION
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-} CRITICAL_SECTION;
-
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-
-extern bool g_0000000141D65400;                         // 0x0000000141D65400
-extern CRITICAL_SECTION g_0000000141D65408;              // 0x0000000141D65408
-extern CRITICAL_SECTION g_0000000141D65430;              // 0x0000000141D65430
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D6B828;   // 0x0000000141D6B828
+extern char g_0000000141D6B818[];   // 0x0000000141D6B818
 
 // 0x0000000141545B30
 void sub_0000000141545B30()
 {
-    g_0000000141D65400 = false;
-    DeleteCriticalSection(&g_0000000141D65408);
-    DeleteCriticalSection(&g_0000000141D65430);
+    if (g_0000000141D6B828 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D6B818);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

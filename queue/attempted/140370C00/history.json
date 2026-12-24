@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 22:30:27",
+  "released": "2026-12-16 22:33:24",
+  "reason": "normalized202B eight operandbytes valueR9/idR10 vs nativeR10/R9; genuine stdmax fixes shape, conditional/argument-order/getter probes bounded",
+  "compiles": 7,
+  "distance": 1007,
+  "last_problem": "sub_0000000140370C00: ours is 215 bytes, the original is 202",
+  "best": true
+ },
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:58:56Z",
+  "released": "2026-12-24 08:04:57Z",
+  "reason": "registers swapped in the table lookup; see NOTES.md",
+  "compiles": 20,
+  "distance": 1005,
+  "last_problem": "sub_0000000140370C00: ours is 207 bytes, the original is 202",
+  "best": true
+ }
+]

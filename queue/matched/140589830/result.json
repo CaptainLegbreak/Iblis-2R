@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140589830",
+ "target": "sub_0000000140589830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, LinkZ_140589830::LinkZ_140589830, List_140589830::List_140589830, List_140589830::PushBack, Slot_140589830::Slot_140589830, Vector_140589FF0::Vector_140589FF0, Vector_140589FF0::Resize, Array_140589830::Array_140589830, Size_140589830::operator=, RoundUp, Atlas_140589830::Atlas_140589830, AllocateAtlas"
+ ],
+ "functions_verified": [
+  "0x0000000140589830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9d87fa83859be6f1847137b8b085e40c72ecf910f126b24523c66f30ea5430ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 06:02:31",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 09:18:27"
+}

@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400653A0",
+ "target": "MessageVector_1400653A0::sub_00000001400653A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Message_00000001406A3190::Message_00000001406A3190, Message_00000001406A3190::Message_00000001406A3190, Message_00000001406A3190::SharedCtor, Message_140065F40::Message_140065F40, Message_140065F40::Message_140065F40, MessageVector_1400653A0::Begin, MessageVector_1400653A0::End, MessageVector_1400653A0::Erase"
+ ],
+ "functions_verified": [
+  "0x00000001400653A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6b57d64cf82657432113ecc13f77cca1f33eb4b83607850482421ff978acb006",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:26:47",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 11:31:02",
+   "released": "2026-12-20 11:37:38",
+   "reason": "only the empty starter compiled. Engine Array<T>::Resize(n) for a 0x40-byte polymorphic T (vtable g_141661858 at +0, copy via 0x1406CD160 then the int at +0x38): shrink destroys [n,count) via 0x14014F3B0; grow doubles capacity (cap + cap/2 bits), Allocate(n*64,16), copy, destroy old, Free if owned, default-construct the tail. The three 510-byte VAs are one template",
+   "compiles": 1,
+   "distance": 1507,
+   "last_problem": "sub_00000001400653A0: ours is 3 bytes, the original is 510",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:47:38",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:10:26Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

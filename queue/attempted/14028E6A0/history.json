@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:41:07Z",
+  "released": "2026-12-24 02:43:51Z",
+  "reason": "Complete Composit token formatter, all11 inputs/five asserts/three branches and source tables retained; one substantive body1623raw/1588normalized versus1603, broad frame/token extraction/array-home/register phases; no EQUAL or helper parity.",
+  "compiles": 1,
+  "distance": 1020,
+  "last_problem": "sub_000000014028E6A0: ours is 1623 bytes, the original is 1603",
+  "best": true
+ }
+]

@@ -2,54 +2,45 @@
  "status": "MATCHED",
  "va": "0x000000014026DF10",
  "target": "sub_000000014026DF10",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RecordArray_14026DF10::begin, RecordArray_14026DF10::end"
+ ],
  "functions_verified": [
   "0x000000014026DF10"
  ],
  "restored": [],
- "ltcg": [],
+ "ltcg": [
+  {
+   "at": "+0x74",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "d95b3688b18d2043548ec220fd65c071ab74af474705f2172f526fc3f190bc2f",
+ "source_sha256": "8110e350b7b01c60cf3dff4b295681bb40d0b36ba5b8b361da6957c8527f1758",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 16:54:48",
+ "time": "2026-12-20 18:07:32",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-15 21:29:08",
- "reworks": [
+ "chat": "2r-lf04",
+ "attempts": 1,
+ "history": [
   {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-22T21:05:35Z",
-   "verifier": "claude",
-   "what": [
-    "names"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:56:28Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:03:17Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous3.cpp"
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37"
 }

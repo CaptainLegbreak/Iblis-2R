@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B906B0",
+ "target": "sub_0000000140B906B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140B906B0::~Buffer_140B906B0, $07$0EA::?$Entry_140B906B0::~?$Entry_140B906B0, ??_G?$Entry_140B906B0@$07$0EA@@@QEAAPEAXI@Z, $07$0EA::U?$Entry_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, $0EA::?$EntryTail_140B906B0::~?$EntryTail_140B906B0, ??_G?$EntryTail_140B906B0@$0EA@@@QEAAPEAXI@Z, $0EA::U?$EntryTail_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, $0BI::?$EntryTail_140B906B0::~?$EntryTail_140B906B0, ??_G?$EntryTail_140B906B0@$0BI@@@QEAAPEAXI@Z, $0BI::U?$EntryTail_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, $07::U?$Inline_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, $0P::U?$Inline_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, $06::U?$Inline_140B906B0::?$Optional_140B906B0::~?$Optional_140B906B0, Object_140B906B0::~Object_140B906B0, ??_GObject_140B906B0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B906B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6caad21c4dbde9e56810d22049b23ec49f9c35e8d3bd8d8bf09686e3e6ba6145",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:45:37",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

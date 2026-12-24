@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 with the PGO layout (folded _tls_index to 0 at +0x67; moved the static guard's initialiser inline at +0x7f (50 bytes); padded the loop heads again for their new",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 with the PGO layout (folded _tls_index to 0 at +0x67; moved the static guard's initialiser inline at +0x7f (50 bytes); padded the loop heads again for their new"
+ }
+]

@@ -1,84 +1,201 @@
-union Tagged14005F1C0
-{
-    unsigned char bHeap : 1;
-    unsigned long long nValue;
-};
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
-// iblis: differs this unit's own view of the types; same registers and sizes
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(noreturn) void __cdecl abort();
 
-// The object a callable holds, inline or on the heap: slot 0 destroys it, slot 1 calls it.
-struct Held_141379FB0
+struct IAllocator_415AEB00
 {
-    virtual void Destroy(unsigned int nFlags);
-    virtual void Invoke();
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
 
-// A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.
-struct Function_141379FB0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+struct String_1400357E0
 {
-    alignas(8) char abStorage[0x28];
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+};
+void sub_00000001409F2240();   // 0x00000001409F2240
 
-    unsigned long long& Word() { return *(unsigned long long*)abStorage; }
-    Held_141379FB0* Target()
-    { return [&]() -> Held_141379FB0* {
-        return ((Tagged14005F1C0*)abStorage)->bHeap ? (Held_141379FB0*)(Word() & ~1ull) : (Held_141379FB0*)abStorage;
-    }(); }
-    bool Empty()
+struct ProtobufMessage_ProtoMerge
+{
+};
+
+void sub_00000001409F6580(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x00000001409F6580
+
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
+
+struct ProtobufMutex_ProtoMerge
+{
+    CRITICAL_SECTION* pInternal;
+
+    void Lock()
     {
-        return (Word() & 1) && !(Word() & ~1ull);
+        EnterCriticalSection(pInternal);
     }
-    void Destroy()
+
+    void Unlock()
     {
-        Held_141379FB0* pHeld = Target();
-        if (pHeld)
+        LeaveCriticalSection(pInternal);
+    }
+};
+
+struct ProtobufMutexLock_ProtoMerge
+{
+    ProtobufMutex_ProtoMerge* pMutex;
+
+    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
+        : pMutex(pMutex_)
+    {
+        pMutex->Lock();
+    }
+
+    ~ProtobufMutexLock_ProtoMerge()
+    {
+        pMutex->Unlock();
+    }
+};
+
+struct ProtoString_ProtoMerge
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    ProtoString_ProtoMerge()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
+    }
+
+    ~ProtoString_ProtoMerge()
+    {
+        if ((long long)nCapacity >= 0)
         {
-            pHeld->Destroy(0);
-            sub_000000014005F1C0((Tagged14005F1C0*)abStorage);
+            char* pDataCopy = pData;
+            sub_0000000140B3AC60()->Free(pDataCopy);
         }
     }
 };
 
-struct Poster_141379FB0
+struct LogMessage_ProtoMerge
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Post(unsigned long long nMessageId, void* pData);
+    int level_;
+    const char* filename_;
+    int line_;
+    ProtoString_ProtoMerge message_;
+
+    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }
+
+    ~LogMessage_ProtoMerge()
+    {
+    }
+
+    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        ((String_1400357E0*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        return *this;
+    }
+
+    void Finish();
 };
 
-struct Game_141379FB0
+struct LogFinisher_ProtoMerge
 {
-    char pad00[0x210];
-    Poster_141379FB0 tPoster;               // 0x210
+    void operator=(LogMessage_ProtoMerge& tMessage)
+    {
+        tMessage.Finish();
+    }
 };
 
-// A message id passed packed in one register: the low half is its type, the high half its number.
-inline unsigned long long MakeMessageId_141379FB0(unsigned int nType, unsigned int nId)
+typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
+                                           const ProtoString_ProtoMerge& tMessage);
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
+
+inline void LogMessage_ProtoMerge::Finish()
 {
-    return (unsigned long long)nId << 32 | nType;
+    bool suppress = false;
+
+    if (level_ != 3)
+    {
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
+    }
+
+    if (!suppress)
+    {
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
+    }
+
+    if (level_ == 3)
+    {
+        abort();
+    }
 }
 
-struct Owner_141379FB0
-{
-    char pad00[8];
-    Game_141379FB0* pGame;                  // 0x08
-    char pad10[0x38 - 0x10];
-    Function_141379FB0 tCallback;           // 0x38
+#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
-    void sub_0000000141379FB0(void** ppData);
+struct ProtoString_Typed
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+    void Append(const ProtoString_Typed& from)
+    {
+        ((String_1400357E0*)this)->append((const char*)from.pData, from.nSize);
+    }
 };
 
-// Takes the pending callback (clearing it) and calls it; with none, posts message 1/6 instead.
-// 0x0000000141379FB0
-void Owner_141379FB0::sub_0000000141379FB0(void** ppData)
+struct RepeatedPtrField_14137F670;
+struct RepeatedPtrField_14137F670
 {
-    Function_141379FB0 tPending;
-    tPending.Word() = 1;
-    sub_00000001400781C0(&tPending.Word(), &tCallback.Word());
-    tCallback.Destroy();
-    if (!tPending.Target())
-        pGame->tPoster.Post(MakeMessageId_141379FB0(1, 6), *ppData);
-    else
-        tPending.Target()->Invoke();
-    tPending.Destroy();
+    void MergeFrom(const RepeatedPtrField_14137F670& other);   // 0x000000014137F670
+};
+
+
+struct Message_0000000141379FB0
+{
+    unsigned char head[8];                      // 0x00
+    ProtoString_Typed field_8;                  // 0x08
+    unsigned int has_bits;                      // 0x30
+    unsigned char pad_34[0x4];
+    unsigned char f_38[0x18];                   // 0x38
+    unsigned int f_50;                          // 0x50
+
+    bool has_50() const { return (has_bits & 0x2u) != 0; }
+    void set_50(unsigned int value) { has_bits |= 0x2u; f_50 = value; }
+
+    void MergeFrom(const Message_0000000141379FB0& from);
+};
+
+// protobuf's generated MergeFrom: takes every field that is set in the other message.
+// 0x0000000141379FB0
+void Message_0000000141379FB0::MergeFrom(const Message_0000000141379FB0& from)
+{
+#line 1040 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\lobby.pb.cc"
+    GOOGLE_CHECK_NE(&from, this);
+    ((RepeatedPtrField_14137F670*)&f_38)->MergeFrom(*(const RepeatedPtrField_14137F670*)&from.f_38);
+    if (from.has_bits & 0x1FEu)
+    {
+        if (from.has_50())
+        {
+            set_50(from.f_50);
+        }
+    }
+    field_8.Append(from.field_8);
 }

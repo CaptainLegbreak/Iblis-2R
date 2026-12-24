@@ -1,32 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x000000014111C910",
- "target": "sub_000000014111C910",
- "problems": [],
+ "target": "Object_14111C010::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EnumSize, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::io::?A0x511f979a::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Object_14111C010::has_field1, Object_14111C010::field1, Object_14111C010::has_field2, Object_14111C010::has_field3, Object_14111C010::field3, Object_14111C010::has_field5, Object_14111C010::field5, Object_14111C010::field4_size, Object_14111C010::field4, Object_14111C010::unknown_fields, Object_14111C010::field2"
+ ],
  "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
   "0x000000014111C910"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rbp home +0x8 -> +0x10, rsi home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
  "imports": {},
- "source_sha256": "74e63d4573ea0e1183322eda8fe3cff710a911bd5c0898da96d3fab667410ebc",
+ "source_sha256": "c6b0c0d35712c29aa4065b9723a3066033ba632f634d195299a37157b1a9291e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 22:58:34",
+ "time": "2026-12-21 13:56:14",
  "contributor": "claude",
- "chat": "2r-pty9",
- "attempts": 2,
+ "chat": "2r-9zy1",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:05:56",
+ "verified": "2026-12-21 23:19:27",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T00:55:46Z",
+   "verified": "2026-12-23T21:33:31Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
   }

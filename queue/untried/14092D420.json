@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 06:50:15Z",
+  "reason": "MakeGap(pos, 1) on the global blz vector g_141D63278 of 0x150-byte trivially copyable records (copy via 14092D360); same shape as near misses 14090F4C0/1408A6F20, whose in-place loops did not match"
+ }
+]

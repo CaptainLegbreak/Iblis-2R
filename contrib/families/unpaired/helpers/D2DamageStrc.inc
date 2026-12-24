@@ -1,7 +1,7 @@
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 union Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 struct DamageCallbackObject
 {
@@ -33,7 +33,7 @@ struct DamageCallbackStorage
         if (DamageCallbackObject* pObject = getObject())
         {
             pObject->~DamageCallbackObject();
-            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
+            sub_000000014005EF70(reinterpret_cast<Tagged14005F1C0*>(this));
         }
     }
 };
@@ -66,7 +66,7 @@ struct DamageList
         if (nCapacity >= 0)
         {
             void* const pAllocation = pData;
-            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
+            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
             pAllocator->pVTable->pfFree(pAllocator, pAllocation);
         }
     }

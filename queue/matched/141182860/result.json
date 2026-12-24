@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141182860",
+ "target": "Message_141182860::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, UnknownFieldSet_141182860::ClearFallback, UnknownFieldSet_141182860::ClearFallback, UnknownFieldSet_141182860::Clear, UnknownFieldSet_141182860::Clear, Child0_141182860::HasBit, Child0_141182860::Clear, Child6_141182860::HasBit, Child6_141182860::Clear, Message_141182860::HasBit"
+ ],
+ "functions_verified": [
+  "0x0000000141182860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6059359fa843682f3dcf3c215716e93e204a84dfd5cd2541cbfc11eb1ce98de1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:49:12",
+ "contributor": "claude",
+ "chat": "2r-m2c0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:02:21Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

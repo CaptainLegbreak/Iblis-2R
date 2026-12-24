@@ -1,0 +1,8 @@
+#include <new>
+#include <cstring>
+struct Record{unsigned char bytes[36];};struct Array{Record*data;unsigned long long size;unsigned long long capacity:63;unsigned long long notOwned:1;};
+void sub_000000014020A500(Array*,unsigned long long); // 0x000000014020A500
+inline Record* End(Array*a){return a->data+a->size;}
+inline void Erase(Array*a,Record*first,Record*last){auto end=End(a);if(first!=last){auto n=end-last;std::memcpy(first,last,n*sizeof(Record));a->size=(first+n)-a->data;}}
+// 0x000000014028E540
+void sub_000000014028E540(Array*a,unsigned long long required){if(required<a->size)Erase(a,a->data+required,End(a));else if(required>a->size){sub_000000014020A500(a,required);for(auto p=End(a),end=a->data+required;p!=end;++p)new(p)Record();a->size=required;}}

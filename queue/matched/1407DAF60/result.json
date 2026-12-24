@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407DAF60",
+ "target": "sub_00000001407DAF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory_1407DAF60"
+ ],
+ "functions_verified": [
+  "0x00000001407DAF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6941767a0500b42efddd97561efa8f2b5b48f1cf94f3a2118a92af4927418b25",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:52:16",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:43:59",
+   "released": "2026-12-17 09:46:10",
+   "reason": "Semantic GetBucket snapshot with correct postchain reload gives165/168 and native backup register mechanism; RAX/RDI primary roles reversed; prior164stale snapshot discarded",
+   "compiles": 3,
+   "distance": 1003,
+   "last_problem": "sub_00000001407DAF60: ours is 165 bytes, the original is 168",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:00:53"
+}

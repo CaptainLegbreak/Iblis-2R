@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014096A8E0",
+ "target": "cff_parse_real",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FT_DivFix"
+ ],
+ "functions_verified": [
+  "0x000000014096A8E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "46e4ad088e6c06f41b90af06f6bc0a38969de45eecf5d22a7e4124550b5ddc0a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:09:09",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

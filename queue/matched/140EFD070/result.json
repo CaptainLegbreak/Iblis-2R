@@ -1,24 +1,26 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140EFD070",
- "target": "sub_0000000140EFD070",
+ "target": "Object_140EFD070::GetCount",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Params_0000000140EFD070::Params_0000000140EFD070"
+  "bodies not compared (no marker and not used by the target): Max_140EFD070, Clamp_140EFD070, CeilToInt_140EFD070"
  ],
  "functions_verified": [
+  "0x0000000140EFCE20",
   "0x0000000140EFD070"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "28615dc7f5b7a0f4c2027d0b89dd991d17a0e61f0203eef5f79ad659f32bc84d",
+ "source_sha256": "40502eb24f69fe47fd8ca7b4e8de77a7af4b2c8957347b9142ee87da9e905cdb",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 23:11:41",
- "contributor": "claude",
- "chat": "2r-w2zu",
- "attempts": 1,
+ "time": "2026-12-20 00:33:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 00:02:27"
+ "verified": "2026-12-20 00:35:00"
 }

@@ -1,21 +1,22 @@
-class sub_0000000140646620
-{
-public:
-    sub_0000000140646620();   // 0x0000000140646620
+// A global array's dynamic initializer (stands for the compiler's ??__E symbol, which match.py cannot mark): the
+// compiler's vector constructor iterator, inlined, constructs each of the 2 four-byte elements with
+// sub_00000001405D6C70.
+void sub_00000001405D6C70(void* pObject);   // 0x00000001405D6C70
+// iblis: differs the vector constructor iterator takes the constructor's address, which C++ cannot name, so it is declared as a free function of its this pointer
+extern int g_0000000141DCC868[2];   // 0x0000000141DCC868
 
-    int m_nValue;                   // +0x00
-};
-extern sub_0000000140646620 g_0000000141EBBCC8[];   // 0x0000000141EBBCC8
+// non-original: the compiler's `vector constructor iterator' (??_H), written out so it inlines here as in ??__E
+inline void VectorConstructorIterator(void* pArray, unsigned long long nSize, unsigned long long nCount, void (*pfnCtor)(void*))
+{
+    while (nCount-- > 0)
+    {
+        pfnCtor(pArray);
+        pArray = (char*)pArray + nSize;
+    }
+}
 
 // 0x0000000140057280
-// Stands for the compiler's dynamic initializer of the 2-element global array at 0x141EBBCC8 (its vector constructor loop).
 void sub_0000000140057280()
 {
-    sub_0000000140646620* pObject = g_0000000141EBBCC8;
-    unsigned long long nCount = 2;
-    while (nCount--)
-    {
-        pObject->sub_0000000140646620::sub_0000000140646620();
-        pObject++;
-    }
+    VectorConstructorIterator(g_0000000141DCC868, sizeof(int), 2, sub_00000001405D6C70);
 }

@@ -2,24 +2,24 @@
  "status": "MATCHED",
  "va": "0x0000000140057440",
  "target": "sub_0000000140057440",
- "problems": [
-  "bodies not compared (no marker and not used by the target): VectorConstructorIterator"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140057440"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "0ed0241be3d7d1f405c511e7be0d1327a10cbef2aa2a53352917eade23832d8b",
+ "source_sha256": "ea11e223c602710b8e0c98c823d38c0b34d8cd8c1f594df49b95ec478b967c71",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 23:58:14",
+ "time": "2026-12-16 11:32:57",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-g2q8",
+ "attempts": 1,
  "history": [
   {
-   "chat": "2r-y25v",
+   "chat": "2r-w2zu",
    "contributor": "claude",
    "claimed": "",
    "released": "2026-12-12 23:25:57",
@@ -30,5 +30,5 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-13 00:05:55"
+ "verified": "2026-12-15 21:29:08"
 }

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007E0E0",
+ "target": "Payload_1412F4B00::Payload_1412F4B00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Payload_1412F4B00::Get"
+ ],
+ "functions_verified": [
+  "0x000000014007E0E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c42db62990659918c86c12b6d75bfed620d364350d7da763a0d1fdc118ca8080",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:33:43",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

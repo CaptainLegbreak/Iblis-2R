@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014115E400",
+ "target": "sub_000000014115E400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::io::?A0xc5abe75c::ReadVarint32FromArray, Message_14115E400::set_has_field1, Message_14115E400::mutable_field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x000000014115E400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d6511cfe69b4210a80fd7dd553f2465dee4de5cbc719f6d9d87d7d0dba62eedd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:02:14",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-22 02:48:08Z",
+   "released": "2026-12-22 02:48:57Z",
+   "reason": "generator draft only: Message_14115E400::MergePartialFromCodedStream: ours is 196 bytes, the original is 318",
+   "compiles": 2,
+   "distance": 1122,
+   "last_problem": "Message_14115E400::MergePartialFromCodedStream: ours is 196 bytes, the original is 318",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:05:22"
+}

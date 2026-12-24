@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014017C6C0",
+ "target": "sub_000000014017C6C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Used, Dynamic, Distance, Type1"
+ ],
+ "functions_verified": [
+  "0x000000014017C6C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfe",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x124",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x14a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x170",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5428d07e4b4dc849b901043baf36d68c36e5011e17e806062925d621e564a7a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 15:28:21",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06"
+}

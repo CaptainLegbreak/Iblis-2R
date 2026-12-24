@@ -1,0 +1,89 @@
+// 0x0000000140605310
+
+struct Color_140605C10
+{
+    float r, g, b, a;
+};
+
+namespace {
+
+struct D2UIPointStrc
+{
+    int nX;
+    int nY;
+    D2UIPointStrc() = default;
+    D2UIPointStrc(int x, int y) : nX(x), nY(y) {}
+};
+
+struct D2UIRectStrc
+{
+    D2UIPointStrc tPosition;
+    D2UIPointStrc tSize;
+    D2UIRectStrc() = default;
+    D2UIRectStrc(int x, int y, int w, int h) : tPosition(x, y), tSize(w, h) {}
+};
+
+struct D2UIWidgetStrc
+{
+    char _unk0x00[0x30];
+    D2UIWidgetStrc* pParent;            // +0x30
+    char _unk0x38[0x19];
+    bool bVisible;                      // +0x51
+    bool bFitToParent;                  // +0x52
+    char _unk0x53[5];
+    D2UIWidgetStrc** ppChildren;        // +0x58
+    unsigned long long nChildren;       // +0x60
+    char _unk0x68[8];
+    D2UIRectStrc tRect;                 // +0x70
+    float fScale;                       // +0x80
+    char _unk0x84[4];
+    Color_140605C10 color88;            // +0x88
+    Color_140605C10 color98;            // +0x98
+    D2UIPointStrc sub_0000000140154A90() const;   // 0x0000000140154A90
+};
+
+struct Vtbl
+{
+    void* f0;
+    void* f8;
+    void* f10;
+    void (*f18)(void*);
+};
+
+} // namespace
+
+struct Point { int x, y; };
+struct Widget;
+struct Widget_1405F8380;
+Point* PositionPhysical_140C87220(Widget_1405F8380* widget, Point* result);   // 0x00000001405F8380
+void sub_00000001404B8E00(int nX, int nY, int nWidth, int nHeight, const Color_140605C10* pColor);   // 0x00000001404B8E00
+
+// 0x0000000140605310
+void sub_0000000140605310(D2UIWidgetStrc* pWidget)
+{
+    D2UIPointStrc tSize;
+    Point tPosHome;
+    Point tPos = *PositionPhysical_140C87220((Widget_1405F8380*)(reinterpret_cast<Widget*>(pWidget)), &tPosHome);
+    tSize = pWidget->sub_0000000140154A90();
+    int nLeft = tPos.x;
+    int nTop = tPos.y;
+    int nBottom = tPos.y + tSize.nY;
+    int nRight = tPos.x + tSize.nX;
+    sub_00000001404B8E00(nLeft, nTop, nRight, nBottom, &pWidget->color88);
+    sub_00000001404B8E00(nLeft, nTop, nRight, nTop + 1, &pWidget->color98);
+    sub_00000001404B8E00(nLeft, nTop, nLeft + 1, nBottom, &pWidget->color98);
+    sub_00000001404B8E00(nLeft, nBottom - 1, nRight, nBottom, &pWidget->color98);
+    sub_00000001404B8E00(nRight - 1, nTop, nRight, nBottom, &pWidget->color98);
+    if (pWidget->bVisible)
+    {
+        D2UIWidgetStrc** ppChild = pWidget->ppChildren;
+        D2UIWidgetStrc** ppEnd = ppChild + pWidget->nChildren;
+        while (ppChild != ppEnd)
+        {
+            D2UIWidgetStrc* pChild = *ppChild;
+            if (pChild->bVisible)
+                (*reinterpret_cast<Vtbl**>(pChild))->f18(pChild);
+            ++ppChild;
+        }
+    }
+}

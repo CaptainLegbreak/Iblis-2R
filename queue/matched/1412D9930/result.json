@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D9930",
+ "target": "sub_00000001412D9930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, DestroyBuffer_1412D9930"
+ ],
+ "functions_verified": [
+  "0x00000001412D9930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4eabdc5b73757d0ca254711487656f4715783849ceab7962c26dcd6fb2978d22",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:03:02",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

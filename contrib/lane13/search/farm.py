@@ -16,7 +16,7 @@ if __name__=='__main__':
     LIB={x[0][-9:]:x[2] for x in json.load(open('/home/claude/iblis-2r/build/functions.json'))['functions']}   # library code is off limits
     out,n,pr,lf=sys.argv[1:5]; L=open(lf).read().split(); done=set()
     if os.path.exists(out): done={json.loads(l)['va'] for l in open(out)}
-    L=[(v,int(n),os.environ.get('H')=='1') for v in L if v not in done and v!='-' and LIB.get(v)!='middleware' and not ('1407E2E00'<=v<'140818400' or '140EB0E20'<=v<'1410E74F0' or '140850000'<=v<'140860000' or '140920000'<=v<'1409D0000')]   # PopcornFX is lane 18's
+    L=[(v,int(n),os.environ.get('H')=='1') for v in L if v not in done and v!='-' and LIB.get(v)!='middleware' and not ('140771CE0'<=v<'1407A72E0' or '140E2CB50'<=v<'141063220' or '140850000'<=v<'140860000' or '140920000'<=v<'1409D0000')]   # PopcornFX is lane 18's
     with mp.Pool(int(pr),maxtasksperchild=20) as p, open(out,'a') as f:
         for r in p.imap_unordered(work,L):
             if r: f.write(json.dumps(r)+'\n'); f.flush()

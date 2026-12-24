@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 06:53:25
-
-Four probes. Initial unsignedshort id and signedchar damage286/native288, but saved roles differ and generates CX326 temporary compare. Full signed-int packedkey + int unsignedshort ID + unsignedchar damage265; labelled volatile flags preserves parent/flags ordering and recovers278. Canonical unsignedkey restored with explicit signedhighshift cast remains278. Native starts original listRDI,currentRBX, statIDR14/keyRBP/valueR12; ours list/current collapsedRBX with different savedroles. Currentflags volatile explicitly nonoriginal; id narrowing exactSAR+MOVZX recovered, unsigned damage snapshot givesMOVZX rather thanMOVSX. Opaque0F90/51340/523D0 remaincalls. No missing inlinebody. Remove obsolete differs note if signedkey view no longer used before future exact audit.

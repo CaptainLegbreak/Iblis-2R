@@ -70,27 +70,27 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LobbyActivityChanged* New() const;   // 0x0000000140D73CC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D74110
+  LobbyActivityChanged* New() const;   // 0x0000000140CEF9F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CEFE40
   void CopyFrom(const LobbyActivityChanged& from);
   void MergeFrom(const LobbyActivityChanged& from);
-  void Clear();   // 0x0000000140D73D30
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CEFA60
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D74060
+  int ByteSize() const;   // 0x0000000140CEFD90
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D73DC0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CEFAF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D73EF0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D73FE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CEFC20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CEFD10
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D743E0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CF0110
 
   // nested types ----------------------------------------------------
 
@@ -101,7 +101,7 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -130,7 +130,7 @@ class LobbyActivityChanged : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_frontend_5flobby_5factivity_5fchanged_2eproto();
 
   void InitAsDefaultInstance();
-  static LobbyActivityChanged* default_instance_;   // 0x0000000141DEB8D0
+  static LobbyActivityChanged* default_instance_;   // 0x0000000141CFC6A0
 };
 // ===================================================================
 
@@ -157,7 +157,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& LobbyActivityChang
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LobbyActivityChanged.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LobbyActivityChanged_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LobbyActivityChanged_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* LobbyActivityChanged::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

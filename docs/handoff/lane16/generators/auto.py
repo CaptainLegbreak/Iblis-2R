@@ -1,4 +1,4 @@
-"""reads the links out of a function of the 0x141083170 kind by following its registers and stack. python3 auto.py VA -> list"""
+"""reads the links out of a function of the 0x140FFEEA0 kind by following its registers and stack. python3 auto.py VA -> list"""
 import sys,re,json
 sys.path.insert(0,'/root/scripts'); sys.path.insert(0,'/root/s/eq'); import scanmem as M
 from capstone.x86 import *
@@ -58,10 +58,10 @@ def links(va):
                     if d.startswith('r') and d.endswith('d'): R[d[:-1]]=('i',0)
         elif m=='call':
             t=ops[0].imm if ops[0].type==X86_OP_IMM else 0
-            if t==0x1407e3d30:
+            if t==0x140772c10:
                 nm=MEM.get(R['r8'][1]); sc=MEM.get(R['rdx'][1]); cur={'name':cstr(nm[1]) if nm else None,'len':MEM.get(R['r8'][1]+8),'scope':cstr(sc[1]) if sc else None,'slen':MEM.get(R['rdx'][1]+8),'at':hex(i.address)}
                 snap=dict(MEM); fr=set(fresh); fresh.clear()
-            elif t==0x1407e3b20:
+            elif t==0x140772a00:
                 b=R['r8'][1]; u=snap.get(b); f=snap.get(b+8)
                 cur.update(unpack=u and (hex(u[1]),u[2]),fn=f and (hex(f[1]),f[2]),newu=b in fr,newf=b+8 in fr,newi=b+16 in fr,idx=snap.get(b+16)); out.append(cur)
             for r in('rax','rcx','rdx','r8','r9','r10','r11'): R[r]=None

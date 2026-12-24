@@ -1,96 +1,49 @@
-// EnTT meta: meta_setter<Type, &Type::member> for one data member: try_cast the instance, allow_cast the value,
-// store the value's cast into the member. Both arguments are taken by value and destroyed here.
-// iblis: std:c++17
-struct StringView_140548580
+// A view of an array, indexed by a 64-bit position.
+template <class T> struct ArrayView { T* pData; __forceinline T& operator[](unsigned long long nIndex) const { return pData[nIndex]; } };
+template <class T, class I> __forceinline T& At(T* pData, I nIndex) { ArrayView<T> tView; tView.pData = pData; const ArrayView<T>& rView = tView; return rView[(long long)nIndex]; }
+union __declspec(intrin_type) __declspec(align(16)) __m128
 {
-    const char* szData;
-    unsigned long long nLength;
-};
-struct TypeInfo_140548580
-{
-    unsigned int nIndex;            // 0x00
-    unsigned int nId;               // 0x04
-    StringView_140548580 tName;     // 0x08
+    float m128_f32[4];
+    unsigned long long m128_u64[2];
 };
 
-struct MetaAny_140548580;
-
-// The meta type node as this function reads it: its type info first, its destructor at +0x90.
-struct TypeNode_140548580
+struct Entry_1406F22C0
 {
-    TypeInfo_140548580 tInfo;       // 0x00
-    void* apUnk18[15];
-    void (*pfnDtor)(void* pInstance);   // 0x90
+    int nIndex;                         // 0x000
+    char pad004[0x60 - 0x04];
+    __m128 vValue;                      // 0x060
+    char pad070[0x198 - 0x70];
+    unsigned short nGeneration;         // 0x198
+    char pad19A[0x1C0 - 0x19A];
 };
 
-enum AnyOperation_140548580
+struct Table_1406F22C0
 {
-    ANY_OP_DESTROY = 2,
-    ANY_OP_REF = 4,
-    ANY_OP_GET = 5,
+    char pad000[0x5F8];
+    Entry_1406F22C0* pEntries;          // 0x5F8
+    char pad600[0x604 - 0x600];
+    int nCount;                         // 0x604
 };
 
-typedef void* (*AnyVtable_140548580)(int nOp, const MetaAny_140548580* pAny, void* pOther);
+struct Item;
+extern Item** g_00000001418A7498;   // 0x00000001418A7498
+extern const __m128 g_0000000141577DF0;   // 0x0000000141577DF0
 
-// meta_any: the type-erased storage (operation table first), its own vtable and the meta type node.
-struct MetaAny_140548580
-{
-    AnyVtable_140548580 pfnVtable;  // 0x00
-    void* pStorage08;               // 0x08
-    void* pStorage10;               // 0x10
-    void* pVtable;                  // 0x18
-    TypeNode_140548580* pNode;      // 0x20
-
-    __forceinline ~MetaAny_140548580()
-    {
-        if (pNode && pNode->pfnDtor)
-            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
-        pfnVtable(ANY_OP_DESTROY, this, nullptr);
-    }
-};
-
-// meta_handle: a meta_any that refers to the instance.
-struct MetaHandle_1406F22C0
-{
-    MetaAny_140548580 tAny;
-};
-
-struct Any_1406F83D0;
-const void* sub_00000001406F83D0(const Any_1406F83D0* pAny);   // 0x00000001406F83D0
-struct MetaAny_1406F82D0;
-bool sub_00000001406F82D0(MetaAny_1406F82D0* pAny);   // 0x00000001406F82D0
-struct Any_1406F65A0;
-const void* sub_00000001406F65A0(const Any_1406F65A0* pAny);   // 0x00000001406F65A0
-
-// A two-float vector with a member-wise assignment.
-struct Vector2
-{
-    float x, y;
-
-    Vector2& operator=(const Vector2& other)
-    {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-// The class as this setter sees it: the member at 0x100.
-struct Class_1406F22C0
-{
-    char aUnknown00[0x100];
-    Vector2 tMember;
-};
-
+// Looks up a handle (table in the top 16 bits, generation in the next 16, index in the low 32) and returns the
+// entry's vector, or the default vector when the handle is stale or out of range.
 // 0x00000001406F22C0
-bool sub_00000001406F22C0(MetaHandle_1406F22C0 tInstance, MetaAny_140548580 tValue)
+__m128 sub_00000001406F22C0(unsigned long long nHandle)
 {
-    Class_1406F22C0* pClass = (Class_1406F22C0*)sub_00000001406F83D0(reinterpret_cast<const Any_1406F83D0*>(&tInstance.tAny));
-    if (pClass && sub_00000001406F82D0(reinterpret_cast<MetaAny_1406F82D0*>(&tValue)))
+    if (0x800 > (unsigned short)(nHandle >> 48))
     {
-        const Vector2 tCast = *static_cast<const Vector2*>(sub_00000001406F65A0(reinterpret_cast<const Any_1406F65A0*>(&tValue)));
-        pClass->tMember = tCast;
-        return true;
+        Table_1406F22C0* pTable = reinterpret_cast<Table_1406F22C0*>(g_00000001418A7498[(unsigned short)(nHandle >> 48)]);
+        if (pTable && (unsigned int)nHandle != 0xFFFFFFFF)
+        {
+            int nIndex = (int)nHandle;
+            if (nIndex >= 0 && nIndex < pTable->nCount
+                                && pTable->pEntries[nIndex].nIndex == nIndex && (unsigned short)(nHandle >> 32) == At(pTable->pEntries, nIndex).nGeneration)
+                return At(pTable->pEntries, nIndex).vValue;
+        }
     }
-    return false;
+    return g_0000000141577DF0;
 }

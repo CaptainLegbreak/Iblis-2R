@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B3A230",
+ "target": "sub_0000000140B3A230",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B3A230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {
+  "CryptDestroyHash": "0x000000014154E0F8",
+  "CryptGetHashParam": "0x000000014154E0F0",
+  "CryptReleaseContext": "0x000000014154E0E8"
+ },
+ "source_sha256": "33783c3161f65fa35da7b9a91a90696757296454b100e029ea0e72c48bd91b67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:18:02",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 05:21:56Z",
+  "reason": "shared buffer create-or-wrap with shrink-wrapped rbx/rbp saves; a shape this lane has not reproduced"
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "time": "2026-12-22 05:39:14Z",
+  "reason": "not compiled: siblings miss on register plan"
+ },
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 06:07:34Z",
+  "reason": "not started this session (SIMD, entt views, any-cast)"
+ },
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-22 07:36:11Z",
+  "reason": "twin of 14103AD90 (see its note); the release after 14103A650 does not reload the local, which suggests link-time knowledge of the callee"
+ },
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "time": "2026-12-22 19:15:31Z",
+  "reason": "closest source kept locally; claimed again right after"
+ }
+]

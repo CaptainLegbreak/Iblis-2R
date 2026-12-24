@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE7640",
+ "target": "sub_0000000140CE7640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_140CE7640::~Member08_140CE7640, Base_140CE7640::~Base_140CE7640, Message_140CE7640::~Message_140CE7640, ??_GMessage_140CE7640@@QEAAPEAXI@Z, GetAllocator_140CE7640"
+ ],
+ "functions_verified": [
+  "0x0000000140CE7640"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ed73094e081fa6e3486ddb71ee92cc17801441fc5cdc24445bed9bb5579dbe1e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:41:01",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T12:59:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

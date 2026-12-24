@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BF6D50",
+ "target": "Owner_140BF6D50::sub_0000000140BF6D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_140BF6D50::String_140BF6D50, String_140BF6D50::Resize, RequestBase_140BF6D50::RequestBase_140BF6D50, Request_140BF6D50::Request_140BF6D50, Request_140BF6D50::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140BF6D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "681bb878fba777b6c77d0b5df5baee82d41f47c5f93438ee0a31055c4b4ca252",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:05:31",
+ "contributor": "claude",
+ "chat": "2r-9ydx",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:33:40",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

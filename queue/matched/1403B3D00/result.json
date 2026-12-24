@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403B3D00",
+ "target": "sub_00000001403B3D00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Test"
+ ],
+ "functions_verified": [
+  "0x00000001403B3D00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "495b8eebaef8d23a8cdabf766a9665d4c6eb40ac3ff0e73f8970ea41894be254",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:18:56",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

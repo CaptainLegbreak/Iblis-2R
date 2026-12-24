@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E8D50",
+ "target": "Service_1412E8D50::Service_1412E8D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount_00000001407D5F40::AddWeak, RefCount_00000001407D5F40::ReleaseWeak, RefCount_00000001407D5F40::Release, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, GetAllocator, Address_1412BF430::~Address_1412BF430, SharedPtr_1400869B0::Set, SharedPtr_1400869B0::SharedPtr_1400869B0, SharedPtr_1400869B0::SharedPtr_1400869B0, SharedPtr_1400869B0::operator=, SharedPtr_1400869B0::~SharedPtr_1400869B0, Table_1412E8D50::Table_1412E8D50, Listener_1412E8D50::Listener_1412E8D50, RefBase_1412E8D50::RefBase_1412E8D50, Block_1412E8D50::Block_1412E8D50, Weak_1412E8D50::Weak_1412E8D50, Weak_1412E8D50::~Weak_1412E8D50, ServiceBase_1412E8D50::ServiceBase_1412E8D50, Make_1412E8D50"
+ ],
+ "functions_verified": [
+  "0x00000001412E8D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "557d3b3f0ef17933b89ca3c957e116ecee734ee57ff72f6dfdc9bef440d23327",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:19:36",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

@@ -1,9 +1,0 @@
-void sub_0000000140D00A90(void* pObject);   // 0x0000000140D00A90
-void sub_000000014066D170(void* pObject);   // 0x000000014066D170
-
-// 0x0000000140D00B30
-void sub_0000000140D00B30(void* pObject)
-{
-    sub_0000000140D00A90(pObject);
-    sub_000000014066D170(pObject);
-}

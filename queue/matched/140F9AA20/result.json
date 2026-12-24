@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9AA20",
+ "target": "sub_0000000140F9AA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140F9AA20::Value_140F9AA20, Nearest_140F9AA20::Nearest_140F9AA20, Nearest_140F9AA20::Reset, FindId_140F9AA20, UValue_140F9AA20::?$Span_140F9AA20::End, Advance_140F9AA20, Advance_140F9AA20"
+ ],
+ "functions_verified": [
+  "0x0000000140F9AA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "06945ef3799b9b2eef4b9315a136da41438f734f7e1928605e978fe39d0b9b9a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:42:05",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:39",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

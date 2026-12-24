@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401F4CE0",
+ "target": "sub_00000001401F4CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TSLink::NextLink, TSLink::Unlink"
+ ],
+ "functions_verified": [
+  "0x00000001401F4CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "23bca7a1ef85400b12ea100ab09721ef15a8ad76db354efe9cfca02f668a5123",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 20:30:02",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

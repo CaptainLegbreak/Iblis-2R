@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CC4B50",
+ "target": "Lists_140CC4B50::sub_0000000140CC4B50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140CC4B50::String_140CC4B50, String_140CC4B50::operator="
+ ],
+ "functions_verified": [
+  "0x0000000140CC4B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a345746458af2f1ec46cf65f73dc99d83a0195f8d034b0f9fc706325f69f4979",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:21:54",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:24:07",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

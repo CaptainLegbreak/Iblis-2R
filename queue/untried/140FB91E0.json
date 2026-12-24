@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "time": "2026-12-22 04:21:51Z",
+  "reason": "SSE array kernel family (AND reduction, sibling of 0x140FB9040); map in NOTES"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 04:57:58Z",
+  "reason": "hand-vectorised SSE AND reduction; see NOTES.md"
+ }
+]

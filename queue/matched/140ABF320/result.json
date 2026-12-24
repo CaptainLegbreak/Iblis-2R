@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ABF320",
+ "target": "sub_0000000140ABF320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Op_140ABF320::TakeResult, Op_140ABF320::OnDownloaded, Op_140ABF320::Continue, Op_140ABF320::Finish, OpRef_140ABF320::OpRef_140ABF320, OpRef_140ABF320::~OpRef_140ABF320, GetResult_140ABF320, <lambda_f681bcd538f8d6ef20b10cb532d79008>::operator(), <lambda_f681bcd538f8d6ef20b10cb532d79008>::<lambda_f681bcd538f8d6ef20b10cb532d79008>"
+ ],
+ "functions_verified": [
+  "0x0000000140ABF320",
+  "0x0000000140B4BD10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9dfef6054d81185ffcd3d8b746ee6c13b8b4177db5454bce445870a74c8cda47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:52:07",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

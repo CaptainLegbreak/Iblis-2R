@@ -1,0 +1,88 @@
+// Stores a non-null pointer at slot nIndex of the locked pointer array, growing it (new slots cleared) when the
+// index is past the end. Returns false for a null pointer or when the array can't grow.
+typedef struct _RTL_CRITICAL_SECTION
+{
+    void* DebugInfo;
+    long LockCount;
+    long RecursionCount;
+    void* OwningThread;
+    void* LockSemaphore;
+    unsigned long long SpinCount;
+} CRITICAL_SECTION;
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+
+struct Array_0000000140E918B0
+{
+    void** pData;               // 0x00
+    unsigned int nSize;         // 0x08
+    unsigned int nCapacity;     // 0x0C
+};
+bool sub_0000000140775090(Array_0000000140E918B0* pArray, unsigned int nCapacity);   // 0x0000000140775090
+// iblis: differs the same object, seen through the types this unit names
+
+struct Table_0000000140E918B0
+{
+    CRITICAL_SECTION tLock;               // 0x00
+    Array_0000000140E918B0 tSlots;        // 0x28
+};
+
+static __forceinline bool Resize_0000000140E918B0(Array_0000000140E918B0* pArray, unsigned int nOldSize,
+    unsigned int nNewSize)
+{
+    if (nNewSize > nOldSize)
+    {
+        unsigned int nCapacity = pArray->nCapacity;
+        unsigned int nNewCapacity;
+        if (!nCapacity)
+        {
+            nNewCapacity = nNewSize;
+        }
+        else
+        {
+            if (nNewSize <= nCapacity)
+                goto Grown;
+            if (!nNewSize)
+            {
+                nNewCapacity = nNewSize + 8;
+            }
+            else
+            {
+                nNewCapacity = nNewSize + 8 + (nNewSize >> 1);
+                if (nNewCapacity < nNewSize)
+                    return false;
+            }
+        }
+        if (!sub_0000000140775090(pArray, nNewCapacity))
+            return false;
+    }
+Grown:
+    pArray->nSize = nNewSize;
+    // non-original, no code: an empty loop; that the function has one more loop changes how the optimizer goes round
+    for (int nOnce = 1; nOnce; --nOnce) {}
+    for (unsigned int i = nOldSize; i < pArray->nSize; ++i)
+        pArray->pData[i] = 0;
+    return true;
+}
+
+// 0x0000000140E918B0
+bool sub_0000000140E918B0(Table_0000000140E918B0* pTable, unsigned int nIndex, void* pValue)
+{
+    if (!pValue)
+        return false;
+    EnterCriticalSection(&pTable->tLock);
+    bool bResult;
+    unsigned int nSize = pTable->tSlots.nSize;
+    if (nIndex >= nSize && !Resize_0000000140E918B0(&pTable->tSlots, nSize, nIndex + 1))
+    {
+        bResult = false;
+    }
+    else
+    {
+        pTable->tSlots.pData[nIndex] = pValue;
+        bResult = true;
+    }
+    LeaveCriticalSection(&pTable->tLock);
+    return bResult;
+}

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141307700",
+ "target": "Callback_141307700::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, Payload_140BB2AB0::~Payload_140BB2AB0, Callable_141307700::~Callable_141307700, Callable_141307700::Callable_141307700, FunctionImplBase_141307700::FunctionImplBase_141307700, FunctionImpl_141307700::FunctionImpl_141307700, Callback_141307700::Callback_141307700, Callback_141307700::Callback_141307700, Callback_141307700::~Callback_141307700, Callback_141307700::Reset, Callback_141307700::MoveAssign, move"
+ ],
+ "functions_verified": [
+  "0x0000000141307700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3cca229e2afb9078dd6afa965a8a903f60c3abb93b665045fa2abe50d27767f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:39:36",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:40:35"
+}

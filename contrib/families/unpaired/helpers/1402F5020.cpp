@@ -7,8 +7,8 @@ struct D2UnitStrc
     char pad90[0x1BD - 0x90];
     unsigned char nDataSet;                 // +0x1BD
 };
-D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(unsigned char nDataFlag, int nStatId);   // 0x00000001400F94C0
-int STATLIST_GetTotalStat(D2StatListExStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);   // 0x0000000140250F10
+D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(unsigned char nDataFlag, int nStatId);   // 0x00000001400DD5D0
+int STATLIST_GetTotalStat(D2StatListExStrc* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);   // 0x000000014020BB70
 // 93847: 0x00000001402F5020 (no function here; every other marker is this build's)
 int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
 {

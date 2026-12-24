@@ -9,7 +9,7 @@ def lst():
     for k,c in cg.items():
         v=int(k,16)
         if v not in F or not 300<=F[v]<=6000: continue
-        if '0x000000014005F130' in c and '0x0000000140A6BF50' in c and state(v)=='-': o.append(v)
+        if '0x000000014005EEE0' in c and '0x00000001409F2240' in c and state(v)=='-': o.append(v)
     return o
 def body(v):
     """the instructions from the join after the check to the cookie check"""

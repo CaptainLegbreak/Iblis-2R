@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F42F0",
+ "target": "sub_00000001410F42F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Array_1410F42F0::Array_1410F42F0, Object_1410F42F0::Object_1410F42F0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001410F42F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "52a1e00bfc2ac5cb4513c1d55fdc5fa77676fe6dd0fa6250b42655b6e6ae3fef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 03:22:29",
+ "contributor": "claude-cloud-c1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-14 18:20:28",
+   "released": "2026-12-15 03:22:17",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:33:51Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

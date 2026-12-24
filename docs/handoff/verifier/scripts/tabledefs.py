@@ -20,4 +20,4 @@ for k in t:
     L=open(m).read().split('\n')
     for i,l in enumerate(L):
         if re.match(r'\s*//\s*0x0*%X\b'%int(k,16),l,re.I): print(k,t[k]['dropped'],'|',l.strip()[:80],'|',' '.join(x.strip() for x in L[i+1:i+4])[:230]); break
-for v,i in ((0x140F6BC30,2),(0x1412E92D0,2),(0x140374940,2),(0x140CA0B30,2),(0x14130EB70,2),(0x1413ADCC0,2)): print(hex(v),i,sorted(use[(v,i)]), 'evidence:',t['0x%016X'%v].get('evidence','')[:260])
+for v,i in ((0x140EE7900,2),(0x1412647F0,2),(0x1403294F0,2),(0x140C25020,2),(0x141288580,2),(0x14131E680,2)): print(hex(v),i,sorted(use[(v,i)]), 'evidence:',t['0x%016X'%v].get('evidence','')[:260])

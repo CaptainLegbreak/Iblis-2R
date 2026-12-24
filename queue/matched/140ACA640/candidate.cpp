@@ -1,0 +1,22 @@
+struct Settings_140ACA640
+{
+    char _pad00[0xB0];
+    long long nTimeout;             // 0xB0
+};
+
+// 0x0000000140ACA640
+int sub_0000000140ACA640(void* pUnused, int nSeconds, Settings_140ACA640* pSettings)
+{
+    long long nMicroseconds = (long long)nSeconds * 1000000;
+    if (nMicroseconds < 1000000)
+    {
+        pSettings->nTimeout = 1000000;
+        return 0;
+    }
+    if (nMicroseconds > 1000000000)
+    {
+        nMicroseconds = 1000000000;
+    }
+    pSettings->nTimeout = nMicroseconds;
+    return 0;
+}

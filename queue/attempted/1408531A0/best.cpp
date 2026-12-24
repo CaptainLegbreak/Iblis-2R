@@ -1,0 +1,69 @@
+// Microsoft's std::vector<T>::_Emplace_reallocate, with the game's allocator: grows the vector and puts the new element in place.
+// iblis: std:c++17
+#define _HAS_EXCEPTIONS 0
+#include <vector>
+
+// The game's allocator object: Allocate is its second function, Free its fifth.
+struct Registry_14066C7B0
+{
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+Registry_14066C7B0* sub_000000014066C7B0();   // 0x000000014066C7B0
+
+struct Record_140854250;
+Record_140854250* sub_0000000140854250(Record_140854250* pThis, const Record_140854250* pOther);   // 0x0000000140854250
+
+// The vector's element.
+struct Element_1408531A0
+{
+    void* aData[41];
+
+    Element_1408531A0(Element_1408531A0&& tOther);   // 0x0000000140846080
+    Element_1408531A0(const Element_1408531A0& tOther) { sub_0000000140854250((Record_140854250*)this, (const Record_140854250*)&tOther); }
+    ~Element_1408531A0();   // 0x0000000140533370
+};
+
+// The standard allocator with the game's memory behind it.
+template <>
+class std::allocator<Element_1408531A0>
+{
+public:
+    typedef Element_1408531A0 value_type;
+    allocator() {}
+    Element_1408531A0* allocate(size_t n) { return static_cast<Element_1408531A0*>(sub_000000014066C7B0()->Allocate(n * sizeof(Element_1408531A0), alignof(Element_1408531A0))); }
+    void deallocate(Element_1408531A0* p, size_t) { if (p) sub_000000014066C7B0()->Free(p); }
+    size_t max_size() const { return 0xFFFFFFFF; }
+    bool operator==(const allocator&) const { return true; }
+    bool operator!=(const allocator&) const { return false; }
+};
+template<> __forceinline Element_1408531A0* std::vector<Element_1408531A0>::_Umove(Element_1408531A0* pFirst, Element_1408531A0* pLast, Element_1408531A0* pTo) { return std::_Uninitialized_move(pFirst, pLast, pTo, _Getal()); }
+template<> __forceinline void std::vector<Element_1408531A0>::_Umove_if_noexcept(Element_1408531A0* pFirst, Element_1408531A0* pLast, Element_1408531A0* pTo) 
+{
+    std::_Uninitialized_backout_al<std::allocator<Element_1408531A0>> tBackout{pTo, _Getal()};
+    for (; pFirst != pLast; ++pFirst)
+        tBackout._Emplace_back(*pFirst);
+    tBackout._Release();
+}
+template<> __forceinline void std::vector<Element_1408531A0>::_Change_array(Element_1408531A0* const pNew, const size_t nSize, const size_t nCapacity)
+{
+    Element_1408531A0*& pFirst = _Mypair._Myval2._Myfirst;
+    Element_1408531A0*& pLast = _Mypair._Myval2._Mylast;
+    Element_1408531A0*& pEnd = _Mypair._Myval2._Myend;
+    if (pFirst)
+    {
+        _Destroy(pFirst, pLast);
+        _Getal().deallocate(pFirst, static_cast<size_type>(pEnd - pFirst));
+    }
+    pFirst = pNew;
+    pLast = pNew + nSize;
+    pEnd = pNew + nCapacity;
+}
+template<> [[noreturn]] void std::vector<Element_1408531A0>::_Xlength();   // 0x0000000140177220
+// iblis: differs the standard library's own name for it
+
+// 0x00000001408531A0
+template Element_1408531A0* std::vector<Element_1408531A0>::_Emplace_reallocate<Element_1408531A0>(Element_1408531A0* const pWhere, Element_1408531A0&& tValue);

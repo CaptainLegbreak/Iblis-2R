@@ -1,38 +1,62 @@
+// 0x0000000140053760  dynamic initializer of a global block pool: the default allocator, block sizes, two empty lists,
+// cleared slots and a lock; torn down at exit by 0x0000000141545E00.
+
+#include <cstring>
+
 extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
 
 struct _RTL_SRWLOCK { void* Ptr; };
 extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK* pLock);
 
-struct Set_140086D30;
-void sub_0000000140086D30(Set_140086D30* pMap, unsigned long long nRequested);   // 0x0000000140086D30
+struct IAllocator_415AEB00;
 
-extern _RTL_SRWLOCK g_0000000141D22698;   // 0x0000000141D22698
-extern char g_0000000141D226A0[];   // 0x0000000141D226A0
-extern void* g_0000000141D226A8;   // 0x0000000141D226A8
-extern unsigned long long g_0000000141D226B0;   // 0x0000000141D226B0
-extern float g_0000000141D226B8;   // 0x0000000141D226B8
-struct List_140C9F8A0;
-extern List_140C9F8A0 g_0000000141D226C0;   // 0x0000000141D226C0
-extern void* g_0000000141D226C8;   // 0x0000000141D226C8
-extern void* g_0000000141D226D0;   // 0x0000000141D226D0
-extern unsigned long long g_0000000141D226D8;   // 0x0000000141D226D8
-extern unsigned long long g_0000000141D226E0;   // 0x0000000141D226E0
-void sub_00000001415D4590();   // 0x00000001415D4590
+struct sub_0000000140053760_ListNode
+{
+    sub_0000000140053760_ListNode* pNext;   // 0x00
+    sub_0000000140053760_ListNode* pPrev;   // 0x08
+};
 
-// Builds the locked hash table (8 buckets, load factor 1.0, empty element list) and registers its destructor.
+struct sub_0000000140B4D810_Object
+{
+    IAllocator_415AEB00* pAllocator;              // 0x00
+    int nBlockSize;                               // 0x08
+    int nChunkSize;                               // 0x0C
+    int nAlign;                                   // 0x10
+    sub_0000000140053760_ListNode tFree;                         // 0x18
+    sub_0000000140053760_ListNode tUsed;                         // 0x28
+    void* aSlots[8];                              // 0x38
+    void* pMemory;                                // 0x78
+    int nUnknown80;                               // 0x80
+    int nCount;                                   // 0x84
+    long long nUnknown88;                         // 0x88
+    int nUnknown90;                               // 0x90
+    int nState;                                   // 0x94
+    _RTL_SRWLOCK tLock;                           // 0x98
+};
+
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_0000000141545E00();   // 0x0000000141545E00
+
+extern sub_0000000140B4D810_Object g_0000000141DBBB80;   // 0x0000000141DBBB80
+
 // 0x0000000140053760
 int sub_0000000140053760()
 {
-    InitializeSRWLock(&g_0000000141D22698);
-    *reinterpret_cast<unsigned long long*>(g_0000000141D226A0) = 8;
-    g_0000000141D226B0 = 0;
-    g_0000000141D226A8 = 0;
-    g_0000000141D226B8 = 1.0f;
-    *reinterpret_cast<void**>(&g_0000000141D226C0) = &g_0000000141D226C0;
-    g_0000000141D226C8 = &g_0000000141D226C0;
-    g_0000000141D226D0 = 0;
-    g_0000000141D226D8 = 0x300;
-    g_0000000141D226E0 = 0x40;
-    sub_0000000140086D30(reinterpret_cast<Set_140086D30*>(g_0000000141D226A0), 0x340);
-    return atexit(sub_00000001415D4590);
+    g_0000000141DBBB80.pAllocator = sub_0000000140B3AC60();
+    g_0000000141DBBB80.nBlockSize = 0x400;
+    g_0000000141DBBB80.nChunkSize = 0x100;
+    g_0000000141DBBB80.nAlign = 8;
+    g_0000000141DBBB80.tFree.pNext = &g_0000000141DBBB80.tFree;
+    g_0000000141DBBB80.tFree.pPrev = &g_0000000141DBBB80.tFree;
+    g_0000000141DBBB80.tUsed.pNext = &g_0000000141DBBB80.tUsed;
+    g_0000000141DBBB80.tUsed.pPrev = &g_0000000141DBBB80.tUsed;
+    memset(g_0000000141DBBB80.aSlots, 0, sizeof(g_0000000141DBBB80.aSlots));
+    g_0000000141DBBB80.pMemory = 0;
+    g_0000000141DBBB80.nUnknown80 = 0;
+    g_0000000141DBBB80.nCount = 0;
+    g_0000000141DBBB80.nUnknown88 = 0;
+    g_0000000141DBBB80.nUnknown90 = 0;
+    g_0000000141DBBB80.nState = 1;
+    InitializeSRWLock(&g_0000000141DBBB80.tLock);
+    return atexit(sub_0000000141545E00);
 }

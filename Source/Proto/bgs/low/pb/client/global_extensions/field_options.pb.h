@@ -119,27 +119,27 @@ class BGSFieldOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSFieldOptions* New() const;   // 0x000000014128FA70
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141290270
+  BGSFieldOptions* New() const;   // 0x000000014120AF20
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120B720
   void CopyFrom(const BGSFieldOptions& from);
   void MergeFrom(const BGSFieldOptions& from);
-  void Clear();   // 0x000000014128FB10
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120AFC0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141290160
+  int ByteSize() const;   // 0x000000014120B610
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014128FBB0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120B060
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014128FF60
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141290080
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120B410
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120B530
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412903B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120B860
 
   // nested types ----------------------------------------------------
 
@@ -212,7 +212,7 @@ class BGSFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSFieldOptions* default_instance_;   // 0x0000000141E103D8
+  static BGSFieldOptions* default_instance_;   // 0x0000000141D21170
 };
 // -------------------------------------------------------------------
 
@@ -255,27 +255,27 @@ class FieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FieldRestriction* New() const;   // 0x00000001412904B0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412910C0
+  FieldRestriction* New() const;   // 0x000000014120B960
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120C570
   void CopyFrom(const FieldRestriction& from);
   void MergeFrom(const FieldRestriction& from);
-  void Clear();   // 0x0000000141290520
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120B9D0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141290F00
+  int ByteSize() const;   // 0x000000014120C3B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412905E0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120BA90
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412909D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141290D90
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120BE80
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120C240
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141291200
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120C6B0
 
   // nested types ----------------------------------------------------
 
@@ -390,7 +390,7 @@ class FieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldRestriction* default_instance_;   // 0x0000000141E103B8
+  static FieldRestriction* default_instance_;   // 0x0000000141D211A8
 };
 // -------------------------------------------------------------------
 
@@ -431,27 +431,27 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RepeatedFieldRestriction* New() const;   // 0x0000000141291320
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141291D40
+  RepeatedFieldRestriction* New() const;   // 0x000000014120C7D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120D1F0
   void CopyFrom(const RepeatedFieldRestriction& from);
   void MergeFrom(const RepeatedFieldRestriction& from);
-  void Clear();   // 0x0000000141291390
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120C840
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141291C10
+  int ByteSize() const;   // 0x000000014120D0C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141291460
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120C910
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141291790
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141291B10
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120CC40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120CFC0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141291E80
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120D330
 
   // nested types ----------------------------------------------------
 
@@ -462,7 +462,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000141208DD0
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -566,7 +566,7 @@ class RepeatedFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static RepeatedFieldRestriction* default_instance_;   // 0x0000000141E103A0
+  static RepeatedFieldRestriction* default_instance_;   // 0x0000000141D21198
 };
 // -------------------------------------------------------------------
 
@@ -597,27 +597,27 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SignedFieldRestriction* New() const;   // 0x0000000141291F80
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141292770
+  SignedFieldRestriction* New() const;   // 0x000000014120D430
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120DC20
   void CopyFrom(const SignedFieldRestriction& from);
   void MergeFrom(const SignedFieldRestriction& from);
-  void Clear();   // 0x0000000141291FF0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120D4A0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141292630
+  int ByteSize() const;   // 0x000000014120DAE0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412920C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120D570
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412923F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141292510
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120D8A0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120D9C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412928B0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120DD60
 
   // nested types ----------------------------------------------------
 
@@ -628,7 +628,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::SignedIntRange& limits() const;
-  ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x000000014128DF60
+  ::bgs::protocol::SignedIntRange* mutable_limits();   // 0x0000000141209410
   inline ::bgs::protocol::SignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::SignedIntRange* limits);
 
@@ -660,7 +660,7 @@ class SignedFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static SignedFieldRestriction* default_instance_;   // 0x0000000141E103A8
+  static SignedFieldRestriction* default_instance_;   // 0x0000000141D21190
 };
 // -------------------------------------------------------------------
 
@@ -691,27 +691,27 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UnsignedFieldRestriction* New() const;   // 0x00000001412929B0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141292E30
+  UnsignedFieldRestriction* New() const;   // 0x000000014120DE60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120E2E0
   void CopyFrom(const UnsignedFieldRestriction& from);
   void MergeFrom(const UnsignedFieldRestriction& from);
-  void Clear();   // 0x0000000141292A20
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120DED0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141292DA0
+  int ByteSize() const;   // 0x000000014120E250
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141292AA0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120DF50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141292BE0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141292CF0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120E090
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120E1A0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141292F70
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120E420
 
   // nested types ----------------------------------------------------
 
@@ -722,7 +722,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& limits() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_limits();   // 0x0000000141208DD0
   inline ::bgs::protocol::UnsignedIntRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::UnsignedIntRange* limits);
 
@@ -754,7 +754,7 @@ class UnsignedFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static UnsignedFieldRestriction* default_instance_;   // 0x0000000141E103D0
+  static UnsignedFieldRestriction* default_instance_;   // 0x0000000141D211B8
 };
 // -------------------------------------------------------------------
 
@@ -785,27 +785,27 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FloatFieldRestriction* New() const;   // 0x0000000141293070
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141293620
+  FloatFieldRestriction* New() const;   // 0x000000014120E520
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120EAD0
   void CopyFrom(const FloatFieldRestriction& from);
   void MergeFrom(const FloatFieldRestriction& from);
-  void Clear();   // 0x00000001412930E0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120E590
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141293530
+  int ByteSize() const;   // 0x000000014120E9E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412931B0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120E660
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412932E0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412933E0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120E790
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120E890
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141293760
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120EC10
 
   // nested types ----------------------------------------------------
 
@@ -816,7 +816,7 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
   inline void clear_limits();
   static const int kLimitsFieldNumber = 1;
   inline const ::bgs::protocol::FloatRange& limits() const;
-  ::bgs::protocol::FloatRange* mutable_limits();   // 0x000000014128DFF0
+  ::bgs::protocol::FloatRange* mutable_limits();   // 0x00000001412094A0
   inline ::bgs::protocol::FloatRange* release_limits();
   inline void set_allocated_limits(::bgs::protocol::FloatRange* limits);
 
@@ -848,7 +848,7 @@ class FloatFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static FloatFieldRestriction* default_instance_;   // 0x0000000141E103E0
+  static FloatFieldRestriction* default_instance_;   // 0x0000000141D21188
 };
 // -------------------------------------------------------------------
 
@@ -879,27 +879,27 @@ class StringFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  StringFieldRestriction* New() const;   // 0x0000000141293830
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141293D40
+  StringFieldRestriction* New() const;   // 0x000000014120ECE0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120F1F0
   void CopyFrom(const StringFieldRestriction& from);
   void MergeFrom(const StringFieldRestriction& from);
-  void Clear();   // 0x00000001412938C0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014120ED70
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141293C70
+  int ByteSize() const;   // 0x000000014120F120
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141293970
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120EE20
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141293AC0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141293BC0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120EF70
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120F070
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141293E80
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120F330
 
   // nested types ----------------------------------------------------
 
@@ -910,7 +910,7 @@ class StringFieldRestriction : public ::google::protobuf::Message {
   inline void clear_size();
   static const int kSizeFieldNumber = 1;
   inline const ::bgs::protocol::UnsignedIntRange& size() const;
-  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x000000014128D920
+  ::bgs::protocol::UnsignedIntRange* mutable_size();   // 0x0000000141208DD0
   inline ::bgs::protocol::UnsignedIntRange* release_size();
   inline void set_allocated_size(::bgs::protocol::UnsignedIntRange* size);
 
@@ -946,7 +946,7 @@ class StringFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static StringFieldRestriction* default_instance_;   // 0x0000000141E103B0
+  static StringFieldRestriction* default_instance_;   // 0x0000000141D211A0
 };
 // -------------------------------------------------------------------
 
@@ -977,27 +977,27 @@ class EntityIdRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  EntityIdRestriction* New() const;   // 0x0000000141293F20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141294360
+  EntityIdRestriction* New() const;   // 0x000000014120F3D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120F810
   void CopyFrom(const EntityIdRestriction& from);
   void MergeFrom(const EntityIdRestriction& from);
-  void Clear();   // 0x0000000140A98A80
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140A1ED50
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412942C0
+  int ByteSize() const;   // 0x000000014120F770
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141293F90
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014120F440
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141294190
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141294230
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014120F640
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014120F6E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412944A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120F950
 
   // nested types ----------------------------------------------------
 
@@ -1063,7 +1063,7 @@ class EntityIdRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static EntityIdRestriction* default_instance_;   // 0x0000000141E103C0
+  static EntityIdRestriction* default_instance_;   // 0x0000000141D211C0
 };
 // -------------------------------------------------------------------
 
@@ -1094,27 +1094,27 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MessageFieldRestriction* New() const;   // 0x0000000141294540
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412945B0
+  MessageFieldRestriction* New() const;   // 0x000000014120F9F0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014120FA60
   void CopyFrom(const MessageFieldRestriction& from);
   void MergeFrom(const MessageFieldRestriction& from);
   void Clear();   // 0x000000014123F980
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
   int ByteSize() const;   // 0x000000014123F9F0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411D2E50
+      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014114E680
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411D2F50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411D2FC0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014114E780
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014114E7F0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412946F0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014120FBA0
 
   // nested types ----------------------------------------------------
 
@@ -1142,7 +1142,7 @@ class MessageFieldRestriction : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fglobal_5fextensions_2ffield_5foptions_2eproto();
 
   void InitAsDefaultInstance();
-  static MessageFieldRestriction* default_instance_;   // 0x0000000141E103C8
+  static MessageFieldRestriction* default_instance_;   // 0x0000000141D211B0
 };
 // ===================================================================
 
@@ -1711,7 +1711,7 @@ inline const ::bgs::protocol::UnsignedIntRange& RepeatedFieldRestriction::size()
   // @@protoc_insertion_point(field_get:bgs.protocol.RepeatedFieldRestriction.size)
   return size_ != NULL ? *size_ : *default_instance_->size_;
 }
-#ifndef IBLIS_KEPT_RepeatedFieldRestriction_size   // retail also has this accessor at 0x000000014128D920
+#ifndef IBLIS_KEPT_RepeatedFieldRestriction_size   // retail also has this accessor at 0x0000000141208DD0
 inline ::bgs::protocol::UnsignedIntRange* RepeatedFieldRestriction::mutable_size() {
   set_has_size();
   if (size_ == NULL) size_ = new ::bgs::protocol::UnsignedIntRange;
@@ -2049,7 +2049,7 @@ inline const ::bgs::protocol::SignedIntRange& SignedFieldRestriction::limits() c
   // @@protoc_insertion_point(field_get:bgs.protocol.SignedFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
-#ifndef IBLIS_KEPT_SignedFieldRestriction_limits   // retail also has this accessor at 0x000000014128DF60
+#ifndef IBLIS_KEPT_SignedFieldRestriction_limits   // retail also has this accessor at 0x0000000141209410
 inline ::bgs::protocol::SignedIntRange* SignedFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::SignedIntRange;
@@ -2126,7 +2126,7 @@ inline const ::bgs::protocol::UnsignedIntRange& UnsignedFieldRestriction::limits
   // @@protoc_insertion_point(field_get:bgs.protocol.UnsignedFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
-#ifndef IBLIS_KEPT_UnsignedFieldRestriction_limits   // retail also has this accessor at 0x000000014128D920
+#ifndef IBLIS_KEPT_UnsignedFieldRestriction_limits   // retail also has this accessor at 0x0000000141208DD0
 inline ::bgs::protocol::UnsignedIntRange* UnsignedFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::UnsignedIntRange;
@@ -2203,7 +2203,7 @@ inline const ::bgs::protocol::FloatRange& FloatFieldRestriction::limits() const 
   // @@protoc_insertion_point(field_get:bgs.protocol.FloatFieldRestriction.limits)
   return limits_ != NULL ? *limits_ : *default_instance_->limits_;
 }
-#ifndef IBLIS_KEPT_FloatFieldRestriction_limits   // retail also has this accessor at 0x000000014128DFF0
+#ifndef IBLIS_KEPT_FloatFieldRestriction_limits   // retail also has this accessor at 0x00000001412094A0
 inline ::bgs::protocol::FloatRange* FloatFieldRestriction::mutable_limits() {
   set_has_limits();
   if (limits_ == NULL) limits_ = new ::bgs::protocol::FloatRange;
@@ -2280,7 +2280,7 @@ inline const ::bgs::protocol::UnsignedIntRange& StringFieldRestriction::size() c
   // @@protoc_insertion_point(field_get:bgs.protocol.StringFieldRestriction.size)
   return size_ != NULL ? *size_ : *default_instance_->size_;
 }
-#ifndef IBLIS_KEPT_StringFieldRestriction_size   // retail also has this accessor at 0x000000014128D920
+#ifndef IBLIS_KEPT_StringFieldRestriction_size   // retail also has this accessor at 0x0000000141208DD0
 inline ::bgs::protocol::UnsignedIntRange* StringFieldRestriction::mutable_size() {
   set_has_size();
   if (size_ == NULL) size_ = new ::bgs::protocol::UnsignedIntRange;

@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141270600",
+ "target": "sub_0000000141270600",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_set_label"
+ ],
+ "functions_verified": [
+  "0x0000000141270600"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x4b",
+   "callee": "0x0000000141267ED0",
+   "name": "",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "b8ae7865cbfe18aace2001a7a3b97a776afcaf08a43e3d68c074cf1a39d73827",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:26:46",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 8,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:00:23",
+   "released": "2026-12-19 22:09:46",
+   "reason": "do_revertframes, final source. 729 vs 727 after stripping: only the fast_enter call differs, where our compiler zeroes r8 for the dropped dstw and builds edx with lea edx,[r8+5] while the image has mov edx,5. Same checker gap as 0x14126A6C0 and 0x141271AD0; matches once the checker rewrites lea from a dropped zero register.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "sub_0000000141270600: ours is 732 bytes, the original is 727",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06"
+}

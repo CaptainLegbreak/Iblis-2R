@@ -5,10 +5,10 @@
 
 | Table | Address | Entries | Verified | Tried | Untried | KB open |
 |---|---|---:|---:|---:|---:|---:|
-| Skill start (`srvstfunc`) | 0x14164C710 | 70 | 53 | 13 | 4 | 13 |
-| Skill do (`srvdofunc`) | 0x14164C9F0 | 171 | 105 | 47 | 19 | 65 |
-| Missile do (`pSrvDoFunc`) | 0x14164D980 | 45 | 12 | 29 | 4 | 22 |
-| Missile hit (`pSrvHitFunc`) | 0x14164DB40 | 60 | 34 | 17 | 9 | 19 |
+| Skill start (`srvstfunc`) | 0x1415728B0 | 70 | 53 | 13 | 4 | 13 |
+| Skill do (`srvdofunc`) | 0x141572B90 | 171 | 105 | 47 | 19 | 65 |
+| Missile do (`pSrvDoFunc`) | 0x141573970 | 45 | 12 | 29 | 4 | 22 |
+| Missile hit (`pSrvHitFunc`) | 0x141573C40 | 60 | 34 | 17 | 9 | 19 |
 | Monster AI | see below | 135 listed | 70 | 24 | 41 | 79 |
 
 Function *n* is at table + 8 × *n*. `basis` is `table` for these four: the number is certain, the name comes from the verified or
@@ -28,17 +28,17 @@ earlier attempts had noted served as fixed points.
 The range before 0x14048F000 (28 more functions) isn't listed but for the two Diablos. An AI that other code also calls is missing from the search:
 Andariel, Npc, NecroPet and the Uber versions, among others.
 
-Read and confirmed by hand: Vampire (0x14049D430) keeps 1.14d's 75 and 33 % life marks; AbyssKnight (0x1404A83D0) reads its
-life, then `aip1`, then `aip2`. Both get the life from 0x140281450, 1.14d's `UNITS_GetCurrentLifePercentage`.
+Read and confirmed by hand: Vampire (0x140451B30) keeps 1.14d's 75 and 33 % life marks; AbyssKnight (0x1404A83D0) reads its
+life, then `aip1`, then `aip2`. Both get the life from 0x14023A4B0, 1.14d's `UNITS_GetCurrentLifePercentage`.
 
 Corrected after reading the code (2026-12-23, 2r-ai7z): 0x1404A5090 isn't BloodRaven and 0x1404A55B0 isn't GoodNpcRanged. Both are AIs of a
 monster with two forms (skill 1 when it appears, skill 2 on itself when a fight is near, timed by `aip3` and `aip4`); the first has an owner and dies
-with it. GoodNpcRanged is 0x1404B7550, which also takes a skill and an attack from `aip2` and `aip3`. 0x1404A30D0 isn't Diablo: its body is
-Mephisto's (0x1404A2390) with a search for others in front, probably UberMephisto, whose 1.14d body Iblis-Codex doesn't have.
+with it. GoodNpcRanged is 0x14046B940, which also takes a skill and an attack from `aip2` and `aip3`. 0x1404577D0 isn't Diablo: its body is
+Mephisto's (0x140456A90) with a search for others in front, probably UberMephisto, whose 1.14d body Iblis-Codex doesn't have.
 
-Found by reading them (2026-12-23, 2r-ai7z), basis `read`: Diablo is 0x1404863B0 (his next action is chosen in 0x1404854B0, his target in
-0x140485FC0). UberDiablo is 0x1404876F0: Diablo's body, and when neither of the other two Pandemonium bosses is near and few of his demons are,
-a chance to spawn monster 711 at a player that 0x1404A2E60 picks. BloodRaven is 0x1404B4560: her command 7 marks her home, she stays within
+Found by reading them (2026-12-23, 2r-ai7z), basis `read`: Diablo is 0x14043AB10 (his next action is chosen in 0x140439C30, his target in
+0x14043A740). UberDiablo is 0x14043BE40: Diablo's body, and when neither of the other two Pandemonium bosses is near and few of his demons are,
+a chance to spawn monster 711 at a player that 0x140457560 picks. BloodRaven is 0x140468950: her command 7 marks her home, she stays within
 50 of it, calls her zombies (`Skill1`) more likely with every think, and shoots.
 
 To work one: `claim.py --va <VA>`, with the Codex body of the named AI beside the brief.

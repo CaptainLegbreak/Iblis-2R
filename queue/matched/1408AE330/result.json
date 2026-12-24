@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408AE330",
+ "target": "Array_1408AE330::~Array_1408AE330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OwnerA_1408AE330::~OwnerA_1408AE330, OwnerB_1408AE330::~OwnerB_1408AE330, Element_1408AE330::~Element_1408AE330, ??_GElement_1408AE330@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408AE330"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9227d3a58a9ddf59d833b3bea61d870f087b05ac43397319fb0b65780c4f5832",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 05:17:18",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07"
+}

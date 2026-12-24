@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F4E580",
+ "target": "sub_0000000140F4E580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Value_140F4D5A0::Value_140F4D5A0"
+ ],
+ "functions_verified": [
+  "0x0000000140F4E580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "27c4554dc3939833af884b8c8f00fad7abc39ec0cca0b7d8928f59e771eb29c4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:47:36",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41"
+}

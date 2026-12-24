@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413554D0",
+ "target": "sub_00000001413554D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Object_1413554D0::Object_1413554D0, RefCount_1413554D0::RefCount_1413554D0, Block_1413554D0::Block_1413554D0"
+ ],
+ "functions_verified": [
+  "0x00000001413554D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "774dbdef6849c32a337b18dc10e1de77b9f63d880aceabe0c0688b2feee183f6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:07:06",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:20:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

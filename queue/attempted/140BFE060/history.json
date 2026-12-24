@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:26:06",
+  "released": "2026-12-12 05:27:47",
+  "reason": "virtual tail call with a 16-bit 5th arg: original loads slot into r10 before the arg copy and jmp r10; ours jmp [r10+0x50]; 5 shapes incl. explicit vtable fn-pointer local; see NOTES.md",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000140BFE060: ours ends after 21 bytes, but the original continues (next byte 49)"
+ }
+]

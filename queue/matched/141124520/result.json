@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141124520",
+ "target": "sub_0000000141124520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_141124520::Object_141124520, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141124520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "186f351d26147fa164ab2036b3b58d29d9719d1d82a7932650755da7b60f5c58",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:37:21",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:13:46",
+   "released": "2026-12-13 16:14:14",
+   "reason": "alloc-and-construct null-return family (larger variant): held for the per-lane family slices lane 1 is adding to the lane guide",
+   "compiles": 1,
+   "distance": 1012,
+   "last_problem": "sub_0000000141124520: ours is 98 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:01Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

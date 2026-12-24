@@ -1,93 +1,56 @@
-// Chained hash table rehash for a map with an out-of-line byte key; copied from verified rehash 0x140D647B0.
-using Size = unsigned long long;
-
-struct DamageAllocator;
-
-struct DamageAllocatorVTable
+struct Node_0000000140111770 { int nId; Node_0000000140111770* pNext; };
+struct NodeList_0000000140111770 { Node_0000000140111770* pFirst; };
+struct Node_00000001400E7DA0 { int nId; Node_00000001400E7DA0* pNext; };
+struct Unit_00000001400E7DA0
 {
-    void (*pfUnk00)();
-    void* (*pfAlloc)(DamageAllocator* pAllocator, unsigned long long nSize, unsigned long long nAlignment);
-    void (*pfUnk10)();
-    void (*pfUnk18)();
-    void (*pfFree)(DamageAllocator* pAllocator, void* pMemory);
+    char pad0[0x48];
+    int nId;
+    char pad4C[0x70 - 0x4C];
+    NodeList_0000000140111770* pLinks;
+    Node_00000001400E7DA0* pNodes;
+    char pad80[0x148 - 0x80];
+    Unit_00000001400E7DA0* pNext;
 };
+extern Unit_00000001400E7DA0* g_0000000141DE5628;   // 0x0000000141DE5628
 
-struct DamageAllocator
+static bool HasNode(Unit_00000001400E7DA0* pUnit, int nId)
 {
-    const DamageAllocatorVTable* pVTable;
-};
-
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct BlzHashNode
-{
-    BlzHashNode* pNext;                              // +0x00
-    const void* pKey;                                // +0x08
-    unsigned long long nKeyLength;                   // +0x10
-};
-
-struct BlzHashTable
-{
-    unsigned long long nBucketCount;                 // +0x00
-    BlzHashNode** ppBuckets;                         // +0x08
-    unsigned long long nSize;                        // +0x10
-    float fMaxLoadFactor;                            // +0x18
-};
-
-unsigned long long sub_0000000140064860(const void* pKey, unsigned long long nKeyLength);   // 0x0000000140064860
-
-extern BlzHashTable g_00000001419E6788;   // 0x00000001419E6788
-
-// Rehashes the global map at 0x1419E6788.
-// 0x140111770
-void sub_140111770(BlzHashTable* pUnused, unsigned long long nRequested)
-{
-    BlzHashTable* pMap = &g_00000001419E6788;
-    const float fSize = (float)pMap->nSize;
-    unsigned long long nMinimum = (unsigned long long)(fSize / pMap->fMaxLoadFactor);
-    if (fSize > (float)nMinimum * pMap->fMaxLoadFactor)
-        ++nMinimum;
-    if (nMinimum < nRequested)
-        nMinimum = nRequested;
-
-    unsigned long long nBuckets = 8;
-    while (nBuckets < nMinimum)
-        nBuckets += nBuckets;
-
-    if (nBuckets == pMap->nBucketCount && pMap->ppBuckets)
-        return;
-
-    DamageAllocator* pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    void* (*pfAlloc)(DamageAllocator*, unsigned long long, unsigned long long) = pAllocator->pVTable->pfAlloc;
-    BlzHashNode** ppNewBuckets = static_cast<BlzHashNode**>(pfAlloc(pAllocator, nBuckets * sizeof(BlzHashNode*), 16));
-    for (unsigned long long i = 0; i < nBuckets; ++i)
-        ppNewBuckets[i] = nullptr;
-
-    if (pMap->ppBuckets)
+    if (pUnit->nId == nId)
+        return true;
+    for (Node_00000001400E7DA0* pNode = pUnit->pNodes; pNode; pNode = pNode->pNext)
     {
-        for (unsigned long long i = 0; i < pMap->nBucketCount; ++i)
-        {
-            BlzHashNode* pNode = pMap->ppBuckets[i];
-            if (pNode)
-            {
-                const unsigned long long nMask = nBuckets - 1;
-                while (pNode)
-                {
-                    const unsigned long long nHash = sub_0000000140064860(pNode->pKey, pNode->nKeyLength);
-                    BlzHashNode* pNext = pNode->pNext;
-                    const unsigned long long nIndex = nHash & nMask;
-                    pNode->pNext = ppNewBuckets[nIndex];
-                    ppNewBuckets[nIndex] = pNode;
-                    pNode = pNext;
-                }
-            }
-        }
+        if (pNode->nId == nId)
+            return true;
     }
+    return false;
+}
 
-    BlzHashNode** ppOldBuckets = pMap->ppBuckets;
-    DamageAllocator* pFreeAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
-    pFreeAllocator->pVTable->pfFree(pFreeAllocator, ppOldBuckets);
-    pMap->ppBuckets = ppNewBuckets;
-    pMap->nBucketCount = nBuckets;
+static Unit_00000001400E7DA0* FindUnit(int nId)
+{
+    Unit_00000001400E7DA0* pUnit = g_0000000141DE5628;
+    if (nId == -1)
+        return nullptr;
+    for (; pUnit; pUnit = pUnit->pNext)
+    {
+        if (HasNode(pUnit, nId))
+            return pUnit;
+    }
+    return nullptr;
+}
+
+// 0x0000000140111770
+Node_0000000140111770* sub_0000000140111770(int nId, int nOtherId)
+{
+    Unit_00000001400E7DA0* pUnit = FindUnit(nId);
+    if (!pUnit)
+        return nullptr;
+    NodeList_0000000140111770* pLinks = pUnit->pLinks;
+    if (!pLinks || nId == nOtherId)
+        return nullptr;
+    for (Node_0000000140111770* pNode = pLinks->pFirst; pNode; pNode = pNode->pNext)
+    {
+        if (pNode->nId == nOtherId)
+            return pNode;
+    }
+    return nullptr;
 }

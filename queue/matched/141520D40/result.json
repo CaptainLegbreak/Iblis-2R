@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141520D40",
+ "target": "sub_0000000141520D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141520D40::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141520D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "24565c21c0f6207e77394c81d13c1598dd05c2b06676c2608db3f3c4607df746",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:38:38",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:38:06",
+   "released": "2026-12-12 22:42:01",
+   "reason": "known open family (MATCHING_LESSONS: string-buffer destructors with cmp [cap],0; jl, e.g. 0x14151ED40): every form gives the call before the load (45 B) or an unreachable mov rbx,[rsp+20h] (63 B); original 58 B. Also tried a bitfield not-owned flag and an inline destructor",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_0000000141520D40: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:08:20",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

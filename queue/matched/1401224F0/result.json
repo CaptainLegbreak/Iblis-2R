@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401224F0",
+ "target": "sub_00000001401224F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, OpenPanel_1401224F0"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x00000001401224F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6569962a7351c771e1b4d9a5a2e828637910e458577193ee23ba2b8a56098995",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:33:34",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:42:37",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

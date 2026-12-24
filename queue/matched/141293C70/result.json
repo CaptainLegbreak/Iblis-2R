@@ -1,31 +1,22 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141293C70",
- "target": "Message_141293C70::ByteSize",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_140035890::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_140035890::?$RepeatedPtrField::size, UString_140035890::?$RepeatedPtrField::Get, google::protobuf::io::?A0x3cc588bb::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_141295F70::has_field_18, Message_141295F70::field_18, Message_141295F70::has_field_20, Message_141295F70::field_20, Message_141295F70::unknown_fields, Message_141295F70::ByteSize, Message_141293C70::has_field_18, Message_141293C70::field_18, Message_141293C70::field_20_size, Message_141293C70::field_20, Message_141293C70::unknown_fields, Get, cast"
- ],
+ "target": "sub_0000000141293C70",
+ "problems": [],
  "functions_verified": [
-  "0x0000000140A6BCC0",
-  "0x0000000140A6C3E0",
-  "0x0000000140A6CFB0",
-  "0x0000000141293C70",
-  "0x0000000141295F70"
+  "0x0000000141293C70"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "a8d33150a13feb16d633c110a28b0caa7a1e12d0ccb779c3ea7263e44b410c48",
+ "source_sha256": "e385e4291f4ed8717c4a85acd2758141795c0c02ee930d0fd3d98e87ae450e7f",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-21 16:29:20",
+ "time": "2026-12-12 06:19:46",
  "contributor": "claude",
- "chat": "2r-8osc",
+ "chat": "2r-7a4c",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 00:42:12"
+ "verified": "2026-12-13 00:44:10"
 }

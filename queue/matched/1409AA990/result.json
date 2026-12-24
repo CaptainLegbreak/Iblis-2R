@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409AA990",
+ "target": "PlatformInstance_1409AA990::CreateDevice",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorInfo_00000001409BA920::ErrorInfo_00000001409BA920"
+ ],
+ "functions_verified": [
+  "0x00000001409AA990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d9046b7270977b983cbfed49c3f3545bfa7fdf29dae7d713371a4f42d923ee0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:48:49",
+ "contributor": "claude",
+ "chat": "2r-l40k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:06:57",
+  "released": "2026-12-19 23:13:26",
+  "reason": "Quaternion from Euler angles: axis-angle rotations about x, y, z from half angles (sinf then cosf each), x*y product inlined (copy of 0x1404BA150's body), then a real call to 0x1404BA150 for (x*y)*z. Ours is 1 byte short: the two address-taken quaternions swap stack slots (original keeps the x*y product at rsp+0x20 and the z rotation at rsp+0x30; ours the reverse) and the x/y sine registers are allocated differently. Declaration order, a named product, an axis-vector helper and taking the product as a temporary did not move the slots.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "sub_00000001404BA290: ours is 501 bytes, the original is 502",
+  "best": true
+ }
+]

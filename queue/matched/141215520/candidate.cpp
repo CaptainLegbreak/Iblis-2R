@@ -1,27 +1,32 @@
-// bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::GetMetadata, as protoc wrote it in account_service.pb.cc
+// bgs::protocol::channel::v1::ChannelDescription::SerializeWithCachedSizes, as protoc wrote it in channel_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+#include "bgs/low/pb/client/channel_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace bgs {
-namespace protocol {
-namespace account {
-namespace v1 {
-extern const ::google::protobuf::Descriptor* GetGameTimeRemainingInfoRequest_descriptor_;   // 0x0000000141F670C0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameTimeRemainingInfoRequest_reflection_;   // 0x0000000141F67138
-void protobuf_AssignDescriptorsOnce();   // 0x000000014120CD70
-}  // namespace v1
-}  // namespace account
-}  // namespace protocol
-}  // namespace bgs
-
 // 0x0000000141215520
-::google::protobuf::Metadata bgs::protocol::account::v1::GetGameTimeRemainingInfoRequest::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = GetGameTimeRemainingInfoRequest_descriptor_;
-  metadata.reflection = GetGameTimeRemainingInfoRequest_reflection_;
-  return metadata;
+void bgs::protocol::channel::v1::ChannelDescription::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.channel.v1.ChannelDescription)
+  // required .bgs.protocol.EntityId channel_id = 1;
+  if (has_channel_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->channel_id(), output);
+  }
+
+  // optional uint32 current_members = 2;
+  if (has_current_members()) {
+    ::google::protobuf::internal::WireFormatLite::WriteUInt32(2, this->current_members(), output);
+  }
+
+  // optional .bgs.protocol.channel.v1.ChannelState state = 3;
+  if (has_state()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->state(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.channel.v1.ChannelDescription)
 }

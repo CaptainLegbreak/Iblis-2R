@@ -7,45 +7,29 @@
   "0x0000000140038730"
  ],
  "restored": [],
- "source_sha256": "7fa0e0931df5e09b13a8ddd279575f77f1b83e946bbc812ab9b49437d22e210c",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a8ca353cb9739d3c7905b5c216d1ef8f9d843832aadf5e2220912d1f7c5c73f8",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:50:46",
+ "time": "2026-12-19 02:56:29",
  "contributor": "claude",
- "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:19:37",
- "reworks": [
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:32:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:05:05Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous3.cpp"
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:58:41",
+   "released": "2026-12-12 06:58:57",
+   "reason": "import slot 0x14154E540 needs a name first. AGENTS.md's example calls it InitializeCriticalSection (0x14002EB30), but every initializer through this slot registers an empty destructor (ret 0, e.g. 0x141527930), while those through 0x14154E880 (InitializeCriticalSection in 1414B74B0 and 14003B500) register one that calls another import (0x14152AEC0). That points to InitializeSRWLock here; owner should decide before anyone binds it. Body is otherwise init(&g) + atexit(dtor).",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28"
 }

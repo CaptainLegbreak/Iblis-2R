@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:31:40Z",
+  "released": "2026-12-24 03:34:14Z",
+  "reason": "Codex MONSTER_SetMonsterLight; every instruction right once r9b (argument 3 of 0x140087830, approved as dropped) is gone, but its setup moves 4 instructions of the call (xor edx / mov [rsp+30h] / mov rcx / movzx). 640 shapes keep the order. regargs.py on lane24-both refuses it: the callee takes later arguments on the stack. Needs a pass for that case",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001400B64D0: ours is 359 bytes, the original is 346",
+  "best": true
+ }
+]

@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D0C80",
+ "target": "sub_00000001405D0C80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1405D0C80::Name_1405D0C80, Info_1405D0C80::Info_1405D0C80"
+ ],
+ "functions_verified": [
+  "0x00000001405D0C80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f13341b8e893948cd9925458d1ec11b6de04a49e43f5ce87b5a69b4a2c6e11cd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 07:47:55",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb66",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fb54",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:30:52",
+   "released": "2026-12-19 07:32:44",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  },
+  {
+   "chat": "2r-fb52",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:35:11",
+   "released": "2026-12-19 07:36:36",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2r-fb57",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 07:36:55",
+   "released": "2026-12-19 07:37:46",
+   "reason": "cloud family run left it held after compile: INCONSISTENT: the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

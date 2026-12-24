@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409BB1D0",
+ "target": "sub_00000001409BB1D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleasePart_1409BB1D0, FreeArray_1409BB1D0"
+ ],
+ "functions_verified": [
+  "0x00000001409BB1D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "31f81e666a27f1140383cad32cb1fca6527ca94957a551e9c8626a0197942221",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 05:02:13",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+extern bool g_0000000141E076DA;   // 0x0000000141E076DA
+extern bool g_0000000141E076DB;   // 0x0000000141E076DB
+
+// 0x000000014065E230
+bool sub_000000014065E230()
+{
+    g_0000000141E076DA = true;
+    g_0000000141E076DB = true;
+    return true;
+}

@@ -71,27 +71,27 @@ class FileOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FileOptions* New() const;   // 0x0000000140819790
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140819810
+  FileOptions* New() const;   // 0x00000001407A8670
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407A86F0
   void CopyFrom(const FileOptions& from);
   void MergeFrom(const FileOptions& from);
-  void Clear();   // 0x000000014074C810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DCB10
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074CAC0
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074C8A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074CA20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074CA70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DCD20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DCD70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140819950
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407A8830
 
   // nested types ----------------------------------------------------
 
@@ -124,7 +124,7 @@ class FileOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static FileOptions* default_instance_;   // 0x0000000141DEA160
+  static FileOptions* default_instance_;   // 0x0000000141CFAF50
 };
 // -------------------------------------------------------------------
 
@@ -155,27 +155,27 @@ class MessageOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  MessageOptions* New() const;   // 0x0000000140819AD0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014081A5E0
+  MessageOptions* New() const;   // 0x00000001407A89B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407A94C0
   void CopyFrom(const MessageOptions& from);
   void MergeFrom(const MessageOptions& from);
-  void Clear();   // 0x0000000140819B60
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001407A8A40
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014081A4A0
+  int ByteSize() const;   // 0x00000001407A9380
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140819C20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407A8B00
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014081A1F0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014081A380
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407A90D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407A9260
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014081A720
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407A9600
 
   // nested types ----------------------------------------------------
 
@@ -283,7 +283,7 @@ class MessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static MessageOptions* default_instance_;   // 0x0000000141DEA288
+  static MessageOptions* default_instance_;   // 0x0000000141CFAF40
 };
 // -------------------------------------------------------------------
 
@@ -314,27 +314,27 @@ class LogMessageOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogMessageOptions* New() const;   // 0x000000014081A840
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014081ACE0
+  LogMessageOptions* New() const;   // 0x00000001407A9720
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407A9BC0
   void CopyFrom(const LogMessageOptions& from);
   void MergeFrom(const LogMessageOptions& from);
-  void Clear();   // 0x000000014081A8D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001407A97B0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014081AC50
+  int ByteSize() const;   // 0x00000001407A9B30
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014081A960
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407A9840
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014081AB50
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014081ABE0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407A9A30
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407A9AC0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014081AE20
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407A9D00
 
   // nested types ----------------------------------------------------
 
@@ -377,7 +377,7 @@ class LogMessageOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static LogMessageOptions* default_instance_;   // 0x0000000141DEA148
+  static LogMessageOptions* default_instance_;   // 0x0000000141CFAF58
 };
 // -------------------------------------------------------------------
 
@@ -408,27 +408,27 @@ class FieldOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  FieldOptions* New() const;   // 0x000000014081B040
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014081B980
+  FieldOptions* New() const;   // 0x00000001407A9F20
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407AA860
   void CopyFrom(const FieldOptions& from);
   void MergeFrom(const FieldOptions& from);
-  void Clear();   // 0x000000014081B0D0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001407A9FB0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014081B7F0
+  int ByteSize() const;   // 0x00000001407AA6D0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014081B1C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001407AA0A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014081B650
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014081B730
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001407AA530
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407AA610
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014081BAC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407AA9A0
 
   // nested types ----------------------------------------------------
 
@@ -516,7 +516,7 @@ class FieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static FieldOptions* default_instance_;   // 0x0000000141DEA140
+  static FieldOptions* default_instance_;   // 0x0000000141CFAF60
 };
 // -------------------------------------------------------------------
 
@@ -547,27 +547,27 @@ class LogFieldOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LogFieldOptions* New() const;   // 0x000000014081BBE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014081BC60
+  LogFieldOptions* New() const;   // 0x00000001407AAAC0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001407AAB40
   void CopyFrom(const LogFieldOptions& from);
   void MergeFrom(const LogFieldOptions& from);
-  void Clear();   // 0x000000014074C810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DCB10
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074CAC0
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074C8A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074CA20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074CA70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DCD20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DCD70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014081BDA0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407AAC80
 
   // nested types ----------------------------------------------------
 
@@ -600,7 +600,7 @@ class LogFieldOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_telemetry_5fextensions_2eproto();
 
   void InitAsDefaultInstance();
-  static LogFieldOptions* default_instance_;   // 0x0000000141DEA168
+  static LogFieldOptions* default_instance_;   // 0x0000000141CFAF38
 };
 // ===================================================================
 

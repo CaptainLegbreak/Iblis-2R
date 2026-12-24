@@ -18,10 +18,10 @@ def fin(va,N,ty,flush,fast=True,mul=0,dfl=0,cc=1,sc=0,div=0):
     if cc==1: v+=f'    {V}(const {V}& t) {{ '+' '.join(f'a[{i}] = t.a[{i}];' for i in range(N))+' }\n'
     if cc==2: v+=f'    {V}(const {V}& t) {{ for (unsigned int i = 0; i < {N}; ++i) a[i] = t.a[i]; }}\n'
     v+=f'    {V} operator*(float f) const\n    {{\n{b}    }}\n    {V} operator/(float f) const {{ return *this * (1.0f / f); }}\n}};\n'
-    o.append(('extern float g_0000000142068548;   // 0x0000000142068548\n' if ty=='float' else '')+v)
-    if N==4: o.append(f'{V}* sub_0000000141032140({V}* p);   // 0x0000000141032140\n// iblis: differs the result comes back through the pointer, which the caller reads it from\n')
-    if N==4: D='            {V} tNone;\n            {x} = *sub_0000000141032140(&tNone);\n'
-    elif ty=='float': D='            {x} = {V}(g_0000000142068548);\n'
+    o.append(('extern float g_0000000141F78F58;   // 0x0000000141F78F58\n' if ty=='float' else '')+v)
+    if N==4: o.append(f'{V}* sub_0000000140FADE70({V}* p);   // 0x0000000140FADE70\n// iblis: differs the result comes back through the pointer, which the caller reads it from\n')
+    if N==4: D='            {V} tNone;\n            {x} = *sub_0000000140FADE70(&tNone);\n'
+    elif ty=='float': D='            {x} = {V}(g_0000000141F78F58);\n'
     else: D='            {x} = {V}(0);\n'
     off=8
     L=f'struct Sink_{flush[-9:]}\n{{\n    char unk0x00[0x8];\n'

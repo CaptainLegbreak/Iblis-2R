@@ -3,7 +3,7 @@
  "va": "0x00000001407EEA40",
  "target": "sub_00000001407EEA40",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Reallocate_1407EEA40"
+  "bodies not compared (no marker and not used by the target): Buffer_85FC90::Clear"
  ],
  "functions_verified": [
   "0x00000001407EEA40"
@@ -12,36 +12,14 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "f5cc97e7e2c264c9d1b2e05379d985ba48643c0da44c30d970f72d07c5001f58",
+ "source_sha256": "57a854125a1c8961032ed5a781e17724ce6b794a713d04a0c512f8967328faf8",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 13:12:10",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-17 01:46:32",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-15 22:41:07",
- "reworks": [
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T05:10:00Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "claude",
-   "chat": "2r-9zy1",
-   "verified": "2026-12-23T07:54:13Z",
-   "verifier": "claude",
-   "what": [
-    "prototype its callers use"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
 }

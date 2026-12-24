@@ -1,45 +1,21 @@
-struct Payload_1413832F0
+// Deletes owned global objects through their virtual destructors, in order (an atexit teardown).
+struct Deletable_0000000141392580
 {
-    void* aData[2];
-
-    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
-};
-typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
-}
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001418025E8[];   // 0x00000001418025E8
-
-struct Bound_141392580
-{
-    Payload_1413832F0 tPayload;             // 0x00
-    char unk0x10[0x28 - 0x10];
-    void* p28;                              // 0x28
-    void* p30;                              // 0x30
-};
-struct Event141392580
-{
-    void** pVTable;                         // 0x00
-    Bound_141392580 tBound;                     // 0x08
+    virtual ~Deletable_0000000141392580();
 };
 
-__forceinline void CopyBound_141392580(Bound_141392580* pTo, const Bound_141392580* pFrom)
-{
-    new (&pTo->tPayload) Payload_1413832F0(pFrom->tPayload);
-    pTo->p28 = pFrom->p28;
-    pTo->p30 = pFrom->p30;
-}
+extern Deletable_0000000141392580* g_0000000141D21820;   // 0x0000000141D21820
+extern Deletable_0000000141392580* g_0000000141D21828;   // 0x0000000141D21828
+extern Deletable_0000000141392580* g_0000000141D21838;   // 0x0000000141D21838
+extern Deletable_0000000141392580* g_0000000141D21830;   // 0x0000000141D21830
+extern Deletable_0000000141392580* g_0000000141D21818;   // 0x0000000141D21818
 
-// Copies the callable into pWhere: the payload through its copy helper and two values, then sets the final vtable.
 // 0x0000000141392580
-Event141392580* sub_0000000141392580(const Event141392580* pThis, Event141392580* pWhere)
+void sub_0000000141392580()
 {
-    const Bound_141392580* pFrom = &pThis->tBound;
-    pWhere->pVTable = g_0000000141717548;
-    CopyBound_141392580(&pWhere->tBound, pFrom);
-    pWhere->pVTable = g_00000001418025E8;
-    return pWhere;
+    delete g_0000000141D21820;
+    delete g_0000000141D21828;
+    delete g_0000000141D21838;
+    delete g_0000000141D21830;
+    delete g_0000000141D21818;
 }

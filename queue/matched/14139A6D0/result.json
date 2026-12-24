@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139A6D0",
+ "target": "Message_14139A6D0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::internal::RepeatedPtrFieldBase::size, UString_1400357E0::?$RepeatedPtrField::size, UString_1400357E0::?$RepeatedPtrField::Get, Message_14139A6D0::has_field1, Message_14139A6D0::field1, Message_14139A6D0::field3_size, Message_14139A6D0::field3, Message_14139A6D0::has_field4, Message_14139A6D0::field4, Message_14139A6D0::unknown_fields, Get, cast"
+ ],
+ "functions_verified": [
+  "0x000000014139A6D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "5d6feb82f206505690ce04ef636a5d77ef16adc0c8419e01f231a08af40b4faa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:36:26",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:42:07",
+   "released": "2026-12-19 21:48:37",
+   "reason": "frame differs only in register choice (push rbx/rbp); see NOTES.md",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_000000014139A6D0: ours is 158 bytes, the original is 154",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14"
+}

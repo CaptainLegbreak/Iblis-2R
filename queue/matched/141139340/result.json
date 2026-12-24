@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141139340",
+ "target": "sub_0000000141139340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_141139340, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_141139340::~Base_141139340"
+ ],
+ "functions_verified": [
+  "0x0000000141139340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e48e202c0ef2f03dbdb348c712c80274809e99e9a1633d11b9dea97ad6233c46",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:47:24",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:42:07",
+   "released": "2026-12-19 21:45:53",
+   "reason": "register swap (this in rsi, string in rdi); see NOTES.md",
+   "compiles": 12,
+   "distance": null,
+   "last_problem": "Owner_141139340::~Owner_141139340+0x91: g_000000014167F0C8 is marked 0x14167f0c8 but the original uses 0xcc63e11e"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

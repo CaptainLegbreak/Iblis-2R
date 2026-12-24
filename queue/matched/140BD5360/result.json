@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BD5360",
+ "target": "sub_0000000140BD5360",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RemoveValue_140BD5360, PushBack_140BD5360"
+ ],
+ "functions_verified": [
+  "0x0000000140BD5360"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c9914c9138e9e79edcc6f3548f4d5c718bf96e59a5c98e68d73dfe1e80a35a9a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 07:17:12",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 4,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

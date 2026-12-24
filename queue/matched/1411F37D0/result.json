@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411F37D0",
+ "target": "Object_1411F37D0::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteFixed64NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteFixed64, google::protobuf::internal::WireFormatLite::WriteBool, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, Object_1411F37D0::has_field_18, Object_1411F37D0::field_18, Object_1411F37D0::has_field_38, Object_1411F37D0::field_38, Object_1411F37D0::has_field_20, Object_1411F37D0::field_20, Object_1411F37D0::has_field_28, Object_1411F37D0::field_28, Object_1411F37D0::has_field_30, Object_1411F37D0::field_30, Object_1411F37D0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001411F37D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "09a5da56850098621e118e12863ddb5958729385d8fc7e2f244c7037546087a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:45:28",
+ "contributor": "claude-cloud",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:00:14",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:16Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014013F110",
+ "target": "sub_000000014013F110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cursorItem"
+ ],
+ "functions_verified": [
+  "0x000000014013F110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f805614ad6aba31641dce47dada6e45e3b9b6ff7201e2d5cf329c4a7c4ddab43",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 12:41:46",
+ "contributor": "claude",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:23:36",
+   "released": "2026-12-13 07:27:28",
+   "reason": "the inline inventory check (signature 0x01020304) lays its null branch out after the test with jne in the original, ours with je; four forms of the check did not move it",
+   "compiles": 8,
+   "distance": 14,
+   "last_problem": "sub_000000014013F110: 18 byte(s) differ, first at +0x1d: ours 74 0e 81 3b 04 03 02 01 / original 75 04 33 c9 eb 0c 81 3b",
+   "best": true
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 12:41:30",
+   "released": "2026-12-19 20:41:42",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:51:48",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:51:40Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

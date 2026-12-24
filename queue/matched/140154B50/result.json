@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140154B50",
+ "target": "sub_0000000140154B50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140154B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2cf2e4d3ebffc8e46b4ef48b0da9f0aaa3489c2928449a33aebacadeb3d34a3a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:36:07",
+ "contributor": "claude",
+ "chat": "2r-twin1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:06:44",
+   "released": "2026-12-13 00:08:07",
+   "reason": "76 vs 78: original tests the weak count as lock xadd [rbx+0xc],edi; lea eax,[rdi-1]; test eax,eax (unfolded new value); ours folds to cmp edi,1 with _InterlockedDecrement==0, ExchangeAdd(-1)-1==0, reinterpret_cast on unsigned long, named local. Uses count (cmp eax,1) matches.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000140154B50: ours is 76 bytes, the original is 78",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:10:27"
+}

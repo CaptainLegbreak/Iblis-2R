@@ -1,0 +1,72 @@
+// bgs::protocol::channel::v2::InvitationRemovedNotification::ByteSize, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x0000000141109CA0
+template <>
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(const ::bgs::protocol::channel::v2::ChannelId& value);   // 0x00000001411295A0
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+// 0x0000000141171D30
+int bgs::protocol::channel::v2::InvitationRemovedNotification::ByteSize() const {
+  int total_size = 0;
+
+  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
+    // read once here, as the image does (LTCG); protoc has this->x() below
+    const InvitationRemovedNotification* default_instance = default_instance_;
+    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
+    if (has_agent_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
+    }
+
+    // optional .bgs.protocol.account.v1.GameAccountHandle subscriber_id = 2;
+    if (has_subscriber_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (subscriber_id_ != NULL ? *subscriber_id_ : *default_instance->subscriber_id_));
+    }
+
+    // optional .bgs.protocol.channel.v2.ChannelId channel_id = 3;
+    if (has_channel_id()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+          (channel_id_ != NULL ? *channel_id_ : *default_instance->channel_id_));
+    }
+
+    // optional fixed64 invitation_id = 4;
+    if (has_invitation_id()) {
+      total_size += 1 + 8;
+    }
+
+    // optional .bgs.protocol.InvitationRemovedReason reason = 5;
+    if (has_reason()) {
+      total_size += 1 +
+        ::google::protobuf::internal::WireFormatLite::EnumSize(this->reason());
+    }
+
+  }
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
+}

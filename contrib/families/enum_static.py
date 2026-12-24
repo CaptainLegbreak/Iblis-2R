@@ -1,8 +1,8 @@
-"""Enum-type singletons: a function-local static object built by the shared EnumType constructor (0x1406655A0) from a
-name, a descriptor's count (0x140665A70) and an entry table, given its own vtable, destroyed at exit; returns it.
+"""Enum-type singletons: a function-local static object built by the shared EnumType constructor (0x1405F5C60) from a
+name, a descriptor's count (0x1405F6130) and an entry table, given its own vtable, destroyed at exit; returns it.
 
-    push rbx; sub rsp,20h; <TLS guard>; jle; <_Init_thread_header>; lea rcx,desc; call 140665A70; lea rbx,s;
-    mov r8,rax; mov rcx,rbx; lea r9,entries; lea rdx,"Name"; call 1406655A0; lea rax,vtbl; lea rcx,dtor;
+    push rbx; sub rsp,20h; <TLS guard>; jle; <_Init_thread_header>; lea rcx,desc; call 1405F6130; lea rbx,s;
+    mov r8,rax; mov rcx,rbx; lea r9,entries; lea rdx,"Name"; call 1405F5C60; lea rax,vtbl; lea rcx,dtor;
     mov [s],rax; call atexit; <_Init_thread_footer>; mov rax,rbx; ...; lea rax,s; ...           (159 bytes)
 
 The retail build's profile-guided layout of the guard is reproduced by match.py (tools/pgo.py).
@@ -29,7 +29,7 @@ def parse(img, va, ln):
     if not m:
         return None
     t = lambda g: va + m.end(g) + struct.unpack('<i', m.group(g))[0]
-    if t(2) != 0x140665A70 or t(6) != 0x1406655A0 or not (t(3) == t(9) == t(10)):
+    if t(2) != 0x1405F6130 or t(6) != 0x1405F5C60 or not (t(3) == t(9) == t(10)):
         return None
     name = img.cstr(t(5) - BASE)
     if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', name):
@@ -40,7 +40,7 @@ def parse(img, va, ln):
     if not d:
         return None
     u = lambda g: dt + d.end(g) + struct.unpack('<i', d.group(g))[0]
-    if u(1) != t(7) or u(2) != t(3) or u(3) != t(3) or u(4) != 0x1406657F0:
+    if u(1) != t(7) or u(2) != t(3) or u(3) != t(3) or u(4) != 0x1405F5EB0:
         return None
     return dict(desc=t(1), entries=t(4), name=name, vtbl=t(7))
 
@@ -52,15 +52,15 @@ def gen(va, p):
     return '\n'.join([
         '// The %s enum type: built on first use from its name, its descriptor\'s count and its entry table.' % n,
         'struct EnumType_%s' % V, '{',
-        '    EnumType_%s(const char* szName, long long nCount, const void* pEntries);   // 0x00000001406655A0' % V,
-        '    ~EnumType_%s();   // 0x00000001406657F0' % V,
+        '    EnumType_%s(const char* szName, long long nCount, const void* pEntries);   // 0x00000001405F5C60' % V,
+        '    ~EnumType_%s();   // 0x00000001405F5EB0' % V,
         '    const void* pVtbl;', '};', '',
-        'long long sub_0000000140665A70(const void* pDescriptor);   // 0x0000000140665A70',
+        'long long sub_00000001405F6130(const void* pDescriptor);   // 0x00000001405F6130',
         'extern const char g_%s[];   // 0x%s' % (D, D),
         'extern const char g_%s[];   // 0x%s' % (E, E),
         'extern const char g_%s[];   // 0x%s' % (T, T), '',
         'struct %s_%s : EnumType_%s' % (n, V, V), '{',
-        '    %s_%s() : EnumType_%s("%s", sub_0000000140665A70(g_%s), g_%s)' % (n, V, V, n, D, E),
+        '    %s_%s() : EnumType_%s("%s", sub_00000001405F6130(g_%s), g_%s)' % (n, V, V, n, D, E),
         '    {', '        pVtbl = g_%s;' % T, '    }',
         '    ~%s_%s()' % (n, V), '    {', '        pVtbl = g_%s;' % T, '    }', '};', '',
         '// 0x%s' % V, 'EnumType_%s* sub_%s()' % (V, V), '{',

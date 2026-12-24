@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140846080",
+ "target": "Record_140846080::Record_140846080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140846080::SharedPtr_140846080"
+ ],
+ "functions_verified": [
+  "0x0000000140846080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "437c768cb1e53a85eb5aa0fa2d4f1786d937db800f04a107f22a6b54137a4ed2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 17:27:57",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:56:34"
+}

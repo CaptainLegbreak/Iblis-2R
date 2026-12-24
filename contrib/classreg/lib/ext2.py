@@ -9,7 +9,7 @@ ST=[]
 def ext(t,k):
     x=''.join('    pClass->%s = %s%d;\n'%(['p20','n1C','p28','p30','p38','n10','nSize','szCategory'][i],['(void*)','','(void*)','(void*)','(void*)','','','(char*)'][i],i+5) for i in range(k))
     return re.sub(r'\n    (pClass|tClass\.v)->Finish\(',lambda m:'\n'+x.replace('pClass',m.group(1))+m.group(0)[1:],t)
-F={0x140F84A20:'candidate',0x140F71F20:'candidate',0x140F6F720:'candidate',0x140F949C0:'candidate',0x140F91480:'candidate',0x140F8B8A0:'candidate',0x140F77E50:'fu',0x140FBBD50:'fu',0x140F78250:'fu',0x1407E8C50:'fu',0x1410483C0:'fu',0x140FB47E0:'fu'}
+F={0x140F006F0:'candidate',0x140EEDBF0:'candidate',0x140EEB3F0:'candidate',0x140F10690:'candidate',0x140F0D150:'candidate',0x140F07570:'candidate',0x140EF3B20:'fu',0x140F37A80:'fu',0x140EF3F20:'fu',0x140777B30:'fu',0x140FC40F0:'fu',0x140F304B0:'fu'}
 if __name__=='__main__':
     for V,f in F.items():
         p='work/%X/%s.cpp'%(V,f)

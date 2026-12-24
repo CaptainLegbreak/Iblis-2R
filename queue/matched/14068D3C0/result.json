@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014068D3C0",
+ "target": "sub_000000014068D3C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_14068D3C0::Name_14068D3C0, Info_14068D3C0::Info_14068D3C0"
+ ],
+ "functions_verified": [
+  "0x000000014068D3C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "66aaf8cda5703fdbefc91bd81cdbc91bda331e197f06faae4ef3f9a08a79063f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:32:23",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35",
+ "reworks": [
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,9 +1,33 @@
-// A type id: the first call takes the next number from the shared counter.
-extern int g_0000000141F6C978;   // 0x0000000141F6C978
-
-// 0x0000000140548360
-int sub_0000000140548360()
+struct IAllocator_415AEB00
 {
-    static int s_nId = g_0000000141F6C978++;
-    return s_nId;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Element_140548360
+{
+    char unk0x00[0x50];
+    void* pData;                            // 0x50
+    long long nSize;                        // 0x58
+    long long nCapacity;                    // 0x60  negative: the buffer is not owned
+    char unk0x68[0x80 - 0x68];
+};
+
+// Frees the owned buffer at 0x50 of every element in [pBegin, pEnd).
+// 0x0000000140548360
+void sub_0000000140548360(Element_140548360* pBegin, Element_140548360* pEnd)
+{
+    for (; pBegin != pEnd; ++pBegin)
+    {
+        if (pBegin->nCapacity >= 0)
+        {
+            void* pData = pBegin->pData;
+            sub_0000000140B3AC60()->Free(pData);
+            pBegin->pData = nullptr;
+        }
+    }
 }

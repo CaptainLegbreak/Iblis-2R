@@ -1,6 +1,6 @@
 # AGENTS.md: how to work functions in this repo
 
-You are reconstructing Diablo II Resurrected build 95032 (the retail `D2R.exe` of patch 3.4) one function at a time:
+You are reconstructing Diablo II Resurrected build 91923 (the unprotected Release `D2R.exe` of patch 3.1.1) one function at a time:
 C++ that the image's own compiler (MSVC 2019 16.9, x64, fixed flags) turns into exactly the bytes the image has at that
 address. Almost right counts as zero. `tools/match.py` is the judge; the verifier recompiles every submission before it
 turns green.
@@ -70,7 +70,7 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
    `python tools/release.py <VA> "<what differs, where, and what you tried>" --chat <id>`.
    The reason and notes are the next agent's starting point: be precise (`diff at +0x54: original keeps pUnit in rbx
    across the call; tried a local, reordering the cases`). When an inlined body you don't have is what stops you,
-   name the function it belongs to if you can (`blocked on the inlined body of 0x14005F130 at +0x40..+0x9C`): that
+   name the function it belongs to if you can (`blocked on the inlined body of 0x14005EEE0 at +0x40..+0x9C`): that
    function then gets matched first. No better reason: `grind.py --chat <id> --release-stuck`.
 10. Held nothing? `python tools/grind.py --chat <id>` claims the next batch.
 
@@ -127,7 +127,7 @@ functions of 300 bytes and more, most of them never attempted. So:
 **Equivalent, not byte-equal** (owner, 2026-12-22): when only the register choice or the order of independent instructions differs,
 run `python tools/equiv.py --file <VA>` before you release. It proves or refuses that; what it accepts goes to `queue/equivalent/<VA>/`,
 is counted on a line of its own, never as verified, and stays open for a byte-equal match. Release the function as usual, too. A
-refusal is worth reading: it has shown that a source "one instruction off" did something else (0x140313020, 0x1403A4920: an early
+refusal is worth reading: it has shown that a source "one instruction off" did something else (0x1402CA040, 0x140358E60: an early
 return with an error code that looked like a misplaced `xor eax, eax`).
 
 ## Callees before callers
@@ -149,9 +149,9 @@ LTCG inlined from other functions whose bodies nobody had matched yet. So the qu
 `"claim_order": "size"` in `build/config.json` switches the whole queue back. Size filters (`--min-size`,
 `--max-size`) work with either order.
 
-## D2R 93847: the previous build
+## D2R 93847: an earlier project
 
-Build 93847 (patch 3.3) was reconstructed in an earlier project. Everything useful from it is in this repository,
+Build 93847 (patch 3.3, newer than this one) was reconstructed in an earlier project. Everything useful from it is in this repository,
 so never go looking for that project: it is not public and you don't need it.
 
 - `build/d2r93847.json` pairs 6,374 of this build's functions with their 93847 versions, with what was known there:
@@ -177,17 +177,26 @@ so never go looking for that project: it is not public and you don't need it.
 - 93847 was built without LTCG and with file/line asserts, so a non-exact pair's source shows what the function
   does, not how this build's bytes are laid out.
 
-## D2R 91923 and Warcraft III: names and values
+## Moved from 95032 (2026-12-23)
 
-- Release build 91923 (patch 3.1.1) has the same code as this build in 43,087 of 49,324 functions. `tools/pair91923.py` took
-  the Windows function behind 418 of the 560 import slots and 824 start values from it (`build/imports.json`,
-  `build/start_values.json`).
+The project worked on build 95032 (patch 3.4, the protected retail program) until 2026-12-23 and then moved to 91923
+(docs/BUILD91923.md). Every address in this repository is 91923's.
+
+- 95 % of the verified sources matched here as well, most of them only with their addresses moved.
+- A function whose 95032 version is different comes with that version's verified source as `best.cpp` (contributor chat
+  `port-91923` in its history): start there. What changed is usually a member's offset, a size or a few lines.
+- `refs/d2r95032/<95032 VA>.cpp` are verified 95032 sources whose function was not found here (inlined, folded or not there
+  yet). Their addresses are 95032's.
+- `build/r95032.json` gives each function's address in 95032. Notes and comments may still say 95032 where they tell history.
+
+## The Debug build and Warcraft III: names
+
+- Blizzard's Debug build of the same source keeps every assert's text, file and line. The brief's Debug section shows what it
+  says about a function: its source file, its asserts with Blizzard's own names, sometimes its name. It is a hint, right about
+  nine times in ten.
 - `build/w3r_names.json` names functions whose code Warcraft III: Reforged shares (blz containers, PopcornFX, FMOD, Direct3D
   code). The brief shows them.
-- 91923 is the project's second target (docs/BUILD91923.md): 95032 judges every submission, and a function whose code is the
-  same in both counts for both. The brief's 91923 section shows the twin, and what its Debug build says: source file, asserts with
-  Blizzard's own names, sometimes the function's name.
-- The images and symbol files are never in this repository, and nobody needs them to match.
+- The programs and symbol files are never in this repository, and nobody needs more than the image to match.
 
 ## Keep working
 
@@ -213,16 +222,13 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   also shows what /GL and the linker's code generation make of it, as a diagnostic (such a match is not accepted: the
   callees are stubs, so the linker may drop arguments nobody has checked). Small functions from *other* files are inlined across files. When the original has no call where
   Codex calls a function, define that callee `inline` in your unit with its real body (and say so in a comment):
-  `UNITS_GetRoom` (0x14027EBF0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
+  `UNITS_GetRoom` (0x140237CA0) matched that way with `PATH_GetRoom` inlined. `codex_convert.py` brings such bodies
   along from any Codex file. Calling conventions are unchanged (x64 has one).
 - **Profile-guided layout of thread-safe statics.** About 1,550 functions start with a thread-safe static's guard. The
   retail build was profile-optimised, so their guard code differs from a unit's; `match.py` reproduces the
   difference itself (`PGO: ...` in its output, `tools/pgo.py`, docs/MATCHING_LESSONS.md). Write the static plainly.
-- **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`), functions Arxan's anti-tamper code
-  was woven into after compiling (`protected`, `build/protected.json`), and functions on the 105 code pages that are
-  all zeros in the image (`missing`, `build/missing.json`). The queue never hands those
-  out. If a brief shows a long run of `add byte ptr [rax], al`, the function touches a zeroed page the survey missed:
-  release it with `--untried "zeroed page"` and tell the owner in your notes file.
+- **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`). Nothing in this image is protected, blanked
+  or missing: a handful of functions the survey calls `protected` or `missing` only look so (`build/protected.json`).
 - **EnTT template code is a game target** (owner, 2026-12-22): EnTT is a header-only library that the game compiles
   with its own types, so its instances (storage, sparse sets, `basic_any` managers, signals) count as game code like
   the protobuf code generated for the game's messages. Only prebuilt library code (the Microsoft runtime, ICU,
@@ -234,16 +240,11 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   code), on a line of its own. match.py compares the EH tables (cppxdata, ip2state, try and handler maps) and every
   catch and unwind funclet they lead to, at the funclet's own address in .text$x. A short one with no try is usually
   a noexcept function (a destructor) whose terminate frame starts at the first call that may throw: declare a callee
-  LTCG proved cannot throw `noexcept` (0x140B1A1D0). Funclets are never handed out alone: the survey lists each as a
+  LTCG proved cannot throw `noexcept` (0x140AA0320). Funclets are never handed out alone: the survey lists each as a
   fragment of its parent. `__CxxFrameHandler3` and `__GSHandlerCheck_EH` are prebuilt third-party code (this compiler
   makes FH4 tables): release those with that reason.
-- **Imports have no names in this image.** The retail exe's own import table names only a loader module (the protected
-  build resolves its Windows functions at run time), and every slot holds a runtime stub, so the brief shows
-  `unnamed import slot` until someone names it. Name the function from what the call does (arguments,
-  use of the result, the Codex body), declare it `extern "C" __declspec(dllimport)` with no marker, and match:
-  `match.py` accepts the name for an unnamed slot and says so; when your function verifies, the name is written to
-  `build/imports.json` for everyone, and that slot then matches only that name. Pick names carefully: a wrong one
-  stays until the owner corrects it. Example: 0x14002ECB0 (`InitializeCriticalSection` + `atexit`).
+- **Imports have their names.** The image's import table is the game's own: declare `extern "C" __declspec(dllimport)` with the
+  name the brief shows, no marker.
 - No source file is known for most functions: the retail build keeps almost no paths. Names come from Iblis-Codex
   pairs (`names.csv` source/evidence) and from what you prove.
 
@@ -258,7 +259,7 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   header where the original has `cmp r,[max]; jl; mov r,[max]` on the limit at data tables +0x1500, and don't copy or widen it.
   `Source/Include/D2R/Structs.h` lists the struct members verified functions prove, each with the function that
   proves it (regenerated by the verifier): copy what you need from it into your candidate.
-  One game type often appears in verified units under several names (`D2UnitStrc`, `Unit_14030DF30`, ...).
+  One game type often appears in verified units under several names (`D2UnitStrc`, `Unit_1402C4E80`, ...).
   `build/type_unify.json` (`tools/typeunify.py`) lists the names proved to be one type, from verified prototypes and
   agreeing member offsets, and the name each such type takes: use that name, not a new `<Noun>_<VA>`. The consistency
   check treats a cluster's names as the same type.
@@ -273,10 +274,10 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   include it rather than writing allocator stubs. A function that is itself a compiler-made deleting destructor
   (sets the vtable, destroys, frees when bit 0 of its flags is set) is marked `// 0x<VA> thunk vdtor:<Class>` on
   a line of its own, in a unit with the class, its base and a constructor the compiler can emit the vtable from:
-  0x140B6A040 is the example (a class over a polymorphic base, with its own empty destructor).
+  0x140AF00D0 is the example (a class over a polymorphic base, with its own empty destructor).
 - Put `// 0x<16-digit VA>` on its own line directly above the function's definition.
 - Declare every callee and global yourself with a trailing marker, the address the original uses:
-  `void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x00000001407C0350`
+  `void FOG_DisplayHalt(int nCategory, const char* szMessage, const char* pReturnAddress, int nLine);   // 0x000000014074FB60`
   Operators, constructors and destructors take markers the same way (`void* operator new(size_t nSize);   // 0x...`).
 - Agree with the verified tree: after an equal compare, `match.py` checks the source against `build/registry.json`
   and `build/members.json` (`tools/consistency.py`) and reports `INCONSISTENT` when it disagrees: established names,
@@ -291,7 +292,7 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
 - `// iblis: tls:exe` on a line of its own compiles the unit with /GA, the compiler's switch for code that goes into an .exe: a static's
   guard, or any other thread-local variable, is then read as `mov rcx, [rax]` and not through `_tls_index`. Use it only where the
   source isn't equal without it (`match.py` says so, `submit.py` checks it): `tools/pgo.py` folds most guards by itself, but not one in a
-  loop or one whose instructions moved (0x140132DA0). It is refused in a unit that reads nothing thread-local.
+  loop or one whose instructions moved (0x140111680). It is refused in a unit that reads nothing thread-local.
 - `// iblis: opt:s` is closed to new use (owner, 2026-12-22): it was only ever needed by Microsoft library code built
   for size, so it stays only for the four library functions already verified with it (build/config.json
   toolchain.opt_levels_units), and match.py refuses it in any other unit. `#pragma optimize` stays forbidden.

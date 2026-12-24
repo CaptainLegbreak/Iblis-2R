@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411832C0",
+ "target": "Message_141183520::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteBoolToArray, google::protobuf::internal::?A0xe2d1a207::Inline_WriteStringToArray, google::protobuf::internal::?A0xe2d1a207::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xe2d1a207::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xe2d1a207::WireFormatLite_WriteFixed32ToArray, Message_141183520_18::has_field_18, Message_141183520_18::field_18, Message_141183520_18::has_field_20, Message_141183520_18::field_20, Message_141183520_18::unknown_fields, Message_141183520_18::SerializeWithCachedSizesToArray, Message_141183520_18::GetCachedSize, WriteMessageNoVirtualToArray, Message_141183520_48::has_field_18, Message_141183520_48::field_18, Message_141183520_48::has_field_20, Message_141183520_48::field_20, Message_141183520_48::unknown_fields, Message_141183520_48::SerializeWithCachedSizesToArray, Message_141183520_48::GetCachedSize, WriteMessageNoVirtualToArray, Message_141183520::has_field_18, Message_141183520::field_18, Message_141183520::has_field_20, Message_141183520::field_20, Message_141183520::has_field_28, Message_141183520::field_28, Message_141183520::has_field_30, Message_141183520::field_30, Message_141183520::has_field_38, Message_141183520::field_38, Message_141183520::has_field_40, Message_141183520::field_40, Message_141183520::has_field_48, Message_141183520::field_48, Message_141183520::has_field_50, Message_141183520::field_50, Message_141183520::has_field_58, Message_141183520::field_58, Message_141183520::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000140A19F20",
+  "0x00000001411832C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x89",
+   "callee": "0x00000001411FDC10",
+   "name": "sub_00000001411FDC10",
+   "argument": 1,
+   "removed": "mov ecx, 2",
+   "bytes": "b902000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "WireFormatLite_WriteStringToArray: callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x20; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "3ddf8fa114f37a7624374ca26b60797b8dcdb743c021fcc2966873cc0a784970",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 17:18:07",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

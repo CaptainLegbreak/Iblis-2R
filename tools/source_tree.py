@@ -289,7 +289,7 @@ def assemble(own, check):
             here = {va for va in part['vas']} | {k for k in part['funcs']}
             elsewhere = {v: i for i, p in enumerate(parts, 1) if i != n for v in p['vas']}
             head = ['// %s' % f[len('Source/'):].replace('/', '\\'),
-                    '// D2R build 95032 - %d functions, %d verified (tools/source_tree.py writes the verified ones from '
+                    '// D2R build 91923 - %d functions, %d verified (tools/source_tree.py writes the verified ones from '
                     'queue/matched; do not edit them here)' % (len(everyone), nver)]
             if n > 1:
                 head.append('// A piece of %s: verified functions whose declarations disagree with the main file\'s '

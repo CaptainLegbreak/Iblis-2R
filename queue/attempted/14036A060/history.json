@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:41:17",
+  "released": "2026-12-17 05:48:42",
+  "reason": "Best268/280B: native high seed commit split after DIV/beforeAND; separateword, staged and actual D2MOO union helper tested, saved roles differ.",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_000000014036A060: ours is 259 bytes, the original is 280",
+  "best": true
+ }
+]

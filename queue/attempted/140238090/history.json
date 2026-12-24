@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 23:46:00",
+  "released": "2026-12-18 23:48:28",
+  "reason": "Complete ordinary animation source753normalized/native751; mode/version capture743 and actual case-local capture754. Broad20vs30 frame/output-home/cache phases, not isolated2B. Three grounded bodies, no invented unused formals/home padding or dropped ABI.",
+  "compiles": 3,
+  "distance": 1006,
+  "last_problem": "sub_0000000140238090: ours is 768 bytes, the original is 751",
+  "best": true
+ }
+]

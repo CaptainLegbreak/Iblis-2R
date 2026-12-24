@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406CF230",
+ "target": "Message_1406CF230::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_14132B2C0::Clear, Message_1406CF230::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406CF230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "57fb67a7cf8f0a157ade947f8dc44b87b4f82026ec472064f419cefc39d509fa",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:17:59",
+ "contributor": "claude",
+ "chat": "2r-c12q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c10z",
+   "contributor": "claude-cloud-c10",
+   "claimed": "2026-12-15 03:25:37",
+   "released": "2026-12-15 13:21:58",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:23:11Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

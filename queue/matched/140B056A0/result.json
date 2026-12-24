@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B056A0",
+ "target": "sub_0000000140B056A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeList"
+ ],
+ "functions_verified": [
+  "0x0000000140B056A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "053a5bb06f1b9fb0cd7f8f115d304aed30ca2731814d6e7d3bd17759f1a57449",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:00:41",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

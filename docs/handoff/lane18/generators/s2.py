@@ -1,8 +1,8 @@
 from atom import w,W
 import itertools
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/i1.cpp').read()
-a=s.index("inline Node%s** FindLink("%X); b=s.index("struct IdObjectMap_1400F9010",a)
+a=s.index("inline Node%s** FindLink("%X); b=s.index("struct IdObjectMap_1400DD120",a)
 L=[s[a:b],f'''inline Node{X}** FindLink(Node{X}** ppLink, unsigned long long nKey)
 {{
     for (; *ppLink; ppLink = &(*ppLink)->pNext)

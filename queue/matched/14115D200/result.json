@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014115D200",
+ "target": "Message_1411CCDB0::sub_000000014115D200",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::sub_000000014115D200"
+ ],
+ "functions_verified": [
+  "0x000000014115D200"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c3180f3fdb14d763e34fff4d3a7786c6738217e025b8593a8e483441446a4c77",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 20:52:30",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 13:38:36",
+   "released": "2026-12-15 13:42:01",
+   "reason": "Protobuf Clear family of 0x1410F3100: only the rdi save slot differs ([rsp+0x38] vs ours [rsp+0x30]); the original keeps rcx's home slot reserved (see NOTES, likely /GL codegen).",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "sub_000000014115D200: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  },
+  {
+   "chat": "2r-c15q",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:21:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:52:27",
+   "released": "2026-12-19 03:52:41",
+   "reason": "clone_port from twin 0x00000001411CCDB0: DIFF:   Message_1411CCDB0::sub_000000014115D200+0x1e: Clear is marked 0x1411186d0 but the original uses 0x1406E2710   bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Message_1411CCDB0::sub_000000014115D200+0x1e: Clear is marked 0x1411186d0 but the original uses 0x1406E2710",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 12:53:06"
+}

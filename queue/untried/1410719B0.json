@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 05:37:22Z",
+  "reason": "posts a type-erased job (same family as 1410823D0: small-buffer functor, 141071B50 builder, locked queue push and wake); needs the functor and queue types first"
+ },
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "time": "2026-12-21 07:26:22Z",
+  "reason": "templated job post with two inline-constructed holder classes; layout outlined in NOTES.md"
+ }
+]

@@ -1,51 +1,37 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141108FD0",
- "target": "Sender_141108FD0::Post",
+ "target": "sub_0000000141108FD0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Message_00000001411765B0::Message_00000001411765B0, Message_000000014119D330::Message_000000014119D330, Bound_14110F920::Bound_14110F920, Bound_14110F920::~Bound_14110F920, Function_141108FD0::Get, Function_141108FD0::~Function_141108FD0, ?0UImpl_14110F920"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
   "0x0000000141108FD0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "46f347ac44436015ecbbbacc73f37d772721237facf7e5104d55912751036e37",
+ "source_sha256": "3e75a4d88f7db7e37bc8805e433d2820c62bae0e201feffd4a0f541c87f3f76b",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-22 18:07:19",
- "contributor": "claude",
- "chat": "2r-m2zg",
+ "std": "c++14",
+ "time": "2026-12-13 12:14:50",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 18:17:25",
+ "verified": "2026-12-13 16:21:06",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-23T05:38:34Z",
+   "verified": "2026-12-22T12:59:46Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "onetype",
-   "chat": null,
-   "verified": "2026-12-23T06:10:24Z",
-   "verifier": "claude",
-   "what": [
-    "one declaration per variable"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

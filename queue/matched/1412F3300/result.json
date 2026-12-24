@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412F3300",
+ "target": "Handler_1412F3300::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::operator=, Map_1412F3300::Map_1412F3300, Map_1412F3300::~Map_1412F3300, Map_1412F3300::operator[], Map_1412F3300::Swap, Swap_1412F3300, Swap_1412F3300, Swap_1412F3300, EntryIterator_1412F3300::EntryIterator_1412F3300, EntryIterator_1412F3300::operator*, EntryIterator_1412F3300::operator++, EntryIterator_1412F3300::operator!=, Entries_1412F3300::size, Entries_1412F3300::empty, Entries_1412F3300::begin, Entries_1412F3300::end, Message_141382E90::Message_141382E90, Closure_1412F3300::~Closure_1412F3300, Closure_1412F3300::Closure_1412F3300, ImplBase_1412F3300::ImplBase_1412F3300, Impl_1412F3300::Impl_1412F3300, Payload_1412F3300::Payload_1412F3300, Payload_1412F3300::~Payload_1412F3300"
+ ],
+ "functions_verified": [
+  "0x00000001412F3300"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "df3b120256c84ffe06ea82fdc02b94080e10ac4c7cc773cf20787241a62bbb56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:42:47",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

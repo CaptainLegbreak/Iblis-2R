@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:26:12",
+  "released": "2026-12-12 22:29:59",
+  "reason": "compiler-generated catch funclet (rbp = parent frame from rdx, calls the stream's setstate with badbit 4, returns the continuation address); part of a libcpmt/iostream function, cannot be written standalone",
+  "compiles": 1,
+  "distance": 1020,
+  "last_problem": "sub_000000014151DA0C: ours is 36 bytes, the original is 56",
+  "best": true
+ }
+]

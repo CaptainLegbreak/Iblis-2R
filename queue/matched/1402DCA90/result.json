@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402DCA90",
+ "target": "sub_00000001402DCA90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, ??_GString_1400357E0@@QEAAPEAXI@Z, Text_140156D70::Text_140156D70, Text_140156D70::Text_140156D70, Text_140156D70::~Text_140156D70, Result_140156D70::Result_140156D70, Result_140156D70::Assign, Result_140156D70::~Result_140156D70, StringView_1401A9400::StringView_1401A9400, CountCharacters, IsSpace, Tagged14005F1C0::Tagged14005F1C0, Tagged14005F1C0::~Tagged14005F1C0, Tagged14005F1C0::Get, LOOTFILTER_HasInvalidCharacters, Localize, Localize, Localize"
+ ],
+ "functions_verified": [
+  "0x0000000140118AB0",
+  "0x00000001402DCA90",
+  "0x0000000141525080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x1ac",
+  "gave the guard read at +0x1bb the registers of the original",
+  "moved the static guard's initialiser inline at +0x1cd (54 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c83f561ea1af3adfc2ed40416f8c9c0c3a916bfb1ade45d5ef06a01f94375f02",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 15:59:34",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 00:02:06"
+}

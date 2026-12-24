@@ -3,47 +3,30 @@
  "va": "0x00000001412AC040",
  "target": "sub_00000001412AC040",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1412AC040::Object_1412AC040, operator new"
+  "bodies not compared (no marker and not used by the target): LiteString_1412AC040::LiteString_1412AC040, LiteString_1412AC040::~LiteString_1412AC040, Message_1412AC040::Message_1412AC040, Message_1412AC040::~Message_1412AC040, ReplyRef_1412AC040::Get"
  ],
  "functions_verified": [
   "0x00000001412AC040"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
+ "standin": [],
  "imports": {},
- "source_sha256": "ebe1902e7813fd2308c8e588b53bd567a2adb80f61cac69cb1c4b16d4ca5a011",
+ "source_sha256": "1870b8f5f662447ad134cd2a2ebc9bc31634ae93217e59771531400522bb7238",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-13 16:42:51",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
- "attempts": 2,
- "history": [
-  {
-   "chat": "2r-djd1",
-   "contributor": "claude-cloud-l3",
-   "claimed": "2026-12-13 13:05:14",
-   "released": "2026-12-13 13:06:28",
-   "reason": "alloc-and-construct null-return family (0x28 variant): passed over until the family is decided",
-   "compiles": 1,
-   "distance": 1008,
-   "last_problem": "sub_00000001412AC040: ours is 98 bytes, the original is 106",
-   "best": true
-  }
- ],
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:39:05",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 17:55:52",
- "reworks": [
-  {
-   "contributor": "protogen",
-   "chat": null,
-   "verified": "2026-12-22T13:16:26Z",
-   "verifier": "claude",
-   "what": [
-    "Blizzard's own generated source (Source/Proto)"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-23 19:52:45"
 }

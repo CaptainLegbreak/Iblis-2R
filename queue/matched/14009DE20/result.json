@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014009DE20",
+ "target": "sub_000000014009DE20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ClearSlot"
+ ],
+ "functions_verified": [
+  "0x000000014009DE20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ac054b733b75102a804ab8c9827a7d517a4e94fa7b0319896ffe51fd2346c6c0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:48:38",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

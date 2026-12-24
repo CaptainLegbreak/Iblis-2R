@@ -1,25 +1,27 @@
-// The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417BF580[];   // 0x00000001417BF580
+// bgs::protocol::channel::v2::AttributeAssignment::GetMetadata, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_message_reflection.h"
+#include "google/protobuf/reflection_ops.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Capture14111A650
-{
-    void* p00;
-    void* p08;
-    void* p10;
-};
-
-struct Callable14111A650
-{
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    Capture14111A650 tCapture;
-};
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+extern const ::google::protobuf::Descriptor* AttributeAssignment_descriptor_;   // 0x0000000141E77450
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeAssignment_reflection_;   // 0x0000000141E77400
+void protobuf_AssignDescriptorsOnce();   // 0x0000000141116DA0
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
 // 0x000000014111A650
-Callable14111A650* sub_000000014111A650(const Callable14111A650* pThis, Callable14111A650* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->tCapture = pThis->tCapture;
-    pWhere->pVtbl = g_00000001417BF580;
-    return pWhere;
+::google::protobuf::Metadata bgs::protocol::channel::v2::AttributeAssignment::GetMetadata() const {
+  protobuf_AssignDescriptorsOnce();
+  ::google::protobuf::Metadata metadata;
+  metadata.descriptor = AttributeAssignment_descriptor_;
+  metadata.reflection = AttributeAssignment_reflection_;
+  return metadata;
 }

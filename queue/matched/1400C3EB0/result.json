@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C3EB0",
+ "target": "sub_00000001400C3EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Callback::Callback, Callback::Callback, Callback::~Callback, Record::~Record, Record::Record, Record::Record, ??_GRecord@@QEAAPEAXI@Z, DestroyRange, Array::Reserve"
+ ],
+ "functions_verified": [
+  "0x00000001400C3EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "599ff00e96ea8396c12f8c77eee2050b0a551ed27b9ab97404356ee327bf9d09",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 10:08:35",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-rv01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-19 09:37:37",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Z:\\home\\runner\\work\\Iblis-2R\\Iblis-2R\\matching\\work\\_verify\\1400C3EB0\\candidate.cpp(7): fatal error C1083: Cannot open include file: 'new': No such file or directory",
+   "reason": "verifier (legbreak) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17"
+}

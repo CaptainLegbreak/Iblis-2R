@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409A4910",
+ "target": "sub_00000001409A4910",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock1409A4910::Lock1409A4910, Lock1409A4910::~Lock1409A4910"
+ ],
+ "functions_verified": [
+  "0x00000001409A4910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "dfce0d62096ee0cae9b86a285f4e20fb4c404fad1139d27d488dc4caf334853a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 06:52:31",
+ "contributor": "claude",
+ "chat": "2r-cl07",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

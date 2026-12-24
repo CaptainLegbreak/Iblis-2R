@@ -7,7 +7,7 @@
 
 What it does:
   1. checks Python and git, installs capstone if missing;
-  2. checks your image: the D2R build 95032 image (d2r95032.pe), SHA-256 in build/config.json (not distributed here);
+  2. checks your image: the D2R build 91923 image (d2r91923.exe), SHA-256 in build/config.json (not distributed here);
   3. finds the MSVC v14.28 (VS2019 16.9) x64 compiler: --cl, an existing Visual Studio install (Windows), or a
      copy of the toolset folder at ~/msvc1428 (any OS; run under wine off Windows); on Linux/macOS it can download it (--fetch-compiler, needs wine64 and msitools);
      every code-generating file is checked against build/toolchain.sha256;
@@ -25,7 +25,7 @@ CACHE = os.path.expanduser(os.environ.get('IBLIS_CACHE', '~/.cache/iblis-2r'))
 WINDOWS = os.name == 'nt'
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-ap.add_argument('--image', help='path to the decoded image (d2r95032.pe)')
+ap.add_argument('--image', help='path to the decoded image (d2r91923.exe)')
 ap.add_argument('--cl', help='path to cl.exe of the v14.28 x64 toolset')
 ap.add_argument('--name', help='your contributor name (recorded on claims and submissions)')
 ap.add_argument('--fetch-compiler', action='store_true', help='download the compiler with msvc-wine if not found')
@@ -93,12 +93,12 @@ step('the image')
 want = CFG['image']['sha256']
 image = a.image or old.get('image')
 if not image:
-    for c in ('~/d2r95032.pe', os.path.join(ROOT, '..', 'd2r95032.pe')):
+    for c in ('~/d2r91923.exe', os.path.join(ROOT, '..', 'd2r91923.exe')):
         if os.path.exists(os.path.expanduser(c)):
             image = os.path.expanduser(c)
             break
 if not image:
-    image = ask('path to the decoded image (d2r95032.pe; ask the project owner if you do not have it)')
+    image = ask('path to the decoded image (d2r91923.exe; ask the project owner if you do not have it)')
 image = os.path.abspath(os.path.expanduser(image))
 if not os.path.exists(image):
     fail('no file at %s' % image)

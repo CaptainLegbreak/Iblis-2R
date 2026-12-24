@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141072070",
+ "target": "Owner_141072070::sub_0000000141072070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::Function_14007FF80, Function_14007FF80::~Function_14007FF80, GetAllocator, Message_00000001411A0440::Message_00000001411A0440, Request_141072070::Request_141072070, Request_141072070::LateZero, Request_141072070::~Request_141072070, ??BRequest_141072070@@QEBAAEBUMessage_00000001411A0440@@XZ, Request_141072070::add_18, Request_141072070::set_2c, Request_141072070::set_30, Tag, Ids_141072070::begin, Ids_141072070::end, KeptCallback_141072070::KeptCallback_141072070, KeptCallback_141072070::KeptCallback_141072070, KeptCallback_141072070::~KeptCallback_141072070, KeptCallback_141072070::Get, Object_141072070::Object_141072070, Object_141072070::Object_141072070, Object_141072070::~Object_141072070, FunctionImpl_141072070::FunctionImpl_141072070, ?0UFunctionImpl_141072070"
+ ],
+ "functions_verified": [
+  "0x0000000141072070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "49eca58893dec77731a75e72aa14ab9f5cb0c00712c9438fe5111f18410bdb66",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:01:05",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:05:16"
+}

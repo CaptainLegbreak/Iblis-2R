@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 19:50:02",
+  "released": "2026-12-16 20:03:50",
+  "reason": "Bitreader216 vs214; oldshift lifetimes fixed, remaining image-relative mask addressing/min polarity/ANDmemory. No unknowninlinebody; see boundednotes.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_000000014075C540: ours is 216 bytes, the original is 214",
+  "best": true
+ }
+]

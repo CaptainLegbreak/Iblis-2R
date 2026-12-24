@@ -1,4 +1,4 @@
-"""svc.py VA ... : source for a Battle.net service registration (model 0x141271850) from the code"""
+"""svc.py VA ... : source for a Battle.net service registration (model 0x1411ECEB0) from the code"""
 import re,sys,subprocess
 sys.path.insert(0,'/home/claude/iblis-2r/tools')
 import os; os.chdir('/home/claude/iblis-2r')
@@ -8,7 +8,7 @@ exec(open('/home/claude/scripts/argcheck.py').read().split("if __name__=='__main
 def cstr(a):
     b=image_bytes(a) if 'image_bytes' in globals() else None
     return b
-M=open('queue/matched/141271850/candidate.cpp').read()
+M=open('queue/matched/1411ECEB0/candidate.cpp').read()
 def dis_(v):
     o=subprocess.run(['bash','/home/claude/scripts/k.sh',v],capture_output=True,text=True).stdout
     L=[]
@@ -26,7 +26,7 @@ def gen(v,strings):
     name=re.search(r'\[([0-9A-F]+)\]',L[i])[1]
     n=int(next(re.search(r'r8d, (0x[0-9a-f]+|\d+)',x)[1] for x in L[i:] if x.startswith('and r8d')),0)
     h=int(next(re.search(r', (0x[0-9a-f]+)',x)[1] for x in L[i:] if re.match(r'mov d\[r\w\w \- \w+\], 0x[0-9a-f]{5,}',x)),0)
-    calls=[k for k,x in enumerate(L) if x=='call 14005CDA0']
+    calls=[k for k,x in enumerate(L) if x=='call 14005CDB0']
     meth=[]
     for c in calls:
         ln=S_=None

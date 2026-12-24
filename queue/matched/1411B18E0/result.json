@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B18E0",
+ "target": "sub_00000001411B18E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, SubMessage_1411B18E0::SubMessage_1411B18E0"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001411B18E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b323cf69967a8b215305e8bef9e52a842b04d4df5b2d4218870ee2360b2c4ee5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:48:04",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:36:40",
+   "released": "2026-12-19 20:42:54",
+   "reason": "see NOTES.md",
+   "compiles": 7,
+   "distance": 1013,
+   "last_problem": "sub_00000001411B18E0: ours is 140 bytes, the original is 153",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

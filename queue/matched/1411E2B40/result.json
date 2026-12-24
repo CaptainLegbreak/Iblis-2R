@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411E2B40",
+ "target": "Message_1411E2B40::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Advance, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, NewString, DecodeFloat, ReadFloat"
+ ],
+ "functions_verified": [
+  "0x00000001411E2B40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2ad76564e157cb7a564151e44679e0915ea7da6943aff5e4ed23c6657bf9f922",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 11:23:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

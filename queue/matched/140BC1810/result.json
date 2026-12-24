@@ -1,23 +1,26 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140BC1810",
- "target": "sub_0000000140BC1810",
- "problems": [],
+ "target": "CommandGroup_140BC1320::sub_0000000140BC1810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Path_140BC1320::~Path_140BC1320, CommandEntry_140BC1320::CommandEntry_140BC1320, CommandEntry_140BC1320::~CommandEntry_140BC1320, ?0$0CB"
+ ],
  "functions_verified": [
   "0x0000000140BC1810"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "b5709346434e1b41849878f382a4f59dbfb1ccaa849311ddd2d08ba23cb13ad9",
+ "source_sha256": "749fe0d7bc7a8ad5aeb57ad92c85d7f1e53320fa46d3646b596a5c4bd057cb8f",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:31:17",
- "contributor": "claude-cloud9",
- "chat": "2r-d6o7",
+ "time": "2026-12-21 14:33:20",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:35:11"
+ "verified": "2026-12-21 23:19:27"
 }

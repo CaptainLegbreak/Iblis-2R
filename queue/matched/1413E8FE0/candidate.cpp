@@ -1,14 +1,34 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_1413E8FE0
+// Builds an object-identifier / algorithm-name pair of small-buffer strings.
+class String_00000001407529B0
 {
-    Object_1413E8FE0();
-    virtual ~Object_1413E8FE0();   // 0x00000001413E9040
+public:
+    String_00000001407529B0(const char* szText);
+    String_00000001407529B0* Assign(const char* szText, unsigned long long nLength);   // 0x0000000140752A90
+
+    char aBuffer[16];
+    unsigned long long nSize;
+    unsigned long long nCapacity;
 };
 
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_1413E8FE0::Object_1413E8FE0() {}
+struct sub_00000001413E8FE0_Pair
+{
+    String_00000001407529B0 tOid;     // 0x00
+    String_00000001407529B0 tName;    // 0x20
+};
 
-// 0x00000001413E8FE0 thunk vdtor:Object_1413E8FE0
+// std::string(const char*, size_t): empty, then assign.
+inline void String_Construct(String_00000001407529B0* pString, const char* szText, unsigned long long nLength)
+{
+    pString->nSize = 0;
+    pString->nCapacity = 15;
+    pString->aBuffer[0] = 0;
+    pString->Assign(szText, nLength);
+}
+
+// 0x00000001413E8FE0
+sub_00000001413E8FE0_Pair* sub_00000001413E8FE0(sub_00000001413E8FE0_Pair* pThis)
+{
+    String_Construct(&pThis->tOid, "2.5.29.28", 9);
+    String_Construct(&pThis->tName, "X509v3.CRLIssuingDistributionPoint", 34);
+    return pThis;
+}

@@ -1,64 +1,45 @@
-// Move assignment of an array: takes the other array's storage when that array owns it, else copies its elements.
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-struct Allocator_1402BDDE0;
-struct AllocatorVtbl_1402BDDE0
-{
-    void* pfnSlot0;
-    void* (*pfnAllocate)(Allocator_1402BDDE0* pThis, unsigned long long nSize, unsigned long long nAlign);
-};
-struct Allocator_1402BDDE0
-{
-    AllocatorVtbl_1402BDDE0* pVtbl;
-};
-struct Element_1402BDDE0
-{
-    unsigned short aWords[3];
-};
-struct Array_1402BDDE0
-{
-    Element_1402BDDE0* pData;                 // 0x00
-    unsigned long long nSize;   // 0x08
-    union
-    {
-        struct
-        {
-            unsigned long long nCapacity : 63; // 0x10
-            unsigned long long bNotOwned : 1;
-        };
-        unsigned long long nCapacityWord;
-    };
-};
-
+// Complete primaryOutSiege676 Act4Presets. EntireknownOutdoorGenerate switch104/105/106 bounds boththree-row sourcearrays before this call; not an assumed uncheckedindex contract.
+struct Level{char prefix[0x1F8];int id;};
+int sub_00000001402AC3D0(unsigned char,Level*,int,int,int); // 0x00000001402AC3D0
+// iblis: differs FullprimarySpawnOutdoorPreset+wholeknown501B prove moderndataset byte, actualLevel*, id,picked,offset. Oldvoid* context/Unit* declarations are same physical dataset andLevel-prefix views, not differentroles. Hardcodedflags15 andall5actualinputsretained; no calleeimplementation/clobberclaim.
+const int g_0000000141644E18[3]={812,817,823}; // 0x0000000141644E18
+const int g_0000000141644E28[3]={828,832,832}; // 0x0000000141644E28
 // 0x00000001402BDDE0
-void sub_00000001402BDDE0(Array_1402BDDE0* pThis, Array_1402BDDE0* pOther)
+void sub_00000001402BDDE0(unsigned char version,Level* pLevel)
 {
-    if (!pOther->bNotOwned)
+    if (pLevel->id == 106)
     {
-        pThis->pData = pOther->pData;
-        pThis->bNotOwned = 0;
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-        return;
+        sub_00000001402AC3D0(version,pLevel,0x32B,-1,0);
     }
-    pThis->nSize = 0;
-    struct WpFirst { Element_1402BDDE0* v; } pFirst_; pFirst_.v = pOther->pData; Element_1402BDDE0*& pFirst = pFirst_.v;
-    struct { Element_1402BDDE0* v; } pLastHeld; // non-original: a one-member struct decides the register
-    pLastHeld.v = pFirst + pOther->nSize;
-    unsigned long long nCount = pLastHeld.v - pFirst;
-    if (nCount > pThis->nCapacity || !pThis->bNotOwned)
+
+    int nFirst = g_0000000141644E18[pLevel->id - 104];
+    int nSecond = g_0000000141644E28[pLevel->id - 104];
+
+    sub_00000001402AC3D0(version,pLevel,nFirst,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 1,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 1,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 2,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 2,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 3,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 3,-1,0);
+
+    if (pLevel->id == 105)
     {
-        Allocator_1402BDDE0* pAllocator = (Allocator_1402BDDE0*)sub_0000000140BB4BD0();
-        void* (*pfnAllocate)(Allocator_1402BDDE0*, unsigned long long, unsigned long long) = pAllocator->pVtbl->pfnAllocate;
-        pThis->pData = (Element_1402BDDE0*)pfnAllocate(pAllocator, nCount * sizeof(Element_1402BDDE0), 0x10);
-        pThis->bNotOwned = 0;
-        pThis->nCapacity = nCount;
+        sub_00000001402AC3D0(version,pLevel,0x336,-1,0);
     }
-    Element_1402BDDE0* pDest = pThis->pData;
-    for (; pFirst != pLastHeld.v; ++pFirst, ++pDest)
-        *pDest = *pFirst;
-    pThis->nSize = nCount;
+
+    sub_00000001402AC3D0(version,pLevel,nFirst + 4,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 4,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 4,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nFirst + 4,-1,0);
+
+    sub_00000001402AC3D0(version,pLevel,nSecond,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 1,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 1,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 2,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 2,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 3,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 3,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 3,-1,0);
+    sub_00000001402AC3D0(version,pLevel,nSecond + 3,-1,0);
 }

@@ -1,64 +1,296 @@
 // iblis: fp:fast
-struct Target_140FA7000
+// Collects the points nearest to a position inside a radius, with their distances:
+// walks the grid cells the radius touches and looks each up in the hash of cells.
+#include <intrin.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+struct Vector3_1408C1670
 {
-    char pad00[0x10];                       // 0x00
-    int nType;                              // 0x10
-    char pad14[0x64 - 0x14];                // 0x14
-    float fValue;                           // 0x64
-    float fScale;                           // 0x68
+    float aValues[3];
 };
 
-struct Owner_140FA7000
+struct CellKey_140FA6C30
 {
-    char pad00[0x1C8];                      // 0x00
-    float fMaximum;                         // 0x1C8
-    char pad1CC[0x1D0 - 0x1CC];             // 0x1CC
-    float fCurrent;                         // 0x1D0
-    float fRatio;                           // 0x1D4
-    bool bHalf;                             // 0x1D8
-    char pad1D9[0x217 - 0x1D9];             // 0x1D9
-    bool bUpdating;                         // 0x217
-    char pad218[0x238 - 0x218];             // 0x218
-    Target_140FA7000* pTarget;              // 0x238
+    int x;                                  // 0x00
+    int y;                                  // 0x04
+    int z;                                  // 0x08
 };
 
-void SetRatio(Owner_140FA7000* pOwner, const float& fRatio);   // 0x0000000140FA31B0
-void Refresh(Owner_140FA7000* pOwner);   // 0x0000000140FA7D20
-
-// Refreshes the owner after its current value changed: fails when the value is past the maximum; otherwise (unless
-// already updating) passes on the new ratio when it changed, copies the value to the target for its type and updates.
-// 0x0000000140FA6800
-bool sub_0000000140FA6800(Owner_140FA7000* pOwner)
+__forceinline bool operator==(const CellKey_140FA6C30& a, const CellKey_140FA6C30& b)
 {
-    if (pOwner->fCurrent > pOwner->fMaximum)
-        return false;
-
-    const bool bWasUpdating = pOwner->bUpdating;
-    pOwner->bUpdating = true;
-    if (!bWasUpdating)
+    for (unsigned int i = 0; i < 3; ++i)
     {
-        float fRatio = pOwner->fMaximum > 0.0f ? pOwner->fCurrent / pOwner->fMaximum : 0.0f;
-        if (fRatio != pOwner->fRatio)
-            SetRatio(pOwner, fRatio);
+        if ((&a.x)[i] != (&b.x)[i])
+            return false;
     }
+    return true;
+}
 
-    if (Target_140FA7000* pTarget = pOwner->pTarget)
+struct CellSlot_140FA6C30
+{
+    CellKey_140FA6C30 tKey;                 // 0x00
+    int nCell;                              // 0x0C
+};
+
+struct Cell_140FA6C30
+{
+    const __m128* pPoints;                  // 0x00  the index of each point is its fourth component
+    unsigned int nPoints;                   // 0x08
+};
+
+struct PointGrid_140FA6C30
+{
+    char unk0x00[0x4];
+    float fInverseCellSize;                 // 0x04
+    float aMinimum[4];                      // 0x08
+    float aMaximum[4];                      // 0x18
+    char unk0x28[0x30];
+    const CellSlot_140FA6C30* pSlots;       // 0x58
+    unsigned int nSlots;                    // 0x60
+    unsigned int nPoints;                   // 0x64
+    const Cell_140FA6C30* pCells;           // 0x68
+
+    int FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const;
+};
+
+struct Found_140FA6800
+{
+    float fDistanceSq;                      // 0x00
+    int nPoint;                             // 0x04
+};
+struct Array_140775090
+{
+    void* pData;                            // 0x00
+    unsigned int nSize;                     // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    bool Resize(unsigned int nCount);
+};
+bool sub_0000000140775090(Array_140775090* pArray, unsigned int nCount);   // 0x0000000140775090
+
+__forceinline bool Reserve(Array_140775090* pArray, unsigned int nCount)
+{
+    unsigned int nNewCapacity;
+    if (pArray->nCapacity == 0)
+        nNewCapacity = nCount;
+    else
     {
-        switch (pTarget->nType)
-        {
-        case 1:
-        case 2:
-            pTarget->fValue = pOwner->fCurrent;
-            break;
-        case 3:
-        case 4:
-            pTarget->fScale = pOwner->fCurrent;
-            break;
-        default:
+        if (nCount <= pArray->nCapacity)
             return true;
+        if (nCount == 0)
+            nNewCapacity = nCount + 8;
+        else
+            nNewCapacity = nCount + 8 + (nCount >> 1);
+    }
+    return nNewCapacity >= nCount && sub_0000000140775090(pArray, nNewCapacity);
+}
+
+__forceinline bool Array_140775090::Resize(unsigned int nCount)
+{
+    if (nCount > nSize && !Reserve(this, nCount))
+        return false;
+    nSize = nCount;
+    return true;
+}
+
+__forceinline float Max(float a, float b) { return a < b ? b : a; }
+struct Nearest_140FA6800
+{
+    float fRadiusSq;                        // 0x00
+    char unk0x04[0x8];
+    unsigned int nWanted;                   // 0x0C
+    bool bCloser;                           // 0x10
+    char unk0x11[0x3];
+    float fFarthest;                        // 0x14
+    float fLimit;                           // 0x18
+    unsigned int nInLimit;                  // 0x1C
+    Array_140775090 tFound;                 // 0x20
+};
+void sub_0000000140FAE5F0(Nearest_140FA6800* pNearest);   // 0x0000000140FAE5F0
+
+__forceinline unsigned int FloatBits_140FA6C30(float f)
+{
+    return (unsigned int)_mm_cvtsi128_si32(_mm_castps_si128(_mm_set_ss(f)));
+}
+
+namespace {
+// 0x0000000140776F10
+__declspec(noinline) bool sub_0000000140776F10(float fValue)
+{
+    if (FloatBits_140FA6C30(fValue) == 0x7F800000)
+        return false;
+    if (FloatBits_140FA6C30(fValue) == 0xFF800000)
+        return false;
+    if ((FloatBits_140FA6C30(fValue) & 0x7FFFFFFF) > 0x7F800000)
+        return false;
+    return true;
+}
+
+// 0x00000001408C1670
+__declspec(noinline) bool sub_00000001408C1670(const Vector3_1408C1670* pVector)
+{
+    unsigned int aMask[3];
+    aMask[0] = (unsigned int)!sub_0000000140776F10(pVector->aValues[0]) - 1;
+    aMask[1] = (unsigned int)!sub_0000000140776F10(pVector->aValues[1]) - 1;
+    aMask[2] = (unsigned int)!sub_0000000140776F10(pVector->aValues[2]) - 1;
+    for (unsigned int i = 0; i < 3; ++i)
+    {
+        if (!aMask[i])
+            return false;
+    }
+    return true;
+}
+}
+
+__forceinline bool IsFinite_140FA6C30(float f)
+{
+    if (FloatBits_140FA6C30(f) == 0x7F800000)
+        return false;
+    if (FloatBits_140FA6C30(f) == 0xFF800000)
+        return false;
+    if ((FloatBits_140FA6C30(f) & 0x7FFFFFFF) > 0x7F800000)
+        return false;
+    return true;
+}
+
+__forceinline __m128 Mask3_140FA6C30()
+{
+    static const union { unsigned int a[4]; __m128 v; } s_tMask = { { 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0 } };
+    return s_tMask.v;
+}
+
+__forceinline __m128 Mask1_140FA6C30()
+{
+    static const union { unsigned int a[4]; __m128 v; } s_tMask = { { 0xFFFFFFFF, 0, 0, 0 } };
+    return s_tMask.v;
+}
+
+__forceinline __m128 Load3_140FA6C30(const Vector3_1408C1670* p)
+{
+    return _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)p), _mm_and_ps(_mm_load_ss(&p->aValues[2]), Mask1_140FA6C30()));
+}
+
+__forceinline unsigned int Hash_140FA6C30(CellKey_140FA6C30 tKey)
+{
+    return ((unsigned int)tKey.y * 0x12740A5u) ^ ((unsigned int)tKey.z * 0x4F9FFB7u) ^ ((unsigned int)tKey.x * 0x466F45Du);
+}
+
+__forceinline int PointGrid_140FA6C30::FindCell(const CellKey_140FA6C30& tKey, unsigned int nMask) const
+{
+    unsigned int nHash = Hash_140FA6C30(tKey);
+    nHash &= nMask;
+    unsigned int nStep = 0;
+    const CellSlot_140FA6C30* pSlot = &pSlots[nHash];
+    while (!(pSlot->tKey == tKey))
+    {
+        if (pSlot->nCell < 0)
+            return -1;
+        ++nStep;
+        nHash += nStep;
+        nHash &= nMask;
+        pSlot = &pSlots[nHash];
+    }
+    return pSlot->nCell;
+}
+
+struct CellCorner_140FA6800
+{
+    int x;
+    int y;
+    int z;
+    int w;
+};
+
+struct Float4
+{
+    __m128 m;
+
+    __forceinline Float4(__m128 v) : m(v) {}
+    __forceinline explicit Float4(float f) : m(_mm_set1_ps(f)) {}
+    __forceinline Float4 Min(const Float4& v) const { return Float4(_mm_min_ps(m, v.m)); }
+    __forceinline Float4 Max(const Float4& v) const { return Float4(_mm_max_ps(m, v.m)); }
+};
+__forceinline Float4 operator+(const Float4& a, const Float4& b) { return Float4(_mm_add_ps(a.m, b.m)); }
+__forceinline Float4 operator-(const Float4& a, const Float4& b) { return Float4(_mm_sub_ps(a.m, b.m)); }
+__forceinline Float4 operator*(const Float4& a, const Float4& b) { return Float4(_mm_mul_ps(a.m, b.m)); }
+__forceinline Float4 LoadFloat4(const float* p) { return Float4(_mm_loadu_ps(p)); }
+struct Int4
+{
+    __m128i m;
+
+    __forceinline Int4(__m128i v) : m(v) {}
+};
+__forceinline Int4 FloorToInt(const Float4& v)
+{
+    const __m128i n = _mm_cvttps_epi32(v.m);
+    return Int4(_mm_add_epi32(_mm_castps_si128(_mm_cmplt_ps(v.m, _mm_cvtepi32_ps(n))), n));
+}
+__forceinline void Store(CellCorner_140FA6800* p, const Int4& n) { _mm_storeu_ps((float*)p, _mm_castsi128_ps(n.m)); }
+__forceinline Float4 Clamp(const PointGrid_140FA6C30* pGrid, const Float4& v) { return v.Max(LoadFloat4(pGrid->aMinimum)).Min(LoadFloat4(pGrid->aMaximum)); }
+
+// Collects the points nearest to a position inside a radius, with their distances.
+// 0x0000000140FA6800
+void sub_0000000140FA6800(const PointGrid_140FA6C30* pGrid, const Vector3_1408C1670* pPosition, float fRadius, Nearest_140FA6800* pNearest)
+{
+    if (pGrid->nPoints != 0 && sub_00000001408C1670(pPosition) && IsFinite_140FA6C30(fRadius) && fRadius != 0.0f)
+    {
+        const float fScale = pGrid->fInverseCellSize;
+        const unsigned int nMask = pGrid->nSlots - 1;
+        const Float4 vPosition(Load3_140FA6C30(pPosition));
+        const Float4 vCell = Float4(_mm_load1_ps(&pGrid->fInverseCellSize)) * vPosition;
+        const Float4 vRadius(fScale * fRadius);
+        CellKey_140FA6C30 tKey;
+        CellCorner_140FA6800 tLow;
+        CellCorner_140FA6800 tHigh;
+        const Float4 vLow = Clamp(pGrid, vCell - vRadius);
+        const Float4 vHigh = Clamp(pGrid, vRadius + vCell);
+        Store(&tLow, FloorToInt(vLow));
+        Store(&tHigh, FloorToInt(vHigh));
+        for (tKey.z = tLow.z; tKey.z <= tHigh.z && tKey.z >= tLow.z; ++tKey.z)
+        {
+            for (tKey.y = tLow.y; tKey.y <= tHigh.y && tKey.y >= tLow.y; ++tKey.y)
+            {
+                for (tKey.x = tLow.x; tKey.x <= tHigh.x && tKey.x >= tLow.x; ++tKey.x)
+                {
+                    int nCell = pGrid->FindCell(tKey, nMask);
+                    if (nCell < 0)
+                        continue;
+                    const Cell_140FA6C30& tCell = pGrid->pCells[(unsigned int)nCell];
+                    const __m128* pPoint = tCell.pPoints;
+                    const unsigned int nPoints = tCell.nPoints;
+                    unsigned int nFound = pNearest->tFound.nSize;
+                    if (!pNearest->tFound.Resize(nFound + nPoints))
+                        continue;
+                    const __m128 vRadiusSq = _mm_load_ss(&pNearest->fRadiusSq);
+                    for (unsigned int i = 0; i < nPoints; ++i, ++pPoint)
+                    {
+                        __m128 v = _mm_sub_ps(_mm_and_ps(Mask3_140FA6C30(), *pPoint), vPosition.m);
+                        v = _mm_mul_ps(v, v);
+                        const __m128 vDistance = _mm_add_ss(_mm_add_ss(v, _mm_shuffle_ps(v, v, 0x55)), _mm_movehl_ps(v, v));
+                        if (_mm_ucomige_ss(vRadiusSq, vDistance))
+                        {
+                            Found_140FA6800& tFound = ((Found_140FA6800*)pNearest->tFound.pData)[nFound++];
+                            _mm_store_ss(&tFound.fDistanceSq, vDistance);
+                            tFound.nPoint = ((const int*)pPoint)[3];
+                            if (_mm_cvtss_f32(vDistance) < pNearest->fLimit)
+                            {
+                                ++pNearest->nInLimit;
+                                if (pNearest->fFarthest < tFound.fDistanceSq)
+                                    pNearest->fFarthest = tFound.fDistanceSq;
+                                if (pNearest->nInLimit == pNearest->nWanted)
+                                {
+                                    pNearest->bCloser = true;
+                                    pNearest->nInLimit = 0;
+                                    pNearest->fLimit = pNearest->fFarthest * 0.75f;
+                                }
+                            }
+                        }
+                    }
+                    pNearest->tFound.Resize(nFound);
+                }
+            }
         }
     }
-    Refresh(pOwner);
-    pOwner->bUpdating = bWasUpdating;
-    return true;
+    sub_0000000140FAE5F0(pNearest);
 }

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 06:23:32",
+  "released": "2026-12-17 06:28:42",
+  "reason": "168 vs 171: logic right; original loads local x inside each branch and adds parent x/y as add ecx,r8d / add edx,eax; point type, accessors and orderings tried",
+  "compiles": 15,
+  "distance": 1001,
+  "last_problem": "sub_00000001405FDF10: ours is 168 bytes, the original is 171",
+  "best": true
+ }
+]

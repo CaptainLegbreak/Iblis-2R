@@ -71,27 +71,27 @@ class NotificationReceivedNotification : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  NotificationReceivedNotification* New() const;   // 0x00000001412B6B20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412B6EB0
+  NotificationReceivedNotification* New() const;   // 0x0000000141231FD0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141232360
   void CopyFrom(const NotificationReceivedNotification& from);
   void MergeFrom(const NotificationReceivedNotification& from);
   void Clear();   // 0x00000001411C45E0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001412B6E00
+  int ByteSize() const;   // 0x00000001412322B0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412B6B90
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141232040
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A96630
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412B6D80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A1C900
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141232230
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412B6FF0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412324A0
 
   // nested types ----------------------------------------------------
 
@@ -122,7 +122,7 @@ class NotificationReceivedNotification : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv2_2fnotification_5flistener_2eproto();
 
   void InitAsDefaultInstance();
-  static NotificationReceivedNotification* default_instance_;   // 0x0000000141E104F8
+  static NotificationReceivedNotification* default_instance_;   // 0x0000000141D212D0
 };
 // ===================================================================
 

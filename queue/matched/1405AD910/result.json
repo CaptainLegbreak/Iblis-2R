@@ -1,53 +1,40 @@
 {
  "status": "MATCHED",
  "va": "0x00000001405AD910",
- "target": "Registry_1405AD910::Assure",
+ "target": "Holder_1405AD910::~Holder_1405AD910",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Vector_1405AD910::ZeroV, Vector_1405AD910::Zero, SparseSet_1405AD910::SparseSet_1405AD910, Pool_1405AD910::Pool_1405AD910, Allocate_1405AD910, StorageVtable_1405AD910::StorageVtable_1405AD910, PolyStorage_1405AD910::GetVtable, PolyStorage_1405AD910::PolyStorage_1405AD910, PolyStorage_1405AD910::~PolyStorage_1405AD910, PolyStorage_1405AD910::operator=, PoolData_1405AD910::Reset, PoolVector_1401B15C0::size"
+  "bodies not compared (no marker and not used by the target): Array_1405AD910::~Array_1405AD910, SharedPtr_1405AD910::~SharedPtr_1405AD910, OwnedPtr_1405AD910::~OwnedPtr_1405AD910, State_1405AD910::~State_1405AD910"
  ],
  "functions_verified": [
   "0x00000001405AD910"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0x148",
-  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
-  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
- ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "267055cd8e7a3bbd6e445ceb803ac2175ee2d026e5cbbffdc2a7f761c2b2eeb5",
+ "source_sha256": "e1cd22c6a40d43694557cfb2c70afc58009a14cb8fb29fe5d89502669fc4b34d",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-21 16:58:23",
+ "time": "2026-12-22 12:29:58",
  "contributor": "claude",
- "chat": "2r-9zy1",
+ "chat": "2r-m2zg",
  "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-22 02:39:35",
- "reworks": [
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:07:23Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:12:48Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 11:24:26",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:31:30"
 }

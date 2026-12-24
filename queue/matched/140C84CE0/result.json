@@ -3,23 +3,43 @@
  "va": "0x0000000140C84CE0",
  "target": "sub_0000000140C84CE0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): SetFirst, SetSecond, SetTimestamp"
+  "bodies not compared (no marker and not used by the target): KeyBindingPanel_0000000140C84CE0::KeyBindingPanel_0000000140C84CE0, KeyBindingPanel_0000000140C84CE0::~KeyBindingPanel_0000000140C84CE0"
  ],
  "functions_verified": [
-  "0x0000000140C84CE0"
+  "0x0000000140C84CE0",
+  "0x0000000141547B50"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (624 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
+ ],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "3c594ccfd8490c966696e9f4dd1ea8d81171c7581b294e6c339dfe4b8a31bee2",
+ "source_sha256": "a77053bdc3e65c14e987ef287de01fcf64ce61f1f753e6d1aed4e35a25198521",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-17 06:51:48",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "opt": null,
+ "time": "2026-12-21 20:29:50",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

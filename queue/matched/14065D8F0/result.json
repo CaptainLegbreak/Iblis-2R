@@ -2,57 +2,18 @@
  "status": "MATCHED",
  "va": "0x000000014065D8F0",
  "target": "sub_000000014065D8F0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014065D8F0"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "f4356f65985752cbec658a66df77f8177e07ed11de22bfb52c478732fc640b8d",
+ "source_sha256": "efec1c5dc465e03ac07cac65e2d53a91eb6c8dd63d23ce3a1ee5be330f29af7d",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 23:32:35",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-11 14:21:42",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-12 23:25:57",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:32:42",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:14:39Z",
-   "verifier": "claude",
-   "what": [
-    "allocator classes (D2R/Allocator.h)"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:18:51Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-11 18:30:20"
 }

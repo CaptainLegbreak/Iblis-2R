@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 11:45:23Z",
+  "reason": "inlines a thread-safe function-local registry static (guard g_0000000141EA9140) whose non-inlined getter 0x1405A66C0 is also called; 3 open callees"
+ }
+]

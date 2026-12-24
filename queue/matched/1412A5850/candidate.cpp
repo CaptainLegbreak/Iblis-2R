@@ -1,55 +1,46 @@
-#include <cstring>
+#include <locale>
 
-struct ProtoString_1413B9650;
-// file-local: the link knew that no pointer reaches it
-static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-struct String_140035890;
-namespace google { namespace protobuf { namespace internal {
-const String_140035890& GetEmptyString();   // 0x0000000140713320
-} } }
-#ifndef EXTENSIONS_DEFINED
-#define EXTENSIONS_DEFINED
-// google::protobuf::internal::ExtensionSet: an empty tree whose links point at itself.
-struct ExtensionSet_ProtoMerge
+// std::codecvt<wchar_t, char, mbstate_t> as the toolset lays it out, under a name of its own: the library's is a full specialisation,
+// whose member can't be instantiated here by itself.
+struct WideConverter_1412A5850 : std::codecvt_base
 {
-    void* pRoot;                            // 0x00
-    void* pFirst;                           // 0x08
-    void* pLast;                            // 0x10
-    bool bRed;                              // 0x18
-    char unk0x19[7];
-    void* nSize;                            // 0x20
+    _Cvtvec _Cvt;                           // 0x10
 
-    __forceinline ExtensionSet_ProtoMerge()
-    {
-        pRoot = nullptr;
-        pFirst = this;
-        pLast = this;
-        bRed = false;
-        nSize = nullptr;
-    }
-};
-#endif
-struct Object_1412A5850
-{
-    virtual void* sub_00000001412A58B0(unsigned int nFlags);   // 0x00000001412A58B0
-    ExtensionSet_ProtoMerge tExtensions;                // 0x08
-    void* p30;                                // 0x30
-    unsigned int nHasBits;                           // 0x38
-    int nCachedSize;                        // 0x3C
-    void* p40;                                // 0x40
-    void* p48;                                // 0x48
-
-    Object_1412A5850();
+    result Decode(mbstate_t&, const char* _First1, const char* _Last1, const char*& _Mid1, wchar_t* _First2, wchar_t* _Last2, wchar_t*& _Mid2) const;
 };
 
-// A message's constructor: its members cleared, its strings at the shared empty string.
+// std::codecvt<wchar_t, char, mbstate_t>::do_in.
 // 0x00000001412A5850
-Object_1412A5850::Object_1412A5850()
+std::codecvt_base::result WideConverter_1412A5850::Decode(mbstate_t&, const char* _First1, const char* _Last1, const char*& _Mid1, wchar_t* _First2, wchar_t* _Last2, wchar_t*& _Mid2) const
 {
-    p30 = 0;
-    ::google::protobuf::internal::GetEmptyString();
-    nCachedSize = 0;
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    p40 = g_0000000141DEAF58;
-    p48 = 0;
+    mbstate_t _Mystate{};
+    _Mid1 = _First1;
+    _Mid2 = _First2;
+    for (;;)
+    {
+        if (_Mid1 == _Last1)
+            return ok;
+
+        if (_Mid2 == _Last2)
+            return partial;
+
+        int _Bytes = _Mbrtowc(_Mid2, _Mid1, static_cast<size_t>(_Last1 - _Mid1), &_Mystate, &_Cvt);
+        switch (_Bytes)
+        {
+        case -2: // partial conversion
+            return partial;
+
+        case -1: // failed conversion
+            return error;
+
+        case 0: // converted NULL character
+            _Bytes = 1;
+            // [[fallthrough]];
+
+        default: // converted some other character
+            _Mid1 += _Bytes;
+            ++_Mid2;
+            break;
+        }
+    }
 }

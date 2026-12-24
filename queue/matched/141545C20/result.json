@@ -1,24 +1,19 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141545C20",
- "target": "Quat_141545C20::operator*",
+ "target": "sub_0000000141545C20",
  "problems": [],
  "functions_verified": [
   "0x0000000141545C20"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "homeslot": [],
- "imports": {},
- "source_sha256": "fd9f89373578bf6f5ddb55401bdcabd7935f6ee2725d0a4adc1ffb3e289d048e",
+ "source_sha256": "0ce4c12e2a52ed4a667ae23f0230f881fc22d46d1f710641748be9e0afdef2ee",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-21 22:48:58",
+ "time": "2026-12-11 14:27:59",
  "contributor": "claude",
- "chat": "2r-uct3",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:38:56"
+ "verified": "2026-12-13 01:37:25"
 }

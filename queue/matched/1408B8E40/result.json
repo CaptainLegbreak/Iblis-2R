@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B8E40",
+ "target": "Object_1408B8E40::sub_00000001408B8E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_1408B8E40::IsSet"
+ ],
+ "functions_verified": [
+  "0x00000001408B8E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9b5875814ae1facf115ce000c938256a09e5cf68cc7407de8ea8104ebe01ee39",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:36:11",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:36:43"
+}

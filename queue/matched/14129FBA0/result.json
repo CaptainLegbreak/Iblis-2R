@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014129FBA0",
+ "target": "Var_14129FBA0::Var_14129FBA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Bound_14129FBA0::Bound_14129FBA0, Bound_14129FBA0::Get, Bound_14129FBA0::~Bound_14129FBA0, Text_14129FBA0::Text_14129FBA0, Text_14129FBA0::~Text_14129FBA0"
+ ],
+ "functions_verified": [
+  "0x000000014129FBA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "19e1bdbcb844264771ccab9bd72785150ed5ad88fd596b5933984518a72692fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:43:59",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

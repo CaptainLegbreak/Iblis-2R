@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "UNITSND_PlayEventSound: ours is 1711 bytes, the original is 1743 without the dropped stack arguments: not tried, sub_000000014024CFD0 has 4 entries bodies not c",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: UNITSND_PlayEventSound: ours is 1711 bytes, the original is 1743 without the dropped stack arguments: not tried, sub_000000014024CFD0 has 4 entries bodies not c"
+ }
+]

@@ -22,7 +22,7 @@ has 6) still matches as it is.
 Tail calls (a `jmp rel32` whose relocation leaves the function for the callee) are handled the same way, for the
 register arguments of build/ltcg_dropped_args.json alone: never the proved-args file or the partial pass, never a stack
 argument, never a jump inside the function. Their records carry "tail": true and the label says "tail call".
-tools/ltcg_tailtest.py checks this (0x14007A650 EQUAL; a real argument before the tail call must fail).
+tools/ltcg_tailtest.py checks this (0x14006F640 EQUAL; a real argument before the tail call must fail).
 
 One more shape is undone for those calls: our compiler zeroes the dropped argument's register and then builds other
 arguments' constants from it (`xor r8d, r8d` then `lea edx, [r8 + 5]`), where the image, with no zero to build on,
@@ -741,7 +741,7 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
                 nd -= ins.size - 2      # a forward target comes closer by the bytes this branch loses
             o = slot_at[old_slot[old]] - fsym['value']
             if want is not None and want[o:o + len(b0) - 4] == b0[:-4]:
-                continue        # the image kept this one long (0x140254C70), as the compiler does near the limit
+                continue        # the image kept this one long (0x14020EE30), as the compiler does near the limit
             if _reaches(nd):
                 short.add(old)
                 changed = True
@@ -755,7 +755,7 @@ def strip(obj, fsym, marker_for, drops, hoisted=False):
             nd = map_new(ins.operands[0].imm) - (slot_at[old_slot[old]] + 2)
             o = slot_at[old_slot[old]] - fsym['value']
             # the padding of a loop this branch passes can only be seen in the image once the branch has its long form
-            # (0x14044EB20): where the image has that form here, with every byte before it equal, it is used
+            # (0x140403510): where the image has that form here, with every byte before it equal, it is used
             b0 = ins.bytes[0]
             grown = want is not None and old not in short and is_short(ins) and _reaches(nd) and not _reaches(nd + 15) \
                 and want[o:o + (1 if b0 == 0xEB else 2)] == (b'\xe9' if b0 == 0xEB else bytes([0x0F, b0 + 0x10]))

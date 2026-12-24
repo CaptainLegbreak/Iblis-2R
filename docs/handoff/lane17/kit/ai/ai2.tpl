@@ -12,16 +12,16 @@ struct IAllocator_415AEB00
 {
     IAllocatorVtbl_85FD60* pVtbl;
 };
-struct HeapInit_1407D0100;
-HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
-extern IAllocator_415AEB00 g_0000000141D0B100;   // 0x0000000141D0B100
+struct HeapInit_14075F1C0;
+HeapInit_14075F1C0* sub_000000014075F1C0();   // 0x000000014075F1C0
+extern IAllocator_415AEB00 g_0000000141C1BEE0;   // 0x0000000141C1BEE0
 struct D2UnitStrc;
 struct D2GameStrc
 {
     char p00[0x106];
     unsigned char nItemsTxtVersion;         // 0x106
 };
-struct sub_0000000140069E80_Object
+struct sub_0000000140064930_Object
 {
     virtual void Destroy(int nFlags);
 };
@@ -30,66 +30,66 @@ union Tagged14005F1C0
     unsigned char bHeap : 1;
     unsigned long long nValue;
 
-    sub_0000000140069E80_Object* Get()
+    sub_0000000140064930_Object* Get()
     {
-        return bHeap ? (sub_0000000140069E80_Object*)(nValue & ~1ull) : (sub_0000000140069E80_Object*)this;
+        return bHeap ? (sub_0000000140064930_Object*)(nValue & ~1ull) : (sub_0000000140064930_Object*)this;
     }
 };
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0
-unsigned long long* sub_000000014008F8C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014008F8C0
-extern void* g_0000000141733E20[];   // 0x0000000141733E20
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
+unsigned long long* sub_000000014007FF80(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014007FF80
+extern void* g_0000000141647440[];   // 0x0000000141647440
 
 typedef bool (*AiCondition)(D2UnitStrc* pUnit, int nState);
-bool sub_0000000140441490(D2UnitStrc* pUnit, int nState);   // 0x0000000140441490
+bool sub_00000001403F5E10(D2UnitStrc* pUnit, int nState);   // 0x00000001403F5E10
 // iblis: differs the caller passes the state too, since the function is also stored as a condition that takes both
 
 // A callable kept in place or on the heap; the value 1 means empty.
-struct Function_140442900
+struct Function_1403F72B0
 {
     Tagged14005F1C0 tSlot;                  // 0x00
     AiCondition pfCapture;                  // 0x08
     char ab10[0x18];                        // 0x10
 
-    __forceinline Function_140442900(AiCondition pfCondition)
+    __forceinline Function_1403F72B0(AiCondition pfCondition)
     {
         pfCapture = pfCondition;
-        tSlot.nValue = reinterpret_cast<unsigned long long>(g_0000000141733E20);
+        tSlot.nValue = reinterpret_cast<unsigned long long>(g_0000000141647440);
     }
-    __forceinline Function_140442900(Function_140442900&& tOther)
+    __forceinline Function_1403F72B0(Function_1403F72B0&& tOther)
     {
         tSlot.nValue = 1;
-        sub_000000014008F8C0(&tSlot.nValue, &tOther.tSlot.nValue);
+        sub_000000014007FF80(&tSlot.nValue, &tOther.tSlot.nValue);
     }
-    __forceinline ~Function_140442900()
+    __forceinline ~Function_1403F72B0()
     {
-        if (sub_0000000140069E80_Object* pHeld = tSlot.Get())
+        if (sub_0000000140064930_Object* pHeld = tSlot.Get())
         {
             pHeld->Destroy(0);
-            sub_000000014005F1C0(&tSlot);
+            sub_000000014005EF70(&tSlot);
         }
     }
 };
-struct Entry_140442900
+struct Entry_1403F72B0
 {
     int nKey;                               // 0x00
     int unk04;                              // 0x04
-    Function_140442900 tFunction;           // 0x08
+    Function_1403F72B0 tFunction;           // 0x08
 
-    __forceinline Entry_140442900(int nState, Function_140442900&& tOther) : nKey(nState), tFunction(static_cast<Function_140442900&&>(tOther)) {}
+    __forceinline Entry_1403F72B0(int nState, Function_1403F72B0&& tOther) : nKey(nState), tFunction(static_cast<Function_1403F72B0&&>(tOther)) {}
 };
-struct Vector_0000000140442900
+struct Vector_00000001403F72B0
 {
-    Entry_140442900* pData;                 // 0x00
+    Entry_1403F72B0* pData;                 // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
-    void Reserve(unsigned long long nRequired);   // 0x0000000140442900
-    __forceinline void Add(int nState, Function_140442900&& tFunction)
+    void Reserve(unsigned long long nRequired);   // 0x00000001403F72B0
+    __forceinline void Add(int nState, Function_1403F72B0&& tFunction)
     {
         if (nSize == nCapacity)
             Reserve(nCapacity + 1);
-        new (pData + nSize) Entry_140442900(nState, static_cast<Function_140442900&&>(tFunction));
+        new (pData + nSize) Entry_1403F72B0(nState, static_cast<Function_1403F72B0&&>(tFunction));
         ++nSize;
     }
 };
@@ -107,7 +107,7 @@ struct D2AiControlStrc
     int n10;                                // 0x10
     int nMode;                              // 0x14
     bool bReady;                            // 0x18
-    Vector_0000000140442900 tWaiting;       // 0x20
+    Vector_00000001403F72B0 tWaiting;       // 0x20
     char p38[0xC];
     int nArgs[3];                           // 0x44
     AiCommand* pCommands;                   // 0x50
@@ -125,11 +125,11 @@ struct D2UnitStrc
     char p008[8];
     D2MonsterDataStrc* pMonsterData;        // 0x010
 };
-struct Record_14006CAE0;
-struct Linked_14006CB50;
+struct Record_1400670E0;
+struct Linked_140067150;
 struct Style_140377340;
-Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
-Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex);   // 0x000000014006CB50
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
+Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
 void* sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
 // iblis: differs the same object under the type this unit uses
 struct D2AiTickParamStrc
@@ -139,8 +139,8 @@ struct D2AiTickParamStrc
     void* p10;                              // 0x10
     void* p18;                              // 0x18
     void* p20;                              // 0x20
-    Record_14006CAE0* pMonStats;            // 0x28
-    Linked_14006CB50* pMonStats2;           // 0x30
+    Record_1400670E0* pMonStats;            // 0x28
+    Linked_140067150* pMonStats2;           // 0x30
     void* pStyle;                           // 0x38
 };
 struct Row
@@ -150,15 +150,15 @@ struct Row
     AiFunction pfThink;                     // 0x10
     AiFunction pfResume;                    // 0x18
 };
-Row* sub_00000001404413D0(D2UnitStrc* pUnit, int nState);   // 0x00000001404413D0
+Row* sub_00000001403F5D50(D2UnitStrc* pUnit, int nState);   // 0x00000001403F5D50
 // iblis: differs the same object under the type this unit uses
-void sub_0000000140441110(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTickParam);   // 0x0000000140441110
+void sub_00000001403F5A90(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTickParam);   // 0x00000001403F5A90
 struct AiModeStart
 {
     void* p00;                              // 0x00
     void (*pfStart)(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pTickParam, AiFunction pfNext);   // 0x08
 };
-extern AiModeStart g_0000000141D2ACB0[2];   // 0x0000000141D2ACB0
+extern AiModeStart g_0000000141C3A730[2];   // 0x0000000141C3A730
 struct D2DataTablesStrc
 {
     char p000[0xF98];
@@ -169,7 +169,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -203,8 +203,8 @@ __forceinline void FreeCurrentCommand(D2UnitStrc* pUnit)
         pAiControl->pLastCommand = nullptr;
         pAiControl->pCommands = nullptr;
     }
-    sub_00000001407D0100();
-    g_0000000141D0B100.pVtbl->Free(&g_0000000141D0B100, pCommand);
+    sub_000000014075F1C0();
+    g_0000000141C1BEE0.pVtbl->Free(&g_0000000141C1BEE0, pCommand);
 }
 __forceinline void FreeAllCommands(D2UnitStrc* pUnit)
 {
@@ -226,13 +226,13 @@ __forceinline AiModeStart* GetModeStart(int nMode)
     if (nMode < 0 |\
 | nMode >= 2)
         return nullptr;
-    return &g_0000000141D2ACB0[nMode];
+    return &g_0000000141C3A730[nMode];
 }
 
 // Puts a monster under the AI for a state: starts it with what the AI needs to know, and keeps the function that thinks
 // for it. A state that can't be entered yet waits in the control's list.
-// 0x0000000140441530
-void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nState)
+// 0x00000001403F5EB0
+void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nState)
 {
     if (!pGame)
         return;
@@ -241,12 +241,12 @@ void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
 | nState >= 18 |\
 | pUnit->dwUnitType != 1)
         return;
-    if (!sub_0000000140441490(pUnit, nState) |\
+    if (!sub_00000001403F5E10(pUnit, nState) |\
 | (pAiControl->tWaiting.nSize > 0 && !pAiControl->bReady))
     {
-        Function_140442900 tFunction(sub_0000000140441490);
+        Function_1403F72B0 tFunction(sub_00000001403F5E10);
         if (pUnit->dwUnitType == 1)
-            pAiControl->tWaiting.Add(nState, static_cast<Function_140442900&&>(tFunction));
+            pAiControl->tWaiting.Add(nState, static_cast<Function_1403F72B0&&>(tFunction));
         return;
     }
     const int nClassId = pUnit->dwClassId;
@@ -255,7 +255,7 @@ void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
     pAiControl->n10 = -1;
     if (pAiControl->pfThink)
     {
-        const Row* pOldRow = sub_00000001404413D0(pUnit, pAiControl->nState);
+        const Row* pOldRow = sub_00000001403F5D50(pUnit, pAiControl->nState);
         if (pAiControl->pfThink == pOldRow->pfThink && pOldRow->pfResume)
         {
             pAiControl->nState = nState;
@@ -266,7 +266,7 @@ void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
     }
     memset(pAiControl->nArgs, 0, sizeof(pAiControl->nArgs));
     FreeAllCommands(pUnit);
-    const Row* pRow = sub_00000001404413D0(pUnit, nState);
+    const Row* pRow = sub_00000001403F5D50(pUnit, nState);
     if (!pRow)
         return;
     if (pRow->pfStart)
@@ -274,8 +274,8 @@ void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
         D2AiTickParamStrc tTickParam = {};
         tTickParam.pAiControl = pAiControl;
         tTickParam.pStyle = sub_0000000140377340(pGame, pUnit);
-        tTickParam.pMonStats = sub_000000014006CAE0(pGame->nItemsTxtVersion, nClassId);
-        tTickParam.pMonStats2 = sub_000000014006CB50(pGame->nItemsTxtVersion, nClassId);
+        tTickParam.pMonStats = sub_00000001400670E0(pGame->nItemsTxtVersion, nClassId);
+        tTickParam.pMonStats2 = sub_0000000140067150(pGame->nItemsTxtVersion, nClassId);
         if (!tTickParam.pMonStats |\
 | !tTickParam.pMonStats2)
             return;
@@ -288,7 +288,7 @@ void sub_0000000140441530(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
     }
     AiFunction pfThink = pRow->pfThink;
     if (!pfThink)
-        pfThink = sub_0000000140441110;
+        pfThink = sub_00000001403F5A90;
     pAiControl->nState = nState;
     pAiControl->n10 = 1;
     pAiControl->pfThink = pfThink;

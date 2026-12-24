@@ -28,14 +28,14 @@ F('1404A4C40','AITHINK: keeps its aura up, casts at its feet when the way to the
     const int nY = CLIENTS_GetUnitY(pTarget);
     if (pMonStatsTxt->nSkill[1] >= 0)
     {
-        Record_1401B7560* pRecord = sub_000000014006CD90(pGame->nVersion, pMonStatsTxt->nSkill[1]);
-        if (pRecord && pRecord->nAuraState >= 0 && !sub_000000014029D380(pUnit, pRecord->nAuraState))
+        Record_1401B7560* pRecord = sub_0000000140067390(pGame->nVersion, pMonStatsTxt->nSkill[1]);
+        if (pRecord && pRecord->nAuraState >= 0 && !sub_0000000140255660(pUnit, pRecord->nAuraState))
         {
             '''+US(0,1,'nullptr',0)+'''
             return;
         }
     }
-    if (sub_0000000140282EB0((Unit*)pUnit, (Unit*)pTarget, 6))
+    if (sub_000000014023BF10((Unit*)pUnit, (Unit*)pTarget, 6))
     {
         '''+US(0,2,'nullptr',1)+'''
         return;
@@ -62,7 +62,7 @@ F('1404A4C40','AITHINK: keeps its aura up, casts at its feet when the way to the
         }
         if (nDistance > 10)
         {
-            sub_000000014042D620(pGame, pUnit, pTarget, 2, 6, 9);
+            sub_00000001403D5850(pGame, pUnit, pTarget, 2, 6, 9);
             return;
         }
         IDLE(pMonStatsTxt->nAIdel[nDifficulty]);
@@ -84,8 +84,8 @@ F('1404A4C40','AITHINK: keeps its aura up, casts at its feet when the way to the
         return;
     }
     IDLE(pMonStatsTxt->nAIdel[nDifficulty]);
-''',extra=SKA[:SKA.index('inline int MONSTERS_GetComponent')]+'int sub_0000000140282EB0(Unit* pUnit, Unit* pTarget, int nMask);   // 0x0000000140282EB0\n',needs='attack walkf game useskill unitxy escape',limit=800)
-F('140498A50','AITHINK_Fn017_SandLeaper: leaps at a target close by and lights its leap; strikes in combat, now and then out of it, and otherwise closes in or waits.',['DCTAKMN','DCTANKM','DCTAMKN','DCTAMNK'],'''
+''',extra=SKA[:SKA.index('inline int MONSTERS_GetComponent')]+'int sub_000000014023BF10(Unit* pUnit, Unit* pTarget, int nMask);   // 0x000000014023BF10\n',needs='attack walkf game useskill unitxy escape',limit=800)
+F('14044D170','AITHINK_Fn017_SandLeaper: leaps at a target close by and lights its leap; strikes in combat, now and then out of it, and otherwise closes in or waits.',['DCTAKMN','DCTANKM','DCTAMKN','DCTAMNK'],'''
 @S5@    if (bCombat)
     {
         if (CH(2))
@@ -105,7 +105,7 @@ F('140498A50','AITHINK_Fn017_SandLeaper: leaps at a target close by and lights i
             IDLE(PARAM(4));
         return;
     }
-    if (pMonStatsTxt->nSkill[0] >= 0 && nDistance < PARAM(1) && CH(0) && sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
+    if (pMonStatsTxt->nSkill[0] >= 0 && nDistance < PARAM(1) && CH(0) && sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)))
     {
         '''+US(0,0,'pTarget',0)+'''
 @E5@        pAiTickParam->pAiControl->dwAiParam[0] = 1;
@@ -117,12 +117,12 @@ F('140498A50','AITHINK_Fn017_SandLeaper: leaps at a target close by and lights i
         return;
     }
     IDLE(PARAM(4));
-''',extra=SR[SR.index('void sub_000000014029D1C0'):SR.index('int sub_0000000140496170')],axes=dict(S5=['    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n        sub_000000014029D1C0(pUnit, PARAM(5) != 2 ? 90 : 91, 0);\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n        {\n            if (nLeap != 2)\n                sub_000000014029D1C0(pUnit, 90, 0);\n            else\n                sub_000000014029D1C0(pUnit, 91, 0);\n        }\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        if (PARAM(5) != 2)\n            sub_000000014029D1C0(pUnit, 90, 0);\n        else\n            sub_000000014029D1C0(pUnit, 91, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState = 91;\n        if (PARAM(5) != 2)\n            nState = 90;\n        sub_000000014029D1C0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState;\n        if (PARAM(5) == 2)\n            nState = 91;\n        else\n            nState = 90;\n        sub_000000014029D1C0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState = 90;\n        if (PARAM(5) == 2)\n            nState = 91;\n        sub_000000014029D1C0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n        {\n            int nState = 90;\n            if (nLeap == 2)\n                nState = 91;\n            sub_000000014029D1C0(pUnit, nState, 0);\n        }\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n            sub_000000014029D1C0(pUnit, nLeap == 2 ? 91 : 90, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        if (PARAM(5) == 2)\n            sub_000000014029D1C0(pUnit, 91, 0);\n        else\n            sub_000000014029D1C0(pUnit, 90, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n        sub_000000014029D1C0(pUnit, PARAM(5) == 2 ? 91 : 90, 0);\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        switch (PARAM(5))\n        {\n        case 0:\n            break;\n        case 2:\n            sub_000000014029D1C0(pUnit, 91, 0);\n            break;\n        default:\n            sub_000000014029D1C0(pUnit, 90, 0);\n            break;\n        }\n    }\n'],
+''',extra=SR[SR.index('void sub_00000001402554A0'):SR.index('int sub_000000014044A890')],axes=dict(S5=['    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n        sub_00000001402554A0(pUnit, PARAM(5) != 2 ? 90 : 91, 0);\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n        {\n            if (nLeap != 2)\n                sub_00000001402554A0(pUnit, 90, 0);\n            else\n                sub_00000001402554A0(pUnit, 91, 0);\n        }\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        if (PARAM(5) != 2)\n            sub_00000001402554A0(pUnit, 90, 0);\n        else\n            sub_00000001402554A0(pUnit, 91, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState = 91;\n        if (PARAM(5) != 2)\n            nState = 90;\n        sub_00000001402554A0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState;\n        if (PARAM(5) == 2)\n            nState = 91;\n        else\n            nState = 90;\n        sub_00000001402554A0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        int nState = 90;\n        if (PARAM(5) == 2)\n            nState = 91;\n        sub_00000001402554A0(pUnit, nState, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n        {\n            int nState = 90;\n            if (nLeap == 2)\n                nState = 91;\n            sub_00000001402554A0(pUnit, nState, 0);\n        }\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        const short nLeap = PARAM(5);\n        if (nLeap)\n            sub_00000001402554A0(pUnit, nLeap == 2 ? 91 : 90, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n    {\n        if (PARAM(5) == 2)\n            sub_00000001402554A0(pUnit, 91, 0);\n        else\n            sub_00000001402554A0(pUnit, 90, 0);\n    }\n','    if (pAiTickParam->pAiControl->dwAiParam[0] && PARAM(5))\n        sub_00000001402554A0(pUnit, PARAM(5) == 2 ? 91 : 90, 0);\n','    if (pAiTickParam->pAiControl->dwAiParam[0])\n    {\n        switch (PARAM(5))\n        {\n        case 0:\n            break;\n        case 2:\n            sub_00000001402554A0(pUnit, 91, 0);\n            break;\n        default:\n            sub_00000001402554A0(pUnit, 90, 0);\n            break;\n        }\n    }\n'],
  E5=['        if (PARAM(5))\n        {\n            if (PARAM(5) == 2)\n                EnableState(pUnit, 91);\n            else\n                EnableState(pUnit, 90);\n        }\n','        if (PARAM(5) == 2)\n            EnableState(pUnit, 91);\n        else if (PARAM(5))\n            EnableState(pUnit, 90);\n','        if (PARAM(5))\n            EnableState(pUnit, PARAM(5) == 2 ? 91 : 90);\n','        switch (PARAM(5))\n        {\n        case 0:\n            break;\n        case 2:\n            EnableState(pUnit, 91);\n            break;\n        default:\n            EnableState(pUnit, 90);\n            break;\n        }\n']),
  PRE=(H_ENABLE0,H_STATE[:H_STATE.index('__forceinline int STATES_CheckState')],H_ENABLE),needs='attack walkf useskill states tables game place unitxy',limit=800)
-if W and W[0]=='140499580': Q['mon']=Q['mon'].replace('    char unk0x58[0x60 - 0x58];','    struct AiCommand* pLastCommand;         // 0x58')
+if W and W[0]=='14044DCA0': Q['mon']=Q['mon'].replace('    char unk0x58[0x60 - 0x58];','    struct AiCommand* pLastCommand;         // 0x58')
 ACP=FALLEN[FALLEN.index('struct AiCommandParams'):FALLEN.index('inline D2UnitStrc* AIGENERAL_GetMinionOwner')] if 'inline D2UnitStrc* AIGENERAL_GetMinionOwner' in FALLEN else ''
-F('140499580','AITHINK_Fn020_Scarab: orders its band at times; under the order it strikes with its skill or runs in; otherwise strikes, or closes in by turns.',['CTAMKN','CTAKMN','CTAMNK','CTANMK'],'''
+F('14044DCA0','AITHINK_Fn020_Scarab: orders its band at times; under the order it strikes with its skill or runs in; otherwise strikes, or closes in by turns.',['CTAMKN','CTAKMN','CTAMNK','CTANMK'],'''
 @CC@    if (pCommand && pCommand->nCommand == 1)
     {
         if (bCombat && pMonStatsTxt->nSkill[0] >= 0)
@@ -134,7 +134,7 @@ F('140499580','AITHINK_Fn020_Scarab: orders its band at times; under the order i
         {
             AITACTICS_SetAiParam(pUnit, 2, 100, 0);
             if (!AITACTICS_WalkToTargetUnit(pGame, pUnit, pTarget, 0))
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
         }
         return;
     }
@@ -175,9 +175,9 @@ F('140499580','AITHINK_Fn020_Scarab: orders its band at times; under the order i
     virtual void Free(void* pMemory);
 };
 struct IAllocator_415AEB00;
-extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
-struct HeapInit_1407D0100;
-HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
+extern IAllocator_415AEB00 allocator;   // 0x0000000141C1BEE0
+struct HeapInit_14075F1C0;
+HeapInit_14075F1C0* sub_000000014075F1C0();   // 0x000000014075F1C0
 __forceinline void AIGENERAL_FreeCurrentAiCommand(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     if (!pUnit || pUnit->dwUnitType != 1 || !pUnit->pMonsterData || !pUnit->pMonsterData->pAiControl)
@@ -199,7 +199,7 @@ __forceinline void AIGENERAL_FreeCurrentAiCommand(D2GameStrc* pGame, D2UnitStrc*
         pAiControl->pLastCommand = nullptr;
         pAiControl->pCommands = nullptr;
     }
-    sub_00000001407D0100();
+    sub_000000014075F1C0();
     reinterpret_cast<HeapAllocator*>((char*)&allocator)->Free(pCommand);
 }
 ''',axes=dict(CC=['''    AiCommand* pCommand = AIGENERAL_GetCurrentAiCommandFromUnit(pUnit);
@@ -207,7 +207,7 @@ __forceinline void AIGENERAL_FreeCurrentAiCommand(D2GameStrc* pGame, D2UnitStrc*
     if (!pCommand && pAiTickParam->nTargetDistance < 20 && AIGENERAL_GetMinionOwner(pUnit) == pUnit && CH(4))
     {
         tCommand.nCommand = 1;
-        sub_00000001403399D0(pGame, pUnit, &tCommand);
+        sub_00000001402EEF70(pGame, pUnit, &tCommand);
         AIGENERAL_CopyAiCommand(pGame, pUnit, &tCommand);
         pCommand = &tCommand;
     }
@@ -216,7 +216,7 @@ __forceinline void AIGENERAL_FreeCurrentAiCommand(D2GameStrc* pGame, D2UnitStrc*
     {
         AiCommand tCommand;
         tCommand.nCommand = 1;
-        sub_00000001403399D0(pGame, pUnit, &tCommand);
+        sub_00000001402EEF70(pGame, pUnit, &tCommand);
         AIGENERAL_CopyAiCommand(pGame, pUnit, &tCommand);
         pCommand = &tCommand;
     }

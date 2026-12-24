@@ -34,9 +34,9 @@ MATCHED = os.path.join(ROOT, 'queue', 'matched')
 # _setjmp or _setjmpex, and libvcruntime's setjmpex.obj names the routine __intrinsic_setjmpex
 RUNTIME_SPELLINGS = {'__intrinsic_setjmpex': ('_setjmp', '_setjmpex')}
 # One address, two functions: the game's operator delete[] has the same body as its operator delete, and the linker kept
-# one copy of the two. The unwind code of `new T[n]` calls it as the array form (0x1415AC220, for 0x1415377D0's
+# one copy of the two. The unwind code of `new T[n]` calls it as the array form (0x14151DB30, for 0x1414A9190's
 # `new CommentInfo[3]`), and C++ allows no other name there. Only the name is taken: the prototype is checked as ever.
-FOLDED_NAMES = {'0x00000001405B4DA0': ('operator delete[]',)}
+FOLDED_NAMES = {'0x00000001405462D0': ('operator delete[]',)}
 DIFFERS = re.compile(r'//\s*iblis:\s*differs\b\s*(.*)')
 
 ALIASES = {
@@ -388,21 +388,21 @@ def unified(proto):
 
 # Names verified units gave a library's own class before its header was in Source/Include: the same type as the
 # class the header declares (each proved by its members or its code, as noted).
-LIBRARY_TYPES = {'string': 'String_140035890', 'google::protobuf::string': 'String_140035890',   # its typedef, stubs/common.h
+LIBRARY_TYPES = {'string': 'String_1400357E0', 'google::protobuf::string': 'String_1400357E0',   # its typedef, stubs/common.h
     # protobuf 2.6.1's io::CodedInputStream (Source/Include/google/protobuf/io/coded_stream.h): its members at the
-    # offsets coded_stream.h gives them (0x1413F6D60 and its clones), ReadLittleEndian32's fallback (0x140753F60)
-    'CodedInput_14122C5C0': 'google::protobuf::io::CodedInputStream',
-    'Stream_140753F60': 'google::protobuf::io::CodedInputStream',
+    # offsets coded_stream.h gives them (0x141367F80 and its clones), ReadLittleEndian32's fallback (0x1406E4260)
+    'CodedInput_1411A7D50': 'google::protobuf::io::CodedInputStream',
+    'Stream_1406E4260': 'google::protobuf::io::CodedInputStream',
     # protobuf's integer typedefs (stubs/common.h, for MSVC)
     'google::protobuf::uint8': 'unsigned char', 'google::protobuf::int8': 'signed char',
     'google::protobuf::uint16': 'unsigned short', 'google::protobuf::int16': 'short',
     'google::protobuf::uint32': 'unsigned int', 'google::protobuf::int32': 'int',
     'google::protobuf::uint64': 'unsigned long long', 'google::protobuf::int64': 'long long',
-    # the same, as a unit that says `using` names them (0x140711F50)
+    # the same, as a unit that says `using` names them (0x1406A2250)
     'CodedInputStream': 'google::protobuf::io::CodedInputStream', 'io::CodedInputStream':
     'google::protobuf::io::CodedInputStream', 'uint8': 'unsigned char', 'uint32': 'unsigned int',
     'uint64': 'unsigned long long', 'int32': 'int', 'int64': 'long long',
-    # protobuf's RepeatedField (repeated_field.h), as 0x14118F600 writes it
+    # protobuf's RepeatedField (repeated_field.h), as 0x14110B050 writes it
     'RepeatedField': 'google::protobuf::RepeatedField',
 }
 

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:47:06Z",
+  "released": "2026-12-24 07:46:18Z",
+  "reason": "four inlined copies of the bit writer 0x14075C470: the original keeps the byte address in three registers, ours in one; the smallest of eight functions with that writer, see NOTES.md",
+  "compiles": 2,
+  "distance": 1070,
+  "last_problem": "sub_000000014030F8C0: ours is 684 bytes, the original is 754",
+  "best": true
+ }
+]

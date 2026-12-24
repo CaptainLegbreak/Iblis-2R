@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 01:57:47",
+  "released": "2026-12-17 02:03:06",
+  "reason": "199B/1SIB byte: native LEA[Rsi+R14] vsours[R14+Rsi], all behavior/calls/epilogues exact after byte-tag and arithmetic boundaries; accessor/add variants inert.",
+  "compiles": 8,
+  "distance": 1,
+  "last_problem": "sub_00000001412462B0: 1 byte(s) differ, first at +0x6b: ours 49 8d 14 36 48 3b f2 74 / original 4a 8d 14 36 48 3b f2 74",
+  "best": true
+ },
+ {
+  "chat": "2r-m15k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:25:48Z",
+  "released": "2026-12-22 08:34:44Z",
+  "reason": "1 byte, lea base/index order. 380 variants (At() helpers, end by reference, erase as an inline helper, begin or end re-read) all leave it",
+  "compiles": 2,
+  "distance": 1,
+  "last_problem": "sub_00000001412462B0: 1 byte(s) differ, first at +0x6b: ours 49 8d 14 36 48 3b f2 74 / original 4a 8d 14 36 48 3b f2 74"
+ }
+]

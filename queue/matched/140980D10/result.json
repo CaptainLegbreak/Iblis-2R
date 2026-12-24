@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140980D10",
+ "target": "sub_0000000140980D10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140980D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f0d71684b2be04d61901d69817c88e21a173ae999c67a4b352b2bb6393aff442",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:41:11",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:23:20",
+   "released": "2026-12-12 23:25:03",
+   "reason": "The original keeps the path in rbx and loads the kinds pointer before the point stores (needs one more register than ours). Tried a point pointer, locals loaded up front, bool and byte flag; ours stays 56-59 bytes vs 68.",
+   "compiles": 4,
+   "distance": 1009,
+   "last_problem": "sub_0000000140980D10: ours is 56 bytes, the original is 68",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140960D10",
+ "target": "thunk:vdtor:Object_140960D10",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000140960D10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x35",
+   "callee": "0x00000001409624A0",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbp home +0x10 -> +0x18, rsi home +0x18 -> +0x20; 4 instruction(s), 2 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "4c444a8d035dfc31e28e29f9935c08ca76dc144a09e1c0ab76ea23e001468df6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 21:31:10",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:31:48"
+}

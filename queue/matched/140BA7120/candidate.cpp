@@ -1,0 +1,21 @@
+// 0x0000000140BA7120  passes the network state's handle on, logging an unhandled state and passing -1
+void sub_0000000140B57020(const char* szChannel, int nLevel, const char* szFile, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
+struct Record140C22830
+{
+    char _unk0x00[0x20];
+    void* pKey;
+};
+Record140C22830* sub_0000000140BA7030(void* pThis);   // 0x0000000140BA7030
+void sub_0000000140BBFD80(void* pHandle);   // 0x0000000140BBFD80
+
+// 0x0000000140BA7120
+void sub_0000000140BA7120(void* pThis, int nState)
+{
+    void* pHandle = (void*)-1;
+    Record140C22830* pRecord = sub_0000000140BA7030(pThis);
+    if (pRecord)
+        pHandle = pRecord->pKey;
+    else
+        sub_0000000140B57020("\"NetworkStateManager\"", 4, "<>", 0, "GetStateHandle -- Unhandled Network State: %d", nState);
+    sub_0000000140BBFD80(pHandle);
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014027B070: 3 byte(s) differ, first at +0x58: ours 68 48 05 60 01 00 00 49 / original 58 48 05 30 01 00 00 49 with 2 LTCG dropped-argument setup(s) re",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014027B070: 3 byte(s) differ, first at +0x58: ours 68 48 05 60 01 00 00 49 / original 58 48 05 30 01 00 00 49 with 2 LTCG dropped-argument setup(s) re"
+ }
+]

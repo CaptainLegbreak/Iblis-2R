@@ -1,53 +1,55 @@
-typedef unsigned char stbi_uc;
+void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
 
-void sub_000000014157AA04(void* pMemory);   // 0x000000014157AA04
-// iblis: differs the CRT free takes the block to release
-#define STBI_FREE(p)  sub_000000014157AA04(p)   // the CRT free
-
-// One colour component of the JPEG decoder.
-struct stbi__jpeg_comp
+struct RefCount_140BF31F0
 {
-    int id;
-    int h, v;
-    int tq;
-    int hd, ha;
-    int dc_pred;
-
-    int x, y, w2, h2;
-    stbi_uc* data;
-    void* raw_data, * raw_coeff;
-    stbi_uc* linebuf;
-    short* coeff;   // progressive only
-    int coeff_w, coeff_h; // number of 8x8 coefficient blocks
+    void* pVtable;                          // 0x00
+    volatile long nUses;                    // 0x08
+    unsigned long nWeaks;                   // 0x0C
 };
 
-// The JPEG decoder state; only the component table is spelled out.
-typedef struct
+struct Request_140BF31F0
 {
-    char pad00[0x46A0];
-    stbi__jpeg_comp img_comp[4];            // 0x46A0
-} stbi__jpeg;
+    char _unk0x00[0x18];
+    int nState;                             // 0x18
+    char _unk0x1C[0x24];
+    char* pError;                           // 0x40
+};
 
-// stb_image: stbi__free_jpeg_components, frees the buffers of the first ncomp components and returns why.
-// 0x0000000140BF31F0
-int stbi__free_jpeg_components(stbi__jpeg* z, int ncomp, int why)
+template <class T>
+struct WeakPtr_140BF31F0
 {
-    int i;
-    for (i = 0; i < ncomp; ++i) {
-        if (z->img_comp[i].raw_data) {
-            STBI_FREE(z->img_comp[i].raw_data);
-            z->img_comp[i].raw_data = 0;
-            z->img_comp[i].data = 0;
+    T* pPtr;                                // 0x00
+    RefCount_140BF31F0* pRep;               // 0x08
+    bool Expired() const { return pRep ? pRep->nUses == 0 : true; }
+};
+
+struct Callback_140BF31F0
+{
+    void* pVtable;                          // 0x00
+    WeakPtr_140BF31F0<Request_140BF31F0> tWeak; // 0x08
+    Request_140BF31F0* pRequest;            // 0x18
+};
+
+struct Result_140BF31F0
+{
+    unsigned int nHigh;                     // 0x00
+    unsigned int nLow;                      // 0x04
+};
+
+// 0x0000000140BF31F0
+void sub_0000000140BF31F0(Callback_140BF31F0* pThis, Result_140BF31F0* pResult)
+{
+    Result_140BF31F0 tResult = *pResult;
+    if (!pThis->tWeak.Expired())
+    {
+        Request_140BF31F0* pRequest = pThis->pRequest;
+        unsigned long long nError = ((unsigned long long)tResult.nHigh << 32) | tResult.nLow;
+        if (nError)
+        {
+            sub_0000000140B57020("\"ReportPlayerRequest\"", 4, "<>", 0, "InternalCallback: failure. Error code: %u", nError);
+            *(const char**)(pRequest->pError + 0x18) = "Failed to report player.";
+            *(int*)(pRequest->pError + 0x28) = 15;
         }
-        if (z->img_comp[i].raw_coeff) {
-            STBI_FREE(z->img_comp[i].raw_coeff);
-            z->img_comp[i].raw_coeff = 0;
-            z->img_comp[i].coeff = 0;
-        }
-        if (z->img_comp[i].linebuf) {
-            STBI_FREE(z->img_comp[i].linebuf);
-            z->img_comp[i].linebuf = 0;
-        }
+        pRequest->nState = 3;
     }
-    return why;
 }

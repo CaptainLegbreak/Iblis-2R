@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411EF6F0",
+ "target": "sub_00000001411EF6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_1411EF6F0::~Member08_1411EF6F0, ??_GMember08_1411EF6F0@@QEAAPEAXI@Z, Base_1411EF6F0::~Base_1411EF6F0"
+ ],
+ "functions_verified": [
+  "0x00000001411EF6F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "986ddaa458e2ef618d5767d5bd8ddd285f49afbedb021f0b5e83797036bad1ea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:54:01",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-djd1",
+   "contributor": "claude-cloud-l3",
+   "claimed": "2026-12-13 16:21:13",
+   "released": "2026-12-13 16:25:14",
+   "reason": "protobuf message dtor: default-instance compare must precede the vptr store (113 vs 110); see NOTES",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "Message_1411EF6F0::~Message_1411EF6F0+0x9: g_00000001416FE318 is marked 0x1416fe318 but the original uses 0x141d210a0",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:35:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

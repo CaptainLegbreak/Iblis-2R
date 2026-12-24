@@ -1,9 +1,9 @@
 # vt2.py: std::vector<T>::emplace_back sources (engine allocator). gen(...) returns the Vector struct with EmplaceBack.
 import subprocess,sys,re,os
 HEAD='''typedef unsigned long long U64;
-struct IAllocator_14053D7B0 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
-IAllocator_14053D7B0* sub_00000001406DC3E0();   // 0x00000001406DC3E0
-[[noreturn]] void sub_00000001401B4B70();   // 0x00000001401B4B70
+struct IAllocator_1404CEF10 { virtual void Slot0(); virtual void* Allocate(U64 nSize, U64 nAlign); virtual void Slot2(); virtual void Slot3(); virtual void Free(void* p); };
+IAllocator_1404CEF10* sub_000000014066C7B0();   // 0x000000014066C7B0
+[[noreturn]] void sub_0000000140177220();   // 0x0000000140177220
 // iblis: differs its body only calls the [[noreturn]] _Xlength_error; declaring it noreturn keeps the original cold-path layout
 '''
 def gen(V,T,al,par='const {T}& tValue',arg='tValue',move='memcpy',pub=None,ret=True,ctor=None,methods='',refs=True):
@@ -20,7 +20,7 @@ def gen(V,T,al,par='const {T}& tValue',arg='tValue',move='memcpy',pub=None,ret=T
 ''' if refs else ''
     P=pub.format(new='pNew',n='nNewSize',c='nNewCapacity')+'\n' if pub else f'''{T}* pOld = {f};
         if (pOld)
-            sub_00000001406DC3E0()->Free(pOld);
+            sub_000000014066C7B0()->Free(pOld);
         {f} = pNew;
         {l} = pNew + nNewSize;
         {e} = pNew + nNewCapacity;
@@ -49,7 +49,7 @@ def gen(V,T,al,par='const {T}& tValue',arg='tValue',move='memcpy',pub=None,ret=T
         const U64 nOldSize = {l} - {f};
         const U64 nMax = 0xFFFFFFFF;
         if (nOldSize == nMax)
-            sub_00000001401B4B70();
+            sub_0000000140177220();
         const U64 nNewSize = nOldSize + 1;
         const U64 nOldCapacity = {e} - {f};
         U64 nNewCapacity = nMax;
@@ -59,8 +59,8 @@ def gen(V,T,al,par='const {T}& tValue',arg='tValue',move='memcpy',pub=None,ret=T
             if (nNewCapacity < nNewSize)
                 nNewCapacity = nNewSize;
         }}
-        IAllocator_14053D7B0* pAllocator = sub_00000001406DC3E0();
-        auto pfnAllocate = (*(void* (***)(IAllocator_14053D7B0*, U64, U64))pAllocator)[1];
+        IAllocator_1404CEF10* pAllocator = sub_000000014066C7B0();
+        auto pfnAllocate = (*(void* (***)(IAllocator_1404CEF10*, U64, U64))pAllocator)[1];
         {T}* const pNew = ({T}*)pfnAllocate(pAllocator, nNewCapacity * sizeof({T}), {al});
         {T}* const pConstructed = pNew + nWhereOff;
         {ctor.format(at='pConstructed')}

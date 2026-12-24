@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F18F70",
+ "target": "thunk:vcall:C_140F18F70",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F18F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d85e04c41341a06658d84e6e3052655efb9428eb530c9bf7afefdb3550064e87",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:16:18",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:13:50",
+   "released": "2026-12-12 05:17:03",
+   "reason": "compiler ??_9 vcall thunk: &Class::VirtualN makes MSVC emit exactly these bytes (checked on 0x1409E9B38); written forwarder adds rex.W. Needs match.py to accept a ??_9 thunk as target (owner)",
+   "compiles": 1,
+   "distance": 5,
+   "last_problem": "sub_0000000140F18F70: 5 byte(s) differ, first at +0x3: ours 48 ff a0 88 00 00 00 / original ff a0 88 00 00 00 cc",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

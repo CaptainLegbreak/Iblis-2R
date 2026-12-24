@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 Owner_141092C40::sub_0000000141092C40: ours is 427 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, opera",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_141092C40::sub_0000000141092C40: ours is 427 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, opera"
+ }
+]

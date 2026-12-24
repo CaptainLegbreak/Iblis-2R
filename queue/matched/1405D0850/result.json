@@ -3,34 +3,23 @@
  "va": "0x00000001405D0850",
  "target": "sub_00000001405D0850",
  "problems": [
-  "bodies not compared (no marker and not used by the target): IncrementIfNonZero_00000001405D0850"
+  "bodies not compared (no marker and not used by the target): Name_1405D0850::Name_1405D0850, Info_1405D0850::Info_1405D0850"
  ],
  "functions_verified": [
   "0x00000001405D0850"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "32992cd331d046ca54687df01e4fbb1530646baab8fb155d2894b323b8e8acda",
+ "source_sha256": "b7ffac87062ddc0fc6d812831f87551aa8599178d7413429655d06fc33e67676",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 23:17:02",
- "contributor": "claude",
- "chat": "2r-y25v",
- "attempts": 1,
+ "time": "2026-12-14 08:33:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:25:57",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:13:29Z",
-   "verifier": "claude",
-   "what": [
-    "intrin.h"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-15 22:32:42"
 }

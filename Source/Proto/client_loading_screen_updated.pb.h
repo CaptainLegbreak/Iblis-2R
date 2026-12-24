@@ -49,7 +49,7 @@ class LoadingScreenUpdated;
 class LoadingScreenUpdated : public ::google::protobuf::Message {
  public:
   LoadingScreenUpdated();
-  virtual ~LoadingScreenUpdated();   // 0x000000014072BD90
+  virtual ~LoadingScreenUpdated();   // 0x00000001406BC090
 
   LoadingScreenUpdated(const LoadingScreenUpdated& from);
 
@@ -73,27 +73,27 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  LoadingScreenUpdated* New() const;   // 0x000000014072BE20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014072C6C0
+  LoadingScreenUpdated* New() const;   // 0x00000001406BC120
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406BC9C0
   void CopyFrom(const LoadingScreenUpdated& from);
   void MergeFrom(const LoadingScreenUpdated& from);
-  void Clear();   // 0x000000014072BEA0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406BC1A0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014072C520
+  int ByteSize() const;   // 0x00000001406BC820
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014072BF80
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406BC280
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014072C180
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014072C400
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406BC480
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406BC700
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014072CA20
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406BCD20
 
   // nested types ----------------------------------------------------
 
@@ -104,7 +104,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x000000014072B3E0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406BB6E0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -113,7 +113,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_cpu_details();
   static const int kCpuDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& cpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x000000014072B450
+  ::Blizzard::Telemetry::Fenway::Client::CpuDetails* mutable_cpu_details();   // 0x00000001406BB750
   inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* release_cpu_details();
   inline void set_allocated_cpu_details(::Blizzard::Telemetry::Fenway::Client::CpuDetails* cpu_details);
 
@@ -122,7 +122,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_gpu_details();
   static const int kGpuDetailsFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& gpu_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x000000014072B500
+  ::Blizzard::Telemetry::Fenway::Client::GpuDetails* mutable_gpu_details();   // 0x00000001406BB800
   inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* release_gpu_details();
   inline void set_allocated_gpu_details(::Blizzard::Telemetry::Fenway::Client::GpuDetails* gpu_details);
 
@@ -131,7 +131,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   inline void clear_memory_details();
   static const int kMemoryDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& memory_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x000000014072B5C0
+  ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* mutable_memory_details();   // 0x00000001406BB8C0
   inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* release_memory_details();
   inline void set_allocated_memory_details(::Blizzard::Telemetry::Fenway::Client::MemoryDetails* memory_details);
 
@@ -169,7 +169,7 @@ class LoadingScreenUpdated : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_client_5floading_5fscreen_5fupdated_2eproto();
 
   void InitAsDefaultInstance();
-  static LoadingScreenUpdated* default_instance_;   // 0x0000000141DDCDA0
+  static LoadingScreenUpdated* default_instance_;   // 0x0000000141CEDB90
 };
 // ===================================================================
 
@@ -196,7 +196,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& LoadingScreenUp
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_game_context)   // retail keeps this accessor at 0x000000014072B3E0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_game_context)   // retail keeps this accessor at 0x00000001406BB6E0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* LoadingScreenUpdated::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -239,7 +239,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CpuDetails& LoadingScreenUpd
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.cpu_details)
   return cpu_details_ != NULL ? *cpu_details_ : *default_instance_->cpu_details_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_cpu_details)   // retail keeps this accessor at 0x000000014072B450
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_cpu_details)   // retail keeps this accessor at 0x00000001406BB750
 inline ::Blizzard::Telemetry::Fenway::Client::CpuDetails* LoadingScreenUpdated::mutable_cpu_details() {
   set_has_cpu_details();
   if (cpu_details_ == NULL) cpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::CpuDetails;
@@ -282,7 +282,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GpuDetails& LoadingScreenUpd
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.gpu_details)
   return gpu_details_ != NULL ? *gpu_details_ : *default_instance_->gpu_details_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_gpu_details)   // retail keeps this accessor at 0x000000014072B500
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_gpu_details)   // retail keeps this accessor at 0x00000001406BB800
 inline ::Blizzard::Telemetry::Fenway::Client::GpuDetails* LoadingScreenUpdated::mutable_gpu_details() {
   set_has_gpu_details();
   if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
@@ -325,7 +325,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::MemoryDetails& LoadingScreen
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.memory_details)
   return memory_details_ != NULL ? *memory_details_ : *default_instance_->memory_details_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_memory_details)   // retail keeps this accessor at 0x000000014072B5C0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_LoadingScreenUpdated_memory_details)   // retail keeps this accessor at 0x00000001406BB8C0
 inline ::Blizzard::Telemetry::Fenway::Client::MemoryDetails* LoadingScreenUpdated::mutable_memory_details() {
   set_has_memory_details();
   if (memory_details_ == NULL) memory_details_ = new ::Blizzard::Telemetry::Fenway::Client::MemoryDetails;

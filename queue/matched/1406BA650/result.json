@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406BA650",
+ "target": "Message_1406BA650::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_1406BA650::ClearFallback, UnknownFieldSet_1406BA650::Clear, Child_1406BA650::Clear, Message_1406BA650::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406BA650"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "781d5dc899f7d058eb1b173f04b76cf4ee6a3853016cdce6c0538cda3c7e5859",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:38:08",
+ "contributor": "claude",
+ "chat": "2r-m2c6",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:33:41Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

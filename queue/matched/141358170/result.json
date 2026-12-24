@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141358170",
+ "target": "sub_0000000141358170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141358170::~String_141358170, Base_141358170::~Base_141358170, Object_141358170::~Object_141358170, ??_GObject_141358170@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000141358170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7f3811ba13f7fb302349d95c46acb1ea308263d6b36893e303447626ef64864d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:05:42",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:54:44",
+   "released": "2026-12-13 06:56:30",
+   "reason": "string-buffer member dtor family: compiler hoists the capacity cmp above the vtable store (marked-global vtables); volatile keeps order but splits cmp (92 B); likely needs a real class pair; see NOTES.md",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_0000000141358170+0xe: g_000000014171B698 is marked 0x14171B698 but the original uses 0xca87655d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47"
+}

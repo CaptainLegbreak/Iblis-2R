@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014014BB60",
+ "target": "sub_000000014014BB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2UiEvent_14014BB60::D2UiEvent_14014BB60, D2UiEvent_14014BB60::~D2UiEvent_14014BB60"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x000000014014BB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fc8a1045edda7c4d81af7321d3535e52f1a6801909dda2f4b0bd08275e0b2c2c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:43:31",
+ "contributor": "claude",
+ "chat": "2r-s4k7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:51:40Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

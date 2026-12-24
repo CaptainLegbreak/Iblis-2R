@@ -1,0 +1,11 @@
+// Written by port/autogen.py from the disassembly.
+
+struct Object_1404A1750;
+void sub_00000001404A1750(Object_1404A1750* pThis);   // 0x00000001404A1750
+extern char g_0000000141915830[];   // 0x0000000141915830
+
+// 0x0000000141525C70
+void sub_0000000141525C70()
+{
+    sub_00000001404A1750((Object_1404A1750*)g_0000000141915830);
+}

@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FA3B60",
+ "target": "sub_0000000140FA3B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Place_140FADA00::GetElement, Place_140FADA00::GetStorage, Handles_140FADA00::Find, Decode, Read, GetStream, UOne::?$View_140FADA00::?$View_140FADA00, UOne::?$View_140FADA00::?$View_140FADA00, UOne::?$View_140FADA00::operator[], FindId, Min, Max, UOne::?$Span_140FA3B60::GetSize, UOne::?$Span_140FA3B60::GetEnd, Advance, Advance, As"
+ ],
+ "functions_verified": [
+  "0x0000000140FA3B60",
+  "0x0000000140FA6190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "c9f5f0d13f10b7b067e7389e923f03a760f7942766268028de7b34a71eb533ff",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:44:23",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:05:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:49:41Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

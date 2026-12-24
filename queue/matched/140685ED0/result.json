@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140685ED0",
+ "target": "sub_0000000140685ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1406863A0::Array_1406863A0, Item_140685ED0::Item_140685ED0"
+ ],
+ "functions_verified": [
+  "0x0000000140685ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1190b9861129cf9fa87ab2ce32fb6a6205e23fbcf3971a75a40520c3add51762",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 03:04:53",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:19:28Z",
+   "verifier": "claude",
+   "what": [
+    "type Array_1406863A0 -> Element_140685E70"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

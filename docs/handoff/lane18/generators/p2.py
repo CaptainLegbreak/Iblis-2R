@@ -1,19 +1,19 @@
 from atom import w,W
-v='1402352A0'
+v='1401F0550'
 for b in('a0000','a0010'):
     s=open(f'{W}{v}/{b}.cpp').read()
     w(v,'b'+b,s.replace("(CompareFront(p,","(p && CompareFront(p,").replace("CompareFront(p, \"/\", 1) == 0)\n    {","CompareFront(p, \"/\", 1) == 0)\n    {"))
     t=s.replace("if ((CompareFront(p, \"/\", 1) == 0 && !(++p && IsSpace(*p))) || bHelp)","if ((p && CompareFront(p, \"/\", 1) == 0 && (!++p || !IsSpace(*p))) || bHelp)")
     if t!=s: w(v,'c'+b,t)
-v='1407D8AC0'
+v='1407679A0'
 s=open(f'{W}{v}/a000.cpp').read()
 L='''            unsigned long long nAlias = 0;
             while (!bFound && nAlias < nAliases && pThis->GetAlias(i, nAlias++, tAlias))
                 bFound = EqualNoCase(szName, tAlias.pData);
 '''; assert L in s
-A="            bool bFound = sub_0000000140BC5FB0(szName, pCommand->szName) == 0;\n            const unsigned long long nAliases = pCommand->nAliases;\n            String_1407D8AC0 tAlias(\"\", 0);\n"
+A="            bool bFound = sub_0000000140B4BC10(szName, pCommand->szName) == 0;\n            const unsigned long long nAliases = pCommand->nAliases;\n            String_1407679A0 tAlias(\"\", 0);\n"
 assert A in s
-w(v,'b0',s.replace(A+L,A.replace('            String_1407D8AC0 tAlias("", 0);\n','            unsigned long long nAlias = 0;\n            String_1407D8AC0 tAlias("", 0);\n')+L.split("\n",1)[1]))
+w(v,'b0',s.replace(A+L,A.replace('            String_1407679A0 tAlias("", 0);\n','            unsigned long long nAlias = 0;\n            String_1407679A0 tAlias("", 0);\n')+L.split("\n",1)[1]))
 w(v,'b1',s.replace(L,'''            unsigned long long nAlias = 0;
             while (!bFound && nAlias < nAliases)
             {
@@ -31,7 +31,7 @@ w(v,'b2',s.replace(L,'''            for (unsigned long long nAlias = 0; !bFound 
                 bFound = EqualNoCase(szName, tAlias.pData);
             }
 '''))
-w(v,'b3',s.replace("bool GetAlias(unsigned long long nCommand, unsigned long long nAlias, String_1407D8AC0& tAlias) const\n    {","bool GetAlias(unsigned long long nCommand, unsigned long long nAlias, String_1407D8AC0* pAlias) const\n    {").replace("        tAlias = pCommand->pA","        *pAlias = pCommand->pA").replace("nAlias++, tAlias)","nAlias++, &tAlias)"))
+w(v,'b3',s.replace("bool GetAlias(unsigned long long nCommand, unsigned long long nAlias, String_1407679A0& tAlias) const\n    {","bool GetAlias(unsigned long long nCommand, unsigned long long nAlias, String_1407679A0* pAlias) const\n    {").replace("        tAlias = pCommand->pA","        *pAlias = pCommand->pA").replace("nAlias++, tAlias)","nAlias++, &tAlias)"))
 # whole body nested in if (szName)
 import re
 for b in('b0','b1','b2'):

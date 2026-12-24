@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B96A0",
+ "target": "BundleBase_00000001409B96A0::CloseBundle",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ErrorInfo_00000001409B96A0::ErrorInfo_00000001409B96A0"
+ ],
+ "functions_verified": [
+  "0x00000001409B96A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad46c774cddc2c11bdd935e479db7d99bf9b0fdebf35a3d4974a0bb326e4bb93",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 17:10:29",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

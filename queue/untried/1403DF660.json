@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l37k",
-  "contributor": "claude",
-  "time": "2026-12-24 02:50:56Z",
-  "reason": "Arxan anti-tamper check woven in (module range at 0x141D68230, ror/xor through the 0x1717CC8/0x1717CE8 tables, add 4 sub 4, compare with 0x141D68208): same family as 0x140336310 and 0x140089480, should be protected"
- }
-]

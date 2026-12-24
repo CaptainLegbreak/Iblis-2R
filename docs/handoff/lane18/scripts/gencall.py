@@ -4,11 +4,11 @@ import sys
 va, kind, vt = sys.argv[1], sys.argv[2], sys.argv[3]
 n = va
 has_int = kind in ('clone_int', 'make_int')
-s = f'''extern void* g_0000000141717548[];   // 0x0000000141717548
+s = f'''extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
 extern void* g_0000000{vt}[];   // 0x0000000{vt}
 
-void sub_000000014005CDA0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDA0
-void sub_00000001400781C0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x00000001400781C0
+void sub_000000014005CDB0(void* pObject, const void* pData, unsigned long long nSize);   // 0x000000014005CDB0
+void sub_000000014006E5A0(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x000000014006E5A0
 
 struct Callable_{n}
 {{
@@ -45,14 +45,14 @@ struct Source_{n}
 // 0x0000000{va}
 Callable_{n}* sub_0000000{va}(Callable_{n}* pWhere, const Source_{n}* pSource)
 {{
-    pWhere->pVtbl = g_0000000141717548;
+    pWhere->pVtbl = g_000000014162B7F8;
     pWhere->pFirst = pSource->pFirst;
     pWhere->pSecond = pSource->pSecond;
-    sub_000000014005CDA0(pWhere->aText, pSource->pText, pSource->nTextLength);
+    sub_000000014005CDB0(pWhere->aText, pSource->pText, pSource->nTextLength);
     pWhere->nArg = pSource->nArg;
     unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
-    sub_00000001400781C0(pValue, &pSource->nValue);
+    sub_000000014006E5A0(pValue, &pSource->nValue);
     pWhere->pVtbl = g_0000000{vt};
     return pWhere;
 }}
@@ -63,14 +63,14 @@ else:
 // 0x0000000{va}
 Callable_{n}* sub_0000000{va}(const Callable_{n}* pThis, Callable_{n}* pWhere)
 {{
-    pWhere->pVtbl = g_0000000141717548;
+    pWhere->pVtbl = g_000000014162B7F8;
     pWhere->pFirst = pThis->pFirst;
     pWhere->pSecond = pThis->pSecond;
-    sub_000000014005CDA0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
+    sub_000000014005CDB0(pWhere->aText, (const void*)pThis->aText[0], pThis->aText[1]);
 ''' + ('''    pWhere->nArg = pThis->nArg;
 ''' if has_int else '') + f'''    unsigned long long* pValue = &pWhere->nValue;
     *pValue = 1;
-    sub_00000001400781C0(pValue, &pThis->nValue);
+    sub_000000014006E5A0(pValue, &pThis->nValue);
     pWhere->pVtbl = g_0000000{vt};
     return pWhere;
 }}

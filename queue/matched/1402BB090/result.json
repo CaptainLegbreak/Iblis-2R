@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402BB090",
+ "target": "sub_00000001402BB090",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001402BB090"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x66",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x8c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eb8f08a46d54eb741c7654ca4c1c76dffbd6a6bc64d614f526976ab55a054016",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 18:25:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

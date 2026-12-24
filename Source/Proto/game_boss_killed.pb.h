@@ -76,27 +76,27 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BossKilled_BossDetails* New() const;   // 0x000000014072D4E0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014072D980
+  BossKilled_BossDetails* New() const;   // 0x00000001406BD7E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406BDC80
   void CopyFrom(const BossKilled_BossDetails& from);
   void MergeFrom(const BossKilled_BossDetails& from);
-  void Clear();   // 0x000000014072D570
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406BD870
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014072D8E0
+  int ByteSize() const;   // 0x00000001406BDBE0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014072D610
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406BD910
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014072D7E0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014072D870
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406BDAE0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406BDB70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014072DCC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406BDFC0
 
   // nested types ----------------------------------------------------
 
@@ -139,14 +139,14 @@ class BossKilled_BossDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
   void InitAsDefaultInstance();
-  static BossKilled_BossDetails* default_instance_;   // 0x0000000141DDCDB0
+  static BossKilled_BossDetails* default_instance_;   // 0x0000000141CEDBA0
 };
 // -------------------------------------------------------------------
 
 class BossKilled : public ::google::protobuf::Message {
  public:
   BossKilled();
-  virtual ~BossKilled();   // 0x000000014072DD50
+  virtual ~BossKilled();   // 0x00000001406BE050
 
   BossKilled(const BossKilled& from);
 
@@ -170,27 +170,27 @@ class BossKilled : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BossKilled* New() const;   // 0x000000014072DE00
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014072EC90
+  BossKilled* New() const;   // 0x00000001406BE100
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406BEF90
   void CopyFrom(const BossKilled& from);
   void MergeFrom(const BossKilled& from);
-  void Clear();   // 0x000000014072DE90
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406BE190
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014072E9D0
+  int ByteSize() const;   // 0x00000001406BECD0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014072E010
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406BE310
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014072E3D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014072E7C0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406BE6D0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406BEAC0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014072F050
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406BF350
 
   // nested types ----------------------------------------------------
 
@@ -203,7 +203,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_act_session_details();
   static const int kActSessionDetailsFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails& act_session_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* mutable_act_session_details();   // 0x000000014072CA50
+  ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* mutable_act_session_details();   // 0x00000001406BCD50
   inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* release_act_session_details();
   inline void set_allocated_act_session_details(::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* act_session_details);
 
@@ -224,7 +224,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140727AC0
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B7DC0
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -233,7 +233,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B7E60
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -242,7 +242,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140727C00
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B7F00
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -251,7 +251,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140727CC0
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B7FC0
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -260,7 +260,7 @@ class BossKilled : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140729470
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406B9770
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -295,7 +295,7 @@ class BossKilled : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fboss_5fkilled_2eproto();
 
   void InitAsDefaultInstance();
-  static BossKilled* default_instance_;   // 0x0000000141DDCDA8
+  static BossKilled* default_instance_;   // 0x0000000141CEDB98
 };
 // ===================================================================
 
@@ -426,7 +426,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails& Boss
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.act_session_details)
   return act_session_details_ != NULL ? *act_session_details_ : *default_instance_->act_session_details_;
 }
-#ifndef IBLIS_KEPT_BossKilled_act_session_details   // retail also has this accessor at 0x000000014072CA50
+#ifndef IBLIS_KEPT_BossKilled_act_session_details   // retail also has this accessor at 0x00000001406BCD50
 inline ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* BossKilled::mutable_act_session_details() {
   set_has_act_session_details();
   if (act_session_details_ == NULL) act_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails;
@@ -499,7 +499,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& BossKilled::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_BossKilled_inventory_state   // retail also has this accessor at 0x0000000140727AC0
+#ifndef IBLIS_KEPT_BossKilled_inventory_state   // retail also has this accessor at 0x00000001406B7DC0
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* BossKilled::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -542,7 +542,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& BossKilled::skil
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_BossKilled_skill_state   // retail also has this accessor at 0x0000000140727B60
+#ifndef IBLIS_KEPT_BossKilled_skill_state   // retail also has this accessor at 0x00000001406B7E60
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* BossKilled::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -585,7 +585,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& BossKilled
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_BossKilled_character_details   // retail also has this accessor at 0x0000000140727C00
+#ifndef IBLIS_KEPT_BossKilled_character_details   // retail also has this accessor at 0x00000001406B7F00
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* BossKilled::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -628,7 +628,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& BossKilled::gam
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_BossKilled_game_context   // retail also has this accessor at 0x0000000140727CC0
+#ifndef IBLIS_KEPT_BossKilled_game_context   // retail also has this accessor at 0x00000001406B7FC0
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* BossKilled::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
@@ -671,7 +671,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& BossKilled::user_d
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BossKilled.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_BossKilled_user_data   // retail also has this accessor at 0x0000000140729470
+#ifndef IBLIS_KEPT_BossKilled_user_data   // retail also has this accessor at 0x00000001406B9770
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BossKilled::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014014F310",
+ "target": "sub_000000014014F310",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_14014F310::~Member08_14014F310, Base_14014F310::~Base_14014F310, Message_14014F310::~Message_14014F310, ??_GMessage_14014F310@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014014F310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "aa75357323cc0c30c27ea3da64072b9f4e559acbcaa0fb76e55a04e139ca3b0c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:33:13",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

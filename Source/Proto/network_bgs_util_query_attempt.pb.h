@@ -93,27 +93,27 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  BGSUtilQueryAttempt* New() const;   // 0x0000000140720420
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140720BE0
+  BGSUtilQueryAttempt* New() const;   // 0x00000001406B0720
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406B0EE0
   void CopyFrom(const BGSUtilQueryAttempt& from);
   void MergeFrom(const BGSUtilQueryAttempt& from);
-  void Clear();   // 0x00000001407204A0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406B07A0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140720AA0
+  int ByteSize() const;   // 0x00000001406B0DA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140720530
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406B0830
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140720820
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001407209A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406B0B20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406B0CA0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140720F00
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406B1200
 
   // nested types ----------------------------------------------------
 
@@ -124,7 +124,7 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -183,7 +183,7 @@ class BGSUtilQueryAttempt : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fbgs_5futil_5fquery_5fattempt_2eproto();
 
   void InitAsDefaultInstance();
-  static BGSUtilQueryAttempt* default_instance_;   // 0x0000000141DDCD58
+  static BGSUtilQueryAttempt* default_instance_;   // 0x0000000141CEDB48
 };
 // ===================================================================
 
@@ -210,7 +210,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& BGSUtilQueryAttemp
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.BGSUtilQueryAttempt.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BGSUtilQueryAttempt_user_data)   // retail keeps this accessor at 0x0000000140718AE0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_BGSUtilQueryAttempt_user_data)   // retail keeps this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* BGSUtilQueryAttempt::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;

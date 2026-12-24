@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412030B0",
+ "target": "sub_00000001412030B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): __empty_global_delete, __empty_global_delete, GetAllocator_1412030B0, ProtoString_14132B2C0::~ProtoString_14132B2C0, ProtoString_14132B2C0::operator delete, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, Base_1412030B0::~Base_1412030B0"
+ ],
+ "functions_verified": [
+  "0x00000001412030B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d87d132d6582960283e844422d96a30f6434636761fe9d558edebf8367c87538",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:48:30",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-19 21:48:43",
+   "released": "2026-12-19 21:50:34",
+   "reason": "vtable store scheduling vs register choice; see NOTES.md",
+   "compiles": 7,
+   "distance": 1005,
+   "last_problem": "Message_1412030B0::~Message_1412030B0+0x1e: g_0000000141CFBD30 is marked 0x141cfbd30 but the original uses 0x142b1c513",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

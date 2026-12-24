@@ -1,36 +1,21 @@
-// Json::Value::isDouble from the published source of JsonCpp 0.5.0 (src/lib_json/json_value.cpp), with its class cut down
-// to what is used here. JsonCpp 0.5.0 is in the public domain. Its class is Json::Value.
-
-// A JSON value (JsonCpp's layout): the payload, then the type.
-struct JsonValue_141536D60
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    enum Type : signed char
-    {
-        nullValue = 0,
-        intValue,
-        uintValue,
-        realValue,
-        stringValue,
-        booleanValue,
-        arrayValue,
-        objectValue
-    };
-
-    union
-    {
-        int int_;
-        unsigned int uint_;
-        double real_;
-        bool bool_;
-        char* string_;
-    } value_;           // 0x00
-    Type type_;         // 0x08
-
-    bool isDouble() const;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D66C50;   // 0x0000000141D66C50
+extern char g_0000000141D66C40[];   // 0x0000000141D66C40
 
 // 0x00000001415377B0
-bool JsonValue_141536D60::isDouble() const
+void sub_00000001415377B0()
 {
-    return type_ == realValue;
+    if (g_0000000141D66C50 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D66C40);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

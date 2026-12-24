@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412FC250",
+ "target": "sub_00000001412FC250",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Table_1412FC250::Table_1412FC250, Headers_1412FC250::~Headers_1412FC250, Headers_1412FC250::Headers_1412FC250, Response_1413144C0::Fail, Response_1413144C0::Write, HeaderIterator_1412FC250::operator*, HeaderIterator_1412FC250::operator++, HeaderIterator_1412FC250::operator!=, Reply_1412FC250::begin, Reply_1412FC250::end"
+ ],
+ "functions_verified": [
+  "0x00000001412FC250"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ed9d20366414dc4f5fe4d0808a9d2f033deabc8c34bcedaa60c6c6596641e3b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:16:01",
+ "contributor": "claude",
+ "chat": "2r-8ub7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

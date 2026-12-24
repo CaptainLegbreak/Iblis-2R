@@ -1,0 +1,10 @@
+// Written by port/autogen.py from the disassembly.
+
+struct EnumType_0000000140122310;
+EnumType_0000000140122310* sub_00000001406120A0();   // 0x00000001406120A0
+
+// 0x0000000140612090
+void sub_0000000140612090()
+{
+    sub_00000001406120A0();
+}

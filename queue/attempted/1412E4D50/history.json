@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Service_1412E4D50::~Service_1412E4D50: 4 byte(s) differ, first at +0x137: ours f0 01 00 00 7c 20 49 8b / original e8 01 00 00 7c 20 49 8b bodies not compared (n",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Service_1412E4D50::~Service_1412E4D50: 4 byte(s) differ, first at +0x137: ours f0 01 00 00 7c 20 49 8b / original e8 01 00 00 7c 20 49 8b bodies not compared (n"
+ }
+]

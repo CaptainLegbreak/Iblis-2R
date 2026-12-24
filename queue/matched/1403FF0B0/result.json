@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FF0B0",
+ "target": "sub_00000001403FF0B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Roll"
+ ],
+ "functions_verified": [
+  "0x00000001403FF0B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x127",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ee37c9d96cce7e1c671903748d78e3e36b2af1815f280db223c3d37d7dc3c877",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:45:23",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

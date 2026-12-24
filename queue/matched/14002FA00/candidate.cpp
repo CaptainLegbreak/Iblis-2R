@@ -1,14 +1,22 @@
-// Written by port/gen2.py from the disassembly.
+// Dynamic initializer (the compiler's ??__E symbol) of a global array of 16 objects of 0x1C bytes. The compiler
+// constructs such an array with its inlined vector constructor iterator, written here as an array placement new.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415AFDC0();   // 0x00000001415AFDC0
-extern String_140035890 g_00000001419E7328;   // 0x00000001419E7328
+struct Object_140122F50
+{
+    Object_140122F50();   // 0x0000000140122F50
+
+    char aData[0x1C];
+};
+
+inline void* operator new[](unsigned long long nSize, void* pWhere)
+{
+    return pWhere;
+}
+
+extern Object_140122F50 g_0000000141D230B0[16];   // 0x0000000141D230B0
 
 // 0x000000014002FA00
 void sub_000000014002FA00()
 {
-    sub_000000014005CDA0(&g_00000001419E7328, "Game Chat", 9);
-    atexit(sub_00000001415AFDC0);
+    new (g_0000000141D230B0) Object_140122F50[16];
 }

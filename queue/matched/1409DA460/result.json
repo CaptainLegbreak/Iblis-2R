@@ -1,0 +1,22 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409DA460",
+ "target": "Recorder_1409DA460::Record",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409DA460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "e23b73d99dfb6492bdbf9bd3ad8866f495ef70346badef18e56fb2959396a6ff",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:35:46",
+ "contributor": "claude-cloud",
+ "chat": "2r-mbav",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:25:18"
+}

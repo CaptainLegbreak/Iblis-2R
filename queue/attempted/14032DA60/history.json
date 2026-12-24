@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 SUNIT_ScheduleAnimationEvents: ours is 575 bytes, the original is 568 with 5 LTCG dropped-argument setup(s) removed: SUNIT_ScheduleAnimationEvents: ours is 552 ",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 SUNIT_ScheduleAnimationEvents: ours is 575 bytes, the original is 568 with 5 LTCG dropped-argument setup(s) removed: SUNIT_ScheduleAnimationEvents: ours is 552 "
+ }
+]

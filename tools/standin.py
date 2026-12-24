@@ -11,7 +11,7 @@ number; tools/ltcg.py then removes its setup as it removes any other, and the re
 Two numbers are tried in turn, because the compiler has two ways to set a register to a constant:
 - STANDIN, `mov r9d, 0x2B7E1516`: it depends on nothing;
 - a small one (SMALL), which the compiler builds from a register that holds 0 at the call, `lea r9d, [rbx + 0x6B]`, when there is one.
-  It comes after the instruction that made that 0, so the moves around it can stand in another order (0x14046E1E0, 0x14044EB20).
+  It comes after the instruction that made that 0, so the moves around it can stand in another order (0x140422A80, 0x140403510).
 
 It accepts nothing that a made-up constant in the source wouldn't get accepted already: the argument's value is free, because
 the reviewed entry says that no path of the callee reads it. What is new is that the source can say 0. The pass refuses unless all of this

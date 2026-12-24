@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141208120",
+ "target": "Object_141207B20::SerializeWithCachedSizes",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::UnknownFieldSet::empty, Object_141207B20::has_field_18, Object_141207B20::field_18, Object_141207B20::has_field_20, Object_141207B20::field_20, Object_141207B20::has_field_28, Object_141207B20::field_28, Object_141207B20::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x0000000141208120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "982af34b412e07f33a6c59f751637f3553df7d294187bf5b0dbc4fa1042a8a77",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:46:42",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 14:59:07",
+   "released": "2026-12-14 15:01:41",
+   "reason": "LTCG code shape: has-bit tests as shr/test after per-block reloads",
+   "compiles": 7,
+   "distance": 1007,
+   "last_problem": "sub_0000000141208120: ours is 127 bytes, the original is 134",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:47:59"
+}

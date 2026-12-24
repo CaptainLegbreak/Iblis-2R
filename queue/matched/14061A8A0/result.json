@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014061A8A0",
+ "target": "sub_000000014061A8A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Point_1405FE710::Point_1405FE710, Point_1405FE710::operator=, Point_1405FE710::operator+, CopyOf, SetFrame, SetTextPosition, Pager_14061A8A0::HasNext, Pager_14061A8A0::HasPrevious, SetEnabled"
+ ],
+ "functions_verified": [
+  "0x00000001405FE710",
+  "0x00000001405FE7B0",
+  "0x000000014061A8A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "632fa0c428732159a9f8e5a27b478cde5844abb58f62cab2bab593ec7d1f5916",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 20:02:07",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

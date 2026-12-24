@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C3760",
+ "target": "sub_00000001409C3760_Guarded::Get",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001409C3760_LockGuard::sub_00000001409C3760_LockGuard, sub_00000001409C3760_LockGuard::~sub_00000001409C3760_LockGuard"
+ ],
+ "functions_verified": [
+  "0x00000001409C3760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {
+  "AcquireSRWLockExclusive": "0x000000014154E9F8",
+  "ReleaseSRWLockExclusive": "0x000000014154EA00"
+ },
+ "source_sha256": "c79c2941adee3ba73e7ee720bc42ebb298a87f83b999813caba73c7767c84c48",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:38:25",
+ "contributor": "claude",
+ "chat": "2r-gg31",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-12 23:52:40",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

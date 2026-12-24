@@ -2,22 +2,22 @@
  {
   "chat": "2r-lanes0709-esk",
   "contributor": "esk",
-  "claimed": "2026-12-17 01:36:28",
-  "released": "2026-12-17 01:38:56",
-  "reason": "Five probes; best195 vs209, incoming low-byte home and null/magic branch-merging residue; explicit output ABI model labelled, unsuccessful volatile input removed",
-  "compiles": 4,
-  "distance": 1014,
-  "last_problem": "sub_0000000140223650: ours is 195 bytes, the original is 209",
+  "claimed": "2026-12-17 01:51:15",
+  "released": "2026-12-17 01:53:44",
+  "reason": "Three probes252B45diff baseline restored; initial coordinate-load and table-index scheduling/roles remain, collision-loop tail recovered",
+  "compiles": 3,
+  "distance": 45,
+  "last_problem": "sub_0000000140223650: ours is 268 bytes, the original is 252",
   "best": true
  },
  {
-  "chat": "2r-l32k",
-  "contributor": "claude",
-  "claimed": "2026-12-23 22:59:19Z",
-  "released": "2026-12-23 23:00:52Z",
-  "reason": "untried this session (earlier notes stand).",
-  "compiles": 1,
-  "distance": 1014,
-  "last_problem": "sub_0000000140223650: ours is 195 bytes, the original is 209"
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 01:53:01",
+  "released": "2026-12-19 01:56:58",
+  "reason": "Complete primary+real TablePair boundary new hypothesis exhausted3source bodies252B; int/64index and true2Dtable forms stillfoldcenter into+A0 and permute initial loads/GPRs. Nativeadds4 separately. No exact/check bypass.",
+  "compiles": 7,
+  "distance": 45,
+  "last_problem": "sub_0000000140223650+0x5e: g_000000014163C320 is marked 0x14163C320 but the original uses 0x18ce7d07e"
  }
 ]

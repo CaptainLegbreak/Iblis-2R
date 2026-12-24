@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141197320",
+ "target": "sub_0000000141197320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_141186170::String_141186170, String_141186170::~String_141186170, StringView_141197320::StringView_141197320, Compare_141197320, RpcResult_141197320::RpcResult_141197320, RpcResult_141197320::~RpcResult_141197320, Metadata_141197320::Metadata_141197320, Metadata_141197320::~Metadata_141197320, Repeated_141197320::Repeated_141197320, Repeated_141197320::~Repeated_141197320, Response_141197320::Response_141197320, Response_141197320::~Response_141197320, ParseArguments_141197320::ParseArguments_141197320, Parse_141197320::Parse_141197320, Parse_141197320::Parse_141197320, ParseCallable_141197320::ParseCallable_141197320, AllocPayload_141197320, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Reserve, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::Payload_1412F4B00, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Get, Payload_1412F4B00::operator(), Wrap_141197320, ResponseHandler_141197320::ResponseHandler_141197320, ResponseHandler_141197320::operator new, RepeatedField_141197320::RepeatedField_141197320, Message_1411E8CE0::Message_1411E8CE0, Message_1411E8CE0::SetToken"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000141197320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "3f155b7e76b85e6978de1d67263c92e1e3eb31bacf20c01221c3a847831f0da7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:25:30",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:26:35",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

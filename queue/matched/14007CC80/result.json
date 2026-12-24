@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007CC80",
+ "target": "sub_000000014007CC80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, StringView_1401A9400::StringView_1401A9400, StringView_1401A9400::StringView_1401A9400, MessageOptions_140CC7CC0::MessageOptions_140CC7CC0, MessageOptions_140CC7CC0::~MessageOptions_140CC7CC0, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Get, Capture_14007CC80::Capture_14007CC80, Capture_14007CC80::~Capture_14007CC80, Holder_14007CC80::Holder_14007CC80, Slot_14007CC80::Get, Function_14007CC80::Function_14007CC80, Function_14007CC80::~Function_14007CC80, Function_14007CC80::Get, Function_14007CC80::operator()"
+ ],
+ "functions_verified": [
+  "0x000000014007CC80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "61a8ec7db25b8695152a6af6b728cf8a7511a52e6bbe25135aaa272928959866",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 07:52:50",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 08:11:24",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

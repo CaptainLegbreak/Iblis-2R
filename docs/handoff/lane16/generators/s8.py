@@ -1,5 +1,5 @@
 import itertools
-V='1407E4430'
+V='140773310'
 T='struct Index_%s\n{\n    int nIndex;\n'%V
 B='    Index_%s tIndex = { (int)nIndex };\n    return tIndex;\n'%V
 def gen():

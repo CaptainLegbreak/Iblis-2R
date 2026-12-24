@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414851E0",
+ "target": "sub_00000001414851E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): WriteMessage_1414851E0, Message_1414851E0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001414851E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "137ae87754b4c59bd060999e74b60131adff253423015f7a55d7a156bce3cbb2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:40:03",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

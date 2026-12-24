@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141524240",
+ "target": "sub_0000000141524240",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000141524240::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x0000000141524240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "33c249e0f882e29bfa1db7fe50216775da9cc19be2d4154e4bedf50a06099e32",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 00:03:08",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb11",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:44:32",
+   "released": "2026-12-12 22:46:30",
+   "reason": "cmp/jl string-buffer dtor family: unreachable rbx restore (63 vs 58 B), see MATCHING_LESSONS open item",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_0000000141524240: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:06:29"
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140865800",
+ "target": "sub_0000000140865800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array::End, DestroyRange, MoveRange"
+ ],
+ "functions_verified": [
+  "0x0000000140865800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c2c569741a10cec6492079ae82f78e8d03255b9be01852192a4cb3a9775ed7e3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:28:49",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

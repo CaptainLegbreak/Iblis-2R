@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406C5160",
+ "target": "Message_1406C5160::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt32Size, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::io::?A0x323f37ed::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406C5160::has_field_18, Message_1406C5160::field_18, Message_1406C5160::has_field_1c, Message_1406C5160::field_1c, Message_1406C5160::has_field_30, Message_1406C5160::field_30, Message_1406C5160::has_field_34, Message_1406C5160::field_34, Message_1406C5160::has_field_38, Message_1406C5160::field_38, Message_1406C5160::has_field_40, Message_1406C5160::field_40, Message_1406C5160::has_field_44, Message_1406C5160::field_44, Message_1406C5160::has_field_68, Message_1406C5160::field_68, Message_1406C5160::has_bit11, Message_1406C5160::has_bit12, Message_1406C5160::has_bit13, Message_1406C5160::has_bit14, Message_1406C5160::has_bit15, Message_1406C5160::has_field_70, Message_1406C5160::field_70, Message_1406C5160::has_bit17, Message_1406C5160::has_bit18, Message_1406C5160::has_bit19, Message_1406C5160::has_field_78, Message_1406C5160::field_78, Message_1406C5160::has_field_7c, Message_1406C5160::field_7c, Message_1406C5160::has_field_80, Message_1406C5160::field_80, Message_1406C5160::has_field_84, Message_1406C5160::field_84, Message_1406C5160::has_field_88, Message_1406C5160::field_88, Message_1406C5160::has_field_8c, Message_1406C5160::field_8c, Message_1406C5160::has_field_90, Message_1406C5160::field_90, Message_1406C5160::field_20_size, Message_1406C5160::field_20, Message_1406C5160::field_48_size, Message_1406C5160::field_48, Message_1406C5160::field_58_size, Message_1406C5160::field_58, Message_1406C5160::unknown_fields, google::protobuf::H::?$RepeatedField::size, google::protobuf::H::?$RepeatedField::Get, google::protobuf::I::?$RepeatedField::size, google::protobuf::I::?$RepeatedField::Get"
+ ],
+ "functions_verified": [
+  "0x00000001406C5160",
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "37c3340a392e13900277e7975647a09cc768329b1b9285fd357b3d15d5db55ca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:31:15",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:50:18",
+   "released": "2026-12-19 23:54:00",
+   "reason": "Message size computation (has-bit blocks of int32/uint32/string/bool fields, three repeated varint lists, then unknown fields). Source is complete: the instruction sequence matches once registers are normalised. Only register choice differs: the original keeps the total in r8d and the message in r10 across the call to 0x1409F32A0 (volatile registers kept alive, so the linker knew that callee leaves them alone), which we cannot reproduce in a single object.",
+   "compiles": 5,
+   "distance": 1046,
+   "last_problem": "sub_00000001406C5160: ours is 1748 bytes, the original is 1794",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 21:59:44Z",
+   "released": "2026-12-21 22:00:47Z",
+   "reason": "protobuf size function, tools/pbdecode.py drafts: plain: DIFF Message_1406C5160::ByteSize: 547 byte(s) differ, first at +0x2e1: ours c7 01 00 00 41 8b c1 c1 / original cd 01 00 00 41 8b c1 c1 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, D; ipra: DIFF Message_1406C5160::ByteSize: 547 byte(s) differ, first at +0x2e1: ours c7 01 00 00 41 8b c1 c1 / original cd 01 00 00 41 8b c1 c1 bodies not compared (no marker and not used by the target): operator delete, operator new, IAll",
+   "compiles": 3,
+   "distance": 547,
+   "last_problem": "Message_1406C5160::ByteSize: 547 byte(s) differ, first at +0x2e1: ours c7 01 00 00 41 8b c1 c1 / original cd 01 00 00 41 8b c1 c1",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:28Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

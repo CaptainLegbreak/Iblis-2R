@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 10:14:50",
+  "released": "2026-12-17 10:19:11",
+  "reason": "Bounded169observer10RAbytes afteractualPairlifetimefix; taggedrecord161/169 conditionalprologue; median165/169 registerroles; preciseNOTES",
+  "compiles": 5,
+  "distance": 10,
+  "last_problem": "Owner::Complete: 10 byte(s) differ, first at +0x19: ours f2 48 8d 4a 08 49 8b e8 / original ea 48 8d 4a 08 49 8b d8",
+  "best": true
+ },
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:16:56Z",
+  "released": "2026-12-22 13:17:10Z",
+  "reason": "one register pair: id wants rbx and object rsi, ours the other way; 8 bytes",
+  "compiles": 11,
+  "distance": 8,
+  "last_problem": "Waiter_140ABA180::sub_0000000140ABA180: ours is 105 bytes, the original is 169",
+  "best": true
+ }
+]

@@ -1,55 +1,58 @@
-struct Storage_00000001405DD8D0;
-struct Storage_1405DD8D0;
-void* sub_00000001405DD8D0(int nOp, Storage_1405DD8D0* pSrc, void* pDst);   // 0x00000001405DD8D0
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+extern "C" char _InterlockedCompareExchange8(char volatile* pDestination, char nExchange, char nComparand);
+#pragma intrinsic(_InterlockedExchangeAdd)
+#pragma intrinsic(_InterlockedCompareExchange8)
 
-int sub_00000001405DF020();   // 0x00000001405DF020
-
-struct Name_1405D5CB0
+struct Resource_1405D36F0
 {
-    const char* pData;                      // 0x00
-    unsigned long long nSize;               // 0x08
-
-    Name_1405D5CB0() : pData(nullptr), nSize(0) {}
-};
-struct Info_1405D5CB0
-{
-    int nTypeId;                            // 0x00
-    int nSignatureId;                       // 0x04
-    Name_1405D5CB0 tName;                          // 0x08
-
-    Info_1405D5CB0(int nSignature, int nType, Name_1405D5CB0 tNameIn) : nTypeId(nType), nSignatureId(nSignature), tName(tNameIn) {}
-};
-struct Storage_1405D5CB0
-{
-    void* pfManager;                        // 0x00
-    void* pFunctor;                         // 0x08
+    char unk0x00[0xC4];
+    long volatile nRefCount;                // 0xC4
+    char volatile bStarted;                 // 0xC8
 };
 
-// The manager of a type-erased pointer value: copies the payload (0, 1), compares the pointer (3), hands
-// out the pointer (4, 5), installs the manager with the payload (6, 7) and describes the type (8).
+void sub_00000001405D3010(Resource_1405D36F0* pThis);   // 0x00000001405D36F0
+void Release(Resource_1405D36F0* pShared);   // 0x00000001405D3C30
+// iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
+struct Ref_00000001405CFB20
+{
+    Ref_00000001405CFB20(Resource_1405D36F0* p) : pShared(p)
+    {
+        if (pShared)
+            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
+    }
+    Ref_00000001405CFB20(const Ref_00000001405CFB20& other) : pShared(other.pShared)
+    {
+        if (pShared)
+            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
+    }
+    ~Ref_00000001405CFB20()
+    {
+        if (pShared)
+            Release(pShared);
+    }
+    Resource_1405D36F0* pShared;
+};
+
+struct Owner_00000001405CFB20
+{
+    void* pVtbl;
+    Resource_1405D36F0* pShared;                   // 0x08
+};
+
+static inline bool StartOnce_00000001405CFB20(Ref_00000001405CFB20 tRef)
+{
+    if (_InterlockedCompareExchange8(&tRef.pShared->bStarted, 1, 0) == 0)
+    {
+        sub_00000001405D3010(tRef.pShared);
+        return true;
+    }
+    return false;
+}
+
+// Starts the owner's shared job the first time it is asked; returns whether this call started it.
 // 0x00000001405D5CB0
-void* sub_00000001405D5CB0(int nOp, Storage_1405D5CB0* pSrc, void* pDst)
+bool sub_00000001405D5CB0(Owner_00000001405CFB20* pOwner)
 {
-    switch (nOp)
-    {
-    case 6:
-    case 7:
-        static_cast<Storage_1405D5CB0*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_00000001405D5CB0 : (void*)&sub_00000001405DD8D0;
-        // fall through
-    case 0:
-    case 1:
-        static_cast<Storage_1405D5CB0*>(pDst)->pFunctor = pSrc->pFunctor;
-        return nullptr;
-    case 3:
-        return pSrc->pFunctor == pDst ? pDst : nullptr;
-    case 4:
-    case 5:
-        return pSrc->pFunctor;
-    case 8:
-    {
-        *static_cast<Info_1405D5CB0*>(pDst) = Info_1405D5CB0(sub_00000001405DF020(), sub_00000001405DF020(), Name_1405D5CB0());
-        return nullptr;
-    }
-    }
-    return nullptr;
+    Ref_00000001405CFB20 tRef(pOwner->pShared);
+    return StartOnce_00000001405CFB20(tRef);
 }

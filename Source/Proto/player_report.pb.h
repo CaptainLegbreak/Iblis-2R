@@ -47,7 +47,7 @@ class PlayerReport;
 class PlayerReport : public ::google::protobuf::Message {
  public:
   PlayerReport();
-  virtual ~PlayerReport();   // 0x0000000140747900
+  virtual ~PlayerReport();   // 0x00000001406D7C00
 
   PlayerReport(const PlayerReport& from);
 
@@ -71,27 +71,27 @@ class PlayerReport : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  PlayerReport* New() const;   // 0x0000000140747A40
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140748280
+  PlayerReport* New() const;   // 0x00000001406D7D40
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406D8580
   void CopyFrom(const PlayerReport& from);
   void MergeFrom(const PlayerReport& from);
-  void Clear();   // 0x0000000140747AE0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406D7DE0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001407480E0
+  int ByteSize() const;   // 0x00000001406D83E0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140747BD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406D7ED0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140747E90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140748010
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406D8190
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406D8310
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001407485A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406D88A0
 
   // nested types ----------------------------------------------------
 
@@ -126,7 +126,7 @@ class PlayerReport : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 3;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140747070
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406D7370
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -135,7 +135,7 @@ class PlayerReport : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140747130
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406D7430
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -163,7 +163,7 @@ class PlayerReport : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_player_5freport_2eproto();
 
   void InitAsDefaultInstance();
-  static PlayerReport* default_instance_;   // 0x0000000141DDCE48
+  static PlayerReport* default_instance_;   // 0x0000000141CEDC38
 };
 // ===================================================================
 
@@ -342,7 +342,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& PlayerReport::user
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerReport.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_PlayerReport_user_data   // retail also has this accessor at 0x0000000140747070
+#ifndef IBLIS_KEPT_PlayerReport_user_data   // retail also has this accessor at 0x00000001406D7370
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* PlayerReport::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -385,7 +385,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& PlayerRepo
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.PlayerReport.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_PlayerReport_character_details   // retail also has this accessor at 0x0000000140747130
+#ifndef IBLIS_KEPT_PlayerReport_character_details   // retail also has this accessor at 0x00000001406D7430
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* PlayerReport::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;

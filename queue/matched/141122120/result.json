@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141122120",
+ "target": "sub_0000000141122120",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AllAreInitialized_141122120"
+ ],
+ "functions_verified": [
+  "0x0000000141122120"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "b7f6085a48e12ac6a596a95d58a2a69f3ac5c608d8d5f7567b9f0d751312d571",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:10:00",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:06",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:34:02Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "va": "0x00000001402F1F70",
+ "target": "sub_00000001402F1F70",
+ "bytes": 620,
+ "instructions": 158,
+ "states": 19,
+ "differs": "instruction order",
+ "ltcg": [
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": null,
+ "time": "2026-12-24 02:37:20Z"
+}

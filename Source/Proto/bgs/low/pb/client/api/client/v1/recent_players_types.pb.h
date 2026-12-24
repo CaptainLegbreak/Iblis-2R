@@ -76,27 +76,27 @@ class AddRecentPlayersOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AddRecentPlayersOptions* New() const;   // 0x00000001411D9920
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DA030
+  AddRecentPlayersOptions* New() const;   // 0x00000001411550E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411557F0
   void CopyFrom(const AddRecentPlayersOptions& from);
   void MergeFrom(const AddRecentPlayersOptions& from);
-  void Clear();   // 0x00000001411D99A0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141155160
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411D9ED0
+  int ByteSize() const;   // 0x0000000141155690
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411D9A40
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141155200
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411D9C80
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411D9D80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141155440
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141155540
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DA410
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141155BD0
 
   // nested types ----------------------------------------------------
 
@@ -137,7 +137,7 @@ class AddRecentPlayersOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AddRecentPlayersOptions* default_instance_;   // 0x0000000141E0FC80
+  static AddRecentPlayersOptions* default_instance_;   // 0x0000000141D20A50
 };
 // -------------------------------------------------------------------
 
@@ -168,27 +168,27 @@ class RecentPlayerOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RecentPlayerOptions* New() const;   // 0x00000001411DA4C0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DA8C0
+  RecentPlayerOptions* New() const;   // 0x0000000141155C80
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141156080
   void CopyFrom(const RecentPlayerOptions& from);
   void MergeFrom(const RecentPlayerOptions& from);
-  void Clear();   // 0x00000001411B2570
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014112DEB0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411DA830
+  int ByteSize() const;   // 0x0000000141155FF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411DA540
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141155D00
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411DA680
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411DA790
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141155E40
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141155F50
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DAB70
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141156330
 
   // nested types ----------------------------------------------------
 
@@ -229,7 +229,7 @@ class RecentPlayerOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RecentPlayerOptions* default_instance_;   // 0x0000000141E0FC60
+  static RecentPlayerOptions* default_instance_;   // 0x0000000141D20A30
 };
 // -------------------------------------------------------------------
 
@@ -260,27 +260,27 @@ class ClearRecentPlayersOptions : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ClearRecentPlayersOptions* New() const;   // 0x00000001411DAC10
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DAC80
+  ClearRecentPlayersOptions* New() const;   // 0x00000001411563D0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141156440
   void CopyFrom(const ClearRecentPlayersOptions& from);
   void MergeFrom(const ClearRecentPlayersOptions& from);
-  void Clear();   // 0x0000000140754770
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406E4A70
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140754970
+  int ByteSize() const;   // 0x00000001406E4C70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141175550
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001410F10A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141175620
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141175670
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001410F1170
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001410F11C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DADC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141156580
 
   // nested types ----------------------------------------------------
 
@@ -308,7 +308,7 @@ class ClearRecentPlayersOptions : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ClearRecentPlayersOptions* default_instance_;   // 0x0000000141E0FC58
+  static ClearRecentPlayersOptions* default_instance_;   // 0x0000000141D20A58
 };
 // -------------------------------------------------------------------
 
@@ -339,27 +339,27 @@ class RecentPlayerRemovedAssignment : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RecentPlayerRemovedAssignment* New() const;   // 0x00000001411DAE60
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DAED0
+  RecentPlayerRemovedAssignment* New() const;   // 0x0000000141156620
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141156690
   void CopyFrom(const RecentPlayerRemovedAssignment& from);
   void MergeFrom(const RecentPlayerRemovedAssignment& from);
   void Clear();   // 0x00000001411D6060
-  bool IsInitialized() const;   // 0x00000001400A8580
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071A990
+  int ByteSize() const;   // 0x00000001406AAC90
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071A7F0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AAAF0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071A8D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071A940
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406AABD0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406AAC40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DB010
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411567D0
 
   // nested types ----------------------------------------------------
 
@@ -387,7 +387,7 @@ class RecentPlayerRemovedAssignment : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RecentPlayerRemovedAssignment* default_instance_;   // 0x0000000141E0FC78
+  static RecentPlayerRemovedAssignment* default_instance_;   // 0x0000000141D20A48
 };
 // -------------------------------------------------------------------
 
@@ -418,27 +418,27 @@ class RecentPlayer : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RecentPlayer* New() const;   // 0x00000001411DB0C0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DB860
+  RecentPlayer* New() const;   // 0x0000000141156880
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141157020
   void CopyFrom(const RecentPlayer& from);
   void MergeFrom(const RecentPlayer& from);
-  void Clear();   // 0x00000001411DB150
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141156910
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411DB780
+  int ByteSize() const;   // 0x0000000141156F40
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411DB1E0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411569A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411DB4D0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411DB670
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141156C90
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141156E30
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DBB70
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141157330
 
   // nested types ----------------------------------------------------
 
@@ -519,7 +519,7 @@ class RecentPlayer : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RecentPlayer* default_instance_;   // 0x0000000141E0FC68
+  static RecentPlayer* default_instance_;   // 0x0000000141D20A40
 };
 // -------------------------------------------------------------------
 
@@ -550,27 +550,27 @@ class RecentPlayersState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  RecentPlayersState* New() const;   // 0x00000001411DBC20
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411DBE80
+  RecentPlayersState* New() const;   // 0x00000001411573E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141157640
   void CopyFrom(const RecentPlayersState& from);
   void MergeFrom(const RecentPlayersState& from);
-  void Clear();   // 0x00000001411B1690
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x000000014112CFD0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x00000001411DBE00
+  int ByteSize() const;   // 0x00000001411575C0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411DBC90
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141157450
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A96630
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411DBD80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A1C900
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141157540
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411DBFC0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141157780
 
   // nested types ----------------------------------------------------
 
@@ -601,7 +601,7 @@ class RecentPlayersState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2frecent_5fplayers_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static RecentPlayersState* default_instance_;   // 0x0000000141E0FC70
+  static RecentPlayersState* default_instance_;   // 0x0000000141D20A38
 };
 // ===================================================================
 

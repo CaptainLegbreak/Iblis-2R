@@ -1,41 +1,57 @@
 {
  "status": "MATCHED",
  "va": "0x000000014134C350",
- "target": "Owner_134D420::sub_000000014134C350",
+ "target": "sub_000000014134C350",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Text_14134C350::Text_14134C350, Text_14134C350::Text_14134C350, Function_14134C350::Function_14134C350, Task_14134C350::Task_14134C350, Task_14134C350::Task_14134C350, CallableBase_14134C350::CallableBase_14134C350, Callable_14134C350::Callable_14134C350, Callback::Callback"
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_14134C350::LiteString_14134C350, Message_14134C350::Message_14134C350, Message_14134C350::SharedCtor, Message_14134C350::operator new"
  ],
  "functions_verified": [
   "0x000000014134C350"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "287765a2313ff55017d98042062c3856e9f7bc99462e6eb62e0f8ec2d3b63787",
+ "source_sha256": "0455b816efdc418ecc6647b5ade326dd39b287b35aa3ed4429806b2d33d74913",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-22 02:54:45",
- "contributor": "claude",
- "chat": "2r-cx7a",
+ "std": "c++14",
+ "time": "2026-12-15 18:25:59",
+ "contributor": "claude-cloud-c2",
+ "chat": "2r-c2b4",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-whbo",
-   "contributor": "claude",
-   "claimed": "2026-12-22 04:30:10Z",
-   "released": "2026-12-22 04:38:07Z",
-   "reason": "adds a handler: id = InterlockedIncrement64(+0xB0), lambda {owner, id, String(view), int, Callback copy} passed BY VALUE to the Callback ctor (so its dtor 14134C490 runs before 14134D420), heap callable 0x70 with g_141717548 then g_1417FA1E0. 308 vs 307: only the allocator vtable goes through r9 (ours) instead of rax, and this/id swap rsi/rbp",
-   "compiles": 8,
-   "distance": 1001,
-   "last_problem": "Owner_134D420::sub_000000014134C350: ours is 308 bytes, the original is 307",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 11:24:26"
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
 }

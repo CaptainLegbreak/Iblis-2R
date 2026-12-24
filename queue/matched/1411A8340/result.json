@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411A8340",
- "target": "Message_1411A8340::IsInitialized",
+ "target": "sub_00000001411A8340",
  "problems": [
-  "bodies not compared (no marker and not used by the target): AllInitialized_1411A8340"
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_1411A8340::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_1411A8340"
  ],
  "functions_verified": [
   "0x00000001411A8340"
@@ -11,37 +11,35 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [
-  "callee-saved register home slots moved to the original's (rbx home +0x8 -> +0x10; 3 instruction(s), 1 unwind code(s))"
- ],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "0df89e60e648901134f95d5e7c0a350d7cd003b3bc31a1d41ecc7416471a4966",
+ "source_sha256": "b74f478b620a44bd5685c43485d2a8a2ea33e6fd6639c082a3863c724bec4112",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 01:38:36",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-21 06:05:15",
+ "contributor": "claude",
+ "chat": "2r-twin1",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-8hy5",
-   "contributor": "claude",
-   "claimed": "2026-12-14 09:28:42",
-   "released": "2026-12-14 09:31:39",
-   "reason": "home-slot placement of the rbx save (3 bytes)",
-   "compiles": 3,
-   "distance": 3,
-   "last_problem": "Message_1411A8340::IsInitialized: 3 byte(s) differ, first at +0x4: ours 08 57 48 83 ec 20 8b 41 / original 10 57 48 83 ec 20 8b 41",
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-19 23:48:24",
+   "released": "2026-12-19 23:48:54",
+   "reason": "home-slot/PGO save layout family (same as 140CED9E0), body identical",
+   "compiles": 1,
+   "distance": 9,
+   "last_problem": "sub_00000001411A8340: 9 byte(s) differ, first at +0x5: ours 20 f6 41 10 01 48 8b fa / original 30 f6 41 10 01 48 8b fa",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-20 01:41:09",
+ "verified": "2026-12-21 06:10:27",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:09:01Z",
+   "verified": "2026-12-22T13:14:54Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

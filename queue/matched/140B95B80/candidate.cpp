@@ -1,0 +1,109 @@
+// iblis: std:c++17
+// Tells the player, when the result is success, that the user is no longer ignored.
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct StringView_1401A9400
+{
+    const char* pData;
+    unsigned long long nSize;
+};
+// LTCG saw that this only writes through its arguments
+__declspec(noalias) void* sub_0000000140477D70(const StringView_1401A9400* pName);   // 0x0000000140477D70
+inline const char* Localize_140B95B80(const StringView_1401A9400& tName)
+{
+    return (const char*)sub_0000000140477D70(&tName);
+}
+void* sub_0000000140084AD0(void* pThis, const char* szFormat, ...);   // 0x0000000140084AD0
+
+// A string with a 256-byte local buffer: the top bit of the capacity marks the local buffer.
+struct LocalString_140B95B80
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    unsigned long long nCapacity;       // 0x10
+    char aBuffer[0x100];                // 0x18
+
+    LocalString_140B95B80()
+    {
+        pData = aBuffer;
+        nCapacity = 0x80000000000000FF;
+        nSize = 0;
+        aBuffer[0] = 0;
+    }
+    ~LocalString_140B95B80()
+    {
+        if (!(nCapacity & 0x8000000000000000))
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
+    }
+};
+
+struct String_000000014005D040
+{
+    char* pData;                        // 0x00
+    unsigned long long nSize;           // 0x08
+    long long nCapacity;                // 0x10  negative: the local buffer
+    char aBuffer[16];                   // 0x18
+
+    String_000000014005D040()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = (long long)0x800000000000000F;
+        pData[0] = 0;
+    }
+    ~String_000000014005D040()
+    {
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
+    }
+};
+
+struct ChatMessage_140B95B80
+{
+    int nType;                          // 0x00
+    String_000000014005D040 sSender;    // 0x08
+};
+
+struct Chat_140B97840
+{
+    void Queue(const ChatMessage_140B95B80& tMessage, const LocalString_140B95B80& tText);   // 0x0000000140B97840
+};
+
+struct Registry_140B8B7B0
+{
+    char _unk0x0[0x50B810];
+    Chat_140B97840 tChat;               // 0x50BAC0
+};
+Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
+
+// 0x0000000140B95B80
+void sub_0000000140B95B80(void* pUnused, const int& nResult, const unsigned long long& nValue)
+{
+    if (nResult == 0)
+    {
+        const unsigned long long nArgument = *(const volatile unsigned long long*)&nValue;
+        LocalString_140B95B80 sText;
+        const char* szFormat = Localize_140B95B80({ "strUserHasBeenUnignored", 0x17 });
+        sub_0000000140084AD0(&sText, szFormat, nArgument);
+        if (sText.nSize > 0)
+        {
+            ChatMessage_140B95B80 tMessage;
+            tMessage.nType = 10;
+            sub_0000000140B8B7B0()->tChat.Queue(tMessage, sText);
+        }
+    }
+}

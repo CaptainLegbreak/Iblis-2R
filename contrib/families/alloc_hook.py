@@ -1,11 +1,11 @@
 """Allocate-and-construct wrappers that call the allocation hook global when it is set, else the default allocator:
 
-    sub rsp,28h; mov rax,[g_141DE7268]; xor r8d,r8d; mov ecx,size; lea edx,[r8+8]; test rax,rax;
-    je default; call rax; jmp after; default: call sub_1407E2F70; after: test rax,rax; je null;
+    sub rsp,28h; mov rax,[g_141CF8060]; xor r8d,r8d; mov ecx,size; lea edx,[r8+8]; test rax,rax;
+    je default; call rax; jmp after; default: call sub_140771E50; after: test rax,rax; je null;
     mov rcx,rax; add rsp,28h; jmp ctor; null: add rsp,28h; ret
 
-Source form (already verified at 0x140F00B60): the hook calls (size, align, flags), the default is
-sub_1407E2F70 with the same arguments, and the successful object goes to the constructor.
+Source form (already verified at 0x140E7C830): the hook calls (size, align, flags), the default is
+sub_140771E50 with the same arguments, and the successful object goes to the constructor.
 
   python contrib/families/alloc_hook.py scan     open VAs, one per line (for grind.py --list)
   python contrib/families/alloc_hook.py gen VA   the candidate source on stdout
@@ -14,8 +14,8 @@ import re, sys
 import capstone
 from familylib import image, functions, taken, short, full, BASE
 
-HOOK = 0x141DE7268
-DEFAULT = 0x1407E2F70
+HOOK = 0x141CF8060
+DEFAULT = 0x140771E50
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
 
@@ -55,10 +55,10 @@ def gen(va, size, ctor):
     V, C = full(va), full(ctor)
     return '\n'.join([
         '// Allocates an object through the allocation hook, or the default allocator when none is set, and constructs it.',
-        'typedef void* (*AllocHook_1407E3940)(unsigned long long nSize, unsigned long long nAlign, int nFlags);',
+        'typedef void* (*AllocHook_140772820)(unsigned long long nSize, unsigned long long nAlign, int nFlags);',
         '',
-        'extern AllocHook_1407E3940 g_0000000141DE7268; // 0x0000000141DE7268',
-        'void* sub_00000001407E2F70(unsigned long long nSize, unsigned long long nAlign, int nFlags); // 0x00000001407E2F70',
+        'extern AllocHook_140772820 g_0000000141CF8060; // 0x0000000141CF8060',
+        'void* sub_0000000140771E50(unsigned long long nSize, unsigned long long nAlign, int nFlags); // 0x0000000140771E50',
         'void* sub_%s(void* pObject);   // 0x%s' % (C, C),
         '// iblis: differs the constructor is called here only through this pointer-argument ABI',
         '',
@@ -66,10 +66,10 @@ def gen(va, size, ctor):
         'void* sub_%s()' % V,
         '{',
         '    void* pObject;',
-        '    if (g_0000000141DE7268)',
-        '        pObject = g_0000000141DE7268(0x%x, 8, 0);' % size,
+        '    if (g_0000000141CF8060)',
+        '        pObject = g_0000000141CF8060(0x%x, 8, 0);' % size,
         '    else',
-        '        pObject = sub_00000001407E2F70(0x%x, 8, 0);' % size,
+        '        pObject = sub_0000000140771E50(0x%x, 8, 0);' % size,
         '    if (pObject)',
         '        return sub_%s(pObject);' % C,
         '    return nullptr;',

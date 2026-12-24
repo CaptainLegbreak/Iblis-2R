@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411711E0",
+ "target": "Message_1411711E0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0x82dcfd56::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1411711E0::has_field_18, Message_1411711E0::field_18, Message_1411711E0::has_field_20, Message_1411711E0::field_20, Message_1411711E0::has_field_28, Message_1411711E0::field_28, Message_1411711E0::has_field_30, Message_1411711E0::field_30, Message_1411711E0::unknown_fields, MessageSizeNoVirtual"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001411711E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2b9e27377d3de9ff57a551e11d405e0e638f4adf84d524737b591ae8458514a3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:23:57",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 21:56:05Z",
+   "released": "2026-12-21 21:57:06Z",
+   "reason": "pbsize draft (protoc 2.6.1 ByteSize) DIFF: Object_141170A90::ByteSize: ours is 266 bytes, the original is 273 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAl",
+   "compiles": 1,
+   "distance": 1007,
+   "last_problem": "Object_141170A90::ByteSize: ours is 266 bytes, the original is 273",
+   "best": true
+  },
+  {
+   "chat": "2r-23xb",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-22 00:19:54Z",
+   "released": "2026-12-22 00:26:30Z",
+   "reason": "ByteSize, four sub-message fields (MSNV 141109CA0 x2 via internal copy, MSNV 1411295A0, out-of-line ByteSize 141126360). candidate.cpp (local default instance, re-read after the 1411295A0 call) is 273 B like the original; only 3 instructions after that call are in another order (original: has-bits reload, inc, global reload, add). Tried re-read placement before/after the total update and at field 4, ADC60 as internal copy, plain global accessors",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "Message_1411711E0::ByteSize: ours is 277 bytes, the original is 273",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

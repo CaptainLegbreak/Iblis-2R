@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409386A0",
+ "target": "sub_00000001409386A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ??_GArray_1407D2E40@@QEAAPEAXI@Z, Object_14093FC50::Object_14093FC50, Object_14093FC50::~Object_14093FC50, Object_14093FC50::operator=, $0MA::?$Room_1409386A0::?$Room_1409386A0, $0EA::?$Room_1409386A0::?$Room_1409386A0, Record_1409386A0::Record_1409386A0, Record_1409386A0::~Record_1409386A0, Item_1409386A0::Item_1409386A0, Item_1409386A0::Item_1409386A0, Item_1409386A0::~Item_1409386A0, ??_GItem_1409386A0@@QEAAPEAXI@Z, Vector_1409386A0::Allocate, Vector_1409386A0::MoveRange, Vector_1409386A0::DestroyRange, Vector_1409386A0::Reserve, Vector_1409386A0::Add, HasBit, std::_N$00::?$_Atomic_storage::store, std::_N::?$atomic::operator=, _Atomic_address_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001409386A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b756ea7d24cb6947a9d5eafc759bbb6b8f2ad5b469e31f6a7c5b9e8ba75d7609",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:47:06",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:47:37"
+}

@@ -1,2 +1,0 @@
-Ported from the verified twin 0x0000000140754F80 by tools/clone_port.py (same code once relocations are masked): INCONSISTENT
-  the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):     candidate.cpp:7: global g_0000000141DEB890 is declared void* here but sub_0000000140D6B590_Object* by its declarations in 

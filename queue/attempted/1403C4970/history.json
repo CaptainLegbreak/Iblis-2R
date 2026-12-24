@@ -1,0 +1,43 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-23 00:14:10Z",
+  "released": "2026-12-23 00:18:35Z",
+  "reason": "EQUAL (715 bytes) once the fifth argument of 0x1403C69D0 (stack slot rsp+20h, std::copy_if's empty predicate) is in build/ltcg_dropped_args.json: checked with a local entry; nothing else differs",
+  "compiles": 10,
+  "distance": 0,
+  "last_problem": "sub_00000001403C4970: ours is 731 bytes, the original is 715",
+  "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-23 09:37:55",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "the bytes match only when argument 4 of 0x1403C69D0 is dropped, and that entry of build/ltcg_dropped_args.json failed the verifier's review (docs/handoff/verifier.md, section 6): resubmit once the entry passes or it is equal without it",
+  "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only when argument 4 of 0x1403C69D0 is dropped, and that entry of build/ltcg_dropped_args.json failed the verifier's review (docs/handoff/verifier.md, section 6): resubmit once the entry passes or it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 02:56:22",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "the bytes match only when argument 4 of 0x1403C69D0 is dropped, and that entry failed the review (docs/handoff/verifier.md, section 6): resubmit once it is equal without it",
+  "reason": "verifier (claude) sent it back: the bytes match only when argument 4 of 0x1403C69D0 is dropped, and that entry failed the review (docs/handoff/verifier.md, section 6): resubmit once it is equal without it"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:24Z",
+  "released": "2026-12-24 03:30:22Z",
+  "reason": "back from the verifier; not equal in the allowed form",
+  "compiles": 18,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): UAgreedItem_1403C4970::?$Array_1403C4970::?$Array_1403C4970, UAgreedItem_1403C4970::?$Array_1403C4970::~?$Array_1403C4970, UAgreedItem_1403C4970::?$Array_1403C4970::begin, UAgreedItem_1403C4970::?$Array_1403C4970::end, IsFree_1403C4970::IsF"
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C38410",
+ "target": "sub_0000000140C38410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, Length_140C38410, GetText_140C38410"
+ ],
+ "functions_verified": [
+  "0x0000000140C38410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "cf63e6fd4346047ecb9d9f3e15173b5b90518216b0f04113bcdb7c5ab1b6d57b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:33:04",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fr7q",
+   "contributor": "claude",
+   "claimed": "2026-12-22 11:03:42Z",
+   "released": "2026-12-22 11:09:39Z",
+   "reason": "Near miss (same size; ours starts with 'rex push rbx' and computes 'lea rcx,[rsp+0x20]' after the key choice where orig hoists it before the compare). Chronicle list entry hover: if +0x8B8 clear, owner = 0x140156960() (it takes no arguments, declare it so), tooltip = owner+0x440; if g_141E076A8->+0xD0->+0x190 is this panel, look up 'ChronicleCollapseListEntry'/'ChronicleExpandListEntry' (by +0x890->+0xA88) via 0x140477D70(&view), build a string (0x14005CDB0 with *s ? strlen : 0) and pass it to 0x1406013D0(tooltip, 0, &str); else 0x1406016E0(tooltip, 0). Tried ternary temporaries and an early pointer to the key. Candidate in work/140C38410.",
+   "compiles": 6,
+   "distance": 1037,
+   "last_problem": "data ??_C@_0BL@HKFFEEDJ@ChronicleCollapseListEntry@ would sit at 0xce135eee, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,28 +1,38 @@
 {
  "status": "MATCHED",
  "va": "0x00000001406E6870",
- "target": "sub_00000001406E6870",
+ "target": "Message_1406E6870::MergePartialFromCodedStream",
  "problems": [
-  "bodies not compared (no marker and not used by the target): StringView_1406E6870::StringView_1406E6870, TypeInfo_1406E6870::TypeInfo_1406E6870, GetTypeInfo_1406E6870, Object_1406E6870::Object_1406E6870"
+  "bodies not compared (no marker and not used by the target): Advance, ReadVarint64, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, NewString, DecodeFloat, ReadFloat"
  ],
  "functions_verified": [
   "0x00000001406E6870"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0xd",
-  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
- ],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "6f33cd1108be7e456b2b7172d985f2d5a708595b6d5aa7765b405f8c6a7c5b04",
+ "source_sha256": "9e339ebb51b21b0786ef9ff911333ffcbf2b81f64c44aeb83ecba41814a17e3b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 21:55:28",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-20 11:18:53",
+ "contributor": "claude",
+ "chat": "2r-c104",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-19 22:12:15"
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:17",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T20:33:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

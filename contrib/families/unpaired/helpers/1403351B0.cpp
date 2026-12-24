@@ -24,7 +24,7 @@ struct D2UnitStrc
     char pad90[0x1BD - 0x90];
     unsigned char nDataSet;                 // 0x1BD
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 // 93847: 0x00000001403351B0 (no function here; every other marker is this build's)
 int STATES_CheckState(D2UnitStrc* pUnit, int nState)

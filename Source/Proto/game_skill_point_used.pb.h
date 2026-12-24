@@ -76,27 +76,27 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SkillPointUsed_SkillUpdateDetails* New() const;   // 0x0000000140D71A80
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D71E40
+  SkillPointUsed_SkillUpdateDetails* New() const;   // 0x0000000140CED7B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CEDB70
   void CopyFrom(const SkillPointUsed_SkillUpdateDetails& from);
   void MergeFrom(const SkillPointUsed_SkillUpdateDetails& from);
-  void Clear();   // 0x0000000140D71AF0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CED820
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D71DE0
+  int ByteSize() const;   // 0x0000000140CEDB10
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D71BE0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CED910
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D71CB0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D71D80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CED9E0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CEDAB0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D720F0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CEDE20
 
   // nested types ----------------------------------------------------
 
@@ -107,7 +107,7 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   inline void clear_updated_skill();
   static const int kUpdatedSkillFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::Skill& updated_skill() const;
-  ::Blizzard::Telemetry::Fenway::Client::Skill* mutable_updated_skill();   // 0x0000000140D70FB0
+  ::Blizzard::Telemetry::Fenway::Client::Skill* mutable_updated_skill();   // 0x0000000140CECCE0
   inline ::Blizzard::Telemetry::Fenway::Client::Skill* release_updated_skill();
   inline void set_allocated_updated_skill(::Blizzard::Telemetry::Fenway::Client::Skill* updated_skill);
 
@@ -126,14 +126,14 @@ class SkillPointUsed_SkillUpdateDetails : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed_SkillUpdateDetails* default_instance_;   // 0x0000000141DEB8C8
+  static SkillPointUsed_SkillUpdateDetails* default_instance_;   // 0x0000000141CFC690
 };
 // -------------------------------------------------------------------
 
 class SkillPointUsed : public ::google::protobuf::Message {
  public:
   SkillPointUsed();
-  virtual ~SkillPointUsed();   // 0x0000000140D72180
+  virtual ~SkillPointUsed();   // 0x0000000140CEDEB0
 
   SkillPointUsed(const SkillPointUsed& from);
 
@@ -157,27 +157,27 @@ class SkillPointUsed : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  SkillPointUsed* New() const;   // 0x0000000140D72230
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D73000
+  SkillPointUsed* New() const;   // 0x0000000140CEDF60
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CEED30
   void CopyFrom(const SkillPointUsed& from);
   void MergeFrom(const SkillPointUsed& from);
-  void Clear();   // 0x0000000140D722C0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CEDFF0
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D72D60
+  int ByteSize() const;   // 0x0000000140CEEA90
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D72490
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CEE1C0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D72760
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D72B50
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CEE490
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CEE880
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D733C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CEF0F0
 
   // nested types ----------------------------------------------------
 
@@ -190,7 +190,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -199,7 +199,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_skill_update_details();
   static const int kSkillUpdateDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails& skill_update_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* mutable_skill_update_details();   // 0x0000000140D71070
+  ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* mutable_skill_update_details();   // 0x0000000140CECDA0
   inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* release_skill_update_details();
   inline void set_allocated_skill_update_details(::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* skill_update_details);
 
@@ -220,7 +220,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B1F60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -229,7 +229,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B2000
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -238,7 +238,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B20A0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -247,7 +247,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -282,7 +282,7 @@ class SkillPointUsed : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fskill_5fpoint_5fused_2eproto();
 
   void InitAsDefaultInstance();
-  static SkillPointUsed* default_instance_;   // 0x0000000141DEB8C0
+  static SkillPointUsed* default_instance_;   // 0x0000000141CFC698
 };
 // ===================================================================
 
@@ -309,7 +309,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::Skill& SkillPointUsed_SkillU
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.SkillUpdateDetails.updated_skill)
   return updated_skill_ != NULL ? *updated_skill_ : *default_instance_->updated_skill_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SkillPointUsed_SkillUpdateDetails_updated_skill)   // retail keeps this accessor at 0x0000000140D70FB0
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_SkillPointUsed_SkillUpdateDetails_updated_skill)   // retail keeps this accessor at 0x0000000140CECCE0
 inline ::Blizzard::Telemetry::Fenway::Client::Skill* SkillPointUsed_SkillUpdateDetails::mutable_updated_skill() {
   set_has_updated_skill();
   if (updated_skill_ == NULL) updated_skill_ = new ::Blizzard::Telemetry::Fenway::Client::Skill;
@@ -356,7 +356,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& SkillPointUsed::us
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_SkillPointUsed_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* SkillPointUsed::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -399,7 +399,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDe
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_update_details)
   return skill_update_details_ != NULL ? *skill_update_details_ : *default_instance_->skill_update_details_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_skill_update_details   // retail also has this accessor at 0x0000000140D71070
+#ifndef IBLIS_KEPT_SkillPointUsed_skill_update_details   // retail also has this accessor at 0x0000000140CECDA0
 inline ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails* SkillPointUsed::mutable_skill_update_details() {
   set_has_skill_update_details();
   if (skill_update_details_ == NULL) skill_update_details_ = new ::Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails;
@@ -472,7 +472,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& SkillPointUs
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_inventory_state   // retail also has this accessor at 0x0000000140721C60
+#ifndef IBLIS_KEPT_SkillPointUsed_inventory_state   // retail also has this accessor at 0x00000001406B1F60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* SkillPointUsed::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -515,7 +515,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& SkillPointUsed::
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_skill_state   // retail also has this accessor at 0x0000000140721D00
+#ifndef IBLIS_KEPT_SkillPointUsed_skill_state   // retail also has this accessor at 0x00000001406B2000
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* SkillPointUsed::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -558,7 +558,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& SkillPoint
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_character_details   // retail also has this accessor at 0x0000000140721DA0
+#ifndef IBLIS_KEPT_SkillPointUsed_character_details   // retail also has this accessor at 0x00000001406B20A0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* SkillPointUsed::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -601,7 +601,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& SkillPointUsed:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_SkillPointUsed_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_SkillPointUsed_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* SkillPointUsed::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

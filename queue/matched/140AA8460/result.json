@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AA8460",
+ "target": "sub_0000000140AA8460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Release_140AA8460"
+ ],
+ "functions_verified": [
+  "0x0000000140AA8460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "72a81ebb854553756137a85663fbb2777e670d4ddb45160ac36a2bbd95a1aa50",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:54:45",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:11:55",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

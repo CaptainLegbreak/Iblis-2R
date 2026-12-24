@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141428340",
+ "target": "EMSA1_141428340::encoding_of",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SecureVector_141428340::size, EMSA1_141428340::hash_output_length"
+ ],
+ "functions_verified": [
+  "0x0000000141428340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "7a32235fb34472f8b2b660a7a755481f3c5979819c89c37715f48bc89c9a5c75",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:35:41",
+ "contributor": "claude",
+ "chat": "2r-m2fc",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47"
+}

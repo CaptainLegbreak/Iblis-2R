@@ -1,5 +1,5 @@
 # genfields.py VA OUTERVTBL COPYFN FIELDS... : callable with a bound object at +8 (count at 0 copied by COPYFN, then
-# plain fields "off:type", copied in order). COPYFN e.g. 1400781C0 or 14008F8C0
+# plain fields "off:type", copied in order). COPYFN e.g. 14006E5A0 or 14007FF80
 import sys
 va, ov, cf = sys.argv[1], sys.argv[2], sys.argv[3]
 fields = [(int(f.split(':')[0], 16), f.split(':')[1]) for f in sys.argv[4:]]
@@ -12,7 +12,7 @@ for off, t in fields:
     decl += f'    {"int" if t == "int" else "void*"} {name};{" " * (30 - len(name))}// 0x{off:02X}\n'
     copies += f'    pTo->{name} = pFrom->{name};\n'
     pos = off + sz[t]
-print(f'''extern void* g_0000000141717548[];   // 0x0000000141717548
+print(f'''extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
 extern void* g_0000000{ov}[];   // 0x0000000{ov}
 
 void sub_0000000{cf}(unsigned long long* pTo, const unsigned long long* pFrom);   // 0x0000000{cf}
@@ -40,7 +40,7 @@ __forceinline void CopyBound_{va}(Bound_{va}* pTo, const Bound_{va}* pFrom)
 Callable_{va}* sub_0000000{va}(const Callable_{va}* pThis, Callable_{va}* pWhere)
 {{
     const Bound_{va}* pFrom = &pThis->tBound;
-    pWhere->pVtbl = g_0000000141717548;
+    pWhere->pVtbl = g_000000014162B7F8;
     CopyBound_{va}(&pWhere->tBound, pFrom);
     pWhere->pVtbl = g_0000000{ov};
     return pWhere;

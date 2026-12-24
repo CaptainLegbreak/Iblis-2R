@@ -1,53 +1,134 @@
-struct Function_140824160
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    virtual void Slot0();
-    virtual int Call(int* pValue);          // 0x08
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-// Holds a callable either inline or, with bit 0 of the first word set, as a pointer to one kept elsewhere.
-struct Holder_140824160
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    union
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
+};
+
+enum AnyOperation_1404D9D30
+{
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
+};
+
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_000000014068D3C0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x000000014068D3C0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1406777F0;
+Object_1406777F0* sub_00000001406777F0();   // 0x00000001406777F0
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
+{
+    T t = a;
+    a = b;
+    b = t;
+}
+
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_140824160
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_140824160(MoveTag)
     {
-        unsigned long long nWord;           // 0x00
-        unsigned char nTag;                 // 0x00, bit 0
-    };
-    char aStorage[0x20];                    // 0x08, 0x28 bytes in all
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_140824160()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_140824160(const int& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_000000014068D3C0;
+        _ReadWriteBarrier();
+        new (&pStorage08) int(tValue);
+    }
 };
 
-inline Function_140824160* GetFunction_140824160(Holder_140824160* pHolder)
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_140824160
 {
-    if (pHolder->nTag & 1)
-        pHolder = reinterpret_cast<Holder_140824160*>(pHolder->nWord & ~static_cast<unsigned long long>(1));
-    return reinterpret_cast<Function_140824160*>(pHolder);
-}
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
 
-struct Object_140824160
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Update();                  // 0x10
-
-    char aUnk08[0x0C - 0x08];
-    int nValue;                             // 0x0C
-    char aUnk10[0xC8 - 0x10];
-    Holder_140824160 tSecond;               // 0xC8
-    Holder_140824160 tFirst;                // 0xF0
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_140824160(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const int& tValue)
+        : BasicAny_140824160(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001406777F0())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_140824160(BasicAny_140824160::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
 };
 
-__declspec(noalias) void sub_00000001408241E0(Object_140824160* pObject);   // 0x00000001408241E0
-// iblis: differs takes the object whose two callables it runs; the other unit names that object Object_0A79E0
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140824160
+{
+    MetaAny_1404D9D30 tAny;
+};
 
-// Passes nInput through the first callable and its result through the second, stores the result, updates the
-// object and finishes with sub_00000001408241E0.
+struct Any_140848450;
+const void* sub_0000000140848450(const Any_140848450* pAny);   // 0x0000000140848450
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_140824160
+{
+    char aUnknown00[0x2C8];
+    int tMember;
+};
+
 // 0x0000000140824160
-void sub_0000000140824160(void* pObjectArg, int nInput)
+MetaAny_1404D9D30 sub_0000000140824160(MetaHandle_140824160 tInstance)
 {
-    Object_140824160* pObject = (Object_140824160*)pObjectArg;
- int c_nInput = nInput; int& l_nInput = c_nInput;
-    Holder_140824160* pSecond = &pObject->tSecond;
-    int nFirst = GetFunction_140824160(&pObject->tFirst)->Call(&l_nInput);
-    pObject->nValue = GetFunction_140824160(pSecond)->Call(&nFirst);
-    pObject->Update();
-    sub_00000001408241E0(pObject);
+    const Class_140824160* pClass = (const Class_140824160*)sub_0000000140848450(reinterpret_cast<const Any_140848450*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

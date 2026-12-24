@@ -1,27 +1,50 @@
-// bgs::protocol::session::v1::SessionUpdatedNotification::GetMetadata, as protoc wrote it in session_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/session_service.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
-#include "google/protobuf/generated_ltcg.h"
+// 0x00000001411C0610  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
+// callable that wraps sub_00000001411BFF20; a thread that finds it running sleeps until it finishes.
 
-namespace bgs {
-namespace protocol {
-namespace session {
-namespace v1 {
-extern const ::google::protobuf::Descriptor* SessionUpdatedNotification_descriptor_;   // 0x0000000141F668F0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionUpdatedNotification_reflection_;   // 0x0000000141F667D0
-void protobuf_AssignDescriptorsOnce();   // 0x00000001411B5FD0
-}  // namespace v1
-}  // namespace session
-}  // namespace protocol
-}  // namespace bgs
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
+#pragma intrinsic(_InterlockedCompareExchange64)
+
+struct sub_00000001406A25B0_Callable;
+typedef void (*sub_00000001406A25B0_InvokeFn)(sub_00000001406A25B0_Callable* pThis);
+struct sub_00000001406A25B0_CallableVtbl
+{
+    void* pfnSlot0;
+    sub_00000001406A25B0_InvokeFn pfnInvoke;   // 0x08
+};
+struct sub_00000001406A25B0_Callable
+{
+    const sub_00000001406A25B0_CallableVtbl* pVtbl;   // 0x00
+    void (*pfnTarget)();                              // 0x08
+    bool bDone;                                       // 0x10
+};
+
+void sub_00000001411BFF20();   // 0x00000001411BFF20
+extern const sub_00000001406A25B0_CallableVtbl g_000000014167D870;   // 0x000000014167D870
+extern volatile long long g_0000000141E78250;   // 0x0000000141E78250
 
 // 0x00000001411C0610
-::google::protobuf::Metadata bgs::protocol::session::v1::SessionUpdatedNotification::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = SessionUpdatedNotification_descriptor_;
-  metadata.reflection = SessionUpdatedNotification_reflection_;
-  return metadata;
+void sub_00000001411C0610(void* p1, void* p2)   // callers pass two arguments that it does not use
+{
+    if (g_0000000141E78250 == 2)
+        return;
+    sub_00000001406A25B0_Callable tCallable;
+    tCallable.pVtbl = &g_000000014167D870;
+    tCallable.pfnTarget = sub_00000001411BFF20;
+    tCallable.bDone = false;
+    if (g_0000000141E78250 == 2)
+        return;
+    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141E78250, 1, 0);
+    if (nPrevious == 0)
+    {
+        tCallable.pVtbl->pfnInvoke(&tCallable);
+        g_0000000141E78250 = 2;
+        return;
+    }
+    if (nPrevious != 1)
+        return;
+    do
+    {
+        Sleep(0);
+    } while (g_0000000141E78250 == 1);
 }

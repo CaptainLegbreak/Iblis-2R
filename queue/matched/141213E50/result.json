@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141213E50",
+ "target": "Message_141213E50::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xfdbab1e1::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, ExtensionSet_141213E50::ByteSize, Message_141213E50::items_size, Message_141213E50::items, Message_141213E50::unknown_fields, VMessage_141114550::?$RepeatedPtrField::size, VMessage_141114550::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x0000000141213E50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0ee3e2f060be990aa30f82e4d2f8e9c52bb9daefafe086935a0834bdbeec86c2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:56:38",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l3q4",
+   "contributor": "claude",
+   "claimed": "2026-12-14 05:16:46",
+   "released": "2026-12-14 10:13:27",
+   "reason": "protobuf ByteSize, logic and instructions right; original uses r14 not rbp for the loop offset and saves rbx/rsi/r14 in r9/rdx/r8 homes, ours rbp and r8/rdx/rcx homes. Protobuf code avoids rcx home and rbp (same as the Clear() family 0x1406B2BA0). See NOTES",
+   "compiles": 2,
+   "distance": 1001,
+   "last_problem": "sub_0000000141213E50: ours is 123 bytes, the original is 124",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:19:10"
+}

@@ -7,38 +7,23 @@
   "0x0000000140F50140"
  ],
  "restored": [],
- "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "b9f41296fedd0bdd988456031d36c697ff3a80b4085641d90a59b5d44c537426",
+ "source_sha256": "a1714fb15a4668119b203fe37bd90c0b07df5c0c40e85154e21e5f17936b4c10",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 13:31:26",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "time": "2026-12-11 14:24:25",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:05:55",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:42:55",
+ "verified": "2026-12-11 18:41:26",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "literals",
    "chat": null,
-   "verified": "2026-12-19T22:37:44Z",
+   "verified": "2026-12-23T04:14:11Z",
    "verifier": "claude",
    "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
+    "string literals"
    ],
    "replaced": "previous1.cpp"
   }

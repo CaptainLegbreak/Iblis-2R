@@ -1,44 +1,74 @@
-extern "C" void* __cdecl memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
-struct HeapInit_1407D0100;
-HeapInit_1407D0100* sub_00000001407D0100();   // 0x00000001407D0100
+#include "D2Assert.h"
 
-struct IAllocator
+struct D2UnitStrc;
+struct D2ClientStrc;
+struct D2GameStrc
 {
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned int nAlign);
+    char pad000[0x138];
+    D2ClientStrc* pClientList;              // 0x138
 };
-struct IAllocator_415AEB00;
-extern IAllocator_415AEB00 allocator;   // 0x0000000141D0B100
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);   // 0x000000014032BC80
 
-struct Node_1402C9DD0
+struct D2ClientStrc
 {
-    char* pOwner;                   // 0x00
-    int nValue;                     // 0x08
-    char unk0x0C[4];
-    int nCount;                     // 0x10
-    char unk0x14[4];
-    char* pOwnerData;               // 0x18
-    Node_1402C9DD0* pNext;          // 0x20
+    int nClientId;                          // 0x000
+    char pad004[0x28];
+    char szName[0x240];                     // 0x02C
+    int nUnitType;                          // 0x29C
+    int nUnitId;                            // 0x2A0
+    char pad2A4[0x04];
+    D2UnitStrc* pPlayer;                    // 0x2A8
+    char pad2B0[0x08];
+    void* pSave;                            // 0x2B8
+    char pad2C0[0x20];
+    D2GameStrc* pGame;                      // 0x2E0
+    char pad2E8[0x228];
+    unsigned int dwFlags;                   // 0x510
+    char pad514[0x144];
+    D2ClientStrc* pListNext;                // 0x658
 };
 
-// Adds a node for pOwner at the head of the list unless one is already there; the new node records the value,
-// a count of 1 and the owner's data at +0x60.
+void sub_00000001402C9950(D2GameStrc* pGame, D2UnitStrc* pPlayer, char* pName, D2ClientStrc* pClient);   // 0x00000001402C9950
+void sub_00000001402C1530(D2GameStrc* pGame, D2ClientStrc* pClient);   // 0x00000001402C1530
+
+__forceinline D2UnitStrc* GetPlayer(D2ClientStrc* pClient)
+{
+    if (pClient->dwFlags & 1)
+        return pClient->pPlayer;
+    if (!pClient->pPlayer)
+        return nullptr;
+    D2UnitStrc* pPlayer = sub_000000014032BC80(pClient->pGame, pClient->nUnitType, pClient->nUnitId);
+    if (!pPlayer)
+        pClient->pPlayer = nullptr;
+    return pPlayer;
+}
+
+__forceinline D2ClientStrc* FindClient_1402C9DD0(D2GameStrc* pGame, int nClientId)
+{
+    for (D2ClientStrc* pClient = pGame->pClientList; pClient; pClient = pClient->pListNext)
+        if (pClient->nClientId == nClientId)
+            return pClient;
+    return nullptr;
+}
+
 // 0x00000001402C9DD0
-void sub_00000001402C9DD0(Node_1402C9DD0** ppHead, char* pOwner, int nValue)
+void sub_00000001402C9DD0(D2GameStrc* pGame)
 {
-    for (Node_1402C9DD0* p = *ppHead; p; p = p->pNext)
+    D2_ASSERT(pGame);
+    for (D2ClientStrc* pClient = pGame->pClientList; pClient; pClient = pClient->pListNext)
     {
-        if (p->pOwner == pOwner)
-            return;
+        if (D2UnitStrc* pPlayer = GetPlayer(pClient))
+            sub_00000001402C9950(pGame, pPlayer, pClient->szName, pClient);
     }
-    sub_00000001407D0100();
-    Node_1402C9DD0* pNode = (Node_1402C9DD0*)reinterpret_cast<IAllocator*>((char*)&allocator)->Alloc(0x28, 0x10);
-    memset(pNode, 0, sizeof(*pNode));
-    pNode->pNext = *ppHead;
-    *ppHead = pNode;
-    pNode->pOwnerData = pOwner + 0x60;
-    pNode->nValue = nValue;
-    pNode->nCount = 1;
-    pNode->pOwner = pOwner;
+    D2ClientStrc* pNext;
+    for (D2ClientStrc* pClient = pGame->pClientList; pClient; pClient = pNext)
+    {
+        pNext = pClient->pListNext;
+        if (GetPlayer(pClient))
+        {
+            int nClientId = pClient->nClientId;
+            while (FindClient_1402C9DD0(pGame, nClientId) && (pClient->dwFlags & 0x10) && pClient->pSave)
+                sub_00000001402C1530(pGame, pClient);
+        }
+    }
 }

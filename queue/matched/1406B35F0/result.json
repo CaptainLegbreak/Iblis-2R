@@ -2,7 +2,9 @@
  "status": "MATCHED",
  "va": "0x00000001406B35F0",
  "target": "sub_00000001406B35F0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_1406B35F0::~Member08_1406B35F0, Member28_1406B35F0::~Member28_1406B35F0, Base_1406B35F0::~Base_1406B35F0, Message_1406B35F0::~Message_1406B35F0, ??_GMessage_1406B35F0@@QEAAPEAXI@Z"
+ ],
  "functions_verified": [
   "0x00000001406B35F0"
  ],
@@ -10,31 +12,31 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "403abbab2556bf8d008997fe9976102c6848fe6ac83fe4174de5f75bd9bd4e98",
+ "source_sha256": "65221350f00c5886c8131f9f568d38f5708d1d296546a73d546327aa2a8a136b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:10:29",
- "contributor": "claude-cloud-l3",
- "chat": "2r-djd1",
+ "time": "2026-12-16 09:37:46",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-13 13:11:51",
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T00:15:45Z",
+   "verified": "2026-12-22T21:13:51Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "names"
    ],
    "replaced": "previous1.cpp"
   },
   {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T06:06:33Z",
+   "verified": "2026-12-23T05:10:00Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"

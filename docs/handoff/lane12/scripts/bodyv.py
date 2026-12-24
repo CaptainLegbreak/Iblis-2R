@@ -8,8 +8,8 @@ hd='    SharedRef<%s> tHolder = %s;\n'%(H,mh)
 heads={'0':'','p':'    %s* pHolder = tHolder.pObject;\n'%H,'r':'    %s& tObject = *tHolder.pObject;\n'%H,'s':'    SharedRef<%s>& tSlot = tHolder.pObject->tService;\n'%SV}
 lhs={'0':'tHolder.pObject->tService','p':'pHolder->tService','r':'tObject.tService','s':'tSlot'}
 apps={'0':app,'l':app.replace('tList.','tAll.').join(['    auto& tAll = tList;\n',''])}
-i=app.index('Owner_141313C50(tHolder)') if 'Owner_141313C50(tHolder)' in app else -1
-if i>=0: apps['o']='    Owner_141313C50 tOwner(tHolder);\n    '+re.search(r'tList\.\w+\(',app).group()+('reinterpret_cast<const Entry_141313EB0&>(tOwner)' if 'reinterpret' in app else 'tOwner')+');\n'
+i=app.index('Owner_14128D6C0(tHolder)') if 'Owner_14128D6C0(tHolder)' in app else -1
+if i>=0: apps['o']='    Owner_14128D6C0 tOwner(tHolder);\n    '+re.search(r'tList\.\w+\(',app).group()+('reinterpret_cast<const Entry_14128D920&>(tOwner)' if 'reinterpret' in app else 'tOwner')+');\n'
 n=0
 for a in heads:
   for b in ('','p','r','s'):

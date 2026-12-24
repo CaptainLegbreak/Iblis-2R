@@ -36,7 +36,7 @@ struct D2MonsterDataStrc
     AiControl_@* pAiControl;     // 0x38
 };
 '''
-RECS='''struct Record_14006CAE0
+RECS='''struct Record_1400670E0
 {
     char p00[0x54];
     short n54;                              // 0x54
@@ -44,7 +44,7 @@ RECS='''struct Record_14006CAE0
     signed char nSpawnY;                    // 0x57
     signed char nSpawnMode;                 // 0x58
 };
-Record_14006CAE0* sub_000000014006CAE0(unsigned char nVersion, int nId);   // 0x000000014006CAE0
+Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
 '''
 XY='''__forceinline int GetX(D2UnitStrc* pUnit)
 {
@@ -94,10 +94,10 @@ inline D2UnitStrc* GetPathTarget(D2DynamicPathStrc* pPath, D2UnitStrc* pUnit)
 
 // The verified bodies of the callees that get the address of a local, kept here so the compiler sees that they do not
 // keep it, as the original's whole-program build did.
-// 0x00000001403B4750
-static int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
+// 0x0000000140368A20
+static int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY)
 {
-    sub_0000000140378760(pGame, pUnit);
+    sub_000000014032D070(pGame, pUnit);
     D2DynamicPathStrc* pPath = GetPath(pUnit);
     D2UnitStrc* pTarget = GetPathTarget(pPath, pUnit);
     int nY = 0;
@@ -131,12 +131,12 @@ inline int GetMonsterCount(D2UnitStrc* pUnit)
     return g_aDataTables[pUnit->tableIndex].pTables->nMonsterCount;
 }
 
-// 0x0000000140297F40
-static int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY)
+// 0x00000001402502E0
+static int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY)
 {
     if (bMonster && pUnit && pUnit->dwUnitType == 1)
     {
-        Record_14006CAE0* pMonStats = sub_000000014006CAE0(pUnit->tableIndex, pUnit->dwClassId);
+        Record_1400670E0* pMonStats = sub_00000001400670E0(pUnit->tableIndex, pUnit->dwClassId);
         if (pMonStats)
         {
             const int nSpawn = pMonStats->n54;
@@ -155,7 +155,7 @@ static int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, voi
     }
     else
     {
-        Record_1401B7560* pSkillsTxt = sub_000000014006CD90(GetVersion(pUnit), nSkill);
+        Record_1401B7560* pSkillsTxt = sub_0000000140067390(GetVersion(pUnit), nSkill);
         if (pSkillsTxt && pSkillsTxt->n110 >= 0 && pSkillsTxt->n110 < GetMonsterCount(pUnit))
         {
             if (pX)
@@ -185,11 +185,11 @@ inline AiControl_@* GetControl(D2UnitStrc* pUnit)
     return nullptr;
 }
 
-// 0x00000001403B6880
-static int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY)
+// 0x000000014036AB50
+static int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY)
 {
     const unsigned char nVersion = GetVersion(pUnit);
-    int nMonster = sub_0000000140297F40(pUnit, bMonster, nSkill, pUnused, pMode, pX, pY);
+    int nMonster = sub_00000001402502E0(pUnit, bMonster, nSkill, pUnused, pMode, pX, pY);
     if (!(nMonster >= 0 && nMonster < GetTables(nVersion)->nMonsterCount))
     {
         nMonster = GetControl(pUnit)->nMinion;
@@ -214,7 +214,7 @@ def REC2(t): # skill record with the summon fields
     int dwCalc[4];                          // 0x190
 };
 '''%(t+' nPetType;')
-PROTO='''static __declspec(noinline) int sub_00000001403B4750(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
-static __declspec(noinline) int sub_0000000140297F40(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
-static __declspec(noinline) int sub_00000001403B6880(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
+PROTO='''static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
+static __declspec(noinline) int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
+static __declspec(noinline) int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, void* pUnused, int* pMode, int* pX, int* pY);
 '''

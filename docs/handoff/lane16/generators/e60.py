@@ -2,7 +2,7 @@ import itertools
 H='''extern "C" int memcmp(const void*, const void*, unsigned long long);
 #pragma function(memcmp)
 // The characters of a shared text, after their count and length.
-struct Shared_0000000140614050
+struct Shared_00000001405A5060
 {
     virtual void Destroy(int nFlags);
     long volatile nRefs;                    // 0x08
@@ -11,9 +11,9 @@ struct Shared_0000000140614050
     char aPad14[0xC];
     char aText[8];                          // 0x20: the characters, or the address of them
 };
-struct Text_1407E6080
+struct Text_140774F60
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 
     __forceinline unsigned int Length() const { return pShared ? pShared->nLength & 0x3FFFFFFF : 0; }
     __forceinline const char* Data() const
@@ -32,7 +32,7 @@ struct Text_1407E6080
     }
 };
 // Characters that need not end in a zero.
-struct TextView_1407E6080
+struct TextView_140774F60
 {
     const char* pText;                      // 0x00
     unsigned int nLength;                   // 0x08
@@ -41,8 +41,8 @@ struct TextView_1407E6080
 };
 
 // Tells whether a text holds the characters of a view. A missing text equals an empty view.
-// 0x00000001407E6080
-bool sub_00000001407E6080(const Text_1407E6080& tText, const TextView_1407E6080& tView)
+// 0x0000000140774F60
+bool sub_0000000140774F60(const Text_140774F60& tText, const TextView_140774F60& tView)
 {
 %s
 }

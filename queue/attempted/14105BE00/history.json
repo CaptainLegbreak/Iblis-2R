@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-22 03:18:13Z",
+  "released": "2026-12-22 03:25:22Z",
+  "reason": "near miss (682 vs 599 B): triangle constructor (this, p0, p1, p2): origin=p0, e0=p1-p0, e1=p2-p0, unit normal=cross(e0,e1) normalised only when |n|^2 > 1e-20f (rsqrt refine as in 0x140E51BF0), then d00/d01/d11 (dot loops with a 0.0f accumulator) and d00*d11-d01*d01; returns this. The edge copies already match (Vec3 {float v[3]} via a loop-built temp). Left: the original has a /GS cookie (the subtraction temp is a real 12-byte local, probably operator- returning by value before LTCG inlined it) and keeps only xmm6-8, re-reading the edges from this; mine holds all edge floats in xmm9-15. Address-taken temps (Subtract(&t,..)) made it bigger.",
+  "compiles": 8,
+  "distance": 1071,
+  "last_problem": "Triangle_14105BE00::Triangle_14105BE00: ours is 682 bytes, the original is 599",
+  "best": true
+ }
+]

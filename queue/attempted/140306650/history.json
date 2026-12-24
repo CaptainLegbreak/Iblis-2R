@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:28:20Z",
+  "released": "2026-12-23 06:04:42Z",
+  "reason": "57 bytes left: packet is a char[9] copy at rsp+20h (that gives the /GS cookie). The original loads the dword at +1 directly after the 8-byte store; the compiler here turns that load into an 8-byte load and a shift unless the read is volatile, and the volatile read moves the scheduling.",
+  "compiles": 32,
+  "distance": 1002,
+  "last_problem": "sub_0000000140306650: ours is 337 bytes, the original is 323",
+  "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:41:18Z",
+  "released": "2026-12-24 02:50:54Z",
+  "reason": "unchanged: a plain 9-byte struct copy with bLeft as an unsigned compare (the original's cmp 0x7fffffff/seta) gives 305 B, char-array forms 337 B; kept the earlier source",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_0000000140306650: ours is 351 bytes, the original is 323"
+ }
+]

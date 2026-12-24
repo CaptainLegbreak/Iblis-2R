@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-mid1",
+  "contributor": "claude",
+  "time": "2026-12-21 12:42:00Z",
+  "reason": "not attempted: complex cleanup with three open callees 14007CA910, 14007CB8B0, 140082120; left for another pass"
+ }
+]

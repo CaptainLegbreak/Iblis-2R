@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141389660",
+ "target": "Client_141326950::sub_0000000141389660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EmptyPayload_141326950::EmptyPayload_141326950, String_1400357E0::String_1400357E0, Shared_141326950::Shared_141326950, Request_141326950::Request_141326950"
+ ],
+ "functions_verified": [
+  "0x0000000141389660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "58cddca740fcda4a3c6744f8294614716d2ccfbd8e607a645f9d3615472ceca8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:45:03",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:46:45"
+}

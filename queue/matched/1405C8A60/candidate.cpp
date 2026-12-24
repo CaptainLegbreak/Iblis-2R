@@ -1,34 +1,9 @@
-int sub_000000014053F380();   // 0x000000014053F380
-
-struct Span
-{
-    void* pFirst;
-    unsigned long long nSecond;
-};
-
-struct Record
-{
-    int n0;
-    int n4;
-    Span tSpan;
-};
-
-inline Span EmptySpan()
-{
-    Span tSpan;
-    tSpan.pFirst = nullptr;
-    tSpan.nSecond = 0;
-    return tSpan;
-}
+// A type id: the first call takes the next number from the shared counter.
+extern int g_0000000141E7D6F4;   // 0x0000000141E7D6F4
 
 // 0x00000001405C8A60
-Record* sub_00000001405C8A60(Record* pRecord)
+int sub_00000001405C8A60()
 {
-    int n0 = sub_000000014053F380();
-    int n4 = sub_000000014053F380();
-    pRecord->n0 = n0;
-    Span tSpan = EmptySpan();
-    pRecord->n4 = n4;
-    pRecord->tSpan = tSpan;
-    return pRecord;
+    static int s_nId = g_0000000141E7D6F4++;
+    return s_nId;
 }

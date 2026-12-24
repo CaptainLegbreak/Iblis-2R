@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014113E110",
+ "target": "sub_000000014113E110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14113E110::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_14113E110::HasBit, Message_14113E110::Serialize"
+ ],
+ "functions_verified": [
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x000000014113E110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "525abbd0f83e4686fed488285781cf0d45643fd17c5df362d4645623cb922cc5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:29:09",
+ "contributor": "claude",
+ "chat": "2r-m3s1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

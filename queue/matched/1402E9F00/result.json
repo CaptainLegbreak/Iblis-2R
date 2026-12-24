@@ -1,0 +1,84 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402E9F00",
+ "target": "sub_00000001402E9F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Count"
+ ],
+ "functions_verified": [
+  "0x00000001402E9F00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x6a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x90",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xb6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xdc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d17a8c529c804f14e17bbcda36b45a81178fb9ccf114fcd33f237a9eb4fef4c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:17:18",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-16 21:29:18",
+   "released": "2026-12-16 21:33:45",
+   "reason": "Normalizer gap raw250 norm222 vs218: finalindex JGE+41 near6B target+D4; deleting21B earlierassertLEAs yields120Bshort but no contraction. Hotbody roles/logic align. Minimal source and displacement evidence NOTES, no workaround.",
+   "compiles": 1,
+   "distance": 1032,
+   "last_problem": "sub_00000001402E9F00: ours is 250 bytes, the original is 218",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

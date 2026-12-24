@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l40k",
-  "contributor": "claude",
-  "time": "2026-12-24 08:54:04Z",
-  "reason": "dx11 deferred call under the device lock with two small-buffer function objects (tagged pointers) and an open callee 0x140A18D70"
- }
-]

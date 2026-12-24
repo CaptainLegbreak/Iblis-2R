@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014080CC10",
+ "target": "sub_000000014080CC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX_140CD24C0, GetY_140CD24C0, GetZ_140CD24C0, SetX_140CD24C0, SetY_140CD24C0, SetZ_140CD24C0, Transform_140CD24C0, ?A0x1d85a377::Box_140CD24C0::Box_140CD24C0, ?A0x1d85a377::Box_140CD24C0::Box_140CD24C0, ?A0x1d85a377::Box_140CD24C0::Merge"
+ ],
+ "functions_verified": [
+  "0x000000014080CC10",
+  "0x0000000140CD24C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9fb7166261e061d19147f420ddf022c13e2a8d59bc7b4a50654d6e7860eff666",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:56:12",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-12 21:48:59",
+   "released": "2026-12-12 21:50:27",
+   "reason": "LTCG register knowledge: original keeps the output pointer in r9 across the call to 0x140CD24C0 (callee known not to clobber it); a standalone unit must save it in rbx. Shape is pOutput->tResult = pOutput->tSolver.Solve(&pInput->a), 32-byte aligned result",
+   "compiles": 1,
+   "distance": 1029,
+   "last_problem": "sub_000000014080CC10: ours is 76 bytes, the original is 47",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:56:40"
+}

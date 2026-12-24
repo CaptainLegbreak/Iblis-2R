@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014012A490",
+ "target": "sub_000000014012A490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message::Message, Message::Finish"
+ ],
+ "functions_verified": [
+  "0x000000014012A490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "785b7fc1d554f78109c7ad8b940825b3746dda886729ed27712f6bfcefdf6fa4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:33:45",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

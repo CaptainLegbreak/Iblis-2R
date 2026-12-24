@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:51:39Z",
+  "reason": "D2R form sends two packets (0x52 status list and 0x50) through the 0x141915830 sink with byte-misaligned copies; one callee (0x14031B630) is still open; lane 38 took a smaller one instead"
+ }
+]

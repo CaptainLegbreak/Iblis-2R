@@ -1,7 +1,7 @@
 
-## 1401215E0: MirrorPair release notes
+## 140100810: MirrorPair release notes
 
-The valid final port is in `queue/attempted/1401215E0/best.cpp`; the current attempt reached 750 normalized bytes against 756. The release reason is authoritative. Detailed working notes were repaired after an encoding error and are preserved in `work/1401215E0/NOTES.md`; this entry records them through the normal next release transaction.
+The valid final port is in `queue/attempted/140100810/best.cpp`; the current attempt reached 750 normalized bytes against 756. The release reason is authoritative. Detailed working notes were repaired after an encoding error and are preserved in `work/140100810/NOTES.md`; this entry records them through the normal next release transaction.
 
 The callback retains all three failure guards: a missing missile row, a negative sub-missile, and a missing owner all share the same Default block at native 0x1401217F8. The elapsed-frame stamp at missile data +0x18 is written only after the two missiles are emitted. An intermediate diagnostic incorrectly removed the owner guard; it is invalid, was never submitted, and is retained only in the work directory as history.
 

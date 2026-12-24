@@ -2,9 +2,7 @@
  "status": "MATCHED",
  "va": "0x00000001409321E0",
  "target": "sub_00000001409321E0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
- ],
+ "problems": [],
  "functions_verified": [
   "0x00000001409321E0"
  ],
@@ -12,36 +10,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "8f0f699f1acca7279d5448606d920c18c94b0b8d46a3b345eb688b26c79a0fa0",
+ "source_sha256": "77299a990150f995c8151b86a91a22095416029c4d1bc42b5724d50a444e8ae4",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 09:46:06",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
+ "time": "2026-12-13 13:39:37",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 13:22:52",
+ "verified": "2026-12-13 13:42:55",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "defsig",
    "chat": null,
-   "verified": "2026-12-19T22:34:00Z",
+   "verified": "2026-12-23T10:29:30Z",
    "verifier": "claude",
    "what": [
-    "allocator classes (D2R/Allocator.h)"
+    "the prototype its callers use"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:27:27Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

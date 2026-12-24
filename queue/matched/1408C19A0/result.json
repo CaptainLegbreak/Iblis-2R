@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001408C19A0",
- "target": "Mover_1408C19A0::Move",
+ "target": "sub_00000001408C19A0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Object_1405B6FD0::Object_1405B6FD0, make_move_iterator, PEAUObject_1405B6FD0::?$move_iterator::?$move_iterator, PEAUObject_1405B6FD0::?$move_iterator::base, PEAUObject_1405B6FD0::?$move_iterator::operator*, PEAUObject_1405B6FD0::?$move_iterator::operator++, uninitialized_copy, move, _Adl_verify_range, _Get_unwrapped, _Idl_distance, ?GPEAUObject_1405B6FD0, _Get_unwrapped_n, PEAUObject_1405B6FD0::?$_Uninitialized_backout::?$_Uninitialized_backout, PEAUObject_1405B6FD0::?$_Uninitialized_backout::~?$_Uninitialized_backout, PEAUObject_1405B6FD0::?$_Uninitialized_backout::_Release, ?9PEAUObject_1405B6FD0, _Emplace_back, _Seek_wrapped, _Destroy_range, ?8PEAUObject_1405B6FD0, forward, _Construct_in_place, forward, addressof, _Voidify_iter"
+  "bodies not compared (no marker and not used by the target): ??_GObject_140942010@@QEAAPEAXI@Z, Array_1408C19A0::Clear, Value_1408C19A0::Destroy"
  ],
  "functions_verified": [
   "0x00000001408C19A0"
@@ -14,28 +14,28 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "4c0cadac9f99fd681451ebafcd8d00bcc4fe496cb29b008358437a8dcbc452b8",
+ "source_sha256": "a7e132b4227d8e4ce94f2ef5e419009ad05d69b949442d382d2b9e479fa3e9d6",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 11:16:25",
+ "time": "2026-12-22 10:12:06",
  "contributor": "claude",
- "chat": "2r-5fe7",
+ "chat": "2r-cl12",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-fresh1",
+   "chat": "2r-8hy5",
    "contributor": "claude",
-   "claimed": "2026-12-21 10:08:44Z",
-   "released": "2026-12-21 10:39:20Z",
-   "reason": "144 vs 161 bytes: logic matches but compiler picks rbx for pOut and rdi for pFirst; original picks rdi for pOut and rbx=src+0x68 with delta. Tried for/while/index loop forms.",
-   "compiles": 1,
-   "distance": 1017,
-   "last_problem": "sub_00000001408C19A0: ours is 144 bytes, the original is 161",
+   "claimed": "2026-12-14 07:03:05",
+   "released": "2026-12-14 07:07:19",
+   "reason": "dead save (rdi pushed, unused)",
+   "compiles": 5,
+   "distance": 4,
+   "last_problem": "sub_00000001408C19A0: 4 byte(s) differ, first at +0x1f: ours fa 48 c7 82 78 01 00 00 / original f2 48 c7 82 78 01 00 00",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 11:50:57"
+ "verified": "2026-12-22 10:45:20"
 }

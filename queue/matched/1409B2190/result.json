@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B2190",
+ "target": "Device_00000001409BE600::CreateHeap",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ErrorInfo_00000001409BE600::ErrorInfo_00000001409BE600, NextId_1409B2190, ListEntry_1409B2190::ListEntry_1409B2190, ManagedObject_1409B2190::ManagedObject_1409B2190, ManagedObject_1409B2190::Initialize, Lacks_1409B2190, ResidencyManager_1409B2190::Begin, ResidencyManager_1409B2190::End, Heap_1409B2190::Heap_1409B2190, <lambda_9faf091d84644aaa5626fd284be9d8ea>::operator(), <lambda_9faf091d84644aaa5626fd284be9d8ea>::<lambda_9faf091d84644aaa5626fd284be9d8ea>, V<lambda_9faf091d84644aaa5626fd284be9d8ea>::?$Guard_1409B2190::?$Guard_1409B2190, V<lambda_9faf091d84644aaa5626fd284be9d8ea>::?$Guard_1409B2190::~?$Guard_1409B2190, V<lambda_9faf091d84644aaa5626fd284be9d8ea>::?$Guard_1409B2190::Dismiss"
+ ],
+ "functions_verified": [
+  "0x00000001409B2190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edbd30f9df7e892c85bc65232ccfee016c556e5bc480aa3525378eb923559f07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 09:16:55",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:25:39"
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:32:40",
+  "released": "2026-12-17 11:37:22",
+  "reason": "Four probes234 then247/256. Ordinary56B aggregate snapshot reproduces entire unusual SIMD/stack tail, labelled fiftharg volatile capture restores nativeframe. Remaining9B merged noflag/invalidmonster speedcall arms vsnative3calls; actualCodexflagquery inert.",
+  "compiles": 4,
+  "distance": 1009,
+  "last_problem": "sub_00000001403E1580: ours is 247 bytes, the original is 256",
+  "best": true
+ },
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:07:54Z",
+  "released": "2026-12-24 03:11:48Z",
+  "reason": "three-call speed shape still merged to two; five more shapes tried, NOTES.md",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_00000001403E1580: ours is 247 bytes, the original is 256"
+ }
+]

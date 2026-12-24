@@ -176,7 +176,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Skips a number of bytes.  Returns false if an underlying read error
   // occurs.
-  bool Skip(int count);   // 0x0000000140A6AF60
+  bool Skip(int count);   // 0x00000001409F1250
 
   // Sets *data to point directly at the unread part of the CodedInputStream's
   // underlying buffer, and *size to the size of that buffer, but does not
@@ -317,7 +317,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
   //
   // The value returned by PushLimit() is opaque to the caller, and must
   // be passed unchanged to the corresponding call to PopLimit().
-  Limit PushLimit(int byte_limit);   // 0x0000000140A6AE90
+  Limit PushLimit(int byte_limit);   // 0x00000001409F1180
 
   // Pops the last limit pushed by PushLimit().  The input must be the value
   // returned by that call to PushLimit().
@@ -325,7 +325,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Returns the number of bytes left until the nearest limit on the
   // stack is hit, or -1 if no limits are in place.
-  int BytesUntilLimit() const;   // 0x0000000140A6AF40
+  int BytesUntilLimit() const;   // 0x00000001409F1230
 
   // Returns current position relative to the beginning of the input stream.
   int CurrentPosition() const;
@@ -540,7 +540,7 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
 
   // Called when the buffer runs out to request more data.  Implies an
   // Advance(BufferSize()).
-  bool Refresh();   // 0x0000000140A6B400
+  bool Refresh();   // 0x00000001409F16F0
 
   // When parsing varints, we optimize for the common case of small values, and
   // then optimize for the case when the varint fits within the current buffer
@@ -550,15 +550,15 @@ class LIBPROTOBUF_EXPORT CodedInputStream {
   // case by 10-15%. The slow path is fairly uncommon: it only triggers when a
   // message crosses multiple buffers.
   bool ReadVarint32Fallback(uint32* value);
-  bool ReadVarint64Fallback(uint64* value);   // 0x0000000140A6B230
+  bool ReadVarint64Fallback(uint64* value);   // 0x00000001409F1520
   bool ReadVarint32Slow(uint32* value);
   bool ReadVarint64Slow(uint64* value);
-  bool ReadLittleEndian32Fallback(uint32* value);   // 0x0000000140753F60
-  bool ReadLittleEndian64Fallback(uint64* value);   // 0x0000000140A6C3F0
+  bool ReadLittleEndian32Fallback(uint32* value);   // 0x00000001406E4260
+  bool ReadLittleEndian64Fallback(uint64* value);   // 0x00000001409F26E0
   // Fallback/slow methods for reading tags. These do not update last_tag_,
   // but will set legitimate_message_end_ if we are at the end of the input
   // stream.
-  uint32 ReadTagFallback();   // 0x0000000140A6B080
+  uint32 ReadTagFallback();   // 0x00000001409F1370
   uint32 ReadTagSlow();
   bool ReadStringFallback(string* buffer, int size);
 
@@ -652,7 +652,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   inline uint8* GetDirectBufferForNBytesAndAdvance(int size);
 
   // Write raw bytes, copying them from the given buffer.
-  void WriteRaw(const void* buffer, int size);   // 0x0000000140A6B840
+  void WriteRaw(const void* buffer, int size);   // 0x00000001409F1B30
   // Like WriteRaw()  but will try to write aliased data if aliasing is
   // turned on.
   void WriteRawMaybeAliased(const void* data, int size);
@@ -687,18 +687,18 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // Like WriteLittleEndian32()  but writing directly to the target array.
   static uint8* WriteLittleEndian32ToArray(uint32 value, uint8* target);
   // Write a 64-bit little-endian integer.
-  void WriteLittleEndian64(uint64 value);   // 0x0000000140A6B8F0
+  void WriteLittleEndian64(uint64 value);   // 0x00000001409F1BE0
   // Like WriteLittleEndian64()  but writing directly to the target array.
   static uint8* WriteLittleEndian64ToArray(uint64 value, uint8* target);
 
   // Write an unsigned integer with Varint encoding.  Writing a 32-bit value
   // is equivalent to casting it to uint64 and writing it as a 64-bit value,
   // but may be more efficient.
-  void WriteVarint32(uint32 value);   // 0x0000000140A6BA30
+  void WriteVarint32(uint32 value);   // 0x00000001409F1D20
   // Like WriteVarint32()  but writing directly to the target array.
   static uint8* WriteVarint32ToArray(uint32 value, uint8* target);
   // Write an unsigned integer with Varint encoding.
-  void WriteVarint64(uint64 value);   // 0x0000000140A6BC10
+  void WriteVarint64(uint64 value);   // 0x00000001409F1F00
   // Like WriteVarint64()  but writing directly to the target array.
   static inline uint8* WriteVarint64ToArray(uint64 value, uint8* target);   // wire_format_lite_array_ltcg.h
 
@@ -721,7 +721,7 @@ class LIBPROTOBUF_EXPORT CodedOutputStream {
   // Returns the number of bytes needed to encode the given value as a varint.
   static int VarintSize32(uint32 value);
   // Returns the number of bytes needed to encode the given value as a varint.
-  static inline int VarintSize64(uint64 value);   // out of line at 0x140A6BCC0: wire_format_ltcg.h
+  static inline int VarintSize64(uint64 value);   // out of line at 0x1409F1FB0: wire_format_ltcg.h
 
   // If negative, 10 bytes.  Otheriwse, same as VarintSize32().
   static int VarintSize32SignExtended(int32 value);

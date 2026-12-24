@@ -5,7 +5,7 @@ Puts a small inline helper with a byte buffer that the compiler drops again into
 (queue/attempted/<VA>/best.cpp) and compares it with match.py --scratch. See docs/MATCHING_LESSONS.md, "The original keeps a
 temporary in its own frame". Nothing is written outside work/<VA>/dropped/.
 
-  python3 contrib/dropped_buffer.py 0x1406B06F0 0x1410322D0
+  python3 contrib/dropped_buffer.py 0x140640F30 0x140FAE000
   python3 contrib/dropped_buffer.py --list vas.txt
 """
 import argparse

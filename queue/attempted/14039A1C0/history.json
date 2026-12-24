@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:14:50Z",
+  "released": "2026-12-23 21:36:48Z",
+  "reason": "equal frame and registers; ours hoists (nSpan-1)&nSpan across the two seed rolls, the original recomputes it in each roll after the low-word store; 16 roll forms and a walk tried; see NOTES",
+  "compiles": 22,
+  "distance": 1001,
+  "last_problem": "sub_000000014039A1C0: ours is 834 bytes, the original is 833",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 21:54:39Z",
+  "released": "2026-12-23 21:59:53Z",
+  "reason": "frame/registers equal; ours hoists (nSpan-1)&nSpan across the two seed rolls, the original recomputes it inside each roll after the low-word store; getter form fixed the skill/level reloads; roll forms from 0x1404A04C0 tried",
+  "compiles": 31,
+  "distance": 1001,
+  "last_problem": "sub_000000014039A1C0: ours is 708 bytes, the original is 833"
+ }
+]

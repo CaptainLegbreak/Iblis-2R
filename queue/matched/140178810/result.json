@@ -3,7 +3,7 @@
  "va": "0x0000000140178810",
  "target": "sub_0000000140178810",
  "problems": [
-  "bodies not compared (no marker and not used by the target): StringView_1401EB9D0::StringView_1401EB9D0, StringView_1401EB9D0::StringView_1401EB9D0, MessageOptions_140D4BA40::MessageOptions_140D4BA40, MessageOptions_140D4BA40::~MessageOptions_140D4BA40"
+  "bodies not compared (no marker and not used by the target): BlockList_140178810::Clear, Cursor_140178810::Rewind, <lambda_fec0c2cf6e058b869bf31be901e17970>::operator(), <lambda_fec0c2cf6e058b869bf31be901e17970>::<lambda_fec0c2cf6e058b869bf31be901e17970>"
  ],
  "functions_verified": [
   "0x0000000140178810"
@@ -14,26 +14,38 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "b479046c4f732f48c7e4bd9cf647c62ebd821f4a0f77ddce9e74f0443af9c2cc",
+ "source_sha256": "8931d806c813c0f58e11cf6f9390b8a653073079424454b90d356e9b82848d8d",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 12:15:02",
+ "time": "2026-12-22 08:39:25",
  "contributor": "claude",
- "chat": "2r-cl07",
- "attempts": 2,
- "history": [],
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l5q3",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:17:44",
+   "released": "2026-12-14 05:15:28",
+   "reason": "7 bytes in the tail: original stores list end=begin before loading +0x20 for the cursor rewind; MSVC hoists our load above the store. Tried flat members, nested list/cursor with inline Clear/Rewind, reversed order (see NOTES)",
+   "compiles": 4,
+   "distance": 7,
+   "last_problem": "sub_0000000140178810: 16 byte(s) differ, first at +0x1e: ours 2d 48 89 7c 24 30 48 8b / original 31 48 89 7c 24 30 48 8b",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-22 12:25:15",
+ "verified": "2026-12-22 08:43:24",
  "reworks": [
   {
-   "contributor": "onetype",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-23T06:03:17Z",
+   "verified": "2026-12-23T10:10:26Z",
    "verifier": "claude",
    "what": [
-    "one declaration per variable"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
   }

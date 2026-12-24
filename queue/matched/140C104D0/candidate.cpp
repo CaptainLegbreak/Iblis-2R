@@ -1,45 +1,48 @@
-#include <new>
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
+extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
 
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_000000014178C768[];   // 0x000000014178C768
-typedef unsigned long long size_t;
-
-
-struct Payload_1413832F0
+class Slot_140C104D0
 {
-    void* aData[2];
-
-    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void Reset();                   // +0x18
+    unsigned char aUnknown08[0x28];
+    int nState;                             // +0x30
+    unsigned char aUnknown34[0x4];
 };
 
-struct Bound_140C104D0
+struct Owner_140C104D0
 {
-    Payload_1413832F0 tPayload;     // 0x00
-    char pad10[0x18];
-    int nValue;                     // 0x28
-    void* pContext;                 // 0x30
-
-    void CopyFrom(const Bound_140C104D0& other)
+    unsigned char aUnknown00[0x08];
+    struct Slots
     {
-        new (&tPayload) Payload_1413832F0(other.tPayload);
-        nValue = other.nValue;
-        pContext = other.pContext;
-    }
+        Slot_140C104D0* pData;
+        unsigned long long nCount;
+        Slot_140C104D0* begin() { return pData; }
+        Slot_140C104D0* end() { return pData + nCount; }
+    } tSlots;                               // +0x08
+    unsigned char aUnknown18[0x78];
+    void* pCurrent;                         // +0x90
+    void* pNext;                            // +0x98
+    _RTL_SRWLOCK tLock;                     // +0xA0
+    bool bDirty;                            // +0xA8
 };
 
-struct Callable_140C104D0
-{
-    void** pVtbl;                   // 0x00
-    Bound_140C104D0 tBound;          // 0x08
-};
-
-// Copies the callable into the given storage.
+// Clears the current entries and the dirty flag, then resets every slot to state 0, under the lock.
 // 0x0000000140C104D0
-Callable_140C104D0* sub_0000000140C104D0(const Callable_140C104D0* pThis, Callable_140C104D0* pWhere)
+void sub_0000000140C104D0(Owner_140C104D0* pOwner)
 {
-    const Bound_140C104D0* pFrom = &pThis->tBound;
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->tBound.CopyFrom(*pFrom);
-    pWhere->pVtbl = g_000000014178C768;
-    return pWhere;
+    AcquireSRWLockExclusive(&pOwner->tLock);
+    pOwner->pCurrent = nullptr;
+    pOwner->pNext = nullptr;
+    pOwner->bDirty = false;
+    for (Slot_140C104D0& tSlot : pOwner->tSlots)
+    {
+        tSlot.nState = 0;
+        tSlot.Reset();
+    }
+    ReleaseSRWLockExclusive(&pOwner->tLock);
 }

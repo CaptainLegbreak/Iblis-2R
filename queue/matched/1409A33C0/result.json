@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409A33C0",
+ "target": "sub_00000001409A33C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Node_1409A33C0::Unlink"
+ ],
+ "functions_verified": [
+  "0x00000001409A33C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ea072e98e99c2725af3f91067602f8bfac6cc632bb00e8c7e8f5647ffcc47cee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 19:04:32",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45"
+}

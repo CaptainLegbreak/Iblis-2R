@@ -1,9 +1,90 @@
-// A type id: the first call takes the next number from the shared counter.
-extern int g_0000000141F6C978;   // 0x0000000141F6C978
+// Returns a function-local static type descriptor, built on first use: its type info and then its fields, two of
+// which point back at this accessor. Written by contrib/families/typedesc.py.
+struct StringView_1405BA530
+{
+    const char* szData;
+    unsigned long long nLength;
+
+    StringView_1405BA530() : szData(nullptr), nLength(0) {}
+};
+
+struct TypeInfo_1405BA530
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1405BA530 tName;     // 0x08
+
+    TypeInfo_1405BA530(unsigned int nIndexIn, unsigned int nIdIn, StringView_1405BA530 tNameIn)
+        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
+};
+
+int sub_00000001405C8A00();   // 0x00000001405C8A00
+
+// The type's info: its index and id (both from the shared counter, taken once) and an empty name.
+__forceinline TypeInfo_1405BA530 GetTypeInfo_1405BA530()
+{
+    const unsigned int nIndex = sub_00000001405C8A00();
+    const unsigned int nId = sub_00000001405C8A00();
+    return TypeInfo_1405BA530(nIndex, nId, StringView_1405BA530());
+}
+int sub_0000000140078600();   // 0x0000000140078600
+
+struct Object_1405BA530;
+Object_1405BA530* sub_00000001405BA530();
+
+typedef int (*Callback_1405BA530)();
+typedef Object_1405BA530* (*Accessor_1405BA530)();
+
+struct Object_1405BA530
+{
+    TypeInfo_1405BA530 typeInfo;            // 0x00
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    void* p20;                              // 0x20
+    void* p28;                              // 0x28
+    unsigned long long n30;                 // 0x30
+    int n38;                                // 0x38
+    int n3C;                                // 0x3C
+    int n40;                                // 0x40
+    short n44;                              // 0x44
+    unsigned long long n48;                 // 0x48
+    Callback_1405BA530 pfn50;               // 0x50
+    Accessor_1405BA530 pfn58;               // 0x58
+    Accessor_1405BA530 pfn60;               // 0x60
+    unsigned long long n68;                 // 0x68
+    void* p70;                              // 0x70
+    void* p78;                              // 0x78
+    void* p80;                              // 0x80
+    void* p88;                              // 0x88
+    unsigned long long n90;                 // 0x90
+
+    __forceinline Object_1405BA530()
+        : typeInfo(GetTypeInfo_1405BA530())
+    {
+        n18 = 0;
+        p20 = nullptr;
+        p28 = nullptr;
+        n30 = 0x550;
+        n38 = 0;
+        n3C = 0x10000;
+        n40 = 0x0;
+        n44 = 0;
+        n48 = 0;
+        pfn50 = sub_0000000140078600;
+        pfn58 = sub_00000001405BA530;
+        pfn60 = sub_00000001405BA530;
+        n68 = 0;
+        p70 = nullptr;
+        p78 = nullptr;
+        p80 = nullptr;
+        p88 = nullptr;
+        n90 = 0;
+    }
+};
 
 // 0x00000001405BA530
-int sub_00000001405BA530()
+Object_1405BA530* sub_00000001405BA530()
 {
-    static int s_nId = g_0000000141F6C978++;
-    return s_nId;
+    static Object_1405BA530 s_object;
+    return &s_object;
 }

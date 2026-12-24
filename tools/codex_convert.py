@@ -226,14 +226,14 @@ def d2r_side(img, va, size):
                         except (ValueError, struct.error):
                             continue
             elif t in RETAIL_ASSERT:
-                if t == 0x1407C0350:
+                if t == 0x14074FB60:
                     asserts.append(('', 0, None))     # a retail D2_ASSERT site: no file, no line (D2Assert.h)
             elif t not in calls:
                 calls.append(t)
     return calls, asserts, data
 
 
-RETAIL_ASSERT = {0x1407C0760, 0x1407C0350, 0x1415765C8}   # FOG_GetReturnAddress, FOG_DisplayHalt, exit
+RETAIL_ASSERT = {0x14074FF70, 0x14074FB60, 0x1414E7F88}   # FOG_GetReturnAddress, FOG_DisplayHalt, exit
 FLAG_OF_UNIT = 0    # not a function here: the link inlined it (UNITS_GetDataSet, unit +0x1BD)
 DATA_TABLES = 0     # likewise (DATATBLS_GetDataTables, g_aDataTables)
 GAME_TABLESET = 0x106          # D2GameStrc::nTableSet in 93847; unproved in 95032
@@ -335,7 +335,7 @@ SET_PRELUDE = """struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused08;                        // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 // The link inlined these three: D2R keeps one set of data tables per version (1 to 3).
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)

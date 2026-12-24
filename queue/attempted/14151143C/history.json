@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-pty9",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:26:12",
+  "released": "2026-12-12 22:29:56",
+  "reason": "library code: CRT double exponent setter (_set_exp shape: keeps sign and top mantissa bits 0x800F, sets exponent+0x3FE); suggest marking as library",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014151143C: ours ends after 50 bytes, but the original continues (next byte 0f)"
+ }
+]

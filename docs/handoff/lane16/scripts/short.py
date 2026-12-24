@@ -13,7 +13,7 @@ while i<len(out):
     m=re.match(r'test (r\w+), \1$',x)
     if m:
         j=i
-        while j<len(out) and j-i<20 and '0x1407e3030' not in out[j][2]: j+=1
+        while j<len(out) and j-i<20 and '0x140771f10' not in out[j][2]: j+=1
         if j<len(out) and j-i<20 and any('lock xadd' in q[2] for q in out[i:j]): print('%X release %s'%(a,m[1])); i=j+1; continue
     m=re.search(r'\[rip ([+-]) (0x[0-9a-f]+)\]',x)
     if m:

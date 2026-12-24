@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014081C980",
+ "target": "sub_000000014081C980",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, FixedString_14081C980::operator new, BasicAny_14081C980::BasicAny_14081C980, BasicAny_14081C980::BasicAny_14081C980, BasicAny_14081C980::BasicAny_14081C980, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::MetaAny_1404D9D30, MetaAny_1404D9D30::~MetaAny_1404D9D30, Swap_1404D9D30, Swap_1404D9D30, MetaHandle_14081C980::~MetaHandle_14081C980"
+ ],
+ "functions_verified": [
+  "0x000000014081C980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ada3b59c7e8ca0672c59f4f5c4d311c3dc946711c2bb2457a3b23a1df12bc51e",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 16:38:39",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:48:38",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:17:38Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

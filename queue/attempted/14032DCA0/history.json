@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 22:56:02Z",
+  "released": "2026-12-23 23:03:39Z",
+  "reason": "all logic in; the frame loop's induction variables and spills differ; see NOTES.md",
+  "compiles": 5,
+  "distance": 1015,
+  "last_problem": "sub_000000014032DCA0: ours is 647 bytes, the original is 632",
+  "best": true
+ },
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:43:37Z",
+  "released": "2026-12-24 07:50:56Z",
+  "reason": "sibling 0x14032DF20 matched; loop shape applied, register roles left; see NOTES.md",
+  "compiles": 12,
+  "distance": 1005,
+  "last_problem": "sub_000000014032DCA0: ours is 648 bytes, the original is 632",
+  "best": true
+ }
+]

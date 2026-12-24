@@ -8,28 +8,17 @@
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
- "imports": {},
- "source_sha256": "06c88c2d52c69f9fb87474cc1e66138cad8645c3491e5af533fbf81041fae7aa",
+ "imports": {
+  "InitializeSRWLock": "0x000000014154E540"
+ },
+ "source_sha256": "c27dbb3354bfb8640d487d466b0e6ba6f4fcc76e460181ebac5a4f6c0203c328",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 11:40:27",
- "contributor": "claude-cloud5",
- "chat": "2r-l5k9",
+ "time": "2026-12-12 06:58:02",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 12:12:16",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T21:41:08Z",
-   "verifier": "claude",
-   "what": [
-    "cstring"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-12 23:11:42"
 }

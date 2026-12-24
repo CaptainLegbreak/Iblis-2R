@@ -10,14 +10,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "2b3910e0dda7d63321092446da9b20867af19d96a59be595ae7789a19934450d",
+ "source_sha256": "19e63d696e1467a310a3878d6a6b73ab02025719cd4db6132f6dbbc0c6fa56ea",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 23:02:12",
- "contributor": "claude-cloud-l4",
- "chat": "2r-l4k9",
+ "time": "2026-12-13 11:10:04",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-19 23:02:52"
+ "verified": "2026-12-13 12:12:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:34:19Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

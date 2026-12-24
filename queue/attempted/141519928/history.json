@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:04:32",
+  "released": "2026-12-17 11:10:11",
+  "reason": "UCRT floor; logic and first 0x90 bytes match, but retail jumps to one shared ret and keeps subsd 1.0 where our compiler duplicates the ret and folds to addsd -1.0 (runtime built with other settings)",
+  "compiles": 5,
+  "distance": null,
+  "last_problem": "sub_0000000141519928: ours ends after 181 bytes, but the original continues (next byte 11)"
+ }
+]

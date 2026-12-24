@@ -13,28 +13,28 @@ if 'pMonstats2Txt' not in Q['mon']:
     Q['mon']=Q['mon'].replace('struct D2AiTickParamStrc\n','struct D2MonStats2Txt\n{\n    char unk0x00[0x0E];\n    unsigned char nMeleeRng;                // 0x0E\n};\nstruct D2AiTickParamStrc\n').replace('    char unk0x30[0x3C - 0x30];','    D2MonStats2Txt* pMonstats2Txt;          // 0x30\n    char unk0x38[0x3C - 0x38];')
 STEPS='''@SI2@ void AITACTICS_WalkToTargetSteps(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps)
 {
-@S3@    sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, @SN@, 0);
+@S3@    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, @SN@, 0);
 }
 @SI2@ void AITACTICS_RunToTargetSteps(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nSteps)
 {
-@S3@    sub_000000014042C800(pGame, pUnit, pTarget, 15, 0, 0, @SN@, 0);
+@S3@    sub_00000001403D4A30(pGame, pUnit, pTarget, 15, 0, 0, @SN@, 0);
 }
 '''
 SN=['nSteps','nSteps ? nSteps : 1','!nSteps ? 1 : nSteps']
 S3=['    if (!nSteps)\n        nSteps = 1;\n','','    nSteps = nSteps ? nSteps : 1;\n']
 GTH='''__forceinline D2UnitStrc* AIGENERAL_GetCommandTarget(D2GameStrc* pGame, AiCommand* pCommand)
 {
-    return sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+    return sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
 }
 inline D2UnitStrc* AIGENERAL_FindCommandTarget(D2GameStrc* pGame, AiCommand* pCommand, int nCommand)
 {
     if (pCommand->nCommand != nCommand)
         return nullptr;
-    return sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y);
+    return sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y);
 }
 '''
-GT=['sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y)','AIGENERAL_GetCommandTarget(pGame, pCommand)']
-WKX=['AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithParams(pGame, pUnit, pCmdTarget, 13, 50, 0);', 'AITACTICS_WalkToTargetWithParams2(pGame, pUnit, pCmdTarget, 0, 13, 50, 0);', 'AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                sub_000000014042C800(pGame, pUnit, pCmdTarget, 2, 0, 0, 1, 0);', 'AITACTICS_WalkUnit(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithSpeedF(pGame, pUnit, pCmdTarget, 50);']
+GT=['sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y)','AIGENERAL_GetCommandTarget(pGame, pCommand)']
+WKX=['AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithParams(pGame, pUnit, pCmdTarget, 13, 50, 0);', 'AITACTICS_WalkToTargetWithParams2(pGame, pUnit, pCmdTarget, 0, 13, 50, 0);', 'AITACTICS_SetAiParam(pUnit, 13, 50, 0);\n                sub_00000001403D4A30(pGame, pUnit, pCmdTarget, 2, 0, 0, 1, 0);', 'AITACTICS_WalkUnit(pGame, pUnit, pCmdTarget, 0);', 'AITACTICS_WalkToTargetWithSpeedF(pGame, pUnit, pCmdTarget, 50);']
 WKH='''inline void AITACTICS_WalkToTargetWithParams(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nPathType, int nVelocity, int nNewDistance)
 {
     AITACTICS_SetAiParam(pUnit, nPathType, nVelocity, nNewDistance);
@@ -43,20 +43,20 @@ WKH='''inline void AITACTICS_WalkToTargetWithParams(D2GameStrc* pGame, D2UnitStr
 __forceinline void AITACTICS_WalkToTargetWithParams2(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags, int nPathType, int nVelocity, int nNewDistance)
 {
     AITACTICS_SetAiParam(pUnit, nPathType, nVelocity, nNewDistance);
-    sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 inline int AITACTICS_WalkUnit(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nFlags)
 {
     if (!pTarget)
         return 0;
     AITACTICS_SetAiParam(pUnit, 13, 50, 0);
-    return sub_000000014042C800(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
+    return sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, nFlags);
 }
 __forceinline void AITACTICS_WalkToTargetWithSpeedF(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nVelocity)
 {
     D2UnitStrc* pTo = pTarget;
     AITACTICS_SetAiParam(pUnit, 13, nVelocity, 0);
-    sub_000000014042C800(pGame, pUnit, pTo, 2, 0, 0, 1, 0);
+    sub_00000001403D4A30(pGame, pUnit, pTo, 2, 0, 0, 1, 0);
 }
 '''
 F('14049E820','AITHINK_Fn030_Fetish: runs in on an order or when its target is weak enough to finish; otherwise strikes, then backs off for a while.',['DCTANKM','DCTAKNM','DCTANMK','DCTAKMN'],'''
@@ -71,7 +71,7 @@ F('14049E820','AITHINK_Fn030_Fetish: runs in on an order or when its target is w
                 pAiControl->dwAiParam[0] = 0;
                 pAiControl->dwAiParam[1] = 0;
                 @WK@
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
                 return;
             }
         }
@@ -83,13 +83,13 @@ F('14049E820','AITHINK_Fn030_Fetish: runs in on an order or when its target is w
                 pAiControl->dwAiParam[0] = 0;
                 pAiControl->dwAiParam[1] = 0;
                 @WK@
-                sub_0000000140339930(pGame, pUnit);
+                sub_00000001402EEED0(pGame, pUnit);
                 return;
             }
         }
-        sub_0000000140339930(pGame, pUnit);
+        sub_00000001402EEED0(pGame, pUnit);
     }
-    const int nLife = sub_0000000140281450(pTarget);
+    const int nLife = sub_000000014023A4B0(pTarget);
     switch (pAiControl->dwAiParam[0])
     {
     case 2:
@@ -153,7 +153,7 @@ F('14049E820','AITHINK_Fn030_Fetish: runs in on an order or when its target is w
 ''',extra=WKH+CMD+GTH,axes=dict(WK=WKX,GT=GT,**CMDX),needs='command server freecmd life attack walkf walkaway',limit=800)
 RA=ZQ[ZQ.index('@FI@ int AITACTICS_RunAwayFromTarget'):]
 F('14049F290','AITHINK_Fn035_CorruptArcher: shoots or uses a skill on a target it can hit, runs off when it is near, and closes in when it is far.',['YCTAMN','VCTAMN','YCTANM'],'''
-    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
     if (!pSeen)
     {
         if (@CHF@ < 50)
@@ -273,8 +273,8 @@ F('14049F810','AITHINK_Fn036_CorruptLancer: runs at a far target and strikes at 
     }
     IDLE(PARAM(2));
 ''',extra=STEPS+PSTEP,okx=lambda c:(c['SN']==0)==(c['S3']!=1),axes=dict(S3=S3,SI2=['__forceinline'],SN=SN,PS2=PS2),needs='attack aiparam',limit=800)
-F('14049CA10','AITHINK_Fn026_Arach: fights until it is hurt, then lays a web or backs off until it has mended; otherwise closes in now and then.',['DCTAKNM','DCTAKMN','DCTAMKN','DCTANKM'],'''
-    const int nLife = sub_0000000140281450(pUnit);
+F('140451110','AITHINK_Fn026_Arach: fights until it is hurt, then lays a web or backs off until it has mended; otherwise closes in now and then.',['DCTAKNM','DCTAKMN','DCTAMKN','DCTANKM'],'''
+    const int nLife = sub_000000014023A4B0(pUnit);
     if (pAiControl->dwAiParam[0] == 1)
     {
         pAiControl->dwAiParam[1] = 0;
@@ -354,11 +354,11 @@ F('14049CA10','AITHINK_Fn026_Arach: fights until it is hurt, then lays a web or 
     pAiControl->dwAiParam[1] = 1;
     AITACTICS_WalkToTargetWithPathType13(pGame, pUnit, pTarget, 0);
 ''',extra=P13,PRE=(H_STATE,),needs='life tables attack hit walkaway walkclose walkf',limit=800)
-F('140498030','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is badly hurt, comes up when somebody is, and there bites, spits, walks and lays eggs.',['CTAKMN','CTAMKN','MCTAKN'],'''
+F('14044C750','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is badly hurt, comes up when somebody is, and there bites, spits, walks and lays eggs.',['CTAKMN','CTAMKN','MCTAKN'],'''
 @SQ@    if (!pTarget && @S0@ < 3 && (!pSeen || nDistance > 10) && pGame->frame > pAiControl->dwAiParam[1] && pMonStatsTxt->nSkill[1] >= 0)
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[1], pMonStatsTxt->nSkill[1], nullptr, 0, 0);
-        sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 30);
+        sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 30);
         pAiControl->dwAiParam[1] = pGame->frame + PARAM(4);
         pAiControl->dwAiParam[0] = 3;
         return;
@@ -368,7 +368,7 @@ F('140498030','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is b
         if (pGame->frame > pAiControl->dwAiParam[1] && pMonStatsTxt->nSkill[0] >= 0)
         {
             AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], pTarget, 0, 0);
-            sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 25);
+            sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 25);
             pAiControl->dwAiParam[1] = pGame->frame + PARAM(4);
             pAiControl->dwAiParam[0] = 1;
             return;
@@ -376,13 +376,13 @@ F('140498030','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is b
     }
     if (@S0@ == 3)
     {
-        sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 20);
+        sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 20);
         return;
     }
-    if (sub_0000000140281450(pUnit) < 25 && pMonStatsTxt->nSkill[1] >= 0 && nDistance < 7 && pGame->frame > pAiControl->dwAiParam[1] && @CHF@ < 20)
+    if (sub_000000014023A4B0(pUnit) < 25 && pMonStatsTxt->nSkill[1] >= 0 && nDistance < 7 && pGame->frame > pAiControl->dwAiParam[1] && @CHF@ < 20)
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[1], pMonStatsTxt->nSkill[1], pTarget, 0, 0);
-        sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 30);
+        sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 30);
         pAiControl->dwAiParam[1] = pGame->frame + PARAM(4);
         pAiControl->dwAiParam[0] = 3;
         return;
@@ -404,7 +404,7 @@ F('140498030','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is b
     }
     if (pAiControl->dwAiParam[2] >= PARAM(2) || @CHF@ >= PARAM(0))
     {
-        sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 12);
+        sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 12);
         return;
     }
     if (pAiControl->dwAiParam[0] == 2 && pMonStatsTxt->nSkill[2] >= 0)
@@ -412,9 +412,9 @@ F('140498030','AITHINK_Fn015_SandMaggot: burrows while nobody is near or it is b
         ++pAiControl->dwAiParam[2];
         pAiControl->dwAiParam[0] = 1;
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[2], pMonStatsTxt->nSkill[2], pTarget, 0, 0);
-        sub_000000014042C720((Game*)pGame, (Unit*)pUnit, 20);
+        sub_00000001403D4950((Game*)pGame, (Unit*)pUnit, 20);
         return;
     }
     AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 6, 0);
     pAiControl->dwAiParam[0] = 2;
-''',axes=dict(SQ=['    int nSeenDistance;\n    D2UnitStrc* pSeen = sub_0000000140415470(pGame, pUnit, &nSeenDistance, nullptr);\n    const int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n','    int nSeenDistance;\n    D2UnitStrc* pSeen;\n    pSeen = sub_0000000140415470(pGame, pUnit, &nSeenDistance, nullptr);\n    const int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n','    int nSeenDistance;\n    D2UnitStrc* const pSeen = sub_0000000140415470(pGame, pUnit, &nSeenDistance, nullptr);\n    int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n'],S0=['nState']),needs='selcol life attack wait',limit=800)
+''',axes=dict(SQ=['    int nSeenDistance;\n    D2UnitStrc* pSeen = sub_00000001403BCF90(pGame, pUnit, &nSeenDistance, nullptr);\n    const int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n','    int nSeenDistance;\n    D2UnitStrc* pSeen;\n    pSeen = sub_00000001403BCF90(pGame, pUnit, &nSeenDistance, nullptr);\n    const int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n','    int nSeenDistance;\n    D2UnitStrc* const pSeen = sub_00000001403BCF90(pGame, pUnit, &nSeenDistance, nullptr);\n    int nState = pAiControl->dwAiParam[0];\n    const int nDistance = nSeenDistance;\n'],S0=['nState']),needs='selcol life attack wait',limit=800)

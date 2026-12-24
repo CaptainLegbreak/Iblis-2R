@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-root-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:24:22",
+  "released": "2026-12-16 17:28:22",
+  "reason": "312B reconstructed aligned realloc; callback140771E20 ignores RDX but caller setup retained at+0x6D, call shifted+4; known callee body equal33B; register allocation residual. Needs reviewed dropped-argument evidence from both callers.",
+  "compiles": 5,
+  "distance": 1016,
+  "last_problem": "sub_0000000140771CE0+0x76: sub_0000000140771E20 is marked 0x140771e20 but the original uses 0x1b0a2aafa",
+  "best": true
+ },
+ {
+  "chat": "2r-cl07",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:15:16Z",
+  "released": "2026-12-21 03:17:09Z",
+  "reason": "LTCG dropped arg: callback 0x140771E20 ignores its 2nd param so the original never sets rdx; plus register-role permutation (see NOTES)",
+  "compiles": 1,
+  "distance": 1016,
+  "last_problem": "sub_0000000140771CE0: ours is 328 bytes, the original is 312"
+ }
+]

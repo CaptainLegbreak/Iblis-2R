@@ -8,16 +8,26 @@
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
  "imports": {},
- "source_sha256": "99b1975bca85322bc92ad9497c489d77872c8f5321a1543165b067d4a1263f63",
+ "source_sha256": "788573e747b2526021ba333381a89eef0b1fd1cfdd8286a7dbfba3031729ed87",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 20:45:20",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-13 08:13:11",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
  "attempts": 1,
- "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:37:37"
+ "history": [
+  {
+   "chat": "2r-fiar",
+   "contributor": "claude",
+   "claimed": "2026-12-11 20:09:59",
+   "released": "2026-12-12 04:36:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:38"
 }

@@ -1,0 +1,33 @@
+[
+ {
+  "chat": "2r-l2k7",
+  "contributor": "claude",
+  "claimed": "2026-12-14 15:11:01",
+  "released": "2026-12-15 03:22:17",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 17:30:33",
+  "released": "2026-12-16 17:36:56",
+  "reason": "Row pointer plus64-bit x reproduces135 B;39-42 bytes are register allocation. Extent locals and grid caching explored; no honest shape selects original registers yet.",
+  "compiles": 5,
+  "distance": 39,
+  "last_problem": "sub_000000014023DA60: 42 byte(s) differ, first at +0xd: ours 54 24 28 45 03 d0 45 3b / original 5c 24 28 45 03 d8 45 3b",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 22:35:32",
+  "released": "2026-12-17 22:36:59",
+  "reason": "Four bounded gameplay leaf probes: baseline135B39diff, fresh rectangle47,row-view48,guardedgridview141/135. No improvement; source/NOTES retained, no RA grammar replay. Parking.",
+  "compiles": 9,
+  "distance": 39,
+  "last_problem": "sub_000000014023DA60: ours is 141 bytes, the original is 135"
+ }
+]

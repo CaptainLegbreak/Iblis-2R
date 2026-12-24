@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411DDAE0",
+ "target": "Handler_1411DDAE0::sub_00000001411DDAE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Error_1411DDAE0::Error_1411DDAE0, Error_1411DDAE0::Error_1411DDAE0, Error_1411DDAE0::~Error_1411DDAE0, Response_1411DDAE0::Response_1411DDAE0, Response_1411DDAE0::~Response_1411DDAE0, Header_1411DDAE0::HasDetail, XUError_1411DDAE0::?$Function_1411DDAE0::Get, XUError_1411DDAE0::?$Function_1411DDAE0::operator(), _NPEAXUResponse_1411DDAE0::?$Function_1411DDAE0::Get, _NPEAXUResponse_1411DDAE0::?$Function_1411DDAE0::operator()"
+ ],
+ "functions_verified": [
+  "0x00000001411DDAE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b336f87bd1330ac858f692cd955b408103253046404d42caa18b160c40ae1040",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 04:29:13",
+ "contributor": "claude",
+ "chat": "2r-w3zu",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

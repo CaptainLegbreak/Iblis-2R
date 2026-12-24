@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140908280",
+ "target": "Vector_140908280::operator=",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged14005F1C0::~Tagged14005F1C0, Record_140908280::~Record_140908280, ??_GRecord_140908280@@QEAAPEAXI@Z, Destroy, CopyNew"
+ ],
+ "functions_verified": [
+  "0x0000000140908280"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7d63f7bc9a58baa0dcbc9aa393d3606aaa7cbe91ae8c0bd5a881a924605345ef",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:45:12",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400787C0",
+ "target": "Step_1400787C0::sub_00000001400787C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14007A460::Handle_14007A460, Handle_14007A460::Detach, Handle_14007A460::Handle_14007A460, Handle_14007A460::~Handle_14007A460, Handle_14007A460::Reset, Handle_14007A460::TakeNext, Step_1400787C0::Run"
+ ],
+ "functions_verified": [
+  "0x00000001400787C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "00fc3b74c137a8145bc283e38c40d2b1b5be9725c74617712146f93f075557fa",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:20:09",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 09:43:32",
+   "released": "2026-12-14 09:50:11",
+   "reason": "handle move with nesting depth (sibling of 0x140078AF0): logic matches; the original keeps the released handle in rbx as a phi of 0 and the id (mov ebx,esi before the release), ours gives the id rbx and passes 0 directly (148 vs 150 B after 8 shapes)",
+   "compiles": 10,
+   "distance": 1002,
+   "last_problem": "Table_1400787C0::sub_00000001400787C0: ours is 148 bytes, the original is 150",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

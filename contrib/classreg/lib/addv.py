@@ -19,7 +19,7 @@ ADD='''
                 if (nGrow < nNewSize)
                     return -1;
             }
-            if (!sub_0000000140816520((Array_140816520*)this, nGrow))
+            if (!sub_00000001407A5400((Array_1407A5400*)this, nGrow))
                 return -1;
         }
         nSize = nIndex + 1;
@@ -35,7 +35,7 @@ CALL='''    unsigned int nCount = tOther.tEntries.nSize;
         EntryArray& tMine = pOwn->tEntries;
         unsigned int nTotal = tMine.nSize + nCount;
         if (nTotal > tMine.nCapacity)
-            sub_0000000140816520((Array_140816520*)&tMine, nTotal);
+            sub_00000001407A5400((Array_1407A5400*)&tMine, nTotal);
         for (unsigned int i = 0; i < nCount; ++i)
         {
             Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);
@@ -55,14 +55,14 @@ def ev(V,L,show=0):
     R.sort(key=lambda r:r[:2]); return R
 if __name__=='__main__':
     V=int(_w[0],16); t=open('work/%X/draft.cpp'%V).read()
-    A={'add':ADD,'fi':ADD.replace('    int Add','    __forceinline int Add'),'inl g':ADD.replace('return -1;','return g_0000000141D38140;')}
+    A={'add':ADD,'fi':ADD.replace('    int Add','    __forceinline int Add'),'inl g':ADD.replace('return -1;','return g_0000000141C48F60;')}
     C={'c':CALL,'cd':CALL.replace('Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);\n            tMine.Add(tEntry);','tMine.Add(tOther.tEntries.pData[i]);'),'cc':CALL.replace('Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);','Entry tEntry(tOther.tEntries.pData[i]);'),
     'ct':CALL.replace('Entry tEntry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue);\n            tMine.Add(tEntry);','tMine.Add(Entry(tOther.tEntries.pData[i].szName, tOther.tEntries.pData[i].nValue));')}
     L=[('0',t)]
     for an,a in A.items():
         for cn,c in C.items():
             s=withadd(t,a,c)
-            if 'g_0000000141D38140' in a: s=s.replace('struct EntryArray\n','extern int g_0000000141D38140;   // 0x0000000141D38140\nstruct EntryArray\n',1)
+            if 'g_0000000141C48F60' in a: s=s.replace('struct EntryArray\n','extern int g_0000000141C48F60;   // 0x0000000141C48F60\nstruct EntryArray\n',1)
             L.append((an+' '+cn,s))
     R=ev(V,L)
     for r in R: print(r[:3])

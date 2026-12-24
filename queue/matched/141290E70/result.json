@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141290E70",
+ "target": "Registry_141290E70::sub_0000000141290E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::Slot_14128DA80, Slot_14128DA80::~Slot_14128DA80, Slot_14128DA80::operator=, Slot_14128DA80::Get, MakeCallback, RefCount_14128D6C0::RefCount_14128D6C0, RefCount_14128D6C0::IncrementIfNonZero, RefCount_14128D6C0::Release, UService_141290E70::?$SharedRef::?$SharedRef, UService_141290E70::?$SharedRef::?$SharedRef, UService_141290E70::?$SharedRef::~?$SharedRef, UService_141290E70::?$SharedRef::Swap, UService_141290E70::?$SharedRef::operator=, Holder_141290E70::Holder_141290E70, Holder_141290E70::~Holder_141290E70, Text_14128D760::~Text_14128D760, ObjectRef_141290E70::ObjectRef_141290E70, UHolder_141290E70::?$SharedRef::?$SharedRef, UHolder_141290E70::?$SharedRef::?$SharedRef, UHolder_141290E70::?$SharedRef::~?$SharedRef, Owner_14128D6C0::Owner_14128D6C0, MakeShared, ?0$$V"
+ ],
+ "functions_verified": [
+  "0x0000000141290E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7f7652c24aa39e326d5053854aee0d1246afe071578087cf2eade8bd5632bdd4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 18:17:06",
+ "contributor": "claude",
+ "chat": "2r-m15k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:03:17Z",
+   "released": "2026-12-22 12:11:42Z",
+   "reason": "same size, 27 bytes: zero in rsi and the transport argument in rdi, the original has them the other way round; see NOTES.md",
+   "compiles": 2,
+   "distance": 27,
+   "last_problem": "Registry_141290E70::sub_0000000141290E70: 27 byte(s) differ, first at +0x34: ours fa 48 85 c9 75 1c 48 8d / original f2 48 85 c9 75 1c 48 8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:23:23"
+}

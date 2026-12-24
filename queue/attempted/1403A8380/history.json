@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:19:32",
+  "released": "2026-12-17 04:28:27",
+  "reason": "Opaque208vs186; actual private293A70 unusedfifthCodexflag variant220 buthelper independently416B/6unwind EQUAL, notadopted. Nativeframe30 vs20 is clue only; missilegetterzero/default RA also differs.",
+  "compiles": 3,
+  "distance": 1022,
+  "last_problem": "sub_00000001403A8380: ours is 220 bytes, the original is 186",
+  "best": true
+ }
+]

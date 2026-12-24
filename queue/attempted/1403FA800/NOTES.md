@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-18 19:41:51
+
+Positive source identity: sourceanchored SkillSrvDo28 at141572B90, full SkillSor1140 Meteor and complete Skills.cpp1687 D2GAME_CreateMissile inline body. Direct clear-target3B65F0, targetXY3B4750, exact read-only coordinate distance2CAF80, creator407790 are known ordinary gameplay roles from complete caller, opaque unchanged. Version count assert unchanged. New actual missile546 byte1B4 publication preserved with physical field name, no inventedmeaning.
+Five source probes. Primary pointer-return Create485raw478norm; forceinlineCreate+point snapshots531/524; scalar success-return Create479/472; point snapshots525/518; monolithic actualinline Create with valuecopy x/y after address output and Y-first local declaration457raw/450normalized. Last has exactlength450 but46 actual different bytes, mainly params/home/frame16-byte phase and GPR roles. Official removes only normal7B assertmessage setup. No alignment/fakepadding/extra field/use/flags used.
+Final monolith is closest and retained automatically inbest; native has separately spaced8B outputslots20/28 and params40 while currentlocal point slots/frame narrower. Without actual stronger source home/point contract do not invent reserved storage or alignment just to add16. No exact, bounded five probes thenrotate.

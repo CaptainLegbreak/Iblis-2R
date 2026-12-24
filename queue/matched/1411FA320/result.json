@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411FA320",
+ "target": "Message_1411FA320::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet_1411FA320::ClearFallback, UnknownFieldSet_1411FA320::Clear, GrandChild_1411FA320::Clear, Child_1411FA320::HasBit, Child_1411FA320::Clear, Message_1411FA320::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001411FA320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "94f2595002cd4dd444cb821dc58aa4d523209c3171a04cf31a76f8b76f5cf054",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:36:40",
+ "contributor": "claude",
+ "chat": "2r-m2c5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:08:04Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

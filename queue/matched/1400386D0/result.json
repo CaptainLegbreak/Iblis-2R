@@ -7,45 +7,40 @@
   "0x00000001400386D0"
  ],
  "restored": [],
- "source_sha256": "9f2ccabd41f2160ae2fd9e23e37828b593621c3e64f642c1ab391185fc3d53b0",
+ "ltcg": [],
+ "imports": {
+  "InitializeSRWLock": "0x000000014154E540"
+ },
+ "source_sha256": "f720d6334f2ceaf4c10729517992d17e6d14a3f0a06e1751f3dc406f024f1d0f",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 14:50:45",
+ "time": "2026-12-12 21:48:34",
  "contributor": "claude",
+ "chat": "2r-8hpw",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:19:37",
+ "verified": "2026-12-12 23:11:42",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-22T23:32:58Z",
+   "verified": "2026-12-23T05:07:15Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "literals",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T04:05:05Z",
+   "verified": "2026-12-23T06:03:17Z",
    "verifier": "claude",
    "what": [
-    "string literals"
+    "one declaration per variable"
    ],
    "replaced": "previous2.cpp"
-  },
-  {
-   "contributor": "globals",
-   "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
-   "verifier": "claude",
-   "what": [
-    "variables declared as the objects they are"
-   ],
-   "replaced": "previous3.cpp"
   }
  ]
 }

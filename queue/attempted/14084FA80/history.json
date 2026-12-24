@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Renderer_14084FA80::Render: 4 byte(s) differ, first at +0x2c: ours 80 5f 02 00 48 8d 8b a0 / original a0 5f 02 00 48 8d 8b b0",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Renderer_14084FA80::Render: 4 byte(s) differ, first at +0x2c: ours 80 5f 02 00 48 8d 8b a0 / original a0 5f 02 00 48 8d 8b b0"
+ }
+]

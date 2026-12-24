@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CEEA90",
+ "target": "Message_140CEEA90::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xca47bcb8::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, MessageSizeNoVirtual, Message_140CEEA90_20::has_field_18, Message_140CEEA90_20::field_18, Message_140CEEA90_20::unknown_fields, Message_140CEEA90_20::ByteSize, MessageSizeNoVirtual, MessageSizeNoVirtual, Message_140CEEA90::has_field_18, Message_140CEEA90::field_18, Message_140CEEA90::has_field_20, Message_140CEEA90::field_20, Message_140CEEA90::has_field_40, Message_140CEEA90::field_40, Message_140CEEA90::has_field_48, Message_140CEEA90::field_48, Message_140CEEA90::has_field_50, Message_140CEEA90::field_50, Message_140CEEA90::has_field_58, Message_140CEEA90::field_58, Message_140CEEA90::field_28_size, Message_140CEEA90::field_28, Message_140CEEA90::unknown_fields, VMessage_1406B58D0::?$RepeatedPtrField::size, VMessage_1406B58D0::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x0000000140CEEA90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "e3085acc2d1c43b1778cb0445fdb4f9dc1e0dbb6e0bb460c421f40c27d3a1c60",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:28:50",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:07:57Z",
+   "released": "2026-12-21 22:08:20Z",
+   "reason": "protobuf size function, tools/pbdecode.py drafts: plain: DIFF Message_140CEEA90::ByteSize: ours is 654 bytes, the original is 668 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultA; ipra: DIFF Message_140CEEA90::ByteSize: ours is 667 bytes, the original is 668 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@U",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "Message_140CEEA90::ByteSize: ours is 654 bytes, the original is 668",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

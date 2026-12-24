@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:35:37",
+  "released": "2026-12-12 05:36:57",
+  "reason": "vcall p2->V14(p1-8, p2): orig mov r8,rdx; lea rdx,[rcx-8]; mov rcx,r8 vs ours via r9 (one extra move); tried plain, named local, reference; see NOTES",
+  "compiles": 4,
+  "distance": 10,
+  "last_problem": "sub_0000000140A74AC0: 10 byte(s) differ, first at +0x5: ours ca 48 8d 51 f8 4d 8b c1 / original c2 48 8d 51 f8 49 8b c8",
+  "best": true
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:38:56",
+  "released": "2026-12-12 06:40:16",
+  "reason": "tried a member function of the second base with a static_cast to the derived class (pointer and reference): worse than the plain call; see NOTES.md",
+  "compiles": 4,
+  "distance": 24,
+  "last_problem": "sub_0000000140A74AC0_Second::Notify: 24 byte(s) differ, first at +0x5: ours ca 45 33 c0 48 8d 51 f8 / original c2 48 8d 51 f8 49 8b c8"
+ }
+]

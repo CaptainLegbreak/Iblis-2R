@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405EA810",
+ "target": "sub_00000001405EA810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRect_1405EA810"
+ ],
+ "functions_verified": [
+  "0x00000001405EA810",
+  "0x00000001405F8000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "20a476236d6f8a45b73167ac13fd47fe01ad62cfe9a22ad16fa0658f35541ebf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:01:31",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01"
+}

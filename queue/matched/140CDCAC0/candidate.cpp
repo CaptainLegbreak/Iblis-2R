@@ -1,0 +1,39 @@
+// Releases the shared reference whose control block is at +0x18, then the weak reference whose control block is at +0x08.
+
+#include <intrin.h>
+
+struct RefCountBase_140CDCAC0
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Destroy();
+    virtual void DeleteThis();
+    long volatile nUses;   // 0x08
+    long volatile nWeaks;   // 0x0C
+};
+struct Object_140CDCAC0
+{
+    void* pWeakPtr;                      // 0x00
+    RefCountBase_140CDCAC0* pWeakRep;    // 0x08
+    void* pSharedPtr;                    // 0x10
+    RefCountBase_140CDCAC0* pSharedRep;  // 0x18
+};
+
+// 0x0000000140CDCAC0
+void sub_0000000140CDCAC0(Object_140CDCAC0* pThis)
+{
+    RefCountBase_140CDCAC0* pRep = pThis->pSharedRep;
+    if (pRep && _InterlockedExchangeAdd(&pRep->nUses, -1) == 1)
+    {
+        pRep->Destroy();
+        if (_InterlockedExchangeAdd(&pRep->nWeaks, -1) == 1)
+            pRep->DeleteThis();
+    }
+    pRep = pThis->pWeakRep;
+    if (pRep)
+    {
+        long nWeaks = _InterlockedExchangeAdd(&pRep->nWeaks, -1);
+        if (nWeaks - 1 == 0)
+            pRep->DeleteThis();
+    }
+}

@@ -1,0 +1,9 @@
+void sub_0000000140C7E720(void* pObject);   // 0x0000000140C7E720
+void sub_00000001405FD830(void* pObject);   // 0x00000001405FD830
+
+// 0x0000000140C7E7C0
+void sub_0000000140C7E7C0(void* pObject)
+{
+    sub_0000000140C7E720(pObject);
+    sub_00000001405FD830(pObject);
+}

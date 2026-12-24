@@ -1,0 +1,1 @@
+Twin list walk with paired callees: 140830000 calls 14084A260/14084A470 and uses element stride 0x2c; 140518970 calls 140520BD0/140536040 and uses stride 0xd8; rest normalized shape identical (98 tokens).

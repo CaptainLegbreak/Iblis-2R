@@ -3,7 +3,7 @@
  "va": "0x00000001411A8BE0",
  "target": "sub_00000001411A8BE0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1411A8BE0::Object_1411A8BE0, operator new"
+  "bodies not compared (no marker and not used by the target): CodedOutputStream_1411A8BE0::GetDirectBufferForNBytesAndAdvance, WriteMessageMaybeToArray_1411A8BE0"
  ],
  "functions_verified": [
   "0x00000001411A8BE0"
@@ -11,34 +11,23 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "186f351d26147fa164ab2036b3b58d29d9719d1d82a7932650755da7b60f5c58",
+ "source_sha256": "62e91d5bf12dae50b04804c2ff3e7aa7567cafd014f202e8a5489bbd42b283de",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 16:37:21",
- "contributor": "claude-cloud-l3",
- "chat": "2r-djd1",
+ "time": "2026-12-21 04:46:53",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
  "attempts": 2,
- "history": [
-  {
-   "chat": "2r-djd1",
-   "contributor": "claude-cloud-l3",
-   "claimed": "2026-12-13 16:13:46",
-   "released": "2026-12-13 16:14:14",
-   "reason": "alloc-and-construct null-return family (larger variant): held for the per-lane family slices lane 1 is adding to the lane guide",
-   "compiles": 1,
-   "distance": 1012,
-   "last_problem": "sub_00000001411A8BE0: ours is 98 bytes, the original is 110",
-   "best": true
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 16:44:36",
+ "verified": "2026-12-20 21:09:05",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:09:01Z",
+   "verified": "2026-12-22T13:14:54Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

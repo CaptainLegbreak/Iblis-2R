@@ -1,7 +1,0 @@
-int sub_000000014059B7D0();   // 0x000000014059B7D0
-
-// 0x00000001405B4E20
-bool sub_00000001405B4E20(int nValue)
-{
-    return nValue == sub_000000014059B7D0();
-}

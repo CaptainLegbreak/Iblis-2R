@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140045C30",
+ "target": "sub_0000000140045C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CursorList_140045C30::CursorList_140045C30"
+ ],
+ "functions_verified": [
+  "0x0000000140045C30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (163 bytes)"
+ ],
+ "homeslot": [],
+ "imports": {
+  "LoadCursorW": "0x000000014154ED30"
+ },
+ "source_sha256": "821e391349b5f79bba1109288c0129b71a7e10c1c17b867e71d030abfe2a982d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 23:03:05",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

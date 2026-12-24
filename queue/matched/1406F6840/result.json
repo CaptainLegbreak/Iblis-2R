@@ -3,36 +3,61 @@
  "va": "0x00000001406F6840",
  "target": "sub_00000001406F6840",
  "problems": [
-  "bodies not compared (no marker and not used by the target): TypeInfo_1406F6840::TypeInfo_1406F6840, TypeInfo_1406F6840::TypeInfo_1406F6840, TypeInfo_1406F6840::operator==, GetTypeInfo_1406F6840, Any_1406F6840::Type, Any_1406F6840::Data, FindBase_1406F6840"
+  "bodies not compared (no marker and not used by the target): AllocMemory, FreeMemory, Max"
  ],
  "functions_verified": [
   "0x00000001406F6840"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "cbafd8bf4ccba1b5cbd89c489129f06695ce52505d4b42b5eb251d08ce551e2c",
+ "source_sha256": "1c058e31cb900409507c1e2fc3658da62f5b1b67b391d93dafcf56db7e1e2486",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-20 02:17:19",
- "contributor": "claude-cloud7",
- "chat": "2r-l7c7",
+ "opt": null,
+ "time": "2026-12-22 10:07:16",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-uct3",
+   "chat": "2r-fr7q",
    "contributor": "claude",
-   "claimed": "2026-12-19 23:42:09",
-   "released": "2026-12-19 23:48:24",
-   "reason": "reflected value cast template (7 siblings): 216 vs 219, only rax/rcx choice for the resolved type node and movaps/movups in the base-search copy; 16 forms tried, source in candidate",
-   "compiles": 2,
-   "distance": 1003,
-   "last_problem": "sub_00000001406F6840: ours is 216 bytes, the original is 219",
+   "claimed": "2026-12-22 09:58:27Z",
+   "released": "2026-12-22 10:02:44Z",
+   "reason": "Near miss (371 vs 368). Slot-pool alloc: grows by half (min 2) via the 0x141E09430 hook or allocator, memset+memcpy, threads the new slots onto the free list at +0x24 (stride 0x30), frees old data via 0x141E09438 hook, then pops the free head, marks it with its own index, bumps used (+8) and high-water (+0x10). Ours hoists the sign-extended new capacity into r14 before the alloc call; orig keeps it as an int in esi and re-extends at each use. Clones 1406F69B0 (stride 0x50), 1406F6B20, 1406FDA00 share the template. Alloc/free helpers from matched 1406FD8F0. Candidate in work/1406F6840.",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_00000001406F6840: ours is 371 bytes, the original is 368",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-20 02:18:10"
+ "verified": "2026-12-22 10:49:45",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

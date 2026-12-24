@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014148D790",
+ "target": "sub_00000001414151BDD0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014148D790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1edbb71525642480013554726c0af0886664d4fd51be9601460004409aab8a77",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:31:43",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:47:39",
+   "released": "2026-12-13 06:50:37",
+   "reason": "protobuf-style message constructor (same shape as verified 0x141341760: vtable, empty inline name string, sub_00000001406A3620, then +0x30 = 0 and +0x38/+0x40 = the default-string global 0x141CFBD30). The original loads the global once, before the +0x30 store, and stores +0x30, +0x38, +0x40 in that order. Reading the global directly reloads it after each store (96 bytes); a local copy loads it once but sinks the +0x30 store after the other two (16 bytes differ). Tried int pair at +0x30, const global, chained assignment, every store order",
+   "compiles": 5,
+   "distance": 16,
+   "last_problem": "Object_14148D790::Object_14148D790: 16 byte(s) differ, first at +0x41: ours 89 43 38 48 89 43 40 48 / original c7 43 30 00 00 00 00 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 16:51:06",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:41:46Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A7CA0",
+ "target": "sub_00000001403A7CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, UNITS_RollPercent"
+ ],
+ "functions_verified": [
+  "0x00000001403A7CA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d7a630eaec71e1952cfe3a44c5104a4768da42b2a64fcb4c72287194108c9094",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:35:30",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-16 04:40:25",
+   "released": "2026-12-16 13:43:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  },
+  {
+   "chat": null,
+   "contributor": "claude-cloud-c1",
+   "claimed": "",
+   "released": "2026-12-15 21:57:11",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

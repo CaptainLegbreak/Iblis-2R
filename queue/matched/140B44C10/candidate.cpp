@@ -1,0 +1,11 @@
+struct Unk140B44C10;
+
+void Error_140B449A0(void* p, int nId);   // 0x0000000140B449A0
+extern const int g_000000014169BC70;   // 0x000000014169BC70
+
+// 0x0000000140B44C10
+Unk140B44C10* sub_0000000140B44C10(Unk140B44C10* pThis)
+{
+    Error_140B449A0(pThis, g_000000014169BC70);
+    return pThis;
+}

@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141086D80",
+ "target": "Owner_141086D80::sub_0000000141086D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, AllocPayload_14007FF80, FunctionImplBase::FunctionImplBase, Function_14007FF80::Get, Function_14007FF80::~Function_14007FF80, Callback_141086D80::Get, Callback_141086D80::Callback_141086D80, Callback_141086D80::~Callback_141086D80, Message_141086D80::Message_141086D80, Callable_141086D80::Callable_141086D80, Callable_141086D80::Callable_141086D80, Callable_141086D80::~Callable_141086D80, FunctionImpl_141086D80::FunctionImpl_141086D80, EntityId_141086D80::EntityId_141086D80, EntityId_141086D80::~EntityId_141086D80, EntityId_141086D80::operator==, ?0UFunctionImpl_141086D80"
+ ],
+ "functions_verified": [
+  "0x0000000141086D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0054454903c3dfe572cc82435897df9a1d8397aa24a2d11a007bac1810573a46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:07:44",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:12:52",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

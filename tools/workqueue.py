@@ -175,17 +175,6 @@ REOPEN_AFTER = CFG.get('queue_reopen_after', '')
 _FAMILIES = None
 
 
-_SHARED = []
-
-
-def shared():
-    """{function here: the function with the same code in build 91923, the second target (docs/BUILD91923.md)}"""
-    if not _SHARED:
-        p = os.path.join(ROOT, 'build', 'r91923.json')
-        _SHARED.append(json.load(open(p))['pairs'] if os.path.exists(p) else {})
-    return _SHARED[0]
-
-
 def families():
     """{VA: [every target with the same code, itself included]} from build/families.json (tools/family.py --write)."""
     global _FAMILIES
@@ -259,7 +248,6 @@ def family_standing(funcs, st):
 def open_functions(filters, chat=None, order=None):
     """Open VAs in hand-out order, after filters (module, file, area, name, max_size, named, codex, fresh, tried).
 
-    Among single functions, those whose code is the same in build 91923 come first: one source then counts for both builds.
     What pays most goes first, whatever the order (owner, 2026-12-21):
       copies of a solved function nobody has failed to port yet; then unsolved families (build/families.json), the
       largest first, one member of each at a time; then everything else.
@@ -338,7 +326,7 @@ def open_functions(filters, chat=None, order=None):
             key = (tries, va not in paired, unresolved.get(va, 0) > 0, -waiting.get(va, 0), fn['size'])
         else:
             key = (tries, va not in paired, fn['size'])
-        first = (0, fn['size']) if kind == 'copy' else (1, -arg) if kind == 'family' else (2, va not in shared())
+        first = (0, fn['size']) if kind == 'copy' else (1, -arg) if kind == 'family' else (2, 0)
         out.append((first + key, fn['size'], va, r, tries))
     out.sort(key=lambda x: (x[0], x[2]))
     return [(size, va, r, n) for _, size, va, r, n in out]

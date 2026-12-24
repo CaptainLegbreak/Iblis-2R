@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140181BB0",
+ "target": "SKILLS_UseBowOrCallTarget",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner, TotalMagic, WeaponMissile, Nothing"
+ ],
+ "functions_verified": [
+  "0x0000000140181BB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9e6e54c72cac37b7703f6e0af995812042819b2b7fe1f4f58b12a066d94a0cd6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 17:27:27",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:28:15",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

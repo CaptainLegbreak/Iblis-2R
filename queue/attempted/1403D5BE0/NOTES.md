@@ -1,6 +1,0 @@
-
-## 2r-mkh0 (esk), 2026-12-24 02:11:49Z
-
-Full source MonsterUnique1206..1263 antecedent/current1066 target audit. Actual modern bounded weighted arrays:7rows at164D0D0,4rows at164D200,40-byte rows with minlevel/weight/two16-byte aura descriptors. No unknown/newordinal table scans; current fixed loops and exact referenced data addresses establish these physical views. Three incoming formal slots retained. Actual class special test is low16 view. All ordinary external stat allocation/post/reset/free and skill APIs left opaque, no implementation of protected downstream expiry. No actual retailassert sites in target.
-Port includes entire modern second stat-list path, flag200 selection, flag800 variant, forcedboss37 index5, 99 clamp, fixedname-seed RNG, bounded weighted no-match behavior and existing stat-list freeing. First source979/native1066, second complete literal primary Random/Limited/localSeed hierarchy inert979. Broad table/type/list/read lifetime/register phases, no exact/equiv or independent helper parity claim. No further grammar.
-Alloc253420 own Dec19 history discovered during followup source audit; no repeat there. Clear254950 already attempted, no source-cause lever identified. All actual capacity/array bounds retained; no invented strongercontract.

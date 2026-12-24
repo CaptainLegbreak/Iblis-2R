@@ -1,150 +1,128 @@
-// sljit's x86-64 emit_mov_int (PCRE 8.4x bundle, BSD licence): 32-bit move with sign extension (MOVSXD) or zero
-// extension, for registers, memory and immediates; emit_mov is 0x1412E9730.
-
-typedef int sljit_si;
-typedef long long sljit_sw;
-typedef unsigned char sljit_ub;
-typedef signed char sljit_sb;
-
-struct Compiler_1412E8730
+// iblis: std:c++17
+#include <new>
+struct IAllocator_415AEB00
 {
-    int nError;                             // 0x00
-    char pad04[0x68 - 0x04];
-    unsigned long long nSize;               // 0x68
-    char pad70[0x80 - 0x70];
-    int nMode32;                            // 0x80
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-
-struct Pool_1412E8080;
-void* sub_00000001412E8080(Pool_1412E8080* pPool, unsigned long long nSize);   // 0x00000001412E8080
-int sub_00000001412E8730(Compiler_1412E8730* pCompiler, int nReg, long long nImm);   // 0x00000001412E8730
-int sub_00000001412E8CF0(Compiler_1412E8730* pCompiler, unsigned char nRex, unsigned char nOpcode, long long nImm);   // 0x00000001412E8CF0
-sljit_ub* sub_00000001412E8D80(Compiler_1412E8730* compiler, sljit_si size, sljit_si a, sljit_sw imma, sljit_si b, sljit_sw immb);   // 0x00000001412E8D80
-sljit_si sub_00000001412E9730(Compiler_1412E8730* compiler, sljit_si dst, sljit_sw dstw, sljit_si src, sljit_sw srcw);   // 0x00000001412E9730
-
-
-#define SLJIT_UNUSED        0
-#define SLJIT_NUMBER_OF_REGISTERS 13
-#define SLJIT_SP            (SLJIT_NUMBER_OF_REGISTERS + 1)
-#define TMP_REG1            (SLJIT_NUMBER_OF_REGISTERS + 2)
-#define TMP_REG2            (SLJIT_NUMBER_OF_REGISTERS + 3)
-#define SLJIT_MEM           0x80
-#define SLJIT_IMM           0x40
-#define REG_MASK            0x3f
-#define OFFS_REG(reg)       (((reg) >> 8) & REG_MASK)
-#define OFFS_REG_MASK       (REG_MASK << 8)
-#define TO_OFFS_REG(reg)    ((reg) << 8)
-
- /* sljit's Win64 register maps (sljitNativeX86_64.c / sljitNativeX86_common.c) */
-static const sljit_ub reg_map[SLJIT_NUMBER_OF_REGISTERS + 4] = {
-    0, 0, 2, 1, 10, 11, 12, 5, 13, 14, 15, 7, 6, 3, 4, 8, 9
-};
-static const sljit_ub reg_lmap[SLJIT_NUMBER_OF_REGISTERS + 4] = {
-    0, 0, 2, 1, 2, 3, 4, 5, 5, 6, 7, 7, 6, 3, 4, 0, 1
-};
-
-#define REX_B               0x41
-#define HALFWORD_MAX        0x7fffffffll
-#define HALFWORD_MIN        -0x80000000ll
-#define NOT_HALFWORD(x)     ((x) > HALFWORD_MAX || (x) < HALFWORD_MIN)
-#define FAST_IS_REG(reg)    ((reg) <= REG_MASK)
-#define MOV_r_rm            0x8b
-#define MOV_rm_r            0x89
-#define MOV_rm_i32          0xc7
-#define MOV_r_i32           0xb8
-#define FAIL_IF(expr)       do { if (expr) return compiler->nError; } while (0)
-
-#define LEA_r_m             0x8d
-#define IS_HALFWORD(x)      ((x) <= HALFWORD_MAX && (x) >= HALFWORD_MIN)
-#define SLJIT_MEM1(r1)      (SLJIT_MEM | (r1))
-#define SLJIT_MEM2(r1, r2)  (SLJIT_MEM | (r1) | TO_OFFS_REG(r2))
-#define SLJIT_ERR_UNSUPPORTED 4
-#define EX86_BIN_INS        0x0010
-#define EX86_SHIFT_INS      0x0020
-#define EX86_REX            0x0040
-#define EX86_NO_REXW        0x0080
-#define EX86_BYTE_ARG       0x0100
-#define EX86_HALF_ARG       0x0200
-#define EX86_PREF_66        0x0400
-#define EX86_PREF_F2        0x0800
-#define EX86_PREF_F3        0x1000
-#define EX86_SSE2_OP1       0x2000
-#define EX86_SSE2_OP2       0x4000
-#define EX86_SSE2           (EX86_SSE2_OP1 | EX86_SSE2_OP2)
-#define GROUP_0F            0x0f
-#define MOVSX_r_rm8         0xbe
-#define MOVZX_r_rm8         0xb6
-#define MOVSX_r_rm16        0xbf
-#define MOVZX_r_rm16        0xb7
-#define MOVSXD_r_rm         0x63
-#define MOV_rm8_i8          0xc6
-#define MOV_rm8_r8          0x88
-#define SLJIT_SUCCESS       0
-typedef int sljit_s32;
-#define SLJIT_UNLIKELY(x)   (x)
-#define SLJIT_LIKELY(x)     (x)
-typedef unsigned char sljit_u8;
-typedef signed char sljit_s8;
-typedef unsigned long long sljit_uw;
-#define GROUP_F7            0xf7
-#define GROUP_FF            0xff
-#define EMIT_MOV(compiler, dst, dstw, src, srcw) FAIL_IF(sub_00000001412E9730(compiler, dst, dstw, src, srcw))
-
-// 0x00000001412E9590
-sljit_s32 sub_00000001412E9590(Compiler_1412E8730* compiler, sljit_s32 sign,
-    sljit_s32 dst, sljit_sw dstw,
-    sljit_s32 src, sljit_sw srcw)
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct String_140C2E2D0
 {
-    sljit_u8* inst;
-    sljit_s32 dst_r;
+    const char* pData;                          // 0x00
+    unsigned long long nSize;                   // 0x08
+};
+struct String_14007A040
+{
+    char* pData;                                // 0x00
+    unsigned long long nSize;                   // 0x08
+    unsigned long long nCapacity : 63;          // 0x10
+    unsigned long long bLocal : 1;
+    char aBuffer[16];                           // 0x18
 
-    compiler->nMode32 = 0;
-
-    if (dst == SLJIT_UNUSED && !(src & SLJIT_MEM))
-        return SLJIT_SUCCESS; /* Empty instruction. */
-
-    if (src & SLJIT_IMM) {
-        if (FAST_IS_REG(dst)) {
-            if (sign || ((sljit_uw)srcw <= 0x7fffffff)) {
-                inst = sub_00000001412E8D80(compiler, 1, SLJIT_IMM, (sljit_sw)(sljit_s32)srcw, dst, dstw);
-                FAIL_IF(!inst);
-                *inst = MOV_rm_i32;
-                return SLJIT_SUCCESS;
-            }
-            return sub_00000001412E8730(compiler, dst, srcw);
-        }
-        compiler->nMode32 = 1;
-        inst = sub_00000001412E8D80(compiler, 1, SLJIT_IMM, (sljit_sw)(sljit_s32)srcw, dst, dstw);
-        FAIL_IF(!inst);
-        *inst = MOV_rm_i32;
-        compiler->nMode32 = 0;
-        return SLJIT_SUCCESS;
-    }
-
-    dst_r = FAST_IS_REG(dst) ? dst : TMP_REG1;
-
-    if ((dst & SLJIT_MEM) && FAST_IS_REG(src))
-        dst_r = src;
-    else {
-        if (sign) {
-            inst = sub_00000001412E8D80(compiler, 1, dst_r, 0, src, srcw);
-            FAIL_IF(!inst);
-            *inst++ = MOVSXD_r_rm;
-        } else {
-            compiler->nMode32 = 1;
-            FAIL_IF(sub_00000001412E9730(compiler, dst_r, 0, src, srcw));
-            compiler->nMode32 = 0;
+    String_14007A040() { nSize = 0; pData = aBuffer; nCapacity = 15; bLocal = 1; pData[0] = 0; }
+    String_14007A040(const String_140C2E2D0& t) { sub_000000014005CDB0(reinterpret_cast<String_1400357E0*>(this), t.pData, t.nSize); }
+    ~String_14007A040()
+    {
+        if (!bLocal)
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
         }
     }
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
+};
+unsigned long long sub_000000014005F960(const void* key, unsigned long long len);   // 0x000000014005F960
+struct Node_140C2E2D0;
+Node_140C2E2D0** sub_0000000140064A60(unsigned long long nIndex, Node_140C2E2D0** ppBucket, const String_140C2E2D0* pKey);   // 0x0000000140064A60
+struct Set_140077F70;
+void sub_0000000140077F70(Set_140077F70* pMap, unsigned long long nRequested);   // 0x0000000140077F70
 
-    if (dst & SLJIT_MEM) {
-        compiler->nMode32 = 1;
-        inst = sub_00000001412E8D80(compiler, 1, dst_r, 0, dst, dstw);
-        FAIL_IF(!inst);
-        *inst = MOV_rm_r;
-        compiler->nMode32 = 0;
+struct Value_1412E9590
+{
+    int nType;                                  // 0x00
+    String_14007A040 sText;                     // 0x08
+    int nValue = 0;                             // 0x30
+    short nPort = 0;                            // 0x34
+
+    void Set(int t, int n, short p) { nType = t; nValue = n; nPort = p; }
+
+    Value_1412E9590& operator=(Value_1412E9590&& t)
+    {
+        nType = t.nType;
+        sText.MoveFrom(t.sText);
+        nValue = t.nValue;
+        nPort = t.nPort;
+        return *this;
     }
+};
 
-    return SLJIT_SUCCESS;
+struct Pair_1412E9590
+{
+    String_14007A040 sKey;                      // 0x00
+    Value_1412E9590 tValue;                            // 0x28
+
+    __forceinline void CopyFrom(const String_140C2E2D0& t)
+    {
+        ::new (static_cast<void*>(&sKey)) String_14007A040(t);
+        ::new (static_cast<void*>(&tValue)) Value_1412E9590();
+    }
+};
+struct Node_1412E9590
+{
+    Node_1412E9590* pNext;                             // 0x00
+    Pair_1412E9590 tPair;                              // 0x08
+};
+struct Map_1412E9590
+{
+    unsigned long long nBuckets;                // 0x00
+    Node_1412E9590** ppBuckets;                        // 0x08
+    unsigned long long nSize;                   // 0x10
+    float fMaxLoadFactor;                       // 0x18
+};
+static __forceinline Value_1412E9590& Get_1412E9590(Map_1412E9590* pMap, const String_140C2E2D0& tKey)
+{
+    Node_1412E9590** ppFirst = pMap->ppBuckets;
+    if (!ppFirst)
+    {
+        sub_0000000140077F70(reinterpret_cast<Set_140077F70*>(pMap), pMap->nBuckets);
+        ppFirst = pMap->ppBuckets;
+    }
+    unsigned long long nBucket = sub_000000014005F960(tKey.pData, tKey.nSize);
+    nBucket &= pMap->nBuckets - 1;
+    Node_1412E9590** ppBucket = &ppFirst[nBucket];
+    Node_1412E9590* pNode = *reinterpret_cast<Node_1412E9590**>(sub_0000000140064A60(nBucket, reinterpret_cast<Node_140C2E2D0**>(ppBucket), &tKey));
+    if (!pNode)
+    {
+        pNode = static_cast<Node_1412E9590*>(sub_0000000140B3AC60()->Allocate(sizeof(Node_1412E9590), 16));
+        pNode->pNext = *ppBucket;
+        pNode->tPair.CopyFrom(tKey);
+        *ppBucket = pNode;
+        ++pMap->nSize;
+        if (float(pMap->nSize) / float(pMap->nBuckets) > pMap->fMaxLoadFactor)
+            sub_0000000140077F70(reinterpret_cast<Set_140077F70*>(pMap), pMap->nBuckets * 2);
+    }
+    return pNode->tPair.tValue;
 }
 
+struct Owner_1412E9590
+{
+    char unk0x00[0x10];
+    Map_1412E9590 tMap;                                // 0x10
+};
+
+// Keeps an address and a port under a name; without a port it does nothing.
+// 0x00000001412E9590
+void sub_00000001412E9590(Owner_1412E9590* pOwner, const String_140C2E2D0& tName, int nValue, short nPort)
+{
+    if (nPort)
+    {
+        Value_1412E9590 tNew;
+        tNew.Set(2, nValue, nPort);
+        Get_1412E9590(&pOwner->tMap, tName) = static_cast<Value_1412E9590&&>(tNew);
+    }
+}

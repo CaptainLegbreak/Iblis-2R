@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140751D10",
+ "target": "sub_0000000140751D10",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140751D10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b76bb5a42aa3fd369c38ee302cf336dd36bb43009fb9aab6e88189f1607e96b9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 08:09:03",
+ "contributor": "claude",
+ "chat": "2r-fla4",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:53:00",
+   "released": "2026-12-13 07:56:46",
+   "reason": "tagged slot at offset 0 then tail call sub_14005EF70: body equal but ours lays the untagged path as jmp-over (102 vs 100); ternary order, early return and explicit if/else do not change it",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_0000000140751D10: ours is 102 bytes, the original is 100",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:22:07Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141494AC0",
+ "target": "Object_141494AC0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32SignExtended, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::Int32Size, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::BytesSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xd638ae2b::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xd638ae2b::UnknownFieldSet_field_count, google::protobuf::internal::?A0xd638ae2b::WireFormat_ComputeUnknownFieldsSize, Message_141523100Child10::has_field1, Message_141523100Child10::field1, Message_141523100Child10::has_field2, Message_141523100Child10::has_field3, Message_141523100Child10::unknown_fields, Message_141523100Child10::ByteSize, Object_141494AC0::has_field1, Object_141494AC0::field1, Object_141494AC0::has_field2, Object_141494AC0::field2, Object_141494AC0::has_field3, Object_141494AC0::field3, Object_141494AC0::has_field4, Object_141494AC0::field4, Object_141494AC0::has_field5, Object_141494AC0::field5, Object_141494AC0::has_field6, Object_141494AC0::field6, Object_141494AC0::has_field7, Object_141494AC0::field7, Object_141494AC0::has_field8, Object_141494AC0::field8, Object_141494AC0::has_field9, Object_141494AC0::field9, Object_141494AC0::field10_size, Object_141494AC0::field10, Object_141494AC0::has_field11, Object_141494AC0::field11, Object_141494AC0::unknown_fields, VMessage_141523100Child10::?$RepeatedPtrField::size, VMessage_141523100Child10::?$RepeatedPtrField::Get, MessageSizeNoVirtual, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x0000000141494AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a26ccc3fc52927a75e2ef5ee69d90dac419c10cddcfffe876cb39ddddd67e66a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:28:38",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12"
+}

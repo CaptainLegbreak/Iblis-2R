@@ -1,81 +1,34 @@
-// bgs::protocol::friends::v2::client::AcceptInvitationRequest::MergePartialFromCodedStream, as protoc wrote it in friends_service.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_PLAIN
-#define IBLIS_KEPT_AcceptInvitationRequest_options
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+extern "C" __declspec(dllimport) int __stdcall IsProcessorFeaturePresent(unsigned long nProcessorFeature);
 
-namespace google {
-namespace protobuf {
-namespace internal {
+struct FeatureBit_141241C80
+{
+    signed char nBit;                       // 0x00
+    unsigned char nFeature;                 // 0x01
+};
 
-template <>
-bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::friends::v2::client::AcceptInvitationOptions>(io::CodedInputStream* input_arg, ::bgs::protocol::friends::v2::client::AcceptInvitationOptions* value);   // 0x0000000141244170
+struct CpuFlags_141241C80
+{
+    unsigned int nFlags;                    // 0x00
+    unsigned int nUnused;                   // 0x04
+};
 
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
+extern const FeatureBit_141241C80 g_0000000141709220[];   // 0x0000000141709220
+unsigned int sub_0000000141241D00(unsigned int nFeatures);   // 0x0000000141241D00
 
+// Collects the processor features the table names (SSE as bit 1, XSAVE as bit 6) and combines them with the CPUID
+// check. The parameter is unused; it moves the result into rdx's home slot as in the original.
 // 0x0000000141241C80
-bool bgs::protocol::friends::v2::client::AcceptInvitationRequest::MergePartialFromCodedStream(
-    ::google::protobuf::io::CodedInputStream* input) {
-#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
-  ::google::protobuf::uint32 tag;
-  // @@protoc_insertion_point(parse_start:bgs.protocol.friends.v2.client.AcceptInvitationRequest)
-  for (;;) {
-    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
-    tag = p.first;
-    if (!p.second) goto handle_unusual;
-    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 invitation_id = 1;
-      case 1: {
-        if (tag == 8) {
-          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
-                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &invitation_id_)));
-          set_has_invitation_id();
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectTag(18)) goto parse_options;
-        break;
-      }
-
-      // optional .bgs.protocol.friends.v2.client.AcceptInvitationOptions options = 2;
-      case 2: {
-        if (tag == 18) {
-         parse_options:
-          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
-               input, mutable_options()));
-        } else {
-          goto handle_unusual;
-        }
-        if (input->ExpectAtEnd()) goto success;
-        break;
-      }
-
-      default: {
-      handle_unusual:
-        if (tag == 0 ||
-            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
-            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
-          goto success;
-        }
-        DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, mutable_unknown_fields()));
-        break;
-      }
-    }
-  }
-success:
-  // @@protoc_insertion_point(parse_success:bgs.protocol.friends.v2.client.AcceptInvitationRequest)
-  return true;
-failure:
-  // @@protoc_insertion_point(parse_failure:bgs.protocol.friends.v2.client.AcceptInvitationRequest)
-  return false;
-#undef DO_
+CpuFlags_141241C80 sub_0000000141241C80(void* pUnused)
+{
+    unsigned int nFeatures = 0;
+    unsigned int i = 0;
+    do
+    {
+        if (IsProcessorFeaturePresent(g_0000000141709220[i].nFeature))
+            nFeatures |= 1u << g_0000000141709220[i].nBit;
+        ++i;
+    } while (g_0000000141709220[i].nBit >= 0);
+    CpuFlags_141241C80 tResult;
+    tResult.nFlags = sub_0000000141241D00(nFeatures) | nFeatures | 7;
+    return tResult;
 }

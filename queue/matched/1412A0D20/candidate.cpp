@@ -1,188 +1,106 @@
-// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
+#include <atomic>
 
-void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0
-
-struct CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-extern "C" __declspec(noreturn) void __cdecl abort();
-
-struct IAllocator_415AEB00
+// The game's shared_ptr control block.
+struct RefCount_1412A0D20
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
+    virtual ~RefCount_1412A0D20();
+    virtual void Vf1();
+    virtual void Destroy();                 // slot 2: destroys the object
+    virtual void Delete();                  // slot 3: deletes this block
+    std::atomic<int> nUses;                 // 0x08
+    std::atomic<int> nWeaks;                // 0x0C
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-struct String_140035890
-{
-    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
-};
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
-
-struct ProtobufMessage_ProtoMerge
-{
-};
-
-void sub_0000000140A70290(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x0000000140A70290
-
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
-
-struct ProtobufMutex_ProtoMerge
-{
-    CRITICAL_SECTION* pInternal;
-
-    void Lock()
+    __forceinline bool AddRefLock()
     {
-        EnterCriticalSection(pInternal);
+        int nCount = nUses.load(std::memory_order_relaxed);
+        while (nCount != 0)
+            if (nUses.compare_exchange_weak(nCount, nCount + 1))
+                return true;
+        return false;
     }
-
-    void Unlock()
+    __forceinline void ReleaseWeak()
     {
-        LeaveCriticalSection(pInternal);
+        if (nWeaks.fetch_sub(1) - 1 == 0)
+            Delete();
     }
-};
-
-struct ProtobufMutexLock_ProtoMerge
-{
-    ProtobufMutex_ProtoMerge* pMutex;
-
-    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
-        : pMutex(pMutex_)
+    __forceinline void Release()
     {
-        pMutex->Lock();
-    }
-
-    ~ProtobufMutexLock_ProtoMerge()
-    {
-        pMutex->Unlock();
-    }
-};
-
-struct ProtoString_ProtoMerge
-{
-    char* pData;
-    unsigned long long nSize;
-    unsigned long long nCapacity;
-    char aBuffer[16];
-
-    ProtoString_ProtoMerge()
-    {
-        nSize = 0;
-        pData = aBuffer;
-        nCapacity = 0x800000000000000full;
-        *pData = 0;
-    }
-
-    ~ProtoString_ProtoMerge()
-    {
-        if ((long long)nCapacity >= 0)
+        if (nUses.fetch_sub(1) == 1)
         {
-            char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            Destroy();
+            ReleaseWeak();
         }
     }
 };
 
-struct LogMessage_ProtoMerge
+struct Result_1412A0D20;
+struct SharedPtr_1412A0D20
 {
-    int level_;
-    const char* filename_;
-    int line_;
-    ProtoString_ProtoMerge message_;
+    Result_1412A0D20* pObject;              // 0x00
+    RefCount_1412A0D20* pCount;             // 0x08
 
-    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
-        : level_(nLevel), filename_(szFile), line_(nLine)
+    __forceinline SharedPtr_1412A0D20() : pObject(nullptr), pCount(nullptr) {}
+    __forceinline ~SharedPtr_1412A0D20() { if (pCount) pCount->Release(); }
+    __forceinline void Swap(SharedPtr_1412A0D20& tOther)
     {
+        Result_1412A0D20* pOldObject = pObject;
+        RefCount_1412A0D20* pOldCount = pCount;
+        pObject = tOther.pObject;
+        pCount = tOther.pCount;
+        tOther.pObject = pOldObject;
+        tOther.pCount = pOldCount;
     }
-
-    ~LogMessage_ProtoMerge()
-    {
-    }
-
-    template <unsigned int N>
-    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
-    {
-        ((String_140035890*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
-        return *this;
-    }
-
-    void Finish();
+    __forceinline void Reset() { SharedPtr_1412A0D20().Swap(*this); }
 };
-
-struct LogFinisher_ProtoMerge
+struct Int_1412A0D20 { int n; };
+struct Request_1412A0D20
 {
-    void operator=(LogMessage_ProtoMerge& tMessage)
-    {
-        tMessage.Finish();
-    }
+    char unk0x000[8];
+    char t008[0x28];                        // 0x008
+    char t030[0x78];                        // 0x030
+    Int_1412A0D20 n0A8;                               // 0x0A8
+    char unk0x0ac[0xD0];
+    int n17C;                               // 0x17C
 };
+void sub_000000014129CA70(void* pContext, void* p2, void* p3, int n4, Int_1412A0D20 n5, SharedPtr_1412A0D20* ppResult);   // 0x000000014129CA70
 
-typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
-                                           const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
-
-inline void LogMessage_ProtoMerge::Finish()
+__forceinline void Call_1412A0D20(void* pContext, Request_1412A0D20* p, SharedPtr_1412A0D20* ppResult)
 {
-    bool suppress = false;
-
-    if (level_ != 3)
-    {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
-    }
-
-    if (!suppress)
-    {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
-    }
-
-    if (level_ == 3)
-    {
-        abort();
-    }
+    sub_000000014129CA70(pContext, p->t008, p->t030, p->n17C, p->n0A8, ppResult);
+}
+__forceinline void Call2_1412A0D20(void* pContext, void* p2, void* p3, int n4, Int_1412A0D20 n5, SharedPtr_1412A0D20* ppResult)
+{
+    sub_000000014129CA70(pContext, p2, p3, n4, n5, ppResult);
 }
 
-#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
-#define GOOGLE_CHECK(EXPRESSION) \
-    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct Message_00000001412A0D20
+__forceinline void Call3_1412A0D20(void* pContext, Request_1412A0D20& t, SharedPtr_1412A0D20& tResult)
 {
-    unsigned char head[8];
-    unsigned char internal_metadata[8];
-    unsigned int has_bits;
-    unsigned char pad_14[4];
-    unsigned char f_18;
-    unsigned char f_19;
-    bool has_18() const { return (has_bits & 1u) != 0; }
-    void set_18(unsigned char v) { has_bits |= 1u; f_18 = v; }
-    bool has_19() const { return (has_bits & 2u) != 0; }
-    void set_19(unsigned char v) { has_bits |= 2u; f_19 = v; }
-    void MergeFrom(const Message_00000001412A0D20& from);
+    sub_000000014129CA70(pContext, t.t008, t.t030, t.n17C, t.n0A8, &tResult);
+}
+struct RequestPtr_1412A0D20
+{
+    Request_1412A0D20* pObject;             // 0x00
+    RefCount_1412A0D20* pCount;             // 0x08
+
+    __forceinline Request_1412A0D20* operator->() const { return pObject; }
+    __forceinline Request_1412A0D20& operator*() const { return *pObject; }
+    __forceinline bool IsLast() const { return pCount && pCount->nUses.load(std::memory_order_relaxed) == 1; }
+};
+
+struct Task_1412A0D20
+{
+    void* unk0x00;                          // 0x00
+    RequestPtr_1412A0D20 tRequest;          // 0x08
+    SharedPtr_1412A0D20* ppResult;   // 0x18
+
+    void Run(void* pContext);
 };
 
 // 0x00000001412A0D20
-void Message_00000001412A0D20::MergeFrom(const Message_00000001412A0D20& from)
+void Task_1412A0D20::Run(void* pContext)
 {
-#line 565 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\session_types.pb.cc"
-    GOOGLE_CHECK_NE(&from, this);
-    if (from.has_bits & 0xffu)
-    {
-        if (from.has_18())
-        {
-            set_18(from.f_18);
-        }
-        if (from.has_19())
-        {
-            set_19(from.f_19);
-        }
-    }
-    sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);
+    if (tRequest.IsLast())
+        return;
+    ppResult->Reset();
+    Call2_1412A0D20(pContext, tRequest->t008, tRequest->t030, tRequest->n17C, tRequest->n0A8, ppResult);
 }

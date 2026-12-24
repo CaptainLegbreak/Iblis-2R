@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014050BD00",
+ "target": "sub_000000014050BD00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_14050BD00::Shared_14050BD00, Shared_14050BD00::operator=, Shared_14050BD00::~Shared_14050BD00, swap, move"
+ ],
+ "functions_verified": [
+  "0x000000014050BD00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "af5b9d6173ea7dd6f070aee83dbb6f4d62aa2d2d7596a343b17f4fae0db8cd5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 22:07:14",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:07:23Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

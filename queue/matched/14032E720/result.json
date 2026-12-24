@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032E720",
+ "target": "sub_000000014032E720",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Resolve, Team"
+ ],
+ "functions_verified": [
+  "0x000000014032E720"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fe0afa18c61891717036b080f86eb429cc112f107b517b9aca9fd5d1a54a6b1e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:34:23",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

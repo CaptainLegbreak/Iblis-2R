@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141109D90",
+ "target": "sub_0000000141109D90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406ACD30, PopLimit, GetTagFieldNumber, GetTagWireType, MergePartialFromCodedStream"
+ ],
+ "functions_verified": [
+  "0x0000000141109D90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "13652dd901ad91290e10611e3b854108e0f62187fdf202b6f863b1698c3b2d4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:41:34",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 03:26:06",
+   "released": "2026-12-17 03:47:12",
+   "reason": "673A30 speculative352 source REJECTED after fidelity review of unproved full virtual out write; faithful357 source embedded NOTES, no best export.107D230 half/vector wrapper raw408vs411 with different schedule.118E2B0 safe448vs450 read-status phase. Six grounded probes each; precise NOTES.",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_0000000141109D90: ours is 448 bytes, the original is 450",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

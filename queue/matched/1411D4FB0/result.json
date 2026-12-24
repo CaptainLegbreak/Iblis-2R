@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411D4FB0",
+ "target": "Message_1411D4FB0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::io::?A0xc071d714::ReadVarint32FromArray, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, Message_1406A88E0::has_bit0, Message_1406A88E0::unknown_fields, Message_1406A88E0::ByteSize, MessageSizeNoVirtual, Message_1411D4FB0::has_field1, Message_1411D4FB0::field1, Message_1411D4FB0::unknown_fields"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
+  "0x00000001406A88E0",
+  "0x00000001411D4FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "84e5400b670bfacbe14771b819e6c0d674c36b0a9d9db2762746f0f73d759663",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:17:43",
+ "contributor": "claude-cloud",
+ "chat": "2r-23xb",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:53:38",
+   "released": "2026-12-13 06:55:01",
+   "reason": "keeps r8 and r10 live across the calls into the size helpers, which needs whole-program knowledge of the callees (lesson: r10/r11 across a call)",
+   "compiles": 2,
+   "distance": 1007,
+   "last_problem": "sub_00000001411D4FB0: ours is 97 bytes, the original is 90",
+   "best": true
+  },
+  {
+   "chat": "2r-9zy1",
+   "contributor": "claude",
+   "claimed": "2026-12-20 14:48:43",
+   "released": "2026-12-20 14:48:51",
+   "reason": "pbsize draft (protoc 2.6.1 ByteSize) DIFF: Object_14118D1D0::ByteSize: ours is 93 bytes, the original is 90 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllo",
+   "compiles": 1,
+   "distance": 1003,
+   "last_problem": "Object_14118D1D0::ByteSize: ours is 93 bytes, the original is 90",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:42:12"
+}

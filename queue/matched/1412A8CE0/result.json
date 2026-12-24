@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412A8CE0",
+ "target": "sub_00000001412A8CE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_WG::?$_Char_traits::copy, WString_1412A8CE0::Data, AllocateWide"
+ ],
+ "functions_verified": [
+  "0x00000001412A8CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "456cb889c2048b36d0e7eeda29d3379047083da2d0a7d63c7f610d972494699c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:24:36",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:42:11"
+}

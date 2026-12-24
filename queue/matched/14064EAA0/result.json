@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014064EAA0",
+ "target": "sub_000000014064EAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?A0xb28eaee4::D2UIPointStrc::D2UIPointStrc, ?A0xb28eaee4::D2UIRectStrc::D2UIRectStrc, ?A0xb28eaee4::InlineRect_140154A90"
+ ],
+ "functions_verified": [
+  "0x0000000140154A50",
+  "0x0000000140154A90",
+  "0x00000001405F8000",
+  "0x000000014064EAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f477518e1b78965adc9e709bf3502c6c3f46091b2194ccfa9371713fe7eaf01e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 19:35:58",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:37:35",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,41 +1,46 @@
-extern void* g_0000000141E15E38; // 0x0000000141E15E38
-// Registers the blit filter setting from a real temporary decimal string, then frees that text.
-struct IAllocator_415AEB00
+// A dynamic initializer: assigns an empty bounding box (min at +FLT_MAX, max at -FLT_MAX) to its global and
+// registers the global's destructor.
+
+union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; };
+union __declspec(intrin_type) __declspec(align(16)) __m128i { int m128i_i32[4]; };
+extern "C" __m128i _mm_cvtsi32_si128(int nValue);
+extern "C" __m128 _mm_castsi128_ps(__m128i tValue);
+extern "C" float _mm_cvtss_f32(__m128 tValue);
+
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141525F20();   // 0x0000000141525F20
+
+struct Vec3_140035600
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    float x;                                // 0x00
+    float y;                                // 0x04
+    float z;                                // 0x08
+
+    Vec3_140035600();   // 0x00000001402DCFB0
+    Vec3_140035600(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// iblis: differs the corner constructor is the shared do-nothing function at 0x1402DCFB0 (returns its argument)
 
-void* sub_00000001407CE660(const char* szName, const char* szDefault, int nFlags, const char* szHelp, float fMin, float fMax);   // 0x00000001407CE660
-
-// A string with a 16-byte inline buffer; the capacity's top bit marks storage it doesn't own.
-struct String_0000000140037770
+struct Box_140035600
 {
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-    unsigned long long nCapacity;   // 0x10
-    char aInline[0x10];         // 0x18
-};
+    Vec3_140035600 aCorner[2];              // 0x00
 
-void sub_0000000140BC5040(String_0000000140037770* pResult, int nValue);   // 0x0000000140BC5040
+    // Empties the box: min at +FLT_MAX and max at -FLT_MAX, so the first point added sets both.
+    Box_140035600()
+    {
+        float fMax = _mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0x7F7FFFFF)));
+        aCorner[0] = Vec3_140035600(fMax, fMax, fMax);
+        float fMin = _mm_cvtss_f32(_mm_castsi128_ps(_mm_cvtsi32_si128(0xFF7FFFFF)));
+        aCorner[1] = Vec3_140035600(fMin, fMin, fMin);
+    }
+};
+__declspec(align(16))
+extern Box_140035600 g_0000000141EA7150;   // 0x0000000141EA7150
+// iblis: differs other units see this global as Block_1408CA840 (six floats); its initializer builds it as two corner vectors
 
 // 0x0000000140035600
 void sub_0000000140035600()
 {
-    String_0000000140037770 tDefault;
-    sub_0000000140BC5040(&tDefault, 1);
-    void* pSetting = sub_00000001407CE660("r_blit_filter", tDefault.pData, 1, "Filter mode: 0 == Nearest, 1 == Linear", 0.0f, 2.0f);
-    if ((tDefault.nCapacity & 0x8000000000000000ULL) == 0)
-    {
-        void* pMemory = tDefault.pData;
-        sub_0000000140BB4BD0()->Free(pMemory);
-    }
-    g_0000000141E15E38 = pSetting;
+    g_0000000141EA7150 = Box_140035600();
+    atexit(sub_0000000141525F20);
 }
-
-
-

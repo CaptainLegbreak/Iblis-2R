@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "time": "2026-12-22 10:20:56Z",
+  "reason": "Not attempted this round: needs the object types behind 0x1414A7FC0/0x1414A83A0 (no verified caller) and 0x1412DB0E0's prototype (no declaration yet)."
+ }
+]

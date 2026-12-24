@@ -2,37 +2,44 @@
  "status": "MATCHED",
  "va": "0x0000000140C0B500",
  "target": "sub_0000000140C0B500",
- "problems": [
-  "bodies not compared (no marker and not used by the target): HashKey"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140C0B500"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "f5accca9691ae0659557dc5907e87af611b84ead9a0b241af687b3b3f4f92a7f",
+ "source_sha256": "c4bd9033c5f304a45cb39da8e178037862a89e9af2d5e91d62bb6dca64935321",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-20 01:37:01",
- "contributor": "claude",
- "chat": "2r-n03a",
+ "time": "2026-12-13 09:04:40",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-20 03:59:18",
+ "verifier": "claude",
+ "verified": "2026-12-13 13:35:11",
  "reworks": [
   {
-   "contributor": "globals",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T04:25:52Z",
+   "verified": "2026-12-22T21:23:06Z",
    "verifier": "claude",
    "what": [
-    "variables declared as the objects they are"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -1,18 +1,15 @@
-// Written by port/gen2.py from the disassembly.
+// A dynamic initializer: initializes a global slim reader/writer lock and registers its (empty) destructor.
 
-#include <new>
+struct _RTL_SRWLOCK_STUB { void* Ptr; };
+extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK_STUB* SRWLock);
 
-struct Object_14085FB50
-{
-    Object_14085FB50();   // 0x000000014085FB50
-};
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415BD330();   // 0x00000001415BD330
-extern char g_0000000141E52290[];   // 0x0000000141E52290
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+extern _RTL_SRWLOCK_STUB g_0000000141D62FC8;   // 0x0000000141D62FC8
+void sub_000000014152FB60();   // 0x000000014152EC50
 
 // 0x0000000140043DB0
 void sub_0000000140043DB0()
 {
-    new (g_0000000141E52290) Object_14085FB50();
-    atexit(sub_00000001415BD330);
+    InitializeSRWLock(&g_0000000141D62FC8);
+    atexit(sub_000000014152FB60);
 }

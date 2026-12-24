@@ -1,34 +1,21 @@
-// Red-black tree right rotation about a node (std::_Tree_val::_Rrotate).
-struct TreeNode141540970
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    TreeNode141540970* pLeft;     // 0x00
-    TreeNode141540970* pParent;   // 0x08
-    TreeNode141540970* pRight;    // 0x10
-    char nColor;                  // 0x18
-    char bIsNil;                  // 0x19
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-
-struct Tree141540970
-{
-    TreeNode141540970* pHead;     // 0x00
-
-    void Rrotate(TreeNode141540970* pWhere);
-};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D69D98;   // 0x0000000141D69D98
+extern char g_0000000141D69D88[];   // 0x0000000141D69D88
 
 // 0x0000000141540970
-void Tree141540970::Rrotate(TreeNode141540970* pWhere)
+void sub_0000000141540970()
 {
-    TreeNode141540970* pNode = pWhere->pLeft;
-    pWhere->pLeft = pNode->pRight;
-    if (!pNode->pRight->bIsNil)
-        pNode->pRight->pParent = pWhere;
-    pNode->pParent = pWhere->pParent;
-    if (pWhere == pHead->pParent)
-        pHead->pParent = pNode;
-    else if (pWhere == pWhere->pParent->pRight)
-        pWhere->pParent->pRight = pNode;
-    else
-        pWhere->pParent->pLeft = pNode;
-    pNode->pRight = pWhere;
-    pWhere->pParent = pNode;
+    if (g_0000000141D69D98 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D69D88);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

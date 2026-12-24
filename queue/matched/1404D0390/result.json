@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404D0390",
+ "target": "sub_00000001404D0390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Median3_1404D0390, Ninther_1404D0390"
+ ],
+ "functions_verified": [
+  "0x00000001404D0390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9dbecb22662b03a80f4be0c4be56e1c40110f76a516f0e3b97a7441c8d11deef",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 13:40:45",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 17:03:05"
+}

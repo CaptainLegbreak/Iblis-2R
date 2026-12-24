@@ -1,27 +1,43 @@
-// Makes sure the type's registration is set up, creating its record on first use, then hands it to the registry.
-struct Owned_140718EE0;
-
-void sub_0000000140752EA0();   // 0x0000000140752EA0
-// iblis: differs called here with no arguments; another unit declares it with two pass-through parameters
-void protobuf_AddDesc_settings_game_online_creation_2eproto();   // 0x0000000140752FC0
-void* sub_0000000140A69D80();   // 0x0000000140A69D80
-void* sub_0000000140A6A0B0(void* pRegistry, void* pName, Owned_140718EE0* pDescriptor);   // 0x0000000140A6A0B0
-
-struct Object_0000000140752F80;
-extern Object_0000000140752F80* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
-namespace google { namespace protobuf { class Descriptor; } }
-extern const ::google::protobuf::Descriptor* OnlineGameCreationSettings_descriptor_;   // 0x0000000141EF8590
-
-// 0x0000000140752F30
-void sub_0000000140752F30()
+struct IAllocator
 {
-    sub_0000000140752EA0();
-    if (!((void*)OnlineGameCreationSettings_default_instance_))
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
     {
-        protobuf_AddDesc_settings_game_online_creation_2eproto();
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    void* pRecord = (void*)OnlineGameCreationSettings_default_instance_;
-    void* pKey = (void*)OnlineGameCreationSettings_descriptor_;
-    void* pRegistry = sub_0000000140A69D80();
-    sub_0000000140A6A0B0(pRegistry, pKey, (Owned_140718EE0*)pRecord);
+    return g_pAllocator;
+}
+
+[[noreturn]] void sub_0000000140751550(); // 0x0000000140751550
+extern "C" [[noreturn]] void _invalid_parameter_noinfo_noreturn();
+inline void* Allocate_140752F30(unsigned long long n) { IAllocator* p=GetAllocator(); if(!n)n=1; return p->Allocate(n,16); }
+// Standard vector allocation with manual32-byte alignment for large allocations.
+// 0x0000000140752F30
+void* sub_0000000140752F30(unsigned long long nBytes) {
+ if(nBytes>=0x1000) {
+  unsigned long long nAlloc=nBytes+0x27;
+  if(nAlloc>nBytes) {
+  void* p=Allocate_140752F30(nAlloc);
+  if(!p) _invalid_parameter_noinfo_noreturn();
+  void* aligned=(void*)(((unsigned long long)p+0x27)&~31ull);
+  ((void**)aligned)[-1]=p;return aligned;
+  }
+  sub_0000000140751550();
+ }
+ if(nBytes) return Allocate_140752F30(nBytes);
+ return nullptr;
 }

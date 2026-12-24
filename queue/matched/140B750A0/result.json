@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B750A0",
+ "target": "sub_0000000140B750A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefillBuffer_140B750A0, GetByte_140B750A0"
+ ],
+ "functions_verified": [
+  "0x0000000140B750A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d27a7fb99260f802a637e1d4270baef0e759e95b0bfba55e74b6d3e5bdd7b699",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:34:40",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:36:43",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

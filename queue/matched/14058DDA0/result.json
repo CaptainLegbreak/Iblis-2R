@@ -1,64 +1,22 @@
 {
  "status": "MATCHED",
  "va": "0x000000014058DDA0",
- "target": "Registry_1401B15C0::sub_000000014058DDA0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Vector_1401B15C0::ZeroV, Vector_1401B15C0::Zero, SparseSet_1401B15C0::SparseSet_1401B15C0, Pool_1401B15C0::Pool_1401B15C0, Allocate_1401B15C0, StorageVtable_1401B15C0::StorageVtable_1401B15C0, PolyStorage_1401B15C0::GetVtable, PolyStorage_1401B15C0::PolyStorage_1401B15C0, PolyStorage_1401B15C0::~PolyStorage_1401B15C0, PolyStorage_1401B15C0::operator=, PoolData_1401B15C0::Reset, PoolVector_1401B15C0::size"
- ],
+ "target": "sub_000000014058DDA0",
+ "problems": [],
  "functions_verified": [
   "0x000000014058DDA0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [
-  "folded _tls_index to 0 at +0x148",
-  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
-  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
- ],
- "homeslot": [],
  "imports": {},
- "source_sha256": "837092a93934014b492245645cce884d1ee0edd94d9c9fe3a0e611e1a02185f0",
+ "source_sha256": "0c967bd55b140a7a9d612be20533123b1e3d5ac03dd8497818c5e9163bf2528b",
  "cl": "19.28.29924",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 02:53:41",
- "contributor": "claude-cloud7",
- "chat": "2r-l7c7",
- "attempts": 9,
- "history": [
-  {
-   "chat": "2r-9zy1",
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-22 01:53:54",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "time": "2026-12-12 07:17:40",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 02:55:34",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:07:23Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T10:10:26Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-12 23:25:57"
 }

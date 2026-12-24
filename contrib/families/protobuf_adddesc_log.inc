@@ -12,12 +12,12 @@ struct IAllocator_415AEB00
     virtual void Free(void* pMemory);
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_000000014005F130(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005F130
-void sub_0000000140A6BF50();   // 0x0000000140A6BF50
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_000000014005EEE0(void* pOwner, void* pData, __int64 nCount);   // 0x000000014005EEE0
+void sub_00000001409F2240();   // 0x00000001409F2240
 
-extern void* g_0000000141F25B98;   // 0x0000000141F25B98
-extern int g_0000000141DEAF70;   // 0x0000000141DEAF70
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
 
 struct ProtobufMutex_ProtoMerge
 {
@@ -70,7 +70,7 @@ struct ProtoString_ProtoMerge
         if ((long long)nCapacity >= 0)
         {
             char* pDataCopy = pData;
-            sub_0000000140BB4BD0()->Free(pDataCopy);
+            sub_0000000140B3AC60()->Free(pDataCopy);
         }
     }
 };
@@ -94,7 +94,7 @@ struct LogMessage_ProtoMerge
     template <unsigned int N>
     LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
     {
-        sub_000000014005F130((void*)&message_, (void*)szText, (__int64)(N - 1));
+        sub_000000014005EEE0((void*)&message_, (void*)szText, (__int64)(N - 1));
         return *this;
     }
 
@@ -111,7 +111,7 @@ struct LogFinisher_ProtoMerge
 
 typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
                                            const ProtoString_ProtoMerge& tMessage);
-extern ProtobufLogHandler_ProtoMerge* g_0000000141D0CF58;   // 0x0000000141D0CF58
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
 
 inline void LogMessage_ProtoMerge::Finish()
 {
@@ -119,14 +119,14 @@ inline void LogMessage_ProtoMerge::Finish()
 
     if (level_ != 3)
     {
-        sub_0000000140A6BF50();
-        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141F25B98));
-        suppress = g_0000000141DEAF70 > 0;
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
     }
 
     if (!suppress)
     {
-        g_0000000141D0CF58(level_, filename_, line_, message_);
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
     }
 
     if (level_ == 3)
@@ -140,9 +140,9 @@ inline void LogMessage_ProtoMerge::Finish()
     (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
 
 namespace google { namespace protobuf { namespace internal {
-extern bool g_0000000141DEAADA;   // 0x0000000141DEAADA
-extern bool g_0000000141DEAADB;   // 0x0000000141DEAADB
-inline bool IsStartupProtobufLibraryStarted() { return g_0000000141DEAADA; }
-inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
+extern bool g_0000000141CFAF16;   // 0x0000000141CFAF16
+extern bool g_0000000141CFAF15;   // 0x0000000141CFAF15
+inline bool IsStartupProtobufLibraryStarted() { return g_0000000141CFAF16; }
+inline bool IsStartupProtobufLibraryComplete() { return g_0000000141CFAF15; }
 } } }
 

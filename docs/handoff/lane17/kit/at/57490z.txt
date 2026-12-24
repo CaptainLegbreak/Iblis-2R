@@ -4,11 +4,11 @@ struct DamageCallbackStorage;
 struct DamageAllocator;
 
 union Tagged14005F1C0;
-void sub_000000014005F1C0(Tagged14005F1C0* pTagged); // 0x000000014005F1C0
+void sub_000000014005EF70(Tagged14005F1C0* pTagged); // 0x000000014005EF70
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0(); // 0x0000000140BB4BD0
-void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x0000000140398940
-void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x000000014039A0C0
+IAllocator_415AEB00* sub_0000000140B3AC60(); // 0x0000000140B3AC60
+void SUNITDMG_ExecuteEvents(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int bMissile, D2DamageStrc* pDamage); // 0x000000014034D310
+void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, D2DamageStrc* pDamage); // 0x000000014034EBA0
 
 struct DamageCallbackObject
 {
@@ -32,7 +32,7 @@ struct DamageCallbackStorage
         if (DamageCallbackObject* pObject = getObject())
         {
             pObject->~DamageCallbackObject();
-            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
+            sub_000000014005EF70(reinterpret_cast<Tagged14005F1C0*>(this));
         }
     }
 };
@@ -59,15 +59,15 @@ struct DamageList
         if (nCapacity >= 0)
         {
             void* const pAllocation = pData;
-            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140BB4BD0());
+            DamageAllocator* const pAllocator = reinterpret_cast<DamageAllocator*>(sub_0000000140B3AC60());
             pAllocator->pVTable->pfFree(pAllocator, pAllocation);
         }
     }
 };
 
-struct Damage_1403991D0
+struct Damage_14034DCB0
 {
-    Damage_1403991D0(const Damage_1403991D0& other);   // 0x00000001403991D0
+    Damage_14034DCB0(const Damage_14034DCB0& other);   // 0x000000014034DCB0
 
     int dwHitFlags;                         // 0x00
     unsigned short wResultFlags;            // 0x04
@@ -79,11 +79,11 @@ struct Damage_1403991D0
     DamageCallbackStorage callback;
 };
 
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x00000001403AEE60
-void sub_0000000140252850(unsigned char nVersion, void* pStatList);   // 0x0000000140252850
-void STATLIST_FreeStatList(unsigned char nVersion, StatList* pStatList);   // 0x0000000140253270
-StatList* sub_0000000140254A60(D2UnitStrc* pUnit, int nState);   // 0x0000000140254A60
-void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x0000000140281300
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
+void sub_000000014020D2B0(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
+void STATLIST_FreeStatList(unsigned char nVersion, StatList* pStatList);   // 0x000000014020D610
+StatList* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
+void UNITS_SetOverlay(D2UnitStrc* pUnit, int nOverlay);   // 0x000000014023A360
 #include <string.h>
 struct StatList
 {
@@ -92,7 +92,7 @@ struct StatList
 };
 struct D2DamageCurseStrc
 {
-    Damage_1403991D0 tDamage;               // 0x000
+    Damage_14034DCB0 tDamage;               // 0x000
     int nOverlay;                           // 0x180
     int n184;                               // 0x184
     const D2SkillsTxt* pSkillsTxtRecord;    // 0x188
@@ -109,8 +109,8 @@ struct D2AuraCallbackStrc
 
 // Hits one unit in range with the skill's damage: puts the skill's state on it first, with the skill's stats, and
 // refreshes that state's stat list afterwards.
-// 0x0000000140457490
-int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
+// 0x000000014040BC90
+int sub_000000014040BC90(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
 {
     const D2DamageCurseStrc* pArgs = pCallback->pArgs;
     const short nState = pArgs->pSkillsTxtRecord->wAuraTargetState;
@@ -130,7 +130,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
         const int nSkill = pArgs->nSkillId;
@@ -145,7 +145,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
         D2CurseStrc tCurse;
@@ -160,7 +160,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
         const int nSkill = pArgs->nSkillId;
@@ -175,7 +175,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
@@ -190,7 +190,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
@@ -205,7 +205,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
@@ -220,7 +220,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const unsigned int nCalc = pArgs->pSkillsTxtRecord->dwAuraStatCalc[0];
@@ -235,7 +235,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
@@ -250,7 +250,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         D2UnitStrc* pOwner = pCallback->pOwner;
@@ -265,7 +265,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         memset(&tCurse.nDuration, 0, 8);
@@ -280,7 +280,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const int nLevel = pArgs->nSkillLevel;
@@ -295,7 +295,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
@@ -310,7 +310,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         D2UnitStrc* pOwner = pCallback->pOwner;
@@ -325,7 +325,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         memset(&tCurse.nDuration, 0, 8);
@@ -340,7 +340,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const int nLevel = pArgs->nSkillLevel;
@@ -355,7 +355,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
@@ -370,7 +370,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         D2UnitStrc* pOwner = pCallback->pOwner;
@@ -385,7 +385,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         memset(&tCurse.nDuration, 0, 8);
@@ -400,7 +400,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const int nLevel = pArgs->nSkillLevel;
@@ -415,7 +415,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
@@ -430,7 +430,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         D2UnitStrc* pOwner = pCallback->pOwner;
@@ -445,7 +445,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         memset(&tCurse.nDuration, 0, 8);
@@ -460,7 +460,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const int nLevel = pArgs->nSkillLevel;
@@ -475,7 +475,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
@@ -490,7 +490,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         const int nSkill = pArgs->nSkillId;
         D2UnitStrc* pOwner = pCallback->pOwner;
@@ -505,7 +505,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        const int nStat = pArgs->pSkillsTxtRecord->wAuraStat[0];
         D2CurseStrc tCurse;
         memset(&tCurse.nDuration, 0, 8);
@@ -520,7 +520,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 ||        D2UnitStrc* pOwner = pCallback->pOwner;
         const int nSkill = pArgs->nSkillId;
         const int nLevel = pArgs->nSkillLevel;
@@ -535,7 +535,7 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         tCurse.nSkill = nSkill;
         tCurse.nState = nState;
         tCurse.nStat = nStat;
-        tCurse.nStatValue = sub_000000014045AA40(nullptr, pTarget, nStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
+        tCurse.nStatValue = sub_000000014040F240(nullptr, pTarget, nStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pOwner, nCalc, nSkill, nLevel));
 }}        StatList* pStatList = ApplyState(&tCurse);
         if (!pStatList)
             return 0;
@@ -544,20 +544,20 @@ int sub_0000000140457490(D2AuraCallbackStrc* pCallback, D2UnitStrc* pTarget)
         {
             if (pArgs->pSkillsTxtRecord->wAuraStat[i] >= 0 && pArgs->pSkillsTxtRecord->wAuraStat[i] < DATATBLS_GetDataTables(pCallback->pGame->nItemsTxtVersion)->nItemStatCostTxtRecordCount)
             {
-                const int nValue = sub_000000014045AA40(nullptr, pTarget, nFirstStat, sub_00000001402C1610(pCallback->pGame->nItemsTxtVersion, pCallback->pOwner, pArgs->pSkillsTxtRecord->dwAuraStatCalc[i], pArgs->nSkillId, pArgs->nSkillLevel));
+                const int nValue = sub_000000014040F240(nullptr, pTarget, nFirstStat, sub_000000014028D240(pCallback->pGame->nItemsTxtVersion, pCallback->pOwner, pArgs->pSkillsTxtRecord->dwAuraStatCalc[i], pArgs->nSkillId, pArgs->nSkillLevel));
                 if (nValue)
                     STATLIST_SetStatValue(pCallback->pGame->nItemsTxtVersion, pStatList, pArgs->pSkillsTxtRecord->wAuraStat[i], nValue, 0);
             }
         }
     }
-    Damage_1403991D0 tDamage(pArgs->tDamage);
+    Damage_14034DCB0 tDamage(pArgs->tDamage);
     SUNITDMG_ExecuteEvents(pCallback->pGame, pCallback->pOwner, pTarget, 1, reinterpret_cast<D2DamageStrc*>(&tDamage));
     SUNITDMG_ExecuteMissileDamage(pCallback->pGame, pCallback->pOwner, pTarget, reinterpret_cast<D2DamageStrc*>(&tDamage));
-    StatList* pStatList = sub_0000000140254A60(pTarget, nState);
+    StatList* pStatList = sub_000000014020EC20(pTarget, nState);
     if (pStatList)
     {
         SKILLS_RemoveStateAndRefreshPassives(pCallback->pGame->nItemsTxtVersion, pTarget, nState, pStatList);
-        sub_0000000140252850(GetVersion(pTarget), pStatList);
+        sub_000000014020D2B0(GetVersion(pTarget), pStatList);
         if (pStatList->nState >= 0)
             STATLIST_FreeStatList(pCallback->pGame->nItemsTxtVersion, pStatList);
     }

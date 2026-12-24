@@ -1,79 +1,78 @@
-extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
-union _LARGE_INTEGER { long long QuadPart; };
-extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* lpPerformanceCount);
-typedef long long (*FrequencyGetter)();
-extern FrequencyGetter g_0000000141D1CA38;   // 0x0000000141D1CA38
-
-// Inlined across files (LTCG).
-inline unsigned long long TIME_GetNanoseconds()
+// An EnTT basic_any manager for a meta_type held by reference: copies the reference (0, 1), compares the types (3),
+// hands out the pointer (4, 5), installs itself (6) or the const-reference manager (7) with the reference and describes
+// the type (8).
+struct StringView_140691980
 {
-    _LARGE_INTEGER tCounter;
-    QueryPerformanceCounter(&tCounter);
-    const unsigned long long nCounter = tCounter.QuadPart;
-    const unsigned long long nFrequency = g_0000000141D1CA38();
-    const unsigned long long nWhole = nCounter / nFrequency;
-    const unsigned long long nPart = nCounter % nFrequency;
-    return nWhole * 1000000000 + nPart * 1000000000 / nFrequency;
+    const char* szData;
+    unsigned long long nLength;
+    StringView_140691980() : szData(nullptr), nLength(0) {}
+};
+struct TypeInfo_140691980
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_140691980 tName;     // 0x08
+    TypeInfo_140691980() : nIndex(0), nId(0), tName() {}
+    TypeInfo_140691980(unsigned int nIndexIn, unsigned int nIdIn, StringView_140691980 tNameIn)
+        : nIndex(nIndexIn), nId(nIdIn), tName(tNameIn) {}
+    bool operator==(const TypeInfo_140691980& other) const { return nId == other.nId; }
+};
+int sub_000000014052B3A0();   // 0x000000014052B3A0
+
+// type_id<Type>(): its index and id from the shared counter, and an empty name.
+__forceinline TypeInfo_140691980 GetTypeInfo_140691980()
+{
+    const unsigned int nIndex = sub_000000014052B3A0();
+    const unsigned int nId = sub_000000014052B3A0();
+    return TypeInfo_140691980(nIndex, nId, StringView_140691980{});
 }
 
-struct Slot_00000001415B0A60
+struct TypeNode_140691980
 {
-    char aData[0x1C8];
+    TypeInfo_140691980 tInfo;       // 0x00
 };
 
-void sub_00000001401619A0();   // 0x00000001401619A0
-// iblis: differs the static's constructor; LTCG folded its this pointer to the global
-void sub_00000001415B0A60();   // 0x00000001415B0A60
-
-extern Slot_00000001415B0A60 g_0000000141F8A0E0[];   // 0x0000000141F8A0E0
-
-struct Initializer_0000000140691980
+// meta_type: a node pointer; two are equal when both are empty or both name the same type.
+struct MetaType_140691980
 {
-    Initializer_0000000140691980()
+    TypeNode_140691980* pNode;
+
+    bool operator==(const MetaType_140691980& other) const
     {
-        sub_00000001401619A0();
-        atexit(sub_00000001415B0A60);
+        return (!pNode && !other.pNode) || (pNode && other.pNode && pNode->tInfo == other.pNode->tInfo);
     }
 };
 
-struct Child_140691980
+struct Storage_140691980
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Update();
-    char pad08[0x48];
-    bool bActive;                           // 0x50
-};
-struct Children_140691980
-{
-    Child_140691980** ppData;               // 0x00
-    unsigned long long nCount;              // 0x08
-
-    Child_140691980** begin() { return ppData; }
-    Child_140691980** end() { return ppData + nCount; }
-};
-struct Owner_140691980
-{
-    char pad00[0x58];
-    Children_140691980 tChildren;           // 0x58
-    char pad68[0x168 - 0x68];
-    unsigned long long nTime;               // 0x168
+    void* pfManager;                        // 0x00
+    MetaType_140691980* pValue;             // 0x08
 };
 
-// Counts a frame, stamps the owner with the current time in nanoseconds and updates each active child.
+struct Storage_140691A90;
+const void* sub_0000000140691A90(int nOp, const Storage_140691A90* pSrc, void* pDst);   // 0x0000000140691A90
+
 // 0x0000000140691980
-void sub_0000000140691980(Owner_140691980* pThis)
+const void* sub_0000000140691980(int nOp, const Storage_140691980* pSrc, void* pDst)
 {
-    static Initializer_0000000140691980 s_tInit;
-    ++*(int*)g_0000000141F8A0E0;
-    pThis->nTime = TIME_GetNanoseconds();
-    for (Child_140691980* pChild : pThis->tChildren)
+    switch (nOp)
     {
-        if (pChild->bActive)
-            pChild->Update();
+    case 6:
+    case 7:
+        static_cast<Storage_140691980*>(pDst)->pfManager = nOp == 6 ? (void*)&sub_0000000140691980 : (void*)&sub_0000000140691A90;
+        // fall through
+    case 0:
+    case 1:
+        static_cast<Storage_140691980*>(pDst)->pValue = pSrc->pValue;
+        return nullptr;
+    case 3:
+        return *pSrc->pValue == *static_cast<const MetaType_140691980*>(pDst) ? pDst : nullptr;
+    case 4:
+    case 5:
+        return pSrc->pValue;
+    case 8:
+        *static_cast<TypeInfo_140691980*>(pDst) = GetTypeInfo_140691980();
+        return nullptr;
     }
+    return nullptr;
 }

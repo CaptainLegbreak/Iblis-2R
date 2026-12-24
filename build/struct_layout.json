@@ -11,9 +11,9 @@
   }
  },
  "seen_in": {
-  "D2DynamicPathStrc.pRoom": "0x000000014027EBF0",
-  "D2UnitStrc.dwUnitType": "0x000000014027EBF0",
-  "D2UnitStrc.pDynamicPath": "0x000000014027EBF0",
-  "D2UnitStrc.pStaticPath": "0x000000014027EBF0"
+  "D2DynamicPathStrc.pRoom": "0x0000000140237CA0",
+  "D2UnitStrc.dwUnitType": "0x0000000140237CA0",
+  "D2UnitStrc.pDynamicPath": "0x0000000140237CA0",
+  "D2UnitStrc.pStaticPath": "0x0000000140237CA0"
  }
 }

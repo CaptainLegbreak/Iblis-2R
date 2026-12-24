@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014027B660",
+ "target": "sub_000000014027B660",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014027B660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24e5fb29964dcfc5360cd838c7fa7959e58bea91d2e3fe0a1880587303d4311c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 09:17:52",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:24:52",
+   "released": "2026-12-17 09:29:09",
+   "reason": "218/native224: paired output/source iterators collapse to affine delta; C++17 fixes vcall retrieval, std::uninitialized_copy/postincrements/constfirst inert. Opaque3E0 elementcopy body unresolved.",
+   "compiles": 4,
+   "distance": 1006,
+   "last_problem": "Array::Array: ours is 218 bytes, the original is 224",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 09:18:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

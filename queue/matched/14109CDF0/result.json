@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014109CDF0",
+ "target": "Outer_14109CDF0::~Outer_14109CDF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Base_14109CDF0::~Base_14109CDF0, Metadata_14109CDF0::~Metadata_14109CDF0, Message_14109CDF0::~Message_14109CDF0, Holder_14109CDF0::~Holder_14109CDF0"
+ ],
+ "functions_verified": [
+  "0x000000014109CDF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "feabec8097b3547e389ab146426f2015bbfb849843edff3277b7e6bb178fc48a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 01:58:35",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

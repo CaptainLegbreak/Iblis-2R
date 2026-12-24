@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140959C00",
+ "target": "Vector_140959C00::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Vector_140959C00::Begin, Vector_140959C00::End, Vector_140959C00::DestroyRange, Vector_140959C00::Reserve, Vector_140959C00::Erase, UObject_140959F10::?$unique_ptr::~?$unique_ptr, UObject_140959F10::?$unique_ptr::get_deleter, UObject_140959F10::?$unique_ptr::release, UDeleter_140959F10::?$_Compressed_pair::_Get_first, ??_G?$unique_ptr@UObject_140959F10@@UDeleter_140959F10@@@std@@QEAAPEAXI@Z, ?0UDeleter_140959F10, ?0UDeleter_140959F10, forward, ?0UDeleter_140959F10, ?0$$V, exchange, forward"
+ ],
+ "functions_verified": [
+  "0x0000000140959C00"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3a",
+   "callee": "0x0000000140959F10",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  },
+  {
+   "at": "+0x12f",
+   "callee": "0x0000000140959F10",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "82316add94a6b26cc6b70d5efa4dbf8e3052f1bdb78c38e1af216e144138708f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:00:30",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:10:41"
+}

@@ -1,72 +1,94 @@
-struct Index_140F5DDF0
+// Scalar deleting destructor: lets go of the three shared objects.
+struct IAllocator
 {
-    unsigned int nValue;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-extern Index_140F5DDF0 g_0000000141D38140;   // 0x0000000141D38140
-// iblis: differs the same 4 bytes as the class that the slots hold: this is its invalid value
-template <class T> struct Array_140F5DDF0
+struct DefaultAllocator
 {
-    T* pData;                               // 0x00
-    unsigned int nCount;                    // 0x08
-    unsigned int nCapacity;                 // 0x0C
-    unsigned int Count() const { return nCount; }
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-    T* begin() { return pData; }
-    T* end() { return pData + nCount; }
-};
-struct Slot_140F5DDF0
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
 {
-    unsigned int n00;                       // 0x00
-    unsigned int nSource;                   // 0x04
-    Index_140F5DDF0 nTarget;                 // 0x08
-    unsigned int n0C;                       // 0x0C
-};
-struct Layer_140F5DDF0
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_00000001416CCB38[];   // 0x00000001416CCB38
+extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
+#pragma intrinsic(_InterlockedExchangeAdd)
+typedef void (*Free_00000001405A5060)(void* pMemory, int nUnused);
+extern Free_00000001405A5060 g_0000000141CF8068;   // 0x0000000141CF8068
+void sub_0000000140771F10(void* pMemory, int nUnused);   // 0x0000000140771F10
+// iblis: differs this unit's own view of the types; same registers and sizes
+inline void FreeMemory_140F5DDF0(void* pMemory)
 {
-    char aUnknown00[0x20];
-    Array_140F5DDF0<Slot_140F5DDF0> tSlots;   // 0x20
+    if (g_0000000141CF8068)
+        g_0000000141CF8068(pMemory, 0);
+    else
+        sub_0000000140771F10(pMemory, 0);
+}
+struct Counted_140F5DDF0
+{
+    virtual void Slot0();
+    virtual void DeleteThis();
+    volatile long nUses;                    // 0x08
+
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+            DeleteThis();
+    }
 };
-struct Context_140F5DDF0;
+struct Shared_140F5DDF0
+{
+    virtual void Destroy(int nFlags);
+    volatile long nUses;                    // 0x08
+
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&nUses, -1) == 1)
+        {
+            Destroy(0);
+            FreeMemory_140F5DDF0(this);
+        }
+    }
+};
+
 struct Object_140F5DDF0
 {
-    char aUnknown00[0x88];
-    Array_140F5DDF0<Index_140F5DDF0> tMap;    // 0x88
-    bool bDone;                             // 0x98
-    Context_140F5DDF0* pContext;             // 0xA0
-    char aUnknownA8[0xB8 - 0xA8];
-    char aSettings[0x20];                   // 0xB8
-    Array_140F5DDF0<Layer_140F5DDF0*> tLayers;   // 0xD8
+    const void* pVtbl;                      // 0x00
+    char unk0x08[0x18];
+    Counted_140F5DDF0* pFirst;            // 0x20
+    char unk0x28[8];
+    Shared_140F5DDF0* pSecond;            // 0x30
+    char unk0x38[8];
+    Counted_140F5DDF0* pThird;            // 0x40
 };
-void sub_0000000140F50EF0(Array_140F5DDF0<Index_140F5DDF0>* pMap, void* pSource, Context_140F5DDF0* pContext);   // 0x0000000140F50EF0
-bool sub_0000000140F600C0(Object_140F5DDF0* pObject, Context_140F5DDF0* pContext);   // 0x0000000140F600C0
-void sub_0000000140FD5550(Layer_140F5DDF0* pLayer, void* pSettings, Context_140F5DDF0* pContext);   // 0x0000000140FD5550
 
-template <class T> inline const T& Min_140F5DDF0(const T& a, const T& b) { return a < b ? a : b; }
-
-// Remaps every layer's slots to the current context and lets each layer rebuild itself.
 // 0x0000000140F5DDF0
-void sub_0000000140F5DDF0(Object_140F5DDF0* pObject, void* pSource)
+Object_140F5DDF0* sub_0000000140F5DDF0(Object_140F5DDF0* pObject, unsigned int nFlags)
 {
-    if (pObject->bDone)
-        return;
-    Context_140F5DDF0* pContext = pObject->pContext;
-    sub_0000000140F50EF0(&pObject->tMap, pSource, pContext);
-    if (!sub_0000000140F600C0(pObject, pContext))
-        return;
-    for (unsigned int i = 0; i < pObject->tLayers.nCount; ++i)
-    {
-        Layer_140F5DDF0* pLayer = pObject->tLayers.pData[i];
-        for (Slot_140F5DDF0& tSlot : pLayer->tSlots)
-            tSlot.nTarget.nValue = 0;
-        const unsigned int nMap = pObject->tMap.nCount;
-        const unsigned int nCount = nMap < pLayer->tSlots.Count() ? nMap : pLayer->tSlots.Count();
-        for (unsigned int j = 0; j < nCount; ++j)
-        {
-            Slot_140F5DDF0& tSlot = pLayer->tSlots.pData[j];
-            const Index_140F5DDF0 nTarget = pObject->tMap.pData[tSlot.nSource];
-            if (nTarget.nValue != g_0000000141D38140.nValue)
-                tSlot.nTarget = nTarget;
-        }
-        sub_0000000140FD5550(pObject->tLayers.pData[i], pObject->aSettings, pContext);
-    }
+    pObject->pVtbl = g_00000001416CCB38;
+    if (pObject->pThird)
+        pObject->pThird->Release();
+    if (pObject->pSecond)
+        pObject->pSecond->Release();
+    if (pObject->pFirst)
+        pObject->pFirst->Release();
+    if (nFlags & 1)
+        GetAllocator()->Free(pObject);
+    return pObject;
 }

@@ -1,46 +1,32 @@
-// Destroys a range of 0x30-byte entries, each holding two allocator-owned buffers (a negative capacity marks a
-// buffer that is not owned): the second buffer first, then the first.
-class Allocator_14024ECE0
-{
-public:
-    virtual void Slot00();
-    virtual void Slot08();
-    virtual void Slot10();
-    virtual void Slot18();
-    virtual void Free(void* pBlock);        // 0x20
-};
-Allocator_14024ECE0* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-// iblis: differs the tree types it as a plain struct with a vtable pointer; a class with the Free slot gives the virtual call
+#include <cstdint>
 
-struct Buffer_14024ECE0
+struct SkillRecord_14024ECE0
 {
-    void* pData;                            // 0x00
-    long long nSize;                        // 0x08
-    long long nCapacity;                    // 0x10
-
-    void Release()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pBlock = pData;
-            sub_0000000140BB4BD0()->Free(pBlock);
-            pData = nullptr;
-        }
-    }
+    char unk0x000[0x226];
+    short nMinDamage;                       // 0x226
+    unsigned char nHitShift;                // 0x228
+    char unk0x229[0x1];
+    short nBaseDamage;                      // 0x22A
+    short nDamagePerLevel;                  // 0x22C
 };
 
-struct Entry_14024ECE0
-{
-    Buffer_14024ECE0 tFirst;                // 0x00
-    Buffer_14024ECE0 tSecond;               // 0x18
-};
+struct Record_1401B7560;
+Record_1401B7560* sub_0000000140067390(uint8_t nVersion, int nId);   // 0x0000000140067390
 
+// The skill's damage at nLevel: (base + per-level x (level - 1)) << hit shift, at least the minimum << 8;
+// 0 when the record is missing or has neither base nor per-level damage.
 // 0x000000014024ECE0
-void sub_000000014024ECE0(Entry_14024ECE0* pFirst, Entry_14024ECE0* pLast)
+int sub_000000014024ECE0(unsigned char nVersion, int nSkillId, int nLevel)
 {
-    for (; pFirst != pLast; ++pFirst)
+    int nDamage = 0;
+    SkillRecord_14024ECE0* pRecord = (SkillRecord_14024ECE0*)((void*)sub_0000000140067390(nVersion, nSkillId));
+    if (pRecord && (pRecord->nBaseDamage || pRecord->nDamagePerLevel))
     {
-        pFirst->tSecond.Release();
-        pFirst->tFirst.Release();
+        const int nLevels = nLevel - 1 < 0 ? 0 : nLevel - 1;
+        nDamage = (pRecord->nBaseDamage + nLevels * pRecord->nDamagePerLevel) << pRecord->nHitShift;
+        const int nMinimum = pRecord->nMinDamage << 8;
+        if (nMinimum > nDamage)
+            nDamage = nMinimum;
     }
+    return nDamage;
 }

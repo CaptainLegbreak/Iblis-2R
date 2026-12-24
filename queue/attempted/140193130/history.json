@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:42:37",
+  "released": "2026-12-19 16:51:12",
+  "reason": "Full primary Charge37 plus actual modern local sequence/event port1038/native1051; real Path assertion boundaries and explicit frame/type accessors inert; broad compiler phase, all4 completion slots retained.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_0000000140193130: ours is 1059 bytes, the original is 1051",
+  "best": true
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-14 08:46:05",
+  "released": "2026-12-14 08:49:10",
+  "reason": "LTCG dropped rcx at sub_140750DD0 (not in the dropped-args list)",
+  "compiles": 5,
+  "distance": 1127,
+  "last_problem": "sub_000000014066B320: ours is 3 bytes, the original is 130",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:33:43Z",
+  "released": "2026-12-22 00:33:53Z",
+  "reason": "retried after the 0x14077DE40/0x140750DD0 dropped-args entries: DIFF   sub_000000014066B320: ours is 3 bytes, the original is 130",
+  "compiles": 1,
+  "distance": 1127,
+  "last_problem": "sub_000000014066B320: ours is 3 bytes, the original is 130"
+ }
+]

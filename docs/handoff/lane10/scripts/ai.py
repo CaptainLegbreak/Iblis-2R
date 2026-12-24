@@ -105,26 +105,26 @@ P['mode']='''struct ModeChange
     unsigned char distance, pad29;          // 0x28
     unsigned short pad2A;
 };
-struct SlotState_1403E5120;
-void sub_00000001403E5120(D2UnitStrc* pUnit, int nSlot, SlotState_1403E5120* pState);   // 0x00000001403E5120
-void sub_00000001403E4A40(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x00000001403E4A40
+struct SlotState_14038CB80;
+void sub_000000014038CB80(D2UnitStrc* pUnit, int nSlot, SlotState_14038CB80* pState);   // 0x000000014038CB80
+void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nFlag);   // 0x000000014038C4A0
 // The monster attacks a target in the given mode.
 inline void Attack(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode, D2UnitStrc* pTarget)
 {
     ModeChange tModeChange;
-    sub_00000001403E5120(pUnit, nMode, (SlotState_1403E5120*)&tModeChange);
+    sub_000000014038CB80(pUnit, nMode, (SlotState_14038CB80*)&tModeChange);
     tModeChange.target = pTarget;
-    sub_00000001403E4A40(pGame, &tModeChange, 1);
+    sub_000000014038C4A0(pGame, &tModeChange, 1);
 }
 '''
-P['idle']='void sub_000000014042C5B0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x000000014042C5B0\n'
-P['walk']='int sub_000000014042C800(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x000000014042C800\n// iblis: differs the third argument is the unit to walk to, passed whole in r8\n'
-P['skill']='struct Game;\nstruct Unit;\nint UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x000000014042C430\n'
-P['refresh']='void sub_0000000140378760(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140378760\n'
-P['wait']='struct Game;\nstruct Unit;\nvoid sub_000000014042C720(Game* game, Unit* unit, int delay);   // 0x000000014042C720\n'
-P['wait2']='struct Game;\nstruct Unit;\nvoid sub_000000014042C680(Game* game, Unit* unit, int delay);   // 0x000000014042C680\n'
-P['aistate']='struct Game_14049DED0;\nstruct Unit_14049DED0;\nstruct AiData_14049DED0;\nvoid sub_0000000140441530(Game_14049DED0* pGame, Unit_14049DED0* pUnit, AiData_14049DED0* pAiControl, int nAiState);   // 0x0000000140441530\n'
-P['kill']='void SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);   // 0x0000000140399A60\n'
+P['idle']='void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0\n'
+P['walk']='int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30\n// iblis: differs the third argument is the unit to walk to, passed whole in r8\n'
+P['skill']='struct Game;\nstruct Unit;\nint UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660\n'
+P['refresh']='void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070\n'
+P['wait']='struct Game;\nstruct Unit;\nvoid sub_00000001403D4950(Game* game, Unit* unit, int delay);   // 0x00000001403D4950\n'
+P['wait2']='struct Game;\nstruct Unit;\nvoid sub_00000001403D48B0(Game* game, Unit* unit, int delay);   // 0x00000001403D48B0\n'
+P['aistate']='struct Game_1404525D0;\nstruct Unit_1404525D0;\nstruct AiData_1404525D0;\nvoid sub_00000001403F5EB0(Game_1404525D0* pGame, Unit_1404525D0* pUnit, AiData_1404525D0* pAiControl, int nAiState);   // 0x00000001403F5EB0\n'
+P['kill']='void SUNITDMG_KillMonster(D2GameStrc* pGame, D2UnitStrc* pDefender, D2UnitStrc* pAttacker, int bPetKill);   // 0x000000014034E540\n'
 P['target']='''inline D2UnitStrc* GetTargetUnit(D2PathStrc* pPath)
 {
     if (!pPath)
@@ -151,8 +151,8 @@ P['command']='''struct AiCommand
     void* unk0x28;                          // 0x28
 };
 '''
-P['cmdget']='AiCommand* sub_0000000140339B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCommand);   // 0x0000000140339B40\n'
-P['cmdset']='void sub_00000001403399D0(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);   // 0x00000001403399D0\n'
+P['cmdget']='AiCommand* sub_00000001402EF0E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCommand);   // 0x00000001402EF0E0\n'
+P['cmdset']='void sub_00000001402EEF70(D2GameStrc* pGame, D2UnitStrc* pUnit, AiCommand* pCommand);   // 0x00000001402EEF70\n'
 O=['assert','game','gamef','seed','unit','roll','tick','mode','idle','walk','skill','refresh','wait','wait2','aistate','kill','target','command','cmdget','cmdset']
 def AI(va,comment,body,needs,extra='',sig='void sub_%016X(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStrc* pAiTickParam)',out='/home/claude/new/'):
     n=needs.split()

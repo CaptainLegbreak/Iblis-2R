@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001401E43F0: ours is 1171 bytes, the original is 1005 helper sub_00000001400932B0: 1 byte(s) differ, first at +0x80: ours 20 0f b6 01 c3 32 c0 c3 / ori",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001401E43F0: ours is 1171 bytes, the original is 1005 helper sub_00000001400932B0: 1 byte(s) differ, first at +0x80: ours 20 0f b6 01 c3 32 c0 c3 / ori"
+ }
+]

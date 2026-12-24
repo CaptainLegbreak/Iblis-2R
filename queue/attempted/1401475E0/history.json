@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:48:56Z",
+  "released": "2026-12-24 08:52:19Z",
+  "reason": "3 off: the order of the four register restores in the last block",
+  "compiles": 2,
+  "distance": 18,
+  "last_problem": "sub_00000001401475E0: 18 byte(s) differ, first at +0x284: ours 3c 24 b0 01 48 8b 74 24 / original 74 24 20 b0 01 48 8b 6c",
+  "best": true
+ }
+]

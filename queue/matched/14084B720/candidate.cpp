@@ -1,47 +1,20 @@
+// iblis: std:c++17
+// EnTT 3.6 (MIT) basic_view<Entity, exclude_t<>, Component...>::traverse: visits the entities of one component's pool
+// that have every other component, and calls the function with the entity and its components (the empty one is left out).
+#include <intrin.h>
+#include <cstdint>
+#include <tuple>
 
-// Non-original: an argument passed as a class of one member; only the order of the register loads depends on it.
-template<class T> struct Par_E { T n; __forceinline Par_E(T x) : n(x) {} };
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+namespace entt { enum class entity : std::uint32_t; }
+struct C0_14084B3F0 { int aData[52]; };
+struct C1_14084B3F0 { int aData[24]; };
+struct C2_14084B3F0 {};
+struct C3_14084B3F0 { int aData[34]; };
 
-void* sub_000000014005EDE0(void* pThis, const char* szFormat, ...);   // 0x000000014005EDE0
-void sub_000000014084B820(void* pUnused, int nSlot, const char* pName);   // 0x000000014084B820
-void sub_000000014084B560(Par_E<void*> pContext, int nSlot, void* pParam);   // 0x000000014084B560
-// iblis: differs the same object, seen through the types this unit names
+#define ENTT_PAGE_SIZE 1024
+#include "entt/entt.hpp"
 
-// A string with a 154-character inline buffer.
-struct String154_14084B720
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10: top bit set = storage not owned
-    char aBuffer[0x9B];                     // 0x18
-
-    String154_14084B720() : pData(aBuffer), nSize(0) { aBuffer[0] = 0; nCapacity = 0x800000000000009Aull; }
-    ~String154_14084B720()
-    {
-        if (!(nCapacity & 0x8000000000000000ull))
-        {
-            char* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
-    }
-};
+typedef void (*Visit_14084B3F0)(entt::entity, C0_14084B3F0&, C1_14084B3F0&, C3_14084B3F0&);
 
 // 0x000000014084B720
-void sub_000000014084B720(void* pContext, int nSlot, void* pParam, int nCount)
-{
-    sub_000000014084B560(pContext, nSlot, pParam);
-    for (int i = 0; i < nCount; ++i) {
-        String154_14084B720 tName;
-        sub_000000014005EDE0(&tName, "%d", i);
-        sub_000000014084B820(nullptr, nSlot, tName.pData);
-    }
-}
+template void entt::basic_view<entt::entity, entt::exclude_t<>, C0_14084B3F0, C1_14084B3F0, C2_14084B3F0, C3_14084B3F0>::traverse<C3_14084B3F0, Visit_14084B3F0>(Visit_14084B3F0) const;

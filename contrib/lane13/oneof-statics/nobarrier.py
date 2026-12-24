@@ -25,7 +25,7 @@ struct FieldOffsets
 
 def convert(s, va):
     a = s.index('extern "C" void _ReadWriteBarrier(void);')
-    s = s[:a] + TABLE + s[s.index('struct GeneratedMessageReflection_140712050\n', a):]
+    s = s[:a] + TABLE + s[s.index('struct GeneratedMessageReflection_1406A2350\n', a):]
     makers, starts = [], []
     while True:
         m = re.search(r'    static const int (g_[0-9A-F]+)\[(\d+)\] = \{\n(.*?)\n    \};\n', s, re.S)
@@ -49,11 +49,11 @@ def convert(s, va):
             table, rest = name, re.sub(r'\b%s\b' % name, name + '.aOffsets', rest)
         s = s[:m.start()] + '    static const FieldOffsets<%d> %s(%s(reinterpret_cast<const %s*>(%s)));\n' % (n, table, make, cls, inst) + rest
     s = s.replace('// protobuf_AssignDesc: finds', '\n'.join(makers + starts) + '\n// protobuf_AssignDesc: finds')
-    s = re.sub(r'struct String_140035890;\nString_140035890\* sub_000000014005F130\(.*\n',
-               'struct String_140035890\n{\n    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130\n};\n', s)
-    s = s.replace('sub_000000014005F130(reinterpret_cast<String_140035890*>(&message_), szText, N - 1);',
-                  'reinterpret_cast<String_140035890*>(&message_)->append(szText, N - 1);')
-    assert 'RuntimeOffset' not in s and 'sub_000000014005F130' not in s
+    s = re.sub(r'struct String_1400357E0;\nString_1400357E0\* sub_000000014005EEE0\(.*\n',
+               'struct String_1400357E0\n{\n    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0\n};\n', s)
+    s = s.replace('sub_000000014005EEE0(reinterpret_cast<String_1400357E0*>(&message_), szText, N - 1);',
+                  'reinterpret_cast<String_1400357E0*>(&message_)->append(szText, N - 1);')
+    assert 'RuntimeOffset' not in s and 'sub_000000014005EEE0' not in s
     return s
 
 

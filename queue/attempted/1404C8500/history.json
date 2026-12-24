@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:12:24Z",
+  "released": "2026-12-24 08:12:39Z",
+  "reason": "EnTT each from the published header; 5 bytes off: the zeros for the two dropped arguments of 0x1404C0880 (proved table) make the first loop use rcx for the page where the original has rdx. Everything else equal.",
+  "compiles": 8,
+  "distance": 1004,
+  "last_problem": "each: ours is 395 bytes, the original is 391",
+  "best": true
+ }
+]

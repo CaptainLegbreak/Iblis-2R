@@ -8,7 +8,7 @@ src = '''struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 // blz::string: a capacity with its top bit set marks the string's own inline buffer, otherwise the data is
 // on the heap.
@@ -23,7 +23,7 @@ struct String_%(va)s
         if (nCapacity >= 0)
         {
             char* pBuffer = pData;
-            sub_0000000140BB4BD0()->Free(pBuffer);
+            sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
 };
@@ -49,7 +49,7 @@ struct HashTable_%(va)s {
                 {
                     HashNode_%(va)s* pNext = pNode->pNext;
                     pNode->tKey.~String_%(va)s();
-                    sub_0000000140BB4BD0()->Free(pNode);
+                    sub_0000000140B3AC60()->Free(pNode);
                     pNode = pNext;
                 }
                 ppBuckets[i] = nullptr;

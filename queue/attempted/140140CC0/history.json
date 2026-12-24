@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-20 11:57:39",
+  "released": "2026-12-20 12:02:39",
+  "reason": "186 vs 191: comparator right; original spills rcx to its home at entry and reads the uninitialised defaults from it, ours doesn't spill (uses r9 home). Tried by-value comparator object. See NOTES",
+  "compiles": 3,
+  "distance": 1005,
+  "last_problem": "sub_0000000140140CC0: ours is 186 bytes, the original is 191",
+  "best": true
+ },
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:50:29Z",
+  "released": "2026-12-22 21:50:45Z",
+  "reason": "2 differences at +0x8D: order of two byte loads against their registers; see NOTES.md",
+  "compiles": 146,
+  "distance": 4,
+  "last_problem": "sub_0000000140140CC0: 6 byte(s) differ, first at +0x8d: ours 88 1e 01 00 00 0f b6 80 / original 90 1e 01 00 00 0f b6 88",
+  "best": true
+ }
+]

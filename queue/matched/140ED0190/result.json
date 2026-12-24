@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ED0190",
+ "target": "sub_0000000140ED0190",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Reallocate, Array_140ED0190::SetCapacity"
+ ],
+ "functions_verified": [
+  "0x0000000140ED0190"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0320528d41fd268806bcc60c3325efe46a93b040a15e45f335eec8f78de402c7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:59:10",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-14 22:29:04",
+   "released": "2026-12-15 06:30:54",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 03:01:54"
+}

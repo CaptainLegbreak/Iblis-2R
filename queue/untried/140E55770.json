@@ -1,0 +1,14 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 07:23:00Z",
+  "reason": "signed magic-number division over an int array (mulhi by a multiplier, sign fixes, shift), front part split into two open helpers 0x140E55290/0x140E554B0; looks like a division library, left for a lane that takes the helpers first"
+ },
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "time": "2026-12-22 07:27:36Z",
+  "reason": "array-wide division by a constant with a precomputed magic multiplier, sign-mask selection of two helper paths (0x140E55290/0x140E554B0) and a 16-byte range result; unknown library/source, needs a longer look than this pass allows"
+ }
+]

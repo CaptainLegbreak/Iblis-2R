@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C55440",
+ "target": "sub_0000000140C55440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Buffer_140C55440::Buffer_140C55440, Buffer_140C55440::~Buffer_140C55440, Buffer_140C55440::Set, ??_GBuffer_140C55440@@QEAAPEAXI@Z, Owned_1400DD120::Owned_1400DD120, Owned_1400DD120::~Owned_1400DD120, Iterator_140C55440::Iterator_140C55440, IdObjectMap_1400DD120::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140C55440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b02fda32e9a244e8f13fe3ec96e15fb8ed5fcd9158f87647b6e993b0d0304472",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 04:09:40",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:20:04",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:08:14Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

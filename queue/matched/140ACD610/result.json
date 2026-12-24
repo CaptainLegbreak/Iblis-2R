@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ACD610",
+ "target": "sub_0000000140ACD610",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Find_140ACD610, LockGuard_140ACD610::LockGuard_140ACD610, LockGuard_140ACD610::~LockGuard_140ACD610"
+ ],
+ "functions_verified": [
+  "0x0000000140ACD610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "447f5f6ae4b5c61cc11db2c1e446a64c98ac76215f187de115850ec1510e29ce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 05:08:14",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 8,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:46:31",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

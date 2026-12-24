@@ -1,6 +1,6 @@
 # evolve the two MemberInfo constructors inside a finished fluent source: evs(V, src, secs, seed)
 import sys
-_a=sys.argv; sys.argv=['x','140F8CAB0','1','1']
+_a=sys.argv; sys.argv=['x','140F08780','1','1']
 import evall as E
 sys.argv=_a
 import random,time,re,mass,xt

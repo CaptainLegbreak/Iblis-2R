@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 09:54:38Z",
+  "released": "2026-12-22 10:02:52Z",
+  "reason": "logic complete, 3 bytes short: xmm2/xmm3 trade places and the fade's y/z copies come later than the original's; see NOTES",
+  "compiles": 53,
+  "distance": 1001,
+  "last_problem": "Noise_140F34310::sub_0000000140F34310: ours is 364 bytes, the original is 367",
+  "best": true
+ },
+ {
+  "chat": "2r-w3zu",
+  "contributor": "claude",
+  "claimed": "2026-12-23 05:32:02Z",
+  "released": "2026-12-23 13:54:30Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

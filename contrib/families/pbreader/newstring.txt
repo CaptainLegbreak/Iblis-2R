@@ -7,27 +7,27 @@ struct DefaultAllocator
 {
     const void* pVtbl;
 };
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_0000000141E3F448;   // 0x0000000141E3F448
+extern IAllocator* g_0000000141E3F510;   // 0x0000000141E3F510
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_0000000141E3F510)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_0000000141E3F448.pVtbl = g_000000014169B820;
+        g_0000000141E3F510 = reinterpret_cast<IAllocator*>(&g_0000000141E3F448);
     }
-    return g_0000000141F2E780;
+    return g_0000000141E3F510;
 }
 
-struct ProtoString_1413B9650
+struct ProtoString_14132B2C0
 {
     char* pData;
     unsigned long long nSize;
     unsigned long long nCapacity;
     char aInline[0x10];
-    ProtoString_1413B9650()
+    ProtoString_14132B2C0()
     {
         nSize = 0;
         pData = aInline;
@@ -35,15 +35,15 @@ struct ProtoString_1413B9650
         aInline[0] = 0;
     }
 };
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
 
 inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
 
-__forceinline ProtoString_1413B9650* NewString()
+__forceinline ProtoString_14132B2C0* NewString()
 {
-    void* pMem = GetAllocator()->Allocate(sizeof(ProtoString_1413B9650), 0x10);
+    void* pMem = GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10);
     if (pMem == nullptr)
         return nullptr;
-    return new (pMem) ProtoString_1413B9650();
+    return new (pMem) ProtoString_14132B2C0();
 }
 

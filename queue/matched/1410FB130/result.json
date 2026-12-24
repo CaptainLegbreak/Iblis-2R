@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FB130",
+ "target": "Message_1410FB130::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear, ProtoString_14132B2C0::Clear, Message_1410FB130::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001410FB130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "771178af3791677632c4b16dcab5716767ae8a319637f551113b0c3b93987c2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:19:36",
+ "contributor": "claude",
+ "chat": "2r-c13z",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:40:18",
+   "released": "2026-12-15 13:27:42",
+   "reason": "Protobuf Clear: original re-reads the has-bits from memory per test and uses immediate zeros; ours caches both (147 vs 145 B). Tail shares 0x1410F3100's rdi save-slot gap.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_00000001410FB130: ours is 147 bytes, the original is 145",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

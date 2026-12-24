@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:02:17",
+  "released": "2026-12-12 23:03:10",
+  "reason": "Not a target: Microsoft runtime",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001414FD1EC: ours ends after 3 bytes, but the original continues (next byte 4c)"
+ }
+]

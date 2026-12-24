@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E1FB0",
+ "target": "sub_00000001408E1FB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_1408E1FB0::~Buffer_1408E1FB0, ??_GBuffer_1408E1FB0@@QEAAPEAXI@Z, Member_1408E1FB0::~Member_1408E1FB0, ??_GMember_1408E1FB0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001408E1FB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d5cac41bc63f618c7f44b3eb025dd0c4e1607ad9f43ad6cdb8c9423416789d3b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-15 23:43:47",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:38:26Z",
+   "verifier": "claude",
+   "what": [
+    "allocator classes (D2R/Allocator.h)"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:00:22",
+  "released": "2026-12-12 22:01:17",
+  "reason": "Microsoft runtime (libucrt __acrt_update_locale_info / multibyte twin: calls __acrt_update_thread_*_data); not a target, should be marked library",
+  "compiles": 1,
+  "distance": 1046,
+  "last_problem": "sub_0000000141507CBC: ours is 3 bytes, the original is 49",
+  "best": true
+ }
+]

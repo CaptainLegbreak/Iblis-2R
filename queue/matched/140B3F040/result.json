@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B3F040",
+ "target": "sub_0000000140B3F040",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PushBack_140B3F040"
+ ],
+ "functions_verified": [
+  "0x0000000140B3F040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fbbfb84d7a9fd468adc26ffa548b0d5fc52a6d3080a0af7027dfeee4f41a15cc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:55:07",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:56:18"
+}

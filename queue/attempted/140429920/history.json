@@ -1,13 +1,12 @@
 [
  {
-  "chat": "2r-l26c",
+  "chat": "port-91923",
   "contributor": "claude",
-  "claimed": "2026-12-23 19:45:00Z",
-  "released": "2026-12-23 19:54:57Z",
-  "reason": "one spilled variable in a loop",
-  "compiles": 2,
-  "distance": 1046,
-  "last_problem": "sub_0000000140429920: ours is 1033 bytes, the original is 987",
-  "best": true
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_0000000140429920: ours is 384 bytes, the original is 370 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140429920: 2 byte(s) differ, first at +0x",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140429920: ours is 384 bytes, the original is 370 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140429920: 2 byte(s) differ, first at +0x"
  }
 ]

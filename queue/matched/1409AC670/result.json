@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409AC670",
+ "target": "sub_00000001409AC670",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Lock_A1F280::Lock_A1F280, Lock_A1F280::~Lock_A1F280"
+ ],
+ "functions_verified": [
+  "0x00000001409AC670"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f8ec34f7a3412eac878e0ddedbdcf5f2abf53eb35381d940b2b9cfe3f90b2f1c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 00:42:22",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

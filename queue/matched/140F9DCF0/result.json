@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9DCF0",
+ "target": "sub_0000000140F9DCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table_140F9DCF0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140F9DCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "16d984d10f9db98d151f6c30ee27b3047f049459fa59fbeabd6f284f2cebc5bf",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:26:26",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 13:41:40",
+   "released": "2026-12-13 13:44:01",
+   "reason": "same shape as 0x140F9DAF0 (released): logic matches, but our compiler copies pTable (rdx) to r10 at entry and indexes with rcx while the original keeps rdx live; 6 bytes longer. Tried nested ifs, bDone flag, early-return split, value/pValues locals, reference, signed values, 64-bit index",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_0000000140F9DCF0: ours is 133 bytes, the original is 127",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

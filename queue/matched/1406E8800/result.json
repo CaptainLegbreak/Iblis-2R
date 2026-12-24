@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406E8800",
+ "target": "sub_00000001406E8800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Msg_00000001406E8800::Msg_00000001406E8800"
+ ],
+ "functions_verified": [
+  "0x00000001406E8800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5b55208682ed8122f794051bb13c0ba3df051477279e4fd39b6b9c4273cf89e8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 11:34:33",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:24:01Z",
+   "verifier": "claude",
+   "what": [
+    "cstring",
+    "new",
+    "allocator classes (D2R/Allocator.h)",
+    "protos"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

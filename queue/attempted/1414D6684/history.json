@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-12 21:53:18",
+  "released": "2026-12-12 21:54:36",
+  "reason": "Not a target: Microsoft C++ library facet getter (std::numpunct do_truename/do_falsename shape: builds a string from a member via basic_string::assign); runtime range, should be greyed",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001414D6684+0x22: sub_1414D6684_Assign has no address marker; the original uses 0x1414d1820. Declare it with a trailing \"// 0x00000001414d1820\""
+ }
+]

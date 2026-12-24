@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-19 22:32:49",
+  "released": "2026-12-19 23:01:34",
+  "reason": "everything matches but the last block: original hoists the pBuffer(+0xC78) load into rax before the field stores and orders stores ca4,c80,cac,cb4,c90,ca0; ours keeps pBuffer in rdi and a different store order. See NOTES.",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_00000001407282A0: ours is 1637 bytes, the original is 1629",
+  "best": true
+ },
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:16:08Z",
+  "released": "2026-12-24 02:37:08Z",
+  "reason": "1,629 bytes now; only the last block: pBuffer in rax and read before the hook, and the order of the two rect stores (NOTES.md)",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_00000001407282A0+0x5f5: g_0000000141E09438 is marked 0x141e09438 but the original uses 0x1347f10f1. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ }
+]

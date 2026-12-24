@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014077DED0",
+ "target": "sub_000000014077DED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CopyReferences_14077DED0, AppendReferences_14077DED0"
+ ],
+ "functions_verified": [
+  "0x000000014077DED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "daaa77be9b73f2e1339dc6c87142e9fb941c5f9599942e40f0658089e10578d5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 21:07:28",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

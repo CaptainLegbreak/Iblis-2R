@@ -1,0 +1,46 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014136A390",
+ "target": "Object_14136A390::Object_14136A390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14136A390::String_14136A390, Base_14136A390::Base_14136A390"
+ ],
+ "functions_verified": [
+  "0x000000014136A390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "1019e34637875c9b355efe3c612be3ba2b64396975272f50f92f1f78ffde9d4c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 01:38:31",
+ "contributor": "claude",
+ "chat": "2r-hhbb",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 01:39:19",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:20:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

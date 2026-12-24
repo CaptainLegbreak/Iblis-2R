@@ -1,9 +1,9 @@
-"""At-exit destructors of a global tagged slot (0x140069E80's body on a global): bit 0 set means the slot holds a heap
+"""At-exit destructors of a global tagged slot (0x140064930's body on a global): bit 0 set means the slot holds a heap
 pointer (tag cleared, nothing to do when null), otherwise the object lives in the slot itself. Destroy(0) through
-slot 0 of its vtable, then sub_14005F1C0 frees the storage and resets the tag:
+slot 0 of its vtable, then sub_14005EF70 frees the storage and resets the tag:
 
     sub rsp,28h; mov rcx,[g]; test cl,1; je in; and rcx,-2; jne go; add rsp,28h; ret; in: lea rcx,[g];
-    go: mov rax,[rcx]; xor edx,edx; call [rax]; lea rcx,[g]; add rsp,28h; jmp sub_14005F1C0        (57 bytes)
+    go: mov rax,[rcx]; xor edx,edx; call [rax]; lea rcx,[g]; add rsp,28h; jmp sub_14005EF70        (57 bytes)
 
   python contrib/families/tagged_slot.py scan     open VAs, one per line (for grind.py --list)
   python contrib/families/tagged_slot.py gen VA   the candidate source on stdout
@@ -13,7 +13,7 @@ from familylib import image, functions, taken, short, full, BASE
 
 PAT = re.compile(rb'\x48\x83\xec\x28\x48\x8b\x0d(....)\xf6\xc1\x01\x74\x0b\x48\x83\xe1\xfe\x75\x0c\x48\x83\xc4\x28\xc3'
                  rb'\x48\x8d\x0d(....)\x48\x8b\x01\x33\xd2\xff\x10\x48\x8d\x0d(....)\x48\x83\xc4\x28\xe9(....)\Z', re.S)
-RELEASE = 0x14005F1C0
+RELEASE = 0x14005EF70
 
 
 def parse(img, va, ln):
@@ -32,17 +32,17 @@ def gen(va, g):
     return '\n'.join([
         "// The compiler's atexit destructor of a global tagged slot: bit 0 set means the slot holds a heap pointer (tag",
         '// cleared), otherwise the object lives in the slot itself. Destroys the object, then releases the slot.',
-        'struct sub_0000000140069E80_Object', '{', '    virtual void Destroy(int nFlags);', '};', '',
+        'struct sub_0000000140064930_Object', '{', '    virtual void Destroy(int nFlags);', '};', '',
         'union Tagged14005F1C0', '{', '    unsigned char bHeap : 1;', '    unsigned long long nValue;', '};', '',
-        'void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0',
+        'void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70',
         'extern Tagged14005F1C0 g_%s;   // 0x%s' % (G, G), '',
         '// 0x%s' % V, 'void sub_%s()' % V, '{',
-        '    sub_0000000140069E80_Object* pObject;',
+        '    sub_0000000140064930_Object* pObject;',
         '    if (g_%s.nValue & 1)' % G, '    {',
-        '        pObject = reinterpret_cast<sub_0000000140069E80_Object*>(g_%s.nValue & ~1ull);' % G,
+        '        pObject = reinterpret_cast<sub_0000000140064930_Object*>(g_%s.nValue & ~1ull);' % G,
         '        if (pObject != nullptr)', '        {', '            goto destroy;', '        }', '        return;', '    }',
-        '    pObject = reinterpret_cast<sub_0000000140069E80_Object*>(&g_%s);' % G,
-        'destroy:', '    pObject->Destroy(0);', '    sub_000000014005F1C0(&g_%s);' % G, '}'])
+        '    pObject = reinterpret_cast<sub_0000000140064930_Object*>(&g_%s);' % G,
+        'destroy:', '    pObject->Destroy(0);', '    sub_000000014005EF70(&g_%s);' % G, '}'])
 
 
 if __name__ == '__main__':

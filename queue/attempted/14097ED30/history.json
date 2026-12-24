@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 01:54:23Z",
+  "released": "2026-12-22 01:56:51Z",
+  "reason": "logic right (398 of 432 bytes; listed size 217 is the first unwind range only); original shrink-wraps the saves with a split unwind record, ours saves all in the prologue; see NOTES",
+  "compiles": 2,
+  "distance": 1181,
+  "last_problem": "sub_000000014097ED30: ours is 398 bytes, the original is 217",
+  "best": true
+ }
+]

@@ -1,33 +1,65 @@
-// bgs::protocol::channel::v2::SetPrivacyLevelRequest::SerializeWithCachedSizes, as protoc wrote it in channel_service.pb.cc
+// bgs::protocol::ObjectAddress::MergePartialFromCodedStream, as protoc wrote it in rpc_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/rpc_types.pb.h"
 #include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/rpc_types.ltcg.h"
 
 // 0x00000001411E6C30
-void bgs::protocol::channel::v2::SetPrivacyLevelRequest::SerializeWithCachedSizes(
-    ::google::protobuf::io::CodedOutputStream* output) const {
-  // @@protoc_insertion_point(serialize_start:bgs.protocol.channel.v2.SetPrivacyLevelRequest)
-  // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
-  if (has_agent_id()) {
-    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      1, this->agent_id(), output);
-  }
+bool bgs::protocol::ObjectAddress::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.ObjectAddress)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // required .bgs.protocol.ProcessId host = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_host()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectTag(16)) goto parse_object_id;
+        break;
+      }
 
-  // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
-  if (has_channel_id()) {
-    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
-      2, this->channel_id(), output);
-  }
+      // optional uint64 object_id = 2 [default = 0];
+      case 2: {
+        if (tag == 16) {
+         parse_object_id:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
+                 input, &object_id_)));
+          set_has_object_id();
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
 
-  // optional .bgs.protocol.channel.v2.PrivacyLevel privacy_level = 3;
-  if (has_privacy_level()) {
-    ::google::protobuf::internal::WireFormatLite::WriteEnum(
-      3, this->privacy_level(), output);
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
   }
-
-  if (!unknown_fields().empty()) {
-    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
-        unknown_fields(), output);
-  }
-  // @@protoc_insertion_point(serialize_end:bgs.protocol.channel.v2.SetPrivacyLevelRequest)
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.ObjectAddress)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.ObjectAddress)
+  return false;
+#undef DO_
 }

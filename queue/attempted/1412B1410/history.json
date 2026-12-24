@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 18:20:36",
+  "released": "2026-12-14 18:28:25",
+  "reason": "block layout: shared return-0 block placed after the null test in the original, at the end in ours",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001412B1410+0x3c: Owner_1412B1410::Check is marked 0x1404a44e0 but the original uses 0x12953a354",
+  "best": true
+ }
+]

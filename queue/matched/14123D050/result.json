@@ -1,68 +1,80 @@
 {
  "status": "MATCHED",
  "va": "0x000000014123D050",
- "target": "sub_000000014123D050",
+ "target": "protobuf_AddDesc_14123D050",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, InternalRegisterGeneratedFile, Object1_14123D050::Object1_14123D050, Object1_14123D050::operator new, Object2_14123D050::Object2_14123D050, Object2_14123D050::operator new, ?6$0FA, ?6$0FC"
  ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x000000014123D050"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "60a17a0723d4311d7fe9dc7a1ce0a27a84b18515c5cdfc99def944a9ca24c6de",
+ "source_sha256": "06599e8febe696cab51409a69ab52a27a14aba2f6f061e97a104bf475138dc09",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 23:54:52",
+ "opt": null,
+ "time": "2026-12-21 22:19:53",
  "contributor": "claude",
- "chat": "2r-bulk1",
+ "chat": "2r-9zy1",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:44:10",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:33:46",
+ "verified": "2026-12-22 06:23:08",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "rename",
    "chat": null,
-   "verified": "2026-12-19T22:42:40Z",
+   "verified": "2026-12-22T20:44:01Z",
    "verifier": "claude",
    "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
+    "names"
    ],
    "replaced": "previous1.cpp"
   },
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-20T00:01:59Z",
+   "verified": "2026-12-23T01:08:04Z",
    "verifier": "claude",
    "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
+    "callees' signatures"
    ],
    "replaced": "previous2.cpp"
   },
   {
-   "contributor": "protogen",
+   "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-22T13:02:07Z",
+   "verified": "2026-12-23T06:12:54Z",
    "verifier": "claude",
    "what": [
-    "Blizzard's own generated source (Source/Proto)"
+    "one declaration per variable"
    ],
    "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:42:53Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous5.cpp"
   }
  ]
 }

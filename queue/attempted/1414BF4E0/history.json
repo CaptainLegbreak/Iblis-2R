@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:25:13",
+  "released": "2026-12-12 06:27:54",
+  "reason": "Not a target: runtime wrapper in the 0x141540000-0x1415AFFFF range (if a .data function pointer is set, tail jumps through the CFG dispatch slot, else tail jumps an unnamed import). Compiled C gives a call/branch shape, not two indirect tail jmps.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001414BF4E0: ours ends after 24 bytes, but the original continues (next byte 08)"
+ }
+]

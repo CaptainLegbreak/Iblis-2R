@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007FB10",
+ "target": "Callbacks_14007FB10::sub_000000014007FB10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Function_14007FDA0::Function_14007FDA0, Function_14007FDA0::Tag, Function_14007FDA0::Function_14007FDA0, Function_14007FDA0::operator=, Function_14007FDA0::Copy, Function_14007FDA0::Get, Function_14007FDA0::Reset, Function_14007FDA0::~Function_14007FDA0, Entry_14007FDA0::Entry_14007FDA0, Entry_14007FDA0::~Entry_14007FDA0, Entry_14007FDA0::Entry_14007FDA0, AllocateEntries, Array_14007FDA0::Reserve, Array_14007FDA0::Add"
+ ],
+ "functions_verified": [
+  "0x000000014007FB10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3f86aa97061d28bd3883511ed2521d64876fac72a617d38b885bf80bb434b7ce",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:12:32",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

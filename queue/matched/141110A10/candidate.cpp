@@ -1,50 +1,16 @@
-// Re-addressed by port/twin.py from a hand-written source; the bytes decide.
+// bgs::protocol::presence::v1::PresenceState::Clear, as protoc wrote it in presence_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// The inlined global allocator getter: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
-struct Object
-{
-    const void* pVtbl;
-    char aMembers[0x40];
-};
-struct Object_14110AAC0;
-void sub_000000014110AAC0(Object_14110AAC0* pObject);   // 0x000000014110AAC0
-
-// Scalar deleting destructor (compiler-made in the original): destroys the members, then frees the object when bit 0
-// of the flags is set.
 // 0x0000000141110A10
-Object* sub_0000000141110A10(Object* pObject, unsigned int nFlags)
-{
-    sub_000000014110AAC0((Object_14110AAC0*)&pObject->aMembers[0x0]);
-    if (nFlags & 1)
-    {
-        IAllocator* pAllocator = GetAllocator();
-        if (pObject)
-            pAllocator->Free(pObject);
-    }
-    return pObject;
+void bgs::protocol::presence::v1::PresenceState::Clear() {
+  if (has_entity_id()) {
+    if (entity_id_ != NULL) entity_id_->::bgs::protocol::EntityId::Clear();
+  }
+  field_operation_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

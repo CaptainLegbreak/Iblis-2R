@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:05:04",
+  "released": "2026-12-17 02:08:46",
+  "reason": "152explicit/158member/162separatemiss vs161B; actual predecessor086090 firstformalunused proven, but maskANDregister and End/iteratorfieldstore phases differ. Real aggregate boundary improved; no fakecallee body.",
+  "compiles": 3,
+  "distance": 1001,
+  "last_problem": "Table_140478500::sub_0000000140478500: ours is 162 bytes, the original is 161",
+  "best": true
+ }
+]

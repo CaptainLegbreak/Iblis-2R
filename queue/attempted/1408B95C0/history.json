@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lym7",
+  "contributor": "claude",
+  "claimed": "2026-12-12 23:09:36",
+  "released": "2026-12-12 23:14:53",
+  "reason": "relies on LTCG knowing the callee preserves rcx",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_00000001408B95C0: ours is 71 bytes, the original is 65",
+  "best": true
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 10:35:14",
+  "released": "2026-12-14 10:41:33",
+  "reason": "vector and its abs per lane: the original keeps the lanes in xmm2-5 across the static fabs helper and has a GS cookie; ours saves xmm6/xmm7 and has no cookie; 6 variants incl. static noinline callee",
+  "compiles": 7,
+  "distance": 1017,
+  "last_problem": "sub_0000000140EC48F0: ours is 123 bytes, the original is 140",
+  "best": true
+ },
+ {
+  "chat": "2r-cl08",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:14:35Z",
+  "released": "2026-12-21 05:17:13Z",
+  "reason": "with the verified fabs helper 0x1400AFBD0 in an anonymous namespace (noinline) the three later lane results stay in volatile xmm1/xmm2 across the calls as in the original, but MSVC still parks the input vector and the first result in callee-saved xmm6/xmm7 (saved and restored, 123 B), where the original keeps them in xmm4/xmm5 and instead carries a /GS cookie (sub rsp,48h, cookie at rsp+30h; 140 B). A float[4] initialiser for the results does not bring the cookie back.",
+  "compiles": 3,
+  "distance": 1017,
+  "last_problem": "sub_0000000140EC48F0: ours is 123 bytes, the original is 140"
+ }
+]

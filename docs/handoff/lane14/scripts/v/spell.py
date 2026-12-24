@@ -23,9 +23,9 @@ def info(va):
         if i.mnemonic=='mov' and i.op_str.startswith('rcx, r'): rg['rcx']=rg.get(i.op_str.split(', ')[1],0); cx=rg['rcx']
         if i.mnemonic in('call','jmp') and i.operands[0].type==X.X86_OP_IMM:
             t=i.operands[0].imm
-            if t==0x14156E2CC: g.append(cx)
-            if t==0x14156E12C: ax.append(cx)
-            if t==0x1406655A0: ob=cx
+            if t==0x1414DFC8C: g.append(cx)
+            if t==0x1414DFAEC: ax.append(cx)
+            if t==0x1405F5C60: ob=cx
     st=[]
     for i in G.md.disasm(s,va):
         if i.mnemonic=='mov' and i.operands[0].type==X.X86_OP_MEM and i.operands[0].mem.base==X.X86_REG_RIP: st.append(i.address+i.size+i.operands[0].mem.disp)
@@ -42,14 +42,14 @@ def make(v,mode='asg',src=None):
     pre=pre.replace('#include <intrin.h>\n','').replace('extern "C" void _ReadWriteBarrier();\n','')
     if 'struct Property_' not in pre: pre+=re.search(r'(?:// A property a[^\n]*\n)?struct PropertySize_.*?\n\};\nstruct Property_.*?\n\};\n',t,re.S)[0]
     pre=pre.replace('#pragma intrinsic(_ReadWriteBarrier)\n','')
-    pre=pre.replace('long long sub_0000000140665A70(const void* pName);','void* sub_0000000140665A70(const char* szName);')
+    pre=pre.replace('long long sub_00000001405F6130(const void* pName);','void* sub_00000001405F6130(const char* szName);')
     pre=re.sub(r'\n    ~(?!EnumType_)\w+\(\)\n    \{\n.*?\n    \}','',pre,flags=re.S)
-    args=re.sub(r'(?<!\w)sub_0000000140665A70\(','(long long)sub_0000000140665A70(',args)
+    args=re.sub(r'(?<!\w)sub_00000001405F6130\(','(long long)sub_00000001405F6130(',args)
     m1=args
     ext=''
     ext+='#include <new>\n' if '<new>' not in pre else ''
     d='''extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
+extern "C" void _Init_thread_header(int* pGuard);   // 0x00000001414DFC8C
 
 // non-original: the guards of two function-local statics, the table and the type, spelled out as the compiler writes them.
 // The plain statics were tried and aren't equal: the compiler puts the table's leading constant rows in the image data, where
@@ -60,11 +60,11 @@ extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
 // address and is matched as a function of its own.
 namespace crt
 {
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+void _Init_thread_footer(int* pGuard);   // 0x00000001414DFC2C
 }
-extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
+extern "C" int atexit(void (*pfn)());   // 0x00000001414DFAEC
 '''
-    arr=cls.startswith('EnumType') or v in ('1404E4190',); os_='// The type object, under the name its recorded destructor gives it.\nstruct Object_1406657F0\n{\n    void sub_00000001406657F0();   // 0x00000001406657F0\n};\n' if arr else ''; od=f'Object_1406657F0 {h(ob)}' if arr else f'void* {h(ob)}'; oa='&'+h(ob)
+    arr=cls.startswith('EnumType') or v in ('140497A60',); os_='// The type object, under the name its recorded destructor gives it.\nstruct Object_1405F5EB0\n{\n    void sub_00000001405F5EB0();   // 0x00000001405F5EB0\n};\n' if arr else ''; od=f'Object_1405F5EB0 {h(ob)}' if arr else f'void* {h(ob)}'; oa='&'+h(ob)
     d=d.replace('DTOR',', '.join(f'0x{a:016X}' for a in ax))
     d+=''.join(f'void sub_{a:016X}();   // 0x{a:016X}\n' for a in ax)
     d+=f'\n// The name in the first row is a constant in the image data (blank in our copy, so not known); the rest is stored on the\n// first call, so the table is filled row by row here. The compiler starts an array this large at a multiple of 16.\ntypedef __declspec(align(16)) {PT} AlignedProperty;\nextern AlignedProperty {h(tab)}[];   // 0x{tab:016X}\n{os_}extern {od};   // 0x{ob:016X}\n'+''.join(f'extern int {h(a)};   // 0x{a:016X}\n' for a in g)
@@ -73,7 +73,7 @@ extern "C" int atexit(void (*pfn)());   // 0x000000014156E12C
     seen=False
     R2=[[re.sub(r'RuntimeKind\((\w+), .*\)',r'\1',x) for x in r] for r in rows]
     if mode=='aggall':
-        b=f'{ind}new ({h(tab)}) Property_1401F0850[{len(rows)}]{{\n'+''.join(f'{ind}    {{ {", ".join(r)} }},\n' for r in R2)+f'{ind}}};\n'; rows=[]
+        b=f'{ind}new ({h(tab)}) Property_1401AE120[{len(rows)}]{{\n'+''.join(f'{ind}    {{ {", ".join(r)} }},\n' for r in R2)+f'{ind}}};\n'; rows=[]
     for k,r in enumerate(rows):
         r=[re.sub(r'RuntimeKind\((\w+), .*\)',r'\1',x) for x in r]
         sz=split(r[4][1:-1]) or ['0','0','0']

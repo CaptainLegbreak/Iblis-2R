@@ -1,34 +1,18 @@
-// bgs::protocol::session::v1::GameSessionInfo::~GameSessionInfo, as protoc wrote it in session_types.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "bgs/low/pb/client/session_types.pb.h"
-#include "google/protobuf/generated_ltcg.h"
+// The virtual copy of a one-pointer callable: base vtable, captured value, derived vtable.
+extern void* g_000000014162B7F8[];   // 0x000000014162B7F8
+extern void* g_000000014170A640[];   // 0x000000014170A640
 
-namespace bgs {
-namespace protocol {
-namespace session {
-namespace v1 {
-// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
-static GameSessionInfo* GameSessionInfo_default_instance_;   // 0x0000000141E10450
-}  // namespace v1
-}  // namespace session
-}  // namespace protocol
-}  // namespace bgs
+struct Callable
+{
+    void** pVtbl;
+    void* pCapture;
+};
 
-IBLIS_SHDTOR void bgs::protocol::session::v1::GameSessionInfo::SharedDtor() {
-  if (this != GameSessionInfo_default_instance_) {
-    delete location_;
-    delete igr_id_;
-  }
+// 0x00000001412A27C0
+Callable* sub_00000001412A27C0(const Callable* pThis, Callable* pWhere)
+{
+    pWhere->pVtbl = g_000000014162B7F8;
+    pWhere->pCapture = pThis->pCapture;
+    pWhere->pVtbl = g_000000014170A640;
+    return pWhere;
 }
-
-IBLIS_DTOR bgs::protocol::session::v1::GameSessionInfo::~GameSessionInfo() {
-  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.GameSessionInfo)
-  SharedDtor();
-}
-
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-bgs::protocol::session::v1::GameSessionInfo::GameSessionInfo() {}
-
-// 0x00000001412A27C0 thunk vdtor:bgs::protocol::session::v1::GameSessionInfo

@@ -1,0 +1,63 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402416D0",
+ "target": "sub_00000001402416D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new[], Init, GetInventoryRecordId, GetNextItem, IsPlayer"
+ ],
+ "functions_verified": [
+  "0x000000014023E110",
+  "0x00000001402416D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1a0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b3b4f962485b96a295534f3ffa70dbd43f3c369a9dc1fba4398dcd6826608278",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:10:46",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:25:15",
+ "reworks": [
+  {
+   "contributor": "claude-lane10",
+   "chat": "2r-l10m",
+   "verified": "2026-12-22 12:54:11",
+   "verifier": "claude",
+   "cl": "19.28.29924",
+   "functions_verified": [
+    "0x000000014023E110",
+    "0x00000001402416D0"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-23T10:01:22Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

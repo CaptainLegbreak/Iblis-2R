@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 21:10:37",
+  "released": "2026-12-16 21:14:19",
+  "reason": "154/157B allocation-span/virtual-ABI scheduling. Six direct/aggregate-return/cached-span/staged-copy/32vs64-bit offset probes; need actual allocation span/accessor context. Ordinary32-bit callback source retained,64-bit diagnostic rejected.",
+  "compiles": 6,
+  "distance": 72,
+  "last_problem": "sub_00000001409169A0: ours is 154 bytes, the original is 157",
+  "best": true
+ }
+]

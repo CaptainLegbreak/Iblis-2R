@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408B9100",
+ "target": "Record_1408B9100::Record_1408B9100",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Slot_1408B9100::Slot_1408B9100, Transform_1408B9100::Transform_1408B9100"
+ ],
+ "functions_verified": [
+  "0x00000001408B9100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "96499794a5f621eaf73210a798d70b4c007ca0851b30f34c283ddeada49e1a3d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:03:28",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:35"
+}

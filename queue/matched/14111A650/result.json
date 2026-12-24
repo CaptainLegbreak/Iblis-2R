@@ -7,27 +7,26 @@
   "0x000000014111A650"
  ],
  "restored": [],
- "ltcg": [],
  "imports": {},
- "source_sha256": "2245c9807b1f34f5a7a60ebf14bf0db617cdcd8d406b16d02c49ae20cd50ef8c",
+ "source_sha256": "aa6ddc3a5321f4388d960e4542b4327e0ddd375cb9c6de3fc0d27ca3a86c89a7",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 08:21:59",
- "contributor": "claude-cloud",
- "chat": "2r-38pl",
+ "time": "2026-12-11 15:38:42",
+ "contributor": "claude",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-fr7q",
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:05:56",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:39"
+ "verified": "2026-12-11 18:41:26",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:01Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

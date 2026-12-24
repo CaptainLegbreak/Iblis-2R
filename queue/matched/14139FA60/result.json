@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014139FA60",
+ "target": "Object_14139FA60::Object_14139FA60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14139FA60::String_14139FA60, Base_14139FA60::Base_14139FA60"
+ ],
+ "functions_verified": [
+  "0x000000014139FA60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6f64e81813ebd4fe7e7c80b0da83de399709c0e29c4ebc04280ffa976c6b1fce",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 20:42:15",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:34:35",
+   "released": "2026-12-13 07:39:40",
+   "reason": "the cleared fields are stored around the shared empty-string load in another order here",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014139FA60+0x42: g_0000000141CFBD30 is marked 0x141cfbd30 but the original uses 0x171be721e"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

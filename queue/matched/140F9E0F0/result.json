@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F9E0F0",
+ "target": "sub_0000000140F9E0F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Table_140F9E0F0::Find"
+ ],
+ "functions_verified": [
+  "0x0000000140F9E0F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1f7c8fbfdf0b45e5d606f0cc84a31cc31316f494eeaaaf755c7bb3beb49ccc89",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 18:27:56",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 06:46:40",
+   "released": "2026-12-14 06:51:20",
+   "reason": "register choice: value in edx forces a table save to r10",
+   "compiles": 3,
+   "distance": 1006,
+   "last_problem": "sub_0000000140F9E0F0: ours is 133 bytes, the original is 127",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:44:51"
+}

@@ -1,2 +1,0 @@
-Actual full Codex a2q1.cpp636 ACT2Q1_Callback03_ChangedLevel; old40/state2/flags0and1 and updatedcallback match complete primary source. Fresh full private matchedQuickRemove108B exposes real R10 preservation and firstfresh main179B EQUAL. True two-formal callback retained with genericpointer adapter; no unused formal invention.
-Normal stock exact-pin tools, actual source roles and assertions unchanged. No protected/network/downstream body work, flags, padding, qualifiers, fakeuses, check/image/settings changes or productionverify. Complete source/receipts preserved.

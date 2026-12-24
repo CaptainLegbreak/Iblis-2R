@@ -3,12 +3,12 @@
 queue/attempted/<VA>/: your best distance and last problem, your reason, your NOTES.md, and your closest source
 (best.cpp) if it is closer than anyone's before. The function goes back to the pool; you will not be handed it again.
 
-  release.py 0x14027EBF0 "the original keeps pUnit in rbx across the call; tried a local, reordering the cases"
+  release.py 0x140237CA0 "the original keeps pUnit in rbx across the call; tried a local, reordering the cases"
   release.py --batch work/releases.txt                several in one commit and one push: a line per function, its VA and
-                                                     then its own reason; "0x14027EBF0 untried: wrong batch" gives that
+                                                     then its own reason; "0x140237CA0 untried: wrong batch" gives that
                                                      one back without an attempt. "-" reads the lines from stdin
   release.py --chat 2r-3f2a --all "batch done"        every function the chat still holds (each needs an attempt)
-  release.py 0x14027EBF0 --untried "wrong batch"      give it back without attempting (not recorded as an attempt;
+  release.py 0x140237CA0 --untried "wrong batch"      give it back without attempting (not recorded as an attempt;
                                                      this chat is not handed it again)
 
 A reason should say what differs, where, and what you tried: it is the next agent's starting point. Write longer

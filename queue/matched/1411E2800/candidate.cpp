@@ -1,74 +1,11 @@
-// bgs::protocol::channel::v2::GetChannelRequest::ByteSize, as protoc wrote it in channel_service.pb.cc
+// bgs::protocol::config::RPCMethodConfig::~RPCMethodConfig, as protoc wrote it in rpc_config.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
 // The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_MSG_SIZE __forceinline
-#define IBLIS_MSG_TOARRAY __forceinline
-#define IBLIS_MSG_READ __forceinline
-#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#define IBLIS_DTOR __declspec(noinline)
+#include "bgs/low/pb/client/rpc_config.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace google {
-namespace protobuf {
-namespace internal {
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::config::RPCMethodConfig::RPCMethodConfig() {}
 
-template <>
-int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
-template <>
-int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(const ::bgs::protocol::channel::v2::ChannelId& value);   // 0x00000001411ADC60
-
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-// 0x00000001411E2800
-int bgs::protocol::channel::v2::GetChannelRequest::ByteSize() const {
-  int total_size = 0;
-
-  if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // read once here, as the image does (LTCG); protoc has this->x() below
-    const GetChannelRequest* default_instance = default_instance_;
-    // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
-    if (has_agent_id()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          (agent_id_ != NULL ? *agent_id_ : *default_instance->agent_id_));
-    }
-
-    // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
-    if (has_channel_id()) {
-      total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          (channel_id_ != NULL ? *channel_id_ : *default_instance->channel_id_));
-    }
-
-    // optional bool fetch_attributes = 5;
-    if (has_fetch_attributes()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool fetch_members = 6;
-    if (has_fetch_members()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool fetch_invitations = 7;
-    if (has_fetch_invitations()) {
-      total_size += 1 + 1;
-    }
-
-    // optional bool fetch_roles = 8;
-    if (has_fetch_roles()) {
-      total_size += 1 + 1;
-    }
-
-  }
-  if (!unknown_fields().empty()) {
-    total_size +=
-      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
-        unknown_fields());
-  }
-  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
-  _cached_size_ = total_size;
-  GOOGLE_SAFE_CONCURRENT_WRITES_END();
-  return total_size;
-}
+// 0x00000001411E2800 thunk vdtor:bgs::protocol::config::RPCMethodConfig

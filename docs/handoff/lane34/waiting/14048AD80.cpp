@@ -83,16 +83,16 @@ struct D2DataTablesSlotStrc
     void* pUnused08;                        // 0x08
 };
 
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
-D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID);   // 0x00000001403772D0
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, unsigned int nUnitGUID);   // 0x000000014032BC80
 // iblis: differs the same object, seen through the types this unit names
-int sub_0000000140292180(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x0000000140292180
+int sub_000000014024B130(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nFlags);   // 0x000000014024B130
 // iblis: differs the same object, seen through the types this unit names
-void sub_000000014028FEF0(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove, int nLine);   // 0x000000014028FEF0
+void sub_0000000140248F70(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bRemove, int nLine);   // 0x0000000140248F70
 // iblis: differs the same object, seen through the types this unit names
-void sub_0000000140290290(D2UnitStrc* pUnit, int nId, unsigned int nValue);   // 0x0000000140290290
+void sub_0000000140249320(D2UnitStrc* pUnit, int nId, unsigned int nValue);   // 0x0000000140249320
 // iblis: differs the same object, seen through the types this unit names
-void sub_0000000140290350(D2UnitStrc* pUnit, int nId, unsigned int nValue);   // 0x0000000140290350
+void sub_00000001402493E0(D2UnitStrc* pUnit, int nId, unsigned int nValue);   // 0x00000001402493E0
 // iblis: differs the same object, seen through the types this unit names
 
 // The helpers defined inline have no call here: the link inlined them (bodies after Iblis-Codex).
@@ -163,7 +163,7 @@ inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBon
     int nLevel = pSkill->nSkillLevel;
     if (bBonus && pSkill->nOwnerGUID == -1)
     {
-        nLevel += sub_0000000140292180(pUnit, pSkill, 0);
+        nLevel += sub_000000014024B130(pUnit, pSkill, 0);
     }
     return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nDataSet));
 }
@@ -180,7 +180,7 @@ inline D2UnitStrc* AIGENERAL_GetMinionOwner(D2UnitStrc* pUnit)
     {
         return nullptr;
     }
-    return sub_00000001403772D0(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
+    return sub_000000014032BC80(pAiControl->pGame, pAiControl->dwOwnerTypeEx, pAiControl->dwOwnerGUIDEx);
 }
 
 // non-original: the unit comes in a one-member struct (the same register), which gives the original's register choice
@@ -212,8 +212,8 @@ void sub_000000014048AD80(void* pContext, UnitArg tUnit, D2SkillEventStrc* pEven
     if (!SKILLS_GetSkillById(tUnit.p, 0, -1))
     {
         // nothing reads the last argument and the link dropped it, whatever its value was
-        sub_000000014028FEF0(tUnit.p, 0, 1, 0, 0);
+        sub_0000000140248F70(tUnit.p, 0, 1, 0, 0);
     }
-    sub_0000000140290290(tUnit.p, 0, 0xFFFFFFFF);
-    sub_0000000140290350(tUnit.p, 0, 0xFFFFFFFF);
+    sub_0000000140249320(tUnit.p, 0, 0xFFFFFFFF);
+    sub_00000001402493E0(tUnit.p, 0, 0xFFFFFFFF);
 }

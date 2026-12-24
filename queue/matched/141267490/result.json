@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141267490",
+ "target": "sub_0000000141267490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): emit_mov, emit_lea_binary"
+ ],
+ "functions_verified": [
+  "0x0000000141267490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "68d7dc1f0da961e826296e625bb869d417d3762385b2c55d704adf31acfa87ee",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:43:25",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:40"
+}

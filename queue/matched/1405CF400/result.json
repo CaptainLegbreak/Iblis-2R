@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405CF400",
+ "target": "sub_00000001405CF400",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Name_1405CF400::Name_1405CF400, Info_1405CF400::Info_1405CF400"
+ ],
+ "functions_verified": [
+  "0x00000001405CF400"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "820586612e40c043071c9da1deb3c88f1cc1fbada6268ec64aad8afac8550fea",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:09:47",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 02:11:55"
+}

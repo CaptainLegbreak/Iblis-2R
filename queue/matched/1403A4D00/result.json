@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A4D00",
+ "target": "MISSMODE_SrvHit32_CairnStones",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Trigger, ClassId, Triggered"
+ ],
+ "functions_verified": [
+  "0x00000001403A4D00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e928579b95b53e0e489a7d1f1a90dddff8b48f76fd0acc5c5254de89de972a5a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 19:28:09",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:44:42",
+   "released": "2026-12-13 13:50:14",
+   "reason": "rsi/rdi swap only (pOwner vs third argument), same size",
+   "compiles": 8,
+   "distance": 17,
+   "last_problem": "sub_00000001403A4D00: 17 byte(s) differ, first at +0x11: ours f0 48 8b da 48 8b f9 48 / original f8 48 8b da 48 8b f1 48",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

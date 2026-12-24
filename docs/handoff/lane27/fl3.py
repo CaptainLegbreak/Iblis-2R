@@ -2,7 +2,7 @@
 W='/home/claude/iblis-2r/work/'
 import os
 def gen(va,N,ty='float',avg=True,weight=True,form=1,post=None):
-    A='1410335F0'
+    A='140FAF320'
     s=open('/home/claude/gen/flush2.cpp').read()
     s=s.replace('nGeneration','nType').replace("the curve's cached evaluator when it is of\n// the current generation, else a new one; zero when there is none or it fails)","the shape's cached evaluator when it is of\n// the right type, else its default one; zero when there is none or it fails)")
     s=s.replace('Curve_','Shape_').replace('pTheCurve','pTheShape').replace('pCurve','pShape')
@@ -32,19 +32,19 @@ def gen(va,N,ty='float',avg=True,weight=True,form=1,post=None):
     s=s.replace('Evaluator_'+A,'Entry')
     return s.replace(A,va)
 CONV=True
-CO='''        Vec_1410335F0 t;
+CO='''        Vec_140FAF320 t;
         for (unsigned int j = 0; j < NN; ++j)
             t.aValues[j] = (int)((float)aValues[j] * f);
 '''
 CN='''        float aScaled[NN];
         for (unsigned int j = 0; j < NN; ++j)
             aScaled[j] = (float)aValues[j] * f;
-        Vec_1410335F0 t;
+        Vec_140FAF320 t;
         for (unsigned int j = 0; j < NN; ++j)
             t.aValues[j] = (int)aScaled[j];
 '''
 def ops(s,N,ty):
-    A='1410335F0'
+    A='140FAF320'
     m='(int)((float)aValues[j] * f)' if ty=='int' else 'aValues[j] * f'
     s=s.replace(f'    {ty} aValues[{N}];',f'''    {ty} aValues[{N}];
 
@@ -65,7 +65,7 @@ def ops(s,N,ty):
         s=s.replace(CO.replace('NN',str(N)),CN.replace('NN',str(N)))
     i=s.index('            for (unsigned int j = 0; j < '+str(N)+'; ++j)\n                tTheSum'); j=s.index('            fTheWeight') if '            fTheWeight' in s else s.index('            ++pValue')
     return s[:i]+'            tTheSum += *pValue * f;\n'+s[j:]
-J=[('141033770',1,{}),('1410335F0',2,{}),('141033420',3,{}),('1410226A0',3,dict(avg=False,weight=False)),('141032F50',2,dict(ty='int')),('141032D90',3,dict(ty='int')),('141033100',1,dict(ty='int',form=1)),('141032BD0',4,dict(ty='int')),('141033270',4,{})]
+J=[('140FAF4A0',1,{}),('140FAF320',2,{}),('140FAF150',3,{}),('140F9E3D0',3,dict(avg=False,weight=False)),('140FAEC80',2,dict(ty='int')),('140FAEAC0',3,dict(ty='int')),('140FAEE30',1,dict(ty='int',form=1)),('140FAE900',4,dict(ty='int')),('140FAEFA0',4,{})]
 if __name__=='__main__':
     for va,N,k in J:
         os.makedirs(W+va,exist_ok=True); open(W+va+'/fl.cpp','w').write(gen(va,N,**k)); print(va)

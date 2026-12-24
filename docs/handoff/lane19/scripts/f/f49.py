@@ -16,7 +16,7 @@ WISP='''struct D2UnitFindArgStrc
     long long n30, n38, n40, n48, n50;      // 0x30
 };
 struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 struct HeapAllocator
 {
     virtual void Slot0();
@@ -33,7 +33,7 @@ struct D2UnitArrayStrc
 @AC@    ~D2UnitArrayStrc()
     {
         if (nCapacity >= 0)
-            reinterpret_cast<HeapAllocator*>(sub_0000000140BB4BD0())->Free(pData);
+            reinterpret_cast<HeapAllocator*>(sub_0000000140B3AC60())->Free(pData);
     }
     D2UnitStrc** begin() { return pData; }
     D2UnitStrc** end() { return pData + nCount; }
@@ -49,17 +49,17 @@ struct D2UnitFindDataStrc
     int nY;                                 // 0x38
     int nSize;                              // 0x3C
 @FD@};
-void sub_00000001402DFEC0(unsigned char nVersion, D2UnitFindDataStrc* pFindData);   // 0x00000001402DFEC0
+void sub_0000000140295F50(unsigned char nVersion, D2UnitFindDataStrc* pFindData);   // 0x0000000140295F50
 // iblis: differs the queued search under the type name this unit uses
-int sub_000000014049BAE0(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArg);   // 0x000000014049BAE0
+int sub_00000001404501E0(D2UnitStrc* pUnit, D2UnitFindArgStrc* pArg);   // 0x00000001404501E0
 struct StatList;
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x0000000140253420
-int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x0000000140254220
-void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x0000000140253E30
-int sub_000000014042CEE0(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x000000014042CEE0
-void sub_000000014042D560(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY);   // 0x000000014042D560
-int sub_0000000140413030(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413030
-unsigned int sub_0000000140413400(D2UnitStrc* pUnit, int nX, int nY);   // 0x0000000140413400
+D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+int STATLIST_SetStatValue(unsigned char nVersion, StatList* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
+void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
+int sub_00000001403D5110(D2GameStrc* pGame, D2UnitStrc* pUnit, unsigned char nMaxDistance);   // 0x00000001403D5110
+void sub_00000001403D5790(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403D5790
+int sub_00000001403BAC50(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BAC50
+unsigned int sub_00000001403BB020(D2UnitStrc* pUnit, int nX, int nY);   // 0x00000001403BB020
 @IS@ void AIGENERAL_SetAiControlParam(D2UnitStrc* pUnit, int nParam, int nValue)
 {
 @SP@}
@@ -83,7 +83,7 @@ inline int SUNIT_IsDead(D2UnitStrc* pUnit)
     return (pUnit->secondaryFlags & 0x4000000) != 0;
 }
 '''
-if W and W[0]=='14049BB90':
+if W and W[0]=='140450290':
     Q['statlist']='''struct D2StatListStrc
 {
     char unk0x00[0x1C];
@@ -106,8 +106,8 @@ def _find(n,p): return '''            if (tFind.tUnits.nCount == %d)
                 IDLE(337 - pGame->frame %% 337);
                 return;
             }
-'''.replace('IDLE_(','sub_000000014042C5B0(pGame, ')%(n,p)
-F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure around the player and shoots from it; alone it fades, strikes, shoots and drifts.',['CTAMKN','CTAKMN','CTAMNK','CTANMK'],'''
+'''.replace('IDLE_(','sub_00000001403D47E0(pGame, ')%(n,p)
+F('140450290','AITHINK_Fn025_Willowisp: joins others of its kind to a figure around the player and shoots from it; alone it fades, strikes, shoots and drifts.',['CTAMKN','CTAKMN','CTAMNK','CTANMK'],'''
     int nApproachOffsets[7][4][2] =
     {
         { { -10, -3 }, { 1, -5 }, { 6, 0 }, { 4, 10 } },
@@ -130,7 +130,7 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
     };
     int nCircleApproachOffsets[5][2] = { { -5, -5 }, { 3, -5 }, { 6, 3 }, { 3, 6 }, { -5, 3 } };
     int nCircleCastOffsets[5][2] = { { 6, 3 }, { 3, 6 }, { -5, 3 }, { -5, -5 }, { 3, -5 } };
-    if (pTarget && pGame->frame > pAiControl->dwAiParam[2] && sub_0000000140413030(pUnit, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)) < 1024 && pAiControl->dwAiParam[0] < 4 && @RK@ <= nDifficulty + 2)
+    if (pTarget && pGame->frame > pAiControl->dwAiParam[2] && sub_00000001403BAC50(pUnit, CLIENTS_GetUnitX(pTarget), CLIENTS_GetUnitY(pTarget)) < 1024 && pAiControl->dwAiParam[0] < 4 && @RK@ <= nDifficulty + 2)
         pAiControl->dwAiParam[0] = 4;
     if (pAiControl->dwAiParam[0] == 4)
     {
@@ -144,13 +144,13 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
         tFindArg.nSize = 32;
         @FI2@
         tFind.pRoom = pRoom;
-        tFind.pfnCallback = sub_000000014049BAE0;
+        tFind.pfnCallback = sub_00000001404501E0;
         tFind.pArg = &tFindArg;
         tFind.n30 = 0;
         tFind.nX = nX;
         tFind.nY = nY;
         tFind.nSize = 32;
-        sub_00000001402DFEC0(pGame->nVersion, &tFind);
+        sub_0000000140295F50(pGame->nVersion, &tFind);
 '''+(_find(4,6)+_find(5,5)).replace('\n    ','\n').replace('            if (tFind','        if (tFind',1)+'''        pAiControl->dwAiParam[0] = 2;
         IDLE(8);
         return;
@@ -165,12 +165,12 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
         }
         const int nX = CLIENTS_GetUnitX(pTarget) + nApproachOffsets[pAiControl->dwAiParam[0] - 6][pAiControl->dwAiParam[2] - 1][0];
         const int nY = CLIENTS_GetUnitY(pTarget) + nApproachOffsets[pAiControl->dwAiParam[0] - 6][pAiControl->dwAiParam[2] - 1][1];
-        if (sub_0000000140413400(pUnit, nX, nY) > 3)
+        if (sub_00000001403BB020(pUnit, nX, nY) > 3)
         {
             if (@CG@ < 34)
-                sub_000000014042CEE0(pGame, pUnit, 4);
+                sub_00000001403D5110(pGame, pUnit, 4);
             else
-                sub_000000014042D560(pGame, pUnit, nX, nY);
+                sub_00000001403D5790(pGame, pUnit, nX, nY);
             return;
         }
         if (pGame->frame % 67)
@@ -224,12 +224,12 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
         }
         const int nX = CLIENTS_GetUnitX(pTarget) + nCircleApproachOffsets[pAiControl->dwAiParam[2] - 1][0];
         const int nY = CLIENTS_GetUnitY(pTarget) + nCircleApproachOffsets[pAiControl->dwAiParam[2] - 1][1];
-        if (sub_0000000140413400(pUnit, nX, nY) > 3)
+        if (sub_00000001403BB020(pUnit, nX, nY) > 3)
         {
             if (@CHF@ < 34)
-                sub_000000014042CEE0(pGame, pUnit, 4);
+                sub_00000001403D5110(pGame, pUnit, 4);
             else
-                sub_000000014042D560(pGame, pUnit, nX, nY);
+                sub_00000001403D5790(pGame, pUnit, nX, nY);
             return;
         }
         if (pGame->frame % 67)
@@ -281,7 +281,7 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
             return;
         }
         pAiControl->dwAiParam[0] = 1;
-        sub_000000014042CEE0(pGame, pUnit, 6);
+        sub_00000001403D5110(pGame, pUnit, 6);
         return;
     }
     if (!bCombat && (pAiControl->dwAiParam[0] == 2 || @CC@ < PARAM(0)))
@@ -304,7 +304,7 @@ F('14049BB90','AITHINK_Fn025_Willowisp: joins others of its kind to a figure aro
         return;
     }
     pAiControl->dwAiParam[0] = 1;
-    sub_000000014042CEE0(pGame, pUnit, 4);
+    sub_00000001403D5110(pGame, pUnit, 4);
     pAiControl->dwAiParam[1] = 3;
 ''',okx=lambda c:c['UT']==c['UD'],extra=WISP,axes=dict(CG=['AI_RollPercentage(pUnit)','(int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100)','(int)(AI_RollSeed(&pUnit->pSeed) % 100)'],CE=['AI_RollPercentage(pUnit)','(int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100)','(int)(AI_RollSeed(&pUnit->pSeed) % 100)'],CC=['AI_RollPercentage(pUnit)','(int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 100)','(int)(AI_RollSeed(&pUnit->pSeed) % 100)'],UT=['pTarget->dwUnitType','nUnitType'],UD=['','        const int nUnitType = pTarget->dwUnitType;\n'],IS=['inline','__forceinline'],RK=['(int)SEED_RollLimitedRandomNumber(&pUnit->pSeed, 1000)','(int)(AI_RollSeed(&pUnit->pSeed) % 1000)'],
  AC=['    D2UnitArrayStrc() {}\n','    D2UnitArrayStrc() : pData(nullptr), nCount(0) {}\n','    D2UnitArrayStrc() : pData(nullptr), nCount(0), nCapacity(0) {}\n'],FI2=['D2UnitFindDataStrc tFind;','D2UnitFindDataStrc tFind = {};','D2UnitFindDataStrc tFind{};'],FD=['','    D2UnitFindDataStrc()\n    {\n        tUnits.nCapacity = 0;\n        pRoom = nullptr;\n        pfnCallback = nullptr;\n        pArg = nullptr;\n        n30 = 0;\n        nX = 0;\n        nY = 0;\n        nSize = 0;\n        tUnits.pData = nullptr;\n        tUnits.nCount = 0;\n    }\n','    D2UnitFindDataStrc() : pRoom(nullptr), pfnCallback(nullptr), pArg(nullptr), n30(0), nX(0), nY(0), nSize(0) {}\n'],

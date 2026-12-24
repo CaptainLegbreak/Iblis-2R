@@ -3,7 +3,7 @@ import itertools,re
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='1410EBC90'; s=open(f'{W}{v}/b1.cpp').read()
+v='1410679C0'; s=open(f'{W}{v}/b1.cpp').read()
 G=f'''    {{
         Lock_{v} tGuard(tLock);
         pTables->tFirst.Clear();
@@ -19,14 +19,14 @@ i=s.index('            for (unsigned long long i = 0;'); j=s.index('        nSiz
 LS={'0':LOOP,
 '1':LOOP.replace('Node* pNode = ppBuckets[i];\n                while (pNode)\n                {','for (Node* pNode = ppBuckets[i]; pNode;)\n                {'),
 '2':LOOP.replace('Node* pNode = ppBuckets[i];\n                while (pNode)\n','Node* pNext;\n                for (Node* pNode = ppBuckets[i]; pNode; pNode = pNext)\n').replace('Node* pNext = pNode->pNext;','pNext = pNode->pNext;').replace('                    pNode = pNext;\n',''),
-'3':LOOP.replace('pNode->~Node();\n                    sub_0000000140BB4BD0()->Free(pNode);','Release(pNode);')}
+'3':LOOP.replace('pNode->~Node();\n                    sub_0000000140B3AC60()->Free(pNode);','Release(pNode);')}
 n=0;M=[]
 for (a,g),(b,l),cu in itertools.product(BD.items(),LS.items(),(0,1)):
     t=rep(rep(s,G,g),LOOP,l)
     if b=='3': t=t.replace('    __forceinline void Clear()','''    static __forceinline void Release(Node* pNode)
     {
         pNode->~Node();
-        sub_0000000140BB4BD0()->Free(pNode);
+        sub_0000000140B3AC60()->Free(pNode);
     }
     __forceinline void Clear()''',1)
     if cu:

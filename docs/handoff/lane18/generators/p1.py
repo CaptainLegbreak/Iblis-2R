@@ -1,14 +1,14 @@
 from atom import w
 import itertools
-v='1402352A0'
+v='1401F0550'
 UP="inline bool IsUpper(unsigned int c) { return c >= 'A' && c <= 'Z'; }\ninline int Lower(int c) { return IsUpper(c) ? c + 0x20 : c; }\n"
 UP2="inline bool IsUpper(int c) { return !(c < 'A' || c > 'Z'); }\ninline unsigned char Lower(int c) { return (unsigned char)(IsUpper(c) ? c + 0x20 : c); }\n"
 H='''#include <string.h>
-int sub_000000014013E1B0(const char* szSource, int nUnknown, char* szDest, int nDestSize, void* pUnknown, int nFlags);   // 0x000000014013E1B0
-int sub_00000001407D7D80(unsigned long long nKey, void* pArg);   // 0x00000001407D7D80
-int sub_00000001407D7CE0(unsigned long long nKey, void* pArg);   // 0x00000001407D7CE0
-void sub_0000000140235860(int nError, const char* szCommand);   // 0x0000000140235860
-struct Text_1402352A0
+int sub_0000000140118D70(const char* szSource, int nUnknown, char* szDest, int nDestSize, void* pUnknown, int nFlags);   // 0x0000000140118D70
+int sub_0000000140766C60(unsigned long long nKey, void* pArg);   // 0x0000000140766C60
+int sub_0000000140766BC0(unsigned long long nKey, void* pArg);   // 0x0000000140766BC0
+void sub_00000001401F0B10(int nError, const char* szCommand);   // 0x00000001401F0B10
+struct Text_1401F0550
 {
     const char* szText;                     // 0x00
 };
@@ -48,22 +48,22 @@ for u,sp,b,fi in itertools.product((UP,UP2),range(3),range(2),('inline','__force
     s=H+u+SP[sp]+CM%fi+f'''
 // Runs a chat line as a command: one that starts with a slash, or any line when the help is asked for. Says whether
 // the line was a command.
-// 0x00000001402352A0
-bool sub_00000001402352A0(unsigned long long* pKey, const Text_1402352A0* pLine, bool bHelp)
+// 0x00000001401F0550
+bool sub_00000001401F0550(unsigned long long* pKey, const Text_1401F0550* pLine, bool bHelp)
 {{
     char szLine[0x401] = {{}};
     if (pLine)
-        sub_000000014013E1B0(pLine->szText, 0, szLine, sizeof(szLine), nullptr, 13);
+        sub_0000000140118D70(pLine->szText, 0, szLine, sizeof(szLine), nullptr, 13);
     char* p = szLine;
 {BD[b]}        if (bHelp)
         {{
-            if (const int nError = sub_00000001407D7D80(*pKey, p))
-                sub_0000000140235860(nError, "ExecuteCommandHelp");
+            if (const int nError = sub_0000000140766C60(*pKey, p))
+                sub_00000001401F0B10(nError, "ExecuteCommandHelp");
         }}
         else
         {{
-            if (const int nError = sub_00000001407D7CE0(*pKey, p))
-                sub_0000000140235860(nError, "ExecuteCommandText");
+            if (const int nError = sub_0000000140766BC0(*pKey, p))
+                sub_00000001401F0B10(nError, "ExecuteCommandText");
         }}
         return true;
     }}
@@ -71,7 +71,7 @@ bool sub_00000001402352A0(unsigned long long* pKey, const Text_1402352A0* pLine,
 }}
 '''
     w(v,f"a{int(u is UP2)}{sp}{b}{int(fi!='inline')}",s)
-v='1407D8AC0'
+v='1407679A0'
 ST=f'''struct IAllocator_415AEB00
 {{
     virtual void Slot0();
@@ -80,12 +80,12 @@ ST=f'''struct IAllocator_415AEB00
     virtual void Slot3();
     virtual void Free(void* pMemory);
 }};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-struct Param2_140069E00 {{ unsigned long long value; }};
-String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nLength);   // 0x0000000140069E00
-int sub_0000000140BC5FB0(const char* szFirst, const char* szSecond);   // 0x0000000140BC5FB0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+struct Param2_1400648B0 {{ unsigned long long value; }};
+String_1400357E0* sub_00000001400648B0(String_1400357E0* pString, const char* pText, Param2_1400648B0 nLength);   // 0x00000001400648B0
+int sub_0000000140B4BC10(const char* szFirst, const char* szSecond);   // 0x0000000140B4BC10
 
 // A string with a 16-character buffer of its own; the capacity's top bit marks that the buffer is in use.
 struct String_{v}
@@ -96,18 +96,18 @@ struct String_{v}
     unsigned long long bLocal : 1;
     char aBuffer[16];                       // 0x18
 
-    String_{v}(const char* pText, unsigned long long nLength) {{ sub_000000014005CDA0((String_140035890*)this, pText, nLength); }}
+    String_{v}(const char* pText, unsigned long long nLength) {{ sub_000000014005CDB0((String_1400357E0*)this, pText, nLength); }}
     ~String_{v}()
     {{
         if (!bLocal)
         {{
             void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
+            sub_0000000140B3AC60()->Free(pMemory);
         }}
     }}
     String_{v}& operator=(const String_{v}& tOther)
     {{
-        sub_0000000140069E00((String_140035890*)this, tOther.pData, {{ tOther.nSize }});
+        sub_00000001400648B0((String_1400357E0*)this, tOther.pData, {{ tOther.nSize }});
         return *this;
     }}
 }};
@@ -177,8 +177,8 @@ LP=['''            unsigned long long nAlias = 0;
 for u,c,l in itertools.product((UP,UP2),range(2),range(2)):
     w(v,f"a{int(u is UP2)}{c}{l}",ST+u+CE[c]+f'''
 // Finds a command by its name or one of its other names.
-// 0x00000001407D8AC0
-Command_{v}* sub_00000001407D8AC0(const Commands_{v}* pThis, const char* szName)
+// 0x00000001407679A0
+Command_{v}* sub_00000001407679A0(const Commands_{v}* pThis, const char* szName)
 {{
     if (!szName)
         return nullptr;
@@ -187,7 +187,7 @@ Command_{v}* sub_00000001407D8AC0(const Commands_{v}* pThis, const char* szName)
         const Command_{v}* pCommand = pThis->ppCommands[i];
         if (pCommand)
         {{
-            bool bFound = sub_0000000140BC5FB0(szName, pCommand->szName) == 0;
+            bool bFound = sub_0000000140B4BC10(szName, pCommand->szName) == 0;
             const unsigned long long nAliases = pCommand->nAliases;
             String_{v} tAlias("", 0);
 {LP[l]}            if (bFound)

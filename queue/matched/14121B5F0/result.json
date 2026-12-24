@@ -1,63 +1,46 @@
 {
  "status": "MATCHED",
  "va": "0x000000014121B5F0",
- "target": "Client_14121B5F0::sub_000000014121B5F0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): Reply_14121B5F0::Reply_14121B5F0, Reply_14121B5F0::~Reply_14121B5F0, Function_14121B5F0::Get, ByValue"
- ],
+ "target": "sub_000000014121B5F0",
+ "problems": [],
  "functions_verified": [
   "0x000000014121B5F0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "80b881b47577dc598bc63f24e562d1b41b3cf99cbaddd30b0584618709ed98a4",
+ "source_sha256": "5b45e3b832e521340dcdd97d698440cf5125266b11499aed9640ee8391ddd54a",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-23 05:19:19",
+ "std": "c++14",
+ "time": "2026-12-13 23:58:34",
  "contributor": "claude",
- "chat": "2r-l18v",
+ "chat": "2r-bulk1",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-s48u",
-   "contributor": "claude-cloud-l2",
-   "claimed": "2026-12-21 22:45:24Z",
-   "released": "2026-12-21 22:55:50Z",
-   "reason": "about 10 bytes: where the reply address is computed; the rest matches",
-   "compiles": 10,
-   "distance": 1003,
-   "last_problem": "Client_14121B5F0::Run+0x46: g_0000000141EBC5B8 is marked 0x141ebc5b8 but the original uses 0xcc69e65e",
-   "best": true
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-13 17:55:52",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-23 05:28:03",
+ "verified": "2026-12-15 23:33:46",
  "reworks": [
   {
    "contributor": "onetype",
    "chat": null,
-   "verified": "2026-12-23T06:12:54Z",
+   "verified": "2026-12-23T06:41:46Z",
    "verifier": "claude",
    "what": [
     "one declaration per variable"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "claude",
-   "chat": "2r-9zy1",
-   "verified": "2026-12-24T02:10:15Z",
-   "verifier": "claude",
-   "what": [
-    "prototype its callers use"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

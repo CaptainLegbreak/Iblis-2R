@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 05:38:49",
+  "released": "2026-12-17 05:54:32",
+  "reason": "Actual PlayerPets source, five-assert361 raw/326 normalized fails version-check hoisting; four-site314 tool-best not normalized exact; five bounded predicate/accessor probes",
+  "compiles": 5,
+  "distance": 1012,
+  "last_problem": "sub_0000000140318C20: ours is 314 bytes, the original is 326",
+  "best": true
+ }
+]

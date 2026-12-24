@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-uct3",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:50:59Z",
+  "released": "2026-12-21 22:53:58Z",
+  "reason": "string-key tree insert position: same flow, register assignment and save form differ",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001409ED6E0+0xdb: sub_00000001400A00B0 is marked 0x1400a00b0 but the original uses 0x1895c14fe"
+ }
+]

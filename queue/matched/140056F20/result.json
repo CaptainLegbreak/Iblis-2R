@@ -2,34 +2,21 @@
  "status": "MATCHED",
  "va": "0x0000000140056F20",
  "target": "sub_0000000140056F20",
- "problems": [
-  "bodies not compared (no marker and not used by the target): MakeSimdPair, MakeSimdPairConstants"
- ],
+ "problems": [],
  "functions_verified": [
   "0x0000000140056F20"
  ],
  "restored": [],
  "ltcg": [],
  "imports": {},
- "source_sha256": "3d59151742806fce3d3790ce20301a3bc0ca5773bdf84b0c75b856258fcbbbc0",
+ "source_sha256": "6776b35b037aac700f3d4b0d05cad72b8b454b331f2b7ebc444004afb4afd889",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 06:49:59",
+ "time": "2026-12-12 05:48:38",
  "contributor": "claude",
- "chat": "2r-whbo",
+ "chat": "2r-7a4c",
  "attempts": 1,
- "history": [
-  {
-   "chat": "2r-whbo",
-   "contributor": "claude",
-   "claimed": "2026-12-12 07:31:14",
-   "released": "2026-12-12 21:27:04",
-   "reason": "claim expired after 8 hours",
-   "compiles": 0,
-   "distance": null,
-   "last_problem": ""
-  }
- ],
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-13 08:31:38"
+ "verified": "2026-12-12 07:14:39"
 }

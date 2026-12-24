@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-12 07:22:03",
+  "released": "2026-12-12 07:26:29",
+  "reason": "original keeps a 0x38 frame and a real call (no tail call); ours tail-jumps with no frame. Body is sub_1403616A0((*p->ppPair)->first, ->second, *p->p10, p->p18), loads match. Something kept a 16-byte local or blocked the tail call",
+  "compiles": 2,
+  "distance": 1012,
+  "last_problem": "sub_000000014036C730: ours is 30 bytes, the original is 42",
+  "best": true
+ }
+]

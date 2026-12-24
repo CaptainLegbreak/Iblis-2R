@@ -1,0 +1,16 @@
+#include "D2Assert.h"
+struct RefCount_140236970;
+struct State_33C780{char pad0[0x1C];int state;char pad20[0xAE4];unsigned int flags;};
+struct Unit_140236970{unsigned int type;int pad4;int id;char padC[0x7C];State_33C780*state;void*pDefault;void*pObject;RefCount_140236970*pRep;char padA8[0x115];unsigned char version;};
+struct Unit;
+void*GetPlayerData(Unit*); // 0x0000000140236970
+struct D2DataTablesStrc{char pad0[0x298];int count;};
+struct D2DataTablesSlotStrc{D2DataTablesStrc*pDataTables;void*pUnused;};
+extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
+struct Relation_33C780{int id;int pad4;bool first,second;char padA[6];Relation_33C780*next;};
+struct Data_33C780{unsigned int tag;char pad4[0x44];int ownerId;char pad4C[0x1C];Relation_33C780*relations;};
+inline int Owner_33C780(const Data_33C780*p){if(!p)return -1;if(p->tag!=0x1020304)return -1;return p->ownerId;}
+
+// Non-original physical five-slot relation-query ABI: first slot is unused by native body; actor,target,mode,flag positions are directly observed. Typed unit/data prefix views follow native offsets, no new null guards.
+// 0x00000001402F1B50
+int sub_00000001402F1B50(void*,Unit_140236970*actor,Unit_140236970*target,int mode,bool flag){if(!target)return 1;switch(target->type){case 0:case 1:case 3:break;default:return 1;}auto version=target->version;D2_ASSERT(version>=1&&version<=3);if(g_aDataTables[version].pDataTables->count<=186)return 1;auto state=target->state;if(!state||state->state>=0||!(state->flags&0x4000000))return 1;auto data=(Data_33C780*)GetPlayerData(reinterpret_cast<Unit*>(target));int owner=Owner_33C780(data);int actorId=-1;if(actor)actorId=actor->id;if(owner!=actorId)return 1;int id=target->id;auto actorData=(Data_33C780*)GetPlayerData(reinterpret_cast<Unit*>(actor));auto relation=actorData->relations;while(relation&&relation->id!=id)relation=relation->next;if(flag&&relation->first)return 2;if(!relation->second)return 4;switch(mode){case 4:return 0;default:return 3;}}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 15:51:29",
+  "released": "2026-12-19 15:54:47",
+  "reason": "Complete primary Charge1320/native1313; frame58/native48 and Skill/path register roles. Five bounded source bodies, actual modern local fields/events retained; no opaque API omissions/private protected bodies.",
+  "compiles": 5,
+  "distance": 1042,
+  "last_problem": "sub_0000000140192AE0: ours is 1418 bytes, the original is 1313",
+  "best": true
+ }
+]

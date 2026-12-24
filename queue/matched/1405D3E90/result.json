@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405D3E90",
+ "target": "sub_00000001405D3E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Buffer_1405D3E90::~Buffer_1405D3E90, ResetBuffer_1405D3E90::~ResetBuffer_1405D3E90, Object_1405D3E90::~Object_1405D3E90, ??_GObject_1405D3E90@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001405D3E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0aa0881995cee04409b36ef0407f3bade4dee1ed0222caf49743902b50fe866a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 03:34:33",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:01",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

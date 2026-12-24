@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141164050",
+ "target": "sub_0000000141164050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_141164050::Object_141164050, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141164050"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f28208190e23a696ad72b4c061f5e036ff85544a4e1f5354d600856ab1a42239",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:23:39",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:19:42",
+   "reason": "Protobuf-style message New(): 0x30 from default allocator, vtable + zeroed fields. Every plain-struct spelling (init list, placement new incl. vcruntime noexcept, body stores) stores the vtable last: 112 vs 110 B. Needs the real polymorphic class (dtor twin family 141163FE0/141165190/141165C20, base vtable 14167F0C8).",
+   "compiles": 4,
+   "distance": 1002,
+   "last_problem": "sub_0000000141164050: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:40:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

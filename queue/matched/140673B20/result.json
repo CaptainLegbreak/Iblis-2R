@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140673B20",
+ "target": "sub_0000000140673B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, move, Arg4_140673B20::Arg4_140673B20, invoke, vtable_of, move, move, move, cast, cast, cast, cast, ?RPEAUArg1_140673B20, forward, forward, forward, forward, invoke, ?0AEAUResult_140673B20, forward, ?0UResult_140673B20, ?0UResult_140673B20, vtable_of"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x0000000140673B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "34369e01211bdbe15873f93e54aa2a37844c8ba1b0ccc0355064e89d1e18ae00",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-21 17:50:17",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 01:53:54"
+}

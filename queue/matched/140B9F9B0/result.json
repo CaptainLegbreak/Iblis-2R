@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B9F9B0",
+ "target": "sub_0000000140B9F9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DestroyEntries_140B9F9B0"
+ ],
+ "functions_verified": [
+  "0x0000000140B9F9B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "da9c0b5dd0f6393e4634f0b68a189995155ae018d8adabb20b097d332c5014b8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:33:16",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:35:31"
+}

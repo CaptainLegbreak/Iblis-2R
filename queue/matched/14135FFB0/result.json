@@ -1,34 +1,61 @@
 {
  "status": "MATCHED",
  "va": "0x000000014135FFB0",
- "target": "thunk:adjustor:CD_14135FFB0::sub_000000014135F560",
- "problems": [],
+ "target": "sub_000000014135FFB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_14135FFB0::LiteString_14135FFB0, Message_14135FFB0::Message_14135FFB0, Message_14135FFB0::SharedCtor, operator new, RefCountObj_14135FFB0::RefCountObj_14135FFB0"
+ ],
  "functions_verified": [
   "0x000000014135FFB0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "e8e1f7597fa30cd75b09ddcdd5f1829db92807ef9b44bd14391d517214f6cd6a",
+ "source_sha256": "938fb956e4b7cb2e90a926420e35160f1da088d849f82bdba6d85df0b13c6bbf",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 04:26:46",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb26",
+ "opt": null,
+ "time": "2026-12-21 19:46:40",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
  "attempts": 1,
  "history": [
   {
    "chat": "2r-8hy5",
    "contributor": "claude",
-   "claimed": "2026-12-12 05:16:32",
-   "released": "2026-12-12 05:17:16",
-   "reason": "adjustor thunk (this-adjust then jmp to the override): compiler-made, no source definition",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "sub_000000014135FFB0: ours ends after 3 bytes, but the original continues (next byte 08)"
+   "claimed": "2026-12-21 02:53:59Z",
+   "released": "2026-12-21 02:56:11Z",
+   "reason": "make-shared family (needs real vtable classes); layout noted",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_000000014135FFB0+0x48: g_0000000141645AF8 is marked 0x141645af8 but the original uses 0x1820638a0",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-19 02:32:06"
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:48:20Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

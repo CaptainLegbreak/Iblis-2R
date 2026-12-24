@@ -1,117 +1,78 @@
-// Finds where a key would go in the registry's string-keyed tree: the parent node and the child slot to link a
-// new node into, or the node already holding the key with no slot.
-extern "C" int __cdecl memcmp(const void* pA, const void* pB, unsigned long long nSize);
-#pragma intrinsic(memcmp)
-
-struct TreeNode_1400B0EC0
+struct IAllocator_415AEB00
 {
-    TreeNode_1400B0EC0* pParent;
-    TreeNode_1400B0EC0* pLeft;
-    TreeNode_1400B0EC0* pRight;
-    char bIsNil;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-TreeNode_1400B0EC0* sub_00000001400B0EC0(TreeNode_1400B0EC0* pNode);   // 0x00000001400B0EC0
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
-struct Key_1407C4040
+struct String_14007A040
 {
-    const char* pData;
-    unsigned long long nSize;
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity : 63;      // 0x10
+    unsigned long long bLocal : 1;
+    char aBuffer[16];                       // 0x18
+
+    void MoveFrom(String_14007A040& tOther);   // 0x000000014007A040
 };
 
-inline int Compare_1407C4040(const char* pLeft, unsigned long long nLeft, const char* pRight, unsigned long long nRight)
+struct String_14005CEA0;
+
+struct String_14025D300
 {
-    unsigned long long nLength = nRight >= nLeft ? nLeft : nRight;
-    if (nLength)
+    char* pData;                                // 0x00
+    unsigned long long nSize;                   // 0x08
+    long long nCapacity;                        // 0x10, top bit: the storage is not owned
+    char aBuffer[0x9B];                         // 0x18
+
+    String_14025D300(String_14025D300&& other);   // 0x000000014025D300
+    ~String_14025D300()
     {
-        int nResult = memcmp(pLeft, pRight, nLength);
-        if (nResult)
-            return nResult;
-    }
-    return (int)nLeft - (int)nRight;
-}
-
-inline int Compare_1407C4040(const Key_1407C4040& a, const Key_1407C4040& b)
-{
-    unsigned long long nRight = b.nSize;
-    unsigned long long nLeft = a.nSize;
-    unsigned long long nLength = nRight >= nLeft ? nLeft : nRight;
-    if (nLength)
-    {
-        int nResult = memcmp(a.pData, b.pData, nLength);
-        if (nResult)
-            return nResult;
-    }
-    return (int)nLeft - (int)nRight;
-}
-
-inline int Compare_1407C4040(const char* pLeft, unsigned long long nLeft, const Key_1407C4040& b)
-{
-    unsigned long long nRight = b.nSize;
-    unsigned long long nLength = nRight >= nLeft ? nLeft : nRight;
-    if (nLength)
-    {
-        int nResult = memcmp(pLeft, b.pData, nLength);
-        if (nResult)
-            return nResult;
-    }
-    return (int)nLeft - (int)nRight;
-}
-
-struct Node_140D46520
-{
-    Node_140D46520* pRoot;                  // 0x00 (the anchor's root; a node's parent)
-    Node_140D46520* pLeft;                  // 0x08
-    Node_140D46520* pRight;                 // 0x10
-    char pad18[0x08];
-    Key_1407C4040 tKey;                     // 0x20
-    char pad30[0x20];
-    unsigned char nLevel;                   // 0x50
-};
-
-struct InsertPos_1407C4040
-{
-    Node_140D46520* pNode;
-    Node_140D46520** ppSlot;
-};
-
-struct Registry_1407C4040
-{
-    Node_140D46520 tAnchor;                 // 0x00
-
-    InsertPos_1407C4040 FindInsertPos(const Key_1407C4040& tKey);
-};
-
-// 0x00000001407C4040
-InsertPos_1407C4040 Registry_1407C4040::FindInsertPos(const Key_1407C4040& tKey)
-{
-    Node_140D46520* pParent = &tAnchor;
-    Node_140D46520* pNode = tAnchor.pRoot;
-    Node_140D46520* pPrev;
-    bool bLess;
-    if (!pNode)
-        goto Less;
-    {
-        unsigned long long nKeySize = tKey.nSize;
-        const char* pKeyData = tKey.pData;
-        do
+        if (nCapacity >= 0)
         {
-            pParent = pNode;
-            bLess = Compare_1407C4040(pKeyData, nKeySize, pNode->tKey) < 0;
-            pNode = bLess ? pNode->pLeft : pNode->pRight;
-        } while (pNode);
+            void* pBuffer = pData;
+            sub_0000000140B3AC60()->Free(pBuffer);
+        }
     }
-    if (bLess)
+    String_14025D300& operator=(String_14025D300&& other)
     {
-    Less:
-        if (pParent == tAnchor.pLeft)
-            return { pParent, &pParent->pLeft };
-        pPrev = (Node_140D46520*)sub_00000001400B0EC0((TreeNode_1400B0EC0*)pParent);
-        if (Compare_1407C4040(pPrev->tKey, tKey) < 0)
-            return { pParent, &pParent->pLeft };
-        return { pPrev, nullptr };
+        reinterpret_cast<String_14007A040*>(this)->MoveFrom(reinterpret_cast<String_14007A040&>(other));
+        return *this;
     }
-    pPrev = pParent;
-    if (Compare_1407C4040(pPrev->tKey, tKey) < 0)
-        return { pParent, &pParent->pRight };
-    return { pPrev, nullptr };
+};
+
+struct Element_1407C4040
+{
+    String_14025D300 tName;                     // 0x00
+    float fValue;                               // 0xB8
+    unsigned char nFlag;                        // 0xBC
+
+    Element_1407C4040(Element_1407C4040&& other) : tName(static_cast<String_14025D300&&>(other.tName)), fValue(other.fValue), nFlag(other.nFlag) {}
+    Element_1407C4040& operator=(Element_1407C4040&& other)
+    {
+        tName = static_cast<String_14025D300&&>(other.tName);
+        fValue = other.fValue;
+        nFlag = other.nFlag;
+        return *this;
+    }
+};
+
+struct Owner_1407C4040
+{
+    char unk0x00[0x38];
+    Element_1407C4040* pBegin;                  // 0x38
+    Element_1407C4040* pEnd;                    // 0x40
+};
+
+// Removes element nIndex by moving the last element into its place and popping the last one.
+// 0x00000001407C4040
+void sub_00000001407C4040(Owner_1407C4040* pOwner, unsigned long long nIndex)
+{
+    Element_1407C4040 tLast(static_cast<Element_1407C4040&&>(pOwner->pEnd[-1]));
+    pOwner->pBegin[nIndex] = static_cast<Element_1407C4040&&>(tLast);
+    pOwner->pEnd[-1].~Element_1407C4040();
+    --pOwner->pEnd;
 }

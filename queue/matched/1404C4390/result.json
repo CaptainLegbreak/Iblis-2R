@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404C4390",
+ "target": "sub_00000001404C4390",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedRef_00000001404C4390::Release"
+ ],
+ "functions_verified": [
+  "0x00000001404C4390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9f059dc19de9de47d7df4654bf91ea8237ad5a679ef5628a79434b18d0421dc2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 07:00:51",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11"
+}

@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014066CB00",
+ "target": "sub_000000014066CB00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14066CB00::~Buffer_14066CB00, ??_GBuffer_14066CB00@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014066CB00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "96c258db8b3db3b2f245e787805cb58b2dd5a5b70045d672994db803d7721764",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 07:11:17",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 08:31:39",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:15:45Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

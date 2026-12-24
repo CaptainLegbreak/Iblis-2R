@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407E6860",
+ "target": "sub_00000001407E6860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Shared_00000001405A5060::Data, Shared_00000001405A5060::Length, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Ref_1407E6860::Ref_1407E6860, Ref_1407E6860::~Ref_1407E6860, Ref_1407E6860::operator->, Text_1407E6860::Text_1407E6860, Text_1407E6860::Text_1407E6860, Text_1407E6860::Data, Text_1407E6860::Length, Text_1407E6860::operator=, Text_1407E6860::~Text_1407E6860, ??_GText_1407E6860@@QEAAPEAXI@Z, TextView_140FFEEA0::TextView_140FFEEA0, TextView_140FFEEA0::TextView_140FFEEA0, TextView_140FFEEA0::TextView_140FFEEA0, Make, Name_1407E6860::Name_1407E6860, Name_1407E6860::Name_1407E6860, Name_1407E6860::~Name_1407E6860, Value_1407E6860::Value_1407E6860, Value_1407E6860::Value_1407E6860, Value_1407E6860::~Value_1407E6860, Reallocate, UGiven_1407E6860::?$Values_1407E6860::?$Values_1407E6860, UValue_1407E6860::?$Values_1407E6860::?$Values_1407E6860, UValue_1407E6860::?$Values_1407E6860::SetCapacity, UValue_1407E6860::?$Values_1407E6860::Grow, UValue_1407E6860::?$Values_1407E6860::Add, Declaration_1407E6860::Declaration_1407E6860, HeldText_1407E6860::HeldText_1407E6860, HeldText_1407E6860::~HeldText_1407E6860, SharedPtr_140FFEEA0::SharedPtr_140FFEEA0, SharedPtr_140FFEEA0::~SharedPtr_140FFEEA0, Symbol_140FFEEA0::Symbol_140FFEEA0, Mangled_140FFEEA0::Mangled_140FFEEA0, Mangled_140FFEEA0::~Mangled_140FFEEA0, Link, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001407E6860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "991aeff75cb7c24383c39c6072b7104a470dc4a71fca02782524b01716d604a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:00:00",
+ "contributor": "claude",
+ "chat": "2r-l16f",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:16:23",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

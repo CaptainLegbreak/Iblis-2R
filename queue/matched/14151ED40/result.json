@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014151ED40",
+ "target": "sub_000000014151ED40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_000000014151ED40::Guard::~Guard"
+ ],
+ "functions_verified": [
+  "0x000000014151ED40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d1c04b5220a726c82d230353fe2a13c37de3b4759b1fba9b8d628361fbdc2c13",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:27:23",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb10",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-hhbb",
+   "contributor": "claude",
+   "claimed": "2026-12-12 22:36:24",
+   "released": "2026-12-12 22:41:07",
+   "reason": "open cmp/jl string-free family (lessons): signed test, struct dtor, bitfield, member forms all give 63 B with an unreachable rbx restore vs 58",
+   "compiles": 8,
+   "distance": 1005,
+   "last_problem": "sub_000000014151ED40: ours is 63 bytes, the original is 58",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:09:01"
+}

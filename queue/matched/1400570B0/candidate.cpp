@@ -1,9 +1,15 @@
-extern int g_0000000141D38140;   // 0x0000000141D38140
-extern int g_0000000142621D48;   // 0x0000000142621D48
+// Written by port/autogen.py from the disassembly.
 
-// A dynamic initializer (the compiler's ??__E symbol): one global initialized from another.
+#include <new>
+
+struct sub_00000001405D6C70
+{
+    sub_00000001405D6C70();   // 0x00000001405D6C70
+};
+extern char g_0000000141DCC258[];   // 0x0000000141DCC258
+
 // 0x00000001400570B0
 void sub_00000001400570B0()
 {
-    g_0000000142621D48 = g_0000000141D38140;
+    new (g_0000000141DCC258) sub_00000001405D6C70();
 }

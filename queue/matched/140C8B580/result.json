@@ -2,35 +2,31 @@
  "status": "MATCHED",
  "va": "0x0000000140C8B580",
  "target": "sub_0000000140C8B580",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetRect_140C8B580, GetPosition_140C8B580, FindTyped_140C8B580"
+ ],
  "functions_verified": [
   "0x0000000140C8B580"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
+ "standin": [],
  "imports": {},
- "source_sha256": "7ad9a029693ec24099a0d10e74c04fea5319451f4006a14b8468e9abddeb9c04",
+ "source_sha256": "8e4e63b91c9fb70060a8dde0389638334c74b55a5956d64a696c5fff3614596c",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 01:14:50",
- "contributor": "claude-cloud-l4",
- "attempts": 1,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:08:46",
+ "contributor": "claude",
+ "chat": "2r-l23w",
+ "attempts": 2,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 01:47:38",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:36:31Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-23 20:26:29"
 }

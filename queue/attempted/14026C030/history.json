@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "esk",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "DATATBLS_LoadMonUModTxt: ours is 1077 bytes, the original is 1070 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMonUModTxt: 3 byte(s) differ, firs",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadMonUModTxt: ours is 1077 bytes, the original is 1070 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMonUModTxt: 3 byte(s) differ, firs"
+ }
+]

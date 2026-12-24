@@ -1,0 +1,70 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014138D780",
+ "target": "sub_000000014138D780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Plain_14138D780::operator delete"
+ ],
+ "functions_verified": [
+  "0x000000014138D780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "329dc79cbc0c8316818b9ebdebbed0e3e80f7bd9fa7791309fa4ebeb9ffa8d25",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:15:08",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:03:12",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:51:34Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:14:25Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:35:58Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

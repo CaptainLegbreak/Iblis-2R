@@ -3,32 +3,27 @@
  "va": "0x00000001401C0C60",
  "target": "sub_00000001401C0C60",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Version, Evaluate, PathX, PathY, X, Y, Count, Type, TargetXValue, TargetX"
+  "bodies not compared (no marker and not used by the target): StringView_1401A9400::StringView_1401A9400"
  ],
  "functions_verified": [
   "0x00000001401C0C60"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0x2e5",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
- ],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "f49172fca819d34ac054acb842f92ddb8b4adc6b8824092109b4626b0fc348ad",
+ "source_sha256": "4eb437d102286a42c65dc430bd18857310aa50ab9e73723393c03a3dcb8b2ba0",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-19 17:18:42",
- "contributor": "esk",
- "chat": "2r-mkh0",
- "attempts": 1,
+ "opt": null,
+ "time": "2026-12-22 19:14:31",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 11,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 00:20:39"
+ "verified": "2026-12-22 19:14:52"
 }

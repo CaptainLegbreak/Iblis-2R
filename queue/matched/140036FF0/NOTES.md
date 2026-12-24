@@ -1,1 +1,0 @@
-Dynamic initializer of a float, `g = sqrt(200.0f)`. `movss xmm0,[200.0]; movaps xmm1,xmm0; sqrtss xmm1,xmm0` is `_mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(200.0f)))`. Plain `sqrtf(200.0f)` gave 61 bytes and `(float)sqrt(200.0)` 67, both too long (tried on 0x14002CC50).

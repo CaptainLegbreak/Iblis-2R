@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014084A9A0",
+ "target": "sub_000000014084A9A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TypeInfo_14084A9A0::TypeInfo_14084A9A0, TypeInfo_14084A9A0::TypeInfo_14084A9A0, TypeInfo_14084A9A0::operator==, GetTypeInfo_14084A9A0, Any_14084A9A0::Type, Any_14084A9A0::Data, FindBase_14084A9A0"
+ ],
+ "functions_verified": [
+  "0x000000014084A9A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "edf629001ed5d545e9d819f91009590e76ccb44b952f92abebac66c83d7e8266",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:05:27",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:09:22",
+   "released": "2026-12-19 22:12:29",
+   "reason": "holder cast 217 of 219; same register and movups gap as 0x14084A0A0, notes in place",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_000000014084A9A0: ours is 217 bytes, the original is 219",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:08:29"
+}

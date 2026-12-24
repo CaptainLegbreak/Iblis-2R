@@ -1,4 +1,4 @@
-# writes a draft from the image: python3 contrib/classreg/lib/make.py 140F88E00 -> work/140F88E00/cur.cpp and its distance
+# writes a draft from the image: python3 contrib/classreg/lib/make.py 140F04AD0 -> work/140F04AD0/cur.cpp and its distance
 import sys; v=sys.argv[1]; sys.argv=['x']; sys.path[:0]=[__import__('os').path.dirname(__import__('os').path.abspath(__file__))]
 from full3 import *
 import os; os.makedirs('work/'+v,exist_ok=True)

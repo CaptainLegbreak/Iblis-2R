@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:28:10Z",
+  "released": "2026-12-21 05:31:15Z",
+  "reason": "store scheduling in the layout block; notes in NOTES.md",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001405FDC30: ours is 201 bytes, the original is 198",
+  "best": true
+ },
+ {
+  "chat": "2r-l13k",
+  "contributor": "claude-lane13",
+  "claimed": "2026-12-22 17:13:37Z",
+  "released": "2026-12-22 17:18:31Z",
+  "reason": "registers of the sum differ (ours loads x and y before the compare); best is within a few instructions",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001405FDC30: ours is 195 bytes, the original is 198"
+ }
+]

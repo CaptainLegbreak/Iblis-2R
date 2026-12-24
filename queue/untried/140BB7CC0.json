@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-21 22:50:22Z",
+  "reason": "inlined shared-pointer release uses the weak-count lock xadd [rbx+0xc], esi then lea eax,[rsi-1]; test form, which no lane has reproduced; also calls through 0x140B8B7B0's result plus 0x50BAC0 (LTCG-folded address)"
+ }
+]

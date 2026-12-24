@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:53:43",
+  "released": "2026-12-17 12:03:12",
+  "reason": "Five grounded getter/comparator variants all273/native314: source keeps initialY R11 without RBX save/native five restore epilogues. Control inversion, signed getter/unsigned compare, result local and const-member/reference boundary inert.",
+  "compiles": 5,
+  "distance": 1041,
+  "last_problem": "Comparator_140141120::Compare: ours is 273 bytes, the original is 314",
+  "best": true
+ }
+]

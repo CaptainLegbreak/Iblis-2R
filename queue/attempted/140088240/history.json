@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:38:37",
+  "released": "2026-12-17 11:53:16",
+  "reason": "RGBA blend311/native296 closest length but GP/address-calculation differences; actual unsigned wrap/clamps and8B stride retained.5scratch, byte views262/typedCell249 also bounded.",
+  "compiles": 5,
+  "distance": 1015,
+  "last_problem": "sub_0000000140088240: ours is 311 bytes, the original is 296",
+  "best": true
+ }
+]

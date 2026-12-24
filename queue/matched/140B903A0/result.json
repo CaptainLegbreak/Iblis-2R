@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B903A0",
+ "target": "sub_0000000140B903A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000140B903A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bc28a27637df689f399ca0d545fa7f2a13557b74a052d5c8c8e2c893eec923c5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 02:36:27",
+ "contributor": "claude",
+ "chat": "2r-8hy5",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "type Element_0000000140B903A0 -> sub_0000000140BB3000_Entry"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

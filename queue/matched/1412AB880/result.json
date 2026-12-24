@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AB880",
+ "target": "sub_00000001412AB880",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_1412AB880, LockGuard_1412AB880::LockGuard_1412AB880, LockGuard_1412AB880::~LockGuard_1412AB880"
+ ],
+ "functions_verified": [
+  "0x00000001412AB880"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "22c57091fba3e386d2503b0dc00353af811202aac5e0c99a606b084e433fe9ac",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 07:02:17",
+ "contributor": "claude",
+ "chat": "2r-twin3",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 07:16:23"
+}

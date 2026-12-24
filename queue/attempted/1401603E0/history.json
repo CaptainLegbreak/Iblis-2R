@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 21:32:07",
+  "released": "2026-12-12 21:36:38",
+  "reason": "zero path keeps a dead store of the zero to [rsp] and shifts the register; best is a ternary with a user ctor (54 vs 46, pointer-select reload); see notes",
+  "compiles": 14,
+  "distance": 1007,
+  "last_problem": "Object_1401603E0::GetHighId: ours is 54 bytes, the original is 46",
+  "best": true
+ }
+]

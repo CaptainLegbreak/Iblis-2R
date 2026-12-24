@@ -122,27 +122,27 @@ class UniqueBonusState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  UniqueBonusState* New() const;   // 0x000000014075DD10
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014075EA00
+  UniqueBonusState* New() const;   // 0x00000001406EE010
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406EED00
   void CopyFrom(const UniqueBonusState& from);
   void MergeFrom(const UniqueBonusState& from);
-  void Clear();   // 0x000000014075DD90
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406EE090
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014075E900
+  int ByteSize() const;   // 0x00000001406EEC00
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014075DE20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406EE120
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014075E4B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014075E740
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406EE7B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406EEA40
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014075EDD0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406EF0D0
 
   // nested types ----------------------------------------------------
 
@@ -290,13 +290,13 @@ class UniqueBonusState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static UniqueBonusState* default_instance_;   // 0x0000000141DDCEE0
+  static UniqueBonusState* default_instance_;   // 0x0000000141CEDCC8
 };
 // -------------------------------------------------------------------
 
 class AttackerState : public ::google::protobuf::Message {
  public:
-  AttackerState();   // 0x000000014075EE00
+  AttackerState();   // 0x00000001406EF100
   virtual ~AttackerState();
 
   AttackerState(const AttackerState& from);
@@ -321,27 +321,27 @@ class AttackerState : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AttackerState* New() const;   // 0x000000014075EFA0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014075FEF0
+  AttackerState* New() const;   // 0x00000001406EF2A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406F01F0
   void CopyFrom(const AttackerState& from);
   void MergeFrom(const AttackerState& from);
-  void Clear();   // 0x000000014075F000
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406EF300
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014075FCA0
+  int ByteSize() const;   // 0x00000001406EFFA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014075F160
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406EF460
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014075F7C0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014075FAD0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406EFAC0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406EFDD0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140760300
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406F0600
 
   // nested types ----------------------------------------------------
 
@@ -442,7 +442,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140727B60
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B7E60
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -451,7 +451,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x000000014075D320
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406ED620
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -474,7 +474,7 @@ class AttackerState : public ::google::protobuf::Message {
   inline void clear_unique_bonuses();
   static const int kUniqueBonusesFieldNumber = 8;
   inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& unique_bonuses() const;
-  ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x000000014075D3C0
+  ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* mutable_unique_bonuses();   // 0x00000001406ED6C0
   inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* release_unique_bonuses();
   inline void set_allocated_unique_bonuses(::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* unique_bonuses);
 
@@ -512,7 +512,7 @@ class AttackerState : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_common_5fattacker_5fstate_2eproto();
 
   void InitAsDefaultInstance();
-  static AttackerState* default_instance_;   // 0x0000000141DDCED8
+  static AttackerState* default_instance_;   // 0x0000000141CEDCD0
 };
 // ===================================================================
 
@@ -985,7 +985,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& AttackerState::s
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_AttackerState_skill_state   // retail also has this accessor at 0x0000000140727B60
+#ifndef IBLIS_KEPT_AttackerState_skill_state   // retail also has this accessor at 0x00000001406B7E60
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* AttackerState::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -1028,7 +1028,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& AttackerStat
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_AttackerState_inventory_state   // retail also has this accessor at 0x000000014075D320
+#ifndef IBLIS_KEPT_AttackerState_inventory_state   // retail also has this accessor at 0x00000001406ED620
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* AttackerState::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -1121,7 +1121,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState& AttackerSt
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.AttackerState.unique_bonuses)
   return unique_bonuses_ != NULL ? *unique_bonuses_ : *default_instance_->unique_bonuses_;
 }
-#ifndef IBLIS_KEPT_AttackerState_unique_bonuses   // retail also has this accessor at 0x000000014075D3C0
+#ifndef IBLIS_KEPT_AttackerState_unique_bonuses   // retail also has this accessor at 0x00000001406ED6C0
 inline ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* AttackerState::mutable_unique_bonuses() {
   set_has_unique_bonuses();
   if (unique_bonuses_ == NULL) unique_bonuses_ = new ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState;

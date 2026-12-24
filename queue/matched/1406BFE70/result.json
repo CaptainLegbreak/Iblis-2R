@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406BFE70",
+ "target": "Message_1406BFE70::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001406BFE70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f1ed118aeb4686a0882ca478f2660af90ab083084b4dd9f1c383e928403e4c26",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 11:32:33",
+ "contributor": "claude",
+ "chat": "2r-s3jm",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:50:49",
+   "released": "2026-12-13 07:59:28",
+   "reason": "shared zero register for the state store and first loop index (original xor eax,eax at entry); see NOTES.md",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "sub_00000001406BFE70: ours is 114 bytes, the original is 97",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:22:16Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:02:28Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

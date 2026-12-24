@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C245A0",
+ "target": "sub_0000000140C245A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Acquire_140C23F30, CopyRef_140C23F30"
+ ],
+ "functions_verified": [
+  "0x0000000140C23F30",
+  "0x0000000140C245A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "939392ab6dea98337a45cd0c5f05a66cd510a68c4b364b437a6e61ae05463838",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:56:29",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 00:05:20",
+   "released": "2026-12-13 00:09:36",
+   "reason": "LTCG: rdx is reused after the call to sub_140C23F30, which a normal call would clobber",
+   "compiles": 1,
+   "distance": 1074,
+   "last_problem": "sub_0000000140C245A0: ours is 3 bytes, the original is 77",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

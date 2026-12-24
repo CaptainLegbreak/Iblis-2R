@@ -33,9 +33,9 @@ A2='''        if (PctB(pUnit) < PARAM(0))
         else
             IDLE(PARAM(1));
 '''
-def cook(t): return re.sub(r'\bIDLE\(',r'sub_000000014042C5B0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',r'pMonStatsTxt->wAiParam[\1][nDifficulty]',t))
+def cook(t): return re.sub(r'\bIDLE\(',r'sub_00000001403D47E0(pGame, pUnit, ',re.sub(r'\bPARAM\((\d)\)',r'pMonStatsTxt->wAiParam[\1][nDifficulty]',t))
 alts=['    if (@CB@)\n    {\n'+A1+'    }\n    else\n    {\n'+A2+'    }\n','    if (@CB@)\n    {\n'+A1+'        return;\n    }\n'+A2,'    if (!@CB@)\n    {\n'+A2+'        return;\n    }\n'+A1,
  # roll taken into a local in each arm
  '    if (@CB@)\n    {\n        const int nRoll = AI_RollPercentage(pUnit);\n'+A1.replace('AI_RollPercentage(pUnit)','nRoll',1)+'    }\n    else\n    {\n        const int nRoll = AI_RollPercentage(pUnit);\n'+A2.replace('AI_RollPercentage(pUnit)','nRoll',1)+'    }\n',
  '    int nRoll;\n    if (@CB@)\n        nRoll = AI_RollPercentage(pUnit);\n    else\n        nRoll = AI_RollPercentage(pUnit);\n    if (@CB@)\n    {\n'+A1.replace('AI_RollPercentage(pUnit)','nRoll',1)+'    }\n    else\n    {\n'+A2.replace('AI_RollPercentage(pUnit)','nRoll',1)+'    }\n']
-FN('140494E60','AITHINK_Fn002_Skeleton: in combat attacks in one of two modes at its chance or stalls; out of combat walks to its target\nat its chance or stalls.',['TAMN','TAMNC','TMNA'],'@BB@',axes=dict(Z=['AI_Roll'],BB=[cook(alts[1])],SEC=['A','B'],RT=['unsigned long long','unsigned int'],RA=RA,RB=RB,CB=['pAiTickParam->bCombat','(pAiTickParam->bCombat != 0)']),needs='attack walkf idle',limit=5000)
+FN('140449580','AITHINK_Fn002_Skeleton: in combat attacks in one of two modes at its chance or stalls; out of combat walks to its target\nat its chance or stalls.',['TAMN','TAMNC','TMNA'],'@BB@',axes=dict(Z=['AI_Roll'],BB=[cook(alts[1])],SEC=['A','B'],RT=['unsigned long long','unsigned int'],RA=RA,RB=RB,CB=['pAiTickParam->bCombat','(pAiTickParam->bCombat != 0)']),needs='attack walkf idle',limit=5000)

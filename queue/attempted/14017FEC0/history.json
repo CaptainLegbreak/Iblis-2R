@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 16:36:14",
+  "released": "2026-12-19 16:39:30",
+  "reason": "Five complete source-boundary bodies;667/671normalized vs673 Offset parameter-home/type-comparison phases; full literal9-formal source preserved, no padding/ABI omission.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_000000014017FEC0: ours is 678 bytes, the original is 673",
+  "best": true
+ }
+]

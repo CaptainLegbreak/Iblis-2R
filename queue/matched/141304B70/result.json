@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141304B70",
+ "target": "sub_0000000141304B70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_141304B70::Guard_141304B70, Guard_141304B70::~Guard_141304B70, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Table_141304B70::Table_141304B70, State_141304B70::First::~First, State_141304B70::First::First, State_141304B70::Second::~Second, State_141304B70::Second::Second, State_141304B70::State_141304B70, State_141304B70::operator=, State_141304B70::~State_141304B70, Iterator_141304B70::SkipEmpty, Iterator_141304B70::Next, Peers_141304B70::begin, Text_141304B70::clear"
+ ],
+ "functions_verified": [
+  "0x0000000141304B70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b94df0cc44e84fb2fd8468773a310bb3abe05180572bbc34476fcbc3c028370",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:30:33",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:36:55"
+}

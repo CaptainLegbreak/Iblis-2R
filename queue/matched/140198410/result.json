@@ -1,0 +1,27 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140198410",
+ "target": "sub_0000000140198410",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindLink_1401D87B0"
+ ],
+ "functions_verified": [
+  "0x0000000140154A50",
+  "0x0000000140198410",
+  "0x00000001401D87B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "db9e8441ea119e0fd31ceafada71d72a4abd16703f062ce277410dd2b4be0da3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:59:53",
+ "contributor": "claude-cloud-c1",
+ "chat": "2r-c1a7",
+ "attempts": 2,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

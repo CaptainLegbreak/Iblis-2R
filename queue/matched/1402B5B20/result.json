@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402B5B20",
+ "target": "sub_00000001402B5B20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Roll"
+ ],
+ "functions_verified": [
+  "0x00000001402B5B20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0afa982c4c0630337e1ee21744ef2db85ff290fcf152587360a4526a55bd1990",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:49:56",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

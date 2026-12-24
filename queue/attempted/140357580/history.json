@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 11:41:17",
+  "released": "2026-12-17 11:44:36",
+  "reason": "Three statepredicate probes270/270/289 vs269; native TESTmask directly, source SHR26/ANDAL1 plusdifferentRBXhome. Actual state186/type/table/inventory gate recovered, best270restored.",
+  "compiles": 3,
+  "distance": 1015,
+  "last_problem": "sub_0000000140357580: ours is 303 bytes, the original is 269",
+  "best": true
+ }
+]

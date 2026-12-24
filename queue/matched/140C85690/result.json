@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C85690",
+ "target": "sub_0000000140C85690",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindBinding"
+ ],
+ "functions_verified": [
+  "0x0000000140C85690"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e1913775d8bc77a11824380ec82aff18df42ff64c643bb21b13bedce7d22d8af",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 22:28:22",
+ "contributor": "claude-cloud-c9",
+ "chat": "2r-c9q7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

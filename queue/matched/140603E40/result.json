@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140603E40",
+ "target": "Panel_140603E40::~Panel_140603E40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_I@YAXPEAX_K1P6AX0@Z@Z, Member_140603D60::~Member_140603D60, Buffer_140603E40::~Buffer_140603E40, Slot_140603E40::~Slot_140603E40"
+ ],
+ "functions_verified": [
+  "0x0000000140603E40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c5eaa27dbb2279386102198a68be05f898e276eacb366e3e5790466c41046c17",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:41:22",
+ "contributor": "claude",
+ "chat": "2r-gd5r",
+ "attempts": 5,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

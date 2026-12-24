@@ -6,7 +6,7 @@ src = '''// %(desc)s
 typedef unsigned char uint8_t;
 
 #pragma pack(push, 4)
-struct Record_1400DD730
+struct Record_1400C5F30
 {
     char _unk0x000[0xD8];
     int dwMinDamage;                                 // +0xD8
@@ -42,9 +42,9 @@ struct D2UnitStrc
 
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE };
 
-Record_1400DD730* sub_00000001400DD730(uint8_t nVersion, int nId);   // 0x00000001400DD730
-int sub_0000000140292D60(int nLevel, int* pValues);   // 0x0000000140292D60
-int MISSILE_EvaluateMissileFormula(unsigned char version, D2UnitStrc* missile, D2UnitStrc* owner, unsigned calc, int id, int level);   // 0x00000001402C1B20
+Record_1400C5F30* sub_00000001400C5F30(uint8_t nVersion, int nId);   // 0x00000001400C5F30
+int sub_000000014024BDA0(int nLevel, int* pValues);   // 0x000000014024BDA0
+int MISSILE_EvaluateMissileFormula(unsigned char version, D2UnitStrc* missile, D2UnitStrc* owner, unsigned calc, int id, int level);   // 0x000000014028D750
 
 inline int MISSILE_GetLevel(D2UnitStrc* pMissile)
 {
@@ -68,11 +68,11 @@ int %(name)s(uint8_t nVersion, D2UnitStrc* pMissile, D2UnitStrc* pOwner, int nMi
     if (nLevel <= 0 && pMissile)
         nLevel = MISSILE_GetLevel(pMissile);
 
-    Record_1400DD730* pMissilesTxtRecord = sub_00000001400DD730(nVersion, nMissileId);
+    Record_1400C5F30* pMissilesTxtRecord = sub_00000001400C5F30(nVersion, nMissileId);
     if (!pMissilesTxtRecord)
         return 0;
 
-    int nDamage = pMissilesTxtRecord->%(base)s + sub_0000000140292D60(nLevel, pMissilesTxtRecord->%(lev)s);
+    int nDamage = pMissilesTxtRecord->%(base)s + sub_000000014024BDA0(nLevel, pMissilesTxtRecord->%(lev)s);
     if (pMissilesTxtRecord->%(calc)s != -1)
     {
         int nPercent = MISSILE_EvaluateMissileFormula(nVersion, pMissile, pOwner, pMissilesTxtRecord->%(calc)s, nMissileId, nLevel);

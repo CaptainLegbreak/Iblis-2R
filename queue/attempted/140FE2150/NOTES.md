@@ -1,0 +1,1 @@
+Twin structured-copy: 140FE1F00 reads [rcx+0x288] and calls 140FDEBC0/14100AEF0, copies from rdi; 140FE2150 reads [rcx+0x278], calls 140FDE640/14100FA40, copies from rsi and has extra stack-temp path; same 140FF7D50/140FF8120/cookie.

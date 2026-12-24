@@ -130,7 +130,7 @@ class LIBPROTOBUF_EXPORT WireFormat {
   // Skips a field value of the given WireType.  The input should start
   // positioned immediately after the tag.  If unknown_fields is non-NULL,
   // the contents of the field will be added to it.
-  static bool SkipField(io::CodedInputStream* input, uint32 tag, UnknownFieldSet* unknown_fields);   // 0x0000000140A6C870
+  static bool SkipField(io::CodedInputStream* input, uint32 tag, UnknownFieldSet* unknown_fields);   // 0x00000001409F2B60
 
   // Reads and ignores a message from the input.  If unknown_fields is non-NULL,
   // the contents will be added to it.
@@ -138,13 +138,13 @@ class LIBPROTOBUF_EXPORT WireFormat {
                           UnknownFieldSet* unknown_fields);
 
   // Write the contents of an UnknownFieldSet to the output.
-  static void SerializeUnknownFields(const UnknownFieldSet& unknown_fields, io::CodedOutputStream* output);   // 0x0000000140A6CB10
+  static void SerializeUnknownFields(const UnknownFieldSet& unknown_fields, io::CodedOutputStream* output);   // 0x00000001409F2E00
   // Same as above, except writing directly to the provided buffer.
   // Requires that the buffer have sufficient capacity for
   // ComputeUnknownFieldsSize(unknown_fields).
   //
   // Returns a pointer past the last written byte.
-  static uint8* SerializeUnknownFieldsToArray(const UnknownFieldSet& unknown_fields, uint8* target);   // 0x0000000140A6CCA0
+  static uint8* SerializeUnknownFieldsToArray(const UnknownFieldSet& unknown_fields, uint8* target);   // 0x00000001409F2F90
 
   // Same thing except for messages that have the message_set_wire_format
   // option.
@@ -231,7 +231,7 @@ class LIBPROTOBUF_EXPORT WireFormat {
   // informative error message if verification fails.
   // Blizzard's build fails the parse on a string field that is not valid UTF-8 (protobuf 2.6.1's
   // VerifyUTF8StringNamedField only logs, with the text and its length): its parsers pass the field itself and
-  // test the result, and only IsStructurallyValidUTF8 is left of it (0x14071D830).
+  // test the result, and only IsStructurallyValidUTF8 is left of it (0x1406ADB30).
   static inline bool VerifyUTF8StringNamedField(const string& value, Operation op, const char* field_name) {
     (void)op; (void)field_name;
     return IsStructurallyValidUTF8(value.data(), static_cast<int>(value.size()));

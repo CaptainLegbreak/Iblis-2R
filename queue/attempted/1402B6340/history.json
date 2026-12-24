@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 01:54:07",
+  "released": "2026-12-19 01:57:35",
+  "reason": "Complete source room AABB wrapper282/native250; genuine32B scalar Coords introducesGS cookie90 frame vs native80/no cookie, plus copy ordering; no artificial pointer/flags/cookie suppression.",
+  "compiles": 3,
+  "distance": 1032,
+  "last_problem": "sub_00000001402B6340: ours is 282 bytes, the original is 250",
+  "best": true
+ }
+]

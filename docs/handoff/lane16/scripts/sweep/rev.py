@@ -12,4 +12,4 @@ print('with something behind',bad)
 for x in g:
     if x[2]!='ret': print('END %X %d %s : %s'%(x[0],x[1],x[2],txt(x[0],x[1])[-160:]))
 for x in g:
-    if not 0x140EAF200<=x[0]<0x140ED1D00: print('%X %d %s | %s'%(x[0],x[1],x[5][0],txt(x[0],x[1])[:110]))
+    if not 0x140E2AF30<=x[0]<0x140ED1D00: print('%X %d %s | %s'%(x[0],x[1],x[5][0],txt(x[0],x[1])[:110]))

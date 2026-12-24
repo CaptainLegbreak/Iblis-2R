@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D5910",
+ "target": "Device_1409D5910::CreateSampler",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Error_1409D5910::Error_1409D5910, Error_1409D5910::Error_1409D5910, SetError_1409D5910, MakeError_1409D5910"
+ ],
+ "functions_verified": [
+  "0x00000001409D5910"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2971a1407271ee45d8dfed7cc2af2de354250aefb0f4d18fda66df7c19186000",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:20:31",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:38:56"
+}

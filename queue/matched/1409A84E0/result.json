@@ -1,36 +1,27 @@
 {
  "status": "MATCHED",
  "va": "0x00000001409A84E0",
- "target": "FunctionImpl_1409A84E0::CopyTo",
+ "target": "sub_00000001409A84E0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, FunctionImplBase::FunctionImplBase, Callable_1409A84E0::Callable_1409A84E0, FunctionImpl_1409A84E0::FunctionImpl_1409A84E0"
+  "bodies not compared (no marker and not used by the target): ComputeIntersectionArea_1409A84E0, max"
  ],
  "functions_verified": [
   "0x00000001409A84E0"
  ],
  "restored": [],
  "ltcg": [],
- "imports": {},
- "source_sha256": "40c6d97c2a961307f1ce137537b94e75039af4eec7826f4c02b0b8869a8684bd",
+ "pgo": [],
+ "imports": {
+  "GetWindowRect": "0x000000014154EDC0"
+ },
+ "source_sha256": "ed098935189fc3ce2a65b3b57717df974d16ac14a96d5afbdcd7cd5e1cc456ee",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-12 06:40:52",
+ "time": "2026-12-19 23:26:24",
  "contributor": "claude",
- "chat": "2r-cl08",
+ "chat": "2r-w2zu",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:52:40",
- "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:38:26Z",
-   "verifier": "claude",
-   "what": [
-    "new"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-19 23:29:18"
 }

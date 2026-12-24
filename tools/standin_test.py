@@ -2,7 +2,7 @@
 """Checks for the stand-in pass (tools/standin.py): a constant 0 passed for a register argument LTCG dropped. Run after any change to
 it, to tools/ltcg.py strip() or to tools/stackargs.py.
 
-0x1412F9680 (PCRE) passes 0 twice for the fourth argument of 0x1412EC570, which the reviewed table drops.
+0x141274A50 (PCRE) passes 0 twice for the fourth argument of 0x141267BD0, which the reviewed table drops.
 1. EQUAL with the 0 in the source, and the result says what was done: both setups removed are the stand-in's, and the label names them.
 2. Must fail: the same source with one other constant in it; and the right source when the table doesn't have the entry, or only
    ltcg_prove.py's file does.
@@ -11,10 +11,10 @@ it, to tools/ltcg.py strip() or to tools/stackargs.py.
    and for a member. Another constant, a 0 at another place and a 0 inside an expression stay.
 5. Refused: a callee whose address is taken, two functions of the name, a parameter with a constructor, a returned struct (in C and in
    C++), a reference.
-6. The small number: 0x14046E1E0 passes nullptr for the fourth argument of 0x1403B6880, whose verified body is in the unit. The image has the
+6. The small number: 0x140422A80 passes nullptr for the fourth argument of 0x14036AB50, whose verified body is in the unit. The image has the
    order that `lea r9d, [rbx + n]` leaves. EQUAL, and it must fail when that body reads the argument, when the source has one other
    constant, when the reviewed table lacks the entry, and for random changes to the image's bytes.
-7. 0x14044EB20 is the same and has a branch that needs its long form once the padding of the loop it passes is there, which only the image shows
+7. 0x140403510 is the same and has a branch that needs its long form once the padding of the loop it passes is there, which only the image shows
    (tools/ltcg.py strip()). EQUAL, and it must fail for random changes to the image's bytes.
 """
 import os, random, shutil, struct, sys, tempfile
@@ -23,9 +23,9 @@ sys.path.insert(0, HERE)
 from common import *
 import ltcg, match, standin
 
-VA, CALLEE = '0x00000001412F9680', 0x1412EC570
+VA, CALLEE = '0x0000000141274A50', 0x141267BD0
 img, tmp, fails = Image(settings()['image']), tempfile.mkdtemp(prefix='iblis-standin-test-'), []
-source = open(os.path.join(HERE, 'ltcg_tests', 'table_1412F9680.cpp')).read()
+source = open(os.path.join(HERE, 'ltcg_tests', 'table_141274A50.cpp')).read()
 NUMBER = struct.pack('<I', standin.STANDIN)
 
 
@@ -138,13 +138,13 @@ try:
             return bytes(d)
 
     rng = random.Random(14)
-    for va in ('0x000000014046E1E0', '0x000000014044EB20'):
+    for va in ('0x0000000140422A80', '0x0000000140403510'):
         n = '6' if '46E1E0' in va else '7'
         text = open(os.path.join(HERE, 'ltcg_tests', 'zero_%s.cpp' % short(va))).read()
         r = match.run(va, write(text), img, log=False)
-        recs = [x for x in r.get('standin') or [] if x['callee'] == va_key(0x1403B6880)]
+        recs = [x for x in r.get('standin') or [] if x['callee'] == va_key(0x14036AB50)]
         if r['status'] != 'EQUAL' or len(recs) != 1 or recs[0]['number'] not in standin.SMALL \
-                or not any(x['removed'].startswith('lea r9d, [rbx + 0x') and int(x['callee'], 16) == 0x1403B6880 for x in r['ltcg']):
+                or not any(x['removed'].startswith('lea r9d, [rbx + 0x') and int(x['callee'], 16) == 0x14036AB50 for x in r['ltcg']):
             fails.append('%s: %s %s %s' % (n, r['status'], r.get('standin'), r['problems'][:4]))
         size = functions()[va]['size']
         for i in range(6):
@@ -163,7 +163,7 @@ try:
             if r['status'] in ('EQUAL', 'INCONSISTENT'):
                 fails.append('6: %s: %s' % (what, r['status']))
         try:
-            less = {k: v for k, v in reviewed().items() if k != 0x1403B6880}
+            less = {k: v for k, v in reviewed().items() if k != 0x14036AB50}
             ltcg.reviewed = lambda: less
             r = match.run(va, write(text), img, log=False)
             if r['status'] in ('EQUAL', 'INCONSISTENT'):

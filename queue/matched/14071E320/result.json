@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014071E320",
+ "target": "sub_000000014071E320",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, AllocMemory, Max"
+ ],
+ "functions_verified": [
+  "0x000000014071E320"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "19c2f201c8de44f5caad94e085ed76c10532092b0b11d4e975050a923b1cb75a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:30:55",
+ "contributor": "claude",
+ "chat": "2r-8hpw",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06",
+ "reworks": [
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

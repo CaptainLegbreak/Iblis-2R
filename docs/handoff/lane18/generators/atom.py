@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void*, long, lon
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(_RTL_SRWLOCK*);
 extern "C" __declspec(dllimport) void __stdcall ReleaseSRWLockExclusive(_RTL_SRWLOCK*);
 '''
-GUARD='''struct Lock_140C44300
+GUARD='''struct Lock_140BC8ED0
 {
     void* pLock;                            // 0x00
     unsigned long long nReaders;            // 0x08
@@ -20,40 +20,40 @@ GUARD='''struct Lock_140C44300
     }
     void UnlockWriter() { ReleaseSemaphore(hSemaphore, 1, nullptr); }
 };
-struct ReadHold_140C44300
+struct ReadHold_140BC8ED0
 {
-    Lock_140C44300* pLock;                  // 0x00
+    Lock_140BC8ED0* pLock;                  // 0x00
     bool bOwns;                             // 0x08
 
-    ReadHold_140C44300() : pLock(nullptr), bOwns(false) {}
-    ~ReadHold_140C44300()
+    ReadHold_140BC8ED0() : pLock(nullptr), bOwns(false) {}
+    ~ReadHold_140BC8ED0()
     {
         if (bOwns)
             pLock->UnlockReader();
     }
 };
-struct WriteHold_140C44300
+struct WriteHold_140BC8ED0
 {
-    Lock_140C44300* pLock;                  // 0x00
+    Lock_140BC8ED0* pLock;                  // 0x00
     bool bOwns;                             // 0x08
 
-    WriteHold_140C44300() : pLock(nullptr), bOwns(false) {}
-    ~WriteHold_140C44300()
+    WriteHold_140BC8ED0() : pLock(nullptr), bOwns(false) {}
+    ~WriteHold_140BC8ED0()
     {
         if (bOwns)
             pLock->UnlockWriter();
     }
 };
 // Holds the lock of a store for one lookup.
-struct Guard_140C44300
+struct Guard_140BC8ED0
 {
-    ReadHold_140C44300 tReader;             // 0x00
-    WriteHold_140C44300 tWriter;            // 0x10
+    ReadHold_140BC8ED0 tReader;             // 0x00
+    WriteHold_140BC8ED0 tWriter;            // 0x10
     unsigned int nKind;                     // 0x20
     unsigned int nMode;                     // 0x24
     bool bDirty;                            // 0x28
 
-    Guard_140C44300(unsigned int nLockKind) : nKind(nLockKind), nMode(2), bDirty(false) {}
+    Guard_140BC8ED0(unsigned int nLockKind) : nKind(nLockKind), nMode(2), bDirty(false) {}
 };
 '''
 def message(v,vt,fields):
@@ -62,7 +62,7 @@ def message(v,vt,fields):
     void* pFields;                          // 0x00
 
     UnknownFields_{v}() : pFields(nullptr) {{}}
-    ~UnknownFields_{v}();   // 0x0000000140A7CCF0
+    ~UnknownFields_{v}();   // 0x0000000140A02FE0
 }};
 extern void* {vt}[];   // 0x{vt[2:]}
 
@@ -100,7 +100,7 @@ struct Manager_{v}
 
     bool IsReady() const {{ return pService && pService->nState.load() == 1; }}
 }};
-struct Registry_140C062C0;
-Registry_140C062C0* sub_0000000140C062C0();   // 0x0000000140C062C0
+struct Registry_140B8B7B0;
+Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 '''
 def w(v,k,s): os.makedirs(W+v,exist_ok=True); open(f'{W}{v}/{k}.cpp','w').write(s)

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 07:23:11Z",
+  "released": "2026-12-21 12:32:31Z",
+  "reason": "logic all matches (unit walk, mask switch, size cache, 9-case table); left: the room-coords block (original: if(!pRoom) zero as fallthrough with movups, dword reads from the slot; ours flips the blocks or reads qwords), r12/r14/r15 permuted, and the original's lea r11 epilogue. See NOTES.",
+  "compiles": 13,
+  "distance": 1012,
+  "last_problem": "sub_0000000140281B40: ours is 948 bytes, the original is 976",
+  "best": true
+ }
+]

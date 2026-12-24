@@ -3,40 +3,44 @@
  "va": "0x000000014048DA20",
  "target": "sub_000000014048DA20",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAI"
+  "bodies not compared (no marker and not used by the target): GameListPanel_000000014048DA20::GameListPanel_000000014048DA20, GameListPanel_000000014048DA20::~GameListPanel_000000014048DA20, RuntimeKind"
  ],
  "functions_verified": [
-  "0x000000014048DA20"
+  "0x000000014048DA20",
+  "0x0000000141525910"
  ],
  "restored": [],
- "ltcg": [
-  {
-   "at": "+0xaf",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  },
-  {
-   "at": "+0xd5",
-   "callee": "0x00000001407C0350",
-   "name": "FOG_DisplayHalt",
-   "argument": 2,
-   "removed": "lea rdx, [rip]",
-   "bytes": "488d1500000000"
-  }
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "added the TLS slot to the epoch's offset at +0x15",
+  "moved the static guard's initialiser inline at +0x29 (627 bytes)",
+  "moved the static guard's initialiser inline at +0x37 (111 bytes)"
  ],
- "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "711a5e86063d78ef2d3b6bc64bf22d7db61bf91ef3cf0ec2fe31cc89e1b51914",
+ "source_sha256": "5524ba0d8693002ea55a7355bdad32d2335f431a75c4154455604d4ae1826c9c",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-17 11:19:02",
- "contributor": "esk",
- "chat": "2r-lanes0709-esk",
+ "opt": null,
+ "time": "2026-12-22 00:00:48",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16"
+ "verifier": "claude",
+ "verified": "2026-12-22 08:23:42",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

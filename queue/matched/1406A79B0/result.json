@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406A79B0",
+ "target": "sub_00000001406A79B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406A79B0, PopLimit, ReadTagWithCutoff, I_N::?$Pair_1406A79B0::?$Pair_1406A79B0, MakePair_1406A79B0, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, GetAllocator, ProtoString_14132B2C0::ProtoString_14132B2C0, operator new, NewString, Message_1406A79B0::MergePartialFromCodedStream"
+ ],
+ "functions_verified": [
+  "0x00000001406A79B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "89ca057afc6aa884d5c035ffe819b9ea3279213120a3c78290343a7fcf49dc45",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 23:42:30",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 23:43:25",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:13:51Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

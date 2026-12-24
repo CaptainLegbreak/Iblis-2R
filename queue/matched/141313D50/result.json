@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141313D50",
+ "target": "Server_141313D50::sub_0000000141313D50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StateSource_141313D50::OnHeap, StateSource_141313D50::Get, Msg_0000000141310620::SetChecksum, Msg_0000000141310620::Serialize, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, String_1400357E0::Clear, Crc64_141313D50"
+ ],
+ "functions_verified": [
+  "0x0000000141313D50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4ee8d2c38f64ad372f622daeacbe89e6297bc822c23da7570c2eccabe26627af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:09:52",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:04:07Z",
+   "released": "2026-12-21 04:07:28Z",
+   "reason": "looked at only",
+   "compiles": 1,
+   "distance": 1232,
+   "last_problem": "sub_0000000141313D50: ours is 3 bytes, the original is 235",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29"
+}

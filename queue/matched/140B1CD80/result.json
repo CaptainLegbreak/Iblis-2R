@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B1CD80",
+ "target": "sub_0000000140B1CD80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Curl_share_lock, Curl_share_unlock"
+ ],
+ "functions_verified": [
+  "0x0000000140B1CD80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e7f68743728fa1f5ee9bf38df1f98037edacba5d9ac0edd07cbc52ca83cc4d47",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:03:22",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

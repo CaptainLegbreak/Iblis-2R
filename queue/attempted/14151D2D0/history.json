@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 22:00:22",
+  "released": "2026-12-12 22:01:35",
+  "reason": "C++ exception handling funclet (parent frame in rdx, rethrows with _CxxThrowException); EH is not enabled by the flags",
+  "compiles": 1,
+  "distance": 1046,
+  "last_problem": "sub_000000014151D2D0: ours is 3 bytes, the original is 49",
+  "best": true
+ }
+]

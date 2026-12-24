@@ -1,7 +1,7 @@
 from atom import *
 from j1 import GU
 from k1 import NOAL
-v='140C0E780'
+v='140B93AC0'
 def build(keyarr,mctor,sets,na,order,optfl=''):
     F="    unsigned int aFields[3];                // 0x18  the id, the kind and the limit\n" if keyarr else "    unsigned int nId;                       // 0x18\n    unsigned int nKind;                     // 0x1C\n    unsigned int nLimit;                    // 0x20\n"
     f=lambda i,n:f"aFields[{i}]" if keyarr else n
@@ -12,19 +12,19 @@ def build(keyarr,mctor,sets,na,order,optfl=''):
     void* pFields;                          // 0x00
 
     UnknownFields_{v}() : pFields(nullptr) {{}}
-    ~UnknownFields_{v}();   // 0x0000000140A7CCF0
+    ~UnknownFields_{v}();   // 0x0000000140A02FE0
 }};
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
-extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
+extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
+extern void* g_00000001416DE3E8[];   // 0x00000001416DE3E8
+extern void* g_00000001416DE220[];   // 0x00000001416DE220
 
 // The base of the generated protobuf messages.
 struct MessageBase_{v}
 {{
     const void* pVtbl;                      // 0x00
 
-    __forceinline MessageBase_{v}() : pVtbl(g_000000014176C5F0) {{}}
-    __forceinline ~MessageBase_{v}() {{ pVtbl = g_000000014176C5F0; }}
+    __forceinline MessageBase_{v}() : pVtbl(g_000000014167F0C8) {{}}
+    __forceinline ~MessageBase_{v}() {{ pVtbl = g_000000014167F0C8; }}
 }};
 // An account's id: its number, the region it lives in and a limit.
 struct Key_{v} : MessageBase_{v}
@@ -34,7 +34,7 @@ struct Key_{v} : MessageBase_{v}
     int nCachedSize;                        // 0x14
 {F}
     __forceinline Key_{v}() {mctor}
-    __forceinline ~Key_{v}() {{ pVtbl = g_00000001417CBF80; }}
+    __forceinline ~Key_{v}() {{ pVtbl = g_00000001416DE220; }}
     void set_nId(unsigned int n) {{ nHasBits |= 1; {f(0,"nId")} = n; }}
     void set_nKind(unsigned int n) {{ nHasBits |= 2; {f(1,"nKind")} = n; }}
     void set_nLimit(unsigned int n) {{ nHasBits |= 4; {f(2,"nLimit")} = n; }}
@@ -47,8 +47,8 @@ struct Account_{v} : MessageBase_{v}
     int nCachedSize;                        // 0x14
     unsigned int nId;                       // 0x18
 
-    __forceinline Account_{v}() : nCachedSize(0) {{ pVtbl = g_00000001417CBD98; memset(&nHasBits, 0, sizeof(nHasBits)); }}
-    __forceinline ~Account_{v}() {{ pVtbl = g_00000001417CBD98; }}
+    __forceinline Account_{v}() : nCachedSize(0) {{ pVtbl = g_00000001416DE3E8; memset(&nHasBits, 0, sizeof(nHasBits)); }}
+    __forceinline ~Account_{v}() {{ pVtbl = g_00000001416DE3E8; }}
     void set_nId(unsigned int n) {{ nHasBits |= 1; nId = n; }}
 }};
 '''
@@ -79,32 +79,32 @@ struct Optional_{v}
     }}
     Optional_{v}& operator=(const Optional_{v}& tOther) {{ return Move(Optional_{v}(tOther)); }}
 }};
-struct Record_140C0B2C0
+struct Record_140B905F0
 {{
     char unk0x00[0x70];
     Optional_{v}<unsigned long long> tValue70;   // 0x70
 
-    ~Record_140C0B2C0();   // 0x0000000140C0B2C0
+    ~Record_140B905F0();   // 0x0000000140B905F0
 }};
-struct Optional_140C516A0
+struct Optional_140BD6260
 {{
     alignas(16) char tValue[0xDA8];         // 0x000
     bool bHasValue;                         // 0xDA8
 
-    Optional_140C516A0() : bHasValue(false) {{}}
-    ~Optional_140C516A0()
+    Optional_140BD6260() : bHasValue(false) {{}}
+    ~Optional_140BD6260()
     {{
         if (bHasValue)
-            ((Record_140C0B2C0*)tValue)->~Record_140C0B2C0();
+            ((Record_140B905F0*)tValue)->~Record_140B905F0();
         bHasValue = false;
     }}
 }};
 '''
-    store=f'''struct Lock_140C44300;
-bool sub_0000000140C44300(Guard_140C44300* pGuard, Lock_140C44300* pLock);   // 0x0000000140C44300
-struct Owner_140C46460;
-struct Key_140C46460;
-bool sub_0000000140C4AEA0(Owner_140C46460* pOwner, Key_140C46460* pKey, long long* pIndex, void* pUnused, void* pContext);   // 0x0000000140C4AEA0
+    store=f'''struct Lock_140BC8ED0;
+bool sub_0000000140BC8ED0(Guard_140BC8ED0* pGuard, Lock_140BC8ED0* pLock);   // 0x0000000140BC8ED0
+struct Owner_140BCB030;
+struct Key_140BCB030;
+bool sub_0000000140BCFA70(Owner_140BCB030* pOwner, Key_140BCB030* pKey, long long* pIndex, void* pUnused, void* pContext);   // 0x0000000140BCFA70
 struct Entry_{v}
 {{
     char unk0x00[0x48];
@@ -120,19 +120,19 @@ struct Store_{v}
     char unk0x00000[0x1E188];
     Entry_{v}* pEntries;              // 0x1E188
 
-    {nn}Optional_140C516A0 sub_0000000140C462C0(const Key_{v}* pKey, Guard_140C44300* pGuard);   // 0x0000000140C462C0
+    {nn}Optional_140BD6260 sub_0000000140BCAE90(const Key_{v}* pKey, Guard_140BC8ED0* pGuard);   // 0x0000000140BCAE90
 
     // Finds the entry of a number, under the caller's lock.
-    __forceinline bool Find(unsigned int nId, long long* pIndex, Guard_140C44300* pGuard)
+    __forceinline bool Find(unsigned int nId, long long* pIndex, Guard_140BC8ED0* pGuard)
     {{
         Key_{v} tKey;
         {sets}
-        return sub_0000000140C4AEA0((Owner_140C46460*)this, (Key_140C46460*)&tKey, pIndex, nullptr, pGuard);
+        return sub_0000000140BCFA70((Owner_140BCB030*)this, (Key_140BCB030*)&tKey, pIndex, nullptr, pGuard);
     }}
-    // Gets the account that a number belongs to (0x0000000140C46460 is its own copy).
-    __forceinline bool GetAccount(unsigned int nId, Account_{v}* pAccount, Guard_140C44300* pGuard)
+    // Gets the account that a number belongs to (0x0000000140BCB030 is its own copy).
+    __forceinline bool GetAccount(unsigned int nId, Account_{v}* pAccount, Guard_140BC8ED0* pGuard)
     {{
-        sub_0000000140C44300(pGuard, (Lock_140C44300*)this);
+        sub_0000000140BC8ED0(pGuard, (Lock_140BC8ED0*)this);
         long long nIndex;
         if (Find(nId, &nIndex, pGuard))
         {{
@@ -164,12 +164,12 @@ struct AccountStorage_{v}
     bool IsReady() const {{ return pSession && pSession->nState.load() == 1; }}
 }};
 '''
-    S={'K':f"Key_{v} tKey;",'A':"tKey.set_nId(nId);",'B':"tKey.set_nKind(pThis->pSession->nRegion);",'L':"tKey.set_nLimit(100);",'C':f"Account_{v} tAccount;",'G':"Guard_140C44300 tGuard(0);"}
+    S={'K':f"Key_{v} tKey;",'A':"tKey.set_nId(nId);",'B':"tKey.set_nKind(pThis->pSession->nRegion);",'L':"tKey.set_nLimit(100);",'C':f"Account_{v} tAccount;",'G':"Guard_140BC8ED0 tGuard(0);"}
     body=''.join("        "+S[x]+"\n" for x in order)
-    return '#include <atomic>\n#include <new>\n#include <string.h>\n'+IMPORTS+GU.replace("struct Lock_140C44300\n{","struct Lock_140C44300\n{")+key+opt+store.replace("struct Lock_140C44300;\n","")+f'''
+    return '#include <atomic>\n#include <new>\n#include <string.h>\n'+IMPORTS+GU.replace("struct Lock_140BC8ED0\n{","struct Lock_140BC8ED0\n{")+key+opt+store.replace("struct Lock_140BC8ED0;\n","")+f'''
 // Finds the account that a number belongs to, and the presence of the number's own record when it has one.
-// 0x0000000140C0E780
-bool sub_0000000140C0E780(AccountStorage_{v}* pThis, unsigned int nId, unsigned long long* pAccount, Optional_{v}<unsigned long long>* pPresence)
+// 0x0000000140B93AC0
+bool sub_0000000140B93AC0(AccountStorage_{v}* pThis, unsigned int nId, unsigned long long* pAccount, Optional_{v}<unsigned long long>* pPresence)
 {{
     bool bFound = false;
     if (pThis->IsReady())
@@ -179,12 +179,12 @@ bool sub_0000000140C0E780(AccountStorage_{v}* pThis, unsigned int nId, unsigned 
             tGuard.Unlock();
             *pAccount = tAccount.nId;
             bFound = true;
-            Guard_140C44300 tRecordGuard(0);
-            Optional_140C516A0 tRecord = pThis->pSession->tStore.sub_0000000140C462C0(&tKey, &tRecordGuard);
+            Guard_140BC8ED0 tRecordGuard(0);
+            Optional_140BD6260 tRecord = pThis->pSession->tStore.sub_0000000140BCAE90(&tKey, &tRecordGuard);
             if (tRecord.bHasValue)
             {{
                 tRecordGuard.Unlock();
-                *pPresence = ((const Record_140C0B2C0*)tRecord.tValue)->tValue70;
+                *pPresence = ((const Record_140B905F0*)tRecord.tValue)->tValue70;
             }}
         }}
     }}
@@ -192,7 +192,7 @@ bool sub_0000000140C0E780(AccountStorage_{v}* pThis, unsigned int nId, unsigned 
 }}
 '''
 if __name__=='__main__':
-    Zs=[": nCachedSize(0) { pVtbl = g_00000001417CBF80; memset(&nHasBits, 0, sizeof(nHasBits)); }"]
+    Zs=[": nCachedSize(0) { pVtbl = g_00000001416DE220; memset(&nHasBits, 0, sizeof(nHasBits)); }"]
     SE=["tKey.set_nId(nId);\n        tKey.set_nLimit(100);\n        tKey.set_nKind(0x4F5349);","tKey.set_nId(nId);\n        tKey.set_nKind(0x4F5349);\n        tKey.set_nLimit(100);"]
     for ka in(0,1):
         for se in(0,1):

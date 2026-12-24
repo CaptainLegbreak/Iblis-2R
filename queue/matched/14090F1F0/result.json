@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090F1F0",
+ "target": "sub_000000014090F1F0",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014090F1F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f677afada9657f468262dbf1152ec88e7a7677385256332f83d6c8c914e35379",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 23:38:02",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-13 13:55:28",
+   "released": "2026-12-13 13:58:27",
+   "reason": "Same capacity-grower shape as 0x14092D280 (global 0x141D60610, 16-byte entries, align 8): only movabs scheduling and the xor operand order of the bitfield insert differ.",
+   "compiles": 2,
+   "distance": 11,
+   "last_problem": "sub_000000014090F1F0: 11 byte(s) differ, first at +0x11: ours 49 b8 ff ff ff ff ff ff / original 4c 8b c9 49 b8 ff ff ff",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 07:39:35"
+}

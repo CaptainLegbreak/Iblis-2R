@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140FFE070",
+ "target": "Pools_140FFE070::sub_0000000140FFE070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Alloc_140FFE070, Lock_140FFE070::Lock_140FFE070, Lock_140FFE070::~Lock_140FFE070, NewPool_140FFE070, GetThreadSlot_140FFE070, At_140FFE070"
+ ],
+ "functions_verified": [
+  "0x0000000140FFE070"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xbc",
+   "callee": "0x0000000140FFE190",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  },
+  {
+   "at": "+0xfa",
+   "callee": "0x0000000140FFE190",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rbx",
+   "bytes": "488bcb"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "94f0c6cd5de43a33a432b196712adac3bc81c0d3fe47a04bf8a50cf286db75bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:33:06",
+ "contributor": "claude-lane10",
+ "chat": "2r-l10m",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

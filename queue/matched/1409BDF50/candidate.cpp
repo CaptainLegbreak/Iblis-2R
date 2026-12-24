@@ -1,43 +1,56 @@
-struct Object_1409BDF50
+// Queues a request keyed by a handle with the given kind, flags and index.
+struct Key_1409BDE50
 {
-    char pad00[0x10];
-    unsigned char bFlag0 : 1;       // 0x10
-    unsigned char bKeep : 1;
-    unsigned char bSrc0 : 1;
-    unsigned char bTgt1 : 1;
-    unsigned char bTgt2 : 1;
-    unsigned char bTgt0 : 1;
-    unsigned char bSrc2 : 1;
-    unsigned char bSrc1 : 1;
-    unsigned char bSrc13a : 1;       // 0x11
-    unsigned char bSrc13b : 1;
-    unsigned char nRest11 : 6;
-    char pad12[0x68 - 0x12];
-    unsigned char bT0 : 1;          // 0x68
-    unsigned char bT1 : 1;
-    unsigned char bT2 : 1;
-    unsigned char nRest68 : 5;
-    char pad69[0x118 - 0x69];
-    unsigned short bS0 : 1;         // 0x118
-    unsigned short bS1 : 1;
-    unsigned short bS2 : 1;
-    unsigned short bS3 : 1;
-    unsigned short nMid118 : 9;
-    unsigned short bS13 : 1;
-    unsigned short nRest118 : 2;
+    void* pHandle;
+    unsigned long long nVersion;
 };
 
-// Copies flag bits from the fields at 0x68 and 0x118 into the flag bytes at 0x10.
-// 0x00000001409BDF50
-void sub_00000001409BDF50(Object_1409BDF50* pObject)
+struct Options_1409BDE50
 {
-    pObject->bFlag0 = 0;
-    pObject->bSrc0 = pObject->bS0;
-    pObject->bTgt1 = pObject->bT1;
-    pObject->bTgt2 = pObject->bT2;
-    pObject->bTgt0 = pObject->bT0;
-    pObject->bSrc2 = pObject->bS2;
-    pObject->bSrc1 = pObject->bS1;
-    pObject->bSrc13a = pObject->bS13;
-    pObject->bSrc13b = pObject->bS13;
+    unsigned char bKind;
+    bool bFirst;
+    bool bSecond;
+    int nIndex;
+};
+
+struct OverrideRecord_1409ED820
+{
+    Key_1409BDE50 tKey;
+    Options_1409BDE50 tOptions;
+};
+
+inline OverrideRecord_1409ED820 MakeRequest(void* pHandle, unsigned char bKind, bool bFirst, bool bSecond, int nIndex)
+{
+    OverrideRecord_1409ED820 tRequest;
+    tRequest.tKey.pHandle = pHandle;
+    tRequest.tKey.nVersion = 0;
+    tRequest.tOptions.bKind = bKind;
+    tRequest.tOptions.bFirst = bFirst;
+    tRequest.tOptions.bSecond = bSecond;
+    tRequest.tOptions.nIndex = nIndex;
+    return tRequest;
+}
+
+class Queue_1409BDE50
+{
+public:
+    char aPad0[0x18];
+};
+
+void sub_00000001409ED820(Queue_1409BDE50* pVector, const OverrideRecord_1409ED820* pChange);   // 0x00000001409ED820
+
+class Owner_1409BDF50
+{
+public:
+    void Enqueue(void* pHandle, bool bFirst, bool bSecond, int nIndex);
+
+    char aPad0[0x18];
+    Queue_1409BDE50 tQueue;
+};
+
+// 0x00000001409BDF50
+void Owner_1409BDF50::Enqueue(void* pHandle, bool bFirst, bool bSecond, int nIndex)
+{
+    OverrideRecord_1409ED820 tRequest = MakeRequest(pHandle, 5, bFirst, bSecond, nIndex);
+    sub_00000001409ED820(&tQueue, &tRequest);
 }

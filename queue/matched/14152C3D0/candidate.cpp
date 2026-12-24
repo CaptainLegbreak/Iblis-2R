@@ -1,14 +1,37 @@
-// A compiler-made scalar deleting destructor over an out-of-line destructor: the class, a constructor the
-// compiler emits its vtable from, and the deleting destructor the judge compares (tools/vdtor_port.py).
-#include "D2R/Allocator.h"
-
-struct Object_14152C3D0
+struct IAllocator_415AEB00
 {
-    Object_14152C3D0();
-    virtual ~Object_14152C3D0();   // 0x000000014152C430
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Element_14152C3D0
+{
+    char aData[0x40];
 };
 
-// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
-Object_14152C3D0::Object_14152C3D0() {}
+struct Array_14152C3D0
+{
+    Element_14152C3D0* pData;
+    unsigned long long nCount;
+    long long nCapacity;   // top bit set: storage not owned
+};
 
-// 0x000000014152C3D0 thunk vdtor:Object_14152C3D0
+void sub_00000001407D5ED0(Element_14152C3D0* pBegin, Element_14152C3D0* pEnd);   // 0x00000001407D5ED0
+extern Array_14152C3D0 g_0000000141D5BF48;   // 0x0000000141D5BF48
+
+// At-exit destructor of a global array.
+// 0x000000014152C3D0
+void sub_000000014152C3D0()
+{
+    sub_00000001407D5ED0(g_0000000141D5BF48.pData, g_0000000141D5BF48.pData + g_0000000141D5BF48.nCount);
+    if (g_0000000141D5BF48.nCapacity >= 0)
+    {
+        void* pMemory = g_0000000141D5BF48.pData;
+        sub_0000000140B3AC60()->Free(pMemory);
+        g_0000000141D5BF48.pData = nullptr;
+    }
+}

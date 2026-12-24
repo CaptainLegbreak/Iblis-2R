@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014137CA50",
+ "target": "Message_14137CA50::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_14137CA50::HasBit, VarintSize32_14137CA50"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x000000014137CA50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "9022aec87bb650ac00ac51c9418b39aa382def809665021efd63dfda1875411d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:31:42",
+ "contributor": "claude",
+ "chat": "2r-m2fc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47"
+}

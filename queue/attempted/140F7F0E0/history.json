@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 07:29:52",
+  "released": "2026-12-12 07:30:47",
+  "reason": "LTCG keeps this in volatile r11 across a call; not reachable from a plain compile; candidate and NOTES kept",
+  "compiles": 1,
+  "distance": 1002,
+  "last_problem": "Cache_140F7F0E0::Get: ours is 46 bytes, the original is 44",
+  "best": true
+ }
+]

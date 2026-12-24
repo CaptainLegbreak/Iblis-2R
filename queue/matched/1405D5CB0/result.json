@@ -3,7 +3,7 @@
  "va": "0x00000001405D5CB0",
  "target": "sub_00000001405D5CB0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Name_1405D5CB0::Name_1405D5CB0, Info_1405D5CB0::Info_1405D5CB0"
+  "bodies not compared (no marker and not used by the target): Ref_00000001405CFB20::Ref_00000001405CFB20, Ref_00000001405CFB20::Ref_00000001405CFB20, Ref_00000001405CFB20::~Ref_00000001405CFB20, StartOnce_00000001405CFB20"
  ],
  "functions_verified": [
   "0x00000001405D5CB0"
@@ -12,26 +12,36 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "cbb2f16707bf54f4058d22a3333f5efcbc52697695c12875e6f3c493b6329c31",
+ "source_sha256": "9bdacf218fb5c0208be671da5b80fe702a6346a119e2152d8fa586676e75af61",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 07:27:20",
- "contributor": "freebuff-cloud",
- "chat": "2r-fb52",
+ "time": "2026-12-13 23:35:09",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 09:52:16",
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42",
  "reworks": [
   {
    "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-19T22:13:33Z",
+   "verified": "2026-12-22T21:13:51Z",
    "verifier": "claude",
    "what": [
-    "protos"
+    "names"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:10:58Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

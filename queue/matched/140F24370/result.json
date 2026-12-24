@@ -1,0 +1,87 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F24370",
+ "target": "Registry_140F24370::Registry_140F24370",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_140EB9A20, Shared_00000001405A5060::Shared_00000001405A5060, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_140EB9A20::Data, Text_140EB9A20::Length, UText_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, UText_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, Name_140EB9A20::Data, Name_140EB9A20::Length, Name_140EB9A20::~Name_140EB9A20, Name_140EB9A20::Name_140EB9A20, UShared_00000001405A5060::?$Ref_140EB9A20::?$Ref_140EB9A20, UShared_00000001405A5060::?$Ref_140EB9A20::~?$Ref_140EB9A20, Value_140EB9A20::~Value_140EB9A20, Value_140EB9A20::Value_140EB9A20, Link_140EB9A20::Link_140EB9A20, NodeBase_140EB9A20::NodeBase_140EB9A20, Node_140EB9A20::Node_140EB9A20, Allocate_140EB9A20, Table_140EB9A20::Table_140EB9A20, Table_140EB9A20::Table_140EB9A20, Table_140EB9A20::~Table_140EB9A20, Table_140EB9A20::Rehash, HashOf_140EB9A20, Set_140EB9A20, InsertAfter_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, ULink_140EB9A20::?$Ref_140EB9A20::Assign, UNode_140EB9A20::?$Ref_140EB9A20::?$Ref_140EB9A20, UNode_140EB9A20::?$Ref_140EB9A20::~?$Ref_140EB9A20, SpinGuard_140F24370::SpinGuard_140F24370, SpinGuard_140F24370::~SpinGuard_140F24370, Event_140F24370::Add, Lock_140F24370::Lock_140F24370, RegistryBase_140F24370::RegistryBase_140F24370, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x0000000140775150",
+  "0x000000014078C610",
+  "0x0000000140EB9A20",
+  "0x0000000140F24370"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "0e7e2f0692ad1b4acb612f47ab3f509fe59711cffc73b2da4c6bcf4449dd1c68",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 03:52:15",
+ "contributor": "claude",
+ "chat": "2r-n5kt",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:51:14Z",
+   "released": "2026-12-22 09:01:12Z",
+   "reason": "48 instructions off, 401 vs 455 bytes: registry constructor written from 0x140EB7D00's best and verified 0x140F24540/0x1410150D0. The image keeps the temporary table's four fields in registers (ebx, r14, r15d, r12d) as well as on the stack and reloads them only after the fill loop; 1,100 variants of the table constructor, the loop and the swap did not give that. Same blocker as 0x140EB7D00",
+   "compiles": 3,
+   "distance": 1053,
+   "last_problem": "Registry_140F24370::Registry_140F24370: ours is 402 bytes, the original is 455",
+   "best": true
+  },
+  {
+   "chat": "2r-w3zu",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:49:05Z",
+   "released": "2026-12-22 14:54:42Z",
+   "reason": "444 bytes or so (from 402) by not inlining the allocation result through a local; layout of the rehash still open",
+   "compiles": 1,
+   "distance": 1011,
+   "last_problem": "Registry_140F24370::Registry_140F24370: ours is 466 bytes, the original is 455",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-22 21:40:53Z",
+   "released": "2026-12-22 22:36:11Z",
+   "reason": "Nothing new: the dropped byte buffer makes it 470 bytes (75 on my score against 71), so the best source stays. The temporary table's fields live in registers beside their stack copies in the original: likely the case described in the lessons as 'members kept in registers because no callee keeps the address', so define every function that gets the table as static in the unit.",
+   "compiles": 2,
+   "distance": 1011,
+   "last_problem": "Registry_140F24370::Registry_140F24370: ours is 466 bytes, the original is 455"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:24:36",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

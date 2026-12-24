@@ -1,12 +1,53 @@
-struct Exception_1407C1F80
+// Ported by tools/clone_port.py from the verified 0x00000001407C3170 (sub_00000001407C3170): the same code once relocations are masked.
+struct Registry_140538060;
+
+struct Listener_1407C3170
 {
-    void* vtbl;
-    const char* szWhat;
-    const char* sub_00000001407C1F80() const;
+    void (*pfnCall)(void* pContext, Registry_140538060* pRegistry, unsigned int nEntity);
+    void* pContext;
 };
 
-// 0x00000001407C1F80
-const char* Exception_1407C1F80::sub_00000001407C1F80() const
+struct PackedVector_1407C3170
 {
-    return szWhat ? szWhat : "unknown exception";
+    unsigned int* pBegin;
+    unsigned int* pEnd;
+
+    unsigned int& back() { return pEnd[-1]; }
+    unsigned int& operator[](unsigned long long n) { return pBegin[n]; }
+    void pop_back() { --pEnd; }
+};
+
+struct Pool_140538060
+{
+    virtual void Slot0();
+    virtual void SwapAndPop(unsigned int nPosition);
+    unsigned int** ppSparse;                    // 0x08
+    char aUnk10[0x10];
+    PackedVector_1407C3170 tPacked;             // 0x20
+    char aUnk30[0x38];
+    Listener_1407C3170* pListenersBegin;        // 0x68
+    Listener_1407C3170* pListenersEnd;          // 0x70
+};
+
+struct Registry_140538060
+{
+    Pool_140538060& Assure();   // 0x0000000140538060
+};
+
+// Removes the entity's component: tells the listeners, swap-removes it from the sparse set, then lets the storage drop it.
+// 0x00000001407C1F80
+void sub_00000001407C1F80(Registry_140538060* pRegistry, unsigned int nEntity)
+{
+    Pool_140538060* pStorage = (&pRegistry->Assure());
+    Listener_1407C3170* pEnd = pStorage->pListenersEnd;
+    for (Listener_1407C3170* p = pStorage->pListenersBegin; p != pEnd; ++p)
+        p->pfnCall(p->pContext, pRegistry, nEntity);
+    unsigned int* pSlot = &pStorage->ppSparse[(nEntity >> 8) & 0xFFF][nEntity & 0xFF];
+    unsigned int nPosition = *pSlot;
+    unsigned int nLast = pStorage->tPacked.back();
+    pStorage->ppSparse[(nLast >> 8) & 0xFFF][nLast & 0xFF] = nPosition;
+    pStorage->tPacked[nPosition] = nLast;
+    *pSlot = 0xFFFFF;
+    pStorage->tPacked.pop_back();
+    pStorage->SwapAndPop(nPosition);
 }

@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-21 06:01:13Z",
+  "reason": "std heap adjust (_Pop_heap_hole_by_index) over 0x1E8-byte elements with a type-erased comparator passed by value (tagged small-buffer functor, copy 14006E5A0, destroy 14005EF70); move-assign is 140C998D0"
+ }
+]

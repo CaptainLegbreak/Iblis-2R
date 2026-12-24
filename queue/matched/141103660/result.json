@@ -1,47 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141103660",
- "target": "sub_0000000141103660",
+ "target": "Object_141103180::ByteSize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator_0000000141103660, Helper_0000000141103660::Helper_0000000141103660, operator new"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xe204b9c8::ReadVarint32FromArray, Object_141103180::has_field1, Object_141103180::field1, Object_141103180::has_field2, Object_141103180::field2, Object_141103180::unknown_fields, MessageSizeNoVirtual, MessageSizeNoVirtual"
  ],
  "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
   "0x0000000141103660"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "e93e08a4319a042166dc9b282f205cf5b146c997597f2ade2729b474b0d86dda",
+ "source_sha256": "b6b3de9fa9f5cbf6379c40af80fc7b9f9f5b04142bb3e86d5c7413246379f100",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 13:23:01",
+ "time": "2026-12-21 13:54:25",
  "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
+ "chat": "2r-9zy1",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 23:10:41",
+ "verified": "2026-12-21 23:19:27",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T21:31:46Z",
+   "verified": "2026-12-22T13:07:09Z",
    "verifier": "claude",
    "what": [
-    "names"
+    "Blizzard's own generated source (Source/Proto)"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "protohelpers",
-   "chat": null,
-   "verified": "2026-12-24T02:02:22Z",
-   "verifier": "claude",
-   "what": [
-    "protobuf's own source"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-23xb",
-  "contributor": "claude-cloud",
-  "time": "2026-12-21 23:51:04Z",
-  "reason": "not protobuf (lane 7's range); likely fixable with a static noinline 0x140BB4BD0 (see MATCHING_LESSONS r8-r11)"
- }
-]

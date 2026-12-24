@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BA0BE0",
+ "target": "sub_0000000140BA0BE0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Localize_140BA0BE0, LocalString_140BA0BE0::LocalString_140BA0BE0, LocalString_140BA0BE0::~LocalString_140BA0BE0, String_000000014005D040::String_000000014005D040, String_000000014005D040::~String_000000014005D040, ChatMessage_140BA0BE0::ChatMessage_140BA0BE0, ChatMessage_140BA0BE0::~ChatMessage_140BA0BE0"
+ ],
+ "functions_verified": [
+  "0x0000000140BA0BE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b555834855f72e41a57c8d4a3dd5e9bc0d3b67c37db88f72757727bee5946bd7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 09:18:31",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:20:54",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

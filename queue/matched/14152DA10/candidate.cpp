@@ -1,0 +1,9 @@
+// Static initializer: points the global at 0x0000000141C1DCD0 at the table at 0x000000014164FF38.
+extern const char g_000000014164FF38[];   // 0x000000014164FF38
+extern void** g_0000000141C1DCD0;   // 0x0000000141C1DCD0
+
+// 0x000000014152DA10
+void sub_000000014152DA10()
+{
+    g_0000000141C1DCD0 = (void**)g_000000014164FF38;
+}

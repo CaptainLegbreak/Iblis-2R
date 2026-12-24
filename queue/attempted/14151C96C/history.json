@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:43:51",
+  "released": "2026-12-12 06:44:52",
+  "reason": "C++ exception-handling cleanup funclet (frame pointer arrives in rdx, frees the half-built object with sized delete): not a target under the fixed flags (no /EH)",
+  "compiles": 1,
+  "distance": 1026,
+  "last_problem": "sub_000000014151C96C: ours is 3 bytes, the original is 29",
+  "best": true
+ }
+]

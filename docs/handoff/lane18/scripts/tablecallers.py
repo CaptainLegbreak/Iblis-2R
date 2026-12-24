@@ -1,7 +1,7 @@
 """released near misses that call a function in the dropped-argument table, closest first; marks if the release note speaks of a dropped argument"""
 import json,os,re,glob
 os.chdir('/home/claude/iblis-2r')
-T={k[-9:]:v['dropped'] for k,v in json.load(open('build/ltcg_dropped_args.json'))['callees'].items() if k[-9:]!='1407C0350'}
+T={k[-9:]:v['dropped'] for k,v in json.load(open('build/ltcg_dropped_args.json'))['callees'].items() if k[-9:]!='14074FB60'}
 import sys; sys.path.insert(0,'/root/s/perm')
 sys.argv=['x']
 from calleesweep2 import calls

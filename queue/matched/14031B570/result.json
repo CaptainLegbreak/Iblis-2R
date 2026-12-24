@@ -1,0 +1,75 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014031B570",
+ "target": "QUESTS_CreateTimer",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014031B570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "imports": {},
+ "source_sha256": "ea98e04b005d12983a2c6037917a39b9b5428cdc4a14bfb87330f694c89fd6bc",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-11 17:34:44",
+ "contributor": "claude",
+ "chat": "2r-cl1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 17:17:58",
+   "released": "2026-12-11 17:23:39",
+   "reason": "LTCG dropped the unused message argument of FOG_DisplayHalt (no lea rdx at the assert, as at 7,717 of 7,723 assert sites); everything else matches with work/14031B570/candidate.cpp",
+   "compiles": 3,
+   "distance": 1007,
+   "last_problem": "QUESTS_CreateTimer: ours is 193 bytes, the original is 186",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-11 18:30:20",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

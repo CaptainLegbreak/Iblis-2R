@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:46:00Z",
+  "released": "2026-12-24 03:48:54Z",
+  "reason": "logic done and equal but for two spots: the two flag writes (&~4, |0x10000) are one load/and/bts/store in the original (ours: two memory writes; a value sent through a vector register gives the right form, but then the last &~2 uses the register), and the original keeps 'test rdi; je' before the last &~2. About 300 shapes",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001400D7DA0: ours is 392 bytes, the original is 390",
+  "best": true
+ }
+]

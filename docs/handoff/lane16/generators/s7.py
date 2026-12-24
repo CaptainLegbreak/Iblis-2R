@@ -1,5 +1,5 @@
 import sys,itertools; sys.path.insert(0,'/root/s/tx'); import s2
-V='1407E4430'
+V='140773310'
 A='            Index_%s tIndex = { (int)nIndex };\n            return tIndex;\n'%V; B='    Index_%s tIndex = { (int)nIndex };\n    return tIndex;\n'%V
 def P(s): return s.replace('sub_0000000%s(const Entry'%V,'sub_0000000%s(Index_%s* pIndex, const Entry'%(V,V)).replace('Index_%s Table_%s::'%(V,V),'Index_%s* Table_%s::'%(V,V)).replace('    Index_%s sub_'%V,'    Index_%s* sub_'%V)
 def gen():

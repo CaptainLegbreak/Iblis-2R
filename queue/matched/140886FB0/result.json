@@ -1,25 +1,29 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140886FB0",
- "target": "Object_140886FB0::Object_140886FB0",
+ "target": "Vector_140886FB0::InsertGap",
  "problems": [
-  "bodies not compared (no marker and not used by the target): _K$03::?$InlineArray_140886FB0::?$InlineArray_140886FB0, I$01::?$InlineArray_140886FB0::?$InlineArray_140886FB0, _K$0O::?$InlineArray_140886FB0::?$InlineArray_140886FB0"
+  "bodies not compared (no marker and not used by the target): Member38_14050F630::operator=, Entry_140886F30::operator=, BlzMax, Vector_140886FB0::AtOffset, Vector_140886FB0::CopyRange, Vector_140886FB0::MoveBackward"
  ],
  "functions_verified": [
   "0x0000000140886FB0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "5d93f02f8d9f3bd111532a97f99c3e283552669832f5d42a04613b55f906ec63",
+ "source_sha256": "ce8d95949da2b3b4755f3eb58b7ddcc3afc79a42bf5d9cac571128b59997ebae",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-16 19:00:16",
- "contributor": "esk",
- "chat": "2r-mkh0",
- "attempts": 1,
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 11:17:26",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40"
+ "verifier": "claude",
+ "verified": "2026-12-22 11:50:57"
 }

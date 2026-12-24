@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412C0FC0",
+ "target": "Channel_1412C0FC0::OnReceived",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, String_1400357E0::String_1400357E0, std::E$00::?$_Atomic_storage::load, Sink_1412C0FC0::IsOverride, LogMessage_1412C0FC0::LogMessage_1412C0FC0, LogMessage_1412C0FC0::Stream, MinLevel_1412C0FC0, IsLogged_1412C0FC0, GetAllocator, Mutex_1412C0FC0::Lock, Mutex_1412C0FC0::Unlock, std::H$03::?$_Atomic_storage::?$_Atomic_storage, std::H$03::?$_Atomic_integral::fetch_add, std::H$03::?$_Atomic_integral::?$_Atomic_integral, std::H::?$_Atomic_integral_facade::_Negate, std::H::?$_Atomic_integral_facade::fetch_sub, std::H::?$_Atomic_integral_facade::?$_Atomic_integral_facade, std::H::?$atomic::?$atomic, Counts_1412C0FC0::Counts_1412C0FC0, Counts_1412C0FC0::AddWeak, Counts_1412C0FC0::ReleaseWeak, Counts_1412C0FC0::Release, Array_1400E8220::begin, Array_1400E8220::end, Packet_1412C0FC0::Packet_1412C0FC0, Holder_1412C0FC0::Holder_1412C0FC0, Allocate_1412C0FC0, MakeHolder_1412C0FC0, Shared_1412C0FC0::Shared_1412C0FC0, ?6$0HE, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001412C0FC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1171d4a54261968dfaed6d3d8f508498700428fc11426774c58f4f7731e31041",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:37:41",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:12:54Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
+}

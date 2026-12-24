@@ -1,4 +1,0 @@
-# 140BD26C0
-EQUAL 223 bytes after two scratch probes. Inferred game file-stream formatted-line writer; formatting, append, write and error behavior reconstructed from own covered BRIEF. A separate normalized-format snapshot plus assignment back to the last named varargs parameter retains the native home write and across-call register lifetime; explicit DWORD length snapshot preserves native strlen result. No I/O executed.
-
-Non-original Win64 six-argument formatter cast is labelled; canonical void() runtime declaration retained. Existing options getter and append declarations reused. Original-image compatibility: mandatory covered-image runner, original dump SHA256 88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered pages excluded. Standard pinned compiler/settings, no flag changes.

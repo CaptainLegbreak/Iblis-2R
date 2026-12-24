@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140289530",
+ "target": "ITEMMODS_PropertyFunc15",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140289530"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f5e72f7ee7eae698698565a3499fb59993e87b8659f0d29737cd35dd5e3e00a8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:18:00",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+// Calls sub_0000000140144410, then sub_0000000140120D50 with 0x39 and the global at 0x141DEBCEC, and reports success.
+extern int g_0000000141DEBCEC;   // 0x0000000141DEBCEC
+
+void sub_0000000140144410();   // 0x0000000140144410
+void sub_0000000140120D50(char nCode, int nValue);   // 0x0000000140120D50
+
+// 0x0000000140144890
+bool sub_0000000140144890()
+{
+    sub_0000000140144410();
+    sub_0000000140120D50(0x39, g_0000000141DEBCEC);
+    return true;
+}

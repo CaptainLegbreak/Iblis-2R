@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140547210",
+ "target": "_Emplace_reallocate",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operator new, Inner_1404B0A80::Inner_1404B0A80, Optional::Optional, Record_14054C930::Record_14054C930, Record_14054C930::Record_14054C930, Record_14054C930::~Record_14054C930, ??_GRecord_14054C930@@QEAAPEAXI@Z, URecord_14054C930::?$allocator::allocate, URecord_14054C930::?$allocator::deallocate, URecord_14054C930::?$allocator::max_size, URecord_14054C930::V?$allocator::?$_Normal_allocator_traits::max_size, URecord_14054C930::?$vector::max_size, URecord_14054C930::?$vector::capacity, URecord_14054C930::?$vector::_Umove, URecord_14054C930::?$vector::_Umove_if_noexcept, URecord_14054C930::?$vector::_Destroy, URecord_14054C930::?$vector::_Calculate_growth, URecord_14054C930::?$vector::_Change_array, URecord_14054C930::?$vector::_Getal, URecord_14054C930::?$vector::_Getal, URecord_14054C930::V?$allocator::?$_Compressed_pair::_Get_first, URecord_14054C930::V?$allocator::?$_Compressed_pair::_Get_first, URecord_14054C930::V?$allocator::?$_Uninitialized_backout_al::?$_Uninitialized_backout_al, URecord_14054C930::V?$allocator::?$_Uninitialized_backout_al::~?$_Uninitialized_backout_al, URecord_14054C930::V?$allocator::?$_Uninitialized_backout_al::_Release, _Emplace_back, _Destroy_range, _Unfancy, forward, construct, forward, construct, destroy, min"
+ ],
+ "functions_verified": [
+  "0x0000000140547210"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x199",
+   "callee": "0x000000014054C930",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1ae",
+   "callee": "0x000000014054C930",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "d62bb496d22b1e5a8073db276e1ed109164857c0307d6aa5b38467da801e3612",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 23:26:09",
+ "contributor": "claude-cloud-l14",
+ "chat": "2r-l14a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 23:28:19",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:12:48Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

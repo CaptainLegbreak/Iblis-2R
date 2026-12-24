@@ -1,6 +1,6 @@
 from atom import w,W
 import itertools
-v='140C39250'
+v='140BBE220'
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)

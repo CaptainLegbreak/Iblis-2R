@@ -1,0 +1,20 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "time": "2026-12-22 00:42:10Z",
+  "reason": "SSE grid/clamp code with a callee that is only submitted; not started"
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 01:54:02Z",
+  "reason": "820/860-byte SIMD grid query twins (radius test then cell range loop); too large for this lane's pass, start with the smaller twin"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 02:08:08Z",
+  "reason": "SSE spatial-hash query twin of 0x140FA64C0; no verified sibling to start from"
+ }
+]

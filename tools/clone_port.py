@@ -133,7 +133,7 @@ def port(va, twin, img):
             renames[base] = est.split('::')[-1]
         elif not est and re.search(r'%X' % old, base, re.I):
             renames[base] = re.sub(r'0*%X' % old, '%016X' % new, base, flags=re.I)
-    # addresses named in comments and identifiers, in any spelling (0x14053D440, 0x000000014053D440, _14053D440)
+    # addresses named in comments and identifiers, in any spelling (0x1404CEBA0, 0x00000001404CEBA0, _1404CEBA0)
     for name, (old, new) in moves.items():
         if old != new:
             def respell(m, new=new):

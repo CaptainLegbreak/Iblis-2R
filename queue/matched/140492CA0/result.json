@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140492CA0",
+ "target": "Optional_140492CA0::sub_0000000140492CA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Name_140492CA0::Name_140492CA0, Text_140492CA0::Text_140492CA0, Array_140492CA0::Array_140492CA0, Array_140492CA0::Assign, Data_140493080::Data_140493080, Base_140493080::Base_140493080, Record_140493080::Record_140493080, Record_140493080::~Record_140493080, Record_140493080::Destroy, Move, Both, Optional_140492CA0::Optional_140492CA0, Optional_140492CA0::~Optional_140492CA0, Optional_140492CA0::Reset, Optional_140492CA0::Emplace, Optional_140492CA0::Swap"
+ ],
+ "functions_verified": [
+  "0x0000000140492CA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "dfc627317cff9091171ecbc77b1d70db23a3164ae658cc94a811ccf5d4bab781",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 19:35:56",
+ "contributor": "claude",
+ "chat": "2r-oahk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 19:37:35",
+ "reworks": [
+  {
+   "contributor": "globals",
+   "chat": null,
+   "verified": "2026-12-23T04:25:52Z",
+   "verifier": "claude",
+   "what": [
+    "variables declared as the objects they are"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

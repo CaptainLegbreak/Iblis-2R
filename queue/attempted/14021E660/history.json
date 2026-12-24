@@ -1,0 +1,46 @@
+[
+ {
+  "chat": "2r-cl1",
+  "contributor": "claude",
+  "claimed": "2026-12-11 18:53:41",
+  "released": "2026-12-11 18:54:27",
+  "reason": "DATATBLS loader frame as 0x14021A860; blocked on D2BinFieldStrc init store merging; see NOTES.md",
+  "compiles": 1,
+  "distance": 3691,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 3 bytes, the original is 2694",
+  "best": true
+ },
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-19 03:46:24",
+  "released": "2026-12-19 03:49:29",
+  "reason": "First full modern source2705normalized/2694;718vs6F8 frame,32B string result/key not reusing expired vector/callback slots. Full source/40Bcallback/actualschema in NOTES; no forced overlap or omitted allocator inputs.",
+  "compiles": 1,
+  "distance": 1018,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 2712 bytes, the original is 2694",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 04:51:03",
+  "released": "2026-12-19 04:52:57",
+  "reason": "ActualnoargLinker+plainField+typed40Bcallback fixes frame718\u21926F8; normalized2692/native2694 but broadscalarinit zeroR15/native vsRSI/source/latesave; one groundedprobe, not isolated2B.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 2699 bytes, the original is 2694",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-19 13:50:05",
+  "released": "2026-12-19 13:54:53",
+  "reason": "Four fresh source-boundary probes: actual32B result/single const-ref Key plus published-vector lifetime2692normalized vs2694; broad schema/zero/table/result register phase, not isolated2B. Explicit table/fallback snapshot2701 worse. Full notes and variants retained; no grammar repeat.",
+  "compiles": 6,
+  "distance": 1001,
+  "last_problem": "DATATBLS_LoadRunesTxt: ours is 2701 bytes, the original is 2694",
+  "best": true
+ }
+]

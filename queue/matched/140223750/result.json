@@ -1,0 +1,34 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140223750",
+ "target": "sub_0000000140223750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PATH_GetAltDirectionTriplet"
+ ],
+ "functions_verified": [
+  "0x0000000140223750"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x28d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1cdc6928ca9150c6ce3af1a6a684388db9659034b799da5f6db5fb2f41eab507",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 01:50:53",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

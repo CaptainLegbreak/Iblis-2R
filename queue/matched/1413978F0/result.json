@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413978F0",
+ "target": "sub_000000014141426720",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001413978F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "4078e895035eb1d5dc6ebb296d0114521799807a4dc484048ff727cdefcb473d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 15:31:42",
+ "contributor": "claude",
+ "chat": "2r-twin4",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-13 06:35:19",
+   "released": "2026-12-13 06:38:58",
+   "reason": "message ctor: vtable in a base ctor and pText[0]=0 fix the inline string part; only the +0x30 zero store differs (ours sinks it past the two empty-string stores, same as 0x1411F8890). Siblings 0x1413920F0, 0x141386940 share the shape",
+   "compiles": 14,
+   "distance": 16,
+   "last_problem": "Message_1413978F0::Message_1413978F0: 16 byte(s) differ, first at +0x41: ours 89 43 38 48 89 43 40 48 / original c7 43 30 00 00 00 00 48",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 16:50:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -3,30 +3,33 @@
  "va": "0x000000014018B970",
  "target": "sub_000000014018B970",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Image_14018B970::SetFile, Image_14018B970::SetTexture, FindTyped_14018B970, FindTyped_14018B970, FindTyped_14018B970"
+  "bodies not compared (no marker and not used by the target): Version, GetTables"
  ],
  "functions_verified": [
   "0x000000014018B970"
  ],
  "restored": [],
- "ltcg": [],
- "ltcg_unreviewed": [],
+ "ltcg": [
+  {
+   "at": "+0x12e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
  "pgo": [],
  "homeslot": [],
- "standin": [],
  "imports": {},
- "source_sha256": "141f1cf985f1d6aeca01ae4d6d6d8a4b63abcdad6f1af355efc83d894f4ff503",
+ "source_sha256": "3580e6bde2947f11f172f8bd223fe2b0027f2f4c5e8b0fc3d180e11ade1f7dc3",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-23 20:14:34",
- "contributor": "claude",
- "chat": "2r-l23w",
+ "time": "2026-12-20 02:34:31",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-23 20:26:29"
+ "verifier": "legbreak",
+ "verified": "2026-12-20 04:25:24"
 }

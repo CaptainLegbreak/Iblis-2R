@@ -1,21 +1,10 @@
-union __declspec(intrin_type) __declspec(align(16)) __m128i
-{
-    char m128i_i8[16];
-    short m128i_i16[8];
-    int m128i_i32[4];
-    long long m128i_i64[2];
-    unsigned char m128i_u8[16];
-    unsigned short m128i_u16[8];
-    unsigned int m128i_u32[4];
-    unsigned long long m128i_u64[2];
-};
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-extern const __m128i g_0000000141824310;   // 0x0000000141824310
-extern __m128i g_0000000141EBBD20;   // 0x0000000141EBBD20
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014154A070();   // 0x000000014154A070
 
 // 0x00000001400577B0
-// stands for the compiler's dynamic initializer (??__E) of g_0000000141EBBD20
 void sub_00000001400577B0()
 {
-    g_0000000141EBBD20 = g_0000000141824310;
+    atexit(sub_000000014154A070);
 }

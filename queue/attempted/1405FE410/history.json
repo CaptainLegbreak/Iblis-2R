@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-16 20:45:38",
+  "released": "2026-12-16 20:53:03",
+  "reason": "Selection helper constant propagation and geometry scheduling unresolved; saturated bounded source hypotheses; full source in NOTES",
+  "compiles": 11,
+  "distance": null,
+  "last_problem": "sub_00000001405FE410+0x5a: g_0000000141E076A8 is marked 0x141e076a8 but the original uses 0x141375f39"
+ }
+]

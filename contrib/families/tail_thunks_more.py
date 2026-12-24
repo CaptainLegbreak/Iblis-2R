@@ -8,7 +8,7 @@ import tail_thunks
 from familylib import image, functions, taken, short
 
 SKIP_KINDS = {'vcall', 'this'}
-SKIP = {'1415AAAD0'}
+SKIP = {'14151C410'}
 NOT_TARGETS = ('middleware', 'protected', 'missing', 'reconstructed')
 
 

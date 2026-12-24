@@ -3,8 +3,8 @@ R='/home/claude/iblis-2r/work/%s/candidate.cpp'
 HEAD='''// From mDNSResponder's client library (dnssd_clientstub.c, Copyright Apple Inc., Three-Clause BSD License):
 // %s
 %s'''
-LOG='''void sub_00000001413B0D60(void* pUnused, const char* pFormat, ...);   // 0x00000001413B0D60
-#define syslog(priority, ...) sub_00000001413B0D60((void*)(priority), __VA_ARGS__)
+LOG='''void sub_00000001413229F0(void* pUnused, const char* pFormat, ...);   // 0x00000001413229F0
+#define syslog(priority, ...) sub_00000001413229F0((void*)(priority), __VA_ARGS__)
 #define LOG_WARNING 0x1388
 '''
 OP='''typedef unsigned long long dnssd_sock_t;
@@ -78,10 +78,10 @@ static __forceinline void ConvertHeaderBytes(ipc_msg_hdr* hdr)
 }
 '''
 MEM='''#include <stdlib.h>
-extern "C" void* __cdecl malloc(size_t nSize);   // 0x0000000141585E48
+extern "C" void* __cdecl malloc(size_t nSize);   // 0x00000001414F7728
 // iblis: differs the runtime's malloc, declared as its header does
 '''
-FREE='''extern "C" void __cdecl free(void* pMemory);   // 0x000000014157AA04
+FREE='''extern "C" void __cdecl free(void* pMemory);   // 0x00000001414E8158
 // iblis: differs the runtime's free, declared as its header does
 '''
 GS='''// Copies one zero-terminated string out of the message; clears *ptr when it doesn't fit or the message ends first.
@@ -184,21 +184,21 @@ CH='''static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len,
     return hdr;
 }
 '''
-SET='extern "C" void* memset(void*, int, size_t);   // 0x0000000141571240\n#pragma intrinsic(memset)\n'
-FDO='void FreeDNSServiceOp(DNSServiceOp* x);   // 0x00000001413B1080\n'
-WR='int sub_00000001413B0E20(dnssd_sock_t sd, char* buf, size_t len);   // 0x00000001413B0E20\n#define write_all sub_00000001413B0E20\n'
-RD='int sub_00000001413B0ED0(dnssd_sock_t sd, char* buf, int len);   // 0x00000001413B0ED0\n#define read_all sub_00000001413B0ED0\n'
+SET='extern "C" void* memset(void*, int, size_t);   // 0x00000001414E2C00\n#pragma intrinsic(memset)\n'
+FDO='void FreeDNSServiceOp(DNSServiceOp* x);   // 0x0000000141322D10\n'
+WR='int sub_0000000141322AB0(dnssd_sock_t sd, char* buf, size_t len);   // 0x0000000141322AB0\n#define write_all sub_0000000141322AB0\n'
+RD='int sub_0000000141322B60(dnssd_sock_t sd, char* buf, int len);   // 0x0000000141322B60\n#define read_all sub_0000000141322B60\n'
 WSA='''extern "C" __declspec(dllimport) int __stdcall WSAGetLastError(void);
-char* sub_00000001413B30B0(unsigned int nError);   // 0x00000001413B30B0
+char* sub_0000000141324D40(unsigned int nError);   // 0x0000000141324D40
 #define dnssd_errno WSAGetLastError()
-#define dnssd_strerror(X) sub_00000001413B30B0(X)
+#define dnssd_strerror(X) sub_0000000141324D40(X)
 '''
 SOCK='''extern "C" __declspec(dllimport) int __stdcall closesocket(dnssd_sock_t s);
 '''
 F={}
 CREATE=1
-F['1413B1E00']=(' closes a connection, or cancels one operation on a shared one.',LOG+OP+HDR+CONV+MEM+FREE+SET+FDO+WR+SOCK+CH+'''
-// 0x00000001413B1E00
+F['141323A90']=(' closes a connection, or cancels one operation on a shared one.',LOG+OP+HDR+CONV+MEM+FREE+SET+FDO+WR+SOCK+CH+'''
+// 0x0000000141323A90
 void DNSServiceRefDeallocate(DNSServiceOp* sdRef)
 {
     if (!sdRef)
@@ -249,11 +249,11 @@ void DNSServiceRefDeallocate(DNSServiceOp* sdRef)
     }
 }
 ''')
-F['1413B1FB0']=('unpacks a resolved service (full name, host, port and text record) for the caller.',LOG+OPS+CBHS+GS+GU16+'''
+F['141323C40']=('unpacks a resolved service (full name, host, port and text record) for the caller.',LOG+OPS+CBHS+GS+GU16+'''
 typedef void (*DNSServiceResolveReply)(DNSServiceOp* sdRef, unsigned int flags, unsigned int interfaceIndex, int errorCode, const char* fullname,
     const char* hosttarget, unsigned short port, unsigned short txtLen, const unsigned char* txtRecord, void* context);
 
-// 0x00000001413B1FB0
+// 0x0000000141323C40
 void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end)
 {
     char fullname[1009];
@@ -278,9 +278,9 @@ fail:
     syslog(LOG_WARNING, "dnssd_clientstub handle_resolve_response: error reading result from daemon");
 }
 ''')
-F['1413B2580']=('unpacks one address of a host for the caller.',LOG+OPS+CBHS+'''extern "C" void* memset(void*, int, size_t);   // 0x0000000141571240
+F['141324210']=('unpacks one address of a host for the caller.',LOG+OPS+CBHS+'''extern "C" void* memset(void*, int, size_t);   // 0x00000001414E2C00
 #pragma intrinsic(memset)
-extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001415714E0
+extern "C" void* memcpy(void* pDest, const void* pSrc, unsigned long long nSize);   // 0x00000001414E2EA0
 
 struct sockaddr_in
 {
@@ -301,7 +301,7 @@ struct sockaddr_in6
 typedef void (*DNSServiceGetAddrInfoReply)(DNSServiceOp* sdRef, unsigned int flags, unsigned int interfaceIndex, int errorCode, const char* hostname,
     const void* address, unsigned int ttl, void* context);
 
-// 0x00000001413B2580
+// 0x0000000141324210
 void handle_addrinfo_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end)
 {
     char hostname[1009];
@@ -343,7 +343,7 @@ void handle_addrinfo_response(DNSServiceOp* const sdr, const CallbackHeader* con
     }
 }
 ''')
-PUT='''extern "C" void* memset(void*, int, size_t);   // 0x0000000141571240
+PUT='''extern "C" void* memset(void*, int, size_t);   // 0x00000001414E2C00
 extern "C" size_t strlen(const char*);
 extern "C" char* strcpy(char*, const char*);
 #pragma intrinsic(strlen, strcpy)
@@ -363,16 +363,16 @@ static __forceinline void put_uint32(const unsigned int l, char** ptr)
     *ptr += 4;
 }
 '''
-F['1413B2170']=('asks the daemon to resolve a service to its host and port.',LOG+OP+HDR+MEM+PUT+CH+'''
-int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);   // 0x00000001413B1140
-int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413B1610
-void DNSServiceRefDeallocate(DNSServiceOp* sdRef);   // 0x00000001413B1E00
-void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);   // 0x00000001413B1FB0
-void sub_00000001413903B0();   // 0x00000001413903B0
+F['141323E00']=('asks the daemon to resolve a service to its host and port.',LOG+OP+HDR+MEM+PUT+CH+'''
+int ConnectToServer(DNSServiceOp** ref, unsigned int flags, unsigned int op, ProcessReplyFn ProcessReply, void* AppCallback, void* AppContext);   // 0x0000000141322DD0
+int deliver_request(ipc_msg_hdr* hdr, DNSServiceOp* sdr);   // 0x00000001413232A0
+void DNSServiceRefDeallocate(DNSServiceOp* sdRef);   // 0x0000000141323A90
+void handle_resolve_response(DNSServiceOp* const sdr, const CallbackHeader* const cbh, const char* data, const char* const end);   // 0x0000000141323C40
+void sub_00000001413014B0();   // 0x00000001413014B0
 
 // The one caller always passes the same flags and the same function, so both are written here.
 #define kDNSServiceFlagsForceMulticast 0x400
-// 0x00000001413B2170
+// 0x0000000141323E00
 int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interfaceIndex, const char* name, const char* regtype, const char* domain, void*, void* context)
 {
     const unsigned int flags = kDNSServiceFlagsForceMulticast;
@@ -383,7 +383,7 @@ int DNSServiceResolve(DNSServiceOp** sdRef, unsigned int, unsigned int interface
 
     if (!name || !regtype || !domain) return -65540;
 
-    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, (void*)sub_00000001413903B0, context);
+    err = ConnectToServer(sdRef, flags, 7, handle_resolve_response, (void*)sub_00000001413014B0, context);
     if (err) return err;    // On error ConnectToServer leaves *sdRef set to NULL
 
     // Calculate total message length

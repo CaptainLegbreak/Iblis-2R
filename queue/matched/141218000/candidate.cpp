@@ -1,27 +1,20 @@
-// bgs::protocol::account::v1::GetAccountInfoResponse::GetMetadata, as protoc wrote it in account_service.pb.cc
+// bgs::protocol::channel::v1::MemberAccountInfo::MergeFrom, as protoc wrote it in channel_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/channel_types.pb.h"
 #include "google/protobuf/generated_message_reflection.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace bgs {
-namespace protocol {
-namespace account {
-namespace v1 {
-extern const ::google::protobuf::Descriptor* GetAccountInfoResponse_descriptor_;   // 0x0000000141F66FC0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* GetAccountInfoResponse_reflection_;   // 0x0000000141F670F8
-void protobuf_AssignDescriptorsOnce();   // 0x000000014120CD70
-}  // namespace v1
-}  // namespace account
-}  // namespace protocol
-}  // namespace bgs
-
 // 0x0000000141218000
-::google::protobuf::Metadata bgs::protocol::account::v1::GetAccountInfoResponse::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = GetAccountInfoResponse_descriptor_;
-  metadata.reflection = GetAccountInfoResponse_reflection_;
-  return metadata;
+#line 2590 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\channel_types.pb.cc"
+void bgs::protocol::channel::v1::MemberAccountInfo::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const MemberAccountInfo* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const MemberAccountInfo*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
 }

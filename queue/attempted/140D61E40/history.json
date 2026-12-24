@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-6yyw",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:04:30",
+  "released": "2026-12-12 06:06:13",
+  "reason": "vcall slot 16 with pInner->f194: original loads the slot address into rdx and does jmp rdx (vtable read first); fixed flags emit jmp [rdx+0x80] (same family as 0x140BFE060)",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_0000000140D61E40: ours ends after 22 bytes, but the original continues (next byte 48)"
+ }
+]

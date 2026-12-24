@@ -1,3 +1,0 @@
-# 14099CA90
-First-source EQUAL227 B/3 unwind entries. Actual self-assignment guard, tagged destination destroy/reset, source target metadata (size/alignment/inlineAllowed), <=40 size and <=8 alignment inline selection, otherwise allocator slot1(size,16), heap tag publication and virtual clone. Explicit non-original callable ABI prefix labelled. Native virtual Info call has explicit output home; returned pointer ignored exactly as native. Old and source target selection tests byte lowbit, preserving observed branch form. No extra model bodies claimed.
-Original-image compatibility: mandatory covered runner; originaldump88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c; recovered pages excluded. Fixed compiler flags; compiled only.

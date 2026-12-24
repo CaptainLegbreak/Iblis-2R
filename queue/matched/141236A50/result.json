@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141236A50",
+ "target": "sub_0000000141236A50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, UnknownFieldSet_141236A50::UnknownFieldSet_141236A50, Repeated_141236A50::Repeated_141236A50, Message_141236A50::Message_141236A50, Message_141236A50::SharedCtor, Message_141236A50::operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141236A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "de5a12142d7b0bb73a5d0c3aa9cb15853ed260025b83485e858ddba83ce281a9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 19:46:41",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-16 20:33:08",
+   "released": "2026-12-16 20:38:59",
+   "reason": "156 bytes / 7 differing: default string loaded RCX vs original RAX, return scheduling. Seven constructor/member/placement probes; need original generated member context.",
+   "compiles": 7,
+   "distance": 7,
+   "last_problem": "sub_0000000141236A50: ours is 142 bytes, the original is 156",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 05:53:26",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

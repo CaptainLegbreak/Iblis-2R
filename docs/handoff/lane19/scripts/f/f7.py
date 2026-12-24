@@ -3,16 +3,16 @@ from aip import *
 W=sys.argv[1:]
 def F(va,*a,**k):
     if not W or va in W: FN(va,*a,**k)
-F('1404974D0','AITHINK_Fn014_QuillRat: shoots when a neighbour calls or something hits it, bites in combat, and keeps its distance.',['DCTAMN','DCTANM','CDTAMN'],'''@MN@
+F('14044BBF0','AITHINK_Fn014_QuillRat: shoots when a neighbour calls or something hits it, bites in combat, and keeps its distance.',['DCTAMN','DCTANM','CDTAMN'],'''@MN@
     if (AiCommand* pCommand = AIGENERAL_GetCurrentAiCommandFromUnit(pUnit))
     {
-        if (sub_00000001403772D0(pGame, pCommand->nTargetType, pCommand->y))
+        if (sub_000000014032BC80(pGame, pCommand->nTargetType, pCommand->y))
         {
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
-            sub_0000000140339930(pGame, pUnit);
+            sub_00000001402EEED0(pGame, pUnit);
             return;
         }
-        sub_0000000140339930(pGame, pUnit);
+        sub_00000001402EEED0(pGame, pUnit);
     }
     if (bCombat)
     {
@@ -31,7 +31,7 @@ F('1404974D0','AITHINK_Fn014_QuillRat: shoots when a neighbour calls or somethin
             AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 5, pTarget);
             return;
         }
-        if (sub_000000014042CD00(pGame, pUnit, pTarget, (unsigned char)PARAM(3), 1))
+        if (sub_00000001403D4F30(pGame, pUnit, pTarget, (unsigned char)PARAM(3), 1))
             return;
         if (nDistance < 4)
         {
@@ -40,7 +40,7 @@ F('1404974D0','AITHINK_Fn014_QuillRat: shoots when a neighbour calls or somethin
         }
     }
     AITACTICS_WalkCloseToUnit(pGame, pUnit, @WD@);
-''',extra='''int sub_000000014042CD00(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent);   // 0x000000014042CD00
+''',extra='''int sub_00000001403D4F30(void* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned char nMaxDistance, int bDeleteEvent);   // 0x00000001403D4F30
 inline AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData || !pUnit->pMonsterData->pAiControl)
@@ -48,8 +48,8 @@ inline AiCommand* AIGENERAL_GetCurrentAiCommandFromUnit(D2UnitStrc* pUnit)
     return pUnit->pMonsterData->pAiControl->pCommands;
 }
 ''',axes=dict(MN=[''],WD=['(unsigned char)(PARAM(3) < 3 ? 3 : PARAM(3))'.replace('PARAM(3)','pMonStatsTxt->wAiParam[3][nDifficulty]'),'(pMonStatsTxt->wAiParam[3][nDifficulty] < 3 ? 3 : (unsigned char)pMonStatsTxt->wAiParam[3][nDifficulty])']))
-F('140498F90','AITHINK_Fn017_SandLeaper: leaps at a near target, claws in combat, and closes in or circles out of it.',['DCTAMN','DCTANM','CDTAMN','DTCAMN','TDCAMN','TCDAMN','DCTMNA'],'''
-    if (pMonStatsTxt->nSkill[0] >= 0 && nDistance < 5 && AI_RollPercentage(pUnit) < PARAM(0) && sub_0000000140493780(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, 0, 0))
+F('14044D6B0','AITHINK_Fn017_SandLeaper: leaps at a near target, claws in combat, and closes in or circles out of it.',['DCTAMN','DCTANM','CDTAMN','DTCAMN','TDCAMN','TCDAMN','DCTMNA'],'''
+    if (pMonStatsTxt->nSkill[0] >= 0 && nDistance < 5 && AI_RollPercentage(pUnit) < PARAM(0) && sub_0000000140447EB0(pGame, pUnit, pMonStatsTxt->nSkill[0], pTarget, 0, 0))
     {
         AITACTICS_UseSkill(pGame, pUnit, pMonStatsTxt->nSkillMode[0], pMonStatsTxt->nSkill[0], pTarget, 0, 0);
         return;
@@ -67,7 +67,7 @@ F('140498F90','AITHINK_Fn017_SandLeaper: leaps at a near target, claws in combat
     if (nDistance > 10)
     {
         AITACTICS_SetAiParam(pUnit, 0, 75, 0);
-        sub_000000014042D400(pGame, pUnit, pTarget, 5, 0);
+        sub_00000001403D5630(pGame, pUnit, pTarget, 5, 0);
         return;
     }
     if (AI_RollPercentage(pUnit) < PARAM(2))
@@ -81,9 +81,9 @@ F('140498F90','AITHINK_Fn017_SandLeaper: leaps at a near target, claws in combat
         return;
     }
     IDLE(10);
-''',extra='''void sub_000000014042D400(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x000000014042D400
+''',extra='''void sub_00000001403D5630(void* pGame, void* pSource, D2UnitStrc* pUnit, unsigned char nFlag, unsigned short nArg5);   // 0x00000001403D5630
 ''')
-F('140499AC0','AITHINK_Fn020: walks to its target when it is hit or near, attacks in one of two modes in combat, and strolls or stalls when the target is far.',['TDCAM','TDCAMN','DTCAMN','TCDAMN'],'''    if (AIUTIL_IsGettingHit(pUnit) && !bCombat)
+F('14044E1E0','AITHINK_Fn020: walks to its target when it is hit or near, attacks in one of two modes in combat, and strolls or stalls when the target is far.',['TDCAM','TDCAMN','DTCAMN','TCDAMN'],'''    if (AIUTIL_IsGettingHit(pUnit) && !bCombat)
     {
         AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
         return;

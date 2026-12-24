@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141096E70",
+ "target": "Handler_141096E70::sub_0000000141096E70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Function_141096E70::~Function_141096E70, Function_141096E70::Tagged, Function_141096E70::Get, Function_141096E70::operator(), Message_141096E70::~Message_141096E70, ??_GMessage_141096E70@@QEAAPEAXI@Z, Service_141096E70::Access, UpdateCall_141096E70::UpdateCall_141096E70, UMessage_141096E70::?$Array::?$Array, UMessage_141096E70::?$Array::begin, UMessage_141096E70::?$Array::end, UMessage_141096E70::?$Array::~?$Array, ?0UUpdate_141096E70"
+ ],
+ "functions_verified": [
+  "0x0000000141096E70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f8ce4daf81d1a071fcf673b545ad8bccfd2e6738e008eb072f795e2c982e8630",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:12:47",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:19:46"
+}

@@ -1,53 +1,49 @@
-// The virtual copy of a callable whose captures are a pointer, an object copied with 0x1411B1B10, a string from its
-// data and size, and a payload: base vtable, captures copied, derived vtable.
-typedef unsigned long long size_t;
+// bgs::protocol::account::v1::PlayScheduleRestriction::New, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept
-{
-    (void)_Size;
-    return _Where;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static PlayScheduleRestriction* PlayScheduleRestriction_default_instance_;   // 0x0000000141D20658
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::PlayScheduleRestriction::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  timezone_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Payload_1413832F0
-{
-    void* aData[2];
+IBLIS_CTOR bgs::protocol::account::v1::PlayScheduleRestriction::PlayScheduleRestriction()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.PlayScheduleRestriction)
+}
 
-    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::PlayScheduleRestriction::SharedDtor() {
+  if (timezone_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete timezone_;
+  }
+  if (this != PlayScheduleRestriction_default_instance_) {
+  }
+}
 
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417BDFD0[];   // 0x00000001417BDFD0
-struct Message_00000001411B22B0
-{
-    Message_00000001411B22B0(const Message_00000001411B22B0& from);   // 0x00000001411B1B10
-};
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-
-struct Text_00000001410FBD10
-{
-    const char* pData;              // 0x00
-    unsigned long long nSize;       // 0x08
-    unsigned char pad10[0x18];
-};
-
-struct Callable_00000001410FBD10
-{
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    void* pContext;                         // 0x08
-    unsigned char tFirst[0x30];             // 0x10
-    Text_00000001410FBD10 tText;                // 0x40
-    Payload_1413832F0 tPayload;             // 0x68
-};
+IBLIS_DTOR bgs::protocol::account::v1::PlayScheduleRestriction::~PlayScheduleRestriction() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.PlayScheduleRestriction)
+  SharedDtor();
+}
 
 // 0x00000001410FBD10
-Callable_00000001410FBD10* sub_00000001410FBD10(const Callable_00000001410FBD10* pThis, Callable_00000001410FBD10* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pContext = pThis->pContext;
-    new (pWhere->tFirst) Message_00000001411B22B0(*(const Message_00000001411B22B0*)pThis->tFirst);
-    sub_000000014005CDA0((String_140035890*)&pWhere->tText, (const char*)pThis->tText.pData, pThis->tText.nSize);
-    new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
-    pWhere->pVtbl = g_00000001417BDFD0;
-    return pWhere;
+bgs::protocol::account::v1::PlayScheduleRestriction* bgs::protocol::account::v1::PlayScheduleRestriction::New() const {
+  return new PlayScheduleRestriction;
 }

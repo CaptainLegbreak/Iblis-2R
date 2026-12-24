@@ -3,7 +3,7 @@
  "va": "0x00000001408563B0",
  "target": "sub_00000001408563B0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Tagged14005F1C0::Get, DestroySlot_1408563B0"
+  "bodies not compared (no marker and not used by the target): TypeInfo_1408563B0::TypeInfo_1408563B0"
  ],
  "functions_verified": [
   "0x00000001408563B0"
@@ -12,14 +12,26 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "ce3b14810012dce3ab4f8f0335506bdcd97301ca860ed84f6f54998debfef29e",
+ "source_sha256": "88be65493793ccce658750e09ea00b935fc575805e0328ae036f51555172a3ac",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 16:13:35",
- "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 5,
+ "time": "2026-12-14 18:19:04",
+ "contributor": "claude-cloud-c5",
+ "chat": "2r-c5e3",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-15 22:41:07"
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

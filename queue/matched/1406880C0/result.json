@@ -1,27 +1,33 @@
 {
  "status": "MATCHED",
  "va": "0x00000001406880C0",
- "target": "Object_1406880C0::Object_1406880C0",
+ "target": "Registry_1406880C0::Assure",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ObjectBase_1406880C0::ObjectBase_1406880C0, String_1406880C0::String_1406880C0"
+  "bodies not compared (no marker and not used by the target): operator new, Vector_1406880C0::ZeroV, Vector_1406880C0::Zero, SparseSet_1406880C0::SparseSet_1406880C0, Pool_1406880C0::Pool_1406880C0, Allocate_1406880C0, StorageVtable_1406880C0::StorageVtable_1406880C0, PolyStorage_1406880C0::GetVtable, PolyStorage_1406880C0::PolyStorage_1406880C0, PolyStorage_1406880C0::~PolyStorage_1406880C0, PolyStorage_1406880C0::operator=, PoolData_1406880C0::Reset, PoolVector_140173C70::size"
  ],
  "functions_verified": [
   "0x00000001406880C0"
  ],
  "restored": [],
  "ltcg": [],
- "pgo": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x148",
+  "moved the static guard's initialiser inline at +0x16e (61 bytes)",
+  "the instructions around the TLS read put in the image's order (3 instructions at +0x143): the index load LTCG folded held them"
+ ],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "c9eabd9e2f190b66492ca0a57dddf644d4bf6467862735398c88be107589dac3",
+ "source_sha256": "b888586855858a4fde3b3a62ee40e8af3e6b5432af4621f2235ffd91e201a7ac",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-16 17:31:10",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "opt": null,
+ "time": "2026-12-21 17:12:41",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "verifier": "claude",
+ "verified": "2026-12-22 02:39:35",
  "reworks": [
   {
    "contributor": "signatures",
@@ -32,6 +38,16 @@
     "callees' signatures"
    ],
    "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:15:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
   }
  ]
 }

@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F03C0",
+ "target": "ACT3Q3_SpawnGidbinnBoss",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DUNGEON_FindRoomBySubtileCoordinates, ACT3Q3_CanSpawnFetishBoss, ACT3Q3_SpawnFetishBoss, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x00000001403F03C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xfb",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0xfb",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0xfb",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 8,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x20 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x133",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e11569c5b294a8d7f0589b2ad17b8641822d7dc4489aa2a196c610c682707d47",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:32:42",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

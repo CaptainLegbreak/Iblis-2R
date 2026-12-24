@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014113DC10",
+ "target": "sub_000000014113DC10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): BufferSize, Advance, ReadVarint32SlowInto, ReadVarint32Fallback, ReadVarint32, IncrementRecursionDepth, DecrementRecursionDepth, ConsumedEntireMessage, RecomputeBufferLimits, Min_1406ACD30, PopLimit, ReadTagWithCutoff, I_N::?$Pair_1406ACD30::?$Pair_1406ACD30, MakePair_1406ACD30, ExpectAtEnd, GetTagFieldNumber, GetTagWireType, ExpectTag, Message_14113DC10::MergePartialFromCodedStream"
+ ],
+ "functions_verified": [
+  "0x000000014113DC10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "7501ce3dbd2b238a24564972805d475c09c2943a21e046bda61f7a6df84c2d5c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:41:34",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:36:00",
+   "released": "2026-12-20 02:36:24",
+   "reason": "family generator spec [msg:1:140BBA6D0:141109D90 msg:2:140BBA760:141109970] gives INCONSISTENT:   the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:37:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

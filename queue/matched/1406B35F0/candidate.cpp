@@ -1,38 +1,92 @@
-// 0x00000001406B35F0  lane 2r-djd1
-// Deleting destructor: sets this class's vtable, runs the base destructor, then frees the object if asked.
-struct Object_0000000140666FD0;
-struct Object_1406B35F0
+// A submessage reached through its scalar deleting destructor in slot 0.
+struct Owned_1406B35F0
 {
-    const void* pVtbl;
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
 };
-struct Object_0000000140666FD0
-{
-    ~Object_0000000140666FD0();   // 0x0000000140666FD0
-};
-void sub_000000014005F410(void*, int);   // 0x000000014005F410
-// iblis: differs the other declaration takes no parameters; this call passes its arguments in registers
-struct IAllocator_00000001415B6610
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-extern IAllocator_00000001415B6610 g_0000000141A87F18;   // 0x0000000141A87F18
-extern const char g_0000000141744AE0[];   // 0x0000000141744AE0
 
-// 0x00000001406B35F0
-Object_1406B35F0* sub_00000001406B35F0(Object_1406B35F0* pThis, unsigned int nFlags)
+struct Deletable_00000001406B2620;
+extern const char g_000000014165E350[];   // 0x000000014165E350
+extern const char g_000000014167F0C8[];   // 0x000000014167F0C8
+extern Deletable_00000001406B2620* QuestUpdate_default_instance_;   // 0x0000000141CEDB60
+void sub_0000000140A02FE0(void* pMember);   // 0x0000000140A02FE0
+struct Array_1406B4820;
+void sub_00000001406B4820(Array_1406B4820* pThis);   // 0x00000001406B4820
+
+// A member with an out-of-line destructor.
+struct Member08_1406B35F0
 {
-    pThis->pVtbl = g_0000000141744AE0;
-    ((Object_0000000140666FD0*)pThis)->~Object_0000000140666FD0();
-    if (nFlags & 1)
+    unsigned long long nFirst;
+
+    ~Member08_1406B35F0()
     {
-        if (!(nFlags & 4))
-            (&g_0000000141A87F18)->Free(pThis);
-        else
-            sub_000000014005F410(pThis, 0x128);
+        sub_0000000140A02FE0((void*)this);
     }
-    return pThis;
+};
+
+// A member with an out-of-line destructor.
+struct Member28_1406B35F0
+{
+    unsigned long long nFirst;
+
+    ~Member28_1406B35F0()
+    {
+        sub_00000001406B4820((Array_1406B4820*)this);
+    }
+};
+
+// The base message: its destructor leaves the base vtable.
+struct Base_1406B35F0
+{
+    const void* pVtbl;   // 0x00
+
+    ~Base_1406B35F0()
+    {
+        pVtbl = g_000000014167F0C8;
+    }
+};
+
+// A generated message with 6 owned submessage(s).
+struct Message_1406B35F0 : Base_1406B35F0
+{
+    Member08_1406B35F0 tMember08;   // 0x8
+    char aPad10[0x8];
+    Owned_1406B35F0* pOwned18;   // 0x18
+    Owned_1406B35F0* pOwned20;   // 0x20
+    Member28_1406B35F0 tMember28;   // 0x28
+    char aPad30[0x10];
+    Owned_1406B35F0* pOwned40;   // 0x40
+    Owned_1406B35F0* pOwned48;   // 0x48
+    Owned_1406B35F0* pOwned50;   // 0x50
+    Owned_1406B35F0* pOwned58;   // 0x58
+
+    // Deletes the submessages unless this is the default instance; the members and the base follow.
+    ~Message_1406B35F0()
+    {
+        // non-original: the class's vtable store, written once per branch so it stays after the default-instance check
+        if ((void*)this != (void*)QuestUpdate_default_instance_)
+        {
+            pVtbl = (char*)g_000000014165E350;
+            if (pOwned18)
+                pOwned18->DeletingDestructor(1);
+            if (pOwned20)
+                pOwned20->DeletingDestructor(1);
+            if (pOwned40)
+                pOwned40->DeletingDestructor(1);
+            if (pOwned48)
+                pOwned48->DeletingDestructor(1);
+            if (pOwned50)
+                pOwned50->DeletingDestructor(1);
+            if (pOwned58)
+                pOwned58->DeletingDestructor(1);
+        }
+        else
+            pVtbl = (char*)g_000000014165E350;
+    }
+};
+
+// The complete destructor.
+// 0x00000001406B35F0
+void sub_00000001406B35F0(Message_1406B35F0* pMessage)
+{
+    pMessage->~Message_1406B35F0();
 }

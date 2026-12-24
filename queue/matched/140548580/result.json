@@ -3,7 +3,7 @@
  "va": "0x0000000140548580",
  "target": "sub_0000000140548580",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::Data, MetaAny_140548580::~MetaAny_140548580, SwapAny_140548580, Swap_140548580, Swap_140548580, FindConv_140548580"
+  "bodies not compared (no marker and not used by the target): Element_140548580::~Element_140548580, ??_GElement_140548580@@QEAAPEAXI@Z"
  ],
  "functions_verified": [
   "0x0000000140548580"
@@ -11,16 +11,15 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "a5ff4a8a021e96d9b72729f6bfff3bb3e51d888e4147fb3198aeadc3caca7ca9",
+ "source_sha256": "b5c824ce20b612a72a48f7a1928bd5b07cc27c880816a8de3e951fb94ff6a11d",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-20 02:17:44",
- "contributor": "claude-cloud",
- "chat": "2r-lqct",
+ "std": "c++14",
+ "time": "2026-12-13 23:41:50",
+ "contributor": "claude",
+ "chat": "2r-7a4c",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 02:18:10"
+ "verified": "2026-12-15 21:57:11"
 }

@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F59D0",
+ "target": "sub_00000001403F59D0",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001403F59D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e657bdc63ba8baedd95928bb4eb9aac1eacf5c4fe3793e0a8f6b341bb58a0f4f",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:37:18",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:06:32",
+   "released": "2026-12-13 23:09:51",
+   "reason": "Capture copy matches but the double store is scheduled after the derived vtable store",
+   "compiles": 17,
+   "distance": 11,
+   "last_problem": "sub_00000001403F59D0: ours ends after 50 bytes, but the original continues (next byte ec)",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:41:46Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

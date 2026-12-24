@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412B4110",
+ "target": "sub_00000001412B4110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_00000001412B4110::~Function_00000001412B4110, Buffer_00000001412B4110::~Buffer_00000001412B4110, Entry_00000001412B4110::~Entry_00000001412B4110, Record_00000001412B4110::~Record_00000001412B4110, ??_GRecord_00000001412B4110@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x00000001412B4110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c6cf25ab83f1a70c2f08526639119face51fad793aa9017fa3ade41ef86480a6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:53:55",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

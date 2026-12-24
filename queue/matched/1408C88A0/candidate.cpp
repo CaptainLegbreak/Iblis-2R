@@ -1,31 +1,17 @@
-// Asks a type-erased holder for its type; when it holds the expected type, takes the object and passes it on.
-struct TypeInfo_1408C88A0
-{
-    int n0 = 0;
-    int nTypeId = 0;   // 0x04
-    struct { void* p0; void* p8; } tData{};   // 0x08
-};
-
-struct Holder_1408C88A0
-{
-    void* (*pfnHandler)(int nOp, Holder_1408C88A0* pHolder, void* pOut);
-};
-
-int sub_00000001408CC900();   // 0x00000001408CC900
-struct D2EventDispatcher;
-void sub_00000001401B4F60(D2EventDispatcher* pDispatcher, void* pContext, const int* pFirst, const int* pLast);   // 0x00000001401B4F60
+void sub_0000000140942320(char* pThis, void* p2, void* p3, void* p4);   // 0x0000000140942320
 
 // 0x00000001408C88A0
-void sub_00000001408C88A0(Holder_1408C88A0* pHolder, void* pArg1, void* pArg2, void* pArg3)
+void sub_00000001408C88A0(char* pThis, void* p2, void* p3, void* p4)
 {
-    void* pObject = nullptr;
-    TypeInfo_1408C88A0 tInfo;
-    pHolder->pfnHandler(8, pHolder, &tInfo);
-    sub_00000001408CC900();
-    if (tInfo.nTypeId == sub_00000001408CC900())
-    {
-        void* (*pfnHandler)(int, Holder_1408C88A0*, void*) = pHolder->pfnHandler;
-        pObject = pfnHandler(4, pHolder, nullptr);
-    }
-    sub_00000001401B4F60((D2EventDispatcher*)pObject, pArg1, (const int*)pArg2, (const int*)pArg3);
+	sub_0000000140942320(pThis + 8, p2, p3, p4);
+	if (*(bool*)(pThis + 0x4A1))
+		return;
+	*(long long*)(pThis + 0x628) = 0;
+	*(int*)(pThis + 0x630) = 0;
+	*(int*)(pThis + 0x638) = 0;
+	*(bool*)(pThis + 0x650) = false;
+	*(int*)(pThis + 0x648) = 0;
+	*(int*)(pThis + 0x660) = 0;
+	*(int*)(pThis + 0x5F8) = 0;
+	*(int*)(pThis + 0x610) = 0;
 }

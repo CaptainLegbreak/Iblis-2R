@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140E16790",
+ "target": "sub_0000000140E16790",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140E16790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "23130e8236169bd79ff500ac39077bada740d0365aa56495efd4a7a6441094c9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:39:37",
+ "contributor": "claude",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 09:24:30",
+   "released": "2026-12-13 09:29:12",
+   "reason": "third-party: libvpx vpx_sum_squares_2d_i16_sse2; the libvpx source compiles byte-equal (best.cpp). Not submitted; suggest marking the codec cluster middleware",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "EQUAL",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 06:47:32"
+}

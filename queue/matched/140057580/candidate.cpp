@@ -1,21 +1,17 @@
-class sub_0000000140646620
+// Stands for the compiler's dynamic initializer (??__E) of the array g_0000000141DCC7A0: constructs each of its 16 elements.
+inline void* operator new[](unsigned long long, void* pMemory) noexcept { return pMemory; }
+
+class sub_00000001405ABDB0
 {
 public:
-    sub_0000000140646620();   // 0x0000000140646620
-
-    int m_nValue;                   // +0x00
+    sub_00000001405ABDB0();   // 0x00000001405ABDB0
+    int m_nValue;
 };
-extern sub_0000000140646620 g_0000000141EBBC40[];   // 0x0000000141EBBC40
+
+extern sub_00000001405ABDB0 g_0000000141DCC7A0[16];   // 0x0000000141DCC7A0
 
 // 0x0000000140057580
-// Stands for the compiler's dynamic initializer of the 4-element global array at 0x141EBBC40 (its vector constructor loop).
 void sub_0000000140057580()
 {
-    sub_0000000140646620* pObject = g_0000000141EBBC40;
-    unsigned long long nCount = 4;
-    while (nCount--)
-    {
-        pObject->sub_0000000140646620::sub_0000000140646620();
-        pObject++;
-    }
+    new (g_0000000141DCC7A0) sub_00000001405ABDB0[16];
 }

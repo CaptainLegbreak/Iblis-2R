@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014119A1D0",
+ "target": "Message_14117CC00::sub_000000014119A1D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14117CC00::HasFields, Message_14117CC00::HasBit, Message_14117CC00::first, Message_14117CC00::second"
+ ],
+ "functions_verified": [
+  "0x000000014119A1D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d564cfe9a74658918426c2105ff0655d5e36a5748678a779fc2258e090e4e90a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:02:29",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-m2sk",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:33:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 04:23:12",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:46:39Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

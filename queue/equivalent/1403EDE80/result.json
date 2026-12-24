@@ -1,0 +1,26 @@
+{
+ "va": "0x00000001403EDE80",
+ "target": "ACT3Q2_Callback14_PlayerJoinedGame",
+ "bytes": 340,
+ "instructions": 79,
+ "states": 11,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "time": "2026-12-24 07:50:12Z"
+}

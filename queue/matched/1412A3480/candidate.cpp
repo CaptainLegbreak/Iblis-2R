@@ -1,0 +1,49 @@
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+
+struct ThreadState_14005A480
+{
+    ThreadState_14005A480();
+    unsigned int nValue;                    // 0x00
+};
+
+struct Context_1412A3480
+{
+    char unk0x000[0xA8];
+    unsigned int nFlags;                    // 0xA8
+
+    bool IsOverride() const
+    {
+        return (nFlags >> 4) & 1;
+    }
+    char unk0x0AC[0x17C - 0x0AC];
+    int nMinLevel;                          // 0x17C
+};
+
+extern "C" __declspec(thread)
+bool __tls_guard;   // 0x000000014173FF8C
+extern "C" void __dyn_tls_on_demand_init() noexcept;   // 0x00000001414E030C
+extern thread_local ThreadState_14005A480 g_0000000141741164;   // 0x0000000141741164
+extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
+struct Shared_14129A080;
+extern Shared_14129A080 g_0000000141DCE1B0;   // 0x0000000141DCE1B0
+
+// Whether a message of this level passes: levels below 4 never do; on a thread other than the owner the
+// thread's own threshold decides, otherwise the context's.
+// 0x00000001412A3480
+bool sub_00000001412A3480(int nLevel)
+{
+    if (nLevel < 4)
+        return false;
+
+    if (g_0000000141DCE268 && g_0000000141DCE268 != GetCurrentThreadId())
+        return (unsigned int)nLevel >= g_0000000141741164.nValue;
+
+    Context_1412A3480* pContext = (Context_1412A3480*)(*(void**)&g_0000000141DCE1B0);
+    if (pContext && pContext->IsOverride())
+    {
+        if (g_0000000141DCE268)
+            GetCurrentThreadId();
+        pContext = (Context_1412A3480*)(*(void**)&g_0000000141DCE1B0);
+    }
+    return nLevel >= pContext->nMinLevel;
+}

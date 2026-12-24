@@ -3,7 +3,7 @@
  "va": "0x0000000140C80570",
  "target": "sub_0000000140C80570",
  "problems": [
-  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetString, MemberIterator_140069470::MemberIterator_140069470, JsonIterator::JsonIterator, JsonIterator::operator->, Object_140069470::GetMembers, Object_140069470::MemberEnd, StringHead::~StringHead, LongString::~LongString, String_000000014005D060::~String_000000014005D060, PEBD::?$ParamHold::?$ParamHold"
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, Length_140C80570, GetText_140C80570"
  ],
  "functions_verified": [
   "0x0000000140C80570"
@@ -13,42 +13,29 @@
  "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
- "standin": [],
  "imports": {},
- "source_sha256": "6cc3c154ba5eef89c3c728fa2a64391699d4e5becd8bbfc24ec14c0aec34a111",
+ "source_sha256": "582afb6599173c4f5e08b6311c64d2be69324296a4bf9532dd7975788ad33a6b",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "tls": null,
- "tls_unneeded": null,
- "time": "2026-12-24 03:45:16",
+ "time": "2026-12-22 12:03:09",
  "contributor": "claude",
- "chat": "2r-l34k",
+ "chat": "2r-qssz",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-m14k",
+   "chat": "2r-cl08",
    "contributor": "claude",
-   "claimed": "2026-12-22 18:24:19Z",
-   "released": "2026-12-22 18:49:00Z",
-   "reason": "equal but for the home slots: with a /GS cookie our build keeps the parameters' slots, the original saves rbx and rsi there; tried parameter types and helper forms",
-   "compiles": 4,
-   "distance": 1007,
-   "last_problem": "sub_0000000140C80570: ours is 291 bytes, the original is 301",
+   "claimed": "2026-12-22 10:24:26Z",
+   "released": "2026-12-22 10:35:23Z",
+   "reason": "Same length; written from 0x140C91840 (Localize a StringView, String via 0x14005CDB0, 0x1406013D0 text 2), with the key picked by if/else on the group's +0xA88 flag (length stored in each branch, pointer at the join). Only the schedule differs: the image computes lea rcx,[rsp+0x20] (the view's address) before the flag test, ours after the join. Tried a pointer to the view taken first and per-field ternaries (270 bytes).",
+   "compiles": 5,
+   "distance": 1010,
+   "last_problem": "data ??_C@_0BJ@GNAIEBHI@LootFilterExpandCategory@ would sit at 0xce183bd5, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
    "best": true
-  },
-  {
-   "chat": "2r-m14k",
-   "contributor": "claude",
-   "claimed": "2026-12-22 19:37:15Z",
-   "released": "2026-12-23 03:48:24Z",
-   "reason": "claim expired after 8 hours",
-   "compiles": 0,
-   "distance": null,
-   "last_problem": ""
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-24 05:09:32"
+ "verified": "2026-12-22 12:10:41"
 }

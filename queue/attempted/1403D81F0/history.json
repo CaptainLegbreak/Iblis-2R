@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:56:25Z",
+  "released": "2026-12-24 03:03:30Z",
+  "reason": "all blocks match; left: dropped args (0x1403E4710 arg 5 hoist problem in stackargs, 0x1403D79D0 arg 3 not in the table) and the registers they move; NOTES.md",
+  "compiles": 4,
+  "distance": 1069,
+  "last_problem": "sub_00000001403D81F0: ours is 834 bytes, the original is 765",
+  "best": true
+ }
+]

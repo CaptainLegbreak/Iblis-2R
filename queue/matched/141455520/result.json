@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141455520",
+ "target": "sub_0000000141455520",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141455520::Clear, String_141455520::Release, Buckets_141455520::Clear"
+ ],
+ "functions_verified": [
+  "0x0000000141455520"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f03f73b9255be510db56c36e5f2e5aa380d5ca9b827e7b246bb7294286c6f276",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:33:51",
+ "contributor": "claude",
+ "chat": "2r-whbo",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:39:00"
+}

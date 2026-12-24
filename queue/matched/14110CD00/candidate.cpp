@@ -1,52 +1,76 @@
-struct Payload_1413832F0
-{
-    void* aData[2];
+// WireFormatLite::ReadMessageNoVirtual<bgs::protocol::account::v1::RAFInfo>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-    Payload_1413832F0(const Payload_1413832F0& other);   // 0x000000014008D6F0
-};
-typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
+__forceinline bool bgs::protocol::account::v1::RAFInfo::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
+#define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
+  ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.RAFInfo)
+  for (;;) {
+    ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
+    tag = p.first;
+    if (!p.second) goto handle_unusual;
+    switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
+      // optional bytes raf_info = 1;
+      case 1: {
+        if (tag == 10) {
+          DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
+                input, this->mutable_raf_info()));
+        } else {
+          goto handle_unusual;
+        }
+        if (input->ExpectAtEnd()) goto success;
+        break;
+      }
+
+      default: {
+      handle_unusual:
+        if (tag == 0 ||
+            ::google::protobuf::internal::WireFormatLite::GetTagWireType(tag) ==
+            ::google::protobuf::internal::WireFormatLite::WIRETYPE_END_GROUP) {
+          goto success;
+        }
+        DO_(::google::protobuf::internal::WireFormat::SkipField(
+              input, tag, mutable_unknown_fields()));
+        break;
+      }
+    }
+  }
+success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.RAFInfo)
+  return true;
+failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.RAFInfo)
+  return false;
+#undef DO_
 }
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern const char g_00000001417D9270[];   // 0x00000001417D9270
-extern void* g_00000001417BE988[];   // 0x00000001417BE988
 
-struct Value_1411E4BF0
-{
-    void MergeFrom(const Value_1411E4BF0* pOther);   // 0x00000001411E4BF0
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    void** pVtable;                         // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-};
-
-struct Callable_14110CD00
-{
-    void** pVtbl;                           // 0x00
-    void* pContext;                         // 0x08
-    Value_1411E4BF0 tValue;                 // 0x10
-    Payload_1413832F0 tPayload;             // 0x38
-};
-
-// Copies the callable into pWhere: the context, then the held value and the payload.
 // 0x000000014110CD00
-Callable_14110CD00* sub_000000014110CD00(const Callable_14110CD00* pThis, Callable_14110CD00* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->pContext = pThis->pContext;
-    Value_1411E4BF0* pValue = &pWhere->tValue;
-    pValue->pVtable = (void**)g_00000001417D9270;
-    pValue->p08 = nullptr;
-    pValue->p10 = nullptr;
-    pValue->p18 = nullptr;
-    pValue->p20 = nullptr;
-    pValue->MergeFrom(&pThis->tValue);
-    new (&pWhere->tPayload) Payload_1413832F0(pThis->tPayload);
-    pWhere->pVtbl = g_00000001417BE988;
-    return pWhere;
+template <> bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::RAFInfo>(
+    io::CodedInputStream* input, ::bgs::protocol::account::v1::RAFInfo* value) {
+  uint32 length;
+  if (!input->ReadVarint32(&length)) return false;
+  if (!input->IncrementRecursionDepth()) return false;
+  io::CodedInputStream::Limit limit = input->PushLimit(length);
+  if (!value->
+      ::bgs::protocol::account::v1::RAFInfo::MergePartialFromCodedStream(input))
+    return false;
+  // Make sure that parsing stopped when the limit was hit, not at an endgroup
+  // tag.
+  if (!input->ConsumedEntireMessage()) return false;
+  input->PopLimit(limit);
+  input->DecrementRecursionDepth();
+  return true;
 }
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

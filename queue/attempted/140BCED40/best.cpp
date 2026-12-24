@@ -1,5 +1,0 @@
-using U64=unsigned long long;
-static inline U64 Digits_BCED40(const char*first,const char*last,unsigned&value,bool&overflow){value=0;overflow=false;auto cursor=first;for(;cursor<last;++cursor){unsigned digit=static_cast<int>(*cursor)-'0';if(digit>=10)break;unsigned next=value*10+digit;overflow=next<value?true:overflow;value=next;}return cursor-first;}
-// Actual unsigned parser sign/overflow behavior retained; negative nonzero input reports error and0. No original utility identity asserted.
-// 0x0000000140BCED40
-U64 sub_0000000140BCED40(const char*text,U64 length,unsigned*out,bool*error){*out=0;*error=false;U64 skipped=0;char sign=0;while(skipped<length){sign=text[skipped];if(sign>32)break;++skipped;}if(skipped==length)return 0;skipped+=sign=='+'||sign=='-';unsigned value;bool overflow;U64 count=Digits_BCED40(text+skipped,text+length,value,overflow);if(!count)return 0;if(sign=='-'){if(overflow||value){value=0;*error=true;}else value=0-value;}else if(overflow){value=~0u;*error=true;}*out=value;return skipped+count;}

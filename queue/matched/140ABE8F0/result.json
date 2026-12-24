@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ABE8F0",
+ "target": "sub_0000000140ABE8F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Shared_140ABE4C0::AddRef, Shared_140ABE4C0::Release, Ref_140ABE4C0::Ref_140ABE4C0, Ref_140ABE4C0::~Ref_140ABE4C0"
+ ],
+ "functions_verified": [
+  "0x0000000140ABE8F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0c71af6253be59be40056b1dd28fc21ba0834e29f922164e7ca81d95dd70b39d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:13:36",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 13:15:58",
+   "released": "2026-12-13 13:19:41",
+   "reason": "our build keeps &nRefs in a register across the call (138 vs 119)",
+   "compiles": 6,
+   "distance": 1019,
+   "last_problem": "sub_0000000140ABE8F0: ours is 138 bytes, the original is 119",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:42:18Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:31:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

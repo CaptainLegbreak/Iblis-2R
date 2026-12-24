@@ -1,0 +1,33 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140073770",
+ "target": "sub_0000000140073770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14007A460::Handle_14007A460, Handle_14007A460::Detach, Handle_14007A460::Handle_14007A460, Handle_14007A460::~Handle_14007A460, Handle_14007A460::Reset, Handle_14007A460::TakeNext, TIME_GetNanoseconds, HashName, Send, PanelEvent_140138E00, FindTextPanel, EventText"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x0000000140073770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb2d5800737937ce07ffbf81b97861baaa1081e6d0e57d32ca434a6b9510999c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:21:59",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

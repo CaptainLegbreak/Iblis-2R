@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "wider3",
+  "contributor": "claude",
+  "claimed": "2026-12-22 21:30:29Z",
+  "released": "2026-12-22 21:39:56",
+  "reason": "Three instantiations differ only in selection mode/table offset: 1409C0490 r8d=0, [r9+0x4b0]; 1409BE3E0 r8d=2, [r9+0x4b8]; 1409C2D00 r8d=1, [r9+0x4c8]; same callees 1409A2A10/1409AF6D0/1409EC130.",
+  "best": true,
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ }
+]

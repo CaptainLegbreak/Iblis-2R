@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140314C30",
+ "target": "sub_0000000140314C30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetDataTables, MONSTERS_ValidateId, MONSTERS_CheckFlag, CLIENTS_GetUnitX, CLIENTS_GetUnitY, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber"
+ ],
+ "functions_verified": [
+  "0x0000000140314C30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x25a",
+   "callee": "0x00000001403E4710",
+   "name": "sub_00000001403E4710",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x295",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b55e5544e15d8624767c0073a8d457d39b349b7cacca46a21fa002f3a3fd67c0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:25:21",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:05:02Z",
+   "released": "2026-12-23 23:27:54Z",
+   "reason": "byte-equal once dropped argument 0x1403E4710/4 is in the table (asked); source in docs/handoff/lane8osc/waiting",
+   "compiles": 161,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): GetDataTables, MONSTERS_ValidateId, MONSTERS_CheckFlag, CLIENTS_GetUnitX, CLIENTS_GetUnitY, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

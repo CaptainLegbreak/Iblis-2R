@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141124460",
+ "target": "sub_0000000141124460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Member08_141124460::~Member08_141124460, Base_141124460::~Base_141124460, Message_141124460::~Message_141124460, ??_GMessage_141124460@@QEAAPEAXI@Z, GetAllocator_141124460"
+ ],
+ "functions_verified": [
+  "0x0000000141124460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fbc8f4cc23ce4006a12f165483a81477d3fa2ebdc8ca725cf9e3171c87cfcd3d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 09:42:27",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:37:17",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T12:59:46Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

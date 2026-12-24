@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:35:02Z",
+  "released": "2026-12-24 08:35:12Z",
+  "reason": "33 off: a zero kept in a register where the original clears it each time",
+  "compiles": 14,
+  "distance": 1024,
+  "last_problem": "sub_0000000140355E50: ours is 643 bytes, the original is 592",
+  "best": true
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141305E30",
+ "target": "Owner_141305E30::~Owner_141305E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Function_141305E30::~Function_141305E30, String_141305E30::~String_141305E30, Holder_141305E30::~Holder_141305E30, Holder_141305E30::Reset, Lock_141305E30::~Lock_141305E30"
+ ],
+ "functions_verified": [
+  "0x0000000141305E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "304abfb6c31267b83a00517ea150984d98753923871f9be8472311b1d82d25f3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:44:23",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

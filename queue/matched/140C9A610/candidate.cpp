@@ -1,28 +1,29 @@
-// Bound setter: stores the converted value in the target's field at +0x40 and marks that field as set.
-
-struct Source;
-int sub_0000000140823E40(Source* pSource);   // 0x0000000140823E40
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-struct Target
+struct IStored_140C9A610
 {
-    unsigned char pad0[0x10];
-    unsigned int nSetMask;
-    unsigned char pad14[0x40 - 0x14];
-    int nValue;
+    virtual ~IStored_140C9A610();
 };
 
-struct Setter
+union Tagged14005F1C0
 {
-    void* pVtbl;
-    Target** ppTarget;
-    void operator()(Source** ppSource);
+    unsigned char bHeap : 1;
+    unsigned long long nValue;
 };
+
+void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 
 // 0x0000000140C9A610
-void Setter::operator()(Source** ppSource)
+void sub_0000000140C9A610(void* pThis, Tagged14005F1C0* pStorage)
 {
-    Target* pTarget = *ppTarget;
-    pTarget->nValue = sub_0000000140823E40(*ppSource);
-    pTarget->nSetMask |= 0x200;
+    IStored_140C9A610* pObject;
+    if (pStorage->bHeap)
+    {
+        pObject = (IStored_140C9A610*)(pStorage->nValue & ~1ull);
+        if (pObject)
+            goto destroy;
+        return;
+    }
+    pObject = (IStored_140C9A610*)pStorage;
+destroy:
+    pObject->~IStored_140C9A610();
+    sub_000000014005EF70(pStorage);
 }

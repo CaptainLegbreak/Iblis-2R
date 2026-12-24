@@ -1,25 +1,20 @@
-// bgs::protocol::v2::Attribute::GetMetadata, as protoc wrote it in attribute_types.pb.cc
+// bgs::protocol::notification::v2::client::UserDescription::MergeFrom, as protoc wrote it in notification_types.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v2/attribute_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
 #include "google/protobuf/generated_message_reflection.h"
 #include "google/protobuf/reflection_ops.h"
 #include "google/protobuf/generated_ltcg.h"
 
-namespace bgs {
-namespace protocol {
-namespace v2 {
-extern const ::google::protobuf::Descriptor* Attribute_descriptor_;   // 0x0000000141F669B0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* Attribute_reflection_;   // 0x0000000141F66998
-void protobuf_AssignDescriptorsOnce();   // 0x00000001411C6820
-}  // namespace v2
-}  // namespace protocol
-}  // namespace bgs
-
 // 0x00000001411C8510
-::google::protobuf::Metadata bgs::protocol::v2::Attribute::GetMetadata() const {
-  protobuf_AssignDescriptorsOnce();
-  ::google::protobuf::Metadata metadata;
-  metadata.descriptor = Attribute_descriptor_;
-  metadata.reflection = Attribute_reflection_;
-  return metadata;
+#line 388 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v2\\notification_types.pb.cc"
+void bgs::protocol::notification::v2::client::UserDescription::MergeFrom(const ::google::protobuf::Message& from) {
+  GOOGLE_CHECK_NE(&from, this);
+  const UserDescription* source =
+    ::google::protobuf::internal::dynamic_cast_if_available<const UserDescription*>(
+      &from);
+  if (source == NULL) {
+    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
+  } else {
+    MergeFrom(*source);
+  }
 }

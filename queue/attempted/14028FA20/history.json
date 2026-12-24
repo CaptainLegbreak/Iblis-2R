@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-13 23:54:40",
+  "released": "2026-12-14 00:00:44",
+  "reason": "close; data pointer not kept across the call",
+  "compiles": 14,
+  "distance": 1001,
+  "last_problem": "sub_000000014028FA20: ours is 114 bytes, the original is 115",
+  "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:04:31Z",
+  "released": "2026-12-22 10:09:12Z",
+  "reason": "8 instructions: the original reuses pData after ceilf without reloading (rbx = pThing is saved and unused, so ceilf was known not to write memory); noalias and #pragma intrinsic on ceilf did not do it here",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "data __real@42200000 would sit at 0x13bf05f35, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ }
+]

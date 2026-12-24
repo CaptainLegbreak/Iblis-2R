@@ -1,0 +1,23 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BBDD60",
+ "target": "Array_140BBDD60::Reserve",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140BBDD60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "43269e38f1df3fa58c417376fcb4c5eb700697bab02c72ec5bcffbac6dc46e35",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:14:53",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 10,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39"
+}

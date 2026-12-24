@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 17:23:37",
+  "released": "2026-12-18 17:26:27",
+  "reason": "Actual Howl203/native181 sole unused Terror4156A0 formal4/5 setup14B plus two expandedguardbranches8B; primaryAiUtil1884 fullbody provesunused but canonical6slots retained (durationarg6 real). No droppedargs metadata; needs realcallee/ownercontract evidence, no shorterABI.",
+  "compiles": 1,
+  "distance": 1022,
+  "last_problem": "sub_000000014037B9E0: ours is 203 bytes, the original is 181",
+  "best": true
+ }
+]

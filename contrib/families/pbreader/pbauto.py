@@ -10,7 +10,7 @@ for l in lines:
     m = re.match(r'([0-9A-F]{16})\s+(.*?)\s*(;.*)?$', l)
     if m: ins.append((int(m.group(1), 16), m.group(2).strip()))
 addr = {a: k for k, (a, i) in enumerate(ins)}
-SKIP = {'0x140a6aff0', '0x140a6b230', '0x140a6ae90', '0x140a6b080', '0x140a6c870'}
+SKIP = {'0x1409f12e0', '0x1409f1520', '0x1409f1180', '0x1409f1370', '0x1409f2b60'}
 tags = {}
 for k, (a, i) in enumerate(ins):
     m = re.match(r'cmp edx, (0x[0-9a-f]+|\d+)$', i)
@@ -45,26 +45,26 @@ for t in sorted(tags):
         blk = ins[b:b + 90]
         calls = [(k, call(i)) for k, (a, i) in enumerate(blk) if call(i) and call(i) not in SKIP]
     hx = lambda c: c[2:].upper().zfill(9)
-    if wt == 2 and re.match(r'or dword ptr \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ 0x10\], ', blk[0][1]) and 'g_0000000141DEAF58' in open(ROOT + '/work/%s/BRIEF.md' % va).read():
+    if wt == 2 and re.match(r'or dword ptr \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ 0x10\], ', blk[0][1]) and 'g_0000000141CFBD30' in open(ROOT + '/work/%s/BRIEF.md' % va).read():
         bm = re.match(r'or dword ptr \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ 0x10\], (0x[0-9a-f]+|\d+)$', blk[0][1])
         bit = '%x' % int(bm.group(1), 0) if bm else ''
         om = re.match(r'mov rdx, qword ptr \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ (0x[0-9a-f]+)\]', blk[1][1])
         cs = [c for k, c in calls]
-        if '0x140a7cb80' in cs and '0x140a93b50' in cs: kind = 'istr'
-        elif '0x140a7cc30' in cs: kind = 'ibytes'
+        if '0x140a02e70' in cs and '0x140a19e20' in cs: kind = 'istr'
+        elif '0x140a02f20' in cs: kind = 'ibytes'
         else: print('SKIP tag %d inline string reader unknown' % t); sys.exit()
         spec.append('%s:%d:%s' % (kind, num, bit) + ('@' + om.group(1)[2:] if om else '')); continue
     if wt == 2:
         if len(calls) < 2: print('SKIP tag %d: no mutable/read pair' % t); sys.exit()
         (k1, mut), (k2, rd) = calls[0], calls[1]
         between = [i for a, i in blk[k1 + 1:k2]]
-        if any('0x140a6ae90' in i for i in between):
+        if any('0x1409f1180' in i for i in between):
             rep = re.match(r'lea rcx, \[r\w+ \+ (0x[0-9a-f]+)\]', blk[k1 - 1][1]) if k1 else None
             if rep: spec.append('rnmsg:%d:%s:%s@%s' % (num, hx(mut), hx(rd), rep.group(1)[2:]))
             else: spec.append('nmsg:%d:%s:%s' % (num, hx(mut), hx(rd)))
             continue
-        if rd == '0x140a7cb80':
-            if len(calls) < 3 or calls[2][1] != '0x140a93b50': print('SKIP string without verify'); sys.exit()
+        if rd == '0x140a02e70':
+            if len(calls) < 3 or calls[2][1] != '0x140a19e20': print('SKIP string without verify'); sys.exit()
             k3 = calls[2][0]
             off = [re.match(r'mov rcx, qword ptr \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ (0x[0-9a-f]+)\]', blk[j][1]) for j in range(k3 - 4, k3)]
             off = [o.group(1) for o in off if o]
@@ -74,7 +74,7 @@ for t in sorted(tags):
             if rep: spec.append('rmsg:%d:%s:%s@%s' % (num, hx(mut), hx(rd), rep.group(1)[2:]))
             else: spec.append('msg:%d:%s:%s' % (num, hx(mut), hx(rd)))
     elif wt == 5:
-        if not calls or calls[0][1] != '0x140753f60': print('SKIP wt5 without fixed32 reader'); sys.exit()
+        if not calls or calls[0][1] != '0x1406e4260': print('SKIP wt5 without fixed32 reader'); sys.exit()
         k = calls[0][0]
         d = [re.match(r'lea rdx, \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ (0x[0-9a-f]+)\]', blk[j][1]) for j in range(max(0, k - 3), k)]
         d = [o.group(1) for o in d if o]
@@ -87,7 +87,7 @@ for t in sorted(tags):
         first = None
         for k, (a, i) in enumerate(blk[:25]):
             c = call(i)
-            if c == '0x140711f50': first = ('u32', k); break
+            if c == '0x1406a2250': first = ('u32', k); break
             if i.startswith('setne'): first = ('bool', k); break
             if re.match(r'lea rdx, \[(?:rdi|rsi|rbp|r12|r13|r14|r15) \+ 0x[0-9a-f]+\]$', i) and any(x.startswith('cmp rax, qword ptr [rbx + 0x10]') for _, x in blk[k-1:k+2]): first = ('u64', k); break
             if c and c not in SKIP: break

@@ -68,27 +68,27 @@ class GlobalGameCreationSettings : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  GlobalGameCreationSettings* New() const;   // 0x000000014074C790
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014074CB50
+  GlobalGameCreationSettings* New() const;   // 0x00000001406DCA90
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406DCE50
   void CopyFrom(const GlobalGameCreationSettings& from);
   void MergeFrom(const GlobalGameCreationSettings& from);
-  void Clear();   // 0x000000014074C810
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406DCB10
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014074CAC0
+  int ByteSize() const;   // 0x00000001406DCDC0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014074C8A0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406DCBA0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014074CA20
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014074CA70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406DCD20
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406DCD70
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014074CE80
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406DD180
 
   // nested types ----------------------------------------------------
 
@@ -121,7 +121,7 @@ class GlobalGameCreationSettings : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_settings_5fgame_5fglobal_5fcreation_2eproto();
 
   void InitAsDefaultInstance();
-  static GlobalGameCreationSettings* default_instance_;   // 0x0000000141DDCE60
+  static GlobalGameCreationSettings* default_instance_;   // 0x0000000141CEDC50
 };
 // ===================================================================
 

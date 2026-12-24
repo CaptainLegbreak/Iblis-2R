@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032C900",
+ "target": "sub_000000014032C900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SequenceData, Path"
+ ],
+ "functions_verified": [
+  "0x000000014032C900"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xe6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9674156ac8ce92d195826bb0f2a6c0b42ffa8057ed216110a0b727556bd8b4e7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:11:52",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 03:59:18",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:12:22Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 02:09:05",
+  "released": "2026-12-17 02:12:16",
+  "reason": "166/161B scopedpacket restoresnative tailcall; remainingrecordR8/zeroEAX/earlyLEARCX vsnativeRAX/zeroECX/latepacketaddress andfieldstore order. Actualtypedpacketlayout partialpadding untouched.",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "sub_0000000140491E90: ours is 166 bytes, the original is 161",
+  "best": true
+ }
+]

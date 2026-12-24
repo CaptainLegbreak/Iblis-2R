@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414E0E0C",
+ "target": "sub_00000001414E0E0C",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001414E0E0C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "95f57227bc3d09ab4592e38650551b7ace87ec93ba0e54c3aa91726a4c1e1c52",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:34:04",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-12 06:25:13",
+   "released": "2026-12-12 06:27:48",
+   "reason": "Not a target: C++ runtime terminate() (calls get-terminate-handler, invokes it through the CFG dispatch slot, then abort; int3). Runtime range 0x141540000-0x1415AFFFF.",
+   "compiles": 2,
+   "distance": 1004,
+   "last_problem": "sub_00000001414E0E0C: ours is 22 bytes, the original is 26",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:54:16",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T10:30:26Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

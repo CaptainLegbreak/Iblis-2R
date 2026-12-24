@@ -1,39 +1,100 @@
-struct Node_14136EFB0
+struct IAllocator
 {
-    Node_14136EFB0* pNext;                      // 0x00
-    unsigned long long nKey;                          // 0x08
+    virtual void Slot0();
+    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+extern const char g_0000000141645AF8[];   // 0x0000000141645AF8
+extern const char g_00000001417197E0[];   // 0x00000001417197E0
+
+// A string with an inline buffer; the top bit of the capacity marks the inline storage.
+struct String_14136EFB0
+{
+    char* pData;                            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char szBuffer[16];                      // 0x18
+
+    String_14136EFB0()
+    {
+        nSize = 0;
+        pData = szBuffer;
+        nCapacity = 0x800000000000000fULL;
+        *pData = 0;
+    }
 };
 
-struct Set_14136EFB0
-{
-    char unk0x00[0x68];
-    unsigned long long nBuckets;                // 0x68
-    Node_14136EFB0** pBuckets;                  // 0x80
+struct Message_14133A360;
 
-    static unsigned long long Hash(unsigned long long k)
+struct Message_14133A360
+{
+    void SharedCtor();   // 0x000000014133A360
+    Message_14133A360() : pVtbl(g_00000001417197E0)
     {
-        k ^= k >> 33;
-        k *= 0xFF51AFD7ED558CCDull;
-        k ^= k >> 33;
-        k *= 0xC4CEB9FE1A85EC53ull;
-        k ^= k >> 33;
-        return k;
+        p68 = 0;
+        p70 = 0;
+        n78 = 0;
+        this->SharedCtor();
     }
 
-    Node_14136EFB0* Find(unsigned long long nKey) const
+    const void* pVtbl;                      // 0x00
+    String_14136EFB0 tName;                 // 0x08
+    char pad30[0x38];
+    void* p68;                              // 0x68
+    void* p70;                              // 0x70
+    int n78;                                // 0x78
+    char pad7C[0x24];
+};
+
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+// The make_shared control block: counts, then the object in place.
+struct RefCountObj_14136EFB0
+{
+    const void* pVtbl;            // 0x00
+    volatile long nUses;          // 0x08
+    volatile long nWeaks;         // 0x0C
+    union { Message_14133A360 tObject; };   // 0x10
+
+    RefCountObj_14136EFB0()
     {
-        if (!pBuckets)
-            return 0;
-        Node_14136EFB0** ppSlot = &pBuckets[Hash(nKey) & (nBuckets - 1)];
-        for (Node_14136EFB0* pNode = *ppSlot; pNode && nKey != pNode->nKey; pNode = pNode->pNext)
-            ppSlot = &pNode->pNext;
-        return *ppSlot;
+        nUses = 1;
+        nWeaks = 1;
+        pVtbl = g_0000000141645AF8;
+        tObject.Message_14133A360::Message_14133A360();
     }
 };
 
-// Whether the hash set (64-bit keys) holds the key.
+struct SharedPtr_14136EFB0
+{
+    Message_14133A360* pObject;
+    RefCountObj_14136EFB0* pRep;
+};
+
+// make_shared: allocates the control block with the object inside it and returns the shared pointer.
 // 0x000000014136EFB0
-bool sub_000000014136EFB0(const Set_14136EFB0* pSet, unsigned long long nKey)
+SharedPtr_14136EFB0 sub_000000014136EFB0()
 {
-    return pSet->Find(nKey) != 0;
+    void* pMemory = GetAllocator()->Alloc(sizeof(RefCountObj_14136EFB0), 0x10);
+    RefCountObj_14136EFB0* pRep = new (pMemory) RefCountObj_14136EFB0;
+    SharedPtr_14136EFB0 tResult;
+    tResult.pRep = pRep;
+    tResult.pObject = &pRep->tObject;
+    return tResult;
 }

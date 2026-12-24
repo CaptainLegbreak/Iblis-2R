@@ -2,7 +2,7 @@
 import sys,re,os,pickle,json
 sys.path.insert(0,'/root/pcre'); import slice as S
 MAP=pickle.load(open('/root/pcre/map.pkl','rb')); SY=pickle.load(open('/root/pcre/syms.pkl','rb'))
-FN={n:v for n,(v,f) in MAP.items() if n!='?'}; FN['_pcre_ord2utf']=0x1412E7560; FN['get_class_iterator_size']=0x1412ED2A0
+FN={n:v for n,(v,f) in MAP.items() if n!='?'}; FN['_pcre_ord2utf']=0x1412E7560; FN['get_class_iterator_size']=0x141268900
 XF={'pcre_fullinfo':'pcre_fullinfo','_pcre_OP_lengths':'pcre_tables','_pcre_ord2utf':'pcre_ord2utf8','_pcre_default_tables':'pcre_chartables','_pcre_ucp_gentype':'pcre_tables','_pcre_utf8_table1':'pcre_tables','_pcre_utf8_table2':'pcre_tables','_pcre_utf8_table3':'pcre_tables','_pcre_xclass':'pcre_xclass','_pcre_is_newline':'pcre_newline','_pcre_was_newline':'pcre_newline','_pcre_valid_utf':'pcre_valid_utf8','_pcre_jit_exec':'pcre_jit_compile','_pcre_utf8_table1_size':'pcre_tables'}
 FN['sljit_free_exec']=FN['sljit_free_code']
 DROP={'sljit_emit_fast_enter':[0,1]}
@@ -127,9 +127,9 @@ def gen(name,inline=(),bodies=(),outl=(),xf=(),nat=False,noal=False,edit=None,no
     X=[]; mac={}
     if 'malloc' in seen or 'pcre_malloc' in fold:
         inc.discard('<stdlib.h>'); inc.add('<stddef.h>')
-        X.append('#define malloc sub_0000000141585E48'); X.append('void* sub_0000000141585E48(size_t nSize);   // 0x0000000141585E48')
+        X.append('#define malloc sub_00000001414F7728'); X.append('void* sub_00000001414F7728(size_t nSize);   // 0x00000001414F7728')
         X.append('// iblis: differs the runtime\'s malloc, declared with its real parameter')
-    if 'free' in seen or 'pcre_free' in fold: inc.discard('<stdlib.h>'); inc.add('<stddef.h>'); X.append('void free(void* pMemory);   // 0x000000014157AA04'); X.append('// iblis: differs the runtime\'s free, declared with its real parameter')
+    if 'free' in seen or 'pcre_free' in fold: inc.discard('<stdlib.h>'); inc.add('<stddef.h>'); X.append('void free(void* pMemory);   // 0x00000001414E8158'); X.append('// iblis: differs the runtime\'s free, declared with its real parameter')
     if fold: X.append('// The library calls these through pointers that the game never changes; the link folded them into the runtime\'s functions.')
     for n in sorted(fold): X.append('#define %s %s'%(n,n[5:]))
     for n,k in sorted(data.items(),key=lambda z:SY.get(z[0],EXTRA.get(z[0],0))):

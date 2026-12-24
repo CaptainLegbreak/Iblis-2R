@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-19 22:26:45",
+  "released": "2026-12-19 22:52:48",
+  "reason": "one reset store's position differs; see NOTES",
+  "compiles": 20,
+  "distance": 14,
+  "last_problem": "sub_0000000140D833A0: 21 byte(s) differ, first at +0xa6: ours 0f b6 c0 c1 e0 08 41 33 / original c7 41 20 00 00 00 00 41",
+  "best": true
+ }
+]

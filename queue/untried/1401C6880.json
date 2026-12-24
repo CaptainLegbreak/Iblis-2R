@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:06:36Z",
+  "reason": "skill damage description builder with two open callees (0x1401C21E0, 0x1401C2990) taking stack arguments, so their prototypes would have to be guessed."
+ }
+]

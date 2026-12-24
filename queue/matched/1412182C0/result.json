@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001412182C0",
- "target": "Message_00000001412182C0::MergeFrom",
+ "target": "Message_1412182C0::Clear",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): ProtoString_14132B2C0::Clear, UnknownFieldSet_1412182C0::ClearFallback, UnknownFieldSet_1412182C0::Clear, Child_1412182C0::Clear, Message_1412182C0::HasBit"
  ],
  "functions_verified": [
   "0x00000001412182C0"
@@ -12,21 +12,21 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "239d87d559132e746e2b07ca742c4bb3e9bc0199eda4fc9ae7503b99b7e39ddb",
+ "source_sha256": "01365a22ad3a51c0407a3aab0be366149eaf87e7ec1e67f259fa53c949fe5d00",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 08:50:44",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx19",
+ "time": "2026-12-16 13:48:01",
+ "contributor": "claude",
+ "chat": "2r-c36q",
  "attempts": 1,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:37:17",
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:13:55Z",
+   "verified": "2026-12-24T00:54:13Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

@@ -1,5 +1,5 @@
 // 0x000000014002F240  dynamic initializer of a global block pool: the default allocator, block sizes, two empty lists,
-// cleared slots and a lock; torn down at exit by 0x00000001415AF180.
+// cleared slots and a lock; torn down at exit by 0x0000000141520B20.
 
 #include <cstring>
 
@@ -16,7 +16,7 @@ struct sub_000000014002F240_ListNode
     sub_000000014002F240_ListNode* pPrev;   // 0x08
 };
 
-struct sub_0000000140BC7BB0_Object
+struct sub_0000000140B4D810_Object
 {
     IAllocator_415AEB00* pAllocator;              // 0x00
     int nBlockSize;                               // 0x08
@@ -34,29 +34,29 @@ struct sub_0000000140BC7BB0_Object
     _RTL_SRWLOCK tLock;                           // 0x98
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-void sub_00000001415AF180();   // 0x00000001415AF180
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+void sub_0000000141520B20();   // 0x0000000141520B20
 
-extern sub_0000000140BC7BB0_Object g_0000000141E120B0;   // 0x0000000141E120B0
+extern sub_0000000140B4D810_Object g_0000000141D22F10;   // 0x0000000141D22F10
 
 // 0x000000014002F240
 int sub_000000014002F240()
 {
-    g_0000000141E120B0.pAllocator = sub_0000000140BB4BD0();
-    g_0000000141E120B0.nBlockSize = 0x150;
-    g_0000000141E120B0.nChunkSize = 0x10;
-    g_0000000141E120B0.nAlign = 8;
-    g_0000000141E120B0.tFree.pNext = &g_0000000141E120B0.tFree;
-    g_0000000141E120B0.tFree.pPrev = &g_0000000141E120B0.tFree;
-    g_0000000141E120B0.tUsed.pNext = &g_0000000141E120B0.tUsed;
-    g_0000000141E120B0.tUsed.pPrev = &g_0000000141E120B0.tUsed;
-    memset(g_0000000141E120B0.aSlots, 0, sizeof(g_0000000141E120B0.aSlots));
-    g_0000000141E120B0.pMemory = 0;
-    g_0000000141E120B0.nUnknown80 = 0;
-    g_0000000141E120B0.nCount = 0;
-    g_0000000141E120B0.nUnknown88 = 0;
-    g_0000000141E120B0.nUnknown90 = 0;
-    g_0000000141E120B0.nState = 1;
-    InitializeSRWLock(&g_0000000141E120B0.tLock);
-    return atexit(sub_00000001415AF180);
+    g_0000000141D22F10.pAllocator = sub_0000000140B3AC60();
+    g_0000000141D22F10.nBlockSize = 0x18;
+    g_0000000141D22F10.nChunkSize = 0x10;
+    g_0000000141D22F10.nAlign = 8;
+    g_0000000141D22F10.tFree.pNext = &g_0000000141D22F10.tFree;
+    g_0000000141D22F10.tFree.pPrev = &g_0000000141D22F10.tFree;
+    g_0000000141D22F10.tUsed.pNext = &g_0000000141D22F10.tUsed;
+    g_0000000141D22F10.tUsed.pPrev = &g_0000000141D22F10.tUsed;
+    memset(g_0000000141D22F10.aSlots, 0, sizeof(g_0000000141D22F10.aSlots));
+    g_0000000141D22F10.pMemory = 0;
+    g_0000000141D22F10.nUnknown80 = 0;
+    g_0000000141D22F10.nCount = 0;
+    g_0000000141D22F10.nUnknown88 = 0;
+    g_0000000141D22F10.nUnknown90 = 0;
+    g_0000000141D22F10.nState = 1;
+    InitializeSRWLock(&g_0000000141D22F10.tLock);
+    return atexit(sub_0000000141520B20);
 }

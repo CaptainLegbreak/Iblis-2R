@@ -1,104 +1,62 @@
-// An enum value and its name, as handed to callers.
-struct Element_140150620
-{
-    const char* szName;                 // 0x00
-    int nValue;                         // 0x08
-};
+// WireFormatLite::WriteMessageNoVirtualToArray<Blizzard::Telemetry::Fenway::Client::AccessibilitySettings>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_Bool
+#define IBLIS_KEPT_UInt32
+#include "settings_game_accessibility.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Array_140150620;
-void sub_0000000140150620(Array_140150620* pThis, unsigned long long nRequired);   // 0x0000000140150620
+__forceinline ::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
+  // optional bool low_vision_mode_enabled = 1;
+  if (has_low_vision_mode_enabled()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(1, this->low_vision_mode_enabled(), target);
+  }
 
-struct Array_140150620
-{
-    Element_140150620* pData;           // 0x00
-    unsigned long long nCount;          // 0x08
-    unsigned long long nCapacity : 63;  // 0x10
-    unsigned long long bNotOwned : 1;
+  // optional uint32 color_blind_mode = 2;
+  if (has_color_blind_mode()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(2, this->color_blind_mode(), target);
+  }
 
-    // The element may live in this array: it is found again by index after the storage grows.
-    void PushBack(const Element_140150620& tElement)
-    {
-        unsigned long long nIndex = &tElement - pData;
-        unsigned long long nOld = nCount;
-        unsigned long long nMax = nCapacity;
-        if (nOld == nMax)
-            sub_0000000140150620(this, nMax + 1);
-        if (nIndex < nCount)
-            pData[nCount] = pData[nIndex];
-        else
-            pData[nCount] = tElement;
-        ++nCount;
-    }
-};
+  // optional bool subtitles_enabled = 3;
+  if (has_subtitles_enabled()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(3, this->subtitles_enabled(), target);
+  }
 
-struct Node_1406A82A0
-{
-    Node_1406A82A0* pNext;              // 0x00
-    const char* szName;                 // 0x08
-    char aKey10[0x20];
-    int nValue;                         // 0x30
-};
+  // optional bool npc_greetings_subtitles_enabled = 4;
+  if (has_npc_greetings_subtitles_enabled()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(4, this->npc_greetings_subtitles_enabled(), target);
+  }
 
-struct Map_140693940
-{
-    unsigned long long nBucketCount;    // 0x00
-    Node_1406A82A0** ppBuckets;         // 0x08
-    unsigned long long nCount;          // 0x10
-};
-Map_140693940* sub_0000000140693940();   // 0x0000000140693940
+  // optional uint32 color_blind_strength = 5;
+  if (has_color_blind_strength()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(5, this->color_blind_strength(), target);
+  }
 
-// Walks every node of a map (the iterator of the verified 0x14013FFA0).
-struct Iterator_1406A82A0
-{
-    Node_1406A82A0* pNode;              // 0x00
-    Node_1406A82A0** ppBucket;          // 0x08
-    Node_1406A82A0** ppEnd;             // 0x10
-
-    void SkipEmpty()
-    {
-        for (++ppBucket; ppBucket < ppEnd; ++ppBucket)
-        {
-            pNode = *ppBucket;
-            if (pNode)
-                break;
-        }
-    }
-    Iterator_1406A82A0& operator++()
-    {
-        if (pNode > (Node_1406A82A0*)0)
-            pNode = pNode->pNext;
-        if (!pNode)
-            SkipEmpty();
-        return *this;
-    }
-    bool operator!=(const Iterator_1406A82A0& other) const { return pNode != other.pNode; }
-};
-
-struct EnumType_1406A82A0
-{
-    void GetValues(Array_140150620* pValues);
-};
-
-// Appends every value of the enum with its name.
-// 0x00000001406A82A0
-void EnumType_1406A82A0::GetValues(Array_140150620* pValues)
-{
-    sub_0000000140150620(pValues, sub_0000000140693940()->nCount + pValues->nCount);
-    Map_140693940* pMap = sub_0000000140693940();
-    if (pMap->ppBuckets)
-    {
-        Iterator_1406A82A0 it;
-        it.pNode = *pMap->ppBuckets;
-        it.ppBucket = pMap->ppBuckets;
-        it.ppEnd = pMap->ppBuckets + pMap->nBucketCount;
-        if (it.pNode <= (Node_1406A82A0*)0)
-            it.SkipEmpty();
-        for (; it.pNode; ++it)
-        {
-            Element_140150620 tElement;
-            tElement.szName = it.pNode->szName;
-            tElement.nValue = it.pNode->nValue;
-            pValues->PushBack(tElement);
-        }
-    }
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
+  return target;
 }
+
+namespace google {
+namespace protobuf {
+namespace internal {
+
+// 0x00000001406A82A0
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings>(
+    int field_number, const ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings& value,
+    uint8* target) {
+  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::GetCachedSize(), target);
+  return value.::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings
+      ::SerializeWithCachedSizesToArray(target);
+}
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

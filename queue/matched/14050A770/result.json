@@ -1,0 +1,39 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014050A770",
+ "target": "sub_000000014050A770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_14050A770::StringView_14050A770, TypeInfo_14050A770::TypeInfo_14050A770, GetTypeInfo_14050A770, Object_14050A770::Object_14050A770"
+ ],
+ "functions_verified": [
+  "0x000000014050A770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "476267bfbe15593d52a0aa550df65528f8bb15172ea3d741ddc42527d3fdbd8c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:58:19",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 09:23:41",
+   "released": "2026-12-17 09:29:39",
+   "reason": "Normalized270 code passes then1vs3 unwind entries; known standardPGO static initializer split gate reproduced once; source packet retained, no exact claim.",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (218 bytes)): sub_000000014050A770: 1 unwind entries on our side, 3 on the original"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

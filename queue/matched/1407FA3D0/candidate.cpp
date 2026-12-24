@@ -1,100 +1,87 @@
-// Sets a shared-reference property through its descriptor's delegates: the validator may refuse the new value; when
-// change listeners are set, the old value is kept, the new one stored, and either listener refusing puts the old
-// value back. Returns whether the value was stored.
-#include <atomic>
-#include <intrin.h>
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-typedef void (*Free_0000000140614050)(void* pMemory, int nFlags);
-extern Free_0000000140614050 g_0000000141DE7278;   // 0x0000000141DE7278
-void sub_00000001407E3030(void* pMemory, int nFlags);   // 0x00000001407E3030
-// iblis: differs called the way the free hook is called, with the memory and the flags, since it stands in for the hook
-
-struct Shared_0000000140614050
+// iblis: std:c++17
+// EnTT meta: meta_func_node::invoke for one member function: hands the instance (moved) and the argument array on to
+// the function that unpacks them.
+struct StringView_1404D9D30
 {
-    virtual void Destroy(int nFlags);
-    long volatile nRefs;
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-struct SharedRef_0000000140614050
+struct MetaAny_1404D9D30;
+
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    Shared_0000000140614050* pShared;
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-void sub_000000014061D0E0(SharedRef_0000000140614050* pRef, Shared_0000000140614050* pShared);   // 0x000000014061D0E0
-
-struct HeldRef_1407FA3D0 : SharedRef_0000000140614050
+enum AnyOperation_1404D9D30
 {
-    HeldRef_1407FA3D0() { pShared = nullptr; }
-    ~HeldRef_1407FA3D0()
-    {
-        Shared_0000000140614050* p = pShared;
-        if (p && ((*(std::atomic<int>*)(&p->nRefs))--) == 1)
-        {
-            p->Destroy(0);
-            if (g_0000000141DE7278)
-                g_0000000141DE7278(p, 0);
-            else
-                sub_00000001407E3030(p, 0);
-        }
-    }
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
 };
 
-template <typename F>
-struct Callback_1407FA3D0
-{
-    long long nOffset;
-    F pfn;
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
 
-    bool IsSet() const { return nOffset || pfn; }
-    template <typename... A>
-    bool operator()(char* pObject, A... args) const
-    {
-        char* pTarget = pObject + nOffset;
-        F pfnCall = pfn;
-        return pfnCall(pTarget, args...);
-    }
-};
+int sub_0000000140078600();   // 0x0000000140078600
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
 
-struct Desc_1407FA3D0
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
 {
-    unsigned int nFlags;                                                                 // 0x00
-    Callback_1407FA3D0<bool (*)(void*)> tOnChanged;                                      // 0x08
-    Callback_1407FA3D0<bool (*)(void*, const SharedRef_0000000140614050*)> tOnChangedFrom;       // 0x18
-    Callback_1407FA3D0<bool (*)(void*, const SharedRef_0000000140614050*, bool)> tValidate;      // 0x28
-};
-
-struct Context_1407FA3D0
-{
-    char* pObject;                          // 0x00
-    void* p08;                              // 0x08
-    Desc_1407FA3D0* pDesc;                  // 0x10
-};
-
-static __forceinline bool Validate(const Desc_1407FA3D0* pDesc, const SharedRef_0000000140614050* pNew, Context_1407FA3D0* pContext)
-{
-    if (pDesc->tValidate.IsSet() && !pDesc->tValidate(pContext->pObject, pNew, false))
-        return false;
-    return true;
+    T t = a;
+    a = b;
+    b = t;
 }
 
-// 0x00000001407FA3D0
-bool sub_00000001407FA3D0(const SharedRef_0000000140614050* pNew, SharedRef_0000000140614050* pTarget, Context_1407FA3D0* pContext)
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_1404E2C50
 {
-    Desc_1407FA3D0* pDesc = pContext->pDesc;
-    if (!Validate(pDesc, pNew, pContext))
-        return false;
-    HeldRef_1407FA3D0 tOld;
-    if (!pDesc->tOnChangedFrom.IsSet() && !pDesc->tOnChanged.IsSet())
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    __forceinline BasicAny_1404E2C50()
+        : pStorage08(nullptr)
     {
-        sub_000000014061D0E0(pTarget, pNew->pShared);
-        return true;
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
     }
-    sub_000000014061D0E0(&tOld, pTarget->pShared);
-    sub_000000014061D0E0(pTarget, pNew->pShared);
-    if ((!pDesc->tOnChangedFrom.IsSet() || pDesc->tOnChangedFrom(pContext->pObject, static_cast<const SharedRef_0000000140614050*>(&tOld)))
-        && (!pDesc->tOnChanged.IsSet() || pDesc->tOnChanged(pContext->pObject)))
-        return true;
-    sub_000000014061D0E0(pTarget, tOld.pShared);
-    return false;
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_1404E2C50
+{
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+MetaAny_1404D9D30 sub_000000014081E550(MetaAny_1404D9D30 tInstance, MetaAny_1404D9D30* pArgs);   // 0x000000014081E550
+
+// 0x00000001407FA3D0
+MetaAny_1404D9D30 sub_00000001407FA3D0(MetaAny_1404D9D30 tInstance, MetaAny_1404D9D30* pArgs)
+{
+    return sub_000000014081E550(static_cast<MetaAny_1404D9D30&&>(tInstance), pArgs);
 }

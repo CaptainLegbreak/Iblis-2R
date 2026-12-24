@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 16:54:11",
+  "released": "2026-12-14 16:57:22",
+  "reason": "item flag tests are mov+and with a pItemData reload (likely LTCG-inlined helper); masked locals, helpers and bitfields give test byte",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_00000001402D4C00: ours is 137 bytes, the original is 138",
+  "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-18 16:24:02",
+  "released": "2026-12-18 16:29:34",
+  "reason": "Actual private hash preserved; fresh source-equivalent masked DWORD memcmp probe normalizes134 versus native138. No closer result; retained baseline and notes. Native DWORD AND versus byte TEST phase remains unresolved.",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001402D4C00: ours is 141 bytes, the original is 138"
+ }
+]

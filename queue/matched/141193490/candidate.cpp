@@ -1,25 +1,21 @@
-// bgs::protocol::presence::v1::FieldKey::Clear, as protoc wrote it in presence_types.pb.cc
+// bgs::protocol::account::v1::GetAccountInfoResponse::SerializeWithCachedSizes, as protoc wrote it in account_service.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/presence_types.pb.h"
+#include "bgs/low/pb/client/account_service.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141193490
-void bgs::protocol::presence::v1::FieldKey::Clear() {
-#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
-  &reinterpret_cast<FieldKey*>(16)->f) - \
-   reinterpret_cast<char*>(16))
+void bgs::protocol::account::v1::GetAccountInfoResponse::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.account.v1.GetAccountInfoResponse)
+  // optional .bgs.protocol.account.v1.AccountInfo account_info = 1;
+  if (has_account_info()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->account_info(), output);
+  }
 
-#define ZR_(first, last) do {                              \
-    size_t f = OFFSET_OF_FIELD_(first);                    \
-    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
-    ::memset(&first, 0, n);                                \
-  } while (0)
-
-  ZR_(program_, field_);
-
-#undef OFFSET_OF_FIELD_
-#undef ZR_
-
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-  mutable_unknown_fields()->Clear();
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.account.v1.GetAccountInfoResponse)
 }

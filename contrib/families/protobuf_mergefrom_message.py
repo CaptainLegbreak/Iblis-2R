@@ -14,9 +14,9 @@ import protobuf_mergefrom as pm
 
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 
-COND_STR = 0x1417487E8
-META_MERGE = 0x140A7CDE0
-SKIP = {0x14156DEB0, 0x14157AA18}
+COND_STR = 0x14165BDF8
+META_MERGE = 0x140A030D0
+SKIP = {0x1414DF870, 0x1414E816C}
 SCALAR_TYPES = {
     'u8': ('unsigned char', 1, 'byte ptr'),
     'u16': ('unsigned short', 2, 'word ptr'),
@@ -269,7 +269,7 @@ def gen(va, parsed):
     prefix = pm.gen(va, parsed['file'], parsed['line']).split('struct Message_')[0]
     prefix = '// iblis: std:c++17\n' + prefix
     prefix = prefix.replace('struct CRITICAL_SECTION;',
-                            'void sub_0000000140A7CDE0(void* pTo, const void* pFrom);   // 0x0000000140A7CDE0\n\nstruct CRITICAL_SECTION;', 1)
+                            'void sub_0000000140A030D0(void* pTo, const void* pFrom);   // 0x0000000140A030D0\n\nstruct CRITICAL_SECTION;', 1)
     reg = registry()
     fields = parsed['fields']
     has_off = parsed['has_off']
@@ -430,7 +430,7 @@ def gen(va, parsed):
                     lines.append('            reinterpret_cast<SubMerge_%X*>(%s)->sub_%016X(%s);' % (merge, ret, merge, arg))
             lines.append('        }')
         lines.append('    }')
-    lines.append('    sub_0000000140A7CDE0(&this->internal_metadata, &from.internal_metadata);')
+    lines.append('    sub_0000000140A030D0(&this->internal_metadata, &from.internal_metadata);')
     lines.append('}')
     head = ['// Written by contrib/families/protobuf_mergefrom_message.py from the disassembly.', '']
     head.extend(fwd)

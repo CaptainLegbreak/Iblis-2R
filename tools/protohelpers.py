@@ -113,7 +113,7 @@ def drafts(kind, va, who):
         if base:
             k = base.index('#include "%s.pb.h"' % P.BY_CLASS[t]['file'][:-6])
             empty = '#define IBLIS_KEPT_EMPTY_STRING\n'
-            has = 0x140713320 in P.calls(va)
+            has = 0x1406A3620 in P.calls(va)
             b = base.replace(empty, '')
             k = b.index('#include "%s.pb.h"' % P.BY_CLASS[t]['file'][:-6])
             yield title + note + (empty if has else '') + b[:k] + guard + inc + b[k:] + body

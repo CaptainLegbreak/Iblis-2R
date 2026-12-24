@@ -1,0 +1,162 @@
+extern "C" int __cdecl strcmp(const char* szFirst, const char* szSecond);
+#pragma function(strcmp)
+
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* pSection);
+
+struct Shared_00000001405A5060
+{
+    virtual void Destroy(int nFlags);
+    long volatile nRefs;                    // 0x08
+};
+
+// A shared text: its characters follow the header, or sit elsewhere when the length's top bit is set.
+struct SharedText : Shared_00000001405A5060
+{
+    int nLength;                            // 0x10
+    char aUnk14[0xC];                       // 0x14
+    union                                   // 0x20
+    {
+        const char* pFar;
+        char aNear[1];
+    };
+
+    const char* GetText() const { return nLength < 0 ? pFar : aNear; }
+};
+
+// A reference made from a name.
+struct NameRef_00000001405A4F80
+{
+    Shared_00000001405A5060* pShared;
+    NameRef_00000001405A4F80(const char* szName);   // 0x00000001405A4F80
+};
+
+struct ClassArray
+{
+    void* pData;                            // 0x00
+    unsigned int nSize;                     // 0x08
+    unsigned int nCapacity;                 // 0x0C
+
+    ClassArray() : pData(nullptr), nSize(0), nCapacity(0) {}
+};
+
+struct Owner_14077E540;
+void sub_000000014077E540(Owner_14077E540* pThis);   // 0x000000014077E540
+
+// What the class registry keeps for a class: how to make one, its name and its size.
+struct ClassInfo
+{
+    const void* pfnCreate;                  // 0x00
+    const void* pfnConstruct;               // 0x08
+    ClassArray tFirst;                      // 0x10
+    ClassArray tSecond;                     // 0x20
+    NameRef_00000001405A4F80 tName;         // 0x30
+    int nSize;                              // 0x38
+    void* p40;                              // 0x40
+    bool bActive;                           // 0x48
+
+    ClassInfo(const char* szName, const void* pfnCreateIn, const void* pfnConstructIn, int nSizeIn)
+        : pfnCreate(pfnCreateIn), pfnConstruct(pfnConstructIn), tName(szName), nSize(nSizeIn), p40(nullptr), bActive(false) {}
+    ~ClassInfo() { sub_000000014077E540((Owner_14077E540*)this); }
+};
+
+struct ClassNode
+{
+    void* pVtbl;                            // 0x00
+    long volatile nRefs;                    // 0x08
+    long volatile n0C;                      // 0x0C
+    ClassNode* pNext;                       // 0x10
+    void* p18;                              // 0x18
+    SharedText* pName;                      // 0x20
+    unsigned int nHash;                     // 0x28
+    ClassInfo tInfo;                        // 0x30
+
+    ClassInfo* GetInfo() { return &tInfo; }
+};
+
+unsigned int sub_000000014077EBF0(const char* pText);   // 0x000000014077EBF0
+
+// A place in the class map's chains.
+struct ClassIterator
+{
+    ClassNode* pNode;                       // 0x00
+};
+
+struct ClassMap
+{
+    unsigned int nBuckets;                  // 0x00
+    ClassNode** ppBuckets;                  // 0x08
+
+    ClassNode* FindNode(const char* szName) const
+    {
+        unsigned int nHash = sub_000000014077EBF0(szName);
+        ClassIterator it;
+        for (it.pNode = ppBuckets[nHash & (nBuckets - 1)]; it.pNode; it.pNode = it.pNode->pNext)
+        {
+            if (it.pNode->nHash == nHash && it.pNode->pName && (it.pNode->pName->GetText() == szName || strcmp(it.pNode->pName->GetText(), szName) == 0))
+                break;
+        }
+        return it.pNode;
+    }
+};
+extern ClassMap* g_0000000141CFAF30;   // 0x0000000141CFAF30
+
+ClassInfo* sub_000000014077EA80(ClassMap* pMap, const char* const& szName, const ClassInfo& tInfo);   // 0x000000014077EA80
+// iblis: differs 0x14077E8C0 hands the name and the class on without naming them
+
+struct Owner_14077DE40;
+struct Node_14077DD30;
+extern Owner_14077DE40* g_0000000141CFAEF8;   // 0x0000000141CFAEF8
+extern CRITICAL_SECTION g_0000000141D3AF88;   // 0x0000000141D3AF88
+extern void* g_0000000141D3AFB0;   // 0x0000000141D3AFB0
+extern long long g_0000000141D1FD60;   // 0x0000000141D1FD60
+extern long long g_0000000141D1FD70;   // 0x0000000141D1FD70
+
+// The registered class, as much of it as is used here: its constructor registers it with the tracker.
+struct Tracked
+{
+    const void* pVtbl;                      // 0x00
+    void* aUnk08[20];                      // 0x08
+
+    Tracked();    // 0x0000000140F123D0
+    ~Tracked();   // 0x0000000140F13040
+};
+void sub_000000014077DD30(void* pObject);   // 0x000000014077DD30
+Node_14077DD30* sub_000000014077DED0();   // 0x000000014077DED0
+void sub_000000014077DD30(void* pObject);   // 0x000000014077DD30
+void* sub_0000000140F11830();   // 0x0000000140F11830
+int sub_0000000140F11870(void* pData);   // 0x0000000140F11870
+
+// Adds a class to the registry; null when its name is there already.
+inline ClassInfo* RegisterClass(const char* szName, const void* pfnCreate, const void* pfnConstruct, int nSize)
+{
+    const char* szText = szName;
+    ClassNode* pNode = g_0000000141CFAF30->FindNode(szName);
+    if (pNode && pNode->GetInfo())
+        return nullptr;
+    return sub_000000014077EA80(g_0000000141CFAF30, szName, ClassInfo(szText, pfnCreate, pfnConstruct, nSize));
+}
+
+inline void BeginTracking(ClassInfo* pInfo)
+{
+    EnterCriticalSection(&g_0000000141D3AF88);
+    g_0000000141D3AFB0 = pInfo;
+    g_0000000141CFAEF8 = reinterpret_cast<Owner_14077DE40*>(&g_0000000141D3AF88);
+    pInfo->bActive = true;
+}
+
+// Registers the class under its name and has the tracker record one object of it to learn its reference layout.
+// 0x0000000140F11670
+bool sub_0000000140F11670()
+{
+    ClassInfo* pInfo = RegisterClass("CProjectSettings", (const void*)sub_0000000140F11830, (const void*)sub_0000000140F11870, 0xA8);
+    g_0000000141D1FD60 = (long long)pInfo;
+    if (pInfo)
+    {
+        BeginTracking(pInfo);
+        Tracked tObject;
+        g_0000000141D1FD70 = (long long)sub_000000014077DED0();
+        sub_000000014077DD30(&tObject);
+    }
+    return g_0000000141D1FD70 != 0;
+}

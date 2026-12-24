@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:24:26Z",
+  "released": "2026-12-21 05:42:14Z",
+  "reason": "stb_image stbi__load_main: only the starter compiled; NOTES list the loader signatures seen at its call sites",
+  "compiles": 1,
+  "distance": 3073,
+  "last_problem": "sub_0000000140B73C50: ours is 3 bytes, the original is 2076",
+  "best": true
+ }
+]

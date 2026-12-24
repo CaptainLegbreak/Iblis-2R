@@ -1,6 +1,0 @@
-
-## 2r-5d28 (claude), 2026-12-19 23:07:26
-
-Maps a 0..1 point into a view rectangle: free function (view in rcx, the 8-byte Vec2 point by value in rdx, a bool inset in r8b), returns the Vec2 in rax. With the inset the constants are 0.99 (left), 0.49 (top) and 1.99 (subtracted from right and bottom). Vectors are {x, y, 0, 0}: far = (right - inset, bottom - inset), near = (left + 0.99, top + 0.49), size = (surface->0x58, surface->0x5C as unsigned), result = (far + near) / size * point + (one - point) * (near / size), one = the all-1.0 vector at 0x141655220.
-
-best.cpp (372 bytes) and candidate.cpp (387, zero upper lanes written as two 0.0f stores, which gives the original's immediate qword zero stores) both have the right math but about 100 diff lines. Differences: the original copies the point argument into a local at [rsp] instead of its home slot and reads both floats from there, builds the far vector first in that same slot, adds near into far destructively, and builds each vector right after its two floats. Trying all 24 orders of the four vector declarations, a local copy of the point, and passing the floats by const reference did not get closer. Likely a small Vec2 class with SIMD operators; the source shape is still unknown.

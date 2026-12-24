@@ -1,101 +1,67 @@
-extern "C" long _InterlockedCompareExchange(long volatile* pDestination, long nExchange, long nComparand);
-extern "C" long _InterlockedDecrement(long volatile* pAddend);
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedCompareExchange, _InterlockedDecrement, _InterlockedExchangeAdd)
-extern "C" int __iso_volatile_load32(const volatile int* pAddress);
-#pragma intrinsic(__iso_volatile_load32)
+extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+#pragma intrinsic(memset)
 
-struct RefCount_140548190
+struct ProtoString_14132B2C0
 {
-    virtual void Slot0();
-    virtual void Slot8();
-    virtual void Destroy();                 // 0x10
-    virtual void DeleteThis();              // 0x18
-    long volatile nUses;                    // 0x08
-    long volatile nWeaks;                   // 0x0C
+    char* pData;                // 0x00
+    unsigned long long nSize;   // 0x08
+};
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
 
-    // Takes a use only while the count is non-zero (std::_Ref_count_base::_Incref_nz).
-    bool IncrefNz()
+struct Item_1406B48B0;
+struct List_1406B48B0
+{
+    Item_1406B48B0** ppItems;   // 0x00
+    int nCount;                 // 0x08
+};
+void sub_00000001406B48B0(List_1406B48B0* pThis);   // 0x00000001406B48B0
+
+struct Message_14134EDB0
+{
+    const void* pVtbl;                      // 0x00
+    ProtoString_14132B2C0 tUnknown;         // 0x08
+    char _unk0x18[0x18];                    // 0x18
+    union
     {
-        long nCount = __iso_volatile_load32(reinterpret_cast<volatile int*>(&nUses));
-        while (nCount != 0)
+        unsigned int aHasBits[1];
+        struct
         {
-            const long nOld = _InterlockedCompareExchange(&nUses, nCount + 1, nCount);
-            if (nOld == nCount)
-                return true;
-            nCount = nOld;
-        }
-        return false;
-    }
-
-    void Decref()
-    {
-        if (_InterlockedDecrement(&nUses) == 0)
-        {
-            Destroy();
-            auto value = _InterlockedExchangeAdd(&nWeaks, -1);
-            if (value - 1 == 0)
-                DeleteThis();
-        }
-    }
+            unsigned int bFirst : 4;
+            unsigned int bString : 1;
+            unsigned int bRest : 27;
+        } tHas;
+    };                                      // 0x30
+    char _unk0x34[0x04];                    // 0x34
+    char aFirst[0x10];                      // 0x38
+    ProtoString_14132B2C0* pString;         // 0x48, has-bit 4
+    char aSecond[0x10];                     // 0x50
+    List_1406B48B0 tList;                   // 0x60
+    char _unk0x70[0x08];                    // 0x70
+    long long n78;                          // 0x78
 };
 
-// A pointer locked from a weak reference: copying it clears it when the object has expired.
-struct SharedPtr_140548190
-{
-    void* pObject;
-    RefCount_140548190* pRefCount;
-
-    SharedPtr_140548190(const SharedPtr_140548190& other)
-    {
-        pObject = other.pObject;
-        pRefCount = other.pRefCount;
-        if (pRefCount && !pRefCount->IncrefNz())
-            pObject = nullptr;
-    }
-    ~SharedPtr_140548190()
-    {
-        if (pRefCount)
-            pRefCount->Decref();
-    }
-};
-
-struct Notified_14134EDB0
-{
-    virtual void Slot0();
-    virtual void Notify();                  // 0x08
-};
-
-struct Owner_14134EDB0;
-void sub_000000014134D380(Owner_14134EDB0* pOwner);   // 0x000000014134D380
-// iblis: differs this unit's own view of the types; same registers and sizes
-const SharedPtr_140548190* sub_000000014134D510(void* pTable, void* pKey);   // 0x000000014134D510
-
-struct Owner_14134EDB0
-{
-    char unk0x00[0xB8];
-    char aTable[1];                         // 0xB8
-};
-
-struct Object_14134EDB0
-{
-    char unk0x00[0x8];
-    unsigned long long nTarget;             // 0x08: the target, or a tagged pointer to it when bit 0 is set
-    char unk0x10[0x30 - 0x10];
-    char aKey[0x8];                         // 0x30
-    Owner_14134EDB0* pOwner;                // 0x38
-};
-
-// Refreshes the owner, holds the shared entry for this object's key while it tells the target, then lets it go.
+// Generated message Clear(): zeroes the scalar fields, empties the string and the repeated field, then the
+// has-bits and the unknown fields.
 // 0x000000014134EDB0
-int sub_000000014134EDB0(Object_14134EDB0* pThis)
+void sub_000000014134EDB0(Message_14134EDB0* pThis)
 {
-    unsigned long long* pTarget = &pThis->nTarget;
-    sub_000000014134D380(pThis->pOwner);
-    auto& vRef = pThis->pOwner->aTable;
-    SharedPtr_140548190 tHold(*sub_000000014134D510(vRef, pThis->aKey));
-    if (*reinterpret_cast<const unsigned char*>(pTarget) & 1)
-        pTarget = reinterpret_cast<unsigned long long*>(*pTarget & ~1ull);
-    reinterpret_cast<Notified_14134EDB0*>(pTarget)->Notify();
-    return 0;
+    if (pThis->aHasBits[0] & 0xFF)
+    {
+        memset(pThis->aFirst, 0, sizeof(pThis->aFirst));
+        memset(pThis->aSecond, 0, sizeof(pThis->aSecond));
+        if (static_cast<bool>((pThis->aHasBits[0] >> 4) & 1))
+        {
+            ProtoString_14132B2C0* pString = pThis->pString;
+            if (pString != g_0000000141CFBD30)
+            {
+                pString->pData[0] = 0;
+                pString->nSize = 0;
+            }
+        }
+    }
+    memset(&pThis->n78, 0, sizeof(pThis->n78));
+    sub_00000001406B48B0(&pThis->tList);
+    memset(pThis->aHasBits, 0, sizeof(pThis->aHasBits));
+    pThis->tUnknown.pData[0] = 0;
+    pThis->tUnknown.nSize = 0;
 }

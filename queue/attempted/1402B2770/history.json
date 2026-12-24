@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:10:03",
+  "released": "2026-12-17 09:17:35",
+  "reason": "Relocation blocker: matcher says original call target1B4A88EB1 at+62, guarded brief has2A1A60 at+63; owner normalizer review, honest unused-context argument retained.",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001402B2770+0x62: sub_0000000140259D10 is marked 0x140259d10 but the original uses 0x1b4a88eb1"
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413AC030",
+ "target": "Peer_1413AC030::GetChain",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, operator new, Text_1413AC030::Text_1413AC030, Buffer_1413AC030::Buffer_1413AC030, Info_1413AC030::Info_1413AC030, ??_GInfo_1413AC030@@QEAAPEAXI@Z, Vector_1413AC030::Vector_1413AC030, Vector_1413AC030::~Vector_1413AC030, Vector_1413AC030::MoveRange, Vector_1413AC030::DestroyRange, Vector_1413AC030::Reserve, Vector_1413AC030::Add, Held_1413AC030::Held_1413AC030, Held_1413AC030::~Held_1413AC030"
+ ],
+ "functions_verified": [
+  "0x00000001413AC030"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {
+  "CertGetIssuerCertificateFromStore": "0x000000014154E188"
+ },
+ "source_sha256": "e16f0aa67e9ddc23292c636366b707b41f98bc0df91abbb4523582eb55f79e73",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:44:10",
+ "contributor": "claude",
+ "chat": "2r-cl16",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:46:28"
+}

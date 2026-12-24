@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403D20A0",
+ "target": "sub_00000001403D20A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindQuest"
+ ],
+ "functions_verified": [
+  "0x00000001403D20A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6cb47656f526b89a8c2fb18459c8eb2165a704d075dbc5edf9318c66043f297d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:42:03",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 22:19:31",
+   "released": "2026-12-18 22:23:50",
+   "reason": "Complete primary CountessChest257/256native262 after2sourceprobes; missing nativeunusedRDI home, opRSI/countR8/idEDX roles vsoursRDI/countEDX/idR8. Realu16count and flags retained, no fabricatedstorage/formal.",
+   "compiles": 2,
+   "distance": 1005,
+   "last_problem": "sub_00000001403D20A0: ours is 256 bytes, the original is 262",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409C799C",
+ "target": "thunk:vcall:C_1409C799C",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409C799C"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "64aa23217d2fe7586ac8e68bde2b71eb3c1210fb824aa87f14cdf8ca1fc1578c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:09:45",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb25",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:07:10",
+   "released": "2026-12-12 05:08:46",
+   "reason": "vcall thunk (??_9): orig 'jmp [rax+X]' has no REX.W, a C++ virtual tail call emits 48 ff a0; compiler-made from &Class::Virtual, no source definition",
+   "compiles": 4,
+   "distance": 6,
+   "last_problem": "sub_00000001409C799C: 6 byte(s) differ, first at +0x3: ours 48 ff a0 00 01 00 00 / original ff a0 00 01 00 00 cc",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

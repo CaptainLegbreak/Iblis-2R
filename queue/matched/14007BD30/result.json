@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014007BD30",
+ "target": "Map_14007BD30::sub_000000014007BD30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_14007BD30::Slot_14007BD30, Slot_14007BD30::Get, Value_14007BD30::Value_14007BD30, Pair_14007BD30::Pair_14007BD30, Node_14007BD30::Node_14007BD30, Iterator_14007BD30::Iterator_14007BD30, InsertResult_14007BD30::InsertResult_14007BD30, Hash_14007BD30"
+ ],
+ "functions_verified": [
+  "0x000000014007BD30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4d9510d795ad70b622cd6b44f46ab956c8aca417044f37b16de8b868d9ff74fb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:49:02",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-21 22:46:54Z",
+   "released": "2026-12-22 03:36:27Z",
+   "reason": "549 vs 553: one extra saved register; retail reuses the key pointer's register for the second hash constant. Notes in NOTES.md",
+   "compiles": 15,
+   "distance": 1004,
+   "last_problem": "Map_14007BD30::sub_000000014007BD30: ours is 549 bytes, the original is 553",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:00:21"
+}

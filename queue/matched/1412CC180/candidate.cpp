@@ -1,37 +1,55 @@
-// A hash context's Finish: pads the message to 56 bytes, adds its bit count big-endian and writes the digest.
-#include <stdlib.h>
-typedef unsigned long long size_t;
+#include <string.h>
 
-struct HashContext_1412CC090
+struct Obj_1412CCEB0;
+long long sub_00000001412CCEB0(Obj_1412CCEB0* p);   // 0x00000001412CCEB0
+
+// std::basic_streambuf<char>, as far as xsgetn reads it.
+struct StreamBuf_1412CC180
 {
-    unsigned long long nBits;               // 0x00
-    unsigned int aState[5];                 // 0x08
-    unsigned char aBlock[64];               // 0x1C
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual int Uflow();
+    char pad08[0x30];
+    char** ppGetNext;                       // 0x38
+    char pad40[0x10];
+    int* pGetCount;                         // 0x50
 
-    void Update(const void* pInput, size_t nLength);   // 0x00000001412CC090
-    void Finish(unsigned int* pDigest);
+    void Gbump(int nOffset)
+    {
+        *pGetCount -= nOffset;
+        *ppGetNext += nOffset;
+    }
 };
 
-extern const unsigned char g_aHashPadding_1416D31F0[64];   // 0x00000001416D31F0
-
-inline unsigned int SwapBytes32(unsigned int n)
-{
-    return (n << 24) | ((n & 0xFF00) << 8) | ((n >> 8) & 0xFF00) | (n >> 24);
-}
-
-inline unsigned long long SwapBytes64(unsigned long long n)
-{
-    return (static_cast<unsigned long long>(SwapBytes32(static_cast<unsigned int>(n))) << 32)
-         | SwapBytes32(static_cast<unsigned int>(n >> 32));
-}
-
+// std::basic_streambuf<char>::xsgetn: copies what the buffer holds, refilling it a character at a time through uflow.
 // 0x00000001412CC180
-void HashContext_1412CC090::Finish(unsigned int* pDigest)
+long long sub_00000001412CC180(StreamBuf_1412CC180* pThis, char* pOut, long long nCount)
 {
-    unsigned char aLength[8];
-    *reinterpret_cast<unsigned long long*>(aLength) = SwapBytes64(nBits);
-    Update(g_aHashPadding_1416D31F0, ((119 - (nBits >> 3)) & 63) + 1);
-    Update(aLength, 8);
-    for (int i = 0; i < 5; ++i)
-        pDigest[i] = _byteswap_ulong(aState[i]);
+    const long long nStart = nCount;
+    while (0 < nCount)
+    {
+        long long nSize = sub_00000001412CCEB0((Obj_1412CCEB0*)pThis);
+        if (0 < nSize)
+        {
+            nSize = nCount >= nSize ? nSize : nCount;
+            memcpy(pOut, *pThis->ppGetNext, (unsigned long long)nSize);
+            pOut += nSize;
+            nCount -= nSize;
+            pThis->Gbump((int)nSize);
+        }
+        else
+        {
+            const int nMeta = pThis->Uflow();
+            if (nMeta == -1)
+                break;
+            *pOut++ = (char)nMeta;
+            --nCount;
+        }
+    }
+    return nStart - nCount;
 }

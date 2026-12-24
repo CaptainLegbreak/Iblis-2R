@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404AF140",
+ "target": "sub_00000001404AF140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeInner_1404AF140"
+ ],
+ "functions_verified": [
+  "0x00000001404AF140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "43f33ebeb5db4e84ee5a2fd9c6a345db439570b058d05415e0ba64bef90c653e",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:39:27",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:57:11"
+}

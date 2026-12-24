@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "time": "2026-12-21 05:19:30Z",
+  "reason": "FreeType cf2_getGlyphOutline (psfont.c). Not attempted: the original keeps font->decoder in volatile r11 across the call to 0x140980B40 and reads [r11+0x18] after it (LTCG knows that callee leaves r11 alone), which a plain compile cannot reproduce"
+ }
+]

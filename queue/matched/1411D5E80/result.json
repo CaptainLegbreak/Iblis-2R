@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411D5E80",
+ "target": "Message_1411D5E80::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001411D5E80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2b437159bda7d603cc99493c02ccfcaeed3eb50f1ecdc5aff40341d3381ffa45",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:11:22",
+ "contributor": "claude",
+ "chat": "2r-c06q",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l9k4",
+   "contributor": "claude",
+   "claimed": "2026-12-13 19:53:04",
+   "released": "2026-12-14 00:17:15",
+   "reason": "2 bytes: shrink-wrapped rdi save in rdx home [rsp+0x38], ours rcx home [rsp+0x30]; rest equal (protobuf Clear family, see 0x1406B2BA0)",
+   "compiles": 2,
+   "distance": 2,
+   "last_problem": "Message_00000001411D5E80::Clear: 2 byte(s) differ, first at +0x2f: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:16:06Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

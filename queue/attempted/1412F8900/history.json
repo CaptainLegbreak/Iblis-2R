@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Service_1412F8900::sub_00000001412F8900: ours is 423 bytes, the original is 434 bodies not compared (no marker and not used by the target): Payload_1412F4B00::P",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Service_1412F8900::sub_00000001412F8900: ours is 423 bytes, the original is 434 bodies not compared (no marker and not used by the target): Payload_1412F4B00::P"
+ }
+]

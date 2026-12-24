@@ -70,27 +70,27 @@ class D2RServiceDisconnect : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  D2RServiceDisconnect* New() const;   // 0x000000014071F420
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071F940
+  D2RServiceDisconnect* New() const;   // 0x00000001406AF720
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001406AFC40
   void CopyFrom(const D2RServiceDisconnect& from);
   void MergeFrom(const D2RServiceDisconnect& from);
-  void Clear();   // 0x000000014071F490
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x00000001406AF790
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x000000014071F870
+  int ByteSize() const;   // 0x00000001406AFB70
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x000000014071F520
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001406AF820
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071F6B0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071F7D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001406AF9B0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001406AFAD0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071FC30
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001406AFF30
 
   // nested types ----------------------------------------------------
 
@@ -140,7 +140,7 @@ class D2RServiceDisconnect : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_network_5fd2rservices_5fdisconnect_2eproto();
 
   void InitAsDefaultInstance();
-  static D2RServiceDisconnect* default_instance_;   // 0x0000000141DDCD50
+  static D2RServiceDisconnect* default_instance_;   // 0x0000000141CEDB40
 };
 // ===================================================================
 

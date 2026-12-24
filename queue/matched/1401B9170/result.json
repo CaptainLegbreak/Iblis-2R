@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401B9170",
+ "target": "sub_00000001401B9170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathX, PathY, X, Y, Version, Extra, Count"
+ ],
+ "functions_verified": [
+  "0x00000001401B9170"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x127",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "8b3f2d010dca81d39a57f384593d5875c53fa921b4a4a5fdf8e832c80e074d70",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 15:39:31",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:52:06",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:03:17Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

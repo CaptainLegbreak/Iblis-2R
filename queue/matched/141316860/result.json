@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141316860",
+ "target": "Server_141316860::sub_0000000141316860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, String_0000000140B47220::String_0000000140B47220, String_0000000140B47220::~String_0000000140B47220, RefCount_141316860::AddUse, RefCount_141316860::Release, RefCount_141316860::DropUse, RefCount_141316860::DestroyObject, SharedRef_141316860::SharedRef_141316860, SharedRef_141316860::~SharedRef_141316860, WeakRef_141316860::WeakRef_141316860, Listener_141316860::Listener_141316860, Counts_141316860::Counts_141316860, Block_141316860::Block_141316860, Block_141316860::operator new, MakeListener_141316860, Connections_141316C00::Connections_141316C00, Connections_141316C00::~Connections_141316C00, SharedField_141316860::SharedField_141316860, SharedField_141316860::~SharedField_141316860, Peer_141316C00::Peer_141316C00, Peer_141316C00::~Peer_141316C00, Server_141316860::Open"
+ ],
+ "functions_verified": [
+  "0x0000000141316860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b134279459436e80039f4a9f2419f92b833894800ac87faddf9420643b9e3ce4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 15:29:09",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 4,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

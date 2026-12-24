@@ -16,18 +16,18 @@ struct New_X : Text_X
         if (sz && *sz)
         {
             Raw_X tRaw;
-            Text_X& t = *(Text_X*)sub_00000001407E4900((String_1407E4900*)&tRaw, sz);
+            Text_X& t = *(Text_X*)sub_00000001407737E0((String_1407737E0*)&tRaw, sz);
             p = t.p;
             t.p = nullptr;
-            sub_000000014061D0E0((SharedRef_0000000140614050*)&t, nullptr);
+            sub_00000001405AD780((SharedRef_00000001405A5060*)&t, nullptr);
         }
     }
 };
 '''
 F='''
 // The system's words for the last error, without the line ends after them.
-// 0x0000000140808E10
-Text_X sub_0000000140808E10()
+// 0x0000000140797CF0
+Text_X sub_0000000140797CF0()
 {
     char* szMessage;
     @L@
@@ -66,7 +66,7 @@ def G():
     for (m,mc),(d,dt),(li,l),(ti,t),r in itertools.product([(2,r1.MC[2]),(1,r1.MC[1])],enumerate(r1.DT),enumerate(LP),enumerate(T),(0,1)):
         s=r1.head('X')+IMP+r1.REF.replace('@MC@',mc).replace('@DT@',dt)+MK2+F.replace('@L@',L[r]).replace('@LOOP@',l).replace('@T@',t)
         for c in (0,1):
-            yield '%d%d%d%d%d%d'%(m,d,li,ti,r,c),(s if c else s.replace('// iblis: std:c++17\n','')).replace('_X','_140808E10')
+            yield '%d%d%d%d%d%d'%(m,d,li,ti,r,c),(s if c else s.replace('// iblis: std:c++17\n','')).replace('_X','_140797CF0')
 def gen():
     yield from G()
     for k,x in r2.gen(G=G()):

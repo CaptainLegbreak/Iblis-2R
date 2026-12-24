@@ -1,21 +1,21 @@
 import sys,os,itertools,random,multiprocessing as mp,time
 sys.path[:0]=['/home/claude/iblis-2r/contrib/permute']; os.chdir('/home/claude/iblis-2r')
 import steps
-VA='1404C9460'; s=open('/home/claude/new/1404C9460.cpp').read(); HEAD=s[:s.index('inline ')].split('struct ItemRef')[0]
-S='const Selection_1404C9C90'; L='const List_1404C9460'; I='Item_140D37580*'
+VA='14047D030'; s=open('/home/claude/new/14047D030.cpp').read(); HEAD=s[:s.index('inline ')].split('struct ItemRef')[0]
+S='const Selection_14047D860'; L='const List_14047D030'; I='Item_140CB4170*'
 G=['inline @T GetList(int nMode)\n{\n    if (nMode == 1)\n        return 0;\n    return 1;\n}\n','inline @T GetList(int nMode)\n{\n    return nMode == 1 ? 0 : 1;\n}\n','inline @T GetList(int nMode)\n{\n    return nMode != 1;\n}\n','inline @T GetList(int nMode)\n{\n    @T nList = 0;\n    if (nMode != 1)\n        nList = 1;\n    return nList;\n}\n','inline @T GetList(int nMode)\n{\n    @T nList = 1;\n    if (nMode == 1)\n        nList = 0;\n    return nList;\n}\n','inline @T GetList(int nMode)\n{\n    switch (nMode)\n    {\n    case 1:\n        return 0;\n    default:\n        return 1;\n    }\n}\n']
 T=['int','unsigned int','bool','unsigned char']
-A='g_0000000141E157C8'; B='g_0000000141E157F0'; M='g_0000000141D706B0'
+A='g_0000000141D26548'; B='g_0000000141D26570'; M='g_0000000141C814A4'
 SE=[S+'& GetSelection()\n{\n    if (%s == 1)\n        return %s;\n    return %s;\n}\n'%(M,A,B), S+'& GetSelection()\n{\n    return %s == 1 ? %s : %s;\n}\n'%(M,A,B), S+'& GetSelection()\n{\n    if (%s != 1)\n        return %s;\n    return %s;\n}\n'%(M,B,A), S+'& GetSelection()\n{\n    %s* pSelection = &%s;\n    if (%s == 1)\n        pSelection = &%s;\n    return *pSelection;\n}\n'%(S,B,M,A),
  S+'& GetSelection(int nMode)\n{\n    if (nMode == 1)\n        return %s;\n    return %s;\n}\n'%(A,B), S+'& GetSelection(int nList)\n{\n    if (nList == 0)\n        return %s;\n    return %s;\n}\n'%(A,B)]
-C='g_0000000141E157D8'; D='g_0000000141E15818'
+C='g_0000000141D26558'; D='g_0000000141D26598'
 def V(ty,nm,m):
     c=C+'.'+m; d=D+'.'+m; h='inline %s %s(@T nList)\n{\n'%(ty,nm)
     return [h+b+'}\n' for b in ('    if (nList == 0)\n        return %s;\n    return %s;\n'%(c,d),'    return nList == 0 ? %s : %s;\n'%(c,d),'    return nList != 0 ? %s : %s;\n'%(d,c),'    if (nList)\n        return %s;\n    return %s;\n'%(d,c),
       '    %s nValue = %s;\n    if (nList == 0)\n        nValue = %s;\n    return nValue;\n'%(ty,d,c),'    %s nValue = %s;\n    if (nList)\n        nValue = %s;\n    return nValue;\n'%(ty,c,d),
-      '    const List_1404C9460& tList = nList == 0 ? %s : %s;\n    return tList.%s;\n'%(C,D,m),'    const List_1404C9460* pList = nList == 0 ? &%s : &%s;\n    return pList->%s;\n'%(C,D,m),'    const List_1404C9460* pList = &%s;\n    if (nList == 0)\n        pList = &%s;\n    return pList->%s;\n'%(D,C,m),
-      '    const List_1404C9460* pLists[2] = {&%s, &%s};\n    return pLists[nList]->%s;\n'%(C,D,m))]
-XS=V('unsigned long long','GetCount','nSize'); XD=V('Item_140D37580**','GetData','pData')
+      '    const List_14047D030& tList = nList == 0 ? %s : %s;\n    return tList.%s;\n'%(C,D,m),'    const List_14047D030* pList = nList == 0 ? &%s : &%s;\n    return pList->%s;\n'%(C,D,m),'    const List_14047D030* pList = &%s;\n    if (nList == 0)\n        pList = &%s;\n    return pList->%s;\n'%(D,C,m),
+      '    const List_14047D030* pLists[2] = {&%s, &%s};\n    return pLists[nList]->%s;\n'%(C,D,m))]
+XS=V('unsigned long long','GetCount','nSize'); XD=V('Item_140CB4170**','GetData','pData')
 CH=[a+b.replace('nValue','pValue') for a in XS for b in XD]
 F=['''inline %s Find(@T nList, @N nIndex)
 {
@@ -132,55 +132,55 @@ def mk(c):
     a={4:M if mo==0 else 'nMode',5:'GetList(%s)'%(M if mo==0 else 'nMode')}.get(se,'')
     b=MA[ma].replace('@A',a).replace('@M',M if mo==0 else 'nMode')
     if mo: b='    const int nMode = %s;\n'%M+b
-    x=G[g]+'inline '+SE[se]+'inline '+CH[ch]+F[f].replace('@C',CC[cc]).replace('@D',['nIndex < tList.nSize','tList.nSize > nIndex'][cc]).replace('@N',NT[nt])+'\n// The selected character of the current mode\'s list, or null when none is selected.\n// 0x00000001404C9460\n'+'Item_140D37580* sub_00000001404C9460(struct Owner_140D37580*)\n{\n'+b+'}\n'
+    x=G[g]+'inline '+SE[se]+'inline '+CH[ch]+F[f].replace('@C',CC[cc]).replace('@D',['nIndex < tList.nSize','tList.nSize > nIndex'][cc]).replace('@N',NT[nt])+'\n// The selected character of the current mode\'s list, or null when none is selected.\n// 0x000000014047D030\n'+'Item_140CB4170* sub_000000014047D030(struct Owner_140CB4170*)\n{\n'+b+'}\n'
     return HEAD+x.replace('@T',T[t])
 def ev(b): return steps.ev(VA,b)
-RF='struct ItemRef_1404C9C90\n{\n    int nMode;                      // 0x00\n    unsigned long long nIndex;      // 0x08\n};\n'
-F2=["""inline Item_140D37580* Find(@P tRef)
+RF='struct ItemRef_14047D860\n{\n    int nMode;                      // 0x00\n    unsigned long long nIndex;      // 0x08\n};\n'
+F2=["""inline Item_140CB4170* Find(@P tRef)
 {
-    Item_140D37580* pResult = nullptr;
+    Item_140CB4170* pResult = nullptr;
     if (@V)
     {
-        if (Item_140D37580* pEntry = GetEntry(@Q))
+        if (Item_140CB4170* pEntry = GetEntry(@Q))
             pResult = pEntry;
     }
     return pResult;
 }
-""","""inline Item_140D37580* Find(@P tRef)
+""","""inline Item_140CB4170* Find(@P tRef)
 {
     if (@V)
         return GetEntry(@Q);
     return nullptr;
 }
-""","""inline Item_140D37580* Find(@P tRef)
+""","""inline Item_140CB4170* Find(@P tRef)
 {
     if (@V)
     {
-        if (Item_140D37580* pEntry = GetEntry(@Q))
+        if (Item_140CB4170* pEntry = GetEntry(@Q))
             return pEntry;
     }
     return nullptr;
 }
-""","""inline Item_140D37580* Find(@P tRef)
+""","""inline Item_140CB4170* Find(@P tRef)
 {
     return @V ? GetEntry(@Q) : nullptr;
 }
 """]
 F2+=[]
-for raw in ('    return @V ? GetEntry(@Q) : nullptr;\n','    if (@V)\n        return GetEntry(@Q);\n    return nullptr;\n','    Item_140D37580* pEntry = nullptr;\n    if (@V)\n        pEntry = GetEntry(@Q);\n    return pEntry;\n'):
-    h='inline Item_140D37580* FindRaw(@P tRef)\n{\n'+raw+'}\ninline Item_140D37580* Find(@P tRef)\n{\n'
-    F2+=[h+'    Item_140D37580* pResult = nullptr;\n    if (Item_140D37580* pEntry = FindRaw(tRef))\n        pResult = pEntry;\n    return pResult;\n}\n', h+'    if (Item_140D37580* pEntry = FindRaw(tRef))\n        return pEntry;\n    return nullptr;\n}\n',h+'    Item_140D37580* pEntry = FindRaw(tRef);\n    return pEntry ? pEntry : nullptr;\n}\n']
-PT=['ItemRef_1404C9C90','const ItemRef_1404C9C90&']
-EN=["""inline Item_140D37580* GetEntry(@P tRef)
+for raw in ('    return @V ? GetEntry(@Q) : nullptr;\n','    if (@V)\n        return GetEntry(@Q);\n    return nullptr;\n','    Item_140CB4170* pEntry = nullptr;\n    if (@V)\n        pEntry = GetEntry(@Q);\n    return pEntry;\n'):
+    h='inline Item_140CB4170* FindRaw(@P tRef)\n{\n'+raw+'}\ninline Item_140CB4170* Find(@P tRef)\n{\n'
+    F2+=[h+'    Item_140CB4170* pResult = nullptr;\n    if (Item_140CB4170* pEntry = FindRaw(tRef))\n        pResult = pEntry;\n    return pResult;\n}\n', h+'    if (Item_140CB4170* pEntry = FindRaw(tRef))\n        return pEntry;\n    return nullptr;\n}\n',h+'    Item_140CB4170* pEntry = FindRaw(tRef);\n    return pEntry ? pEntry : nullptr;\n}\n']
+PT=['ItemRef_14047D860','const ItemRef_14047D860&']
+EN=["""inline Item_140CB4170* GetEntry(@P tRef)
 {
     return GetData(tRef.nMode)[tRef.nIndex];
 }
-""","""inline Item_140D37580* GetEntry(@P tRef)
+""","""inline Item_140CB4170* GetEntry(@P tRef)
 {
-    Item_140D37580** pEntries = GetData(tRef.nMode);
+    Item_140CB4170** pEntries = GetData(tRef.nMode);
     return pEntries[tRef.nIndex];
 }
-""","""inline Item_140D37580* GetEntry(int nMode, unsigned long long nIndex)
+""","""inline Item_140CB4170* GetEntry(int nMode, unsigned long long nIndex)
 {
     return GetData(nMode)[nIndex];
 }
@@ -193,66 +193,66 @@ IVD="""inline bool IsValid(@P tRef)
 """
 IVX=["    const unsigned long long nIndex = tRef.nIndex;\n    return GetCount(tRef.nMode) > nIndex;\n","    const unsigned long long nIndex = tRef.nIndex;\n    const unsigned long long nCount = GetCount(tRef.nMode);\n    return nCount > nIndex;\n","    return !(tRef.nIndex >= GetCount(tRef.nMode));\n","    return !(GetCount(tRef.nMode) <= tRef.nIndex);\n","    const unsigned long long& nIndex = tRef.nIndex;\n    return GetCount(tRef.nMode) > nIndex;\n","    if (tRef.nIndex >= GetCount(tRef.nMode))\n        return false;\n    return true;\n","    const unsigned long long nCount = GetCount(tRef.nMode);\n    return nCount > tRef.nIndex;\n"]
 MK=['{%s, %s}','a;'] 
-M2=["""    const Selection_1404C9C90& tSelection = GetSelection(@A);
-    Item_140D37580* pResult = nullptr;
+M2=["""    const Selection_14047D860& tSelection = GetSelection(@A);
+    Item_140CB4170* pResult = nullptr;
     if (tSelection.bValid)
     {
         @R
         pResult = Find(tRef);
     }
     return pResult;
-""","""    const Selection_1404C9C90& tSelection = GetSelection(@A);
+""","""    const Selection_14047D860& tSelection = GetSelection(@A);
     if (!tSelection.bValid)
         return nullptr;
     @R
     return Find(tRef);
-""","""    const Selection_1404C9C90& tSelection = GetSelection(@A);
+""","""    const Selection_14047D860& tSelection = GetSelection(@A);
     if (tSelection.bValid)
     {
         @R
         return Find(tRef);
     }
     return nullptr;
-""","""    const Selection_1404C9C90& tSelection = GetSelection(@A);
+""","""    const Selection_14047D860& tSelection = GetSelection(@A);
     if (tSelection.bValid)
     {
         @R
-        if (Item_140D37580* pItem = Find(tRef))
+        if (Item_140CB4170* pItem = Find(tRef))
             return pItem;
     }
     return nullptr;
 """]
-M2+=["""    const Selection_1404C9C90& tSelection = GetSelection(@A);
-    Item_140D37580* pResult = nullptr;
+M2+=["""    const Selection_14047D860& tSelection = GetSelection(@A);
+    Item_140CB4170* pResult = nullptr;
     if (tSelection.bValid)
     {
         @R
-        if (Item_140D37580* pItem = Find(tRef))
+        if (Item_140CB4170* pItem = Find(tRef))
             pResult = pItem;
     }
     return pResult;
-""","""    const Selection_1404C9C90& tSelection = GetSelection(@A);
-    Item_140D37580* pResult = nullptr;
+""","""    const Selection_14047D860& tSelection = GetSelection(@A);
+    Item_140CB4170* pResult = nullptr;
     if (tSelection.bValid)
     {
         @R
-        Item_140D37580* pItem = Find(tRef);
+        Item_140CB4170* pItem = Find(tRef);
         pResult = pItem ? pItem : nullptr;
     }
     return pResult;
-""","""    Item_140D37580* pResult = nullptr;
+""","""    Item_140CB4170* pResult = nullptr;
     if (GetSelection(@A).bValid)
     {
-        const Selection_1404C9C90& tSelection = GetSelection(@A);
+        const Selection_14047D860& tSelection = GetSelection(@A);
         @R
-        Item_140D37580* const pItem = Find(tRef);
+        Item_140CB4170* const pItem = Find(tRef);
         if (pItem != nullptr)
             pResult = pItem;
     }
     return pResult;
 """]
-R2=['ItemRef_1404C9C90 tRef = {@L, tSelection.nIndex};','ItemRef_1404C9C90 tRef;\n        tRef.nMode = @L;\n        tRef.nIndex = tSelection.nIndex;','ItemRef_1404C9C90 tRef;\n        tRef.nIndex = tSelection.nIndex;\n        tRef.nMode = @L;','ItemRef_1404C9C90 tRef = MakeRef(@L, tSelection.nIndex);','ItemRef_1404C9C90 tRef = MakeRef(@L, tSelection);']
-RD=['','','','inline ItemRef_1404C9C90 MakeRef(int nMode, unsigned long long nIndex)\n{\n    ItemRef_1404C9C90 tRef = {nMode, nIndex};\n    return tRef;\n}\n','inline ItemRef_1404C9C90 MakeRef(int nMode, const Selection_1404C9C90& tSelection)\n{\n    ItemRef_1404C9C90 tRef = {nMode, tSelection.nIndex};\n    return tRef;\n}\n']
+R2=['ItemRef_14047D860 tRef = {@L, tSelection.nIndex};','ItemRef_14047D860 tRef;\n        tRef.nMode = @L;\n        tRef.nIndex = tSelection.nIndex;','ItemRef_14047D860 tRef;\n        tRef.nIndex = tSelection.nIndex;\n        tRef.nMode = @L;','ItemRef_14047D860 tRef = MakeRef(@L, tSelection.nIndex);','ItemRef_14047D860 tRef = MakeRef(@L, tSelection);']
+RD=['','','','inline ItemRef_14047D860 MakeRef(int nMode, unsigned long long nIndex)\n{\n    ItemRef_14047D860 tRef = {nMode, nIndex};\n    return tRef;\n}\n','inline ItemRef_14047D860 MakeRef(int nMode, const Selection_14047D860& tSelection)\n{\n    ItemRef_14047D860 tRef = {nMode, tSelection.nIndex};\n    return tRef;\n}\n']
 def mk(c):
     g,t,se,ch,f,pt,en,iv,ma,r,mo=c
     a={4:M if mo==0 else 'nMode',5:'GetList(%s)'%(M if mo==0 else 'nMode')}.get(se,'')
@@ -261,7 +261,7 @@ def mk(c):
     if ma==1: b=b.replace('\n        tRef','\n    tRef')
     if mo: b='    const int nMode = %s;\n'%M+b
     x=G[g]+'inline '+SE[se]+CH[ch]+(IVD if iv==2 else IVD.replace('    return GetCount(tRef.nMode) > tRef.nIndex;\n',IVX[iv-3]) if iv>2 else '')+EN[en]+F2[f].replace('@V',IV[iv]).replace('@Q','tRef.nMode, tRef.nIndex' if en==2 else 'tRef')+RD[r]
-    return HEAD+RF+(x.replace('@P',PT[pt])+'\n// The selected character of the current mode\'s list, or null when none is selected.\n// 0x00000001404C9460\nItem_140D37580* sub_00000001404C9460(struct Owner_140D37580*)\n{\n'+b+'}\n').replace('@T',T[t])
+    return HEAD+RF+(x.replace('@P',PT[pt])+'\n// The selected character of the current mode\'s list, or null when none is selected.\n// 0x000000014047D030\nItem_140CB4170* sub_000000014047D030(struct Owner_140CB4170*)\n{\n'+b+'}\n').replace('@T',T[t])
 DIM=[6,3,6,100,len(F2),2,3,3,len(M2),5,2]
 if __name__=='__main__':
     import ast

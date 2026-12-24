@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407492D0",
+ "target": "Record_1407492D0::Record_1407492D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, H::?$Optional_140BD6CB0::?$Optional_140BD6CB0, Base_1407492D0::Base_1407492D0, UString_1407496C0::?$Optional_140BD6CB0::?$Optional_140BD6CB0, _K::?$Optional_140BD6CB0::?$Optional_140BD6CB0, Move_1407492D0, Move_1407492D0, Move_1407492D0, Move_1407492D0, Move_1407492D0"
+ ],
+ "functions_verified": [
+  "0x00000001407492D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "a3edc904012dd0188c2756e792bd9bd92dfbde38e867628a83236e520e446bb7",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:34:23",
+ "contributor": "claude",
+ "chat": "2r-wider2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 13:44:03",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-21 22:25:35",
+   "compiles": 8,
+   "distance": null,
+   "last_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 22:57:00"
+}

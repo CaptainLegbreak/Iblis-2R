@@ -1,30 +1,9 @@
-typedef unsigned long long uint64_t;
+struct Handle_14090DBF0;
+struct Scene_14090DBF0;
+void sub_000000014090DBF0(Handle_14090DBF0* pHandle, Scene_14090DBF0* pScene, bool bVisible);   // 0x000000014090DBF0
 
-struct Entry_140920B90
-{
-    uint64_t nKey;                          // 0x00
-    char unk0x08[0x18 - 0x08];
-};
-
-struct Array_140920B90
-{
-    Entry_140920B90* pData;                 // 0x00
-    uint64_t nCount;                        // 0x08
-};
-
-// Binary search: first entry whose key is not below *pKey (end of the array when none).
 // 0x0000000140920B90
-Entry_140920B90* sub_0000000140920B90(Array_140920B90* pArray, const uint64_t* pKey)
+void sub_0000000140920B90(char* p1, void* p2)
 {
-    Entry_140920B90* pFirst = pArray->pData;
-    Entry_140920B90* pLast = pArray->pData + pArray->nCount;
-    while (pFirst != pLast)
-    {
-        Entry_140920B90* pMid = pFirst + (pLast - pFirst) / 2;
-        if (pMid->nKey < *pKey)
-            pFirst = pMid + 1;
-        else
-            pLast = pMid;
-    }
-    return pFirst;
+    sub_000000014090DBF0((Handle_14090DBF0*)(*(void**)(p1 + 0x8)), (Scene_14090DBF0*)p2, true);
 }

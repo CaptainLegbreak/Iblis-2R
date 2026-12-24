@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-8osc",
-  "contributor": "claude",
-  "time": "2026-12-22 02:20:12Z",
-  "reason": "tools/pbserialize.py gives no draft: ValueError: 0x1413E4800 is not slot 9 of a message vtable"
- }
-]

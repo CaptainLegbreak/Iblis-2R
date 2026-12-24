@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 04:21:26",
+  "released": "2026-12-17 04:27:26",
+  "reason": "Closest165/native164 broadergenericdead/type/AI CFG. Fourboolcall inputs fix nativeR9B/MOVZX setup; literalguards165 fold repeatedtypecheck, genericifchain bool/int169, switch175/inverted186. Five groundedcompiles, originalgenericboundaryunknown, actualfield/null semantics retained; NOTESfull.",
+  "compiles": 5,
+  "distance": 1001,
+  "last_problem": "sub_00000001404242A0: ours is 169 bytes, the original is 164",
+  "best": true
+ }
+]

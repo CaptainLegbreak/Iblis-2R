@@ -17,7 +17,7 @@ for v in "$@"; do
     done
   else
     c=$(grep -E "call 0x1" work/$v/BRIEF.md | grep -v runtime | grep -oE 'call 0x[0-9a-f]+' | cut -c8- | tr '\n' ' ')
-    if [ $(echo $c | wc -w) -eq 4 ] && grep -q "ReadTagWithCutoff\|0x140a6b080" work/$v/BRIEF.md; then python3 -I contrib/pbtwin/pbgen2.py $v $c; else echo "$v: no draft"; continue; fi
+    if [ $(echo $c | wc -w) -eq 4 ] && grep -q "ReadTagWithCutoff\|0x1409f1370" work/$v/BRIEF.md; then python3 -I contrib/pbtwin/pbgen2.py $v $c; else echo "$v: no draft"; continue; fi
     out=$(env -u TMPDIR python3 tools/match.py 0x$v --scratch 2>&1)
   fi
   echo "$v: $(echo "$out" | grep -v 'bodies not\|scratch\|^  data\|^  function' | head -3 | tr '\n' ' ' | cut -c1-260)"

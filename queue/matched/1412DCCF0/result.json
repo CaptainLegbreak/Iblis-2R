@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DCCF0",
+ "target": "Loader_1412DCCF0::sub_00000001412DCCF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Path_1412DCCF0::Path_1412DCCF0, Path_1412DCCF0::~Path_1412DCCF0, Function_1412DCCF0::Function_1412DCCF0, Function_1412DCCF0::~Function_1412DCCF0, Bound_1412DCCF0::Bound_1412DCCF0, Bound_1412DCCF0::Bound_1412DCCF0, Bound_1412DCCF0::~Bound_1412DCCF0, CallableBase_1412DCCF0::CallableBase_1412DCCF0, Callable_1412DCCF0::Callable_1412DCCF0, Job_1412DCCF0::Job_1412DCCF0, NoOptions_1412DCCF0::NoOptions_1412DCCF0"
+ ],
+ "functions_verified": [
+  "0x00000001412DCCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b9e93c0e759a9d95b78a3bd1412aeaea98e06ac79db3a4117be10002799b09c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 02:43:08",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:45:20"
+}

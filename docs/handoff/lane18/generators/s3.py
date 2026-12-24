@@ -1,5 +1,5 @@
 from atom import w,W
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/g5.cpp').read()
 t=s.replace("const void* pMap;                       // 0x10","const void* pThird;                     // 0x10").replace("const void* map) : pNode(node), ppBucket(bucket), pMap(map)","const void* third) : pNode(node), ppBucket(bucket), pThird(third)")
 assert t!=s and t.count(", this)")==2

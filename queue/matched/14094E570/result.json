@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014094E570",
+ "target": "sub_000000014094E570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ValueBase_14094E570::ValueBase_14094E570, Value_14094E570::Value_14094E570"
+ ],
+ "functions_verified": [
+  "0x00000001400A00B0",
+  "0x000000014094E570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14a",
+   "callee": "0x00000001408C1920",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "fcebf9538314ca459eac4f8eeb94880448df71fb98fa28f9ebe06b3588844c12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 01:00:21",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:41:54",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:27:27Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

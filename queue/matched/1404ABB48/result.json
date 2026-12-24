@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404ABB48",
+ "target": "thunk:vcall:C_1404ABB48",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404ABB48"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ad5afee49321fd1986a407317a31afb69cd66581f1e0490b90e4cf79f7939069",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:27:20",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl1",
+   "contributor": "claude",
+   "claimed": "2026-12-11 19:38:50",
+   "released": "2026-12-11 19:40:51",
+   "reason": "compiler-generated vcall thunk (??_9); markers cannot name it; see NOTES.md",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_00000001404ABB48: 4 byte(s) differ, first at +0x3: ours 48 ff 60 18 / original ff 60 18 cc",
+   "best": true
+  },
+  {
+   "chat": "2r-fb19",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 01:24:08",
+   "released": "2026-12-19 01:25:32",
+   "reason": "cloud family run left it held after compile: DIFF: sub_00000001404ABB48: 4 byte(s) differ, first at +0x3: ours 48 ff 60 18 / original ff 60 18 cc",
+   "compiles": 1,
+   "distance": 4,
+   "last_problem": "sub_00000001404ABB48: 4 byte(s) differ, first at +0x3: ours 48 ff 60 18 / original ff 60 18 cc"
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16"
+}

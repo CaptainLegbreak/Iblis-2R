@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140677D40",
+ "target": "sub_0000000140677D40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): StringView_140677D40::StringView_140677D40, TypeInfo_140677D40::TypeInfo_140677D40, GetTypeInfo_140677D40, Object_140677D40::Object_140677D40"
+ ],
+ "functions_verified": [
+  "0x0000000140677D40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xd",
+  "moved the static guard's initialiser inline at +0x25 (218 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "401137bbe3cefb2bafd1ceec3667dfd77e7936f5d33fd44cadb60bbf57ea2653",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:57:54",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:33:29",
+   "released": "2026-12-17 11:37:01",
+   "reason": "reflection type descriptor built in a function static (two ids from the shared counter, size, getters including itself); retail zeroes the 16-byte name temp on the stack after the two id calls and stores the zero blocks at +0x20/+0x70/+0x80 with aligned movdqa; ours hoists the temp zeroing before the calls and merges +0x68..+0x88. Best tried: a constructor with the span passed by value. Same family as 0x1404D6870, 0x14050A110, 0x140677D40",
+   "compiles": 1,
+   "distance": 1009,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0xd; moved the static guard's initialiser inline at +0x25 (227 bytes)): sub_0000000140677D40: ours is 279 bytes, the original is 270",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

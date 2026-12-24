@@ -1,0 +1,3 @@
+
+## 2r-l26c, 2026-12-23: finished, waits on two things
+All 750 bytes are equal with the stand-in for a dropped 0 (branch `lane26-standin`) and the entry 0x140397910 argument 1 (both in docs/handoff/verifier-requests.md). The candidate.cpp here is the finished source.

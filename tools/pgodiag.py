@@ -50,7 +50,7 @@ A=[]
 for y in un:
     if y.startswith('__imp_'): continue
     data=re.search(r'@@3',y) or y.startswith('??_7')
-    A.append((y,'one' if 'DEAADA' in y else 'palloc' if 'g_pAllocator' in y or '141F2E780' in y or '141D0CF58' in y else 'zbuf' if data else 'fstub'))
+    A.append((y,'one' if 'DEAADA' in y else 'palloc' if 'g_pAllocator' in y or '141E3F510' in y or '141C1E0A8' in y else 'zbuf' if data else 'fstub'))
 stubs(A); print(len(A),'stubs')
 if os.environ.get('LTCGONLY'):
     c,o=link('/LTCG'); print('ltcg only',c)

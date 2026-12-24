@@ -1,41 +1,100 @@
 {
  "status": "MATCHED",
  "va": "0x00000001410EFAA0",
- "target": "sub_00000001410EFAA0",
+ "target": "protobuf_AddDesc_1410EFAA0",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Value_1410EFAA0::Set, ValueVector_1410EFAA0::ValueVector_1410EFAA0, ValueVector_1410EFAA0::~ValueVector_1410EFAA0, Build"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, google::protobuf::internal::IsStartupProtobufLibraryStarted, google::protobuf::internal::IsStartupProtobufLibraryComplete, Message_1410F8130::operator new, InternalRegisterGeneratedFile, Object1_1410EFAA0::Object1_1410EFAA0, Object1_1410EFAA0::operator new, Object2_1410EFAA0::Object2_1410EFAA0, Object2_1410EFAA0::operator new, Object3_1410EFAA0::Object3_1410EFAA0, Object3_1410EFAA0::operator new, Object4_1410EFAA0::Object4_1410EFAA0, Object4_1410EFAA0::operator new, Object5_1410EFAA0::Object5_1410EFAA0, Object5_1410EFAA0::operator new, Object6_1410EFAA0::Object6_1410EFAA0, Object6_1410EFAA0::operator new, Object7_1410EFAA0::Object7_1410EFAA0, Object7_1410EFAA0::operator new, Object8_1410EFAA0::Object8_1410EFAA0, Object8_1410EFAA0::operator new, Object9_1410EFAA0::Object9_1410EFAA0, Object9_1410EFAA0::operator new, Object10_1410EFAA0::Object10_1410EFAA0, Object10_1410EFAA0::operator new, Object11_1410EFAA0::Object11_1410EFAA0, Object11_1410EFAA0::operator new, Object12_1410EFAA0::Object12_1410EFAA0, Object12_1410EFAA0::operator new, Object13_1410EFAA0::Object13_1410EFAA0, Object13_1410EFAA0::operator new, Object15_1410EFAA0::Object15_1410EFAA0, Object15_1410EFAA0::operator new, Object16_1410EFAA0::Object16_1410EFAA0, Object16_1410EFAA0::operator new, Object17_1410EFAA0::Object17_1410EFAA0, Object17_1410EFAA0::operator new, Object18_1410EFAA0::Object18_1410EFAA0, Object18_1410EFAA0::operator new, Object19_1410EFAA0::Object19_1410EFAA0, Object19_1410EFAA0::operator new, Object20_1410EFAA0::Object20_1410EFAA0, Object20_1410EFAA0::operator new, Object21_1410EFAA0::Object21_1410EFAA0, Object21_1410EFAA0::operator new, Object22_1410EFAA0::Object22_1410EFAA0, Object22_1410EFAA0::operator new, Object23_1410EFAA0::Object23_1410EFAA0, Object23_1410EFAA0::operator new, Object24_1410EFAA0::Object24_1410EFAA0, Object24_1410EFAA0::operator new, Object25_1410EFAA0::Object25_1410EFAA0, Object25_1410EFAA0::operator new, Object26_1410EFAA0::Object26_1410EFAA0, Object26_1410EFAA0::operator new, Object27_1410EFAA0::Object27_1410EFAA0, Object27_1410EFAA0::operator new, Object28_1410EFAA0::Object28_1410EFAA0, Object28_1410EFAA0::operator new, Object29_1410EFAA0::Object29_1410EFAA0, Object29_1410EFAA0::operator new, Object30_1410EFAA0::Object30_1410EFAA0, Object30_1410EFAA0::operator new, Object31_1410EFAA0::Object31_1410EFAA0, Object31_1410EFAA0::operator new, Object32_1410EFAA0::Object32_1410EFAA0, Object32_1410EFAA0::operator new, Object33_1410EFAA0::Object33_1410EFAA0, Object33_1410EFAA0::operator new, Object34_1410EFAA0::Object34_1410EFAA0, Object34_1410EFAA0::operator new, Object35_1410EFAA0::operator new, Object36_1410EFAA0::Object36_1410EFAA0, Object36_1410EFAA0::operator new, Object37_1410EFAA0::Object37_1410EFAA0, Object37_1410EFAA0::operator new, Object38_1410EFAA0::Object38_1410EFAA0, Object38_1410EFAA0::operator new, Object39_1410EFAA0::Object39_1410EFAA0, Object39_1410EFAA0::operator new, Object40_1410EFAA0::Object40_1410EFAA0, Object40_1410EFAA0::operator new, Links1_1410EFAA0::InitAsDefaultInstance, Links2_1410EFAA0::InitAsDefaultInstance, Links3_1410EFAA0::InitAsDefaultInstance, Links4_1410EFAA0::InitAsDefaultInstance, Links5_1410EFAA0::InitAsDefaultInstance, Links6_1410EFAA0::InitAsDefaultInstance, Links7_1410EFAA0::InitAsDefaultInstance, Links8_1410EFAA0::InitAsDefaultInstance, Links9_1410EFAA0::InitAsDefaultInstance, Links10_1410EFAA0::InitAsDefaultInstance, Links11_1410EFAA0::InitAsDefaultInstance, Links12_1410EFAA0::InitAsDefaultInstance, Links13_1410EFAA0::InitAsDefaultInstance, ?6$0FA, ?6$0FC"
  ],
  "functions_verified": [
+  "0x00000001405DB460",
   "0x00000001410EFAA0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "82aabe0ae4d208d0f03ec4e8acf7ccd8ff55653db85c6fbde1ee02625ebd89fb",
+ "source_sha256": "d4ada9ae7be6fd9eed4eb1da783fc97e0d338ac1c373a9d5d29e5bcdc83e04bf",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-22 14:35:56",
+ "time": "2026-12-21 22:56:37",
  "contributor": "claude",
- "chat": "2r-w3zu",
- "attempts": 3,
- "history": [
-  {
-   "chat": "2r-s48u",
-   "contributor": "claude-cloud-l2",
-   "claimed": "2026-12-22 04:24:05Z",
-   "released": "2026-12-22 04:33:35Z",
-   "reason": "tail call to Free needs LTCG escape info; loop store order; see NOTES.md",
-   "compiles": 2,
-   "distance": 1005,
-   "last_problem": "sub_00000001410EFAA0: ours is 236 bytes, the original is 241",
-   "best": true
-  }
- ],
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 18:17:25"
+ "verified": "2026-12-22 07:03:05",
+ "reworks": [
+  {
+   "contributor": "rename",
+   "chat": null,
+   "verified": "2026-12-22T20:44:01Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous4.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:10:24Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous5.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T08:39:16Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous6.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous7.cpp"
+  }
+ ]
 }

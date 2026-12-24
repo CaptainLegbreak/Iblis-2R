@@ -1,15 +1,70 @@
-// Calls the function pointer at +0x08 with the pointer at +0x18.
-
-struct sub_00000001400DD520_Object
+struct IAllocator
 {
-    char unk0x00[0x8];
-    void (*pfnCallback)(void* pContext);   // +0x08
-    char unk0x10[0x8];
-    void* pContext;                 // +0x18
+    virtual void Slot0();
+    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+};
+struct DefaultAllocator
+{
+    const void* pVtbl;
+};
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
+
+// Installs the default allocator on first use.
+inline IAllocator* GetAllocator()
+{
+    if (!g_pAllocator)
+    {
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
+    }
+    return g_pAllocator;
+}
+
+// The message string: data pointer, size, capacity and a 16-byte inline buffer.
+struct ProtoString_14132B2C0
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aInline[0x10];
+    ProtoString_14132B2C0()
+    {
+        nSize = 0;
+        pData = aInline;
+        nCapacity = 0x800000000000000FULL;
+        aInline[0] = 0;
+    }
+};
+// the shared empty string
+extern ProtoString_14132B2C0* g_0000000141CFBD30;   // 0x0000000141CFBD30
+inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+
+struct Message_1400DD520
+{
+    char pad00[0x10];
+    unsigned int aHasBits[1];   // 0x10
+    char pad14[0xC];
+    ProtoString_14132B2C0* pString;   // 0x20
 };
 
-// 0x00000001400DD520
-void sub_00000001400DD520(sub_00000001400DD520_Object* pObject)
+// assigns from text and length
+struct String_1400357E0
 {
-    return pObject->pfnCallback(pObject->pContext);
+    String_1400357E0& assign(const char* pText, unsigned long long nLength);   // 0x00000001400648B0
+};
+
+// set_ of a string field: marks it present, gives it its own string on first use, then copies the value in.
+// 0x00000001400DD520
+void sub_00000001400DD520(Message_1400DD520* pThis, const ProtoString_14132B2C0* pValue)
+{
+    pThis->aHasBits[0] |= 0x4;
+    if (pThis->pString == g_0000000141CFBD30)
+    {
+        pThis->pString = new (GetAllocator()->Allocate(sizeof(ProtoString_14132B2C0), 0x10)) ProtoString_14132B2C0();
+    }
+    ProtoString_14132B2C0* pString = pThis->pString;
+    if (pString != pValue)
+        ((String_1400357E0*)pString)->assign(pValue->pData, pValue->nSize);
 }

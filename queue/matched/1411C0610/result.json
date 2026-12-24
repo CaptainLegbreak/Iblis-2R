@@ -7,26 +7,28 @@
   "0x00000001411C0610"
  ],
  "restored": [],
+ "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "b97fa1d569fd588372ba27402ea4d71fae4380734616616781854de0716310fb",
+ "source_sha256": "4189faa1388f7033b897deeb72f21a0ac78f76ecd3a05280bb1a5160bd2a9d72",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:39:00",
- "contributor": "claude",
- "attempts": 1,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-11 18:41:26",
- "reworks": [
+ "time": "2026-12-13 18:06:53",
+ "contributor": "claude-cloud5",
+ "chat": "2r-l5k9",
+ "attempts": 4,
+ "history": [
   {
-   "contributor": "protogen",
-   "chat": null,
-   "verified": "2026-12-22T13:09:24Z",
-   "verifier": "claude",
-   "what": [
-    "Blizzard's own generated source (Source/Proto)"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-l5k9",
+   "contributor": "claude-cloud5",
+   "claimed": "",
+   "released": "2026-12-13 16:40:46",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46"
 }

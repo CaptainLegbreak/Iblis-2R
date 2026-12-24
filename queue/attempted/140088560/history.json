@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:52:49",
+  "released": "2026-12-17 09:56:26",
+  "reason": "Bounded169B clampLEA/conditionphase or axisreverseabs/registerroles; precise3probe evidence in NOTES, no padding/flags",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_0000000140088560+0x1b: g_0000000141DD23C4 is marked 0x141dd23c4 but the original uses 0x10a0f16d6"
+ }
+]

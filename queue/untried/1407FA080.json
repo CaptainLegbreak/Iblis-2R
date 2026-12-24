@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "time": "2026-12-22 18:33:59Z",
+  "reason": "EnTT 3.6 instantiation: builds a 64-char inline string from a const char* (reserve 0x14005CEA0 + memcpy), move-constructs the 0x58-byte value (0x1404B0A80) on the heap and returns it in a meta_any (basic_vtable 0x140558290, resolve 0x14050AEE0); see the getter siblings 0x1405127C0/0x1405195E0 that i"
+ }
+]

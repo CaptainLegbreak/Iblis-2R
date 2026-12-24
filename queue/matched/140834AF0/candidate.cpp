@@ -1,125 +1,134 @@
 // iblis: std:c++17
-#include <intrin.h>
-#include <cstdint>
-#include <vector>
-#define ENTT_PAGE_SIZE 1024
-#include "entt/entt.hpp"
-
-struct Source_140834AF0
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    unsigned char n00;
-    unsigned char n01;
+    const char* szData;
+    unsigned long long nLength;
 };
-struct First_140834AF0
+struct TypeInfo_1404D9D30
 {
-    char a00[0x0E];
-    unsigned char n0E;                         // 0x0E
-    unsigned char n0F;                         // 0x0F
-    char a10[0x10];
-};
-struct Second_140834AF0
-{
-    char a00[0xAA];
-    unsigned char nAA;                         // 0xAA
-    unsigned char nAB;                         // 0xAB
-    char aAC[8];
-};
-template<> template<> entt::storage_traits<entt::entity, Source_140834AF0>::storage_type* entt::basic_registry<entt::entity>::assure<Source_140834AF0>();   // 0x00000001405A6540
-template<> template<> entt::storage_traits<entt::entity, First_140834AF0>::storage_type* entt::basic_registry<entt::entity>::assure<First_140834AF0>();   // 0x00000001405A6990
-template<> template<> entt::storage_traits<entt::entity, Second_140834AF0>::storage_type* entt::basic_registry<entt::entity>::assure<Second_140834AF0>();   // 0x00000001405A6780
-
-struct Component_14055C660;
-struct Registry_14053B080;
-enum class Entity : unsigned int;
-Component_14055C660* sub_000000014055C660(Registry_14053B080* pRegistry, Entity nEntity);   // 0x000000014055C660
-struct Handle_140904830
-{
-    void Update(unsigned int nEntity, unsigned char nA, unsigned char nB);   // 0x0000000140904830
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-struct Unused_140834AF0 { void* p; };
-struct Entry_140834AF0
-{
-    int nKey;                                  // 0x00
-    entt::entity nEntity;                      // 0x04
-};
-// Which entity of the target stands for which one of the source.
-struct Table_140834AF0
-{
-    entt::registry* pSource;                   // 0x00
-    entt::registry* pTarget;                   // 0x08
-    Entry_140834AF0* pEntries;                 // 0x10
-    unsigned long long nEntries;               // 0x18
+struct MetaAny_1404D9D30;
 
-    Entry_140834AF0* End() const { return pEntries + nEntries; }
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
+{
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-// The same entries as a span of its own.
-struct Span_140834AF0
+enum AnyOperation_1404D9D30
 {
-    Entry_140834AF0* pData;
-    unsigned long long nSize;
-    Entry_140834AF0* begin() const { return pData; }
-    Entry_140834AF0* end() const { return pData + nSize; }
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
 };
 
-// Looks for the key from the place of the last hit to the end, then from the start up to that place.
-static __forceinline Entry_140834AF0* Circular(Entry_140834AF0* pBegin, Entry_140834AF0* pEnd, Entry_140834AF0* pHint, int nKey, const Table_140834AF0* pTable)
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
+
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA7E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA7E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6A90;
+Object_1404D6A90* sub_00000001404D6A90();   // 0x00000001404D6A90
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
+
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
 {
-    Entry_140834AF0* p = pHint;
-    do
-    {
-        if (p == pEnd)
-        {
-            p = pBegin;
-            while (p != pHint)
-            {
-                if (p->nKey == nKey)
-                    return p;
-                ++p;
-            }
-            return pTable->End();
-        }
-        if (p->nKey == nKey)
-            break;
-        ++p;
-    } while (true);
-    return p;
+    T t = a;
+    a = b;
+    b = t;
 }
 
-// Hands the source's values on to the entities that stand for them in the target.
-// 0x0000000140834AF0
-void sub_0000000140834AF0(Table_140834AF0* pTable, Unused_140834AF0 tUnused)
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_140834AF0
 {
-    // The second argument is kept in its home slot and never read; what it is isn't known.
-    Unused_140834AF0 tCopy = tUnused;
-    (void)tCopy;
-    Entry_140834AF0* pHint = pTable->pEntries;
-    for (const entt::entity nKey : pTable->pSource->view<Source_140834AF0>())
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_140834AF0(MoveTag)
     {
-        const Span_140834AF0& t = reinterpret_cast<const Span_140834AF0&>(pTable->pEntries);
-        Entry_140834AF0* const pFirstEntry = t.begin();
-        Entry_140834AF0* pEntry = Circular(pFirstEntry, t.end(), pHint, (int)nKey, pTable);
-        if (pEntry != reinterpret_cast<const Span_140834AF0&>(pTable->pEntries).end())
-        {
-            const entt::entity nEntity = pEntry->nEntity;
-            entt::registry* pTarget = pTable->pTarget;
-            const Source_140834AF0& tSource = pTable->pSource->get<Source_140834AF0>(nKey);
-            if (First_140834AF0* pFirst = pTarget->try_get<First_140834AF0>(nEntity))
-            {
-                pFirst->n0E = tSource.n00;
-                pFirst->n0F = tSource.n01;
-            }
-            else if (Second_140834AF0* pSecond = pTarget->try_get<Second_140834AF0>(nEntity))
-            {
-                pSecond->nAA = tSource.n00;
-                pSecond->nAB = tSource.n01;
-            }
-            else if (Component_14055C660* pThird = sub_000000014055C660((Registry_14053B080*)pTarget, (Entity)nEntity))
-            {
-                reinterpret_cast<Handle_140904830*>(pThird)->Update((unsigned int)nEntity, tSource.n00, tSource.n01);
-            }
-            pHint = pEntry;
-        }
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
     }
+    __forceinline BasicAny_140834AF0()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_140834AF0(const float& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA7E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) float(tValue);
+    }
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_140834AF0
+{
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_140834AF0(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const float& tValue)
+        : BasicAny_140834AF0(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6A90())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_140834AF0(BasicAny_140834AF0::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140834AF0
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_14084A6F0;
+const void* sub_000000014084A6F0(const Any_14084A6F0* pAny);   // 0x000000014084A6F0
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_140834AF0
+{
+    char aUnknown00[0xC0];
+    float tMember;
+};
+
+// 0x0000000140834AF0
+MetaAny_1404D9D30 sub_0000000140834AF0(MetaHandle_140834AF0 tInstance)
+{
+    const Class_140834AF0* pClass = (const Class_140834AF0*)sub_000000014084A6F0(reinterpret_cast<const Any_14084A6F0*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

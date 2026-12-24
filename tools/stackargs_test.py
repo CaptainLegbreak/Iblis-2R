@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks for the dropped stack argument pass (tools/stackargs.py). Run after any change to it.
 
-0x14080B450 calls 0x1407E7F60, whose fifth argument (the first on the stack) the reviewed table drops; a sixth follows it.
+0x14079A330 calls 0x140776E40, whose fifth argument (the first on the stack) the reviewed table drops; a sixth follows it.
 1. The right source is EQUAL, and the result names the argument.
 2. Must fail, each a small mistake in the same source: another buffer size, another later argument, the arguments on
    either side of the dropped one swapped, a later argument too many, the parameter missing from the source, and a
@@ -11,7 +11,7 @@
    taken, a default argument, a template list, calls inside one another. A plain edit keeps every line where it was.
 5. Refused: a callee whose list in the source doesn't count its arguments (one that returns a struct, const or not, or a
    member) or doesn't say (extern "C").
-6. 0x1404B8AF0 calls 0x1404B8A40 with seven arguments and the fifth unused: the original's frame has room for all seven.
+6. 0x14046CEB0 calls 0x14046CE00 with seven arguments and the fifth unused: the original's frame has room for all seven.
    EQUAL, and the result says so. Must fail: with another constant or an argument less in the source, without room(), and
    with a frame 0x10 too large.
 7. room() against the compiler: for functions where only the unused argument's own setup differs, the unit without that
@@ -21,7 +21,7 @@
    becomes a large one in the unwind record, and in a function that reaches its locals from rbp.
 8. room() refuses: code that moves before a jump table, a frame made by alloca, an exception handler, other pushes, and a
    difference its arguments don't explain.
-9. 0x141087190 (a longer displacement, no loop, no jump) and 0x140464630 (the same with rbp as the frame register) are EQUAL.
+9. 0x141002EC0 (a longer displacement, no loop, no jump) and 0x140418E90 (the same with rbp as the frame register) are EQUAL.
    Must fail: small mistakes in their sources, a frame 0x10 too large, and every far local reached from rsp.
 """
 import os, sys, tempfile, shutil
@@ -32,8 +32,8 @@ import ltcg, match, stackargs
 
 stackargs.ENABLED = True
 
-VA, CALLEE = '0x14080B450', 0x1407E7F60
-BASE = open(os.path.join(HERE, 'ltcg_tests', 'stack_14080B450.cpp')).read()
+VA, CALLEE = '0x14079A330', 0x140776E40
+BASE = open(os.path.join(HERE, 'ltcg_tests', 'stack_14079A330.cpp')).read()
 tmp, fails, img = tempfile.mkdtemp(prefix='iblis-stackargs-test-'), [], Image(settings()['image'])
 
 
@@ -124,7 +124,7 @@ try:
             got = None
         if bool(got) != taken:
             fails.append('5: %s: %s' % (what, got))
-    VA6, FIFTH = '0x1404B8AF0', open(os.path.join(HERE, 'ltcg_tests', 'stack_1404B8AF0.cpp')).read()
+    VA6, FIFTH = '0x14046CEB0', open(os.path.join(HERE, 'ltcg_tests', 'stack_14046CEB0.cpp')).read()
 
     def run6(text):
         p = os.path.join(tmp, 'candidate.cpp')
@@ -251,11 +251,11 @@ try:
             pass
     # 9: two functions whose displacements need longer instructions
     WIDE = {
-        '0x141087190': (('another count', '&tResult, pSource->nCount, 0};\n    Range_141087190 tSecond', '&tResult, 0, 0};\n    Range_141087190 tSecond'),
+        '0x141002EC0': (('another count', '&tResult, pSource->nCount, 0};\n    Range_141002EC0 tSecond', '&tResult, 0, 0};\n    Range_141002EC0 tSecond'),
                         ('the ranges swapped', '(&tFirst), reinterpret_cast<void*>(&tSecond)', '(&tSecond), reinterpret_cast<void*>(&tFirst)'),
                         ('a member more', 'int nD;   // 0x0C', 'int nD;   // 0x0C\n    int nE[4];'),
                         ('the argument missing', ', bool nDropped, ', ', ')),
-        '0x140464630': (('another filter', '0x8583', '0x8587'), ('another flag', 'dwHitFlags |= 1', 'dwHitFlags |= 2'),
+        '0x140418E90': (('another filter', '0x8583', '0x8587'), ('another flag', 'dwHitFlags |= 1', 'dwHitFlags |= 2'),
                         ('two arguments swapped', '&tArgs, nFlags);', '&tArgs, nRange);')),
     }
 
@@ -281,7 +281,7 @@ try:
         stackargs._reach = reach
         if r['status'] != 'DIFF':
             fails.append('9: %s: %s with every local 0x10 too high' % (va, r['status']))
-        if va == '0x140464630':
+        if va == '0x140418E90':
             reach, stackargs._reach = stackargs._reach, lambda i, at, rb, real=stackargs._reach: \
                 real(i, at, rb) if i.disp > 0x7F or at <= 0x7F else real(i, at, None)
             r = runw(va, text)

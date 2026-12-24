@@ -1,0 +1,13 @@
+{
+ "va": "0x00000001404CD580",
+ "target": "Visit_1404CD580::Visit",
+ "bytes": 299,
+ "instructions": 67,
+ "states": 3,
+ "differs": "register choice",
+ "ltcg": [],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "time": "2026-12-24 03:52:09Z"
+}

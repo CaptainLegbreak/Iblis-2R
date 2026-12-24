@@ -1,39 +1,40 @@
-struct SkillsTxt_14020CE10 { short nSkillId; };
-struct Skill_14020CE10 { SkillsTxt_14020CE10* pSkillsTxt; };
-struct SkillsRecord_14020CE10{short skillId;};
-struct Record_140078600 { char pad00[0x14]; int nCalc1; int nCalc2; };
-Record_140078600* sub_0000000140078600(unsigned char nType, int nId);   // 0x0000000140078600
-// iblis: differs only the two calc offsets at 0x14 and 0x18 are read here
-struct Unit_1402844D0;
-bool sub_00000001402844D0(Unit_1402844D0* pUnit);   // 0x00000001402844D0
-struct Object_1402019A0;
-int sub_00000001402C1710(unsigned char version, Object_1402019A0* unit, int offset, int id, int level);   // 0x00000001402C1710
-void sub_0000000140207B30(unsigned char,void*,Skill_14020CE10*,SkillsRecord_14020CE10*,int,int*,int*,int*,int*); // 0x0000000140207B30
-typedef void (*SkillDamageFn_140207E10)(unsigned char, void*, Skill_14020CE10*, SkillsRecord_14020CE10*, int, int*, int*, int*, int*);
-void sub_0000000140207290(unsigned char, void*, Skill_14020CE10*, SkillsRecord_14020CE10*, int, int*, int*, int*, int*);   // 0x0000000140207290
-void sub_0000000140207340(unsigned char nVersion, void* pUnit, Skill_14020CE10* pSkill, SkillsRecord_14020CE10* pRecord, int nLevel,
-                          SkillDamageFn_140207E10 pfnEvaluate, int nValue1, int nValue2, int* pMin, int* pMax, int* pColor, int* pOther, bool bDual);   // 0x0000000140207340
-
-// Twin of 0x140207E10: the per-weapon builder gets the flag cleared.
-// 0x0000000140207FA0
-void sub_0000000140207FA0(unsigned char nVersion, void* pUnit, Skill_14020CE10* pSkill, SkillsRecord_14020CE10* pRecord, int nLevel,
-                          int* pMin, int* pMax, int* pColor, int* pOther)
+struct IAllocator_415AEB00
 {
-    if (!pSkill)
-        return;
-    if (!pRecord)
-        return;
-    Record_140078600* pDesc = sub_0000000140078600(nVersion, pRecord->skillId);
-    if (!pDesc)
-        return;
-    if (sub_00000001402844D0((Unit_1402844D0*)pUnit))
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+
+// A 0x8C-byte element.
+struct Element_140207FA0
+{
+    unsigned int aWords[35];
+};
+
+// The array's storage, count and capacity.
+struct Array_140207FA0
+{
+    Element_140207FA0* pData;   // 0x00
+    long long nSize;           // 0x08
+    long long nCapacity;       // 0x10
+};
+
+// Copies every element out to pDest, then frees the storage and forgets it.
+// 0x0000000140207FA0
+void sub_0000000140207FA0(Array_140207FA0* pArray, Element_140207FA0* pDest)
+{
+    for (Element_140207FA0* pElement = pArray->pData, *pEnd = pArray->pData + pArray->nSize; pElement != pEnd; ++pElement)
     {
-        const int nValue1 = sub_00000001402C1710(nVersion, (Object_1402019A0*)pUnit, pDesc->nCalc1, pSkill->pSkillsTxt->nSkillId, nLevel);
-        const int nValue2 = sub_00000001402C1710(nVersion, (Object_1402019A0*)pUnit, pDesc->nCalc2, pSkill->pSkillsTxt->nSkillId, nLevel);
-        sub_0000000140207340(nVersion, pUnit, pSkill, pRecord, nLevel, sub_0000000140207290, nValue1, nValue2, pMin, pMax, pColor, pOther, false);
+        *pDest++ = *pElement;
     }
-    else
+    if (pArray->nCapacity >= 0)
     {
-        sub_0000000140207B30(nVersion, pUnit, pSkill, pRecord, nLevel, pMin, pMax, pColor, pOther);
+        void* pData = pArray->pData;
+        sub_0000000140B3AC60()->Free(pData);
+        pArray->pData = nullptr;
     }
 }

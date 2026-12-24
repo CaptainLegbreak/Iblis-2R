@@ -1,0 +1,14 @@
+# 0x140F875B0 — fill a Vec3 array from a strided stream of object ids (run-length by id)
+
+Best source: candidate.cpp (logic written out; 348 vs 324 bytes).
+
+- Args: rcx = output (Vec3* at +0), rdx = id stream {data +0, count +8, stride +0xC}, r8 = context
+  (+0x98 -> +0x10 -> manager; manager+0x1D8 = 512-entry pages, id>>9 / id&0x1FF, null slot -> null).
+- Default value g_141C48F70 (12 bytes); index sentinel compared against g_141C48F60 (the same global 0x140056EE0 copies).
+- For each id different from the previous one: if the run start is not the sentinel, write the current value into
+  [start..i] (inclusive, unsigned); then value = *(*slot)->+0x58; start = i. After the loop, if start < count:
+  out[start] = value, then a forward overlapping `rep movsd` propagates it to the end.
+- Original: heavy shrink-wrapping (r12/r14/r15 saved into a 0x18 local area, rbx/rbp into home slots only inside the
+  loop), stream fields and the sentinel hoisted into registers, `rep movsd` for the tail fill. Ours reloads the
+  stream fields (aliasing with the output stores) unless copied to locals, and saves registers in the prologue.
+- Family: shrink-wrapped saves. Hand back.

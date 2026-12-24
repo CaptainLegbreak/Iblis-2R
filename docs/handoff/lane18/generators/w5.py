@@ -3,8 +3,8 @@ import itertools
 def rep(s,a,b):
     assert a in s,a[:80]
     return s.replace(a,b)
-v='14057AAC0'; s=open(f'{W}{v}/a1.cpp').read()
-E0=s[s.index("typedef Ref_%s Element_%s;"%(v,v)):s.index("struct SharedPtr_140548190;")]
+v='14050C0B0'; s=open(f'{W}{v}/a1.cpp').read()
+E0=s[s.index("typedef Ref_%s Element_%s;"%(v,v)):s.index("struct SharedPtr_1404D9940;")]
 R=f"Ref_{v}"; EE=f"Element_{v}"
 V=[f"struct {EE}\n{{\n    {R} t;\n\n    {EE}({EE}&& tOther) : t(static_cast<{R}&&>(tOther.t)) {{}}\n}};\ninline void Swap({EE}& tLeft, {EE}& tRight)\n{{\n    Swap(tLeft.t.pObject, tRight.t.pObject);\n    Swap(tLeft.t.pRep, tRight.t.pRep);\n}}\n",
 E0.replace("inline void Swap(Ref","inline void SwapRef(Ref")+f"inline void Swap({R}& tLeft, {R}& tRight) {{ SwapRef(tLeft, tRight); }}\n",
@@ -18,7 +18,7 @@ for n,x in enumerate(V):
     w(v,f'b{n}',t)
 # types differ: pRep another pointer type
 t=s.replace("    void* pRep;  ","    struct RefCount* pRep;  "); w(v,'b5',t)
-v='1414E5BE0'; s=open(f'{W}{v}/a1.cpp').read()
+v='1414575B0'; s=open(f'{W}{v}/a1.cpp').read()
 L=f"    {'Element_'+v}(Element_{v}&& tOther) : t00(static_cast<Ref_{v}&&>(tOther.t00)), p10(tOther.p10), p18(tOther.p18) {{ tOther.p18 = nullptr; }}\n"; assert L in s
 M="    void* p10;                              // 0x10\n    void* p18;                              // 0x18\n"; assert M in s
 WK=f'''struct Weak_{v}

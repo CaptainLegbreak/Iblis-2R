@@ -2,32 +2,28 @@
  "status": "MATCHED",
  "va": "0x00000001400302A0",
  "target": "sub_00000001400302A0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeMemory, NameArray_140142BD0::~NameArray_140142BD0, NameArray_140142BD0::Assign, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Add, ?0$00"
+ ],
  "functions_verified": [
   "0x00000001400302A0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "0a8c88e84288b896d470afd9fa888e7c31e129dc1bc5b7e08484b8973e9a2ff0",
+ "source_sha256": "c8381158d411bdd74aa6f2fa3330b9a8f62017fceace5c07292bb5fe8fedbd96",
  "cl": "19.28.29924",
- "std": "c++14",
- "time": "2026-12-11 20:20:16",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 10:58:46",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-m2zg",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 07:14:39",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-22T23:32:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  }
- ]
+ "verified": "2026-12-22 12:15:39"
 }

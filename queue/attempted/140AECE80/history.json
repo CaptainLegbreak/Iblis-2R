@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-m2zg",
+  "contributor": "claude",
+  "claimed": "2026-12-22 08:16:24Z",
+  "released": "2026-12-22 08:30:08Z",
+  "reason": "2 bytes short: the image keeps the xored key bytes in edx and shifts a copy (NOTES.md)",
+  "compiles": 170,
+  "distance": 16,
+  "last_problem": "sub_0000000140AECE80: ours is 269 bytes, the original is 271",
+  "best": true
+ },
+ {
+  "chat": "2r-9ydx",
+  "contributor": "claude",
+  "claimed": "2026-12-22 13:12:10Z",
+  "released": "2026-12-22 13:12:27Z",
+  "reason": "one register pair: hash in ecx/temporary in edx, image has edx/ecx; all else equal",
+  "compiles": 14,
+  "distance": 15,
+  "last_problem": "IndexStorage_140AECE80::sub_0000000140AECE80: 15 byte(s) differ, first at +0x54: ours c8 88 44 24 28 f2 0f 11 / original d0 88 44 24 28 f2 0f 11",
+  "best": true
+ }
+]

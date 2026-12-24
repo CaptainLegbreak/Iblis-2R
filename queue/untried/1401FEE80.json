@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l32k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:30:13Z",
-  "reason": "skill missile spawner whose fallback picks the missile from the unit's stats 0x9D/0x9E and its weapon type (branches share one call block), and its main callee 0x1401FEB60 (seven arguments) is open."
- }
-]

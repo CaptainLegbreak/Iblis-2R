@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412702A0",
+ "target": "sub_00000001412702A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_set_label, is_powerof2"
+ ],
+ "functions_verified": [
+  "0x00000001412702A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d4ae1113cf285d6db4cbc66f223acc9a9ce4343ef900a6de9b514a6717f9fc2b",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:13:46",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 3,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 14:22:00"
+}

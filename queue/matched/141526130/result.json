@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141526130",
+ "target": "sub_0000000141526130",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ReleaseBuffer, FreeBuffer"
+ ],
+ "functions_verified": [
+  "0x0000000141526130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "imports": {},
+ "source_sha256": "b4c32ef865e625ee44582d947def73a1e3b8d2451be8b09934714747431945bd",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-12 23:42:17",
+ "contributor": "claude",
+ "chat": "2r-w2zu",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 00:58:41",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:53:15Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

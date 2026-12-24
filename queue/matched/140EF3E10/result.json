@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140EF3E10",
+ "target": "Object_140EF3E10::~Object_140EF3E10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Free_140EF3E10, Base_140EF3E10::~Base_140EF3E10"
+ ],
+ "functions_verified": [
+  "0x0000000140EF3E10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e8f6af4514830a5c49dfed25264eb872d7fdafca8de65cf6d9eaae7ecf599c85",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 22:10:50",
+ "contributor": "claude",
+ "chat": "2r-uct3",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

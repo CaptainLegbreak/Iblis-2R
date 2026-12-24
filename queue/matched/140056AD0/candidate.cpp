@@ -1,22 +1,31 @@
-// Dynamic initializer (the compiler's ??__E symbol) of a global array of 128 objects of 0x4 bytes. The compiler
-// constructs such an array with its inlined vector constructor iterator, written here as an array placement new.
+// A dynamic initializer: seeds a global state block from the saved value, clears the rest, and registers its destructor.
+// It stands for the compiler-made initializer of that global.
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141549CD0();   // 0x0000000141549CD0
 
-struct Object_140646620
+extern int g_0000000141D3AE1C;   // 0x0000000141D3AE1C
+
+struct sub_0000000140056AD0_Pair
 {
-    Object_140646620();   // 0x0000000140646620
-
-    char aData[0x4];
+    void* pFirst;
+    void* pSecond;
 };
 
-inline void* operator new[](unsigned long long nSize, void* pWhere)
-{
-    return pWhere;
-}
-
-extern Object_140646620 g_0000000141EBB280[128];   // 0x0000000141EBB280
+extern int g_0000000141DCC260;   // 0x0000000141DCC260
+extern sub_0000000140056AD0_Pair g_0000000141DCC270;   // 0x0000000141DCC270
+extern sub_0000000140056AD0_Pair g_0000000141DCC280;   // 0x0000000141DCC280
+extern sub_0000000140056AD0_Pair g_0000000141DCC290;   // 0x0000000141DCC290
+extern int g_0000000141DCC2A0;   // 0x0000000141DCC2A0
+extern int g_0000000141DCC2F0;   // 0x0000000141DCC2F0
 
 // 0x0000000140056AD0
 void sub_0000000140056AD0()
 {
-    new (g_0000000141EBB280) Object_140646620[128];
+    g_0000000141DCC260 = g_0000000141D3AE1C;
+    g_0000000141DCC2A0 = 0;
+    g_0000000141DCC2F0 = 0;
+    g_0000000141DCC270 = {};
+    g_0000000141DCC280 = {};
+    g_0000000141DCC290 = {};
+    atexit(sub_0000000141549CD0);
 }

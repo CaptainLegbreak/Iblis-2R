@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x000000014118B1C0",
- "target": "Message_000000014118B1C0::MergeFrom",
+ "target": "Object_14118B1C0::SerializeWithCachedSizes",
  "problems": [
-  "bodies not compared (no marker and not used by the target): ProtobufMutex_ProtoMerge::Lock, ProtobufMutex_ProtoMerge::Unlock, ProtobufMutexLock_ProtoMerge::ProtobufMutexLock_ProtoMerge, ProtobufMutexLock_ProtoMerge::~ProtobufMutexLock_ProtoMerge, ProtoString_ProtoMerge::ProtoString_ProtoMerge, ProtoString_ProtoMerge::~ProtoString_ProtoMerge, LogMessage_ProtoMerge::LogMessage_ProtoMerge, LogMessage_ProtoMerge::~LogMessage_ProtoMerge, LogMessage_ProtoMerge::Finish, LogFinisher_ProtoMerge::operator=, ?6$0CC"
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::io::CodedOutputStream::GetDirectBufferForNBytesAndAdvance, google::protobuf::io::CodedOutputStream::WriteTag, google::protobuf::io::CodedOutputStream::Advance, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::WriteTag, google::protobuf::internal::WireFormatLite::WriteUInt64NoTag, google::protobuf::internal::WireFormatLite::WriteBoolNoTag, google::protobuf::internal::WireFormatLite::WriteUInt64, google::protobuf::internal::WireFormatLite::WriteBool, google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray, Object_14118B1C0::has_field_18, Object_14118B1C0::field_18, Object_14118B1C0::has_field_20, Object_14118B1C0::field_20, Object_14118B1C0::has_field_28, Object_14118B1C0::field_28, Object_14118B1C0::unknown_fields"
  ],
  "functions_verified": [
   "0x000000014118B1C0"
@@ -11,22 +11,23 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "25429cff000a31ca64315ca08a03fccd8d464d2f36a4587b74ac941094601ede",
+ "source_sha256": "b7b95054d8d3ba738187cd27e27d7ce4b51b83155321681af6c8f9951f3985a5",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 08:28:12",
- "contributor": "freebuff-cloud",
- "chat": "2r-fx19",
- "attempts": 1,
+ "opt": null,
+ "time": "2026-12-22 01:45:01",
+ "contributor": "claude-cloud",
+ "attempts": 3,
  "history": [],
- "verifier": "legbreak",
- "verified": "2026-12-19 10:07:40",
+ "verifier": "claude",
+ "verified": "2026-12-22 01:57:09",
  "reworks": [
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:07:09Z",
+   "verified": "2026-12-22T13:13:17Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"

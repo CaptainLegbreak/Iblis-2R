@@ -1,6 +1,6 @@
 from atom import w,W
 import itertools
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/g5.cpp').read()
 P=f"        Node{X}** const ppFirst = ppBuckets;\n        const unsigned long long nBuckets = nBucketCount;\n"; assert P in s
 O=[P,f"        const unsigned long long nBuckets = nBucketCount;\n        Node{X}** const ppFirst = ppBuckets;\n",f"        const unsigned long long nBuckets = nBucketCount;\n        Node{X}** ppFirst = ppBuckets;\n"]

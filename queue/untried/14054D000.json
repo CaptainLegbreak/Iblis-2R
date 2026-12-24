@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l40k",
-  "contributor": "claude",
-  "time": "2026-12-24 03:28:11Z",
-  "reason": "takes a shared_ptr by value (destroyed in the callee), locks a copy with _Incref_nz for 0x140580C10 and reads a value from the item record at +0x12E; the by-value shared_ptr/weak_ptr mix needs care"
- }
-]

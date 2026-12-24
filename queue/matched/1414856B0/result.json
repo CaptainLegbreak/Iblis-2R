@@ -1,0 +1,59 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001414856B0",
+ "target": "Object_00000001414856B0::Object_00000001414856B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): InlineString16_00000001414856B0::InlineString16_00000001414856B0"
+ ],
+ "functions_verified": [
+  "0x00000001414856B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1e7a4ad2df3559519d38644cbec8c44371fc5cad4d1a6ad310f2674dcc45a068",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:12:35",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 09:59:58",
+   "released": "2026-12-13 10:10:02",
+   "reason": "97/99 B: tail scheduling (separate xor eax for the store at 0x30); see NOTES.md",
+   "compiles": 13,
+   "distance": 1001,
+   "last_problem": "Object_00000001414856B0::Object_00000001414856B0: ours is 97 bytes, the original is 99",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-16 00:11:02",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:25:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

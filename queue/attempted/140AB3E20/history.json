@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 12:33:40Z",
+  "released": "2026-12-21 21:33:02Z",
+  "reason": "claim expired after 8 hours",
+  "compiles": 0,
+  "distance": null,
+  "last_problem": ""
+ },
+ {
+  "chat": "2r-8hpw",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:23:06Z",
+  "released": "2026-12-21 22:23:20Z",
+  "reason": "SRW-locked hash find returning a read-locked ref (446 vs 448 bytes). Remaining: key in rbx vs rsi, fmix final xor truncation, out stores merged vs per-path, release compare (lea/test vs cmp 1), and an extra test in the spin loop. See NOTES for the structure that works.",
+  "compiles": 8,
+  "distance": 1002,
+  "last_problem": "Registry_140AB3E20::Find: ours is 446 bytes, the original is 448",
+  "best": true
+ }
+]

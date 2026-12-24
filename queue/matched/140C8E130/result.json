@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8E130",
+ "target": "Object_140C8E130::SetHandler",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_000000014005D040::String_000000014005D040, String_000000014005D040::~String_000000014005D040, Function_140C8E130::Function_140C8E130, Function_140C8E130::Function_140C8E130, Function_140C8E130::Function_140C8E130, Function_140C8E130::~Function_140C8E130, BoundLocal_140C8E130::BoundLocal_140C8E130, BoundLocal_140C8E130::BoundLocal_140C8E130, BoundLocal_140C8E130::~BoundLocal_140C8E130, CallableBase_140C8FBA0::CallableBase_140C8FBA0, Callable_140C8FBA0::Callable_140C8FBA0"
+ ],
+ "functions_verified": [
+  "0x0000000140C8E130"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "242e96dd968c21f73c94f3f0c1fc495382a68e49dcfd69ecc951d5881a971ede",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:41:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27"
+}

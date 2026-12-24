@@ -3,7 +3,7 @@
  "va": "0x00000001405CAD00",
  "target": "sub_00000001405CAD00",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Cast_1405CAD00"
+  "bodies not compared (no marker and not used by the target): TypeInfo_1405CAD00::TypeInfo_1405CAD00, TypeInfo_1405CAD00::TypeInfo_1405CAD00, TypeInfo_1405CAD00::operator==, GetTypeInfo_1405CAD00, Any_1405CAD00::Type, Any_1405CAD00::Data, FindBase_1405CAD00"
  ],
  "functions_verified": [
   "0x00000001405CAD00"
@@ -11,27 +11,28 @@
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "520e0f20f3a90f371b0660d4c56f52881c9bbb10dd4b774b0d6295cd85072990",
+ "source_sha256": "3383f514270f0ee0c02e1298c0a477abe9ef16d500a07cfb6fd0da619353eeeb",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 18:07:35",
- "contributor": "claude",
- "chat": "2r-8hy5",
- "attempts": 3,
- "history": [],
- "verifier": "claude",
- "verified": "2026-12-15 22:32:42",
- "reworks": [
+ "time": "2026-12-20 02:06:29",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [
   {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 22:12:11",
+   "released": "2026-12-19 22:31:05",
+   "reason": "216 of 219 bytes; the type-info copy in the base-lookup branch uses other registers and an aligned store; notes in NOTES.md",
+   "compiles": 61,
+   "distance": 1001,
+   "last_problem": "sub_00000001405CAD00: ours is 216 bytes, the original is 219",
+   "best": true
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:08:29"
 }

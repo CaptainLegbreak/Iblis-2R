@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140CE02B0",
+ "target": "sub_0000000140CE02B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Weak::Weak, Shared::Shared, Object_140CDCAC0::Object_140CDCAC0, Tail::Tail, Callable::Callable"
+ ],
+ "functions_verified": [
+  "0x0000000140CE02B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4eb5e0902f306823c66ba899480fab228db33835948a7926e092e036d1a626a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 11:45:42",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

@@ -9,7 +9,7 @@ import tail_thunks
 from familylib import image, functions, taken, short, full, BASE
 
 SAFE = {'jmp', 'ifunc', 'xoredx'}
-SKIP = {'1415AAAD0'}
+SKIP = {'14151C410'}
 
 if __name__ == '__main__':
     img = image()

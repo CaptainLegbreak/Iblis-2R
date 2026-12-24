@@ -7,7 +7,7 @@
   "0x000000014005B850"
  ],
  "restored": [],
- "source_sha256": "251e50f3f31d52d0e4beeb6a74756332708568b16e5cc1424092db8847dde71a",
+ "source_sha256": "3ac4cf0ba76f3967191274e3b0bfb374fa5eabc04bc273583910e5109ee670fc",
  "cl": "19.28.29924",
  "std": "c++14",
  "time": "2026-12-11 15:00:04",
@@ -30,7 +30,7 @@
   {
    "contributor": "literals",
    "chat": null,
-   "verified": "2026-12-23T04:12:22Z",
+   "verified": "2026-12-23T04:10:08Z",
    "verifier": "claude",
    "what": [
     "string literals"

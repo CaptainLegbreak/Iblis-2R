@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-16 23:07:31",
+  "released": "2026-12-16 23:15:31",
+  "reason": "159/158B tagged callable allocation/moved capture; allocator vtableR9 vsnativeRAX adds1REX, memoryRBX vsRSI. Natural168B nullguard; labellednonnull contract159.8 bounded source/prototype/layout probes.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "Holder_14107D8A0::Holder_14107D8A0: ours is 159 bytes, the original is 158",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:17:02Z",
+  "reason": "Registers only (the new object in rsi and lea order in the original, rbx here). walk 70 s found nothing closer.",
+  "compiles": 3,
+  "distance": 11,
+  "last_problem": "Holder_14107D8A0::Holder_14107D8A0: 11 byte(s) differ, first at +0x33: ours d8 48 3b c7 74 07 48 83 / original f0 48 3b c7 74 07 48 83",
+  "best": true
+ }
+]

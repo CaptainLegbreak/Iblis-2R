@@ -1,22 +1,22 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); import lib,i5
 def gen():
-    V='1407FFAF0'
-    T='''struct SharedRef_0000000140614050
+    V='14078E9D0'
+    T='''struct SharedRef_00000001405A5060
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 };
-SharedRef_0000000140614050* sub_00000001407E4DB0(SharedRef_0000000140614050* pOut, const char* pFormat, ...);   // 0x00000001407E4DB0
-int sub_00000001407FE1C0(void* thread);   // 0x00000001407FE1C0
+SharedRef_00000001405A5060* sub_0000000140773C90(SharedRef_00000001405A5060* pOut, const char* pFormat, ...);   // 0x0000000140773C90
+int sub_000000014078D0A0(void* thread);   // 0x000000014078D0A0
 
 // A thread the program knows about.
-struct Slot_1407FE770
+struct Slot_14078D650
 {
     unsigned long long a;                   // 0x00
     unsigned long long b;                   // 0x08: the thread
     unsigned long long c;                   // 0x10
 };
-extern Slot_1407FE770* g_0000000141E2A280;   // 0x0000000141E2A280
-extern unsigned int g_0000000141D38140;   // 0x0000000141D38140
+extern Slot_14078D650* g_0000000141D3AFD0;   // 0x0000000141D3AFD0
+extern unsigned int g_0000000141C48F60;   // 0x0000000141C48F60
 // iblis: differs the number of no slot, compared with slots
 
 // The processors a thread may use, a few of them in place.
@@ -54,8 +54,8 @@ struct Pool_@
 };
 
 // Adds a line on each worker of a pool: the processors it may use, and its priority as a letter.
-// 0x00000001407FFAF0
-void sub_00000001407FFAF0(const Pool_@* pPool, Ref_@* pText)
+// 0x000000014078E9D0
+void sub_000000014078E9D0(const Pool_@* pPool, Ref_@* pText)
 {
     @LOOP@
     {
@@ -63,19 +63,19 @@ void sub_00000001407FFAF0(const Pool_@* pPool, Ref_@* pText)
         if (!pWorker)
             continue;
         int nPriority = pWorker->nPriority;
-        if (pWorker->nThread != g_0000000141D38140)
-            nPriority = sub_00000001407FE1C0((void*)g_0000000141E2A280[pWorker->nThread].b);
+        if (pWorker->nThread != g_0000000141C48F60)
+            nPriority = sub_000000014078D0A0((void*)g_0000000141D3AFD0[pWorker->nThread].b);
         {
             Ref_@ tMask;
-            Append_@(*pText, *reinterpret_cast<const Ref_@*>(sub_00000001407E4DB0(reinterpret_cast<SharedRef_0000000140614050*>(&tMask), "[%llX", pWorker->tMask.Low64())));
+            Append_@(*pText, *reinterpret_cast<const Ref_@*>(sub_0000000140773C90(reinterpret_cast<SharedRef_00000001405A5060*>(&tMask), "[%llX", pWorker->tMask.Low64())));
         }
         switch (nPriority)
         {
-        case 0: pText->sub_00000001407E5090(" b] ", 4); break;
-        case 1: pText->sub_00000001407E5090(" B] ", 4); break;
-        case 2: pText->sub_00000001407E5090(" N] ", 4); break;
-        case 3: pText->sub_00000001407E5090(" H] ", 4); break;
-        case 4: pText->sub_00000001407E5090(" C] ", 4); break;
+        case 0: pText->sub_0000000140773F70(" b] ", 4); break;
+        case 1: pText->sub_0000000140773F70(" B] ", 4); break;
+        case 2: pText->sub_0000000140773F70(" N] ", 4); break;
+        case 3: pText->sub_0000000140773F70(" H] ", 4); break;
+        case 4: pText->sub_0000000140773F70(" C] ", 4); break;
         }
     }
 }
@@ -90,7 +90,7 @@ __forceinline void Append_@(Ref_@& tTo, const Ref_@& tFrom)
         const char* pText = pName->aText;
         if (pName->nLength < 0)
             pText = *(const char* const*)pText;
-        tTo.sub_00000001407E5090(pText, nLength);
+        tTo.sub_0000000140773F70(pText, nLength);
     }
 }
 '''

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412244A0",
+ "target": "Message_1412244A0::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1412244A0::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1412244A0::HasBit"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x00000001412244A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0f4e0bccc7ed90830fb4a32ad5151015960740c752689aa1af158ece8af01c9a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:58:34",
+ "contributor": "claude",
+ "chat": "2r-m2s0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 10:31:46",
+   "released": "2026-12-14 10:34:16",
+   "reason": "register preference: output pointer in r8 vs rdx (3 bytes)",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_00000001412244A0: ours is 134 bytes, the original is 131",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:46:38",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

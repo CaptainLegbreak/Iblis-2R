@@ -1,0 +1,47 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413494F0",
+ "target": "Msg_1413494F0::Msg_1413494F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413494F0::String_1413494F0, RepeatedA_1413494F0::RepeatedA_1413494F0, RepeatedB_1413494F0::RepeatedB_1413494F0"
+ ],
+ "functions_verified": [
+  "0x00000001413494F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "fad6ea2f77f1675cc1ffd2e7bc8c85991e938d99bb6ff63b02599c367a7a5588",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 14:18:32",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

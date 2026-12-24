@@ -1,0 +1,40 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141136AC0",
+ "target": "Object_1411365C0::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x7e47b947::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteBoolToArray, google::protobuf::internal::?A0x7e47b947::Inline_WriteStringToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x7e47b947::WireFormatLite_WriteDoubleToArray, Message_14121D2B0::GetCachedSize, WriteMessageNoVirtualToArray, Object_1411365C0::has_field_18, Object_1411365C0::field_18, Object_1411365C0::field_20_size, Object_1411365C0::field_20, Object_1411365C0::has_field_38, Object_1411365C0::field_38, Object_1411365C0::unknown_fields, VMessage_14121D2B0::?$RepeatedPtrField::size, VMessage_14121D2B0::?$RepeatedPtrField::Get, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x0000000141136AC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1e68f355a53040eca14ef88e624798a208b38290e12ce9732be694a42d85d29a",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:35:20",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:44:02",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:09:24Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

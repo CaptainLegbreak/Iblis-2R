@@ -1,177 +1,138 @@
-// 0x00000001411172A0  registers a friends listener callback: binds the owner and a message copy, queues it under the lock
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-
-namespace google {
-namespace protobuf {
-class UnknownFieldSet
+struct IAllocator
 {
-public:
-    inline UnknownFieldSet() : fields_(NULL) {}
-    __declspec(noalias) ~UnknownFieldSet();   // 0x0000000140A7CCF0
-
-private:
-    void* fields_;
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
-}  // namespace protobuf
-}  // namespace google
-
-struct IAllocator_415AEB00;
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK*);
-extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK*);
-
-union Tagged14005F1C0 { unsigned char bHeap : 1; unsigned long long nValue; };
-void sub_000000014005F1C0(Tagged14005F1C0*);   // 0x000000014005F1C0
-struct Storage_1400781C0 { unsigned long long aWords[5]; };
-Storage_1400781C0* sub_00000001400781C0(Storage_1400781C0*, Storage_1400781C0*);   // 0x00000001400781C0
-struct Array_C2D740;
-void sub_0000000140C2D740(Array_C2D740*, unsigned long long);   // 0x0000000140C2D740
-struct Array_140724520;
-__declspec(noalias) void sub_0000000140724520(Array_140724520*);   // 0x0000000140724520
-
-
-struct Array_140724520
+struct DefaultAllocator
 {
-    void** ppData;                          // 0x00
-    int nSize;                              // 0x08
-    int nCount;                             // 0x0C
-    int nCapacity;                          // 0x10
-
-    Array_140724520() : ppData(nullptr), nSize(0), nCount(0), nCapacity(0) {}
-    ~Array_140724520() { sub_0000000140724520(this); }
+    const void* pVtbl;
 };
+extern const char g_000000014169B820[];   // 0x000000014169B820
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141E3F448
+extern IAllocator* g_pAllocator;   // 0x0000000141E3F510
 
-// The typed MergeFrom, under the name its own unit gives the message.
-struct Message_0000000141246CC0
+// The inlined operator delete: installs the default allocator on first use.
+inline IAllocator* GetAllocator()
 {
-    // noalias (here and on the two destructors' callees) is non-original: the link saw that none of them keeps its argument.
-    __declspec(noalias) void MergeFrom(const Message_0000000141246CC0& from);   // 0x0000000141246CC0
-};
-
-extern void* g_00000001417E51B0[];   // 0x00000001417E51B0
-
-struct FriendMessage_1411172A0
-{
-    void** pVtbl;                                          // 0x00
-    ::google::protobuf::UnknownFieldSet tUnknown;           // 0x08
-    unsigned int nHasBits;                                  // 0x10
-    int nCachedSize;                                        // 0x14
-    unsigned long long nField1;                             // 0x18
-    Array_140724520 tField2;                                // 0x20
-
-    FriendMessage_1411172A0() : pVtbl(g_00000001417E51B0) { SharedCtor(); }
-    FriendMessage_1411172A0(const FriendMessage_1411172A0& from) : pVtbl(g_00000001417E51B0)
+    if (!g_pAllocator)
     {
-        SharedCtor();
-        ((Message_0000000141246CC0*)this)->MergeFrom((const Message_0000000141246CC0&)from);
+        g_DefaultAllocator.pVtbl = g_000000014169B820;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    ~FriendMessage_1411172A0() { pVtbl = g_00000001417E51B0; }
-    void SharedCtor()
-    {
-        nCachedSize = 0;
-        nField1 = 0;
-        nHasBits = 0;
-    }
-};
+    return g_pAllocator;
+}
 
-struct Lambda_1411172A0
+struct Message
 {
-    void* pOwner;                           // 0x00
-    FriendMessage_1411172A0 tMessage;      // 0x08
-
-    Lambda_1411172A0(void* p, const FriendMessage_1411172A0& m) : pOwner(p), tMessage(m) {}
+    virtual ~Message();
 };
 
-// Slot 0 stands for the compiler's deleting destructor.
-struct FunctionImplBase
-{
-    virtual void* Destroy(unsigned int nFlags);
-    virtual void Invoke() = 0;
-    virtual void GetTypeInfo() = 0;
-    virtual FunctionImplBase* CopyTo(void* pWhere) const = 0;
-    virtual FunctionImplBase* MoveTo(void* pWhere) = 0;
-    virtual void* GetCallable() = 0;
-};
+namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
+extern Message* ChannelId_default_instance_;   // 0x0000000141D207F0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelId_reflection_;   // 0x0000000141E77328
+extern Message* UniqueChannelType_default_instance_;   // 0x0000000141D20790
+extern const ::google::protobuf::internal::GeneratedMessageReflection* UniqueChannelType_reflection_;   // 0x0000000141E77410
+extern Message* RoleAssignment_default_instance_;   // 0x0000000141D20818
+extern const ::google::protobuf::internal::GeneratedMessageReflection* RoleAssignment_reflection_;   // 0x0000000141E773A8
+extern Message* AttributeAssignment_default_instance_;   // 0x0000000141D20808
+extern const ::google::protobuf::internal::GeneratedMessageReflection* AttributeAssignment_reflection_;   // 0x0000000141E77400
+extern Message* CreateMemberOptions_default_instance_;   // 0x0000000141D207B8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateMemberOptions_reflection_;   // 0x0000000141E77430
+extern Message* Member_default_instance_;   // 0x0000000141D207F8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Member_reflection_;   // 0x0000000141E77318
+extern Message* CreateChannelOptions_default_instance_;   // 0x0000000141D207C0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateChannelOptions_reflection_;   // 0x0000000141E77370
+extern Message* PublicChannelType_default_instance_;   // 0x0000000141D207D8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PublicChannelType_reflection_;   // 0x0000000141E77398
+extern Message* GetPublicChannelTypesOptions_default_instance_;   // 0x0000000141D207A8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* GetPublicChannelTypesOptions_reflection_;   // 0x0000000141E77348
+extern Message* FindChannelOptions_default_instance_;   // 0x0000000141D20780
+extern const ::google::protobuf::internal::GeneratedMessageReflection* FindChannelOptions_reflection_;   // 0x0000000141E77438
+extern Message* SendMessageOptions_default_instance_;   // 0x0000000141D207B0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendMessageOptions_reflection_;   // 0x0000000141E77390
+extern Message* ChannelMessage_default_instance_;   // 0x0000000141D20810
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelMessage_reflection_;   // 0x0000000141E77388
+extern Message* PublicChannelState_default_instance_;   // 0x0000000141D207A0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* PublicChannelState_reflection_;   // 0x0000000141E773C0
+extern Message* default_instance_;   // 0x0000000141D20770
+// iblis: differs only its virtual destructor is used here, through the common base
+struct IProvider;
+extern IProvider* g_0000000141E773C8;   // 0x0000000141E773C8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Channel_reflection_;   // 0x0000000141E773D8
+extern Message* ChannelDescription_default_instance_;   // 0x0000000141D20800
+// iblis: differs only its virtual destructor is used here, through the common base
+extern IProvider* g_0000000141E77418;   // 0x0000000141E77418
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelDescription_reflection_;   // 0x0000000141E77378
+extern Message* ChannelMembershipState_default_instance_;   // 0x0000000141D20798
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelMembershipState_reflection_;   // 0x0000000141E77408
+extern Message* ChannelSlot_default_instance_;   // 0x0000000141D20788
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelSlot_reflection_;   // 0x0000000141E77368
+extern Message* SendInvitationOptions_default_instance_;   // 0x0000000141D207D0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendInvitationOptions_reflection_;   // 0x0000000141E77358
+extern Message* MemberDescription_default_instance_;   // 0x0000000141D207E0
+extern const ::google::protobuf::internal::GeneratedMessageReflection* MemberDescription_reflection_;   // 0x0000000141E773D0
+extern Message* ChannelInvitation_default_instance_;   // 0x0000000141D207E8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* ChannelInvitation_reflection_;   // 0x0000000141E773B8
+extern Message* SendSuggestionOptions_default_instance_;   // 0x0000000141D207C8
+extern const ::google::protobuf::internal::GeneratedMessageReflection* SendSuggestionOptions_reflection_;   // 0x0000000141E77420
+extern Message* Suggestion_default_instance_;   // 0x0000000141D20778
+extern const ::google::protobuf::internal::GeneratedMessageReflection* Suggestion_reflection_;   // 0x0000000141E77360
 
-struct FunctionImpl_1411172A0 : FunctionImplBase, Lambda_1411172A0
-{
-    FunctionImpl_1411172A0(const Lambda_1411172A0& f) : Lambda_1411172A0(f) {}
-    void* Destroy(unsigned int nFlags) override;
-    void Invoke() override;                                  // 0x000000014111ACF0
-    void GetTypeInfo() override;                             // 0x000000014016FC70
-    FunctionImplBase* CopyTo(void* pWhere) const override;   // 0x000000014111AC80
-    FunctionImplBase* MoveTo(void* pWhere) override;         // 0x000000014111AC80
-    void* GetCallable() override;                            // 0x000000014005F300
-};
-
-// non-original: the Destroy overrides need one marker each, so they are named here with their classes.
-struct DestroyMarkers
-{
-    friend void* FunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F380
-    friend void* FunctionImpl_1411172A0::Destroy(unsigned int nFlags);   // 0x000000014111E4E0
-};
-
-struct Target_Callback { virtual void Destroy(int); };
-struct Callback : Storage_1400781C0
-{
-    Callback(const Callback& source) { aWords[0] = 1; sub_00000001400781C0(this, const_cast<Callback*>(&source)); }
-    __forceinline Callback(Lambda_1411172A0 f)
-    {
-        aWords[0] = 1;
-        IAllocator_415AEB00* pAllocator = sub_0000000140BB4BD0();
-        void* (*pfnAlloc)(IAllocator_415AEB00*, unsigned long long, unsigned long long) = (*(void* (***)(IAllocator_415AEB00*, unsigned long long, unsigned long long))pAllocator)[1];
-        void* pMemory = pfnAlloc(pAllocator, 0x48, 0x10);
-        if (pMemory != this)
-            aWords[0] = (unsigned long long)pMemory | 1;
-        new (pMemory) FunctionImpl_1411172A0(f);
-    }
-    ~Callback()
-    {
-        auto target = (*reinterpret_cast<const unsigned char*>(this) & 1) ? reinterpret_cast<Target_Callback*>(aWords[0] & ~1ull) : reinterpret_cast<Target_Callback*>(this);
-        if (target)
-        {
-            target->Destroy(0);
-            sub_000000014005F1C0(reinterpret_cast<Tagged14005F1C0*>(this));
-        }
-    }
-};
-
-struct Array_134D420 { Callback* data; unsigned long long size, capacity : 63, notOwned : 1;
-    void PushBack(const Callback& v)
-    {
-        if (size == capacity)
-            sub_0000000140C2D740(reinterpret_cast<Array_C2D740*>(this), capacity + 1);
-        new (data + size) Callback(v);
-        ++size;
-    }
-};
-struct Lock_1411172A0
-{
-    _RTL_SRWLOCK* p;
-    Lock_1411172A0(_RTL_SRWLOCK* q) : p(q) { AcquireSRWLockExclusive(p); }
-    ~Lock_1411172A0() { ReleaseSRWLockExclusive(p); }
-};
-struct Owner_1411172A0
-{
-    char prefix[0x3B8];
-    _RTL_SRWLOCK lock;                      // 0x3B8
-    Array_134D420 array;                    // 0x3C0
-    void sub_00000001411172A0(void* pUnused, const FriendMessage_1411172A0& tMessage);
-    __forceinline void Post(const Callback& v)
-    {
-        AcquireSRWLockExclusive(&lock);
-        array.PushBack(v);
-        ReleaseSRWLockExclusive(&lock);
-    }
-};
-
-// Queues a callback that holds the owner and a copy of the message.
+// Deletes the default objects and the reflection objects of a protobuf file's messages, and frees two buffers.
 // 0x00000001411172A0
-void Owner_1411172A0::sub_00000001411172A0(void* pUnused, const FriendMessage_1411172A0& tMessage)
+void sub_00000001411172A0()
 {
-    Callback tCallback(Lambda_1411172A0(this, tMessage));
-    Post(tCallback);
+    delete ChannelId_default_instance_;
+    delete ((Message*)ChannelId_reflection_);
+    delete UniqueChannelType_default_instance_;
+    delete ((Message*)UniqueChannelType_reflection_);
+    delete RoleAssignment_default_instance_;
+    delete ((Message*)RoleAssignment_reflection_);
+    delete AttributeAssignment_default_instance_;
+    delete ((Message*)AttributeAssignment_reflection_);
+    delete CreateMemberOptions_default_instance_;
+    delete ((Message*)CreateMemberOptions_reflection_);
+    delete Member_default_instance_;
+    delete ((Message*)Member_reflection_);
+    delete CreateChannelOptions_default_instance_;
+    delete ((Message*)CreateChannelOptions_reflection_);
+    delete PublicChannelType_default_instance_;
+    delete ((Message*)PublicChannelType_reflection_);
+    delete GetPublicChannelTypesOptions_default_instance_;
+    delete ((Message*)GetPublicChannelTypesOptions_reflection_);
+    delete FindChannelOptions_default_instance_;
+    delete ((Message*)FindChannelOptions_reflection_);
+    delete SendMessageOptions_default_instance_;
+    delete ((Message*)SendMessageOptions_reflection_);
+    delete ChannelMessage_default_instance_;
+    delete ((Message*)ChannelMessage_reflection_);
+    delete PublicChannelState_default_instance_;
+    delete ((Message*)PublicChannelState_reflection_);
+    delete default_instance_;
+    IAllocator* pAllocator = GetAllocator();
+    if (g_0000000141E773C8 != nullptr)
+        pAllocator->Free(g_0000000141E773C8);
+    delete ((Message*)Channel_reflection_);
+    delete ChannelDescription_default_instance_;
+    pAllocator = GetAllocator();
+    if (g_0000000141E77418 != nullptr)
+        pAllocator->Free(g_0000000141E77418);
+    delete ((Message*)ChannelDescription_reflection_);
+    delete ChannelMembershipState_default_instance_;
+    delete ((Message*)ChannelMembershipState_reflection_);
+    delete ChannelSlot_default_instance_;
+    delete ((Message*)ChannelSlot_reflection_);
+    delete SendInvitationOptions_default_instance_;
+    delete ((Message*)SendInvitationOptions_reflection_);
+    delete MemberDescription_default_instance_;
+    delete ((Message*)MemberDescription_reflection_);
+    delete ChannelInvitation_default_instance_;
+    delete ((Message*)ChannelInvitation_reflection_);
+    delete SendSuggestionOptions_default_instance_;
+    delete ((Message*)SendSuggestionOptions_reflection_);
+    delete Suggestion_default_instance_;
+    delete ((Message*)Suggestion_reflection_);
 }

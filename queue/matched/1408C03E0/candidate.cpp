@@ -1,52 +1,13 @@
-// blz::function's CopyTo (an implementation with three virtuals): copies the implementation object into the destination's inline storage. The callable is a base
-// of the implementation, so its capture is copied between the two vtable stores.
-#include <new>
-
-typedef unsigned long long size_t;
-
-struct FunctionStorage
+struct D2UnknownStrc
 {
-	unsigned long long aStorage[8];
+    char unk0x000[0x520];
+    int n520;                              // 0x520
+    char unk0x524[0x5B4 - 0x524];
+    int n5B4;                              // 0x5B4
 };
-
-// Slot 0 stands for the compiler's deleting destructor.
-struct SmallFunctionImplBase
-{
-	virtual void* Destroy(unsigned int nFlags);
-	virtual void Invoke() = 0;
-	virtual SmallFunctionImplBase* CopyTo(FunctionStorage& tWhere) const = 0;
-};
-
-struct Captures8_1408C03E0
-{
-	unsigned long long a[1];
-};
-
-struct Callable_1408C03E0
-{
-	Captures8_1408C03E0 tCapture0;        // +0x00
-	Callable_1408C03E0(const Callable_1408C03E0& tOther) : tCapture0(tOther.tCapture0) {}
-};
-
-struct FunctionImpl_1408C03E0 : SmallFunctionImplBase, Callable_1408C03E0
-{
-	FunctionImpl_1408C03E0(const Callable_1408C03E0& tCallable) : Callable_1408C03E0(static_cast<const Callable_1408C03E0&>(tCallable)) {}
-	void* Destroy(unsigned int nFlags) override;
-	void Invoke() override;   // 0x00000001408C0400
-	SmallFunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
-};
-
-// non-original: the two Destroy overrides need one marker each, so they are named here with their classes.
-struct DestroyMarkers
-{
-	friend void* SmallFunctionImplBase::Destroy(unsigned int nFlags);   // 0x000000014005F380
-	friend void* FunctionImpl_1408C03E0::Destroy(unsigned int nFlags);   // 0x000000014005F330
-};
-
-extern "C" int __cdecl _purecall();   // 0x000000014156F44C
 
 // 0x00000001408C03E0
-SmallFunctionImplBase* FunctionImpl_1408C03E0::CopyTo(FunctionStorage& tWhere) const
+bool sub_00000001408C03E0(D2UnknownStrc* pThis)
 {
-	return ::new (&tWhere) FunctionImpl_1408C03E0(static_cast<const Callable_1408C03E0&>(*this));
+    return !pThis->n5B4 || !pThis->n520;
 }

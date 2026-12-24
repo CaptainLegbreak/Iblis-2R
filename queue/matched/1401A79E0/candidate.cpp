@@ -1,41 +1,37 @@
-// Formats into a caller's 256-character buffer, truncating to fit and always terminating; returns the length written,
-// or -1 when the buffer or the format is missing.
-typedef char* va_list_1401A79E0;
-extern "C" void __cdecl __va_start(va_list_1401A79E0*, ...);
-#pragma intrinsic(__va_start)
-
-extern void* g_0000000141789030[];   // 0x0000000141789030
-
-struct BufferWriter_140BC1810
-{
-    void** pVtbl;                                   // 0x00
-    char* pBegin;                                   // 0x08
-    char* pCursor;                                  // 0x10
-    unsigned long long nCapacity;                   // 0x18
+struct WidgetType {
+    unsigned char reserved[16];
+    WidgetType* parent;
 };
+struct Widget {
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual void slot2() = 0;
+    virtual void slot3() = 0;
+    virtual void slot4() = 0;
+    virtual void slot5() = 0;
+    virtual void slot6() = 0;
+    virtual void slot7() = 0;
+    virtual void slot8() = 0;
+    virtual void slot9() = 0;
+    virtual void slot10() = 0;
+    virtual WidgetType* type() = 0;
+    unsigned char reserved[3516];
+    bool active;
+};
+Widget* UI_FindDescendantByName(Widget*, const char*); // 0x1405F7CC0
+WidgetType* sub_00000001405F8B00(); // 0x1405F8B00
+// iblis: differs This caller compares the returned type pointer with each widget ancestor. The void wrapper ignores the return value.
 
-void sub_0000000140BC1A40(const char* szFormat, void* pArgs, void* pLocale, BufferWriter_140BC1810* pBuffer);   // 0x0000000140BC1A40
-
-// 0x00000001401A79E0
-int sub_00000001401A79E0(char* szBuffer, const char* szFormat, ...)
+// 0x1401A79E0
+bool sub_00000001401A79E0(Widget* root)
 {
-    va_list_1401A79E0 pArgs;
-    __va_start(&pArgs, szFormat);
-    if (!szBuffer || !szFormat)
-        return -1;
-    BufferWriter_140BC1810 tWriter;
-    tWriter.pVtbl = g_0000000141789030;
-    tWriter.pBegin = szBuffer;
-    tWriter.pCursor = szBuffer;
-    tWriter.nCapacity = 0x100;
-    sub_0000000140BC1A40(szFormat, pArgs, 0, &tWriter);
-    char* pEnd = tWriter.pCursor;
-    unsigned long long nLength = pEnd - tWriter.pBegin;
-    if (nLength >= tWriter.nCapacity)
-    {
-        pEnd = tWriter.pBegin + tWriter.nCapacity - 1;
-        nLength = tWriter.nCapacity - 1;
+    Widget* child = UI_FindDescendantByName(root, "BankTabs");
+    if (!child)
+        return false;
+    WidgetType* expected = sub_00000001405F8B00();
+    for (WidgetType* type = child->type(); type; type = type->parent) {
+        if (type == expected)
+            return child->active;
     }
-    *pEnd = 0;
-    return (int)nLength;
+    return false;
 }

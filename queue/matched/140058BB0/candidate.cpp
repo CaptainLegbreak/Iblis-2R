@@ -1,15 +1,15 @@
 // Written by port/gen2.py from the disassembly.
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415D9AA0();   // 0x00000001415D9AA0
-struct String_14120A9B0;
-extern String_14120A9B0 g_0000000141EBC998;   // 0x0000000141EBC998
+struct String_1400357E0;
+void sub_000000014005CDB0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014154B320();   // 0x000000014154B320
+struct String_141186170;
+extern String_141186170 g_0000000141DCD638;   // 0x0000000141DCD638
 
 // 0x0000000140058BB0
 void sub_0000000140058BB0()
 {
-    sub_000000014005CDA0((String_140035890*)((char*)&g_0000000141EBC998), "", 0);
-    atexit(sub_00000001415D9AA0);
+    sub_000000014005CDB0((String_1400357E0*)((char*)&g_0000000141DCD638), "", 0);
+    atexit(sub_000000014154B320);
 }

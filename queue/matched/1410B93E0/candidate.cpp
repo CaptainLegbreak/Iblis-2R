@@ -1,0 +1,152 @@
+// iblis: std:c++17
+struct IAllocator_415AEB00
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
+};
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+// blz::string: 24 bytes of header, then a 16-byte inline buffer.
+class String
+{
+public:
+    String() : pData(aBuffer), nSize(0), nCapacity(0x800000000000000Full) { pData[0] = 0; }
+    explicit String(int) { pData = aBuffer; nSize = 0; pData[0] = 0; nCapacity = 0x800000000000000Full; }   // an empty text, its capacity set last
+    String(const char* pText, unsigned long long nLength);   // 0x000000014005CDB0
+    ~String()
+    {
+        if (!(nCapacity & 0x8000000000000000ull))
+        {
+            char* pOld = pData;
+            sub_0000000140B3AC60()->Free(pOld);
+        }
+    }
+
+    char* pData;                    // 0x00
+    unsigned long long nSize;       // 0x08
+    unsigned long long nCapacity;   // 0x10, top bit set: inline storage
+    char aBuffer[16];               // 0x18
+};
+struct StringView
+{
+    const char* pData;                      // 0x00
+    unsigned long long nSize;               // 0x08
+};
+// The library's string stream: a stream with a virtual ios base over a buffer that writes into a string.
+struct StreamBuffer
+{
+    StreamBuffer() : pGetStart(nullptr), pGet(nullptr), pGetEnd(nullptr), pPutStart(nullptr), pPut(nullptr), pPutEnd(nullptr) {}
+    ~StreamBuffer() {}
+    virtual void* DeletingDestructor(unsigned int nFlags) = 0;
+
+    char* pGetStart;    // 0x08
+    char* pGet;         // 0x10
+    char* pGetEnd;      // 0x18
+    char* pPutStart;    // 0x20
+    char* pPut;         // 0x28
+    char* pPutEnd;      // 0x30
+};
+struct StringBuffer : StreamBuffer   // vtable 0x0000000141645A68
+{
+    explicit StringBuffer(int nOpenMode) : nMode(nOpenMode) {}
+    ~StringBuffer();   // 0x00000001402DD0C0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001402DD430
+
+    String GetText()
+    {
+        const unsigned long long nLength = pPut - pPutStart;
+        if (nLength > tText.nSize)
+        {
+            tText.pData[nLength] = 0;
+            tText.nSize = nLength;
+        }
+        return String(tText.pData, tText.nSize);
+    }
+
+    String tText;   // 0x38
+    int nMode;      // 0x60
+};
+struct IosBase
+{
+    IosBase() : pBuffer(nullptr), nState(0) {}
+    ~IosBase() {}
+    virtual void* DeletingDestructor(unsigned int nFlags);   // 0x00000001402D97C0
+
+    void Init(StreamBuffer* p) { pBuffer = p; nState = p == nullptr; }
+
+    StreamBuffer* pBuffer;   // 0x08
+    int nState;              // 0x10
+};
+#pragma vtordisp(off)   // the image has no displacement field before the virtual base
+struct OutStream : virtual IosBase   // vtable 0x0000000141645B18
+{
+    explicit OutStream(StreamBuffer* p) { Init(p); }
+    ~OutStream() {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001402DD600
+};
+struct StringStream : OutStream   // vtable 0x00000001416A5050
+{
+    StringStream() : OutStream(&tBuffer), tBuffer(0x10) {}
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x0000000140C04BB0
+
+    StringBuffer tBuffer;   // 0x08
+};
+
+
+struct sub_00000001402DD770_Stream;
+sub_00000001402DD770_Stream* sub_00000001402DD770(sub_00000001402DD770_Stream* pThis, const char* pData, long long nCount);   // 0x00000001402DD770
+sub_00000001402DD770_Stream* sub_00000001402DD7E0(sub_00000001402DD770_Stream* pThis, const char* pString);   // 0x00000001402DD7E0
+struct OutStream_1402DD390;
+OutStream_1402DD390* sub_00000001402DD390(OutStream_1402DD390* pStream, unsigned long long nValue);   // 0x00000001402DD390
+inline OutStream& operator<<(OutStream& tStream, const StringView& tText) { return *(OutStream*)sub_00000001402DD770((sub_00000001402DD770_Stream*)&tStream, tText.pData, tText.nSize); }
+inline OutStream& operator<<(OutStream& tStream, const String& tText) { return *(OutStream*)sub_00000001402DD770((sub_00000001402DD770_Stream*)&tStream, tText.pData, tText.nSize); }
+template <int N> inline OutStream& operator<<(OutStream& tStream, const char (&szText)[N]) { return *(OutStream*)sub_00000001402DD770((sub_00000001402DD770_Stream*)&tStream, szText, N - 1); }
+template <class T> inline OutStream& operator<<(OutStream& tStream, T* const& szText) { return *(OutStream*)sub_00000001402DD7E0((sub_00000001402DD770_Stream*)&tStream, szText); }
+inline OutStream& operator<<(OutStream& tStream, unsigned long long nValue) { return *(OutStream*)sub_00000001402DD390((OutStream_1402DD390*)&tStream, nValue); }
+struct Array_14005E9D0;
+void sub_000000014005E9D0(Array_14005E9D0* pArray);   // 0x000000014005E9D0
+struct FileBuffer_1410BEBE0;
+void sub_00000001410BE8E0(FileBuffer_1410BEBE0* pObject);   // 0x00000001410BE8E0
+struct Array_1410B93E0
+{
+    void* pData;                            // 0x00
+    long long nSize;                        // 0x08
+    long long nCapacity;                    // 0x10
+
+    ~Array_1410B93E0() { sub_000000014005E9D0((Array_14005E9D0*)this); }
+};
+struct FileBuffer_1410B93E0
+{
+    FileBuffer_1410B93E0();
+    ~FileBuffer_1410B93E0() { sub_00000001410BE8E0((FileBuffer_1410BEBE0*)this); }
+
+    char pad00[0x70];
+};
+struct FileStream_1410B93E0 : OutStream
+{
+    FileStream_1410B93E0();
+    void* DeletingDestructor(unsigned int nFlags) override;
+
+    FileBuffer_1410B93E0 tBuffer;                   // 0x08
+};
+// The parts of a request: three streams between its texts.
+struct Request_1410B93E0
+{
+    String t000;                            // 0x000
+    String t028;                            // 0x028
+    StringStream t050;                      // 0x050
+    StringStream t0D8;                      // 0x0D8
+    FileStream_1410B93E0 t160;             // 0x160
+    String t1F0;                            // 0x1F0
+    String t218;                            // 0x218
+    String t240;                            // 0x240
+    String t268;                            // 0x268
+    Array_1410B93E0 t290;                  // 0x290
+
+    ~Request_1410B93E0();
+};
+// 0x00000001410B93E0
+Request_1410B93E0::~Request_1410B93E0() {}

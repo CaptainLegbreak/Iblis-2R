@@ -43,9 +43,9 @@ EF=['''    int nFrame = 0;
 HULK='''            AITACTICS_UseSkill(pGame, pUnit, 5, pMonStatsTxt->nSkill[0], pTarget, 0, 0);
             const int nEventFrame = EVENT_GetEventFrame(pUnit, 1);
             if (nEventFrame > pGame->frame)
-                sub_000000014042C680((Game*)pGame, (Unit*)pUnit, nEventFrame + PARAM(4) - pGame->frame);
+                sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, nEventFrame + PARAM(4) - pGame->frame);
 '''
-F('14049D070','AITHINK_Fn027_ThornHulk: pounds its target several times in a row at a chance, otherwise attacks one of two ways or steps up to it; away from it walks up.',['TAKNM','TAMKN','TKAMN','TAKMN'],'''
+F('140451770','AITHINK_Fn027_ThornHulk: pounds its target several times in a row at a chance, otherwise attacks one of two ways or steps up to it; away from it walks up.',['TAKNM','TAMKN','TKAMN','TAKMN'],'''
     if (!pAiTickParam->bCombat || !pTarget)
     {
         pAiControl->dwAiParam[0] = 0;
@@ -159,7 +159,7 @@ if not W or '1404A4860' in W:
         if (pAiControl->dwAiParam[2] <= 0 && !(CH(1)))
         {
             if (nDistance > 10)
-                sub_000000014042D620(pGame, pUnit, pTarget, 2, 6, 9);
+                sub_00000001403D5850(pGame, pUnit, pTarget, 2, 6, 9);
             else
                 IDLE(pMonStatsTxt->nAIdel[nDifficulty]);
             return;
@@ -182,9 +182,9 @@ if not W or '1404A4860' in W:
     if (pAiControl->dwAiParam[2] > 0)
         --pAiControl->dwAiParam[2];
     AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
-''',extra='''typedef int (*UnitCallback_140378CE0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
-D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_140378CE0 pfnCallback);   // 0x0000000140378CE0
-int sub_00000001404318D0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404318D0
+''',extra='''typedef int (*UnitCallback_14032D5F0)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
+D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback_14032D5F0 pfnCallback);   // 0x000000014032D5F0
+int sub_00000001403E5890(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403E5890
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
 {
     if (!pGame->pQuestControl)
@@ -202,7 +202,7 @@ inline void ACT4Q1_OnIzualActivated(D2GameStrc* pGame)
     if (!pQuestData || !pQuestData->bNotIntro || pQuestData->nState >= 2)
         return;
 @QA@
-    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<UnitCallback_140378CE0>(sub_00000001404318D0));
+    SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<UnitCallback_14032D5F0>(sub_00000001403E5890));
 }
 ''',axes=dict(QA=['    pQuestData->nState = 2;\n    pQuestData->nStatusFlags = 0;','    pQuestData->nStatusFlags = 0;\n    pQuestData->nState = 2;']),needs='walkf attack escape',limit=1500)
     Q['mon']=_m
@@ -231,10 +231,10 @@ F('1404A55B0','AITHINK_Fn057_TentacleHead: goes under when nothing is near, come
     }
     if (pAiControl->dwAiParam[2] == 1)
     {
-        sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(4));
+        sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(4));
         return;
     }
-    D2UnitStrc* pNewTarget = sub_0000000140415470(pGame, pUnit, &nDistance, nullptr);
+    D2UnitStrc* pNewTarget = sub_00000001403BCF90(pGame, pUnit, &nDistance, nullptr);
     if (AI_RollPercentage(pUnit) < PARAM(0))
     {
         AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pNewTarget);

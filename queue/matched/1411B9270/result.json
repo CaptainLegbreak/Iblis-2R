@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001411B9270",
+ "target": "Message_1411B9270::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_1411B9270::HasFields, RepeatedPtrFieldBase::size, WriteUInt64ToArray, USub_1411B9270::?$RepeatedPtrField::Get, Message_1411B9270::unknown_fields, Message_1411B9270::has_value, Message_1411B9270::items_size, Message_1411B9270::items, Get"
+ ],
+ "functions_verified": [
+  "0x00000001411B9270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ed924e5a0d41c952960e42a3c839de78380dbf14ca8c29f65e631592f1ee163d",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 13:07:30",
+ "contributor": "claude",
+ "chat": "2r-s01k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:33:46",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:14:54Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

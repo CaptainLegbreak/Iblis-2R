@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141236F60",
+ "target": "Message_141236F60::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141236F60::HasFields, WriteVarint32ToArray, WriteTagToArray, RepeatedPtrFieldBase::size, WriteInt32ToArray, USub_141236F60::?$RepeatedPtrField::Get, Message_141236F60::HasBit, Message_141236F60::items_size, Message_141236F60::items, Get"
+ ],
+ "functions_verified": [
+  "0x00000001406A3F40",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0",
+  "0x0000000141236F60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "eef7805979c4cd8ad61454ce1553e74cb6fc463d792c91dd553ae8fd1a803355",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 19:29:56",
+ "contributor": "claude",
+ "chat": "2r-mm21",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m3sa",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:46:38",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:09:05",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,4 +1,0 @@
-
-## 2r-cx7a (claude), 2026-12-24 05:03:09Z
-
-blocked on two spots only (reference build: LootFilterRuleDetailsPanel::OnLoaded). A dropped 8-byte buffer (Dropped_140CF12C0) gives the pushed, never used r15 and r14/rbx in the three middle look-ups; everything matches but: (1) +0x79: the tree's size at rule data +0x40 is stored through rbx in the original, through the tree pointer (rax+0x28) here; moving the size out of the tree struct makes the compiler drop the zero stores after the memset (tried a nested header, a base class, stores in the constructor body); (2) +0x2F9: the key 0x29 lies in this's home slot [rsp+0x80] in the original, in a local at [rsp+0x20] here (without the dropped buffer it goes to the home slot, but then r15 and r14 are wrong; tried a named key, a key in a struct, other buffer sizes and places). xor ecx, ecx before 0x140CF2B40 is a dropped argument.

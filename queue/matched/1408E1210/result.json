@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408E1210",
+ "target": "sub_00000001408E1210",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_1408E1210::Capacity"
+ ],
+ "functions_verified": [
+  "0x00000001408E1210"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "47ac88ab228ff329f1dba4eb7164cd7d86fcbf71fa3b2defb9d20aa197ac6d58",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 06:06:36",
+ "contributor": "claude",
+ "chat": "2r-cl08",
+ "attempts": 13,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 22:28:14"
+}

@@ -1,11 +1,9 @@
-// Written by port/gen2.py from the disassembly.
-
-struct Record;
-Record* sub_00000001405C92B0(Record* pRecord);   // 0x00000001405C92B0
+// A type id: the first call takes the next number from the shared counter.
+extern int g_0000000141E7D6F4;   // 0x0000000141E7D6F4
 
 // 0x00000001405C9300
-void* sub_00000001405C9300(void* pThis)
+int sub_00000001405C9300()
 {
-    sub_00000001405C92B0((Record*)pThis);
-    return pThis;
+    static int s_nId = g_0000000141E7D6F4++;
+    return s_nId;
 }

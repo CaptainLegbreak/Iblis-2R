@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C42D80",
+ "target": "sub_0000000140C42D80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::String_1400357E0, BigString_CBDF60::BigString_CBDF60, Record_CBDF60::Record_CBDF60, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000140C42D80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "0cc5e9bdf1557a743f6caeeeadf587b60a924ef8c1dd73a7334707d19400abb0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 08:27:05",
+ "contributor": "esk",
+ "chat": "2r-lanes0406-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

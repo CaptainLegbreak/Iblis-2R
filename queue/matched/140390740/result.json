@@ -1,0 +1,74 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140390740",
+ "target": "D2GAME_SHRINES_Portal",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LevelId, GetTables, Town, Coords, FreeCoordinates"
+ ],
+ "functions_verified": [
+  "0x0000000140390740"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x177",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x19d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "eda9abb8a78a0dc4e3bc4a0f3490d3c219d099a2a27a1cb23debfa9af9fa5c95",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 23:09:34",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:52:16",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:09:59Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:07:15Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

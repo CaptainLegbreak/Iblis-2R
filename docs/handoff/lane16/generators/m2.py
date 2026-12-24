@@ -1,9 +1,9 @@
 import itertools,sys; sys.path.insert(0,'/root/s/tx'); import m1
 def gen():
     for n,(k,s) in enumerate(m1.gen()):
-        if not k.startswith('static') or 'const StringView_1407E3410 v' in s: continue
+        if not k.startswith('static') or 'const StringView_1407722F0 v' in s: continue
         if 'nBase + 1)' in s : continue
-        if '    const Param_1407E3510* p = pParams;' in s: continue
+        if '    const Param_1407723F0* p = pParams;' in s: continue
         if '* t = &' in s or 'tWhole.Append(szShort)' in s: continue
         for (i,a),(j,b),(l,c) in itertools.product(enumerate(['unsigned int nShift = (unsigned int)(unsigned long long)pText & 15;','unsigned long long nShift = (unsigned long long)pText & 15;','unsigned int nShift = (unsigned int)((unsigned long long)pText & 15);','const int nShift = (int)((long long)pText & 15);']),
             enumerate(['>> nShift) << nShift','>> (int)nShift) << (int)nShift','& (~0u << nShift)','/ (1u << nShift) << nShift']),

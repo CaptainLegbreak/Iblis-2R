@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-21 22:33:10Z",
+  "released": "2026-12-21 22:41:44Z",
+  "reason": "455 vs 470 B; retail relies on LTCG knowing the encoder keeps r8, see NOTES",
+  "compiles": 20,
+  "distance": 1014,
+  "last_problem": "sub_0000000140669670: ours is 455 bytes, the original is 470",
+  "best": true
+ },
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "claimed": "2026-12-22 00:26:19Z",
+  "released": "2026-12-22 00:27:25Z",
+  "reason": "r8 part fixed with verified encoder in unit (452 vs 470); recursion result register and loop alignment differ",
+  "compiles": 4,
+  "distance": 1018,
+  "last_problem": "sub_0000000140669670: ours is 452 bytes, the original is 470"
+ }
+]

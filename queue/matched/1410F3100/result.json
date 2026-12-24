@@ -1,0 +1,89 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F3100",
+ "target": "Message_1410F3100::Clear",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFieldSet::ClearFallback, UnknownFieldSet::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001410F3100"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "e395516fc43b6fe430d1aac2b492d36763fc046274c5af660cff90e351e4ce15",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 13:35:33",
+ "contributor": "freebuff-cloud",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c1a7",
+   "contributor": "claude-cloud-c1",
+   "claimed": "2026-12-15 08:40:18",
+   "released": "2026-12-15 13:27:01",
+   "reason": "1 byte off: rdi shrink-wrap save in [rsp+0x38] (orig) vs [rsp+0x30] (ours); everything else equal. 10 forms tried, see NOTES.md.",
+   "compiles": 12,
+   "distance": 2,
+   "last_problem": "sub_00000001410F3100: 2 byte(s) differ, first at +0x4b: ours 30 33 ff 48 39 41 08 76 / original 38 33 ff 48 39 41 08 76",
+   "best": true
+  },
+  {
+   "chat": "2r-c13z",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-15 23:10:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-7iaq",
+   "contributor": "claude",
+   "claimed": "2026-12-19 03:43:15",
+   "released": "2026-12-19 03:43:38",
+   "reason": "clone_port from twin 0x00000001411CCDB0: COMPILE_ERROR:   Z:\\home\\claude\\iblis-2r\\work\\1410F3100\\candidate.cpp(81): error C2660: 'Message_1411CCDB0::Clear': function does not take 1 arguments   Z:\\home\\claude\\iblis-2r\\work\\1410F3100\\candidate.cpp(87): error C2660: 'Message_14",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\1410F3100\\candidate.cpp(81): error C2660: 'Message_1411CCDB0::Clear': function does not take 1 arguments",
+   "best": true
+  },
+  {
+   "chat": "2r-w2zu",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:47:37",
+   "released": "2026-12-19 20:48:26",
+   "reason": "Ported from its shape twin 0x1411090E0 (same instructions); result INCONSISTENT:",
+   "compiles": 2,
+   "distance": 0,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+  },
+  {
+   "chat": "2r-fc43",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 13:34:51",
+   "released": "2026-12-19 21:36:21",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:39",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T03:42:38Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

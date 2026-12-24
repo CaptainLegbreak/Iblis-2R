@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141165C90",
+ "target": "sub_0000000141165C90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_141165C90::Object_141165C90, operator new"
+ ],
+ "functions_verified": [
+  "0x0000000141165C90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a0b99d7f02921f6f063ccd553f7dd44493bfa288517e170043fa59a81a6ef3f1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 16:24:01",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-zsni",
+   "contributor": "claude-lane6",
+   "claimed": "2026-12-13 16:16:28",
+   "released": "2026-12-13 16:20:24",
+   "reason": "Protobuf-style message New() (twin of 141164050): plain struct always stores vtable last, 112 vs 110 B; needs the real polymorphic class.",
+   "compiles": 1,
+   "distance": 1002,
+   "last_problem": "sub_0000000141165C90: ours is 112 bytes, the original is 110",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-13 16:44:36",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

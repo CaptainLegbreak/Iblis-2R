@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-w2zu",
+  "contributor": "claude",
+  "claimed": "2026-12-19 23:30:18",
+  "released": "2026-12-19 23:39:06",
+  "reason": "SIMD atan2 (y/x quotient, poly 0.0873/-0.3019, quadrant fix with copysign(pi/2,y)). Same ops; 618 vs 621. Vector loop: original reloads y from memory for the sign (andps xmm1,[rcx]) after dividing y in place; MSVC CSEs every second-load form we tried (loadu, load_ps, deref, loadu_si128). Scalar tail: original keeps two zeros (xmm9 for compares, xmm14 for 0-q) and the all-ones mask in xmm15; we get one zero. Source order inside the loop does not change the output.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_0000000140E93030: ours is 618 bytes, the original is 621",
+  "best": true
+ }
+]

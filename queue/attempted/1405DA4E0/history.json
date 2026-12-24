@@ -1,0 +1,35 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "claimed": "2026-12-21 05:29:50Z",
+  "released": "2026-12-21 05:33:07Z",
+  "reason": "record move-assign with a 63-bit-capacity pair array (steal when owned, else assign by pointer range); every block matches but registers differ (original: this in r14, arrays in rsi/rdi, count reuses rbp) and ours duplicates the epilogue, 434 vs 404",
+  "compiles": 6,
+  "distance": 1030,
+  "last_problem": "Record_1405DA4E0::sub_00000001405DA4E0: ours is 434 bytes, the original is 404",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 10:26:15Z",
+  "released": "2026-12-23 10:43:23Z",
+  "reason": "C++17 gives the frame and the free/steal part but for registers: the original has the other record's array in rdi, this array in rsi, this in r14; ours r14, rdi, rsi. From +0xE8 (copy of a borrowed array) the size and pointers follow from that. Tried virtual allocator, copy templates, capacity test without IsOwned.",
+  "compiles": 4,
+  "distance": 1015,
+  "last_problem": "Record_1405DA4E0::sub_00000001405DA4E0: ours is 419 bytes, the original is 404",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-23 18:45:18Z",
+  "released": "2026-12-23 19:19:05Z",
+  "reason": "403 against 404 with a copy template and Assign(first, last). Left: this array in rsi, the other in rdi, the record in r14 in the original; ours differs, and with it the borrowed-array path. walk 230 s.",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "Record_1405DA4E0::sub_00000001405DA4E0: ours is 403 bytes, the original is 404",
+  "best": true
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141318780",
+ "target": "sub_0000000141318780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_141318780::DecrementUses, SharedPtr_1400869B0::SharedPtr_1400869B0, SharedPtr_1400869B0::~SharedPtr_1400869B0, Callable_141318780::Target, Callable_141318780::operator(), Server_141318780::FindProtocol"
+ ],
+ "functions_verified": [
+  "0x0000000141318780"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "840183d3d744e255b8eea91a6b6da5eb994024640c1690f9cd1884ec221ac451",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-23 14:42:42",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 5,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 16:03:14"
+}

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014037BAA0",
+ "target": "sub_000000014037BAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Random, UnitStat"
+ ],
+ "functions_verified": [
+  "0x000000014037BAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a4451bb4417e8b6e26e84591869d5b2ecd88f7edbedbf9132654a7f9790bc3b8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-18 17:25:11",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

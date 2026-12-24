@@ -1,0 +1,50 @@
+struct Pair_14077DC50
+{
+    void* p0;   // 0x00
+    void* p8;   // 0x08
+};
+
+struct Settings_14077DC50
+{
+    unsigned int nFlags;        // 0x00
+    char pad04[0x4];
+    Pair_14077DC50 tPair08;     // 0x08
+    Pair_14077DC50 tPair18;     // 0x18
+    Pair_14077DC50 tPair28;     // 0x28
+    Pair_14077DC50 tPair38;     // 0x38
+    char pad48[0x8];
+    int n50;                    // 0x50
+    char pad54[0x4];
+    void* p58;                  // 0x58
+};
+
+// Copies every field the source sets over this one and merges its flags.
+// 0x000000014077DC50
+void sub_000000014077DC50(Settings_14077DC50* pThis, const Settings_14077DC50* pOther)
+{
+    if (pOther->p58)
+        pThis->p58 = pOther->p58;
+    if (pOther->nFlags & 8)
+        pThis->n50 = pOther->n50;
+    if (pOther->tPair08.p0 || pOther->tPair08.p8)
+    {
+        pThis->tPair08.p8 = pOther->tPair08.p8;
+        pThis->tPair08.p0 = pOther->tPair08.p0;
+    }
+    if (pOther->tPair18.p0 || pOther->tPair18.p8)
+    {
+        pThis->tPair18.p8 = pOther->tPair18.p8;
+        pThis->tPair18.p0 = pOther->tPair18.p0;
+    }
+    if (pOther->tPair28.p0 || pOther->tPair28.p8)
+    {
+        pThis->tPair28.p8 = pOther->tPair28.p8;
+        pThis->tPair28.p0 = pOther->tPair28.p0;
+    }
+    if (pOther->tPair38.p0 || pOther->tPair38.p8)
+    {
+        pThis->tPair38.p8 = pOther->tPair38.p8;
+        pThis->tPair38.p0 = pOther->tPair38.p0;
+    }
+    pThis->nFlags |= pOther->nFlags;
+}

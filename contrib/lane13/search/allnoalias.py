@@ -14,7 +14,7 @@ for n,v in enumerate(vs):
         a=al(b); 
         if a==b: continue
         voids=al(b,lambda s:s.startswith('void ') or s.startswith('bool '))
-        noal=al(b,lambda s:not re.search(r'Alloc|140BB4BD0|14014E5[0-9A-F]0|operator',s))
+        noal=al(b,lambda s:not re.search(r'Alloc|140B3AC60|14014E5[0-9A-F]0|operator',s))
         T=Target('0x'+v); d=f'/root/s/perm/w/{v}_n{K}'; os.makedirs(d,exist_ok=True); p=f'{d}/b.cpp'; open(p,'w').write(b); dr=markers(p)
         t=list(dict.fromkeys([b,a,voids,noal])); s=evalb(T,d,t,dr); shutil.rmtree(d,ignore_errors=True)
         i=min(range(len(s)),key=lambda i:s[i]); r=f'{v} {s[0]:.2f} {s[i]:.2f}'

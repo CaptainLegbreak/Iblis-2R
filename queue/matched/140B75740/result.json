@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B75740",
+ "target": "stbi__jpeg_decode_block_prog_dc",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): stbi__jpeg_huff_decode, stbi__extend_receive, stbi__jpeg_get_bit"
+ ],
+ "functions_verified": [
+  "0x0000000140B75740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "38426afc6cc561b115b6cf7bddce990f323f83a1fd4cdbb5e7cc8907651df7ca",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 04:42:19",
+ "contributor": "claude",
+ "chat": "2r-fr7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

@@ -1,6 +1,6 @@
 from atom import w,W
 import itertools
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/l4.cpp').read()
 a=s.index(f"        Node{X}** const ppFirst = ppBuckets;"); b=s.index("    }\n};\n",a)
 C=f"Iterator{X}(Node{X}* node, Node{X}** bucket, const void* third) : pNode(node), ppBucket(bucket), pThird(third) {{}}"; assert C in s

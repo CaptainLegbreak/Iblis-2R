@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141063660",
+ "target": "Client_141063660::Initialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String::String, String::String, String::~String, StreamBuffer::StreamBuffer, StreamBuffer::~StreamBuffer, StringBuffer::StringBuffer, StringBuffer::GetCString, IosBase::IosBase, IosBase::~IosBase, IosBase::Init, OutStream::OutStream, OutStream::~OutStream, StringStream::StringStream, StringStream::SetVtable, StringStream::~StringStream, ??_DStringStream@@QEAAXXZ, Message_141184740::Message_141184740, Message_141184740::release_version, SemanticVersion::~SemanticVersion, SemanticVersion::SemanticVersion, Print, operator<<, UNode_141063660::?$Map::begin, UNode_141063660::?$Map::end, VersionText, ?6$0O, ?6$01, UNode_141063660::?$Iterator::?$Iterator, UNode_141063660::?$Iterator::?$Iterator, UNode_141063660::?$Iterator::SkipEmpty, UNode_141063660::?$Iterator::operator++, UNode_141063660::?$Iterator::operator!=, UNode_141063660::?$Iterator::operator*"
+ ],
+ "functions_verified": [
+  "0x0000000141063660"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d69eb2c3a4c531133ebe241a6bbead25ecc98e6f4798b6c1ac98c04c60e8d54e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 12:01:29",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 20:26:29",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

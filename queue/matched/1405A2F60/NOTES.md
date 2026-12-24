@@ -1,3 +1,0 @@
-Compatibility provenance: compared through the guarded runner against the documented original dump; the105 recovered code pages remain excluded.
-
-First valid candidate EQUAL155B with all three unwind entries. Reused verified7100F0 ChangeArray body with actual1405A2F60 208 14057DF90[1]-byte element stride and destructor1405A2F60 208 14057DF90[2]. The1405A2F60 specialization preserves exact loops, signed pointer differences, saved-register homes, allocator virtualFree and adopted begin/end/capacity. Opaque element representation reflects only the observed full stride; established destructor argument type is preserved through its proven offset-zero prefix.

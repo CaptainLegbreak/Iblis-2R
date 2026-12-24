@@ -18,7 +18,7 @@ namespace protobuf {
 namespace {
 
 // UnknownFieldSet::field_count, which unknown_field_set.h has inline; this image keeps one copy out of line.
-// 0x0000000140A6C3E0
+// 0x00000001409F26D0
 __declspec(noinline) int UnknownFieldSet_field_count(const UnknownFieldSet* set)
 {
   return set->empty_fields() ? 0 : set->field_vector_size();
@@ -35,7 +35,7 @@ namespace io {
 namespace {
 
 // CodedOutputStream::VarintSize64 (io/coded_stream.cc).
-// 0x0000000140A6BCC0
+// 0x00000001409F1FB0
 __declspec(noinline) int CodedOutputStream_VarintSize64(uint64 value) {
   if (value < (1ull << 35)) {
     if (value < (1ull << 7)) {
@@ -76,7 +76,7 @@ namespace internal {
 namespace {
 
 // WireFormat::ComputeUnknownFieldsSize (wire_format.cc).
-// 0x0000000140A6CFB0
+// 0x00000001409F32A0
 __declspec(noinline) int WireFormat_ComputeUnknownFieldsSize(
     const UnknownFieldSet& unknown_fields) {
   int size = 0;

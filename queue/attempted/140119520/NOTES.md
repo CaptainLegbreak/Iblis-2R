@@ -1,0 +1,1 @@
+Iterator twins differ in element: byte/NUL 140119520 vs range [rdi]/[rdi+8] 140119330 vs word/+2 1400C51A0/1400C5390 (byte callee 140B4F5E0 vs word 140B4F820); same callees 1400C5940/140B4F920/cookie.

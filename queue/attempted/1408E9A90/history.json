@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l7c7",
+  "contributor": "claude-cloud7",
+  "claimed": "2026-12-21 22:56:38Z",
+  "released": "2026-12-21 23:06:01Z",
+  "reason": "register allocation only (rbx/rdx vs rcx/r8 for the two sizes); same length, see NOTES",
+  "compiles": 4,
+  "distance": null,
+  "last_problem": "sub_00000001408E9A90+0x25: g_0000000141C1DD00 is marked 0x141c1dd00 but the original uses 0xcbddcfdb"
+ }
+]

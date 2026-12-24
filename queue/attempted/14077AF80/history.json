@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-22 03:24:10Z",
+  "released": "2026-12-22 03:27:19Z",
+  "reason": "only frame layout differs: frequency local in a home slot in ours, in the frame in the original (228 vs 231); see NOTES.md",
+  "compiles": 3,
+  "distance": 1003,
+  "last_problem": "sub_000000014077AF80: ours is 228 bytes, the original is 231",
+  "best": true
+ }
+]

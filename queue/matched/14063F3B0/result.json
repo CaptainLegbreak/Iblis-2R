@@ -1,29 +1,35 @@
 {
  "status": "MATCHED",
  "va": "0x000000014063F3B0",
- "target": "sub_000000014063F3B0",
- "problems": [],
+ "target": "Record_14063F3B0::Record_14063F3B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): OptionalByte_14063F3B0::OptionalByte_14063F3B0"
+ ],
  "functions_verified": [
   "0x000000014063F3B0"
  ],
  "restored": [],
- "source_sha256": "7e08d09e8375623a3b23ede874cd241806390a01fbb080e8117215dbd50be0fa",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "07c154255fe01633031d70b8920b2d12e3585613346d0c0966edd506804dafaa",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:02:00",
- "contributor": "claude",
+ "time": "2026-12-13 10:52:14",
+ "contributor": "claude-cloud-l4",
+ "chat": "2r-l4k9",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 18:30:20",
+ "verified": "2026-12-13 13:11:51",
  "reworks": [
   {
-   "contributor": "signatures",
+   "contributor": "modernize",
    "chat": null,
-   "verified": "2026-12-23T00:10:58Z",
+   "verified": "2026-12-19T22:19:20Z",
    "verifier": "claude",
    "what": [
-    "callees' signatures"
+    "names"
    ],
    "replaced": "previous1.cpp"
   }

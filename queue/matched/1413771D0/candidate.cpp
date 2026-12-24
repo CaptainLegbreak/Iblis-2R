@@ -1,7 +1,10 @@
-void sub_00000001413753E0(void* a1, void* a2);   // 0x00000001413753E0
+// Written by port/gen2.py from the disassembly.
+
+extern void* g_000000014171E430[];   // 0x000000014171E430
 
 // 0x00000001413771D0
-void sub_00000001413771D0(char* p1)
+void** sub_00000001413771D0(void* pThis, void** pOut)
 {
-    sub_00000001413753E0(*(void**)(p1 + 0x8), p1 + 0x10);
+    *pOut = g_000000014171E430;
+    return pOut;
 }

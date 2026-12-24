@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-17 09:29:59",
+  "released": "2026-12-17 09:32:22",
+  "reason": "Bounded full source evidence retained; shared move roles168/30diff, record250 copy170/168 affine cursor, or known bucket146/168 RAX shadow",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_0000000140551CD0: ours is 204 bytes, the original is 168",
+  "best": true
+ }
+]

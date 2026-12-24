@@ -1,9 +1,9 @@
 {
  "status": "MATCHED",
  "va": "0x00000001412FC670",
- "target": "compile_ref_matchingpath",
+ "target": "Owner_00000001412FC670::Remove",
  "problems": [
-  "bodies not compared (no marker and not used by the target): sljit_alloc_memory, sljit_set_label, emit_ijump, set_jump, add_jump"
+  "bodies not compared (no marker and not used by the target): Lock_00000001412FC670::Lock_00000001412FC670, Lock_00000001412FC670::~Lock_00000001412FC670"
  ],
  "functions_verified": [
   "0x00000001412FC670"
@@ -14,16 +14,28 @@
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "38e3fe81b4343e74cbdcd78bbb0543c4a656f6d0ba0504681f8d4c9aba31a54d",
+ "source_sha256": "87980b46254f9ae6dcfa83f46c461a55a625fd48d86f2f8dbbad56e105cd434a",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-23 09:40:33",
+ "time": "2026-12-22 10:52:45",
  "contributor": "claude",
- "chat": "2r-l23w",
+ "chat": "2r-m15k",
  "attempts": 1,
- "history": [],
+ "history": [
+  {
+   "chat": "2r-y25v",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:32:24",
+   "released": "2026-12-12 23:37:46",
+   "reason": "guard form misses the tail jmp to End() once the entry's address is passed; plain form swaps rbx/rdi; see NOTES.md",
+   "compiles": 13,
+   "distance": 14,
+   "last_problem": "Owner_00000001412FC670::Add: 14 byte(s) differ, first at +0x38: ours ff 50 10 48 8b 5c 24 30 / original 48 8b 5c 24 30 48 83 c4",
+   "best": true
+  }
+ ],
  "verifier": "claude",
- "verified": "2026-12-23 09:41:43"
+ "verified": "2026-12-22 11:24:26"
 }

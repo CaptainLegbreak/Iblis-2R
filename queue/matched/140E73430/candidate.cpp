@@ -1,0 +1,46 @@
+// Tears an object down member by member, last member first (each call destroys one member), and returns it.
+struct Store_140E715B0;
+void sub_0000000140E715B0(Store_140E715B0* pStore);   // 0x0000000140E715B0
+struct Store_140E716E0;
+void sub_0000000140E716E0(Store_140E716E0* pStore);   // 0x0000000140E716E0
+struct Store_140E71810;
+void sub_0000000140E71810(Store_140E71810* pStore);   // 0x0000000140E71810
+struct Store_140E71940;
+void sub_0000000140E71940(Store_140E71940* pStore);   // 0x0000000140E71940
+struct Store_140E71A70;
+void sub_0000000140E71A70(Store_140E71A70* pStore);   // 0x0000000140E71A70
+struct Store_140E71BA0;
+void sub_0000000140E71BA0(Store_140E71BA0* pStore);   // 0x0000000140E71BA0
+struct Store_140E71CD0;
+void sub_0000000140E71CD0(Store_140E71CD0* pStore);   // 0x0000000140E71CD0
+struct Store_140E71E00;
+void sub_0000000140E71E00(Store_140E71E00* pStore);   // 0x0000000140E71E00
+struct Store_140E71F30;
+void sub_0000000140E71F30(Store_140E71F30* pStore);   // 0x0000000140E71F30
+struct Store_140E72060;
+void sub_0000000140E72060(Store_140E72060* pStore);   // 0x0000000140E72060
+
+// 0x0000000140E73430
+void* sub_0000000140E73430(char* pThis)
+{
+    sub_0000000140E715B0((Store_140E715B0*)(pThis + 0x1BDA0));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0x1B520));
+    sub_0000000140E71810((Store_140E71810*)(pThis + 0x17C70));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0x173F0));
+    sub_0000000140E71940((Store_140E71940*)(pThis + 0x14D40));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0x144C0));
+    sub_0000000140E71A70((Store_140E71A70*)(pThis + 0x11C10));
+    sub_0000000140E71A70((Store_140E71A70*)(pThis + 0xF360));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0xEAE0));
+    sub_0000000140E71940((Store_140E71940*)(pThis + 0xC430));
+    sub_0000000140E71BA0((Store_140E71BA0*)(pThis + 0xB2A0));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0xAA20));
+    sub_0000000140E71CD0((Store_140E71CD0*)(pThis + 0x8570));
+    sub_0000000140E716E0((Store_140E716E0*)(pThis + 0x7CF0));
+    sub_0000000140E71E00((Store_140E71E00*)(pThis + 0x4E40));
+    sub_0000000140E71E00((Store_140E71E00*)(pThis + 0x1F90));
+    sub_0000000140E71BA0((Store_140E71BA0*)(pThis + 0xE00));
+    sub_0000000140E71F30((Store_140E71F30*)(pThis + 0x680));
+    sub_0000000140E72060((Store_140E72060*)pThis);
+    return pThis;
+}

@@ -1,0 +1,24 @@
+[
+ {
+  "chat": "2r-m14k",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:13:20Z",
+  "released": "2026-12-22 19:28:11Z",
+  "reason": "ten instructions in the first end test: the original has *ppObject in r9 and the members end in rdx; 25 forms and automut tried, see NOTES.md",
+  "compiles": 1,
+  "distance": 32,
+  "last_problem": "sub_000000014069DB50: 32 byte(s) differ, first at +0x3c: ours 48 bd ff ff ff ff ff ff / original 4c 8b 0e 48 bd ff ff ff",
+  "best": true
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 05:11:17Z",
+  "released": "2026-12-24 05:25:59Z",
+  "reason": "still the first look-up's end test (32 bytes): the original keeps *ppObject in r9 (and reuses it for the next look-up's call when the member is missing), reads the member pointer into rcx early and builds members + size in rdx. Tried on top of the 25 forms before: RapidJSON's own iterators with and without safebuffers (36 combinations), the forms that solved 0x14027CB10, 0x140593E60 and 0x14090B8E0, 64 combinations of pointer, object and comparison forms, 202 s of random search. A reference to the returned slot gives r9 but another order.",
+  "compiles": 135,
+  "distance": 23,
+  "last_problem": "sub_000000014069DB50: 32 byte(s) differ, first at +0x3c: ours 48 bd ff ff ff ff ff ff / original 4c 8b 0e 48 bd ff ff ff",
+  "best": true
+ }
+]

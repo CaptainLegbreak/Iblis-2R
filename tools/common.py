@@ -1,7 +1,7 @@
 """Shared helpers for the Iblis-2R tools. Python 3.9+; brief.py also needs capstone (pip install capstone).
 
 Your settings live in ~/.iblis-2r.json (written by setup.py):
-  {"image": ".../d2r95032.pe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
+  {"image": ".../d2r91923.exe", "cl": ".../cl.exe", "runner": "native" | "wine", "name": "yourname"}
 """
 import tempfile, hashlib, json, os, random, re, shutil, string, struct, subprocess, sys, time
 
@@ -10,7 +10,7 @@ CFG = json.load(open(os.path.join(ROOT, 'build', 'config.json')))
 BASE = 0x140000000
 Q = os.path.join(ROOT, 'queue')
 WORK = os.path.join(ROOT, 'work')
-SETTINGS = os.path.expanduser('~/.iblis-2r.json')
+SETTINGS = os.environ.get('IBLIS_2R_SETTINGS') or os.path.expanduser('~/.iblis-2r.json')
 
 
 def die(msg, code=2):
@@ -35,6 +35,10 @@ def settings():
     for k in ('image', 'cl', 'name'):
         if k not in s:
             die('~/.iblis-2r.json needs %r: run tools/setup.py again' % k)
+    n = CFG['image'].get('size')
+    if n and os.path.exists(s['image']) and os.path.getsize(s['image']) != n:
+        die('the image in your settings (%s) is not build 91923, which this project moved to on 2026-12-24 (docs/BUILD91923.md). '
+            'Get d2r91923.exe from the owner, then run: python tools/setup.py --image PATH' % s['image'])
     return s
 
 

@@ -47,7 +47,7 @@ struct D2ActiveRoomStrc
     char p44[0x64];
     D2UnitStrc* pFirstUnit;                 // 0xA8
 };
-struct Relation_14037EA50
+struct Relation_1403331D0
 {
     unsigned int nUnitId;                   // 0x00
     unsigned int nFlags;                    // 0x04
@@ -67,30 +67,30 @@ struct Message_8E
     int nUnitId;                            // 0x06
 };
 #pragma pack(pop)
-struct PickUp_140382370
+struct PickUp_140336AA0
 {
     void* pLeft;                            // 0x00
     bool bDone;                             // 0x08
 
-    PickUp_140382370();
+    PickUp_140336AA0();
 };
-int sub_00000001402CACE0(D2UnitStrc* pFirst, D2UnitStrc* pSecond);   // 0x00000001402CACE0
+int sub_00000001402817F0(D2UnitStrc* pFirst, D2UnitStrc* pSecond);   // 0x00000001402817F0
 // iblis: differs the same record under the type names this unit uses
-int sub_0000000140283410(D2UnitStrc* pFirst, D2UnitStrc* pSecond, int nMask);   // 0x0000000140283410
-D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);   // 0x0000000140377260
-Relation_14037EA50* sub_000000014037EA50(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x000000014037EA50
-PickUp_140382370 sub_0000000140382370(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pCorpse);   // 0x0000000140382370
-int sub_0000000140288C20(void* pPlayerData, int nUnitId, int nKey);   // 0x0000000140288C20
-void sub_000000014023CB20(D2ActiveRoomStrc* pRoom, int nType, int nUnitId);   // 0x000000014023CB20
-D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_000000014027E980(D2UnitStrc* pUnit);   // 0x000000014027E980
-void sub_00000001403757F0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
-void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+int sub_000000014023C470(D2UnitStrc* pFirst, D2UnitStrc* pSecond, int nMask);   // 0x000000014023C470
+D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);   // 0x000000014032BC10
+Relation_1403331D0* sub_00000001403331D0(D2UnitStrc* pPlayer, D2UnitStrc* pOther);   // 0x00000001403331D0
+PickUp_140336AA0 sub_0000000140336AA0(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pCorpse);   // 0x0000000140336AA0
+int sub_0000000140241CF0(void* pPlayerData, int nUnitId, int nKey);   // 0x0000000140241CF0
+void sub_00000001401F79B0(D2ActiveRoomStrc* pRoom, int nType, int nUnitId);   // 0x00000001401F79B0
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
+void sub_0000000140237A30(D2UnitStrc* pUnit);   // 0x0000000140237A30
+void sub_000000014032A3A0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
+void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
+void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 // iblis: differs the same record under the type names this unit uses
-void sub_000000014035ED40(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x000000014035ED40
+void sub_0000000140313AF0(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pArg);   // 0x0000000140313AF0
 // iblis: differs the message goes through the callback's third argument, whose pointer type the sender does not know
-void sub_0000000140378EF0(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);   // 0x0000000140378EF0
+void sub_000000014032D800(D2GameStrc* pGame, void (*pfnCallback)(D2GameStrc*, D2UnitStrc*, void*), void* pArg);   // 0x000000014032D800
 
 struct Tables_1403400B0
 {
@@ -102,7 +102,7 @@ struct D2DataTablesSlotStrc
     Tables_1403400B0* pDataTables;
     void* unused;
 };
-extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 __forceinline Tables_1403400B0* GetTables(unsigned char nVersion)
 {
@@ -158,7 +158,7 @@ __forceinline bool IsDead(D2UnitStrc* pUnit)
 
 inline D2PlayerDataStrc* GetPlayerData(D2UnitStrc* pUnit)
 {
-    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_000000014027D6D0(pUnit));
+    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_0000000140236970(pUnit));
     if (pData && pData->nMagic == 0x1020304)
         return pData;
     return nullptr;
@@ -167,7 +167,7 @@ inline D2PlayerDataStrc* GetPlayerData(D2UnitStrc* pUnit)
 inline unsigned int GetKillerId(D2UnitStrc* pUnit)
 {
     unsigned int nId = 0xFFFFFFFF;
-    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_000000014027D6D0(pUnit));
+    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_0000000140236970(pUnit));
     if (pData && pData->nMagic == 0x1020304)
         nId = pData->nKillerId;
     return nId;
@@ -175,7 +175,7 @@ inline unsigned int GetKillerId(D2UnitStrc* pUnit)
 
 inline void* GetP40(D2UnitStrc* pUnit)
 {
-    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_000000014027D6D0(pUnit));
+    D2PlayerDataStrc* pData = static_cast<D2PlayerDataStrc*>(sub_0000000140236970(pUnit));
     if (pData && pData->nMagic == 0x1020304)
         return pData->p40;
     return nullptr;
@@ -185,7 +185,7 @@ __forceinline D2UnitStrc* GetPlayer(D2GameStrc* pGame, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
     D2UnitStrc* pResult = nullptr;
-    D2UnitStrc** ppBucket = sub_0000000140377260(0, pGame, nUnitId);
+    D2UnitStrc** ppBucket = sub_000000014032BC10(0, pGame, nUnitId);
     if (ppBucket)
         for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
             if (pUnit->id == nUnitId)
@@ -197,7 +197,7 @@ __forceinline D2UnitStrc* GetPlayer2(D2GameStrc* pGame, unsigned int nUnitId)
 {
     D2_ASSERT(pGame);
     D2UnitStrc* pResult = nullptr;
-    D2UnitStrc** ppBucket = sub_0000000140377260(0, pGame, nUnitId);
+    D2UnitStrc** ppBucket = sub_000000014032BC10(0, pGame, nUnitId);
     if (ppBucket)
     {
         for (D2UnitStrc* pUnit = *ppBucket; pUnit; pUnit = pUnit->pListNext)
@@ -246,14 +246,14 @@ inline int GetUnitId(D2UnitStrc* pUnit)
 
 inline void RemoveCorpse(D2UnitStrc* pOwner, int nUnitId)
 {
-    void* pData = sub_000000014027D6D0(pOwner);
-    sub_0000000140288C20(pData, nUnitId, 1);
+    void* pData = sub_0000000140236970(pOwner);
+    sub_0000000140241CF0(pData, nUnitId, 1);
 }
 
 inline void Redraw(D2UnitStrc* pUnit, int nUnitId)
 {
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-    sub_000000014023CB20(pRoom, 0, nUnitId);
+    sub_00000001401F79B0(pRoom, 0, nUnitId);
 }
 
 __forceinline D2UnitStrc* FindNearPlayer(D2UnitStrc* pNear, unsigned int nUnitId)
@@ -276,7 +276,7 @@ __forceinline D2UnitStrc* FindNearPlayer(D2UnitStrc* pNear, unsigned int nUnitId
 
 __forceinline int MayLoot(D2UnitStrc* pOwner, D2UnitStrc* pPlayer)
 {
-    Relation_14037EA50* pRelation = sub_000000014037EA50(pOwner, pPlayer);
+    Relation_1403331D0* pRelation = sub_00000001403331D0(pOwner, pPlayer);
     if (pOwner == pPlayer)
         return false;
     if (!pRelation)
@@ -291,14 +291,14 @@ __forceinline void SendCorpse(D2GameStrc* pGame, int nKillerId, int nUnitId)
     tMessage.nSubId = 0;
     tMessage.nKillerId = nKillerId;
     tMessage.nUnitId = nUnitId;
-    sub_0000000140378EF0(pGame, sub_000000014035ED40, &tMessage);
+    sub_000000014032D800(pGame, sub_0000000140313AF0, &tMessage);
 }
 
 inline void SetInteract(D2UnitStrc* pUnit, unsigned short nType)
 {
     pUnit->nInteractType = nType;
     pUnit->pInteract = pUnit;
-    sub_00000001402AA2B0(pUnit);
+    sub_0000000140262540(pUnit);
     pUnit->dwFlagEx |= 0x400;
 }
 
@@ -306,7 +306,7 @@ inline Packet_1403400B0 Read(const Packet_1403400B0* p, int nSize) { return *p; 
 // 0: refused, 1: something was left, 2: took everything
 __forceinline bool TakeAll(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pCorpse, void** ppLeft)
 {
-    const PickUp_140382370 tPickUp = sub_0000000140382370(pGame, pPlayer, pCorpse);
+    const PickUp_140336AA0 tPickUp = sub_0000000140336AA0(pGame, pPlayer, pCorpse);
     if (!tPickUp.bDone)
         return 0;
     *ppLeft = tPickUp.pLeft;
@@ -318,8 +318,8 @@ __forceinline void Finish(D2GameStrc* pGame, D2UnitStrc* pCorpse, unsigned int n
     RemoveCorpse(GetPlayer2(pGame, nOwnerId), GetUnitId(pCorpse));
     Redraw(pCorpse, GetUnitId(pCorpse));
     SendCorpse(pGame, nOwnerId, GetUnitId(pCorpse));
-    sub_000000014027E980(pCorpse);
-    sub_00000001403757F0(pGame, pCorpse);
+    sub_0000000140237A30(pCorpse);
+    sub_000000014032A3A0(pGame, pCorpse);
 }
 
 // Handles a player's request to take what lies on a corpse: the corpse has to be near, dead and either the player's own
@@ -340,13 +340,13 @@ int sub_00000001403400B0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
         return 1;
     if (!(pCorpse->dwFlagEx & 2))
         return 1;
-    if (sub_00000001402CACE0(pPlayer, pCorpse) > 50u)
+    if (sub_00000001402817F0(pPlayer, pCorpse) > 50u)
         return 1;
     if (!IsDead(pCorpse))
         return 1;
     if (!CheckState(pCorpse, 7))
         return 1;
-    if (sub_00000001402CACE0(pPlayer, pCorpse) > 8u || sub_0000000140283410(pPlayer, pCorpse, 0x804))
+    if (sub_00000001402817F0(pPlayer, pCorpse) > 8u || sub_000000014023C470(pPlayer, pCorpse, 0x804))
         return 4;
     const unsigned int nOwnerId = GetKillerId(pCorpse);
     if (nOwnerId != tPacket.nOwnerId)

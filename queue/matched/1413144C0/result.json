@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413144C0",
+ "target": "Response_1413144C0::SendHeaders",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140B4AD00::String_140B4AD00, String_140B4AD00::~String_140B4AD00, Iterator_1413144C0::Iterator_1413144C0, Iterator_1413144C0::SkipEmpty, Iterator_1413144C0::Next, Map_1413144C0::First, Response_1413144C0::Write"
+ ],
+ "functions_verified": [
+  "0x00000001413144C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8d93aea80ee8c80babf48e58c0e4a1e96f4a83ea427a6f34760de25d796aa9ad",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 08:09:28",
+ "contributor": "claude",
+ "chat": "2r-5fe7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

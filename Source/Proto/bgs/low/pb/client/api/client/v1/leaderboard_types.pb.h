@@ -72,27 +72,27 @@ class Score : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Score* New() const;   // 0x0000000141206630
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141206A20
+  Score* New() const;   // 0x0000000141181DF0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411821E0
   void CopyFrom(const Score& from);
   void MergeFrom(const Score& from);
-  void Clear();   // 0x00000001411BD430
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141138D70
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141206990
+  int ByteSize() const;   // 0x0000000141182150
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001412066C0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141181E80
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141206890
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141206920
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141182050
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411820E0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141206D60
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141182520
 
   // nested types ----------------------------------------------------
 
@@ -135,7 +135,7 @@ class Score : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Score* default_instance_;   // 0x0000000141E0FE48
+  static Score* default_instance_;   // 0x0000000141D20C28
 };
 // -------------------------------------------------------------------
 
@@ -166,27 +166,27 @@ class Rank : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Rank* New() const;   // 0x0000000141206FF0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141208100
+  Rank* New() const;   // 0x00000001411827B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411838C0
   void CopyFrom(const Rank& from);
   void MergeFrom(const Rank& from);
-  void Clear();   // 0x00000001412070A0
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000141182860
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000141207D60
+  int ByteSize() const;   // 0x0000000141183520
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141207290
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141182A50
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412078C0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141207B00
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141183080
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411832C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
-  void SharedDtor();   // 0x0000000141206E10
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SharedDtor();   // 0x00000001411825D0
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141208660
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141183E20
 
   // nested types ----------------------------------------------------
 
@@ -197,7 +197,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_user();
   static const int kUserFieldNumber = 1;
   inline const ::bgs::protocol::account::v2::Identity& user() const;
-  ::bgs::protocol::account::v2::Identity* mutable_user();   // 0x0000000141205B80
+  ::bgs::protocol::account::v2::Identity* mutable_user();   // 0x0000000141181340
   inline ::bgs::protocol::account::v2::Identity* release_user();
   inline void set_allocated_user(::bgs::protocol::account::v2::Identity* user);
 
@@ -256,7 +256,7 @@ class Rank : public ::google::protobuf::Message {
   inline void clear_score();
   static const int kScoreFieldNumber = 7;
   inline const ::bgs::protocol::leaderboard::v1::client::Score& score() const;
-  ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();   // 0x0000000141205C10
+  ::bgs::protocol::leaderboard::v1::client::Score* mutable_score();   // 0x00000001411813D0
   inline ::bgs::protocol::leaderboard::v1::client::Score* release_score();
   inline void set_allocated_score(::bgs::protocol::leaderboard::v1::client::Score* score);
 
@@ -318,7 +318,7 @@ class Rank : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fapi_2fclient_2fv1_2fleaderboard_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Rank* default_instance_;   // 0x0000000141E0FE50
+  static Rank* default_instance_;   // 0x0000000141D20C20
 };
 // ===================================================================
 
@@ -449,7 +449,7 @@ inline const ::bgs::protocol::account::v2::Identity& Rank::user() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.leaderboard.v1.client.Rank.user)
   return user_ != NULL ? *user_ : *default_instance_->user_;
 }
-#ifndef IBLIS_KEPT_Rank_user   // retail also has this accessor at 0x0000000141205B80
+#ifndef IBLIS_KEPT_Rank_user   // retail also has this accessor at 0x0000000141181340
 inline ::bgs::protocol::account::v2::Identity* Rank::mutable_user() {
   set_has_user();
   if (user_ == NULL) user_ = new ::bgs::protocol::account::v2::Identity;
@@ -768,7 +768,7 @@ inline const ::bgs::protocol::leaderboard::v1::client::Score& Rank::score() cons
   // @@protoc_insertion_point(field_get:bgs.protocol.leaderboard.v1.client.Rank.score)
   return score_ != NULL ? *score_ : *default_instance_->score_;
 }
-#ifndef IBLIS_KEPT_Rank_score   // retail also has this accessor at 0x0000000141205C10
+#ifndef IBLIS_KEPT_Rank_score   // retail also has this accessor at 0x00000001411813D0
 inline ::bgs::protocol::leaderboard::v1::client::Score* Rank::mutable_score() {
   set_has_score();
   if (score_ == NULL) score_ = new ::bgs::protocol::leaderboard::v1::client::Score;

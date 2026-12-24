@@ -6,7 +6,7 @@
 It follows the registers through the function (walk), reads off the file, the messages with their constructors, the
 links between default instances and the oneof defaults (gen), and tries a few spellings of the constructor and of what
 the link knew about the pointers. 139 of the image's 161 match (2r-9zy1, 2026-12-21). It does not handle the files that
-register extensions (0x140818DA0, 0x14128EEF0, 0x1412BD610) or build string defaults (0x141192A20)."""
+register extensions (0x1407A7C80, 0x14120A3A0, 0x141238AC0) or build string defaults (0x14110E470)."""
 import sys,re,os,json; ROOT_=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0,os.path.join(ROOT_,'tools')); os.chdir(ROOT_)
 import capstone; from capstone import x86; from common import *
 img=Image(settings()['image']); B0=0x140000000
@@ -81,7 +81,7 @@ def walk(va):
             ar=[R.get(x,('u',)) for x in('rcx','rdx','r8','r9')]
             ev.append(('call',t,ar,i.address))
             for x in('rcx','rdx','r8','r9','r10','r11'): R[x]=('u',)
-            if t[0]=='ind' and t[1][0]=='vt' and t[1][1]==0x141F2E780 and t[1][2]==8 or t[0]=='ind' and t[1][0]=='mem' : R['rax']=('o',nobj); ev[-1]=('new',nobj,ar[1],ar[2],i.address); nobj+=1
+            if t[0]=='ind' and t[1][0]=='vt' and t[1][1]==0x141E3F510 and t[1][2]==8 or t[0]=='ind' and t[1][0]=='mem' : R['rax']=('o',nobj); ev[-1]=('new',nobj,ar[1],ar[2],i.address); nobj+=1
             else: R['rax']=('ret',i.address)
             continue
         ev.append(('?',mn+' '+i.op_str,i.address))
@@ -146,21 +146,21 @@ def gen(va):
     # head: the static, the file, the two checks
     st=next(e for e in ev if e[0]=='st' and e[1][0]=='g'); 
     if st[2][1:]!=(1,) or st[3]!=1: raise Bad('no run-once flag')
-    k=next(i for i,e in enumerate(ev) if e[0]=='call' and e[1]==('f',0x140A808C0)) if any(e[0]=='call' and e[1]==('f',0x140A808C0) for e in ev) else None
+    k=next(i for i,e in enumerate(ev) if e[0]=='call' and e[1]==('f',0x140A06B30)) if any(e[0]=='call' and e[1]==('f',0x140A06B30) for e in ev) else None
     lite=k is None
-    if lite: k=next(i for i,e in enumerate(ev) if e[0]=='test' and e[1][:2]==('gv',0x141F2E780))
+    if lite: k=next(i for i,e in enumerate(ev) if e[0]=='test' and e[1][:2]==('gv',0x141E3F510))
     lea=[int(x) for x in {e[2][1] for e in ev[:k] if e[0]=='st' and e[1][0]=='s' and e[2][0]=='ga'} ]
     files=[a for a in lea if cstr(a).endswith('.cc')]; lines=[e[2][1] for e in ev[:k] if e[0]=='st' and e[1][0]=='s' and e[2][0]=='c' and e[3]==4 and 20<e[2][1]<5000]
     if len(files)!=1 or len(lines)<2: raise Bad('file %s lines %s'%(files,lines))
     # dependencies: calls between the second check and the registration
-    skip={0x14005F130,0x140A6BF50,0x140BB4BD0}
+    skip={0x14005EEE0,0x1409F2240,0x140B3AC60}
     deps=[e[1][1] for e in ev[:k] if e[0]=='call' and e[1][0]=='f' and e[1][1] not in skip]
     # (a run of argument-less calls right before the registration)
     for a in deps: n=fdecl(a)[0]; body.append('    %s();'%n)
     if not lite:
-        dsc=ev[k][2]; body.append('    %s(%s, %d);'%('sub_0000000140A808C0',ga(dsc[0][1]),dsc[1][1]))
+        dsc=ev[k][2]; body.append('    %s(%s, %d);'%('sub_0000000140A06B30',ga(dsc[0][1]),dsc[1][1]))
         r=ev[k+2]
-        if not(ev[k+1][0]=='call' and r[0]=='call' and r[1]==('f',0x140A69E20)): raise Bad('registration')
+        if not(ev[k+1][0]=='call' and r[0]=='call' and r[1]==('f',0x1409F0110)): raise Bad('registration')
         body.append('    InternalRegisterGeneratedFile("%s", (void (*)(void*, void*))&%s);'%(cstr(r[2][1][1]),fdecl(r[2][2][1],ps='void* p1, void* p2')[0]))
     # tail
     E=[e for e in ev[k+(0 if lite else 3):]]
@@ -181,8 +181,8 @@ def gen(va):
     def isobj(v,o): return v==('ret',o)
     while i<len(E):
         e=E[i]
-        if e[0]=='test' and e[1][:2]==('gv',0x141F2E780):
-            if E[i+1][0]!='jne' or E[i+2][:2]!=('st',('g',0x141F2E6B8)) or E[i+3][:2]!=('st',('g',0x141F2E780)): raise Bad('allocator')
+        if e[0]=='test' and e[1][:2]==('gv',0x141E3F510):
+            if E[i+1][0]!='jne' or E[i+2][:2]!=('st',('g',0x141E3F448)) or E[i+3][:2]!=('st',('g',0x141E3F510)): raise Bad('allocator')
             c=E[i+4]
             if c[0]!='call' or c[1][0]!='ind' or c[1][1][2]!=8: raise Bad('allocate')
             size=c[2][1][1]; al=c[2][2][1]; o=c[3]; i+=5
@@ -204,7 +204,7 @@ def gen(va):
                     off,w=x[1][2],x[3]; v=x[2]
                     if v==('c',0x800000000000000f): lit.add(off)
                     if off==0 and v[0]=='ga': stm.insert(0,('vt',vtab(v[1]))); fields[0]=('const void*','pVtbl')
-                    elif MODE!=1 and w==8 and v==('c',0) and off%8==0 and not pair and (off==16 and 24 not in lit or off==0x30 and 24 in lit or stm and stm[-1]==('call','sub_0000000140713320()')) :
+                    elif MODE!=1 and w==8 and v==('c',0) and off%8==0 and not pair and (off==16 and 24 not in lit or off==0x30 and 24 in lit or stm and stm[-1]==('call','sub_00000001406A3620()')) :
                         pair=off; fields[off+4]=('int','nCachedSize'); stm.append(('f',off+4,'0'))
                         if MODE==0: stm.append(('mem',off,4))
                         else: late=True
@@ -218,7 +218,7 @@ def gen(va):
                     else:
                         ty={8:'void*',4:'int',2:'short',1:'bool'}[w]
                         if v[0]=='c': s=str(v[1]) if w<8 else ('nullptr' if v[1]==0 else '(void*)0x%Xull'%v[1])
-                        elif v[0]=='gv' and v[1]==0x141DEAF58:
+                        elif v[0]=='gv' and v[1]==0x141CFBD30:
                             gt=gvar(v[1])
                             if not any(q[0]=='empty' for q in stm):
                                 at=max([q for q,z in enumerate(stm) if z[0]=='call'],default=len(stm)-1)+1; stm.insert(at,('empty','%s pEmpty = %s'%(gt[1],gt[0])))
@@ -302,8 +302,8 @@ def gen(va):
             elif links[-1][0]==x: links[-1][2].append((e[1][2],yn,fn))
             else: links.append((x,gvar(x)[0],[(e[1][2],yn,fn)])); body.append(('link',len(links)-1))
             i+=1; continue
-        if e[0]=='st' and e[1][0]=='gv' and e[2][:2]==('gv',0x141DEAF58) and e[3]==8:
-            x=e[1][1]; z=(e[1][2],gvar(0x141DEAF58)[0],None)
+        if e[0]=='st' and e[1][0]=='gv' and e[2][:2]==('gv',0x141CFBD30) and e[3]==8:
+            x=e[1][1]; z=(e[1][2],gvar(0x141CFBD30)[0],None)
             if links and links[-1][0]==x: links[-1][2].append(z)
             else: links.append((x,gvar(x)[0],[z])); body.append(('link',len(links)-1))
             i+=1; continue
@@ -315,20 +315,20 @@ def gen(va):
             if links and body and body[-1]==('link',len(links)-1): links[-1][2].append((z,None,None))
             else: body.append('    '+z)
             i+=1; continue
-        if e[0]=='call' and e[1]==('f',0x140A6C280):
-            nm=fdecl(0x140A6C280,ps='void (*pfnShutdown)()')[0]; body.append('    %s(&%s);'%(nm,fdecl(e[2][0][1])[0])); i+=1; break
+        if e[0]=='call' and e[1]==('f',0x1409F2570):
+            nm=fdecl(0x1409F2570,ps='void (*pfnShutdown)()')[0]; body.append('    %s(&%s);'%(nm,fdecl(e[2][0][1])[0])); i+=1; break
         if e[0]=='call' and e[1][0]=='f' and e[2][0][0]=='gv':
             q=fdecl(e[1][1],ps='void* pThis'); g=gvar(e[2][0][1])
             body.append('    ((%s*)%s)->%s();'%(q[1],g[0],q[2]) if q[0]=='method' else '    %s((%s)%s);'%(q[0],q[1][0] if q[1] else 'void*',g[0])); i+=1; continue
         raise Bad('tail %s'%(e,))
-    rest=[e for e in E[i:] if not(e[0]=='?' and 'xor rcx' in e[1]) and not(e[0]=='call' and e[1][1] in(0x14156DEB0,0x14157AA18))]
+    rest=[e for e in E[i:] if not(e[0]=='?' and 'xor rcx' in e[1]) and not(e[0]=='call' and e[1][1] in(0x1414DF870,0x1414E816C))]
     if rest: raise Bad('rest %s'%(rest[:2],))
     for q,l in enumerate(links):
         types.append('// Points the default instance at the default instances of its message fields.\nstruct Links%d_%s\n{\n    __forceinline void InitAsDefaultInstance()\n    {\n%s\n    }\n};'%(q+1,fs,'\n'.join('        '+z[0] if z[1] is None else '        *(void**)((char*)this + 0x%X) = (void*)%s;'%z[:2] if z[2] is None else ('        if (%s == nullptr)\n            %s();\n        *(void**)((char*)this + 0x%X) = (void*)%s;'%(z[1],z[2],z[0],z[1]) if LOCAL else '        *(void**)((char*)this + 0x%X) = DefaultInstance((void*&)%s, &%s);'%z) for z in l[2])))
     if any(z[2]=='protobuf_AddDesc_'+fs for l in links for z in l[2]): decl.append('void protobuf_AddDesc_%s();   // 0x%s'%(fs,h(va)))
     body=['    ((Links%d_%s*)%s)->InitAsDefaultInstance();'%(z[1]+1,fs,links[z[1]][1]) if isinstance(z,tuple) else z for z in body]
     if LS: types.insert(0,'// A string with a 16-byte inline buffer.\nstruct LiteString_%s\n{\n    char* pData;\n    unsigned long long nSize;\n    unsigned long long nCapacity;\n    char aBuffer[16];\n\n    LiteString_%s()\n        : pData(aBuffer), nSize(0), nCapacity(0x800000000000000Full)\n    {\n        *pData = 0;\n    }\n};'%(fs,fs))
-    if LOCAL==3: ys={'g_0000000141DEAF58'}
+    if LOCAL==3: ys={'g_0000000141CFBD30'}
     elif LOCAL==2:
         ys={n for a,(n,t) in gl.items() if t.endswith('*') and '::' not in n}
     elif LOCAL:
@@ -342,13 +342,13 @@ def gen(va):
     f=cstr(files[0]).replace('\\','\\\\')
     src='// The generated registration of one protobuf file: checks that the library is starting up, '+('registers the encoded\n// file and its messages, ' if not lite else '\n// ')+'builds the default instances and links them. Written by a generator from the disassembly.\n#include "D2R/Allocator.h"\n#include <cstring>\n\n'+LOG+'\n'.join('struct %s;'%w for w in dict.fromkeys(list(fwd)+list(CD)))+'\n'+'\n'.join('struct %s\n{\n%s\n%s};'%(c,'\n'.join(v),'    static void* operator new(size_t nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x%X); }\n    char aData[0x%X];\n'%(CS[c][1],CS[c][0]) if c in CS else '') for c,v in CD.items())+'\n'+'\n'.join(decl)+('' if lite else '''
 
-void sub_0000000140A808C0(const void* pEncoded, int nSize);   // 0x0000000140A808C0
-void* sub_0000000140A69D80();   // 0x0000000140A69D80
-void sub_0000000140A69E20(void* pFactory, const char* szFile, void (*pfnRegister)(void*, void*));   // 0x0000000140A69E20
+void sub_0000000140A06B30(const void* pEncoded, int nSize);   // 0x0000000140A06B30
+void* sub_00000001409F0070();   // 0x00000001409F0070
+void sub_00000001409F0110(void* pFactory, const char* szFile, void (*pfnRegister)(void*, void*));   // 0x00000001409F0110
 inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister)(void*, void*))
 {
-    void* pFactory = sub_0000000140A69D80();
-    sub_0000000140A69E20(pFactory, szFile, pfnRegister);
+    void* pFactory = sub_00000001409F0070();
+    sub_00000001409F0110(pFactory, szFile, pfnRegister);
 }
 ''')+'\n\n'+('// X::default_instance(): builds the file first when it has not run yet.\ninline void* DefaultInstance(void*& pInstance, void (*pfnAddDesc)())\n{\n    if (pInstance == nullptr)\n        pfnAddDesc();\n    return pInstance;\n}\n\n' if links and not LOCAL else '')+'\n\n'.join(types)
     src+='\n\n// 0x%s\nvoid protobuf_AddDesc_%s()\n{\n    static bool already_here = false;\n    if (already_here)\n        return;\n    already_here = true;\n\n#line %d "%s"\n    GOOGLE_CHECK(::google::protobuf::internal::IsStartupProtobufLibraryStarted());\n#line %d\n    GOOGLE_CHECK(!::google::protobuf::internal::IsStartupProtobufLibraryComplete());\n%s\n}\n'%(h(va),fs,lines[0],f,lines[1],'\n'.join(body))

@@ -1,5 +1,5 @@
 from atom import w,W
-v='14010CF60'; X='_'+v
+v='1400EDBA0'; X='_'+v
 s=open(f'{W}{v}/f40.cpp').read()
 C=f"Iterator{X}(Node{X}* node, Node{X}** bucket, Node{X}** end) : pNode(node), ppBucket(bucket), ppEnd(end) {{}}"; assert C in s
 R=f"        return Iterator{X}(pNode, ppFirst + (pNode ? nIndex : nBuckets), ppFirst + nBuckets);\n"; assert R in s

@@ -2,7 +2,7 @@
 """Checks for two lane-1 guards (run after changing either):
 
 1. common.markers() ties a trailing address marker to its declaration when the parameters run over several lines
-   (the unused-argument pass needs the callee's marker; 0x1403AE2C0 calling 0x1403ACFE0 lost it), and reports a
+   (the unused-argument pass needs the callee's marker; 0x1403625B0 calling 0x1403612D0 lost it), and reports a
    marker it cannot tie, such as a stray `int nC);   // 0x...` after a finished statement, in MARKER_WARNINGS.
 2. tools/submit.py refuses a result whose build is "ltcg" (match.py's link-time fallback, not accepted) and still
    takes a plain unit result.

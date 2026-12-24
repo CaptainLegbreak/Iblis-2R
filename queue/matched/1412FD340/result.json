@@ -1,0 +1,26 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412FD340",
+ "target": "HashMap_1412FD340::Erase",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_1412FD340::~SharedPtr_1412FD340, Node_1412FD340::~Node_1412FD340, ??_GNode_1412FD340@@QEAAPEAXI@Z, HashKey_1412FD340"
+ ],
+ "functions_verified": [
+  "0x00000001412FD340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1da740f96ca7383a147918d8317cb757355f5913848671f96e952b846b66e0a8",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 12:38:58",
+ "contributor": "claude",
+ "chat": "2r-cz7q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:53:17"
+}

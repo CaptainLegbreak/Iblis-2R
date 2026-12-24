@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F30410",
+ "target": "thunk:adjustor:CD_140F30410::sub_0000000140F2F430",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140F30410"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c7f8f9c707b821b8ab1e6fc9687e67f3e376c6a77c81d80039c03a01a8598544",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 04:26:26",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb26",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-fla4",
+   "contributor": "claude",
+   "claimed": "2026-12-12 05:13:50",
+   "released": "2026-12-12 05:16:57",
+   "reason": "compiler adjustor thunk ?f@D@@W..: MSVC emits exactly sub rcx,18h; jmp (checked); written code gives add rcx,-18h. Needs match.py support to target a W-thunk (same undecorated name as the real method)",
+   "compiles": 1,
+   "distance": 2,
+   "last_problem": "sub_0000000140F30410: 2 byte(s) differ, first at +0x2: ours c1 e8 e9 00 00 00 00 / original e9 18 e9 17 f0 ff ff",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40"
+}

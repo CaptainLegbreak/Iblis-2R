@@ -1,56 +1,41 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411F39F0",
- "target": "sub_00000001411F39F0",
- "problems": [],
+ "target": "Object_1411F31B0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::StringSize, google::protobuf::internal::WireFormatLite::BytesSize, google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize, google::protobuf::io::?A0xda5802a7::ReadVarint32FromArray, Object_1411F31B0::has_field1, Object_1411F31B0::has_field2, Object_1411F31B0::has_field3, Object_1411F31B0::has_field4, Object_1411F31B0::field4, Object_1411F31B0::has_field5, Object_1411F31B0::unknown_fields, Object_1411F31B0::field3, Object_1411F31B0::field5"
+ ],
  "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x00000001409F26D0",
+  "0x00000001409F32A0",
   "0x00000001411F39F0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "a447532f67f661653142d23ecb8842d0d22dd9d1a65915bf70ce81ea25e660e3",
+ "source_sha256": "41d5de94a7b580e937e1a56e2a025d5e71a01ab8ea65549defcb712b9a6e527b",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 16:12:39",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "time": "2026-12-20 14:58:41",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
  "attempts": 1,
- "history": [
-  {
-   "chat": null,
-   "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:44:10",
-   "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
-  }
- ],
- "verifier": "claude",
- "verified": "2026-12-13 16:40:46",
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-20 16:26:20",
  "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:57Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  },
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T13:02:07Z",
+   "verified": "2026-12-22T13:16:16Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous1.cpp"
   }
  ]
 }

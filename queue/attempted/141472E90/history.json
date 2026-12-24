@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-38pl",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-14 09:36:29",
+  "released": "2026-12-14 09:40:34",
+  "reason": "LTCG dropped arg: neither call to comparator sub_141473790 sets rcx (empty tag param); needs 0x141473790 dropped [0] in ltcg_dropped_args.json (owner approval). Rest of logic in best source",
+  "compiles": 2,
+  "distance": 1004,
+  "last_problem": "sub_0000000141472E90: ours is 204 bytes, the original is 200",
+  "best": true
+ }
+]

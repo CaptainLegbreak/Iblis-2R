@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132F430",
+ "target": "sub_000000014132F430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, LiteString_14132F430::LiteString_14132F430, Message_14132F430::Message_14132F430, Message_14132F430::SharedCtor, Message_14132F430::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014132F430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "952d817e78f5eeb416e186d26c35b4a351f550982a7b3f9e7b3195ad1a145976",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 22:26:37",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-21 04:01:04Z",
+   "released": "2026-12-21 04:02:51Z",
+   "reason": "protobuf New() family (inline string + InitDefaults call mid-ctor), same stop as 1411D0330/1411C9B50; not attempted past the starter",
+   "compiles": 1,
+   "distance": 1183,
+   "last_problem": "sub_000000014132F430: ours is 3 bytes, the original is 186",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 06:31:48",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:10:15Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

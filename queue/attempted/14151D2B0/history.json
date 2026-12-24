@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-12 06:46:58",
+  "released": "2026-12-12 06:48:26",
+  "reason": "compiler-generated catch funclet (push rbp; mov rbp,rdx establisher frame; returns the continuation address), emitted with its parent's try/catch; can't be written as a standalone definition (same as the 2r-fla4 precedent)",
+  "compiles": 1,
+  "distance": 1027,
+  "last_problem": "sub_000000014151D2B0: ours is 3 bytes, the original is 30",
+  "best": true
+ }
+]

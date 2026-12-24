@@ -2,13 +2,13 @@
 # One command for a fresh Linux cloud session (an AI agent's sandbox), after the owner has staged the image there and
 # approved downloading Microsoft's compiler under its licence. Run from the repo root:
 #
-#   contrib/bootstrap_cloud.sh <path-to-staged-d2r95032.pe> [contributor-name]
+#   contrib/bootstrap_cloud.sh <path-to-staged-d2r91923.exe> [contributor-name]
 #
 # Installs wine64, msitools and capstone if missing, downloads the v14.28 toolset with msvc-wine (about 1 GB, cached
 # in ~/.cache/iblis-2r), clones D2MOO and Iblis-Codex, writes the settings and runs the self-test.
 set -e
 cd "$(dirname "$0")/.."
-IMG=${1:?path to the staged d2r95032.pe}; NAME=${2:-claude}
+IMG=${1:?path to the staged d2r91923.exe}; NAME=${2:-claude}
 apt_install() { sudo apt-get install -y -q "$@" >/dev/null 2>&1 || apt-get install -y -q "$@" >/dev/null 2>&1 || \
     { apt-get update -q >/dev/null 2>&1; apt-get install -y -q "$@" >/dev/null; }; }
 command -v wine >/dev/null || [ -x /usr/lib/wine/wine64 ] || apt_install wine64

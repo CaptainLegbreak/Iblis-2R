@@ -1,0 +1,6 @@
+struct Record_1401B7560{char pad[0xba];short properties[14];char padD6[2];int formulas[14];};struct Object_1401B5340;
+Record_1401B7560* sub_0000000140067390(unsigned char,int); // 0x0000000140067390
+int sub_000000014028D240(unsigned char,Object_1401B5340*,int,int,int); // 0x000000014028D240
+// Observed-source uncertainty: cases3..7 read a secondary-property local with no initializer/store in the original body. This explicit uninitialized-local model is for byte comparison, not a claim of safe recovered gameplay semantics.
+// 0x000000014024D7C0
+int sub_000000014024D7C0(unsigned char version,Object_1401B5340*unit,int id,int level,unsigned mode){auto record=sub_0000000140067390(version,id);if(!record||level<=0)return 0;int primary;unsigned short secondary;switch(mode){case 0:primary=342;secondary=345;break;case 1:primary=343;secondary=346;break;case 2:primary=344;secondary=347;break;case 3:primary=166;break;case 4:primary=206;break;case 5:primary=207;break;case 6:primary=203;break;case 7:primary=209;break;default:return 0;}for(int i=0;i<14;++i)if(record->properties[i]==primary||record->properties[i]==secondary)return sub_000000014028D240(version,unit,record->formulas[i],id,level);return 0;}

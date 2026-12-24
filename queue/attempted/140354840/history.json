@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:30:40Z",
+  "released": "2026-12-24 02:01:29Z",
+  "reason": "quality in ecx here, eax in the original; everything else equal",
+  "compiles": 11,
+  "distance": 1005,
+  "last_problem": "sub_0000000140354840: ours is 386 bytes, the original is 372",
+  "best": true
+ }
+]

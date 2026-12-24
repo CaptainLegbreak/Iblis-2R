@@ -3,43 +3,35 @@
  "va": "0x0000000140855980",
  "target": "sub_0000000140855980",
  "problems": [
-  "bodies not compared (no marker and not used by the target): GetAllocator"
+  "bodies not compared (no marker and not used by the target): Cast_140855980"
  ],
  "functions_verified": [
   "0x0000000140855980"
  ],
  "restored": [],
  "ltcg": [],
+ "pgo": [],
  "imports": {},
- "source_sha256": "a9ec943c2101bea2a561bcfae2679dce607055a4898919c5db7c87c415107a92",
+ "source_sha256": "9115f9e23c9c10b10a1659f2ab1b5e1e042f7fde65f33f31e11d17575ed302e6",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 20:21:56",
+ "time": "2026-12-14 18:17:21",
  "contributor": "claude",
- "attempts": 2,
+ "chat": "2r-8hy5",
+ "attempts": 3,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-12 23:52:40",
+ "verified": "2026-12-15 22:41:07",
  "reworks": [
   {
-   "contributor": "modernize",
+   "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-19T22:33:53Z",
+   "verified": "2026-12-23T00:27:27Z",
    "verifier": "claude",
    "what": [
-    "allocator classes (D2R/Allocator.h)"
+    "callees' signatures"
    ],
    "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:31Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous2.cpp"
   }
  ]
 }

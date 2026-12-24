@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A3F80",
+ "target": "MISSMODE_SrvHit25_PantherPotGreen",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, CLIENTS_GetUnitX, CLIENTS_GetUnitY, UNITS_GetCastId, MISSMODE_CreatePantherPotGreenSubmissiles"
+ ],
+ "functions_verified": [
+  "0x00000001403A3F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "90c34d46122790471ad1ff87561ba5c2cc1c0fdb27b8cb8ff9c11de93a9a0325",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:03:10",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:13:20",
+   "released": "2026-12-18 19:17:34",
+   "reason": "True full PantherGreen helper: explicit getter snapshots602\u2192586/native586, low32 ClassId restores firstcall,57 role/home operand bytes ownerR13/levelR12 vs nativeR12/R13. Five bounded actual source probes; no exact, see NOTES.",
+   "compiles": 5,
+   "distance": 57,
+   "last_problem": "MISSMODE_SrvHit25_PantherPotGreen: ours is 602 bytes, the original is 586",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

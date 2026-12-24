@@ -3,7 +3,7 @@ from aip import *
 W=sys.argv[1:]
 def F(va,*a,**k):
     if not W or va in W: FN(va,*a,**k)
-F('1404931F0','Attacks or uses its skill beside its target, otherwise walks up at a set chance, and thinks again after a set time.',['TAMN','TANM','TMNA','TNAM'],'''
+F('140447920','Attacks or uses its skill beside its target, otherwise walks up at a set chance, and thinks again after a set time.',['TAMN','TANM','TMNA','TNAM'],'''
     if (pTarget && pAiTickParam->bCombat)
     {
         if (AI_RollPercentage(pUnit) < PARAM(0))
@@ -22,9 +22,9 @@ F('1404931F0','Attacks or uses its skill beside its target, otherwise walks up a
     {
         AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 0);
     }
-    sub_000000014042C680((Game*)pGame, (Unit*)pUnit, PARAM(3));
+    sub_00000001403D48B0((Game*)pGame, (Unit*)pUnit, PARAM(3));
 ''')
-F('140490130','Attacks beside its target, otherwise uses its skill in reach or walks up, each at its chance, or stalls.',['TDAMN','TADMN','TAMND','TANMD','TAMDN','TDANM'],'''
+F('140444870','Attacks beside its target, otherwise uses its skill in reach or walks up, each at its chance, or stalls.',['TDAMN','TADMN','TAMND','TANMD','TAMDN','TDANM'],'''
     @S@
 ''',axes=dict(S=['''if (pAiTickParam->bCombat)
     {
@@ -73,7 +73,7 @@ Q['tables']=Q['tables'].replace('inline D2DataTablesStrc* DATATBLS','__forceinli
 Q['unitxy']=Q['unitxy'].replace('inline int CLIENTS','__forceinline int CLIENTS')
 Q['unit']=Q['unit'].replace('    char unk0x90[0x100 - 0x90];','    char unk0x90[0xD8 - 0x90];\n    D2GameStrc* pUnkD8;                     // 0xD8\n    char unk0xE0[0x100 - 0xE0];')
 Q['skillrec']=Q['skillrec'].replace('    char unk0x10[0x38 - 0x10];','    char unk0x10[0x2C - 0x10];\n    int nTargetType;                        // 0x2C\n    char unk0x30[0x38 - 0x30];')
-Q['skill']+='struct Skill;\nSkill* sub_000000014028FD60(Unit*, int);   // 0x000000014028FD60\n'
+Q['skill']+='struct Skill;\nSkill* sub_0000000140248D50(Unit*, int);   // 0x0000000140248D50\n'
 FIND='''inline D2SkillStrc* SKILLS_GetOwnSkill(D2UnitStrc* pUnit, int nSkillId)
 {
 @FO@
@@ -90,14 +90,14 @@ inline D2SkillStrc* SKILLS_GetOrAdd(D2UnitStrc* pUnit, int nSkillId)
     D2SkillStrc* pSkill = SKILLS_GetOwnSkill(pUnit, nSkillId);
     if (pSkill)
         return pSkill;
-    return (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, nSkillId);
+    return (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, nSkillId);
 }
 inline void SKILLS_SetOwnLevel(D2UnitStrc* pUnit, int nSkillId, int nLevel)
 {
     D2SkillStrc* pSkill = SKILLS_GetOwnSkill(pUnit, nSkillId);
     if (!pSkill)
     {
-        pSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, nSkillId);
+        pSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, nSkillId);
         if (!pSkill)
             return;
     }
@@ -111,14 +111,14 @@ inline void SKILLS_SetOwnLevel2(D2UnitStrc* pUnit, int nSkillId, int nLevel)
         pSkill->nSkillLevel = nLevel;
         return;
     }
-    pSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, nSkillId);
+    pSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, nSkillId);
     if (pSkill)
         pSkill->nSkillLevel = nLevel;
 }
 '''
-F('140492200','Gives the unit its summoning skill at a set level, casts it below itself, and notes when it may do so again.',[''],'''@AA@
+F('140446930','Gives the unit its summoning skill at a set level, casts it below itself, and notes when it may do so again.',[''],'''@AA@
 @CA@
-    sub_000000014028F470((Unit*)pUnit, 286, 0);
+    sub_0000000140248460((Unit*)pUnit, 286, 0);
     D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkillFromSkillId(pUnit, 286);
     D2_ASSERT(pSkill);
     pSkill->nTargetType = nValue;
@@ -130,13 +130,13 @@ F('140492200','Gives the unit its summoning skill at a set level, casts it below
     pAiTickParam->pAiControl->dwAiParam[2] = pGame->frame + 100;
     pAiTickParam->pAiControl->dwAiParam[1] |= 2;
     pAiTickParam->pAiControl->dwAiParam[1] &= ~1;
-''',sig='void sub_%016X(D2UnitStrc* pUnit, int nValue, D2AiTickParamStrc* pAiTickParam)',needs='game unitxy skillrec assert useskill skill',PRE=(FIND,H_SKILL),extra='''void sub_000000014028F470(Unit*, int, int);   // 0x000000014028F470
+''',sig='void sub_%016X(D2UnitStrc* pUnit, int nValue, D2AiTickParamStrc* pAiTickParam)',needs='game unitxy skillrec assert useskill skill',PRE=(FIND,H_SKILL),extra='''void sub_0000000140248460(Unit*, int, int);   // 0x0000000140248460
 ''',axes=dict(ORD=[''],CA=['''    D2SkillStrc* pOwnSkill = SKILLS_FindOwnSkill(pUnit, 286);
     if (!pOwnSkill)
-        pOwnSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, 286);
+        pOwnSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, 286);
     if (pOwnSkill)
-        pOwnSkill->nSkillLevel = 1;''','    D2SkillStrc* pOwnSkill = SKILLS_GetOwnSkill(pUnit, 286);\n    if (!pOwnSkill)\n        pOwnSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, 286);\n    if (pOwnSkill)\n        pOwnSkill->nSkillLevel = 1;','''    D2SkillStrc* pOwnSkill = SKILLS_GetOwnSkill(pUnit, 286);
-    if (pOwnSkill || (pOwnSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, 286)) != nullptr)
+        pOwnSkill->nSkillLevel = 1;''','    D2SkillStrc* pOwnSkill = SKILLS_GetOwnSkill(pUnit, 286);\n    if (!pOwnSkill)\n        pOwnSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, 286);\n    if (pOwnSkill)\n        pOwnSkill->nSkillLevel = 1;','''    D2SkillStrc* pOwnSkill = SKILLS_GetOwnSkill(pUnit, 286);
+    if (pOwnSkill || (pOwnSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, 286)) != nullptr)
         pOwnSkill->nSkillLevel = 1;''','''    SKILLS_SetOwnLevel(pUnit, 286, 1);''','''    SKILLS_SetOwnLevel2(pUnit, 286, 1);''','''    if (D2SkillStrc* pOwnSkill = SKILLS_GetOrAdd(pUnit, 286))
         pOwnSkill->nSkillLevel = 1;''','''    D2SkillStrc* pOwnSkill = nullptr;
     if (pUnit->pSkills)
@@ -148,7 +148,7 @@ F('140492200','Gives the unit its summoning skill at a set level, casts it below
         }
     }
     if (!pOwnSkill)
-        pOwnSkill = (D2SkillStrc*)sub_000000014028FD60((Unit*)pUnit, 286);
+        pOwnSkill = (D2SkillStrc*)sub_0000000140248D50((Unit*)pUnit, 286);
     if (pOwnSkill)
         pOwnSkill->nSkillLevel = 1;'''],AA=['    D2_ASSERT(pUnit);',''],GG=['D2GameStrc* pGame = pUnit->pUnkD8;'],FO=['''    D2SkillStrc* pOwnSkill = nullptr;
     if (pUnit->pSkills)
@@ -224,10 +224,10 @@ Q['mon']=Q['mon'].replace('''    struct AiCommand* pCommands;            // 0x50
     char unk0x58[0x80 - 0x58];
     int nSpawnMonsterId;                    // 0x80
 ''')
-F('1404B4350','Hatches a monster at its own place from time to time, a set number of times, and then dies.',['TDMKN','TDKMN','TDMNK'],'''
+F('140468740','Hatches a monster at its own place from time to time, a set number of times, and then dies.',['TDMKN','TDKMN','TDMNK'],'''
     if (pTarget)
     {
-        if ((pAiControl->nSpawnMonsterId == -1 && !sub_00000001404B4090(pGame, pUnit, &pAiControl->nSpawnMonsterId)) @DC@)
+        if ((pAiControl->nSpawnMonsterId == -1 && !sub_0000000140468480(pGame, pUnit, &pAiControl->nSpawnMonsterId)) @DC@)
         {
             if (pUnit)
                 pUnit->dwFlags |= 0x20000;
@@ -240,8 +240,8 @@ F('1404B4350','Hatches a monster at its own place from time to time, a set numbe
         }
     }
     IDLE(20);
-''',needs='game unitxy assert room tables canspawn',PRE=(),extra='''bool sub_00000001404B4090(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pMonsterId);   // 0x00000001404B4090
-int sub_000000014042C2B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);   // 0x000000014042C2B0
+''',needs='game unitxy assert room tables canspawn',PRE=(),extra='''bool sub_0000000140468480(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pMonsterId);   // 0x0000000140468480
+int sub_00000001403D44E0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, unsigned long long pTarget);   // 0x00000001403D44E0
 ''',axes=dict(DC=[''],PG=['''if (pAiControl->dwAiParam[1] >= PARAM(2))
             {
                 if (pUnit)
@@ -258,7 +258,7 @@ int sub_000000014042C2B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, uns
                 if (MONSTERSPAWN_CanSpawnMonster(pGame->nVersion, 528, UNITS_GetRoom(pUnit), nX, nY))
                 {
                     ++pAiControl->dwAiParam[1];
-                    sub_000000014042C2B0(pGame, pUnit, 167, (unsigned long long)pTarget);
+                    sub_00000001403D44E0(pGame, pUnit, 167, (unsigned long long)pTarget);
                     return;
                 }
             }'''],AB=['int nElapsed = pGame->frame - pAiControl->dwAiParam[0];\n            if (nElapsed < 0)\n                nElapsed = -nElapsed;','const int nFrames = pGame->frame - pAiControl->dwAiParam[0];\n            const int nElapsed = nFrames >= 0 ? nFrames : -nFrames;','const int nFrames = pGame->frame - pAiControl->dwAiParam[0];\n            const int nElapsed = nFrames < 0 ? -nFrames : nFrames;','const int nElapsed = pGame->frame - pAiControl->dwAiParam[0] >= 0 ? pGame->frame - pAiControl->dwAiParam[0] : pAiControl->dwAiParam[0] - pGame->frame;'],DUMMY=['']))
@@ -271,44 +271,44 @@ GXY='''@IV@ int GX(D2UnitStrc* pUnit)
     @GVY@
 }
 '''
-F('1404B6F40','Carries out the command that lays a unit down three steps away: notes the place once, kills the unit, and sets the next step.',[''],'''    AiCommand* pCommand = sub_0000000140339B40(pGame, pUnit, 3);
+F('14046B330','Carries out the command that lays a unit down three steps away: notes the place once, kills the unit, and sets the next step.',[''],'''    AiCommand* pCommand = sub_00000001402EF0E0(pGame, pUnit, 3);
     @CC@
     @PL@
     @K@
     @ST9@
-    sub_000000014042C5B0(pGame, pUnit, 1);
+    sub_00000001403D47E0(pGame, pUnit, 1);
     return 1;
-''',needs='gamef unitxy command cmdget attackxy idle',sig='int sub_%016X(D2GameStrc* pGame, D2UnitStrc* pUnit)',extra='''int sub_0000000140428490(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140428490
-int sub_000000014038BB20(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014038BB20
-int sub_0000000140428500(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140428500
-int sub_000000014038BB80(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014038BB80
-void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
+''',needs='gamef unitxy command cmdget attackxy idle',sig='int sub_%016X(D2GameStrc* pGame, D2UnitStrc* pUnit)',extra='''int sub_00000001403D0410(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403D0410
+int sub_0000000140340530(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140340530
+int sub_00000001403D0480(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403D0480
+int sub_0000000140340590(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140340590
+void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
 ''',axes=dict(ORD=[''],PL=['pCommand->nTargetType = GX(pUnit) + 3;\n    pCommand->y = GY(pUnit) + 3;','const int nTargetX = GX(pUnit) + 3;\n    pCommand->nTargetType = nTargetX;\n    const int nTargetY = GY(pUnit) + 3;\n    pCommand->y = nTargetY;','pCommand->nTargetType = GX(pUnit);\n    pCommand->nTargetType += 3;\n    pCommand->y = GY(pUnit);\n    pCommand->y += 3;','pCommand->nTargetType = 3 + GX(pUnit);\n    pCommand->y = 3 + GY(pUnit);'],CC=['if (!pCommand || pCommand->nTargetType || pCommand->y)\n        return 0;','if (!pCommand)\n        return 0;\n    if (pCommand->nTargetType != 0 || pCommand->y != 0)\n        return 0;'],IV=['inline','__forceinline'],GVX=['switch (pUnit->dwUnitType)\n    {\n    case 2:\n    case 4:\n    case 5:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nXPos;\n    default:\n        return pUnit->pPath ? pUnit->pPath->nXPos : 0;\n    }','switch (pUnit->dwUnitType)\n    {\n    case 2:\n    case 4:\n    case 5:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nXPos;\n    }\n    D2PathStrc* pPath = pUnit->pPath;\n    if (!pPath)\n        return 0;\n    return pPath->nXPos;','const int nType = pUnit->dwUnitType;\n    if (nType == 2 || nType == 4 || nType == 5)\n        return ((D2StaticPathStrc*)pUnit->pPath)->nXPos;\n    if (pUnit->pPath)\n        return pUnit->pPath->nXPos;\n    return 0;','switch (pUnit->dwUnitType)\n    {\n    case 0:\n    case 1:\n    case 3:\n        return pUnit->pPath ? pUnit->pPath->nXPos : 0;\n    default:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nXPos;\n    }'],GVY=['switch (pUnit->dwUnitType)\n    {\n    case 2:\n    case 4:\n    case 5:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nYPos;\n    default:\n        return pUnit->pPath ? pUnit->pPath->nYPos : 0;\n    }','switch (pUnit->dwUnitType)\n    {\n    case 2:\n    case 4:\n    case 5:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nYPos;\n    }\n    D2PathStrc* pPath = pUnit->pPath;\n    if (!pPath)\n        return 0;\n    return pPath->nYPos;','const int nType = pUnit->dwUnitType;\n    if (nType == 2 || nType == 4 || nType == 5)\n        return ((D2StaticPathStrc*)pUnit->pPath)->nYPos;\n    if (pUnit->pPath)\n        return pUnit->pPath->nYPos;\n    return 0;','switch (pUnit->dwUnitType)\n    {\n    case 0:\n    case 1:\n    case 3:\n        return pUnit->pPath ? pUnit->pPath->nYPos : 0;\n    default:\n        return ((D2StaticPathStrc*)pUnit->pPath)->nYPos;\n    }'],ST9=['pCommand->nKind = 1;\n    pCommand->nNext = 0;','pCommand->nNext = 0;\n    pCommand->nKind = 1;'],K=['''const int bOther = pUnit->dwClassId != 527;
-    if (!(bOther ? sub_0000000140428490 : sub_000000014038BB20)(pGame, pUnit))
+    if (!(bOther ? sub_00000001403D0410 : sub_0000000140340530)(pGame, pUnit))
     {
-        (bOther ? sub_0000000140428500 : sub_000000014038BB80)(pGame, pUnit);
+        (bOther ? sub_00000001403D0480 : sub_0000000140340590)(pGame, pUnit);
         STATLIST_SetUnitStat(pUnit, 6, 0, 0);
         @XY@
     }''','''const int nClassId = pUnit->dwClassId;
-    if (!(nClassId != 527 ? sub_0000000140428490 : sub_000000014038BB20)(pGame, pUnit))
+    if (!(nClassId != 527 ? sub_00000001403D0410 : sub_0000000140340530)(pGame, pUnit))
     {
-        (nClassId != 527 ? sub_0000000140428500 : sub_000000014038BB80)(pGame, pUnit);
+        (nClassId != 527 ? sub_00000001403D0480 : sub_0000000140340590)(pGame, pUnit);
         STATLIST_SetUnitStat(pUnit, 6, 0, 0);
         @XY@
-    }''','''if (!(pUnit->dwClassId == 527 ? sub_000000014038BB20(pGame, pUnit) : sub_0000000140428490(pGame, pUnit)))
+    }''','''if (!(pUnit->dwClassId == 527 ? sub_0000000140340530(pGame, pUnit) : sub_00000001403D0410(pGame, pUnit)))
     {
         if (pUnit->dwClassId == 527)
-            sub_000000014038BB80(pGame, pUnit);
+            sub_0000000140340590(pGame, pUnit);
         else
-            sub_0000000140428500(pGame, pUnit);
+            sub_00000001403D0480(pGame, pUnit);
         STATLIST_SetUnitStat(pUnit, 6, 0, 0);
         @XY@
     }''','''const int bSpecial = pUnit->dwClassId == 527;
-    if (!(bSpecial ? sub_000000014038BB20 : sub_0000000140428490)(pGame, pUnit))
+    if (!(bSpecial ? sub_0000000140340530 : sub_00000001403D0410)(pGame, pUnit))
     {
-        (bSpecial ? sub_000000014038BB80 : sub_0000000140428500)(pGame, pUnit);
+        (bSpecial ? sub_0000000140340590 : sub_00000001403D0480)(pGame, pUnit);
         STATLIST_SetUnitStat(pUnit, 6, 0, 0);
         @XY@
     }'''],XY=['const int nY = GY(pUnit);\n        const int nX = GX(pUnit);\n        AITACTICS_ChangeModeAndTargetCoordinates(pGame, pUnit, 12, nX, nY);']),PRE=(GXY,),okx=lambda c:c['GVX']==c['GVY'])
-F('1404B4090','Picks what the unit is to hatch: a random kind of its area that may appear there, the first one that may, or a fixed one.',[''],'''@B@
+F('140468480','Picks what the unit is to hatch: a random kind of its area that may appear there, the first one that may, or a fixed one.',[''],'''@B@
 ''',sig='bool sub_%016X(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pMonsterId)',needs='game tables assert unit',extra='')  if 0 else None

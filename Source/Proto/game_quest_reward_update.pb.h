@@ -76,27 +76,27 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
 
   // implements Message ----------------------------------------------
 
-  QuestRewardUpdate_QuestRewardDetails* New() const;   // 0x0000000140D78CB0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D79460
+  QuestRewardUpdate_QuestRewardDetails* New() const;   // 0x0000000140CF49E0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CF5190
   void CopyFrom(const QuestRewardUpdate_QuestRewardDetails& from);
   void MergeFrom(const QuestRewardUpdate_QuestRewardDetails& from);
-  void Clear();   // 0x0000000140D78D50
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CF4A80
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D79310
+  int ByteSize() const;   // 0x0000000140CF5040
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D78E10
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CF4B40
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D79150
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D79250
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CF4E80
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CF4F80
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D79850
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CF5580
 
   // nested types ----------------------------------------------------
 
@@ -174,14 +174,14 @@ class QuestRewardUpdate_QuestRewardDetails : public ::google::protobuf::Message 
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate_QuestRewardDetails* default_instance_;   // 0x0000000141DEB8E8
+  static QuestRewardUpdate_QuestRewardDetails* default_instance_;   // 0x0000000141CFC6B8
 };
 // -------------------------------------------------------------------
 
 class QuestRewardUpdate : public ::google::protobuf::Message {
  public:
   QuestRewardUpdate();
-  virtual ~QuestRewardUpdate();   // 0x0000000140D798E0
+  virtual ~QuestRewardUpdate();   // 0x0000000140CF5610
 
   QuestRewardUpdate(const QuestRewardUpdate& from);
 
@@ -205,27 +205,27 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  QuestRewardUpdate* New() const;   // 0x0000000140D79990
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140D7A810
+  QuestRewardUpdate* New() const;   // 0x0000000140CF56C0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000140CF6540
   void CopyFrom(const QuestRewardUpdate& from);
   void MergeFrom(const QuestRewardUpdate& from);
-  void Clear();   // 0x0000000140D79A20
-  bool IsInitialized() const;   // 0x00000001400A8580
+  void Clear();   // 0x0000000140CF5750
+  bool IsInitialized() const;   // 0x00000001400979B0
 
-  int ByteSize() const;   // 0x0000000140D7A5D0
+  int ByteSize() const;   // 0x0000000140CF6300
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140D79BD0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000140CF5900
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140D79F90
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140D7A380
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140CF5CC0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000140CF60B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140D7ABD0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000140CF6900
 
   // nested types ----------------------------------------------------
 
@@ -238,7 +238,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_user_data();
   static const int kUserDataFieldNumber = 1;
   inline const ::Blizzard::Telemetry::Fenway::Client::UserData& user_data() const;
-  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x0000000140718AE0
+  ::Blizzard::Telemetry::Fenway::Client::UserData* mutable_user_data();   // 0x00000001406A8DE0
   inline ::Blizzard::Telemetry::Fenway::Client::UserData* release_user_data();
   inline void set_allocated_user_data(::Blizzard::Telemetry::Fenway::Client::UserData* user_data);
 
@@ -247,7 +247,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_quest_reward_details();
   static const int kQuestRewardDetailsFieldNumber = 2;
   inline const ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails& quest_reward_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* mutable_quest_reward_details();   // 0x0000000140C825D0
+  ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* mutable_quest_reward_details();   // 0x0000000140C06CA0
   inline ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* release_quest_reward_details();
   inline void set_allocated_quest_reward_details(::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* quest_reward_details);
 
@@ -268,7 +268,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_inventory_state();
   static const int kInventoryStateFieldNumber = 4;
   inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& inventory_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x0000000140721C60
+  ::Blizzard::Telemetry::Fenway::Client::InventoryState* mutable_inventory_state();   // 0x00000001406B1F60
   inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* release_inventory_state();
   inline void set_allocated_inventory_state(::Blizzard::Telemetry::Fenway::Client::InventoryState* inventory_state);
 
@@ -277,7 +277,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_skill_state();
   static const int kSkillStateFieldNumber = 5;
   inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& skill_state() const;
-  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x0000000140721D00
+  ::Blizzard::Telemetry::Fenway::Client::SkillState* mutable_skill_state();   // 0x00000001406B2000
   inline ::Blizzard::Telemetry::Fenway::Client::SkillState* release_skill_state();
   inline void set_allocated_skill_state(::Blizzard::Telemetry::Fenway::Client::SkillState* skill_state);
 
@@ -286,7 +286,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_character_details();
   static const int kCharacterDetailsFieldNumber = 6;
   inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& character_details() const;
-  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x0000000140721DA0
+  ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* mutable_character_details();   // 0x00000001406B20A0
   inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* release_character_details();
   inline void set_allocated_character_details(::Blizzard::Telemetry::Fenway::Client::CharacterDetails* character_details);
 
@@ -295,7 +295,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   inline void clear_game_context();
   static const int kGameContextFieldNumber = 7;
   inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& game_context() const;
-  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x0000000140721E60
+  ::Blizzard::Telemetry::Fenway::Client::GameContext* mutable_game_context();   // 0x00000001406B2160
   inline ::Blizzard::Telemetry::Fenway::Client::GameContext* release_game_context();
   inline void set_allocated_game_context(::Blizzard::Telemetry::Fenway::Client::GameContext* game_context);
 
@@ -330,7 +330,7 @@ class QuestRewardUpdate : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_game_5fquest_5freward_5fupdate_2eproto();
 
   void InitAsDefaultInstance();
-  static QuestRewardUpdate* default_instance_;   // 0x0000000141DEB8F0
+  static QuestRewardUpdate* default_instance_;   // 0x0000000141CFC6C0
 };
 // ===================================================================
 
@@ -585,7 +585,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::UserData& QuestRewardUpdate:
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.user_data)
   return user_data_ != NULL ? *user_data_ : *default_instance_->user_data_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_user_data   // retail also has this accessor at 0x0000000140718AE0
+#ifndef IBLIS_KEPT_QuestRewardUpdate_user_data   // retail also has this accessor at 0x00000001406A8DE0
 inline ::Blizzard::Telemetry::Fenway::Client::UserData* QuestRewardUpdate::mutable_user_data() {
   set_has_user_data();
   if (user_data_ == NULL) user_data_ = new ::Blizzard::Telemetry::Fenway::Client::UserData;
@@ -628,7 +628,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewar
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.quest_reward_details)
   return quest_reward_details_ != NULL ? *quest_reward_details_ : *default_instance_->quest_reward_details_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_quest_reward_details   // retail also has this accessor at 0x0000000140C825D0
+#ifndef IBLIS_KEPT_QuestRewardUpdate_quest_reward_details   // retail also has this accessor at 0x0000000140C06CA0
 inline ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* QuestRewardUpdate::mutable_quest_reward_details() {
   set_has_quest_reward_details();
   if (quest_reward_details_ == NULL) quest_reward_details_ = new ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails;
@@ -701,7 +701,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::InventoryState& QuestRewardU
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.inventory_state)
   return inventory_state_ != NULL ? *inventory_state_ : *default_instance_->inventory_state_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_inventory_state   // retail also has this accessor at 0x0000000140721C60
+#ifndef IBLIS_KEPT_QuestRewardUpdate_inventory_state   // retail also has this accessor at 0x00000001406B1F60
 inline ::Blizzard::Telemetry::Fenway::Client::InventoryState* QuestRewardUpdate::mutable_inventory_state() {
   set_has_inventory_state();
   if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
@@ -744,7 +744,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::SkillState& QuestRewardUpdat
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.skill_state)
   return skill_state_ != NULL ? *skill_state_ : *default_instance_->skill_state_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_skill_state   // retail also has this accessor at 0x0000000140721D00
+#ifndef IBLIS_KEPT_QuestRewardUpdate_skill_state   // retail also has this accessor at 0x00000001406B2000
 inline ::Blizzard::Telemetry::Fenway::Client::SkillState* QuestRewardUpdate::mutable_skill_state() {
   set_has_skill_state();
   if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
@@ -787,7 +787,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::CharacterDetails& QuestRewar
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.character_details)
   return character_details_ != NULL ? *character_details_ : *default_instance_->character_details_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_character_details   // retail also has this accessor at 0x0000000140721DA0
+#ifndef IBLIS_KEPT_QuestRewardUpdate_character_details   // retail also has this accessor at 0x00000001406B20A0
 inline ::Blizzard::Telemetry::Fenway::Client::CharacterDetails* QuestRewardUpdate::mutable_character_details() {
   set_has_character_details();
   if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
@@ -830,7 +830,7 @@ inline const ::Blizzard::Telemetry::Fenway::Client::GameContext& QuestRewardUpda
   // @@protoc_insertion_point(field_get:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.game_context)
   return game_context_ != NULL ? *game_context_ : *default_instance_->game_context_;
 }
-#ifndef IBLIS_KEPT_QuestRewardUpdate_game_context   // retail also has this accessor at 0x0000000140721E60
+#ifndef IBLIS_KEPT_QuestRewardUpdate_game_context   // retail also has this accessor at 0x00000001406B2160
 inline ::Blizzard::Telemetry::Fenway::Client::GameContext* QuestRewardUpdate::mutable_game_context() {
   set_has_game_context();
   if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;

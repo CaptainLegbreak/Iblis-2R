@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141465180",
+ "target": "Owner_141465180::sub_0000000141465180",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Control_141465180::Lock, Control_141465180::Release, Shared_141465180::Shared_141465180, Shared_141465180::Shared_141465180, Shared_141465180::Shared_141465180, Shared_141465180::~Shared_141465180, Iterator_141465180::NextBucket, Iterator_141465180::operator++, Owner_141465180::begin"
+ ],
+ "functions_verified": [
+  "0x0000000141465180"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "6d6746366fd812dd3ee1147848eb6d305b7a8bcb16b078cff33fa74019003489",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 12:30:02",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:42:25"
+}

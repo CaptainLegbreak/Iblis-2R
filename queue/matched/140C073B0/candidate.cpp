@@ -1,0 +1,39 @@
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_ui_settings, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UserReportV4_ui_settings
+#include "user_report_V4.pb.h"
+#include "settings_game_ui.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedCtor() {
+  _cached_size_ = 0;
+  skill_ammo_feedback_enabled_ = false;
+  controller_cursor_sensitivity_ = 0;
+  secondary_weapons_unique_bindings_enabled_ = false;
+  chat_font_size_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::UISettings::UISettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UISettings::~UISettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+  SharedDtor();
+}
+
+// 0x0000000140C073B0
+::Blizzard::Telemetry::Fenway::Client::UISettings* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_ui_settings() {
+  set_has_ui_settings();
+  if (ui_settings_ == NULL) ui_settings_ = new ::Blizzard::Telemetry::Fenway::Client::UISettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.ui_settings)
+  return ui_settings_;
+}

@@ -261,7 +261,7 @@ public:
 
 
 // D2R: out of line in the retail build
-template<> meta_type_node * meta_node<void>::resolve() ENTT_NOEXCEPT;   // 0x000000014057A070
+template<> meta_type_node * meta_node<void>::resolve() ENTT_NOEXCEPT;   // 0x000000014050B660
 
 
 template<typename... Type>

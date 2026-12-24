@@ -92,7 +92,7 @@ def callees(va):
     return list(dict.fromkeys(re.findall(r'->::([\w:]+)::Clear\(\)', text)))
 
 
-WRITERS = {0x140719C70: 'UInt32', 0x140711FE0: 'UInt64', 0x14071CC80: 'Bool', 0x140713C40: 'String', 0x140A6C720: 'Fixed32', 0x140A6C790: 'Fixed64', 0x140A93C50: 'Double'}
+WRITERS = {0x1406A9F70: 'UInt32', 0x1406A22E0: 'UInt64', 0x1406ACF80: 'Bool', 0x1406A3F40: 'String', 0x1409F2A10: 'Fixed32', 0x1409F2A80: 'Fixed64', 0x140A19F20: 'Double'}
 
 
 def calls(va):
@@ -108,7 +108,7 @@ HELPER = {'SerializeWithCachedSizesToArray': 'WriteMessageNoVirtualToArray', 'By
           'MergePartialFromCodedStream': 'ReadMessageNoVirtual'}
 ALIAS = {'UInt32': 'UInt32', 'UInt64': 'UInt64', 'Int64': 'UInt64', 'Bool': 'Bool', 'String': 'String', 'Bytes': 'String', 'Fixed32': 'Fixed32',
          'SFixed32': 'Fixed32', 'Fixed64': 'Fixed64', 'SFixed64': 'Fixed64', 'Double': 'Double'}
-LIBRARY = {0x140A6CCA0, 0x140A6B9B0, 0x140A6BAE0, 0x140A6CFB0, 0x140A6BCC0}
+LIBRARY = {0x1409F2F90, 0x1409F1CA0, 0x1409F1DD0, 0x1409F32A0, 0x1409F1FB0}
 KEPT_HELPERS = {}
 
 
@@ -234,7 +234,7 @@ ADDS = {}
 def known_adds():
     """RepeatedPtrField<T>::Add's copies: element type -> address, from the sources that match."""
     if not ADDS:
-        ADDS['google::protobuf::string'] = 0x140690780
+        ADDS['google::protobuf::string'] = 0x140620C60
         for f in glob.glob(os.path.join(Q, 'matched', '*', 'candidate.cpp')) + [os.path.join(WORK, '_protogen', short(v), 'candidate.cpp') for v in EQUAL]:
             text = open(f, encoding='utf-8', errors='replace').read() if os.path.exists(f) else ''
             for m in re.finditer(r'RepeatedPtrField< ::([\w:]+)>::Add\(\);\s*// (0x[0-9A-F]{16})', text):
@@ -298,9 +298,9 @@ def role(t):
                     break
             else:
                 c = calls(t)
-                if 0x140A6AE90 in c and len(c) >= 2:
+                if 0x1409F1180 in c and len(c) >= 2:
                     ROLES[t] = ('read',)
-                elif 0x140A692E0 in c:
+                elif 0x1409EF5D0 in c:
                     ROLES[t] = ('add',)
     return ROLES[t]
 
@@ -359,7 +359,7 @@ def read_once(text, c, again=()):
     return '\n'.join(lines)
 
 
-REPEATED_CLEAR = 0x1407245B0       # RepeatedPtrField<T>::Clear of every message type: the linker folded them
+REPEATED_CLEAR = 0x1406B48B0       # RepeatedPtrField<T>::Clear of every message type: the linker folded them
 
 
 def repeated_messages(va, subs):
@@ -542,7 +542,7 @@ def work_one(va):
                     for a in NEW if not (b[2] == 0 and a[2] and known is not None and b != ([], 0, 0) and 'IBLIS_DTOR ' + NOINLINE not in b[0])]
         if known is None:
             return va, kind, 'WAITS', 'its class\'s deleting destructor has no matching variant yet, and the vtable holds it'
-    if kind == 'New' and 0x140713320 in calls(va):          # GetEmptyString, kept out of line
+    if kind == 'New' and 0x1406A3620 in calls(va):          # GetEmptyString, kept out of line
         variants = [(d + ['IBLIS_KEPT_EMPTY_STRING'], a, b) for d, a, b in variants]
     if kind == 'SerializeWithCachedSizesToArray':          # its calls say which field writers were kept; the others were inlined
         kept = ['IBLIS_KEPT_' + WRITERS[t] for t in dict.fromkeys(calls(va)) if t in WRITERS]
@@ -556,7 +556,7 @@ def work_one(va):
             if kind == 'MergePartialFromCodedStream':
                 checks = enum_checks(va)
                 pop = ['IBLIS_POP_LIMIT ' + FORCE]          # PopLimit too
-                fast = 0x140A6AFF0 in calls(va)            # ReadVarint32FromArray: the slow path of ReadVarint32 was inlined
+                fast = 0x1409F12E0 in calls(va)            # ReadVarint32FromArray: the slow path of ReadVarint32 was inlined
                 bases = [['IBLIS_READ'] + pop, []] if fast else [['IBLIS_PLAIN'], []]
                 for l, b in ((0, bases[0]), (0, bases[1]), (1, bases[0])):
                     for decls, subs in ways:

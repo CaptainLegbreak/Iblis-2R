@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-s48u",
+  "contributor": "claude-cloud-l2",
+  "claimed": "2026-12-19 21:07:00",
+  "released": "2026-12-19 21:09:52",
+  "reason": "7 bytes: type load and desc reload at the start; see NOTES.md",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_000000014090BBC0: ours is 187 bytes, the original is 194",
+  "best": true
+ }
+]

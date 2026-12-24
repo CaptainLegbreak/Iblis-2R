@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412C00F0",
+ "target": "Queue_1412C00F0::sub_00000001412C00F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Tagged_1412C00F0::operator==, Load_1412C00F0, Node_1412C00F0::Value"
+ ],
+ "functions_verified": [
+  "0x00000001412C00F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "25f1de0128facf95240878ce42393f9d2559163a398c3a20e2a7faba42892e0d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:05:40",
+ "contributor": "claude",
+ "chat": "2r-m19c",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 11:30:15",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T01:14:10Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,20 +1,33 @@
-// bgs::protocol::block_list::v1::client::BlockPlayerOptions::MergeFrom, as protoc wrote it in block_list_types.pb.cc
+// bgs::protocol::presence::v1::StateChangedNotification::~StateChangedNotification, as protoc wrote it in presence_listener.pb.cc
 // (Source/Proto/README.md; drafted by tools/protogen.py).
-#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
-#include "google/protobuf/generated_message_reflection.h"
-#include "google/protobuf/reflection_ops.h"
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/presence_listener.pb.h"
 #include "google/protobuf/generated_ltcg.h"
 
-// 0x000000014122A1A0
-#line 752 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_4_0\\package_cache\\bgs-sdk\\6.3.1\\src\\low\\pb\\client\\api\\client\\v1\\block_list_types.pb.cc"
-void bgs::protocol::block_list::v1::client::BlockPlayerOptions::MergeFrom(const ::google::protobuf::Message& from) {
-  GOOGLE_CHECK_NE(&from, this);
-  const BlockPlayerOptions* source =
-    ::google::protobuf::internal::dynamic_cast_if_available<const BlockPlayerOptions*>(
-      &from);
-  if (source == NULL) {
-    ::google::protobuf::internal::ReflectionOps::Merge(from, this);
-  } else {
-    MergeFrom(*source);
+namespace bgs {
+namespace protocol {
+namespace presence {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static StateChangedNotification* StateChangedNotification_default_instance_;   // 0x0000000141D212A8
+}  // namespace v1
+}  // namespace presence
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHDTOR void bgs::protocol::presence::v1::StateChangedNotification::SharedDtor() {
+  if (this != StateChangedNotification_default_instance_) {
+    delete subscriber_id_;
   }
 }
+
+IBLIS_DTOR bgs::protocol::presence::v1::StateChangedNotification::~StateChangedNotification() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.StateChangedNotification)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::presence::v1::StateChangedNotification::StateChangedNotification() {}
+
+// 0x000000014122A1A0 thunk vdtor:bgs::protocol::presence::v1::StateChangedNotification

@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014116E810",
+ "target": "sub_000000014116E810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, ObjectStrc_14116E810::ObjectStrc_14116E810, ObjectStrc_14116E810::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014116E810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "24fe156729cdcedc321f931bb67ffda0cbfb5237e5f07c82958772b0078dfca5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 23:11:41",
+ "contributor": "claude",
+ "chat": "2r-hard01",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 00:31:20",
+   "released": "2026-12-14 00:36:17",
+   "reason": "immediate store scheduled ahead of the zero stores; see NOTES.md",
+   "compiles": 7,
+   "distance": 31,
+   "last_problem": "sub_000000014116E810: ours is 108 bytes, the original is 117",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 23:54:15",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:17Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-23 19:34:57Z",
+  "released": "2026-12-23 19:44:42Z",
+  "reason": "one instruction left",
+  "compiles": 10,
+  "distance": 1007,
+  "last_problem": "sub_0000000140342CE0: ours is 742 bytes, the original is 735",
+  "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:05:28Z",
+  "released": "2026-12-24 08:06:34Z",
+  "reason": "still one instruction (mov esi,-1 against lea esi,[rbx-1]); 40 forms of the class id tried, and parameters through references",
+  "compiles": 2,
+  "distance": 1007,
+  "last_problem": "sub_0000000140342CE0: ours is 742 bytes, the original is 735"
+ }
+]

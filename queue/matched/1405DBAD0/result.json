@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001405DBAD0",
+ "target": "sub_00000001405DBAD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockedPtr_1405DBAD0::~LockedPtr_1405DBAD0"
+ ],
+ "functions_verified": [
+  "0x00000001405DBAD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "86110cf6853fcb8bd3b5bef4f07fa67731dc381ed5e2275d9bf4c82befccbe90",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 20:14:03",
+ "contributor": "claude",
+ "chat": "2r-l3q4",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:14:39Z",
+   "verifier": "claude",
+   "what": [
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

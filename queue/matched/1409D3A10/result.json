@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409D3A10",
+ "target": "sub_00000001409D3A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, Node_1409D3A10::Node_1409D3A10, PEAUNode_1409D3A10::?$_Atomic_storage::load, PEAUNode_1409D3A10::?$_Atomic_storage::compare_exchange_strong, PEAUNode_1409D3A10::?$atomic::compare_exchange_weak, PopFree_1409D3A10, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001409D3A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "14357991336ed106d9fcba479c82848b57d74ca59b59a48a5b251c5190fc318c",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 21:55:06",
+ "contributor": "claude",
+ "chat": "2r-pty9",
+ "attempts": 13,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:12:15"
+}

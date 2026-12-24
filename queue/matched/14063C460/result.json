@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014063C460",
+ "target": "sub_000000014063C460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_14063C460::~Buffer_14063C460, BufferN_14063C460::~BufferN_14063C460, Value_14063C460::~Value_14063C460, ??_GValue_14063C460@@QEAAPEAXI@Z, Optional_14063C460::~Optional_14063C460, Node_14063C460::~Node_14063C460, ??_GNode_14063C460@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x000000014063C460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ea170535bdd052bbf6aa681135a41797ce1e3740789577ce1447f4b6e7f7f6a5",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:36:49",
+ "contributor": "claude-cloud-c3",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:33:08",
+   "released": "2026-12-16 13:34:57",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:32:42"
+}

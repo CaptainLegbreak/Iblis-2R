@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014097D990",
+ "target": "sub_000000014097D990",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): afm_stream_skip_spaces"
+ ],
+ "functions_verified": [
+  "0x000000014097D990"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "f2d30b46d896c6cb97144f7a8edc340ac1474cca52a5ba68ff69c8d744dd5bd4",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 05:02:07",
+ "contributor": "claude",
+ "chat": "2r-c9q2",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 11:04:32",
+   "released": "2026-12-17 11:05:03",
+   "reason": "image bytes are all zero here (protected or unpacked-at-runtime region); nothing to match from this dump",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014097D990: ours ends after 3 bytes, but the original continues (next byte 00)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 21:23:34"
+}

@@ -1,0 +1,36 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400452E0",
+ "target": "sub_00000001400452E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_00000001400452E0_LockedList::Init"
+ ],
+ "functions_verified": [
+  "0x00000001400452E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "62edb0239309cd1c313e3abfb52c158619c6a458a8ddac91c735de9b506ad405",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 23:04:08",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:58:52",
+   "released": "2026-12-13 00:02:27",
+   "reason": "register choice only: zero and head address land in swapped registers; logic matches",
+   "compiles": 12,
+   "distance": null,
+   "last_problem": "sub_00000001400452E0+0x16: sub_000000014152F830 is marked 0x14152f830 but the original uses 0x141d640b0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08"
+}

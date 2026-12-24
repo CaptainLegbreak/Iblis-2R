@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410FF9F0",
+ "target": "sub_00000001410FF9F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_1410FF9F0::Object_1410FF9F0, operator new"
+ ],
+ "functions_verified": [
+  "0x00000001410FF9F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5e00471b5c0c7bea0361266784b4bd40eff174362b2358628e51ad2f1b525610",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 05:17:15",
+ "contributor": "freebuff-cloud",
+ "chat": "2r-fb30",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-13 23:24:54",
+   "released": "2026-12-13 23:29:04",
+   "reason": "allocator New() of a message: null path is 'xor ecx,ecx; mov eax,ecx' and the member zeros come from a late 'xor ecx' after the vtable store with the object kept in rax. Tried init-list zeros, body assignments, a throw() placement new (null check by the compiler), an explicit nullptr result variable (hoists one zero reg above the test) and memset (merges into xmm). Same family as 1410FF9F0/1410FD1F0/1411FAF20/14138E5F0/1410FD930; 14138E5F0 shows memset(has_bits) gets its own edx zero.",
+   "compiles": 14,
+   "distance": 1001,
+   "last_problem": "sub_00000001410FF9F0: ours is 104 bytes, the original is 102",
+   "best": true
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 10:07:40",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

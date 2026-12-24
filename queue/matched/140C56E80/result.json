@@ -3,7 +3,7 @@
  "va": "0x0000000140C56E80",
  "target": "sub_0000000140C56E80",
  "problems": [
-  "bodies not compared (no marker and not used by the target): Captures_140C56E80::Captures_140C56E80, operator new"
+  "bodies not compared (no marker and not used by the target): GetAllocator"
  ],
  "functions_verified": [
   "0x0000000140C56E80"
@@ -12,16 +12,16 @@
  "ltcg": [],
  "pgo": [],
  "imports": {},
- "source_sha256": "18174e55583b17f1908c458a1c8f0d91446182356009565b6a51d1a5caea88f4",
+ "source_sha256": "0a49e3ac233030446be6fa8c90302514ab4fba4bfa1bdf0305126e334d4d9d64",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-14 00:07:29",
- "contributor": "claude",
- "chat": "2r-c9q2",
+ "time": "2026-12-13 23:45:46",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-fr7q",
+   "chat": null,
    "contributor": "claude",
    "claimed": "",
    "released": "2026-12-13 00:02:27",
@@ -32,5 +32,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 22:49:45"
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:19:04Z",
+   "verifier": "claude",
+   "what": [
+    "real class: compiler-made deleting destructor (thunk vdtor)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

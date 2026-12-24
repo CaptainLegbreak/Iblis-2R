@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-12 07:21:42",
+  "released": "2026-12-12 07:22:39",
+  "reason": "Microsoft runtime range (0x14154xxxx-0x1415Axxxx), library code library_identity missed; not a game target",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "sub_00000001414E7C80: ours is 3 bytes, the original is 41",
+  "best": true
+ },
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-21 03:34:07Z",
+  "released": "2026-12-21 03:38:36Z",
+  "reason": "C runtime (parse_integer wrapper, atol-like), not a target",
+  "compiles": 1,
+  "distance": 1038,
+  "last_problem": "sub_00000001414E7C80: ours is 3 bytes, the original is 41"
+ }
+]

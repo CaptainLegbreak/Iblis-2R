@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141110DE0",
+ "target": "Message_141110DE0::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_141110DE0::Get"
+ ],
+ "functions_verified": [
+  "0x0000000141110DE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x18 -> +0x20, rsi home +0x8 -> +0x10, r14 home +0x10 -> +0x18; 6 instruction(s), 3 unwind code(s))"
+ ],
+ "imports": {},
+ "source_sha256": "5afee1e58e56346ae67142de12869095e7fcc532c472d4d8322a6675401e2075",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 02:25:44",
+ "contributor": "claude-cloud",
+ "chat": "2r-q7hd",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:39:28",
+   "released": "2026-12-17 00:46:42",
+   "reason": "159B6 solely all six nonvolatile home-slot offsets+8; operational bytes exact; constmember/Get/flagword fixes, CachedSize/virtual/name probes flat",
+   "compiles": 9,
+   "distance": 6,
+   "last_problem": "Message_141110DE0::ByteSize: 6 byte(s) differ, first at +0x4: ours 18 57 48 83 ec 20 8b 51 / original 20 57 48 83 ec 20 8b 51",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "",
+   "released": "2026-12-20 01:45:14",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-20 02:27:01",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:07:09Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140BAC860",
+ "target": "sub_0000000140BAC860",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SharedPtr_140BAC860::Release, Object_140BAC860::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140BAC860"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6b7a814fb03484abd3a55ae29c4cb258dae597f6386e18720daad1b45b04c17c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 14:00:05",
+ "contributor": "claude-cloud-l3",
+ "chat": "2r-djd1",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 14:03:06",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:43:57Z",
+   "verifier": "claude",
+   "what": [
+    "type Element_140BACAF0 -> Owner_C06F40",
+    "intrin.h"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

@@ -1,29 +1,21 @@
-typedef unsigned long long size_t;
-extern "C" void* __cdecl memset(void* pDest, int nValue, size_t nSize);
-#pragma function(memset)   // memset is a real call here: this library is built without the memset intrinsic
-
-void sub_0000000141545DB0(void* pPart);   // 0x0000000141545DB0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void sub_0000000141545D90(void* pPart);   // 0x0000000141545D90
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-void sub_0000000141545DA0(void* pPart);   // 0x0000000141545DA0
-
-struct State_14153DA80
+// The compiler's atexit destructor of a global buffer: frees the owned memory unless its capacity is marked not owned.
+struct IAllocator_415AEB00
 {
-    char _pad00[0x04];
-    unsigned int nPattern;          // 0x04
-    char _pad08[0x04];
-    char tFirst[0x10];              // 0x0C
-    char tSecond[0x0C];             // 0x1C
-    char tThird[0x50];              // 0x28
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+extern unsigned long long g_0000000141D68D30;   // 0x0000000141D68D30
+extern char g_0000000141D68D20[];   // 0x0000000141D68D20
 
 // 0x000000014153DA80
-void sub_000000014153DA80(State_14153DA80* pState)
+void sub_000000014153DA80()
 {
-    memset(pState, 0, 0x78);
-    pState->nPattern = 0x80808080;
-    sub_0000000141545DB0(pState->tFirst);
-    sub_0000000141545D90(pState->tSecond);
-    sub_0000000141545DA0(pState->tThird);
+    if (g_0000000141D68D30 & 0x8000000000000000ull)
+        return;
+    void* pMemory = (*(void**)g_0000000141D68D20);
+    sub_0000000140B3AC60()->Free(pMemory);
 }

@@ -1,0 +1,35 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001409B8430",
+ "target": "Renderer_1409B8430::CopyViews",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001409B8430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "263f3a9a5e1c649b92725149d7c4c3ab13dc89cb4e0b43b086ee3ba3459a9873",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 08:50:10",
+ "contributor": "claude",
+ "chat": "2r-iale",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-20 22:28:14",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "verifier error: No module named 'fcntl'",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 08:55:40"
+}

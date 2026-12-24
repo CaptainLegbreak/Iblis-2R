@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412AF2F0",
+ "target": "sub_00000001412AF2F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1412AF2F0::String_1412AF2F0, String_1412AF2F0::~String_1412AF2F0, Header_1412AF2F0::~Header_1412AF2F0, Header_1412AF2F0::Header_1412AF2F0, Iterator_1412AF2F0::Iterator_1412AF2F0, Iterator_1412AF2F0::operator*, Iterator_1412AF2F0::operator!=, Iterator_1412AF2F0::operator++, Iterator_1412AF2F0::NextBucket, Map_1412AF2F0::begin, Map_1412AF2F0::end, Write_1412AF2F0, Write_1412AF2F0, Write_1412AF2F0, Write_1412AF2F0, Write_1412AF2F0, Write_1412AF2F0, Write_1412AF2F0"
+ ],
+ "functions_verified": [
+  "0x00000001412AF2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9722d650da8465ba0f5f9b9ebdd227a878e50b6196e7d185b100c59d0067c171",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:33:40",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 02:59:27"
+}

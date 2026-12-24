@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E0760",
+ "target": "Owner_1412E0760::sub_00000001412E0760",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LiteString_1412E0760::LiteString_1412E0760, LiteString_1412E0760::~LiteString_1412E0760, Message_1412E0760::Message_1412E0760, Message_1412E0760::~Message_1412E0760, Message_1412E0760::SharedCtor, SourceRef_1412E0760::Get"
+ ],
+ "functions_verified": [
+  "0x00000001412E0760"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "8a76ea6a54f046b73fa69ef2f6686cbf81e81da943b3be3315e36c0b6f4b84d5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:02:24",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:41:11Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

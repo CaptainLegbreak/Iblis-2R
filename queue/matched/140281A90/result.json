@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140281A90",
+ "target": "sub_0000000140281A90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetX_140281A90, GetY_140281A90, Abs_140281A90"
+ ],
+ "functions_verified": [
+  "0x0000000140281A90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "3ce03bc91f8ada3476d1dc0e5d83275d9cb96a406b219201ab767b4402675efe",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:45:15",
+ "contributor": "claude",
+ "chat": "2r-l1m2",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37"
+}

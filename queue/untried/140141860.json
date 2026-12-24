@@ -1,0 +1,20 @@
+[
+ {
+  "chat": "2r-fla4",
+  "contributor": "claude",
+  "time": "2026-12-22 04:49:07Z",
+  "reason": "the callee is missing from the LTCG drop table (rcx never set before the comparator calls); needs owner-side tooling"
+ },
+ {
+  "chat": "2r-7a4c",
+  "contributor": "claude",
+  "time": "2026-12-22 05:01:01Z",
+  "reason": "needs an LTCG dropped-argument entry for 0x140140CC0 arg 0 (rcx is never set before its calls); owner-side tooling, see NOTES.md"
+ },
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "time": "2026-12-22 05:10:54Z",
+  "reason": "median-of-three: the original never sets rcx before any of the five calls to 0x140140CC0, so LTCG dropped that callee's first argument (the comparator object); needs a dropped-args entry for 0x140140CC0 arg 0 (reported to the coordinator), then the plain source should match"
+ }
+]

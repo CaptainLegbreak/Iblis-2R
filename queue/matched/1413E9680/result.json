@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413E9680",
+ "target": "OidEntry_1413E9680::OidEntry_1413E9680",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413E9680::String_1413E9680, IdVector_1413E9680::IdVector_1413E9680, IdVector_1413E9680::IdVector_1413E9680, Exchange_1413E9680"
+ ],
+ "functions_verified": [
+  "0x00000001413E9680"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a58011f93d265e599ba3c8a3184587c6061062d16195d80196b643d719c10f50",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 09:25:26",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:58:47"
+}

@@ -1,26 +1,51 @@
 {
  "status": "MATCHED",
  "va": "0x00000001406E9E20",
- "target": "sub_00000001406E9E20",
+ "target": "Message_1406E9E20::Serialize",
  "problems": [
-  "bodies not compared (no marker and not used by the target): MetaAny_140548580::~MetaAny_140548580, MetaHandle_1406E9E20::~MetaHandle_1406E9E20"
+  "bodies not compared (no marker and not used by the target): Metadata_1406E9E20::HasFields, WriteVarint32ToArray, WriteTagToArray, Message_1406E9E20::HasBit"
  ],
  "functions_verified": [
-  "0x00000001406E9E20"
+  "0x00000001406A22E0",
+  "0x00000001406A3F40",
+  "0x00000001406E9E20",
+  "0x00000001409F1CA0",
+  "0x00000001409F1DD0"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "3d9afa27f8d381adb223abccd5c45dfba719fa9959bf1c6a24a2b24ec7960656",
+ "source_sha256": "bcd737dc9314163ec5aa53e22d59d6a69a58f9e80799e981001195e0b83fc10d",
  "cl": "19.28.29924",
- "std": "c++17",
- "time": "2026-12-20 13:05:24",
+ "std": "c++14",
+ "time": "2026-12-16 15:09:30",
  "contributor": "claude",
- "chat": "2r-cx7a",
+ "chat": "2r-m2se",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-20 13:22:31"
+ "verified": "2026-12-15 22:41:07",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T22:24:01Z",
+   "verifier": "claude",
+   "what": [
+    "cstring"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:31Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
 }

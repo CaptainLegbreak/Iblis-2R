@@ -18,24 +18,24 @@ struct sub_0000000140042040_Allocator
     sub_0000000140042040_AllocatorVtbl* pVtbl;
 };
 
-sub_0000000140042040_Allocator* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+sub_0000000140042040_Allocator* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 // iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
-void sub_00000001415BC460();   // 0x00000001415BC460
+void sub_000000014152DDB0();   // 0x000000014152DDB0
 
-extern void* g_0000000141E4F6E8;   // 0x0000000141E4F6E8
-extern unsigned long long g_0000000141E4F6F0;   // 0x0000000141E4F6F0
-extern unsigned long long g_0000000141E4F6F8;   // 0x0000000141E4F6F8
+extern void* g_0000000141D60450;   // 0x0000000141D60450
+extern unsigned long long g_0000000141D60458;   // 0x0000000141D60458
+extern unsigned long long g_0000000141D60460;   // 0x0000000141D60460
 
 // 0x0000000140042040
 void sub_0000000140042040()
 {
     int aInit[3] = { 0x6, 0x18, 0xE0 };
-    sub_0000000140042040_Allocator* pAllocator = sub_0000000140BB4BD0();
+    sub_0000000140042040_Allocator* pAllocator = sub_0000000140B3AC60();
     sub_0000000140042040_AllocFn pfnAlloc = pAllocator->pVtbl->pfnAlloc;
     int* pData = (int*)pfnAlloc(pAllocator, sizeof(aInit), 0x10);
-    g_0000000141E4F6E8 = pData;
-    g_0000000141E4F6F8 = 3;
+    g_0000000141D60450 = pData;
+    g_0000000141D60460 = 3;
     memcpy(pData, aInit, sizeof(aInit));
-    g_0000000141E4F6F0 = 3;
-    atexit(sub_00000001415BC460);
+    g_0000000141D60458 = 3;
+    atexit(sub_000000014152DDB0);
 }

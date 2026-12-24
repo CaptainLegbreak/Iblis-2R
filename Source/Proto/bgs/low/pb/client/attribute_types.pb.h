@@ -66,8 +66,8 @@ inline bool AttributeFilter_Operation_Parse(
 
 class Variant : public ::google::protobuf::Message {
  public:
-  Variant();   // 0x00000001411976D0
-  virtual ~Variant();   // 0x0000000141197790
+  Variant();   // 0x0000000141113010
+  virtual ~Variant();   // 0x00000001411130D0
 
   Variant(const Variant& from);
 
@@ -91,27 +91,27 @@ class Variant : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Variant* New() const;   // 0x0000000141197970
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141198550
+  Variant* New() const;   // 0x00000001411132B0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141113E90
   void CopyFrom(const Variant& from);
   void MergeFrom(const Variant& from);
-  void Clear();   // 0x00000001411979D0
-  bool IsInitialized() const;   // 0x0000000141198960
+  void Clear();   // 0x0000000141113310
+  bool IsInitialized() const;   // 0x00000001411142A0
 
-  int ByteSize() const;   // 0x0000000141198340
+  int ByteSize() const;   // 0x0000000141113C80
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141197AF0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141113430
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141198000
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411981F0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141113940
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141113B30
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411989A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411142E0
 
   // nested types ----------------------------------------------------
 
@@ -170,7 +170,7 @@ class Variant : public ::google::protobuf::Message {
   inline void set_message_value(const ::google::protobuf::string& value);
   inline void set_message_value(const char* value);
   inline void set_message_value(const void* value, size_t size);
-  ::google::protobuf::string* mutable_message_value();   // 0x00000001411450E0
+  ::google::protobuf::string* mutable_message_value();   // 0x00000001410C0AA0
   inline ::google::protobuf::string* release_message_value();
   inline void set_allocated_message_value(::google::protobuf::string* message_value);
 
@@ -198,7 +198,7 @@ class Variant : public ::google::protobuf::Message {
   inline void clear_entity_id_value();
   static const int kEntityIdValueFieldNumber = 10;
   inline const ::bgs::protocol::EntityId& entity_id_value() const;
-  ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x0000000141145180
+  ::bgs::protocol::EntityId* mutable_entity_id_value();   // 0x00000001410C0B40
   inline ::bgs::protocol::EntityId* release_entity_id_value();
   inline void set_allocated_entity_id_value(::bgs::protocol::EntityId* entity_id_value);
 
@@ -241,7 +241,7 @@ class Variant : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Variant* default_instance_;   // 0x0000000141E0F990
+  static Variant* default_instance_;   // 0x0000000141D20760
 };
 // -------------------------------------------------------------------
 
@@ -272,27 +272,27 @@ class Attribute : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  Attribute* New() const;   // 0x0000000141198AE0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141199010
+  Attribute* New() const;   // 0x0000000141114420
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141114950
   void CopyFrom(const Attribute& from);
   void MergeFrom(const Attribute& from);
-  void Clear();   // 0x0000000141198B70
-  bool IsInitialized() const;   // 0x0000000141199150
+  void Clear();   // 0x00000001411144B0
+  bool IsInitialized() const;   // 0x0000000141114A90
 
-  int ByteSize() const;   // 0x0000000141198F20
+  int ByteSize() const;   // 0x0000000141114860
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141198C10
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141114550
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141198DA0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141198E80
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411146E0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411147C0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411991A0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141114AE0
 
   // nested types ----------------------------------------------------
 
@@ -337,7 +337,7 @@ class Attribute : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static Attribute* default_instance_;   // 0x0000000141E0F988
+  static Attribute* default_instance_;   // 0x0000000141D20768
 };
 // -------------------------------------------------------------------
 
@@ -368,27 +368,27 @@ class AttributeFilter : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  AttributeFilter* New() const;   // 0x0000000141199250
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141199730
+  AttributeFilter* New() const;   // 0x0000000141114B90
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141115070
   void CopyFrom(const AttributeFilter& from);
   void MergeFrom(const AttributeFilter& from);
-  void Clear();   // 0x0000000141185380
-  bool IsInitialized() const;   // 0x0000000141199870
+  void Clear();   // 0x0000000141100E60
+  bool IsInitialized() const;   // 0x00000001411151B0
 
-  int ByteSize() const;   // 0x0000000141199660
+  int ByteSize() const;   // 0x0000000141114FA0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411992D0
+      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141114C10
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141199490
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411995A0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141114DD0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141114EE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411998D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141115210
 
   // nested types ----------------------------------------------------
 
@@ -455,7 +455,7 @@ class AttributeFilter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fattribute_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static AttributeFilter* default_instance_;   // 0x0000000141E0F980
+  static AttributeFilter* default_instance_;   // 0x0000000141D20758
 };
 // ===================================================================
 
@@ -732,7 +732,7 @@ inline void Variant::set_message_value(const void* value, size_t size) {
   message_value_->assign(reinterpret_cast<const char*>(value), size);
   // @@protoc_insertion_point(field_set_pointer:bgs.protocol.Variant.message_value)
 }
-#ifndef IBLIS_KEPT_Variant_message_value   // retail also has this accessor at 0x00000001411450E0
+#ifndef IBLIS_KEPT_Variant_message_value   // retail also has this accessor at 0x00000001410C0AA0
 inline ::google::protobuf::string* Variant::mutable_message_value() {
   set_has_message_value();
   if (message_value_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
@@ -884,7 +884,7 @@ inline const ::bgs::protocol::EntityId& Variant::entity_id_value() const {
   // @@protoc_insertion_point(field_get:bgs.protocol.Variant.entity_id_value)
   return entity_id_value_ != NULL ? *entity_id_value_ : *default_instance_->entity_id_value_;
 }
-#ifndef IBLIS_KEPT_Variant_entity_id_value   // retail also has this accessor at 0x0000000141145180
+#ifndef IBLIS_KEPT_Variant_entity_id_value   // retail also has this accessor at 0x00000001410C0B40
 inline ::bgs::protocol::EntityId* Variant::mutable_entity_id_value() {
   set_has_entity_id_value();
   if (entity_id_value_ == NULL) entity_id_value_ = new ::bgs::protocol::EntityId;

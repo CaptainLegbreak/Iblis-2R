@@ -1,6 +1,6 @@
 from atom import w,W
 import itertools
-v='140909900'; P=f"Pair_{v}"
+v='1408982E0'; P=f"Pair_{v}"
 exec(open('/home/claude/gen/zc.py').read().split("n=0\n")[0])
 X=[f"({P}*)((unsigned long long)pData + nSize * sizeof({P}))",f"({P}*)((char*)pData + nSize * sizeof({P}))",f"pData + (long long)nSize",f"({P}*)(nSize * sizeof({P}) + (unsigned long long)pData)","nSize + pData"]
 n=0

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-8hy5",
+  "contributor": "claude",
+  "claimed": "2026-12-12 05:00:59",
+  "released": "2026-12-12 05:01:55",
+  "reason": "Microsoft runtime code: thin wrapper around a runtime function (brief: StateFromIp / common_fseek / _fdlog / common_strtod_l); not a game target, library_identity missed it",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_00000001414E397C: ours ends after 3 bytes, but the original continues (next byte e9)"
+ }
+]

@@ -1,7 +1,0 @@
-extern bool g_0000000141D4ADF2;   // 0x0000000141D4ADF2
-
-// 0x000000014153DAC0
-int sub_000000014153DAC0()
-{
-    return (*(char*)&g_0000000141D4ADF2) != 0;
-}

@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001408A4900",
+ "target": "sub_00000001408A4900",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Inner_1404B0A80::~Inner_1404B0A80, RefCount_1400869B0::DecrementWeaks, RefCount_1400869B0::DecrementUses, SharedPtr_1400869B0::SharedPtr_1400869B0, SharedPtr_1400869B0::~SharedPtr_1400869B0, Entry_1408A4C10::Entry_1408A4C10, Entry_1408A4C10::~Entry_1408A4C10, MakeHeap"
+ ],
+ "functions_verified": [
+  "0x00000001408A4900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0cadba3892d6f9aec0f3d28a75114d4b39307718a94493700ec976945215e542",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 13:50:16",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 22:48:00"
+}

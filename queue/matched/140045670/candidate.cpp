@@ -1,9 +1,10 @@
-// Written by port/autogen.py from the disassembly.
+// A dynamic initializer registering a destructor.
 
-extern char g_0000000141F17F04;   // 0x0000000141F17F04
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014152F990();   // 0x000000014152F990
 
 // 0x0000000140045670
 void sub_0000000140045670()
 {
-    g_0000000141F17F04 = 1;
+    atexit(sub_000000014152F990);
 }

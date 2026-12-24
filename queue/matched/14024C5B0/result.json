@@ -2,32 +2,53 @@
  "status": "MATCHED",
  "va": "0x000000014024C5B0",
  "target": "sub_000000014024C5B0",
- "problems": [],
+ "problems": [
+  "bodies not compared (no marker and not used by the target): call_14024BDA0, Ratio"
+ ],
  "functions_verified": [
+  "0x000000014024BDA0",
   "0x000000014024C5B0"
  ],
  "restored": [],
  "ltcg": [],
+ "ltcg_unreviewed": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "fb1252932fd364714459017524258d161a000e21fd22b2eb6fa198f63013d725",
+ "source_sha256": "3f312ba17f8e9d3f174b330949ae6dec390608ac99e3aab6fb538099cb43d65d",
  "cl": "19.28.29924",
+ "build": "unit",
  "std": "c++14",
- "time": "2026-12-16 04:43:46",
- "contributor": "claude-cloud-c3",
+ "opt": null,
+ "time": "2026-12-22 08:45:10",
+ "contributor": "claude",
+ "chat": "2r-cl16",
  "attempts": 1,
  "history": [
   {
-   "chat": "2r-c3m5",
-   "contributor": "claude-cloud-c3",
-   "claimed": "2026-12-16 04:42:30",
-   "released": "2026-12-16 13:43:54",
-   "reason": "claim expired after 8 hours",
-   "compiles": 0,
-   "distance": null,
-   "last_problem": ""
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 21:12:56",
+   "released": "2026-12-19 21:16:14",
+   "reason": "Full MinElem685/native643; actualunsignedrow +verified293A70Ratio +bonus/base/shift sourceboundaryinert. Same arithmetic; extraunusedR12save/R13magic andduplicatedepilogues. Fourlaunches/3bodies, no fakeRA/ABI changes.",
+   "compiles": 4,
+   "distance": 1042,
+   "last_problem": "sub_000000014024C5B0: ours is 685 bytes, the original is 643",
+   "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-15 21:29:08"
+ "verified": "2026-12-22 12:25:15",
+ "reworks": [
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:12Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

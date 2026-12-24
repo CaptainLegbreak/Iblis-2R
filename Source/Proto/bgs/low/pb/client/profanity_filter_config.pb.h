@@ -69,27 +69,27 @@ class WordFilter : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  WordFilter* New() const;   // 0x00000001412833F0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141283920
+  WordFilter* New() const;   // 0x00000001411FE8A0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411FEDD0
   void CopyFrom(const WordFilter& from);
   void MergeFrom(const WordFilter& from);
-  void Clear();   // 0x0000000141283480
-  bool IsInitialized() const;   // 0x0000000140AA5660
+  void Clear();   // 0x00000001411FE930
+  bool IsInitialized() const;   // 0x0000000140A2B810
 
-  int ByteSize() const;   // 0x0000000141283840
+  int ByteSize() const;   // 0x00000001411FECF0
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141283530
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411FE9E0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141283760
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001412837D0
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411FEC10
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411FEC80
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141283A60
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411FEF10
 
   // nested types ----------------------------------------------------
 
@@ -137,7 +137,7 @@ class WordFilter : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fprofanity_5ffilter_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static WordFilter* default_instance_;   // 0x0000000141E10340
+  static WordFilter* default_instance_;   // 0x0000000141D21110
 };
 // -------------------------------------------------------------------
 
@@ -168,27 +168,27 @@ class WordFilters : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  WordFilters* New() const;   // 0x0000000141283B10
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141284000
+  WordFilters* New() const;   // 0x00000001411FEFC0
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411FF4B0
   void CopyFrom(const WordFilters& from);
   void MergeFrom(const WordFilters& from);
-  void Clear();   // 0x0000000140A963A0
-  bool IsInitialized() const;   // 0x0000000140A969A0
+  void Clear();   // 0x0000000140A1C670
+  bool IsInitialized() const;   // 0x0000000140A1CC70
 
-  int ByteSize() const;   // 0x0000000141283E70
+  int ByteSize() const;   // 0x00000001411FF320
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141283B80
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411FF030
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A96630
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141283D70
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000140A1C900
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411FF220
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x0000000141284140
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411FF5F0
 
   // nested types ----------------------------------------------------
 
@@ -219,7 +219,7 @@ class WordFilters : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fprofanity_5ffilter_5fconfig_2eproto();
 
   void InitAsDefaultInstance();
-  static WordFilters* default_instance_;   // 0x0000000141E10338
+  static WordFilters* default_instance_;   // 0x0000000141D21118
 };
 // ===================================================================
 

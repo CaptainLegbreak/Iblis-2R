@@ -43,7 +43,7 @@ class TitleIconContentHandle;
 class ContentHandle : public ::google::protobuf::Message {
  public:
   ContentHandle();
-  virtual ~ContentHandle();   // 0x0000000141226EB0
+  virtual ~ContentHandle();   // 0x00000001411A2640
 
   ContentHandle(const ContentHandle& from);
 
@@ -67,27 +67,27 @@ class ContentHandle : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  ContentHandle* New() const;   // 0x0000000141226FC0
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001412275F0
+  ContentHandle* New() const;   // 0x00000001411A2750
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A2D80
   void CopyFrom(const ContentHandle& from);
   void MergeFrom(const ContentHandle& from);
-  void Clear();   // 0x0000000141227050
-  bool IsInitialized() const;   // 0x0000000141176740
+  void Clear();   // 0x00000001411A27E0
+  bool IsInitialized() const;   // 0x00000001410F2290
 
-  int ByteSize() const;   // 0x00000001412274F0
+  int ByteSize() const;   // 0x00000001411A2C80
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141227110
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A28A0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001412273A0
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141227450
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A2B30
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A2BE0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412279C0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A3150
 
   // nested types ----------------------------------------------------
 
@@ -155,7 +155,7 @@ class ContentHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static ContentHandle* default_instance_;   // 0x0000000141E0FFB0
+  static ContentHandle* default_instance_;   // 0x0000000141D20D80
 };
 // -------------------------------------------------------------------
 
@@ -186,27 +186,27 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
 
   // implements Message ----------------------------------------------
 
-  TitleIconContentHandle* New() const;   // 0x0000000141227A80
-  void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-  void MergeFrom(const ::google::protobuf::Message& from);   // 0x0000000141227F50
+  TitleIconContentHandle* New() const;   // 0x00000001411A3210
+  void CopyFrom(const ::google::protobuf::Message& from);   // 0x00000001406A3350
+  void MergeFrom(const ::google::protobuf::Message& from);   // 0x00000001411A36E0
   void CopyFrom(const TitleIconContentHandle& from);
   void MergeFrom(const TitleIconContentHandle& from);
-  void Clear();   // 0x0000000141227AF0
-  bool IsInitialized() const;   // 0x0000000141228090
+  void Clear();   // 0x00000001411A3280
+  bool IsInitialized() const;   // 0x00000001411A3820
 
-  int ByteSize() const;   // 0x0000000141227EA0
+  int ByteSize() const;   // 0x00000001411A3630
   bool MergePartialFromCodedStream(
-      ::google::protobuf::io::CodedInputStream* input);   // 0x0000000141227C20
+      ::google::protobuf::io::CodedInputStream* input);   // 0x00000001411A33B0
   void SerializeWithCachedSizes(
-      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x0000000141227D30
-  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x0000000141227E20
-  int GetCachedSize() const { return _cached_size_; }   // 0x0000000140711E80
+      ::google::protobuf::io::CodedOutputStream* output) const;   // 0x00000001411A34C0
+  ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x00000001411A35B0
+  int GetCachedSize() const { return _cached_size_; }   // 0x00000001406A2180
   private:
   void SharedCtor();
   void SharedDtor();
-  void SetCachedSize(int size) const;   // 0x0000000140712760
+  void SetCachedSize(int size) const;   // 0x00000001406A2A60
   public:
-  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001412280D0
+  ::google::protobuf::Metadata GetMetadata() const;   // 0x00000001411A3860
 
   // nested types ----------------------------------------------------
 
@@ -224,7 +224,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   inline void clear_content_handle();
   static const int kContentHandleFieldNumber = 2;
   inline const ::bgs::protocol::ContentHandle& content_handle() const;
-  ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x0000000141226560
+  ::bgs::protocol::ContentHandle* mutable_content_handle();   // 0x00000001411A1CF0
   inline ::bgs::protocol::ContentHandle* release_content_handle();
   inline void set_allocated_content_handle(::bgs::protocol::ContentHandle* content_handle);
 
@@ -246,7 +246,7 @@ class TitleIconContentHandle : public ::google::protobuf::Message {
   friend void protobuf_ShutdownFile_bgs_2flow_2fpb_2fclient_2fcontent_5fhandle_5ftypes_2eproto();
 
   void InitAsDefaultInstance();
-  static TitleIconContentHandle* default_instance_;   // 0x0000000141E0FFA8
+  static TitleIconContentHandle* default_instance_;   // 0x0000000141D20D88
 };
 // ===================================================================
 
@@ -501,7 +501,7 @@ inline const ::bgs::protocol::ContentHandle& TitleIconContentHandle::content_han
   // @@protoc_insertion_point(field_get:bgs.protocol.TitleIconContentHandle.content_handle)
   return content_handle_ != NULL ? *content_handle_ : *default_instance_->content_handle_;
 }
-#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_TitleIconContentHandle_content_handle)   // retail keeps this accessor at 0x0000000141226560
+#if defined(IBLIS_OUT_OF_LINE) || defined(IBLIS_INLINED_TitleIconContentHandle_content_handle)   // retail keeps this accessor at 0x00000001411A1CF0
 inline ::bgs::protocol::ContentHandle* TitleIconContentHandle::mutable_content_handle() {
   set_has_content_handle();
   if (content_handle_ == NULL) content_handle_ = new ::bgs::protocol::ContentHandle;

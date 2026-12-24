@@ -39,7 +39,7 @@ struct D2DataTablesSlotStrc
     D2DataTablesStrc* pDataTables;          // 0x00
     void* pUnused;                          // 0x08
 };
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
+extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 inline D2DataTablesStrc* DATATBLS_GetTables(unsigned char nVersion)
 {
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
@@ -49,8 +49,8 @@ inline int SKILLDESC_ValidateMonsterId(unsigned char nVersion, int nMonsterId)
 {
 @VB@
 }
-@I2@ sub_00000001402991F0(unsigned char nVersion, D2ActiveRoomStrc* pRoom, int nMonsterId);   // 0x00000001402991F0
-struct SpawnArgs_140430680
+@I2@ sub_00000001402514D0(unsigned char nVersion, D2ActiveRoomStrc* pRoom, int nMonsterId);   // 0x00000001402514D0
+struct SpawnArgs_1403E4640
 {
     D2GameStrc* pGame;                      // 0x00
     D2ActiveRoomStrc* pRoom;                // 0x08
@@ -64,10 +64,10 @@ struct SpawnArgs_140430680
     unsigned short n30;                     // 0x30
     void* p38;                              // 0x38
 };
-void* Spawn(SpawnArgs_140430680* pArgs);   // 0x000000014042FF30
+void* Spawn(SpawnArgs_1403E4640* pArgs);   // 0x00000001403E3D80
 @FS@ D2UnitStrc* D2GAME_SpawnMonster(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, int nX, int nY, int nMonsterId, int nMode, int n2C, unsigned short nFlags)
 {
-    SpawnArgs_140430680 t;
+    SpawnArgs_1403E4640 t;
 @SA@
     return (D2UnitStrc*)Spawn(&t);
 }
@@ -178,7 +178,7 @@ if W and W[0]=='1404A9DF0':
         if (pAiControl->dwAiParam[0] <= pGame->frame)
         {
             D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
-            const int nMonsterId = sub_00000001402991F0(pGame->nVersion, pRoom, SKILLDESC_ValidateMonsterId(pGame->nVersion, 96));
+            const int nMonsterId = sub_00000001402514D0(pGame->nVersion, pRoom, SKILLDESC_ValidateMonsterId(pGame->nVersion, 96));
             int nX;
             int nY;
             if (MONSTERREGION_FindSpawnLocation(pGame, pRoom, nMonsterId, &nX, &nY) && D2GAME_SpawnMonster(pGame, pRoom, nX, nY, nMonsterId, 1, 2, 0x42))

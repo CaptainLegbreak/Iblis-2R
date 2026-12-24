@@ -1,0 +1,67 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141100000",
+ "target": "sub_0000000141100000",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Msg_0000000141100000::Msg_0000000141100000"
+ ],
+ "functions_verified": [
+  "0x0000000141100000"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "a8588d43ed688b8afb41cac85de2f93131041530dbbbb6fdabdfc9b04f6d9162",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 16:30:42",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:35:00Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:55:46Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous4.cpp"
+  }
+ ]
+}

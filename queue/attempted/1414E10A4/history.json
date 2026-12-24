@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-gd5r",
+  "contributor": "claude",
+  "claimed": "2026-12-17 11:43:45",
+  "released": "2026-12-17 11:47:35",
+  "reason": "UCRT strrchr (SSE2 path plus an SSE4.2 pcmpistri path chosen by __isa_available); hand-tuned runtime library code, not game source",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_00000001414E10A4: ours ends after 3 bytes, but the original continues (next byte 4c)"
+ }
+]

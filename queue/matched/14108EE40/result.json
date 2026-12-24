@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108EE40",
+ "target": "sub_000000014108EE40",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014108EE40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "b638ff7226458afd161aee37d41cb52eee94a204e58c8feda9aab428a95553e6",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 17:59:45",
+ "contributor": "claude",
+ "chat": "2r-rb01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 14:37:16",
+   "released": "2026-12-14 14:40:41",
+   "reason": "store scheduling: base vtable store vs slot flag test",
+   "compiles": 5,
+   "distance": 1131,
+   "last_problem": "sub_000000014108EE40+0x31: g_000000014167F0C8 is marked 0x14167f0c8 but the original uses 0x1a154bb8d",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 10:41:16",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:38:34Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

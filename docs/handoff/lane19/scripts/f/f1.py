@@ -3,8 +3,8 @@ from aip import *
 FN('1404A0740','AITHINK_Fn044_Duriel: gives itself its fourth skill, then in combat casts, or attacks in one of two modes; out of\ncombat it charges or walks up to its target.',['CTAMN','TCAMN'],'''
     if (pMonStatsTxt->nSkill[3] >= 0 && !UNITS_GetRightSkill(pUnit))
     {
-        sub_00000001403B5790(pUnit, pMonStatsTxt->nSkill[3], PARAM(0), 1);
-        sub_00000001403B3D90(pUnit, 0, pMonStatsTxt->nSkill[3], 0xFFFFFFFF);
+        sub_0000000140369A60(pUnit, pMonStatsTxt->nSkill[3], PARAM(0), 1);
+        sub_0000000140368060(pUnit, 0, pMonStatsTxt->nSkill[3], 0xFFFFFFFF);
     }
     if (bCombat)
     {
@@ -25,8 +25,8 @@ FN('1404A0740','AITHINK_Fn044_Duriel: gives itself its fourth skill, then in com
         AITACTICS_SetAiParam(pUnit, 13, 0, 0);
         AITACTICS_WalkToTargetUnitWithFlags(pGame, pUnit, pTarget, 7);
     }
-''',extra='''void sub_00000001403B5790(D2UnitStrc* pUnit, int nSkillId, int nLevel, int bFlag);   // 0x00000001403B5790
-void sub_00000001403B3D90(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, unsigned int nOwnerId);   // 0x00000001403B3D90
+''',extra='''void sub_0000000140369A60(D2UnitStrc* pUnit, int nSkillId, int nLevel, int bFlag);   // 0x0000000140369A60
+void sub_0000000140368060(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, unsigned int nOwnerId);   // 0x0000000140368060
 inline void* UNITS_GetRightSkill(D2UnitStrc* pUnit)
 {
     D2_ASSERT(pUnit);

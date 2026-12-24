@@ -1,29 +1,26 @@
 {
  "status": "MATCHED",
  "va": "0x00000001404CA8D0",
- "target": "Vector_1404CA8D0::InsertGap",
+ "target": "Map_1404CA8D0::Erase",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, Vector_1404CA8D0::CopyRange, Vector_1404CA8D0::MoveBackward"
+  "bodies not compared (no marker and not used by the target): Iterator_1404CA8D0::Advance, Map_1404CA8D0::End"
  ],
  "functions_verified": [
   "0x00000001404CA8D0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "c2e2385b06bbfeb63719d8d70ca50df6e6b818a8dce02412de7308274a2739eb",
+ "source_sha256": "1ab810ebf607bb3471f1db3127183dd6bb99ef0d4de83333c05d6151eeecede0",
  "cl": "19.28.29924",
- "build": "unit",
- "std": "c++17",
- "opt": null,
- "time": "2026-12-22 08:54:35",
+ "std": "c++14",
+ "time": "2026-12-21 05:23:39",
  "contributor": "claude",
- "chat": "2r-c104",
- "attempts": 2,
+ "chat": "2r-7a4c",
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-22 12:10:41"
+ "verified": "2026-12-20 21:39:01"
 }

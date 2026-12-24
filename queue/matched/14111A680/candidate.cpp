@@ -1,25 +1,33 @@
-// The virtual copy of a three-value callable: base vtable, captured values, derived vtable.
-extern void* g_0000000141717548[];   // 0x0000000141717548
-extern void* g_00000001417BF580[];   // 0x00000001417BF580
+// bgs::protocol::channel::v2::CreateMemberOptions::~CreateMemberOptions, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Capture14111A680
-{
-    void* p00;
-    void* p08;
-    void* p10;
-};
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CreateMemberOptions* CreateMemberOptions_default_instance_;   // 0x0000000141D207B8
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-struct Callable14111A680
-{
-    void** volatile pVtbl;   // volatile stands in for the compiler-written vptr: it keeps both stores in place
-    Capture14111A680 tCapture;
-};
-
-// 0x000000014111A680
-Callable14111A680* sub_000000014111A680(const Callable14111A680* pThis, Callable14111A680* pWhere)
-{
-    pWhere->pVtbl = g_0000000141717548;
-    pWhere->tCapture = pThis->tCapture;
-    pWhere->pVtbl = g_00000001417BF580;
-    return pWhere;
+IBLIS_SHDTOR void bgs::protocol::channel::v2::CreateMemberOptions::SharedDtor() {
+  if (this != CreateMemberOptions_default_instance_) {
+    delete member_id_;
+  }
 }
+
+IBLIS_DTOR bgs::protocol::channel::v2::CreateMemberOptions::~CreateMemberOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.CreateMemberOptions)
+  SharedDtor();
+}
+
+// the constructor makes the compiler emit the vtable and its deleting destructor (a helper: not compared)
+bgs::protocol::channel::v2::CreateMemberOptions::CreateMemberOptions() {}
+
+// 0x000000014111A680 thunk vdtor:bgs::protocol::channel::v2::CreateMemberOptions

@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-17 06:25:14",
+  "released": "2026-12-17 06:35:26",
+  "reason": "Actual minion callback; faithful334raw/327norm owning-pointer source merges early/late cleanup vsnative366, generic112B helper EQUAL. Numeric363 byvalue8B experiment has wrong RDX ABI, quarantined/no best export; full correct source embedded NOTES. Need proven callback lifetime/type, no padding.",
+  "compiles": 6,
+  "distance": 1003,
+  "last_problem": "sub_00000001402EF4D0: ours is 409 bytes, the original is 366"
+ }
+]

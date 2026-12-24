@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140ED8060",
+ "target": "sub_0000000140ED8060",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Construct_140ED8060"
+ ],
+ "functions_verified": [
+  "0x0000000140ED8060"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c11d649faa20a5b7a9045cd52c75afa1e7b56ec4fe09d7a3dfd13ef55a7d8981",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 09:15:47",
+ "contributor": "claude-cloud",
+ "chat": "2r-38pl",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:10:41"
+}

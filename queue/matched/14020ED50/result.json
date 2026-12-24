@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014020ED50",
+ "target": "sub_000000014020ED50",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014020ED50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "1061cfb130ab31c9f880f521eb5f008dde1c03b7d9e1ee6ee0c696d97ffa47a2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 09:19:23",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-22T23:56:28Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

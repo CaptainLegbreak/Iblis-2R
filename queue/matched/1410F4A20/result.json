@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F4A20",
+ "target": "Message_1410F4C10::SerializeWithCachedSizesToArray",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::UnknownFieldSet::empty, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0x43b4e070::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteBoolToArray, google::protobuf::internal::?A0x43b4e070::Inline_WriteStringToArray, google::protobuf::internal::?A0x43b4e070::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x43b4e070::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x43b4e070::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x43b4e070::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x43b4e070::WireFormatLite_WriteDoubleToArray, Message_1410F4C10_58::has_field_18, Message_1410F4C10_58::field_18, Message_1410F4C10_58::has_field_1c, Message_1410F4C10_58::field_1c, Message_1410F4C10_58::unknown_fields, Message_1410F4C10_58::SerializeWithCachedSizesToArray, Message_1410F4C10_58::GetCachedSize, WriteMessageNoVirtualToArray, Message_1410F4C10::has_field_18, Message_1410F4C10::field_18, Message_1410F4C10::has_field_1c, Message_1410F4C10::field_1c, Message_1410F4C10::has_field_50, Message_1410F4C10::field_50, Message_1410F4C10::field_20_size, Message_1410F4C10::field_20, Message_1410F4C10::field_38_size, Message_1410F4C10::field_38, Message_1410F4C10::field_58_size, Message_1410F4C10::field_58, Message_1410F4C10::has_field_54, Message_1410F4C10::field_54, Message_1410F4C10::unknown_fields, VMessage_14110A2F0::?$RepeatedPtrField::size, VMessage_14110A2F0::?$RepeatedPtrField::Get, VMessage_1410F4C10_58::?$RepeatedPtrField::size, VMessage_1410F4C10_58::?$RepeatedPtrField::Get, Get, Get, cast, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x00000001409F2A10",
+  "0x00000001410F4A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "2362ffa31eadb81c541d96d67e92d4cd4e2763e5506ac6417820888b19e4bcba",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-21 15:29:38",
+ "contributor": "claude",
+ "chat": "2r-9zy1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:02:41",
+   "released": "2026-12-19 23:17:07",
+   "reason": "serializer: 488 vs 489, original calls the unknown-fields writer instead of tail-jumping (0x38 frame)",
+   "compiles": 5,
+   "distance": 1001,
+   "last_problem": "Message_1410F4A20::Serialize: ours is 488 bytes, the original is 489",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:44:02"
+}

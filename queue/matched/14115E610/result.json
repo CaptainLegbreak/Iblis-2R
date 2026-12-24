@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014115E610",
+ "target": "Message_14115E610::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_14115E610::HasFields, WriteVarint32ToArray, WriteMessageToArray, Message_14115E610::sub"
+ ],
+ "functions_verified": [
+  "0x00000001409F1CA0",
+  "0x000000014115E610"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "47512aa5405f741ed44bd9e2bc6922c30e7befd15d3aad2d834e85a640437c67",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:54:44",
+ "contributor": "claude",
+ "chat": "2r-m2s8",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-14 04:02:38",
+   "released": "2026-12-14 04:04:14",
+   "reason": "child pointer kept in r8 across the varint call (LTCG register knowledge), same family as 141139E30",
+   "compiles": 4,
+   "distance": 1011,
+   "last_problem": "sub_000000014115E610: ours is 133 bytes, the original is 122",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-22T13:13:07Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

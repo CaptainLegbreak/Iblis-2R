@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140AE9F00",
+ "target": "sub_0000000140AE9F00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_140AE9F00"
+ ],
+ "functions_verified": [
+  "0x0000000140AE9F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "bd34f74ee0302ce694310b0c239f1eee674b49ad4b8cce750515f2ef380b0ca2",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-20 00:24:49",
+ "contributor": "claude",
+ "chat": "2r-5d28",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-20 00:25:36"
+}

@@ -1,0 +1,28 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014132DE00",
+ "target": "Object_14132DE00::ByteSize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::size, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::UInt64Size, google::protobuf::internal::WireFormatLite::BytesSize, google::protobuf::internal::WireFormatLite::LengthDelimitedSize, google::protobuf::internal::RepeatedPtrFieldBase::size, google::protobuf::io::?A0xcac7f321::ReadVarint32FromArray, google::protobuf::UnknownFieldSet::field, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, google::protobuf::?A0xcac7f321::UnknownFieldSet_field_count, google::protobuf::internal::?A0xcac7f321::WireFormat_ComputeUnknownFieldsSize, Message_1413BC190Child::has_field1, Message_1413BC190Child::field1, Message_1413BC190Child::has_field2, Message_1413BC190Child::field2, Message_1413BC190Child::has_field3, Message_1413BC190Child::field3, Message_1413BC190Child::has_field4, Message_1413BC190Child::field4, Message_1413BC190Child::unknown_fields, Message_1413BC190Child::ByteSize, Object_14132DE00::field1_size, Object_14132DE00::field1, Object_14132DE00::has_field2, Object_14132DE00::field2, Object_14132DE00::unknown_fields, VMessage_1413BC190Child::?$RepeatedPtrField::size, VMessage_1413BC190Child::?$RepeatedPtrField::Get, MessageSizeNoVirtual, Get, cast"
+ ],
+ "functions_verified": [
+  "0x00000001409F1FB0",
+  "0x000000014132DE00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "76f81fdee75ba7b1d44c62049a60371b440d8d7bdeca660f941e2d2cc258ccd9",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 00:09:03",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 00:19:10"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412CBA00",
+ "target": "sub_00000001412CBA00",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1412CBA00::String_1412CBA00, DroppedBuffer_1412CBA00"
+ ],
+ "functions_verified": [
+  "0x00000001412CBA00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "9918505e50c606f6b4a27fd52d65419e327b8a46d49664f083c0649bd2058646",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:36:25",
+ "contributor": "claude",
+ "chat": "2r-cl12",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 12:34:05",
+   "released": "2026-12-14 12:37:59",
+   "reason": "stringbuf str(): original keeps this in r9, loads state into ecx and duplicates the return tail per branch; four C forms (member NRVO, early returns, free function) all tail-merge",
+   "compiles": 7,
+   "distance": 1003,
+   "last_problem": "sub_00000001412CBA00: ours is 138 bytes, the original is 141",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:37:03"
+}

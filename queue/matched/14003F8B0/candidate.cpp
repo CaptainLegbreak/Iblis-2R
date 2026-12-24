@@ -1,16 +1,41 @@
-// Dynamic initializer for a global lock: initializes it and registers its (empty) destructor.
-// The import slot 0x1415DC548 is InitializeSRWLock: each object it initializes is at most 8 bytes (the
-// initializers of g_0000000141E2A1B0 and g_0000000141E2A1B8 sit 8 bytes apart, too small for a CRITICAL_SECTION),
-// and every later use calls the slot pair 0x1415DCA10 / 0x1415DCA18 on the same object around a critical region,
-// the acquire / release pattern of a slim reader/writer lock.
-extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(void* pSRWLock);
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415BA7F0();   // 0x00000001415BA7F0
-extern char g_0000000141E4B0C0[];   // 0x0000000141E4B0C0
+// 0x000000014003F8B0  dynamic initializer: a global array of 3 int values
+// copied from an initializer list into memory from the default allocator, freed at exit.
+
+#include <cstring>
+
+#pragma function(memcpy)
+extern "C" int __cdecl atexit(void (__cdecl* pfnFunc)());
+
+struct sub_000000014003F8B0_Allocator;
+typedef void* (*sub_000000014003F8B0_AllocFn)(sub_000000014003F8B0_Allocator* pThis, unsigned long long nSize, unsigned long long nAlign);
+struct sub_000000014003F8B0_AllocatorVtbl
+{
+    void* pfnSlot0;
+    sub_000000014003F8B0_AllocFn pfnAlloc;   // 0x08
+};
+struct sub_000000014003F8B0_Allocator
+{
+    sub_000000014003F8B0_AllocatorVtbl* pVtbl;
+};
+
+sub_000000014003F8B0_Allocator* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+// iblis: differs the allocator's slot is read into a register before the call, which a C++ virtual call does not give
+void sub_000000014152C210();   // 0x000000014152C210
+
+extern void* g_0000000141D5BE18;   // 0x0000000141D5BE18
+extern unsigned long long g_0000000141D5BE20;   // 0x0000000141D5BE20
+extern unsigned long long g_0000000141D5BE28;   // 0x0000000141D5BE28
 
 // 0x000000014003F8B0
 void sub_000000014003F8B0()
 {
-    InitializeSRWLock(g_0000000141E4B0C0);
-    atexit(sub_00000001415BA7F0);
+    int aInit[3] = { 0x6, 0x18, 0xE0 };
+    sub_000000014003F8B0_Allocator* pAllocator = sub_0000000140B3AC60();
+    sub_000000014003F8B0_AllocFn pfnAlloc = pAllocator->pVtbl->pfnAlloc;
+    int* pData = (int*)pfnAlloc(pAllocator, sizeof(aInit), 0x10);
+    g_0000000141D5BE18 = pData;
+    g_0000000141D5BE28 = 3;
+    memcpy(pData, aInit, sizeof(aInit));
+    g_0000000141D5BE20 = 3;
+    atexit(sub_000000014152C210);
 }

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-fr7q",
+  "contributor": "claude",
+  "claimed": "2026-12-22 07:20:08Z",
+  "released": "2026-12-22 07:29:18Z",
+  "reason": "Bounds refresh: span = *0x140FDDC00(this+0x10, &tmp) copied field by field (qword, dword, dword); if it has data and a count, 0x1404B9E20 resets the bounds at +0x188 (min) and +0x194 (max) to FLT_MAX/-FLT_MAX and 0x141051750(&span, &bounds) grows them; else both corners = g_141C48F70. Blocked by LTCG: the call to 0x1404B9E20 passes rcx and r8 but never sets rdx, so that callee's second argument was dropped; it needs an entry in build/ltcg_dropped_args.json (owner). An uninitialised argument makes MSVC load a stack slot instead.",
+  "compiles": 1,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FDE3B0: ours is 166 bytes, the original is 172",
+  "best": true
+ },
+ {
+  "chat": "2r-cl12",
+  "contributor": "claude",
+  "claimed": "2026-12-22 10:44:53Z",
+  "released": "2026-12-22 11:04:49Z",
+  "reason": "Needs an entry for 0x1404B9E20 argument 1 in build/ltcg_dropped_args.json (owner): the call never sets rdx. With a field-wise Span copy and the bounds as a sub-object with its own Reset, the rest is the register the pointer sits in (r8, since rdx was taken by the dropped argument) and the unused rdi.",
+  "compiles": 2,
+  "distance": 1006,
+  "last_problem": "sub_0000000140FDE3B0: ours is 162 bytes, the original is 172"
+ }
+]

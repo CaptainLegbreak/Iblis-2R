@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014090AD50",
+ "target": "sub_000000014090AD50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, JsonValue_14090AD50::Flags, JsonValue_14090AD50::IsString, JsonValue_14090AD50::GetString, JsonValue_14090AD50::GetBool, End_14090AD50, JsonIterator_14090AD50::JsonIterator_14090AD50, JsonIterator_14090AD50::JsonIterator_14090AD50, JsonIterator_14090AD50::operator!=, JsonIterator_14090AD50::operator->, MemberEnd_14090AD50, Find_14090AD50, GetString_14090AD50, Get_14090AD50, Name_14090AD50::Name_14090AD50, Parameter_14090AD50::Parameter_14090AD50, TypedParameter_14090AD50::TypedParameter_14090AD50, RefCount_14090AD50::RefCount_14090AD50, Control_14090AD50::Control_14090AD50, Control_14090AD50::operator new"
+ ],
+ "functions_verified": [
+  "0x000000014090AD50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ca3db7587034805777b0b3ac515f435942a5976b49ccd0228f12d334dab90d15",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 11:58:58",
+ "contributor": "claude-lane13",
+ "chat": "2r-l13k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:04:50",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:23:06Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

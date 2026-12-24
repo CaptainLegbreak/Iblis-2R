@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-c9q2",
+  "contributor": "claude",
+  "claimed": "2026-12-21 04:46:01Z",
+  "released": "2026-12-21 04:48:01Z",
+  "reason": "FreeType cff_builder_init (psobjs.c); source in candidate.cpp matches everything up to the join. Only the tail schedule differs: the original interleaves the 4 movaps/movups of builder->funcs = cff_builder_funcs (16-aligned .rdata at 0x14157E2F0) with the pos_x/left_bearing/advance qword stores; ours emits them in two runs. Tried funcs before and after the pos stores, memcpy, copy through a pointer. Its sibling t1_builder_init 0x1409806F0 matched with the same header (struct __declspec(align(16)) funcs type)",
+  "compiles": 7,
+  "distance": null,
+  "last_problem": "sub_0000000140980C20+0xb9: g_000000014157E2F0 is marked 0x14157E2F0 but the original uses 0x1b0e149fc"
+ }
+]

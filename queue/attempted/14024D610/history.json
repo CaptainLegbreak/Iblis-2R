@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 D2Common_11024: ours is 676 bytes, the original is 656 bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, ITE",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 D2Common_11024: ours is 676 bytes, the original is 656 bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, UNITS_GetDataSet, ITE"
+ }
+]

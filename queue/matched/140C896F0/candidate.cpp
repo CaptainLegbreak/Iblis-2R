@@ -1,40 +1,59 @@
-// Under the object's lock: makes sure the entry table exists, then whether the current entry's state is 2.
-struct _RTL_SRWLOCK { void* Ptr; };
-extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
-extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
-
-struct Entry_140C896F0
+struct WidgetType
 {
-    unsigned char aUnknown00[0x40];
-    int nState;                                   // 0x40
-    unsigned char aUnknownTail[0x48 - 0x40 - 4];
+    char unk0x00[0x10];
+    WidgetType* parent;                     // 0x10
 };
 
-struct MessageVector_140183450
+struct Widget
 {
-    void Resize(unsigned long long nNewSize);   // 0x0000000140183450
-    Entry_140C896F0* pEntries;                           // 0x08
-    void* pEnd;                                   // 0x10
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual WidgetType* GetType();          // +0x58
 };
 
-struct Object_140C896F0
+struct Panel_140C896F0 : Widget
 {
-    void* pUnknown00;                             // 0x00
-    MessageVector_140183450 tTable;                              // 0x08
-    unsigned char aUnknown18[0x260 - 0x18];
-    unsigned long long nCurrent;                  // 0x260
-    unsigned char aUnknownPad[0x270 - 0x260 - 8];
-    _RTL_SRWLOCK tLock;                           // 0x270
+    char unk0x008[0x5B0 - 0x8];
+    Widget* pBindingName;                   // 0x5B0
+    Widget* pPrimaryKeyName;                // 0x5B8
+    Widget* pSecondaryKeyName;              // 0x5C0
 };
 
+Widget* UI_FindDescendantByName(Widget* pRoot, const char* szName);   // 0x00000001405F7CC0
+WidgetType* sub_00000001406063D0();   // 0x00000001406063D0
+// iblis: differs this caller compares the returned type pointer with each ancestor type; other callers ignore it
 
+// Finds the named descendant when its type is, or derives from, the wanted one.
+template <WidgetType* (*pfnType)()>
+inline Widget* FindTyped_140C896F0(Panel_140C896F0* pPanel, const char* szName)
+{
+    Widget* pChild = UI_FindDescendantByName(pPanel, szName);
+    if (pChild)
+    {
+        WidgetType* pWanted = pfnType();
+        for (WidgetType* pType = pChild->GetType(); pType; pType = pType->parent)
+        {
+            if (pType == pWanted)
+                return pChild;
+        }
+    }
+    return nullptr;
+}
+
+// Looks up the three text widgets of a key-binding row.
 // 0x0000000140C896F0
-bool sub_0000000140C896F0(Object_140C896F0* pThis)
+void sub_0000000140C896F0(Panel_140C896F0* pPanel)
 {
-    AcquireSRWLockExclusive(&pThis->tLock);
-    if (!pThis->tTable.pEnd)
-        (&pThis->tTable)->Resize(8);
-    bool bResult = pThis->tTable.pEntries[pThis->nCurrent].nState == 2;
-    ReleaseSRWLockExclusive(&pThis->tLock);
-    return bResult;
+    pPanel->pBindingName = FindTyped_140C896F0<sub_00000001406063D0>(pPanel, "BindingName");
+    pPanel->pPrimaryKeyName = FindTyped_140C896F0<sub_00000001406063D0>(pPanel, "PrimaryKeyName");
+    pPanel->pSecondaryKeyName = FindTyped_140C896F0<sub_00000001406063D0>(pPanel, "SecondaryKeyName");
 }

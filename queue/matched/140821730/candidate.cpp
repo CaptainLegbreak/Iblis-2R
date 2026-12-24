@@ -1,75 +1,134 @@
-struct IAllocator_415AEB00
+// iblis: std:c++17
+#include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// EnTT meta: meta_getter<Type, &Type::member> for one data member: a meta_any holding a copy of the member, or an
+// empty one when the instance is not a Type. The handle is taken by value and destroyed here.
+struct StringView_1404D9D30
 {
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
+    const char* szData;
+    unsigned long long nLength;
+};
+struct TypeInfo_1404D9D30
+{
+    unsigned int nIndex;            // 0x00
+    unsigned int nId;               // 0x04
+    StringView_1404D9D30 tName;     // 0x08
 };
 
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+struct MetaAny_1404D9D30;
 
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-#pragma intrinsic(_InterlockedExchangeAdd)
-
-struct Object_140821730
+// The meta type node as this function reads it: its type info first, its destructor at +0x90.
+struct TypeNode_1404D9D30
 {
-    virtual void Destroy(int nFlags);
-    long nRefCount;                         // 0x08
-};
-struct Entry_140821730
-{
-    Object_140821730* pObject;              // 0x00
+    TypeInfo_1404D9D30 tInfo;       // 0x00
+    void* apUnk18[15];
+    void (*pfnDtor)(void* pInstance);   // 0x90
 };
 
-struct Deque_140821730;
-struct Iterator_140821730
+enum AnyOperation_1404D9D30
 {
-    const Deque_140821730* pDeque;
-    unsigned long long nOffset;
-
-    Entry_140821730& operator*() const;
-    Iterator_140821730 operator++() { ++nOffset; return *this; }
-    bool operator!=(Iterator_140821730 tOther) const { return nOffset != tOther.nOffset; }
+    ANY_OP_DESTROY = 2,
+    ANY_OP_REF = 4,
 };
 
-struct Deque_140821730
-{
-    Entry_140821730** ppMap;    // 0x00
-    unsigned long long nMapSize; // 0x08
-    unsigned long long nOffset;  // 0x10
-    unsigned long long nSize;    // 0x18
+typedef void* (*AnyVtable_1404D9D30)(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);
 
-    void Free();
-};
+int sub_0000000140078600();   // 0x0000000140078600
+void* sub_00000001404DA8E0(int nOp, const MetaAny_1404D9D30* pAny, void* pOther);   // 0x00000001404DA8E0
+void sub_0000000140063C80();   // 0x0000000140063C80
+struct Object_1404D6980;
+Object_1404D6980* sub_00000001404D6980();   // 0x00000001404D6980
+struct Callable_140170700;
+void sub_0000000140170700(Callable_140170700* pFirst, Callable_140170700* pSecond);   // 0x0000000140170700
 
-inline Entry_140821730& Iterator_140821730::operator*() const
+template <class T>
+inline void Swap_1404D9D30(T& a, T& b)
 {
-    return pDeque->ppMap[(nOffset >> 3) & (pDeque->nMapSize - 1)][nOffset & 7];
+    T t = a;
+    a = b;
+    b = t;
 }
 
-// Drops a deque's references to its objects (8 per block), then frees the blocks and the block map.
+// basic_any: the operation table and 16 bytes of storage.
+struct BasicAny_140821730
+{
+    AnyVtable_1404D9D30 pfnVtable;  // 0x00
+    void* pStorage08;               // 0x08
+    void* pStorage10;               // 0x10
+
+    struct MoveTag {};
+    __forceinline explicit BasicAny_140821730(MoveTag)
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        _ReadWriteBarrier();
+        pStorage08 = nullptr;
+    }
+    __forceinline BasicAny_140821730()
+    {
+        pfnVtable = (AnyVtable_1404D9D30)&sub_0000000140078600;
+        pStorage08 = nullptr;
+    }
+    __forceinline explicit BasicAny_140821730(const bool& tValue)
+        : pStorage08(nullptr)
+    {
+        _ReadWriteBarrier();
+        pfnVtable = &sub_00000001404DA8E0;
+        _ReadWriteBarrier();
+        new (&pStorage08) bool(tValue);
+    }
+};
+
+// meta_any: a basic_any, its own vtable and the meta type node.
+struct MetaAny_1404D9D30 : BasicAny_140821730
+{
+    void (*pVtable)();              // 0x18
+    TypeNode_1404D9D30* pNode;      // 0x20
+
+    __forceinline MetaAny_1404D9D30()
+        : BasicAny_140821730(), pVtable(nullptr), pNode(nullptr)
+    {
+    }
+    __forceinline explicit MetaAny_1404D9D30(const bool& tValue)
+        : BasicAny_140821730(tValue), pVtable(&sub_0000000140063C80),
+          pNode((TypeNode_1404D9D30*)sub_00000001404D6980())
+    {
+    }
+    __forceinline MetaAny_1404D9D30(MetaAny_1404D9D30&& other)
+        : BasicAny_140821730(BasicAny_140821730::MoveTag()), pVtable(nullptr), pNode(nullptr)
+    {
+        sub_0000000140170700((Callable_140170700*)this, (Callable_140170700*)&other);
+        Swap_1404D9D30(pVtable, other.pVtable);
+        Swap_1404D9D30(pNode, other.pNode);
+    }
+    __forceinline ~MetaAny_1404D9D30()
+    {
+        if (pNode && pNode->pfnDtor)
+            pNode->pfnDtor(pfnVtable(ANY_OP_REF, this, nullptr));
+        pfnVtable(ANY_OP_DESTROY, this, nullptr);
+    }
+};
+
+// meta_handle: a meta_any that refers to the instance.
+struct MetaHandle_140821730
+{
+    MetaAny_1404D9D30 tAny;
+};
+
+struct Any_140848080;
+const void* sub_0000000140848080(const Any_140848080* pAny);   // 0x0000000140848080
+
+// The class as this getter sees it: the member at 0x10.
+struct Class_140821730
+{
+    char aUnknown00[0x24C];
+    bool tMember;
+};
+
 // 0x0000000140821730
-void Deque_140821730::Free()
+MetaAny_1404D9D30 sub_0000000140821730(MetaHandle_140821730 tInstance)
 {
-    Iterator_140821730 it = { this, nOffset }, itEnd = { this, nOffset + nSize };
-    if (it != itEnd)
-    {
-        Iterator_140821730 itCurrent = it;
-        do
-        {
-            Entry_140821730& tEntry = *itCurrent;
-            Object_140821730* const pObject = tEntry.pObject;
-            if (pObject && _InterlockedExchangeAdd(&pObject->nRefCount, -1) == 1)
-                pObject->Destroy(1);
-            itCurrent = ++it;
-        } while (it != itEnd);
-    }
-    for (unsigned long long i = 0; i < nMapSize; ++i)
-    {
-        void* pBlock = ppMap[i];
-        sub_0000000140BB4BD0()->Free(pBlock);
-    }
-    void* pMap = ppMap;
-    sub_0000000140BB4BD0()->Free(pMap);
+    const Class_140821730* pClass = (const Class_140821730*)sub_0000000140848080(reinterpret_cast<const Any_140848080*>(&tInstance.tAny));
+    return pClass ? MetaAny_1404D9D30(pClass->tMember) : MetaAny_1404D9D30();
 }
+

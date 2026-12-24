@@ -1,0 +1,38 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412E8130",
+ "target": "Map_1412E8130::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Value_1412E8130::Value_1412E8130, Entry_1412E8130::Entry_1412E8130, Iterator_1412E8130::Iterator_1412E8130, InsertResult_1412E8130::InsertResult_1412E8130"
+ ],
+ "functions_verified": [
+  "0x00000001412E8130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x55",
+   "callee": "0x0000000140064A60",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "15987be1788281d0db1f68ebdd8ad48166d634733f230fb831709151adf03022",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 13:34:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 13:42:19"
+}

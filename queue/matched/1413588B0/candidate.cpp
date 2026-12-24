@@ -1,99 +1,202 @@
-// iblis: std:c++17
-#include <string.h>
+// Written by contrib/families/protobuf_mergefrom.py from the disassembly.
+
+struct CRITICAL_SECTION;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
+extern "C" __declspec(noreturn) void __cdecl abort();
+
 struct IAllocator_415AEB00
 {
     virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
+    virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
     virtual void Free(void* pMemory);
 };
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
-struct String_140035890
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];                       // 0x18
 
-    String_140035890() { nSize = 0; pData = aBuffer; nCapacity = 0x800000000000000F; pData[0] = 0; }
-    String_140035890(const char* pText, unsigned long long nLength) { sub_000000014005CDA0(this, pText, nLength); }
-    String_140035890(const String_140035890& t) { sub_000000014005CDA0(this, t.pData, t.nSize); }
-    ~String_140035890()
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+struct String_1400357E0;
+struct String_1400357E0
+{
+    String_1400357E0& append(const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+};
+void sub_00000001409F2240();   // 0x00000001409F2240
+
+struct ProtobufMessage_ProtoMerge
+{
+};
+
+void sub_00000001409F6580(const ProtobufMessage_ProtoMerge& from, ProtobufMessage_ProtoMerge* pTo);   // 0x00000001409F6580
+
+extern void* g_0000000141E36928;   // 0x0000000141E36928
+extern int g_0000000141CFBD50;   // 0x0000000141CFBD50
+
+struct ProtobufMutex_ProtoMerge
+{
+    CRITICAL_SECTION* pInternal;
+
+    void Lock()
     {
-        if (!(nCapacity & 0x8000000000000000ull))
-        {
-            char* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
+        EnterCriticalSection(pInternal);
     }
-    static void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
-    String_140035890& append(const char* pText, unsigned long long nLength);   // 0x000000014005F130
-    void reserve(unsigned long long nRequired);   // 0x000000014005CEC0
-};
-struct Guid_1413588B0
-{
-    unsigned int a[4];                      // 0x00
-};
-extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(Guid_1413588B0* pGuid);
-void sub_0000000140B18EA0(unsigned int* pDigest, const unsigned char* pData, unsigned long long nSize);   // 0x0000000140B18EA0
-struct String_0000000140BC1560
-{
-    char* pData;                            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10  top bit: pData is the local buffer
-    char aBuffer[16];                       // 0x18
 
-    String_0000000140BC1560(const char* szFormat, ...);   // 0x0000000140BC1560
-    ~String_0000000140BC1560()
+    void Unlock()
     {
-        if (!(nCapacity & 0x8000000000000000ull))
-        {
-            char* p = pData;
-            sub_0000000140BB4BD0()->Free(p);
-        }
+        LeaveCriticalSection(pInternal);
     }
 };
-struct Digest_1413588B0
+
+struct ProtobufMutexLock_ProtoMerge
 {
-    alignas(16) unsigned char a[16];        // 0x00
+    ProtobufMutex_ProtoMerge* pMutex;
+
+    explicit ProtobufMutexLock_ProtoMerge(ProtobufMutex_ProtoMerge* pMutex_)
+        : pMutex(pMutex_)
+    {
+        pMutex->Lock();
+    }
+
+    ~ProtobufMutexLock_ProtoMerge()
+    {
+        pMutex->Unlock();
+    }
 };
-inline Digest_1413588B0 Hash_1413588B0(const void* pData, unsigned long long nSize)
+
+struct ProtoString_ProtoMerge
 {
-    Digest_1413588B0 t;
-    sub_0000000140B18EA0(reinterpret_cast<unsigned int*>(t.a), static_cast<const unsigned char*>(pData), nSize);
-    return t;
-}
-inline void Append_1413588B0(String_140035890& t, const String_0000000140BC1560& a) { t.append(a.pData, a.nSize); }
-inline void Insert_1413588B0(String_140035890& t, unsigned long long nWhere, unsigned long long nTimes, char c)
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+
+    ProtoString_ProtoMerge()
+    {
+        nSize = 0;
+        pData = aBuffer;
+        nCapacity = 0x800000000000000full;
+        *pData = 0;
+    }
+
+    ~ProtoString_ProtoMerge()
+    {
+        if ((long long)nCapacity >= 0)
+        {
+            char* pDataCopy = pData;
+            sub_0000000140B3AC60()->Free(pDataCopy);
+        }
+    }
+};
+
+struct LogMessage_ProtoMerge
 {
-    const unsigned long long nNew = t.nSize + nTimes;
-    t.reserve(nNew);
-    char* const p = t.pData + nWhere;
-    const unsigned long long nRest = t.nSize - nWhere;
-    if (nRest)
-        memmove(p + nTimes, p, nRest);
-    memset(p, c, nTimes);
-    t.pData[nNew] = 0;
-    t.nSize = nNew;
+    int level_;
+    const char* filename_;
+    int line_;
+    ProtoString_ProtoMerge message_;
+
+    LogMessage_ProtoMerge(int nLevel, const char* szFile, int nLine)
+        : level_(nLevel), filename_(szFile), line_(nLine)
+    {
+    }
+
+    ~LogMessage_ProtoMerge()
+    {
+    }
+
+    template <unsigned int N>
+    LogMessage_ProtoMerge& operator<<(const char (&szText)[N])
+    {
+        ((String_1400357E0*)((void*)&message_))->append((const char*)((void*)szText), (__int64)(N - 1));
+        return *this;
+    }
+
+    void Finish();
+};
+
+struct LogFinisher_ProtoMerge
+{
+    void operator=(LogMessage_ProtoMerge& tMessage)
+    {
+        tMessage.Finish();
+    }
+};
+
+typedef void ProtobufLogHandler_ProtoMerge(int nLevel, const char* szFile, int nLine,
+                                           const ProtoString_ProtoMerge& tMessage);
+extern ProtobufLogHandler_ProtoMerge* g_0000000141C1E0A8;   // 0x0000000141C1E0A8
+
+inline void LogMessage_ProtoMerge::Finish()
+{
+    bool suppress = false;
+
+    if (level_ != 3)
+    {
+        sub_00000001409F2240();
+        ProtobufMutexLock_ProtoMerge lock(reinterpret_cast<ProtobufMutex_ProtoMerge*>(g_0000000141E36928));
+        suppress = g_0000000141CFBD50 > 0;
+    }
+
+    if (!suppress)
+    {
+        g_0000000141C1E0A8(level_, filename_, line_, message_);
+    }
+
+    if (level_ == 3)
+    {
+        abort();
+    }
 }
 
-// A new token: a fresh GUID's hash as text in the usual groups, after "RT-".
+#define GOOGLE_CHECK_NE(A, B) GOOGLE_CHECK((A) != (B))
+#define GOOGLE_CHECK(EXPRESSION) \
+    (EXPRESSION) ? (void)0 : LogFinisher_ProtoMerge() = LogMessage_ProtoMerge(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+
+
+struct ProtoString_Typed
+{
+    char* pData;
+    unsigned long long nSize;
+    unsigned long long nCapacity;
+    char aBuffer[16];
+    void Append(const ProtoString_Typed& from)
+    {
+        ((String_1400357E0*)this)->append((const char*)from.pData, from.nSize);
+    }
+};
+
+struct ProtoString_14132B2C0;
+struct Message_140BB7A90;
+void sub_0000000140BB7A90(Message_140BB7A90* pThis, const ProtoString_14132B2C0* pValue);   // 0x0000000140BB7A90
+struct Message_00000001413588B0
+{
+    unsigned char head[8];
+    ProtoString_Typed field_8;
+    unsigned int has_bits;
+    unsigned char pad_34[4];
+    unsigned long long f_38;
+    const ProtoString_14132B2C0* f_40;
+    bool has_38() const { return (has_bits & 1u) != 0; }
+    bool has_40() const { return (has_bits & 2u) != 0; }
+    void set_38(unsigned long long v) { has_bits |= 1u; f_38 = v; }
+    void set_40(const ProtoString_14132B2C0* pValue) { sub_0000000140BB7A90(reinterpret_cast<Message_140BB7A90*>(this), pValue); }
+    void MergeFrom(const Message_00000001413588B0& from);
+};
+
 // 0x00000001413588B0
-String_140035890 sub_00000001413588B0()
+void Message_00000001413588B0::MergeFrom(const Message_00000001413588B0& from)
 {
-    Guid_1413588B0 tGuid;
-    CoCreateGuid(&tGuid);
-    Digest_1413588B0 tDigest = Hash_1413588B0(&tGuid, sizeof(tGuid));
-    String_140035890 tText;
-    for (unsigned char n : tDigest.a)
+#line 1523 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\windows\\generated\\pb_rpc_external\\rpc_external\\v1\\character.pb.cc"
+    GOOGLE_CHECK_NE(&from, this);
+    if (from.has_bits & 0xffu)
     {
-        Append_1413588B0(tText, String_0000000140BC1560("%02X", n));
+        if (from.has_38())
+        {
+            set_38(from.f_38);
+        }
+        if (from.has_40())
+        {
+            set_40(from.f_40);
+        }
     }
-    Insert_1413588B0(tText, 20, 1, '-');
-    Insert_1413588B0(tText, 16, 1, '-');
-    Insert_1413588B0(tText, 12, 1, '-');
-    Insert_1413588B0(tText, 8, 1, '-');
-    return String_140035890("RT-", 3).append(tText.pData, tText.nSize);
+    field_8.Append(from.field_8);
 }

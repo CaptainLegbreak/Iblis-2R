@@ -1,22 +1,22 @@
 from atom import w,W
-v='1408C46A0'; T='Element_'+v
-s=open('/home/claude/iblis-2r/queue/matched/1408BF390/candidate.cpp').read()
+v='1408531A0'; T='Element_'+v
+s=open('/home/claude/iblis-2r/queue/matched/14084DE90/candidate.cpp').read()
 e=open(f'{W}{v}/a0.cpp').read()
 el=e[e.index(f"struct {T}"):e.index("// The standard allocator")]
-a=s.index("struct Obj_14057C9C0"); b=s.index("struct Allocator_1408BF390;")
+a=s.index("struct Obj_14050DFB0"); b=s.index("struct Allocator_14084DE90;")
 s=s[:a]+el+s[b:]
-s=s.replace("struct Object_14057CA60;\nstruct Vector_1408B7DE0;\nvoid sub_00000001408B7DE0(Vector_1408B7DE0* pVector, Object_14057CA60* pNew, U64 nSize, U64 nCapacity);   // 0x00000001408B7DE0\n","")
-s=s.replace("Element_1408BF390",T).replace("1408BF390",v)
+s=s.replace("struct Object_14050E050;\nstruct Vector_1408468E0;\nvoid sub_00000001408468E0(Vector_1408468E0* pVector, Object_14050E050* pNew, U64 nSize, U64 nCapacity);   // 0x00000001408468E0\n","")
+s=s.replace("Element_14084DE90",T).replace("14084DE90",v)
 s=s.replace("    void* (*pfnAllocate)(Allocator_%s* pThis, U64 nSize, U64 nAlign);\n"%v,"    void* (*pfnAllocate)(Allocator_%s* pThis, U64 nSize, U64 nAlign);\n    void* pfnSlot2;\n    void* pfnSlot3;\n    void (*pfnFree)(Allocator_%s* pThis, void* pMemory);\n"%(v,v))
-i=s.index("        sub_00000001408B7E80(nullptr"); j=s.index("\n",i)
+i=s.index("        sub_0000000140846980(nullptr"); j=s.index("\n",i)
 s=s[:i]+f"{T}* pDest = pNew;\n        for (const {T}* p = pFirst; p != pLast; ++pDest, ++p)\n            new ((void*)pDest) {T}(*p);"+s[j:]
-i=s.index("    sub_00000001408B7DE0("); j=s.index("\n",i)
+i=s.index("    sub_00000001408468E0("); j=s.index("\n",i)
 CH=f'''    if (pFirst)
     {{
         for ({T}* p = pFirst; p != pLast; ++p)
             p->~{T}();
         {T}* const pOld = pFirst;
-        Allocator_{v}* pFree = (Allocator_{v}*)sub_00000001406DC3E0();
+        Allocator_{v}* pFree = (Allocator_{v}*)sub_000000014066C7B0();
         if (pOld)
             pFree->pTable->pfnFree(pFree, pOld);
     }}

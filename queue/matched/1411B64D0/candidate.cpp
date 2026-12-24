@@ -1,208 +1,106 @@
-// 0x00000001411B64D0: protobuf_ShutdownFile for a generated .pb.cc: deletes each message type's default instance.
-struct Message_1411B64D0
+// Ported by tools/clone_port.py from the verified 0x00000001411B60C0 (Client_1411B60C0::Run): the same code once relocations are masked.
+// Asks the service for the reply to a request (its two ids from this object, the request's kind and data) into a
+// local reply message, hands the reply to this object's callback with the request's target, then destroys it.
+struct Element_1406B4820;
+struct Array_1406B4820
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
+    Element_1406B4820** ppData;             // 0x00
+    int nSize;                              // 0x08
+    int nCount;                             // 0x0C
+    int nTotal;                             // 0x10
+};
+void sub_00000001406B4820(Array_1406B4820* pThis);   // 0x00000001406B4820
+void sub_0000000140A02FE0(void* p0);   // 0x0000000140A02FE0
+
+extern void* g_00000001416F7AD8[];   // 0x00000001416F7AD8
+
+// The reply message, built empty on the stack.
+struct Reply_1411B60C0
+{
+    const void* pVtbl;                      // 0x00
+    void* pMetadata;                        // 0x08
+    unsigned int aHasBits[1];               // 0x10
+    int nCachedSize;                        // 0x14
+    unsigned long long n18;                 // 0x18
+    Array_1406B4820 tItems;                 // 0x20
+
+    Reply_1411B60C0() : pVtbl(g_00000001416F7AD8), pMetadata(nullptr)
+    {
+        tItems.ppData = nullptr;
+        tItems.nSize = 0;
+        tItems.nCount = 0;
+        tItems.nTotal = 0;
+        aHasBits[0] = 0;
+        nCachedSize = 0;
+        n18 = 0;
+    }
+    ~Reply_1411B60C0()
+    {
+        pVtbl = g_00000001416F7AD8;
+        sub_00000001406B4820(&tItems);
+        sub_0000000140A02FE0(&pMetadata);
+    }
 };
 
-struct Message_141E0FAA8
+struct Service_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAA8* default_instance_;   // 0x0000000141E0FAA8
+    virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4();
+    virtual void Request(int nFirst, int nSecond, int nKind, void* pData, Reply_1411B60C0* pReply);   // slot 5
 };
-extern Message_1411B64D0* g_0000000141E0FAB0;   // 0x0000000141E0FAB0
-struct Message_141E0FAB8
+struct EventSinkHolder
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAB8* default_instance_;   // 0x0000000141E0FAB8
+    Service_1411B60C0* pSink;
 };
-struct Message_141E0FAC0
+extern EventSinkHolder g_0000000141DCD1E8;   // 0x0000000141DCD1E8
+
+struct ICallable_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAC0* default_instance_;   // 0x0000000141E0FAC0
+    virtual void Slot0();
+    virtual void Invoke(void* pTarget, Reply_1411B60C0* pReply);
 };
-struct Message_141E0FAC8
+
+// A function object: the callable lives inline, or on the heap when the low bit of the first word is set.
+struct Function_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAC8* default_instance_;   // 0x0000000141E0FAC8
+    union
+    {
+        unsigned long long nStorage;        // 0x00
+        unsigned char bOnHeap : 1;          // 0x00
+    };
+
+    ICallable_1411B60C0* Get() { return bOnHeap ? (ICallable_1411B60C0*)(nStorage & ~1ull) : (ICallable_1411B60C0*)this; }
 };
-struct Message_141E0FAD0
+
+struct Target_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAD0* default_instance_;   // 0x0000000141E0FAD0
+    char _unk0x00[0x70];
+    void* pTarget;                          // 0x70
 };
-extern Message_1411B64D0* g_0000000141E0FAD8;   // 0x0000000141E0FAD8
-struct Message_141E0FAE0
+
+struct Request_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAE0* default_instance_;   // 0x0000000141E0FAE0
+    int nKind;                              // 0x00
+    char _unk0x04[4];
+    Target_1411B60C0* pTarget;              // 0x08
+    char _unk0x10[8];
+    void* pData;                            // 0x18
 };
-struct Message_141E0FAE8
+
+struct Client_1411B60C0
 {
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAE8* default_instance_;   // 0x0000000141E0FAE8
+    char _unk0x00[8];
+    int nFirst;                             // 0x08
+    int nSecond;                            // 0x0C
+    Function_1411B60C0 tCallback;           // 0x10
+
+    void sub_00000001411B64D0(Request_1411B60C0* pRequest);
 };
-extern Message_1411B64D0* g_0000000141E0FAF0;   // 0x0000000141E0FAF0
-struct Message_141E0FAF8
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FAF8* default_instance_;   // 0x0000000141E0FAF8
-};
-extern Message_1411B64D0* RefreshSessionKeyRequest_default_instance_;   // 0x0000000141E0FB00
-extern Message_1411B64D0* g_0000000141E0FB08;   // 0x0000000141E0FB08
-struct Message_141E0FB10
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB10* default_instance_;   // 0x0000000141E0FB10
-};
-struct Message_141E0FB18
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB18* default_instance_;   // 0x0000000141E0FB18
-};
-struct Message_141E0FB20
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB20* default_instance_;   // 0x0000000141E0FB20
-};
-struct Message_141E0FB28
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB28* default_instance_;   // 0x0000000141E0FB28
-};
-extern Message_1411B64D0* g_0000000141E0FB30;   // 0x0000000141E0FB30
-struct Message_141E0FB38
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB38* default_instance_;   // 0x0000000141E0FB38
-};
-struct Message_141E0FB40
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB40* default_instance_;   // 0x0000000141E0FB40
-};
-struct Message_141E0FB48
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB48* default_instance_;   // 0x0000000141E0FB48
-};
-struct Message_141E0FB50
-{
-    virtual void* DeletingDestructor(unsigned int nFlags);
-    static Message_141E0FB50* default_instance_;   // 0x0000000141E0FB50
-};
-extern Message_1411B64D0* GetSessionStateRequest_reflection_;   // 0x0000000141F667B0
-extern Message_1411B64D0* GetSessionStateByBenefactorResponse_reflection_;   // 0x0000000141F667B8
-extern Message_1411B64D0* GetSessionStateByBenefactorRequest_reflection_;   // 0x0000000141F667C0
-extern Message_1411B64D0* SessionUpdatedNotification_reflection_;   // 0x0000000141F667D0
-extern Message_1411B64D0* SessionDestroyedNotification_reflection_;   // 0x0000000141F667E8
-extern Message_1411B64D0* RefreshSessionKeyResponse_reflection_;   // 0x0000000141F667F0
-extern Message_1411B64D0* RefreshSessionKeyRequest_reflection_;   // 0x0000000141F667F8
-extern Message_1411B64D0* GetSignedSessionStateRequest_reflection_;   // 0x0000000141F66828
-extern Message_1411B64D0* MarkSessionsAliveResponse_reflection_;   // 0x0000000141F66830
-extern Message_1411B64D0* UpdateSessionRequest_reflection_;   // 0x0000000141F66838
-extern Message_1411B64D0* GetSessionStateResponse_reflection_;   // 0x0000000141F66840
-extern Message_1411B64D0* GetGameSessionInfoResponse_reflection_;   // 0x0000000141F66848
-extern Message_1411B64D0* DestroySessionRequest_reflection_;   // 0x0000000141F66868
-extern Message_1411B64D0* SessionGameTimeWarningNotification_reflection_;   // 0x0000000141F66870
-extern Message_1411B64D0* CreateSessionResponse_reflection_;   // 0x0000000141F66878
-extern Message_1411B64D0* SessionCreatedNotification_reflection_;   // 0x0000000141F668A0
-namespace google { namespace protobuf { namespace internal { class GeneratedMessageReflection; } } }
-extern const ::google::protobuf::internal::GeneratedMessageReflection* CreateSessionRequest_reflection_;   // 0x0000000141F668A8
-extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueUpdatedNotification_reflection_;   // 0x0000000141F668B0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* MarkSessionsAliveRequest_reflection_;   // 0x0000000141F668D0
-extern const ::google::protobuf::internal::GeneratedMessageReflection* SessionQueueEndNotification_reflection_;   // 0x0000000141F668D8
-extern const ::google::protobuf::internal::GeneratedMessageReflection* GetSignedSessionStateResponse_reflection_;   // 0x0000000141F66900
-extern const ::google::protobuf::internal::GeneratedMessageReflection* GetGameSessionInfoRequest_reflection_;   // 0x0000000141F66908
 
 // 0x00000001411B64D0
-void sub_00000001411B64D0()
+void Client_1411B60C0::sub_00000001411B64D0(Request_1411B60C0* pRequest)
 {
-    if (Message_141E0FAD0::default_instance_)
-        Message_141E0FAD0::default_instance_->DeletingDestructor(1);
-    if ((Message_1411B64D0*)CreateSessionRequest_reflection_)
-        ((Message_1411B64D0*)CreateSessionRequest_reflection_)->DeletingDestructor(1);
-    if (g_0000000141E0FAB0)
-        g_0000000141E0FAB0->DeletingDestructor(1);
-    if (CreateSessionResponse_reflection_)
-        CreateSessionResponse_reflection_->DeletingDestructor(1);
-    if (Message_141E0FAB8::default_instance_)
-        Message_141E0FAB8::default_instance_->DeletingDestructor(1);
-    if (UpdateSessionRequest_reflection_)
-        UpdateSessionRequest_reflection_->DeletingDestructor(1);
-    if (Message_141E0FAE8::default_instance_)
-        Message_141E0FAE8::default_instance_->DeletingDestructor(1);
-    if (DestroySessionRequest_reflection_)
-        DestroySessionRequest_reflection_->DeletingDestructor(1);
-    if (Message_141E0FAC8::default_instance_)
-        Message_141E0FAC8::default_instance_->DeletingDestructor(1);
-    if (GetSessionStateByBenefactorRequest_reflection_)
-        GetSessionStateByBenefactorRequest_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB20::default_instance_)
-        Message_141E0FB20::default_instance_->DeletingDestructor(1);
-    if (GetSessionStateByBenefactorResponse_reflection_)
-        GetSessionStateByBenefactorResponse_reflection_->DeletingDestructor(1);
-    if (g_0000000141E0FAD8)
-        g_0000000141E0FAD8->DeletingDestructor(1);
-    if ((Message_1411B64D0*)MarkSessionsAliveRequest_reflection_)
-        ((Message_1411B64D0*)MarkSessionsAliveRequest_reflection_)->DeletingDestructor(1);
-    if (g_0000000141E0FB30)
-        g_0000000141E0FB30->DeletingDestructor(1);
-    if (MarkSessionsAliveResponse_reflection_)
-        MarkSessionsAliveResponse_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB18::default_instance_)
-        Message_141E0FB18::default_instance_->DeletingDestructor(1);
-    if (GetSessionStateRequest_reflection_)
-        GetSessionStateRequest_reflection_->DeletingDestructor(1);
-    if (Message_141E0FAA8::default_instance_)
-        Message_141E0FAA8::default_instance_->DeletingDestructor(1);
-    if (GetSessionStateResponse_reflection_)
-        GetSessionStateResponse_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB28::default_instance_)
-        Message_141E0FB28::default_instance_->DeletingDestructor(1);
-    if (GetSignedSessionStateRequest_reflection_)
-        GetSignedSessionStateRequest_reflection_->DeletingDestructor(1);
-    if (g_0000000141E0FB08)
-        g_0000000141E0FB08->DeletingDestructor(1);
-    if ((Message_1411B64D0*)GetSignedSessionStateResponse_reflection_)
-        ((Message_1411B64D0*)GetSignedSessionStateResponse_reflection_)->DeletingDestructor(1);
-    if (RefreshSessionKeyRequest_default_instance_)
-        RefreshSessionKeyRequest_default_instance_->DeletingDestructor(1);
-    if (RefreshSessionKeyRequest_reflection_)
-        RefreshSessionKeyRequest_reflection_->DeletingDestructor(1);
-    if (g_0000000141E0FAF0)
-        g_0000000141E0FAF0->DeletingDestructor(1);
-    if (RefreshSessionKeyResponse_reflection_)
-        RefreshSessionKeyResponse_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB40::default_instance_)
-        Message_141E0FB40::default_instance_->DeletingDestructor(1);
-    if ((Message_1411B64D0*)GetGameSessionInfoRequest_reflection_)
-        ((Message_1411B64D0*)GetGameSessionInfoRequest_reflection_)->DeletingDestructor(1);
-    if (Message_141E0FAF8::default_instance_)
-        Message_141E0FAF8::default_instance_->DeletingDestructor(1);
-    if (GetGameSessionInfoResponse_reflection_)
-        GetGameSessionInfoResponse_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB50::default_instance_)
-        Message_141E0FB50::default_instance_->DeletingDestructor(1);
-    if (SessionCreatedNotification_reflection_)
-        SessionCreatedNotification_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB48::default_instance_)
-        Message_141E0FB48::default_instance_->DeletingDestructor(1);
-    if (SessionDestroyedNotification_reflection_)
-        SessionDestroyedNotification_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB38::default_instance_)
-        Message_141E0FB38::default_instance_->DeletingDestructor(1);
-    if (SessionUpdatedNotification_reflection_)
-        SessionUpdatedNotification_reflection_->DeletingDestructor(1);
-    if (Message_141E0FAC0::default_instance_)
-        Message_141E0FAC0::default_instance_->DeletingDestructor(1);
-    if (SessionGameTimeWarningNotification_reflection_)
-        SessionGameTimeWarningNotification_reflection_->DeletingDestructor(1);
-    if (Message_141E0FB10::default_instance_)
-        Message_141E0FB10::default_instance_->DeletingDestructor(1);
-    if ((Message_1411B64D0*)SessionQueueUpdatedNotification_reflection_)
-        ((Message_1411B64D0*)SessionQueueUpdatedNotification_reflection_)->DeletingDestructor(1);
-    if (Message_141E0FAE0::default_instance_)
-        Message_141E0FAE0::default_instance_->DeletingDestructor(1);
-    if ((Message_1411B64D0*)SessionQueueEndNotification_reflection_)
-        ((Message_1411B64D0*)SessionQueueEndNotification_reflection_)->DeletingDestructor(1);
+    Reply_1411B60C0 tReply;
+    g_0000000141DCD1E8.pSink->Request(nFirst, nSecond, pRequest->nKind, pRequest->pData, &tReply);
+    void* pTarget = pRequest->pTarget->pTarget;
+    tCallback.Get()->Invoke(pTarget, &tReply);
 }

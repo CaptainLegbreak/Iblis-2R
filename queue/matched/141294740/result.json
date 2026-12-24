@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141294740",
+ "target": "sub_0000000141294740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, ServiceInfo_141294740::~ServiceInfo_141294740, Owner_141324DE0::~Owner_141324DE0, ServiceBase_141294740::ServiceBase_141294740, Service_141294740::Service_141294740, OwnedService_141294740::OwnedService_141294740, operator new, RefCount_141294740::RefCount_141294740, RefCountObj_141294740::RefCountObj_141294740, SharedPtr_141294740::SharedPtr_141294740"
+ ],
+ "functions_verified": [
+  "0x0000000141294740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ef1061c212ba8d634ef909d5b297ee8336226ed9a6083888488df3ac195038a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 08:54:11",
+ "contributor": "claude",
+ "chat": "2r-l11q",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 10:01:39"
+}

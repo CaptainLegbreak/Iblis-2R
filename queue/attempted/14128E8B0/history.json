@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "Registry_14128E8B0::sub_000000014128E8B0: ours is 767 bytes, the original is 771 bodies not compared (no marker and not used by the target): operator new, GetAl",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Registry_14128E8B0::sub_000000014128E8B0: ours is 767 bytes, the original is 771 bodies not compared (no marker and not used by the target): operator new, GetAl"
+ }
+]

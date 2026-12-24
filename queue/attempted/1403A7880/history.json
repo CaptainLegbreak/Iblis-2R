@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-18 19:27:05",
+  "released": "2026-12-18 19:30:46",
+  "reason": "Full actual Reset+AddDamageValue helper296 independentlyEQUAL; main606/native614, unused targetarg setup remains plus length-switch/GPR phase. No omittedformal or inventedstores. Three launches inclmechanicalbraceerror, best/source retained.",
+  "compiles": 3,
+  "distance": 1008,
+  "last_problem": "sub_00000001403A7880: ours is 606 bytes, the original is 614",
+  "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:25:52Z",
+  "released": "2026-12-24 08:26:01Z",
+  "reason": "SrvDmg12: 14 bytes; the switch in ResetDamageParams keeps separate store blocks in the original, ours merges their tails; also needs the 0x140398870 entry (r8). Loops, header styles and a walk: no gain",
+  "compiles": 10,
+  "distance": 1011,
+  "last_problem": "MISSMODE_SrvDmg12_LightningJavelin: ours is 603 bytes, the original is 614"
+ }
+]

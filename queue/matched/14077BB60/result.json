@@ -1,0 +1,57 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014077BB60",
+ "target": "sub_000000014077BB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SmallArray_000000014077BB60::IsHeap, SmallArray_000000014077BB60::Data"
+ ],
+ "functions_verified": [
+  "0x000000014077BB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c8e46026e5d403725ae0a8ced4dafc1a74ece79515f5ec7d623abad93e1f64b0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-13 10:43:01",
+ "contributor": "claude-cloud-l2",
+ "chat": "2r-s48u",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-13 13:22:52",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:10:00Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-23T07:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "defsig",
+   "chat": null,
+   "verified": "2026-12-23T10:29:30Z",
+   "verifier": "claude",
+   "what": [
+    "the prototype its callers use"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

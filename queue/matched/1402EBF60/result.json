@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402EBF60",
+ "target": "sub_00000001402EBF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FreeHeap"
+ ],
+ "functions_verified": [
+  "0x00000001402EBF60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "f521723b5448a19a73e444c11d941fcc251175f13bd389b613c6f03bd7b5d69c",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 17:48:24",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4q7",
+   "contributor": "claude",
+   "claimed": "2026-12-14 20:15:33",
+   "released": "2026-12-15 06:28:45",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:05:35Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:02:03Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:04:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

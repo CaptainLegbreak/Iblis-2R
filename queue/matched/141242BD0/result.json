@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141242BD0",
+ "target": "Connection_141242BD0::sub_0000000141242BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_141242BD0::String_141242BD0, String_141242BD0::String_141242BD0, String_141242BD0::~String_141242BD0, operator new, Clock_141242BD0::Clock_141242BD0, Less, Call, UTransferTarget_141242BD0::?$Function_141242BD0::Get, FrameParser_141242BD0::GetNeeded, UClockTarget_141242BD0::?$Function_141242BD0::Get, Connection_141242BD0::WriteFrame, Erase_141242BD0"
+ ],
+ "functions_verified": [
+  "0x0000000141242BD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "52284a1f9e8a56e0a3e9ee71397ac4a44760d05f14938d004de921d5634d2b5a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "time": "2026-12-22 18:48:07",
+ "contributor": "claude",
+ "chat": "2r-m2zg",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-22 18:49:22"
+}

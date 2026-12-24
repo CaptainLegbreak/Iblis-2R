@@ -1,0 +1,51 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141148A50",
+ "target": "Message_141148A50::Serialize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Metadata_141148A50::HasFields, WriteVarint32ToArray, WriteTagToArray"
+ ],
+ "functions_verified": [
+  "0x00000001406A9F70",
+  "0x00000001409F1CA0",
+  "0x0000000141148A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "ae68ceb108c94fba249007fcbbcb6edb0a45340e0ccf92fca4908da6021dbab1",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:27:57",
+ "contributor": "claude",
+ "chat": "2r-m2s1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-12 23:41:35",
+   "released": "2026-12-12 23:44:51",
+   "reason": "original keeps this in volatile r10 across the field-writer call (cross-module register knowledge)",
+   "compiles": 1,
+   "distance": 1001,
+   "last_problem": "Message_141148A50::sub_0000000141148A50: ours is 73 bytes, the original is 72",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-20T00:03:44Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf name: Message_141148A50::Serialize -> SerializeWithCachedSizesToArray"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

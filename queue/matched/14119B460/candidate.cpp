@@ -1,50 +1,33 @@
-// 0x000000014119B460  run an initializer once: a once flag (0 idle, 1 running, 2 done) guards a
-// callable that wraps sub_000000014119A180; a thread that finds it running sleeps until it finishes.
-
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" long long _InterlockedCompareExchange64(long long volatile* pDest, long long nExchange, long long nComparand);
-#pragma intrinsic(_InterlockedCompareExchange64)
-
-struct sub_00000001407122B0_Callable;
-typedef void (*sub_00000001407122B0_InvokeFn)(sub_00000001407122B0_Callable* pThis);
-struct sub_00000001407122B0_CallableVtbl
-{
-    void* pfnSlot0;
-    sub_00000001407122B0_InvokeFn pfnInvoke;   // 0x08
-};
-struct sub_00000001407122B0_Callable
-{
-    const sub_00000001407122B0_CallableVtbl* pVtbl;   // 0x00
-    void (*pfnTarget)();                              // 0x08
-    bool bDone;                                       // 0x10
-};
-
-void sub_000000014119A180();   // 0x000000014119A180
-extern const sub_00000001407122B0_CallableVtbl g_000000014176AF18;   // 0x000000014176AF18
-extern volatile long long g_0000000141F665F0;   // 0x0000000141F665F0
+// bgs::protocol::presence::v1::QueryRequest::SerializeWithCachedSizes, as protoc wrote it in presence_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/presence_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x000000014119B460
-void sub_000000014119B460(void* p1, void* p2)   // callers pass two arguments that it does not use
-{
-    if (g_0000000141F665F0 == 2)
-        return;
-    sub_00000001407122B0_Callable tCallable;
-    tCallable.pVtbl = &g_000000014176AF18;
-    tCallable.pfnTarget = sub_000000014119A180;
-    tCallable.bDone = false;
-    if (g_0000000141F665F0 == 2)
-        return;
-    long long nPrevious = _InterlockedCompareExchange64(&g_0000000141F665F0, 1, 0);
-    if (nPrevious == 0)
-    {
-        tCallable.pVtbl->pfnInvoke(&tCallable);
-        g_0000000141F665F0 = 2;
-        return;
-    }
-    if (nPrevious != 1)
-        return;
-    do
-    {
-        Sleep(0);
-    } while (g_0000000141F665F0 == 1);
+void bgs::protocol::presence::v1::QueryRequest::SerializeWithCachedSizes(
+    ::google::protobuf::io::CodedOutputStream* output) const {
+  // @@protoc_insertion_point(serialize_start:bgs.protocol.presence.v1.QueryRequest)
+  // required .bgs.protocol.EntityId entity_id = 1;
+  if (has_entity_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      1, this->entity_id(), output);
+  }
+
+  // repeated .bgs.protocol.presence.v1.FieldKey key = 2;
+  for (int i = 0; i < this->key_size(); i++) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      2, this->key(i), output);
+  }
+
+  // optional .bgs.protocol.EntityId agent_id = 3;
+  if (has_agent_id()) {
+    ::google::protobuf::internal::WireFormatLite::WriteMessageMaybeToArray(
+      3, this->agent_id(), output);
+  }
+
+  if (!unknown_fields().empty()) {
+    ::google::protobuf::internal::WireFormat::SerializeUnknownFields(
+        unknown_fields(), output);
+  }
+  // @@protoc_insertion_point(serialize_end:bgs.protocol.presence.v1.QueryRequest)
 }

@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140085EA0",
+ "target": "sub_0000000140085EA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140085EA0::~Buffer_140085EA0, Member140077120_140085EA0::~Member140077120_140085EA0, Element_140085EA0::~Element_140085EA0, ??_GElement_140085EA0@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140085EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2190af0514e4099220dd74d56ad608be26e01e8325baeaae73053655680f24a0",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 04:52:30",
+ "contributor": "claude-cloud-c3",
+ "chat": "2r-c3m5",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c3m5",
+   "contributor": "claude-cloud-c3",
+   "claimed": "2026-12-16 04:50:38",
+   "released": "2026-12-16 13:51:33",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 21:29:08",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-19T21:41:08Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

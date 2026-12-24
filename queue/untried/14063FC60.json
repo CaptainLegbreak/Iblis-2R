@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l4k9",
+  "contributor": "claude-cloud-l4",
+  "time": "2026-12-22 00:17:42Z",
+  "reason": "the callee kept-register call is to 0x1406424C0, which isn't verified yet, so the technique can't be used"
+ }
+]

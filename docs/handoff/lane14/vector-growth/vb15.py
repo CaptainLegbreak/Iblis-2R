@@ -2,43 +2,43 @@ import os
 exec(open('/home/claude/s/en.py').read()); A=set(sys.argv[1:])
 def e(v,*a,**k):
     if not A or v in A: en(v,*a,**k)
-R=open('/home/claude/iblis-2r/queue/matched/140647EB0/candidate.cpp').read()
-R=R.replace('// 0x0000000140647EB0\nRecord_140647EB0::Record','// 0x0000000140647EB0\n__declspec(noinline) Record_140647EB0::Record')
-R=R.replace('            _InterlockedExchangeAdd(&pShared->nRefCount, 1);\n    }\n','            _InterlockedExchangeAdd(&pShared->nRefCount, 1);\n    }\n    Ref_140647EB0(Ref_140647EB0&& other) noexcept : pShared(@0@) { @1@ }\n    ~Ref_140647EB0();\n')
-R=R.replace('    Record_140647EB0(const Record_140647EB0& other);\n','    Record_140647EB0(const Record_140647EB0& other);\n    Record_140647EB0(Record_140647EB0&& other) = default;\n')
-R=R.replace('__declspec(noinline) Record_140647EB0::Record_140647EB0(const Record_140647EB0& other) = default;','static __declspec(noinline) Record_140647EB0* sub_0000000140647EB0(Record_140647EB0* pThis, const Record_140647EB0* pOther)\n{\n    pThis->n00 = pOther->n00;\n    pThis->tPair04 = pOther->tPair04;\n    pThis->n0C = pOther->n0C;\n    pThis->p10 = pOther->p10;\n    pThis->p18 = pOther->p18;\n    pThis->n20 = pOther->n20;\n    pThis->n21 = pOther->n21;\n    pThis->n22 = pOther->n22;\n    pThis->n23 = pOther->n23;\n    pThis->tQuad24 = pOther->tQuad24;\n    pThis->n34 = pOther->n34;\n    pThis->tPair38 = pOther->tPair38;\n    pThis->n40 = pOther->n40;\n    pThis->p48 = pOther->p48;\n    pThis->tRef.pShared = pOther->tRef.pShared;\n    if (pThis->tRef.pShared)\n        _InterlockedExchangeAdd(&pThis->tRef.pShared->nRefCount, 1);\n    pThis->n58 = pOther->n58;\n    return pThis;\n}\ninline Record_140647EB0::Record_140647EB0(const Record_140647EB0& other) { sub_0000000140647EB0(this, &other); }')
-R=R.replace('    Ref_140647EB0(const Ref_140647EB0& other) :','    Ref_140647EB0() {}\n    Ref_140647EB0(const Ref_140647EB0& other) :')
+R=open('/home/claude/iblis-2r/queue/matched/1405D8500/candidate.cpp').read()
+R=R.replace('// 0x00000001405D8500\nRecord_1405D8500::Record','// 0x00000001405D8500\n__declspec(noinline) Record_1405D8500::Record')
+R=R.replace('            _InterlockedExchangeAdd(&pShared->nRefCount, 1);\n    }\n','            _InterlockedExchangeAdd(&pShared->nRefCount, 1);\n    }\n    Ref_1405D8500(Ref_1405D8500&& other) noexcept : pShared(@0@) { @1@ }\n    ~Ref_1405D8500();\n')
+R=R.replace('    Record_1405D8500(const Record_1405D8500& other);\n','    Record_1405D8500(const Record_1405D8500& other);\n    Record_1405D8500(Record_1405D8500&& other) = default;\n')
+R=R.replace('__declspec(noinline) Record_1405D8500::Record_1405D8500(const Record_1405D8500& other) = default;','static __declspec(noinline) Record_1405D8500* sub_00000001405D8500(Record_1405D8500* pThis, const Record_1405D8500* pOther)\n{\n    pThis->n00 = pOther->n00;\n    pThis->tPair04 = pOther->tPair04;\n    pThis->n0C = pOther->n0C;\n    pThis->p10 = pOther->p10;\n    pThis->p18 = pOther->p18;\n    pThis->n20 = pOther->n20;\n    pThis->n21 = pOther->n21;\n    pThis->n22 = pOther->n22;\n    pThis->n23 = pOther->n23;\n    pThis->tQuad24 = pOther->tQuad24;\n    pThis->n34 = pOther->n34;\n    pThis->tPair38 = pOther->tPair38;\n    pThis->n40 = pOther->n40;\n    pThis->p48 = pOther->p48;\n    pThis->tRef.pShared = pOther->tRef.pShared;\n    if (pThis->tRef.pShared)\n        _InterlockedExchangeAdd(&pThis->tRef.pShared->nRefCount, 1);\n    pThis->n58 = pOther->n58;\n    return pThis;\n}\ninline Record_1405D8500::Record_1405D8500(const Record_1405D8500& other) { sub_00000001405D8500(this, &other); }')
+R=R.replace('    Ref_1405D8500(const Ref_1405D8500& other) :','    Ref_1405D8500() {}\n    Ref_1405D8500(const Ref_1405D8500& other) :')
 def sb(s,a,b):
     assert a in s,a
     return s.replace(a,b)
-V3=[('    Pair_140647EB0 tPair04;                     // 0x04\n    int n0C;                                    // 0x0C\n','    Vec3_1406FED90 tPair04;                     // 0x04\n','    pThis->n0C = pOther->n0C;\n'),
-('    Pair_140647EB0 tPair38;                     // 0x38\n    int n40;                                    // 0x40\n','    Vec3_1406FED90 tPair38;                     // 0x38\n','    pThis->n40 = pOther->n40;\n'),
-('    Quad_140647EB0 tQuad24;                     // 0x24\n    int n34;                                    // 0x34\n','    Five_1406FED90 tQuad24;                     // 0x24\n','    pThis->n34 = pOther->n34;\n')]
+V3=[('    Pair_1405D8500 tPair04;                     // 0x04\n    int n0C;                                    // 0x0C\n','    Vec3_14068F160 tPair04;                     // 0x04\n','    pThis->n0C = pOther->n0C;\n'),
+('    Pair_1405D8500 tPair38;                     // 0x38\n    int n40;                                    // 0x40\n','    Vec3_14068F160 tPair38;                     // 0x38\n','    pThis->n40 = pOther->n40;\n'),
+('    Quad_1405D8500 tQuad24;                     // 0x24\n    int n34;                                    // 0x34\n','    Five_14068F160 tQuad24;                     // 0x24\n','    pThis->n34 = pOther->n34;\n')]
 RR=[]
 for k in range(16):
-    s=R.replace('// A description record','struct Vec3_1406FED90 { float x, y, z; };\nstruct Five_1406FED90 { float a[5]; };\n// A description record')
+    s=R.replace('// A description record','struct Vec3_14068F160 { float x, y, z; };\nstruct Five_14068F160 { float a[5]; };\n// A description record')
     for q in range(3):
         if k>>q&1: s=sb(sb(s,V3[q][0],V3[q][1]),V3[q][2],'')
     if k&8: s=sb(s,'    int n00; ','    unsigned int n00; ') if 0 else sb(s,'unsigned char n20;                          // 0x20\n    unsigned char n21;','bool n20;                          // 0x20\n    unsigned char n21;')
     RR.append(s.replace('@0@','std::exchange(other.pShared, nullptr)').replace('@1@',''))
     RR.append(s.replace('@0@','other.pShared').replace('@1@','other.pShared = nullptr;'))
-e('1406FED90','Record_140647EB0','@0@',[RR[1:8:2]],Ps=['nnn','ntn','nfn','ndn','nln'],arg='m',copyr='loop',umove='1406FF0D0',change='1406F6270')
+e('14068F160','Record_1405D8500','@0@',[RR[1:8:2]],Ps=['nnn','ntn','nfn','ndn','nln'],arg='m',copyr='loop',umove='14068F4A0',change='140686640')
 if 0:
-  e('1406FED90','Record_140647EB0',R,[['other.pShared','std::exchange(other.pShared, nullptr)'],['other.pShared = nullptr;','']],Ps=['nnn','nft','nnt'],arg='m',copyr='loop',umove='1406FF0D0',change='1406F6270')
-D='Record_140839AF0* sub_0000000140839AF0(const Record_140839AF0*, const Record_140839AF0*, Record_140839AF0*);   // 0x0000000140839AF0\n'
-POST['140836950']=[(D,'''struct Record_140839AF0
+  e('14068F160','Record_1405D8500',R,[['other.pShared','std::exchange(other.pShared, nullptr)'],['other.pShared = nullptr;','']],Ps=['nnn','nft','nnt'],arg='m',copyr='loop',umove='14068F4A0',change='140686640')
+D='Record_1407C8930* sub_00000001407C8930(const Record_1407C8930*, const Record_1407C8930*, Record_1407C8930*);   // 0x00000001407C8930\n'
+POST['1407C5790']=[(D,'''struct Record_1407C8930
 {
     unsigned long long a[17];               // 0x00
 };
-// 0x0000000140839AF0
-static __declspec(noinline) Record_140839AF0* sub_0000000140839AF0(const Record_140839AF0* pFirst, const Record_140839AF0* pLast, Record_140839AF0* pDest)
+// 0x00000001407C8930
+static __declspec(noinline) Record_1407C8930* sub_00000001407C8930(const Record_1407C8930* pFirst, const Record_1407C8930* pLast, Record_1407C8930* pDest)
 {
     for (; pFirst != pLast; ++pFirst, ++pDest)
         *pDest = *pFirst;
     return pDest;
 }
 ''')]
-POST['140836950']+=[('_Emplace_reallocate<const Record_140836950&>(Record_140836950* const pWhere, const Record_140836950& tValue)','_Emplace_reallocate<Owner_140836950*&>(Record_140836950* const pWhere, Owner_140836950*& pSource)')]
+POST['1407C5790']+=[('_Emplace_reallocate<const Record_1407C5790&>(Record_1407C5790* const pWhere, const Record_1407C5790& tValue)','_Emplace_reallocate<Owner_1407C5790*&>(Record_1407C5790* const pWhere, Owner_1407C5790*& pSource)')]
 F='''    int n10@0@;            // 0x10
     unsigned char n14@0@;  // 0x14
     unsigned char n15@1@;  // 0x15
@@ -55,26 +55,26 @@ def f(z):
 bits='    unsigned short nA : 7;\n    unsigned short nB : 9;\n'
 ptr=''.join('    void* p%02X%s;\n'%(o,'@Z@') for o in range(0x28,0x80,8))
 X=[]
-for ini in ('Record_140836950(Owner_140836950* pSource) : pOwner(pSource) { nA = 0; }','Record_140836950(Owner_140836950* pSource) { nA = 0; pOwner = pSource; }','Record_140836950(Owner_140836950* pSource) { pOwner = pSource; nA = 0; }'):
+for ini in ('Record_1407C5790(Owner_1407C5790* pSource) : pOwner(pSource) { nA = 0; }','Record_1407C5790(Owner_1407C5790* pSource) { nA = 0; pOwner = pSource; }','Record_1407C5790(Owner_1407C5790* pSource) { pOwner = pSource; nA = 0; }'):
   for z8 in (' = nullptr',):
-    X.append('''struct Record_140836950
+    X.append('''struct Record_1407C5790
 {
-    Owner_140836950* pOwner;           // 0x00
+    Owner_1407C5790* pOwner;           // 0x00
     void* p08 = nullptr;               // 0x08
 '''+f(1)+bits+ptr.replace('@Z@',' = nullptr')+'''    int n80 = 0;                       // 0x80
 
     '''+ini+'\n};\n')
 # the state as a record of its own, set from the owner
-for ini in ('Record_140836950(Owner_140836950* pSource) : pOwner(pSource) {}','Record_140836950(Owner_140836950* pSource) { pOwner = pSource; }'):
-    X.append('''struct State_140836950
+for ini in ('Record_1407C5790(Owner_1407C5790* pSource) : pOwner(pSource) {}','Record_1407C5790(Owner_1407C5790* pSource) { pOwner = pSource; }'):
+    X.append('''struct State_1407C5790
 {
     void* p08 = nullptr;               // 0x08
-'''+f(1)+bits+'''    State_140836950() { nA = 0; }
+'''+f(1)+bits+'''    State_1407C5790() { nA = 0; }
 };
-struct Record_140836950
+struct Record_1407C5790
 {
-    Owner_140836950* pOwner;           // 0x00
-    State_140836950 tState;            // 0x08
+    Owner_1407C5790* pOwner;           // 0x00
+    State_1407C5790 tState;            // 0x08
 '''+ptr.replace('@Z@',' = nullptr')+'''    int n80 = 0;                       // 0x80
 
     '''+ini+'\n};\n')
@@ -116,8 +116,8 @@ for m in ('in','agg','ctor','init'):
         a=mk('A',Af[:split],Av[:split],m); r=''.join('    '+f%v+'\n' for f,v in zip(Af[split:],Av[split:]))
         ag=' = { '+', '.join(v[3:] for v in Av[:split])+' }' if m=='agg' else ''
         P11=ptr.replace('@Z@',' = nullptr')
-        if sup: s=a+b+'struct S { A tA%s;\n%s B tB; };\n'%(ag,r)+'struct Record_140836950\n{\n    Owner_140836950* pOwner;\n    S tS;\n'
-        else: s=a+b+'struct Record_140836950\n{\n    Owner_140836950* pOwner;\n    A tA%s;\n%s    B tB;\n'%(ag,r)
-        X.append(s+P11+'    int n80 = 0;\n    Record_140836950(Owner_140836950* pSource) { pOwner = pSource; }\n};\n'); TAG.append((m,split,bk,sup))
+        if sup: s=a+b+'struct S { A tA%s;\n%s B tB; };\n'%(ag,r)+'struct Record_1407C5790\n{\n    Owner_1407C5790* pOwner;\n    S tS;\n'
+        else: s=a+b+'struct Record_1407C5790\n{\n    Owner_1407C5790* pOwner;\n    A tA%s;\n%s    B tB;\n'%(ag,r)
+        X.append(s+P11+'    int n80 = 0;\n    Record_1407C5790(Owner_1407C5790* pSource) { pOwner = pSource; }\n};\n'); TAG.append((m,split,bk,sup))
 open('/tmp/tag','w').write('\n'.join(map(str,TAG)))
-e('140836950','Record_140836950','struct Owner_140836950;\n@0@',[X],Ps=['nnn'],arg='c',umove='140839AF0',copyr='move',change='1408391A0')
+e('1407C5790','Record_1407C5790','struct Owner_1407C5790;\n@0@',[X],Ps=['nnn'],arg='c',umove='1407C8930',copyr='move',change='1407C7FE0')

@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140274E30",
+ "target": "Array::Resize",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Info::Info, Array::Erase, Array::Reserve"
+ ],
+ "functions_verified": [
+  "0x0000000140274E30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "d8ae52acf79e7eebbced42d152f4209baec3ed120c3ccbabfcb60029720c9ad7",
+ "cl": "19.28.29924",
+ "std": "c++17",
+ "time": "2026-12-19 14:26:27",
+ "contributor": "esk",
+ "chat": "2r-lanes0709-esk",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:40"
+}

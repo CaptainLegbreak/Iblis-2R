@@ -1,44 +1,17 @@
-// Blizzard::Telemetry::Fenway::Client::SettingsUpdated::Clear, as protoc wrote it in client_settings_updated.pb.cc
-// (Source/Proto/README.md; drafted by tools/protogen.py).
-// The switches below are what link-time code generation did here, not part of the source.
-#define IBLIS_LOCAL
-#include "client_settings_updated.pb.h"
-#include "google/protobuf/generated_ltcg.h"
-
-// client_settings_updated.pb.cc, inlined here by link-time code generation
-__forceinline void Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::Clear() {
-  if (_has_bits_[0 / 32] & 15) {
-    if (has_option_name()) {
-      if (option_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        option_name_->clear();
-      }
-    }
-    if (has_old_value()) {
-      if (old_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        old_value_->clear();
-      }
-    }
-    if (has_new_value()) {
-      if (new_value_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        new_value_->clear();
-      }
-    }
-    in_frontend_ = false;
-  }
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-  mutable_unknown_fields()->Clear();
-}
+union __declspec(intrin_type) __declspec(align(16)) __m128
+{
+    float m128_f32[4];
+};
+extern "C" void _mm_storeu_ps(float* pValues, __m128 vValue);
+struct S { float a[4]; float b[4]; int n20; int n24; };
+extern const __m128 g_0000000141577EA0;   // 0x0000000141577EA0
 
 // 0x000000014071E300
-void Blizzard::Telemetry::Fenway::Client::SettingsUpdated::Clear() {
-  if (_has_bits_[0 / 32] & 3) {
-    if (has_user_data()) {
-      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
-    }
-    if (has_setting_option()) {
-      if (setting_option_ != NULL) setting_option_->::Blizzard::Telemetry::Fenway::Client::SettingsUpdated_SettingOption::Clear();
-    }
-  }
-  ::memset(_has_bits_, 0, sizeof(_has_bits_));
-  mutable_unknown_fields()->Clear();
+void sub_000000014071E300(S* s)
+{
+    __m128 v = g_0000000141577EA0;
+    _mm_storeu_ps(s->a, v);
+    _mm_storeu_ps(s->b, v);
+    s->n20 = 0;
+    s->n24 = -1;
 }

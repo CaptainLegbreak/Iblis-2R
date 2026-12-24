@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 09:29:41",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 sub_0000000140033C20: 1 byte(s) differ, first at +0x20: ours 50 00 00 00 48 89 05 18 / original 58 00 00 00 48 89 05 0d",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140033C20: 1 byte(s) differ, first at +0x20: ours 50 00 00 00 48 89 05 18 / original 58 00 00 00 48 89 05 0d"
+ }
+]

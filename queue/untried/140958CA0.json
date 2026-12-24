@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:40:38Z",
+  "reason": "renderer setup over three slots; calls 0x140959040 with rcx/rdx left from the previous call (dropped arguments, needs a table entry) and 0x140957450 is open"
+ }
+]

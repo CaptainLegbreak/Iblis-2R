@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l31k",
-  "contributor": "claude",
-  "time": "2026-12-24 02:54:03Z",
-  "reason": "Arxan constant obfuscation woven in (stack spill of 0x8DEB023C then add/ror/xor/ror into ecx before 0x1400CC580), needs a volatile round trip"
- }
-]

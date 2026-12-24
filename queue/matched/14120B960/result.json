@@ -1,0 +1,140 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014120B960",
+ "target": "sub_000000014120B960",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Object_14120B960::Object_14120B960, operator new"
+ ],
+ "functions_verified": [
+  "0x000000014120B960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "2a1e0106b89abe037112de5a1cf966e52a4eecbe9748c8d4f9bc2fb58d978a88",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 03:13:00",
+ "contributor": "claude",
+ "chat": "2r-loc01",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-13 09:26:23",
+   "released": "2026-12-13 09:33:15",
+   "reason": "null path returns 0 via xor ecx/mov eax,ecx; body equal; 97 vs 101 B; see NOTES.md",
+   "compiles": 1,
+   "distance": 1004,
+   "last_problem": "sub_000000014120B960: ours is 97 bytes, the original is 101",
+   "best": true
+  },
+  {
+   "chat": "2r-d6o7",
+   "contributor": "claude-cloud9",
+   "claimed": "2026-12-13 16:35:45",
+   "released": "2026-12-13 16:40:06",
+   "reason": "alloc_null family form a: MSVC schedules the +0x08 qword store above the vtable store and uses immediates instead of the shared zero in ecx; byte-array variant tried too",
+   "compiles": 2,
+   "distance": 1006,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fb30",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:16:24",
+   "released": "2026-12-19 05:17:51",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fx02",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:19:43",
+   "released": "2026-12-19 05:20:12",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 1,
+   "distance": 1006,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fb34",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:32:49",
+   "released": "2026-12-19 05:33:31",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "best": true
+  },
+  {
+   "chat": "2r-fx05",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:34:12",
+   "released": "2026-12-19 05:34:28",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fb36",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 05:53:38",
+   "released": "2026-12-19 05:53:56",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fc05",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 08:44:19",
+   "released": "2026-12-19 08:45:04",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  },
+  {
+   "chat": "2r-fc15",
+   "contributor": "freebuff-cloud",
+   "claimed": "2026-12-19 08:54:23",
+   "released": "2026-12-19 08:54:38",
+   "reason": "cloud family run left it held after compile: DIFF: sub_000000014120B960: ours is 107 bytes, the original is 101",
+   "compiles": 3,
+   "distance": 1002,
+   "last_problem": "sub_000000014120B960: ours is 107 bytes, the original is 101"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 03:57:28",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:40:55Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

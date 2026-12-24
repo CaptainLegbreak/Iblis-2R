@@ -1,33 +1,30 @@
 {
  "status": "MATCHED",
  "va": "0x0000000140119890",
- "target": "sub_0000000140119890",
- "problems": [
-  "bodies not compared (no marker and not used by the target): ResetLight, Default, UnitType, FramesLeft, Remaining, SetElapsed"
- ],
+ "target": "sub_0000000140119890_SetName",
+ "problems": [],
  "functions_verified": [
   "0x0000000140119890"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "4e79ba3a966a54c2af1b82a0acb8490ce86da14d7e89fcbcdc3e9e9ff82bb765",
+ "source_sha256": "6701b40cfd977298781f93fc901aa74a02793cb654fc451916124662642a970e",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-19 18:26:54",
- "contributor": "esk",
- "chat": "2r-mkh0",
+ "time": "2026-12-16 20:27:36",
+ "contributor": "claude",
+ "chat": "2r-7iaq",
  "attempts": 1,
  "history": [],
- "verifier": "claude",
- "verified": "2026-12-20 01:28:30",
+ "verifier": "legbreak",
+ "verified": "2026-12-19 09:37:37",
  "reworks": [
   {
    "contributor": "signatures",
    "chat": null,
-   "verified": "2026-12-22T23:51:40Z",
+   "verified": "2026-12-23T08:35:27Z",
    "verifier": "claude",
    "what": [
     "callees' signatures"

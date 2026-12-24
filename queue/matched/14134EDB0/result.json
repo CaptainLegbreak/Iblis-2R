@@ -2,51 +2,34 @@
  "status": "MATCHED",
  "va": "0x000000014134EDB0",
  "target": "sub_000000014134EDB0",
- "problems": [
-  "bodies not compared (no marker and not used by the target): RefCount_140548190::IncrefNz, RefCount_140548190::Decref, SharedPtr_140548190::SharedPtr_140548190, SharedPtr_140548190::~SharedPtr_140548190"
- ],
+ "problems": [],
  "functions_verified": [
   "0x000000014134EDB0"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
- "homeslot": [],
  "imports": {},
- "source_sha256": "6586131c5bcdeac9376d4534d53bfbf56cb491f4486fb477a1c887b4595f4b9a",
+ "source_sha256": "2bb367a2c6d1c7dbe7c0cbd6724bc2e3b5e69eb505b83e94b1cd085d99f2d434",
  "cl": "19.28.29924",
- "build": "unit",
  "std": "c++14",
- "opt": null,
- "time": "2026-12-22 08:58:19",
+ "time": "2026-12-14 08:25:04",
  "contributor": "claude",
- "chat": "2r-5fe7",
- "attempts": 1,
+ "chat": "2r-8hy5",
+ "attempts": 4,
  "history": [
   {
-   "chat": "2r-l4k9",
-   "contributor": "claude-cloud-l4",
-   "claimed": "2026-12-20 02:48:37",
-   "released": "2026-12-20 02:52:32",
-   "reason": "2 bytes: weak-count decrement test folded to cmp 1; rest exact",
-   "compiles": 4,
-   "distance": 1002,
-   "last_problem": "sub_000000014134EDB0: ours is 162 bytes, the original is 164",
-   "best": true
-  },
-  {
-   "chat": "2r-l18v",
-   "contributor": "claude",
-   "claimed": "2026-12-22 08:47:25Z",
-   "released": "2026-12-22 08:53:08Z",
-   "reason": "byte-equal or close, needs settling: COMPILE_ERROR   Z:\\home\\claude\\iblis-2r\\work\\14134EDB0\\candidate.cpp(94): error C2664: 'void sub_000000014134D380(Map_14134D380 *)': cannot convert argument 1 from 'Owner_14134EDB0 *' to 'Map_14134D380 *'",
-   "compiles": 5,
-   "distance": 0,
-   "last_problem": "Z:\\home\\claude\\iblis-2r\\work\\14134EDB0\\candidate.cpp(94): error C2664: 'void sub_000000014134D380(Map_14134D380 *)': cannot convert argument 1 from 'Owner_14134EDB0 *' to 'Map_14134D380 *'",
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-13 13:17:52",
+   "released": "2026-12-13 13:23:37",
+   "reason": "immediate zero stores vs a zero register (LTCG)",
+   "compiles": 3,
+   "distance": 1005,
+   "last_problem": "sub_000000014134EDB0: ours is 102 bytes, the original is 107",
    "best": true
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 10:01:39"
+ "verified": "2026-12-15 23:58:47"
 }

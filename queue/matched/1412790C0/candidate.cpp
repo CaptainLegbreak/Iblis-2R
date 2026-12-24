@@ -1,95 +1,72 @@
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// PCRE's JIT callout helper (pcre_jit_compile.c, do_callout): fills the callout block from the JIT's arguments and
+// its output vector, then calls the user's callout; with no callout set it returns 0.
+typedef unsigned char pcre_uchar;
+typedef const char* PCRE_SPTR;
 
-struct IAllocator
+struct pcre_callout_block
 {
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// The inlined operator delete: installs the default allocator on first use.
-inline IAllocator* GetAllocator_1412790C0()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
-}
-
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator_1412790C0()->Free(pMemory);
-    }
+    int version;                            // 0x00
+    int callout_number;                     // 0x04
+    int* offset_vector;                     // 0x08
+    PCRE_SPTR subject;                      // 0x10
+    int subject_length;                     // 0x18
+    int start_match;                        // 0x1C
+    int current_position;                   // 0x20
+    int capture_top;                        // 0x24
+    int capture_last;                       // 0x28
+    void* callout_data;                     // 0x30
 };
 
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417EB8A8[];   // 0x00000001417EB8A8
-extern const char g_000000014176C5F0[];   // 0x000000014176C5F0
-void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
-
-// The base message: its destructor leaves the base vtable.
-struct Base_1412790C0
+struct jit_arguments
 {
-    const void* pVtbl;   // 0x00
-    char aMetadata[0x10];   // 0x08
-
-    ~Base_1412790C0()
-    {
-        sub_0000000140A7CCF0(aMetadata);
-        pVtbl = g_000000014176C5F0;
-    }
+    void* stack;                            // 0x00
+    void* str;                              // 0x08
+    const pcre_uchar* begin;                // 0x10
+    const pcre_uchar* end;                  // 0x18
+    int* offsets;                           // 0x20
+    pcre_uchar* uchar_ptr;                  // 0x28
+    pcre_uchar* mark_ptr;                   // 0x30
+    void* callout_data;                     // 0x38
+    void* match_limit;                      // 0x40
+    int real_offset_count;                  // 0x48
 };
 
-// A generated message with one string field.
-struct Message_1412790C0 : Base_1412790C0
-{
-    ProtoString_1413B9650* pString18;   // 0x18
-};
+typedef int (*pcre_callout_fn)(pcre_callout_block*);
+extern pcre_callout_fn g_0000000141D21378;   // 0x0000000141D21378
 
-// The message pointer is __restrict: nothing else in the function may alias the message.
-// The message destructor: deletes the string unless it is the shared empty one, then runs the base destructor.
 // 0x00000001412790C0
-void sub_00000001412790C0(Message_1412790C0* __restrict pMessage)
+int do_callout(jit_arguments* arguments, pcre_callout_block* callout_block, pcre_uchar** jit_ovector)
 {
-    ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-    pMessage->pVtbl = g_00000001417EB8A8;
-    if (pMessage->pString18 != pEmpty)
-        delete pMessage->pString18;
-    pMessage->Base_1412790C0::~Base_1412790C0();
+    const pcre_uchar* begin = arguments->begin;
+    int* offset_vector = arguments->offsets;
+    int offset_count = arguments->real_offset_count;
+    int i;
+    pcre_callout_fn callout = g_0000000141D21378;
+
+    if (callout == nullptr)
+        return 0;
+
+    callout_block->version = 2;
+    callout_block->callout_data = arguments->callout_data;
+
+    callout_block->subject_length = (int)(arguments->end - arguments->begin);
+    callout_block->start_match = (int)((pcre_uchar*)callout_block->subject - arguments->begin);
+    callout_block->current_position = (int)((pcre_uchar*)callout_block->offset_vector - arguments->begin);
+    callout_block->subject = (PCRE_SPTR)begin;
+    callout_block->capture_top = 0;
+    callout_block->offset_vector = offset_vector;
+    for (i = 2; i < offset_count; i += 2)
+    {
+        offset_vector[i] = (int)(jit_ovector[i] - begin);
+        offset_vector[i + 1] = (int)(jit_ovector[i + 1] - begin);
+        if (jit_ovector[i] >= begin)
+            callout_block->capture_top = i;
+    }
+
+    callout_block->capture_top = (callout_block->capture_top >> 1) + 1;
+    if (offset_count > 0)
+        offset_vector[0] = -1;
+    if (offset_count > 1)
+        offset_vector[1] = -1;
+    return (*callout)(callout_block);
 }

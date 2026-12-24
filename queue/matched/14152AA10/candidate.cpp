@@ -1,0 +1,12 @@
+// Written by port/autogen.py from the disassembly.
+
+void Member_14006EFD0(void* pObject);   // 0x0000000140077120
+// iblis: differs the callee only receives this object's address here
+struct BlzIntHashTable;
+extern BlzIntHashTable g_0000000141999E90;   // 0x0000000141999E90
+
+// 0x000000014152AA10
+void sub_000000014152AA10()
+{
+    Member_14006EFD0(&g_0000000141999E90);
+}

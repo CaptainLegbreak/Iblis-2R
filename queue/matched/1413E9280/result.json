@@ -1,41 +1,25 @@
 {
  "status": "MATCHED",
  "va": "0x00000001413E9280",
- "target": "sub_00000001413E9280",
- "problems": [],
+ "target": "OidName_1413E9280::OidName_1413E9280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413E9280::String_1413E9280"
+ ],
  "functions_verified": [
   "0x00000001413E9280"
  ],
  "restored": [],
- "source_sha256": "4dc2acb73589a6bbe1056c26ac968932a83e3280716b52854709fbeab89ffaa1",
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "c97587f92c0a5c09b19a62c73c4428b3852d3b2b4bf109d70968690158e583b3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-11 15:04:58",
- "contributor": "claude",
+ "time": "2026-12-13 09:20:44",
+ "contributor": "claude-lane6",
+ "chat": "2r-zsni",
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-11 19:04:16",
- "reworks": [
-  {
-   "contributor": "signatures",
-   "chat": null,
-   "verified": "2026-12-23T01:20:16Z",
-   "verifier": "claude",
-   "what": [
-    "callees' signatures"
-   ],
-   "replaced": "previous1.cpp"
-  },
-  {
-   "contributor": "literals",
-   "chat": null,
-   "verified": "2026-12-23T04:14:11Z",
-   "verifier": "claude",
-   "what": [
-    "string literals"
-   ],
-   "replaced": "previous2.cpp"
-  }
- ]
+ "verified": "2026-12-15 23:58:47"
 }

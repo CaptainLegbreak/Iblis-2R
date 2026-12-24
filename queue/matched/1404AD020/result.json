@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404AD020",
+ "target": "sub_00000001404AD020",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ??_I@YAXPEAX_K1P6AX0@Z@Z, String_140064800::~String_140064800, Function_1404D62D0::Function_1404D62D0, Function_1404D62D0::~Function_1404D62D0, Request_1404D62D0::Request_1404D62D0, Request_1404D62D0::~Request_1404D62D0, JsonValue::Begin, JsonValue::GetString, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, String_1400357E0::Assign, String_14007A040::Assign, Names_1404AF430::Names_1404AF430, Names_1404AF430::operator=, Names_1404AF430::Move, Names_1404AF430::~Names_1404AF430, Vector_1404B04D0::Insert, HashText, GetText"
+ ],
+ "functions_verified": [
+  "0x00000001404AD020"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c8958edf468819ea0f031f322c5302088efb94e278893217a7fe499b43c59f46",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 21:49:25",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 07:12:25"
+}

@@ -2,7 +2,7 @@ def h(a): return '%016X'%a
 def guard(ax,why):
     d=f'''
 extern "C" __declspec(thread) int _Init_thread_epoch;
-extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
+extern "C" void _Init_thread_header(int* pGuard);   // 0x00000001414DFC8C
 
 // non-original: the guard of a function-local static, spelled out as the compiler writes it. The plain static was tried and
 // isn't equal: {why}
@@ -13,7 +13,7 @@ extern "C" void _Init_thread_header(int* pGuard);   // 0x000000014156E2CC
     return d+'''
 namespace crt
 {
-void _Init_thread_footer(int* pGuard);   // 0x000000014156E26C
+void _Init_thread_footer(int* pGuard);   // 0x00000001414DFC2C
 }
 '''
 def block(g,inner,ind='    '):

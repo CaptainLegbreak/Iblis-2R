@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-whbo",
+  "contributor": "claude",
+  "claimed": "2026-12-22 11:36:34Z",
+  "released": "2026-12-22 11:45:11Z",
+  "reason": "Close: frame, saves and all callee-saved registers match. Left: (1) in the attribute search the original holds the id in eax, the count in r9d and the index scratch in ecx/rdx (ours r9d, edx, eax/rcx); (2) the key offset is mov eax,ebx; imul eax,esi (index first), ours mov eax,esi; imul eax,ebx. Candidate: search attributes (24 bytes, id at +0x14, array at base+0x28, count +0x30) for g_141D642E0, else g_141C48F60; slice via 0x140911CF0 into an uninitialised local; keys pointer/stride copied out inside an if(count) before a do-while; 0x1409122D0(ctx+0xC0,&b,&a,key,false); store {a,b} at out[i*stride].",
+  "compiles": 14,
+  "distance": 1016,
+  "last_problem": "sub_00000001409112E0+0xc: g_0000000141D642E0 is marked 0x141d642e0 but the original uses 0x173998b87. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+  "best": true
+ }
+]

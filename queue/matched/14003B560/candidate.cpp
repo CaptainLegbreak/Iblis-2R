@@ -1,24 +1,10 @@
-// Dynamic initializer (the compiler's ??__E symbol) of a global critical section followed by a reference-counted
-// pointer and a flag, both cleared; registers its destructor (??__F) with atexit. Slot 0x1415DC8B8 is
-// InitializeCriticalSection: the object is 0x28 bytes (sizeof(CRITICAL_SECTION) on x64), and the destructor ends by
-// deleting it.
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* pCriticalSection);
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B9560();   // 0x00000001415B9560
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-struct LockedSharedPointer
-{
-    char aCriticalSection[0x28];   // +0x00
-    void* pShared;                 // +0x28
-    bool bFlag;                    // +0x30
-};
-extern LockedSharedPointer g_0000000141E29390;   // 0x0000000141E29390
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_000000014152AF60();   // 0x000000014152AF60
 
 // 0x000000014003B560
 void sub_000000014003B560()
 {
-    InitializeCriticalSection(g_0000000141E29390.aCriticalSection);
-    g_0000000141E29390.pShared = nullptr;
-    g_0000000141E29390.bFlag = false;
-    atexit(sub_00000001415B9560);
+    atexit(sub_000000014152AF60);
 }

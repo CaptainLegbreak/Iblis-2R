@@ -1,14 +1,19 @@
-// Written by port/gen2.py from the disassembly.
+extern "C" int __cdecl atexit(void (__cdecl* pfn)(void));
 
-struct String_140035890;
-void sub_000000014005CDA0(String_140035890* pString, const char* pText, unsigned long long nLength);   // 0x000000014005CDA0
-int atexit(void (__cdecl* pFunc)(void));   // 0x000000014156E12C
-void sub_00000001415B6510();   // 0x00000001415B6510
-extern String_140035890 g_0000000141A87E00;   // 0x0000000141A87E00
+struct _RTL_SRWLOCK { void* Ptr; };
+extern "C" __declspec(dllimport) void __stdcall InitializeSRWLock(_RTL_SRWLOCK* pLock);
+
+extern _RTL_SRWLOCK g_0000000141998D40;   // 0x0000000141998D40
+struct IAllocator_0000000141527E90;
+extern IAllocator_0000000141527E90 g_0000000141998D18;   // 0x0000000141998D18
+extern void* g_000000014164FF08[];   // 0x000000014164FF08
+void sub_0000000141527ED0();   // 0x0000000141527ED0
 
 // 0x00000001400386D0
-void sub_00000001400386D0()
+int sub_00000001400386D0()
 {
-    sub_000000014005CDA0(&g_0000000141A87E00, "Game Chat", 9);
-    atexit(sub_00000001415B6510);
+	InitializeSRWLock(&g_0000000141998D40);
+	// The allocator's vtable is stored after its lock is set up.
+	*reinterpret_cast<const void**>((char*)&g_0000000141998D18) = (const char*)g_000000014164FF08;
+	return atexit(sub_0000000141527ED0);
 }

@@ -1,0 +1,49 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001413106C0",
+ "target": "sub_00000001413106C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator_139F520, String_1400357E0::String_1400357E0, Base_139F520::Base_139F520, Message_139F520::Message_139F520"
+ ],
+ "functions_verified": [
+  "0x00000001413106C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "6a5cefcfb7b76f0c313e67da78cf1014730c2ae084fb7701a05edc306387a4de",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-17 01:05:57",
+ "contributor": "esk",
+ "chat": "2r-mkh0",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 00:30:48",
+   "released": "2026-12-17 00:35:05",
+   "reason": "179/181B constructorphase: nativeextraXOREAX+field30EAX and nSize-before-vtableLEA, oursEDXzero reuse. Fourprobes inclrealatomic init/ctor andisovolatilestore discarded; plainpayload retained.",
+   "compiles": 4,
+   "distance": 1001,
+   "last_problem": "sub_00000001413106C0: ours is 177 bytes, the original is 181",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-19 02:31:21",
+ "reworks": [
+  {
+   "contributor": "modernize",
+   "chat": null,
+   "verified": "2026-12-22T21:44:27Z",
+   "verifier": "claude",
+   "what": [
+    "names"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

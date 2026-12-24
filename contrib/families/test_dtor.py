@@ -1,15 +1,15 @@
 """Global buffer frees that test the capacity's sign bit (not owned) and tail-call the allocator's slot 4:
 
     sub rsp,28h; movabs rax,8000000000000000h; test [cap],rax; jne out; mov [rsp+20h],rbx; mov rbx,[ptr];
-    call sub_140BB4BD0; mov rdx,rbx; mov rcx,rax; mov r8,[rax]; mov rbx,[rsp+20h]; add rsp,28h; jmp [r8+20h];
+    call sub_140B3AC60; mov rdx,rbx; mov rcx,rax; mov r8,[rax]; mov rbx,[rsp+20h]; add rsp,28h; jmp [r8+20h];
     mov rbx,[rsp+20h]; out: add rsp,28h; ret                                                     (72 bytes)
 
 The unreachable rbx restore is in the image too. Written with the early return and the pointer read before the
-allocator call (docs/MATCHING_LESSONS.md, 0x1415AEB00).
+allocator call (docs/MATCHING_LESSONS.md, 0x141520400).
 
 The 67-byte sibling has no unreachable restore and is the compiler's atexit destructor of a global buffer. It
 matches with a local RAII guard like the cmp-dtor family: the guard's destructor holds the test and the free, so
-the unreachable restore lands in its separate compiler body and the outer function is 67 bytes (0x1415B0670).
+the unreachable restore lands in its separate compiler body and the outer function is 67 bytes (0x141521EF0).
 
   python contrib/families/test_dtor.py scan     open VAs, one per line (for grind.py --list)
   python contrib/families/test_dtor.py gen VA   the candidate source on stdout
@@ -28,7 +28,7 @@ PAT72 = re.compile(rb'\x48\x83\xec\x28\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x80\x
                    + TAIL + rb'\x48\x8b\x5c\x24\x20\x48\x83\xc4\x28\xc3\Z', re.S)
 PAT67 = re.compile(rb'\x48\x83\xec\x28\x48\xb8\x00\x00\x00\x00\x00\x00\x00\x80\x48\x85\x05(....)\x75\x27'
                    + TAIL + rb'\x48\x83\xc4\x28\xc3\Z', re.S)
-GETTER = 0x140BB4BD0
+GETTER = 0x140B3AC60
 
 
 def parse(img, va, ln):
@@ -51,7 +51,7 @@ def gen(va, cap, ptr, ln):
         'struct IAllocator_415AEB00', '{',
         '    virtual void Slot0();', '    virtual void Slot1();', '    virtual void Slot2();', '    virtual void Slot3();',
         '    virtual void Free(void* pMemory);', '};',
-        'IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0',
+        'IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60',
         'extern unsigned long long g_%s;   // 0x%s' % (C, C),
         'extern void* g_%s;   // 0x%s' % (P, P), '',
         '// 0x%s' % V, 'void sub_%s()' % V, '{',
@@ -65,14 +65,14 @@ def gen(va, cap, ptr, ln):
             '            if (!(g_%s & 0x8000000000000000ull))' % C,
             '            {',
             '                void* pData = g_%s;' % P,
-            '                sub_0000000140BB4BD0()->Free(pData);',
+            '                sub_0000000140B3AC60()->Free(pData);',
             '            }',
             '        }',
             '    } tGuard;',
             '}'])
     return '\n'.join(head + [
         '    if (g_%s & 0x8000000000000000ull)' % C, '        return;',
-        '    void* pMemory = g_%s;' % P, '    sub_0000000140BB4BD0()->Free(pMemory);', '}'])
+        '    void* pMemory = g_%s;' % P, '    sub_0000000140B3AC60()->Free(pMemory);', '}'])
 
 
 if __name__ == '__main__':

@@ -1,0 +1,58 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140F37260",
+ "target": "sub_0000000140F37260",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sub_0000000140F35AF0"
+ ],
+ "functions_verified": [
+  "0x0000000140F37260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x57",
+   "callee": "0x000000014077DE40",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "ce222d5ca19795df11b9acbb2352533b48e6712325292e340cd823ec11fb1684",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-21 22:55:50",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 02:25:53",
+   "released": "2026-12-20 02:32:37",
+   "reason": "needs a dropped-args entry: arg 0 of 0x14077DE40 is left unset by the caller",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Object_140F37260::Object_140F37260+0x5a: sub_000000014077DE40 is marked 0x14077de40 but the original uses 0xcc44b511"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-21 23:19:27",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T10:17:34Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

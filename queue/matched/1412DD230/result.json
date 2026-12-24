@@ -1,0 +1,25 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DD230",
+ "target": "sub_00000001412DD230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1412DD230::~String_1412DD230, Entry_1412DD230::~Entry_1412DD230, ??_GEntry_1412DD230@@QEAAPEAXI@Z, Deque_1412DD230::PopBack"
+ ],
+ "functions_verified": [
+  "0x00000001412DD230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "4f2a57b62a533447fa8898afb30525ca273f05377d117e38521e822ee0e0c7df",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-19 21:30:06",
+ "contributor": "claude-cloud7",
+ "chat": "2r-l7c7",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-19 22:09:40"
+}

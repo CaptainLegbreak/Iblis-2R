@@ -1,0 +1,6 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-19 02:02:49
+
+# DrainRunStamina full source
+Positive identity from source-controlled Player movement and full supportedunpaired42DCA0 +primaryPlrModes694. Ordinary stat/char/item/inventory/room dependencies all independently known. Current drops old globalcheat bypass/assert (neither present in native), retains modern signature-validated inventory lookup with actual source-known torso key1418A6950, entry+18→holder+18 payload; opaque285100 has all3physical inputs. Actual Add2544F0 threeformals and Set254410 fourthushort definition retained; no ignoredslot omission or helperbody/clobber modelling. No protected/network code.
+FIRST BODY exactly420/native420, only SIX operand bytes in town predicate: native loads LevelId toEDX and subtracts/testsEDX; source usesECX. Allother operational bytes, frame/saves, division/truncation/stat behavior match. Four bounded probes total: flat town switch; exact Dungeon1142→DrlgRoom525→Drlg1037 getter boundaries; actual enum LevelId field; labelled member Level::IsTown predicate. All produce same six differences (same body), stop grammar when diversity flat. Final faithful split-town420 source restored. No qualifiers/barriers/fakeuses/padding/flags/extra accesses. No exact.

@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-q7hd",
+  "contributor": "claude-cloud",
+  "claimed": "2026-12-20 02:39:29",
+  "released": "2026-12-20 02:49:45",
+  "reason": "loop induction variables (delta form); body matches in best.cpp",
+  "compiles": 16,
+  "distance": 1001,
+  "last_problem": "sub_000000014059FE30: ours is 169 bytes, the original is 187",
+  "best": true
+ },
+ {
+  "chat": "2r-5d28",
+  "contributor": "claude",
+  "claimed": "2026-12-22 19:47:07Z",
+  "released": "2026-12-23 00:19:21Z",
+  "reason": "one no-code use of the source short: original keeps both pFirst+0x10 and pFirst-pDest, ours folds the second; candidate equal except cmp [rdi],0; je",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_000000014059FE30: ours is 192 bytes, the original is 187"
+ }
+]

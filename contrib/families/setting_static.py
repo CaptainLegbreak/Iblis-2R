@@ -1,10 +1,10 @@
-"""Setting singletons: a function-local static Setting built by the shared Setting constructor (0x1400A3CB0) from a
-name and an on-change callable (passed by value, so the constructor destroys it), destroyed at exit (0x1400A3DB0).
+"""Setting singletons: a function-local static Setting built by the shared Setting constructor (0x1400933B0) from a
+name and an on-change callable (passed by value, so the constructor destroys it), destroyed at exit (0x1400934B0).
 After the guard, every call stores a flag word at +0x30, sets two optional ints (+0x34 min, +0x3C max) and assigns
-a range validator callable ({lo, hi} captured) at +0xC8 through Function::operator= (0x1407D6AF0); returns it.
+a range validator callable ({lo, hi} captured) at +0xC8 through Function::operator= (0x1407659D0); returns it.
 
     push rbx; sub rsp,50h; <TLS guard>; jle; <_Init_thread_header>; lea rax,onchange; mov rcx,rbx; lea r8,[rsp+20h];
-    mov [rsp+20h],rax; lea rdx,"Name"; call 1400A3CB0; lea rcx,dtor; call atexit; <_Init_thread_footer>;
+    mov [rsp+20h],rax; lea rdx,"Name"; call 1400933B0; lea rcx,dtor; call atexit; <_Init_thread_footer>;
     s+30h = flag; s+34h = lo (optional); s+3Ch = hi (optional); s+0C8h = Function(validator, {lo, hi}); return s
                                                                                                    (279 to 284 bytes)
 Two shorter forms share the object: nothing after the guard (140 bytes), or only the flag word stored (135 bytes).
@@ -17,8 +17,8 @@ import re, struct, sys
 from familylib import image, functions, taken, short, full, BASE
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
-CTOR, DTOR, ASSIGN, FREE, MOVE = 0x1400A3CB0, 0x1400A3DB0, 0x1407D6AF0, 0x14005F1C0, 0x1400781C0
-ATEXIT, HEADER, FOOTER = 0x14156E12C, 0x14156E2CC, 0x14156E26C
+CTOR, DTOR, ASSIGN, FREE, MOVE = 0x1400933B0, 0x1400934B0, 0x1407659D0, 0x14005EF70, 0x14006E5A0
+ATEXIT, HEADER, FOOTER = 0x1414DFAEC, 0x1414DFC8C, 0x1414DFC2C
 md = Cs(CS_ARCH_X86, CS_MODE_64)
 
 # the instruction sequence, with rip targets, branch targets and the five values abstracted away
@@ -74,7 +74,7 @@ def parse(img, va, ln):
         return None
     s = target(ins[3])
     onchange, name, dtor = target(ins[13]), target(ins[17]), target(ins[19])
-    # the exit-time destructor: lea rcx, s; jmp 1400A3DB0
+    # the exit-time destructor: lea rcx, s; jmp 1400934B0
     d = img.read(dtor - BASE, 12)
     if d[:3] != b'\x48\x8d\x0d' or d[7] != 0xe9:
         return None
@@ -226,17 +226,17 @@ def code_decl(va):
 def apply_struct(V):
     return [
         'inline void* operator new(unsigned long long, void* pPlace) { return pPlace; }', '',
-        '// A second callable kind, move-constructed in place (0x1400781C0) when assigned.',
+        '// A second callable kind, move-constructed in place (0x14006E5A0) when assigned.',
         'struct Callable2_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};',
         'struct Function2_%s' % V, '{', '    unsigned long long nWord;', '    unsigned long long nCapture;',
         '    unsigned long long n10, n18, n20;',
         '    Function2_%s(const void* pVtbl, unsigned long long nCaptured)' % V,
         '    {', '        nCapture = nCaptured;', '        nWord = (unsigned long long)pVtbl;', '    }',
-        '    Function2_%s(Function2_%s&& tOther);   // 0x00000001400781C0' % (V, V),
+        '    Function2_%s(Function2_%s&& tOther);   // 0x000000014006E5A0' % (V, V),
         '    ~Function2_%s()' % V, '    {',
         '        Callable2_%s* pTarget = (nWord & 1) ? (Callable2_%s*)(nWord & ~1ull) : (Callable2_%s*)this;' % (V, V, V),
         '        if (pTarget)', '        {', '            pTarget->Destroy(false);',
-        '            sub_000000014005F1C0((Tagged14005F1C0*)this);', '        }', '    }',
+        '            sub_000000014005EF70((Tagged14005F1C0*)this);', '        }', '    }',
         '    Function2_%s& operator=(Function2_%s&& tOther)' % (V, V), '    {', '        this->~Function2_%s();' % V,
         '        new (this) Function2_%s((Function2_%s&&)tOther);' % (V, V), '        return *this;', '    }',
         '};', '']
@@ -314,7 +314,7 @@ def gen(va, p):
          % (p['name'], p['lo'], p['hi']) if p['form'] in ('full', 'handlers') else '// The "%s" setting, built on first use.' % p['name']),
         'struct Callable_%s' % V, '{', '    virtual void Destroy(bool bFree) = 0;', '};', '',
         'union Tagged14005F1C0', '{', '    unsigned char bHeap : 1;', '    unsigned long long nValue;', '};',
-        'void sub_000000014005F1C0(Tagged14005F1C0* pTagged);   // 0x000000014005F1C0', '',
+        'void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70', '',
         '// A small-buffer callable: word 0 is the vtable of an inline target, or a heap pointer tagged with bit 0.',
         'struct Function_%s' % V, '{',
         '    unsigned long long nWord;', '    unsigned long long nCapture;',
@@ -325,11 +325,11 @@ def gen(va, p):
         '    Function_%s(Function_%s&& tOther)' % (V, V),
         '    {', '        nWord = tOther.nWord;', '        nCapture = tOther.nCapture;', '        tOther.nWord = 0;',
         '    }',
-        '    Function_%s& operator=(Function_%s&& tOther);   // 0x00000001407D6AF0' % (V, V),
+        '    Function_%s& operator=(Function_%s&& tOther);   // 0x00000001407659D0' % (V, V),
         '    ~Function_%s()' % V, '    {',
         '        Callable_%s* pTarget = (nWord & 1) ? (Callable_%s*)(nWord & ~1ull) : (Callable_%s*)this;' % (V, V, V),
         '        if (pTarget)', '        {', '            pTarget->Destroy(false);',
-        '            sub_000000014005F1C0((Tagged14005F1C0*)this);', '        }', '    }', '};', '',
+        '            sub_000000014005EF70((Tagged14005F1C0*)this);', '        }', '    }', '};', '',
         ] + (apply_struct(V) if p.get('apply') else []) + [
         'struct OptionalInt_%s' % V, '{', '    int nValue;', '    bool bHasValue;',
         '    OptionalInt_%s& operator=(int n)' % V, '    {', '        if (bHasValue)', '            nValue = n;',
@@ -337,8 +337,8 @@ def gen(va, p):
         '        return *this;', '    }', '};', '',
         'struct Range_%s' % V, '{', '    int nMin;', '    int nMax;', '};', '',
         'struct Setting_%s' % V, '{',
-        '    Setting_%s(const char* szName, Function_%s tOnChange);   // 0x00000001400A3CB0' % (V, V),
-        '    ~Setting_%s();   // 0x00000001400A3DB0' % V,
+        '    Setting_%s(const char* szName, Function_%s tOnChange);   // 0x00000001400933B0' % (V, V),
+        '    ~Setting_%s();   // 0x00000001400934B0' % V,
         '    char pad00[0x30];', '    int nFlags;                       // +0x30',
         '    OptionalInt_%s tMin;              // +0x34' % V, '    OptionalInt_%s tMax;              // +0x3C' % V,
         '    char pad44[0xC8 - 0x44];', '    Function_%s tValidator;           // +0xC8' % V] +

@@ -1,0 +1,37 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C1DB90",
+ "target": "sub_0000000140C1DB90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Message_140C1DB90::set_n18, Message_140C1DB90::set_n20, Message_140C1DB90::set_n24, Message_140C1DB90::set_b28, Message_140C1DB90::set_b29, Message_140C1DB90::set_b2A"
+ ],
+ "functions_verified": [
+  "0x0000000140C1DB90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "5a2b623ddb41d5e6d3bbaded76fa41652d6b115dee236e3c6298b76a07fd8deb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 15:42:50",
+ "contributor": "claude",
+ "chat": "2r-m2fd",
+ "attempts": 2,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:49:45",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:36:31Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
+}

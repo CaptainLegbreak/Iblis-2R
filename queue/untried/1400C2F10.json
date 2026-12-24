@@ -1,8 +1,0 @@
-[
- {
-  "chat": "2r-l34k",
-  "contributor": "claude",
-  "time": "2026-12-24 02:42:16Z",
-  "reason": "packet handler with 24 calls; no time left in this batch"
- }
-]

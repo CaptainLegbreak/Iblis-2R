@@ -1,0 +1,29 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014109ABB0",
+ "target": "Owner_14109ABB0::sub_000000014109ABB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_14007A040::String_14007A040, String_14007A040::String_14007A040, String_14007A040::~String_14007A040, Value_1411ECD80::Value_1411ECD80, Value_1411ECD80::~Value_1411ECD80, Map_1411ECD80::Map_1411ECD80, Map_1411ECD80::~Map_1411ECD80, Map_1411ECD80::Reserve, Map_1411ECD80::Set, Service_14109ABB0::Service_14109ABB0, Service_14109ABB0::~Service_14109ABB0, FunctionImplBase::FunctionImplBase, Slot_14109ABB0::Get, BoundArgs_14109ABB0::BoundArgs_14109ABB0, Bound_14109ABB0::Bound_14109ABB0, Bound_14109ABB0::Bound_14109ABB0, Holder_14109ABB0::Holder_14109ABB0, Function_14109ABB0::~Function_14109ABB0, Function_14109ABB0::Get, Function_14109ABB0::Reset, Register1_14109ABB0, Register2_14109ABB0, ?0$00, $00::?$Impl_14109ABB0::?$Impl_14109ABB0"
+ ],
+ "functions_verified": [
+  "0x000000014109ABB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "050d84ffef16551b3f7c0b51a2151dee7a4604cf628109fa8e8aee6a859a8e61",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-23 05:01:32",
+ "contributor": "claude",
+ "chat": "2r-l18v",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-23 05:28:03"
+}

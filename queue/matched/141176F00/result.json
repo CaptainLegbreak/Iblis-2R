@@ -1,0 +1,56 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141176F00",
+ "target": "sub_0000000141176F00",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000141176F00"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [],
+ "imports": {},
+ "source_sha256": "202cd774afd7d286e9179c320793d8bc19f4104c9925970797ce426e56e38acb",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-16 14:32:22",
+ "contributor": "claude",
+ "chat": "2r-m2s1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-ri6x",
+   "contributor": "claude",
+   "claimed": "2026-12-13 01:36:11",
+   "released": "2026-12-13 01:41:14",
+   "reason": "register flow: the original keeps the output pointer in rdx until the call and selects the field in rax; with a bool flag the flow matches but the test becomes cmp, with a bit test it hoists the move",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "Strc_141176F00::Get+0x1e: g_0000000141D20BB0 is marked 0x141d20bb0 but the original uses 0x181aaff62"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 23:21:45",
+ "reworks": [
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T05:39:52Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-23T21:33:37Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

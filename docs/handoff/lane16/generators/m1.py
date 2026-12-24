@@ -12,7 +12,7 @@ extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nM
 #pragma intrinsic(_BitScanForward)
 
 // The number of characters before the null, sixteen at a time.
-@F@ int StringLength_1407E3510(const char* pText)
+@F@ int StringLength_1407723F0(const char* pText)
 {
 @N@    const __m128i* pBlock = (const __m128i*)((unsigned long long)pText & ~15ull);
     unsigned int nShift = (unsigned int)(unsigned long long)pText & 15;
@@ -35,76 +35,76 @@ extern "C" unsigned char _BitScanForward(unsigned long* pIndex, unsigned long nM
 }
 '''
 SRC='''
-struct Shared_0000000140614050;
-struct SharedRef_0000000140614050
+struct Shared_00000001405A5060;
+struct SharedRef_00000001405A5060
 {
-    Shared_0000000140614050* pShared;       // 0x00
+    Shared_00000001405A5060* pShared;       // 0x00
 };
-struct StringView_1407E3410
+struct StringView_1407722F0
 {
     const char* pData;                      // 0x00
     int nLength;                            // 0x08
 };
-StringView_1407E3410 sub_00000001407E3410(int nType);   // 0x00000001407E3410
+StringView_1407722F0 sub_00000001407722F0(int nType);   // 0x00000001407722F0
 
 // What is known of a kind of parameter.
 struct D2KindTxtStrc
 {
-    int nType;                              // 0x00: the number that 0x00000001407E3410 names
+    int nType;                              // 0x00: the number that 0x00000001407722F0 names
     int nKind;                              // 0x04
     int nBase;                              // 0x08: 0 or -1 for none
     int nFlags;                             // 0x0C: bit 0 says that it's a sampler
     const char* szShort;                    // 0x10
 };
-extern const D2KindTxtStrc g_000000014165AE20[];   // 0x000000014165AE20
+extern const D2KindTxtStrc g_0000000141579080[];   // 0x0000000141579080
 
 // A counted text.
-struct Ref_1407E32A0
+struct Ref_140772180
 {
-    Shared_0000000140614050* p;             // 0x00
+    Shared_00000001405A5060* p;             // 0x00
 
-    void sub_00000001407E5090(const char* szPath, unsigned int nLength);   // 0x00000001407E5090
+    void sub_0000000140773F70(const char* szPath, unsigned int nLength);   // 0x0000000140773F70
     __forceinline void Append(const char* szPath) { @A1@ }
-    __forceinline void Append(const StringView_1407E3410& t) { @A2@ }
-    Ref_1407E32A0(const Ref_1407E32A0& t);
-    ~Ref_1407E32A0();
+    __forceinline void Append(const StringView_1407722F0& t) { @A2@ }
+    Ref_140772180(const Ref_140772180& t);
+    ~Ref_140772180();
 };
-struct Text_1407E32A0
+struct Text_140772180
 {
-    Shared_0000000140614050* p;             // 0x00
+    Shared_00000001405A5060* p;             // 0x00
 
-    Ref_1407E32A0 sub_00000001407E32A0() const;   // 0x00000001407E32A0
+    Ref_140772180 sub_0000000140772180() const;   // 0x0000000140772180
 };
-struct Param_1407E3510
+struct Param_1407723F0
 {
     void* p00;                              // 0x00
     int nKind;                              // 0x08: 0 for none
     int n0C;                                // 0x0C
     void* p10;                              // 0x10
 };
-struct Shader_1407E3510
+struct Shader_1407723F0
 {
-    Text_1407E32A0 tName;                   // 0x00
+    Text_140772180 tName;                   // 0x00
     int n08;                                // 0x08
     int nFlags;                             // 0x0C
     void* p10;                              // 0x10
-    Param_1407E3510* pParams;               // 0x18
+    Param_1407723F0* pParams;               // 0x18
     unsigned int nParams;                   // 0x20
 
-    Ref_1407E32A0 sub_00000001407E3510() const;
+    Ref_140772180 sub_00000001407723F0() const;
 };
 
 // The name of a shader with its parameters and the contexts that it uses.
-// 0x00000001407E3510
-Ref_1407E32A0 Shader_1407E3510::sub_00000001407E3510() const
+// 0x00000001407723F0
+Ref_140772180 Shader_1407723F0::sub_00000001407723F0() const
 {
-    Ref_1407E32A0 tWhole = tName.sub_00000001407E32A0();
+    Ref_140772180 tWhole = tName.sub_0000000140772180();
 @LOOP@
     {
         if (p->nKind != 0)
         {
             tWhole.Append("_");
-            const D2KindTxtStrc@K@ g_000000014165AE20[p->nKind];
+            const D2KindTxtStrc@K@ g_0000000141579080[p->nKind];
             if (@C@)
             {
                 @S1@
@@ -130,14 +130,14 @@ Ref_1407E32A0 Shader_1407E3510::sub_00000001407E3510() const
 '''
 def gen():
     for f,n,a1,k,c,s1,s2,l in itertools.product(('static inline','__forceinline'),('','    if (!pText)\n        return 0;\n'),
-      ('sub_00000001407E5090(szPath, StringLength_1407E3510(szPath));',),
+      ('sub_0000000140773F70(szPath, StringLength_1407723F0(szPath));',),
       ('& t =','* t = &'),('T.nBase != 0 && T.nBase != -1','(unsigned int)(T.nBase + 1) > 1'),
       ('const char* szShort = T.szShort;\n                if (szShort && *szShort)\n                    tWhole.Append(szShort);','if (T.szShort && *T.szShort)\n                    tWhole.Append(T.szShort);'),
-      ('const StringView_1407E3410 v = sub_00000001407E3410(T.nType);\n                if (v.pData && *v.pData && v.nLength)\n                    tWhole.sub_00000001407E5090(v.pData, v.nLength);',
-       'const StringView_1407E3410& v = sub_00000001407E3410(T.nType);\n                if (v.pData && *v.pData && v.nLength)\n                    tWhole.sub_00000001407E5090(v.pData, v.nLength);',
-       'tWhole.Append(sub_00000001407E3410(T.nType));'),
-      ('    const Param_1407E3510* pEnd = pParams + nParams;\n    for (const Param_1407E3510* p = pParams; p != pEnd; ++p)','    const Param_1407E3510* p = pParams;\n    for (const Param_1407E3510* pEnd = p + nParams; p != pEnd; ++p)')):
+      ('const StringView_1407722F0 v = sub_00000001407722F0(T.nType);\n                if (v.pData && *v.pData && v.nLength)\n                    tWhole.sub_0000000140773F70(v.pData, v.nLength);',
+       'const StringView_1407722F0& v = sub_00000001407722F0(T.nType);\n                if (v.pData && *v.pData && v.nLength)\n                    tWhole.sub_0000000140773F70(v.pData, v.nLength);',
+       'tWhole.Append(sub_00000001407722F0(T.nType));'),
+      ('    const Param_1407723F0* pEnd = pParams + nParams;\n    for (const Param_1407723F0* p = pParams; p != pEnd; ++p)','    const Param_1407723F0* p = pParams;\n    for (const Param_1407723F0* pEnd = p + nParams; p != pEnd; ++p)')):
         t='t.' if k[0]=='&' else 't->'
-        s=SL.replace('@F@',f).replace('@N@',n)+SRC.replace('@A1@',a1).replace('@A2@','if (t.pData && *t.pData && t.nLength)\n            sub_00000001407E5090(t.pData, t.nLength);').replace('@K@',k).replace('@C@',c).replace('@S1@',s1).replace('@S2@',s2).replace('@R@',t).replace('@LOOP@',l).replace('T.',t)
+        s=SL.replace('@F@',f).replace('@N@',n)+SRC.replace('@A1@',a1).replace('@A2@','if (t.pData && *t.pData && t.nLength)\n            sub_0000000140773F70(t.pData, t.nLength);').replace('@K@',k).replace('@C@',c).replace('@S1@',s1).replace('@S2@',s2).replace('@R@',t).replace('@LOOP@',l).replace('T.',t)
         s=s.replace('= &g_','= &g_').replace('= & g_','= &g_')
         yield '|'.join(str(x)[:18].replace('\n',' ') for x in (f,n,k,c,s1,s2,l)),s

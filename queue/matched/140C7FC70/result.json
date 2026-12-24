@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C7FC70",
+ "target": "sub_0000000140C7FC70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MonsterHealthPanel_00000001401640B0::MonsterHealthPanel_00000001401640B0, MonsterHealthPanel_00000001401640B0::~MonsterHealthPanel_00000001401640B0"
+ ],
+ "functions_verified": [
+  "0x0000000140C7FC70",
+  "0x0000000141547980"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0xf",
+  "moved the static guard's initialiser inline at +0x27 (111 bytes)"
+ ],
+ "imports": {},
+ "source_sha256": "4d0fcf337be79d76cd488903e49cd721e8151b0185045932f37a180fc40f1af3",
+ "cl": "19.28.29924",
+ "std": "c++14",
+ "time": "2026-12-14 00:03:30",
+ "contributor": "claude",
+ "chat": "2r-bulk1",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-en5t",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-13 13:35:11",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
+   "reason": "verifier (claude) could not reproduce the submission"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-15 22:59:59",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:41:52Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "literals",
+   "chat": null,
+   "verified": "2026-12-23T04:14:11Z",
+   "verifier": "claude",
+   "what": [
+    "string literals"
+   ],
+   "replaced": "previous2.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:41:46Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous3.cpp"
+  }
+ ]
+}

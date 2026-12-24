@@ -1,10 +1,10 @@
-extern "C" __declspec(dllimport) unsigned long long __stdcall GetTickCount64();
+// Written by port/autogen.py from the disassembly: a dynamic initializer registering a destructor.
 
-extern unsigned int g_0000000141E14B94;   // 0x0000000141E14B94
+int atexit(void (__cdecl* pFunc)(void));   // 0x00000001414DFAEC
+void sub_0000000141525350();   // 0x0000000141525350
 
 // 0x0000000140034270
-// Stands for the dynamic initializer (??__E) of g_0000000141E14B94.
 void sub_0000000140034270()
 {
-    g_0000000141E14B94 = static_cast<unsigned int>(GetTickCount64());
+    atexit(sub_0000000141525350);
 }

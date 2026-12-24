@@ -1,58 +1,70 @@
-extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
-extern "C" char _InterlockedCompareExchange8(char volatile* pDestination, char nExchange, char nComparand);
-#pragma intrinsic(_InterlockedExchangeAdd)
-#pragma intrinsic(_InterlockedCompareExchange8)
-
-struct Resource_140642980
+struct IAllocator_415AEB00
 {
-    char unk0x00[0xC4];
-    long volatile nRefCount;                // 0xC4
-    char volatile bStarted;                 // 0xC8
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Free(void* pMemory);
 };
 
-void sub_0000000140642980(Resource_140642980* pThis);   // 0x0000000140642980
-void Release(Resource_140642980* pShared);   // 0x0000000140642DF0
-// iblis: differs its body reads the shared object from rcx (mov r14, rcx), so it takes it as a parameter; the other units only forward to it with no arguments
-struct Ref_000000014063F490
+IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
+
+struct Array_14063F490
 {
-    Ref_000000014063F490(Resource_140642980* p) : pShared(p)
+    void* pData;                            // 0x00
+    unsigned long long nCount;              // 0x08
+    long long nCapacity;                    // 0x10, negative: storage not owned
+
+    ~Array_14063F490()
     {
-        if (pShared)
-            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
+        if (nCapacity >= 0)
+        {
+            void* pMemory = pData;
+            sub_0000000140B3AC60()->Free(pMemory);
+        }
     }
-    Ref_000000014063F490(const Ref_000000014063F490& other) : pShared(other.pShared)
-    {
-        if (pShared)
-            _InterlockedExchangeAdd(&pShared->nRefCount, 1);
-    }
-    ~Ref_000000014063F490()
-    {
-        if (pShared)
-            Release(pShared);
-    }
-    Resource_140642980* pShared;
 };
 
-struct Owner_000000014063F490
+struct Member_14063F490;
+void sub_0000000140483EF0(Member_14063F490* pThis);   // 0x0000000140483EF0
+// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+
+struct Member_14063F490
 {
-    void* pVtbl;
-    Resource_140642980* pShared;                   // 0x08
+    char aData[0x208 - 0x88];
+
+    ~Member_14063F490() { sub_0000000140483EF0(this); }
 };
 
-static inline bool StartOnce_000000014063F490(Ref_000000014063F490 tRef)
+struct Optional_14063F490
 {
-    if (_InterlockedCompareExchange8(&tRef.pShared->bStarted, 1, 0) == 0)
+    union
     {
-        sub_0000000140642980(tRef.pShared);
-        return true;
-    }
-    return false;
-}
+        Array_14063F490 tValue;             // 0x00
+        char aStorage[0x50];
+    };
+    bool bHasValue;                         // 0x50
 
-// Starts the owner's shared job the first time it is asked; returns whether this call started it.
+    ~Optional_14063F490()
+    {
+        if (bHasValue)
+            tValue.~Array_14063F490();
+        bHasValue = false;
+    }
+};
+
+struct Element_14063F490
+{
+    Array_14063F490 tArray;                 // 0x00
+    char pad18[0x28 - 0x18];
+    Optional_14063F490 tOptional;           // 0x28
+    char pad80[0x88 - 0x80];
+    Member_14063F490 tMember;               // 0x88
+};
+
 // 0x000000014063F490
-bool sub_000000014063F490(Owner_000000014063F490* pOwner)
+void sub_000000014063F490(Element_14063F490* pFirst, Element_14063F490* pLast)
 {
-    Ref_000000014063F490 tRef(pOwner->pShared);
-    return StartOnce_000000014063F490(tRef);
+    for (; pFirst != pLast; ++pFirst)
+        pFirst->~Element_14063F490();
 }

@@ -1,0 +1,72 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140776500",
+ "target": "sub_0000000140776500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, ReleaseShared, std::H$03::?$_Atomic_integral::operator--, SharedText::GetText, ClassArray::ClassArray, RegisteredClass::RegisteredClass, RegisteredClass::~RegisteredClass, ClassNode::GetInfo, ClassMap::FindNode, Object_140778060::~Object_140778060, RegisterClass, BeginTracking, AllocateMemory, Table_140776500::Table_140776500, Pair_140776500::Pair_140776500, SharedRef_00000001405A5060::SharedRef_00000001405A5060, SharedRef_00000001405A5060::SharedRef_00000001405A5060, SharedRef_00000001405A5060::~SharedRef_00000001405A5060, Name_140776500::Name_140776500, Name_140776500::~Name_140776500, Counted_140776500::Counted_140776500, BlobCacheBase::BlobCacheBase, BlobCacheBase::~BlobCacheBase, BlobCache::BlobCache, RegisterBlobCache, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140776500"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x37f",
+   "callee": "0x0000000140776AA0",
+   "name": "",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "imports": {},
+ "source_sha256": "1266c40597f8969a559f24087d1939bb3bf5d1f50cb4c8841d4432460c2c5dd6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "time": "2026-12-22 12:32:13",
+ "contributor": "claude",
+ "chat": "2r-qssz",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m15k",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:41:50Z",
+   "released": "2026-12-22 09:53:01Z",
+   "reason": "EQUAL in match.py; only waits for the review of a dropped argument: argument 0 of 0x140776AA0 (one call site, 0x1407E799F, sets rdx and never rcx; its verified source says the parameter is never read). Submit this best source unchanged once build/ltcg_dropped_args.json has the entry",
+   "compiles": 91,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): operator new, ReleaseShared, std::H$03::?$_Atomic_integral::operator--, SharedText::GetText, ClassArray::ClassArray, RegisteredClass::RegisteredClass, RegisteredClass::~RegisteredClass, ClassNode::GetInfo, ClassMap::FindNode, Object_1407E91",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-22 12:55:33",
+ "reworks": [
+  {
+   "contributor": "signatures",
+   "chat": null,
+   "verified": "2026-12-23T00:22:07Z",
+   "verifier": "claude",
+   "what": [
+    "callees' signatures"
+   ],
+   "replaced": "previous1.cpp"
+  },
+  {
+   "contributor": "onetype",
+   "chat": null,
+   "verified": "2026-12-23T06:06:33Z",
+   "verifier": "claude",
+   "what": [
+    "one declaration per variable"
+   ],
+   "replaced": "previous2.cpp"
+  }
+ ]
+}

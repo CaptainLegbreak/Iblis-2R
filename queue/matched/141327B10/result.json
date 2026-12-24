@@ -1,29 +1,28 @@
 {
  "status": "MATCHED",
  "va": "0x0000000141327B10",
- "target": "sub_0000000141327B10",
+ "target": "Object_141327B10::Start",
  "problems": [
-  "bodies not compared (no marker and not used by the target): operator new, IosBase::IosBase, IosBase::Init, InStream::InStream, InStream::~InStream, StringInStream::StringInStream, StringInStream::~StringInStream, ??_GStringInStream@@QEAAPEAXI@Z, Peek, Get"
+  "bodies not compared (no marker and not used by the target): operator new, Slot_14007FF80::Get, AllocPayload_14007FF80, Payload_1412F4B00::Storage::Storage, Payload_1412F4B00::Storage::~Storage, Payload_1412F4B00::Storage::Release, Payload_1412F4B00::~Payload_1412F4B00, Payload_1412F4B00::Swap, Payload_1412F4B00::Get, Payload_1412F4B00::Clear, Payload_1412F4B00::operator=, CallableBase_141327B10::CallableBase_141327B10, Handler_141327B10::Handler_141327B10, Handler_141327B10::Handler_141327B10, Handler_141327B10::~Handler_141327B10, UFn30_141327B10::?$Callable_141327B10::?$Callable_141327B10, UFn58_141327B10::?$Callable_141327B10::?$Callable_141327B10, UHandler_141327B10::?$Callable_141327B10::?$Callable_141327B10, UFnD0_141327B10::?$Callable_141327B10::?$Callable_141327B10, UFnF8_141327B10::?$Callable_141327B10::?$Callable_141327B10, ?0UFn30_141327B10, ?0UFn58_141327B10, ?4UHandler_141327B10, ?0UHandler_141327B10, ?4UFnD0_141327B10, ?0UFnD0_141327B10, ?4UFnF8_141327B10, ?0UFnF8_141327B10"
  ],
  "functions_verified": [
   "0x0000000141327B10"
  ],
  "restored": [],
  "ltcg": [],
- "ltcg_unreviewed": [],
  "pgo": [],
  "homeslot": [],
  "imports": {},
- "source_sha256": "efde4417543a7a60c0ca234dba5efade0996b69426791904d24e53015e409193",
+ "source_sha256": "88186dc53ab43353320f41013985f548949bf753e9164e63d5c9f84459029dee",
  "cl": "19.28.29924",
  "build": "unit",
  "std": "c++14",
  "opt": null,
- "time": "2026-12-23 00:10:06",
+ "time": "2026-12-22 08:19:33",
  "contributor": "claude-lane12",
  "chat": "2r-l12x",
- "attempts": 2,
+ "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-23 00:11:39"
+ "verified": "2026-12-22 10:01:39"
 }

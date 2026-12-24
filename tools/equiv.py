@@ -26,7 +26,7 @@ from common import *
 import match
 
 FOLDER = os.path.join(Q, 'equivalent')
-NORETURN = {0x1415765C8, 0x14156E750}               # exit, __report_rangecheckfailure
+NORETURN = {0x1414E7F88, 0x1414E0110}               # exit, __report_rangecheckfailure
 SAVED = ('rbx', 'rbp', 'rsi', 'rdi', 'r12', 'r13', 'r14', 'r15')
 SAVED_X = tuple('xmm%d' % i for i in range(6, 16))
 GPR = ('rax', 'rcx', 'rdx', 'r8', 'r9', 'r10', 'r11', 'rsp') + SAVED
@@ -865,7 +865,7 @@ def compare_object(va, obj, fsym, defs, refs, text, img, mutate=None):
     MEMFN = {c.known.get(k): [64, 64, 64] for k in ('memcpy', 'memmove', 'memcmp') if c.known.get(k)}
     MEMFN[c.known.get('memset')] = [64, 32, 64]
     MEMFN[c.known.get('__security_check_cookie')] = [64]
-    MEMFN[0x1415765C8] = [32]
+    MEMFN[0x1414E7F88] = [32]
     gone = {int(k, 16): set(v['dropped']) for k, v in
             json.load(open(os.path.join(ROOT, 'build', 'ltcg_dropped_args.json')))['callees'].items()}
 

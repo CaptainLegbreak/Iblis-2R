@@ -1,56 +1,50 @@
 {
  "status": "MATCHED",
  "va": "0x00000001411EF040",
- "target": "sub_00000001411EF040",
- "problems": [],
+ "target": "Object_1411EEDD0::MergePartialFromCodedStream",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::io::CodedInputStream::ReadTagWithCutoff, google::protobuf::io::CodedInputStream::ExpectTag, google::protobuf::io::CodedInputStream::ExpectAtEnd, google::protobuf::io::CodedInputStream::Advance, google::protobuf::io::CodedInputStream::BufferSize, make_pair, make_pair, google::protobuf::internal::WireFormatLite::GetTagWireType, google::protobuf::internal::WireFormatLite::GetTagFieldNumber, google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField, Object_1411EEDD0::mutable_unknown_fields, Object_1411EEDD0::field1, forward, forward, ?0AEAI_N$0A, forward, ?0AEAIAEA_N$0A"
+ ],
  "functions_verified": [
   "0x00000001411EF040"
  ],
  "restored": [],
  "ltcg": [],
  "pgo": [],
+ "homeslot": [],
  "imports": {},
- "source_sha256": "65d13e8edf6b52ce68575058fe782798711b4053b743d4e409ab2a8747669d13",
+ "source_sha256": "8a7f2a9203f029d6294fc88cd41d4145066482da50e63364814839d0c82431d3",
  "cl": "19.28.29924",
  "std": "c++14",
- "time": "2026-12-13 16:11:46",
- "contributor": "claude-lane8",
- "chat": "2r-s87y",
+ "time": "2026-12-20 12:05:34",
+ "contributor": "claude",
+ "chat": "2r-bf20",
  "attempts": 1,
  "history": [
   {
-   "chat": null,
+   "chat": "2r-9zy1",
    "contributor": "claude",
-   "claimed": "",
-   "released": "2026-12-13 00:44:10",
+   "claimed": "2026-12-20 11:16:45",
+   "released": "2026-12-20 11:16:52",
+   "reason": "pbgen draft (protoc 2.6.1 MergePartialFromCodedStream) DIFF: Object_1411EEDD0::MergePartialFromCodedStream: ours is 344 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAl",
    "compiles": 1,
-   "distance": null,
-   "last_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):",
-   "reason": "verifier (claude) could not reproduce the submission"
+   "distance": 1019,
+   "last_problem": "Object_1411EEDD0::MergePartialFromCodedStream: ours is 344 bytes, the original is 363",
+   "best": true
   }
  ],
- "verifier": "claude",
- "verified": "2026-12-13 16:40:46",
+ "verifier": "legbreak",
+ "verified": "2026-12-20 12:22:16",
  "reworks": [
-  {
-   "contributor": "modernize",
-   "chat": null,
-   "verified": "2026-12-19T22:37:57Z",
-   "verifier": "claude",
-   "what": [
-    "real class: compiler-made deleting destructor (thunk vdtor)"
-   ],
-   "replaced": "previous1.cpp"
-  },
   {
    "contributor": "protogen",
    "chat": null,
-   "verified": "2026-12-22T12:59:46Z",
+   "verified": "2026-12-24T00:54:13Z",
    "verifier": "claude",
    "what": [
     "Blizzard's own generated source (Source/Proto)"
    ],
-   "replaced": "previous2.cpp"
+   "replaced": "previous1.cpp"
   }
  ]
 }
