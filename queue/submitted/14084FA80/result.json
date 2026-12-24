@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014084FA80",
+ "target": "Renderer_14084FA80::Render",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014084FA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "10fe2c0fdb2701177165a538d93b6c4394af4634d6fae13df3fbe21a6a4bd2f9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:28:29",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Renderer_14084FA80::Render: 4 byte(s) differ, first at +0x2c: ours 80 5f 02 00 48 8d 8b a0 / original a0 5f 02 00 48 8d 8b b0",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Renderer_14084FA80::Render: 4 byte(s) differ, first at +0x2c: ours 80 5f 02 00 48 8d 8b a0 / original a0 5f 02 00 48 8d 8b b0"
+  }
+ ]
+}

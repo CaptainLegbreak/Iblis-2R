@@ -11,7 +11,7 @@ struct D2Object1408E3440Strc
 {
     void* p0;                           // 0x00
     unsigned char b8;                   // 0x08
-    char pad0x09[0x10 - 0x09];
+    char pad0x09[0x10 - 0x9];
     short n10;                          // 0x10
     void* p18;                          // 0x18
     D2Pair1408E3440Strc tPair;          // 0x20
@@ -23,7 +23,7 @@ struct Tail_1408E3390
 {
     void* p0;                           // 0x00
     unsigned char b8;                   // 0x08
-    char pad09[0x10 - 0x09];
+    char pad09[0x10 - 0x9];
     short n10;                          // 0x10
     void* p18;                          // 0x18
     int n20;                            // 0x20
@@ -164,15 +164,15 @@ struct ViewSlot_14084FA80
 struct Object_140929C20;
 struct Owner_140816800
 {
-    char pad00000[0x6800];
-    ViewSlot_14084FA80 aSlots[2];           // 0x6800
-    char pad06B00[0x6BD4 - 0x6B00];
-    unsigned int nSlot;                     // 0x6BD4
-    char pad06BD8[0x14AC0 - 0x6BD8];
-    unsigned char aScene[0x14CD0 - 0x14AC0];   // 0x14AC0
-    Object_140929C20* pPasses;              // 0x14CD0
-    char pad14CD8[0x25FB0 - 0x14CD8];
-    unsigned char aCamera[1];               // 0x25FB0
+    char pad00000[0x67F0];
+    ViewSlot_14084FA80 aSlots[2];           // 0x67F0
+    char pad06B00[0x6BC4 - 0x6AF0];
+    unsigned int nSlot;                     // 0x6BC4
+    char pad06BD8[0x14AB0 - 0x6BC8];
+    unsigned char aScene[0x14CC0 - 0x14AB0];   // 0x14AB0
+    Object_140929C20* pPasses;              // 0x14CC0
+    char pad14CD8[0x25FA0 - 0x14CC8];
+    unsigned char aCamera[1];               // 0x25FA0
 };
 // iblis: differs only the members this function touches are spelled out
 void sub_0000000140816800(Owner_140816800* pOwner, Context_140816800* pContext);   // 0x0000000140816800

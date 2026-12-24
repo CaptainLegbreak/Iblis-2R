@@ -55,13 +55,13 @@ struct SharedPtr_140804030
 
 struct Owner_140804030
 {
-    char unk0x00000[0x2DB8];
-    void* p2DB8;                            // 0x2DB8
-    char unk0x02DC0[0xEEC8 - 0x2DC0];
-    int nEEC8;                              // 0xEEC8
-    int nEECC;                              // 0xEECC
-    char unk0x0EED0[0x25F90 - 0xEED0];
-    SharedPtr_140804030 tValue;             // 0x25F90
+    char unk0x00000[0x2DA0];
+    void* p2DB8;                            // 0x2DA0
+    char unk0x02DC0[0xEEB8 - 0x2DA8];
+    int nEEC8;                              // 0xEEB8
+    int nEECC;                              // 0xEEBC
+    char unk0x0EED0[0x25F80 - 0xEEC0];
+    SharedPtr_140804030 tValue;             // 0x25F80
 };
 
 inline RefCountObj_140804030::RefCountObj_140804030(Owner_140804030* pOwner)

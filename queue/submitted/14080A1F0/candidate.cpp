@@ -29,12 +29,12 @@ struct Targets_14080A1F0
 
 struct Owner_14080A1F0
 {
-    char unk0x00000[0x2DB8];
-    Settings_14080A1F0* pSettings;          // 0x2DB8
-    char unk0x02DC0[0x6694 - 0x2DC0];
-    unsigned char nMode;                    // 0x6694
-    char unk0x06695[0x14250 - 0x6695];
-    Targets_14080A1F0 tTargets;             // 0x14250
+    char unk0x00000[0x2DA0];
+    Settings_14080A1F0* pSettings;          // 0x2DA0
+    char unk0x02DC0[0x667C - 0x2DA8];
+    unsigned char nMode;                    // 0x667C
+    char unk0x06695[0x14240 - 0x667D];
+    Targets_14080A1F0 tTargets;             // 0x14240
 };
 
 // Switches the mode; leaving mode 2 or 3 re-applies the settings to the three targets.

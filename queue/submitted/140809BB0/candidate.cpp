@@ -55,10 +55,10 @@ struct Cache_1409199F0
 
 struct Owner_140809BB0
 {
-    char unk00000[0x2DB8];
-    void* pContext;                         // 0x2DB8
-    char unk02DC0[0x15F08 - 0x2DC0];
-    Cache_1409199F0 tCache;                 // 0x15F08
+    char unk00000[0x2DA0];
+    void* pContext;                         // 0x2DA0
+    char unk02DC0[0x15EF8 - 0x2DA8];
+    Cache_1409199F0 tCache;                 // 0x15EF8
 
     Handle_140809BB0 sub_0000000140809BB0(const Desc_140809BB0& tDesc, const Source_140809BB0* pSource);
 };

@@ -89,12 +89,12 @@ struct Context_140816800
 
 struct Owner_140816800
 {
-    char unk0x00000[0x6674];
-    unsigned int nIndex;                    // 0x6674
-    char unk[0x1CE68 - 0x6678];
-    void* aFirst[5];                        // 0x1CE68
-    void* aSecond[5];                       // 0x1CE90
-    void* aThird[5];                        // 0x1CEB8
+    char unk0x00000[0x665C];
+    unsigned int nIndex;                    // 0x665C
+    char unk[0x1CE58 - 0x6660];
+    void* aFirst[5];                        // 0x1CE58
+    void* aSecond[5];                       // 0x1CE80
+    void* aThird[5];                        // 0x1CEA8
 };
 
 // Pushes the three values for the current index into the widget's control.

@@ -21,13 +21,13 @@ struct Link_1404B95E0
 
 struct Instance_14152C930
 {
-    char pad0[0x2DB8];
-    Link_1404B95E0* pLink;              // 0x2DB8
-    char pad2DC0[0x120B8 - 0x2DC0];
-    void* pHandle120B8;                 // 0x120B8
-    void* pHandle120C0;                 // 0x120C0
-    char pad120C8[0x15E60 - 0x120C8];
-    void* pHandle15E60;                 // 0x15E60
+    char pad0[0x2DA0];
+    Link_1404B95E0* pLink;              // 0x2DA0
+    char pad2DC0[0x120A8 - 0x2DA8];
+    void* pHandle120B8;                 // 0x120A8
+    void* pHandle120C0;                 // 0x120B0
+    char pad120C8[0x15E50 - 0x120B8];
+    void* pHandle15E60;                 // 0x15E50
 };
 
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880
