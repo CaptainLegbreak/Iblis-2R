@@ -38,9 +38,9 @@ struct D2MonUModTxt
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1468];
-    D2MonUModTxt* pMonUModTxt;              // 0x1468
-    unsigned long long nMonUModTxtRecordCount; // 0x1470
+    char unk0x0000[0x1448];
+    D2MonUModTxt* pMonUModTxt;              // 0x1448
+    unsigned long long nMonUModTxtRecordCount; // 0x1450
 };
 struct D2DataTablesSlotStrc
 {
@@ -49,10 +49,39 @@ struct D2DataTablesSlotStrc
 };
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    int aHeader[8];                         // 0x00
+    Style_140377340 tStyle;                 // 0x20
+    int aRest[3];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x58];
+    union
+    {
+        Block_140377340 tBlock;             // 0x58
+        struct { char unk0x58[0x18]; unsigned char nFlags; };   // 0x70
+    };
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 
 // The hash map from a modifier's id to what is added to its pick weight.
@@ -78,64 +107,33 @@ struct Map_1403D7030
 
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
-unsigned char sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const Map_1403D7030* pBonus);   // 0x00000001403D7030
-unsigned char sub_00000001403D7340(D2GameStrc* pGame, D2UnitStrc* pUnit, const bool* pUsed, const Map_1403D7030* pBonus, bool* pbForced);   // 0x00000001403D7340
+int sub_00000001403D7030(D2GameStrc* pGame, D2UnitStrc* pUnit, const Map_1403D7030* pBonus);   // 0x00000001403D7030
+int sub_00000001403D7340(D2GameStrc* pGame, D2UnitStrc* pUnit, const bool* pUsed, const Map_1403D7030* pBonus);   // 0x00000001403D7340
 extern "C" void* memset(void*, int, unsigned long long);
 #pragma intrinsic(memset)
 
-struct Block_140377340
-{
-    char aHeader[0x14];      // 0x00
-    Style_140377340 tStyle;  // 0x14
-    char aRest[0x3C - 0x1C]; // 0x1C (0x3C bytes in all)
-};
 
-struct Data_140377340
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
-    char pad0[0x30];
-    unsigned char nFlags;    // 0x30
-    char pad31[0x78 - 0x31];
-    Block_140377340 tBlock;  // 0x78
-};
-
-struct Unit_140377340
-{
-    int nType;               // 0x00
-    char pad4[0x10 - 4];
-    Data_140377340* pData;   // 0x10
-};
-
-struct Defaults_140377340
-{
-    char pad0[0x101];
-    unsigned char nThird;    // 0x101
-    char pad102[0x104 - 0x102];
-    unsigned char nFirst;    // 0x104
-    char pad105;
-    unsigned char nSecond;   // 0x106
-    char pad107;
-    int nValue;              // 0x108
-};
-
-// The style for a unit, with its body because the caller uses the registers it leaves alone: a type-1 unit whose data has
-// flag 4 set uses its own, everything else the defaults.
-// 0x0000000140377340
-static __declspec(noinline) Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnitArg)
-{
-    Defaults_140377340* pDefaults = (Defaults_140377340*)pGame;
-    Unit_140377340* pUnit = (Unit_140377340*)pUnitArg;
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
-    tStyle.nThird = pDefaults->nThird;
     tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
     tStyle.nValue = pDefaults->nValue;
-    if (pUnit && pUnit->nType == 1 && pUnit->pData && (pUnit->pData->nFlags & 4))
+    if (pUnit && pUnit->dwUnitType == 1)
     {
-        Block_140377340 tBlock = pUnit->pData->tBlock;
-        return tBlock.tStyle;
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
     }
     return tStyle;
 }
+
 
 __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
 {
@@ -211,7 +209,7 @@ __forceinline void MONSTERS_SetTypeFlag(D2UnitStrc* pUnit, unsigned short nFlag)
         pUnit->pMonsterData->wTypeFlags |= nFlag;
 }
 
-__forceinline void MONSTERS_AddUMod(D2UnitStrc* pUnit, unsigned char nUMod)
+__forceinline void MONSTERS_AddUMod(D2UnitStrc* pUnit, int nUMod)
 {
     if (pUnit->dwUnitType != 1 || !pUnit->pMonsterData)
         return;
@@ -244,7 +242,7 @@ void sub_00000001403D76D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int bChampion, i
 {
     if (!pGame)
         return;
-    if (sub_0000000140377340(pGame, pUnit).nFirst >= 3)
+    if (GetStyle(pGame, pUnit).nFirst >= 3)
         return;
     if (!pUnit || pUnit->dwUnitType != 1)
         return;
@@ -279,11 +277,10 @@ void sub_00000001403D76D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int bChampion, i
     unsigned char* pSlot = &pUMods[nUsed];
     for (; nCount; --nCount, ++pSlot)
     {
-        bool bForced = false;
-        const unsigned char nUMod = sub_00000001403D7340(pGame, pUnit, bUsed, &tBonus, &bForced);
+        const int nUMod = sub_00000001403D7340(pGame, pUnit, bUsed, &tBonus);
         if (!nUMod)
             return;
-        *pSlot = nUMod;
+        *pSlot = static_cast<unsigned char>(nUMod);
         bUsed[nUMod] = true;
     }
 }
