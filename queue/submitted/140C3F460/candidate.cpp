@@ -13,13 +13,13 @@ struct Node_0000000140C3F460
     unsigned long long nChildren;
 };
 
-int sub_00000001400B32C0(Node_0000000140C3F460* pNode); // 0x00000001400B32C0
+extern int g_0000000141C7D150;   // 0x0000000141C7D150
 void sub_0000000140C3F4C0(void* pArg0, bool nArg); // 0x0000000140C3F4C0
 
 // 0x0000000140C3F460
 void sub_0000000140C3F460(Node_0000000140C3F460* pThis)
 {
-    if (sub_00000001400B32C0(pThis) == 1)
+    if (g_0000000141C7D150 == 1)
         sub_0000000140C3F4C0(pThis, false);
     if (!pThis->bEnabled)
         return;

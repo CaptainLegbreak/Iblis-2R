@@ -31,7 +31,6 @@ struct Owner_140C720D0
     int nMode;                              // 0x208
     unsigned char aPad[0x220 - 0x20C];
     Target_140C720D0* pFirst;               // 0x220
-    Target_140C720D0* pSecond;              // 0x228
 };
 
 struct Widget
@@ -56,11 +55,10 @@ void sub_0000000140C720D0()
     Owner_140C720D0* pOwner = pObject->pOwner;
     if (!pOwner)
         return;
-    Target_140C720D0* pTarget = pOwner->nMode == 0 ? pOwner->pFirst : pOwner->pSecond;
-    if (!pTarget)
+    if (!pOwner->pFirst)
         return;
     sub_00000001406420D0(pOwner, 0, 0, 2);
-    Sink_140C720D0* pSink = pTarget->pSink;
+    Sink_140C720D0* pSink = pOwner->pFirst->pSink;
     if (!pSink)
         return;
     pSink->Notify(((SinkData_140C720D0*)pSink)->nValue);

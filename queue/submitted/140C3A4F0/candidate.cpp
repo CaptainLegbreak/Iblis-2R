@@ -18,10 +18,8 @@ struct Screen_140C3A4F0
     int nMode;                    // 0x118
     bool bActive;                 // 0x11C
     unsigned char pad11D[0x208 - 0x11D];
-    int nSide;                    // 0x208
     unsigned char pad20C[0x220 - 0x20C];
     Item_140C3A4F0* pLeft;        // 0x220
-    Item_140C3A4F0* pRight;       // 0x228
 };
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 void sub_00000001406420D0(void* pOwner, int nIndex, void* pArg1, int nMode);   // 0x00000001406420D0
@@ -36,11 +34,10 @@ static inline bool IsActiveMode_140C3A4F0(Screen_140C3A4F0* pScreen)
 // 0x0000000140C3A4F0
 void sub_0000000140C3A4F0(Screen_140C3A4F0* pScreen, int nIndex)
 {
-    Item_140C3A4F0* pItem = pScreen->nSide == 0 ? pScreen->pLeft : pScreen->pRight;
-    if (g_0000000141DCF25F && IsActiveMode_140C3A4F0(pScreen) && nIndex == 0 && pItem)
+    if (g_0000000141DCF25F && IsActiveMode_140C3A4F0(pScreen) && nIndex == 0 && pScreen->pLeft)
     {
         sub_00000001406420D0(pScreen, nIndex, 0, nIndex + 2);
-        Target_140C3A4F0* pTarget = pItem->pTarget;
+        Target_140C3A4F0* pTarget = pScreen->pLeft->pTarget;
         if (pTarget)
             pTarget->Select(*(void**)((char*)pTarget + 0x544));
         return;

@@ -1,8 +1,6 @@
 struct HWND__;
 struct tagPOINT
 {
-    long x;
-    long y;
 };
 struct tagRECT
 {
@@ -12,7 +10,7 @@ struct tagRECT
     long bottom;
 };
 extern "C" __declspec(dllimport) long long GetWindowLongPtrW(HWND__* hWnd, int nIndex);
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(HWND__* hWnd, tagPOINT* lpPoint);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(HWND__* hWnd, tagRECT* lpRect);
 extern "C" __declspec(dllimport) int __stdcall ClipCursor(const tagRECT* lpRect);
 
 struct WindowData_140B3B920
@@ -33,9 +31,8 @@ void sub_0000000140B3B920(HWND__* hWnd, bool bClip)
     WindowData_140B3B920* pData = reinterpret_cast<WindowData_140B3B920*>(GetWindowLongPtrW(hWnd, -21));   // GWLP_USERDATA
     if (bClip && pData->bClipCursor)
     {
-        tagRECT rcClip = pData->rcClip;
-        ClientToScreen(hWnd, reinterpret_cast<tagPOINT*>(&rcClip.left));
-        ClientToScreen(hWnd, reinterpret_cast<tagPOINT*>(&rcClip.right));
+        tagRECT rcClip;
+        GetWindowRect(hWnd, &rcClip);
         ClipCursor(&rcClip);
     }
     else
