@@ -9,5 +9,16 @@
   "compiles": 0,
   "distance": null,
   "last_problem": ""
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 05:11:17Z",
+  "released": "2026-12-24 05:45:45Z",
+  "reason": "Everything equal but the join after the handle copy (14 bytes at the IncrefNz loop's exits): the original reloads the result's count (mov rbx,[rsp+28h]) on the loop's failing exit before it clears the copy's object, and once more in a block of its own on the success exit that jumps back; ours has one reload after the join. Twins 14070D020/14070D3A0/14070CCA0: one solves all three. The loader must be noalias (LTCG knew it keeps no pointer to its result). Tried: about 120 spellings of IncrefNz and the copy constructor (loops, returns, flags, goto, phi of the object), empty loops at each exit, both destructor forms, PushBack by value/reference, one 240 s walk; a success path that stores pObject = t.pObject again gives the original's two reloads but keeps the store",
+  "compiles": 386,
+  "distance": 1001,
+  "last_problem": "sub_000000014070D020: ours is 881 bytes, the original is 895",
+  "best": true
  }
 ]
