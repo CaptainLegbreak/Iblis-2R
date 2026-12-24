@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141388A20",
+ "target": "Api_141388A20::Api_141388A20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, GetAllocator, Map_141388A20::Map_141388A20, Guard_141388A20::Guard_141388A20, Guard_141388A20::~Guard_141388A20, Registry_141388A20::Add, State_141388A20::State_141388A20, Counts_141388A20::Counts_141388A20, BlockBase_141388A20::BlockBase_141388A20, StateBlock_141388A20::StateBlock_141388A20, Shared_141388A20::Set, operator new, Handler_141388A20::Handler_141388A20, Table_141388A20::Table_141388A20, Base_141388A20::Base_141388A20, WebApi_141388A20::WebApi_141388A20, Head_141388A20::Head_141388A20"
+ ],
+ "functions_verified": [
+  "0x0000000141388A20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e8e1afd12ad701fd014e80f0d36ed8df636b66a5925b0409ce307e968794b991",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:39:00",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
