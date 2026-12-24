@@ -90,8 +90,27 @@ D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 void sub_0000000140281390(D2BitBufferStrc* pQuestFlags, int nQuest);   // 0x0000000140281390
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs the same object under the type this unit uses
-void QUESTS_StateDebug(Owner_14031C510* pQuestData, int nState);   // 0x000000014031BB80
-// iblis: differs the same object under the type this unit uses
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(Owner_14031C510* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void QUESTS_UnitIterate(Owner_14031C510* pQuestData, int nState, void* pUnit, SUNIT_IterateCallback pfCallback, char bIterate);   // 0x000000014031C510
 D2UnitStrc* sub_000000014031E2A0(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode, int nLevel, int nQuality, int bDroppable);   // 0x000000014031E2A0
 // iblis: differs the same object under the type this unit uses
@@ -189,8 +208,9 @@ inline void CLIENTS_SendPacket5D(D2ClientStrc* pClient, const D2GSPacketSrv5D* p
 
 // Quest dialogue: Qual-Kehk starts the rescue of his men and gives the runes for it, three at most.
 // 0x000000014033BF00
-void ACT5Q2_Callback11_ScrollMessage(Owner_14031C510* pQuestData, D2QuestArgStrc* pQuestArg)
+void ACT5Q2_Callback11_ScrollMessage(Owner_14031C510* pQuestData, D2QuestArgStrc* p_pQuestArg)
 {
+    D2QuestArgStrc*& pQuestArg = p_pQuestArg;   // non-original: read through a reference, for the register and home-slot order
     D2Act5Quest2Strc* pQuestDataEx = &pQuestData->tQuestDataEx;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
     if (pQuestArg->nNPCNo != 515)
@@ -200,7 +220,7 @@ void ACT5Q2_Callback11_ScrollMessage(Owner_14031C510* pQuestData, D2QuestArgStrc
     if (nMessageIndex == 20096)
     {
         pQuestDataEx->bQualKehkActivated = 1;
-        QUESTS_StateDebug(pQuestData, 2);
+        QUESTS_SetState_Inline(pQuestData, 2);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_000000014033BE50);
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
@@ -213,7 +233,7 @@ void ACT5Q2_Callback11_ScrollMessage(Owner_14031C510* pQuestData, D2QuestArgStrc
             {
                 if (pQuestData->fState != 5)
                 {
-                    QUESTS_StateDebug(pQuestData, 5);
+                    QUESTS_SetState_Inline(pQuestData, 5);
                     pQuestData->pfSeqFilter(pQuestData);
                     pQuestData->nStatusFlags = 0;
                     QUESTS_UnitIterate(pQuestData, 13, nullptr, sub_000000014033BD60, 0);
