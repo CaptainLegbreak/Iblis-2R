@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:04:08Z",
+  "released": "2026-12-24 01:46:41Z",
+  "reason": "4 bytes: the vtable store to [r15+10] and the zero store to [r15+20] are in the other order (the same kind of difference as 0x1413AE490). Everything else is equal. Tried member order, body assignments, a flat base; a 275 s random walk found nothing.",
+  "compiles": 7,
+  "distance": 4,
+  "last_problem": "Registry_14130ED70::sub_000000014130ED70: 4 byte(s) differ, first at +0x119: ours 77 20 49 89 47 10 49 8b / original 47 10 49 89 77 20 49 8b",
+  "best": true
+ }
+]
