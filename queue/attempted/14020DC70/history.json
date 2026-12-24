@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:02:51Z",
+  "released": "2026-12-24 03:06:12Z",
+  "reason": "(stat line with one decimal: \"%d\" in the format gets \".%d\" spliced after it, then sprintf through 0x14067CED0 into a 0xD0 buffer and two appends, the last of the \"newline\" key) logic done in the best source; 549 of 550 bytes after the dropped argument. Left: the image's frame is 0x20 bytes larger below the view (view at [rsp+50h], ours [rsp+30h]; no code touches the gap), the splice keeps `pFound` as the base with +2 displacements where ours makes `pFound + 2` a register, and the divisor's `cmov` is scheduled before `mov eax,r9d`.",
+  "compiles": 8,
+  "distance": 1001,
+  "last_problem": "sub_000000014020DC70: ours is 551 bytes, the original is 550",
+  "best": true
+ }
+]
