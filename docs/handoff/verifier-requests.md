@@ -210,3 +210,10 @@ How it works:
   0x1404B1FC0, 0x14048A310 (twice), 0x140CF7990.
 - 2026-12-23 (chat 2r-8osc), `argument`: `0x000000014033E200` argument 5 ([rsp+28h]), for 0x14033E820. Its two callers, 0x14033E820 and 0x140385130, set [rsp+20h], [rsp+30h] and [rsp+38h] and not
   [rsp+28h]. Please check the body, which isn't recorded yet. (The source in docs/handoff/lane8osc/waiting/14035FEE0.cpp now passes 0 for its unused argument, as your rule asks; still equal.)
+- 2026-12-23 (chat 2r-8osc), `argument`: `0x00000001402E9510` argument 0 (rcx), for 0x1402E9700, whose released source compares equal with nullptr there (rejudge.py --all found it). Submit it once
+  the entry is in: `queue/attempted/1402E9700/best.cpp`.
+- 2026-12-23 (chat 2r-8osc), `question`: `mov rcx, rax; test rax, rax; jne call; X: mov rcx, <unit>; call: call 0x14027D6D0` (the unit's owner when it has one, else the unit itself). 13 open functions
+  have it and no matched one: 0x1400DF2A0, 0x1400DF9B0, 0x1400E1540, 0x1400E2BD0, 0x140112E90, 0x140113060, 0x140113EF0, 0x140114350, 0x14051CF50, 0x14055E800, 0x14056D420, 0x140573230, 0x1406109A0.
+  From `if (...) { pOwner = ...; if (pOwner) pSource = pOwner; }` our compiler makes `cmovne`; from every other form (?:, two returns, two calls, an else, comma, a reference) it puts the choice in rax
+  (`test rax, rax; jne L; mov rax, <unit>; L: mov rcx, rax`). The original looks like the first form with the cmov turned back into a branch, which a profile would explain. The bytes: `48 8B C8 48 85 C0
+  75 03 48 8B CB E8` against `48 85 C0 48 0F 45 D8 ... `. Is that something match.py can prove and fold? 0x14051CF50 (`queue/attempted/14051CF50/best.cpp`) has only that and two smaller spots left.

@@ -4969,6 +4969,19 @@ return sub_14026E6D0(pItem) != 4
   leave it out of line: `__forceinline`.
 - `!p ? 0xFFFFFFFF : p->dwClassId` puts the null block first; `p ? p->dwClassId : 0xFFFFFFFF` puts it last.
 
+## The search for the weapon in hand, inlined (0x140286D50 for component 5)
+
+(2r-8osc, 2026-12-23: 0x140280BD0, 0x1402826C0, 0x140289020; still open and with the same loop: 0x140113EF0, 0x140114350, 0x1400C12C0, 0x1400C4BA0, 0x14027FE50, 0x140573230.)
+
+- Copy the loop from `queue/submitted/140280BD0`: `if (!pItem) continue;`, the test for weapon classes 2, 3, 12, and one `return pItem` in each branch.
+- When only two callee-saved registers are exchanged (the grid or the loop index with the caller's value), the comparison with the left-hand item has to be a value
+  before it is tested: `if (HoldFlag(pItem == pWeapon))`, with `bool` coming in and an `int` read back through a reference. A local, a bool or an inline helper without the reference
+  changes nothing. It is labelled non-original.
+- Locals whose address is passed take the home slots in the original's order only when an object declared after them sits in an inner scope: in 0x1402826C0 the two-pointer context belongs inside
+  `if (DualWield(pUnit)) { ... }`, not after an early return.
+- **Look for the callee you just matched in the functions that were released.** 0x140281B40 (1,176 bytes, "one jump differs") inlines 0x140288380: with that verified body in place of its own
+  paraphrase it was equal at once.
+
 ## Released sources that are equal now: rejudge.py --all
 
 (2r-8osc, 2026-12-23.) `rejudge.py` without `--all` compares only the waiting functions. Run with `--all --part 0/2` and `1/2` it found
