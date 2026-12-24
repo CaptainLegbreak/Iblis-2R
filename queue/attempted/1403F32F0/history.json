@@ -19,5 +19,15 @@
   "compiles": 4,
   "distance": 1006,
   "last_problem": "MISSMODE_SrvDo12_DiabWallMaker: ours is 586 bytes, the original is 579"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:28:28Z",
+  "released": "2026-12-24 08:28:41Z",
+  "reason": "14 bytes: rsi/rbp of pGame and nY swapped (filed as equivalent). Loops, header styles, walk: no gain",
+  "compiles": 17,
+  "distance": 1006,
+  "last_problem": "MISSMODE_SrvDo12_DiabWallMaker: ours is 586 bytes, the original is 579"
  }
 ]
