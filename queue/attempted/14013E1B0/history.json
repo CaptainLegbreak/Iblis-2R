@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:17:27Z",
+  "released": "2026-12-24 01:57:19Z",
+  "reason": "Two instructions off with 0x1400DC3A0 argument 1 removed (409 of 411 bytes): the original ends with mov eax,3 / jmp end and mov eax,ecx; ours keeps 3 in ecx and shares one mov eax,ecx. All else equal. Eight return forms and an empty loop at every place tried.",
+  "compiles": 2,
+  "distance": null,
+  "last_problem": "sub_000000014013E1B0+0x174: sub_00000001400DC3A0 is marked 0x1400dc3a0 but the original uses 0xcb5ce321. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs"
+ }
+]

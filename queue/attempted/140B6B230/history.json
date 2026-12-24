@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:17:27Z",
+  "released": "2026-12-24 01:57:19Z",
+  "reason": "423 of 413 bytes, 23 lines. rbp and rsi are saved in home slots 2 and 3 in the original, 3 and 4 in ours, as if it had one pointer parameter less, and the insert block stands after the epilogue. By-value and by-reference keys and empty loops change nothing.",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "Lru_140B6B230::sub_0000000140B6B230: ours is 423 bytes, the original is 413",
+  "best": true
+ }
+]

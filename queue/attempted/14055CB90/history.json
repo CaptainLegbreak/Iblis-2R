@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:17:27Z",
+  "released": "2026-12-24 01:57:19Z",
+  "reason": "403 of 404 bytes, 25 lines, registers only: the world is in rbp in the original, r14 in ours, and the entity index in rax, not rcx.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "sub_000000014055CB90: ours is 403 bytes, the original is 404",
+  "best": true
+ }
+]

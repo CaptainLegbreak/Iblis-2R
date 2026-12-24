@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-23 20:17:27Z",
+  "released": "2026-12-24 01:57:19Z",
+  "reason": "391 of 411 bytes, 27 lines. The original has a second, shorter epilogue (rbp and rdi only) for the early return, so rbx and rsi are saved after the class check, and loads n74 into ecx before the test; ours has one epilogue.",
+  "compiles": 3,
+  "distance": 1020,
+  "last_problem": "Pool_140F0C930::sub_0000000140F0C930: ours is 391 bytes, the original is 411",
+  "best": true
+ }
+]
