@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403EF5C0",
+ "target": "sub_00000001403EF5C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Owner, UnitList::UnitList, UnitList::~UnitList, UnitList::begin, UnitList::end, D2MissileHitCallback::D2MissileHitCallback, D2MissileHitCallback::~D2MissileHitCallback, D2MissileHitCallback::operator(), D2MissileHitCallback::Get, HitFilter::HitFilter, HitList"
+ ],
+ "functions_verified": [
+  "0x00000001403EF5C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ded2fc5a57b354b681218859bcb7b2caa57a66e3d64e2ce6d201bbb00d8914d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:31:03",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

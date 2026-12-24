@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140914DC0",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LessOrEqual, Box_140914DC0::Contains, SetFlags, Visit_140914DC0::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UExcludeA_140914DC0@@UExcludeB_140914DC0@@UExcludeC_140914DC0@@UExcludeD_140914DC0@@@2@UState_140914DC0@@UBounds_140914DC0@@UTag_140914DC0@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::begin, UState_140914DC0::?$vector::operator[], get, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UBounds_140914DC0::?$vector::operator[], get_as_tuple, forward_as_tuple, get, get_as_tuple, make_tuple, UState_140914DC0::?$storage_iterator::?$storage_iterator, UState_140914DC0::?$storage_iterator::operator++, UState_140914DC0::?$storage_iterator::operator->, UState_140914DC0::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, get, get, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, invoke, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUState_140914DC0, forward, ?0AEAUBounds_140914DC0, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUState_140914DC0, ?0AEAUBounds_140914DC0, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140914DC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ff88f7263feb1720abcbda73c48af57948ddb7aebe3f795078335b3b6582da71",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 09:05:50",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

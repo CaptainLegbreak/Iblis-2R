@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140B41BA0",
+ "target": "sub_0000000140B41BA0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140B41BA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6d037e9082d28fc5d599b99d1e74743d08e26fa687dae2af3f809e67429dd574",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:32:07",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-6yyw",
+   "contributor": "claude",
+   "claimed": "2026-12-13 07:54:39",
+   "released": "2026-12-13 08:00:32",
+   "reason": "same twelve cases, but our compiler splits the switch at 404 and never builds the original's jump table for 404..504",
+   "compiles": 11,
+   "distance": null,
+   "last_problem": "sub_0000000140B41BA0: ours ends after 92 bytes, but the original continues (next byte ff)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

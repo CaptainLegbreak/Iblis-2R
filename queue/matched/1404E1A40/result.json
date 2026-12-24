@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404E1A40",
+ "target": "Emitter_1404E1A40::sub_00000001404E1A40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SoundRequest_1404E1A40::SoundRequest_1404E1A40, Hash_1404E1A40"
+ ],
+ "functions_verified": [
+  "0x00000001404E1A40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fc06db85c1e0f2919a30b2badc460d074287a29379121152e639d3aeb88edcbe",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:53:07",
+ "contributor": "claude",
+ "chat": "2r-l37k",
+ "attempts": 3,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

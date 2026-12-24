@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403FF9B0",
+ "target": "sub_00000001403FF9B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2CorpseEntry::D2CorpseEntry, D2CorpseVector::begin, D2CorpseVector::end, D2CorpseVector::erase, Level, Owner, X, Y, GetTables, Step, LevelId, FindUnit"
+ ],
+ "functions_verified": [
+  "0x00000001403FF9B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x355",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "104f582b8f5dcfe4296985b8958e966e64ac51dd14ba9454d418fb376a3da1ab",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:46:47",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

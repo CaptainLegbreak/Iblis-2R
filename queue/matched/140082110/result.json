@@ -1,0 +1,93 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140082110",
+ "target": "Step_140082110::sub_0000000140082110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callable_14008B000::Callable_14008B000, Callable_14008B000::Callable_14008B000, Callable_14008B000::Callable_14008B000, Callable_14008B000::~Callable_14008B000, Handle_1400892B0::Handle_1400892B0, Handle_1400892B0::Handle_1400892B0, Handle_1400892B0::Handle_1400892B0, Handle_1400892B0::~Handle_1400892B0, Handle_1400892B0::Reset, Handle_1400892B0::operator=, Handle_1400892B0::TakeNext, Handle_1400892B0::Append, Callbacks_1400AED90::Add, Start_1400AED90, <lambda_413d43f74cc816428a189bc5aa552f6c>::operator(), <lambda_413d43f74cc816428a189bc5aa552f6c>::<lambda_413d43f74cc816428a189bc5aa552f6c>"
+ ],
+ "functions_verified": [
+  "0x0000000140082110"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x83",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x6d",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], bl",
+   "bytes": "885c2420"
+  },
+  {
+   "at": "+0x10a",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0xf3",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  },
+  {
+   "at": "+0x1ba",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x1a3",
+   "callee": "0x000000014008ADD0",
+   "name": "sub_000000014008ADD0",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c5f8d7e78bb7c9dfe6d225107b9951617137bf156758cb66d063370f4f324324",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:36:00",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "2026-12-24 02:11:27Z",
+   "released": "2026-12-24 02:22:23Z",
+   "reason": "Byte-equal once argument 4 of 0x14008ADD0 is in the reviewed table (asked 02:02 Dec 24 in verifier-requests.md). best.cpp is the source; 2r-l21a submits it then.",
+   "compiles": 1,
+   "distance": 1028,
+   "last_problem": "Step_140082110::sub_0000000140082110: ours is 717 bytes, the original is 689",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140433200",
+ "target": "ACT4Q2_UnitIterate_WarpToTownEndGame",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTS_GetQuestData, UNITS_GetClient, SCMD_SendInteractionTarget, CLIENTS_SendPacket, SCMD_SendPacket0x5D, CLIENTS_SendPacket, D2GAME_SendPacket0x50, CLIENTS_SendPacket, ACT4Q2_WarpPlayerToFortress, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x0000000140433200"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1df",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d95734aabfd5a34d2d49b058945352c736a117b228682b475c23ac7a95d8231a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:34:47",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}

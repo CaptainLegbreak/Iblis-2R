@@ -1,0 +1,65 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140595820",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Visit_140595820::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UC0_140595820@@$$CBUC1_140595820@@UC2_140595820@@$$CBUE3_140595820@@@entt@@QEBA_NXZ, traverse, traverse, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UC0_140595820::?$vector::operator[], UC0_140595820::?$vector::operator[], move, traverse, get, entt::W4entity::?$basic_storage::cbegin, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, UC1_140595820::?$vector::operator[], traverse, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UC2_140595820::?$vector::operator[], get, get_as_tuple, forward_as_tuple, get_as_tuple, forward_as_tuple, get_as_tuple, forward_as_tuple, get_as_tuple, make_tuple, UC0_140595820::?$storage_iterator::?$storage_iterator, UC0_140595820::?$storage_iterator::operator++, UC0_140595820::?$storage_iterator::operator->, UC0_140595820::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, make_tuple, dispatch_get, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, get, invoke, $$CBUC1_140595820::?$storage_iterator::?$storage_iterator, $$CBUC1_140595820::?$storage_iterator::operator++, dispatch_get, dispatch_get, dispatch_get, dispatch_get, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUC0_140595820, forward, ?0AEBUC1_140595820, forward, ?0AEAUC2_140595820, forward, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUC0_140595820, ?0AEBUC1_140595820, ?0AEAUC2_140595820, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140595820"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x11c",
+   "callee": "0x000000014056E6D0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x122",
+   "callee": "0x000000014056E6D0",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  },
+  {
+   "at": "+0x254",
+   "callee": "0x000000014056E6D0",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x25a",
+   "callee": "0x000000014056E6D0",
+   "name": "",
+   "argument": 4,
+   "removed": "xor r9d, r9d",
+   "bytes": "4533c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a40f7b88fdbc728750999368e60d6783255bcd8f92caa0072a0bb1a5324b2dd3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:43:27",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

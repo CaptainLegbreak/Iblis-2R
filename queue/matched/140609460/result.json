@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140609460",
+ "target": "sub_0000000140609460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, JsonValue::End, It::It, It::It, It::It, It::operator==, It::operator!=, It::operator->, MemberEnd, FindAt, JsonDocument::JsonDocument, JsonDocument::~JsonDocument"
+ ],
+ "functions_verified": [
+  "0x0000000140609460"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x251",
+   "callee": "0x000000014060B240",
+   "name": "sub_000000014060B240",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], 0",
+   "bytes": "c744242000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1e294d2e513b0acdcb3b9b1e728a2486e2099e4048babe3b9efaf5efc52f81d3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:01:22",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-24 05:11:17Z",
+   "released": "2026-12-24 05:28:01Z",
+   "reason": "byte-equal once 0x14060B240 argument 4 (the empty callable, never stored by any caller) is in the dropped-argument table: requested in docs/handoff/verifier-requests.md. Submit best.cpp as it stands then.",
+   "compiles": 14,
+   "distance": 0,
+   "last_problem": "sub_0000000140609460: ours is 671 bytes, the original is 663",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:51"
+}

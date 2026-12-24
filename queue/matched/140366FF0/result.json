@@ -1,0 +1,66 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140366FF0",
+ "target": "QUESTS_DeleteItemEx",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetServerUnit, PATH_GetX, PATH_GetY, CLIENTS_GetUnitX, CLIENTS_GetUnitY, UNITS_GetGame, std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, std::J$03::?$_Atomic_integral::fetch_add, std::J::?$_Atomic_integral_facade::_Negate, std::J::?$_Atomic_integral_facade::fetch_sub, std::J::?$atomic::compare_exchange_weak, ItemPosition::ItemPosition, ITEMS_GetItemData, ITEMS_GetInvPage, ITEMS_GetBodyLoc, IncrementIfNonZero, Release, InventoryRef::~InventoryRef, UNITS_GetInventory, ITEMS_SetMovePage, ITEMS_SetSocketPosition, UNITS_GetPlayerClient, SCMD_SendPacket42, CLIENTS_SendPacket, SCMD_SendClearCursorTo, SCMD_SendClearCursor, INVENTORY_GetCorpseUnitId, UNITS_GetCorpseUnit, QUESTS_FindItem, SUNIT_RefreshInventory, DroppedBuffer_140366FF0, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x0000000140366FF0",
+  "0x0000000140377260"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x5fc",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x622",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x648",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x66e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "99d29400d4954209bc41d2fcdc3c879c13157c9fb9aeb2cb97c424450fd27848",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:37:45",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 09:17:50"
+}
