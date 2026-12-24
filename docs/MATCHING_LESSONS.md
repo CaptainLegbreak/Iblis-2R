@@ -5524,3 +5524,28 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
   (`int nNext = nPosition + nRate; if (nNext < nFrameCount) { long long nCurrent = nIndex; do { ... nNext += nRate;
   ... } while (nNext < nFrameCount); }`), the frame index unsigned and widened with `static_cast<int>`, and an empty
   loop at the top of the sequence branch.
+
+## More from the general grind (2r-l33k, 2026-12-24, second part)
+
+- **A loop that tests at the top and jumps back (not rotated), with an ordinary exit**: `bool bMore; do { ...; bMore = i < n; if (bMore) { ...; ++i; } } while (bMore);`.
+  for, while(true), goto and a return inside all rotate (0x1403A1900).
+- **An array with room in itself, copied from a range** (`movabs r10, 0x8000000000000010`; 0x1402DD550): construct with the capacity word as one 64-bit member
+  (`nCapacityWord = 0x8000000000000010ull`), compare with the literal 16, keep the destination in a local that the allocation overwrites, and copy through a
+  static helper with (first, last, dest). Bitfields for the word moved the loop's base address.
+- **`begin()` whose empty case is built in another temporary**: `Iterator t; if (p) t = Iterator(..); else t = End(); return t;` (0x1402DDA00). `?:` and two returns
+  copy through a pointer.
+- **A null value passed in cl without `xor cl, cl`**: rcx is already 0 on that path. Hold the value as int (`int nVersion = 0;`) and cast at the call; a uint8_t constant
+  is written out (0x1402DCE50).
+- **A limited seed roll whose high half is stored in both branches**: call two differently written roll helpers, plain 64-bit for `%` and the union for `&`; two calls of
+  one helper are merged above the test (0x1402DCE50).
+- **`mov rax,[p+next]; mov rbx,rax; test rax,rax` at a list's end**: `if (p) do { ...; pNext = p->next; p = pNext; } while (pNext);` (0x140366560).
+- **The end of a range read before its start**: `MakeRange(a.end(), a.begin())`, a struct filled by an inline function (0x1402DDD20).
+- **A dropped argument that another value already holds**: pass the value that is in the register (`reinterpret_cast<void*>(nCount)`); the stores around the call then keep
+  the original's order, which `&global` or nullptr doesn't give (0x1402DDD20).
+- **A 6 by 6 loop unrolled six times with `add r10, 0x48` at the end**: write through the running pointer and step it in a statement of its own (`++pTiles;`), x and y
+  before the id (0x1401D74D0).
+- **An insert that appears twice, in the search loop and after it**: an inline `Insert(nEvent, nPos)` called at the found place and again with count - 1 (0x1401761F0).
+- **`std::find` on an int list**: `Find(pData, pData + nSize, n) != pData + nSize` with a free inline Find gives data in rdx, size in r8, end in rcx; a member with its own
+  loop gives another order (0x1403D0580).
+- **An event made with the 0x38-byte allocation** (0x1403C9BB0's type): its -1 id shares a register with another -1 in the function unless it is stored as
+  `(unsigned int&)id = 0xFFFFFFFFu` (0x1403D0580).
