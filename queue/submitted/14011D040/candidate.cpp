@@ -14,7 +14,7 @@ struct Record_14011CF50
 {
     char pad00[4];
     int nSound04;                               // 0x04
-    char pad08[0x1C - 0x08];
+    char pad08[0x1C - 0x8];
     int nSound1C;                               // 0x1C
     char pad20[0x34 - 0x20];
     int nSound34;                               // 0x34
@@ -42,9 +42,9 @@ struct Record_14009AA00
 
 struct DataTables_14009AA00
 {
-    char unk0x00[0x518];
-    Record_14009AA00* pRecords;             // 0x518
-    int nRecords;                           // 0x520
+    char unk0x00[0x4E0];
+    Record_14009AA00* pRecords;             // 0x4E0
+    int nRecords;                           // 0x4E8
 };
 
 #pragma pack(push, 4)

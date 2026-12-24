@@ -16,7 +16,8 @@ struct Service_1401203D0
     virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04();
     virtual void Slot05(); virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
     virtual void Slot10();
-    virtual unsigned char GetValue();   // +0x58
+    virtual void Added0();
+    virtual unsigned char GetValue();   // +0x60
 };
 
 struct SteamId_1401203D0

@@ -64,9 +64,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     void* pMonStatsTxt;                     // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
-    D2PathInfoStrc* pPathInfo;              // 0x40
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    D2PathInfoStrc* pPathInfo;              // 0x38
 };
 struct D2UnitStrc
 {
@@ -96,10 +96,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
     char unk0x2D4[0xCC4];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    int nMonStatsTxtRecordCount;            // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
@@ -131,7 +131,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -179,7 +179,7 @@ struct Unit;
 struct Owner;
 void sub_000000014023A1B0(Unit* pUnit, Owner* pOwner);   // 0x000000014023A1B0
 void sub_00000001402EC260(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, int nArg5, int nArg6, int nArg7);   // 0x00000001402EC260
-void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x00000001403F5EB0
+void AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x00000001403F5EB0
 
 inline int MONSTERS_GetBaseId(unsigned char nVersion, int nMonsterId)
 {
@@ -260,5 +260,5 @@ void sub_00000001404176B0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTar
     // the callee never reads its fourth argument and the image doesn't set it: what was passed isn't known
     sub_00000001402EC260(pGame, pUnit, 5, 0, nEventId, nArg5, nArg6);
     pUnit->dwFlagEx &= ~0xEu;
-    sub_00000001403F5EB0(pGame, pUnit, AIGENERAL_GetAiControl(pUnit), 16);
+    AITHINK_ExecuteAiFn(pGame, pUnit, AIGENERAL_GetAiControl(pUnit), 16);
 }

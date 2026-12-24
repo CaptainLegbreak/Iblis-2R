@@ -1,8 +1,8 @@
 struct State_1403E13D0
 {
-    int aUnk00[11];
+    int aUnk00[7];
     int nW;                             // 0x2C
-    int aRest[4];
+    int aRest[8];
 };
 
 struct Link_1403E13D0
@@ -13,9 +13,9 @@ struct Link_1403E13D0
 
 struct MonsterData_1403E13D0
 {
-    char _unk00[0x38];
-    Link_1403E13D0* pLink;              // 0x38
-    char _unk40[0x38];
+    char _unk00[0x30];
+    Link_1403E13D0* pLink;              // 0x30
+    char _unk40[0x40];
     State_1403E13D0 tState;              // 0x78
 };
 

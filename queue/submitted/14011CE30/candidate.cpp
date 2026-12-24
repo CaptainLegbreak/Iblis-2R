@@ -19,6 +19,7 @@ struct Record_14011CF50
 };
 
 int sub_000000014011BA40(Unit_000000014010F610* pUnit);   // 0x000000014011BA40
+// iblis: differs the same parameters, under the types this unit uses
 Record_14011CF50* sub_000000014011BB00(Unit_000000014010F610* pUnit);   // 0x000000014011BB00
 #pragma pack(push, 1)
 struct Record_14009AA00
@@ -33,9 +34,9 @@ struct Record_14009AA00
 
 struct DataTables_14009AA00
 {
-    char unk0x00[0x518];
-    Record_14009AA00* pRecords;             // 0x518
-    int nRecords;                           // 0x520
+    char unk0x00[0x4E0];
+    Record_14009AA00* pRecords;             // 0x4E0
+    int nRecords;                           // 0x4E8
 };
 
 #pragma pack(push, 4)
@@ -115,6 +116,7 @@ static __declspec(noinline) bool sub_00000001400F0B30(void* pKey, int nIndex)
 }
 
 void sub_00000001400EE480(void*, Unit_000000014010F610*, int);   // 0x00000001400EE480
+// iblis: differs the same parameters, under the types this unit uses
 
 // For a player unit with a record: ends each sound it plays that is one of the record's four sounds.
 // 0x000000014011CE30

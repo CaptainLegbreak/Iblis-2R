@@ -1,8 +1,8 @@
 #include "D2Assert.h"
 struct StatList{char pad[0x1c];int ownership;char pad2[0xb1c];// non-original: variable trailing state-word view; extent is supplied by the native table count, not a claimed one-element array.
-unsigned* states(){return reinterpret_cast<unsigned*>(reinterpret_cast<char*>(this)+0xb3c);}};
+unsigned* states(){return reinterpret_cast<unsigned*>(reinterpret_cast<char*>(this)+0xAFC);}};
 struct D2UnitStrc{int type;char pad[8];int mode;char pad2[0x78];StatList* stats;char pad3[0x48];void* extra;char pad4[0x48];unsigned flags;char pad5[0x91];unsigned char version;};
-struct D2DataTablesStrc{char pad[0x2d0];int count;};struct D2DataTablesSlotStrc{D2DataTablesStrc* tables;void* unused;};
+struct D2DataTablesStrc{char pad[0x298];int count;};struct D2DataTablesSlotStrc{D2DataTablesStrc* tables;void* unused;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x141D259C0
 struct Record_140180910{char pad[0x12];unsigned char flags;};
 Record_140180910* sub_0000000140180910(unsigned char,int); // 0x140180910
