@@ -19,10 +19,10 @@ struct D2StatListStrc
     int nParam2C;                            // 0x02C
     char p030[0x38];
     D2StatListStrc* pNext;                  // 0x068
-    char p070[0x60];
-    D2StatListStrc* first;               // 0x0D0
+    char p070[0x20];
+    D2StatListStrc* first;               // 0x090
     char p0D8[0xA58];
-    unsigned int aStates[8];                // 0xB30
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -38,10 +38,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p000[0x2D0];
-    int nStates;                            // 0x2D0
+    char p000[0x298];
+    int nStates;                            // 0x298
     char p2D4[0x124];
-    const unsigned int* pExpStateMask;      // 0x3F8
+    const unsigned int* pExpStateMask;      // 0x3C0
 };
 struct D2DataTablesSlotStrc
 {
@@ -99,11 +99,20 @@ void STATLIST_FreeStatList(unsigned char nVersion, D2StatListStrc* pStatList);  
 // iblis: differs the same objects under the type names this unit uses
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nOn);   // 0x00000001402554A0
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pStatList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 // iblis: differs the same objects under the type names this unit uses
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, StateRemoveFunc pfnRemove);   // 0x0000000140255AD0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 // iblis: differs the same objects under the type names this unit uses
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140363150
 // iblis: differs the callback takes the data version first, as 0x0000000140363150 is defined
@@ -325,7 +334,7 @@ D2StatListStrc* sub_0000000140363230(D2CurseStrc* pCurse)
     if (pStatesTxtRecord->nFlags & 2)
         nFlags |= 8;
 
-    pStatList = AllocState(nFlags, nExpireFrame, GetType(pCurse->pUnit), GetId(pCurse->pUnit));
+    pStatList = FOG_AllocPool(nFlags, nExpireFrame, GetType(pCurse->pUnit), GetId(pCurse->pUnit));
     if (pStatList)
         pStatList->nState = nState;
     pStatList->nId = pCurse->nSkill;
@@ -333,6 +342,6 @@ D2StatListStrc* sub_0000000140363230(D2CurseStrc* pCurse)
     if (pCurse->nStat != -1)
         STATLIST_SetStatValue(nVersion, pStatList, pCurse->nStat, pCurse->nStatValue, 0);
     Merge(pTarget, pStatList, 1);
-    sub_0000000140255AD0(pStatList, !pCurse->pStateRemoveCallback ? SKILLS_RemoveStateAndRefreshPassives : pCurse->pStateRemoveCallback);
+    STATLIST_SetRemoveCallback(pStatList, !pCurse->pStateRemoveCallback ? SKILLS_RemoveStateAndRefreshPassives : pCurse->pStateRemoveCallback);
     return pStatList;
 }

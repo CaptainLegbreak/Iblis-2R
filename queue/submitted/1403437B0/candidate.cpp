@@ -10,7 +10,6 @@ struct D2BitBufferStrc;
 struct D2GameStrc
 {
     char _unk0x000[0x104];
-    unsigned char nDifficulty;                       // +0x104
 };
 
 struct D2PlayerDataStrc
@@ -44,7 +43,6 @@ struct D2Act5Quest5Strc
 struct D2QuestDataStrc
 {
     int nQuestId;                                    // +0x00
-    int _unk0x04;
     D2GameStrc* pGame;                               // +0x08
     char _unk0x10[0x1];
     unsigned char bNotIntro;                         // +0x11
@@ -65,7 +63,27 @@ struct Owner_1402C4E80;struct Unit_1402C4E80;
 void* sub_00000001402C4E80(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
 void UNITS_ChangeAnimMode(D2UnitStrc*,int); // 0x0000000140238380
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
-void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 
 int Status(D2GameStrc*,D2UnitStrc*,void*); // 0x0000000140341EB0
 // iblis: differs called back through QUESTUNITITERATE, which passes a third argument; the recorded function doesn't read it
@@ -177,7 +195,7 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
                 return;
             }
 
-            QUESTS_StateDebug(pQuestData,3);
+            QUESTS_StateDebug_Inline(pQuestData,3);
             if (pQuestData->nState != 1)
             {
                 pQuestData->nStatusFlags = 0;
@@ -200,7 +218,7 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
 
         if (pQuestData->nInitNo < 3)
         {
-            QUESTS_StateDebug(pQuestData,3);
+            QUESTS_StateDebug_Inline(pQuestData,3);
             bUpdate = 1;
         }
 

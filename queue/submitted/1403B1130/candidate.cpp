@@ -65,9 +65,28 @@ typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* 
 struct D2QuestDataStrc;
 typedef bool (*QUESTUPDATE)(D2GameStrc* pGame, D2QuestDataStrc* pQuestData);
 
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    D2GameStrc* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 struct Quest;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 void QUESTS_CreateTimer(D2QuestDataStrc* pQuest, QUESTUPDATE pfnCallback, int nTicks);   // 0x000000014031B570
@@ -79,7 +98,6 @@ struct Unit;
 struct Game;
 int sub_00000001403B0FF0(Game* pGame, Unit* pUnit);   // 0x00000001403B0FF0
 bool sub_00000001403B0FA0(Game*, Quest*);   // 0x00000001403B0FA0
-extern int questDebug;   // 0x0000000141D70684
 
 const uint32_t gdwBitMasks[32] =   // 0x0000000141578EC0
 {
@@ -117,9 +135,9 @@ void ACT2Q1_Callback08_MonsterKilled(QuestData_1403B1130* pQuestData, D2QuestArg
         return;
     }
 
-    if (questDebug)
-        LogQuest(pQuestData->pGame, "killed radament for quest", 25, 4);
-    QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 4);
+    
+        QUESTS_StateDebug(pQuestData->pGame, "killed radament for quest");
+    QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 4);
     QUESTS_SetGlobalState(pQuestArg->pGame, pQuestData->eFilter, 13);
 
     pQuestData->pfCallback = nullptr;

@@ -1,0 +1,82 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B1130",
+ "target": "ACT2Q1_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, BITMANIP_SetBit, QUESTS_SetGlobalState"
+ ],
+ "functions_verified": [
+  "0x00000001403B1130"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17b",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 5,
+   "removed": "mov dword ptr [rsp + 0x20], ebp",
+   "bytes": "896c2420"
+  },
+  {
+   "at": "+0x177",
+   "callee": "0x00000001402E3B40",
+   "name": "D2GAME_DropItemAtUnit",
+   "argument": 6,
+   "removed": "mov dword ptr [rsp + 0x28], ebp",
+   "bytes": "896c2428"
+  },
+  {
+   "at": "+0x1bd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1e3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x209",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "09e441fa0f566fc2503c6d7fd2f8df4160e5048e6119f31de280555ce3abeb12",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:30:09",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ACT2Q1_Callback08_MonsterKilled: ours is 520 bytes, the original is 522 with 6 LTCG dropped-argument setup(s) removed: ACT2Q1_Callback08_MonsterKilled: ours is ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT2Q1_Callback08_MonsterKilled: ours is 520 bytes, the original is 522 with 6 LTCG dropped-argument setup(s) removed: ACT2Q1_Callback08_MonsterKilled: ours is "
+  }
+ ]
+}

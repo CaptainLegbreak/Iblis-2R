@@ -5,13 +5,11 @@ struct D2UnitStrc
 {
     int dwUnitType, dwClassId;
     unsigned dwUnitId;
-    int mode;
     D2MissileDataStrc* pMissileData;
     char pad18[0xD0];
     int nOwnerType, nOwnerId;
     char padF0[0x38];
     unsigned secondaryFlags;
-    int dwOwnerGUID;
 };
 struct D2GameStrc { char pad00[0x106]; unsigned char nVersion; char pad107[0x69]; int dwGameFrame; };
 struct D2StatListStrc { char pad00[0x1C]; unsigned dwFlags; int nState; float fDelay; };
@@ -24,7 +22,7 @@ struct Record_1401B7560
     char padA4[0xEC];
     int dwCalc[4];
 };
-struct D2DataTablesStrc { char pad00[0x2D0]; int nStatesTxtRecordCount; };
+struct D2DataTablesStrc { char pad00[0x298]; int nStatesTxtRecordCount; };
 struct D2DataTablesSlotStrc { D2DataTablesStrc* pDataTables; void* pUnused; };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
@@ -37,13 +35,22 @@ struct StatList;
 struct Record;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 void sub_0000000140255720(Unit14020F2F0* pUnit, int nState);   // 0x0000000140255720
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x000000014028D240
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nGUID);   // 0x000000014032BC80
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
 void sub_000000014041B5C0(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x000000014041B5C0
@@ -152,11 +159,11 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, D2Unit
     D2StatListStrc* pStatList = STATLIST_GetStatListFromUnitAndState(pUnit, pSkillsTxtRecord->nAuraState);
     if (!pStatList)
     {
-        D2StatListStrc* pNewStatList = AllocState(2, nLength + pGame->dwGameFrame, UNITS_GetUnitType(pOwner), UNITS_GetUnitId(pOwner));
+        D2StatListStrc* pNewStatList = FOG_AllocPool(2, nLength + pGame->dwGameFrame, UNITS_GetUnitType(pOwner), UNITS_GetUnitId(pOwner));
         if (!pNewStatList)
             return 1;
         STATLIST_SetState(pNewStatList, pSkillsTxtRecord->nAuraState);
-        sub_0000000140255AD0(pNewStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+        STATLIST_SetRemoveCallback(pNewStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
         Merge(pUnit, pNewStatList, 1);
         sub_00000001402554A0(pUnit, pSkillsTxtRecord->nAuraState, 1);
     }
@@ -164,6 +171,6 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pGame, D2Unit
     sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxtRecord), nSkillId, nLevel);
     sub_0000000140255720(reinterpret_cast<Unit14020F2F0*>(pUnit), pSkillsTxtRecord->nAuraState);
     STATLIST_SetExpireFrame(pStatList, nLength + pGame->dwGameFrame);
-    Event(pGame, pUnit, 12, nLength + pGame->dwGameFrame, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pUnit, 12, nLength + pGame->dwGameFrame, nullptr, 0, 0, 0);
     return 0;
 }

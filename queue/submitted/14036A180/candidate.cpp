@@ -10,22 +10,18 @@ struct D2StatListStrc
     int nFlags;                             // 0x01C
     int nState;                             // 0x020
     float fDelay;                          // 0x024
-    char p028[0xB08];
-    unsigned int aStates[8];                // 0xB30
+    char p028[0xAC8];
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2GameStrc
 {
     char p000[0x106];
-    unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x69];
     int frame;                              // 0x170
 };
 struct D2DynamicPathStrc
 {
-    unsigned short nOffsetX;                // 0x000
     unsigned short nX;                      // 0x002
-    unsigned short nOffsetY;                // 0x004
-    unsigned short nY;                      // 0x006
     char p008[0x68];
     D2UnitStrc* pTargetUnit;                // 0x070
 };
@@ -33,33 +29,26 @@ struct D2StaticPathStrc
 {
     char p000[0x10];
     int nX;                                 // 0x010
-    int nPosY;                              // 0x014
 };
 struct D2AiControlStrc
 {
     char p000[0x60];
     D2GameStrc* pGame;                      // 0x060
-    int dwOwnerGUIDEx;                      // 0x068
-    int nOwnerType;                         // 0x06C
 };
 struct D2MonsterDataStrc
 {
     char p000[0x1A];
     unsigned short wFlags;                  // 0x01A
     char p01C[0x1C];
-    D2AiControlStrc* pAiControl;            // 0x038
 };
 struct D2MissileDataStrc
 {
     char p000[0x30];
-    int nTargetX;                           // 0x030
-    int nTargetY;                           // 0x034
 };
 struct D2ClientStrc;
 struct D2PlayerDataStrc
 {
     char p000[0xF0];
-    D2ClientStrc* pClient;                  // 0x0F0
 };
 struct D2UnitStrc
 {
@@ -80,7 +69,6 @@ struct D2UnitStrc
     unsigned int dwFlagEx;                  // 0x124
     unsigned int secondaryFlags;            // 0x128
     int dwOwnerGUID;                        // 0x12C
-    int nNode;                              // 0x130
     char p134[0x14];
     UnitEvent* pEvents;                     // 0x148
     char p150[0x6D];
@@ -88,8 +76,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p000[0x2D0];
-    int nStates;                            // 0x2D0
+    char p000[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -99,7 +87,6 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 struct D2SkillsTxt
 {
-    short nSkillId;                         // 0x000
 };
 struct Record_140180910
 {
@@ -130,16 +117,25 @@ struct Record_1400670E0
 Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   // 0x0000000140180910
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nMode, ModeChange* pChange);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 D2StatListStrc* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
 // iblis: differs the same objects under the type names this unit uses
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 // iblis: differs the callback takes the data version first, as 0x0000000140363150 is defined
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, D2StatListStrc* pStatList);   // 0x0000000140363150
 // iblis: differs the same objects under the type names this unit uses
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nEvent, unsigned int nFrame, void* pCallback, int nArg1, int nArg2, int nArg3);   // 0x00000001402EC000
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
 
 __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
@@ -249,12 +245,12 @@ void sub_000000014036A180(D2GameStrc* pGame, D2UnitStrc* pUnused, D2UnitStrc* pU
     const int nFrame = pGame->frame + 100;
     if (!pStatList)
     {
-        pStatList = AllocState(2, nFrame, pUnit->dwUnitType, pUnit->id);
+        pStatList = FOG_AllocPool(2, nFrame, pUnit->dwUnitType, pUnit->id);
         if (pStatList)
         {
-            Event(pGame, pUnit, 12, nFrame, nullptr, 0, 0, 0);
+            EVENT_ScheduleTimer(pGame, pUnit, 12, nFrame, nullptr, 0, 0, 0);
             pStatList->nState = 21;
-            sub_0000000140255AD0(pStatList, SKILLS_RemoveStateAndRefreshPassives);
+            STATLIST_SetRemoveCallback(pStatList, SKILLS_RemoveStateAndRefreshPassives);
             Merge(pUnit, pStatList, 1);
             ToggleStateOn(pUnit, 21);
         }
@@ -262,10 +258,10 @@ void sub_000000014036A180(D2GameStrc* pGame, D2UnitStrc* pUnused, D2UnitStrc* pU
     else
     {
         SetExpiry(pStatList, nFrame);
-        Event(pGame, pUnit, 12, nFrame, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pGame, pUnit, 12, nFrame, nullptr, 0, 0, 0);
     }
     ModeChange tChange;
     sub_000000014038CB80(pUnit, 1, &tChange);
-    sub_000000014038C4A0(pGame, &tChange, 1);
+    D2GAME_ModeChange(pGame, &tChange, 1);
     pUnit->dwFlagEx &= ~1u;
 }
