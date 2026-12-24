@@ -30,6 +30,10 @@ VARIANTS = {
                   (['IBLIS_CTOR ' + NOINLINE, 'IBLIS_SHCTOR ' + NOINLINE], 0, 0)],
     '~':         [([], 0, 0), ([], 0, 1), (['IBLIS_SHDTOR ' + FORCE], 0, 1), (['IBLIS_DTOR ' + NOINLINE], 0, 0), (['IBLIS_SHDTOR ' + NOINLINE], 0, 0),
                   ([REP_DTOR], 0, 0), ([REP_DTOR], 0, 1), ([REP_DTOR, 'IBLIS_SHDTOR ' + FORCE], 0, 1), ([REP_DTOR, 'IBLIS_SHDTOR ' + NOINLINE], 0, 0)],
+    'destructor': [(['IBLIS_DTOR ' + NOINLINE] + d, 0, l) for d in ([], ['IBLIS_SHDTOR ' + FORCE], [REP_DTOR], [REP_DTOR, 'IBLIS_SHDTOR ' + FORCE],
+                                                                    ['IBLIS_SHDTOR ' + NOINLINE]) for l in (0, 1)],
+    'SharedDtor': [([], 0, 0), ([], 0, 1), ([REP_DTOR], 0, 0), ([REP_DTOR], 0, 1)],
+    'SharedCtor': [([], 0, 0), ([], 0, 1), (['IBLIS_KEPT_EMPTY_STRING'], 0, 0), (['IBLIS_KEPT_EMPTY_STRING'], 0, 1)],
     'Clear':     [([], 0, 0), ([], 0, 1), ([REP_CLEAR], 0, 0), ([REP_CLEAR], 0, 1)],
     'IsInitialized': [([], 0, 0)],
     'MergeFrom': [([], 0, 0)],
@@ -106,6 +110,26 @@ ALIAS = {'UInt32': 'UInt32', 'UInt64': 'UInt64', 'Int64': 'UInt64', 'Bool': 'Boo
          'SFixed32': 'Fixed32', 'Fixed64': 'Fixed64', 'SFixed64': 'Fixed64', 'Double': 'Double'}
 LIBRARY = {0x140A6CCA0, 0x140A6B9B0, 0x140A6BAE0, 0x140A6CFB0, 0x140A6BCC0}
 KEPT_HELPERS = {}
+
+
+def folded():
+    """Adds the members a .pb.h gives an address build/proto_names.json has no name for: the linker folded several classes' copies there.
+    Every name is one; the first is tried first."""
+    key = {m['cls']: k for k, m in NAMES['messages'].items()}
+    for c in BY_CLASS:
+        if not os.path.exists(header(c)):
+            continue
+        s, cls = open(header(c), encoding='utf-8').read(), c.split('::')[-1]
+        a = s.find('\nclass %s : public ' % cls)
+        for n, va in re.findall(r'\n  [^\n]*?(~?\w+)\([^\n]*// (0x[0-9A-F]{16})(?=\n)', s[a:s.find('\n};', a)]) if a >= 0 else ():
+            if n == cls or n.startswith(('mutable_', 'MergeFrom', 'CopyFrom')):
+                continue
+            e = dict(name=c + '::' + n, message=key[c])
+            old = NAMES['functions'].get(va)
+            if old is None:
+                NAMES['functions'][va] = dict(e, also=[])
+            elif 'also' in old:
+                old['also'].append(e)
 
 
 def kept_helpers(fn):
@@ -453,7 +477,9 @@ def draft(va, variant, inline=(), decls=None, once=False, direct=False, adds=(),
             text = read_once(text, c, once if once is not True else ()) if once else text
             out += ['// %s.pb.cc, inlined here by link-time code generation' % f.split('/')[-1],
                     '__forceinline ' + qualify(text, sns, scls, name), '']
-        add(name, mark=True)
+        if name == '~' + cls:
+            add('SharedDtor', 'IBLIS_SHDTOR')
+        add(name, 'IBLIS_DTOR' if name == '~' + cls else None, mark=True)
     return '\n'.join(out).rstrip('\n') + '\n'
 
 
@@ -478,6 +504,25 @@ HINTS = {}      # va -> the variants to try first (--hints)
 
 
 def work(va):
+    e = NAMES['functions'][va_key(va)]
+    first = None
+    for x in [e] + e.get('also', [])[:5]:
+        NAMES['functions'][va_key(va)] = dict(x, also=e.get('also', [])) if x is not e else e
+        r = work_one(va)
+        first = first or r
+        if r[2] == 'EQUAL':
+            NAMES['functions'][va_key(va)] = e
+            return r
+    NAMES['functions'][va_key(va)] = e
+    return first
+
+
+def kind_of(e):
+    n = (e.get('name') or '').split('::')[-1]
+    return '~' if e.get('kind') == 'deleting destructor' else 'destructor' if n.startswith('~') else n
+
+
+def work_one(va):
     """(va, kind, status, variant index or first problem)"""
     global IMG
     import match
@@ -485,7 +530,7 @@ def work(va):
         IMG = Image(settings()['image'])
     va = va_key(va)
     e = NAMES['functions'][va]
-    kind = '~' if e.get('kind') == 'deleting destructor' else e['name'].split('::')[-1]
+    kind = kind_of(e)
     d = os.path.join(WORK, '_protogen', short(va))
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, 'candidate.cpp')
@@ -583,7 +628,7 @@ def apply(vas):
 
 def candidates(kind=None):
     for va, e in NAMES['functions'].items():
-        k = '~' if e.get('kind') == 'deleting destructor' else (e.get('name') or '').split('::')[-1]
+        k = kind_of(e)
         m = NAMES['messages'].get(e.get('message'))
         if k in VARIANTS and (not kind or k == kind or kind == 'New' and k == '~') and m and os.path.exists(os.path.join(PROTO, m['file'][:-6] + '.pb.cc')):
             yield va
@@ -605,6 +650,7 @@ def main():
     ap.add_argument('--commit', action='store_true')
     a = ap.parse_args()
     TRIES = a.tries
+    folded()
     todo = a.va or list(candidates(a.kind))
     if a.hints:
         HINTS.update({va_key(k): v for k, v in json.load(open(a.hints)).items()})
