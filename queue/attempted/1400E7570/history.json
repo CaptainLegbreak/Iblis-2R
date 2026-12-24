@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0406-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:24:10Z",
+  "released": "2026-12-24 01:32:48Z",
+  "reason": "Full primary CHAR callback/integer flag hierarchy reaches 1013/native1013; 18 Height-register and Light-argument scheduling bytes remain after three faithful bodies; actual atomic retained, equiv refused volatile intrinsic.",
+  "compiles": 3,
+  "distance": 1021,
+  "last_problem": "sub_00000001400E7570: ours is 1037 bytes, the original is 1013",
+  "best": true
+ }
+]
