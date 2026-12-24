@@ -15,7 +15,6 @@ struct Unit
     int type;                               // 0x00
     int classId;                            // 0x04
     unsigned int id;                        // 0x08
-    int mode;                               // 0x0C
     ItemData_140C1EB40* pItemData;          // 0x10
 };
 
@@ -34,7 +33,18 @@ struct sub_0000000140C6D100_Link
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern sub_0000000140C6D100_Link* g_0000000141DEAAD0;   // 0x0000000141DEAAD0
 Unit* sub_000000014006B290(int);   // 0x000000014006B290
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 
 // Where an item is, as the message tells it.
 struct Message_140C1EB40
@@ -69,7 +79,7 @@ inline Unit* GetHireling()
     }
     if (!pLink || pLink->dwUnitId == 0xFFFFFFFF)
         return nullptr;
-    return sub_0000000140067470(pLink->dwUnitId, 1);
+    return CLIENT_FindUnit(pLink->dwUnitId, 1);
 }
 
 // Writes down where an item is: on the player, on the hired companion, in the stash or the cube, and on which body part.

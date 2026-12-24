@@ -2,7 +2,18 @@
 // records.
 struct Unit;
 
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 void* GetPlayerData(Unit*);   // 0x0000000140236970
 
 struct Link_14023E9D0;
@@ -59,7 +70,7 @@ int sub_000000014023E9D0(Owner_14023E9D0* pOwner)
     {
         if (pEntry->nState != 1 || !pEntry->bActive || !pEntry->nUnitId)
             continue;
-        Unit* pUnit = sub_0000000140067470(pEntry->nUnitId, 0);
+        Unit* pUnit = CLIENT_FindUnit(pEntry->nUnitId, 0);
         if (!pUnit)
             continue;
         PlayerData_14023E9D0* pData = (PlayerData_14023E9D0*)GetPlayerData(pUnit);

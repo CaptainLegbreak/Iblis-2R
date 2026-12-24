@@ -1,5 +1,6 @@
 unsigned long long sub_000000014005FAB0(const char* pString, unsigned long long nHash);   // 0x000000014005FAB0
-bool sub_00000001400A03E0(int nId);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 struct Owner_688CF0;
 void sub_0000000140619300(Owner_688CF0* p, float ratio, bool manual);   // 0x0000000140619300
 
@@ -65,7 +66,7 @@ void ChatPanel_1405E9010::OnEvent(Message_1405E9010* pMessage)
     {
     case 0x4ae067c6248b6042ull:
         if (pMessage->nAction == sub_000000014005FAB0("ightMouseButtonDown", 0xaf640f4c86024335ull)
-            && (!g_0000000141E076A8 || g_0000000141E076A8->bD8 || sub_00000001400A03E0(5))
+            && (!g_0000000141E076A8 || g_0000000141E076A8->bD8 || IsFeatureEnabled(5))
             && OnRightClick())
         {
             if (g_0000000141E076A8)
