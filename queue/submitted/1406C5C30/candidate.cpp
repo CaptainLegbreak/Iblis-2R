@@ -5,6 +5,7 @@ __declspec(noalias) unsigned long long sub_00000001400649B0(const char* pString,
 struct Buffer_1406577E0;
 void sub_00000001406577E0(Buffer_1406577E0* pBuffer, const void* pSource, unsigned long long nSize);   // 0x00000001406577E0
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+// iblis: differs the others declare it as IAllocator_00000001415B6610, this function needs the members
 
 struct Event_1406C5C30
 {
@@ -49,6 +50,7 @@ inline void Send(Event_1406C5C30* pMessage)
 }
 
 extern void* g_0000000141EF6E18;   // 0x0000000141EF6E18
+// iblis: differs the others declare it as Widget_1406C62C0*, this function needs the members
 
 struct Input_1406C5C30
 {
@@ -76,7 +78,7 @@ struct Receiver_1406C5C30
 struct Screen_1406C5B80
 {
     char unk0x000[0xA88];
-    Receiver_1406C5C30 tContents;           // 0xA88
+    Receiver_1406C5C30 tListener;           // 0xA88
     char unk0xA90[0xE60 - 0xA90];
     Event_1406C5C30 tOnChange;              // 0xE60
     char unk0xE80[0x3594 - 0xE80];
@@ -120,6 +122,7 @@ void sub_00000001406C5C30(Screen_1406C5B80* pThis, Event_1406C5C30* pMessage)
         {
             auto nAction = sub_00000001400649B0("losePanel", 0xaf63fe4c86022652ull);
             auto nTarget = sub_00000001400649B0("anelManager", 0xaf640d4c86023fcfull);
+            for (int nOnce = 1; nOnce; --nOnce) {}   // non-original, no code: an empty loop
             Event_1406C5C30 tEvent;
             tEvent.pData = nullptr;
             tEvent.bFlag = true;
@@ -146,7 +149,10 @@ void sub_00000001406C5C30(Screen_1406C5B80* pThis, Event_1406C5C30* pMessage)
         {
             int nIndex;
             if (pInput->nKey == 0x26)
-                nIndex = Clamp_1406C5C30(pThis->nSelected - 1, 0, pThis->nOptions - 1);
+            {
+                const int nPrevious = pThis->nSelected - 1;
+                nIndex = Clamp_1406C5C30(nPrevious, 0, pThis->nOptions - 1);
+            }
             else if (pInput->nKey == 0x28)
                 nIndex = Clamp_1406C5C30(pThis->nSelected + 1, 0, pThis->nOptions - 1);
             else
@@ -163,5 +169,5 @@ void sub_00000001406C5C30(Screen_1406C5B80* pThis, Event_1406C5C30* pMessage)
         return;
     }
     Dispatch_1406C5C30(pThis, &pMessage->nManager, nTarget);
-    pThis->tContents.Receive(pMessage);
+    pThis->tListener.Receive(pMessage);
 }
