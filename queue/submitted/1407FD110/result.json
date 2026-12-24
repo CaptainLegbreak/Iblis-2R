@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FD110",
+ "target": "sub_00000001407FD110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): entt::any::any, entt::any::~any, entt::any::data, ?0X$$V, swap, entt::meta_any::meta_any, entt::meta_any::meta_any, entt::meta_any::~meta_any, entt::swap, swap, swap, entt::meta_handle::meta_handle, entt::meta_handle::~meta_handle, move, Arg4_1407FD110::Arg4_1407FD110, invoke, vtable_of, move, move, move, cast, cast, cast, cast, ?RPEAUArg1_1407FD110, forward, forward, forward, forward, invoke, ?0X$$V"
+ ],
+ "functions_verified": [
+  "0x0000000140063C80",
+  "0x0000000140170700",
+  "0x00000001407FD110"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "47336997a36cbd3488e4ff36b1d9fd2b4f75417f63e0b68611b12caa2d112e38",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:50:58",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
