@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001401CEBF0: ours is 628 bytes, the original is 626",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:25:06Z",
+  "released": "2026-12-24 01:26:49Z",
+  "reason": "Newlow-first+earlyguard composite inert626/13seed-divisor bytes; oneboundedsourceprobe, allAPIinputsretained",
+  "compiles": 5,
+  "distance": 1002,
+  "last_problem": "sub_00000001401CEBF0: ours is 628 bytes, the original is 626"
  }
 ]

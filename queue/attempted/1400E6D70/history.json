@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001400E6D70: ours is 262 bytes, the original is 268",
   "best": true
+ },
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:25:06Z",
+  "released": "2026-12-24 01:26:49Z",
+  "reason": "FullprimaryUINT32 low-first seed+AnimCycle oneprobe265/native268, seedcopy/publication andcounterphase remains",
+  "compiles": 1,
+  "distance": 1003,
+  "last_problem": "sub_00000001400E6D70: ours is 265 bytes, the original is 268"
  }
 ]
