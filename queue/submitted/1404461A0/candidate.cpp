@@ -2,7 +2,7 @@
 struct D2QuestDataStrc
 {
     int id;                                 // 0x00
-    char unk0x04[0x08 - 0x04];
+    char unk0x04[0x8 - 0x4];
     struct D2GameStrc* pGame;               // 0x08
     char unk0x10;                           // 0x10
     unsigned char bNotIntro;                // 0x11
@@ -43,7 +43,6 @@ struct D2AiControlStrc;
 struct D2MonsterDataStrc
 {
     char unk0x00[0x1A];
-    unsigned short nTypeFlags;              // 0x1A
     char unk0x1C[0x38 - 0x1C];
     D2AiControlStrc* pAiControl;            // 0x38
     struct D2PathInfoStrc* pPathInfo;         // 0x40
@@ -52,11 +51,7 @@ struct D2MonsterDataStrc
 };
 struct D2PathStrc
 {
-    unsigned short nXOffset;                // 0x00
-    unsigned short nXPos;                   // 0x02
-    unsigned short nYOffset;                // 0x04
-    unsigned short nYPos;                   // 0x06
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char unk0x14[0x70 - 0x14];
@@ -66,10 +61,6 @@ struct D2PathStrc
 };
 struct D2SkillListStrc
 {
-    struct D2SkillStrc* pFirstSkill;                      // 0x00
-    void* pLeftSkill;                       // 0x08
-    void* pRightSkill;                      // 0x10
-    struct D2SkillStrc* pCurrentSkill;      // 0x18
 };
 struct D2UnitStrc
 {
@@ -87,7 +78,6 @@ struct D2UnitStrc
     char unk0x90[0x100 - 0x90];
     D2SkillListStrc* pSkills;               // 0x100
     char unk0x108[0x124 - 0x108];
-    unsigned int dwFlags;                   // 0x124
     unsigned int secondaryFlags;            // 0x128
     int nSkillUse;                          // 0x12C
     char unk0x130[0x148 - 0x130];
@@ -106,31 +96,26 @@ struct D2MonStatsTxt
 struct D2AiControlStrc
 {
     int nState;                             // 0x00
-    char unk0x04[0x44 - 0x04];
+    char unk0x04[0x44 - 0x4];
     int dwAiParam[3];                       // 0x44
-    struct AiCommand* pCommands;            // 0x50
     char unk0x58[0x60 - 0x58];
     struct D2GameStrc* pGame;               // 0x60
-    int dwOwnerGUIDEx;                      // 0x68
-    int dwOwnerTypeEx;                      // 0x6C
 };
 struct D2MonStats2Txt
 {
     char unk0x00[0x0E];
-    unsigned char nMeleeRng;                // 0x0E
 };
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     D2UnitStrc* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
-    char unk0x38[0x3C - 0x38];
-    unsigned char nDifficulty;              // 0x3C
+    unsigned char nDifficulty;              // 0x38
 };
 struct ModeChange
 {
@@ -153,7 +138,7 @@ int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarg
 // iblis: differs the third argument is the unit to walk to, passed whole in r8
 struct Game;
 struct Unit;
-int UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
+int AITACTICS_UseSkill(Game* pGame, Unit* pUnit, unsigned char nMode, int nSkill, Unit* pTarget, int nX, int nY, unsigned char bFlag);   // 0x00000001403D4660
 struct SkillsTxt_1404461A0
 {
     char unk0x00[0xA0];
@@ -163,15 +148,14 @@ struct SkillsTxt_1404461A0
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
-    char unk0x2D4[0xF98 - 0x2D4];
-    int nMonStatsTxtRecordCount;            // 0xF98
-    char unk0xF9C[0x11E8 - 0xF9C];
-    struct SkillsTxt_1404461A0* pRecords_11E8;   // 0x11E8
-    unsigned long long nSkillsTxt;          // 0x11F0
-    char unk0x11F8[0x1500 - 0x11F8];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
+    char unk0x2D4[0xF60 - 0x29C];
+    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0xF9C[0x11B0 - 0xF64];
+    struct SkillsTxt_1404461A0* pRecords_11E8;   // 0x11B0
+    unsigned long long nSkillsTxt;          // 0x11B8
+    char unk0x11F8[0x14C8 - 0x11C0];
 };
 struct D2DataTablesSlotStrc
 {
@@ -188,9 +172,8 @@ void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000
 struct UnitEvent
 {
     unsigned char type;                     // 0x00
-    char unk0x01[0x04 - 0x01];
-    int nFrame;                             // 0x04
-    char unk0x08[0x38 - 0x08];
+    char unk0x01[0x4 - 0x1];
+    char unk0x08[0x38 - 0x8];
     UnitEvent* pNext;                       // 0x38
 };
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
@@ -238,9 +221,9 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuest)
     return nullptr;
 }
 typedef int (*AiTargetFilter)(D2UnitStrc* pUnit, D2UnitStrc* pTarget);
-D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int* pBestScore, int* pTargetCount, void* pArg6, AiTargetFilter pfFilter);   // 0x000000014043A740
+D2UnitStrc* sub_000000014043A740(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pBestScore, int* pTargetCount, void* pArg6, AiTargetFilter pfFilter);   // 0x000000014043A740
 int sub_0000000140384070(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x0000000140384070
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402818C0
 inline int ACT5Q5_IsNotActivatable(D2GameStrc* pGame)
 {
@@ -308,15 +291,14 @@ void sub_00000001404461A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     int nScore;
     int nCount;
-    D2UnitStrc* pTarget = sub_000000014043A740(pGame, pUnit, (D2AiControlStrc*)pAiTickParam, &nScore, &nCount, nullptr, sub_0000000140384070);
+    D2UnitStrc* pTarget = sub_000000014043A740(pGame, pUnit, &nScore, &nCount, nullptr, sub_0000000140384070);
     if (!pTarget)
-        pTarget = pAiTickParam->pTarget;
     if (!pTarget)
     {
         sub_00000001403D47E0(pGame, pUnit, 25);
         return;
     }
-    const int bInMeleeRange = sub_000000014023C6E0(pUnit, pTarget, 0, nullptr);
+    const int bInMeleeRange = UNITS_IsInMeleeRange(pUnit, pTarget, 0, nullptr);
     const int nDistance = UNITS_GetDistanceToOtherUnit(pUnit, pTarget);
     if (bInMeleeRange && (int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[3][nDifficulty])
     {
@@ -333,7 +315,7 @@ void sub_00000001404461A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         if (pSkillsTxt)
         {
             const int bShouted = (pSkillsTxt->wAuraState > 0 && pSkillsTxt->wAuraState <= DATATBLS_GetDataTables(pGame->nVersion)->nStates && sub_0000000140255660(pUnit, pSkillsTxt->wAuraState)) || (pSkillsTxt->nAuraTargetState > 0 && pSkillsTxt->nAuraTargetState <= DATATBLS_GetDataTables(pGame->nVersion)->nStates && STATES_CheckTargetState(pTarget, pSkillsTxt->nAuraTargetState));
-            if (!bShouted && (int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[2][nDifficulty] && UseSkill((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->nSkillMode[0], nSkillId, nullptr, 0, 0, 0))
+            if (!bShouted && (int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[2][nDifficulty] && AITACTICS_UseSkill((Game*)pGame, (Unit*)pUnit, pMonStatsTxt->nSkillMode[0], nSkillId, nullptr, 0, 0, 0))
                 return;
         }
     }

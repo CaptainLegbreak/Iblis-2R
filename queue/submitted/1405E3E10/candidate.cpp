@@ -60,7 +60,8 @@ struct MouseEvent_1405E3E10
 
 extern bool g_0000000141DEBB2C;   // 0x0000000141DEBB2C
 extern bool g_0000000141E076A4;   // 0x0000000141E076A4
-int sub_000000014015FE80();   // 0x000000014015FE80
+extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
+inline int CLIENT_GetInputMode() { return g_0000000141DEBBA8; }
 void sub_00000001400915E0();   // 0x00000001400915E0
 void sub_00000001405E3A20(int nX, int nY, bool bLeft);   // 0x00000001405E3A20
 void sub_0000000140133C20(int, int);   // 0x0000000140133C20
@@ -74,7 +75,7 @@ bool sub_00000001405E3E10(const MouseEvent_1405E3E10* pEvent)
     int x = pEvent->x;
     g_0000000141DEBB2C = true;
     sub_0000000140133C20(x, y);
-    if (sub_000000014015FE80() == 5)
+    if (CLIENT_GetInputMode() == 5)
     {
         sub_00000001400915E0();
         return true;

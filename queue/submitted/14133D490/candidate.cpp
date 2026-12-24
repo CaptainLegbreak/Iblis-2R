@@ -86,7 +86,7 @@ struct IProvider
     const void* pVtbl;
     void* pBlock;                           // 0x08
     char unk0x10[0x18 - 0x10];
-    long long nBlockSize;                   // 0x18
+    long long nUnknownCapacity;                   // 0x18
     char unk0x20[0x38 - 0x20];
     Array_1406D70E0 tStrings38;                  // 0x38
     char unk0x48[0x50 - 0x48];
@@ -99,7 +99,6 @@ struct IProvider
     char unk0x98[0xA0 - 0x98];
     Array_1406B4820 tArrayA0;                    // 0xA0
     char unk0xB0[0xB8 - 0xB0];
-    ProtoString_14132B2C0* pStringB8;            // 0xB8
 };
 
 void sub_00000001406B4820(Array_1406B4820* pArray);   // 0x00000001406B4820
@@ -116,13 +115,12 @@ void sub_000000014133D490(IProvider* pThis)
     pThis->pVtbl = g_00000001417198A0;
     DestroyString_14133D490(pThis->pString50);
     DestroyString_14133D490(pThis->pString78);
-    DestroyString_14133D490(pThis->pStringB8);
     if (pThis != AuthSessionResponse_default_instance_ && pThis->pSub70)
         pThis->pSub70->Destroy(1);
     sub_00000001406B4820(&pThis->tArrayA0);
     sub_00000001406B4820(&pThis->tArray88);
     pThis->tStrings38.~Array_1406D70E0();
-    if (pThis->nBlockSize >= 0)
+    if (pThis->nUnknownCapacity >= 0)
     {
         void* pBlock = pThis->pBlock;
         sub_0000000140B3AC60()->Free(pBlock);

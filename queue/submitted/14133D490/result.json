@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014133D490",
+ "target": "sub_000000014133D490",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, GetAllocator_14133D490, ProtoString_14132B2C0::~ProtoString_14132B2C0, ??_GProtoString_14132B2C0@@QEAAPEAXI@Z, ??_GArray_1406D70E0@@QEAAPEAXI@Z, DestroyString_14133D490"
+ ],
+ "functions_verified": [
+  "0x000000014133D490"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "43ddd14c90d2a06ebab0fe774e1bf09e65de61915370ea0f5cc1c0379a3f5a39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:47:49",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "1 sub_000000014133D490: ours is 437 bytes, the original is 343 bodies not compared (no marker and not used by the target): operator delete, GetAllocator_14133D490",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 sub_000000014133D490: ours is 437 bytes, the original is 343 bodies not compared (no marker and not used by the target): operator delete, GetAllocator_14133D490"
+  }
+ ]
+}
