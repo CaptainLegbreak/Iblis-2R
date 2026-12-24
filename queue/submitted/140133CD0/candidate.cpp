@@ -17,7 +17,7 @@ void sub_0000000140133CD0(void* pContext, unsigned long long nValue)
 {
     int nOldMode = g_0000000141DEBBA8;
     g_0000000141DEBBAC = (int)(unsigned long long)pContext;
-    g_0000000141DEBBA0 = (nValue + 0xD1EB9E970517EE1Dull) ^ 0xE0A9CE9A68C4DDF4ull;
+    g_0000000141DEBBA0 = nValue;
     int nMode = nValue ? 5 : 6;
     g_0000000141DEBBA8 = nMode;
     if (g_0000000141DCF25F && nOldMode != nMode)

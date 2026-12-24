@@ -12,4 +12,4 @@ void SCMD_StartTimedEffect(int,int,int,int); // 0x0000000140127B10
 inline int Param(unsigned char v,int id,int index){auto rec=sub_0000000140067390(v,id);return !rec?0:rec->param[index];}
 // Modern timing is physical unsigned32 multiplication/division, preserving modular low32 product as native MUL/SHR.
 // 0x00000001401B9920
-int SKILLSMON_SetParamTimes(D2UnitStrc*u,int id,int level){auto v=Version(u);const int p=Param(v,id,0);const unsigned t1=unsigned(Param(v,id,1))*1000/25;const unsigned t2=unsigned(Param(v,id,2))*1000/25;const unsigned t3=unsigned(Param(v,id,3))*1000/25;SCMD_StartTimedEffect(p,t1,t2,t3);return 1;}
+int SKILLSMON_SetParamTimes(D2UnitStrc*u,int id,int level){auto v=Version(u);const int p=Param(v,id,0);const unsigned t1=unsigned(Param(v,id,1))* 40;const unsigned t2=unsigned(Param(v,id,2))* 40;const unsigned t3=unsigned(Param(v,id,3))* 40;SCMD_StartTimedEffect(p,t1,t2,t3);return 1;}
