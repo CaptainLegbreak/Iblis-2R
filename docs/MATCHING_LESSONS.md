@@ -5555,3 +5555,17 @@ Solved with these: 0x140ABCB40, 0x140ABD5F0, 0x140ABCA20, 0x140ABF320; 0x140AB39
   loop gives another order (0x1403D0580).
 - **An event made with the 0x38-byte allocation** (0x14037DF00's type): its -1 id shares a register with another -1 in the function unless it is stored as
   `(unsigned int&)id = 0xFFFFFFFFu` (0x1403D0580).
+
+## Quest functions, second round: slots from dead values and atomic loops (2r-l35k, 2026-12-24)
+
+- **One local's stack slot is off by 4 or 8 and nothing else differs**: look for an inlined compare-and-exchange loop. `std::atomic<long>::compare_exchange_weak(nCount, nCount + 1)`
+  takes `nCount` by address, so the count keeps a dead slot; `_InterlockedCompareExchange` with a value leaves none. The weak pointer's lock of 0x140236970, inlined twice, needs it (0x14031BC90).
+- **An unused parameter is stored to its home slot and other locals live there**: the source read it into a value nothing uses, such as
+  `const int nVendorType = pVendor ? pVendor->dwUnitType : 6;`. The value is gone, the home slot is free for packets and loop variables (0x14031F470, 0x14031FB80).
+- **`or [p+128h],1; cmp [p],0; or [p+128h],2`** with no null test: one labelled empty loop between the two keeps the second read of the flags (0x14031BC90).
+- **A /GS cookie the original lacks**: a `char pad[8]` in a local argument struct counts as a buffer; give the unknown field a scalar type. A 16-byte box of ints on the stack counts
+  too until its struct has a constructor.
+- **A packet's slot lies below the locals made before it**: pass a braced temporary to a sender that takes `const T&` (0x14031BC90, 0x14031F470).
+- **`mov r8d,7` and `mov rdx,rbx` in the wrong order in a tail many calls share**: one of the calls is written differently. In 0x14031D780 it was a `break` out of a loop where 1.14d
+  sends the event inside the loop and returns.
+- **Case bodies follow the order of the source**: read it from the jump table's first addresses before writing a long switch (0x14031D780).
