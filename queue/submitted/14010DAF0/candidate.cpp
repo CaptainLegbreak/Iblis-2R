@@ -20,7 +20,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x000
     int dwClassId;                          // 0x004
     unsigned int dwUnitId;                  // 0x008
-    char _unk0x00C[0x10 - 0x0C];
+    char _unk0x00C[0x10 - 0xC];
     D2MissileDataStrc* pMissileData;        // 0x010
     char _unk0x018[0x38 - 0x18];
     D2DynamicPathStrc* pDynamicPath;        // 0x038
@@ -47,7 +47,6 @@ struct D2MissileStrc
     D2UnitStrc* pOrigin;
     D2UnitStrc* pTarget;
     int nMissile;
-    int nX;
     int nY;
     int nTargetX;
     int nTargetY;
@@ -104,7 +103,7 @@ struct D2MissileParamVector
 
 struct Tables_14010DAF0
 {
-    char pad[0x1158];
+    char pad[0x1120];
     void* records;
     unsigned long long count;
 };
@@ -133,9 +132,17 @@ Item_14011C0A0* sub_000000014011C0A0(D2UnitStrc* pOwner, int nIndex);   // 0x000
 void sub_00000001400EE480(void* pKey, D2UnitStrc* pUnit, int bForce);   // 0x00000001400EE480
 // iblis: differs the same object, seen through the types this unit names
 void sub_0000000140087B30(sub_0000000140087B30_State* pState);   // 0x0000000140087B30
-void sub_0000000140067750(int, int);   // 0x0000000140067750
-void sub_0000000140067700(unsigned int dwUnitId, int nUnitType);   // 0x0000000140067700
-// iblis: differs 0x14010F610's verified unit passes the unit type as an int here; as a byte the type is zero-extended first
+void CUNIT_RemoveServerSideUnit(int, int);   // 0x0000000140067750
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 void sub_000000014010F610(D2UnitStrc* pUnit);   // 0x000000014010F610
 // iblis: differs the same object, seen through the types this unit names
 
@@ -159,9 +166,9 @@ inline void MISSILE_CltRemove(D2UnitStrc* pUnit)
         sub_0000000140087B30(pLight);
 
     if (pUnit->dwFlags & 0x200000)
-        sub_0000000140067750(pUnit->dwUnitId, pUnit->dwUnitType);
+        CUNIT_RemoveServerSideUnit(pUnit->dwUnitId, pUnit->dwUnitType);
     else
-        sub_0000000140067700(pUnit->dwUnitId, pUnit->dwUnitType);
+        CLIENT_RemoveUnit(pUnit->dwUnitId, pUnit->dwUnitType);
 }
 
 inline D2DynamicPathStrc* UnitPath(D2UnitStrc* u)

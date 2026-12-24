@@ -30,7 +30,6 @@ struct Object140107760
     int type;                               // 0x00
     int classId;                            // 0x04
     int id;                                 // 0x08
-    int mode;                               // 0x0C
     MissileData_1400FBA70* data;            // 0x10
     char gap18[0x60];
     GfxData_1400FBA70* gfx;                // 0x78
@@ -55,9 +54,17 @@ Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);   // 0x
 Item_14011C0A0* sub_000000014011C0A0(Unit_1400EE480* pOwner, int nIndex);   // 0x000000014011C0A0
 void sub_00000001400EE480(void* pKey, Unit_1400EE480* pUnit, int bForce);   // 0x00000001400EE480
 void sub_0000000140087B30(sub_0000000140087B30_State* pState);   // 0x0000000140087B30
-void sub_0000000140067750(int, int);   // 0x0000000140067750
-void sub_0000000140067700(unsigned int, int);   // 0x0000000140067700
-// iblis: differs the unit type is passed as the whole int here, as 0x1400F88A0 does
+void CUNIT_RemoveServerSideUnit(int, int);   // 0x0000000140067750
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 
 inline Record_1400C5F30* MISSILE_GetMissilesTxtRecordFromUnit(Object140107760* pUnit)
 {
@@ -99,9 +106,9 @@ __forceinline void MISSILE_CltDoDefault(Object140107760* u)
     if (light)
         sub_0000000140087B30(light);
     if (u->nFlags124 & 0x200000)
-        sub_0000000140067750(u->id, u->type);
+        CUNIT_RemoveServerSideUnit(u->id, u->type);
     else
-        sub_0000000140067700(u->id, u->type);
+        CLIENT_RemoveUnit(u->id, u->type);
 }
 
 inline Motion_1400FBA70* GetMotion(Object140107760* pUnit)

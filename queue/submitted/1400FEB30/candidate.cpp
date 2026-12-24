@@ -11,9 +11,17 @@ void*sub_000000014011C0A0(Unit_000000014010F610*,int); // 0x14011C0A0
 void sub_00000001400EE480(void*,Unit_000000014010F610*,int); // 0x1400EE480
 // iblis: differs the same object, seen through the types this unit names
 void sub_0000000140087B30(sub_0000000140087B30_State*); // 0x140087B30
-void sub_0000000140067750(int,int); // 0x140067750
-void sub_0000000140067700(unsigned,int); // 0x140067700
-// iblis: differs the same object, seen through the types this unit names
+void CUNIT_RemoveServerSideUnit(int,int); // 0x140067750
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 struct sub_00000001400FBA10_Obj;
 void sub_000000014010EBA0(sub_00000001400FBA10_Obj*,float); // 0x14010EBA0
 // iblis: differs the same object, seen through the types this unit names
@@ -22,7 +30,7 @@ void sub_00000001400F6810(D2UnitStrc*,int,int,int,int); // 0x1400F6810
 // Actual complete source Units.cpp1274 pointer-return ResetLightMap boundary, with its full real assertion.
 inline sub_0000000140087B30_State*ResetLight(D2UnitStrc*u){D2_ASSERT(u);auto light=u->pending;u->pending=nullptr;return light;}
 // Exact already MATCHED130B20 source body +complete primary Missile2179; canonical sound/light/removal APIs stay opaque. No rework or helper parity claim.
-inline void Default(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400C5F30(u->version,static_cast<int>(u->classId));if(row&&row->sound>=0){auto handle=sub_000000014011C0A0(reinterpret_cast<Unit_000000014010F610*>(u),row->sound);if(handle)sub_00000001400EE480(handle,reinterpret_cast<Unit_000000014010F610*>(u),0);}auto light=ResetLight(u);if(light)sub_0000000140087B30(light);if(u->flags&0x200000)sub_0000000140067750(static_cast<int>(u->guid),u->type);else sub_0000000140067700(u->guid,u->type);}
+inline void Default(D2UnitStrc*u){if(!u)return;auto row=sub_00000001400C5F30(u->version,static_cast<int>(u->classId));if(row&&row->sound>=0){auto handle=sub_000000014011C0A0(reinterpret_cast<Unit_000000014010F610*>(u),row->sound);if(handle)sub_00000001400EE480(handle,reinterpret_cast<Unit_000000014010F610*>(u),0);}auto light=ResetLight(u);if(light)sub_0000000140087B30(light);if(u->flags&0x200000)CUNIT_RemoveServerSideUnit(static_cast<int>(u->guid),u->type);else CLIENT_RemoveUnit(u->guid,u->type);}
 // Complete Common/UNITS/Missile GetRemainingFrames source and real target-frame setter; modern float current-time14 and signed total10 independently proven matched11C990.
 inline MissileData* Data(D2UnitStrc* u)
 {
