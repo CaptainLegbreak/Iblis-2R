@@ -1,0 +1,95 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401425C0",
+ "target": "UNITSND_UpdateModeSound",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Coords_14010DCF0::Coords_14010DCF0, DATATBLS_GetDataTables, GAME_GetTickCount, UNITSND_ReadSoundTick, UNITSND_ReadAsyncSoundTick, UNITSND_WriteAsyncSoundTick, UNITSND_GetUnitSfxFlag, UNITSND_SetUnitSfx, UNITSND_GetSfxMode, UNITSND_SetSfxMode, GetRecord, SOUNDHDR_GetLoopFlag, SOUNDINST_GetSoundIdByHandle, UNITSND_PurgeUnitHints, UNITSND_GetObjectStopSound, UNITSND_GetObjectModeSound, CUNIT_GetMonsterBaseId, MONSTERS_IsValid, UNITSND_GetNeutralSound, DUNGEON_IsRoomInTown, SOUND_GetRange, SOUNDINST_IsNearPlayer, SKILLDESC_RandomInRange"
+ ],
+ "functions_verified": [
+  "0x00000001401425C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x56d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x593",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x5b9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x5df",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x605",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x62b",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x651",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x674",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5f3818c0ca2c6daf03d873adbce39d47e610e5ca6ff5d0a105350662022f7f6a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:17:48",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
