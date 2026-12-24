@@ -1,6 +1,6 @@
 # Status
 
-Every address is a virtual address in the D2R build 95032 image (image base 0x0000000140000000). The grid and its key
+Every address is a virtual address in the D2R build 91923 image (image base 0x0000000140000000). The grid and its key
 are in the [README](README.md) and the [interactive grid](https://raw.githack.com/CaptainLegbreak/Iblis-2R/main/docs/index.html);
 `python tools/board.py` prints the live queue.
 
