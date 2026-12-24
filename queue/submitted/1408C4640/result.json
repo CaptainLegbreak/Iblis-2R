@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C4640",
+ "target": "each",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Visit_1408C4640::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UFirst_1408C4640@@USecond_1408C4640@@UThird_1408C4640@@@entt@@QEBA_NXZ, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UFirst_1408C4640::?$vector::operator[], UFirst_1408C4640::?$vector::operator[], move, traverse, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, USecond_1408C4640::?$vector::operator[], USecond_1408C4640::?$vector::operator[], traverse, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UThird_1408C4640::?$vector::operator[], UThird_1408C4640::?$vector::operator[], traverse, get_as_tuple, forward_as_tuple, get_as_tuple, forward_as_tuple, get_as_tuple, forward_as_tuple, tuple_cat, UFirst_1408C4640::?$storage_iterator::?$storage_iterator, UFirst_1408C4640::?$storage_iterator::operator++, UFirst_1408C4640::?$storage_iterator::operator->, UFirst_1408C4640::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, dispatch_get, dispatch_get, dispatch_get, apply, forward, forward, _Apply_impl, get, get, get, invoke, USecond_1408C4640::?$storage_iterator::?$storage_iterator, USecond_1408C4640::?$storage_iterator::operator++, USecond_1408C4640::?$storage_iterator::operator->, USecond_1408C4640::?$storage_iterator::operator*, dispatch_get, dispatch_get, dispatch_get, UThird_1408C4640::?$storage_iterator::?$storage_iterator, UThird_1408C4640::?$storage_iterator::operator++, UThird_1408C4640::?$storage_iterator::operator->, UThird_1408C4640::?$storage_iterator::operator*, dispatch_get, dispatch_get, dispatch_get, as_const, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUFirst_1408C4640, forward, ?0AEAUSecond_1408C4640, forward, ?0AEAUThird_1408C4640, forward, forward, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, get, ?0AEAUFirst_1408C4640, ?BW4entity, ?0U_Exact_args_t, ?0AEAUFirst_1408C4640, ?0AEAUSecond_1408C4640, ?0AEAUThird_1408C4640, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x00000001408C4640"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x10c",
+   "callee": "0x00000001408BD400",
+   "name": "sub_00000001408BD400",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x1f1",
+   "callee": "0x00000001408BD400",
+   "name": "sub_00000001408BD400",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  },
+  {
+   "at": "+0x328",
+   "callee": "0x00000001408BD400",
+   "name": "sub_00000001408BD400",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c3b3d11797f0e9144e5b18214fc583e7e48c126bf6f0132e9607e6ba9ea7d8e5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:31:23",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:32:25Z",
+   "released": "2026-12-24 08:33:59Z",
+   "reason": "Byte-equal (EnTT three-component each). Needs 0x1408BD400 argument 1 (the entity) in build/ltcg_dropped_args.json; asked in docs/handoff/verifier-requests.md. Submit as is once it is there.",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Visit_1408C4640::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end,",
+   "best": true
+  }
+ ]
+}
