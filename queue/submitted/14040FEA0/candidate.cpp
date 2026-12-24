@@ -32,8 +32,8 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char p000[0x38];
-    D2AiControlStrc* pAiControl;            // 0x038
+    char p000[0x30];
+    D2AiControlStrc* pAiControl;            // 0x030
 };
 struct D2MissileDataStrc
 {
@@ -64,10 +64,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p000[0x2D0];
-    int nStates;                            // 0x2D0
-    char p2D4[0xFC4];
-    int nItemStats;                         // 0x1298
+    char p000[0x298];
+    int nStates;                            // 0x298
+    char p29C[0xFC4];
+    int nItemStats;                         // 0x1260
 };
 struct D2DataTablesSlotStrc
 {
@@ -101,10 +101,36 @@ struct D2CurseStrc
 };
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    Style_140377340 tStyle;                 // 0x00
+    int aRest[11];                          // 0x0C
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x70];
+    unsigned char nFlags;                   // 0x70
+    char unk0x71[7];
+    Block_140377340 tBlock;                 // 0x78
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 struct AttractArg_14040FEA0
 {
@@ -129,7 +155,28 @@ StatList* ApplyState(D2CurseStrc* pCurse);   // 0x0000000140363230
 void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char nAlignment, int bSet);   // 0x000000014032E850
 // iblis: differs the callers in this build zero-extend the second argument from one byte
 void sub_00000001403EABE0(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nType);   // 0x00000001403EABE0
-Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
+
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
+    Style_140377340 tStyle;
+    tStyle.nFirst = pDefaults->nFirst;
+    tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
+    tStyle.nValue = pDefaults->nValue;
+    if (pUnit && pUnit->dwUnitType == 1)
+    {
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
+    }
+    return tStyle;
+}
+
 int sub_000000014040EB80(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014040EB80
 int sub_000000014040F670(unsigned char nVersion, unsigned char nDifficulty, int nLength);   // 0x000000014040F670
 int sub_000000014040FDA0(D2UnitStrc* pUnit, AttractArg_14040FEA0* pArg);   // 0x000000014040FDA0
@@ -221,7 +268,7 @@ int sub_000000014040FEA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     if (pSkillsTxt->nAuraStat < -1 || pSkillsTxt->nAuraStat >= GetTables(pGame->nItemsTxtVersion)->nItemStats
         || pSkillsTxt->wAuraTargetState < 0 || pSkillsTxt->wAuraTargetState >= GetTables(pGame->nItemsTxtVersion)->nStates)
         return 0;
-    const unsigned char nDifficulty = sub_0000000140377340(pGame, pUnit).nFirst;
+    const unsigned char nDifficulty = GetStyle(pGame, pUnit).nFirst;
     SetFlagEx(pUnit);
     sub_000000014032E850(pTarget, 1, 1);
     // the third argument is never read and the link removed it, so its value here is not known
@@ -239,16 +286,18 @@ int sub_000000014040FEA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
     tArg.nUnitType = GetUnitType(pTarget);
     tArg.nUnitId = GetUnitId(pTarget);
     sub_0000000140361D30(pGame, pSkillsTxt->dwAuraFilter, pUnit, nRange, sub_000000014040FDA0, &tArg);
-    D2CurseStrc tCurse;
-    tCurse.nState = pSkillsTxt->wAuraTargetState;
-    tCurse.pStateRemoveCallback = sub_000000014040FD30;
-    tCurse.nStatValue = 0;
-    tCurse.pUnit = pUnit;
-    tCurse.pTarget = pTarget;
-    tCurse.nSkill = nSkill;
-    tCurse.nSkillLevel = nLevel;
-    tCurse.nDuration = nLength;
-    tCurse.nStat = -1;
-    ApplyState(&tCurse);
+    {
+        D2CurseStrc tCurse;
+        tCurse.nState = pSkillsTxt->wAuraTargetState;
+        tCurse.pStateRemoveCallback = sub_000000014040FD30;
+        tCurse.nStatValue = 0;
+        tCurse.pUnit = pUnit;
+        tCurse.pTarget = pTarget;
+        tCurse.nSkill = nSkill;
+        tCurse.nSkillLevel = nLevel;
+        tCurse.nDuration = nLength;
+        tCurse.nStat = -1;
+        ApplyState(&tCurse);
+    }
     return 1;
 }
