@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412ED6A0",
+ "target": "Session_1412ED6A0::Reset",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14007A040::String_14007A040, String_14007A040::~String_14007A040, Kind_1412ED6A0::Kind_1412ED6A0, Tail_1412ED6A0::Tail_1412ED6A0, Address_1412ED6A0::operator=, Address_1412ED6A0::Address_1412ED6A0, Address_1412ED6A0::~Address_1412ED6A0, Guard_1412ED6A0::Guard_1412ED6A0, Guard_1412ED6A0::~Guard_1412ED6A0, Items_1412ED6A0::Clear"
+ ],
+ "functions_verified": [
+  "0x00000001412ED6A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "65e7e525f6a2c5e7d95b32e0d0d226ebf5169d158bb86e8735c1dd6357a1582c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:30:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Session_1412ED6A0::Reset: 4 byte(s) differ, first at +0x62: ours 40 02 00 00 00 01 48 8b / original 48 02 00 00 00 01 48 8b bodies not compared (no marker and n",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Session_1412ED6A0::Reset: 4 byte(s) differ, first at +0x62: ours 40 02 00 00 00 01 48 8b / original 48 02 00 00 00 01 48 8b bodies not compared (no marker and n"
+  }
+ ]
+}

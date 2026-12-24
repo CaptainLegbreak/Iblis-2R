@@ -87,14 +87,14 @@ struct Service_1412ED440
     char unk0x00[0x20];
     Lock_1412ED440* pLock;                 // 0x20
     char unk0x28[0x68 - 0x28];
-    char aHandler[0x240 - 0x68];            // 0x68
-    bool b240;                              // 0x240
-    bool b241;                              // 0x241
-    void* p248;                             // 0x248
-    char unk0x250[0x268 - 0x250];
-    Object_141310500* pRelay;               // 0x268
-    void* p270;                             // 0x270
-    Address_1412BF430 tAddress;             // 0x278
+    char aHandler[0x248 - 0x68];            // 0x68
+    bool b240;                              // 0x248
+    bool b241;                              // 0x249
+    void* p248;                             // 0x250
+    char unk0x250[0x270 - 0x258];
+    Object_141310500* pRelay;               // 0x270
+    void* p270;                             // 0x278
+    Address_1412BF430 tAddress;             // 0x280
 };
 
 inline bool Send_1412ED440(Service_1412ED440* pService, int nIPv4, unsigned short nPort, int nFlags, unsigned short nChannel, const void* pData, unsigned long long nSize)

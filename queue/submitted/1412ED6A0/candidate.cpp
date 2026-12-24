@@ -127,24 +127,24 @@ struct Session_1412ED6A0
     char a048[0x190 - 0x48];
     Tables_141310F40* pTables;              // 0x190
     char a198[8];
-    char aTable1A0[0xA0];                   // 0x1A0
-    bool b240;                              // 0x240
-    bool b241;                              // 0x241
+    char aTable1A0[0xA8];                   // 0x1A0
+    bool b240;                              // 0x248
+    bool b241;                              // 0x249
     char a242[6];
-    Next_1412ED6A0* pNext;                          // 0x248
+    Next_1412ED6A0* pNext;                          // 0x250
     char a250[0x18];
-    char tShared268[0x10];                  // 0x268
-    Address_1412ED6A0 tAddress278;                  // 0x278
-    Address_1412ED6A0 tAddress2B0;                  // 0x2B0
-    void* pTimer2E8;                        // 0x2E8
-    void* pTimer2F0;                        // 0x2F0
+    char tShared268[0x10];                  // 0x270
+    Address_1412ED6A0 tAddress278;                  // 0x280
+    Address_1412ED6A0 tAddress2B0;                  // 0x2B8
+    void* pTimer2E8;                        // 0x2F0
+    void* pTimer2F0;                        // 0x2F8
     char a2F8[0x10];
-    void* pTimer308;                        // 0x308
-    char a310[0x378 - 0x310];
-    char aTable378[0x48];                   // 0x378
-    Items_1412ED6A0 tItems;                         // 0x3C0
+    void* pTimer308;                        // 0x310
+    char a310[0x380 - 0x318];
+    char aTable378[0x48];                   // 0x380
+    Items_1412ED6A0 tItems;                         // 0x3C8
     char a3D0[8];
-    bool b3D8;                              // 0x3D8
+    bool b3D8;                              // 0x3E0
 
     void Reset();
 };

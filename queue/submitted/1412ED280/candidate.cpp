@@ -104,16 +104,16 @@ struct Service_1412ED280
     Timers_1412ED280* pTimers;             // 0x28
     char unk0x30[0x210 - 0x30];
     Listener_1412ED280 tListener;          // 0x210
-    char unk0x218[0x240 - 0x218];
-    bool b240;                              // 0x240
-    bool b241;                              // 0x241
-    Handle_140170660 tRelay;                // 0x248
-    char unk0x258[0x308 - 0x258];
-    unsigned long long nTimer;              // 0x308
-    char unk0x310[0x368 - 0x310];
-    void* p368;                             // 0x368
+    char unk0x218[0x248 - 0x218];
+    bool b240;                              // 0x248
+    bool b241;                              // 0x249
+    Handle_140170660 tRelay;                // 0x250
+    char unk0x258[0x310 - 0x260];
+    unsigned long long nTimer;              // 0x310
+    char unk0x310[0x370 - 0x318];
+    void* p368;                             // 0x370
     char unk0x370[8];
-    char aTable[0x20];                      // 0x378
+    char aTable[0x20];                      // 0x380
 
     unsigned short GetPort()
     {

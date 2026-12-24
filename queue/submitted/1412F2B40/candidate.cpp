@@ -81,11 +81,11 @@ struct Service_1412F2B40
 {
     char unk0x00[0x20];
     Lock_1412F2B40* pLock;                 // 0x20
-    char unk0x28[0x268 - 0x28];
-    SharedPtr_1404881F0 tRelay;             // 0x268
-    Address_1412BF430 tAddress;             // 0x278
-    char unk0x2B0[0x418 - 0x2B0];
-    unsigned short n418;                    // 0x418
+    char unk0x28[0x270 - 0x28];
+    SharedPtr_1404881F0 tRelay;             // 0x270
+    Address_1412BF430 tAddress;             // 0x280
+    char unk0x2B0[0x420 - 0x2B8];
+    unsigned short n418;                    // 0x420
 };
 
 // Leaves the relay, keeping the address that it had.

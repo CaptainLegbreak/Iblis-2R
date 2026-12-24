@@ -24,11 +24,11 @@ struct Object_1412ED5E0
     char aUnk00[0x20];
     ILock_1412ED5E0* pLock;                 // 0x20
     char aUnk28[0x40];
-    char tHandler[0x1D8];                   // 0x68
-    bool bClosed;                           // 0x240
-    bool bClosing;                          // 0x241
+    char tHandler[0x1E0];                   // 0x68
+    bool bClosed;                           // 0x248
+    bool bClosing;                          // 0x249
     char aUnk242[0x6];
-    void* pTarget;                          // 0x248
+    void* pTarget;                          // 0x250
 };
 // 0x00000001412ED5E0
 bool sub_00000001412ED5E0(Object_1412ED5E0* pThis, int nId, unsigned short nType, int nFlags, unsigned short nChannel, const void* pData, unsigned long long nSize)

@@ -145,10 +145,10 @@ struct Service_1412F30A0
 {
     char unk0x00[0x20];
     Lock_1412F30A0* pLock;                 // 0x20
-    char unk0x28[0x268 - 0x28];
-    Object_141310500* pRelay;               // 0x268
-    char unk0x270[0x3F8 - 0x270];
-    Map_1412F30A0 tPeers;                  // 0x3F8
+    char unk0x28[0x270 - 0x28];
+    Object_141310500* pRelay;               // 0x270
+    char unk0x270[0x400 - 0x278];
+    Map_1412F30A0 tPeers;                  // 0x400
 };
 
 // Closes the connection to an address (IPv4 in the upper half, port in the lower) and forgets it.

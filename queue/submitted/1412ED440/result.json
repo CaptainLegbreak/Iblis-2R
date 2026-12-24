@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412ED440",
+ "target": "sub_00000001412ED440",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1400357E0::~String_1400357E0, Guard_1412ED440::Guard_1412ED440, Guard_1412ED440::~Guard_1412ED440, Address_1412BF430::operator=, Address_1412BF430::~Address_1412BF430, Span_1412ED5E0::Span_1412ED5E0"
+ ],
+ "functions_verified": [
+  "0x00000001412ED440"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bcfc6752f05c80ff54695eee99608ca12358fab1f25153759cd5e920f02ade37",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:30:04",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412ED440: 3 byte(s) differ, first at +0x68: ours 78 02 00 00 48 8b ac 24 / original 70 02 00 00 48 8b ac 24 bodies not compared (no marker and not u",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001412ED440: 3 byte(s) differ, first at +0x68: ours 78 02 00 00 48 8b ac 24 / original 70 02 00 00 48 8b ac 24 bodies not compared (no marker and not u"
+  }
+ ]
+}

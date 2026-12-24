@@ -92,10 +92,10 @@ struct Network
 {
     char a00[0x68];
     Peers tPeers;                           // 0x068
-    char a69[0x3C0 - 0x69];
-    Entries tEntries;                       // 0x3C0
-    char a3C1[0x3D8 - 0x3C1];
-    bool bRecording;                        // 0x3D8
+    char a69[0x3C8 - 0x69];
+    Entries tEntries;                       // 0x3C8
+    char a3C1[0x3E0 - 0x3C9];
+    bool bRecording;                        // 0x3E0
 };
 struct OnMessage
 {
