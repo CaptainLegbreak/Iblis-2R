@@ -56,6 +56,15 @@ def short(va):
 
 # ---------------------------------------------------------------- the image
 
+# The image imports the Winsock 1.1 functions by number, as the Windows SDK's ws2_32.lib says it: the library gives each of these
+# names its fixed ordinal, so a source that calls one by name links to exactly that slot.
+WS2_32_ORDINALS = {1: 'accept', 2: 'bind', 3: 'closesocket', 4: 'connect', 5: 'getpeername', 6: 'getsockname', 7: 'getsockopt', 8: 'htonl',
+                   9: 'htons', 10: 'ioctlsocket', 11: 'inet_addr', 12: 'inet_ntoa', 13: 'listen', 14: 'ntohl', 15: 'ntohs', 16: 'recv',
+                   17: 'recvfrom', 18: 'select', 19: 'send', 20: 'sendto', 21: 'setsockopt', 22: 'shutdown', 23: 'socket',
+                   51: 'gethostbyaddr', 52: 'gethostbyname', 57: 'gethostname', 111: 'WSAGetLastError', 112: 'WSASetLastError',
+                   115: 'WSAStartup', 116: 'WSACleanup', 151: '__WSAFDIsSet'}
+
+
 class Image:
     def __init__(self, path):
         self.d = open(path, 'rb').read()
@@ -113,7 +122,7 @@ class Image:
                     if not e:
                         break
                     nm = ('#%d' % (e & 0xFFFF)) if e >> 63 else self.cstr((e & 0x7FFFFFFF) + 2)
-                    self._imports[iat + 8 * i] = dll + '!' + nm
+                    self._imports[iat + 8 * i] = dll + '!' + (WS2_32_ORDINALS.get(e & 0xFFFF, nm) if e >> 63 and dll == 'ws2_32.dll' else nm)
                     i += 1
                 o += 20
         return self._imports
