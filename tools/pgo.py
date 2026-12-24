@@ -439,7 +439,7 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
                 or ins.operands[0].type != x86.X86_OP_REG or ins.operands[0].reg not in R32TO64:
             continue
         r64 = R32TO64[ins.operands[0].reg]
-        for j in range(k + 1, min(k + 5, len(insns))):
+        for j in range(k + 1, min(k + 9, len(insns))):
             n = insns[j]
             ops = n.operands
             if n.mnemonic == 'mov' and len(ops) == 2 and ops[0].type == x86.X86_OP_REG and ops[1].type == x86.X86_OP_MEM \
@@ -762,11 +762,18 @@ def normalise(obj, fsym, bare=False, regs=None, rule=False, thread=False):
                 ch = True
         if ch:
             sx['data'] = bytes(d)
-    _merge_unwind(o2, fsym, notes, {new(t) for t in inits})
+    own = set()     # the unwind entries that begin at an initialiser, by place: they are the ones to drop
+    for si, sx in enumerate(obj.sections):
+        if sx['name'] == '.pdata':
+            for off, idx, _k in sx['relocs']:
+                t = obj.symbols.get(idx)
+                if off % 12 == 0 and t and t['sec'] == fsym['sec'] and t['value'] + struct.unpack_from('<i', sx['data'], off)[0] in inits:
+                    own.add((si, off))
+    _merge_unwind(o2, fsym, notes, {new(t) for t in inits}, own)
     return o2, notes
 
 
-def _merge_unwind(o2, fsym, notes, moved):
+def _merge_unwind(o2, fsym, notes, moved, own=()):
     """Drop an unwind entry whose code now lies inside another entry of the function with the same unwind info: a
     static's initialiser had its own entry only because it stood away from the code whose saves it shares. "The same" is what
     the entry restores after following its chain: the profile build may reach the same saves through one link more or
@@ -846,7 +853,9 @@ def _merge_unwind(o2, fsym, notes, moved):
                          e['value'] + struct.unpack_from('<i', sx['data'], off + 4)[0], si, off))
     for b, e, si, off in ents:
         for b2, e2, si2, off2 in ents:
-            if (si, off) != (si2, off2) and b in moved and b2 < b < e2 \
+            # an initialiser may land exactly where another entry begins (0x14128E080): that entry stays
+            if (si, off) != (si2, off2) and b in moved \
+                    and (b2 < b < e2 or b2 == b and (si, off) in own and (si2, off2) not in own) \
                     and same(o2.sections[si], off, o2.sections[si2], off2):
                 sx = o2.sections[si]
                 sx['relocs'] = [r for r in sx['relocs'] if not off <= r[0] < off + 12]
