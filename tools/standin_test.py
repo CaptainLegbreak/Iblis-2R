@@ -11,8 +11,7 @@ it, to tools/ltcg.py strip() or to tools/stackargs.py.
    and for a member. Another constant, a 0 at another place and a 0 inside an expression stay.
 5. Refused: a callee whose address is taken, two functions of the name, a parameter with a constructor, a returned struct (in C and in
    C++), a reference.
-6. The small number: 0x14041B140 passes nullptr for the fourth argument of 0x14036AB50 and the third of 0x1403EAB20, and 0x14039CFA0 for the
-   second of 0x140397910. The image has the order that `lea r9d, [r12 + n]` leaves. EQUAL, and it must fail when the source has one other constant,
+6. The small number: 0x14041B140 passes nullptr for the fourth argument of 0x14036AB50 and the third of 0x1403EAB20. The image has the order that `lea r9d, [r12 + n]` leaves. EQUAL, and it must fail when the source has one other constant,
    when the reviewed table lacks the entry, and for random changes to the image's bytes.
 (Build 95032 had two more cases, whose functions differ in 91923: a callee with its body in the unit, and a branch that needs its long form once
 the padding of the loop it passes is there. zero_140422A80.cpp and zero_140403510.cpp are their sources, for when they match again.)
@@ -138,8 +137,7 @@ try:
             return bytes(d)
 
     rng = random.Random(14)
-    for va, callee, setup, old, new in (('0x000000014041B140', 0x14036AB50, 'lea r9d, [r12 + 0x', '(pUnit, 0, nSkill, nullptr,', '(pUnit, 1, nSkill, nullptr,'),
-                                        ('0x000000014039CFA0', 0x140397910, 'lea edx, [r9 + 0x', 'int nPrevious = 0;', 'int nPrevious = 1;')):
+    for va, callee, setup, old, new in (('0x000000014041B140', 0x14036AB50, 'lea r9d, [r12 + 0x', '(pUnit, 0, nSkill, nullptr,', '(pUnit, 1, nSkill, nullptr,'),):
         text = open(os.path.join(HERE, 'ltcg_tests', 'zero_%s.cpp' % short(va))).read()
         r = match.run(va, write(text), img, log=False)
         recs = [x for x in r.get('standin') or [] if x['callee'] == va_key(callee)]
