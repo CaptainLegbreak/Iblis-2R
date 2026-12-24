@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140288380",
+ "target": "sub_0000000140288380",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_CheckItemFlag, ITEMS_CanBeEquipped, INVENTORY_GetItemFromBodyLoc"
+ ],
+ "functions_verified": [
+  "0x0000000140288380"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ee0e4d093a6863acbda5f6a4b87806eb0ff7c72ee955a6b664c29ef1c01596d9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:45:35",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:24:07",
+   "released": "2026-12-17 08:29:16",
+   "reason": "Four probes:labelled DWORDmask+independent revalidation boundaries restore native284B;21diffbytes only output/item RBX/RDIroles+homes. Member boundary inert. Source honest,NOTES.",
+   "compiles": 4,
+   "distance": 21,
+   "last_problem": "Inventory::FindEligible: 21 byte(s) differ, first at +0x4: ours 08 48 89 74 24 10 57 48 / original 10 48 89 74 24 18 57 48",
+   "best": true
+  }
+ ]
+}
