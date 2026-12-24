@@ -59,8 +59,32 @@ struct D2QuestDataStrc
 };
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the same object under the type this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
-// iblis: differs the same object under the type this unit uses
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+struct D2Act1Quest2Ex
+{
+    char unk0x20[0x3];
+    bool bKashyaActivated;                            // 0x23
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, void (*pfCallback)(), bool bFlag);   // 0x000000014031C510
 // iblis: differs the same object under the type this unit uses
 void VisitPlayer();   // 0x00000001403C90C0
@@ -72,7 +96,7 @@ void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, void
 void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x0000000140320230
 void sub_00000001403130A0(D2ClientStrc* pClient, int nUnused, unsigned char nType, int nArg, D2BitBufferStrc* pQuestFlags);   // 0x00000001403130A0
 // iblis: differs the same object under the type this unit uses
-void sub_0000000140377780(D2GameStrc* pGame, D2UnitStrc* pPlayer, short nVendorId);   // 0x0000000140377780
+void D2GAME_NPC_AssignMercenary(D2GameStrc* pGame, D2UnitStrc* pPlayer, short nVendorId);   // 0x0000000140377780
 // 0x0000000141578EC0
 const unsigned int g_dwBitMasks[32] =
 {
@@ -149,6 +173,7 @@ inline void QUESTS_AddPlayerGUID(D2QuestGUIDListStrc* pList, int nPlayerGUID)
 // 0x00000001403C9270
 void ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    D2Act1Quest2Ex* pQuestDataEx = reinterpret_cast<D2Act1Quest2Ex*>(reinterpret_cast<char*>(pQuestData) + 0x20);
     const unsigned short nNPCNo = pQuestArg->nNPCNo;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
     D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
@@ -156,8 +181,8 @@ void ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         return;
     if (nMessageIndex == 81)
     {
-        pQuestData->timerStarted = true;
-        QUESTS_StateDebug(pQuestData, 2);
+        pQuestDataEx->bKashyaActivated = true;
+        QUESTS_SetState_Inline(pQuestData, 2);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403C9140);
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
@@ -169,14 +194,14 @@ void ACT1Q2_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         {
             pQuestData->nStatusFlags = 0;
             IteratePlayers(pQuestData, 13, 0, VisitPlayer, false);
-            QUESTS_StateDebug(pQuestData, 5);
+            QUESTS_SetState_Inline(pQuestData, 5);
             pQuestData->pfSeqFilter(pQuestData);
         }
         QUESTRECORD_SetQuestState(pQuestFlags, pQuestData->nQuest, 0);
         QUESTRECORD_ClearQuestState(pQuestFlags, pQuestData->nQuest, 1);
         QUESTS_UpdatePlayerFlags(pQuestData->pGame, pQuestArg->pPlayer);
         QUESTS_AddPlayerGUID(&pQuestData->players, UNITS_GetUnitId(pQuestArg->pPlayer));
-        sub_0000000140377780(pQuestData->pGame, pQuestArg->pPlayer, 150);
+        D2GAME_NPC_AssignMercenary(pQuestData->pGame, pQuestArg->pPlayer, 150);
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
 }
