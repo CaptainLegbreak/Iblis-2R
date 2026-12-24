@@ -77,8 +77,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     D2MonStatsTxt* pMonStatsTxt;            // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    char unk0x38[8];
     D2PathInfoStrc* pPathInfo;              // 0x40
 };
 struct D2UnitStrc
@@ -109,9 +110,9 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x1518];
-    D2DifficultyLevelsTxt* pDifficultyLevelsTxt;  // 0x1518
-    int nDifficultyLevelsTxtRecordCount;    // 0x1520
+    char unk0x000[0x14F8];
+    D2DifficultyLevelsTxt* pDifficultyLevelsTxt;  // 0x14F8
+    int nDifficultyLevelsTxtRecordCount;    // 0x1500
 };
 struct D2DataTablesSlotStrc
 {
@@ -128,22 +129,21 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
 };
 struct Block_140377340
 {
-    char aHeader[0x14];                     // 0x00
-    Style_140377340 tStyle;                 // 0x14
-    char aRest[0x20];                       // 0x1C
+    Style_140377340 tStyle;                 // 0x00
+    int aRest[11];                          // 0x0C
 };
 struct Data_140377340
 {
-    char unk0x00[0x30];
-    unsigned char nFlags;                   // 0x30
-    char unk0x31[0x47];
+    char unk0x00[0x70];
+    unsigned char nFlags;                   // 0x70
+    char unk0x71[7];
     Block_140377340 tBlock;                 // 0x78
 };
 struct Unit_140377340
@@ -165,7 +165,7 @@ struct Defaults_140377340
 };
 
 // The unit style of 0x0000000140377340; only the field that this function needs is set from the game.
-inline Style_140377340 D2GAME_GetUnitStyle(D2GameStrc* pGame, D2UnitStrc* pUnitArg)
+__forceinline Style_140377340 D2GAME_GetUnitStyle(D2GameStrc* pGame, D2UnitStrc* pUnitArg)
 {
     Defaults_140377340* pDefaults = reinterpret_cast<Defaults_140377340*>(pGame);
     Unit_140377340* pUnit = reinterpret_cast<Unit_140377340*>(pUnitArg);
@@ -174,7 +174,7 @@ inline Style_140377340 D2GAME_GetUnitStyle(D2GameStrc* pGame, D2UnitStrc* pUnitA
     if (pUnit && pUnit->nType == 1 && pUnit->pData && (pUnit->pData->nFlags & 4))
     {
         Block_140377340 tBlock = pUnit->pData->tBlock;
-        return tBlock.tStyle;
+        tStyle = tBlock.tStyle;
     }
     return tStyle;
 }
