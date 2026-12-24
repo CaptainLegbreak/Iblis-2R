@@ -5236,3 +5236,17 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **A 12-byte copy (`mov rax,[rdx]; ... mov eax,[rdx+8]`) into a 16-byte temp, then `movaps`/`movdqa` of the temp onto itself, before a call that takes an ICU StringPiece by value** (0x140326E70): build the piece in a lambda, `Call([&] { StringPiece t; t.pText = p->pText; t.nLength = p->nLength; return t; }())`. Copying `*p` gives one movups; member assignment into a named local, a brace temporary or a derived class with a copy constructor give the copy but save rbx/rsi one home slot too far on (`[rsp+0x18]` for `[rsp+0x10]`). The ICU calls there: 0x140AC1A60 is `UnicodeString(StringPiece)` (hidden result pointer), 0x140AC1B60 copyFrom, 0x140AC19E0 the destructor; a default UnicodeString is the vtable 0x141732068 plus flags 2.
 - **Twins over neighbouring table ranges** (0x140327220 and 0x140327480): one walks [0x15E0, 0x15E8), the other [0x15D8, 0x15E0) of the data tables; the second matched from the first source with the offsets changed. Look for a same-size sibling before writing from scratch.
 
+## A parameter's home slot in a function with a stack cookie, and other levers (2r-l34k, 2026-12-24)
+
+- **A saved register in the home slot of a parameter that is still used** (`mov [rsp+0F8h], rbx` and frame 0xB0 where ours has 0xC0 and a frame slot): in a function with a stack cookie the compiler
+  keeps that home slot free while the parameter goes on to a call. Put the parameter through a small class with a constructor, once, near the top, and use its member everywhere:
+  `struct D2SkillUse { int nSkillId, nSkillLevel; D2SkillUse(int nId, int nLevel) : nSkillId(nId), nSkillLevel(nLevel) {} }; const D2SkillUse tUse(nSkillId, nSkillLevel);`. No other instruction
+  moved. A plain struct, a `const` local, or a lambda around some of the calls changes nothing; all uses must go through it (0x14045F370). No callee's body has to be copied in for this.
+- **`cmp; jl; xor r12b, r12b` for a table range test on a byte** where ours makes a cmov: write the test that is always false too, `if (nType < 0 || nType >= nCount) nType = 0;` with nType an
+  `unsigned char` (0x14045EA70, 0x14045F370).
+- **Two shifts, `shl eax, 8; shl ebx, 8; add`,** where ours adds first and shifts once: the two terms have different types, `(nRoll << 8) + (nMin << 8)` with nRoll unsigned (0x14045F370).
+- **The null case kept as `jne; mov reg, 0; jmp` and not threaded away**: `int n; if (!p) n = 0; else n = p->...; return n;` in the getter (0x14012D560).
+- **A flag set or cleared behind a null test**: `if (p) { if (b) p->f |= x; else p->f &= ~x; }` with a bool parameter moved the load order (0x14012D560).
+- **Two index computations kept apart, with the base in a register**: the first use goes through a getter with a range test that always holds, `n < 0x100000000ull ? &a[n] : nullptr` (0x140138630).
+- **A word read before the type test**: bind it, `const int& nFrame = p->wFrame;`, then test (0x1401BCC50). The bias in `lea rbp, [rsp-X]` shows how many parameters there are: declare the unused fifth.
+- `__forceinline` on the versioned data-table getter alone solved 0x1403B12D0. Try it first on a near miss whose getter is `inline`.

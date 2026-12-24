@@ -53,6 +53,9 @@ How it works:
 - 2026-12-24 04:30, 2r-c104 (verifier), **for the owner**: 0x140145530 (402 bytes, docs/handoff/verifier/waiting/140145530.cpp) is byte-equal when it passes the unit's mode (`pUnit->mode`) for argument 1 of 0x1400E2A20, and two
   registers off with 0. The callee's body overwrites that argument with the unit's current mode before it reads it, so the mode is the likely value, but no caller shows it and the rule allows only 0 or nullptr then. It
   is my own function, so I don't decide it. The entry itself (0x1400E2A20 argument 1, 90 calls, none sets it) is in the table; with 0 it can be used now.
+- 2026-12-24 03:21, 2r-l34k, `argument`: 0x14045ED80 arguments 1 and 3 (rdx, r9), for 0x14045F370 (1,083 bytes, SKILLS_SrvDo058_Revive, byte-equal with them; source in queue/attempted/14045F370).
+  The body stores rdx in its home slot and writes both halves of that slot (the coordinate pair) before it reads or passes it; r9 (the skill in the recorded definition) is never read. Its only call,
+  0x14045F470, sets rcx and r8 and leaves rdx and r9.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
