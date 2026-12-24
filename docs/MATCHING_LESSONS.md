@@ -5277,3 +5277,8 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **Two index computations kept apart, with the base in a register**: the first use goes through a getter with a range test that always holds, `n < 0x100000000ull ? &a[n] : nullptr` (0x140138630).
 - **A word read before the type test**: bind it, `const int& nFrame = p->wFrame;`, then test (0x1401BCC50). The bias in `lea rbp, [rsp-X]` shows how many parameters there are: declare the unused fifth.
 - `__forceinline` on the versioned data-table getter alone solved 0x1403B12D0. Try it first on a near miss whose getter is `inline`.
+- **`python3 contrib/permute/paramhold.py OUTDIR [VA ...]`** tries this on every set of parameters of the unfinished sources and writes what comes closer. The first run (about 80 seconds) made 13
+  functions equal, some with one small fix more: 0x1409B76C0, 0x1409B0960, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60 (these need no change to homeslot.py now), 0x140B6E250, 0x140B6E360, 0x140D4EEC0,
+  0x14133E5A0, 0x1402F41E0, 0x141311580, 0x14035E450. Run it on your own near miss whenever the function has a stack cookie, and before parking one for its frame or its register saves.
+- **A byte copied from a whole int** (`mov eax,[rbx]; mov [rsp+31h],al`, ours `movzx eax, byte ptr [rbx]`): `unsigned int nType = p->dwUnitType; unsigned int& r = nType; b = (unsigned char)r;` (0x14035C020).
+- **A distance of 0 in vary.py or paramhold.py with bytes still different** is a jump target: read where the image's jump goes. In 0x1414DF500 the test of a known null had to be `if (pNode <= (Node*)0)`.
