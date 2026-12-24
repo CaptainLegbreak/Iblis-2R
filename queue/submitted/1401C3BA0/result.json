@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401C3BA0",
+ "target": "SKILLS_CltDoChargedMissile",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, Version, Used, Direction, SetInfernoFrames"
+ ],
+ "functions_verified": [
+  "0x00000001401C3BA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x24c",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x272",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x298",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7636902f7b0459e63273216dd88b72f77c04898330ffa9e1de243e4bfae20a9f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:13:34",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 16:49:49",
+   "released": "2026-12-19 17:00:03",
+   "reason": "2headererrors then4validsourceports675/673alignmentDIFF/684/696 vs673. Broady-home/levelspill/SIMD/NVgroups; actualx86parameter scratch safestep8B/fourtyportnotmatch. Allmodern9args preserved; baseline675 restored.",
+   "compiles": 6,
+   "distance": 1021,
+   "last_problem": "SKILLS_CltDoChargedMissile: ours is 717 bytes, the original is 673",
+   "best": true
+  }
+ ]
+}

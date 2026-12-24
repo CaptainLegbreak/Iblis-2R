@@ -10,22 +10,23 @@ struct Unit{unsigned type;int cls,id,mode;char gap10[0x28];Path*path;char gap40[
 struct Level{char prefix[0x1F8];int id;};struct DrlgRoom{char prefix[0x90];Level*level;};struct D2ActiveRoomStrc{char prefix[0x18];DrlgRoom*drlg;};
 struct Point{int x,y;};
 Record_1401B7560*sub_000000014006CD90(unsigned char,int); // 0x14006CD90
-Unit*sub_0000000140073B10(unsigned); // 0x140073B10
+Unit* sub_0000000140073B10(int); // 0x140073B10
 // Source-known unchanged CUNIT local-player API OPAQUE, protected body never inspected/reconstructed.
-extern unsigned g_playerIndex; // 0x141EBE5EC
+extern int g_PlayerIndex; // 0x141EBE5EC
 struct Unit_140076480;struct Room_140076480;
 Room_140076480*sub_0000000140076480(Unit_140076480*); // 0x140076480
 // Canonical opaque API retained, actual Unit result prefix independently verified1B7730.
 D2ActiveRoomStrc*UNITS_GetRoom(Unit*); // 0x14027EBF0
 // iblis: differs same actual Unit identity.
-int sub_00000001401B7730(Unit*,int*,int*); // 0x1401B7730
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+__declspec(noalias) int sub_00000001401B7730(Unit*,int*,int*); // 0x1401B7730
 // iblis: differs same actual Unit identity.
 void sub_00000001401BC660(Unit*); // 0x1401BC660
 // Source-known AttachMoveSkillEndList, keptopaque.
-int sub_000000014026CF30(Unit*); // 0x14026CF30
+int PATH_GetUnitCollisionPattern(Unit*); // 0x14026CF30
 // Source-known collisionpattern API keptopaque.
-D2ActiveRoomStrc*sub_000000014029DA80(D2ActiveRoomStrc*,int,int); // 0x14029DA80
-void sub_00000001402AC4B0(D2ActiveRoomStrc*,int,int,int,unsigned); // 0x1402AC4B0
+D2ActiveRoomStrc*COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc*,int,int); // 0x14029DA80
+void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc*,int,int,int,unsigned); // 0x1402AC4B0
 // iblis: differs same actual Room identity and allfive pattern-mask inputs.
 inline Unit*Target(Unit*u){return reinterpret_cast<Unit*>(sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)));}
 inline unsigned char Version(Unit*u){if(!u)return 0;return u->version;}
@@ -37,14 +38,18 @@ inline int Town(D2ActiveRoomStrc*r){if(r){switch(r->drlg->level->id){case 1:case
 int sub_000000014027E550(Unit*); // 0x14027E550
 int sub_000000014027E600(Unit*); // 0x14027E600
 // Source-known actual sizeX/sizeY APIs, no bodies reconstructed.
-D2ActiveRoomStrc*sub_00000001402ACDB0(D2ActiveRoomStrc*,Point*,Point*,int,unsigned,unsigned,int,int,int); // 0x1402ACDB0
+struct Room;
+struct Coord;
+Room* FreeCoordinatesImpl(Room*, Coord*, Coord*, int, unsigned int, unsigned int, int, int, int); // 0x1402ACDB0
 // Source-known complete freecoordinate implementation role, allnine modernslots.
-int sub_00000001401D01B0(Unit*,int,int,int*,int*); // 0x1401D01B0
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+__declspec(noalias) int sub_00000001401D01B0(Unit*,int,int,int*,int*); // 0x1401D01B0
 // Source-known AdjustTargetPosition role, actual modern unit-first fiveargs.
 // 0x1401D0580
-int sub_00000001401D0580(Unit*u,int id,int level){auto skill=Used(u);if(!skill)return 0;if(u==sub_0000000140073B10(g_playerIndex)){if(skill->record->id==id&&(skill->flags&1))return 0;}
+int sub_00000001401D0580(Unit*u,int id,int level){auto skill=Used(u);if(!skill)return 0;if(u==sub_0000000140073B10(g_PlayerIndex)){if(skill->record->id==id&&(skill->flags&1))return 0;}
  const bool monster=u->type==1;skill->auxiliary34=0;int x,y;
- if(monster){if(u->savedPosition){skill->cachedX18=u->savedX;skill->cachedY1C=u->savedY;}else{skill->cachedX18=X(u);skill->cachedY1C=Y(u);}Point point;if(!sub_00000001401B7730(u,&point.x,&y))return 0;point.y=y;if(u->cachedType!=u->type||u->cachedClass!=u->cls){u->cachedType=u->type;u->cachedClass=u->cls;u->width=sub_000000014027E550(u);u->height=sub_000000014027E600(u);}const int width=u->width;auto sourceRoom=UNITS_GetRoom(u);if(!sub_00000001402ACDB0(sourceRoom,&point,nullptr,width,0x3C01,0x3C01,0,50,1))return 0;x=point.x;y=point.y;}
- else{if(!sub_00000001401B7730(u,&x,&y))return 0;auto record=sub_000000014006CD90(Version(u),id);if(!record)return 0;auto room=UNITS_GetRoom(u);if(!room)return 0;room=sub_000000014029DA80(room,x,y);if(!room)return 0;if(!(record->flagsTown&1)&&Town(room))return 0;if(!sub_00000001401D01B0(u,id,level,&x,&y))return 0;}
- auto room=sub_000000014029DA80(UNITS_GetRoom(u),x,y);sub_00000001402AC4B0(room,x,y,sub_000000014026CF30(u),0x80);skill->param1=x;skill->param2=y;if(monster){auto target=Target(u);if(target){skill->param3=target->type;skill->param4=target->id;}}skill->flags=0x1080;sub_00000001401BC660(u);return 1;}
+ if(monster){if(u->savedPosition){skill->cachedX18=u->savedX;skill->cachedY1C=u->savedY;}else{skill->cachedX18=X(u);skill->cachedY1C=Y(u);}if(!sub_00000001401B7730(u,&x,&y))return 0;Point point={x,y};if(u->cachedType!=u->type||u->cachedClass!=u->cls){u->cachedType=u->type;u->cachedClass=u->cls;u->width=sub_000000014027E550(u);u->height=sub_000000014027E600(u);}const int width=u->width;auto sourceRoom=UNITS_GetRoom(u);if(!reinterpret_cast<D2ActiveRoomStrc*>(FreeCoordinatesImpl(reinterpret_cast<Room*>(sourceRoom), reinterpret_cast<Coord*>(&point), nullptr, width, 0x3C01, 0x3C01, 0, 50, 1)))return 0;x=point.x;y=point.y;}
+ else{if(!sub_00000001401B7730(u,&x,&y))return 0;auto record=sub_000000014006CD90(Version(u),id);if(!record)return 0;auto room=UNITS_GetRoom(u);if(!room)return 0;room=COLLISION_GetRoomBySubTileCoordinates(room,x,y);if(!room)return 0;if(!(record->flagsTown&1)&&Town(room))return 0;if(!sub_00000001401D01B0(u,id,level,&x,&y))return 0;}
+ auto t2_61 = UNITS_GetRoom(u);
+auto room=COLLISION_GetRoomBySubTileCoordinates(t2_61,x,y);COLLISION_SetMaskWithPattern(room,x,y,PATH_GetUnitCollisionPattern(u),0x80);skill->param1=x;skill->param2=y;if(monster){auto target=Target(u);if(target){skill->param3=target->type;skill->param4=target->id;}}skill->flags=0x1080;sub_00000001401BC660(u);return 1;}
 

@@ -25,7 +25,7 @@ struct String_140035890
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
-    char aBuffer[0x10];                     // 0x18
+    char aBuffer[0x20];                     // 0x18
 
     ~String_140035890()
     {
@@ -77,15 +77,23 @@ struct Board_140C1E0A0
     Entry_140C1E0A0 aEntries[1];            // 0x40
 };
 
+inline const char* TEXT_Find(const char* pKey, unsigned long long nLength)
+{
+    StringView_1401EB9D0 tKey(pKey, nLength);
+    return static_cast<const char*>(sub_00000001404C3C50(&tKey));
+}
+
+inline void SetName(Entry_140C1E0A0& tEntry, const char* pName)
+{
+    new (&tEntry.tName) Result_140C20CA0(sub_0000000140C20CA0(pName));
+}
+
 // 0x0000000140C1E0A0
 void sub_0000000140C1E0A0(void* pUnused, Board_140C1E0A0* pBoard, unsigned long long nIndex)
 {
-    {
-        StringView_1401EB9D0 tKey("UnknownLeaderboardName", 0x16);
-        new (&pBoard->aEntries[nIndex].tName) Result_140C20CA0(sub_0000000140C20CA0(static_cast<const char*>(sub_00000001404C3C50(&tKey))));
-    }
+    const char* pName = TEXT_Find("UnknownLeaderboardName", 0x16);
+    SetName(pBoard->aEntries[nIndex], pName);
     pBoard->aEntries[nIndex].nState = 3;
     ++pBoard->nCount;
-    StringView_1401EB9D0 tKey("UnknownLeaderboardName", 0x16);
-    NamedId_140C1E0A0 tNamed(pBoard->aEntries[nIndex].nId, static_cast<const char*>(sub_00000001404C3C50(&tKey)));
+    NamedId_140C1E0A0 tNamed(pBoard->aEntries[nIndex].nId, TEXT_Find("UnknownLeaderboardName", 0x16));
 }

@@ -1,6 +1,14 @@
+extern "C" long _InterlockedExchangeAdd(long volatile*, long);
+#pragma intrinsic(_InterlockedExchangeAdd)
 // Destructor of a lock-free queue of shared pointers: pops what is left, releases the dummy node's value, returns the
 // node to the node pool and destroys the pool.
 #include <intrin.h>
+inline long AtomicAdd(long* pValue, long nAdd)
+{
+    const long nOld = _InterlockedExchangeAdd(pValue, nAdd);
+    return nOld + nAdd;
+}
+
 struct RefCount_140C0AF70
 {
     virtual void Slot0();
@@ -11,12 +19,12 @@ struct RefCount_140C0AF70
     long nWeaks;                            // 0x0C
     void Decwref()
     {
-        if (_InterlockedDecrement(&nWeaks) == 0)
+        if (AtomicAdd(&nWeaks, -1) == 0)
             DeleteThis();
     }
     void Decref()
     {
-        if (_InterlockedDecrement(&nUses) == 0)
+        if (AtomicAdd(&nUses, -1) == 0)
         {
             Destroy();
             Decwref();
@@ -67,7 +75,8 @@ struct Queue_140C0AF70
     Head_140C0C2C0 tHead;                   // 0x10
     char aPool[0x10];                       // 0x20 (pool: its free list at 0x30)
     Head_140C0C2C0 tFree;                   // 0x30
-    bool TryPop(SharedPtr_140C0AF70<Item_140C0AF70>* pOut);   // 0x0000000140C0C0F0
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+    __declspec(noalias) bool TryPop(SharedPtr_140C0AF70<Item_140C0AF70>* pOut);   // 0x0000000140C0C0F0
     void Destroy();
 };
 
