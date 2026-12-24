@@ -4,7 +4,10 @@ struct Coords_140431230
     int nY;                                 // 0x04
     int nWidth;                             // 0x08
     int nHeight;                            // 0x0C
-    Coords_140431230() : nX(0), nY(0), nWidth(0), nHeight(0) {}
+    int nTileX;                             // 0x10
+    int nTileY;                             // 0x14
+    int nTileWidth;                         // 0x18
+    int nTileHeight;                        // 0x1C
 };
 struct ObjectsTxt_140431230
 {
@@ -30,13 +33,13 @@ struct Room_1402AB0A0
 {
     void* p00;
     Spots_140431230* pSpots;                // 0x08
-    char pad10[0x80];
-    Coords_140431230 tCoords;               // 0x90, in tiles
+    char pad10[0x70];
+    Coords_140431230 tCoords;               // 0x80
     unsigned int nSeed;                     // 0xA0
     unsigned int nSeedHigh;                 // 0xA4
 };
 unsigned short sub_00000001402AB0A0(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402AB0A0
-unsigned short sub_00000001402AB7E0(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402AB7E0
+unsigned short COLLISION_CheckCollisionMaskWithAdjacentCells(Room_1402AB0A0* pRoom, int nX, int nY, int nMask);   // 0x00000001402AB7E0
 struct Offset_140431230
 {
     int nX;
@@ -49,22 +52,30 @@ struct D2SeedStrc
     unsigned int nLowSeed;
     unsigned int nHighSeed;
 };
-inline unsigned int RollRandomNumber(D2SeedStrc* pSeed)
+union D2SeedValue
 {
-    const unsigned long long nRoll = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
-    pSeed->nHighSeed = (unsigned int)(nRoll >> 32);
-    pSeed->nLowSeed = (unsigned int)nRoll;
-    return (unsigned int)nRoll;
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
+__forceinline unsigned int RollRandomNumber(D2SeedStrc* pSeed)
+{
+    D2SeedValue tSeed;
+    tSeed.lSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
+    pSeed->nHighSeed = tSeed.nHighSeed;
+    pSeed->nLowSeed = tSeed.nLowSeed;
+    return pSeed->nLowSeed;
 }
-inline unsigned int RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+__forceinline unsigned int RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 {
     if (nMax <= 0)
         return 0;
-    const unsigned int nRoll = RollRandomNumber(pSeed);
-    const int nMask = nMax - 1;
-    if (nMask & nMax)
-        return nRoll % nMax;
-    return nRoll & nMask;
+    if ((nMax - 1) & nMax)
+        return RollRandomNumber(pSeed) % (unsigned int)nMax;
+    return RollRandomNumber(pSeed) & (nMax - 1);
 }
 inline D2SeedStrc* GetSeed(Room_1402AB0A0* pRoom) { return reinterpret_cast<D2SeedStrc*>(&pRoom->nSeed); }
 inline void GetCoords(const Room_1402AB0A0* pRoom, Coords_140431230* pCoords)
@@ -108,13 +119,13 @@ int sub_0000000140431230(void* pGame, Room_1402AB0A0* pRoom, int* pX, int* pY)
         const Spot_140431230* const pSpot = &pSpots[nSpot];
         if (pSpot->pInfo && pSpot->pInfo->nFlags & 2)
         {
-            const int nX = (tCoords.nX + pSpot->nX) * 5 + 3;
-            const int nY = (tCoords.nY + pSpot->nY) * 5 + 3;
+            const int nX = (tCoords.nTileX + pSpot->nX) * 5 + 3;
+            const int nY = (tCoords.nTileY + pSpot->nY) * 5 + 3;
             if (!sub_00000001402AB0A0(pRoom, nX, nY, 0x100))
             {
                 for (int i = 0; i < 4; ++i)
                 {
-                    if (!sub_00000001402AB7E0(pRoom, nX + g_0000000141733D60[i].nX, nY + g_0000000141733D60[i].nY, 0x1C09))
+                    if (!COLLISION_CheckCollisionMaskWithAdjacentCells(pRoom, nX + g_0000000141733D60[i].nX, nY + g_0000000141733D60[i].nY, 0x1C09))
                     {
                         *pX = nX;
                         *pY = nY;

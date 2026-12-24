@@ -18,7 +18,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
     char _unk0x08[0x88 - 0x08];
-    StatList* pStatListEx;                  // 0x88
+    StatList* stats;                        // 0x88
     char _unk0x90[0x1BD - 0x90];
     unsigned char nDataSet;                 // 0x1BD
 };
@@ -37,7 +37,7 @@ StatRecord* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x000000
 int sub_0000000140250EA0(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250EA0
 int sub_0000000140250F10(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x0000000140250F10
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStatId, int nValue, unsigned short nLayer);   // 0x0000000140254410
-D2UnitStrc* sub_00000001402826C0(D2UnitStrc* pUnit);   // 0x00000001402826C0
+void* Weapon(void* pObject);   // 0x00000001402826C0
 int D2Common_11024(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2SkillStrc* pSkill, int nType, int* pHasThrowBonus);   // 0x0000000140294340
 
 inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned short nLayer)
@@ -46,7 +46,7 @@ inline int STATLIST_UnitGetStatValue(D2UnitStrc* pUnit, int nStatId, unsigned sh
     {
         return 0;
     }
-    StatList* pStatList = pUnit->pStatListEx;
+    StatList* pStatList = pUnit->stats;
     if (!pStatList)
     {
         return 0;
@@ -70,7 +70,7 @@ inline int STATLIST_GetUnitBaseStat(D2UnitStrc* pUnit, int nStatId, unsigned sho
     {
         return 0;
     }
-    StatList* pStatList = pUnit->pStatListEx;
+    StatList* pStatList = pUnit->stats;
     if (!pStatList)
     {
         return 0;
@@ -104,9 +104,21 @@ inline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
         return SEED_RollRandomNumber(pSeed) % static_cast<unsigned int>(nMax);
     return SEED_RollRandomNumber(pSeed) & (nMax - 1);
 }
-inline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
+union D2SeedValue
 {
-    *(unsigned long long*)pSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
+__forceinline unsigned int SEED_RollRandomNumber(D2SeedStrc* pSeed)
+{
+    D2SeedValue tSeed;
+    tSeed.lSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
+    pSeed->nHighSeed = tSeed.nHighSeed;
+    pSeed->nLowSeed = tSeed.nLowSeed;
     return pSeed->nLowSeed;
 }
 
@@ -140,7 +152,7 @@ void sub_00000001401314C0(D2UnitStrc* pMissile, D2UnitStrc* pOwner)
     int nChance = STATLIST_UnitGetStatValue(pOwner, 166, 0) + STATLIST_UnitGetStatValue(pOwner, 156, 0);
     if (pOwner->dwUnitType == 0)
     {
-        D2UnitStrc* pItem = sub_00000001402826C0(pOwner);
+        D2UnitStrc* pItem = static_cast<D2UnitStrc*>(Weapon(pOwner));
         nChance += D2Common_11024(pOwner, pItem, 0, 3, nullptr);
     }
 
