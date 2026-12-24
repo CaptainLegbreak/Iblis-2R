@@ -1,51 +1,48 @@
+// Sends the client the unit's stat 0xB2 from its first stat list flagged 0x80 (packet 0x11: unit type, unit id and
+// the 16-bit value), when the value is not negative and within the count at 0x1268 of the unit's data tables.
 #include "D2Assert.h"
+#include <emmintrin.h>
 
-typedef unsigned char uint8_t;
-
-struct StatRecord;
-struct StatList_1403BA4B0
+struct StatList
 {
-    char pad00[0x1C];
-    unsigned int dwFlags;                   // 0x1C
-    char pad20[0x48];
-    StatList_1403BA4B0* pNext;              // 0x68
-    char pad70[0x60];
-    StatList_1403BA4B0* pFirst;             // 0xD0
+    char p0[0x1C];
+    int flags;                              // 0x1C
+    char p20[0x68 - 0x20];
+    StatList* previous;                     // 0x68
+};
+struct StatsEx
+{
+    char p0[0x1C];
+    int flags;                              // 0x1C
+    char p20[0xD0 - 0x20];
+    StatList* last;                         // 0xD0
 };
 struct Unit
 {
-    int type;                               // 0x00
-    unsigned classId;                       // 0x04
-    unsigned id;                            // 0x08
-    char pad0C[0x7C];
-    StatList_1403BA4B0* stats;              // 0x88
-    char pad90[0x12d];
+    int type;                               // 0x000
+    int classId;                            // 0x004
+    unsigned int id;                        // 0x008
+    char pC[0x88 - 0xC];
+    StatsEx* stats;                         // 0x088
+    char p90[0x1BD - 0x90];
     unsigned char tableIndex;               // 0x1BD
 };
-struct StatList;
-struct Record_1400F94C0 { char data[0x144]; };
-Record_1400F94C0* sub_00000001400F94C0(unsigned char, int);         // 0x00000001400F94C0
-int GetTotal(StatList*, int, StatRecord*);                          // 0x0000000140250F10
-
 struct D2DataTablesStrc
 {
-    char unk0x000[0x1268];
-    int nMaxValue;                          // 0x1268
+    char p0[0x1268];
+    int nRecords_1268;                      // 0x1268
 };
-
 struct D2DataTablesSlotStrc
 {
-    D2DataTablesStrc* pDataTables;          // 0x00
-    void* pUnused;                          // 0x08
+    D2DataTablesStrc* pDataTables;
+    void* pUnused;
 };
+extern D2DataTablesSlotStrc g_aDataTables[4];       // 0x141E14C40
 
-extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141E14C40
-
-inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
-{
-    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    return g_aDataTables[nVersion].pDataTables;
-}
+struct StatRecord;
+struct Record_1400F94C0;
+Record_1400F94C0* sub_00000001400F94C0(unsigned char nVersion, int nId);   // 0x00000001400F94C0
+int sub_0000000140250F10(StatList* pList, int nLayerStat, StatRecord* pRecord);   // 0x0000000140250F10
 
 struct StringRange_14035EB80
 {
@@ -65,52 +62,75 @@ extern char g_0000000141A04A30[];   // 0x0000000141A04A30
 
 struct Target_14035EB80
 {
-    int nId;
+    int nClientId;                          // 0x00
 };
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 
 #pragma pack(push, 1)
-struct Packet_1403BA4B0
+struct Packet0x11
 {
     unsigned char nHeader;                  // 0x00
     unsigned char nUnitType;                // 0x01
-    unsigned int dwUnitId;                  // 0x02
+    unsigned int nUnitId;                   // 0x02
     unsigned short nValue;                  // 0x06
 };
 #pragma pack(pop)
 
-// Sends packet 0x11 with stat 178 from the unit's first flagged stat list, when it is set and within the data
-// tables' limit.
+// non-original: keeps the type in a full register, through a vector register that leaves no code.
+__forceinline int Keep(int nValue)
+{
+    return _mm_cvtsi128_si32(_mm_cvtsi32_si128(nValue));
+}
+
+inline const D2DataTablesStrc* Tables(unsigned char tableIndex)
+{
+    D2_ASSERT(tableIndex >= 1 && tableIndex <= 3);
+    return g_aDataTables[tableIndex].pDataTables;
+}
+
+inline int GetStat(Unit* pUnit, StatList* pList, int nStat)
+{
+    Record_1400F94C0* pRecord = sub_00000001400F94C0(pUnit->tableIndex, nStat);
+    if (!pRecord)
+        return 0;
+    return sub_0000000140250F10(pList, nStat << 16, reinterpret_cast<StatRecord*>(pRecord));
+}
+
+inline StatList* FindStatListByFlag(StatsEx* stats, int nFlag)
+{
+    if (stats && stats->flags < 0)
+    {
+        for (StatList* list = stats->last; list; list = list->previous)
+        {
+            if (list->flags & nFlag)
+                return list;
+        }
+    }
+    return nullptr;
+}
+
 // 0x00000001403BA4B0
 void sub_00000001403BA4B0(Unit* pUnit, Target_14035EB80* pClient)
 {
     D2_ASSERT(pUnit);
-    StatList_1403BA4B0* pList = pUnit->stats;
-    if (!pList || (int)pList->dwFlags >= 0)
-        return;
-    for (pList = pList->pFirst; pList; pList = pList->pNext)
-    {
-        if (pList->dwFlags & 0x80)
-            break;
-    }
+    StatList* pList = FindStatListByFlag(pUnit->stats, 0x80);
     if (!pList)
         return;
-    int nValue;
-    auto record = sub_00000001400F94C0(pUnit->tableIndex, 178);
-    if (!record)
-        nValue = 0;
-    else
-    {
-        nValue = GetTotal(reinterpret_cast<StatList*>(pList), 178 << 16, reinterpret_cast<StatRecord*>(record));
-        if (nValue < 0)
-            return;
-    }
-    if (nValue > DATATBLS_GetDataTables(pUnit->tableIndex)->nMaxValue)
+
+    const int nValue = GetStat(pUnit, pList, 0xB2);
+    if (nValue < 0)
         return;
-    Packet_1403BA4B0 tPacket = { 0x11, (unsigned char)pUnit->type, pUnit->id, (unsigned short)nValue };
+    if (nValue > Tables(pUnit->tableIndex)->nRecords_1268)
+        return;
+
+    Packet0x11 tPacket;
+    tPacket.nHeader = 0x11;
+    tPacket.nUnitType = static_cast<unsigned char>(Keep(pUnit->type));
+    tPacket.nUnitId = pUnit->id;
+    tPacket.nValue = static_cast<unsigned short>(nValue);
     if (!pClient)
         return;
     sub_000000014035FA10(pClient);
-    StringRange_14035EB80 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket) };
-    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nId, &tRange);
+    StringRange_14035EB80 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket + 1) };
+    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nClientId, &tRange);
 }
