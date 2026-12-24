@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_0000000140351880: ours is 337 bytes, the original is 323",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:41:18Z",
+  "released": "2026-12-24 02:50:54Z",
+  "reason": "unchanged: a plain 9-byte struct copy with bLeft as an unsigned compare (the original's cmp 0x7fffffff/seta) gives 305 B, char-array forms 337 B; kept the earlier source",
+  "compiles": 4,
+  "distance": 1002,
+  "last_problem": "sub_0000000140351880: ours is 351 bytes, the original is 323"
  }
 ]

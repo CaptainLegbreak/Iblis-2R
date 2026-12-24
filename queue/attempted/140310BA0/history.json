@@ -9,5 +9,15 @@
   "distance": 155,
   "last_problem": "sub_0000000140310BA0: 155 byte(s) differ, first at +0x34: ours fa 66 89 45 2c 48 8b f1 / original f1 66 89 45 2c b9 01 00",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:41:18Z",
+  "released": "2026-12-24 02:50:54Z",
+  "reason": "unchanged 155 bytes: also tried passing pSaved->b30 through an inline setter so it loads before the data test; no change",
+  "compiles": 2,
+  "distance": 155,
+  "last_problem": "sub_0000000140310BA0: 155 byte(s) differ, first at +0x34: ours fa 66 89 45 2c 48 8b f1 / original f1 66 89 45 2c b9 01 00"
  }
 ]
