@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 00:41:19Z",
+  "released": "2026-12-24 00:48:56Z",
+  "reason": "Complete primary Duriel and AddOverlay hierarchy, true B8 copies and six asserts; 2138raw/2083normalized versus2099, broad frame/mask/height phase. All seven LightAlloc slots retained; no EQUAL.",
+  "compiles": 5,
+  "distance": 1039,
+  "last_problem": "sub_00000001401A9890: ours is 2138 bytes, the original is 2099",
+  "best": true
+ }
+]
