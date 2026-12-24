@@ -62,6 +62,7 @@ How it works:
 - 2026-12-24 05:40, 2r-l24p, `argument`: 0x1402E1A40 argument 2 (r8), for 0x140344850 (597 bytes). The body (207 bytes, recorded) reads cl, edx and r9; its one use of r8 is a write (`mov r8, rax`, 0x1402E1AF8). It is
   only in ltcg_proved_args.json today. All nine calls set ecx, edx and r9 and leave r8, each behind another call: 0x14016D802, 0x14016D849, 0x14028767A, 0x140288179, 0x14031F461, 0x14034490A, 0x140348BC8, 0x140381238,
   0x14038124E. No jump to it and no address of it in the code.
+- 2026-12-24 02:58, 2r-l38k (lane 38), `argument`: `0x00000001402E9510` argument 0 (rcx), for 0x1402E9700 (byte-equal with it, source in `queue/attempted/1402E9700/best.cpp`). 2r-8osc asked for the same on Dec 23, but that line sits in "Answered" with no ruling, so I'm asking here instead of adding a second copy. I'll submit 0x1402E9700 once the entry is in.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
