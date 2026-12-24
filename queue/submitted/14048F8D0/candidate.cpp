@@ -65,7 +65,7 @@ struct D2UnitStrc
     unsigned int dwFlags;                   // 0x124
     unsigned int secondaryFlags;            // 0x128
     int dwOwnerGUID;                        // 0x12C
-    int nNodeType;                          // 0x130
+    int nNode;                          // 0x130
     char unk0x134[0x148 - 0x134];
     struct UnitEvent* pLinkedUnits;         // 0x148
     char unk0x150[0x1BD - 0x150];
@@ -195,13 +195,30 @@ inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsi
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
+union D2SeedValue
+{
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
 __forceinline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
 {
-    unsigned long long nSeed = pSeed->nLowSeed;
-    nSeed = nSeed * 0x6AC690C5ull + pSeed->nHighSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
+    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
     pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
+    pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
+}
+__forceinline unsigned int AI_RollLimit(D2SeedStrc* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    const unsigned int nRoll = AI_RollSeed(pSeed);
+    if ((nMax - 1) & nMax)
+        return nRoll % (unsigned int)nMax;
+    return nRoll & (nMax - 1);
 }
 struct D2StaticPathStrc
 {
@@ -255,10 +272,6 @@ __forceinline void AITACTICS_RunToTargetUnit(D2GameStrc* pGame, D2UnitStrc* pUni
 {
     sub_000000014042C800(pGame, pUnit, pTarget, 15, 0, 0, 1, 0);
 }
-inline int AI_RollLimit(D2SeedStrc* pSeed, int nMax)
-{
-    return AI_RollSeed(pSeed) % nMax;
-}
 
 // AI of a monster that patrols: strikes or chases a target that comes near, and otherwise walks to one of three places around it.
 // 0x000000014048F8D0
@@ -271,7 +284,7 @@ void sub_000000014048F8D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     D2MonStatsTxt* pMonStatsTxt = pAiTickParam->pMonstatsTxt;
     const unsigned int nDifficulty = pAiTickParam->nDifficulty;
     D2SeedStrc* pSeed = &pUnit->pSeed;
-    if (pUnit->nNodeType == 11)
+    if (pUnit->nNode == 11)
         sub_0000000140436870(pGame, pUnit, nullptr, 8);
     if (pTarget)
     {
@@ -281,7 +294,7 @@ void sub_000000014048F8D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
             sub_000000014042C680(pGame, pUnit, pMonStatsTxt->wAiParam[0][nDifficulty]);
             return;
         }
-        if (nDistance < pMonStatsTxt->wAiParam[2][nDifficulty] && (int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[1][nDifficulty])
+        if (nDistance < pMonStatsTxt->wAiParam[2][nDifficulty] && (int)(AI_RollLimit(pSeed, 100)) < pMonStatsTxt->wAiParam[1][nDifficulty])
         {
             AITACTICS_SetAiParam(pUnit, 0, 100, 0);
             AITACTICS_RunToTargetUnit(pGame, pUnit, pTarget);
@@ -290,13 +303,19 @@ void sub_000000014048F8D0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     }
     const int nX = CLIENTS_GetUnitX(pUnit);
     const int nY = CLIENTS_GetUnitY(pUnit);
-    if (sub_000000014042CB20(pGame, pUnit, nX + AI_RollLimit(pSeed, 20) - 40, nY + AI_RollLimit(pSeed, 20) - 10))
+    const int nXFirst = nX + AI_RollLimit(pSeed, 20) - 40;
+    const int nYFirst = nY + AI_RollLimit(pSeed, 20) - 10;
+    if (sub_000000014042CB20(pGame, pUnit, nXFirst, nYFirst))
         return;
     int nSide = AI_RollSeed(pSeed) & 1;
-    if (sub_000000014042CB20(pGame, pUnit, nX + AI_RollLimit(pSeed, 20) - 10, nY + AI_RollLimit(pSeed, 20) - 60 * nSide + 20))
+    const int nXSecond = nX + AI_RollLimit(pSeed, 20) - 10;
+    const int nYSecond = nY + AI_RollLimit(pSeed, 20) - 60 * nSide + 20;
+    if (sub_000000014042CB20(pGame, pUnit, nXSecond, nYSecond))
         return;
     nSide ^= 1;
-    if (sub_000000014042CB20(pGame, pUnit, nX + AI_RollLimit(pSeed, 20) - 10, nY + AI_RollLimit(pSeed, 20) - 60 * nSide + 20))
+    const int nXThird = nX + AI_RollLimit(pSeed, 20) - 10;
+    const int nYThird = nY + AI_RollLimit(pSeed, 20) - 60 * nSide + 20;
+    if (sub_000000014042CB20(pGame, pUnit, nXThird, nYThird))
         return;
     sub_000000014042C5B0(pGame, pUnit, 15);
 }
