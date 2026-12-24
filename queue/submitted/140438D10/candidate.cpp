@@ -25,7 +25,7 @@ struct D2QuestInfoStrc
 struct D2GameStrc
 {
     char p000[0x104];
-    unsigned char nDifficulty;              // 0x104
+    unsigned char nSlot;              // 0x104
     char p105[0x1];
     unsigned char nItemsTxtVersion;         // 0x106
     char p107[0x20D1];
@@ -92,12 +92,14 @@ struct D2QuestDataStrc
     int nQuest2;                            // 0x2F4
     char p2F8[0x10];
     void (*pfSeqFilter)(D2QuestDataStrc* pQuestData);// 0x308
-    D2QuestDataStrc* pNext;                 // 0x310
+    D2QuestDataStrc* next;                 // 0x310
 };
 
 D2BitBufferStrc* sub_000000014030DF30(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x000000014030DF30
+// iblis: differs the same object, seen through the types this unit names
 Inventory* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
-D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nDifficulty);   // 0x000000014032D450
+// iblis: differs the same object, seen through the types this unit names
+D2UnitStrc* ITEMS_FindQuestItemInInventory(Inventory* pInventory, unsigned int dwCode, unsigned char nSlot);   // 0x000000014032D450
 void QUESTS_InitScrollTextChain(D2QuestDataStrc* pQuestData, D2TextHeaderStrc* pTextControl, unsigned short nNpcId, int nIndex);   // 0x0000000140365F90
 
 // 0x000000014165ABB0
@@ -130,9 +132,9 @@ inline unsigned int UNITS_GetClassId(D2UnitStrc* pUnit)
 
 inline D2UnitStrc* ITEMS_FindQuestItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int dwCode)
 {
-    const unsigned char nDifficulty = pGame->nDifficulty;
+    const unsigned char nSlot = pGame->nSlot;
     Inventory* pInventory = sub_000000014027D6D0(pPlayer);
-    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nDifficulty);
+    return ITEMS_FindQuestItemInInventory(pInventory, dwCode, nSlot);
 }
 
 inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
@@ -141,7 +143,7 @@ inline D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* pGame, int nQuestId)
     D2_ASSERT(nQuestId >= 0);
     if (!pQuestControl)
         return nullptr;
-    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->pNext)
+    for (D2QuestDataStrc* pQuestData = pQuestControl->pLastQuest; pQuestData; pQuestData = pQuestData->next)
     {
         if (pQuestData->id == nQuestId)
             return pQuestData;
@@ -161,8 +163,9 @@ inline bool ACT3Q5_IsOrbNotSmashed(D2GameStrc* pGame)
 
 // ACT3Q2_Callback00_NpcActivate (1.14d, body from Iblis-Codex): picks what Cain says about Khalim's flail.
 // 0x0000000140438D10
-void sub_0000000140438D10(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
+void sub_0000000140438D10(D2QuestDataStrc* p_pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    D2QuestDataStrc* pQuestData = p_pQuestData;
     D2BitBufferStrc* pQuestFlags = sub_000000014030DF30(pQuestArg->pGame, pQuestArg->pPlayer);
     const unsigned short nNpcId = UNITS_GetClassId(pQuestArg->pTarget);
     if (nNpcId != 245)
