@@ -4878,6 +4878,16 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
   setup counts while the compiler schedules. Seven to ten bytes are left in 0x1403F1DF0 (callee 0x1403F1C10), 0x1403F8020 and 0x1403F7BD0
   (0x1403EFEE0), 0x1403FB380 (0x1404156A0). All else in them is equal. tools/regargs.py on lane24-left-out refuses these ("takes a later
   argument on the stack"), so they wait for a version of it that handles such calls; don't spend variants on them.
+**More from the larger missile functions (2r-l39k, 2026-12-24)**
+- `MISSILE_SetFlags(p, MISSILE_GetFlags(p) | 4)` through the two getters gives `mov ecx; or; mov`; a plain `|=` doesn't (0x1403F2BB0).
+- D2MissileStrc with member initialisers (+0x78, +0x8C, +0x90) followed by a memset, and the params declared after the record test (0x1403F2BB0). The order in
+  which the params are assigned decides the stores: nMissile right before nTargetX in 0x1403F22C0.
+- SUNIT_IsDead switches on `UNITS_GetUnitType(pUnit)` and ends with `if (flags & 0x4000000) return 1; return 0;` (0x1403F24F0).
+- 0x1403F4080: the range formula sits in an inline helper that looks up the owner itself (game, missile, calc, class id, level).
+- Parameters by `const int&` move an argument's evaluation: before the setter's own type test (0x1403F7520), or right to left in the create wrapper (0x140402430).
+- 0x1403F7520: with everything else right, two stores addressed from the wrong base register (`[rdi+4]` for `[rbx+2Ch]`) went away with one empty loop
+  (`for (int nOnce = 1; nOnce; --nOnce) {}`) at the start of the inlined TargetY pointer getter. Try one loop at every statement of the helpers and the body by machine
+  once only registers, bases or operand order are left.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
