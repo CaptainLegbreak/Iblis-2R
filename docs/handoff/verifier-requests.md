@@ -43,6 +43,9 @@ How it works:
 - 2026-12-24 04:20, 2r-l34k, `tool`: one more function waits for the jump-table padding in tools/ltcg.py strip() that 2r-ai7z found (four lines, queue/attempted/1404876F0/NOTES.md): 0x140101970
   (812 bytes, source in queue/attempted/140101970). Its table lies on a multiple of 4 by itself in the unit build and lands 2 bytes early once two `lea rdx, ""` are gone; EQUAL with the lines in a
   private copy. Merging needs the owner's yes, which I don't have.
+- 2026-12-24 03:50, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both (3ad2f7a58d) and lane26-stack-reach (258412ecfa), merged together on main without a conflict. I read both and found nothing
+  against them; all twelve tests of the passes they touch pass, 120 random recorded functions that use the dropped arguments or home slots keep their bytes, and the sources they free are equal or INCONSISTENT (names
+  only). Those names can be put right now. cx7a-homeslot-r11 isn't needed: 0x1413102F0 is equal with lane24-both.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
