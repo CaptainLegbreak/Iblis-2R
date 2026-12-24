@@ -71,6 +71,7 @@ struct UI
 extern UI* g_0000000141EF6910;              // 0x0000000141EF6910
 extern char g_0000000141EBE4B7;             // 0x0000000141EBE4B7
 extern void* g_0000000141EDADD0;   // 0x0000000141EDADD0
+// iblis: differs the same object under the type this unit uses
 
 __declspec(noalias) Unit* sub_00000001401F38F0(Widget_1401A0520* pWidget, int nIndex);   // 0x00000001401F38F0
 __declspec(noalias) void sub_00000001401A0690(void* pCursor, int nFlags);   // 0x00000001401A0690
