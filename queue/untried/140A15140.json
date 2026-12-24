@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:41:13Z",
+  "reason": "same chunked copy with a by-value tagged callable as 0x1409018B0 (twin; one source should match both); 0x140A14F90 is still open"
+ }
+]
