@@ -4888,6 +4888,23 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - 0x1403F7520: with everything else right, two stores addressed from the wrong base register (`[rdi+4]` for `[rbx+2Ch]`) went away with one empty loop
   (`for (int nOnce = 1; nOnce; --nOnce) {}`) at the start of the inlined TargetY pointer getter. Try one loop at every statement of the helpers and the body by machine
   once only registers, bases or operand order are left.
+## Missile functions, third round: callbacks, area damage and hit lists (2r-l39k, 2026-12-24)
+
+- **Unused parameters show in the home slots** (0x1403FF9B0, 876 bytes): everything right but the stack places, with a local in the frame that ours keeps in a home slot. The original had only r9's home left for locals, so
+  the function has a third parameter that it never reads (`Unit* pTarget`, as every missile hit callback has). Adding it moved 20 instructions into place at once. Look at which homes hold locals before anything else.
+- **Early checks nested, not returned** (same function): `if (nLevel > 0) { ...; if (nLevel < pTables->nLevels) { ... } } return 1;` gives registers saved late (rsi, rdi, then r12, then rbp and r14) with every exit through one
+  `return 1`. With `return 1;` in each check all of them are pushed at the top.
+- **A found entry compared with the end again after the loop** (`cmp rbx, rcx; je`): the end as `Entry* const& pEnd = v.end();`. As a plain local our compiler jumps from the loop straight to the found case.
+- **`mov edx, -1` for a missing unit's class id, ours `lea edx, [reg-1]`**: the getter returns `unsigned int` (0x1404026F0, 0x1403FAB80, 0x1403FE2E0). `unsigned int` for a -1 field of a default entry also gives it a store of its own.
+- **`movzx eax, byte ptr [x]; and eax, 8; jne`, ours `test byte ptr [x], 8`**: the inlined test returns `int` (`return pRecord ? pRecord->nFlags & 8 : 0;`), not `bool` (0x1403FE2E0).
+- **A missile's hit list** is at +0x50 of its data: two ints (a point, or a unit's id and type), a format byte at +0x58 (1 point, 2 unit; 0 none), then range, flags and a collision mask. 0x1402DBD70 gives its point, 0x1403EF500 its
+  unit, 0x1403EF5C0 hands each unit it touches to a callback (vtable word and 0x408 bytes, `alignas(16)`, capture written first). The sources of 0x1403EF5C0, 0x1403F5840 and 0x1404026F0 have the callback, the unit list (78 in
+  place) and the damage struct ready to copy.
+- **A result that the original keeps partly in r11 and partly on the stack** (`mov r11, rax; mov [rsp+50h], rax; ...; sub edx, [rsp+54h]; sub ecx, r11d`): the subtraction in a `[&]` lambda with one empty loop in it (0x1404055F0,
+  open). The callee's body as `static __declspec(noinline)` lets r11 live across the second call.
+- **A type or id that ours replaces by the constant it was just compared with** (`mov [rsp+34h], 3`, original `mov [rsp+44h], edx`): the unit pointer is captured by reference in a lambda (`[&]`) somewhere in the function.
+- **DATATBLS_ApplyRatio** with `const int&` for multiplier and divisor, and the maximum as `a >= b ? a : b`, solved 0x140400120. Tried over the 43 released sources that have the ratio, it changes only 0x1403843B0 (45 to 39
+  instructions off); in the others the helper's form isn't what differs.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
