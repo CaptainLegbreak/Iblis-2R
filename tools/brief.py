@@ -286,6 +286,7 @@ def r91923_section(vk):
     if e:
         out += ['## What the Debug build says', '', 'A good hint, right about nine times in ten:', '']
         out += ['- name: `%s`' % e['name']] if e.get('name') else []
+        out += ['- at %s in the Debug program: `python tools/debugdis.py %s` prints it, with nothing inlined' % (e['at'], vk)] if e.get('at') else []
         out += ['- source file: %s' % e['file']] if e.get('file') else []
         out += ['- its asserts, with Blizzard\'s own names:'] if e.get('asserts') else []
         out += ['  - line %d: `%s`' % (n, x) for n, x in e.get('asserts', [])] + ['']

@@ -195,6 +195,8 @@ open(os.path.join(REPO, 'docs/index.html'), 'w').write(html)
 readme = os.path.join(REPO, 'README.md')
 rows = ['| Colour | State | Meaning | Functions | Share of code |', '|---|---|---|---:|---:|']
 for st, label, meaning, col in STATES:
+    if not count[st] and st in ('missing', 'protected', 'named'):
+        continue        # nothing in this image is in that state
     rows.append('| ![%s](docs/key/%s.svg) | %s | %s | %s | %.1f %% |' % (col, col[1:], label, meaning[0].upper() + meaning[1:],
                                                                          format(count[st], ','), nbytes[st] / total_bytes * 100))
     sw = os.path.join(REPO, 'docs', 'key', col[1:] + '.svg')

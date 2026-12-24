@@ -98,12 +98,12 @@ if not image:
             image = os.path.expanduser(c)
             break
 if not image:
-    image = ask('path to the decoded image (d2r91923.exe; ask the project owner if you do not have it)')
+    image = ask('path to the image (d2r91923.exe; ask the project owner if you do not have it)')
 image = os.path.abspath(os.path.expanduser(image))
 if not os.path.exists(image):
     fail('no file at %s' % image)
 if sha256(image) != want:
-    fail('%s does not hash to %s: wrong file, or not decoded the same way' % (image, want[:16] + '...'))
+    fail('%s does not hash to %s: it is not the image of build 91923 (contrib/CLOUD_LANE.md says where to get it)' % (image, want[:16] + '...'))
 if os.path.commonpath([image, ROOT]) == ROOT:
     fail('keep the image outside the repository (it must never be committed): %s' % image)
 ok(image)

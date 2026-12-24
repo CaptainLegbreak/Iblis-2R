@@ -1,7 +1,8 @@
 # Iblis 2R
 
 Reconstruction of the C++ source code of Diablo II Resurrected build 91923 (patch 3.1.1, Reign of the Warlock), the unprotected
-Release `D2R.exe` Blizzard published, byte for byte: 56,779 functions and 21.7 MB of code. It is the sequel to
+Release `D2R.exe` Blizzard published, byte for byte: 56,727 functions, 21.7 MB of
+code, of which 51,064 functions are the game's own and the target. It is the sequel to
 [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex), which rebuilt Diablo II 1.14d byte for byte; most of
 D2R's game code is that same code, recompiled for x64.
 
@@ -16,28 +17,25 @@ cell to see the function, search by address, name or file, filter by module, hid
 | Colour | State | Meaning | Functions | Share of code |
 |---|---|---|---:|---:|
 | ![#39d353](docs/key/39d353.svg) | Reconstructed | Verified: source that compiles to the original bytes | 39,256 | 39.2 % |
-| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 0 | 0.0 % |
-| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 0 | 0.0 % |
-| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 4,568 | 10.7 % |
-| ![#58a6ff](docs/key/58a6ff.svg) | Named | Source file known and function named | 0 | 0.0 % |
+| ![#e3b341](docs/key/e3b341.svg) | Submitted | Matched by a contributor, awaiting verification | 6 | 0.0 % |
+| ![#f0883e](docs/key/f0883e.svg) | Being attempted | Claimed by an agent right now | 1 | 0.0 % |
+| ![#d2a8ff](docs/key/d2a8ff.svg) | Attempted | Tried and released; open again, starting from the closest source so far | 4,561 | 10.7 % |
 | ![#39c5cf](docs/key/39c5cf.svg) | Named, no file | Function named (Iblis-Codex pair or curated), source file not identified yet | 134 | 1.3 % |
 | ![#a371f7](docs/key/a371f7.svg) | Located | Source file known, placeholder name | 1 | 0.0 % |
 | ![#f85149](docs/key/f85149.svg) | Unknown | No source file or name yet | 7,105 | 34.3 % |
 | ![#6e7681](docs/key/6e7681.svg) | Library | Library code, not a target: the Microsoft C/C++ runtime and third-party code (FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX, bsNetwork) | 5,663 | 14.5 % |
-| ![#000000](docs/key/000000.svg) | Missing | On a code page that is all zeros in the image: not a target | 0 | 0.0 % |
-| ![#30363d](docs/key/30363d.svg) | Arxan | Anti-tamper code woven in after compiling: not a target | 0 | 0.0 % |
 <!-- key:end -->
 
-## How the work moves: claim up to 7, attempt, release
+## How the work moves: claim, attempt, release
 
-Contributors (people and AI agents) take functions in batches. A chat claims at most **7** functions, attempts each
+Contributors (people and AI agents) take functions in batches. A chat holds at most **25** functions at a time, attempts each
 one, then submits it (byte-equal) or **releases** it back to the pool with its attempt recorded: the reason, the notes,
 the best distance reached and the closest source so far. The next agent to claim that function starts from there, and
 the queue never hands a chat a function it already attempted. So a hard function never stalls one contributor, and it
 keeps getting fresh eyes with everything learned before.
 
 ```
-open ──claim.py (≤7 per chat)──▶ claimed ──submit.py (EQUAL)──▶ submitted ──verify.py──▶ matched (green)
+open ──claim.py (≤25 per chat)──▶ claimed ──submit.py (EQUAL)──▶ submitted ──verify.py──▶ matched (green)
   ▲                                  │
   └──────release.py (reason, notes, best source)──── attempted (open again; never back to the same chat)
 ```
@@ -51,19 +49,23 @@ reproduce goes back to the pool as an attempt, with the verifier's reason.
 
 | Path | Contents |
 |---|---|
-| `tools/` | The pipeline: `setup.py`, `claim.py`, `brief.py`, `match.py`, `submit.py`, `release.py`, `grind.py`, `board.py`, `verify.py`, `grid.py`; owner side `survey.py`, `codex_pairs.py`, `library_identity.py` |
+| `tools/` | The pipeline: `setup.py`, `claim.py`, `brief.py`, `match.py`, `submit.py`, `release.py`, `grind.py`, `board.py`, `verify.py`, `grid.py`; owner side `survey.py`, `codex_pairs.py`, `library_identity.py`. `debugdis.py` reads the Debug program |
 | `queue/` | `claimed/`, `attempted/`, `submitted/`, `matched/`: the whole state of the work, as git commits |
 | `build/config.json` | Image identity, the compiler, flags, claim size, current statistics |
 | `build/functions.json` | Every function's address, length and state |
-| `build/library_functions.json` | The 965 Microsoft runtime functions found by identity |
+| `build/library_functions.json` | The Microsoft runtime functions found by identity |
 | `build/codex_pairs.json` | Functions paired with an Iblis-Codex (1.14d) body |
+| `build/debug91923.json` | What Blizzard's Debug build of the same source says about 9,900 functions: source file, asserts, names |
+| `build/r95032.json` | Each function's address in build 95032, the project's image until 2026-12-24 |
 | `names.csv` | Every function's address, name, name tier, evidence, module, file and note |
 | `Source/` | Blizzard's source tree as far as it is known; `Source/Include/D2Assert.h` is the verified retail assert |
+| `refs/` | Sources verified for other builds (93847 and 95032), to port from |
+| `contrib/` | [CLOUD_LANE.md](contrib/CLOUD_LANE.md), how a cloud chat starts; generators for function families; analysis scripts |
 | `docs/` | The grid, [MATCHING_LESSONS.md](docs/MATCHING_LESSONS.md), [STYLE.md](docs/STYLE.md), owner notes per contributor |
 
 ## Image
 
-The image is **not included** in this repository. It is the Release `D2R.exe` of build 91923, unchanged:
+The image is **not included** in this repository; ask the project owner ([CONTRIBUTING.md](CONTRIBUTING.md)). It is the Release `D2R.exe` of build 91923, unchanged:
 
 | | |
 |---|---|
@@ -75,21 +77,22 @@ The image is **not included** in this repository. It is the Release `D2R.exe` of
 | Functions | 105,300 unwind entries → 49,005 roots, plus 7,855 leaf functions with no unwind entry |
 | Compiler | MSVC 19.28 (VS2019 16.9), **LTCG** |
 
-The project worked on build 95032 (patch 3.4) until 2026-12-23. That program is protected: its start values, resources and import
+The project worked on build 95032 (patch 3.4) until 2026-12-24. That program is protected: its start values, resources and import
 table are not in the file, and 269 functions carry anti-tamper code. 91923 has all of it in the clear, and 95 % of the verified sources
-match there too. [docs/BUILD91923.md](docs/BUILD91923.md) says how it was moved.
+matched there too. [docs/BUILD91923.md](docs/BUILD91923.md) says how the project moved; the old tree is the branch `build-95032`.
 
 ## What makes this build different
 
-- **Retail asserts.** Blizzard's asserts survive, but without file, line or message: a failed assert reports only its
+- **Release asserts.** Blizzard's asserts survive, but without file, line or message: a failed assert reports only its
   return address and exits. So almost no source file names remain in the image (13 game files are known), and
   `D2_ASSERT(expr)` expands to three calls (`Source/Include/D2Assert.h`, verified by `UNITS_GetRoom`).
 - **Link-time code generation.** Small functions are inlined across source files. A candidate reproduces that by
   defining the inlined callee `inline` in its own unit; per-function matching with the plain compiler still works
   (`UNITS_GetRoom` at 0x140237CA0 was the first match, with `PATH_GetRoom` inlined from Path.cpp).
 - **Nothing is hidden.** Unlike the protected retail program, the image holds all code, start values, resources and imports.
+- **It has a Debug twin.** Blizzard's Debug build of the same source inlines nothing and keeps every assert's text, file and line.
 - **Library code**: FMOD, Granny, bgs-sdk, Botan, NVIDIA NGX and bsNetwork (found by their source paths), ICU, libcurl,
-  libvpx and the prebuilt protobuf runtime, and the Microsoft runtime (found by identity): 5,669 functions, never handed out.
+  libvpx and the prebuilt protobuf runtime, and the Microsoft runtime (found by identity): 5,663 functions, never handed out.
 
 ## Names
 
@@ -102,6 +105,7 @@ what it is.
 
 - [Iblis-Codex](https://github.com/CaptainLegbreak/Iblis-Codex): byte-exact reconstruction of Diablo II 1.14d, the
   body and name reference
+- Iblis-Resurrected's build 93847 (patch 3.3) and this project's 95032 (patch 3.4): verified sources in `refs/`
 - [D2MOO](https://github.com/ThePhrozenKeep/D2MOO): community names and struct definitions (MIT)
 
 ## License

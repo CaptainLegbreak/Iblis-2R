@@ -5,26 +5,27 @@ C++ that the image's own compiler (MSVC 2019 16.9, x64, fixed flags) turns into 
 address. Almost right counts as zero. `tools/match.py` is the judge; the verifier recompiles every submission before it
 turns green.
 
-## The cycle: claim up to 7, attempt, release
+## The cycle: claim up to 25, attempt, release
 
 Work moves through agents in small batches, so no function eats one agent's whole session and every hard function
 gets fresh eyes:
 
-1. **Claim** a batch of at most 7 functions (`claim.py`). A chat holds one batch at a time.
+1. **Claim** functions (`claim.py`): a chat holds at most 25 at a time (owner, 2026-12-24; `claim_size` in `build/config.json`).
+   Take what you can get through in a few hours: a claim goes stale after 8, and what you hold nobody else can work on.
 2. **Attempt** each one: brief, candidate, compile and compare, as many times as the attempt needs.
 3. For each function, either **submit** it (`submit.py`, when `match.py` says EQUAL) or **release** it
    (`release.py`, with a precise reason). A release puts the function back in the pool with your attempt recorded
    in `queue/attempted/<VA>/`: your reason, your notes, your best distance, and your source if it is the closest
    anyone has reached. The next agent starts from there.
-4. When you hold nothing, claim the next batch. The queue never hands you a function your chat already attempted.
+4. Claim more when you hold nothing, or top up to 25 whenever you have finished some. The queue never hands you a function your chat already attempted.
 
 `python tools/grind.py --chat <id>` runs this for you: it prints what the chat holds and one line, `NEXT: <command>`.
 Do it, and run grind again. It claims the next batch when you hold nothing.
 
 ## Before you start
 
-- `python tools/setup.py` must have succeeded, self-test included (see CONTRIBUTING.md). In a fresh cloud sandbox:
-  `contrib/bootstrap_cloud.sh <image> <name>`.
+- `python tools/setup.py` must have succeeded, self-test included (see CONTRIBUTING.md). In a fresh cloud sandbox: contrib/CLOUD_LANE.md
+  (get the image from the owner's Drive, then `contrib/bootstrap_cloud.sh <image> <name>`).
 - `python tools/board.py --open 10` shows progress, who holds what, and what the queue hands out next.
 - `docs/notes/<your name>.md` holds notes from the owner for you; `claim.py` and `board.py` print it. Read it first.
 - Read `docs/MATCHING_LESSONS.md` before your first candidate (its first section is about this build: LTCG and the
@@ -33,7 +34,7 @@ Do it, and run grind again. It claims the next batch when you hold nothing.
 
 ## The loop
 
-1. `python tools/claim.py` prints this chat's id (e.g. `2r-3f2a`) and claims up to 7 functions. Pass `--chat <id>`
+1. `python tools/claim.py` prints this chat's id (e.g. `2r-3f2a`) and claims up to 25 functions (`--count 10` for fewer). Pass `--chat <id>`
    to every later tool in this chat (or set `IBLIS_CHAT`). Copies of solved functions come first, then unsolved
    families (see "Families first"), then single functions, bottom-up (see "Callees before callers"):
    functions nobody has attempted first (those with an Iblis-Codex body before the rest), then those whose callees are all resolved, the most-called first, then
@@ -80,7 +81,7 @@ mistake goes back with `release.py <VA> --untried "<why>"`, which records no att
 Every command is one commit and one push, and many chats push at once, so finish a whole batch in three commands:
 `submit.py <VA> <VA> ...` for the EQUAL ones, `release.py --batch <file>` for the rest (a line per function: its VA, then
 its own reason, or `untried: <why>`), then `claim.py` for the next batch (`--va <VA> <VA> ...` or `--list <file>` for
-functions you choose, at most 7).
+functions you choose, at most 25 held in all).
 
 ## Families first, and functions that wait
 
@@ -196,6 +197,8 @@ The project worked on build 95032 (patch 3.4, the protected retail program) unti
   nine times in ten.
 - `build/w3r_names.json` names functions whose code Warcraft III: Reforged shares (blz containers, PopcornFX, FMOD, Direct3D
   code). The brief shows them.
+- The Debug program itself can be read too (optional, contrib/CLOUD_LANE.md): `python tools/debugdis.py <VA>` prints its version of a
+  function, with nothing inlined and each assert's text. Use it to see which helpers LTCG inlined.
 - The programs and symbol files are never in this repository, and nobody needs more than the image to match.
 
 ## Keep working
@@ -228,7 +231,7 @@ goes stale (8 hours, `claim_hours` in `build/config.json`), and then it is relea
   retail build was profile-optimised, so their guard code differs from a unit's; `match.py` reproduces the
   difference itself (`PGO: ...` in its output, `tools/pgo.py`, docs/MATCHING_LESSONS.md). Write the static plainly.
 - **Not targets:** the Microsoft runtime and third-party code (grey, `middleware`). Nothing in this image is protected, blanked
-  or missing: a handful of functions the survey calls `protected` or `missing` only look so (`build/protected.json`).
+  or missing: no function is `protected` or `missing`.
 - **EnTT template code is a game target** (owner, 2026-12-22): EnTT is a header-only library that the game compiles
   with its own types, so its instances (storage, sparse sets, `basic_any` managers, signals) count as game code like
   the protobuf code generated for the game's messages. Only prebuilt library code (the Microsoft runtime, ICU,

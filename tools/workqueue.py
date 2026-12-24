@@ -6,7 +6,7 @@
   queue/submitted/<VA>/            candidate.cpp, NOTES.md, result.json: EQUAL on a contributor's machine
   queue/matched/<VA>/              the same, after the verifier recompiled it and got EQUAL on its own machine
 
-The cycle (AGENTS.md): a chat claims a batch of at most CLAIM_SIZE functions (build/config.json "claim_size", 7),
+The cycle (AGENTS.md): a chat claims a batch of at most CLAIM_SIZE functions (build/config.json "claim_size"),
 attempts each one, and then either submits it (EQUAL) or releases it. A release puts the function back in the pool
 with the attempt recorded, for another agent to try; the chat that released it is never handed it again. A chat holds
 one batch at a time: it claims the next only when everything it holds is submitted or released.
@@ -30,7 +30,7 @@ and file names are the VA's last 9 hex digits (14048FF00 for 0x000000014048FF00)
 import calendar, json, os, shutil, time
 from common import *
 
-CLAIM_SIZE = int(CFG.get('claim_size', 7))
+CLAIM_SIZE = int(CFG.get('claim_size', 25))
 CLAIM_HOURS = float(CFG.get('claim_hours', 8))
 NOT_TARGETS = ('middleware', 'protected', 'missing', 'reconstructed')
 

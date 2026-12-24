@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Claim a batch of functions to attempt. Each claim is a commit under queue/claimed/; the push is the lock.
 
-  claim.py                              start a chat: prints its id and claims a batch (at most 7)
-  claim.py --chat 2r-3f2a               the next batch for that chat (only when it holds nothing)
+  claim.py                              start a chat: prints its id and claims a batch (at most claim_size in build/config.json, now 25)
+  claim.py --chat 2r-3f2a               the next batch for that chat, or as many as fit under the limit when it still holds some
   claim.py --chat 2r-3f2a --count 3     a smaller batch
   claim.py --chat 2r-3f2a --codex       only functions Iblis-Codex has a 1.14d body for (fastest to match)
   claim.py --chat 2r-3f2a --fresh       only functions nobody has attempted or given back untried yet
@@ -13,7 +13,7 @@
   claim.py --chat 2r-3f2a --area skills only one part of the game (its Iblis-Codex folder, D2Game/SKILLS and the like):
                                         functions of one area share helpers, so one chat stays in one; --areas lists them
   claim.py --chat 2r-3f2a --order size  the old order (smallest first), for this claim only
-  claim.py --chat 2r-3f2a --va 0x140237CA0         one specific function; several (up to 7) go in one commit and one push,
+  claim.py --chat 2r-3f2a --va 0x140237CA0         one specific function; several (up to the limit) go in one commit and one push,
                                                    and one that isn't open is named and left out
   claim.py --chat 2r-3f2a --rework 0x140237CA0     a verified function, to rewrite its source closer to the original
   claim.py --mine [--chat 2r-3f2a]      what you hold
@@ -26,8 +26,8 @@ Order of the single functions (bottom-up, build/config.json "claim_order"): fewe
 callees are all resolved (submitted, verified, or not targets), the most-called first, then the smallest; Iblis-Codex
 pairs come before all of these (owner, 2026-12-22). So a function's callees come before it, and the small functions LTCG inlined into big ones come first of all
 (tools/callgraph.py). --order size restores the old order: attempts, Codex pairs, smallest. A chat never gets back a
-function it already attempted, and holds one batch at a time: finish every function (tools/submit.py, or tools/release.py
-after attempting it) before claiming more. A claim older than claim_hours (build/config.json) is released for its
+function it already attempted, and holds at most claim_size functions at a time: finish some (tools/submit.py, or tools/release.py
+after attempting it) to claim more. A claim older than claim_hours (build/config.json) is released for its
 chat automatically and the function is open again.
 
 The chat id can also come from the environment: IBLIS_CHAT=2r-3f2a.
@@ -96,8 +96,10 @@ chat = a.chat or new_chat_id()
 if not a.chat:
     print('new chat id: %s  (pass --chat %s to every later tool in this chat, or set IBLIS_CHAT)' % (chat, chat))
 held = my_claims(chat, who)
-if held:
-    print('%s still holds %d function(s): submit or release each one first (claim.py --chat %s --mine).'
+room = CLAIM_SIZE - len(held)
+count = min(count, room)
+if room <= 0:
+    print('%s holds %d function(s), the most a chat may: submit or release some first (claim.py --chat %s --mine).'
           % (chat, len(held), chat))
     for c in held:
         print('  %s  %5d B  %s' % (c['va'], c['size'], c['name']))
@@ -120,8 +122,8 @@ def apply():
         cands = [(functions()[va]['size'], va, {}, 0)]
     elif a.va:
         want = list(dict.fromkeys(va_key(v) for v in a.va))
-        if len(want) > CLAIM_SIZE:
-            die('at most %d functions a claim' % CLAIM_SIZE)
+        if len(want) > room:
+            die('at most %d functions at a time: %s holds %d, so it can take %d more' % (CLAIM_SIZE, chat, len(held), room))
         funcs, free, st, why = functions(), {c[1]: c for c in open_functions(dict(all=True))}, None, []
         for va in want:
             if va in free:

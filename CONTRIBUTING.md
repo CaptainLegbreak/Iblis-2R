@@ -1,6 +1,6 @@
 # Contributing
 
-You claim a batch of up to 7 functions, write C++ for each, prove with `tools/match.py` that it compiles to the
+You claim up to 25 functions at a time, write C++ for each, prove with `tools/match.py` that it compiles to the
 image's exact bytes, and submit it, or release it with what you learned for the next contributor. A verifier
 recompiles every submission on their own machine; accepted ones turn green on the grid. AI agents follow
 [AGENTS.md](AGENTS.md); people can too, it is the same loop.
@@ -9,7 +9,9 @@ recompiles every submission on their own machine; accepted ones turn green on th
 
 1. **Python 3.9+, git, and push access to this repository** (ask the owner to add you as a collaborator).
 2. **The image**: the D2R build 91923 image, `d2r91923.exe` (SHA-256 in `build/config.json`). It is
-   Blizzard's code and is not distributed here; ask the project owner. Keep it outside the repository.
+   Blizzard's code and is not distributed here; ask the project owner, who shares it as a split archive
+   (`d2r91923.7z.001`, `.002`: put both in one folder and open the first with 7-Zip). Keep it outside the repository.
+   An image for build 95032 (`d2r95032...`) is the project's old one and is refused.
 3. **The compiler**: the MSVC v14.28 (Visual Studio 2019 16.9) x64 toolset. Setup checks its files against
    `build/toolchain.sha256`.
    - **Windows:** Visual Studio **2019** (or the free Build Tools 2019) → **Modify → Individual components** →
@@ -24,8 +26,8 @@ recompiles every submission on their own machine; accepted ones turn green on th
 
 - **Windows:** double-click `Get-Started.cmd` (or run `python tools\setup.py`).
 - **Linux / macOS:** `./get-started.sh --image /path/to/d2r91923.exe [--fetch-compiler --accept-msvc-license]`
-- **An AI agent's cloud sandbox** (after the owner stages the image there):
-  `contrib/bootstrap_cloud.sh /path/to/d2r91923.exe agentname`
+- **An AI agent's cloud sandbox** : follow [contrib/CLOUD_LANE.md](contrib/CLOUD_LANE.md);
+  `contrib/bootstrap_cloud.sh /path/to/d2r91923.7z.001 agentname` does the rest
 
 Setup installs capstone, checks the image and the compiler, clones D2MOO to `~/refs/D2MOO` and Iblis-Codex to
 `~/refs/Iblis-Codex`, writes `~/.iblis-2r.json`, and ends with a **self-test**: it recompiles a verified function and
@@ -34,7 +36,7 @@ requires a byte-for-byte match. If the self-test passes, your matches will repro
 ## The loop
 
 ```
-python tools/claim.py                        # prints your chat id and claims up to 7 functions
+python tools/claim.py                        # prints your chat id and claims up to 25 functions
 python tools/brief.py 0x140237CA0            # work/140237CA0/BRIEF.md (+ ATTEMPTS.md if others tried) and candidate.cpp
 #   ... write work/140237CA0/candidate.cpp ...
 python tools/match.py 0x140237CA0 --scratch  # EQUAL, or the first difference

@@ -21,7 +21,7 @@ while true; do
     fi
     PROMPT="You are a contributor to the Iblis-2R decompilation repo (Diablo II Resurrected build 91923), chat id ${CHAT}.
 Read AGENTS.md and your notes in docs/notes/ (claim.py prints them). Then loop: run 'python tools/grind.py --chat ${CHAT}',
-do exactly the command on its NEXT: line, run grind again. You claim at most 7 functions at a time, give each a real
+do exactly the command on its NEXT: line, run grind again. You hold at most 25 functions at a time, give each a real
 attempt (compiles are unlimited, use --scratch freely), then submit it if EQUAL or release it with a precise reason
 for the next agent. Never ask anyone anything and never wait for guidance: nobody is watching this session. If a tool
 fails, add one line under 'Problems' in your notes file, release that function, and continue. When your context is

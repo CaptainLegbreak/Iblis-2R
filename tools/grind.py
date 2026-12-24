@@ -6,7 +6,7 @@
                                                    compare as the reason (when you have no better reason to give)
 
 Run it after every submit or release, and whenever you are unsure what to do. When the chat holds nothing, it claims
-the next batch itself (at most 7, claim.py).
+the next batch itself (claim.py; at most claim_size in build/config.json).
 
 The cycle is claim, attempt, release: an agent gives each function a real attempt and then lets it go, so a function
 one agent cannot crack gets fresh eyes instead of eating one agent's whole session. Compiles are not capped; the
