@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:38:35Z",
+  "released": "2026-12-24 02:44:29Z",
+  "reason": "399 vs 402, 30 diffs: register swaps (unit/record, zero/constant) and the original zeroes the temp's name and tail with two xmm regs; see NOTES",
+  "compiles": 17,
+  "distance": 1001,
+  "last_problem": "sub_0000000140145530: ours is 413 bytes, the original is 402",
+  "best": true
+ }
+]
