@@ -5332,3 +5332,17 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **Two locals in home slots beyond the four register parameters**: the function has a fifth parameter, and the source reuses it as the local whose address is passed (0x1403A3BF0; its loop's entry test is still open).
 - **A value that stays in r9 across a call to `GetRect`**: the link knew the callee; define its verified body in the unit in an unnamed namespace, `__declspec(noinline)` (0x140D03A00).
 - **A lock taken before the callback is built**: build the callable inside the locked scope, not as an argument, and call the lock functions directly; a guard object swaps two registers (0x141330EA0).
+
+## Clamps by reference, bodies that write nothing, small value types: client units (2r-l31k, 2026-12-24)
+
+- **A clamp that loads its result through a chosen pointer** (`lea rax,[a]; lea rdx,[b]; cmovbe rax,rdx; movss xmm1,[rax]`) needs no volatile read:
+  `template <class T> const T& Clamp(const T& v, const T& lo, const T& hi) { return v < lo ? lo : hi < v ? hi : v; }`, called with the value itself and literal limits
+  (`Clamp(ratio, 0.0f, 1.0f)`). Two `if`s with returns, a clamp by value and Min(Max()) don't give it. 0x1401B7120 is equal this way without the volatile read of its recorded source;
+  0x1401B7350 and 0x1401B71D0 use the same `Clamp` with `Min` and `Max` by reference as its limits.
+- **A maximum with `mov rcx,&b; cmovbe rcx,&a`** where ours has `mov rcx,&a; cmova rcx,&b`: `!(b > a) ? a : b` (0x1401B7350).
+- **Members loaded before a call and used after it, without a reload**: the link knew that the callee writes nothing. Its verified body in an unnamed namespace, `__declspec(noinline)`, does it, but only
+  without a volatile access in that body; `__declspec(noalias)` didn't, as the callee takes the pointer itself (0x1401B7350).
+- **A time in rdx where ours has it in rcx**: hold it in a one-member struct, as `std::chrono` does (`struct Ns { long long v; };`), for both the time and the step (0x1401B71D0).
+- **`cmp byte ptr [rdx+rax],5Dh` where ours has `[rax+rdx]`** in a search back through a string: put the search in an inline function with two returns, the text behind the match and the text itself, not in one
+  that assigns a local (0x1401AB170).
+- **A global tested before the stores in front of it** in a constructor: declare the global `static` with its address marker, not `extern` (0x1401C95E0).
