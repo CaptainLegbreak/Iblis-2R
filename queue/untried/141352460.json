@@ -4,5 +4,11 @@
   "contributor": "claude",
   "time": "2026-12-22 08:04:17Z",
   "reason": "Arxan-protected: from +0x40 the code is anti-tamper junk (test/shl/jae, call and jumps into other functions, pops without pushes); should be state protected"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "time": "2026-12-24 00:09:07Z",
+  "reason": "protected: Arxan bytes woven in, garbage instructions at +0x40..+0x87"
  }
 ]
