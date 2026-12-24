@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:19:33Z",
+  "released": "2026-12-24 00:46:01Z",
+  "reason": "loop entry in three skill lookups, see NOTES.md",
+  "compiles": 5,
+  "distance": 1031,
+  "last_problem": "sub_000000014048A310: ours is 1799 bytes, the original is 1768",
+  "best": true
+ }
+]

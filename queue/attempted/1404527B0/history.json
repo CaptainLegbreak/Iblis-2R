@@ -9,5 +9,15 @@
   "distance": 1039,
   "last_problem": "sub_00000001404527B0: ours is 1982 bytes, the original is 1943",
   "best": true
+ },
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:19:33Z",
+  "released": "2026-12-24 00:46:01Z",
+  "reason": "stack slots of temporaries and a register pair, see NOTES.md",
+  "compiles": 12,
+  "distance": 1039,
+  "last_problem": "sub_00000001404527B0: ours is 1982 bytes, the original is 1943"
  }
 ]
