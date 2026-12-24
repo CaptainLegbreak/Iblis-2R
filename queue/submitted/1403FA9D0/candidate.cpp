@@ -56,12 +56,12 @@ struct D2SkillStrc
     unsigned char nParam2;                  // 0x28
     char p29[0x7];
     int nTargetGUID;                        // 0x30
-    char p34[0x4];
-    int nSkillLevel;                        // 0x38
+    char p34[0xC];
+    int nSkillLevel;                        // 0x40
     char p3C[0x8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char p48[0x4];
-    int bExcludeFromHighest;                // 0x4C
+    int bExcludeFromHighest;                // 0x54
 };
 struct D2SkillListStrc
 {
@@ -81,10 +81,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p0000[0x2D0];
-    int nStates;                            // 0x02D0
+    char p0000[0x298];
+    int nStates;                            // 0x0298
     char p02D4[0xE8C];
-    int nMissileCount;                      // 0x1160
+    int nMissileCount;                      // 0x1128
 };
 struct D2DataTablesSlotStrc
 {
@@ -118,7 +118,7 @@ D2UnitStrc* sub_00000001403625B0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 D2UnitStrc* sub_0000000140363CE0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int nLevel, int nOwnerGUID, int nMissile, int nX, int nY);   // 0x0000000140363CE0
 // iblis: differs the same objects under the type names this unit uses
-void sub_00000001403AC520(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pTarget, int nArg4);   // 0x00000001403AC520
+void MISSMODE_SrvDmgHitHandler(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pTarget, int nArg4);   // 0x00000001403AC520
 void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 void sub_000000014036F000(D2UnitStrc* pUnit, D2UnitStrc* pTarget, unsigned short nSkill, unsigned short nLevel, int nArg5, int nArg6, unsigned char nArg7);   // 0x000000014036F000
 int sub_000000014028D240(unsigned char nVersion, D2UnitStrc* pUnit, int nCalc, int nSkill, int nLevel);   // 0x000000014028D240
@@ -285,7 +285,7 @@ int sub_00000001403FA9D0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
             D2UnitStrc* pMissile = CreateBolt(pGame, nMissile, nSkill, nLevel, nOwnerGUID, pUnit, pTarget);
             if (pMissile)
             {
-                sub_00000001403AC520(pGame, pMissile, pTarget, 1);
+                MISSMODE_SrvDmgHitHandler(pGame, pMissile, pTarget, 1);
                 Remove(pGame, pMissile);
                 sub_000000014036F000(pUnit, pTarget, nSkill, nLevel, 0, 0, 0);
             }

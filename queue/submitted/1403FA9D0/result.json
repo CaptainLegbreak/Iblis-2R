@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403FA9D0",
+ "target": "sub_00000001403FA9D0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetX, GetY, GetHighestLevelSkill, GetLevelId, IsTown, IsInTown, GetStat, GetStatOr, GetParam7, GetStateOwner, SetStateOwner, CreateBolt, SetParam1, SetParam2"
+ ],
+ "functions_verified": [
+  "0x00000001403FA9D0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x47f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4a5",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d872692c1ad55bc9d4898bc9e6e76a496c55791603d900301efea5a4f91d9d6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:26:16",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403FA9D0: ours is 1219 bytes, the original is 1205 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403FA9D0: 2 byte(s) differ, first at +",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403FA9D0: ours is 1219 bytes, the original is 1205 with 2 LTCG dropped-argument setup(s) removed: sub_00000001403FA9D0: 2 byte(s) differ, first at +"
+  }
+ ]
+}

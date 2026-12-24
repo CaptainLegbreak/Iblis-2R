@@ -1,9 +1,9 @@
 #include "D2Assert.h"
 typedef unsigned char uint8_t;
 struct Record_1400670E0 { char pad00[0x32]; short nBaseId; char pad34[0x1C8]; };
-struct Stats { char p[0x1C]; int flags; char p20[0xB30 - 0x20]; unsigned states[1]; };
+struct Stats { char p[0x1C]; int flags; char p20[0xAF0 - 0x20]; unsigned states[1]; };
 struct Unit { int type, classId, id, mode; char p10[0x78]; Stats* stats; char p90[0x94]; unsigned flags; char p128[0x95]; uint8_t version; };
-struct Tables { char p[0x2D0]; int stateCount; char p2D4[0xF98 - 0x2D4]; int monsterCount; };
+struct Tables { char p[0x298]; int stateCount; char p2D4[0xF60 - 0x29C]; int monsterCount; };
 struct D2DataTablesSlotStrc { Tables* pDataTables; void* unused; };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 Record_1400670E0* sub_00000001400670E0(uint8_t nVersion, int nId);   // 0x00000001400670E0

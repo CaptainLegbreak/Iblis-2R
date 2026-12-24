@@ -8,13 +8,13 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
-struct Tables_1403FDD50
+struct Tables_1403FDBD0
 {
-    char _unk0x000[0x458];
-    short* pStates;                         // 0x458
-    long long nStates;                      // 0x460
-    char _unk0x468[0x11F0 - 0x468];
-    int nRecords;                           // 0x11F0
+    char _unk0x000[0x420];
+    short* pStates;                         // 0x420
+    long long nStates;                      // 0x428
+    char _unk0x468[0x11B8 - 0x430];
+    int nRecords;                           // 0x11B8
 };
 
 struct D2UnitStrc;
@@ -26,13 +26,13 @@ struct Record_1401B7560
     unsigned char nKind;                    // 0x64
 };
 
-struct Owner_1403FDD50
+struct Owner_1403FDBD0
 {
     char _unk0x000[0x106];
     unsigned char nTableIndex;              // 0x106
 };
 
-struct Filter_1403FDD50
+struct Filter_1403FDBD0
 {
     int nUnk00;                             // 0x00
     unsigned char nFlags;                   // 0x04
@@ -45,24 +45,22 @@ Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nId);   // 0x00
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int sub_000000014020BB00(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB00
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
-void sub_00000001403FD1F0(Owner_1403FDD50* pOwner, D2UnitStrc* pUnit, StatList* pStatList, Filter_1403FDD50* pFilter);   // 0x00000001403FD1F0
-void sub_00000001403FD4D0(D2UnitStrc* pUnit, StatList* pStatList, Filter_1403FDD50* pFilter);   // 0x00000001403FD4D0
-void sub_00000001403FD7C0(Owner_1403FDD50* pOwner, D2UnitStrc* pUnit, StatList* pStatList, Filter_1403FDD50* pFilter);   // 0x00000001403FD7C0
+void SKILLS_ApplyProgressiveDamageBonus(Owner_1403FDBD0* pOwner, D2UnitStrc* pUnit, StatList* pStatList, Filter_1403FDBD0* pFilter);   // 0x00000001403FCEA0
 
-inline Tables_1403FDD50* GetTables_1403FDD50(unsigned char nSlot)
+inline Tables_1403FDBD0* GetTables_1403FDBD0(unsigned char nSlot)
 {
     D2_ASSERT(nSlot >= 1 && nSlot <= 3);
-    return (Tables_1403FDD50*)g_aDataTables[nSlot].pDataTables;
+    return (Tables_1403FDBD0*)g_aDataTables[nSlot].pDataTables;
 }
 
 // For each state in the tables' list that the unit has, looks at its stat list's stat 350 and, when that names a
-// record of kind 2, 3 or 4, hands the state's stat list to that kind's function.
-// 0x00000001403FDD50
-void sub_00000001403FDD50(Owner_1403FDD50* pOwner, D2UnitStrc* pUnit, Filter_1403FDD50* pFilter)
+// record of kind 1, hands the state's stat list to 0x1403FCEA0.
+// 0x00000001403FDBD0
+void sub_00000001403FDBD0(Owner_1403FDBD0* pOwner, D2UnitStrc* pUnit, Filter_1403FDBD0* pFilter)
 {
     if (!pFilter || !(pFilter->nFlags & 1))
         return;
-    Tables_1403FDD50* pTables = GetTables_1403FDD50(pOwner->nTableIndex);
+    Tables_1403FDBD0* pTables = GetTables_1403FDBD0(pOwner->nTableIndex);
     for (short* pState = pTables->pStates, *pEnd = pState + pTables->nStates; pState != pEnd; ++pState)
     {
         int nState = *pState;
@@ -75,22 +73,10 @@ void sub_00000001403FDD50(Owner_1403FDD50* pOwner, D2UnitStrc* pUnit, Filter_140
         if (!pRecord)
             continue;
         int nValue = sub_000000014020BB00(pStatList, 350 << 16, pRecord);
-        if (nValue <= 0 || nValue >= GetTables_1403FDD50(pOwner->nTableIndex)->nRecords)
+        if (nValue <= 0 || nValue >= GetTables_1403FDBD0(pOwner->nTableIndex)->nRecords)
             continue;
         Record_1401B7560* pEntry = sub_0000000140067390(pOwner->nTableIndex, nValue);
-        if (!pEntry)
-            continue;
-        switch (pEntry->nKind)
-        {
-        case 2:
-            sub_00000001403FD1F0(pOwner, pUnit, pStatList, pFilter);
-            break;
-        case 3:
-            sub_00000001403FD4D0(pUnit, pStatList, pFilter);
-            break;
-        case 4:
-            sub_00000001403FD7C0(pOwner, pUnit, pStatList, pFilter);
-            break;
-        }
+        if (pEntry && pEntry->nKind == 1)
+            SKILLS_ApplyProgressiveDamageBonus(pOwner, pUnit, pStatList, pFilter);
     }
 }

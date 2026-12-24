@@ -54,8 +54,8 @@ struct AiControl_140401410
 };
 struct D2MonsterDataStrc
 {
-    char p00[0x38];
-    AiControl_140401410* pAiControl;     // 0x38
+    char p00[0x30];
+    AiControl_140401410* pAiControl;     // 0x30
 };
 struct D2UnitStrc
 {
@@ -85,10 +85,10 @@ struct Record_1401B7560
 };
 struct DataTables_140401410
 {
-    char p0000[0xF98];
-    int nMonsterCount;                      // 0x0F98
-    char p0F9C[0x364];
-    int nPetTypeCount;                      // 0x1300
+    char p0000[0xF60];
+    int nMonsterCount;                      // 0x0F60
+    char p0F9C[0x37C];
+    int nPetTypeCount;                      // 0x12E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -137,7 +137,7 @@ struct ModeChange
     unsigned short unk2A;                   // 0x2A
 };
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nMode, ModeChange* pChange);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x000000014032BC80
 void sub_000000014032E850(D2UnitStrc* pUnit, unsigned char n2, int n3);   // 0x000000014032E850
 // iblis: differs the second argument is loaded as a byte here, which an int parameter does not give
@@ -150,7 +150,7 @@ D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   //
 // iblis: differs the same call, with the game, unit and argument types this unit uses
 int sub_00000001404118E0(D2GameStrc* pGame, D2UnitStrc* pOwner, D2UnitStrc* pPet, int nLevel, int nBonus);   // 0x00000001404118E0
 // iblis: differs the game and unit types go by the names of this unit
-void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void D2GAME_SetSummonPassiveStats(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
 static __declspec(noinline) int sub_0000000140368A20(D2GameStrc* pGame, D2UnitStrc* pUnit, int* pX, int* pY);
 static __declspec(noinline) int sub_00000001402502E0(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
 static __declspec(noinline) int sub_000000014036AB50(D2UnitStrc* pUnit, int bMonster, int nSkill, int nUnused, int* pMode, int* pX, int* pY);
@@ -426,9 +426,9 @@ D2UnitStrc* sub_0000000140401410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nX, i
         return nullptr;
     sub_000000014032E850(pPet, 2, 1);
     sub_00000001404118E0(pGame, pUnit, pPet, 0, nLevel);
-    sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
+    D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkill, nLevel, GetOwnerId(pUnit), 0);
     ModeChange tChange;
     sub_000000014038CB80(pPet, nMode, &tChange);
-    sub_000000014038C4A0(pGame, &tChange, 1);
+    D2GAME_ModeChange(pGame, &tChange, 1);
     return pPet;
 }

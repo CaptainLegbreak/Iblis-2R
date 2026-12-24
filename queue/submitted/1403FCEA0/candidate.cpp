@@ -109,12 +109,12 @@ struct D2SkillStrc
     D2SkillsTxtId* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
     int nSkillMode;                         // 0x10
-    char _unk0x14[0x24];
-    int nSkillLevel;                        // 0x38
+    char _unk0x14[0x2C];
+    int nSkillLevel;                        // 0x40
     char _unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char _unk0x48[0x4];
-    int bExcludeFromHighest;                // 0x4C
+    int bExcludeFromHighest;                // 0x54
 };
 struct D2SkillListStrc
 {
@@ -131,12 +131,12 @@ struct Record_1401B7560
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1268];
-    int nRecords_1268;             // 0x1268
+    char unk0x0000[0x1230];
+    int nRecords_1268;             // 0x1230
     char unk0x126C[0x2C];
-    int nItemStatCostTxtRecordCount;        // 0x1298
-    char unk0x129C[0x264];
-    int* pLimit_1500;                       // 0x1500
+    int nItemStatCostTxtRecordCount;        // 0x1260
+    char unk0x129C[0x27C];
+    int* pLimit_1500;                       // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -162,7 +162,7 @@ struct Object_1401B5340;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 struct Game_14024AAB0;
 struct Entry_14024AAB0;
-int sub_000000014024B130(Game_14024AAB0* pUnit, Entry_14024AAB0* pSkill, int nFlags);   // 0x000000014024B130
+int SKILLS_GetBonusSkillLevel(Game_14024AAB0* pUnit, Entry_14024AAB0* pSkill, int nFlags);   // 0x000000014024B130
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nLevel);   // 0x000000014028D240
 
 inline D2SkillStrc* SKILLS_GetHighestLevelSkillFromSkillId(D2UnitStrc* pUnit, int nSkillId)
@@ -194,7 +194,7 @@ inline int SKILLS_GetSkillLevel(D2UnitStrc* pUnit, D2SkillStrc* pSkill, int bBon
         return 0;
     int nLevel = pSkill->nSkillLevel;
     if (bBonus && pSkill->nOwnerGUID == -1)
-        nLevel += sub_000000014024B130(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
+        nLevel += SKILLS_GetBonusSkillLevel(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
     return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->nItemsTxtVersion));
 }
 
