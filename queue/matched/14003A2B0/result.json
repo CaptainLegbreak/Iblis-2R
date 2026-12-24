@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014003A2B0",
+ "target": "sub_000000014003A2B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate16, HashKey, FindLink, Insert, InsertAll, UBytePair_14003A2B0::?$initializer_list::?$initializer_list, UBytePair_14003A2B0::?$initializer_list::begin, UBytePair_14003A2B0::?$initializer_list::end"
+ ],
+ "functions_verified": [
+  "0x000000014003A2B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1037",
+   "callee": "0x00000001406692A0",
+   "name": "sub_00000001406692A0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x1113",
+   "callee": "0x00000001406692A0",
+   "name": "sub_00000001406692A0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "26acfb17898edc141dacef33b956844e4de522504a594265482182c6e59adcc7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 18:21:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l34k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:41:02Z",
+   "released": "2026-12-24 08:41:33Z",
+   "reason": "equal; waits only for argument 0 of 0x1406692A0 in the dropped-argument table (requested); submit this source then",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Allocate16, HashKey, FindLink, Insert, InsertAll, UBytePair_14003A2B0::?$initializer_list::?$initializer_list, UBytePair_14003A2B0::?$initializer_list::begin, UBytePair_14003A2B0::?$initializer_list::end",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:45:34"
+}

@@ -1,0 +1,77 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402FB740",
+ "target": "sub_00000001402FB740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, ItemPosition::ItemPosition, SUNIT_GetServerUnit, ITEMS_SetItemFlag, ITEMS_SetPrevPage, UNITS_SetUpdateFlag, SUNIT_SetUpdate, SUNIT_MoveItem, MakePoint, INVENTORY_GetCursorItem, GetPacketPage, SetGridPosition, SetBodyPosition, IsSamePosition"
+ ],
+ "functions_verified": [
+  "0x00000001402FB740",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x215",
+   "callee": "0x00000001402F1B50",
+   "name": "sub_00000001402F1B50",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x6cd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x6f3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x719",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f544f580131dbb0aefe54c751fbfc27b3afbf4bf22709eb22853b4dbf8b7ed89",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 18:37:51",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_00000001402FB740: ours is 1852 bytes, the original is 1824 with 4 LTCG dropped-argument setup(s) removed: sub_00000001402FB740: ours is 1829 bytes, the orig",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_00000001402FB740: ours is 1852 bytes, the original is 1824 with 4 LTCG dropped-argument setup(s) removed: sub_00000001402FB740: ours is 1829 bytes, the orig"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 18:45:34"
+}

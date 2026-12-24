@@ -1,6 +1,6 @@
 {
  "verifier": "claude",
- "time": "2026-12-24 15:52:12",
+ "time": "2026-12-24 18:46:03",
  "files": {
   "tools/batch_test.py": "1a3e92cd1c7f081ec6ecb13644dcf80ff98f89795a7f7235edd8a880a6515496",
   "tools/board.py": "e58e14420eb9ee4531623771e8ffc15faa56461de238e73fb111e347a66fc3ec",
@@ -79,6 +79,7 @@
   "tools/ltcg_tests/unwind_140579E40.cpp": "8a8ac05cb355b1af8fccfc2f83e4956456f6e05e811e7c9248bca7820379c480",
   "tools/ltcg_tests/unwind_1405E89F0.cpp": "0305ae19ce4d56dbd167543485672e22d05dc09d86a1d3fc587ebeeb7b81ed90",
   "tools/ltcg_tests/zero_140403510.cpp": "b00022672ef80ccbfc4c89fec4277566dc1bb14d3d8d10a80ffaca4b34c824c1",
+  "tools/ltcg_tests/zero_14041B140.cpp": "e08dcd6ce9865d2201bf801d83398a8f4909c9b638a594beb369a723b7eb5fce",
   "tools/ltcg_tests/zero_140422A80.cpp": "07070b16c8ea3ea31128f3dbfa91b9489039db24c157c2997dbf333bdb10050f",
   "tools/ltcg_tests/zero_14044EB20.cpp": "0aacde878ffd684fde206940015ec2a59f48b60028bf1ab2054a7c129fbdff64",
   "tools/ltcg_tests/zero_14046E1E0.cpp": "3ccf709278518a8793b93e07bb2f72c527ee0dd143f49609498b29a5f5b6cc7e",
@@ -123,9 +124,9 @@
   "tools/source_tree.py": "21a56957733c999e5493e0168dd225c9b9a958044264f78a76192facb9c37b05",
   "tools/stackargs.py": "9cd721896a5777759aa1281d6d93c9600cf7d109360f18ea74c17f5504d55ad0",
   "tools/stackargs_ctest.py": "327b6cb9ff112610bd39fe8be8cad95dd8d69fd0983fd0316188c78b7036ed0d",
-  "tools/stackargs_test.py": "6072714a0c4bc8589ae43aed3f1fb8abb14c970ef5b84386d4cdfc6548c8de5c",
+  "tools/stackargs_test.py": "7f495a1945fcfd767b56db55baf36176e1bfbe28feb5a0c2f629718b86321f4e",
   "tools/standin.py": "18981f8384c498ee9163b95a7260ba76b6b89302f7e88a44b1380391e2b87d24",
-  "tools/standin_test.py": "a0357b8148698ff3e72b71dd3c035522ed6c167d1db17728a9848b6567d618af",
+  "tools/standin_test.py": "5768f0ce9dfe2e819a363d4c9bd1ca7bb5f2c25a6d8b94a110b7e5b133e95c94",
   "tools/start_values.py": "5f69e89b2d1fe55bbe21934df6de374bb5059b997566b2ae44f6117cab64fd21",
   "tools/submit.py": "30dabd6d6e8f77b29828db433022e13ce3ccc503464c44a6ff86b59e4cd5166a",
   "tools/submit_test.py": "3dff573aae5cd4903c2a01363eb2c3ff99b066d3936df1117ea5711c12d5a52d",
