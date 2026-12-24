@@ -5449,3 +5449,23 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **A null local that the original loads again (`mov rdx, r15`) in a coordinate getter**: `if (pPath) return PATH_GetX(pPath); return 0;` with a null test inside PATH_GetX too (0x1403906F0).
 - **A tail call where ours calls and returns**: a local whose address is taken stands in the same scope. Put the rest of the function in the `else` (0x14038D690).
 - **A copied call sent before the test in the other order** (`mov r8d, [rsi]` first): declare the two locals in the original's load order (0x14038DA10: the townsperson before the message).
+
+## Near-twins of every open function, EnTT visits, enum readers, callables (2r-l32k, 2026-12-24)
+
+- **Fresh functions with a solved twin go fast.** contrib/lane32/look.py compares every OPEN function (not only the tried ones, as contrib/lookalike.py does) with the solved ones, and `look.py pair VA SOLVED` prints
+  the two side by side. Starting from the twin's source, 0x140E33BA0, 0x14028B840, 0x140C52B20 and 0x1409A0A70 took one to three compiles. Rebuild the list after a day, others take them too.
+- **`entt::basic_view::each` as an explicit instantiation** (`std:c++17`, `ENTT_PAGE_SIZE 1024`, the published 3.6 header): the strides give the component sizes, the pools' tuple lies last component first. When the visit takes the
+  whole pack through `std::apply`, put an override of `std::apply` in front of the include. `__declspec(noalias)` on the visit's `operator()` (or on what it calls) puts the two copies of the closure into one stack slot
+  (0x140593CF0, 0x14058C230, 0x1405359E0).
+- **`view().each(f)` with the two `each<Component>` out of line**: the pools and the view's driving set are read once into locals (`const auto [a, b] = pools;`), both callees `noalias`, and the 16 captured bytes an `alignas(16)`
+  struct: the copy to the argument slot is then `movaps` (0x14053ACD0).
+- **PopcornFX enum text readers**: `if (pEnum > nullptr)` for the first test stops the compiler from threading the jump, so that the dropped stack argument lines up; a value kept in the home slot of an unread third argument
+  is a union parameter; `alignas(16)` on the text pointer keeps it in the frame; an inlined `ReadName(pEnum, pText, *pValue)` that returns the length gives the partly threaded paths (0x140812310 and its neighbours).
+- **A big value caught by a lambda, twice on the stack** (each 16 bytes loaded once and stored at [rsp+40h] and [rsp+C0h]): a local copy taken through `const T& Get() const { return *this; }` (that gives the `movaps` loads), caught by value,
+  and the closure handed by value to an inlined `Set(F f)`. The function object's vtable comes after the copy with `std::launder(this)->pVtbl = ...` (0x140975F80).
+- **`if (p) Free(p); p = nullptr;` for several members in a row**, where ours loads the next member before it stores the null: an inline `Release(T*& p)` for each keeps the order (0x1409A0A70).
+- **`return condition ? Text(A) : Text(B)`**: the inline function has to take the string view by value; by reference the `lea` lands behind the branch (0x140CC42C0, as in 0x140CD13C0).
+- **An optional moved through a temporary, with a cookie in the original**: the optional's storage is a `char` array with a cast; a union with the string inside gives no cookie (0x140C52B20).
+- **Two increments in the wrong order at the end of a copy loop**: swap them in the `for` (`++pDest, ++pFirst`) before looking further (0x140D3D710).
+- Open, and what is known: 0x1405BFA10 (the compiler goes over to an rbp frame from the 139th use of the frame on), 0x14080FB20 (a third argument handed on into a dropped argument of 0x14080C4E0), 0x1405BAE20 (rsi and rdi
+  swapped; right as soon as the load factor is not worked out, or with four more uses of the node), 0x1407CD140 (all bytes equal, the unwind entries aren't), 0x140529F50 (registers of two inlined removals).
