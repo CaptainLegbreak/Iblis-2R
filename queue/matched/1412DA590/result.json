@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DA590",
+ "target": "OnLocales::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator_1414A92F0::Iterator_1414A92F0, Iterator_1414A92F0::Iterator_1414A92F0, ObjectValues::begin, ObjectValues::end, ValueIterator::ValueIterator, ValueIterator::ValueIterator, ValueIterator::operator++, ValueIterator::isEqual, ValueIterator::operator!=, ValueIterator::operator*, JsonValue_1412DD920::type, JsonValue_1412DD920::isArray, JsonValue_1412DD920::isString, JsonValue_1412DD920::asCString, JsonValue_1412DD920::begin, JsonValue_1412DD920::end, Texts::Texts, Texts::~Texts"
+ ],
+ "functions_verified": [
+  "0x00000001412DA590"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b5c92a858db86aa4c4815bfb8e1606bf66818f2e3e9dc0890d6919f523aed487",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:46:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Iterator_1414A92F0::",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Iterator_1414A92F0::"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}

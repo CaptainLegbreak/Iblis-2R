@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DAC30",
+ "target": "Loader_1412DAC30::sub_00000001412DAC30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Guard_1412D4F40::Guard_1412D4F40, Guard_1412D4F40::~Guard_1412D4F40, Callable14136C160::Callable14136C160, Function_1412DAC30::Function_1412DAC30"
+ ],
+ "functions_verified": [
+  "0x00000001412DAC30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ff3c02ce3159cbc7ef9f7f31724b822516a65c1bbe09600286e497fe0d21ea31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:46:45",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Guard_1412D4F40::Gua",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Guard_1412D4F40::Gua"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}

@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014032DA60",
+ "target": "SUNIT_ScheduleAnimationEvents",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetSequenceEvent"
+ ],
+ "functions_verified": [
+  "0x000000014032DA60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x221",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6962d24049d9401a61c8129446411f20472892a8fe7844083500f329496fe85a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:45:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 SUNIT_ScheduleAnimationEvents: ours is 575 bytes, the original is 568 with 5 LTCG dropped-argument setup(s) removed: SUNIT_ScheduleAnimationEvents: ours is 552 ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 SUNIT_ScheduleAnimationEvents: ours is 575 bytes, the original is 568 with 5 LTCG dropped-argument setup(s) removed: SUNIT_ScheduleAnimationEvents: ours is 552 "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}

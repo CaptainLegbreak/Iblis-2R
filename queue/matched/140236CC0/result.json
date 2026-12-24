@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140236CC0",
+ "target": "sub_0000000140236CC0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140236CC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x7a",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "290bb67b08bc331382cff95368ed59e805978b2c4ad1f5fe73f20c672cc0dc07",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:44:57",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140236CC0: ours is 152 bytes, the original is 145 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140236CC0: ours is 138 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140236CC0: ours is 152 bytes, the original is 145 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140236CC0: ours is 138 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}

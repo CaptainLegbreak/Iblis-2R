@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403690A0",
+ "target": "sub_00000001403690A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SpawnArgs_1403E4640::SpawnArgs_1403E4640, GetX, GetY, GetPath, GetPathTarget, DATATBLS_GetDataTables, CheckState, GetAiControl, SetOwner, GetUnitType, GetUnitId, EVENT_DeleteEvent, SpawnMonster"
+ ],
+ "functions_verified": [
+  "0x0000000140368A20",
+  "0x00000001403690A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xec",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140368A20"
+  },
+  {
+   "at": "+0x112",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x0000000140368A20"
+  },
+  {
+   "at": "+0x294",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ba",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0e6b5e777508d2711f6f63c74fbd7f355e7ab061c982c37a4c153eb1b5f44818",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:45:04",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403690A0: ours is 728 bytes, the original is 714 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403690A0: ours is 708 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403690A0: ours is 728 bytes, the original is 714 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403690A0: ours is 708 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}

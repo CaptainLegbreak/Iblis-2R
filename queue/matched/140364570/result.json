@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140364570",
+ "target": "sub_0000000140364570",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140364570"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7cb57bb3052b4a05bc3cda31413cd0e19f7a74ae8b118fca4f13cca202cbac6f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:45:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l14",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140364570: ours is 185 bytes, the original is 178 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140364570: ours is 174 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140364570: ours is 185 bytes, the original is 178 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140364570: ours is 174 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:51:44"
+}
