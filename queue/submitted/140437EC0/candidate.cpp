@@ -96,8 +96,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;                // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;                // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -221,7 +221,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.
@@ -299,7 +299,7 @@ struct D2EffectArgsStrc
 };
 struct EffectContext;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-int sub_0000000140432A30(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140432A30
+int SKILLS_AuraCallback_BasicAura(D2AuraCallbackStrc* pAuraCallback, D2UnitStrc* pUnit);   // 0x0000000140432A30
 void sub_0000000140437E80(EffectContext* pContext, Unit* pTarget);   // 0x0000000140437E80
 bool sub_0000000140361200(Game* pGame, Object_1401B5340* pUnit, Skill* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140361200
 struct Arg2_140362AE0;
@@ -329,7 +329,7 @@ inline void SKILLS_ApplyAuraState(D2GameStrc* pGame, D2UnitStrc* pUnit, D2StateA
     tCallback.pArgs = pArgs;
     tCallback.pOwner = pUnit;
     tCallback.nTargets = 0;
-    sub_0000000140432A30(&tCallback, pUnit);
+    SKILLS_AuraCallback_BasicAura(&tCallback, pUnit);
 }
 
 inline int D2_Max(int a, int b)

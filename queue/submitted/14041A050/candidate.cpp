@@ -64,9 +64,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     void* pMonStatsTxt;                     // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
-    D2PathInfoStrc* pPathInfo;              // 0x40
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    D2PathInfoStrc* pPathInfo;              // 0x38
 };
 struct D2UnitStrc
 {
@@ -96,10 +96,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x0000[0x298];
+    int nStatesTxtRecordCount;              // 0x298
     char unk0x02D4[0xE8C];
-    int nMissilesTxtRecordCount;            // 0x1160
+    int nMissilesTxtRecordCount;            // 0x1128
 };
 struct D2DataTablesSlotStrc
 {
@@ -143,7 +143,7 @@ void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
 __forceinline unsigned int* STATLIST_GetStateBits(D2StatListStrc* pStatList)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStatList) + 0xAF0);
 }
 
 // The body of 0x00000001402554A0 for a state that is turned on.

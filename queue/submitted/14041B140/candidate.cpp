@@ -40,10 +40,10 @@ struct Record_1401B7560
 };
 struct DataTables_14041B140
 {
-    char p0000[0x2D0];
-    int nStates;                            // 0x02D0
-    char p02D4[0x102C];
-    int nPetTypeCount;                      // 0x1300
+    char p0000[0x298];
+    int nStates;                            // 0x0298
+    char p02D4[0x1044];
+    int nPetTypeCount;                      // 0x12E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -82,7 +82,7 @@ D2UnitStrc* sub_00000001403690A0(D2GameStrc* pGame, D2SummonArgStrc* pArg);   //
 // iblis: differs the same call, with the game, unit and argument types this unit uses
 void sub_00000001403EAB20(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pUnused, int nState);   // 0x00000001403EAB20
 void STATLIST_SetUnitStat(D2UnitStrc* pUnit, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E5D0
-void sub_0000000140411140(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
+void D2GAME_SetSummonPassiveStats(void* pGame, void* pUnit, void* pPet, int nSkill, int nLevel, int nArg6, int nArg7);   // 0x0000000140411140
 
 __forceinline DataTables_14041B140* GetTables(unsigned char nVersion)
 {
@@ -98,7 +98,7 @@ inline int GetNode(D2UnitStrc* pUnit)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
@@ -167,7 +167,7 @@ int sub_000000014041B140(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkill, int n
         EnableState(pPet, 150);
         const int nCalc = sub_000000014028D240(pGame->nItemsTxtVersion, pUnit, pSkillsTxt->dwCalc[1], nSkill, nLevel);
         STATLIST_SetUnitStat(pPet, 12, nCalc < 1 ? 1 : nCalc, 0);
-        sub_0000000140411140(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID, 0);
+        D2GAME_SetSummonPassiveStats(pGame, pUnit, pPet, nSkill, nLevel, pUnit->dwOwnerGUID, 0);
         return 1;
     }
     return 0;

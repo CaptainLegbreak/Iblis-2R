@@ -13,12 +13,12 @@ struct D2SkillStrc
 {
     D2SkillsTxtId* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char _unk0x10[0x38 - 0x10];
-    int nSkillLevel;                        // 0x38
-    char _unk0x3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
-    char _unk0x48[0x4C - 0x48];
-    int bExcludeFromHighest;                // 0x4C
+    char _unk0x10[0x40 - 0x10];
+    int nSkillLevel;                        // 0x40
+    char _unk0x3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
+    char _unk0x48[0x54 - 0x50];
+    int bExcludeFromHighest;                // 0x54
 };
 
 struct D2SkillListStrc
@@ -44,7 +44,7 @@ struct D2DamageStrc
 {
     char _unk0x00[0x04];
     unsigned short wResultFlags;            // 0x04
-    char _unk0x06[0x18 - 0x06];
+    char _unk0x06[0x18 - 0x6];
     int nTickCount;                       // 0x18
     char _unk0x1C[0x118 - 0x1C];
     int dwColdLen;                          // 0x118
@@ -70,10 +70,10 @@ struct D2ExperienceTxt
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0x1298];
-    int nItemStatCostTxtRecordCount;        // 0x1298
-    char _unk0x129C[0x1500 - 0x129C];
-    D2ExperienceTxt* pLimit_1500;        // 0x1500
+    char _unk0x00[0x1260];
+    int nItemStatCostTxtRecordCount;        // 0x1260
+    char _unk0x129C[0x14E0 - 0x1264];
+    D2ExperienceTxt* pLimit_1500;        // 0x14E0
 };
 
 struct D2DataTablesSlotStrc

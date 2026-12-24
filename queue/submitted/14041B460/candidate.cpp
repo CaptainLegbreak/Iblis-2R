@@ -12,12 +12,12 @@ struct D2SkillStrc
     D2SkillsTxt* pSkillsTxt;                // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
     int nMode;                              // 0x10
-    char unk0x14[0x24];
-    int nSkillLevel;                        // 0x38
+    char unk0x14[0x2C];
+    int nSkillLevel;                        // 0x40
     char unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char unk0x48[0x4];
-    int nVariant;                           // 0x4C
+    int nVariant;                           // 0x54
 };
 struct D2SkillListStrc
 {
