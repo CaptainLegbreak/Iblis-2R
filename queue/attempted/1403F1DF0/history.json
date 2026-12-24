@@ -19,5 +19,15 @@
   "compiles": 1,
   "distance": 1003,
   "last_problem": "sub_00000001403F1DF0: ours is 275 bytes, the original is 272"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:15:34Z",
+  "released": "2026-12-24 03:22:18Z",
+  "reason": "7 bytes: the order of the stack store and rcx at the 0x1403F1C10 call, moved by the dropped argument 3 whatever is passed; needs lane 24's left-out pass, see NOTES",
+  "compiles": 15,
+  "distance": 1003,
+  "last_problem": "sub_00000001403F1DF0: ours is 303 bytes, the original is 272"
  }
 ]
