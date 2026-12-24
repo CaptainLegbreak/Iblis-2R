@@ -5131,6 +5131,12 @@ From UnitSnd.cpp: 0x1401425C0, 0x140142EC0, 0x140143FD0 and 0x140141670 (matched
 - **A temporary cleared member by member in xmm0 and xmm1, no memset** (0x140145530): `*p = Record{};` on a class without a constructor of its own. `Record()` clears the whole object with memset, and a hand-written
   constructor joins size and capacity into one constant.
 - **Two saved registers swapped and nothing else**: look at the prototypes of the callees first. A dropped argument the source doesn't pass is a use the original had when registers were handed out.
+- **`mov edx,-1; xor ecx,ecx` on the path where the unit is null** (0x140145A10), where ours has `lea edx,[rbx-1]; xor cl,cl`: write both arguments of the record lookup as conditionals at the call,
+  `!p ? (unsigned char)0 : p->nVersion, !p ? 0xFFFFFFFF : p->dwClassId`. Unsigned `0xFFFFFFFF` gives the `mov`, the cast 0 the `xor ecx`. Open functions with the same bytes: 0x1400A26C0, 0x1400C12C0, 0x1401AA8F0, 0x14022B6C0,
+  0x140273FC0, 0x14027C790, 0x140404DA0.
+- **Two cases of a switch that end in the same code** (0x140145A10): write the calls out in each case. The compiler merges them later, but it counts the uses of each value before that, which decides the saved registers (r14
+  and r15 here).
+- **Look for the 1.14d body of an inlined routine by its constants** (0x140145A10): `grep 0x37400` in Iblis-Codex found the whole perspective transform, and its own order of steps was equal at once.
 
 ## Follower AI functions: registers and stack places by structure (2r-l22d, 2026-12-24)
 
