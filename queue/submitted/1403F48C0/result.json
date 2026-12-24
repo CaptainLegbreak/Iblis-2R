@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F48C0",
+ "target": "sub_00000001403F48C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SUNIT_GetOwner, SUNIT_IsDead, MISSILE_SetCurrentFrame, MISSMODE_PlacePathAtOwner, GetX, GetY, BladeCreeper"
+ ],
+ "functions_verified": [
+  "0x00000001403F4790",
+  "0x00000001403F48C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xef",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403F4790"
+  },
+  {
+   "at": "+0x115",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000",
+   "function": "0x00000001403F4790"
+  },
+  {
+   "at": "+0xc2",
+   "callee": "0x00000001403F4790",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "19763fceb7e99d5d6b6aa7ae5d5e0c34da3d3f0a0c79b2c4b6f055f1593121bf",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:14:03",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:18:16",
+   "released": "2026-12-18 18:22:53",
+   "reason": "Actualsource250/native247; sole3B firstCarrier RCXsetup before3F4790. Keptcanonical3formalcontract; privatefullhelper307raw/293 has14assertsetup, not independentlyEQUALclaim.6groundedprobes, no ABIomission.",
+   "compiles": 5,
+   "distance": 1003,
+   "last_problem": "sub_00000001403F48C0: ours is 250 bytes, the original is 247",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014040ECA0",
+ "target": "sub_000000014040ECA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetPos"
+ ],
+ "functions_verified": [
+  "0x000000014040ECA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x15a",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "00d7af5561046b35445ecd7fa4d68f25a87b0af3b6980e9a9573fec2dbc7f8a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:13:50",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 22:55:33",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but an inline helper of its own reads or writes through a hand-written volatile. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function needs a source ",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:42:11Z",
+   "released": "2026-12-23 01:01:45Z",
+   "reason": "Without the refused volatile local: 375 against 369 bytes. The original writes the static path's position (eight bytes) to the stack and reads y back from it while x and the second y come from the register; a plain local struct is taken apart by the compiler. An empty loop between the write and the read (p2) is the closest.",
+   "compiles": 7,
+   "distance": 0,
+   "last_problem": "sub_000000014040ECA0: ours is 375 bytes, the original is 369",
+   "best": true
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404501F0",
+ "target": "SKILLS_SrvDo051_MindBlast",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SKILLS_FindTargetsAtPosition, SKILLS_GetParamFromSkillId"
+ ],
+ "functions_verified": [
+  "0x00000001404501F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x220",
+   "callee": "0x00000001403ACFE0",
+   "name": "",
+   "argument": 9,
+   "removed": "mov dword ptr [rsp + 0x40], 0",
+   "bytes": "c744244000000000"
+  },
+  {
+   "at": "+0x218",
+   "callee": "0x00000001403ACFE0",
+   "name": "",
+   "argument": 10,
+   "removed": "mov dword ptr [rsp + 0x48], 1",
+   "bytes": "c744244801000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "debf6c91fc15da121f610cc80fd3858133eca682c16a97b42a137db095cc95b4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:13:56",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 7,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 17:52:51",
+   "compiles": 4,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: 1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: 1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}

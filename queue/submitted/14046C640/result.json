@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014046C640",
+ "target": "sub_000000014046C640",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, SKILLS_FindTargetsAtPosition, SKILLS_EvalCalc, DATATBLS_IsState, DATATBLS_IsStat"
+ ],
+ "functions_verified": [
+  "0x000000014046C640"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1bf",
+   "callee": "0x00000001403ACFE0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 9,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x1bf",
+   "callee": "0x00000001403ACFE0",
+   "name": "SKILLS_IterateAuraTargets",
+   "argument": 10,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x1fe",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5d44051632210801c1d55e5dda698e2dfa3afe9a54ebc29ba8ec3d10def0a397",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:14:59",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-23 17:52:51",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: 1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: 1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}
