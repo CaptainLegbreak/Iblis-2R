@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140840450",
+ "target": "sub_0000000140840450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_integral::fetch_add, Ref_140840450::Ref_140840450, Ref_140840450::Ref_140840450, BlzHashTable::Hash, BlzHashTable::Find, Guard_140840450::Guard_140840450, Guard_140840450::~Guard_140840450, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140840450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "16cb0a4646a5c5cec6e80125895b62bcfe0c6523db3b96bdac2badf9b029bb53",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:22:39",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 02:05:23",
+   "released": "2026-12-17 02:10:49",
+   "reason": "201B/6register bytes only: reload found/value and atomic pointer RCX vsnativeRDX; scoped nodecursor fixes original208B, constructor/atomic/accessor families flat.",
+   "compiles": 7,
+   "distance": 6,
+   "last_problem": "sub_0000000140840450: 6 byte(s) differ, first at +0x86: ours 0a 48 85 c9 74 1b 48 8b / original 12 48 85 d2 74 1b 48 8b",
+   "best": true
+  }
+ ]
+}
