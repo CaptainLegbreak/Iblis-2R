@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:11:52Z",
+  "released": "2026-12-24 08:12:13Z",
+  "reason": "EnTT each from the published header; 9 bytes off: the zero for the dropped second argument of 0x14092E810 (not in the table yet) moves lea rcx behind mov r9 in the second loop. Everything else equal. A plain tool pass that leaves the argument out would give it.",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "each: ours is 420 bytes, the original is 418",
+  "best": true
+ }
+]
