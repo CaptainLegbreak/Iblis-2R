@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140975F80",
+ "target": "AddElement_140975F80::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, RefCount::IncrementIfNonZero, RefCount::Release, Transform::Get, FixedValue::FixedValue, launder, Callback::Callback, Callback::~Callback, Callback::Get, Callback::Clear, Callback::operator=, <lambda_88ef2a34eb95d2878514ac357fc163f1>::<lambda_88ef2a34eb95d2878514ac357fc163f1>, Set, OwnerArray_140844020::begin, OwnerArray_140844020::end, BackInserter::Put, Element::AddStyle, Element::AddClasses, Element::AddToList, Element::SetLook, Copy, Owner_1409698A0::Add, UChild::?$SharedRef::?$SharedRef, UChild::?$SharedRef::~?$SharedRef, SetProperty, Set"
+ ],
+ "functions_verified": [
+  "0x0000000140975F80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "072f603432d83fab72c6216cd75fffdd1749604c523147989399c0e9c9dd5fc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:07:08",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
