@@ -17,9 +17,9 @@ struct ItemLinks_14027C790
 struct D2ItemDataStrc
 {
     unsigned char aUnk00[0x18];
-    unsigned int dwFlags;            // 0x18
+    unsigned int dwItemFlags;            // 0x18
     unsigned char aUnk1C[0xA0 - 0x1C];
-    ItemLinks_14027C790 tLinks;      // 0xA0
+    ItemLinks_14027C790 tExtraData;      // 0xA0
 };
 
 struct D2UnitStrc
@@ -52,8 +52,10 @@ struct BitWriter_14032E870
 struct Callback_14032E870;
 
 ItemsTxt_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nItemId);   // 0x000000014025BCE0
+// iblis: differs the same object, seen through the types this unit names
 void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 void sub_00000001407CD3B0(BitWriter_14032E870* pWriter, unsigned int nValue, int nBits);   // 0x00000001407CD3B0
+// iblis: differs the same object, seen through the types this unit names
 void sub_0000000140279DE0(D2UnitStrc* pItem, BitWriter_14032E870* pWriter, int bSave, Callback_14032E870* pCallback);   // 0x0000000140279DE0
 void sub_000000014027A3A0(D2UnitStrc* pItem, BitWriter_14032E870* pWriter, int bSave, int nC, Callback_14032E870* pCallback);   // 0x000000014027A3A0
 
@@ -66,27 +68,16 @@ inline bool IsItem(const D2UnitStrc* pItem)
 
 inline unsigned int GetItemFlags(const D2UnitStrc* pItem)
 {
-    return IsItem(pItem) && pItem->pItemData ? pItem->pItemData->dwFlags : 0;
-}
-
-inline int GetClassId(const D2UnitStrc* pItem)
-{
-    if (!pItem)
-        return -1;
-    return pItem->dwClassId;
-}
-
-inline unsigned char GetTableVersion(const D2UnitStrc* pItem)
-{
-    if (!pItem)
+    if (!pItem || pItem->dwUnitType != 4)
         return 0;
-    return pItem->nItemsTxtVersion;
+    if (!pItem->pItemData)
+        return 0;
+    return pItem->pItemData->dwItemFlags;
 }
 
 inline ItemsTxt_14025BCE0* GetItemsTxt(const D2UnitStrc* pItem)
 {
-    const int nClassId = GetClassId(pItem);
-    return sub_000000014025BCE0(GetTableVersion(pItem), nClassId);
+    return sub_000000014025BCE0(!pItem ? (unsigned char)0 : pItem->nItemsTxtVersion, !pItem ? 0xFFFFFFFF : pItem->dwClassId);
 }
 
 inline D2UnitStrc* GetFirstItem(D2UnitStrc* pUnit)
@@ -101,7 +92,7 @@ inline D2UnitStrc* GetNextItem(const D2UnitStrc* pItem)
 {
     if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
     {
-        ItemLinks_14027C790* pLinks = &pItem->pItemData->tLinks;
+        ItemLinks_14027C790* pLinks = &pItem->pItemData->tExtraData;
         if (pLinks)
             return pLinks->pNextItem;
     }
