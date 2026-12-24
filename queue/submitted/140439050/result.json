@@ -1,0 +1,58 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140439050",
+ "target": "sub_0000000140439050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitType, SUNIT_GetTargetUnit, D2GAME_EVENTS_Delete, DUNGEON_IsTownLevel, UNITS_IsInTown, AIGENERAL_GetAiControl, MONSTERS_GetPathInfo, AITACTICS_ChangeModeAndTargetUnit"
+ ],
+ "functions_verified": [
+  "0x0000000140439050"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x270",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x296",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2b94c34609b7371fc0e41128e225acd6e8328ade994f11644eac14c0ae8956cd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:45:31",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140439050: ours is 692 bytes, the original is 678 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140439050: ours is 672 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140439050: ours is 692 bytes, the original is 678 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140439050: ours is 672 bytes, the origina"
+  }
+ ]
+}

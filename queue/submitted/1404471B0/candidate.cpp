@@ -2,7 +2,7 @@
 struct D2QuestDataStrc
 {
     int id;                                 // 0x00
-    char unk0x04[0x08 - 0x04];
+    char unk0x04[0x8 - 0x4];
     struct D2GameStrc* pGame;               // 0x08
     char unk0x10;                           // 0x10
     unsigned char bNotIntro;                // 0x11
@@ -43,11 +43,11 @@ struct D2MonsterDataStrc
 {
     char unk0x00[0x1A];
     unsigned short nTypeFlags;              // 0x1A
-    char unk0x1C[0x38 - 0x1C];
-    D2AiControlStrc* pAiControl;            // 0x38
-    struct D2PathInfoStrc* pPathInfo;         // 0x40
-    char unk0x48[0x70 - 0x48];
-    int nState;                             // 0x70
+    char unk0x1C[0x30 - 0x1C];
+    D2AiControlStrc* pAiControl;            // 0x30
+    struct D2PathInfoStrc* pPathInfo;         // 0x38
+    char unk0x48[0x68 - 0x40];
+    int nState;                             // 0x68
 };
 struct D2PathStrc
 {
@@ -55,7 +55,7 @@ struct D2PathStrc
     unsigned short nXPos;                   // 0x02
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char unk0x14[0x70 - 0x14];
@@ -101,7 +101,7 @@ struct D2MonStatsTxt
 struct D2AiControlStrc
 {
     int nState;                             // 0x00
-    char unk0x04[0x44 - 0x04];
+    char unk0x04[0x44 - 0x4];
     int dwAiParam[3];                       // 0x44
     struct AiCommand* pCommands;            // 0x50
     char unk0x58[0x60 - 0x58];
@@ -117,15 +117,14 @@ struct D2MonStats2Txt
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     D2UnitStrc* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
     D2MonStatsTxt* pMonstatsTxt;            // 0x28
     D2MonStats2Txt* pMonstats2Txt;          // 0x30
-    char unk0x38[0x3C - 0x38];
-    unsigned char nDifficulty;              // 0x3C
+    unsigned char nDifficulty;              // 0x38
 };
 void sub_00000001403D47E0(D2GameStrc* game, D2UnitStrc* unit, int delay);   // 0x00000001403D47E0
 int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
@@ -166,12 +165,12 @@ struct D2StatListStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
-    char unk0x2D4[0xF98 - 0x2D4];
-    int nMonStatsTxtRecordCount;            // 0xF98
-    char unk0xF9C[0x1500 - 0xF9C];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
+    char unk0x2D4[0xF60 - 0x29C];
+    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0xF9C[0x14C8 - 0xF64];
+    int* pLimit_1500;                       // 0x14C8
 };
 struct D2DataTablesSlotStrc
 {
@@ -190,9 +189,9 @@ void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000
 struct UnitEvent
 {
     unsigned char type;                     // 0x00
-    char unk0x01[0x04 - 0x01];
+    char unk0x01[0x4 - 0x1];
     int nFrame;                             // 0x04
-    char unk0x08[0x38 - 0x08];
+    char unk0x08[0x38 - 0x8];
     UnitEvent* pNext;                       // 0x38
 };
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
@@ -279,7 +278,7 @@ struct D2AiFindArgsStrc
     char unk0x28[0x34 - 0x28];
     int nCount;                             // 0x34
     int nLife;                              // 0x38
-    char unk0x3C[0x68 - 0x3C];
+    char unk0x38[0x6C - 0x3C];
 };
 struct Record_140180910
 {
@@ -290,7 +289,7 @@ Record_140180910* sub_0000000140180910(unsigned char nVersion, int nIndex);   //
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 __forceinline int STATES_CheckState(D2UnitStrc* pUnit, int nState)
 {
@@ -361,7 +360,7 @@ __forceinline void D2GAME_EVENTS_Delete(D2GameStrc* pGame, D2UnitStrc* pUnit, in
 struct Object_140225C70;
 void sub_0000000140225C70(Object_140225C70* pObject);   // 0x0000000140225C70
 void sub_00000001401F79B0(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);   // 0x00000001401F79B0
-void sub_0000000140237A30(D2UnitStrc* pUnit);   // 0x0000000140237A30
+void UNITS_FreeCollisionPath(D2UnitStrc* pUnit);   // 0x0000000140237A30
 void sub_0000000140262690(D2UnitStrc* pUnit);   // 0x0000000140262690
 void Remove(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032A3A0
 inline D2PathStrc* UNITS_GetPath(D2UnitStrc* pUnit)
@@ -377,7 +376,7 @@ inline void SUNIT_RemoveUnitFromGame(D2GameStrc* pGame, D2UnitStrc* pUnit)
     const int nUnitType = pUnit->dwUnitType;
     D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
     sub_00000001401F79B0(pRoom, nUnitType, nUnitId);
-    sub_0000000140237A30(pUnit);
+    UNITS_FreeCollisionPath(pUnit);
     sub_0000000140262690(pUnit);
     Remove(pGame, pUnit);
 }

@@ -18,8 +18,8 @@ struct StatListEx
 {
     char unk0x000[0x1C];
     int dwFlags;                            // 0x01C
-    char unk0x020[0xB10];
-    unsigned int aStateFlags[8];            // 0xB30
+    char unk0x020[0xAD0];
+    unsigned int aStateFlags[8];            // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -47,12 +47,12 @@ extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(void*);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(void*);
 void* sub_0000000140B4DC60(sub_0000000140B4D810_Object* pPool);   // 0x0000000140B4DC60
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
-int sub_000000014041F2E0(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, int nParam3, int nParam4, void* pParam5, int nX, int nY, int* p8, int* p9, int* pOutX, int* pOutY, int n12);   // 0x000000014041F2E0
+int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pUnkD8, D2UnitStrc* pUnit, int nParam3, int nParam4, void* pParam5, int nX, int nY, int* p8, int* p9, int* pOutX, int* pOutY, int n12);   // 0x000000014041F2E0
 
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStateCount;                        // 0x2D0
+    char unk0x000[0x298];
+    int nStateCount;                        // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -136,7 +136,7 @@ int sub_000000014041F760(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, D2Uni
     int nTargetId = -1;
     int nX = 0;
     int nY = 0;
-    if (!sub_000000014041F2E0(pUnit->pUnkD8, pUnit, nSkillId, nSkillLevel, pTarget, 0, 0, &nTargetType, &nTargetId, &nX, &nY, nFlag))
+    if (!SKILLITEM_HandleItemEffectSkill(pUnit->pUnkD8, pUnit, nSkillId, nSkillLevel, pTarget, 0, 0, &nTargetType, &nTargetId, &nX, &nY, nFlag))
         return 0;
     int nPacketType = nTargetType;
     int nPacketId;

@@ -64,9 +64,9 @@ struct D2PathInfoStrc
 struct D2MonsterDataStrc
 {
     void* pMonStatsTxt;                     // 0x00
-    char unk0x08[0x30];
-    D2AiControlStrc* pAiControl;            // 0x38
-    D2PathInfoStrc* pPathInfo;              // 0x40
+    char unk0x08[0x28];
+    D2AiControlStrc* pAiControl;            // 0x30
+    D2PathInfoStrc* pPathInfo;              // 0x38
 };
 struct D2UnitStrc
 {
@@ -125,7 +125,7 @@ struct ModeChange
     void* pReserved28;                      // 0x28
 };
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nMode, ModeChange* pModeChange);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pModeChange, int bSet);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pModeChange, int bSet);   // 0x000000014038C4A0
 
 struct UnitEvent
 {
@@ -161,8 +161,8 @@ struct D2AiTickParamStrc
     int nTargetDistance;                    // 0x20
     int bCombat;                            // 0x24
     void* pMonstatsTxt;                     // 0x28
-    char unk0x30[0xC];
-    unsigned char nDifficulty;              // 0x3C
+    char unk0x30[0x8];
+    unsigned char nDifficulty;              // 0x38
 };
 struct D2LevelStrc
 {
@@ -183,11 +183,11 @@ D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 struct Unit_140237D10;
 struct Link_140237D10;
 void sub_0000000140237D10(Unit_140237D10* pUnit, Link_140237D10* pTarget);   // 0x0000000140237D10
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 D2UnitStrc* AITACTICS_FindTargetOrIdle(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pAiControl, int bUnused, int* pDistance, void* pbCombat, unsigned char nDifficulty);   // 0x00000001403D40F0
 int sub_00000001403D4A30(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nMode, int nX, int nY, unsigned char bStep, unsigned short nFlags);   // 0x00000001403D4A30
 // iblis: differs the image moves the third argument as a 64-bit pointer here; the units that declare it int pass a constant 0
-void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x00000001403F5EB0
+void AITHINK_ExecuteAiFn(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc* pAiControl, int nAiState);   // 0x00000001403F5EB0
 
 inline bool DUNGEON_IsTownLevel(int nLevelId)
 {
@@ -236,7 +236,7 @@ __forceinline void AITACTICS_ChangeModeAndTargetUnit(D2GameStrc* pGame, D2UnitSt
     ModeChange tModeChange;
     sub_000000014038CB80(pUnit, nMode, &tModeChange);
     tModeChange.target = pTarget;
-    sub_000000014038C4A0(pGame, &tModeChange, 1);
+    D2GAME_ModeChange(pGame, &tModeChange, 1);
 }
 
 // 0x0000000140439050
@@ -252,7 +252,7 @@ void sub_0000000140439050(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         }
         else
         {
-            int bCombat = sub_000000014023C6E0(pUnit, pTarget, 0, 0);
+            int bCombat = UNITS_IsInMeleeRange(pUnit, pTarget, 0, 0);
             if (bCombat)
             {
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
@@ -273,7 +273,7 @@ void sub_0000000140439050(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         sub_00000001403D4A30(pGame, pUnit, pTarget, 2, 0, 0, 1, 7);
         return;
     }
-    sub_00000001403F5EB0(pGame, pUnit, AIGENERAL_GetAiControl(pUnit), 0);
+    AITHINK_ExecuteAiFn(pGame, pUnit, AIGENERAL_GetAiControl(pUnit), 0);
     D2GAME_EVENTS_Delete(pGame, pUnit, 2);
     EVENT_SetEvent(reinterpret_cast<Game*>(pGame), reinterpret_cast<Unit*>(pUnit), 2, pGame->dwGameFrame + 1, 0, 0, 0);
 }
