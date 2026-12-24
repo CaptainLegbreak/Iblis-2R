@@ -1,84 +1,49 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v2::JoinRequest::mutable_member, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_JoinRequest_member
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CreateMemberOptions* CreateMemberOptions_default_instance_;   // 0x0000000141E0FA38
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::channel::v2::CreateMemberOptions::SharedCtor() {
+  _cached_size_ = 0;
+  member_id_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CE928[];   // 0x00000001417CE928
+IBLIS_CTOR bgs::protocol::channel::v2::CreateMemberOptions::CreateMemberOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.CreateMemberOptions)
+}
 
-struct Repeated_1411038C0
-{
-    void* pData;                        // 0x00
-    void* pArena;                       // 0x08
-    int nSize;                          // 0x10
+IBLIS_SHDTOR void bgs::protocol::channel::v2::CreateMemberOptions::SharedDtor() {
+  if (this != CreateMemberOptions_default_instance_) {
+    delete member_id_;
+  }
+}
 
-    Repeated_1411038C0() : pData(0), pArena(0), nSize(0) {}
-};
+IBLIS_DTOR bgs::protocol::channel::v2::CreateMemberOptions::~CreateMemberOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.CreateMemberOptions)
+  SharedDtor();
+}
 
-// A protobuf message with one repeated field.
-struct Metadata_1411038C0
-{
-    void* p;
-    Metadata_1411038C0() : p(0) {}
-};
-
-struct Msg_1411038C0
-{
-    const void* pVtbl;                  // 0x00
-    Metadata_1411038C0 tMetadata;      // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    void* pValue;                       // 0x18
-    Repeated_1411038C0 tItems;          // 0x20
-
-    Msg_1411038C0() : pVtbl(g_00000001417CE928)
-    {
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pValue = 0;
-    }
-};
-
-struct Owner_1411038C0
-{
-    char unk0x00[0x10];
-    unsigned aHasBits[1];               // 0x10
-    char unk0x14[0x14];
-    Msg_1411038C0* pChild;              // 0x28
-};
-
-// Marks the child field present and creates the child message on first use; returns it.
 // 0x00000001411038C0
-Msg_1411038C0* sub_00000001411038C0(Owner_1411038C0* pThis)
-{
-    pThis->aHasBits[0] |= 4;
-    if (!pThis->pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Msg_1411038C0), 0x10);
-        pThis->pChild = pMemory ? new (pMemory) Msg_1411038C0() : 0;
-    }
-    return pThis->pChild;
+::bgs::protocol::channel::v2::CreateMemberOptions* bgs::protocol::channel::v2::JoinRequest::mutable_member() {
+  set_has_member();
+  if (member_ == NULL) member_ = new ::bgs::protocol::channel::v2::CreateMemberOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.JoinRequest.member)
+  return member_;
 }

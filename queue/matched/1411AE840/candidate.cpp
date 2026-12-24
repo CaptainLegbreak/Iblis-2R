@@ -1,44 +1,22 @@
-#include <new>
+// RepeatedPtrField<bgs::protocol::channel::v2::ChannelDescription>::Add, from google/protobuf/repeated_field.h
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace channel { namespace v2 { class ChannelDescription; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::channel::v2::ChannelDescription* RepeatedPtrField< ::bgs::protocol::channel::v2::ChannelDescription>::Add();   // 0x00000001411AE840
+}  // namespace protobuf
+}  // namespace google
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// The inlined operator new: installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return pAllocator;
+namespace google {
+namespace protobuf {
+
+// 0x00000001411AE840
+template <> ::bgs::protocol::channel::v2::ChannelDescription* RepeatedPtrField< ::bgs::protocol::channel::v2::ChannelDescription>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
 
-
-struct Object_1411A68D0
-{
-    Object_1411A68D0();   // 0x00000001411A68D0
-};
-struct Array_140A692E0;
-struct Array_140A692E0
-{
-    void Reserve(int nMinimum);   // 0x0000000140A692E0
-};
-struct Field_1411AE840{void** ppElements;int nSize,nAllocated,nCapacity;};
-// 0x00000001411AE840
-void* sub_00000001411AE840(Field_1411AE840* p){if(p->nSize<p->nAllocated)return p->ppElements[p->nSize++];if(p->nAllocated==p->nCapacity)(reinterpret_cast<Array_140A692E0*>(p))->Reserve(p->nCapacity+1);void* memory=GetAllocator()->Alloc(96,16);auto value=memory?((void*)new (memory) Object_1411A68D0()):nullptr;++p->nAllocated;p->ppElements[p->nSize++]=value;return value;}
+}  // namespace protobuf
+}  // namespace google

@@ -1,73 +1,39 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GetGameTimeRemainingInfoResponse::mutable_game_time_remaining_info, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GetGameTimeRemainingInfoResponse_game_time_remaining_info
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameTimeRemainingInfo::SharedCtor() {
+  _cached_size_ = 0;
+  minutes_remaining_ = 0u;
+  parental_daily_minutes_remaining_ = 0u;
+  parental_weekly_minutes_remaining_ = 0u;
+  seconds_remaining_until_kick_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417CB010[];   // 0x00000001417CB010
+IBLIS_CTOR bgs::protocol::account::v1::GameTimeRemainingInfo::GameTimeRemainingInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameTimeRemainingInfo)
+}
 
-struct SubMessage_14120B1D0
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    int nA;                     // 0x18
-    int nB;                     // 0x1C
-    int nC;                     // 0x20
-    int nD;                     // 0x24
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameTimeRemainingInfo::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_14120B1D0()
-    {
-        pVtbl = g_00000001417CB010;
-        pMetadata = nullptr;
-        nCachedSize = 0;
-        nA = 0;
-        nB = 0;
-        nC = 0;
-        nD = 0;
-        dwHasBits = 0;
-    }
-};
-
-struct Message_14120B1D0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x18 - 0x14];
-    SubMessage_14120B1D0* pSubMessage;      // 0x18
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameTimeRemainingInfo::~GameTimeRemainingInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameTimeRemainingInfo)
+  SharedDtor();
+}
 
 // 0x000000014120B1D0
-SubMessage_14120B1D0* sub_000000014120B1D0(Message_14120B1D0* pThis)
-{
-    pThis->dwHasBits |= 1;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14120B1D0 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::GameTimeRemainingInfo* bgs::protocol::account::v1::GetGameTimeRemainingInfoResponse::mutable_game_time_remaining_info() {
+  set_has_game_time_remaining_info();
+  if (game_time_remaining_info_ == NULL) game_time_remaining_info_ = new ::bgs::protocol::account::v1::GameTimeRemainingInfo;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameTimeRemainingInfoResponse.game_time_remaining_info)
+  return game_time_remaining_info_;
 }

@@ -1,61 +1,37 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::whisper::v1::WhisperView::mutable_view_marker, as protoc wrote it in whisper_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_WhisperView_view_marker
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "bgs/low/pb/client/event_view_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::ViewMarker::SharedCtor() {
+  _cached_size_ = 0;
+  last_read_time_ = GOOGLE_ULONGLONG(0);
+  last_message_time_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417E6E88[];   // 0x00000001417E6E88
+IBLIS_CTOR bgs::protocol::ViewMarker::ViewMarker()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.ViewMarker)
+}
 
-struct Value_1412024F0
-{
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::ViewMarker::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Value_1412024F0() : pVtable((void**)g_00000001417E6E88), p08(0), p10(0), p18(0), p20(0) {}
-};
+IBLIS_DTOR bgs::protocol::ViewMarker::~ViewMarker() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.ViewMarker)
+  SharedDtor();
+}
 
-struct Owner_1412024F0
-{
-    char pad0[0x10];
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    char pad18[0x8];
-    Value_1412024F0* pValue;    // 0x20
-};
-
-// Marks the field present and creates its value on first use.
 // 0x00000001412024F0
-Value_1412024F0* sub_00000001412024F0(Owner_1412024F0* pThis)
-{
-    pThis->aHasBits[0] |= 0x2;
-    if (!pThis->pValue)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Value_1412024F0), 0x10);
-        pThis->pValue = pMemory ? new (pMemory) Value_1412024F0() : 0;
-    }
-    return pThis->pValue;
+::bgs::protocol::ViewMarker* bgs::protocol::whisper::v1::WhisperView::mutable_view_marker() {
+  set_has_view_marker();
+  if (view_marker_ == NULL) view_marker_ = new ::bgs::protocol::ViewMarker;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperView.view_marker)
+  return view_marker_;
 }

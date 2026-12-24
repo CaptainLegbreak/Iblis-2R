@@ -1,74 +1,54 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v2::SuggestionAddedNotification::mutable_suggestion, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_SuggestionAddedNotification_suggestion
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Suggestion* Suggestion_default_instance_;   // 0x0000000141E0F9E8
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::channel::v2::Suggestion::SharedCtor() {
+  _cached_size_ = 0;
+  channel_id_ = NULL;
+  suggester_ = NULL;
+  suggestee_ = NULL;
+  creation_time_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417CE4C0[];   // 0x00000001417CE4C0
+IBLIS_CTOR bgs::protocol::channel::v2::Suggestion::Suggestion()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.Suggestion)
+}
 
-// A protobuf message with five pointer-sized fields.
-struct Msg_1411DC920
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
+IBLIS_SHDTOR void bgs::protocol::channel::v2::Suggestion::SharedDtor() {
+  if (this != Suggestion_default_instance_) {
+    delete channel_id_;
+    delete suggester_;
+    delete suggestee_;
+  }
+}
 
-    Msg_1411DC920() : pVtbl(g_00000001417CE4C0), pMetadata(0)
-    {
-        nCachedSize = 0;
-        p18 = 0;
-        p20 = 0;
-        p28 = 0;
-        p30 = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v2::Suggestion::~Suggestion() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.Suggestion)
+  SharedDtor();
+}
 
-struct Owner_1411DC920
-{
-    unsigned char pad00[0x10];
-    unsigned aHasBits[1];               // 0x10
-    unsigned char pad14[0x14];
-    Msg_1411DC920* pMessage;            // 0x28
-};
-
-// mutable_ accessor: marks the field present and creates the message on first use.
 // 0x00000001411DC920
-Msg_1411DC920* sub_00000001411DC920(Owner_1411DC920* pOwner)
-{
-    pOwner->aHasBits[0] |= 0x4;
-    if (!pOwner->pMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Msg_1411DC920), 0x10);
-        pOwner->pMessage = pMemory ? new (pMemory) Msg_1411DC920() : 0;
-    }
-    return pOwner->pMessage;
+::bgs::protocol::channel::v2::Suggestion* bgs::protocol::channel::v2::SuggestionAddedNotification::mutable_suggestion() {
+  set_has_suggestion();
+  if (suggestion_ == NULL) suggestion_ = new ::bgs::protocol::channel::v2::Suggestion;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.SuggestionAddedNotification.suggestion)
+  return suggestion_;
 }

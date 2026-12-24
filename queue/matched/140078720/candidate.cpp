@@ -1,62 +1,37 @@
-// Returns the message's sub-message at 0x20, creating an empty one on the default heap first when it has none;
-// marks the field present.
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_act_session_details, as protoc wrote it in game_act_updated.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ActUpdated_act_session_details
+#include "game_act_updated.pb.h"
+#include "game_act_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::SharedCtor() {
+  _cached_size_ = 0;
+  session_duration_ms_ = GOOGLE_ULONGLONG(0);
+  completed_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::ActUpdated_ActSessionDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.ActUpdated.ActSessionDetails)
+}
 
-extern const char g_000000014174B068[];   // 0x000000014174B068
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Sub_140078720
-{
-    const void* pVtbl;            // 0x00
-    void* p08;                    // 0x08
-    void* p10;                    // 0x10
-    void* p18;                    // 0x18
-    bool b20;                     // 0x20
-
-    Sub_140078720() : pVtbl(g_000000014174B068), p08(0), p10(0), p18(0), b20(false)
-    {
-    }
-};
-
-struct Message_140078720
-{
-    char unk0x00[0x10];
-    unsigned int nHasBits;        // 0x10
-    char unk0x14[0x0C];
-    Sub_140078720* pSub;          // 0x20
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::~ActUpdated_ActSessionDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.ActUpdated.ActSessionDetails)
+  SharedDtor();
+}
 
 // 0x0000000140078720
-Sub_140078720* sub_0000000140078720(Message_140078720* pThis)
-{
-    pThis->nHasBits |= 2;
-    if (!pThis->pSub)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSub = pMemory ? new (pMemory) Sub_140078720() : 0;
-    }
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails* Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_act_session_details() {
+  set_has_act_session_details();
+  if (act_session_details_ == NULL) act_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ActUpdated.act_session_details)
+  return act_session_details_;
 }

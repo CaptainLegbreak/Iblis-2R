@@ -1,97 +1,64 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<Blizzard::Telemetry::Fenway::Client::StatEntry>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace Blizzard { namespace Telemetry { namespace Fenway { namespace Client { class StatEntry; }}}}
+namespace google {
+namespace protobuf {
+template <> ::Blizzard::Telemetry::Fenway::Client::StatEntry* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::StatEntry>::Add();   // 0x0000000140725700
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "common_stat_entry.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static StatEntry* StatEntry_default_instance_;   // 0x0000000141DDCEB0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::StatEntry::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = 0u;
+  name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  value_ = GOOGLE_LONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417519F0[];   // 0x00000001417519F0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::StatEntry::StatEntry()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.StatEntry)
+}
 
-struct UnknownFieldSet_140725700
-{
-    void* pFields;
-    UnknownFieldSet_140725700() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::StatEntry::SharedDtor() {
+  if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_;
+  }
+  if (this != StatEntry_default_instance_) {
+  }
+}
 
-// A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_140725700
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140725700 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    void* n20;
-    unsigned int n28;
-    unsigned char pad2C[0x4];
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::StatEntry::~StatEntry() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.StatEntry)
+  SharedDtor();
+}
 
-    Message_140725700()
-        : pVtbl(g_00000001417519F0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        n28 = 0;
-        n20 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_140725700
-{
-    Message_140725700** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_140725700* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000140725700
-Message_140725700* sub_0000000140725700(RepeatedPtrField_140725700* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    Message_140725700* pMessage = new Message_140725700;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::Blizzard::Telemetry::Fenway::Client::StatEntry* RepeatedPtrField< ::Blizzard::Telemetry::Fenway::Client::StatEntry>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

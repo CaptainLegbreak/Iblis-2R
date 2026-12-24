@@ -1,94 +1,64 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::notification::v1::Target>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace notification { namespace v1 { class Target; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::notification::v1::Target* RepeatedPtrField< ::bgs::protocol::notification::v1::Target>::Add();   // 0x0000000141255E60
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Target* Target_default_instance_;   // 0x0000000141E10158
+}  // namespace v1
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::notification::v1::Target::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  identity_ = NULL;
+  type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E6BC0[];   // 0x00000001417E6BC0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::notification::v1::Target::Target()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.notification.v1.Target)
+}
 
-struct UnknownFieldSet_141255E60
-{
-    void* pFields;
-    UnknownFieldSet_141255E60() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::notification::v1::Target::SharedDtor() {
+  if (type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete type_;
+  }
+  if (this != Target_default_instance_) {
+    delete identity_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x28 bytes.
-struct Message_141255E60
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141255E60 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
+IBLIS_DTOR bgs::protocol::notification::v1::Target::~Target() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v1.Target)
+  SharedDtor();
+}
 
-    Message_141255E60()
-        : pVtbl(g_00000001417E6BC0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_141255E60
-{
-    Message_141255E60** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_141255E60* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000141255E60
-Message_141255E60* sub_0000000141255E60(RepeatedPtrField_141255E60* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    Message_141255E60* pMessage = new Message_141255E60;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::notification::v1::Target* RepeatedPtrField< ::bgs::protocol::notification::v1::Target>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

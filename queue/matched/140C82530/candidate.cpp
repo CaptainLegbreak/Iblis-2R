@@ -1,51 +1,37 @@
-#include "D2R/Allocator.h"
-extern const char g_0000000141751C30[];   // 0x0000000141751C30
+// Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_skill_state, as protoc wrote it in game_completed_respec.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_CompletedRespec_skill_state
+#include "game_completed_respec.pb.h"
+#include "common_skill_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A generated message, 0x40 bytes, every field zeroed by its constructor.
-struct SubMessage_140C82530
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    void* n28;
-    void* n30;
-    unsigned int n38;
-    unsigned char pad3C[0x4];
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::SkillState::SharedCtor() {
+  _cached_size_ = 0;
+  skill_points_used_ = GOOGLE_ULONGLONG(0);
+  skill_points_available_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    SubMessage_140C82530()
-    {
-        pVtbl = g_0000000141751C30;
-        n08 = 0;
-        n28 = 0;
-        n30 = 0;
-        n38 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::SkillState::SkillState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.SkillState)
+}
 
-struct Message_140C82530
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x3C];
-    SubMessage_140C82530* pSub;                    // 0x50
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::SkillState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::SkillState::~SkillState() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.SkillState)
+  SharedDtor();
+}
+
 // 0x0000000140C82530
-SubMessage_140C82530* sub_0000000140C82530(Message_140C82530* pThis)
-{
-    pThis->nHasBits |= 0x20;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_140C82530;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::SkillState* Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_skill_state() {
+  set_has_skill_state();
+  if (skill_state_ == NULL) skill_state_ = new ::Blizzard::Telemetry::Fenway::Client::SkillState;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CompletedRespec.skill_state)
+  return skill_state_;
 }

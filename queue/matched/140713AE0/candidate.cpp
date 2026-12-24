@@ -1,94 +1,58 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_online_game_creation_settings, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_GameClientClosed_online_game_creation_settings
+#include "client_game_closed.pb.h"
+#include "settings_game_online_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static OnlineGameCreationSettings* OnlineGameCreationSettings_default_instance_;   // 0x0000000141DDCE88
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
+
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  difficulty_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  max_number_of_players_ = 0u;
+  enabled_character_level_restriction_ = false;
+  max_character_level_difference_ = 0u;
+  automatically_invite_players_to_party_ = false;
+  automatically_accept_party_invites_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_0000000141751010[];   // 0x0000000141751010
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::OnlineGameCreationSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings)
+}
 
-struct UnknownFieldSet_140713AE0
-{
-    void* pFields;
-    UnknownFieldSet_140713AE0() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::SharedDtor() {
+  if (difficulty_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete difficulty_;
+  }
+  if (this != OnlineGameCreationSettings_default_instance_) {
+  }
+}
 
-// A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_140713AE0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140713AE0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    unsigned int n20;
-    unsigned int n24;
-    bool b28;
-    bool b29;
-    unsigned char n2A;
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings::~OnlineGameCreationSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.OnlineGameCreationSettings)
+  SharedDtor();
+}
 
-    Message_140713AE0()
-        : pVtbl(g_0000000141751010)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        n20 = 0;
-        n24 = 0;
-        b28 = false;
-        b29 = false;
-        n2A = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_140713AE0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x5C];
-    Message_140713AE0* pSub;   // 0x70
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140713AE0
-void* sub_0000000140713AE0(void* pOwner)
-{
-    auto pThis = static_cast<Owner_140713AE0*>(pOwner);
-    pThis->nHasBits |= 0x800;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140713AE0;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_online_game_creation_settings() {
+  set_has_online_game_creation_settings();
+  if (online_game_creation_settings_ == NULL) online_game_creation_settings_ = new ::Blizzard::Telemetry::Fenway::Client::OnlineGameCreationSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.online_game_creation_settings)
+  return online_game_creation_settings_;
 }

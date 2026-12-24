@@ -1,24 +1,12 @@
-#include "D2R/Allocator.h"
-struct sub_000000014074A1C0_Msg;
-sub_000000014074A1C0_Msg* sub_000000014074A1C0(sub_000000014074A1C0_Msg* m);   // 0x000000014074A1C0
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_audio_settings, as protoc wrote it in client_game_closed.pb.h
+#define IBLIS_KEPT_GameClientClosed_audio_settings
+#include "client_game_closed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Owner_1407137D0
-{
-    char _unk0x00[0x10];
-    unsigned int dwFlags;                   // 0x10
-    char _unk0x14[0x34];
-    sub_000000014074A1C0_Msg* pObject;   // 0x48
-};
-
-// Sets flag 0x40, creates the 0x70-byte object at +0x48 when there is none yet, and returns it.
 // 0x00000001407137D0
-sub_000000014074A1C0_Msg* sub_00000001407137D0(Owner_1407137D0* pOwner)
-{
-    pOwner->dwFlags |= 0x40;
-    if (!pOwner->pObject)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x70, 0x10);
-        pOwner->pObject = pMemory ? sub_000000014074A1C0((sub_000000014074A1C0_Msg*)pMemory) : nullptr;
-    }
-    return pOwner->pObject;
+::Blizzard::Telemetry::Fenway::Client::AudioSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_audio_settings() {
+  set_has_audio_settings();
+  if (audio_settings_ == NULL) audio_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AudioSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.audio_settings)
+  return audio_settings_;
 }

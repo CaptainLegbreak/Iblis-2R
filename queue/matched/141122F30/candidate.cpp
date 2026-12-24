@@ -1,85 +1,36 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::recent_players::v1::client::AddRecentPlayersRequest::mutable_options, as protoc wrote it in recent_players_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_AddRecentPlayersRequest_options
+#include "bgs/low/pb/client/api/client/v1/recent_players_service.pb.h"
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::SharedCtor() {
+  _cached_size_ = 0;
+  program_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417D5A60[];   // 0x00000001417D5A60
+IBLIS_CTOR bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::AddRecentPlayersOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.recent_players.v1.client.AddRecentPlayersOptions)
+}
 
-struct Metadata_141122F30
-{
-    void* pData;
+IBLIS_SHDTOR void bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Metadata_141122F30() : pData(0) {}
-};
+IBLIS_DTOR bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions::~AddRecentPlayersOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.recent_players.v1.client.AddRecentPlayersOptions)
+  SharedDtor();
+}
 
-struct Repeated_141122F30
-{
-    void* pData;                        // 0x00
-    void* pArena;                       // 0x08
-    int nSize;                          // 0x10
-
-    Repeated_141122F30() : pData(0), pArena(0), nSize(0) {}
-};
-
-// A protobuf message with one repeated field.
-struct Msg_141122F30
-{
-    const void* pVtbl;                  // 0x00
-    Metadata_141122F30 tMetadata;       // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    Repeated_141122F30 tItems;          // 0x18
-    int nValue;                         // 0x30
-
-    Msg_141122F30() : pVtbl((const char*)g_00000001417D5A60)
-    {
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        nValue = 0;
-    }
-};
-
-struct Owner_141122F30
-{
-    char unk0x00[0x10];
-    unsigned aHasBits[1];               // 0x10
-    char unk0x14[0x4];
-    Msg_141122F30* pChild;              // 0x18
-};
-
-// Marks the child field present and creates the child message on first use; returns it.
 // 0x0000000141122F30
-Msg_141122F30* sub_0000000141122F30(Owner_141122F30* pThis)
-{
-    pThis->aHasBits[0] |= 1;
-    if (!pThis->pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Msg_141122F30), 0x10);
-        pThis->pChild = pMemory ? new (pMemory) Msg_141122F30() : 0;
-    }
-    return pThis->pChild;
+::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions* bgs::protocol::recent_players::v1::client::AddRecentPlayersRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::recent_players::v1::client::AddRecentPlayersOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.AddRecentPlayersRequest.options)
+  return options_;
 }

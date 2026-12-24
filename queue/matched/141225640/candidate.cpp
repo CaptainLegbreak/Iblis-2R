@@ -1,96 +1,55 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::TitleIconContentHandle>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { class TitleIconContentHandle; }}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::TitleIconContentHandle* RepeatedPtrField< ::bgs::protocol::TitleIconContentHandle>::Add();   // 0x0000000141225640
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/content_handle_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static TitleIconContentHandle* TitleIconContentHandle_default_instance_;   // 0x0000000141E0FFA8
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::TitleIconContentHandle::SharedCtor() {
+  _cached_size_ = 0;
+  title_id_ = 0u;
+  content_handle_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E12D8[];   // 0x00000001417E12D8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::TitleIconContentHandle::TitleIconContentHandle()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.TitleIconContentHandle)
+}
 
-struct UnknownFieldSet_141225640
-{
-    void* pFields;
-    UnknownFieldSet_141225640() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::TitleIconContentHandle::SharedDtor() {
+  if (this != TitleIconContentHandle_default_instance_) {
+    delete content_handle_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x28 bytes.
-struct Message_141225640
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141225640 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    unsigned int n20;
-    unsigned char pad24[0x4];
+IBLIS_DTOR bgs::protocol::TitleIconContentHandle::~TitleIconContentHandle() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.TitleIconContentHandle)
+  SharedDtor();
+}
 
-    Message_141225640()
-        : pVtbl(g_00000001417E12D8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        n20 = 0;
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_141225640
-{
-    Message_141225640** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array (declared on the shared field type).
-struct Array_140A692E0;
-struct Array_140A692E0
-{
-    void Reserve(int nMinimum);   // 0x0000000140A692E0
-};
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000141225640
-Message_141225640* sub_0000000141225640(RepeatedPtrField_141225640* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        (reinterpret_cast<Array_140A692E0*>(pField))->Reserve(pField->nCapacity + 1);
-    Message_141225640* pMessage = new Message_141225640;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::TitleIconContentHandle* RepeatedPtrField< ::bgs::protocol::TitleIconContentHandle>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

@@ -1,38 +1,28 @@
-#include "D2R/Allocator.h"
-#include <new>
+// bgs::protocol::session::v1::CreateSessionRequest::mutable_identity, as protoc wrote it in session_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_CreateSessionRequest_identity
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+IBLIS_SHCTOR void bgs::protocol::account::v1::Identity::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = NULL;
+  game_account_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-extern void* g_00000001417CAB10[];   // 0x00000001417CAB10
-
-struct Child_140C35800
-{
-    const void* pVtbl;      // 0x00
-    void* pMetadata;        // 0x08
-    void* pField_10;        // 0x10
-    void* pField_18;        // 0x18
-    void* pField_20;        // 0x20
-
-    Child_140C35800() : pVtbl(g_00000001417CAB10), pMetadata(0), pField_10(0), pField_18(0), pField_20(0) {}
-};
-
-struct Msg_140C35800
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    Child_140C35800* pChild;    // 0x18
-};
+IBLIS_CTOR bgs::protocol::account::v1::Identity::Identity()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.Identity)
+}
 
 // 0x0000000140C35800
-Child_140C35800* sub_0000000140C35800(Msg_140C35800* pThis)
-{
-    pThis->aHasBits[0] |= 1;
-    if (!pThis->pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Child_140C35800), 0x10);
-        pThis->pChild = pMemory ? new (pMemory) Child_140C35800() : 0;
-    }
-    return pThis->pChild;
+::bgs::protocol::account::v1::Identity* bgs::protocol::session::v1::CreateSessionRequest::mutable_identity() {
+  set_has_identity();
+  if (identity_ == NULL) identity_ = new ::bgs::protocol::account::v1::Identity;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v1.CreateSessionRequest.identity)
+  return identity_;
 }

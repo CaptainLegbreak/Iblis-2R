@@ -1,70 +1,36 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_00000001417E1778[];   // 0x00000001417E1778
+// bgs::protocol::block_list::v1::client::BlockPlayerRequest::mutable_options, as protoc wrote it in block_list_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_BlockPlayerRequest_options
+#include "bgs/low/pb/client/api/client/v1/block_list_service.pb.h"
+#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::block_list::v1::client::BlockPlayerOptions::SharedCtor() {
+  _cached_size_ = 0;
+  account_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14122A130
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR bgs::protocol::block_list::v1::client::BlockPlayerOptions::BlockPlayerOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.block_list.v1.client.BlockPlayerOptions)
+}
 
-    Object_14122A130()
-    {
-        pVtbl = g_00000001417E1778;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::block_list::v1::client::BlockPlayerOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::block_list::v1::client::BlockPlayerOptions::~BlockPlayerOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.block_list.v1.client.BlockPlayerOptions)
+  SharedDtor();
+}
 
-struct Owner_1410F7FE0
-{
-    char aUnknown00[0x10];
-    unsigned int nFlags;            // 0x10
-    unsigned int nUnknown14;        // 0x14
-    Object_14122A130* pObject;      // 0x18
-
-    Object_14122A130* GetObject();
-};
-
-// Marks the owner and returns its object, creating it on the default allocator on first use.
 // 0x00000001410F7FE0
-Object_14122A130* Owner_1410F7FE0::GetObject()
-{
-    nFlags |= 1;
-    if (!pObject)
-        pObject = new (GetAllocator()->Allocate(0x20, 0x10)) Object_14122A130;
-    return pObject;
+::bgs::protocol::block_list::v1::client::BlockPlayerOptions* bgs::protocol::block_list::v1::client::BlockPlayerRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::block_list::v1::client::BlockPlayerOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.block_list.v1.client.BlockPlayerRequest.options)
+  return options_;
 }

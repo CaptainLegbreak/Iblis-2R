@@ -1,71 +1,38 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GameSessionUpdateInfo::mutable_cais, as protoc wrote it in account_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameSessionUpdateInfo_cais
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::CAIS::SharedCtor() {
+  _cached_size_ = 0;
+  played_minutes_ = 0u;
+  rested_minutes_ = 0u;
+  last_heard_time_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417CB988[];   // 0x00000001417CB988
+IBLIS_CTOR bgs::protocol::account::v1::CAIS::CAIS()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.CAIS)
+}
 
-struct SubMessage_141170AA0
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    int nA;                     // 0x18
-    int nB;                     // 0x1C
-    void* pC;                   // 0x20
+IBLIS_SHDTOR void bgs::protocol::account::v1::CAIS::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_141170AA0()
-    {
-        pVtbl = g_00000001417CB988;
-        pMetadata = nullptr;
-        nCachedSize = 0;
-        nA = 0;
-        nB = 0;
-        pC = nullptr;
-        dwHasBits = 0;
-    }
-};
-
-struct Message_141170AA0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x18 - 0x14];
-    SubMessage_141170AA0* pSubMessage;      // 0x18
-};
+IBLIS_DTOR bgs::protocol::account::v1::CAIS::~CAIS() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.CAIS)
+  SharedDtor();
+}
 
 // 0x0000000141170AA0
-SubMessage_141170AA0* sub_0000000141170AA0(Message_141170AA0* pThis)
-{
-    pThis->dwHasBits |= 1;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141170AA0 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::CAIS* bgs::protocol::account::v1::GameSessionUpdateInfo::mutable_cais() {
+  set_has_cais();
+  if (cais_ == NULL) cais_ = new ::bgs::protocol::account::v1::CAIS;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameSessionUpdateInfo.cais)
+  return cais_;
 }

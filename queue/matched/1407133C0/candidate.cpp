@@ -1,65 +1,55 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_closing_context, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_GameClientClosed_closing_context
+#include "client_game_closed.pb.h"
+#include "client_game_closed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417491C0[];   // 0x00000001417491C0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GameClientClosed_ClosingContext* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_1407133C0
-{
-    void* pFields;
-    UnknownFieldSet_1407133C0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  closed_at_ = GOOGLE_ULONGLONG(0);
+  duration_open_ms_ = GOOGLE_ULONGLONG(0);
+  location_closed_from_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_1407133C0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1407133C0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    void* n20;
-    ProtoString_1413B9650* p28;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::GameClientClosed_ClosingContext()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext)
+}
 
-    Message_1407133C0()
-        : pVtbl(g_00000001417491C0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p28 = pEmpty;
-        n18 = 0;
-        n20 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::SharedDtor() {
+  if (location_closed_from_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete location_closed_from_;
+  }
+  if (this != GameClientClosed_ClosingContext_default_instance_) {
+  }
+}
 
-struct Owner_1407133C0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x4];
-    Message_1407133C0* pSub;   // 0x18
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext::~GameClientClosed_ClosingContext() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ClosingContext)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x00000001407133C0
-Message_1407133C0* sub_00000001407133C0(Owner_1407133C0* pThis)
-{
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_1407133C0;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_closing_context() {
+  set_has_closing_context();
+  if (closing_context_ == NULL) closing_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameClientClosed_ClosingContext;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.closing_context)
+  return closing_context_;
 }

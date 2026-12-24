@@ -1,61 +1,53 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_respec_details, as protoc wrote it in game_completed_respec.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_CompletedRespec_respec_details
+#include "game_completed_respec.pb.h"
+#include "game_completed_respec.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417A3A10[];   // 0x00000001417A3A10
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CompletedRespec_RespecDetails* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140D67230
-{
-    void* pFields;
-    UnknownFieldSet_140D67230() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  respec_method_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x20 bytes.
-struct Message_140D67230
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140D67230 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::CompletedRespec_RespecDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+}
 
-    Message_140D67230()
-        : pVtbl(g_00000001417A3A10)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SharedDtor() {
+  if (respec_method_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete respec_method_;
+  }
+  if (this != CompletedRespec_RespecDetails_default_instance_) {
+  }
+}
 
-struct Owner_140D67230
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0xC];
-    Message_140D67230* pSub;   // 0x20
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::~CompletedRespec_RespecDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140D67230
-Message_140D67230* sub_0000000140D67230(Owner_140D67230* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140D67230;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails* Blizzard::Telemetry::Fenway::Client::CompletedRespec::mutable_respec_details() {
+  set_has_respec_details();
+  if (respec_details_ == NULL) respec_details_ = new ::Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.CompletedRespec.respec_details)
+  return respec_details_;
 }

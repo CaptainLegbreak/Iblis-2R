@@ -1,94 +1,57 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::AccountStateNotification::mutable_account_state, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_AccountStateNotification_account_state
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static AccountState* AccountState_default_instance_;   // 0x0000000141E0F940
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountState::SharedCtor() {
+  _cached_size_ = 0;
+  account_level_info_ = NULL;
+  privacy_info_ = NULL;
+  parental_control_info_ = NULL;
+  security_status_ = NULL;
+  government_curfew_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB630[];   // 0x00000001417CB630
+IBLIS_CTOR bgs::protocol::account::v1::AccountState::AccountState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountState)
+}
 
-// A generated message, 0x88 bytes, every field zeroed by its constructor.
-struct SubMessage_141170DD0
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    void* n28;
-    void* n30;
-    void* n38;
-    unsigned int n40;
-    unsigned char pad44[0x4];
-    void* n48;
-    void* n50;
-    unsigned int n58;
-    unsigned char pad5C[0x4];
-    void* n60;
-    void* n68;
-    unsigned int n70;
-    unsigned char pad74[0x4];
-    void* n78;
-    void* n80;
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountState::SharedDtor() {
+  if (this != AccountState_default_instance_) {
+    delete account_level_info_;
+    delete privacy_info_;
+    delete parental_control_info_;
+    delete security_status_;
+    delete government_curfew_;
+  }
+}
 
-    SubMessage_141170DD0()
-    {
-        pVtbl = g_00000001417CB630;
-        n08 = 0;
-        n30 = 0;
-        n38 = 0;
-        n40 = 0;
-        n48 = 0;
-        n50 = 0;
-        n58 = 0;
-        n60 = 0;
-        n68 = 0;
-        n70 = 0;
-        n10 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n78 = 0;
-        n80 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::account::v1::AccountState::~AccountState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountState)
+  SharedDtor();
+}
 
-struct Message_141170DD0
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x4];
-    SubMessage_141170DD0* pSub;                    // 0x18
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x0000000141170DD0
-SubMessage_141170DD0* sub_0000000141170DD0(Message_141170DD0* pThis)
-{
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_141170DD0;
-    return pThis->pSub;
+::bgs::protocol::account::v1::AccountState* bgs::protocol::account::v1::AccountStateNotification::mutable_account_state() {
+  set_has_account_state();
+  if (account_state_ == NULL) account_state_ = new ::bgs::protocol::account::v1::AccountState;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountStateNotification.account_state)
+  return account_state_;
 }

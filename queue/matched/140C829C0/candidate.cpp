@@ -1,51 +1,40 @@
-#include "D2R/Allocator.h"
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_accessibility_settings, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UserReportV4_accessibility_settings
+#include "user_report_V4.pb.h"
+#include "settings_game_accessibility.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::SharedCtor() {
+  _cached_size_ = 0;
+  low_vision_mode_enabled_ = false;
+  color_blind_mode_ = 0u;
+  subtitles_enabled_ = false;
+  npc_greetings_subtitles_enabled_ = false;
+  color_blind_strength_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-extern char g_0000000141751410[];   // 0x0000000141751410
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::AccessibilitySettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
+}
 
-// A protobuf message with four scalar fields.
-struct Msg_140C829C0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    int n18;                            // 0x18
-    short n1C;                          // 0x1C
-    bool b1E;                           // 0x1E
-    int n20;                            // 0x20
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Msg_140C829C0() : pVtbl(g_0000000141751410), pMetadata(0)
-    {
-        nCachedSize = 0;
-        n18 = 0;
-        n1C = 0;
-        b1E = false;
-        n20 = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::AccessibilitySettings::~AccessibilitySettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.AccessibilitySettings)
+  SharedDtor();
+}
 
-struct Owner_140C829C0
-{
-    unsigned char pad00[0x10];
-    unsigned aHasBits[1];               // 0x10
-    unsigned char pad14[0x64];
-    Msg_140C829C0* pMessage;            // 0x78
-};
-
-// mutable_ accessor: marks the field present and creates the message on first use.
 // 0x0000000140C829C0
-Msg_140C829C0* sub_0000000140C829C0(Owner_140C829C0* pOwner)
-{
-    pOwner->aHasBits[0] |= 0x400;
-    if (!pOwner->pMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Msg_140C829C0), 0x10);
-        pOwner->pMessage = pMemory ? new (pMemory) Msg_140C829C0() : 0;
-    }
-    return pOwner->pMessage;
+::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_accessibility_settings() {
+  set_has_accessibility_settings();
+  if (accessibility_settings_ == NULL) accessibility_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AccessibilitySettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.accessibility_settings)
+  return accessibility_settings_;
 }

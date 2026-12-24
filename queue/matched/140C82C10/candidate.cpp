@@ -1,94 +1,63 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141750688[];   // 0x0000000141750688
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_graphics_settings, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UserReportV4_graphics_settings
+#include "user_report_V4.pb.h"
+#include "settings_game_graphics.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GraphicsSettings::SharedCtor() {
+  _cached_size_ = 0;
+  screen_resolution_width_ = 0u;
+  screen_resolution_height_ = 0u;
+  game_resolution_width_ = 0u;
+  game_resolution_height_ = 0u;
+  lighting_quality_ = 0u;
+  legacy_blended_shadows_ = false;
+  legacy_perspective_ = false;
+  sd_gamma_ = 0;
+  hd_gamma_ = 0;
+  contrast_ = 0;
+  vsync_enabled_ = false;
+  framerate_cap_mode_ = 0u;
+  window_mode_ = 0u;
+  texture_quality_ = 0u;
+  texture_anisotropy_ = 0u;
+  ambient_occlusion_quality_ = 0u;
+  character_detail_quality_ = 0u;
+  environment_detail_quality_ = 0u;
+  atmospherics_quality_ = 0u;
+  transparency_quality_ = 0u;
+  shadow_quality_ = 0u;
+  anti_aliasing_mode_ = 0u;
+  hdr_brightness_ = 0;
+  dynamic_resolution_scaling_ = false;
+  frame_rate_target_ = 0u;
+  sharpening_weight_ = 0u;
+  hdr_max_luminance_ = 0u;
+  hdr_contrast_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-#pragma pack(push, 4)
-struct Object_140C82C10
-{
-    const void* pVtbl;   // 0x00
-    void* p08;           // 0x08
-    unsigned int n10;    // 0x10
-    unsigned long long n14;   // 0x14
-    unsigned long long n1C;   // 0x1C
-    unsigned long long n24;   // 0x24
-    unsigned long long n2C;   // 0x2C
-    unsigned long long n34;   // 0x34
-    unsigned int n3C;    // 0x3C
-    void* p40;           // 0x40
-    void* p48;           // 0x48
-    void* p50;           // 0x50
-    void* p58;           // 0x58
-    void* p60;           // 0x60
-    void* p68;           // 0x68
-    void* p70;           // 0x70
-    unsigned int n78;    // 0x78
-    char pad7C[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GraphicsSettings::GraphicsSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GraphicsSettings)
+}
 
-    Object_140C82C10()
-    {
-        pVtbl = (char*)g_0000000141750688;
-        p08 = 0;
-        n14 = 0;
-        n1C = 0;
-        n24 = 0;
-        n3C = 0;
-        n2C = 0;
-        n34 = 0;
-        p40 = 0;
-        p48 = 0;
-        p50 = 0;
-        p58 = 0;
-        p60 = 0;
-        p68 = 0;
-        p70 = 0;
-        n78 = 0;
-        n10 = 0;
-    }
-};
-#pragma pack(pop)
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GraphicsSettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GraphicsSettings::~GraphicsSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GraphicsSettings)
+  SharedDtor();
+}
 
-struct Owner_140C82C10
-{
-    char pad00[0x10];
-    unsigned int nFlags;   // 0x10
-    char pad14[0x84];
-    Object_140C82C10* pObject;   // 0x98
-};
-
-// Marks flag 0x4000 and returns the owner's object at +0x98, creating it on the default allocator the first time.
 // 0x0000000140C82C10
-Object_140C82C10* sub_0000000140C82C10(Owner_140C82C10* pOwner)
-{
-    pOwner->nFlags |= 0x4000;
-    if (!pOwner->pObject)
-    {
-        pOwner->pObject = new (GetAllocator()->Allocate(0x80, 0x10)) Object_140C82C10;
-    }
-    return pOwner->pObject;
+::Blizzard::Telemetry::Fenway::Client::GraphicsSettings* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_graphics_settings() {
+  set_has_graphics_settings();
+  if (graphics_settings_ == NULL) graphics_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GraphicsSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.graphics_settings)
+  return graphics_settings_;
 }

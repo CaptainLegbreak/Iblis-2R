@@ -1,60 +1,51 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::notification::v1::Target::mutable_identity, as protoc wrote it in notification_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_Target_identity
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace notification {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static TargetIdentity* TargetIdentity_default_instance_;   // 0x0000000141E10150
+}  // namespace v1
+}  // namespace notification
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::notification::v1::TargetIdentity::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = NULL;
+  game_account_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E6A90[];   // 0x00000001417E6A90
+IBLIS_CTOR bgs::protocol::notification::v1::TargetIdentity::TargetIdentity()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.notification.v1.TargetIdentity)
+}
 
-struct Value_14111E820
-{
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::notification::v1::TargetIdentity::SharedDtor() {
+  if (this != TargetIdentity_default_instance_) {
+    delete account_;
+    delete game_account_;
+  }
+}
 
-    Value_14111E820() : pVtable((void**)g_00000001417E6A90), p08(0), p10(0), p18(0), p20(0) {}
-};
+IBLIS_DTOR bgs::protocol::notification::v1::TargetIdentity::~TargetIdentity() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v1.TargetIdentity)
+  SharedDtor();
+}
 
-struct Owner_14111E820
-{
-    char pad0[0x10];
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    Value_14111E820* pValue;    // 0x18
-};
-
-// Marks the field present and creates its value on first use.
 // 0x000000014111E820
-Value_14111E820* sub_000000014111E820(Owner_14111E820* pThis)
-{
-    pThis->aHasBits[0] |= 0x1;
-    if (!pThis->pValue)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Value_14111E820), 0x10);
-        pThis->pValue = pMemory ? new (pMemory) Value_14111E820() : 0;
-    }
-    return pThis->pValue;
+::bgs::protocol::notification::v1::TargetIdentity* bgs::protocol::notification::v1::Target::mutable_identity() {
+  set_has_identity();
+  if (identity_ == NULL) identity_ = new ::bgs::protocol::notification::v1::TargetIdentity;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Target.identity)
+  return identity_;
 }

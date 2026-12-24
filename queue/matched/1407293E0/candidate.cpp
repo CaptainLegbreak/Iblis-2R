@@ -1,42 +1,36 @@
-#include "D2R/Allocator.h"
-// Marks the child field present and creates it on first use (an empty 0x20-byte message from the default allocator).
+// Blizzard::Telemetry::Fenway::Client::GameEnded::mutable_game_session_details, as protoc wrote it in game_ended.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameEnded_game_session_details
+#include "game_ended.pb.h"
+#include "game_ended.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174BD68[];   // 0x000000014174BD68
-
-struct Child_1407293E0
-{
-    void** pVtbl;                           // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-};
-
-inline Child_1407293E0* Construct(void* pMemory)
-{
-    Child_1407293E0* pChild = static_cast<Child_1407293E0*>(pMemory);
-    pChild->pVtbl = (void**)g_000000014174BD68;
-    pChild->p08 = nullptr;
-    pChild->p10 = nullptr;
-    pChild->p18 = nullptr;
-    return pChild;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::SharedCtor() {
+  _cached_size_ = 0;
+  session_duration_ms_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Message_1407293E0
-{
-    char pad00[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char pad14[0x18 - 0x14];
-    Child_1407293E0* pChild;                // 0x18
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::GameEnded_GameSessionDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails::~GameEnded_GameSessionDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameEnded.GameSessionDetails)
+  SharedDtor();
+}
 
 // 0x00000001407293E0
-Child_1407293E0* sub_00000001407293E0(Message_1407293E0* pThis)
-{
-    pThis->nHasBits |= 1;
-    if (!pThis->pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x20, 0x10);
-        pThis->pChild = pMemory ? Construct(pMemory) : nullptr;
-    }
-    return pThis->pChild;
+::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails* Blizzard::Telemetry::Fenway::Client::GameEnded::mutable_game_session_details() {
+  set_has_game_session_details();
+  if (game_session_details_ == NULL) game_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::GameEnded_GameSessionDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameEnded.game_session_details)
+  return game_session_details_;
 }

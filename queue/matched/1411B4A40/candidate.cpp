@@ -1,108 +1,83 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::leaderboard::v1::client::Rank>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace leaderboard { namespace v1 { namespace client { class Rank; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::leaderboard::v1::client::Rank* RepeatedPtrField< ::bgs::protocol::leaderboard::v1::client::Rank>::Add();   // 0x00000001411B4A40
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/api/client/v1/leaderboard_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace leaderboard {
+namespace v1 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Rank* Rank_default_instance_;   // 0x0000000141E0FE50
+}  // namespace client
+}  // namespace v1
+}  // namespace leaderboard
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::leaderboard::v1::client::Rank::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  user_ = NULL;
+  leaderboard_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  entity_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  battle_tag_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  creation_time_ms_ = GOOGLE_ULONGLONG(0);
+  position_ = GOOGLE_ULONGLONG(0);
+  score_ = NULL;
+  payload_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  version_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417DCD90[];   // 0x00000001417DCD90
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::leaderboard::v1::client::Rank::Rank()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.leaderboard.v1.client.Rank)
+}
 
-struct UnknownFieldSet_1411B4A40
-{
-    void* pFields;
-    UnknownFieldSet_1411B4A40() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::leaderboard::v1::client::Rank::SharedDtor() {
+  if (leaderboard_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete leaderboard_id_;
+  }
+  if (entity_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete entity_id_;
+  }
+  if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete battle_tag_;
+  }
+  if (payload_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete payload_;
+  }
+  if (this != Rank_default_instance_) {
+    delete user_;
+    delete score_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x60 bytes.
-struct Message_1411B4A40
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1411B4A40 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    ProtoString_1413B9650* p28;
-    ProtoString_1413B9650* p30;
-    void* n38;
-    void* n40;
-    void* n48;
-    ProtoString_1413B9650* p50;
-    void* n58;
+IBLIS_DTOR bgs::protocol::leaderboard::v1::client::Rank::~Rank() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.leaderboard.v1.client.Rank)
+  SharedDtor();
+}
 
-    Message_1411B4A40()
-        : pVtbl(g_00000001417DCD90)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        p28 = pEmpty;
-        p30 = pEmpty;
-        p50 = pEmpty;
-        n18 = 0;
-        n38 = 0;
-        n40 = 0;
-        n48 = 0;
-        n58 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_1411B4A40
-{
-    Message_1411B4A40** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_1411B4A40* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x00000001411B4A40
-Message_1411B4A40* sub_00000001411B4A40(RepeatedPtrField_1411B4A40* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    Message_1411B4A40* pMessage = new Message_1411B4A40;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::leaderboard::v1::client::Rank* RepeatedPtrField< ::bgs::protocol::leaderboard::v1::client::Rank>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

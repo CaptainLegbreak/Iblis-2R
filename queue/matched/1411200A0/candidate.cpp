@@ -1,68 +1,36 @@
-// Returns the sub-message for writing: marks it present and creates an empty one from the default allocator when
-// the message has none yet.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+// bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_target_id, as protoc wrote it in whisper_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GetWhisperMessagesRequest_target_id
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-
-inline IAllocator* GetAllocator()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountId::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
+IBLIS_CTOR bgs::protocol::account::v1::AccountId::AccountId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountId)
+}
 
-struct Sub_00000001411200A0
-{
-    Sub_00000001411200A0() : pVtbl(g_00000001417CBD98), pMetadata(0)
-    {
-        nCachedSize = 0;
-        nValue = 0;
-        aHasBits[0] = 0;
-    }
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    const void* pVtbl;      // 0x00
-    void* pMetadata;        // 0x08
-    unsigned aHasBits[1];   // 0x10
-    int nCachedSize;        // 0x14
-    int nValue;             // 0x18
-};
-
-struct Msg_00000001411200A0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    char unk0x18[0x20 - 0x18];
-    Sub_00000001411200A0* pSub;         // 0x20
-};
+IBLIS_DTOR bgs::protocol::account::v1::AccountId::~AccountId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountId)
+  SharedDtor();
+}
 
 // 0x00000001411200A0
-Sub_00000001411200A0* sub_00000001411200A0(Msg_00000001411200A0* pThis)
-{
-    pThis->aHasBits[0] |= 2;
-    if (!pThis->pSub)
-        pThis->pSub = new (GetAllocator()->Alloc(0x20, 0x10)) Sub_00000001411200A0();
-    return pThis->pSub;
+::bgs::protocol::account::v1::AccountId* bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_target_id() {
+  set_has_target_id();
+  if (target_id_ == NULL) target_id_ = new ::bgs::protocol::account::v1::AccountId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.target_id)
+  return target_id_;
 }

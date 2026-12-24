@@ -1,44 +1,40 @@
-#include "D2R/Allocator.h"
+// bgs::protocol::account::v1::AccountState::mutable_privacy_info, as protoc wrote it in account_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_AccountState_privacy_info
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417CAD18[];   // 0x00000001417CAD18
+IBLIS_SHCTOR void bgs::protocol::account::v1::PrivacyInfo::SharedCtor() {
+  _cached_size_ = 0;
+  is_using_rid_ = false;
+  is_visible_for_view_friends_ = false;
+  is_hidden_from_friend_finder_ = false;
+  game_info_privacy_ = 1;
+  only_allow_friend_whispers_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct SubMessage_141170B30
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    unsigned long long qwHasBits;           // 0x10  the has-bits, then the cached size
-    unsigned char a18[4];                   // 0x18
-    int n1C;                                // 0x1C
+IBLIS_CTOR bgs::protocol::account::v1::PrivacyInfo::PrivacyInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.PrivacyInfo)
+}
 
-    // non-original: a field cleared byte by byte, which makes the compiler store every zero as an immediate, as the original does.
-    SubMessage_141170B30()
-    {
-        pVtbl = g_00000001417CAD18;
-        pUnknownFields = nullptr;
-        qwHasBits = 0;
-        for (int i = 0; i < 4; ++i)
-            a18[i] = 0;
-        n1C = 1;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::PrivacyInfo::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_141170B30
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0xC];
-    SubMessage_141170B30* pSubMessage;     // 0x20
-};
+IBLIS_DTOR bgs::protocol::account::v1::PrivacyInfo::~PrivacyInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.PrivacyInfo)
+  SharedDtor();
+}
 
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
 // 0x0000000141170B30
-SubMessage_141170B30* sub_0000000141170B30(Message_141170B30* pThis)
-{
-    pThis->dwHasBits |= 2;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(SubMessage_141170B30), 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141170B30() : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::PrivacyInfo* bgs::protocol::account::v1::AccountState::mutable_privacy_info() {
+  set_has_privacy_info();
+  if (privacy_info_ == NULL) privacy_info_ = new ::bgs::protocol::account::v1::PrivacyInfo;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.AccountState.privacy_info)
+  return privacy_info_;
 }

@@ -1,61 +1,53 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_global_game_creation_settings, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_GameClientClosed_global_game_creation_settings
+#include "client_game_closed.pb.h"
+#include "settings_game_global_creation.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417501F8[];   // 0x00000001417501F8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GlobalGameCreationSettings* GlobalGameCreationSettings_default_instance_;   // 0x0000000141DDCE60
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140713970
-{
-    void* pFields;
-    UnknownFieldSet_140713970() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  item_drop_spacing_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x20 bytes.
-struct Message_140713970
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140713970 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::GlobalGameCreationSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+}
 
-    Message_140713970()
-        : pVtbl(g_00000001417501F8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::SharedDtor() {
+  if (item_drop_spacing_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete item_drop_spacing_;
+  }
+  if (this != GlobalGameCreationSettings_default_instance_) {
+  }
+}
 
-struct Owner_140713970
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x4C];
-    Message_140713970* pSub;   // 0x60
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings::~GlobalGameCreationSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GlobalGameCreationSettings)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140713970
-Message_140713970* sub_0000000140713970(Owner_140713970* pThis)
-{
-    pThis->nHasBits |= 0x200;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140713970;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_global_game_creation_settings() {
+  set_has_global_game_creation_settings();
+  if (global_game_creation_settings_ == NULL) global_game_creation_settings_ = new ::Blizzard::Telemetry::Fenway::Client::GlobalGameCreationSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.global_game_creation_settings)
+  return global_game_creation_settings_;
 }

@@ -1,101 +1,80 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::session::v1::SessionState>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace session { namespace v1 { class SessionState; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::session::v1::SessionState* RepeatedPtrField< ::bgs::protocol::session::v1::SessionState>::Add();   // 0x00000001411C29C0
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SessionState* SessionState_default_instance_;   // 0x0000000141E10460
+}  // namespace v1
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::session::v1::SessionState::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  handle_ = NULL;
+  client_address_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  last_tick_time_ = GOOGLE_ULONGLONG(0);
+  create_time_ = GOOGLE_ULONGLONG(0);
+  parental_controls_active_ = false;
+  location_ = NULL;
+  using_igr_address_ = false;
+  has_benefactor_ = false;
+  igr_id_ = NULL;
+  deductible_ = false;
+  expire_time_ms_ = GOOGLE_ULONGLONG(0);
+  mac_address_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  igr_paid_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F0D68[];   // 0x00000001417F0D68
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::session::v1::SessionState::SessionState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.SessionState)
+}
 
-struct Message_1412A1230
-{
-    const void* pVtbl;
-    void* pUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    void* p18;
-    ProtoString_1413B9650* p20;
-    void* p28;
-    void* p30;
-    void* p38;
-    unsigned int n40;
-    bool b44;
-    void* p48;
-    void* p50;
-    ProtoString_1413B9650* p58;
+IBLIS_SHDTOR void bgs::protocol::session::v1::SessionState::SharedDtor() {
+  if (client_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete client_address_;
+  }
+  if (mac_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete mac_address_;
+  }
+  if (this != SessionState_default_instance_) {
+    delete handle_;
+    delete location_;
+    delete igr_id_;
+  }
+}
 
-    Message_1412A1230() : pVtbl(g_00000001417F0D68), pUnknown(nullptr)
-    {
-        sub_0000000140713320();
-        auto pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        nHasBits = 0;
-        _ReadWriteBarrier();
-        p20 = pEmpty;
-        p58 = pEmpty;
-        p18 = nullptr;
-        p28 = nullptr;
-        p30 = nullptr;
-        n40 = 0;
-        p38 = nullptr;
-        p48 = nullptr;
-        p50 = nullptr;
-        b44 = false;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::session::v1::SessionState::~SessionState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.SessionState)
+  SharedDtor();
+}
 
-struct RepeatedPtrField_14015C740
-{
-    Message_1412A1230** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
+namespace google {
+namespace protobuf {
 
-// RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_14015C740* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x00000001411C29C0
-Message_1412A1230* sub_00000001411C29C0(RepeatedPtrField_14015C740* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    Message_1412A1230* pMessage = new Message_1412A1230;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::session::v1::SessionState* RepeatedPtrField< ::bgs::protocol::session::v1::SessionState>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

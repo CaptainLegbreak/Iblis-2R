@@ -1,93 +1,45 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::friends::v2::client::RemovedFriendAssignment>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace friends { namespace v2 { namespace client { class RemovedFriendAssignment; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::friends::v2::client::RemovedFriendAssignment* RepeatedPtrField< ::bgs::protocol::friends::v2::client::RemovedFriendAssignment>::Add();   // 0x0000000141248EB0
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::RemovedFriendAssignment::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417D52D8[];   // 0x00000001417D52D8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::friends::v2::client::RemovedFriendAssignment::RemovedFriendAssignment()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.RemovedFriendAssignment)
+}
 
-struct UnknownFieldSet_141248EB0
-{
-    void* pFields;
-    UnknownFieldSet_141248EB0() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::RemovedFriendAssignment::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// A generated protobuf (2.x) message, 0x20 bytes.
-struct Message_141248EB0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141248EB0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
+IBLIS_DTOR bgs::protocol::friends::v2::client::RemovedFriendAssignment::~RemovedFriendAssignment() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.RemovedFriendAssignment)
+  SharedDtor();
+}
 
-    Message_141248EB0()
-        : pVtbl(g_00000001417D52D8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_141248EB0
-{
-    Message_141248EB0** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array (declared on the shared field type).
-struct Array_140A692E0;
-struct Array_140A692E0
-{
-    void Reserve(int nMinimum);   // 0x0000000140A692E0
-};
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x0000000141248EB0
-Message_141248EB0* sub_0000000141248EB0(RepeatedPtrField_141248EB0* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        (reinterpret_cast<Array_140A692E0*>(pField))->Reserve(pField->nCapacity + 1);
-    Message_141248EB0* pMessage = new Message_141248EB0;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::friends::v2::client::RemovedFriendAssignment* RepeatedPtrField< ::bgs::protocol::friends::v2::client::RemovedFriendAssignment>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

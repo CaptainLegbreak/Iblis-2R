@@ -1,25 +1,12 @@
-#include "D2R/Allocator.h"
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-
-struct sub_000000014073F6D0_Msg;
-sub_000000014073F6D0_Msg* sub_000000014073F6D0(sub_000000014073F6D0_Msg* m);   // 0x000000014073F6D0
-
-struct Message_140731890
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                         // 0x10
-    char pad14[0x28 - 0x14];
-    sub_000000014073F6D0_Msg* pSubMessage;       // 0x28
-};
+// Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::mutable_game_context, as protoc wrote it in item_chronicle_added.pb.h
+#define IBLIS_KEPT_ItemChronicleAdded_game_context
+#include "item_chronicle_added.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140731890
-sub_000000014073F6D0_Msg* sub_0000000140731890(Message_140731890* pThis)
-{
-    pThis->dwHasBits |= 8;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x58, 0x10);
-        pThis->pSubMessage = pMemory ? sub_000000014073F6D0((sub_000000014073F6D0_Msg*)pMemory) : nullptr;
-    }
-    return pThis->pSubMessage;
+::Blizzard::Telemetry::Fenway::Client::GameContext* Blizzard::Telemetry::Fenway::Client::ItemChronicleAdded::mutable_game_context() {
+  set_has_game_context();
+  if (game_context_ == NULL) game_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameContext;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ItemChronicleAdded.game_context)
+  return game_context_;
 }

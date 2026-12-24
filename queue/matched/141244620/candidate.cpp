@@ -1,86 +1,67 @@
-// 0x0000000141244620  adds an element to a repeated message field: reuses a cleared element when one is left,
-// otherwise grows the array when full and appends a newly built message.
+// RepeatedPtrField<bgs::protocol::friends::v2::client::ReceivedInvitation>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace friends { namespace v2 { namespace client { class ReceivedInvitation; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::friends::v2::client::ReceivedInvitation* RepeatedPtrField< ::bgs::protocol::friends::v2::client::ReceivedInvitation>::Add();   // 0x0000000141244620
+}  // namespace protobuf
+}  // namespace google
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ReceivedInvitation* ReceivedInvitation_default_instance_;   // 0x0000000141E0FBF0
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::ReceivedInvitation::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  inviter_ = NULL;
+  invitee_ = NULL;
+  level_ = 0u;
+  program_ = 0u;
+  creation_time_s_ = GOOGLE_ULONGLONG(0);
+  expiration_time_s_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417D5408[];   // 0x00000001417D5408
-
-struct Message_141244620
-{
-    const void* pVtbl;              // 0x00
-    void* pMetadata;                // 0x08
-    void* apFields10[5];            // 0x10
-    void* pField38;                 // 0x38
-    void* pField40;                 // 0x40
-    int nCachedSize;                // 0x48
-    char pad0x4C[0x04];
-    void* pField50;                 // 0x50
-    void* pField58;                 // 0x58
-};
-
-inline Message_141244620* Construct_141244620(Message_141244620* pMessage)
-{
-    pMessage->pVtbl = g_00000001417D5408;
-    pMessage->pMetadata = nullptr;
-    pMessage->pField38 = nullptr;
-    pMessage->pField40 = nullptr;
-    pMessage->nCachedSize = 0;
-    pMessage->apFields10[0] = nullptr;
-    pMessage->apFields10[1] = nullptr;
-    pMessage->apFields10[2] = nullptr;
-    pMessage->apFields10[3] = nullptr;
-    pMessage->apFields10[4] = nullptr;
-    pMessage->pField50 = nullptr;
-    pMessage->pField58 = nullptr;
-    return pMessage;
+IBLIS_CTOR bgs::protocol::friends::v2::client::ReceivedInvitation::ReceivedInvitation()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.ReceivedInvitation)
 }
 
-struct RepeatedField_141244620
-{
-    Message_141244620** ppElements; // 0x00
-    int nSize;                      // 0x08
-    int nAllocated;                 // 0x0C
-    int nCapacity;                  // 0x10
-};
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::ReceivedInvitation::SharedDtor() {
+  if (this != ReceivedInvitation_default_instance_) {
+    delete inviter_;
+    delete invitee_;
+  }
+}
 
-void Reserve(RepeatedField_141244620* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+IBLIS_DTOR bgs::protocol::friends::v2::client::ReceivedInvitation::~ReceivedInvitation() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.ReceivedInvitation)
+  SharedDtor();
+}
+
+namespace google {
+namespace protobuf {
 
 // 0x0000000141244620
-Message_141244620* sub_0000000141244620(RepeatedField_141244620* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    void* pMemory = GetAllocator()->Allocate(0x60, 0x10);
-    Message_141244620* pMessage = pMemory ? Construct_141244620((Message_141244620*)pMemory) : nullptr;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::friends::v2::client::ReceivedInvitation* RepeatedPtrField< ::bgs::protocol::friends::v2::client::ReceivedInvitation>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

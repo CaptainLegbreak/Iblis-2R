@@ -1,63 +1,54 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::BossKilled::mutable_act_session_details, as protoc wrote it in game_boss_killed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_BossKilled_act_session_details
+#include "game_boss_killed.pb.h"
+#include "game_boss_killed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174C6D0[];   // 0x000000014174C6D0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BossKilled_BossDetails* BossKilled_BossDetails_default_instance_;   // 0x0000000141DDCDB0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_14072CA50
-{
-    void* pFields;
-    UnknownFieldSet_14072CA50() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  fight_duration_ms_ = GOOGLE_ULONGLONG(0);
+  boss_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x28 bytes.
-struct Message_14072CA50
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_14072CA50 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::BossKilled_BossDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails)
+}
 
-    Message_14072CA50()
-        : pVtbl(g_000000014174C6D0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::SharedDtor() {
+  if (boss_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete boss_name_;
+  }
+  if (this != BossKilled_BossDetails_default_instance_) {
+  }
+}
 
-struct Owner_14072CA50
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x4];
-    Message_14072CA50* pSub;   // 0x18
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails::~BossKilled_BossDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.BossKilled.BossDetails)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x000000014072CA50
-Message_14072CA50* sub_000000014072CA50(Owner_14072CA50* pThis)
-{
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_14072CA50;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails* Blizzard::Telemetry::Fenway::Client::BossKilled::mutable_act_session_details() {
+  set_has_act_session_details();
+  if (act_session_details_ == NULL) act_session_details_ = new ::Blizzard::Telemetry::Fenway::Client::BossKilled_BossDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.BossKilled.act_session_details)
+  return act_session_details_;
 }

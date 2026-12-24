@@ -1,101 +1,56 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v2::SendMessageNotification::mutable_message, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_SendMessageNotification_message
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChannelMessage* ChannelMessage_default_instance_;   // 0x0000000141E0F9D0
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v2::ChannelMessage::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  author_id_ = NULL;
+  content_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  creation_time_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CE1B0[];   // 0x00000001417CE1B0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::channel::v2::ChannelMessage::ChannelMessage()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.ChannelMessage)
+}
 
-struct UnknownFieldSet_1411DC7C0
-{
-    void* pFields;
-    UnknownFieldSet_1411DC7C0() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v2::ChannelMessage::SharedDtor() {
+  if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete content_;
+  }
+  if (this != ChannelMessage_default_instance_) {
+    delete author_id_;
+  }
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_1411DC7C0_28
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    int n10;
-    Repeated_1411DC7C0_28()
-        : pElements(0), n08(0), n0C(0), n10(0)
-    {
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v2::ChannelMessage::~ChannelMessage() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.ChannelMessage)
+  SharedDtor();
+}
 
-// A generated protobuf (2.x) message, 0x48 bytes.
-struct Message_1411DC7C0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1411DC7C0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    Repeated_1411DC7C0_28 tRepeated28;   // 0x28
-    void* n40;
-
-    Message_1411DC7C0()
-        : pVtbl(g_00000001417CE1B0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n18 = 0;
-        n40 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_1411DC7C0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x1C];
-    Message_1411DC7C0* pSub;   // 0x30
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x00000001411DC7C0
-Message_1411DC7C0* sub_00000001411DC7C0(Owner_1411DC7C0* pThis)
-{
-    pThis->nHasBits |= 0x8;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_1411DC7C0;
-    return pThis->pSub;
+::bgs::protocol::channel::v2::ChannelMessage* bgs::protocol::channel::v2::SendMessageNotification::mutable_message() {
+  set_has_message();
+  if (message_ == NULL) message_ = new ::bgs::protocol::channel::v2::ChannelMessage;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.SendMessageNotification.message)
+  return message_;
 }

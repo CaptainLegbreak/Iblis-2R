@@ -1,116 +1,56 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v2::FindChannelRequest::mutable_options, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_FindChannelRequest_options
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static FindChannelOptions* FindChannelOptions_default_instance_;   // 0x0000000141E0FA08
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v2::FindChannelOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  type_ = NULL;
+  identity_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  locale_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CE600[];   // 0x00000001417CE600
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::channel::v2::FindChannelOptions::FindChannelOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.FindChannelOptions)
+}
 
-struct UnknownFieldSet_140C60D50
-{
-    void* pFields;
-    UnknownFieldSet_140C60D50() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v2::FindChannelOptions::SharedDtor() {
+  if (identity_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete identity_;
+  }
+  if (this != FindChannelOptions_default_instance_) {
+    delete type_;
+  }
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_140C60D50_28
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    int n10;
-    Repeated_140C60D50_28()
-        : pElements(0), n08(0), n0C(0), n10(0)
-    {
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v2::FindChannelOptions::~FindChannelOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.FindChannelOptions)
+  SharedDtor();
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_140C60D50_40
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    int n10;
-    Repeated_140C60D50_40()
-        : pElements(0), n08(0), n0C(0), n10(0)
-    {
-    }
-};
-
-// A generated protobuf (2.x) message, 0x60 bytes.
-struct Message_140C60D50
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140C60D50 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    Repeated_140C60D50_28 tRepeated28;   // 0x28
-    Repeated_140C60D50_40 tRepeated40;   // 0x40
-    unsigned int n58;
-    unsigned char pad5C[0x4];
-
-    Message_140C60D50()
-        : pVtbl(g_00000001417CE600)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n18 = 0;
-        n58 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_140C60D50
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0xC];
-    Message_140C60D50* pSub;   // 0x20
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140C60D50
-Message_140C60D50* sub_0000000140C60D50(Owner_140C60D50* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140C60D50;
-    return pThis->pSub;
+::bgs::protocol::channel::v2::FindChannelOptions* bgs::protocol::channel::v2::FindChannelRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::channel::v2::FindChannelOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.FindChannelRequest.options)
+  return options_;
 }

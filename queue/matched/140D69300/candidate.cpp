@@ -1,47 +1,37 @@
-#include "D2R/Allocator.h"
-// Sets flag 2 and returns the lazily made helper object, creating it (0x28 bytes, 16-aligned, from the default
-// allocator) on first use; a failed allocation leaves the pointer null.
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged::mutable_segment_details, as protoc wrote it in game_player_activity_changed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_PlayerActivityChanged_segment_details
+#include "game_player_activity_changed.pb.h"
+#include "game_player_activity_changed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417A3EF0[];   // 0x00000001417A3EF0
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::SharedCtor() {
+  _cached_size_ = 0;
+  duration_ms_ = GOOGLE_ULONGLONG(0);
+  idle_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct Helper_0000000140D69300
-{
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    bool b20;                               // 0x20
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::PlayerActivityChanged_SegmentDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.SegmentDetails)
+}
 
-    Helper_0000000140D69300()
-    {
-        pVtbl = g_00000001417A3EF0;
-        p08 = 0;
-        p10 = 0;
-        p18 = 0;
-        b20 = false;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-typedef unsigned long long size_t;
-
-struct Owner_0000000140D69300
-{
-    char a00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char a14[0x0C];
-    Helper_0000000140D69300* pHelper;       // 0x20
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails::~PlayerActivityChanged_SegmentDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.SegmentDetails)
+  SharedDtor();
+}
 
 // 0x0000000140D69300
-Helper_0000000140D69300* sub_0000000140D69300(Owner_0000000140D69300* pThis)
-{
-    pThis->nFlags |= 2;
-    if (!pThis->pHelper)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x28, 0x10);
-        Helper_0000000140D69300* p = pMemory ? new (pMemory) Helper_0000000140D69300() : 0;
-        pThis->pHelper = p;
-    }
-    return pThis->pHelper;
+::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails* Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged::mutable_segment_details() {
+  set_has_segment_details();
+  if (segment_details_ == NULL) segment_details_ = new ::Blizzard::Telemetry::Fenway::Client::PlayerActivityChanged_SegmentDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerActivityChanged.segment_details)
+  return segment_details_;
 }

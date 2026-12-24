@@ -1,79 +1,38 @@
-// Sets flag 1 and returns the lazily made helper object, creating it (0x28 bytes, 16-aligned, from the default
-// allocator) on first use; a failed allocation leaves the pointer null.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GameAccountFlagUpdateRequest::mutable_game_account, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameAccountFlagUpdateRequest_game_account
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator_0000000140C60AA0()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountHandle::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = 0u;
+  program_ = 0u;
+  region_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
-
-struct Helper_0000000140C60AA0
-{
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-
-    Helper_0000000140C60AA0()
-    {
-        pVtbl = g_00000001417CBF80;
-        p08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n10 = 0;
-    }
-};
-
-typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
+IBLIS_CTOR bgs::protocol::account::v1::GameAccountHandle::GameAccountHandle()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountHandle)
 }
 
-struct Owner_0000000140C60AA0
-{
-    char a00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char a14[0x04];
-    Helper_0000000140C60AA0* pHelper;       // 0x18
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountHandle::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountHandle)
+  SharedDtor();
+}
 
 // 0x0000000140C60AA0
-Helper_0000000140C60AA0* sub_0000000140C60AA0(Owner_0000000140C60AA0* pThis)
-{
-    pThis->nFlags |= 1;
-    if (!pThis->pHelper)
-    {
-        void* pMemory = GetAllocator_0000000140C60AA0()->Alloc(0x28, 0x10);
-        Helper_0000000140C60AA0* p = pMemory ? new (pMemory) Helper_0000000140C60AA0() : 0;
-        pThis->pHelper = p;
-    }
-    return pThis->pHelper;
+::bgs::protocol::account::v1::GameAccountHandle* bgs::protocol::account::v1::GameAccountFlagUpdateRequest::mutable_game_account() {
+  set_has_game_account();
+  if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountFlagUpdateRequest.game_account)
+  return game_account_;
 }

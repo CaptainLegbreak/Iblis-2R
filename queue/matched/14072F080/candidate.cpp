@@ -1,47 +1,38 @@
-#include "D2R/Allocator.h"
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::PlayerDied::mutable_player_death_details, as protoc wrote it in game_player_died.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_PlayerDied_player_death_details
+#include "game_player_died.pb.h"
+#include "game_player_died.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174CBD8[];   // 0x000000014174CBD8
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SharedCtor() {
+  _cached_size_ = 0;
+  total_gold_lost_ = GOOGLE_LONGLONG(0);
+  experience_lost_ = GOOGLE_LONGLONG(0);
+  permanent_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct SubMessage_14072F080
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;                   // 0x18
-    void* pB;                   // 0x20
-    bool bC;                    // 0x28
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::PlayerDied_PlayerDeathDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
+}
 
-    SubMessage_14072F080()
-    {
-        pVtbl = g_000000014174CBD8;
-        pMetadata = nullptr;
-        dwHasBits = 0;
-        nCachedSize = 0;
-        pA = nullptr;
-        pB = nullptr;
-        bC = false;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_14072F080
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x20 - 0x14];
-    SubMessage_14072F080* pSubMessage;      // 0x20
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails::~PlayerDied_PlayerDeathDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.PlayerDied.PlayerDeathDetails)
+  SharedDtor();
+}
 
 // 0x000000014072F080
-SubMessage_14072F080* sub_000000014072F080(Message_14072F080* pThis)
-{
-    pThis->dwHasBits |= 2;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x30, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14072F080 : nullptr;
-    }
-    return pThis->pSubMessage;
+::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails* Blizzard::Telemetry::Fenway::Client::PlayerDied::mutable_player_death_details() {
+  set_has_player_death_details();
+  if (player_death_details_ == NULL) player_death_details_ = new ::Blizzard::Telemetry::Fenway::Client::PlayerDied_PlayerDeathDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.PlayerDied.player_death_details)
+  return player_death_details_;
 }

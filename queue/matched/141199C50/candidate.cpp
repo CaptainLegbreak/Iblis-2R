@@ -1,73 +1,37 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::ObjectAddress::mutable_host, as protoc wrote it in rpc_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ObjectAddress_host
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::ProcessId::SharedCtor() {
+  _cached_size_ = 0;
+  label_ = 0u;
+  epoch_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB230[];   // 0x00000001417CB230
+IBLIS_CTOR bgs::protocol::ProcessId::ProcessId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.ProcessId)
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_SHDTOR void bgs::protocol::ProcessId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-extern const char g_00000001417EA0D8[];   // 0x00000001417EA0D8
+IBLIS_DTOR bgs::protocol::ProcessId::~ProcessId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.ProcessId)
+  SharedDtor();
+}
 
-struct SubMessage_141199C50
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned char aHasBits[4];              // 0x10
-    unsigned int nCachedSize;               // 0x14
-    unsigned int nValue;                    // 0x18
-    unsigned char aValue1C[4];              // 0x1C
-
-    SubMessage_141199C50()
-        : pVtbl(g_00000001417EA0D8), pMetadata(0)
-    {
-        nCachedSize = 0;
-        nValue = 0;
-        aValue1C[0] = 0;
-        aValue1C[1] = 0;
-        aValue1C[2] = 0;
-        aValue1C[3] = 0;
-        aHasBits[0] = 0;
-        aHasBits[1] = 0;
-        aHasBits[2] = 0;
-        aHasBits[3] = 0;
-    }
-};
-
-struct Message_141199C50
-{
-    void* pVtbl;                            // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x18 - 0x14];
-    SubMessage_141199C50* pSub;             // 0x18
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x0000000141199C50
-SubMessage_141199C50* sub_0000000141199C50(Message_141199C50* pThis)
-{
-    pThis->nHasBits |= 1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new (GetAllocator()->Allocate(0x20, 0x10)) SubMessage_141199C50;
-    return pThis->pSub;
+::bgs::protocol::ProcessId* bgs::protocol::ObjectAddress::mutable_host() {
+  set_has_host();
+  if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.ObjectAddress.host)
+  return host_;
 }

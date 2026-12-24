@@ -64,6 +64,16 @@
     "one declaration per variable"
    ],
    "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous4.cpp"
   }
  ]
 }

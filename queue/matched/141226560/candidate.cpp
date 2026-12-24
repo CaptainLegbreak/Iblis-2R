@@ -1,87 +1,40 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::TitleIconContentHandle::mutable_content_handle, as protoc wrote it in content_handle_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_TitleIconContentHandle_content_handle
+#include "bgs/low/pb/client/content_handle_types.pb.h"
+#include "bgs/low/pb/client/content_handle_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ContentHandle* ContentHandle_default_instance_;   // 0x0000000141E0FFB0
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::ContentHandle::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  region_ = 0u;
+  usage_ = 0u;
+  hash_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  proto_url_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417E1380[];   // 0x00000001417E1380
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::ContentHandle::ContentHandle()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.ContentHandle)
+}
 
-struct UnknownFieldSet_141226560
-{
-    void* pFields;
-    UnknownFieldSet_141226560() : pFields(nullptr) {}
-};
-
-// A generated protobuf (2.x) message, 0x30 bytes: two strings and two 32-bit fields.
-struct Message_141226560
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141226560 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    int n18;                                   // 0x18
-    int n1C;                                   // 0x1C
-    ProtoString_1413B9650* p20;                // 0x20
-    ProtoString_1413B9650* p28;                // 0x28
-
-    Message_141226560()
-        : pVtbl(g_00000001417E1380)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        p20 = pEmpty;
-        p28 = pEmpty;
-        n18 = 0;
-        n1C = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_141226560
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x4];
-    Message_141226560* pSub;   // 0x18
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000141226560
-Message_141226560* sub_0000000141226560(Owner_141226560* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_141226560;
-    return pThis->pSub;
+::bgs::protocol::ContentHandle* bgs::protocol::TitleIconContentHandle::mutable_content_handle() {
+  set_has_content_handle();
+  if (content_handle_ == NULL) content_handle_ = new ::bgs::protocol::ContentHandle;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.TitleIconContentHandle.content_handle)
+  return content_handle_;
 }

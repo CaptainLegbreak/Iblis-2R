@@ -1,96 +1,66 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::whisper::v1::WhisperView>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace whisper { namespace v1 { class WhisperView; }}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::whisper::v1::WhisperView* RepeatedPtrField< ::bgs::protocol::whisper::v1::WhisperView>::Add();   // 0x000000014125D270
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static WhisperView* WhisperView_default_instance_;   // 0x0000000141E0FE38
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::whisper::v1::WhisperView::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  sender_id_ = NULL;
+  view_marker_ = NULL;
+  sender_battle_tag_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417DC668[];   // 0x00000001417DC668
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::whisper::v1::WhisperView::WhisperView()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.whisper.v1.WhisperView)
+}
 
-struct UnknownFieldSet_14125D270
-{
-    void* pFields;
-    UnknownFieldSet_14125D270() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::whisper::v1::WhisperView::SharedDtor() {
+  if (sender_battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete sender_battle_tag_;
+  }
+  if (this != WhisperView_default_instance_) {
+    delete sender_id_;
+    delete view_marker_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_14125D270
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_14125D270 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    void* n20;
-    ProtoString_1413B9650* p28;
+IBLIS_DTOR bgs::protocol::whisper::v1::WhisperView::~WhisperView() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.whisper.v1.WhisperView)
+  SharedDtor();
+}
 
-    Message_14125D270()
-        : pVtbl((const char*)g_00000001417DC668)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p28 = pEmpty;
-        n18 = 0;
-        n20 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_14125D270
-{
-    Message_14125D270** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array.
-void Reserve(RepeatedPtrField_14125D270* pField, int nCapacity);   // 0x0000000140A692E0
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x000000014125D270
-Message_14125D270* sub_000000014125D270(RepeatedPtrField_14125D270* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        Reserve(pField, pField->nCapacity + 1);
-    Message_14125D270* pMessage = new Message_14125D270;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::whisper::v1::WhisperView* RepeatedPtrField< ::bgs::protocol::whisper::v1::WhisperView>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

@@ -1,74 +1,58 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GetGameSessionInfoResponse::mutable_session_info, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_GetGameSessionInfoResponse_session_info
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace account {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GameSessionInfo* GameSessionInfo_default_instance_;   // 0x0000000141E0F880
+}  // namespace v1
+}  // namespace account
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameSessionInfo::SharedCtor() {
+  _cached_size_ = 0;
+  start_time_ = 0u;
+  location_ = NULL;
+  has_benefactor_ = false;
+  is_using_igr_ = false;
+  parental_controls_active_ = false;
+  start_time_sec_ = GOOGLE_ULONGLONG(0);
+  igr_id_ = NULL;
+  platform_id_ = 0u;
+  igr_paid_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB790[];   // 0x00000001417CB790
+IBLIS_CTOR bgs::protocol::account::v1::GameSessionInfo::GameSessionInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameSessionInfo)
+}
 
-// A generated message, 0x40 bytes, every field zeroed by its constructor.
-struct SubMessage_14120B130
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    void* n28;
-    void* n30;
-    unsigned int n38;
-    unsigned char pad3C[0x4];
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameSessionInfo::SharedDtor() {
+  if (this != GameSessionInfo_default_instance_) {
+    delete location_;
+    delete igr_id_;
+  }
+}
 
-    SubMessage_14120B130()
-    {
-        pVtbl = g_00000001417CB790;
-        n08 = 0;
-        n10 = 0;
-        n20 = 0;
-        n18 = 0;
-        n28 = 0;
-        n30 = 0;
-        n38 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameSessionInfo::~GameSessionInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameSessionInfo)
+  SharedDtor();
+}
 
-struct Message_14120B130
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x4];
-    SubMessage_14120B130* pSub;                    // 0x18
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x000000014120B130
-SubMessage_14120B130* sub_000000014120B130(Message_14120B130* pThis)
-{
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_14120B130;
-    return pThis->pSub;
+::bgs::protocol::account::v1::GameSessionInfo* bgs::protocol::account::v1::GetGameSessionInfoResponse::mutable_session_info() {
+  set_has_session_info();
+  if (session_info_ == NULL) session_info_ = new ::bgs::protocol::account::v1::GameSessionInfo;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameSessionInfoResponse.session_info)
+  return session_info_;
 }

@@ -1,71 +1,35 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::friends::v2::client::UpdateFriendStateRequest::mutable_options, as protoc wrote it in friends_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UpdateFriendStateRequest_options
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::UpdateFriendStateOptions::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417D54A0[];   // 0x00000001417D54A0
+IBLIS_CTOR bgs::protocol::friends::v2::client::UpdateFriendStateOptions::UpdateFriendStateOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.UpdateFriendStateOptions)
+}
 
-struct SubMessage_141111230
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    void* pB;             // 0x20
-    int nC;               // 0x28
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::UpdateFriendStateOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_141111230()
-    {
-        pVtbl = g_00000001417D54A0;
-        pMetadata = nullptr;
-        pA = nullptr;
-        pB = nullptr;
-        nC = 0;
-        dwHasBits = 0;
-        nCachedSize = 0;
-    }
-};
-
-struct Message_141111230
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x20 - 0x14];
-    SubMessage_141111230* pSubMessage;      // 0x20
-};
+IBLIS_DTOR bgs::protocol::friends::v2::client::UpdateFriendStateOptions::~UpdateFriendStateOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.UpdateFriendStateOptions)
+  SharedDtor();
+}
 
 // 0x0000000141111230
-SubMessage_141111230* sub_0000000141111230(Message_141111230* pThis)
-{
-    pThis->dwHasBits |= 2;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x30, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141111230 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* bgs::protocol::friends::v2::client::UpdateFriendStateRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.UpdateFriendStateRequest.options)
+  return options_;
 }

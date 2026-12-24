@@ -1,51 +1,39 @@
-#include "D2R/Allocator.h"
-// Sets flag 0x8000 and returns the lazily made helper object, creating it (0x28 bytes, 16-aligned, from the default
-// allocator) on first use; a failed allocation leaves the pointer null.
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_ui_settings, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UserReportV4_ui_settings
+#include "user_report_V4.pb.h"
+#include "settings_game_ui.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern char g_0000000141750D68[];   // 0x0000000141750D68
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedCtor() {
+  _cached_size_ = 0;
+  skill_ammo_feedback_enabled_ = false;
+  controller_cursor_sensitivity_ = 0;
+  secondary_weapons_unique_bindings_enabled_ = false;
+  chat_font_size_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct Helper_0000000140C82CE0
-{
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    short n1C;                              // 0x1C
-    int n20;                                // 0x20
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::UISettings::UISettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+}
 
-    Helper_0000000140C82CE0()
-    {
-        pVtbl = g_0000000141750D68;
-        p08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n10 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-typedef unsigned long long size_t;
-
-struct Owner_0000000140C82CE0
-{
-    char a00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char a14[0xA0 - 0x14];
-    Helper_0000000140C82CE0* pHelper;       // 0xA0
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UISettings::~UISettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+  SharedDtor();
+}
 
 // 0x0000000140C82CE0
-Helper_0000000140C82CE0* sub_0000000140C82CE0(Owner_0000000140C82CE0* pThis)
-{
-    pThis->nFlags |= 0x8000;
-    if (!pThis->pHelper)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x28, 0x10);
-        Helper_0000000140C82CE0* p = pMemory ? new (pMemory) Helper_0000000140C82CE0() : 0;
-        pThis->pHelper = p;
-    }
-    return pThis->pHelper;
+::Blizzard::Telemetry::Fenway::Client::UISettings* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_ui_settings() {
+  set_has_ui_settings();
+  if (ui_settings_ == NULL) ui_settings_ = new ::Blizzard::Telemetry::Fenway::Client::UISettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.ui_settings)
+  return ui_settings_;
 }

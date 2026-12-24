@@ -1,51 +1,38 @@
-#include "D2R/Allocator.h"
-// Sets flag 2 and returns the lazily made helper object, creating it (0x28 bytes, 16-aligned, from the default
-// allocator) on first use; a failed allocation leaves the pointer null.
-#include <new>
+// bgs::protocol::channel::v1::SubscriberId::mutable_game_account, as protoc wrote it in channel_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_SubscriberId_game_account
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountHandle::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = 0u;
+  program_ = 0u;
+  region_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct Helper_0000000140C35770
-{
-    const void* pVtbl;                      // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
+IBLIS_CTOR bgs::protocol::account::v1::GameAccountHandle::GameAccountHandle()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountHandle)
+}
 
-    Helper_0000000140C35770()
-    {
-        pVtbl = g_00000001417CBF80;
-        p08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n10 = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountHandle::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-typedef unsigned long long size_t;
-
-struct Owner_0000000140C35770
-{
-    char a00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char a14[0x0C];
-    Helper_0000000140C35770* pHelper;       // 0x20
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountHandle::~GameAccountHandle() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountHandle)
+  SharedDtor();
+}
 
 // 0x0000000140C35770
-Helper_0000000140C35770* sub_0000000140C35770(Owner_0000000140C35770* pThis)
-{
-    pThis->nFlags |= 2;
-    if (!pThis->pHelper)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x28, 0x10);
-        Helper_0000000140C35770* p = pMemory ? new (pMemory) Helper_0000000140C35770() : 0;
-        pThis->pHelper = p;
-    }
-    return pThis->pHelper;
+::bgs::protocol::account::v1::GameAccountHandle* bgs::protocol::channel::v1::SubscriberId::mutable_game_account() {
+  set_has_game_account();
+  if (game_account_ == NULL) game_account_ = new ::bgs::protocol::account::v1::GameAccountHandle;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.SubscriberId.game_account)
+  return game_account_;
 }

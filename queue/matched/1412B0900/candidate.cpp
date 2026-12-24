@@ -1,93 +1,45 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// RepeatedPtrField<bgs::protocol::block_list::v1::client::UnblockPlayerAssignment>::Add, from google/protobuf/repeated_field.h
+// The switches below are what link-time code generation did here, not part of the source.
+#include "google/protobuf/repeated_field.h"
+namespace bgs { namespace protocol { namespace block_list { namespace v1 { namespace client { class UnblockPlayerAssignment; }}}}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::block_list::v1::client::UnblockPlayerAssignment* RepeatedPtrField< ::bgs::protocol::block_list::v1::client::UnblockPlayerAssignment>::Add();   // 0x00000001412B0900
+}  // namespace protobuf
+}  // namespace google
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+#include "bgs/low/pb/client/api/client/v1/block_list_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+IBLIS_SHCTOR void bgs::protocol::block_list::v1::client::UnblockPlayerAssignment::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417E1940[];   // 0x00000001417E1940
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::block_list::v1::client::UnblockPlayerAssignment::UnblockPlayerAssignment()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.block_list.v1.client.UnblockPlayerAssignment)
+}
 
-struct UnknownFieldSet_1412B0900
-{
-    void* pFields;
-    UnknownFieldSet_1412B0900() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::block_list::v1::client::UnblockPlayerAssignment::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// A generated protobuf (2.x) message, 0x20 bytes.
-struct Message_1412B0900
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1412B0900 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
+IBLIS_DTOR bgs::protocol::block_list::v1::client::UnblockPlayerAssignment::~UnblockPlayerAssignment() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.block_list.v1.client.UnblockPlayerAssignment)
+  SharedDtor();
+}
 
-    Message_1412B0900()
-        : pVtbl(g_00000001417E1940)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+namespace google {
+namespace protobuf {
 
-struct RepeatedPtrField_1412B0900
-{
-    Message_1412B0900** ppElements;   // 0x00
-    int nSize;                 // 0x08
-    int nAllocated;            // 0x0C
-    int nCapacity;             // 0x10
-};
-
-// RepeatedPtrFieldBase::Reserve(): grows the element array (declared on the shared field type).
-struct Array_140A692E0;
-struct Array_140A692E0
-{
-    void Reserve(int nMinimum);   // 0x0000000140A692E0
-};
-
-// Add(): reuses a cleared element when one is left, otherwise appends a new message.
 // 0x00000001412B0900
-Message_1412B0900* sub_00000001412B0900(RepeatedPtrField_1412B0900* pField)
-{
-    if (pField->nSize < pField->nAllocated)
-        return pField->ppElements[pField->nSize++];
-    if (pField->nAllocated == pField->nCapacity)
-        (reinterpret_cast<Array_140A692E0*>(pField))->Reserve(pField->nCapacity + 1);
-    Message_1412B0900* pMessage = new Message_1412B0900;
-    ++pField->nAllocated;
-    pField->ppElements[pField->nSize++] = pMessage;
-    return pMessage;
+template <> ::bgs::protocol::block_list::v1::client::UnblockPlayerAssignment* RepeatedPtrField< ::bgs::protocol::block_list::v1::client::UnblockPlayerAssignment>::Add() {
+  return RepeatedPtrFieldBase::Add<TypeHandler>();
 }
+
+}  // namespace protobuf
+}  // namespace google

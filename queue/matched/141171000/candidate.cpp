@@ -1,71 +1,39 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GameAccountState::mutable_game_time_info, as protoc wrote it in account_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameAccountState_game_time_info
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameTimeInfo::SharedCtor() {
+  _cached_size_ = 0;
+  is_unlimited_play_time_ = false;
+  play_time_expires_ = GOOGLE_ULONGLONG(0);
+  is_subscription_ = false;
+  is_recurring_subscription_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417CC148[];   // 0x00000001417CC148
+IBLIS_CTOR bgs::protocol::account::v1::GameTimeInfo::GameTimeInfo()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameTimeInfo)
+}
 
-struct SubMessage_141171000
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    short nB;             // 0x20
-    bool bC;              // 0x22
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameTimeInfo::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_141171000()
-    {
-        pVtbl = g_00000001417CC148;
-        pMetadata = nullptr;
-        dwHasBits = 0;
-        nCachedSize = 0;
-        nB = 0;
-        pA = nullptr;
-        bC = false;
-    }
-};
-
-struct Message_141171000
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x20 - 0x14];
-    SubMessage_141171000* pSubMessage;      // 0x20
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameTimeInfo::~GameTimeInfo() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameTimeInfo)
+  SharedDtor();
+}
 
 // 0x0000000141171000
-SubMessage_141171000* sub_0000000141171000(Message_141171000* pThis)
-{
-    pThis->dwHasBits |= 2;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141171000 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::GameTimeInfo* bgs::protocol::account::v1::GameAccountState::mutable_game_time_info() {
+  set_has_game_time_info();
+  if (game_time_info_ == NULL) game_time_info_ = new ::bgs::protocol::account::v1::GameTimeInfo;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GameAccountState.game_time_info)
+  return game_time_info_;
 }

@@ -1,66 +1,37 @@
-// Returns the message's sub-message at 0x18, creating an empty one on the default heap first when it has none;
-// marks the field present.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v1::ChannelId::mutable_host, as protoc wrote it in channel_id.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ChannelId_host
+#include "bgs/low/pb/client/api/client/v1/channel_id.pb.h"
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::ProcessId::SharedCtor() {
+  _cached_size_ = 0;
+  label_ = 0u;
+  epoch_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+IBLIS_CTOR bgs::protocol::ProcessId::ProcessId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.ProcessId)
+}
 
-extern const char g_00000001417EA0D8[];   // 0x00000001417EA0D8
+IBLIS_SHDTOR void bgs::protocol::ProcessId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-#pragma pack(push, 4)
-struct Sub_141128AF0
-{
-    const void* pVtbl;            // 0x00
-    void* p08;                    // 0x08
-    int n10;                      // 0x10
-    long long n14;                // 0x14
-    int n1C;
-
-    Sub_141128AF0() : pVtbl(g_00000001417EA0D8), p08(0)
-    {
-        n14 = 0;
-        n1C = 0;
-        n10 = 0;
-    }
-};
-#pragma pack(pop)
-
-struct Message_141128AF0
-{
-    char unk0x00[0x10];
-    unsigned int nHasBits;        // 0x10
-    char unk0x14[0x04];
-    Sub_141128AF0* pSub;          // 0x18
-};
+IBLIS_DTOR bgs::protocol::ProcessId::~ProcessId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.ProcessId)
+  SharedDtor();
+}
 
 // 0x0000000141128AF0
-Sub_141128AF0* sub_0000000141128AF0(Message_141128AF0* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (!pThis->pSub)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x20, 0x10);
-        pThis->pSub = pMemory ? new (pMemory) Sub_141128AF0() : 0;
-    }
-    return pThis->pSub;
+::bgs::protocol::ProcessId* bgs::protocol::channel::v1::ChannelId::mutable_host() {
+  set_has_host();
+  if (host_ == NULL) host_ = new ::bgs::protocol::ProcessId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelId.host)
+  return host_;
 }

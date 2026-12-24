@@ -1,46 +1,42 @@
-#include "D2R/Allocator.h"
-extern const char g_0000000141750B40[];   // 0x0000000141750B40
-struct Data_140713840
-{
-    const void* pVtbl;
-    void* p08;
-    int n10;
-    int n14;
-    int n18;
-    int n1C;
-    int n20;
-    int n24;
-    short n28;
-    char n2A;
-    static void* operator new(decltype(sizeof 0) nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
-    Data_140713840()
-    {
-        pVtbl = g_0000000141750B40;
-        p08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n24 = 0;
-        n28 = 0;
-        n2A = 0;
-        n10 = 0;
-    }
-};
-struct Owner_140713840
-{
-    char _unk0x00[0x10];
-    int flags;                  // +0x10
-    char _unk0x14[0x3C];
-    Data_140713840* pData;      // +0x50
-};
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_automap_settings, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameClientClosed_automap_settings
+#include "client_game_closed.pb.h"
+#include "settings_game_automap.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Sets flag 0x80 and returns the owner's data block, creating it on first use.
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::AutoMapSettings::SharedCtor() {
+  _cached_size_ = 0;
+  automap_size_ = 0u;
+  mini_map_location_ = 0u;
+  opacity_fade_mode_ = 0u;
+  custom_opacity_ = 0;
+  center_when_cleared_ = false;
+  show_party_ = false;
+  show_names_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
+
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::AutoMapSettings::AutoMapSettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.AutoMapSettings)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::AutoMapSettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::AutoMapSettings::~AutoMapSettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.AutoMapSettings)
+  SharedDtor();
+}
+
 // 0x0000000140713840
-Data_140713840* sub_0000000140713840(Owner_140713840* pOwner)
-{
-    pOwner->flags |= 0x80;
-    if (!pOwner->pData)
-        pOwner->pData = new Data_140713840;
-    return pOwner->pData;
+::Blizzard::Telemetry::Fenway::Client::AutoMapSettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_automap_settings() {
+  set_has_automap_settings();
+  if (automap_settings_ == NULL) automap_settings_ = new ::Blizzard::Telemetry::Fenway::Client::AutoMapSettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.automap_settings)
+  return automap_settings_;
 }

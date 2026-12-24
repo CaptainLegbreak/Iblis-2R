@@ -1,68 +1,63 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_character_details, as protoc wrote it in game_act_updated.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_ActUpdated_character_details
+#include "game_act_updated.pb.h"
+#include "common_character_details.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_000000014174E620[];   // 0x000000014174E620
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CharacterDetails* CharacterDetails_default_instance_;   // 0x0000000141DDCE08
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::CharacterDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  character_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  character_class_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  is_online_ = false;
+  is_hardcore_ = false;
+  character_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct UnknownFieldSet_140721DA0
-{
-    void* pFields;
-    UnknownFieldSet_140721DA0() : pFields(nullptr) {}
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::CharacterDetails::CharacterDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.CharacterDetails)
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_140721DA0
-{
-    const void* pVtbl;                          // 0x00
-    UnknownFieldSet_140721DA0 tUnknownFields;   // 0x08
-    unsigned int aHasBits[1];                   // 0x10
-    int nCachedSize;                            // 0x14
-    ProtoString_1413B9650* p18;                 // 0x18
-    ProtoString_1413B9650* p20;                 // 0x20
-    ProtoString_1413B9650* p28;                 // 0x28
-    bool b30;                                   // 0x30
-    bool b31;                                   // 0x31
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::CharacterDetails::SharedDtor() {
+  if (character_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete character_id_;
+  }
+  if (character_class_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete character_class_;
+  }
+  if (character_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete character_name_;
+  }
+  if (this != CharacterDetails_default_instance_) {
+  }
+}
 
-    Message_140721DA0()
-        : pVtbl((char*)g_000000014174E620)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p20 = pEmpty;
-        p28 = pEmpty;
-        b30 = false;
-        b31 = false;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::CharacterDetails::~CharacterDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.CharacterDetails)
+  SharedDtor();
+}
 
-struct Owner_140721DA0
-{
-    char unk0x00[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x3C];
-    Message_140721DA0* pChild;              // 0x50
-};
-
-// Mutable accessor: marks the field present and creates the child message on the default allocator when missing.
 // 0x0000000140721DA0
-Message_140721DA0* sub_0000000140721DA0(Owner_140721DA0* pOwner)
-{
-    pOwner->nHasBits |= 0x20;
-    if (!pOwner->pChild)
-        pOwner->pChild = new Message_140721DA0;
-    return pOwner->pChild;
+::Blizzard::Telemetry::Fenway::Client::CharacterDetails* Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_character_details() {
+  set_has_character_details();
+  if (character_details_ == NULL) character_details_ = new ::Blizzard::Telemetry::Fenway::Client::CharacterDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ActUpdated.character_details)
+  return character_details_;
 }

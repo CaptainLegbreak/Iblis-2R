@@ -1,47 +1,48 @@
-#include "D2R/Allocator.h"
+// Blizzard::Telemetry::Fenway::Client::AttackerState::mutable_unique_bonuses, as protoc wrote it in common_attacker_state.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_AttackerState_unique_bonuses
+#include "common_attacker_state.pb.h"
+#include "common_attacker_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417528D0[];   // 0x00000001417528D0
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::UniqueBonusState::SharedCtor() {
+  _cached_size_ = 0;
+  aura_enchanted_ = false;
+  cursed_ = false;
+  cold_enchanted_ = false;
+  extra_fast_ = false;
+  fire_enchanted_ = false;
+  lightning_enchanted_ = false;
+  magic_resistant_ = false;
+  mana_burn_ = false;
+  multi_shot_ = false;
+  spectral_hit_ = false;
+  stone_skin_ = false;
+  extra_strong_ = false;
+  teleport_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct SubMessage_14075D3C0
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    unsigned char aHasBits[8];              // 0x10  the has-bits, then the cached size
-    unsigned long long n18;                 // 0x18
-    unsigned char a20[4];   // 0x20
-    bool b24;                               // 0x24
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::UniqueBonusState::UniqueBonusState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.UniqueBonusState)
+}
 
-    // non-original: a field cleared byte by byte, which makes the compiler store every zero as an immediate, as the original does.
-    SubMessage_14075D3C0()
-    {
-        pVtbl = g_00000001417528D0;
-        pUnknownFields = nullptr;
-        for (int i = 0; i < 8; ++i)
-            aHasBits[i] = 0;
-        n18 = 0;
-        for (int i = 0; i < 4; ++i)
-            a20[i] = 0;
-        b24 = false;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UniqueBonusState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_14075D3C0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x3C];
-    SubMessage_14075D3C0* pSubMessage;     // 0x50
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UniqueBonusState::~UniqueBonusState() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UniqueBonusState)
+  SharedDtor();
+}
 
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
 // 0x000000014075D3C0
-SubMessage_14075D3C0* sub_000000014075D3C0(Message_14075D3C0* pThis)
-{
-    pThis->dwHasBits |= 0x80;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(SubMessage_14075D3C0), 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14075D3C0() : nullptr;
-    }
-    return pThis->pSubMessage;
+::Blizzard::Telemetry::Fenway::Client::UniqueBonusState* Blizzard::Telemetry::Fenway::Client::AttackerState::mutable_unique_bonuses() {
+  set_has_unique_bonuses();
+  if (unique_bonuses_ == NULL) unique_bonuses_ = new ::Blizzard::Telemetry::Fenway::Client::UniqueBonusState;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.AttackerState.unique_bonuses)
+  return unique_bonuses_;
 }

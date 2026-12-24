@@ -1,73 +1,39 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::account::v1::GetGameAccountStateRequest::mutable_tags, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GetGameAccountStateRequest_tags
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::GameAccountFieldTags::SharedCtor() {
+  _cached_size_ = 0;
+  game_level_info_tag_ = 0u;
+  game_time_info_tag_ = 0u;
+  game_status_tag_ = 0u;
+  raf_info_tag_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417CBAB8[];   // 0x00000001417CBAB8
+IBLIS_CTOR bgs::protocol::account::v1::GameAccountFieldTags::GameAccountFieldTags()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.GameAccountFieldTags)
+}
 
-struct SubMessage_14120B0A0
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    int nA;                     // 0x18
-    int nB;                     // 0x1C
-    int nC;                     // 0x20
-    int nD;                     // 0x24
+IBLIS_SHDTOR void bgs::protocol::account::v1::GameAccountFieldTags::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_14120B0A0()
-    {
-        pVtbl = g_00000001417CBAB8;
-        pMetadata = nullptr;
-        nCachedSize = 0;
-        nA = 0;
-        nB = 0;
-        nC = 0;
-        nD = 0;
-        dwHasBits = 0;
-    }
-};
-
-struct Message_14120B0A0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x30 - 0x14];
-    SubMessage_14120B0A0* pSubMessage;      // 0x30
-};
+IBLIS_DTOR bgs::protocol::account::v1::GameAccountFieldTags::~GameAccountFieldTags() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.GameAccountFieldTags)
+  SharedDtor();
+}
 
 // 0x000000014120B0A0
-SubMessage_14120B0A0* sub_000000014120B0A0(Message_14120B0A0* pThis)
-{
-    pThis->dwHasBits |= 8;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14120B0A0 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::GameAccountFieldTags* bgs::protocol::account::v1::GetGameAccountStateRequest::mutable_tags() {
+  set_has_tags();
+  if (tags_ == NULL) tags_ = new ::bgs::protocol::account::v1::GameAccountFieldTags;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.GetGameAccountStateRequest.tags)
+  return tags_;
 }

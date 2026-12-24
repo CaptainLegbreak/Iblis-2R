@@ -1,86 +1,54 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v2::Channel::mutable_type, as protoc wrote it in channel_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_Channel_type
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static UniqueChannelType* UniqueChannelType_default_instance_;   // 0x0000000141E0FA00
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v2::UniqueChannelType::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  program_ = 0u;
+  channel_type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CEA58[];   // 0x00000001417CEA58
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::channel::v2::UniqueChannelType::UniqueChannelType()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.UniqueChannelType)
+}
 
-struct UnknownFieldSet_141199CE0
-{
-    void* pFields;
-    UnknownFieldSet_141199CE0() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v2::UniqueChannelType::SharedDtor() {
+  if (channel_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete channel_type_;
+  }
+  if (this != UniqueChannelType_default_instance_) {
+  }
+}
 
-// A generated protobuf (2.x) message, 0x28 bytes.
-struct Message_141199CE0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_141199CE0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    unsigned int n20;
-    unsigned char pad24[0x4];
+IBLIS_DTOR bgs::protocol::channel::v2::UniqueChannelType::~UniqueChannelType() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.UniqueChannelType)
+  SharedDtor();
+}
 
-    Message_141199CE0()
-        : pVtbl(g_00000001417CEA58)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        n20 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_141199CE0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0xC];
-    Message_141199CE0* pSub;   // 0x20
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000141199CE0
-Message_141199CE0* sub_0000000141199CE0(Owner_141199CE0* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_141199CE0;
-    return pThis->pSub;
+::bgs::protocol::channel::v2::UniqueChannelType* bgs::protocol::channel::v2::Channel::mutable_type() {
+  set_has_type();
+  if (type_ == NULL) type_ = new ::bgs::protocol::channel::v2::UniqueChannelType;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Channel.type)
+  return type_;
 }

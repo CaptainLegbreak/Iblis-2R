@@ -1,54 +1,38 @@
-#include "D2R/Allocator.h"
-extern const char g_0000000141752258[];   // 0x0000000141752258
+// Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_inventory_state, as protoc wrote it in game_act_updated.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ActUpdated_inventory_state
+#include "game_act_updated.pb.h"
+#include "common_inventory_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A generated message, 0x48 bytes, every field zeroed by its constructor.
-struct SubMessage_140721C60
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    unsigned int n28;
-    unsigned char pad2C[0x4];
-    void* n30;
-    void* n38;
-    unsigned int n40;
-    unsigned char pad44[0x4];
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::InventoryState::SharedCtor() {
+  _cached_size_ = 0;
+  gold_carried_ = GOOGLE_ULONGLONG(0);
+  gold_bank_ = GOOGLE_ULONGLONG(0);
+  charm_count_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    SubMessage_140721C60()
-    {
-        pVtbl = g_0000000141752258;
-        n08 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n10 = 0;
-        n30 = 0;
-        n38 = 0;
-        n40 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::InventoryState::InventoryState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.InventoryState)
+}
 
-struct Message_140721C60
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x2C];
-    SubMessage_140721C60* pSub;                    // 0x40
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::InventoryState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::InventoryState::~InventoryState() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.InventoryState)
+  SharedDtor();
+}
+
 // 0x0000000140721C60
-SubMessage_140721C60* sub_0000000140721C60(Message_140721C60* pThis)
-{
-    pThis->nHasBits |= 0x8;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_140721C60;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::InventoryState* Blizzard::Telemetry::Fenway::Client::ActUpdated::mutable_inventory_state() {
+  set_has_inventory_state();
+  if (inventory_state_ == NULL) inventory_state_ = new ::Blizzard::Telemetry::Fenway::Client::InventoryState;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.ActUpdated.inventory_state)
+  return inventory_state_;
 }

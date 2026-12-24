@@ -1,108 +1,61 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::whisper::v1::WhisperNotification::mutable_whisper, as protoc wrote it in whisper_listener.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_WhisperNotification_whisper
+#include "bgs/low/pb/client/whisper_listener.pb.h"
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace whisper {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Whisper* Whisper_default_instance_;   // 0x0000000141E0FE40
+}  // namespace v1
+}  // namespace whisper
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::whisper::v1::Whisper::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  sender_id_ = NULL;
+  recipient_id_ = NULL;
+  content_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  creation_time_ = GOOGLE_ULONGLONG(0);
+  program_ = 0u;
+  message_id_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417DC5D0[];   // 0x00000001417DC5D0
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::whisper::v1::Whisper::Whisper()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.whisper.v1.Whisper)
+}
 
-struct UnknownFieldSet_1411FE540
-{
-    void* pFields;
-    UnknownFieldSet_1411FE540() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::whisper::v1::Whisper::SharedDtor() {
+  if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete content_;
+  }
+  if (this != Whisper_default_instance_) {
+    delete sender_id_;
+    delete recipient_id_;
+    delete message_id_;
+  }
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_1411FE540_30
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    int n10;
-    Repeated_1411FE540_30()
-        : pElements(0), n08(0), n0C(0), n10(0)
-    {
-    }
-};
+IBLIS_DTOR bgs::protocol::whisper::v1::Whisper::~Whisper() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.whisper.v1.Whisper)
+  SharedDtor();
+}
 
-// A generated protobuf (2.x) message, 0x60 bytes.
-struct Message_1411FE540
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1411FE540 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    void* n20;
-    ProtoString_1413B9650* p28;
-    Repeated_1411FE540_30 tRepeated30;   // 0x30
-    void* n48;
-    void* n50;
-    unsigned int n58;
-    unsigned char pad5C[0x4];
-
-    Message_1411FE540()
-        : pVtbl(g_00000001417DC5D0)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p28 = pEmpty;
-        n18 = 0;
-        n20 = 0;
-        n48 = 0;
-        n58 = 0;
-        n50 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-struct Owner_1411FE540
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0xC];
-    Message_1411FE540* pSub;   // 0x20
-};
-
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x00000001411FE540
-Message_1411FE540* sub_00000001411FE540(Owner_1411FE540* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_1411FE540;
-    return pThis->pSub;
+::bgs::protocol::whisper::v1::Whisper* bgs::protocol::whisper::v1::WhisperNotification::mutable_whisper() {
+  set_has_whisper();
+  if (whisper_ == NULL) whisper_ = new ::bgs::protocol::whisper::v1::Whisper;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.WhisperNotification.whisper)
+  return whisper_;
 }

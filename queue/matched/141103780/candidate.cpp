@@ -1,61 +1,49 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v2::GetPublicChannelTypesRequest::mutable_options, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_GetPublicChannelTypesRequest_options
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GetPublicChannelTypesOptions* GetPublicChannelTypesOptions_default_instance_;   // 0x0000000141E0FA30
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v2::GetPublicChannelTypesOptions::SharedCtor() {
+  _cached_size_ = 0;
+  type_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CE9C0[];   // 0x00000001417CE9C0
+IBLIS_CTOR bgs::protocol::channel::v2::GetPublicChannelTypesOptions::GetPublicChannelTypesOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
+}
 
-struct SubMessage_14120B5B0
-{
-    const void* pVtbl;   // 0x00
-    void* p08;
-    void* p10;
-    void* p18;
+IBLIS_SHDTOR void bgs::protocol::channel::v2::GetPublicChannelTypesOptions::SharedDtor() {
+  if (this != GetPublicChannelTypesOptions_default_instance_) {
+    delete type_;
+  }
+}
 
-    SubMessage_14120B5B0()
-        : pVtbl(g_00000001417CE9C0), p08(0), p10(0), p18(0)
-    {
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v2::GetPublicChannelTypesOptions::~GetPublicChannelTypesOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.GetPublicChannelTypesOptions)
+  SharedDtor();
+}
 
-struct Message_14120B5B0
-{
-    void* pVtbl;                            // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x20 - 0x14];
-    SubMessage_14120B5B0* pSub;             // 0x20
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x0000000141103780
-SubMessage_14120B5B0* sub_0000000141103780(Message_14120B5B0* pThis)
-{
-    pThis->nHasBits |= 2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_14120B5B0;
-    return pThis->pSub;
+::bgs::protocol::channel::v2::GetPublicChannelTypesOptions* bgs::protocol::channel::v2::GetPublicChannelTypesRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::channel::v2::GetPublicChannelTypesOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.GetPublicChannelTypesRequest.options)
+  return options_;
 }

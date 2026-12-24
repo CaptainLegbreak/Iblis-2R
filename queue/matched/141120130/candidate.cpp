@@ -1,69 +1,39 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_00000001417E6F20[];   // 0x00000001417E6F20
+// bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_options, as protoc wrote it in whisper_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GetWhisperMessagesRequest_options
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "bgs/low/pb/client/event_view_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::GetEventOptions::SharedCtor() {
+  _cached_size_ = 0;
+  fetch_from_ = GOOGLE_ULONGLONG(0);
+  fetch_until_ = GOOGLE_ULONGLONG(0);
+  max_events_ = 0u;
+  order_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Repeated_141120130
-{
-    const void* pVtbl;
-    void* p08;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-};
-
-inline Repeated_141120130* Construct_141120130(void* pMemory)
-{
-    Repeated_141120130* p = (Repeated_141120130*)pMemory;
-    p->pVtbl = g_00000001417E6F20;
-    p->p08 = nullptr;
-    p->p10 = nullptr;
-    p->p18 = nullptr;
-    p->p20 = nullptr;
-    p->p28 = nullptr;
-    return p;
+IBLIS_CTOR bgs::protocol::GetEventOptions::GetEventOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.GetEventOptions)
 }
 
-struct Owner_141120130
-{
-    char _unk0x00[0x10];
-    unsigned int dwFlags;                   // 0x10
-    char _unk0x14[0x14];
-    Repeated_141120130* pObject;            // 0x28
-};
+IBLIS_SHDTOR void bgs::protocol::GetEventOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// Sets flag 4, creates the 0x30-byte object at +0x28 when there is none yet, and returns it.
+IBLIS_DTOR bgs::protocol::GetEventOptions::~GetEventOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.GetEventOptions)
+  SharedDtor();
+}
+
 // 0x0000000141120130
-Repeated_141120130* sub_0000000141120130(Owner_141120130* pOwner)
-{
-    pOwner->dwFlags |= 4;
-    if (!pOwner->pObject)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x30, 0x10);
-        pOwner->pObject = pMemory ? Construct_141120130(pMemory) : nullptr;
-    }
-    return pOwner->pObject;
+::bgs::protocol::GetEventOptions* bgs::protocol::whisper::v1::GetWhisperMessagesRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::GetEventOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.GetWhisperMessagesRequest.options)
+  return options_;
 }

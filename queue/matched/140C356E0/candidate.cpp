@@ -1,67 +1,36 @@
-inline void* operator new(unsigned long long nSize, void* pWhere) noexcept { return pWhere; }
+// bgs::protocol::account::v1::ResolveAccountResponse::mutable_id, as protoc wrote it in account_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ResolveAccountResponse_id
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern void* g_00000001417CBD98[];   // 0x00000001417CBD98
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::AccountId::SharedCtor() {
+  _cached_size_ = 0;
+  id_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Child_140C356E0
-{
-    const void* pVtbl;                          // 0x00
-    void* p08;                                  // 0x08
-    int n10;                                    // 0x10
-    int n14;                                    // 0x14
-    int n18;                                    // 0x18
-    int n1C;                                    // 0x1C
+IBLIS_CTOR bgs::protocol::account::v1::AccountId::AccountId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.AccountId)
+}
 
-    Child_140C356E0()
-    {
-        pVtbl = g_00000001417CBD98;
-        p08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n10 = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::account::v1::AccountId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Owner_140C356E0
-{
-    char aUnk00[0x10];                          // 0x00
-    unsigned int nFlags;                        // 0x10
-    Child_140C356E0* pChild;                    // 0x18
+IBLIS_DTOR bgs::protocol::account::v1::AccountId::~AccountId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.account.v1.AccountId)
+  SharedDtor();
+}
 
-    Child_140C356E0* GetChild();
-};
-
-// Sets the flag bit and creates the child object on first use.
 // 0x0000000140C356E0
-Child_140C356E0* Owner_140C356E0::GetChild()
-{
-    nFlags |= 1;
-    if (!pChild)
-        pChild = new (GetAllocator()->Allocate(0x20, 0x10)) Child_140C356E0;
-    return pChild;
+::bgs::protocol::account::v1::AccountId* bgs::protocol::account::v1::ResolveAccountResponse::mutable_id() {
+  set_has_id();
+  if (id_ == NULL) id_ = new ::bgs::protocol::account::v1::AccountId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.account.v1.ResolveAccountResponse.id)
+  return id_;
 }

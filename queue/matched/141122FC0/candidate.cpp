@@ -1,67 +1,36 @@
-// Returns the sub-message for writing: marks it present and creates an empty one from the default allocator when
-// the message has none yet.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+// bgs::protocol::recent_players::v1::client::ClearRecentPlayersRequest::mutable_options, as protoc wrote it in recent_players_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ClearRecentPlayersRequest_options
+#include "bgs/low/pb/client/api/client/v1/recent_players_service.pb.h"
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-
-inline IAllocator* GetAllocator()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return pAllocator;
+IBLIS_SHCTOR void bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions::SharedCtor() {
+  _cached_size_ = 0;
+  program_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417D5C40[];   // 0x00000001417D5C40
+IBLIS_CTOR bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions::ClearRecentPlayersOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.recent_players.v1.client.ClearRecentPlayersOptions)
+}
 
-struct Sub_0000000141122FC0
-{
-    Sub_0000000141122FC0() : pVtbl(g_00000001417D5C40), pMetadata(0)
-    {
-        nCachedSize = 0;
-        nValue = 0;
-        aHasBits[0] = 0;
-    }
+IBLIS_SHDTOR void bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    const void* pVtbl;      // 0x00
-    void* pMetadata;        // 0x08
-    unsigned aHasBits[1];   // 0x10
-    int nCachedSize;        // 0x14
-    int nValue;             // 0x18
-};
-
-struct Msg_0000000141122FC0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    Sub_0000000141122FC0* pSub;         // 0x18
-};
+IBLIS_DTOR bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions::~ClearRecentPlayersOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.recent_players.v1.client.ClearRecentPlayersOptions)
+  SharedDtor();
+}
 
 // 0x0000000141122FC0
-Sub_0000000141122FC0* sub_0000000141122FC0(Msg_0000000141122FC0* pThis)
-{
-    pThis->aHasBits[0] |= 1;
-    if (!pThis->pSub)
-        pThis->pSub = new (GetAllocator()->Alloc(0x20, 0x10)) Sub_0000000141122FC0();
-    return pThis->pSub;
+::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions* bgs::protocol::recent_players::v1::client::ClearRecentPlayersRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::recent_players::v1::client::ClearRecentPlayersOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.recent_players.v1.client.ClearRecentPlayersRequest.options)
+  return options_;
 }

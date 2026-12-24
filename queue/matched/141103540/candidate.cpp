@@ -1,60 +1,51 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::channel::v2::Channel::mutable_id, as protoc wrote it in channel_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_Channel_id
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChannelId* ChannelId_default_instance_;   // 0x0000000141E0F9B8
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::channel::v2::ChannelId::SharedCtor() {
+  _cached_size_ = 0;
+  host_ = NULL;
+  id_ = 0u;
+  region_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417CE390[];   // 0x00000001417CE390
+IBLIS_CTOR bgs::protocol::channel::v2::ChannelId::ChannelId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.ChannelId)
+}
 
-struct Value_141103540
-{
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::channel::v2::ChannelId::SharedDtor() {
+  if (this != ChannelId_default_instance_) {
+    delete host_;
+  }
+}
 
-    Value_141103540() : pVtable((void**)((const char*)g_00000001417CE390)), p08(0), p10(0), p18(0), p20(0) {}
-};
+IBLIS_DTOR bgs::protocol::channel::v2::ChannelId::~ChannelId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.ChannelId)
+  SharedDtor();
+}
 
-struct Owner_141103540
-{
-    char pad0[0x10];
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    Value_141103540* pValue;    // 0x18
-};
-
-// Marks the field present and creates its value on first use.
 // 0x0000000141103540
-Value_141103540* sub_0000000141103540(Owner_141103540* pThis)
-{
-    pThis->aHasBits[0] |= 1;
-    if (!pThis->pValue)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Value_141103540), 0x10);
-        pThis->pValue = pMemory ? new (pMemory) Value_141103540() : 0;
-    }
-    return pThis->pValue;
+::bgs::protocol::channel::v2::ChannelId* bgs::protocol::channel::v2::Channel::mutable_id() {
+  set_has_id();
+  if (id_ == NULL) id_ = new ::bgs::protocol::channel::v2::ChannelId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.Channel.id)
+  return id_;
 }

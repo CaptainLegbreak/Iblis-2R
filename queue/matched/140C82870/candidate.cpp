@@ -1,59 +1,57 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_gpu_details, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_UserReportV4_gpu_details
+#include "user_report_V4.pb.h"
+#include "settings_system_gpu.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_0000000141751600[];   // 0x0000000141751600
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GpuDetails* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct Child_140C82870
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    ProtoString_1413B9650* pName;           // 0x20
-    void* p28;                              // 0x28
-    int n30;                                // 0x30
-};
-
-inline Child_140C82870* Construct(void* pMemory)
-{
-    Child_140C82870* pMessage = static_cast<Child_140C82870*>(pMemory);
-    pMessage->pVtbl = g_0000000141751600;
-    pMessage->pMetadata = nullptr;
-    sub_0000000140713320();
-    pMessage->pName = g_0000000141DEAF58;
-    pMessage->nCachedSize = 0;
-    pMessage->n18 = 0;
-    pMessage->n1C = 0;
-    pMessage->p28 = nullptr;
-    pMessage->n30 = 0;
-    memset(&pMessage->nHasBits, 0, sizeof(pMessage->nHasBits));
-    return pMessage;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  vendor_id_ = 0u;
+  device_id_ = 0u;
+  device_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  driver_version_ = GOOGLE_ULONGLONG(0);
+  video_memory_size_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Message_140C82870
-{
-    char aPad00[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char aPad14[0x68 - 0x14];
-    Child_140C82870* pChild;                // 0x68
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::GpuDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+}
 
-    Child_140C82870* MutableChild();
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedDtor() {
+  if (device_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete device_name_;
+  }
+  if (this != GpuDetails_default_instance_) {
+  }
+}
 
-// Sets the child's has-bit and returns the child message, creating an empty one from the default allocator first.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::~GpuDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+  SharedDtor();
+}
+
 // 0x0000000140C82870
-Child_140C82870* Message_140C82870::MutableChild()
-{
-    nHasBits |= 0x100;
-    if (!pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x38, 0x10);
-        pChild = pMemory ? Construct(pMemory) : nullptr;
-    }
-    return pChild;
+::Blizzard::Telemetry::Fenway::Client::GpuDetails* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_gpu_details() {
+  set_has_gpu_details();
+  if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.gpu_details)
+  return gpu_details_;
 }

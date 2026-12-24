@@ -1,89 +1,39 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const void* const g_00000001417CC7D0[];   // 0x00000001417CC7D0
+// bgs::protocol::presence::v1::Field::mutable_key, as protoc wrote it in presence_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_Field_key
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "bgs/low/pb/client/presence_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::presence::v1::FieldKey::SharedCtor() {
+  _cached_size_ = 0;
+  program_ = 0u;
+  group_ = 0u;
+  field_ = 0u;
+  unique_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_141193420
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned char n10, n11, n12, n13;   // 0x10
-    unsigned int n14, n18;   // 0x14
-    unsigned char n1C, n1D, n1E, n1F;   // 0x1C
-    unsigned long long n20;   // 0x20
-    unsigned char n28, n29, n2A, n2B;   // 0x28
-    char pad2C[0x4];
-
-    Object_141193420()
-    {
-        pVtbl = (char*)g_00000001417CC7D0;
-        n08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n1D = 0;
-        n1E = 0;
-        n1F = 0;
-        n28 = 0;
-        n29 = 0;
-        n2A = 0;
-        n2B = 0;
-        n20 = 0;
-        n10 = 0;
-        n11 = 0;
-        n12 = 0;
-        n13 = 0;
-    }
-};
-
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
-
-// LTCG inlined 0x141193420 (the object's create function) here.
-inline Object_141193420* sub_0000000141193420()
-{
-    return new (GetAllocator()->Allocate(0x30, 0x10)) Object_141193420;
+IBLIS_CTOR bgs::protocol::presence::v1::FieldKey::FieldKey()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.presence.v1.FieldKey)
 }
 
-struct Owner_140C0C3E0
-{
-    char unk0x00[0x10];
-    unsigned int aHasBits[1];               // 0x10
-    char unk0x14[4];
-    Object_141193420* pObject;              // 0x18
-};
+IBLIS_SHDTOR void bgs::protocol::presence::v1::FieldKey::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-// Returns the owner's object, creating it on first use, and marks it present.
+IBLIS_DTOR bgs::protocol::presence::v1::FieldKey::~FieldKey() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.presence.v1.FieldKey)
+  SharedDtor();
+}
+
 // 0x0000000140C0C3E0
-Object_141193420* sub_0000000140C0C3E0(Owner_140C0C3E0* pOwner)
-{
-    pOwner->aHasBits[0] |= 1;
-    if (pOwner->pObject == nullptr)
-    {
-        Object_141193420* pObject = sub_0000000141193420();
-        pOwner->pObject = pObject;
-    }
-    return pOwner->pObject;
+::bgs::protocol::presence::v1::FieldKey* bgs::protocol::presence::v1::Field::mutable_key() {
+  set_has_key();
+  if (key_ == NULL) key_ = new ::bgs::protocol::presence::v1::FieldKey;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.presence.v1.Field.key)
+  return key_;
 }

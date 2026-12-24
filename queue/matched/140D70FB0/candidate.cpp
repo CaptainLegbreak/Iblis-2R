@@ -1,66 +1,55 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails::mutable_updated_skill, as protoc wrote it in game_skill_point_used.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_SkillPointUsed_SkillUpdateDetails_updated_skill
+#include "game_skill_point_used.pb.h"
+#include "common_skill_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_0000000141751CC8[];   // 0x0000000141751CC8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static Skill* Skill_default_instance_;   // 0x0000000141DDCEB8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140D70FB0
-{
-    void* pFields;
-    UnknownFieldSet_140D70FB0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::Skill::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  skill_type_ = 0;
+  skill_level_ = GOOGLE_LONGLONG(0);
+  skill_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x30 bytes.
-struct Message_140D70FB0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140D70FB0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    unsigned int n28;
-    unsigned char pad2C[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::Skill::Skill()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.Skill)
+}
 
-    Message_140D70FB0()
-        : pVtbl(g_0000000141751CC8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        n28 = 0;
-        n18 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::Skill::SharedDtor() {
+  if (skill_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete skill_name_;
+  }
+  if (this != Skill_default_instance_) {
+  }
+}
 
-struct Owner_140D70FB0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x4];
-    Message_140D70FB0* pSub;   // 0x18
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::Skill::~Skill() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.Skill)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140D70FB0
-Message_140D70FB0* sub_0000000140D70FB0(Owner_140D70FB0* pThis)
-{
-    pThis->nHasBits |= 0x1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140D70FB0;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::Skill* Blizzard::Telemetry::Fenway::Client::SkillPointUsed_SkillUpdateDetails::mutable_updated_skill() {
+  set_has_updated_skill();
+  if (updated_skill_ == NULL) updated_skill_ = new ::Blizzard::Telemetry::Fenway::Client::Skill;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.SkillPointUsed.SkillUpdateDetails.updated_skill)
+  return updated_skill_;
 }

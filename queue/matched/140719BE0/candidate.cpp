@@ -1,42 +1,36 @@
-#include "D2R/Allocator.h"
-// Marks the child field present and creates it on first use (an empty 0x20-byte message from the default allocator).
+// Blizzard::Telemetry::Fenway::Client::GameClientOpened::mutable_opening_context, as protoc wrote it in client_game_opened.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameClientOpened_opening_context
+#include "client_game_opened.pb.h"
+#include "client_game_opened.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_0000000141749D18[];   // 0x0000000141749D18
-
-struct Child_140719BE0
-{
-    void** pVtbl;                           // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-};
-
-inline Child_140719BE0* Construct(void* pMemory)
-{
-    Child_140719BE0* pChild = static_cast<Child_140719BE0*>(pMemory);
-    pChild->pVtbl = (void**)g_0000000141749D18;
-    pChild->p08 = nullptr;
-    pChild->p10 = nullptr;
-    pChild->p18 = nullptr;
-    return pChild;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::SharedCtor() {
+  _cached_size_ = 0;
+  opened_at_timestamp_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Message_140719BE0
-{
-    char pad00[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char pad14[0x18 - 0x14];
-    Child_140719BE0* pChild;                // 0x18
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::GameClientOpened_OpeningContext()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GameClientOpened.OpeningContext)
+}
+
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::~GameClientOpened_OpeningContext() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GameClientOpened.OpeningContext)
+  SharedDtor();
+}
 
 // 0x0000000140719BE0
-Child_140719BE0* sub_0000000140719BE0(Message_140719BE0* pThis)
-{
-    pThis->nHasBits |= 1;
-    if (!pThis->pChild)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x20, 0x10);
-        pThis->pChild = pMemory ? Construct(pMemory) : nullptr;
-    }
-    return pThis->pChild;
+::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext* Blizzard::Telemetry::Fenway::Client::GameClientOpened::mutable_opening_context() {
+  set_has_opening_context();
+  if (opening_context_ == NULL) opening_context_ = new ::Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientOpened.opening_context)
+  return opening_context_;
 }

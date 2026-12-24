@@ -1,79 +1,39 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_0000000141750D68[];   // 0x0000000141750D68
+// Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_ui_settings, as protoc wrote it in client_game_closed.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GameClientClosed_ui_settings
+#include "client_game_closed.pb.h"
+#include "settings_game_ui.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedCtor() {
+  _cached_size_ = 0;
+  skill_ammo_feedback_enabled_ = false;
+  controller_cursor_sensitivity_ = 0;
+  secondary_weapons_unique_bindings_enabled_ = false;
+  chat_font_size_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_140713BB0
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned char n10, n11, n12, n13;   // 0x10
-    unsigned int n14;   // 0x14
-    unsigned int n18;   // 0x18
-    unsigned short n1C;   // 0x1C
-    char pad1E[0x2];
-    unsigned char n20, n21, n22, n23;   // 0x20
-    char pad24[0x4];
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::UISettings::UISettings()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+}
 
-    Object_140713BB0()
-    {
-        pVtbl = g_0000000141750D68;
-        n08 = 0;
-        n14 = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n21 = 0;
-        n22 = 0;
-        n23 = 0;
-        n10 = 0;
-        n11 = 0;
-        n12 = 0;
-        n13 = 0;
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::UISettings::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::UISettings::~UISettings() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.UISettings)
+  SharedDtor();
+}
 
-struct Owner_140713BB0
-{
-    char pad00[0x10];
-    unsigned int nFlags;   // 0x10
-    char pad14[0x64];
-    Object_140713BB0* pObject;   // 0x78
-};
-
-// Marks flag 0x1000 and returns the owner's object at +0x78, creating it on the default allocator the first time.
 // 0x0000000140713BB0
-Object_140713BB0* sub_0000000140713BB0(Owner_140713BB0* pOwner)
-{
-    pOwner->nFlags |= 0x1000;
-    if (!pOwner->pObject)
-    {
-        pOwner->pObject = new (GetAllocator()->Allocate(0x28, 0x10)) Object_140713BB0;
-    }
-    return pOwner->pObject;
+::Blizzard::Telemetry::Fenway::Client::UISettings* Blizzard::Telemetry::Fenway::Client::GameClientClosed::mutable_ui_settings() {
+  set_has_ui_settings();
+  if (ui_settings_ == NULL) ui_settings_ = new ::Blizzard::Telemetry::Fenway::Client::UISettings;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.GameClientClosed.ui_settings)
+  return ui_settings_;
 }

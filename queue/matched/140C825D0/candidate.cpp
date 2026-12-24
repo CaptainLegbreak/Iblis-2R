@@ -1,70 +1,60 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::mutable_quest_reward_details, as protoc wrote it in game_quest_reward_update.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_QuestRewardUpdate_quest_reward_details
+#include "game_quest_reward_update.pb.h"
+#include "game_quest_reward_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417A6968[];   // 0x00000001417A6968
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static QuestRewardUpdate_QuestRewardDetails* QuestRewardUpdate_QuestRewardDetails_default_instance_;   // 0x0000000141DEB8E8
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_140C825D0
-{
-    void* pFields;
-    UnknownFieldSet_140C825D0() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  quest_id_ = 0u;
+  quest_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  quest_reward_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  duration_owned_ms_ = GOOGLE_ULONGLONG(0);
+  used_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_140C825D0
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_140C825D0 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    ProtoString_1413B9650* p20;
-    unsigned int n28;
-    unsigned char n2C;
-    unsigned char pad2D[0x3];
-    void* n30;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::QuestRewardUpdate_QuestRewardDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+}
 
-    Message_140C825D0()
-        : pVtbl(g_00000001417A6968)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        p20 = pEmpty;
-        n28 = 0;
-        n30 = 0;
-        n2C = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::SharedDtor() {
+  if (quest_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_name_;
+  }
+  if (quest_reward_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete quest_reward_;
+  }
+  if (this != QuestRewardUpdate_QuestRewardDetails_default_instance_) {
+  }
+}
 
-struct Owner_140C825D0
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0xC];
-    Message_140C825D0* pSub;   // 0x20
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails::~QuestRewardUpdate_QuestRewardDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.QuestRewardDetails)
+  SharedDtor();
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
 // 0x0000000140C825D0
-Message_140C825D0* sub_0000000140C825D0(Owner_140C825D0* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_140C825D0;
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails* Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate::mutable_quest_reward_details() {
+  set_has_quest_reward_details();
+  if (quest_reward_details_ == NULL) quest_reward_details_ = new ::Blizzard::Telemetry::Fenway::Client::QuestRewardUpdate_QuestRewardDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestRewardUpdate.quest_reward_details)
+  return quest_reward_details_;
 }

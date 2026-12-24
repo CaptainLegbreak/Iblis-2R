@@ -1,78 +1,41 @@
-#include <cstring>
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::QuestUpdate::mutable_quest_progress_details, as protoc wrote it in game_quest_update.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_QuestUpdate_quest_progress_details
+#include "game_quest_update.pb.h"
+#include "game_quest_update.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-typedef unsigned long long size_t;
-
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::SharedCtor() {
+  _cached_size_ = 0;
+  quest_id_ = 0u;
+  quest_title_id_ = 0u;
+  quest_step_ = 0u;
+  quest_step_description_id_ = 0u;
+  quest_duration_ms_ = GOOGLE_ULONGLONG(0);
+  complete_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_000000014174AFB0[];   // 0x000000014174AFB0
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::QuestUpdate_QuestProgressDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.QuestUpdate.QuestProgressDetails)
+}
 
-// A protobuf message with six scalar fields.
-struct Msg_1400787B0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
-    long long n28;                      // 0x28
-    bool b30;                           // 0x30
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Msg_1400787B0() : pVtbl(g_000000014174AFB0), pMetadata(0)
-    {
-        nCachedSize = 0;
-        n18 = 0;
-        n1C = 0;
-        n20 = 0;
-        n24 = 0;
-        n28 = 0;
-        b30 = false;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails::~QuestUpdate_QuestProgressDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.QuestUpdate.QuestProgressDetails)
+  SharedDtor();
+}
 
-struct Owner_1400787B0
-{
-    unsigned char pad00[0x10];
-    unsigned aHasBits[1];               // 0x10
-    unsigned char pad14[0x0C];
-    Msg_1400787B0* pMessage;            // 0x20
-};
-
-// mutable_ accessor: marks the field present and creates the message on first use.
 // 0x00000001400787B0
-Msg_1400787B0* sub_00000001400787B0(Owner_1400787B0* pOwner)
-{
-    pOwner->aHasBits[0] |= 2;
-    if (!pOwner->pMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Msg_1400787B0), 0x10);
-        pOwner->pMessage = pMemory ? new (pMemory) Msg_1400787B0() : 0;
-    }
-    return pOwner->pMessage;
+::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails* Blizzard::Telemetry::Fenway::Client::QuestUpdate::mutable_quest_progress_details() {
+  set_has_quest_progress_details();
+  if (quest_progress_details_ == NULL) quest_progress_details_ = new ::Blizzard::Telemetry::Fenway::Client::QuestUpdate_QuestProgressDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.QuestUpdate.quest_progress_details)
+  return quest_progress_details_;
 }

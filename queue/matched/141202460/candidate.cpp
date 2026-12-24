@@ -1,61 +1,37 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::whisper::v1::Whisper::mutable_message_id, as protoc wrote it in whisper_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_Whisper_message_id
+#include "bgs/low/pb/client/whisper_types.pb.h"
+#include "bgs/low/pb/client/message_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::MessageId::SharedCtor() {
+  _cached_size_ = 0;
+  epoch_ = GOOGLE_ULONGLONG(0);
+  position_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417F17D8[];   // 0x00000001417F17D8
+IBLIS_CTOR bgs::protocol::MessageId::MessageId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.MessageId)
+}
 
-struct Value_141202460
-{
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::MessageId::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Value_141202460() : pVtable((void**)g_00000001417F17D8), p08(0), p10(0), p18(0), p20(0) {}
-};
+IBLIS_DTOR bgs::protocol::MessageId::~MessageId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.MessageId)
+  SharedDtor();
+}
 
-struct Owner_141202460
-{
-    char pad0[0x10];
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    char pad18[0x38];
-    Value_141202460* pValue;    // 0x50
-};
-
-// Marks the field present and creates its value on first use.
 // 0x0000000141202460
-Value_141202460* sub_0000000141202460(Owner_141202460* pThis)
-{
-    pThis->aHasBits[0] |= 0x40;
-    if (!pThis->pValue)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Value_141202460), 0x10);
-        pThis->pValue = pMemory ? new (pMemory) Value_141202460() : 0;
-    }
-    return pThis->pValue;
+::bgs::protocol::MessageId* bgs::protocol::whisper::v1::Whisper::mutable_message_id() {
+  set_has_message_id();
+  if (message_id_ == NULL) message_id_ = new ::bgs::protocol::MessageId;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.whisper.v1.Whisper.message_id)
+  return message_id_;
 }

@@ -1,69 +1,53 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_00000001417CEEA0[];   // 0x00000001417CEEA0
+// bgs::protocol::channel::v2::SendInvitationRequest::mutable_options, as protoc wrote it in channel_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_SendInvitationRequest_options
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v2 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SendInvitationOptions* SendInvitationOptions_default_instance_;   // 0x0000000141E0FA40
+}  // namespace v2
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v2::SendInvitationOptions::SharedCtor() {
+  _cached_size_ = 0;
+  channel_id_ = NULL;
+  target_id_ = NULL;
+  slot_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Repeated_141103A70
-{
-    const void* pVtbl;
-    void* p08;
-    void* p10;
-    void* p18;
-    void* p20;
-    void* p28;
-};
-
-inline Repeated_141103A70* Construct_141103A70(void* pMemory)
-{
-    Repeated_141103A70* p = (Repeated_141103A70*)pMemory;
-    p->pVtbl = g_00000001417CEEA0;
-    p->p08 = nullptr;
-    p->p10 = nullptr;
-    p->p18 = nullptr;
-    p->p20 = nullptr;
-    p->p28 = nullptr;
-    return p;
+IBLIS_CTOR bgs::protocol::channel::v2::SendInvitationOptions::SendInvitationOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v2.SendInvitationOptions)
 }
 
-struct Owner_141103A70
-{
-    char _unk0x00[0x10];
-    unsigned int dwFlags;                   // 0x10
-    char _unk0x14[0xC];
-    Repeated_141103A70* pObject;            // 0x20
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v2::SendInvitationOptions::SharedDtor() {
+  if (this != SendInvitationOptions_default_instance_) {
+    delete channel_id_;
+    delete target_id_;
+    delete slot_;
+  }
+}
 
-// Sets flag 2, creates the 0x30-byte object at +0x20 when there is none yet, and returns it.
+IBLIS_DTOR bgs::protocol::channel::v2::SendInvitationOptions::~SendInvitationOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v2.SendInvitationOptions)
+  SharedDtor();
+}
+
 // 0x0000000141103A70
-Repeated_141103A70* sub_0000000141103A70(Owner_141103A70* pOwner)
-{
-    pOwner->dwFlags |= 2;
-    if (!pOwner->pObject)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x30, 0x10);
-        pOwner->pObject = pMemory ? Construct_141103A70(pMemory) : nullptr;
-    }
-    return pOwner->pObject;
+::bgs::protocol::channel::v2::SendInvitationOptions* bgs::protocol::channel::v2::SendInvitationRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::channel::v2::SendInvitationOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v2.SendInvitationRequest.options)
+  return options_;
 }

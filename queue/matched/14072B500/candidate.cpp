@@ -1,67 +1,57 @@
-#include "D2R/Allocator.h"
-#include <cstring>
+// Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::mutable_gpu_details, as protoc wrote it in client_loading_screen_updated.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_LoadingScreenUpdated_gpu_details
+#include "client_loading_screen_updated.pb.h"
+#include "settings_system_gpu.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_0000000141751600[];   // 0x0000000141751600
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace Blizzard {
+namespace Telemetry {
+namespace Fenway {
+namespace Client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static GpuDetails* GpuDetails_default_instance_;   // 0x0000000141DDCEA0
+}  // namespace Client
+}  // namespace Fenway
+}  // namespace Telemetry
+}  // namespace Blizzard
 
-struct UnknownFieldSet_14072B500
-{
-    void* pFields;
-    UnknownFieldSet_14072B500() : pFields(nullptr) {}
-};
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  vendor_id_ = 0u;
+  device_id_ = 0u;
+  device_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  driver_version_ = GOOGLE_ULONGLONG(0);
+  video_memory_size_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-// A generated protobuf (2.x) message, 0x38 bytes.
-struct Message_14072B500
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_14072B500 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    int n18;                                   // 0x18
-    int n1C;                                   // 0x1C
-    ProtoString_1413B9650* p20;                // 0x20
-    void* p28;                                 // 0x28
-    int n30;                                   // 0x30
-    Message_14072B500()
-        : pVtbl(g_0000000141751600)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        p20 = g_0000000141DEAF58;
-        nCachedSize = 0;
-        n18 = 0;
-        n1C = 0;
-        p28 = 0;
-        n30 = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::GpuDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+}
 
-struct Owner_14072B500
-{
-    unsigned char pad00[0x10];
-    unsigned int nHasBits;   // 0x10
-    unsigned char pad14[0x14];
-    Message_14072B500* pSub;   // 0x28
-};
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::GpuDetails::SharedDtor() {
+  if (device_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete device_name_;
+  }
+  if (this != GpuDetails_default_instance_) {
+  }
+}
 
-// mutable_ getter: marks the field present and builds the sub-message on first use.
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::GpuDetails::~GpuDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.GpuDetails)
+  SharedDtor();
+}
+
 // 0x000000014072B500
-Message_14072B500* sub_000000014072B500(Owner_14072B500* pThis)
-{
-    pThis->nHasBits |= 0x4;
-    if (pThis->pSub == 0)
-        pThis->pSub = new Message_14072B500();
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::GpuDetails* Blizzard::Telemetry::Fenway::Client::LoadingScreenUpdated::mutable_gpu_details() {
+  set_has_gpu_details();
+  if (gpu_details_ == NULL) gpu_details_ = new ::Blizzard::Telemetry::Fenway::Client::GpuDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.LoadingScreenUpdated.gpu_details)
+  return gpu_details_;
 }

@@ -48,5 +48,17 @@
   }
  ],
  "verifier": "claude",
- "verified": "2026-12-22 11:50:57"
+ "verified": "2026-12-22 11:50:57",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:22Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

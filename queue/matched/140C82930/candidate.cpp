@@ -1,43 +1,36 @@
-#include "D2R/Allocator.h"
-// Returns the message's sub-message at 0x70, creating an empty one on the default heap first when it has none;
-// marks the field present.
-#include <new>
+// Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_memory_details, as protoc wrote it in user_report_V4.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_UserReportV4_memory_details
+#include "user_report_V4.pb.h"
+#include "settings_system_memory.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417511C0[];   // 0x00000001417511C0
+IBLIS_SHCTOR void Blizzard::Telemetry::Fenway::Client::MemoryDetails::SharedCtor() {
+  _cached_size_ = 0;
+  total_memory_gb_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-#pragma pack(push, 4)
-struct Sub_140C82930
-{
-    const void* pVtbl;            // 0x00
-    void* p08;                    // 0x08
-    int n10;                      // 0x10
-    long long n14;                // 0x14
-    int n1C;
+IBLIS_CTOR Blizzard::Telemetry::Fenway::Client::MemoryDetails::MemoryDetails()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:Blizzard.Telemetry.Fenway.Client.MemoryDetails)
+}
 
-    Sub_140C82930() : pVtbl(g_00000001417511C0), p08(0)
-    {
-        n14 = 0;
-        n10 = 0;
-    }
-};
-#pragma pack(pop)
+IBLIS_SHDTOR void Blizzard::Telemetry::Fenway::Client::MemoryDetails::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_140C82930
-{
-    char unk0x00[0x10];
-    unsigned int nHasBits;        // 0x10
-    char unk0x14[0x5C];
-    Sub_140C82930* pSub;          // 0x70
-};
+IBLIS_DTOR Blizzard::Telemetry::Fenway::Client::MemoryDetails::~MemoryDetails() {
+  // @@protoc_insertion_point(destructor:Blizzard.Telemetry.Fenway.Client.MemoryDetails)
+  SharedDtor();
+}
 
 // 0x0000000140C82930
-Sub_140C82930* sub_0000000140C82930(Message_140C82930* pThis)
-{
-    pThis->nHasBits |= 0x200;
-    if (!pThis->pSub)
-    {
-        void* pMemory = GetAllocator()->Allocate(0x20, 0x10);
-        pThis->pSub = pMemory ? new (pMemory) Sub_140C82930() : 0;
-    }
-    return pThis->pSub;
+::Blizzard::Telemetry::Fenway::Client::MemoryDetails* Blizzard::Telemetry::Fenway::Client::UserReportV4::mutable_memory_details() {
+  set_has_memory_details();
+  if (memory_details_ == NULL) memory_details_ = new ::Blizzard::Telemetry::Fenway::Client::MemoryDetails;
+  // @@protoc_insertion_point(field_mutable:Blizzard.Telemetry.Fenway.Client.UserReportV4.memory_details)
+  return memory_details_;
 }
