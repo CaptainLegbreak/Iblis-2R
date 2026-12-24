@@ -120,7 +120,7 @@ struct UI
     virtual void Slot3();
     virtual void Send(Message_140C2E020* pMessage);
 
-    char pad08[0xB8 - 8];
+    char pad08[0xB8 - 0x8];
     bool pending;                           // 0xB8
     bool bText;                             // 0xB9
 };
@@ -145,7 +145,7 @@ struct Widget
     virtual void SetEnabled(bool bValue);   // +0x50
     virtual WidgetType* GetType();          // +0x58
 
-    char pad8[0x30 - 8];
+    char pad8[0x30 - 0x8];
     Widget* pParent;                        // 0x30
     char pad38[0x50 - 0x38];
     bool active;                            // 0x50
@@ -300,16 +300,16 @@ struct Part_140C2E020
 };
 struct Panel_140C2E020 : Widget
 {
-    char pad68[0x1A8 - 0x68];
-    int nPage;                              // 0x1A8
+    char pad68[0x1A0 - 0x68];
+    int nPage;                              // 0x1A0
     char pad1AC[4];
-    int nShift;                             // 0x1B0
+    int nShift;                             // 0x1A8
     char pad1B4[4];
-    Part_140C2E020 aParts[10];                      // 0x1B8
-    char pad348[0x368 - 0x348];
-    Text50_140C2E020 tFirst;                      // 0x368
-    Text50_140C2E020 tThird;                      // 0x3B8
-    Text50_140C2E020 tSecond;                     // 0x408
+    Part_140C2E020 aParts[10];                      // 0x1B0
+    char pad348[0x360 - 0x340];
+    Text50_140C2E020 tFirst;                      // 0x360
+    Text50_140C2E020 tThird;                      // 0x3B0
+    Text50_140C2E020 tSecond;                     // 0x400
 };
 inline Text50_140C2E020 GetPageName_140C2E020(const Panel_140C2E020* pPanel)
 {

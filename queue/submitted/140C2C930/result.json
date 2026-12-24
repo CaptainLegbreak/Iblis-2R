@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C2C930",
+ "target": "sub_0000000140C2C930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_140C2C930::Destroy"
+ ],
+ "functions_verified": [
+  "0x0000000140C2C930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "223bad476b521bc94b54495fc58e8c7df85d7f87e59cb08939a96152794be7a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:28:53",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140C2C930: 5 byte(s) differ, first at +0x17: ours 00 04 00 00 00 8b ea 48 / original 10 04 00 00 00 8b ea 48 bodies not compared (no marker and not u",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140C2C930: 5 byte(s) differ, first at +0x17: ours 00 04 00 00 00 8b ea 48 / original 10 04 00 00 00 8b ea 48 bodies not compared (no marker and not u"
+  }
+ ]
+}

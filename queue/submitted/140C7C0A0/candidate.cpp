@@ -39,15 +39,15 @@ struct Initializer_0000000140C7C0A0
 struct Widget_140C7C0A0
 {
     const void* pVtable;                    // 0x000
-    char unk0x008[0x51 - 0x08];
+    char unk0x008[0x51 - 0x8];
     bool bVisible;                          // 0x051
-    char unk0x052[0x188 - 0x52];
-    char tMember[0x20];                     // 0x188
-    char* pText;                            // 0x1A8
-    unsigned long long nTextLength;         // 0x1B0
-    long long nTextCapacity;                // 0x1B8  negative: the text is in the local buffer
-    char unk0x1C0[0x1E0 - 0x1C0];
-    bool bCounted;                          // 0x1E0
+    char unk0x052[0x180 - 0x52];
+    char tMember[0x20];                     // 0x180
+    char* pText;                            // 0x1A0
+    unsigned long long nTextLength;         // 0x1A8
+    long long nTextCapacity;                // 0x1B0  negative: the text is in the local buffer
+    char unk0x1C0[0x1D8 - 0x1B8];
+    bool bCounted;                          // 0x1D8
 };
 
 // Destructor: a visible widget that was counted drops out of the shared count; then its text, the member at +0x188

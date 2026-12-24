@@ -90,9 +90,9 @@ struct Object_1412AB690
     char unk0x20[0x10];
     const void* pSecondVtbl;                // 0x30
     char unk0x38[8];
-    char aFirst[0x20];                      // 0x40
-    char aSecond[0x20];                     // 0x60
-    Buffer_1412AB690 tBuffer;             // 0x80
+    char aFirst[0x28];                      // 0x40
+    char aSecond[0x20];                     // 0x68
+    Buffer_1412AB690 tBuffer;             // 0x88
 };
 
 // 0x00000001412AB690

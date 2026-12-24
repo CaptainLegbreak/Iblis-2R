@@ -74,26 +74,26 @@ struct Widget
     virtual void SetEnabled(bool bValue);   // +0x50
     virtual WidgetType* GetType();          // +0x58
 
-    char pad8[0x50 - 8];
+    char pad8[0x50 - 0x8];
     bool active;                            // 0x50
     bool visible;                           // 0x51
     char pad52[6];
     Widget** ppChildren;                    // 0x58
     unsigned long long nChildren;           // 0x60
-    char pad68[0x1A8 - 0x68];
-    int nPage;                              // 0x1A8
-    bool bOpenRewards;                      // 0x1AC
+    char pad68[0x1A0 - 0x68];
+    int nPage;                              // 0x1A0
+    bool bOpenRewards;                      // 0x1A4
 
     Widget** begin() { return ppChildren; }
     Widget** end() { return ppChildren + nChildren; }
 };
 struct TabBar_140C2D5C0 : Widget
 {
-    char pad1B0[0x558 - 0x1B0];
-    int nTabs;                              // 0x558
-    char pad55C[0xB60 - 0x55C];
-    void* pTab;                             // 0xB60
-    bool bTab;                              // 0xB68
+    char pad1B0[0x560 - 0x1B0];
+    int nTabs;                              // 0x560
+    char pad55C[0xB68 - 0x564];
+    void* pTab;                             // 0xB68
+    bool bTab;                              // 0xB70
 
     void* GetTab()
     {

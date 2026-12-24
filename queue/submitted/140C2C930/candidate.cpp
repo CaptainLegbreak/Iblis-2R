@@ -42,16 +42,16 @@ void sub_00000001400C3D00(Array_1400C3D00* pArray);   // 0x00000001400C3D00
 
 struct Object_140C2C930
 {
-    char aBase[0x188];                      // 0x000
-    char aArray[0x1B8 - 0x188];             // 0x188
-    char aHandles[10][0x28];                // 0x1B8
-    char aMap[0x368 - 0x348];               // 0x348
-    String_140C2C930 sFirst;                // 0x368
-    char _unk0x390[0x3B8 - 0x390];
-    String_140C2C930 sSecond;               // 0x3B8
-    char _unk0x3E0[0x408 - 0x3E0];
-    String_140C2C930 sThird;                // 0x408
-    char _unk0x430[0x458 - 0x430];
+    char aBase[0x180];                      // 0x000
+    char aArray[0x1B0 - 0x180];             // 0x180
+    char aHandles[10][0x28];                // 0x1B0
+    char aMap[0x360 - 0x340];               // 0x340
+    String_140C2C930 sFirst;                // 0x360
+    char _unk0x390[0x3B0 - 0x388];
+    String_140C2C930 sSecond;               // 0x3B0
+    char _unk0x3E0[0x400 - 0x3D8];
+    String_140C2C930 sThird;                // 0x400
+    char _unk0x430[0x448 - 0x428];
 };
 
 // Scalar deleting destructor (compiler-made in the original): frees the three strings, destroys the map, the ten
@@ -77,7 +77,7 @@ void* sub_0000000140C2C930(Object_140C2C930* pObject, unsigned int nFlags)
         if (!(nFlags & 4))
             ((Heap_140C2C930*)((char*)&g_0000000141998D18))->Free(pObject);
         else
-            sub_0000000140063C80(pObject, 0x458);
+            sub_0000000140063C80(pObject, 0x450);
     }
     return pObject;
 }

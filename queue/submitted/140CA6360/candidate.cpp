@@ -66,7 +66,7 @@ __forceinline void PanelEvent_140CA6360(Event_140CA6360& tEvent, const char* szE
 #define UNLOAD_PANEL(tEvent, szPanel) PanelEvent_140CA6360(tEvent, "UnloadPanel", szPanel, sizeof(szPanel))
 struct Registry_140B8B7B0
 {
-    char pad000000[0x5162F0];
+    char pad000000[0x515E40];
     struct Option_140CA6360* aOption[1];
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
@@ -79,7 +79,7 @@ struct Text_140CA6360
 struct Option_140CA6360
 {
     const char* szName;                     // 0x000
-    char pad008[0x58 - 8];
+    char pad008[0x58 - 0x8];
     const char* szFirst;                    // 0x058
     char pad060[0xB0 - 0x60];
     const char* szSecond;                   // 0x0B0
@@ -158,15 +158,15 @@ void sub_00000001405E6850(Widget_1405E6850* pWidget);   // 0x00000001405E6850
 struct OptionalOption_140CA6360
 {
     Option_140CA6360 tValue;                // 0x000
-    char pad0B8[0x120 - 0xB8];
-    bool bHasValue;                         // 0x120
+    char pad0B8[0x100 - 0xB8];
+    bool bHasValue;                         // 0x100
 
     Option_140CA6360* get() { return bHasValue ? &tValue : nullptr; }
 };
 // Gives the option that is waiting, and whether there is one.
 inline bool GetWaiting_140CA6360(Option_140CA6360*& pOption)
 {
-    OptionalOption_140CA6360* pHolder = reinterpret_cast<OptionalOption_140CA6360*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x5162F0);
+    OptionalOption_140CA6360* pHolder = reinterpret_cast<OptionalOption_140CA6360*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x515E40);
     const bool bWaiting = pHolder->bHasValue;
     pOption = bWaiting ? &pHolder->tValue : nullptr;
     return bWaiting;
@@ -178,7 +178,7 @@ void sub_0000000140CA6360()
     Option_140CA6360* pOption;
     if (!GetWaiting_140CA6360(pOption))
         return;
-    reinterpret_cast<char*>(sub_0000000140B8B7B0())[0x51641A] = 0;
+    reinterpret_cast<char*>(sub_0000000140B8B7B0())[0x515F49] = 0;
     D2CharacterInfo* pInfo = sub_000000014047D030();
     Request_140CA6360 tRequest(pInfo->pOwner, pInfo->b120, pOption->szName, pOption->szFirst, pOption->szSecond, pInfo->b121);
     {
@@ -186,7 +186,7 @@ void sub_0000000140CA6360()
         tDone.aWords[0] = reinterpret_cast<unsigned long long>(g_00000001416AFDD0);
         sub_0000000140488720(reinterpret_cast<Slot_140488720*>(&tDone), reinterpret_cast<Slot_140488720*>(&tRequest.tDone));
     }
-    sub_0000000140BA8100(reinterpret_cast<Signal_140120330*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x545490),
+    sub_0000000140BA8100(reinterpret_cast<Signal_140120330*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x544FC0),
                          reinterpret_cast<Argument_140120330*>(&tRequest));
     {
         Event_140CA6360 tEvent;
