@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:30:48Z",
+  "released": "2026-12-24 04:07:52Z",
+  "reason": "Right length; only the registers of the three end-of-members tests differ: original computes the end first (count in r8d, members in rcx), then loads the iterator through rax into rax; ours loads the iterator into rdx before the members. FindMember is called with its result's address written out so that the iterator is read through rax. Tried iterator classes, end computed first, masks for bit fields; a 250 s walk found nothing.",
+  "compiles": 8,
+  "distance": 1016,
+  "last_problem": "data ??_C@_05GOBBDDKJ@zones@ would sit at 0x1a44e718d, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order",
+  "best": true
+ }
+]
