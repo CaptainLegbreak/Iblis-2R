@@ -65,6 +65,9 @@ How it works:
 - 2026-12-24 07:44, 2r-l31k, `argument`: `0x00000001401ADA90` argument 0 (rcx), the resize of one array that the link specialised (it reads the array through 0x1419EBAE0 and not through its argument). It has one call site,
   0x1401AC411 in 0x1401AC380, and rcx isn't set there after the call before it (0x1401ADEB0). The body (matched, submitted next) only hands the argument on to 0x1401ADC60, whose verified body never reads it. With the entry
   0x1401AC380 (509 bytes) is byte-equal: queue/attempted/1401AC380. The source passes nullptr.
+- 2026-12-24 07:57, 2r-l38k, `argument`: 0x140B372B0 arguments 7 and 8 (stack, [rsp+38h] a bool and [rsp+40h] a pointer), for 0x140B2DA50 (421 bytes, byte-equal with it; source in queue/attempted). The body
+  (541 bytes) reads its stack arguments at [rsp+0C0h], [rsp+0C8h] and [rsp+0D0h] (arguments 4 to 6) and never touches [rsp+0D8h] or [rsp+0E0h]. It has three calls: 0x140B369E0 and 0x140B33450 store 0
+  in both slots, 0x140B2DA50 stores neither and keeps the room (its first local is at [rsp+50h]).
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.

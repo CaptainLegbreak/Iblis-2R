@@ -5397,3 +5397,17 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
   members don't (0x1405FD720). One slot for several look-ups and a copied reference needs one variable.
 - **Two hashes copied together before a load behind them**: copy them in a loop, `for (i < 2) (&nA)[i] = (&t.nA)[i];`.
 - **A mask computed into the index**: `nIndex = nBuckets - 1; nIndex &= nHash;`, for table look-ups through 0x140069FB0.
+
+## The TACT library (0x140B1B000 to 0x140B5C000): what the link knew of its helpers (2r-l38k, 2026-12-24)
+
+Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA50 waits for a dropped argument.
+
+- **`lea edx,[r9+11h]` behind a call of 0x140BC60B0** (bytes to hex text), or a text's address in r8 (`lea r8,[rsp+40h]; mov [rsp+28h],r8`) on the way to the log call: the link knew that 0x140BC60B0 leaves r9
+  alone. Put its verified body in the unit (`namespace Known_140BC60B0 {... static __declspec(noinline) ...}`, queue/submitted/140B36B00). It settled 15 of 25 lines in one step. Any function that logs a key wants it.
+- **A locked operation returned by value (0x140B2E030) whose pointer isn't read again after calls and stores**, until behind the `lock xadd`: `__declspec(noalias)` on the function that returns it. The caller hands it the
+  address of the result, and without the mark the compiler thinks that this address was kept, so every later call may change the result (0x140B369E0, 0x140B2DA50). Try it on any callee that returns a struct by value.
+- **An operation's id is a one-member struct** (`struct OpId { unsigned long long n; };`), as a parameter, a member and a return value. As a plain integer it swaps rbx and rdi, or gets another home slot (0x140B392E0, 0x140B2DA50).
+- **Two identical tails in the order "first block falls into the tail, second jumps back to it"**: two helper calls behind early returns of one inline member function, not an if / else-if chain (0x140B392E0).
+- **A loop whose skip test jumps past a second test** (`test dil,dil; jne L; cmp; jbe next; ...; L: cmp; jae`): `if (!bFound && x) { bFound = true; ... } if (bFound) { if (y) return ...; }`, not one test behind the other
+  (0x140B375B0). It also stopped the compiler from reading a member ahead of both branches.
+
