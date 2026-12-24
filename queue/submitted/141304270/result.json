@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141304270",
+ "target": "thunk:vdtor:Object_141304270",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x0000000140A737A0",
+  "0x0000000141303740",
+  "0x0000000141304270"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f2bed4dd2eab0378c43faae28a233aa576d9077a31baa6554e1c37d8863d46bd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:02:02",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "??_GObject_141304270@@QEAAPEAXI@Z: 6 byte(s) differ, first at +0x6b: ours 88 00 00 00 e8 00 00 00 / original 80 00 00 00 e8 3c 2e d7",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ??_GObject_141304270@@QEAAPEAXI@Z: 6 byte(s) differ, first at +0x6b: ours 88 00 00 00 e8 00 00 00 / original 80 00 00 00 e8 3c 2e d7"
+  }
+ ]
+}

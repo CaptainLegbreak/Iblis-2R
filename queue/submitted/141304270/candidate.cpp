@@ -64,11 +64,12 @@ struct Object_141304270
     String_141304270 t048;                  // 0x48
     MemberV_141304270 t070;                 // 0x70
     MemberA_141304270 t080;                 // 0x80
-    String_141304270 t0A8;                  // 0xA8
-    MemberA_141304270 t0D0;                 // 0xD0
-    MemberC_141304270 t0F8;                 // 0xF8
-    MemberB_141304270 t128;                 // 0x128
-    MemberA_141304270 t138;                 // 0x138
+    char unk0xA8[0x8];
+    String_141304270 t0A8;                  // 0xB0
+    MemberA_141304270 t0D0;                 // 0xD8
+    MemberC_141304270 t0F8;                 // 0x100
+    MemberB_141304270 t128;                 // 0x130
+    MemberA_141304270 t138;                 // 0x140
 
 };
 

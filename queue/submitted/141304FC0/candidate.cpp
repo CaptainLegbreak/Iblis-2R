@@ -137,11 +137,11 @@ struct Request_141304FC0
     IService_141304FC0* pService;           // 0x18
     char pad20[0x50];
     ISink_141304FC0 tSink;                  // 0x70
-    char pad78[0x28];
-    Attributes_141304FC0 tAttributes;       // 0xA0
-    Map_141304FC0 tValues;                  // 0xF8
-    bool bReady;                            // 0x118
-    void* pChannel;                         // 0x120
+    char pad78[0x30];
+    Attributes_141304FC0 tAttributes;       // 0xA8
+    Map_141304FC0 tValues;                  // 0x100
+    bool bReady;                            // 0x120
+    void* pChannel;                         // 0x128
 
     void Set(const Info_141304FC0* pInfo);
 };
@@ -157,7 +157,7 @@ void Request_141304FC0::Set(const Info_141304FC0* pInfo)
     Guard_141304FC0 tGuard(pLock);
     if (!bReady)
     {
-        tSink.OnError(0x50000000Cull, "");
+        tSink.OnError(0x50000000Cull, "[INTERNAL] Not connected");
         return;
     }
     sub_0000000140084690(&tValues, String_141304FC0("game_info", sizeof("game_info") - 1));

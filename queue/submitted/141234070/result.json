@@ -1,0 +1,46 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141234070",
+ "target": "Add",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::MessageLite::MessageLite, google::protobuf::MessageLite::~MessageLite, bgs::protocol::recent_players::v1::client::VRecentPlayerRemovedAssignment::?$RepeatedPtrField::Add, google::protobuf::Message::Message, google::protobuf::Message::~Message, ??_GMessage@protobuf@google@@UEAAPEAXI@Z, google::protobuf::UnknownFieldSet::UnknownFieldSet, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment::RecentPlayerRemovedAssignment, bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment::~RecentPlayerRemovedAssignment, bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment::SharedCtor, bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment::SharedDtor, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0x5f4652d4::ReadVarint32FromArray, google::protobuf::?A0x5f4652d4::UnknownFieldSet_field_count, google::protobuf::io::?A0x5f4652d4::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0x5f4652d4::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0x5f4652d4::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0x5f4652d4::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteDoubleToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteBoolToArray, google::protobuf::internal::?A0x5f4652d4::Inline_WriteStringToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0x5f4652d4::WireFormatLite_WriteDoubleToArray, bgs::protocol::recent_players::v1::client::VRecentPlayerRemovedAssignment::?$GenericTypeHandler::New, cast"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x00000001411565B0",
+  "0x0000000141234070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0aa2167f136ba5f4d327c466bb25fe41bdbf4e6954fca5364d02215c67ab5cd8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:02:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7RecentPlayerRemovedAssignment@client@v1@recent_players@protocol@bgs@@6B@+0x18: bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7RecentPlayerRemovedAssignment@client@v1@recent_players@protocol@bgs@@6B@+0x18: bgs::protocol::recent_players::v1::client::RecentPlayerRemovedAssignment"
+  }
+ ]
+}
