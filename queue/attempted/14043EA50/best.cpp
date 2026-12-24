@@ -1,0 +1,81 @@
+#include "D2Assert.h"
+struct Game;struct Quest;struct Inventory;struct ItemData;struct StatList;
+struct Unit{int type,classId,id,mode;ItemData*data;char p18[0x70];StatList*stats;char p90[0x22];short sound;char pB4[4];Unit*soundTarget;char pC0[0x18];void*partyContext;char pE0[0x44];unsigned flags;char p128[0x30];Unit*next;char p160[0x5D];unsigned char version;};
+struct QuestControl{Quest*head;char p8[0x24];unsigned char event;};
+struct Game{char p0[0x104];unsigned char difficulty,p105,version;char p107[0x69];unsigned frame;char p174[0x2064];QuestControl*quests;};
+struct Quest{int id;char p4[4];Game*game;char p10[0x1C];unsigned char smashed;char p2D[0x1F];int orbGuid;char p50[8];int hits;char p5C[0x2AC];int(*sequence)(Quest*);Quest*next;};
+struct Operation{Game*game;Unit*object;Unit*player;};
+struct BitBuffer{unsigned char*data;};
+struct ItemRow{char p0[0x13A];unsigned char quest,difficulty;};
+struct ObjectRow{char p0[0x9C];unsigned frameCount1;};
+struct StatRecord;
+Inventory*sub_000000014027D6D0(Unit*); // 0x000000014027D6D0
+Unit*sub_000000014032D450(Inventory*,unsigned,unsigned char); // 0x000000014032D450
+// iblis: differs equivalent source-known inventory quest-item search, complete three-slot API.
+Unit*sub_0000000140286B70(Inventory*); // 0x0000000140286B70
+ItemRow*ItemRowFor(unsigned char,int); // 0x000000014025BCE0
+// iblis: differs equivalent actual ItemsTxt partial projection of current quest/difficulty fields.
+StatRecord*StatRow(unsigned char,int); // 0x00000001400F94C0
+int Total(StatList*,int,StatRecord*); // 0x0000000140250F10
+// iblis: differs equivalent actual StatList/StatCost aliases, canonical API unchanged.
+void Refresh(Unit*); // 0x00000001402AA2B0
+BitBuffer*sub_000000014030DF30(Game*,Unit*); // 0x000000014030DF30
+// iblis: differs equivalent current quest-bit-buffer view from verified435760/43DF20.
+struct D2OptionalBoolStrc{bool bValue,bHasValue;D2OptionalBoolStrc():bHasValue(false){}};
+void DeleteItem(Game*,Unit*,unsigned,const D2OptionalBoolStrc&); // 0x0000000140366FF0
+// iblis: differs verified435760/43DF20 actual optional<bool> two-byte reference contract; constructor initializes only hasValue, not an invented event buffer.
+Unit**Bucket(int,Game*,unsigned); // 0x0000000140377260
+// iblis: differs equivalent current Game/Unit types, all three source slots retained; helper opaque.
+struct ModeChange{int mode,value;Unit*unit,*target;int x,y;unsigned char direction,event;unsigned short pad22;int velocity;unsigned char distance,done;unsigned short pad2A;};
+static_assert(sizeof(ModeChange)==48,"actual natural ModeChange48");
+void sub_00000001403E5120(Unit*,int,ModeChange*); // 0x00000001403E5120
+// iblis: differs equivalent full natural48 ModeChange from primaryD2GameTypes86 +verified3E5120; x/y18/1C, target10.
+int sub_00000001403E4A40(Game*,ModeChange*,int); // 0x00000001403E4A40
+// iblis: differs equivalent actual Game/ModeChange, full known ordinary mode-change API remains opaque.
+void sub_00000001404942C0(Game*,Unit*); // 0x00000001404942C0
+void sub_000000014027F320(Unit*,int); // 0x000000014027F320
+ObjectRow*ObjectRowFor(unsigned char,int); // 0x000000014029C050
+// iblis: differs equivalent ObjectsTxt partial frame-count projection.
+void sub_0000000140336310(Game*,Unit*,int,int,void*,int,int,int); // 0x0000000140336310
+// iblis: differs equivalent actual Game/Unit views, all eight known Event source slots retained.
+int QUESTS_FXIterate(Game*,Unit*,void*); // 0x000000014036B560
+// Source-identified callback ADDRESS ONLY from full QUESTS_TriggerFX, no notification/network body included.
+void SUNIT_IterateUnitsOfType(Game*,int,Unit*,int(*)(Game*,Unit*,void*)); // 0x0000000140378CE0
+unsigned short sub_000000014037E960(void*,Unit*); // 0x000000014037E960
+void ACT3Q5_UnitIterate_DeleteKhalimItems(Game*,Unit*,void*); // 0x000000014043E870
+void sub_000000014037E200(Game*,unsigned short,void(*)(Game*,Unit*,void*),void*); // 0x000000014037E200
+// iblis: differs equivalent Game/Unit aliases and source-known party iteration callback signature.
+inline int UnitStat(Unit*u,int id){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto row=StatRow(u->version,id);if(!row)return 0;return Total(list,id<<16,row);}
+inline void ErrorSound(Unit*u){D2_ASSERT(u);u->sound=20;u->soundTarget=u;Refresh(u);u->flags|=0x400;}
+inline BitBuffer*Flags(Game*g,Unit*u){auto f=sub_000000014030DF30(g,u);D2_ASSERT(f);return f;}
+inline bool Test(BitBuffer*f,int q,int bit){return (f->data[(q*16+bit)>>3]&(1u<<((q*16+bit)&7)))!=0;}
+inline void Set(BitBuffer*f,int q,int bit){f->data[(q*16+bit)>>3]|=1u<<((q*16+bit)&7);}
+inline Quest*FindQuest(Game*g,int id){Quest*q=g->quests?g->quests->head:nullptr;while(q){if(q->id==id)return q;q=q->next;}return nullptr;}
+inline void RemoveKhalimItems(Game*g,Unit*u){DeleteItem(g,u,0x20796571,D2OptionalBoolStrc());DeleteItem(g,u,0x20726871,D2OptionalBoolStrc());DeleteItem(g,u,0x20726271,D2OptionalBoolStrc());DeleteItem(g,u,0x20316671,D2OptionalBoolStrc());DeleteItem(g,u,0x20326671,D2OptionalBoolStrc());}
+inline Unit*FindMonster(Game*g,int id){D2_ASSERT(g);auto bucket=Bucket(1,g,id);if(bucket){for(Unit*u=*bucket;u;u=u->next)if(u->id==id)return u;}return nullptr;}
+// Full a3q5.cpp801..864 CompellingOrb +complete known quest flags/item cleanup/sound/FX/mode wrappers.
+// Current local version deltas: find the quest flail then require equipped identity and difficulty;
+// reject already-completed18/0, remove all five Khalim components, success returns1, actual post-mode assert.
+// Quest fields are labelled partial current projections; no complete original-class identity claimed.
+// All notification/quest callbacks, item deletion, mode/event/factory APIs remain opaque.
+// 0x000000014043EA50
+int OBJECTS_OperateFunction53_CompellingOrb(Operation*op,int operate){
+ if(op->object&&op->object->mode!=0)return 0;
+ Unit*item=sub_000000014032D450(sub_000000014027D6D0(op->player),0x20326671,op->game->difficulty);
+ if(!item){ErrorSound(op->player);return 0;}
+ auto row=ItemRowFor(op->game->version,item->classId);
+ if(row->quest&&row->difficulty&&UnitStat(item,356)!=op->game->difficulty){ErrorSound(op->player);return 0;}
+ if(sub_0000000140286B70(sub_000000014027D6D0(op->player))!=item){ErrorSound(op->player);return 0;}
+ if(Test(Flags(op->game,op->player),18,0)){ErrorSound(op->player);return 0;}
+ Quest*q=FindQuest(op->game,19);++q->hits;
+ if(q->hits>=2){RemoveKhalimItems(op->game,op->player);Set(Flags(op->game,op->player),18,0);Set(Flags(op->game,op->player),18,13);
+  if(Test(Flags(op->game,op->player),21,4)&&!Test(Flags(op->game,op->player),21,0))Set(Flags(op->game,op->player),21,0);
+  if(Unit*orb=FindMonster(op->game,q->orbGuid)){ModeChange mode;sub_00000001403E5120(orb,0,&mode);mode.x=0;mode.y=0;sub_00000001403E4A40(op->game,&mode,1);sub_00000001404942C0(op->game,orb);}
+  sub_000000014027F320(op->object,1);auto objectRow=ObjectRowFor(op->game->version,op->object?op->object->classId:-1);
+  sub_0000000140336310(op->game,op->object,1,(objectRow->frameCount1>>8)+op->game->frame,nullptr,0,0,0);q->smashed=1;
+  Game*questGame=q->game;questGame->quests->event=10;SUNIT_IterateUnitsOfType(questGame,0,nullptr,QUESTS_FXIterate);q->sequence(q);
+  auto player=op->player;if(player&&player->partyContext&&player->type==0){auto party=sub_000000014037E960(player->partyContext,player);if(party!=0xFFFF)sub_000000014037E200(op->game,party,ACT3Q5_UnitIterate_DeleteKhalimItems,nullptr);}
+  D2_ASSERT(op->object&&op->object->mode!=0);
+ }
+ return 1;
+}
