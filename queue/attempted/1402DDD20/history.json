@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:37:17Z",
+  "released": "2026-12-24 08:45:57Z",
+  "reason": "EQUAL; waits for the reviewed dropped-argument entries of 0x1402DF2D0 and 0x1402DF0D0 (verifier-requests.md)",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): HasPage, AnyHasPage, MakeRange, URecord_1402DDD20::?$PointerArray::begin, URecord_1402DDD20::?$PointerArray::end",
+  "best": true
+ }
+]
