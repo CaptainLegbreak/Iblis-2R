@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140038B10",
+ "target": "sub_0000000140038B10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate16, ColorPair_140038B10::ColorPair_140038B10, Map, HashKey, FindLink, Insert, InsertAll, UColorPair_140038B10::?$initializer_list::?$initializer_list, UColorPair_140038B10::?$initializer_list::begin, UColorPair_140038B10::?$initializer_list::end"
+ ],
+ "functions_verified": [
+  "0x0000000140038B10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x21c",
+   "callee": "0x0000000140661C50",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "27c9ff0394f2f1023035681283c5e57d1f39014441775ef0284cba5e5052e3f4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:39:22",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": []
+}
