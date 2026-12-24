@@ -36,7 +36,6 @@ struct String_1400357E0
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
-    unsigned long long nValue;
 };
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 struct Target_1412F7570
@@ -108,7 +107,6 @@ struct Request_1412F7570
 struct Outer_1412F7570
 {
     void* pVtbl;                            // 0x00
-    Request_1412F7570 tRequest;            // 0x08
 };
 
 // The request failed: stops its timer, has the owner go on when it was a time-out, and passes the error to who waits.
@@ -125,7 +123,7 @@ void Request_1412F7570::sub_00000001412F7570(unsigned long long nId, unsigned lo
     if (nError == 0x300000006ull)
     {
         bWaiting = false;
-        pTimers->Post(String_1400357E0("", 0), Callback2_1412F7570(Bound_1412F7570{reinterpret_cast<Outer_1412F7570*>(reinterpret_cast<char*>(this) - 8)}));
+        pTimers->Post(String_1400357E0("[INTERNAL] Cleanup", 18), Callback2_1412F7570(Bound_1412F7570{reinterpret_cast<Outer_1412F7570*>(reinterpret_cast<char*>(this) - 8)}));
     }
     if (tDone.Get())
     {

@@ -16,13 +16,14 @@ struct sub_00000001412DE6C0_Guard
 struct sub_00000001412DE6C0_Object
 {
     unsigned char aUnknown00[0x20];
-    sub_00000001412DE6C0_Lock* pLock;
+    sub_00000001412DE6C0_Lock* pLock;       // 0x20
+    unsigned char aUnknown28[0xA8 - 0x28];
+    void** ppValue;                         // 0xA8
 };
-void* sub_000000014136D0E0(sub_00000001412DE6C0_Object* pObject);   // 0x000000014136D0E0
 
 // 0x00000001412DE6C0
 void* sub_00000001412DE6C0(sub_00000001412DE6C0_Object* pObject)
 {
     sub_00000001412DE6C0_Guard guard(pObject->pLock);
-    return sub_000000014136D0E0(pObject);
+    return *pObject->ppValue;
 }

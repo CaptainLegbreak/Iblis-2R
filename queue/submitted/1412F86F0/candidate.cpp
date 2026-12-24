@@ -183,8 +183,8 @@ struct Service_1412F86F0
     char unk0x48[8];
     Account_1412F86F0* pAccount;           // 0x50
     Sink_1412F86F0 tSink;                  // 0x58
-    char unk0x60[0x28];
-    bool bReady;                            // 0x88
+    char unk0x60[0x30];
+    bool bReady;                            // 0x90
 };
 
 // Sends the account's name with a text to the server; an error when the service isn't ready.
@@ -194,7 +194,7 @@ void sub_00000001412F86F0(Service_1412F86F0* pService, const char* szText)
     Guard_1412F86F0 tGuard(pService->pLock);
     if (!pService->bReady)
     {
-        pService->tSink.OnError(0x50000000Dull, "");
+        pService->tSink.OnError(0x50000000Dull, "[INTERNAL] Not connected");
         return;
     }
     Message_1412F86F0 tMessage;

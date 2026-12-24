@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412F7570",
+ "target": "Request_1412F7570::sub_00000001412F7570",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Callback_1412F7570::Get, Callback_1412F7570::operator(), Callback_1412F7570::Reset, Callback_1412F7570::~Callback_1412F7570, ImplBase_1412F7570::ImplBase_1412F7570, Impl_1412F7570::Impl_1412F7570, Callback2_1412F7570::Callback2_1412F7570, Callback2_1412F7570::~Callback2_1412F7570"
+ ],
+ "functions_verified": [
+  "0x00000001412F7570"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2ecc2c92cb3e386472fd4cc991f97884f8dbcf699ffd75fdd392a7c000ce616b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:07:45",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Request_1412F7570::sub_00000001412F7570: ours is 471 bytes, the original is 474 bodies not compared (no marker and not used by the target): operator new, String",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Request_1412F7570::sub_00000001412F7570: ours is 471 bytes, the original is 474 bodies not compared (no marker and not used by the target): operator new, String"
+  }
+ ]
+}

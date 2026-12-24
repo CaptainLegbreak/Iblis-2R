@@ -117,10 +117,10 @@ struct Loader_1412DBF60
 {
     char unk0x00[0x18];
     Source_1412DBF60* pSource;             // 0x18
-    char unk0x20[0xA8 - 0x20];
-    Context_1412DBF60* pContext;           // 0xA8
+    char unk0x20[0xB0 - 0x20];
+    Context_1412DBF60* pContext;           // 0xB0
     char unk0xB0[8];
-    Queue_1412DBF60 tQueue;                // 0xB8
+    Queue_1412DBF60 tQueue;                // 0xC0
 
     void sub_00000001412DB0E0(const String_1400357E0& tPath, Optional_1412DBF60 tOptions, bool bFlag, Payload_1412F4B00 tDone);   // 0x00000001412DB0E0
 };
@@ -153,5 +153,5 @@ void sub_00000001412DBF60(Closure_1412DBF60* pClosure, void* pError)
         pClosure->tDone(0xA00000006ull, tValue);
     }
     else
-        pClosure->pLoader->pSource->Read(String_1400357E0("", 0), 1000, &pClosure->pLoader->tQueue);
+        pClosure->pLoader->pSource->Read(String_1400357E0("[INTERNAL] Agent::SendAgentRequest", 34), 1000, &pClosure->pLoader->tQueue);
 }
