@@ -11,12 +11,12 @@ struct Owner_1412F3660
 {
     char _pad000[0x20];
     Sink_1412F3660* pSink;      // 0x20
-    char _pad028[0x2F1 - 0x28];
-    bool bFlag;                 // 0x2F1
-    char _pad2F2[0x308 - 0x2F2];
-    void* pArg;                 // 0x308
-    char _pad310[0x320 - 0x310];
-    int nState;                 // 0x320
+    char _pad028[0x2F9 - 0x28];
+    bool bFlag;                 // 0x2F9
+    char _pad2F2[0x310 - 0x2FA];
+    void* pArg;                 // 0x310
+    char _pad310[0x328 - 0x318];
+    int nState;                 // 0x328
 };
 
 // 0x00000001412F3660

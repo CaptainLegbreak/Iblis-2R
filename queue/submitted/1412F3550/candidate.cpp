@@ -96,10 +96,10 @@ struct Handler_1412F3550
 {
     char unk0x000[0x20];
     Scheduler_1412F3550* pScheduler;        // 0x020
-    char unk0x028[0x2F1 - 0x28];
-    bool bActive;                           // 0x2F1
-    char unk0x2F2[0x308 - 0x2F2];
-    void* pTask;                            // 0x308
+    char unk0x028[0x2F9 - 0x28];
+    bool bActive;                           // 0x2F9
+    char unk0x2F2[0x310 - 0x2FA];
+    void* pTask;                            // 0x310
 
     void Restart();
 };
