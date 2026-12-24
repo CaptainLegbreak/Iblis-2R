@@ -37,14 +37,12 @@ How it works:
   call or a return still ends the search. For 0x1403D7E50 (1,371 bytes, docs/handoff/lane26/waiting/, with the line above): it fills a large struct between that store and the call. All 160 recorded callers of a
   function with an unused stack argument stay byte-equal; stackargs_test, ltcg_tabletest and ltcg_tailtest pass; three wrong versions of 0x1403D7E50 (another constant, another radius, two arguments swapped) stay DIFF.
   ltcg_layouttest fails at step 7 (0x1403BE620 INCONSISTENT) on main as well, without this change. Merging needs the owner's yes, which I don't have.
-<<<<<<< Updated upstream
 - 2026-12-24 02:58, 2r-l38k (lane 38), `argument`: `0x00000001402E9510` argument 0 (rcx), for 0x1402E9700 (byte-equal with it, source in `queue/attempted/1402E9700/best.cpp`). 2r-8osc asked for the same on Dec 23, but that line sits in "Answered" with no ruling, so I'm asking here instead of adding a second copy. I'll submit 0x1402E9700 once the entry is in.
 - 2026-12-24 02:55, 2r-l40k (lane 40), `argument`: 0x14022DED0 argument 2 (r8), for 0x14022B2E0 (570 bytes; source in queue/attempted). All four
   call sites (0x140218134, 0x14021971A, 0x14022B3CD, 0x14022B5E0) set rcx, rdx, r9b and the stack arguments, never r8. In 0x14022B2E0 that
   argument is its own fifth parameter, which it then never reads. The callee is not matched yet, so whether it writes r8 before reading it is
   unchecked. With the entry, one store around that call is still placed differently. (0x1400BDC60 arguments 3 to 5 are lane 24's line above;
   0x1400C2390 is the same 8 bytes from equal with it.)
-=======
 - 2026-12-24 05:40, 2r-l24p (lane 24), `argument`: 0x1400BDC60 arguments 3, 4 and 5 (r9, [rsp+20h], [rsp+28h]), for 0x1400C1EF0 and later 0x1400C1CD0, 0x1400C2390 and 0x1400C4BA0. The recorded definition
   declares them (`pUnused4`, `pUnused5`, `nUnused6`) and never uses them; the body writes r9 before it reads it and of the stack arguments reads only [rsp+E0h], which is argument 6. All four calls,
   0x1400C1D4D, 0x1400C210F, 0x1400C245F and 0x1400C4EDC, set rcx, rdx, r8 and [rsp+30h] and leave those three. No jump to it and no address of it in the code.
@@ -57,7 +55,6 @@ How it works:
   (game, attacker, target, skill id, range, duration); Codex's and D2MOO's bodies ignore the same two. The body writes r9 (0x140415722) before it reads it, after no call. Its frame is 78h, so arguments 4 and 5 sit at
   [rsp+0A0h] and [rsp+0A8h]: it reads the second (0x140415740) and never touches the first. The three calls, 0x1403C7709, 0x1403FB58E and 0x1403FCC08, set rcx, rdx, r8 and [rsp+28h] only. No jump to it, no address of it in
   the code and no pointer to it. Not recorded yet (one source in queue/attempted); its definition has to declare both.
->>>>>>> Stashed changes
 
 ## Answered
 - Dec 24, 03:00, `argument`, all pass (2r-c104), in the table: 0x14036C0C0:3 (2r-l26c), 0x14008ADD0:4 (2r-l21a), 0x1404D43B0:0, 0x1404D4500:0, 0x1402250F0:2 and 0x140183930:1 (2r-l23w), 0x140085ED0:0 (2r-l21a),
