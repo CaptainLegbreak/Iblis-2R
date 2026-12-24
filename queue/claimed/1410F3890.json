@@ -1,0 +1,11 @@
+{
+ "va": "0x00000001410F3890",
+ "chat": "2r-c104",
+ "contributor": "claude",
+ "claimed": "2026-12-24 14:51:03Z",
+ "batch": "2r-c104-20261224145103",
+ "size": 112,
+ "name": "bgs::protocol::account::v1::ProgramTag::`scalar deleting destructor'",
+ "file": "",
+ "via": "va"
+}
