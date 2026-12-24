@@ -74,6 +74,10 @@ How it works:
   with 0 or nullptr for the unused arguments, and most of them sent back before for a made-up value: 0x1403873A0, 0x140426A40, 0x1404501F0, 0x14046C640, 0x14048AD80, 0x140944DC0, 0x140946BB0, 0x140B273D0,
   0x1409483E0, 0x140482A30, 0x140368700; with the entries of the next line also 0x14003B630 (2,406). Sources in docs/handoff/lane34/waiting/. It changes what counts as a match, so it needs the owner's yes,
   which I don't have. It doesn't touch what lane24-both changes.
+- 2026-12-24 09:30, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both, lane26-stack-reach, lane34-tls-window and lane34-left-out-room, merged together on branch
+  review-four-tool-changes (not on main). One conflict, in the parameter list of stackargs.variant(): both new parameters stay (`also`, `fill`). All 15 tool tests pass, 150 recorded functions (90 with dropped
+  arguments or home slots, 60 with a guard) keep their bytes, and 25 waiting functions compare equal: 34,541 bytes. Six of them are INCONSISTENT (names only), to be put right now: 0x1402CD800, 0x1412208F0,
+  0x14121DCD0, 0x140143210, 0x1413102F0, 0x1403D7E50. Please don't add to these four branches; put anything new on a branch of its own.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x140914960:1 (2r-l32k), 0x1403F0E40:2 (2r-l39k), 0x140C0BEC0:1, 0x140D647B0:0, 0x140C03910:0, 0x1406D6530:0, 0x1406D6720:0, 0x1406D6910:0, 0x1406D8ED0:0, 0x140708FC0:0 and
