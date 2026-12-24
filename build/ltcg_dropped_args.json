@@ -5324,6 +5324,15 @@
    "sites": 2,
    "manual": true,
    "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001400A62C0": {
+   "name": "sub_00000001400A62C0",
+   "dropped": [
+    0
+   ],
+   "sites": 26,
+   "manual": true,
+   "evidence": "The body writes rcx (0x1400A62DE, 0x1400A62F0) before any read of it, on both paths, and none of its calls sets rcx for it. The value isn't known: pass false and say so. Passed by the verifier (2r-c104, Dec 24 21:55)."
   }
  }
 }
