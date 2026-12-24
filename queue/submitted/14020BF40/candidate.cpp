@@ -1,17 +1,3 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-24 04:52:16Z
-
-# Kick-damage text: complete source negative
-
-Full SkillDesc.cpp3360..3405, GetSkillParamByLevel1045 and DrawDamageRange2392, complete supplied Ratio refs/d2r93847/unpaired/14028D5F0.cpp30..49. Whole current interface/source role proof: added dataset leading slot, Unit/Skill/SkillsTxt/level, extracted String output slot6, originalY int preserved unused slot7, color output slot8. All physical actual inputs retained; no invented carrier or used-slot omission. Known damage, row, progressive and String APIs all remain opaque. No protection/network/loader body work.
-
-Claim terminal0 then separate JSON ownership inspection before source edits. No prior target history/tries. Two initial compilation errors were only an invalid repeated out-of-class member declaration; corrected actual member marker inside class, no flags/tools/settings change.
-
-Three complete source bodies: first1148/native1152 with spilled kick output locals and broadframe; explicit value snapshots1156 restored frameA0 and all GPR sequences; actual scratch lifetime block plus input-ID snapshot before output-color initialization1152/native1152 with ONLY27 stack-home displacement bytes. Native kick scratch offsets30/34/38 vsours34/38/30; native later progressive outputs reuse30/34, ours3C/40. Text/cookie/output-string homes consequently+8. No artificial aggregate/padding/home forces or RA grammar. All actual operational instructions/branches otherwise same in LCS; stock equiv.py REFUSED15/15 instruction comparison, so NO EQUIVALENT or EQUAL claim and no submission. Do not count same length as exact.
-
-Current preferred complete source follows. Future verified whole kick helper might establish a real output non-escape boundary; not assumed here, no private helper visibility or clobber claim.
-
-```cpp
 extern "C" unsigned long long strlen(const char*);
 #pragma intrinsic(strlen)
 struct D2UnitStrc;struct D2SkillStrc;
@@ -24,7 +10,8 @@ D2SkillsTxt*sub_000000014006CD90(unsigned char,int); // 0x000000014006CD90
 int SKILLS_GetMinPhysDamage(unsigned char,D2UnitStrc*,int,int,int); // 0x0000000140292F40
 int SKILLS_GetMaxPhysDamage(unsigned char,D2UnitStrc*,int,int,int); // 0x0000000140293180
 int SKILLDESC_SumProgressiveBonus(); // 0x0000000140203060
-void SKILLS_CalculateKickDamage(D2UnitStrc*,int*,int*,int*); // 0x00000001402957C0
+// non-original: the link had seen that it keeps none of the addresses it gets.
+__declspec(noalias) void SKILLS_CalculateKickDamage(D2UnitStrc*,int*,int*,int*); // 0x00000001402957C0
 // iblis: differs equivalent actual Unit view; complete source four-output-pointer kick calculation API.
 void SKILLDESC_AddProgressiveDamage(D2UnitStrc*,int*,int*,int*); // 0x0000000140203280
 void sub_0000000140203970(char*,int,int); // 0x0000000140203970
@@ -60,5 +47,3 @@ void SKILLDESC_DrawKickDamage(unsigned char version,D2UnitStrc*unit,D2SkillStrc*
  DamageText(out,resultMin,resultMax);
 }
 
-
-```
