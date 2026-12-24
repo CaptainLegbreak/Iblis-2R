@@ -5423,6 +5423,12 @@ Solved with these: 0x1402FBE60, 0x1402FACF0, 0x14030B450, 0x140339DF0, 0x14030AD
   - A tuple of pointers built on the stack, `mov al,1 / xor al,al / test al,al` after the look-ups: `std::apply` out of line,
     `noalias` as well (0x140528000, 0x1408EF370).
   - rcx = an unread stack buffer, then edx = entity: the callee returns a struct that nobody reads (0x140840FC0).
+  - `traverse` with the visitor's body inside (0x14084AD30 and its two siblings): give the visitor an `operator()` with that body. A vector
+    passed by value to a callee (`Vector v` with a copy constructor) is what puts xmm6 and xmm7 in the frame.
+  - `begin()` as a function of its own (0x1404C4410, 0x140844780): specialise `basic_view::begin` as `__forceinline` with the library's body and call
+    it from a marked member; the out-of-line `valid()` is called by name from a specialised iterator constructor.
+  - A frame 16 bytes too small and no store at `[rsp+20h]`: the callee has a fifth argument that the link dropped (0x1405442A0). Declare it and ask
+    for the table entry.
 
 ## JSON component loaders and /GS slots (2r-cx7a, 2026-12-23, night)
 
