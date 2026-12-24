@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014010E2C0",
+ "target": "sub_000000014010E2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Clamp_14010E2C0"
+ ],
+ "functions_verified": [
+  "0x000000014010E2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b9a8af3e26515a612681cafeb8a742a3e1d96b241363eefe199922a7cecab643",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:57:43",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-whbo",
+   "contributor": "claude",
+   "claimed": "2026-12-21 05:07:30Z",
+   "released": "2026-12-21 05:11:09Z",
+   "reason": "2 bytes off: entry lookup by value pointer, velocity {Vector2{x,y}, 0} copied as 12 bytes, clamped speed squared via reference clamp (gives the cmovbe address picks and the /GS cookie). Only difference: the original moves x (edx) to r11 and keeps the entry in rdx; ours moves y and keeps the entry in r8",
+   "compiles": 6,
+   "distance": 1002,
+   "last_problem": "sub_000000014010E2C0: ours is 264 bytes, the original is 262",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 05:20:04",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but the source has something the original cannot have had: line 42: warning C4702: unreachable code",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:51:28Z",
+   "released": "2026-12-23 05:56:16Z",
+   "reason": "bytes match only with a barrier and an unreachable use, which the verifier refuses; clean form is 264 to 262, second parameter in r11d instead of edx, see NOTES",
+   "compiles": 40,
+   "distance": 0,
+   "last_problem": "sub_000000014010E2C0: ours is 264 bytes, the original is 262",
+   "best": true
+  }
+ ]
+}
