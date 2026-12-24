@@ -76,11 +76,11 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char p000[0x1180];
-    int nMonLvlTxtRecordCount;              // 0x1180
-    char p1184[0x2E4];
-    D2MonUModTxt* pMonUModTxt;              // 0x1468
-    unsigned long long nMonUModTxtRecordCount;// 0x1470
+    char p000[0x1148];
+    int nMonLvlTxtRecordCount;              // 0x1148
+    char p114C[0x2FC];
+    D2MonUModTxt* pMonUModTxt;              // 0x1448
+    unsigned long long nMonUModTxtRecordCount;// 0x1450
 };
 struct D2DataTablesSlotStrc
 {
@@ -95,10 +95,39 @@ struct StatRecord;
 struct StatList;
 struct Style_140377340
 {
-    int nValue;                             // 0x00
-    unsigned char nFirst;                   // 0x04
-    unsigned char nSecond;                  // 0x05
-    unsigned char nThird;                   // 0x06
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    int aHeader[8];                         // 0x00
+    Style_140377340 tStyle;                 // 0x20
+    int aRest[4];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x58];
+    union
+    {
+        Block_140377340 tBlock;             // 0x58
+        struct { char unk0x58[0x18]; unsigned char nFlags; };   // 0x70
+    };
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
 };
 struct D2MonLvlTxt
 {
@@ -113,11 +142,32 @@ struct D2MonUModTxt
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
 int sub_000000014020BB70(D2StatListStrc* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
 // iblis: differs the same objects under the type names this unit uses
-Style_140377340 sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
+
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
+    Style_140377340 tStyle;
+    tStyle.nFirst = pDefaults->nFirst;
+    tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
+    tStyle.nValue = pDefaults->nValue;
+    if (pUnit && pUnit->dwUnitType == 1)
+    {
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
+    }
+    return tStyle;
+}
+
 D2MonLvlTxt* sub_0000000140265E50(unsigned char nVersion, int nLevel);   // 0x0000000140265E50
 // iblis: differs the same objects under the type names this unit uses
 void sub_000000014020E6B0(D2UnitStrc* pUnit, int nStat, int nValue);   // 0x000000014020E6B0
-void sub_0000000140210850(D2UnitStrc* pUnit, unsigned char nUMod, int bUnique);   // 0x0000000140210850
+void MONSTERUNIQUE_UMod8_Resistant(D2UnitStrc* pUnit, int nUMod, int bUnique);   // 0x0000000140210850
 
 __forceinline D2DataTablesStrc* GetTables(unsigned char nVersion)
 {
@@ -138,12 +188,12 @@ inline int GetStat(D2UnitStrc* pUnit, int nStat, unsigned short nLayer)
     return sub_000000014020BB70(pStats, (nStat << 16) + nLayer, pRecord);
 }
 
-inline int ClampDifficulty(unsigned char nDifficulty)
+#define D2_Max(a, b) ((a) > (b) ? (a) : (b))
+#define D2_Min(a, b) ((a) < (b) ? (a) : (b))
+
+inline unsigned long long ClampDifficulty(unsigned char nDifficulty)
 {
-    const int nMax = nDifficulty > 0 ? nDifficulty : 0;
-    if (nMax < 2)
-        return nMax;
-    return 2;
+    return D2_Max(nDifficulty, 0) >= 2 ? 2 : D2_Max(static_cast<unsigned int>(nDifficulty), 0);
 }
 
 inline int Min(int a, int b)
@@ -177,15 +227,15 @@ inline D2MonLvlTxt* GetMonLvlTxtRecord(unsigned char nVersion, int nLevel)
 
 // MONSTERUNIQUE_UMod25_ManaSteal (1.14d 0x005A1F90, body from Iblis-Codex): lets a unique monster drain mana, as much as its level gives.
 // 0x00000001403DA780
-void sub_00000001403DA780(D2UnitStrc* pUnit, unsigned char nUMod, int bUnique)
+void sub_00000001403DA780(D2UnitStrc* pUnit, int nUMod, int bUnique)
 {
     if (!pUnit || pUnit->dwUnitType != 1)
         return;
     D2GameStrc* pGame = pUnit->pUnkD8;
     if (!pGame)
         return;
-    const Style_140377340 tStyle = sub_0000000140377340(pGame, pUnit);
-    const unsigned int nDifficulty = ClampDifficulty(tStyle.nFirst);
+    const Style_140377340 tStyle = GetStyle(pGame, pUnit);
+    const int nDifficulty = ClampDifficulty(tStyle.nFirst);
     const unsigned long long nGameType = tStyle.nThird || tStyle.nValue ? 21 : 18;
     D2MonLvlTxt* pRecord = GetMonLvlTxtRecord(pGame->nItemsTxtVersion, GetStat(pUnit, 12, 0));
     if (!pRecord)
@@ -205,5 +255,5 @@ void sub_00000001403DA780(D2UnitStrc* pUnit, unsigned char nUMod, int bUnique)
     }
     sub_000000014020E6B0(pUnit, 62, nMinDamage);
     sub_000000014020E6B0(pUnit, 63, nMaxDamage);
-    sub_0000000140210850(pUnit, nUMod, bUnique);
+    MONSTERUNIQUE_UMod8_Resistant(pUnit, nUMod, bUnique);
 }
