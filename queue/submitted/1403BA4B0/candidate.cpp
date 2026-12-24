@@ -62,7 +62,7 @@ extern char g_0000000141A04A30[];   // 0x0000000141A04A30
 
 struct Target_14035EB80
 {
-    int nClientId;                          // 0x00
+    int nId;                                // 0x00
 };
 void sub_000000014035FA10(Target_14035EB80* pTarget);   // 0x000000014035FA10
 
@@ -80,6 +80,13 @@ struct Packet0x11
 __forceinline int Keep(int nValue)
 {
     return _mm_cvtsi128_si32(_mm_cvtsi32_si128(nValue));
+}
+
+inline unsigned int UNITS_GetUnitId(Unit* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->id;
 }
 
 inline const D2DataTablesStrc* Tables(unsigned char tableIndex)
@@ -125,12 +132,14 @@ void sub_00000001403BA4B0(Unit* pUnit, Target_14035EB80* pClient)
 
     Packet0x11 tPacket;
     tPacket.nHeader = 0x11;
+    // The null-checked id getter loads the id before the type, as the image does.
+    const unsigned int nUnitId = UNITS_GetUnitId(pUnit);
     tPacket.nUnitType = static_cast<unsigned char>(Keep(pUnit->type));
-    tPacket.nUnitId = pUnit->id;
+    tPacket.nUnitId = nUnitId;
     tPacket.nValue = static_cast<unsigned short>(nValue);
     if (!pClient)
         return;
     sub_000000014035FA10(pClient);
     StringRange_14035EB80 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket + 1) };
-    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nClientId, &tRange);
+    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nId, &tRange);
 }

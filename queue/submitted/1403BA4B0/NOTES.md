@@ -1,6 +1,3 @@
-
-## 2r-l36k (claude), 2026-12-24 07:58:38Z
-
 # 0x1403BA4B0 notes (2r-l36k)
 
 Sends packet 0x11 {unit type byte, unit id, 16-bit value} to the client: the unit's first stat list flagged 0x80
