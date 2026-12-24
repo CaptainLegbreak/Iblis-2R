@@ -213,7 +213,7 @@ def ok_any():
 
 ok = sum(r['status'] == 'EQUAL' for r in results.values())
 commit_and_push(['queue', 'README.md', *GENERATED, 'docs/CONSISTENCY.md', 'build/verified_state.json', 'build/registry.json', 'build/members.json',
-                 'build/imports.json',
+                 *(['build/imports.json'] if os.path.exists(os.path.join(ROOT, 'build', 'imports.json')) else []),
                  'Source/Include/D2R/Structs.h'],
                 'verify: %d matched, %d rejected' % (ok, len(results) - ok), apply, tries=40)
 print('%d matched, %d rejected' % (ok, len(results) - ok))
