@@ -217,3 +217,8 @@ How it works:
   From `if (...) { pOwner = ...; if (pOwner) pSource = pOwner; }` our compiler makes `cmovne`; from every other form (?:, two returns, two calls, an else, comma, a reference) it puts the choice in rax
   (`test rax, rax; jne L; mov rax, <unit>; L: mov rcx, rax`). The original looks like the first form with the cmov turned back into a branch, which a profile would explain. The bytes: `48 8B C8 48 85 C0
   75 03 48 8B CB E8` against `48 85 C0 48 0F 45 D8 ... `. Is that something match.py can prove and fold? 0x14051CF50 (`queue/attempted/14051CF50/best.cpp`) has only that and two smaller spots left.
+- 2026-12-24 (chat 2r-l25r), `argument`, for build/ltcg_dropped_args.json: `0x0000000140C0BEC0` arguments 3 (r9) and 4 ([rsp+20h]), the block count and the alignment. All ten call sites keep the fifth
+  argument's slot (each frame is 0x10 larger than its locals), none stores in it and none sets r9; the callee writes the constants 0x80 and 0x10 where it stores the block size it got in r8, so the link put
+  the two constants that every caller passes into it. The recorded definition declares three parameters, so it would need the two unused ones added (its code doesn't change). With them 0x14134ADD0 (594 bytes)
+  is equal but for the removed `mov r9d, 80h; mov [rsp+20h], 10h` (source with lane 25), and chat 2r-5fe7 found the same for 0x141346670, 0x140C18220, 0x141346AC0, 0x1413415F0 and 0x140C18C40.
+  Question with it: may a caller write the real constants here (0x80, 0x10) and not 0, since the callee's own code shows them?
