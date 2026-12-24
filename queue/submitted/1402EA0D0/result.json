@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EA0D0",
+ "target": "AddText",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Item_1402EA0D0::Item_1402EA0D0, Vector_1402EA0D0::Allocate, Vector_1402EA0D0::Reserve, Vector_1402EA0D0::Add"
+ ],
+ "functions_verified": [
+  "0x00000001402EA0D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "269796ab35bd0a231adcdfea14db20bf135944a20b704214fe9923f7ab7dcbcc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:49",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "AddText: 1 byte(s) differ, first at +0x2d: ours 00 06 00 00 48 85 db 75 / original 30 06 00 00 48 85 db 75 bodies not compared (no marker and not used by the ta",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: AddText: 1 byte(s) differ, first at +0x2d: ours 00 06 00 00 48 85 db 75 / original 30 06 00 00 48 85 db 75 bodies not compared (no marker and not used by the ta"
+  }
+ ]
+}

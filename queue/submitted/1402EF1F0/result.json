@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402EF1F0",
+ "target": "sub_00000001402EF1F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Resolve_339, UnitType_339, Control_339, Owner_339, Reset_339, Free_339"
+ ],
+ "functions_verified": [
+  "0x00000001402EF1F0",
+  "0x000000014032BC10",
+  "0x000000014074FF70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x155",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "78b1cdab7af17edb83fd7c4bcb6c660e4222d9a04c1a20a4ec7238eb1a0b85a0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001402EF1F0: ours is 369 bytes, the original is 362 with 1 LTCG dropped-argument setup(s) removed: sub_000000014032BC10: 2 byte(s) differ, first at +0x",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001402EF1F0: ours is 369 bytes, the original is 362 with 1 LTCG dropped-argument setup(s) removed: sub_000000014032BC10: 2 byte(s) differ, first at +0x"
+  }
+ ]
+}

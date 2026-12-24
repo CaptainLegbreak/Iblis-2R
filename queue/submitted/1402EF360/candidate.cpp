@@ -36,7 +36,7 @@ static D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsig
 }
 
 struct D2AiControlStrc;
-struct D2MonsterData_339 {char pad0[0x38];D2AiControlStrc*pAiControl;};
+struct D2MonsterData_339 {char pad0[0x30];D2AiControlStrc*pAiControl;};
 struct D2UnitStrc{int dwUnitType;unsigned int dwClassId;int dwUnitId,mode;D2MonsterData_339*pMonsterData;char pad18[0x140];D2UnitStrc*nextBucket;};
 struct D2MinionList_339{int dwMinionGUID;D2MinionList_339*pNext;};
 struct D2AiControlStrc{char pad0[0x38];unsigned short nAiFlags;char pad3A[0xa];int dwAiParam[3];char pad50[0x10];D2GameStrc*pGame;int dwOwnerGUIDEx,dwOwnerTypeEx;D2MinionList_339*pMinionList;};

@@ -72,12 +72,12 @@ __forceinline void Vector_1402EA0D0::Add()
 struct Entry_1402EA0D0
 {
     int nId;                                // 0x000
-    char a004[0x2AC];                       // 0x004
-    Vector_1402EA0D0 tParts;                              // 0x2B0
-    char a2C8[0x248];                       // 0x2C8
-    unsigned int nFlags;                    // 0x510
-    char a514[0x14C];                       // 0x514
-    Entry_1402EA0D0* pNext;                         // 0x660
+    char a004[0x27C];                       // 0x004
+    Vector_1402EA0D0 tParts;                              // 0x280
+    char a2C8[0x248];                       // 0x298
+    unsigned int nFlags;                    // 0x4E0
+    char a514[0x14C];                       // 0x4E4
+    Entry_1402EA0D0* pNext;                         // 0x630
 };
 extern Entry_1402EA0D0* g_0000000141DEE980[];   // 0x0000000141DEE980
 // iblis: differs the same global, seen through the types this unit names

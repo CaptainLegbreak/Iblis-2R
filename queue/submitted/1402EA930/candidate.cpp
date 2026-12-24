@@ -72,20 +72,20 @@ struct Member6E8_1402EA930 { char d[0x78]; ~Member6E8_1402EA930() { sub_00000001
 
 struct Object_1402EA930
 {
-    char pad0[0xC0];
-    PlainBuffer_1402EA930 tBufferC0;        // 0x0C0
-    char padD8[0xE8 - 0xD8];
-    MemberE8_1402EA930 tMemberE8;           // 0x0E8
-    Member180_1402EA930 tMember180;         // 0x180
-    ElementArray_1402EA930 tElements;       // 0x2B0
-    char pad2C8[0x6E8 - 0x2C8];
-    Member6E8_1402EA930 tMember6E8;         // 0x6E8
-    Buffer_1402EA930 tBuffer760;            // 0x760
-    Buffer_1402EA930 tBuffer778;            // 0x778
-    char pad790[0x9B0 - 0x790];
-    Buffer_1402EA930 tBuffer9B0;            // 0x9B0
-    char pad9C8[0x9F8 - 0x9C8];
-    Member_14006EFD0 tMember9F8;            // 0x9F8
+    char pad0[0x90];
+    PlainBuffer_1402EA930 tBufferC0;        // 0x090
+    char padD8[0xB8 - 0xA8];
+    MemberE8_1402EA930 tMemberE8;           // 0x0B8
+    Member180_1402EA930 tMember180;         // 0x150
+    ElementArray_1402EA930 tElements;       // 0x280
+    char pad2C8[0x6B8 - 0x298];
+    Member6E8_1402EA930 tMember6E8;         // 0x6B8
+    Buffer_1402EA930 tBuffer760;            // 0x730
+    Buffer_1402EA930 tBuffer778;            // 0x748
+    char pad790[0x980 - 0x760];
+    Buffer_1402EA930 tBuffer9B0;            // 0x980
+    char pad9C8[0x9C8 - 0x998];
+    Member_14006EFD0 tMember9F8;            // 0x9C8
 };
 
 // Deleter: destroys the object's members and returns it to its allocator.

@@ -14,15 +14,15 @@ struct D2UnitStrc
 struct Target_140313930
 {
     int nId;                                // 0x000
-    char unk0x004[0x29C - 0x004];
-    int type;                               // 0x29C
-    int id;                                 // 0x2A0
+    char unk0x004[0x26C - 0x4];
+    int type;                               // 0x26C
+    int id;                                 // 0x270
     char unk0x2A4[4];
-    D2UnitStrc* unit;                       // 0x2A8
+    D2UnitStrc* unit;                       // 0x278
     char unk0x2B0[0x30];
-    D2GameStrc* pSession;                   // 0x2E0
-    char unk0x2E8[0x510 - 0x2E8];
-    unsigned int flags;                     // 0x510
+    D2GameStrc* pSession;                   // 0x2B0
+    char unk0x2E8[0x4E0 - 0x2B8];
+    unsigned int flags;                     // 0x4E0
 };
 
 struct StringRange_140313930
@@ -41,7 +41,7 @@ struct IEventSink_140313930
     virtual void Send(int nTarget, StringRange_140313930* pName);
 };
 extern char g_0000000141915830[];   // 0x0000000141915830
-void sub_00000001403147B0(Target_140313930* pTarget);   // 0x00000001403147B0
+void D2GAME_PACKETS_SendPacket(Target_140313930* pTarget);   // 0x00000001403147B0
 D2UnitStrc* sub_000000014032BC80(D2GameStrc* game, int type, int id);   // 0x000000014032BC80
 
 struct RemovedUnit_1402ECD80
@@ -60,7 +60,7 @@ struct D2ActiveRoomStrc
 struct RoomList_1402ECD80
 {
     D2ActiveRoomStrc** ppRooms;             // 0x00
-    char unk0x08[0x40 - 0x08];
+    char unk0x08[0x40 - 0x8];
     unsigned int nRooms;                    // 0x40
 };
 
@@ -79,7 +79,7 @@ inline void SendRemove(Target_140313930* pTarget, int nUnitType, int nUnitId)
     tPacket.nHeader = 0x0A;
     tPacket.nUnitType = nUnitType;
     tPacket.nUnitId = nUnitId;
-    sub_00000001403147B0(pTarget);
+    D2GAME_PACKETS_SendPacket(pTarget);
     StringRange_140313930 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket) };
     reinterpret_cast<IEventSink_140313930*>(g_0000000141915830)->Send(pTarget->nId, &tRange);
 }

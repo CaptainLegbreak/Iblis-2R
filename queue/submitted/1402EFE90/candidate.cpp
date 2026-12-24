@@ -6,10 +6,10 @@ struct Game_1402EFE90
 
 struct Client_1402EFE90
 {
-    char aUnk000[0x2E0];
-    Game_1402EFE90* pGame;          // 0x2E0
-    char aUnk2E8[0x50C - 0x2E8];
-    int nNextFrame;                 // 0x50C
+    char aUnk000[0x2B0];
+    Game_1402EFE90* pGame;          // 0x2B0
+    char aUnk2E8[0x4DC - 0x2B8];
+    int nNextFrame;                 // 0x4DC
 };
 
 struct PlayerData_1402EFE90
@@ -28,6 +28,7 @@ struct Unit_1402EFE90
 };
 
 void sub_000000014030F400(Client_1402EFE90* pClient, short n2, unsigned char nUnitType, int nUnitId, short n5, short n6, int n7, int n8);   // 0x000000014030F400
+// iblis: differs the same parameters, under the types this unit uses
 
 // Sends the player's client a throttled update, at most once every 15 frames.
 // The second argument is read from the same register as the fifth; it may be one the link step dropped.
