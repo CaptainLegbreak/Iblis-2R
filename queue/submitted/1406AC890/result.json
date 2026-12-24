@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001406AC890",
+ "target": "sub_00000001406AC890",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Owned_1406AC890::Owned_1406AC890, Owned_1406AC890::Take, Element_1406AC890::Element_1406AC890, MoveIterator_1406AC890::MoveIterator_1406AC890, MoveIterator_1406AC890::operator*, MoveIterator_1406AC890::operator++, MoveIterator_1406AC890::operator!=, MoveIterator_1406AC890::operator-, CopyRange, Assign"
+ ],
+ "functions_verified": [
+  "0x00000001406AC890"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1ef989b1aea8a1ddcc8f9b8cf4ad2fe8a33764a1e091921694fa17190fbb18ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:55:11",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c104",
+   "contributor": "claude",
+   "claimed": "2026-12-20 12:57:16",
+   "released": "2026-12-20 12:59:36",
+   "reason": "move-into-array family: logic matches, register permutation (orig: zero in rbp from entry, this in rsi, mask r15; ours rbx/rdi/r14). See NOTES and 0x1406D59D0.",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_00000001406AC890: ours is 291 bytes, the original is 287",
+   "best": true
+  }
+ ]
+}

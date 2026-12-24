@@ -1,0 +1,54 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014083B830",
+ "target": "sub_000000014083B830",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, std::_Check_memory_order, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_140035890::String_140035890, Name_14083B830::Name_14083B830, Info_14083B830::Info_14083B830, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, TryAddRef, Shared_14083B830::Shared_14083B830, Value_14083B830::Value_14083B830, Clone, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x000000014064AC10",
+  "0x000000014083B830"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d2e89533e4a8618595f58868dfa15bc01fc8c9443c75467a28adffa6e4e83549",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:55:15",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 03:15:58Z",
+   "released": "2026-12-22 03:16:59Z",
+   "reason": "heap manager; held type copy/destroy still to write",
+   "compiles": 1,
+   "distance": 1104,
+   "last_problem": "sub_000000014083B830: ours is 412 bytes, the original is 516",
+   "best": true
+  },
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-22 05:16:30Z",
+   "released": "2026-12-22 05:16:55Z",
+   "reason": "heap manager: held type has a weak-pointer or optional member still to write",
+   "compiles": 10,
+   "distance": 1088,
+   "last_problem": "sub_000000014083B830: ours is 428 bytes, the original is 516",
+   "best": true
+  }
+ ]
+}
