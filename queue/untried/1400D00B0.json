@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "time": "2026-12-24 02:56:20Z",
+  "reason": "context nearly full in this session; large (980 B, jump table), left for a fresh session"
+ }
+]
