@@ -14,7 +14,8 @@ struct UI
 void sub_0000000140135760();   // 0x0000000140135760
 // iblis: differs the static's constructor; LTCG folded its this pointer to the global
 void sub_00000001415222E0();   // 0x00000001415222E0
-bool sub_00000001400A03E0(int nValue);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 struct Registry_1400BD800;
 Registry_1400BD800* sub_00000001400BD800();   // 0x00000001400BD800
 bool sub_00000001400BFB10(Registry_1400BD800* pRegistry, int nPlayer);   // 0x00000001400BFB10
@@ -40,7 +41,7 @@ struct Initializer_000000014012D180
 void sub_000000014012D180()
 {
     static Initializer_000000014012D180 s_tInit;
-    if (((*(int*)g_0000000141E9ACD0 == 0 && g_0000000141E076A8 && g_0000000141E076A8->bD9) || sub_00000001400A03E0(1))
+    if (((*(int*)g_0000000141E9ACD0 == 0 && g_0000000141E076A8 && g_0000000141E076A8->bD9) || IsFeatureEnabled(1))
         && sub_00000001400BFB10(sub_00000001400BD800(), g_PlayerIndex))
         sub_00000001401594D0(sub_00000001400932B0(static_cast<const Map_1400932B0*>(g_0000000141E076B0), 0xF2D7CF8E9CC08212ull));
 }

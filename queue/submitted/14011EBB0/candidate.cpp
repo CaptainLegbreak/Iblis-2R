@@ -18,7 +18,6 @@ inline Storage_14006E5A0::Storage_14006E5A0(Storage_14006E5A0& other)
 union Tagged14005F1C0
 {
     unsigned char bHeap : 1;
-    unsigned long long nValue;
 };
 void sub_000000014005EF70(Tagged14005F1C0* pTagged);   // 0x000000014005EF70
 struct Registry_140244490;
@@ -79,14 +78,14 @@ struct D2StatListStrc
     int dwStateNo;                          // 0x20
     char pad24[0x68 - 0x24];
     D2StatListStrc* pNext;                  // 0x68
-    char pad70[0xD0 - 0x70];
-    D2StatListStrc* first;                  // 0xD0
-    D2StatListStrc* second;                 // 0xD8
+    char pad70[0x90 - 0x70];
+    D2StatListStrc* first;                  // 0x90
+    D2StatListStrc* second;                 // 0x98
 };
 struct D2SkillsTxt
 {
     short nSkillId;                         // 0x000
-    char pad002[0x2C - 2];
+    char pad002[0x2C - 0x2];
     unsigned char nCharClass;               // 0x02C
     char pad02D[0x152 - 0x2D];
     short wStSound;                         // 0x152
@@ -96,12 +95,12 @@ struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char pad10[0x38 - 0x10];
-    int nSkillLevel;                        // 0x38
+    char pad10[0x40 - 0x10];
+    int nSkillLevel;                        // 0x40
     char pad3C[8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char pad48[4];
-    int bExcludeFromHighest;                // 0x4C
+    int bExcludeFromHighest;                // 0x54
 };
 struct D2SkillListStrc
 {
@@ -162,7 +161,18 @@ static int g_nTimedHintEndTickF;   // 0x0000000141DEACAC
 static int g_bTimedHintActive;   // 0x0000000141DEACC8
 static int g_nTimedHintEndTickC;   // 0x0000000141DEACCC
 
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 int sub_000000014009AA70(const char* szName);   // 0x000000014009AA70
 void* sub_00000001400F0180(int nSoundId, void* pUnit, unsigned int nDelay, int nFlags, bool b5);   // 0x00000001400F0180
 // iblis: differs its result, the new sound's handle, and the delay are used here
@@ -317,7 +327,7 @@ inline void EVENTS_Notify(char* pTarget, const void* pEvent)
 // 0x000000014011EBB0
 void UNITSND_PlayEventSound(int nUnitId, unsigned char nUnitType, unsigned short nEvent)
 {
-    D2UnitStrc* pUnit = sub_0000000140067470(nUnitId, nUnitType);
+    D2UnitStrc* pUnit = CLIENT_FindUnit(nUnitId, nUnitType);
     if (!pUnit)
         return;
 

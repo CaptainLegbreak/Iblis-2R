@@ -91,7 +91,18 @@ inline bool sub_0000000140138B30(const Set_140138B30* pSet, unsigned long long n
 inline int sub_00000001401406C0(HashMap_1401406C0* pMap, unsigned long long nKey) { return sub_00000001401406C0_impl(pMap, nKey); }
 
 struct Unit;
-Unit* sub_0000000140067470(int, int);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 bool sub_000000014013E940(int id);   // 0x000000014013E940
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
 extern void* g_0000000141E076B0;   // 0x0000000141E076B0
@@ -108,7 +119,7 @@ Unit* sub_000000014013CE60()
         int nId = sub_00000001401406C0((HashMap_1401406C0*)pTable, nKey);
         if (!sub_000000014013E940(nId))
         {
-            return sub_0000000140067470(nId, 0);
+            return CLIENT_FindUnit(nId, 0);
         }
         return 0;
     }

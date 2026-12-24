@@ -6,8 +6,8 @@ struct MissileData{char a[0x10];short total;char a12[2];float frame;int previous
 struct Motion{char a[0x1C];int x,y,z;};struct Gfx{char a[0x448];Motion*motion;};
 struct D2UnitStrc{int type,cls,id,mode;MissileData*data;char a18[0x44];int frame,previous,total;short speed;char a6A[0xE];Gfx*gfx;char a80[0xA4];unsigned flags,flagsEx;char a12C[0x91];unsigned char version;};
 struct Object140107760;
-void sub_000000014010EBA0(Object140107760*,float); // 0x000000014010EBA0
-inline void Common(D2UnitStrc*u,float f){sub_000000014010EBA0(reinterpret_cast<Object140107760*>(u),f);}
+void MISSILE_CltDoCommon(Object140107760*,float); // 0x000000014010EBA0
+inline void Common(D2UnitStrc*u,float f){MISSILE_CltDoCommon(reinterpret_cast<Object140107760*>(u),f);}
 inline int UnitType(D2UnitStrc* u) { if (!u) return 6; return u->type; }
 __forceinline int Current(D2UnitStrc*u){if(!u||UnitType(u)!=3)return 0;auto d=u->data;if(!d)return 0;return int(Call_ceilf(d->frame/40.f));}
 __forceinline int Remaining(D2UnitStrc*u){if(!u||UnitType(u)!=3)return 0;auto d=u->data;if(!d)return 0;int left=Current(u);return d->total-left;}
@@ -28,7 +28,18 @@ extern unsigned g_0000000141DEAD8C; // 0x0000000141DEAD8C
 extern int g_0000000141DEAD54; // 0x0000000141DEAD54
 void sub_0000000140107BA0(D2UnitStrc* u, int target); // 0x0000000140107BA0
 struct Unit;
-Unit* sub_0000000140067470(int id, int type); // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 inline int*TargetWord(D2UnitStrc*u,unsigned){ if(u&&u->type==3){auto d=u->data;if(!d)return nullptr;return &d->target;}return nullptr; }
 inline int TargetX(D2UnitStrc*u){ auto p=TargetWord(u,0x30);if(!p)return 0;return *p; }
 // Missile that circles its object: at ten frames left it calls the finishing effect and shakes the camera.
@@ -37,7 +48,7 @@ void MISSILE_CltDoObjectRing(D2UnitStrc* u, float delta)
 {
     const int id = TargetX(u);
     const int left = Remaining(u);
-    if (sub_0000000140067470(id, 2))
+    if (CLIENT_FindUnit(id, 2))
     {
         if (left == 10)
         {

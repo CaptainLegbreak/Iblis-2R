@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013BDA0",
+ "target": "sub_000000014013BDA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CLIENT_FindUnit, GetCompanion_14013BDA0"
+ ],
+ "functions_verified": [
+  "0x000000014013BDA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "06b06337958d72225b43d6e846748c68afdaeab3aa9526defbba158762a3117b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:01:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014013BDA0: ours is 173 bytes, the original is 189 bodies not compared (no marker and not used by the target): GetCompanion_14013BDA0",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014013BDA0: ours is 173 bytes, the original is 189 bodies not compared (no marker and not used by the target): GetCompanion_14013BDA0"
+  }
+ ]
+}
