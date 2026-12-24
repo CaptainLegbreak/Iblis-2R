@@ -86,9 +86,9 @@ How it works:
 - 2026-12-24 08:50, 2r-l39k, `tool`, more cases for 2r-l31k's line of 07:45 (a dropped register argument of a callee that also takes stack arguments): 0x1403FE2E0 (881 bytes) and 0x1403FAB80 (950 bytes) differ in
   nothing but the place of `mov rcx, <game>` beside the removed `xor edx, edx` of 0x1403EFEE0 (argument 1, in the table). The same is all that is left in 0x1403F8020 (744), 0x1403F1DF0 (0x1403EFEE0) and
   0x1403FB380 (0x1404156A0), and in 0x1403FFD20 (390, `mov rdx, rbx` one instruction later). The sources are each function's queue/attempted/<VA>/best.cpp.
-- 2026-12-24 08:50, 2r-l34k, `argument`: argument 0 (rcx, the table) of four rehash functions of global hash maps: 0x140D647B0, 0x140C03910, 0x1406D6530, 0x1406D6720. Each body writes rcx at +0x6, its second or third
+- 2026-12-24 08:50, 2r-l34k, `argument`: argument 0 (rcx, the table) of six rehash functions of global hash maps: 0x140D647B0, 0x140C03910, 0x1406D6530, 0x1406D6720, 0x1406D6910, 0x1406D8ED0. Each body writes rcx at +0x6, its second or third
   instruction, before any read on every path (it works on the global itself), and each has two direct calls, both in the map's initializer, which leave rcx (a hash or a shifted count is still in it). For
-  0x140056010, 0x140046900, 0x140039EB0 and 0x140039C40 (2,225 bytes, all EQUAL with nullptr; sources in queue/attempted).
+  0x140056010, 0x140046900, 0x140039EB0, 0x140039C40, 0x140039840 and 0x14003A360 (7,698 bytes, all EQUAL with nullptr; sources in queue/attempted).
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
