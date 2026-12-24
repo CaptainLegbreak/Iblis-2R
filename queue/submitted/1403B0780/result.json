@@ -1,0 +1,74 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B0780",
+ "target": "sub_00000001403B0780",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_SetState_Inline, QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTRECORD_ClearQuestState, QUESTS_SetGlobalState, QUESTS_GetQuestData, UNITS_GetUnitId, QUESTS_AddPlayerGUID, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x00000001403B0780"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2bc",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2e2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x308",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x32e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9048368ebab02fe7b94603d53244a21af0db57d19ee7ff86a118d3df6c11b49b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:41:37",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403B0780: ours is 773 bytes, the original is 816 with 4 LTCG dropped-argument setup(s) removed: sub_00000001403B0780: ours is 745 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403B0780: ours is 773 bytes, the original is 816 with 4 LTCG dropped-argument setup(s) removed: sub_00000001403B0780: ours is 745 bytes, the origina"
+  }
+ ]
+}

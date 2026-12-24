@@ -70,7 +70,7 @@ struct D2QuestDataStrc
     char p012[0x2];
     unsigned char fState;                   // 0x014
     char p015[0x3];
-    int nTargetQuest;                             // 0x018
+    int nQuestFilter;                             // 0x018
     unsigned char nStatusFlags;             // 0x01C
     char p01D[0x1CB];
     D2QuestGUIDStrc players;           // 0x1E8
@@ -86,7 +86,27 @@ using UnitCallback = int (*)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the same objects under the type names this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;             // 0x08
+    char unk0x10[0x4];
+    unsigned char nState;                   // 0x14
+};
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void sub_000000014031C510(D2QuestDataStrc* pQuestData, int nState, void* pArg, UnitCallback pfnCallback, char nIterate);   // 0x000000014031C510
 // iblis: differs the same objects under the type names this unit uses
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pArg, UnitCallback pfnCallback);   // 0x000000014032D5F0
@@ -194,6 +214,7 @@ inline D2Act2Quest1Strc* GetDataEx(D2QuestDataStrc* pQuestData)
 // 0x00000001403B0780
 void sub_00000001403B0780(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg)
 {
+    D2Act2Quest1Strc* pQuestDataEx = GetDataEx(pQuestData);
     const unsigned short nNPCNo = pQuestArg->nNPCNo;
     const unsigned short nMessageIndex = pQuestArg->nMessageIndex;
     D2BitBufferStrc* pQuestFlags = sub_00000001402C4E80(pQuestArg->pGame, pQuestArg->pPlayer);
@@ -201,8 +222,8 @@ void sub_00000001403B0780(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         return;
     if (nMessageIndex == 304)
     {
-        GetDataEx(pQuestData)->bAtmaActivated = true;
-        QUESTS_StateDebug(pQuestData, 2);
+        pQuestDataEx->bAtmaActivated = true;
+        QUESTS_SetState_Inline(pQuestData, 2);
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<UnitCallback>(sub_00000001403B06D0));
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
     }
@@ -217,7 +238,7 @@ void sub_00000001403B0780(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
                 pQuestData->nStatusFlags = 0;
                 sub_000000014031C510(pQuestData, 13, nullptr, reinterpret_cast<UnitCallback>(sub_00000001403B0540), 1);
                 pQuestData->pfCallback[2] = nullptr;
-                QUESTS_StateDebug(pQuestData, 5);
+                QUESTS_SetState_Inline(pQuestData, 5);
                 pQuestData->pfSeqFilter(pQuestData);
             }
             if (!pQuestData->bNotIntro)
@@ -225,7 +246,7 @@ void sub_00000001403B0780(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         }
         else if (GetDataEx(pQuestData)->bRewardPending)
         {
-            D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, pQuestData->nTargetQuest);
+            D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pQuestData->pGame, pQuestData->nQuestFilter);
             if (pQuest)
                 pQuest->pfSeqFilter(pQuest);
         }
