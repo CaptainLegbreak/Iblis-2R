@@ -161,9 +161,11 @@ struct Loader_1408DDD20
 };
 
 // Loads which effect belongs to each kind of footprint.
+template <typename T_> struct Hold_1408DDD20 { T_ p; };
 // 0x00000001408DDD20
-bool sub_00000001408DDD20(Loader_1408DDD20* pLoader)
+bool sub_00000001408DDD20(Hold_1408DDD20<Loader_1408DDD20*> p_pLoader)
 {
+    Loader_1408DDD20* pLoader = p_pLoader.p;
     JsonDocument tDocument;
     void* const p10 = pLoader->pSource->p10;
     void* const p08 = pLoader->pSource->p08;

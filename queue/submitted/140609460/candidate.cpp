@@ -113,8 +113,9 @@ struct Loader_140609460
 
 // Loads which effects an attack shows: for an attempt, a hit and a miss, with and without blood, and on which bones.
 // 0x0000000140609460
-void sub_0000000140609460(void** ppPath, Loader_140609460* pLoader)
+void sub_0000000140609460(void** p_ppPath, Loader_140609460* pLoader)
 {
+    void** ppPath = p_ppPath;
     JsonDocument tDocument;
     void* const pPath = *ppPath;
     void* const p10 = pLoader->pSource->p10;
