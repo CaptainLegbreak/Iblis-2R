@@ -1,0 +1,153 @@
+struct D2UnitStrc
+{
+    int dwUnitType;                             // 0x00
+    int dwClassId;                              // 0x04
+    int dwUnitId;                               // 0x08
+    int mode;                             // 0x0C
+    char unk0x10[0xE8 - 0x10];
+    int nOwnerType;                            // 0xE8
+    int nOwnerId;                            // 0xEC
+    char unk0xF0[0x124 - 0xF0];
+    unsigned int dwFlagEx;                       // 0x124
+    unsigned int secondaryFlags;                      // 0x128
+    char unk0x12C[0x1BD - 0x12C];
+    unsigned char nVersion;                     // 0x1BD
+};
+struct D2DrlgLevelStrc
+{
+    char unk0x00[0x1F8];
+    int nLevelId;                               // 0x1F8
+};
+struct D2DrlgRoomStrc
+{
+    char unk0x00[0x90];
+    D2DrlgLevelStrc* pLevel;                    // 0x90
+};
+struct D2ActiveRoomStrc
+{
+    char unk0x00[0x18];
+    D2DrlgRoomStrc* data;                  // 0x18
+};
+struct Linked_14006CB50
+{
+    char unk0x00[4];
+    unsigned char b4;                           // 0x04
+};
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+Linked_14006CB50* sub_000000014006CB50(unsigned char nVersion, int nIndex);   // 0x000000014006CB50
+int sub_00000001400E9D80(int nUnitId, int nOtherId);   // 0x00000001400E9D80
+int sub_0000000140116700(int nUnitId);   // 0x0000000140116700
+int sub_0000000140132FE0(int nOwner, int nOther, int nFlag);   // 0x0000000140132FE0
+int sub_0000000140256520(D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x0000000140256520
+int sub_0000000140076FB0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nValue);   // 0x0000000140076FB0
+
+// DUNGEON_IsRoomInTown (Dungeon.cpp)
+inline bool DUNGEON_IsRoomInTown(D2ActiveRoomStrc* pRoom)
+{
+    if (!pRoom)
+        return false;
+    switch (pRoom->data->pLevel->nLevelId)
+    {
+    case 1:
+    case 40:
+    case 75:
+    case 103:
+    case 109:
+        return true;
+    }
+    return false;
+}
+
+inline int CUNIT_IsDeadOrDying(D2UnitStrc* pUnit)
+{
+    if (pUnit->dwFlagEx & 0x10000)
+        return 1;
+    return pUnit->mode == 0 || pUnit->mode == 0x11;
+}
+
+// MONSTERREGION_CheckMonStats2Flag
+inline int CheckMonStats2Flag(unsigned char nVersion, int nClassId, int nFlag)
+{
+    Linked_14006CB50* pRecord = sub_000000014006CB50(nVersion, nClassId);
+    if (!pRecord)
+        return 0;
+    return pRecord->b4 & (1 << nFlag);
+}
+
+// Whether a unit may attack another (CUNIT_IsHostileTo, 0x00465C60 in 1.14d).
+// 0x0000000140076D10
+int sub_0000000140076D10(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nValue)
+{
+    int nUnitType;
+    unsigned int nUnitId;
+    if (!pUnit)
+    {
+        nUnitType = 6;
+        nUnitId = 0xFFFFFFFF;
+    }
+    else
+    {
+        nUnitType = pUnit->dwUnitType;
+        nUnitId = pUnit->dwUnitId;
+    }
+    int nOtherType = !pTarget ? 6 : pTarget->dwUnitType;
+    unsigned int nOtherId = !pTarget ? -1 : pTarget->dwUnitId;
+    const unsigned char nVersion = !pUnit ? 0 : pUnit->nVersion;
+
+    if (DUNGEON_IsRoomInTown(UNITS_GetRoom(pUnit)))
+    {
+        if (pTarget && pTarget->dwUnitType == 0 && CUNIT_IsDeadOrDying(pTarget) && !sub_00000001400E9D80(nUnitId, pTarget->dwUnitId))
+            return 0;
+        if (pUnit && pUnit->dwUnitType == 0 && pTarget && pTarget->dwUnitType == 1
+            && sub_0000000140116700(pTarget->dwUnitId) != 0xFFFFFFFF && !sub_0000000140076FB0(pUnit, pTarget, nValue))
+            return 0;
+        return 1;
+    }
+
+    if (nUnitType == 1)
+    {
+        const int nOwnerId = sub_0000000140116700(nUnitId);
+        if (nOwnerId != 0xFFFFFFFF)
+        {
+            nUnitType = 0;
+            nUnitId = nOwnerId;
+        }
+        if (pUnit && (pUnit->secondaryFlags & 0x400) && !pTarget->nOwnerType)
+        {
+            nUnitType = 0;
+            nUnitId = pUnit->nOwnerId;
+        }
+    }
+    if (nOtherType == 1)
+    {
+        const int nOwnerId = sub_0000000140116700(nOtherId);
+        if (nOwnerId != 0xFFFFFFFF)
+        {
+            nOtherType = 0;
+            nOtherId = nOwnerId;
+        }
+        if (pTarget && (pTarget->secondaryFlags & 0x400) && !pTarget->nOwnerType)
+        {
+            nOtherId = pTarget->nOwnerId;
+            nOtherType = 0;
+        }
+    }
+    if (nUnitType == nOtherType && nUnitId == nOtherId)
+        return 0;
+    if (nUnitType == 0 && nOtherType == 0)
+    {
+        if (pTarget && pTarget->dwUnitType == 0 && CUNIT_IsDeadOrDying(pTarget) && sub_00000001400E9D80(nUnitId, pTarget->dwUnitId))
+            return 1;
+        return sub_0000000140132FE0(nUnitId, nOtherId, 8);
+    }
+    if (nOtherType == 1)
+    {
+        if (CheckMonStats2Flag(nVersion, !pTarget ? 0xFFFFFFFF : pTarget->dwClassId, 4))
+            return 1;
+        if (CheckMonStats2Flag(nVersion, !pTarget ? 0xFFFFFFFF : pTarget->dwClassId, 5))
+            return 0;
+    }
+    if (nUnitType == 0 && (nOtherType == 4 || nOtherType == 2))
+        return 1;
+    return sub_0000000140256520(pUnit, pTarget) == 0;
+}
