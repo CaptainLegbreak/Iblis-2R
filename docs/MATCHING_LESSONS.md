@@ -5525,6 +5525,23 @@ Solved with these: 0x140ABCB40, 0x140ABD5F0, 0x140ABCA20, 0x140ABF320; 0x140AB39
 - Open, and what is known: 0x140550FA0 (the compiler goes over to an rbp frame from the 139th use of the frame on), 0x14079EA00 (a third argument handed on into a dropped argument of 0x14079B3C0), 0x14054C350 (rsi and rdi
   swapped; right as soon as the load factor is not worked out, or with four more uses of the node), 0x14075C200 (all bytes equal, the unwind entries aren't), 0x1404BB670 (registers of two inlined removals).
 
+### More from the same lane (2r-l32k, 2026-12-24, second part)
+
+- **A call that keeps values in registers across it needs the callee's body in the unit** (verified source, `noinline`): the linker knew what the callee
+  changes. A table that is rebuilt on the stack stayed in registers only with the bodies of its insert and its clear there, and the two allocation hooks
+  declared `static` (0x14078C340; also what is left right in 0x14078A630).
+- **`~Ref()` that reads the pointer again after the count drops** (`mov rbx, [rsp+20h]` behind the `xadd`): `if (p && p->Drop()) { T* q = p; q->Destroy(0); Free(q); }`,
+  with the count's decrement in its own function. It also stops the compiler from jumping past the null test of a reference it knows is empty
+  (0x140EFF640 and its four look-alikes, open: one saved register left, `this + 30h` has to be worked out at the call).
+- **`ref--` on a `std::atomic<int>` view of the count, compared with 1**, gives PopcornFX's registers; `_InterlockedExchangeAdd(.., -1) == 1` and `--x == 0` don't
+  (0x140F38620). Its assignment from a reference compares the two held pointers, the one from a raw pointer the argument.
+- **A loop with a reference to each item that isn't tested for null at the end**: `if (p) p->AddRef(); ... p->Release();` written out, not a reference class (0x14078DE90).
+- **Two buffers freed first to last inside a destructor that goes last to first**: a pair struct with a destructor of its own (0x14105CF00).
+- **Value-initialised object whose memset hides one of the later zero stores**: only the first zero store after the memset is dropped, so give the constructor all of
+  its zeroes, the ones the original doesn't show too (`nSize = 0; ... aText[0] = 0;`).
+- **`i == invalid ? count : i` as a `cmov` after a search loop**: hand the search's result by value to a `static` maker function; a local gets the jump threaded.
+- **A register choice a permuter finds with a one-member struct** often holds for the parameter alone: the pointer passed by value in a struct (0x140CC6280).
+
 ### Unit fields read through the null-checked getter (2r-l36k, 2026-12-24)
 
 - **`cmp ecx, [mem]` where ours has `cmp [mem], ecx`, or a unit's id loaded earlier than ours** (the unit pointer is known
