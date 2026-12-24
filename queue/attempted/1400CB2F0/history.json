@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:20:00Z",
+  "released": "2026-12-24 01:23:05Z",
+  "reason": "Complete UnitMode/Object source wrapper485raw478normalized versus483; actualchar callback interface and primarywritabletable correctedinert; equiv refuses2/3 instructions. Source-fixedObject19 discovery validated; all protected/sender APIs opaque, no EQUAL.",
+  "compiles": 3,
+  "distance": 1002,
+  "last_problem": "sub_00000001400CB2F0: ours is 485 bytes, the original is 483",
+  "best": true
+ }
+]
