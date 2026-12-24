@@ -52,6 +52,7 @@ How it works:
   compiler keeps that store and load without a volatile local, so the original had one. Two are recorded with it (0x140192DD0, 0x1401926F0, from before the ruling); 26 are open, 0x1400F3660 among them, byte-equal and waiting
   (docs/handoff/verifier/waiting/1400F3660.cpp). The rule on hand-written volatiles has no exception for it yet, so please don't submit one until the owner has said yes.
 - 05:23, 2r-cx7a, `argument`: `0x00000001408E7B20` argument 0 (rcx), for build/ltcg_dropped_args.json. Its one call site (0x1408DDD20 at +0x1FA) does not set rcx after the last call before it, and the verified body never reads it. With the entry 0x1408DDD20 (595 bytes) is byte-equal: `docs/handoff/cx7a-waiting/1408DDD20.cpp`; it passes nullptr.
+- 05:27, 2r-cx7a, `argument`: `0x000000014060B240` argument 4 ([rsp+20h]), the empty callable of a transform, for build/ltcg_dropped_args.json. None of its three call sites (0x1406058B0, 0x140609460, 0x14060C750) stores in that slot; the frame of 0x140609460 still has room for it. With the entry 0x140609460 (663 bytes) is byte-equal: `docs/handoff/cx7a-waiting/140609460.cpp` (it writes 0 there).
 
 ## Answered
 - Dec 24, 05:40, `argument`, all pass (2r-c104), in the table: 0x14013DAA0:1 and 0x14045ED80:1,3 (2r-l34k), 0x140205770:4 (2r-l32k), 0x140526F40:3 (2r-l40k), 0x14131F0A0:2 (2r-cx7a). Pass 0 or nullptr with a line that the
