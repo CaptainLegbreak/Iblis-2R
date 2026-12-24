@@ -1,8 +1,6 @@
 // iblis: std:c++17
 // Creates a service and keeps it: makes a shared holder, moves the new service into it and queues a record that refers to the holder.
 // Returns the service.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" long _InterlockedExchangeAdd(long volatile* pAddend, long nValue);
 extern "C" long _InterlockedCompareExchange(long volatile* pDest, long nExchange, long nComparand);
 #pragma intrinsic(_InterlockedExchangeAdd, _InterlockedCompareExchange)
@@ -272,11 +270,24 @@ struct Registry_141311580
     Service_141311580* sub_0000000141311580(Arg_141311580* p0, Arg_141311580* p1, Arg_141311580* p2, const int& nValue, Arg_141311580* const& pLast);
 };
 
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x0000000141311580
 Service_141311580* Registry_141311580::sub_0000000141311580(Arg_141311580* p0, Arg_141311580* p1, Arg_141311580* p2, const int& nValue, Arg_141311580* const& pLast)
 {
+    ParamHold<Arg_141311580*> t_p0(p0);
+    ParamHold<Arg_141311580*> t_p1(p1);
+    ParamHold<Arg_141311580*> t_p2(p2);
     SharedRef<Holder_141311580> tHolder = MakeShared<Holder_141311580>();
-    tHolder.pObject->tService = MakeShared<Service_141311580>(p0, p1, p2, nValue, pLast);
+    tHolder.pObject->tService = MakeShared<Service_141311580>(t_p0.v, t_p1.v, t_p2.v, nValue, pLast);
     tList.EmplaceBack(reinterpret_cast<const Entry_141313EB0&>(static_cast<const Owner_141313C50&>(Owner_141313C50(tHolder))));
     return tHolder.pObject->tService.pObject;
 }

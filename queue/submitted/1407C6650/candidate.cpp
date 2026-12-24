@@ -90,6 +90,7 @@ int sub_00000001407B7C10(SaveSystem_1407B7C10* pSave, int nMode);   // 0x0000000
 void sub_00000001407CA5E0(SaveMount_1407C9F30*, Status_1407C5D70*, const char*);   // 0x00000001407CA5E0
 void sub_00000001407CA390(Status_1407C5D70* pStatus);   // 0x00000001407CA390
 int sub_00000001407C5380(SaveFile_1407C6650* pFile, SaveMount_1407C9F30* pMount);   // 0x00000001407C5380
+// iblis: differs the same object, seen through the types this unit names
 extern void* g_0000000141E29F38;   // 0x0000000141E29F38
 struct Operation_1407C5D70
 {
@@ -109,7 +110,7 @@ struct Job_1407C6650 : Status_1407C5D70
     SaveFile_1407C6650* pFile;                     // 0x08
     OptionalFile_1407C6650 tFile;                  // 0x10
     int nKind;                              // 0x30
-    __forceinline Job_1407C6650(int nCode, int nWhat) : pFile(nullptr), nKind(nWhat) { code = nCode; }
+    __forceinline Job_1407C6650(int nCode, int nWhat) : pFile(nullptr) { code = nCode; nKind = nWhat; }
 };
 
 // Mounts the save and loads the one file.
@@ -140,11 +141,22 @@ struct LoadTask_1407C6650
 };
 
 // The body of a load task: waits its turn, then loads the task's file while the mount is locked.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001407C6650
 bool sub_00000001407C6650(LoadTask_1407C6650* pTask)
 {
-    SaveFile_1407C6650* const pSave = pTask->pFile;
-    File_1407C6650 tOwn = pTask->tFile;
+    ParamHold<LoadTask_1407C6650*> t_pTask(pTask);
+    SaveFile_1407C6650* const pSave = t_pTask.v->pFile;
+    File_1407C6650 tOwn = t_pTask.v->tFile;
     WaitForSingleObject(g_0000000141E29F38, 0xFFFFFFFF);
     Job_1407C6650 tJob(0, 2);
     OptionalFile_1407C6650(tOwn).sub_00000001400967B0(tJob.tFile);
