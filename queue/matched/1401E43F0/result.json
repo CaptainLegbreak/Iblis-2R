@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E43F0",
+ "target": "sub_00000001401E43F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName_1401E43F0, Event_1401E43F0::Event_1401E43F0, Event_1401E43F0::~Event_1401E43F0, IsFeatureEnabled, SetPanel_1401E43F0, Map_1400932B0::Hash, Map_1400932B0::Find, CLIENT_GetInputMode, Handle_1401E43F0"
+ ],
+ "functions_verified": [
+  "0x00000001400932B0",
+  "0x00000001401E43F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "24cb643a5a43db314f1d4724bbfea698601e31f778470aed16f5fd7742275ad8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:46:31",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001401E43F0: ours is 1171 bytes, the original is 1005 helper sub_00000001400932B0: 1 byte(s) differ, first at +0x80: ours 20 0f b6 01 c3 32 c0 c3 / ori",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001401E43F0: ours is 1171 bytes, the original is 1005 helper sub_00000001400932B0: 1 byte(s) differ, first at +0x80: ours 20 0f b6 01 c3 32 c0 c3 / ori"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:51:01"
+}

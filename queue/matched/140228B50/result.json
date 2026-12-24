@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140228B50",
+ "target": "sub_0000000140228B50",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140228B50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "190f65c0304bcd0670eca825aa90512e3cf40ce2d601c8e634a41c280e7c5452",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:46:54",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "Codex",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140228B50: ours is 159 bytes, the original is 185",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140228B50: ours is 159 bytes, the original is 185"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:51:01"
+}
