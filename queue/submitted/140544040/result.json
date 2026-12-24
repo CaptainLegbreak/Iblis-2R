@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140544040",
+ "target": "traverse",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_140544040::Release, Handle_14089E520::Handle_14089E520, Handle_14089E520::operator=, Handle_14089E520::~Handle_14089E520, Visit_140544040::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@UWithout_140544040@@@2@UFirst_140544040@@USecond_140544040@@UThird_140544040@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_storage::begin, USecond_140544040::?$vector::operator[], get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UFirst_140544040::?$vector::operator[], get_as_tuple, forward_as_tuple, get, forward_as_tuple, get, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UThird_140544040::?$vector::operator[], get_as_tuple, forward_as_tuple, USecond_140544040::?$storage_iterator::?$storage_iterator, USecond_140544040::?$storage_iterator::operator++, USecond_140544040::?$storage_iterator::operator->, USecond_140544040::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, get, make_tuple, dispatch_get, dispatch_get, dispatch_get, tuple_cat, apply, forward, forward, _Apply_impl, get, get, get, get, invoke, as_const, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUFirst_140544040, forward, ?0AEAUSecond_140544040, forward, ?0AEAUThird_140544040, forward, forward, forward, forward, ?0W4entity, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0U_Exact_args_t, get, get, get, ?0U_Exact_args_t, ?0V?$tuple, forward, get, get, get, get, get, ?0W4entity, ?BW4entity, ?0U_Exact_args_t, ?0AEAUFirst_140544040, ?0AEAUSecond_140544040, ?0AEAUThird_140544040, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0AEBW4entity, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0U_Exact_args_t, ?0V?$tuple, ?0W4entity, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x0000000140544040"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1d4",
+   "callee": "0x000000014059F2F0",
+   "name": "sub_000000014059F2F0",
+   "argument": 4,
+   "removed": "mov r9d, 0x2b7e1516",
+   "bytes": "41b916157e2b"
+  },
+  {
+   "at": "+0x1da",
+   "callee": "0x000000014059F2F0",
+   "name": "sub_000000014059F2F0",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x000000014059F2F0",
+   "name": "sub_000000014059F2F0",
+   "argument": 4,
+   "zeros": 1,
+   "number": 729683222
+  }
+ ],
+ "imports": {},
+ "source_sha256": "3e166ae9248c6fdbbe4ee340c07475141b7d4330bf4bc49dbbc74641c89eaf4f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:33:05",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:51:14Z",
+   "released": "2026-12-24 08:51:25Z",
+   "reason": "Byte-equal (EnTT traverse, three components and one excluded) once 0x14059F2F0 arguments 3 and 4 are in build/ltcg_dropped_args.json; asked in docs/handoff/verifier-requests.md. Submit as is then.",
+   "compiles": 9,
+   "distance": 0,
+   "last_problem": "traverse: ours is 613 bytes, the original is 602",
+   "best": true
+  }
+ ]
+}
