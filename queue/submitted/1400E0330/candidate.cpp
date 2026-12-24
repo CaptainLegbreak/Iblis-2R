@@ -11,8 +11,8 @@ struct D2SkillsTxt
 struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
-    char _unk0x08[0x44 - 0x08];
-    int nOwnerGUID;                         // 0x44
+    char _unk0x08[0x4C - 0x8];
+    int nOwnerGUID;                         // 0x4C
 };
 
 struct D2SkillListStrc
@@ -30,8 +30,8 @@ struct D2StatListStrc
     unsigned int dwFlags;                   // 0x1C
     char _unk0x20[0x78 - 0x20];
     D2StatListStrc* pParent;                // 0x78
-    char _unk0x80[0xE0 - 0x80];
-    D2UnitStrc* pOwner;                     // 0xE0
+    char _unk0x80[0xA0 - 0x80];
+    D2UnitStrc* pOwner;                     // 0xA0
 };
 
 struct D2ItemExtraDataStrc
@@ -49,7 +49,7 @@ struct D2ItemDataStrc
 struct D2UnitStrc
 {
     int dwUnitType;                         // 0x00
-    char _unk0x04[0x08 - 0x04];
+    char _unk0x04[0x8 - 0x4];
     int dwUnitId;                           // 0x08
     unsigned int mode;                      // 0x0C
     D2ItemDataStrc* pItemData;              // 0x10
@@ -66,15 +66,26 @@ struct D2UnitStrc
 struct D2InventoryStrc
 {
     unsigned int dwSignature;               // 0x00
-    char _unk0x04[0x10 - 0x04];
+    char _unk0x04[0x10 - 0x4];
     D2UnitStrc* pFirstItem;                 // 0x10
 };
 
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 
 D2UnitStrc* sub_000000014006B290(int nUnitId);   // 0x000000014006B290
-D2UnitStrc* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-void sub_00000001400A7280(D2UnitStrc* pUnit);   // 0x00000001400A7280
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+D2UnitStrc* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline D2UnitStrc* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+void ITEM_RefreshEquippedItems(D2UnitStrc* pUnit);   // 0x00000001400A7280
 D2InventoryStrc* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 // iblis: differs the same object, seen through the types this unit names
 void sub_000000014020D2B0(unsigned char nVersion, D2StatListStrc* pStatList);   // 0x000000014020D2B0
@@ -84,11 +95,11 @@ void sub_0000000140249320(D2UnitStrc* pUnit, int nId, int nValue);   // 0x000000
 // iblis: differs the same object, seen through the types this unit names
 void sub_00000001402493E0(D2UnitStrc* pUnit, int nId, int nValue);   // 0x00000001402493E0
 // iblis: differs the same object, seen through the types this unit names
-int sub_000000014006C1A0(D2UnitStrc* pUnit, int nUnused);   // 0x000000014006C1A0
+int STATLIST_DeactivateTemporaryStates(D2UnitStrc* pUnit, int nUnused);   // 0x000000014006C1A0
 void sub_00000001400CB3B0(D2UnitStrc* pUnit);   // 0x00000001400CB3B0
 // iblis: differs the mode argument is never passed here
 void sub_00000001400B6300(D2UnitStrc* pUnit, int nValue);   // 0x00000001400B6300
-void sub_000000014011DF10(D2UnitStrc* pUnit, int nValue, int nExtra);   // 0x000000014011DF10
+void UNITSND_UpdateUnitSound(D2UnitStrc* pUnit, int nValue, int nExtra);   // 0x000000014011DF10
 void sub_000000014006C770(D2UnitStrc* pUnit);   // 0x000000014006C770
 
 inline D2UnitStrc* CUNIT_GetPlayerUnit()
@@ -100,9 +111,9 @@ inline void SCMD_RefreshUnitItems(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return;
-    D2UnitStrc* pClientUnit = sub_0000000140067470(pUnit->dwUnitId, (unsigned char)pUnit->dwUnitType);
+    D2UnitStrc* pClientUnit = CLIENT_FindUnit(pUnit->dwUnitId, (unsigned char)pUnit->dwUnitType);
     if (pClientUnit)
-        sub_00000001400A7280(pClientUnit);
+        ITEM_RefreshEquippedItems(pClientUnit);
 }
 
 inline int SKILLS_GetSkillIdFromSkill(D2SkillStrc* pSkill)
@@ -221,11 +232,11 @@ inline void AUTOMAP_RefreshItemStats(D2UnitStrc* pUnit)
 inline void UNITMODE_SetUnitMode(D2UnitStrc* pUnit, int nMode)
 {
     pUnit->dwFlagEx &= ~0x40u;
-    if (sub_000000014006C1A0(pUnit, nMode))
+    if (STATLIST_DeactivateTemporaryStates(pUnit, nMode))
     {
         sub_00000001400CB3B0(pUnit);
         sub_00000001400B6300(pUnit, nMode);
-        sub_000000014011DF10(pUnit, nMode, 0);
+        UNITSND_UpdateUnitSound(pUnit, nMode, 0);
     }
 }
 
@@ -253,7 +264,7 @@ void SCMD_HandleStatChange(D2UnitStrc* pUnit, int nStat, int nValue)
 
     case 0:
     case 2:
-        sub_00000001400A7280(pUnit);
+        ITEM_RefreshEquippedItems(pUnit);
         break;
     }
 }

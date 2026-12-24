@@ -3,7 +3,6 @@ struct Unit_1400B2E80;
 struct Path_1400B2E80
 {
     char pad00[0x10];
-    unsigned short nTargetX;                // 0x10
     unsigned short nTargetY;                // 0x12
     char pad14[0x48 - 0x14];
     unsigned int dwFlags;                   // 0x48
@@ -27,7 +26,18 @@ struct Unit_1400B2E80
 };
 int sub_0000000140224420(Path_1400B2E80* pPath, Unit_1400B2E80* pUnit, int a3, int a4);   // 0x0000000140224420
 // iblis: differs the path and unit of this unit
-Unit_1400B2E80* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit_1400B2E80* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit_1400B2E80* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 // iblis: differs the unit lookup as this unit's path sees its target
 
 // Points the unit's path at a target unit (found by id and type): a type-17 path becomes a straight one first; then
@@ -38,7 +48,7 @@ int sub_00000001400B35C0(Unit_1400B2E80* pUnit, int nTargetType, int nTargetId)
     D2_ASSERT(pUnit);
     D2_ASSERT(pUnit->dwType != 5);
     Path_1400B2E80* pPath = pUnit->pPath;
-    Unit_1400B2E80* pTarget = sub_0000000140067470(nTargetId, nTargetType);
+    Unit_1400B2E80* pTarget = CLIENT_FindUnit(nTargetId, nTargetType);
     pPath->pTarget = pTarget;
     if (pTarget)
     {

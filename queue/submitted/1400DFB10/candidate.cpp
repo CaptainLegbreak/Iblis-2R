@@ -12,8 +12,8 @@ struct Unit_1400DFB10
 
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1268];
-    int nRecords_1268;                      // 0x1268
+    char unk0x0000[0x1230];
+    int nRecords_1268;                      // 0x1230
 };
 
 struct D2DataTablesSlotStrc
@@ -24,8 +24,19 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-void sub_000000014006CFA0(Unit* pUnit, int nIndex);   // 0x000000014006CFA0
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+void CUNIT_SetOverlayWithSound(Unit* pUnit, int nIndex);   // 0x000000014006CFA0
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(uint8_t nVersion)
 {
@@ -49,10 +60,10 @@ struct Unk1400DFB10Packet
 void sub_00000001400DFB10(const Unk1400DFB10Packet* pPacket)
 {
     unsigned short nIndex = pPacket->nIndex;
-    Unit* pUnit = sub_0000000140067470(pPacket->dwUnitId, pPacket->nUnitType);
+    Unit* pUnit = CLIENT_FindUnit(pPacket->dwUnitId, pPacket->nUnitType);
     if (!pUnit)
         return;
     D2DataTablesStrc* pTables = DATATBLS_GetDataTables(((Unit_1400DFB10*)pUnit)->nVersion);
     if (nIndex < pTables->nRecords_1268)
-        sub_000000014006CFA0(pUnit, nIndex);
+        CUNIT_SetOverlayWithSound(pUnit, nIndex);
 }

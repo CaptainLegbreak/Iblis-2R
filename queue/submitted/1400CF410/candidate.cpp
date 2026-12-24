@@ -31,9 +31,20 @@ struct D2TxtRecord_0000000140254330
 };
 D2TxtRecord_0000000140254330* sub_0000000140254330(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140254330
 void* sub_0000000140239E80(D2UnitStrc* pUnit);   // 0x0000000140239E80
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
-void sub_00000001400CE680(D2UnitStrc* pUnit, Event_1400CF410* pEvent);   // 0x00000001400CE680
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void OBJECT_SetObjectMode(D2UnitStrc* pUnit, Event_1400CF410* pEvent);   // 0x00000001400CE680
 void sub_00000001400CF390(void* pContext);   // 0x00000001400CF390
 
 typedef void (*Handler_1400CF390)(void* pContext, unsigned char* pType);
@@ -58,7 +69,7 @@ void sub_00000001400CF410(int nEvent, D2UnitStrc* pUnit, Event_1400CF410* pEvent
     switch (nEvent)
     {
     case 3:
-        sub_00000001400CE680(pUnit, pEvent);
+        OBJECT_SetObjectMode(pUnit, pEvent);
         if (HasFlag(pUnit))
             sub_00000001400CF390(pUnit);
         break;
@@ -73,7 +84,7 @@ void sub_00000001400CF410(int nEvent, D2UnitStrc* pUnit, Event_1400CF410* pEvent
         }
         else
             nType = sub_0000000140254330(pUnit->nVersion, pUnit->dwClassId)->nOperateFn;
-        Unit* pTarget = sub_0000000140067470(pEvent->nUnitId, 0);
+        Unit* pTarget = CLIENT_FindUnit(pEvent->nUnitId, 0);
         if (!pTarget)
             break;
         if (nType > 0 && nType < 0x17)
@@ -87,7 +98,7 @@ void sub_00000001400CF410(int nEvent, D2UnitStrc* pUnit, Event_1400CF410* pEvent
         D2_ASSERT(*pCurrent < 0x17);
         int nSoundId = g_0000000141569910[*pCurrent].nSoundId;
         if (nSoundId)
-            sub_00000001400F0180(nSoundId, pTarget, nullptr, nullptr, false);
+            SOUNDINST_PlaySound(nSoundId, pTarget, nullptr, nullptr, false);
         break;
     }
     default:
