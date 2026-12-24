@@ -46,6 +46,7 @@ How it works:
 - 2026-12-24 03:50, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both (3ad2f7a58d) and lane26-stack-reach (258412ecfa), merged together on main without a conflict. I read both and found nothing
   against them; all twelve tests of the passes they touch pass, 120 random recorded functions that use the dropped arguments or home slots keep their bytes, and the sources they free are equal or INCONSISTENT (names
   only). Those names can be put right now. cx7a-homeslot-r11 isn't needed: 0x1413102F0 is equal with lane24-both.
+- 2026-12-24 03:11, 2r-l32k, `argument`: 0x140205770:4 (its first stack argument). The callee stores r14 = 4 into that slot ([rsp+80h] after its prologue, 0x1402057A0) before any read, so the incoming value is never used; 0x14020BDD0 calls it without storing that argument and is equal apart from our `mov dword ptr [rsp+20h], ebx` (best source in queue/attempted/14020BDD0).
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
