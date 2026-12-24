@@ -8,8 +8,8 @@ struct Info_14046CAD0
 
 struct MonsterData_14046CAD0
 {
-    char unk0x00[0x40];
-    Info_14046CAD0* pInfo;          // 0x40
+    char unk0x00[0x38];
+    Info_14046CAD0* pInfo;          // 0x38
 };
 
 struct Unit_14046CAD0

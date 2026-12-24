@@ -1,4 +1,6 @@
-#define IBLIS_NOINLINE __declspec(noinline)
+
+// 0x14046CAD0's body, in the unit because link-time code generation knew what it does with its arguments and registers
+namespace callee_14046CAD0 { namespace {
 struct Info_14046CAD0
 {
     char unk0x00[0x20];
@@ -9,8 +11,8 @@ struct Info_14046CAD0
 
 struct MonsterData_14046CAD0
 {
-    char unk0x00[0x40];
-    Info_14046CAD0* pInfo;          // 0x40
+    char unk0x00[0x38];
+    Info_14046CAD0* pInfo;          // 0x38
 };
 
 struct Unit_14046CAD0
@@ -20,6 +22,7 @@ struct Unit_14046CAD0
     MonsterData_14046CAD0* pMonsterData;   // 0x10
 };
 
+template <class T> inline const T& Min_14046CAD0(const T& a, const T& b) { return b < a ? b : a; }
 
 inline Info_14046CAD0* GetInfo_14046CAD0(Unit_14046CAD0* pUnit)
 {
@@ -32,7 +35,7 @@ inline Info_14046CAD0* GetInfo_14046CAD0(Unit_14046CAD0* pUnit)
 }
 
 // 0x000000014046CAD0
-static IBLIS_NOINLINE void sub_000000014046CAD0(Unit_14046CAD0* pUnit, int nValue, unsigned char nLevel, int nMode)
+__declspec(noinline) void sub_000000014046CAD0(Unit_14046CAD0* pUnit, int nValue, unsigned char nLevel, int nMode)
 {
     Info_14046CAD0* pInfo = GetInfo_14046CAD0(pUnit);
     pInfo->nMode = 0;
@@ -51,17 +54,15 @@ static IBLIS_NOINLINE void sub_000000014046CAD0(Unit_14046CAD0* pUnit, int nValu
             pInfo->nLevel = (unsigned char)(n < 0x4E ? n : 0x4D);
         }
 }
-
-struct Game;
-struct Unit;
+} }
+struct Game;struct Unit;
+__forceinline void call_14046CAD0(Unit* a0, int a1, unsigned char a2, int a3) { callee_14046CAD0::sub_000000014046CAD0((callee_14046CAD0::Unit_14046CAD0*)a0, a1, a2, a3); }
+int sub_00000001403D54A0(Game*,Unit*,int,int,unsigned char,int,unsigned short); // 0x00000001403D54A0
+// iblis: differs the same function, seen through the types this unit names
 void sub_000000014046CB80(Game*,Unit*); // 0x000000014046CB80
-int sub_00000001403D4A30(Game*,Unit*,void*,int,int,int,bool,unsigned short); // 0x00000001403D4A30
-// Verified4B8710 exposed privately to model observed preservedR11; remaining callback signatures inferred from observed arguments.
-// 0x000000014046CE00
-bool sub_000000014046CE00(Game* game,Unit_14046CAD0* unit,void* value,int query,int,unsigned char level,int mode){
- sub_000000014046CAD0(unit,0,level,mode);
- if(sub_00000001403D4A30(game,(Unit*)unit,value,query!=1?2:15,0,0,true,4)){sub_000000014046CB80(game,(Unit*)unit);return true;}
- return false;
+// 0x000000014046CCC0
+bool sub_000000014046CCC0(Game* pGame,Unit* pUnit,int nA,int nB,int nC,unsigned char bD,int nE,unsigned char bF,int nG)
+{
+ call_14046CAD0(pUnit,nE,bF,nG);
+ if(sub_00000001403D54A0(pGame,pUnit,nA,nB,bD,nC,4)){sub_000000014046CB80(pGame,pUnit);return true;}return false;
 }
-
-

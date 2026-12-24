@@ -28,7 +28,7 @@ struct D2PathStrc
     unsigned short nXPos;                   // 0x02
     unsigned short nYOffset;                // 0x04
     unsigned short nYPos;                   // 0x06
-    char unk0x08[0x70 - 0x08];
+    char unk0x08[0x70 - 0x8];
     struct D2UnitStrc* pTargetUnit;         // 0x70
 };
 struct D2SkillListStrc
@@ -71,14 +71,14 @@ struct D2MonStatsTxt
 struct D2AiControlStrc
 {
     int nState;                             // 0x00
-    char unk0x04[0x44 - 0x04];
+    char unk0x04[0x44 - 0x4];
     int dwAiParam[3];                       // 0x44
     struct AiCommand* pCommands;            // 0x50
 };
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
-    char unk0x08[0x10 - 0x08];
+    char unk0x08[0x10 - 0x8];
     D2UnitStrc* pTarget;                    // 0x10
     char unk0x18[0x20 - 0x18];
     int nTargetDistance;                    // 0x20
@@ -94,12 +94,12 @@ struct D2StatListStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStates;                            // 0x2D0
-    char unk0x2D4[0xF98 - 0x2D4];
-    int nMonStatsTxtRecordCount;            // 0xF98
-    char unk0xF9C[0x1500 - 0xF9C];
-    int* pLimit_1500;                       // 0x1500
+    char unk0x000[0x298];
+    int nStates;                            // 0x298
+    char unk0x2D4[0xF60 - 0x29C];
+    int nMonStatsTxtRecordCount;            // 0xF60
+    char unk0xF9C[0x14C8 - 0xF64];
+    int* pLimit_1500;                       // 0x14C8
 };
 struct D2DataTablesSlotStrc
 {
@@ -114,7 +114,7 @@ __forceinline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 }
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 struct Record_140180910
 {

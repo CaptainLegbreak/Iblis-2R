@@ -82,9 +82,8 @@ struct Owner_14057CC30
 {
     char pad000[0x128];
     Thing_1408AAD30* p128;                  // 0x128
-    char pad130[8];
-    void* p138;                             // 0x138
-    void* p140;                             // 0x140
+    void* p138;                             // 0x130
+    void* p140;                             // 0x138
 };
 
 // 0x000000014057CC30
