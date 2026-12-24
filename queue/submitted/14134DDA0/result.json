@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134DDA0",
+ "target": "sub_000000014134DDA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator new, GetAllocator, Callback_14134DDA0::Callback_14134DDA0, Callback_14134DDA0::Callback_14134DDA0, Callback_14134DDA0::~Callback_14134DDA0, Lambda_14134DDA0::~Lambda_14134DDA0, Lambda_14134DDA0::Lambda_14134DDA0, CallableBase_14134DDA0::CallableBase_14134DDA0, Callable_14134DDA0::Callable_14134DDA0, Function_14134DDA0::Function_14134DDA0, Function_14134DDA0::~Function_14134DDA0, RefBase_14134DDA0::RefBase_14134DDA0, ImplBase_14134DDA0::ImplBase_14134DDA0, Impl_14134DDA0::Impl_14134DDA0, Callback2_14134DDA0::Callback2_14134DDA0, Callback2_14134DDA0::~Callback2_14134DDA0, Block_14134DDA0::Block_14134DDA0, Shared_14134DDA0::Shared_14134DDA0"
+ ],
+ "functions_verified": [
+  "0x000000014134DDA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (r14 home +0x20 -> +0x18; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4bf4c35cbe578293d035326a64b817b952c3d62148fa110dbe1f6897331ff0af",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:00:59",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
