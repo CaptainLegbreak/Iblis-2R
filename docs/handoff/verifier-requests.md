@@ -213,3 +213,6 @@ How it works:
   the two constants that every caller passes into it. The recorded definition declares three parameters, so it would need the two unused ones added (its code doesn't change). With them 0x14134ADD0 (594 bytes)
   is equal but for the removed `mov r9d, 80h; mov [rsp+20h], 10h` (source with lane 25), and chat 2r-5fe7 found the same for 0x141346670, 0x140C18220, 0x141346AC0, 0x1413415F0 and 0x140C18C40.
   Question with it: may a caller write the real constants here (0x80, 0x10) and not 0, since the callee's own code shows them?
+- 2026-12-23 (chat 2r-8osc), `argument`: `0x000000014033C780` argument 0 (rcx). Its verified body never reads it (declared `void*` without a name there), and none of its 16 call sites sets rcx after the last
+  call before it. Needed by the trade and stash packets: 0x1403439C0 (byte-equal, `docs/handoff/lane8osc/waiting/1403439C0.cpp`), 0x140343660, 0x140343CE0, 0x140344AB0, 0x140344FE0, 0x1403455A0,
+  0x140346430, 0x1403469B0, 0x14034A270, 0x1403553F0, 0x1403557E0, 0x140356990, 0x1403405F0, 0x1403417A0, 0x140341F50, 0x14034C490. The source passes nullptr.
