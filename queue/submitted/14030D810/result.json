@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014030D810",
+ "target": "Array_14030D810::sub_000000014030D810",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Assign_14030D810, Construct_14030D810"
+ ],
+ "functions_verified": [
+  "0x000000014030D810"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a43c360e8c5f88aa8c1b55d7c6cc9d67a547218cf387c494e4779ab27703fc1f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:59:06",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-21 03:48:08Z",
+   "released": "2026-12-21 03:58:41Z",
+   "reason": "same size, only the first block's registers differ (original keeps the source count in rbx); see NOTES",
+   "compiles": 9,
+   "distance": 1021,
+   "last_problem": "sub_000000014030D810+0x3a: memcpy is marked 0x1415714e0 but the original uses 0x13d115b97",
+   "best": true
+  }
+ ]
+}
