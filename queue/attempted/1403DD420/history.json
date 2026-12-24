@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:55:57Z",
+  "released": "2026-12-24 03:58:45Z",
+  "reason": "logic in; clamp tail duplication, type flag tests and the info block copy differ, see NOTES.md",
+  "compiles": 10,
+  "distance": 1015,
+  "last_problem": "sub_00000001403DD420: ours is 858 bytes, the original is 919",
+  "best": true
+ }
+]
