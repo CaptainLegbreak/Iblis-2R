@@ -1,0 +1,114 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140428DA0",
+ "target": "sub_0000000140428DA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetVersion, StateBits, EnableState, CheckState, GetSkill, GetPath, GetTarget, GetX, GetY, SetTargetPoint, CanLeap, CanWalk"
+ ],
+ "functions_verified": [
+  "0x0000000140428DA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27e",
+   "callee": "0x0000000140427B70",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, r12",
+   "bytes": "498bcc"
+  },
+  {
+   "at": "+0x3b4",
+   "callee": "0x000000014036A180",
+   "name": "",
+   "argument": 2,
+   "removed": "mov rdx, rdi",
+   "bytes": "488bd7"
+  },
+  {
+   "at": "+0x3fa",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x420",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x446",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x46c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x492",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4b8",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4de",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ef3c0dde4a28e081b51e1fb4e795226b663079a9df73e52f7c35332a1ed6e418",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:26:58",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140428DA0: ours is 1276 bytes, the original is 1221 with 9 LTCG dropped-argument setup(s) removed: sub_0000000140428DA0: 2 byte(s) differ, first at +",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140428DA0: ours is 1276 bytes, the original is 1221 with 9 LTCG dropped-argument setup(s) removed: sub_0000000140428DA0: 2 byte(s) differ, first at +"
+  }
+ ]
+}

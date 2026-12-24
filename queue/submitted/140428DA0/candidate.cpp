@@ -17,12 +17,12 @@ struct D2SkillStrc
     int nParam2;                            // 0x28
     int nTargetType;                        // 0x2C
     int nTargetGUID;                          // 0x30
-    char p34[0x4];
-    int nLevel;                             // 0x38
+    char p34[0xC];
+    int nLevel;                             // 0x40
     char p3C[0x8];
-    int nOwnerGuid;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char p48[0x4];
-    int nCharges;                           // 0x4C
+    int nCharges;                           // 0x54
 };
 struct D2SkillHolderStrc
 {
@@ -83,23 +83,24 @@ struct D2UnitStrc
 };
 struct D2GameStrc;
 void sub_000000014032D070(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x000000014032D070
-int sub_000000014024DA30(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int* pX, int* pY);   // 0x000000014024DA30
+int SKILLS_CheckIfCanLeapTo(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int* pX, int* pY);   // 0x000000014024DA30
 int sub_000000014023C940(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014023C940
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 int sub_000000014036A470(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014036A470
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 int PATH_GetUnitCollisionPattern(D2UnitStrc* pUnit);   // 0x0000000140226030
 int sub_00000001402641F0(D2ActiveRoomStrc* pRoom, unsigned short nFromX, unsigned short nFromY, unsigned short* pToX, unsigned short* pToY, int nPattern, unsigned int nMask);   // 0x00000001402641F0
 void COLLISION_SetMaskWithPattern(D2ActiveRoomStrc* pRoom, int nX, int nY, int nPattern, int nMask);   // 0x0000000140264740
 void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSet);   // 0x000000014032EBF0
+// iblis: differs the same parameters, under the types this unit uses
 
 int sub_0000000140427B70(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140427B70
 // iblis: differs the same records under the type names this unit uses
-void sub_000000014036A180(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014036A180
+void SKILLS_StunMonster(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014036A180
 struct Tables_140428DA0
 {
-    char p00[0x2D0];
-    int nStates;                            // 0x2D0
+    char p00[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -130,7 +131,7 @@ inline unsigned char GetVersion(D2UnitStrc* pUnit)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 __forceinline void EnableState(D2UnitStrc* pUnit, int nState)
@@ -201,9 +202,9 @@ inline D2SkillStrc* GetSkill(D2UnitStrc* pUnit, int nSkillId)
         {
             if (!pBest)
                 pBest = pSkill;
-            else if (pSkill->nOwnerGuid == -1)
+            else if (pSkill->nOwnerGUID == -1)
                 pBest = pSkill;
-            else if (pBest->nOwnerGuid != -1 && pSkill->nLevel > pBest->nLevel)
+            else if (pBest->nOwnerGUID != -1 && pSkill->nLevel > pBest->nLevel)
                 pBest = pSkill;
         }
     }
@@ -275,7 +276,7 @@ inline bool CanLeap(D2UnitStrc* pUnit, D2UnitStrc* pTarget, Point* pTo)
 {
     int nX;
     int nY;
-    if (!sub_000000014024DA30(pUnit, pTarget, &nX, &nY))
+    if (!SKILLS_CheckIfCanLeapTo(pUnit, pTarget, &nX, &nY))
         return false;
     pTo->x = nX;
     pTo->y = nY;
@@ -305,7 +306,7 @@ int sub_0000000140428DA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     if (!CanLeap(pUnit, pTarget, &tTo))
     {
         const int nReach = sub_000000014023C940(pUnit, pTarget);
-        if (!pTarget || !sub_000000014023C6E0(pUnit, pTarget, nReach, nullptr))
+        if (!pTarget || !UNITS_IsInMeleeRange(pUnit, pTarget, nReach, nullptr))
             return 0;
         sub_000000014036A470(pGame, pUnit, pTarget);
         return 1;
@@ -342,6 +343,6 @@ int sub_0000000140428DA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     }
     EnableState(pUnit, 18);
     if (CheckState(pTarget, 54))
-        sub_000000014036A180(pGame, pUnit, pTarget);
+        SKILLS_StunMonster(pGame, pUnit, pTarget);
     return 1;
 }

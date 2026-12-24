@@ -122,9 +122,9 @@ struct D2StatListStrc
     int nState;                             // 0x20
     char unk0x24[0x44];
     D2StatListStrc* pNextList;              // 0x68
-    char unk0x70[0x60];
-    D2StatListStrc* first;              // 0xD0
-    D2StatListStrc* second;            // 0xD8
+    char unk0x70[0x20];
+    D2StatListStrc* first;              // 0x90
+    D2StatListStrc* second;            // 0x98
 };
 struct AiCommand
 {
@@ -168,12 +168,12 @@ struct D2SkillStrc
 {
     D2SkillIdStrc* pSkillsTxt;              // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char unk0x10[0x28];
-    int nSkillLevel;                        // 0x38
+    char unk0x10[0x30];
+    int nSkillLevel;                        // 0x40
     char unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char unk0x48[0x4];
-    int nFlags4C;                           // 0x4C
+    int nFlags4C;                           // 0x54
 };
 struct D2SkillListStrc
 {
@@ -209,10 +209,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nStatesTxtRecordCount;                // 0x2D0
+    char unk0x000[0x298];
+    int nStatesTxtRecordCount;                // 0x298
     char unk0x2D4[0xF94];
-    int nRecords_1268;               // 0x1268
+    int nRecords_1268;               // 0x1230
 };
 struct D2DataTablesSlotStrc
 {
@@ -243,7 +243,7 @@ struct Record_1401B7560
     char unk0x00[0x29];
     unsigned char nFlags29;                 // 0x29
     char unk0x2A[0x44];
-    short nHitOverlay;                         // 0x6E
+    short wTgtOverlay;                         // 0x6E
     char unk0x70[0x30];
     short nState;                           // 0xA0
     short nAuraState;                       // 0xA2
@@ -255,7 +255,7 @@ struct Record_1401B7560
     unsigned char nElement;                 // 0x284
 };
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-D2UnitStrc* sub_0000000140428BC0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140428BC0
+D2UnitStrc* SKILLS_FindLeapAttackTarget(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill);   // 0x0000000140428BC0
 int SKILLS_GetToHitFactor(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel);   // 0x000000014024BD10
 unsigned short SUNITDMG_GetResultFlags(GamePrefix* pGame, D2UnitStrc* pAttacker, D2UnitStrc* pDefender, int nStatValue, bool bAlwaysHit, int nRangeOffset);   // 0x00000001403507F0
 int sub_000000014023CB60(D2UnitStrc* pUnit);   // 0x000000014023CB60
@@ -339,7 +339,7 @@ int sub_0000000140429410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkill(pUnit, nSkillId);
     if (!pSkill)
         return 0;
-    D2UnitStrc* pTarget = sub_0000000140428BC0(pGame, pUnit, pSkill);
+    D2UnitStrc* pTarget = SKILLS_FindLeapAttackTarget(pGame, pUnit, pSkill);
     if (!pTarget)
         return 0;
     D2DamageStrc tDamage = {};
@@ -365,8 +365,8 @@ int sub_0000000140429410(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
         SUNITDMG_AllocCombat(reinterpret_cast<Game*>(reinterpret_cast<GamePrefix*>(pGame)), reinterpret_cast<Unit*>(pUnit), reinterpret_cast<Unit*>(pTarget), reinterpret_cast<Damage*>(&tDamage), nSrcDam);
         SKILLS_ApplyHitState(pGame, pUnit, pTarget, nSkillId, nSkillLevel, &tDamage);
         Drain(reinterpret_cast<D2GameStrc*>(reinterpret_cast<GamePrefix*>(pGame)), pUnit, pTarget, 0, true);
-        if (pSkillsTxt->nHitOverlay > 0 && pSkillsTxt->nHitOverlay <= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nRecords_1268)
-            UNITS_SetOverlay(pTarget, pSkillsTxt->nHitOverlay);
+        if (pSkillsTxt->wTgtOverlay > 0 && pSkillsTxt->wTgtOverlay <= DATATBLS_GetDataTables(pGame->nItemsTxtVersion)->nRecords_1268)
+            UNITS_SetOverlay(pTarget, pSkillsTxt->wTgtOverlay);
         if (D2StatListStrc* pList = STATLIST_GetStateList(pTarget, 21))
         {
             sub_000000014020D2B0(pTarget->nItemsTxtVersion, pList);

@@ -16,14 +16,14 @@ struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char unk0x10[0x4];
-    int nFlags;                             // 0x14
+    char unk0x10[0xC];
+    int nFlags;                             // 0x1C
     char unk0x18[0x20];
-    int nSkillLevel;                        // 0x38
+    int nSkillLevel;                        // 0x40
     char unk0x3C[0x8];
-    int nOwnerGUID;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char unk0x48[0x4];
-    int nVariant;                           // 0x4C
+    int nVariant;                           // 0x54
 };
 
 struct D2SkillListStrc
@@ -48,8 +48,8 @@ struct D2GameStrc
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x11F0];
-    int nSkillCount;                      // 0x11F0
+    char unk0x00[0x11B8];
+    int nSkillCount;                      // 0x11B8
 };
 struct D2DataTablesSlotStrc
 {

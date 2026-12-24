@@ -11,18 +11,18 @@ struct D2SkillStrc
     char pad10[0x24 - 0x10];
     int nParam1;                                // 0x24
     int nParam2;                                // 0x28
-    char pad2C[0x38 - 0x2C];
-    int n38;                                // 0x38
-    char pad3C[0x44 - 0x3C];
-    int n44;                                // 0x44
+    char pad2C[0x40 - 0x2C];
+    int n38;                                // 0x40
+    char pad3C[0x4C - 0x44];
+    int nOwnerGUID;                                // 0x4C
     char pad48[4];
-    int n4C;                                // 0x4C
+    int n4C;                                // 0x54
 };
 struct D2SkillListStrc{D2SkillStrc* pFirstSkill;};
 struct D2UnitStrc{char gap[0x100];D2SkillListStrc* pSkills;};
 struct Record_1401B7560;
 Record_1401B7560* sub_0000000140067390(unsigned char,int); // 0x0000000140067390
-void sub_00000001404264F0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nSkillId, int nParam1, int nParam2);   // 0x00000001404264F0
+void SKILLS_RemoveWhirlwindStats(D2GameStrc* pGame, D2UnitStrc* pUnit, D2SkillStrc* pSkill, int nSkillId, int nParam1, int nParam2);   // 0x00000001404264F0
 
 // 0x00000001404267A0
 int sub_00000001404267A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId)
@@ -43,14 +43,14 @@ int sub_00000001404267A0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId)
         {
             if (!pBest)
                 pBest = pSkill;
-            else if (pSkill->n44 == -1)
+            else if (pSkill->nOwnerGUID == -1)
                 pBest = pSkill;
-            else if (pBest->n44 != -1 && pSkill->n38 > pBest->n38)
+            else if (pBest->nOwnerGUID != -1 && pSkill->n38 > pBest->n38)
                 pBest = pSkill;
         }
     }
     if (!pBest)
         return 0;
-    sub_00000001404264F0(pGame, pUnit, pBest, nSkillId, pBest->nParam1, pBest->nParam2);
+    SKILLS_RemoveWhirlwindStats(pGame, pUnit, pBest, nSkillId, pBest->nParam1, pBest->nParam2);
     return 1;
 }

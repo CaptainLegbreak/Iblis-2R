@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140426B60",
+ "target": "sub_0000000140426B60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RollPercentage, SKILLS_GetHighestLevelSkillFromUnitAndId, UNITS_GetSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140426B60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "67c8f359ea45af233f509d781a360f91943e24eb9453f5a2474d096a12bef3bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:26:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140426B60: ours is 411 bytes, the original is 404 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140426B60: 2 byte(s) differ, first at +0x",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140426B60: ours is 411 bytes, the original is 404 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140426B60: 2 byte(s) differ, first at +0x"
+  }
+ ]
+}
