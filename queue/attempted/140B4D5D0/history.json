@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:00:02Z",
+  "released": "2026-12-24 08:31:37Z",
+  "reason": "4 bytes: the span's offset in r8 where the image has rax, with argument 2 of 0x140B66AD0 dropped (needs a table entry); see notes",
+  "compiles": 53,
+  "distance": 4,
+  "last_problem": "sub_0000000140B4D5D0: ours is 520 bytes, the original is 517",
+  "best": true
+ }
+]
