@@ -97,7 +97,6 @@ struct Handle_1412BD4C0;
 Handle_1412BD4C0* sub_00000001412BD4C0(Handle_1412BD4C0* pThis);   // 0x00000001412BD4C0
 struct Handle_1412BD4C0
 {
-    void* pShared;                          // 0x00
 
     __forceinline Handle_1412BD4C0() { sub_00000001412BD4C0(this); }
 };
@@ -127,16 +126,6 @@ struct Lock2_1412C3E10
 
     Lock2_1412C3E10() { InitializeCriticalSection(this); }
 };
-struct SharedBlock_1401405C0;
-struct SharedInt_1401405C0
-{
-    int* pValue;                            // 0x00
-    SharedBlock_1401405C0* pBlock;          // 0x08
-
-    SharedInt_1401405C0(const SharedInt_1401405C0& t);
-    ~SharedInt_1401405C0();
-};
-SharedInt_1401405C0 sub_00000001401405C0();   // 0x00000001401405C0
 struct Object_1407AF450;
 void sub_00000001407AF450(Object_1407AF450* pObject, void* pValue);   // 0x00000001407AF450
 extern const char g_000000014170C9A8[];   // 0x000000014170C9A8
@@ -155,10 +144,9 @@ struct Connection_1412C3E10
     bool bClosed;                           // 0x2B1
     Lock1_1412C3E10 tLock2B8;              // 0x2B8
     Lock2_1412C3E10 tLock2C0;              // 0x2C0
-    SharedInt_1401405C0 tCount;             // 0x2E8
 
     __forceinline Connection_1412C3E10(void* pTheLoop, Weak_1412C3E10 tTheClient, Object_1407AF450* pTheHandle)
-        : pVtbl(g_000000014170C9A8), pHandle(pTheHandle), pLoop(pTheLoop), tClient(tTheClient), bServer(false), bClosed(false), tCount(sub_00000001401405C0())
+        : pVtbl(g_000000014170C9A8), pHandle(pTheHandle), pLoop(pTheLoop), tClient(tTheClient), bServer(false), bClosed(false)
     {
         if (pHandle)
             sub_00000001407AF450(pHandle, this);

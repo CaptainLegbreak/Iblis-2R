@@ -68,6 +68,7 @@ struct Owner_1412E52B0
 struct sub_0000000141373680_Target;
 void sub_00000001412E57D0(sub_0000000141373680_Target* pTarget, int nValue);   // 0x00000001412E57D0
 extern void* g_00000001417125B0[];   // 0x00000001417125B0
+// iblis: differs the same object, under the type this unit uses
 extern void* g_0000000141712638[];   // 0x0000000141712638
 extern void* g_0000000141712518[];   // 0x0000000141712518
 extern void* g_00000001417125A0[];   // 0x00000001417125A0
@@ -121,17 +122,18 @@ struct Client_1412E5000
     Requests_1412E5000 tRequests;           // 0x040
     Answers_1412E5000 tAnswers;             // 0x088
     Waiting_1412E5000 tWaiting;             // 0x098
-    Settings_1412E5000 tSettings;           // 0x0C8
-    void* p0E0;                             // 0x0E0
-    int n0E8;                               // 0x0E8
-    Object_141350690 tIps;                  // 0x0F0
-    Map_1412E5000 tMap158;                  // 0x158
-    Map_1412E5000 tMap178;                  // 0x178
-    Time_1412E5000 tLastPull;               // 0x198
-    Map_1412E5000 tMap1A0;                  // 0x1A0
-    void* p1C0;                             // 0x1C0
-    void* p1C8;                             // 0x1C8
-    Vector_1412E5000 tList1D0;              // 0x1D0
+    bool b0C8 = false;                      // 0x0C8
+    Settings_1412E5000 tSettings;           // 0x0D0
+    void* p0E0;                             // 0x0E8
+    int n0E8;                               // 0x0F0
+    Object_141350690 tIps;                  // 0x0F8
+    Map_1412E5000 tMap158;                  // 0x160
+    Map_1412E5000 tMap178;                  // 0x180
+    Time_1412E5000 tLastPull;               // 0x1A0
+    Map_1412E5000 tMap1A0;                  // 0x1A8
+    void* p1C0;                             // 0x1C8
+    void* p1C8;                             // 0x1D0
+    Vector_1412E5000 tList1D0;              // 0x1D8
 
     Client_1412E5000(void* pThe008, Loop_1412E5000* pTheLoop, void* pThe018, void* pThe020, void* pThe028, void* pThe030, void* pThe038);
 };
