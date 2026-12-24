@@ -99,8 +99,8 @@ struct AddRowData
 AddRow_140C866B0 sub_0000000140C866B0(const int* pFirst, const int* pLast, AddRow_140C866B0 tStep);   // 0x0000000140C866B0
 // iblis: differs the step is passed by value, which hands over the address of a copy
 extern const int g_00000001415CCEC0[2];   // 0x00000001415CCEC0
-extern const int g_00000001416B4E30[59];   // 0x00000001416B4E30
-extern const int g_00000001415CCFB0[72];   // 0x00000001415CCFB0
+extern const int g_00000001415CCED0[55];   // 0x00000001415CCED0
+extern const int g_00000001415CCFB0[68];   // 0x00000001415CCFB0
 
 // Calls the step for each entry of a table.
 template <int N>
@@ -169,7 +169,7 @@ void Panel_140C866B0::OnLoaded()
     const AddRowData tData = { &nGaps, this, &nRows };
     const AddRow_140C866B0& tAddRow = reinterpret_cast<const AddRow_140C866B0&>(tData);
     if (g_0000000141D22448 && g_0000000141D22448->n5C == 1)
-        ForEach(g_00000001416B4E30, tAddRow);
+        ForEach(g_00000001415CCED0, tAddRow);
     else
         ForEach(g_00000001415CCFB0, tAddRow);
     ForEach(g_00000001415CCEC0, tAddRow);
