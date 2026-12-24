@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140387A70",
+ "target": "sub_0000000140387A70_PickMonster",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, GetMonsterRecord, ROOMS_GetSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140387A70"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x233",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x259",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "eb26dffc728cf982f9b4e4be4deac0a19c583e367b5702f3a60540be2b17d282",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:37:59",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140387A70_PickMonster: ours is 631 bytes, the original is 617 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140387A70_PickMonster: 4 byte",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140387A70_PickMonster: ours is 631 bytes, the original is 617 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140387A70_PickMonster: 4 byte"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

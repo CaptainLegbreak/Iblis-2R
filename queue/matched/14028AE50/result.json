@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014028AE50",
+ "target": "ITEMS_SetBonusStatList",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, ITEMS_GetItemQuality, ITEMS_IsMagSetRarUniCrfOrTmp, ITEMS_GetFileIndex, STATLIST_GetStatValue, STATLIST_SetState, STATLIST_FreeStatListIfOwned"
+ ],
+ "functions_verified": [
+  "0x000000014028AE50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x257",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "00d308f8601082fbea6b7277813f65b4fadaac8fe1cae530adfec086f49d4832",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:36:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ITEMS_SetBonusStatList: ours is 656 bytes, the original is 648 with 1 LTCG dropped-argument setup(s) removed: ITEMS_SetBonusStatList+0x92: sub_000000014008A210 ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ITEMS_SetBonusStatList: ours is 656 bytes, the original is 648 with 1 LTCG dropped-argument setup(s) removed: ITEMS_SetBonusStatList+0x92: sub_000000014008A210 "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

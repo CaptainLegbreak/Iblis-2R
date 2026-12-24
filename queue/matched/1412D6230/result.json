@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412D6230",
+ "target": "sub_00000001412D6230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, Block_1412D6230::~Block_1412D6230, ??_GBlock_1412D6230@@QEAAPEAXI@Z, <lambda_e933a41ff6f7d184f19e689220291a50>::operator(), <lambda_e933a41ff6f7d184f19e689220291a50>::<lambda_e933a41ff6f7d184f19e689220291a50>"
+ ],
+ "functions_verified": [
+  "0x00000001412D6230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7065dbdd85f43c440ed9e44f49b2010ea7e8c278effc7653145a47c796ffcad1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:39:39",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001412D6230: ours is 194 bytes, the original is 197 bodies not compared (no marker and not used by the target): GetAllocator, Block_1412D6230::~Block_1",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001412D6230: ours is 194 bytes, the original is 197 bodies not compared (no marker and not used by the target): GetAllocator, Block_1412D6230::~Block_1"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

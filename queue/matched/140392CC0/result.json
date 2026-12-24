@@ -1,0 +1,71 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140392CC0",
+ "target": "OBJECTS_OperateFunction68_EvilUrn",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UNITS_GetUnitMode, SEED_RollRandomNumber, DUNGEON_GetLevelIdFromRoom, MONSTERS_TestModeFlag2"
+ ],
+ "functions_verified": [
+  "0x0000000140392CC0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 7,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x183",
+   "callee": "0x00000001403DF370",
+   "name": "sub_00000001403DF370",
+   "argument": 8,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ecfada0e38527b8ecd2c43b37e979f615508d5a5a8b9c766709c6196a18ebc0f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:38:03",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "OBJECTS_OperateFunction68_EvilUrn: ours is 452 bytes, the original is 440 with 3 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction68_EvilUrn: 9 by",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: OBJECTS_OperateFunction68_EvilUrn: ours is 452 bytes, the original is 440 with 3 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction68_EvilUrn: 9 by"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046B940",
+ "target": "sub_000000014046B940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_UseSkill_Inline, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AITACTICS_WalkToTargetWithRandomPathType, D2GAME_EVENTS_Delete, DUNGEON_IsRoomInTown, AITACTICS_IdleInNeutralMode"
+ ],
+ "functions_verified": [
+  "0x000000014046B940"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b00c8fd7ba5b79f8c53847e6a64e4c4829768f4bea6314d0e8b5618cc74f17a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:01:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014046B940: 1 byte(s) differ, first at +0x38: ours 3c e8 00 00 00 00 48 85 / original 38 e8 22 c3 dc ff 48 85 with 1 LTCG dropped-argument setup(s) re",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014046B940: 1 byte(s) differ, first at +0x38: ours 3c e8 00 00 00 00 48 85 / original 38 e8 22 c3 dc ff 48 85 with 1 LTCG dropped-argument setup(s) re"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

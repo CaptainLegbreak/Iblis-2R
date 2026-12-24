@@ -1,0 +1,62 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402B2050",
+ "target": "DRLGROOMTILE_AddTilePresetUnits",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): SEED_RollRandomNumber, SKILLDESC_ValidateMonsterId, DRLGROOMTILE_FindTilePresetUnitIndex"
+ ],
+ "functions_verified": [
+  "0x00000001402B2050"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x209",
+   "callee": "0x00000001402810E0",
+   "name": "sub_00000001402810E0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x245",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (r15 home +0x18 -> +0x20; 2 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d3be25ed6944fc8b1910a94ee208690d8fd0db331333eb0097f521adc308c197",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:37:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "DRLGROOMTILE_AddTilePresetUnits: ours is 611 bytes, the original is 602 with 2 LTCG dropped-argument setup(s) removed: DRLGROOMTILE_AddTilePresetUnits+0x49: gaD",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DRLGROOMTILE_AddTilePresetUnits: ours is 611 bytes, the original is 602 with 2 LTCG dropped-argument setup(s) removed: DRLGROOMTILE_AddTilePresetUnits+0x49: gaD"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

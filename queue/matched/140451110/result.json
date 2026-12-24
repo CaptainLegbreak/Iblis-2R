@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140451110",
+ "target": "sub_0000000140451110",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): AITACTICS_ChangeModeAndTargetUnit, AITACTICS_WalkToTargetUnitWithFlags, AITACTICS_UseSkill_Inline, PATH_GetXPosition, PATH_GetYPosition, CLIENTS_GetUnitX, CLIENTS_GetUnitY, DATATBLS_GetDataTables, AIUTIL_IsGettingHit, StateBits, STATES_CheckState, MONSTERS_GetPathInfo, MONSTERMODE_SetVelocityParams, AITACTICS_SetAiParam, AI_RollSeed, AI_RollUnitSeed, AITACTICS_WalkToTargetWithRandomPathType, AITACTICS_WalkAwayFromTarget, AITACTICS_WalkToTargetWithPathType13"
+ ],
+ "functions_verified": [
+  "0x0000000140451110"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x61e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x644",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "db3505b6c2ade36fa7856eb0d7fe16890b1585aa49f2b2f7cda4e59975eea41f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:00:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140451110: ours is 1634 bytes, the original is 1620 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140451110: 1 byte(s) differ, first at +",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140451110: ours is 1634 bytes, the original is 1620 with 2 LTCG dropped-argument setup(s) removed: sub_0000000140451110: 1 byte(s) differ, first at +"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

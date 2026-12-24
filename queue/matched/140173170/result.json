@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140173170",
+ "target": "sub_0000000140173170",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Array_000000014009C390::push_back, InlineArray_140173170::InlineArray_140173170, InlineArray_140173170::~InlineArray_140173170, Sort, Registry_140173170::ViewFirst, Registry_140173170::ViewSecond, entt::W4entity::?$basic_view::candidate, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$vector::size, entt::W4entity::?$basic_view::?$basic_view, entt::W4entity::?$basic_view::candidate, entt::W4entity::?$basic_view::?$basic_view, GetRecord_14009B960, back_inserter, UArray_000000014009C390::?$back_insert_iterator::?$back_insert_iterator, UArray_000000014009C390::?$back_insert_iterator::operator=, UArray_000000014009C390::?$back_insert_iterator::operator*, UArray_000000014009C390::?$back_insert_iterator::operator++, UniqueCopy, ?0PEAU?$sigh_storage_mixin, ?0PEAU?$sigh_storage_mixin, get, get, min, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::?$initializer_list, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::begin, entt::W4entity::PEBV?$basic_sparse_set::?$initializer_list::end, get, get, min, forward, forward, ?0U_Exact_args_t, forward, ?0U_Exact_args_t, _Pass_fn, _Min_element_unchecked, _Pass_fn, _Min_element_unchecked, addressof, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0U_Exact_args_t, ?RV?$basic_sparse_set, ?RV?$basic_sparse_set, ?0U_Exact_args_t, ?0PEAU?$sigh_storage_mixin, ?0PEAU?$sigh_storage_mixin"
+ ],
+ "functions_verified": [
+  "0x000000014009B960",
+  "0x0000000140173170"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fca9ddfee90522a342854f658e70acbc87af4a35da42b429bcdae1368d7bd261",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:00:22",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 ?A0x716041a9::sub_000000014009B960: 4 byte(s) differ, first at +0xf: ours 20 05 00 00 45 85 c0 74 / original e8 04 00 00 45 85 c0 74 bodies not compared (no mar",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 ?A0x716041a9::sub_000000014009B960: 4 byte(s) differ, first at +0xf: ours 20 05 00 00 45 85 c0 74 / original e8 04 00 00 45 85 c0 74 bodies not compared (no mar"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}

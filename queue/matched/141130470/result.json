@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141130470",
+ "target": "bgs::protocol::session::v1::CreateSessionRequest::mutable_options",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::MessageLite::MessageLite, google::protobuf::MessageLite::~MessageLite, google::protobuf::Message::Message, google::protobuf::Message::~Message, ??_GMessage@protobuf@google@@UEAAPEAXI@Z, google::protobuf::UnknownFieldSet::UnknownFieldSet, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, bgs::protocol::session::v1::SessionOptions::SessionOptions, bgs::protocol::session::v1::SessionOptions::~SessionOptions, bgs::protocol::session::v1::SessionOptions::SharedCtor, bgs::protocol::session::v1::SessionOptions::SharedDtor, bgs::protocol::session::v1::CreateSessionRequest::set_has_options, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0xc6980ad3::ReadVarint32FromArray, google::protobuf::?A0xc6980ad3::UnknownFieldSet_field_count, google::protobuf::io::?A0xc6980ad3::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xc6980ad3::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xc6980ad3::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xc6980ad3::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteBoolToArray, google::protobuf::internal::?A0xc6980ad3::Inline_WriteStringToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xc6980ad3::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x0000000141130470",
+  "0x000000014121BF40"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b31c616d93fa43a826ea828da8ff18a4056b48a852a54b3251e6d5d712d4bf7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:01:27",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7SessionOptions@v1@session@protocol@bgs@@6B@+0x40: bgs::protocol::session::v1::SessionOptions::ByteSize is marked 0x14127d220 but the original uses 0x14",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7SessionOptions@v1@session@protocol@bgs@@6B@+0x40: bgs::protocol::session::v1::SessionOptions::ByteSize is marked 0x14127d220 but the original uses 0x14"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 15:41:45"
+}
