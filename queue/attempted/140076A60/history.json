@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:31:40Z",
+  "released": "2026-12-24 03:45:47Z",
+  "reason": "one byte off: Codex CUNIT_RemoveInventoryUnits; the jne after 'and eax,100h' goes to the type test of the removal, the original's skips it (type known 4). With 'if (!IsItem(pItem)) return;' in front of ITEMS_GetExtra in the removal the jump is right but a 'mov edx,4' appears before the data test (2 instructions). About 5000 shapes tried",
+  "compiles": 16,
+  "distance": 1004,
+  "last_problem": "sub_0000000140076A60: ours is 413 bytes, the original is 406",
+  "best": true
+ }
+]
