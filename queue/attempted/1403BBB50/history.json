@@ -8,5 +8,16 @@
   "compiles": 13,
   "distance": null,
   "last_problem": "Message_00000001403BBB50::MergeFrom+0xe: __security_cookie is marked 0x14198b178 but the original uses 0x1890646aa"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "order of two independent instructions at the two calls of 0x14035D530: mov rdx,rbx before mov [rsp+20h] in the original; argument 2 is dropped there and its value unknown",
+  "compiles": 16,
+  "distance": 1013,
+  "last_problem": "sub_00000001403BBB50: ours is 482 bytes, the original is 469",
+  "best": true
  }
 ]

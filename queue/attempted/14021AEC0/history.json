@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "sub_000000014021AEC0: ours is 268 bytes, the original is 252",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "two branch targets: after flag 0x800 with no item data the original jumps on to the +0x156 test (0x14021AF77), ours to the next flag test",
+  "compiles": 20,
+  "distance": 2,
+  "last_problem": "data $LN9: 2 byte(s) differ, first at +0x19: ours 14 8b 40 18 25 00 08 00 / original 50 8b 40 18 25 00 08 00",
+  "best": true
  }
 ]

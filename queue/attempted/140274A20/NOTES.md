@@ -18,3 +18,11 @@ Tried: bool vs int flag helpers, ?: vs if/else for the class id, a local version
 ## 2r-8osc (claude), 2026-12-24 00:12:06Z
 
 Int flag getter and unsigned -1 for the class id settle most. Left: order of the null arm for class id and version, the version compared through ecx, and quality tested for null and type again after the 0x800 flag.
+
+## 2r-8osc (claude), 2026-12-24 01:30:26Z
+
+# 0x140274A20 (2r-8osc, 2026-12-23)
+
+one test: the original has movzx eax,[rax+10h]; test eax,eax over the null path, ours cmp byte [rax+10h],0.
+
+Written as ONE return expression (see MATCHING_LESSONS, "one return a && b expression"): 5 differences left from 18. Tried ~40 forms of the +0x10 getter, an empty loop, memcmp (which costs a register).

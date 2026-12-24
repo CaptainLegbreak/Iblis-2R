@@ -9,5 +9,15 @@
   "distance": 1005,
   "last_problem": "sub_0000000140383D30: ours is 376 bytes, the original is 381",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "one redundant null test (test rbx,rbx; je at 0x140383DE4) missing, everything else equal",
+  "compiles": 25,
+  "distance": 1005,
+  "last_problem": "sub_0000000140383D30: ours is 376 bytes, the original is 381"
  }
 ]

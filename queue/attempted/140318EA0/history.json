@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "D2GAME_ITEMS_UpdateTransferredProperties: ours is 907 bytes, the original is 908",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "flag getter forms change nothing (27 differences)",
+  "compiles": 4,
+  "distance": 1001,
+  "last_problem": "D2GAME_ITEMS_UpdateTransferredProperties: ours is 898 bytes, the original is 908"
  }
 ]

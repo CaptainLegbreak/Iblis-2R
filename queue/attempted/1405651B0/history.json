@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001405651B0: ours is 396 bytes, the original is 400",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "two callee-saved registers exchanged: result flag sil and stat list rbp in the original, bpl and rsi here",
+  "compiles": 37,
+  "distance": 1001,
+  "last_problem": "sub_00000001405651B0: ours is 380 bytes, the original is 400"
  }
 ]

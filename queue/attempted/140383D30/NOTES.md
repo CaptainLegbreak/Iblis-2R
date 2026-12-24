@@ -9,3 +9,11 @@ restarts from the inventory's first item (signature 0x1020304 rechecked). work/1
 everything except that the original keeps a redundant null test of the item before its stat read
 (`test rbx,rbx; je` at 0x140383DE4); our compiler drops it because the item is known non-null. Tried: the test in
 an inline helper, a for/continue loop shape. Needs something that hides the item's non-null state at that point.
+
+## 2r-8osc (claude), 2026-12-24 01:30:26Z
+
+# 0x140383D30 (2r-8osc, 2026-12-23)
+
+one redundant null test (test rbx,rbx; je at 0x140383DE4) missing, everything else equal.
+
+Tried on top of the earlier notes: the whole condition as one return expression, null tests inside the stat and flag getters, references, an empty loop. The item is known non-null from the loop condition.

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:19:46Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "owner lookup keeps a branch where cl makes cmov or chooses in rax (question to the verifier, 13 functions), plus the order of one reload and one register copy after the search loop",
+  "compiles": 41,
+  "distance": 1005,
+  "last_problem": "sub_000000014051CF50: ours is 796 bytes, the original is 777",
+  "best": true
+ }
+]

@@ -19,5 +19,15 @@
   "compiles": 9,
   "distance": 1001,
   "last_problem": "sub_0000000140274A20: ours is 484 bytes, the original is 481"
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:47:52Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "one test: the original has movzx eax,[rax+10h]; test eax,eax over the null path, ours cmp byte [rax+10h],0",
+  "compiles": 103,
+  "distance": 1001,
+  "last_problem": "sub_0000000140274A20: ours is 507 bytes, the original is 481"
  }
 ]

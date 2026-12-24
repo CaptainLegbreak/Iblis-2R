@@ -9,5 +9,15 @@
   "distance": 1010,
   "last_problem": "sub_000000014031F1C0: ours is 279 bytes, the original is 289",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "not improved: the unit pointer stays in r9 in the original",
+  "compiles": 1,
+  "distance": 1010,
+  "last_problem": "sub_000000014031F1C0: ours is 279 bytes, the original is 289"
  }
 ]

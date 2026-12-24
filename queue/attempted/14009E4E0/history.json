@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014009E4E0: ours is 504 bytes, the original is 500",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "type test at +0x84 missing: the original tests the item type again for the 0x4D check, ours carries it over from the quality getter; everything else equal",
+  "compiles": 27,
+  "distance": 1004,
+  "last_problem": "sub_000000014009E4E0: ours is 504 bytes, the original is 500"
  }
 ]

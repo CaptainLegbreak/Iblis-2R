@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "time": "2026-12-24 01:30:26Z",
+  "reason": "reads as the client colour refresh of a composit item over an ECS registry (entt sparse sets) with a shared_ptr; needs the owner lookup question answered first"
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:19:46Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "register choice in the last loop: roll in ecx, index in r9d, item in r8 in the original; r8, ecx, r9 here",
+  "compiles": 7,
+  "distance": 1002,
+  "last_problem": "sub_000000014039AF60: ours is 498 bytes, the original is 496",
+  "best": true
+ }
+]

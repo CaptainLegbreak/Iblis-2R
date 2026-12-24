@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_000000014017E6C0+0x1a: __security_cookie is marked 0x14198b178 but the original uses 0xc960ab11. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "flag getter forms change nothing; structure differs from +0x32 on",
+  "compiles": 4,
+  "distance": 1004,
+  "last_problem": "sub_000000014017E6C0: ours is 1175 bytes, the original is 1187"
  }
 ]

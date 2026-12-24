@@ -14,3 +14,11 @@ path because only ITEMS_CheckItemFlag/GetItemData check it) and ITEMS_CheckItemF
 not test). Left: the records select is `ebp=0; lea; cmovne` in the original but `lea; cmove rbp,rsi` here in every
 form tried (?:, if, != form, getter helpers); rsi is saved to +0x50 instead of +0x48; cl emits a 2-byte rex push for
 the first push. Callees 0x1402734E0 and 0x1402DDC70 are still open.
+
+## 2r-8osc (claude), 2026-12-24 01:30:26Z
+
+# 0x140328F50 (2r-8osc, 2026-12-23)
+
+records select: the original has ebp=0; lea; cmovne, ours lea; cmove, with rsi saved one slot lower.
+
+No change from this attempt beyond the flag getter variants.

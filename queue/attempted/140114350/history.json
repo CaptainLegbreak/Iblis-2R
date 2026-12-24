@@ -9,5 +9,16 @@
   "distance": 1024,
   "last_problem": "sub_0000000140114350: ours is 541 bytes, the original is 516",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:41:23Z",
+  "released": "2026-12-24 01:30:26Z",
+  "reason": "flag getter forms only (26 differences); has the owner lookup shape the verifier is asked about",
+  "compiles": 4,
+  "distance": 1010,
+  "last_problem": "sub_0000000140114350: ours is 526 bytes, the original is 516",
+  "best": true
  }
 ]

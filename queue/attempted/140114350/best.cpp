@@ -80,10 +80,11 @@ inline D2UnitStrc* CUNIT_GetOwnerUnit(D2UnitStrc* pUnit)
 
 inline int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int nFlag)
 {
-    if (pItem->dwUnitType != 4 || !pItem->pItemData)
-        return 0;
-    return pItem->pItemData->dwItemFlags & nFlag;
+    if (pItem->pItemData)
+        return pItem->pItemData->dwItemFlags & nFlag;
+    return 0;
 }
+
 
 inline unsigned char ITEMS_GetComponent(D2UnitStrc* pItem)
 {
