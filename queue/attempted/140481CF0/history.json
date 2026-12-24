@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:56:15Z",
+  "released": "2026-12-24 00:19:23Z",
+  "reason": "register colours and the place of the constant 1 differ, see NOTES.md",
+  "compiles": 7,
+  "distance": 1017,
+  "last_problem": "sub_0000000140481CF0: ours is 1874 bytes, the original is 1848",
+  "best": true
+ }
+]

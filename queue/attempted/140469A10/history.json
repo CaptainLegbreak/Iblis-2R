@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:56:15Z",
+  "released": "2026-12-24 00:19:23Z",
+  "reason": "the image spills the found unit and the loop counter, ours keeps them in registers, see NOTES.md",
+  "compiles": 8,
+  "distance": 1007,
+  "last_problem": "sub_0000000140469A10: ours is 1800 bytes, the original is 1807",
+  "best": true
+ }
+]

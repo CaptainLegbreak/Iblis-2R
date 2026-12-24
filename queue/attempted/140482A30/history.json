@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:56:15Z",
+  "released": "2026-12-24 00:19:23Z",
+  "reason": "equal but for the padding of one loop after the frame grows back, waits for the checker, see NOTES.md",
+  "compiles": 16,
+  "distance": 1037,
+  "last_problem": "sub_0000000140482A30: ours is 1933 bytes, the original is 1896",
+  "best": true
+ }
+]
