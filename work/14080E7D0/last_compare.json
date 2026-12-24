@@ -1,0 +1,26 @@
+{
+ "status": "DIFF",
+ "va": "0x000000014080E7D0",
+ "target": "sub_000000014080E7D0",
+ "problems": [
+  "sub_000000014080E7D0: ours is 291 bytes, the original is 289",
+  "with 1 LTCG dropped-argument setup(s) removed: sub_000000014080E7D0: ours is 284 bytes, the original is 289"
+ ],
+ "compared": [],
+ "functions_verified": [],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7eba8e142ab8e5fed2e71401fb62a897437e44b0d97a789029b9e4038f6ef1b5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 22:55:18"
+}
