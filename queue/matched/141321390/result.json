@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141321390",
+ "target": "Request_141321390::Finish",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Status_141321390::Code, Result_141321390::SetDone, Result_141321390::SetError"
+ ],
+ "functions_verified": [
+  "0x0000000141321390"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fa531ebb211b19c5771069df32e6670d85bce99f66af6f5cba28480dc8d7b3e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:41:23",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l4",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Status_141321390::Co",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): Status_141321390::Co"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

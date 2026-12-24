@@ -1,0 +1,48 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001410F3900",
+ "target": "bgs::protocol::account::v1::ProgramTag::New",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, operator delete, operator delete[], operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, String_1400357E0::data, String_1400357E0::size, google::protobuf::MessageLite::MessageLite, google::protobuf::MessageLite::~MessageLite, google::protobuf::Message::Message, google::protobuf::Message::~Message, ??_GMessage@protobuf@google@@UEAAPEAXI@Z, google::protobuf::UnknownFieldSet::UnknownFieldSet, google::protobuf::UnknownFieldSet::field_count, google::protobuf::UnknownFieldSet::empty_fields, google::protobuf::UnknownFieldSet::field_vector_size, google::protobuf::UnknownFieldSet::field, google::protobuf::VUnknownField::?$BlzVector::size, google::protobuf::VUnknownField::?$BlzVector::operator[], google::protobuf::UnknownField::number, google::protobuf::UnknownField::type, google::protobuf::UnknownField::varint, google::protobuf::UnknownField::length_delimited, google::protobuf::UnknownField::group, bgs::protocol::account::v1::ProgramTag::ProgramTag, bgs::protocol::account::v1::ProgramTag::~ProgramTag, bgs::protocol::account::v1::ProgramTag::SharedCtor, bgs::protocol::account::v1::ProgramTag::SharedDtor, google::protobuf::io::CodedOutputStream::WriteLittleEndian32ToArray, google::protobuf::io::CodedOutputStream::WriteLittleEndian64ToArray, google::protobuf::io::CodedOutputStream::WriteVarint32ToArray, google::protobuf::io::CodedOutputStream::WriteVarint64ToArray, google::protobuf::io::CodedOutputStream::WriteTagToArray, google::protobuf::io::CodedOutputStream::VarintSize32, google::protobuf::io::CodedOutputStream::VarintSize64, google::protobuf::io::CodedOutputStream::WriteVarint32FallbackToArray, google::protobuf::io::CodedOutputStream::VarintSize32Fallback, google::protobuf::internal::WireFormatLite::MakeTag, google::protobuf::internal::WireFormatLite::EncodeDouble, google::protobuf::internal::WireFormatLite::WriteTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteUInt64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed32NoTagToArray, google::protobuf::internal::WireFormatLite::WriteFixed64NoTagToArray, google::protobuf::internal::WireFormatLite::WriteDoubleNoTagToArray, google::protobuf::internal::WireFormatLite::WriteBoolNoTagToArray, google::protobuf::io::?A0xd7996768::ReadVarint32FromArray, google::protobuf::?A0xd7996768::UnknownFieldSet_field_count, google::protobuf::io::?A0xd7996768::CodedOutputStream_VarintSize64, google::protobuf::internal::?A0xd7996768::WireFormat_ComputeUnknownFieldsSize, google::protobuf::io::?A0xd7996768::CodedOutputStream_WriteVarint32FallbackToArray, google::protobuf::io::?A0xd7996768::CodedOutputStream_WriteVarint64ToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteUInt32ToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteUInt64ToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteFixed32ToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteFixed64ToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteDoubleToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteBoolToArray, google::protobuf::internal::?A0xd7996768::Inline_WriteStringToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteUInt64ToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteUInt32ToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteBoolToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteStringToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteFixed32ToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteFixed64ToArray, google::protobuf::internal::?A0xd7996768::WireFormatLite_WriteDoubleToArray"
+ ],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x00000001410F3890",
+  "0x00000001410F3900"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "27fb3bf97099906ae1a50ea532cb1f3fa80ed8ac8277b1c7ebb65700194418fc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:51:17",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l2",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7ProgramTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::ProgramTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50 bod",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7ProgramTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::ProgramTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50 bod"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

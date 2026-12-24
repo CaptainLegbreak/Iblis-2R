@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001406B63B0",
+ "target": "thunk:vdtor:Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x00000001406B63B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "436169c73d924752e24835b42776a5109306e4d1a91626c417dc5f8a58b2410d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:51:13",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7ActUpdated_ActSessionDetails@Client@Fenway@Telemetry@Blizzard@@6B@+0x18: Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::Clear is ma",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7ActUpdated_ActSessionDetails@Client@Fenway@Telemetry@Blizzard@@6B@+0x18: Blizzard::Telemetry::Fenway::Client::ActUpdated_ActSessionDetails::Clear is ma"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

@@ -1,0 +1,60 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001404573A0",
+ "target": "sub_00000001404573A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, StateBits, GetVersion, EnableState, AI_RollSeed, AI_RollUnitSeed"
+ ],
+ "functions_verified": [
+  "0x00000001404573A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1a2",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5fe1ff98777f415f1982d033c75de7fa762451f46c6ff955d515d69bce70ff9e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:40:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001404573A0: ours is 448 bytes, the original is 434 with 2 LTCG dropped-argument setup(s) removed: sub_00000001404573A0: 3 byte(s) differ, first at +0x",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001404573A0: ours is 448 bytes, the original is 434 with 2 LTCG dropped-argument setup(s) removed: sub_00000001404573A0: 3 byte(s) differ, first at +0x"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

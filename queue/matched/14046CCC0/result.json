@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014046CCC0",
+ "target": "sub_000000014046CCC0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): callee_14046CAD0::?A0xc61a95f8::GetInfo_14046CAD0, call_14046CAD0"
+ ],
+ "functions_verified": [
+  "0x000000014046CAD0",
+  "0x000000014046CCC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cb011a04da05681c60eb11eb2f935e5985314446e12bc63829a93c1f7d451ad3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:40:08",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 callee_14046CAD0::?A0x6f8bb655::sub_000000014046CAD0: 2 byte(s) differ, first at +0x39: ours 40 41 83 f9 01 48 89 50 / original 38 41 83 f9 01 48 89 50 bodies n",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 callee_14046CAD0::?A0x6f8bb655::sub_000000014046CAD0: 2 byte(s) differ, first at +0x39: ours 40 41 83 f9 01 48 89 50 / original 38 41 83 f9 01 48 89 50 bodies n"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

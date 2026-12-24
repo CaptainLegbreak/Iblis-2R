@@ -1,0 +1,45 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141211FD0",
+ "target": "thunk:vdtor:bgs::protocol::BGSMessageOptions",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x0000000141211FD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ce1d38e9de592a85f070218d0095d566d653e7abc071c08bc6b7f1c4675d7868",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:54:27",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7BGSMessageOptions@protocol@bgs@@6B@+0x40: bgs::protocol::BGSMessageOptions::ByteSize is marked 0x14127d220 but the original uses 0x141124130",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7BGSMessageOptions@protocol@bgs@@6B@+0x40: bgs::protocol::BGSMessageOptions::ByteSize is marked 0x14127d220 but the original uses 0x141124130"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

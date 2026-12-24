@@ -1,0 +1,42 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001412DE040",
+ "target": "sub_00000001412DE040",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001404ABB58",
+  "0x00000001412DE040"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fec9fa5512f11c8f378828b6cee4269a3e6aff01fd6bf3742323b9802f9a5689",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:41:20",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 ??_9sub_00000001412DE040_Interface@@$BCI@AA: 1 byte(s) differ, first at +0x5: ours 28 / original 38",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 ??_9sub_00000001412DE040_Interface@@$BCI@AA: 1 byte(s) differ, first at +0x5: ours 28 / original 38"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 14:58:32"
+}

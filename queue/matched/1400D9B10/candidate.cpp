@@ -1,3 +1,4 @@
+#include "D2R/SkillLevel.h"
 #include "D2Assert.h"
 
 typedef unsigned char uint8_t;
@@ -64,10 +65,7 @@ int sub_00000001400D9B10(Skill_1400D9B10* pSkill, D2UnitStrc* pTarget, int* pRan
         nValue += SKILLS_GetBonusSkillLevel(pPlayer, (Entry_14024AAB0*)pSkill, 0);
     uint8_t nVersion = pPlayer->nVersion;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
-    int* pLimit = g_aDataTables[nVersion].pDataTables->pLimit_1500;
-    int nClamped = nValue > 0 ? nValue : 0;
-    if (nClamped >= *pLimit)
-        nClamped = *(const volatile int*)pLimit;
+    int nClamped = SKILLS_CapSkillLevel(nValue, g_aDataTables[nVersion].pDataTables);
     *pRange = sub_000000014028D240(nVersion, (Object_1401B5340*)pPlayer, pEntry->n84, pEntry->nSkill, nClamped);
     *pDistance = UNITS_GetDistanceToOtherUnit((D2UnitStrc*)pPlayer, pTarget);
     if (*pDistance > *pRange)
