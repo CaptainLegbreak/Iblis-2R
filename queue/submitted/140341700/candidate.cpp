@@ -19,7 +19,27 @@ int Complete(D2GameStrc*,D2UnitStrc*); // 0x1403415B0
 int AttachSound(D2GameStrc*,D2UnitStrc*); // 0x140341620
 int QuestFX(D2GameStrc*,D2UnitStrc*); // 0x140320170
 // Existing known gameplay FX callback stays opaque; no packet/body inspection or reconstruction.
-void QUESTS_StateDebug(D2QuestDataStrc*,int); // 0x14031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs same actual Quest object, source-supported prefix view only.
 void QUESTS_CreateTimer(D2QuestDataStrc*,QuestTimer,int); // 0x14031B570
 bool TimerStatus(D2GameStrc*,D2QuestDataStrc*); // 0x1403416B0
@@ -41,6 +61,6 @@ void ACT5Q4_Callback08_MonsterKilled(D2QuestDataStrc*q,D2QuestArgStrc*e){
  SUNIT_IterateUnitsOfType(e->game,0,e->target,reinterpret_cast<UnitCallback>(PartyGoal));
  SUNIT_IterateUnitsOfType(e->game,0,e->target,reinterpret_cast<UnitCallback>(Complete));
  SUNIT_IterateUnitsOfType(e->game,0,e->target,reinterpret_cast<UnitCallback>(AttachSound));
- SetGlobalState(q->game,38,13);TriggerFX(q->game,17);QUESTS_StateDebug(q,4);
+ SetGlobalState(q->game,38,13);TriggerFX(q->game,17);QUESTS_StateDebug_Inline(q,4);
  if(!ex->timer){ex->timer=1;QUESTS_CreateTimer(q,TimerStatus,8);}
 }

@@ -12,9 +12,30 @@ void Scroll(void*,Unit*,Unit*,unsigned short); // 0x0000000140320080
 struct Owner_1402C4E80;struct Unit_1402C4E80;
 void* GetFlags(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
 struct Game;struct D2QuestEventStrc;
-void DeleteItem(Game*,D2UnitStrc*,unsigned,D2QuestEventStrc*); // 0x000000014031BC90
+void QUESTS_DeleteItemEx(Game*,D2UnitStrc*,unsigned,D2QuestEventStrc*); // 0x000000014031BC90
+// iblis: differs the same parameters, under the types this unit uses
 struct Quest;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 using Callback=int(*)(D2GameStrc*,D2UnitStrc*,void*);
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,Callback); // 0x000000014032D5F0
 int Status(D2GameStrc*,D2UnitStrc*); // 0x000000014033D940
@@ -24,6 +45,7 @@ struct Unit_14033EB00;
 int PartyGoal(D2GameStrc*,Unit_14033EB00*); // 0x000000014033EB00
 int Completion(D2GameStrc*,D2UnitStrc*); // 0x000000014033EB90
 bool Spawn(D2GameStrc*,D2QuestDataStrc*); // 0x0000000140340660
+// iblis: differs the same parameters, under the types this unit uses
 void QUESTS_CreateTimer(D2QuestDataStrc*,bool(*)(D2GameStrc*,D2QuestDataStrc*),int); // 0x000000014031B570
 Room* UNITS_GetRoom(D2UnitStrc*); // 0x0000000140237CA0
 const unsigned g_dwBitMasks[32]={0x1u,0x2u,0x4u,0x8u,0x10u,0x20u,0x40u,0x80u,0x100u,0x200u,0x400u,0x800u,0x1000u,0x2000u,0x4000u,0x8000u,0x10000u,0x20000u,0x40000u,0x80000u,0x100000u,0x200000u,0x400000u,0x800000u,0x1000000u,0x2000000u,0x4000000u,0x8000000u,0x10000000u,0x20000000u,0x40000000u,0x80000000u}; // 0x0000000141578EC0
@@ -39,4 +61,4 @@ inline int X(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed-
 inline int Y(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->fixed->y;default:if(u->path)return u->path->y;return 0;}}
 // Full primary a5q3.cpp519 + independently anchored operation67. Current ordinary engine requires quest33 registered, rejects active timer/objectmode, and returns handled1. Read-only successful potion result reused across pure flags lookup, retaining actual modern single lookup.
 // 0x0000000140340810
-int OBJECTS_OperateFunction67_FrozenAnya(Op*op,int operate){if(op->object&&op->object->mode)return 0;auto q=GetQuest(op->game);if(q->timerActive)return 0;if(!Potion(op->game,op->player)){Scroll(GetQuestGame(q),(Unit*)op->player,(Unit*)op->object,20131);if(q->state==1){q->status=0;Iterate(q,3,(Callback)Status);}return 1;}auto flags=(Flags*)GetFlags((Owner_1402C4E80*)op->game,(Unit_1402C4E80*)op->player);if(GetFlag(flags,q->filter,0)||GetFlag(flags,q->filter,1))return 0;--q->potions;DeleteOptions options;options.flag=false;DeleteItem((Game*)op->game,op->player,0x20656369,(D2QuestEventStrc*)&options);QUESTS_StateDebug((D2QuestDataStrc*)((Quest*)q), 5);q->drehyaState=1;SetFlag(flags,37,13);SetFlag(flags,37,1);q->status=0;Iterate(q,5,(Callback)Status);TriggerFX(q->game);SUNIT_IterateUnitsOfType(op->game,0,op->player,(Callback)PartyGoal);SUNIT_IterateUnitsOfType(op->game,0,op->player,(Callback)Completion);if(!q->timerActive){q->timerActive=1;q->x=X(op->object);q->y=Y(op->object);QUESTS_CreateTimer(q,Spawn,1);auto room=UNITS_GetRoom(op->object);if(room)room->ex->flags|=0x400000;}return 1;}
+int OBJECTS_OperateFunction67_FrozenAnya(Op*op,int operate){if(op->object&&op->object->mode)return 0;auto q=GetQuest(op->game);if(q->timerActive)return 0;if(!Potion(op->game,op->player)){Scroll(GetQuestGame(q),(Unit*)op->player,(Unit*)op->object,20131);if(q->state==1){q->status=0;Iterate(q,3,(Callback)Status);}return 1;}auto flags=(Flags*)GetFlags((Owner_1402C4E80*)op->game,(Unit_1402C4E80*)op->player);if(GetFlag(flags,q->filter,0)||GetFlag(flags,q->filter,1))return 0;--q->potions;DeleteOptions options;options.flag=false;QUESTS_DeleteItemEx((Game*)op->game,op->player,0x20656369,(D2QuestEventStrc*)&options);QUESTS_StateDebug_Inline((D2QuestDataStrc*)((Quest*)q), 5);q->drehyaState=1;SetFlag(flags,37,13);SetFlag(flags,37,1);q->status=0;Iterate(q,5,(Callback)Status);TriggerFX(q->game);SUNIT_IterateUnitsOfType(op->game,0,op->player,(Callback)PartyGoal);SUNIT_IterateUnitsOfType(op->game,0,op->player,(Callback)Completion);if(!q->timerActive){q->timerActive=1;q->x=X(op->object);q->y=Y(op->object);QUESTS_CreateTimer(q,Spawn,1);auto room=UNITS_GetRoom(op->object);if(room)room->ex->flags|=0x400000;}return 1;}

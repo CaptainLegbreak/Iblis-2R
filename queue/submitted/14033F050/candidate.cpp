@@ -10,7 +10,6 @@ struct Quest_14033F050;
 struct D2GameStrc
 {
     char _unk0x000[0x104];
-    unsigned char nDifficulty;                       // +0x104
 };
 
 struct D2PlayerDataStrc
@@ -41,7 +40,6 @@ struct D2Act5Quest3Strc
 struct Quest_14033F050
 {
     int nQuestId;                                    // +0x00
-    int _unk0x04;
     D2GameStrc* pGame;                               // +0x08
     unsigned char nActNo;                            // +0x10
     unsigned char bNotIntro;                         // +0x11
@@ -67,7 +65,27 @@ __forceinline int QUESTRECORD_GetQuestState(D2BitBufferStrc*b,int q,int state){D
 struct Owner_1402C4E80;struct Unit_1402C4E80;
 void* PlayerFlags(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
 struct Quest;struct Event;
-void QUESTS_StateDebug(Quest*,int); // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(Quest* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void QUESTS_QuickRemovePlayerGUID(Quest*,Event*); // 0x000000014031FB10
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,QUESTUNITITERATE); // 0x000000014032D5F0
 void ACT5Q3_RemoveTownNpcs(Quest_14033F050*); // 0x000000014033E150
@@ -94,7 +112,7 @@ void ACT5Q3_Callback03_ChangedLevel(Quest_14033F050* pQuestData, D2QuestArgStrc*
         bool bStateChanged = false;
         if (pQuestData->nInitNo <= 2)
         {
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData),3);
+            QUESTS_StateDebug_Inline(reinterpret_cast<Quest*>(pQuestData),3);
             bStateChanged = true;
         }
 
@@ -124,7 +142,7 @@ void ACT5Q3_Callback03_ChangedLevel(Quest_14033F050* pQuestData, D2QuestArgStrc*
                 return;
             }
 
-            QUESTS_StateDebug(reinterpret_cast<Quest*>(pQuestData),3);
+            QUESTS_StateDebug_Inline(reinterpret_cast<Quest*>(pQuestData),3);
             if (!pQuestData->fLastState)
             {
                 pQuestData->nStatusFlags = 0;

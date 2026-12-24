@@ -32,7 +32,27 @@ struct State_140340EA0
 };
 
 struct D2QuestDataStrc;
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 
 inline Handler_140340EA0* FindHandler_140340EA0(HandlerList_140340EA0* pList, int nId)
 {
@@ -54,7 +74,7 @@ bool sub_0000000140340EA0(State_140340EA0* pState)
     if (pState->nState < 4 && pState->active)
     {
         if (pState->nState == 0)
-            QUESTS_StateDebug(reinterpret_cast<D2QuestDataStrc*>(pState), 1);
+            QUESTS_StateDebug_Inline(reinterpret_cast<D2QuestDataStrc*>(pState), 1);
         return true;
     }
     Handler_140340EA0* pHandler = FindHandler_140340EA0(pState->game->pHandlers, pState->nTargetQuest);

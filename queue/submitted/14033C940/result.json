@@ -1,0 +1,51 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014033C940",
+ "target": "sub_000000014033C940",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, BITMANIP_GetBitState, QUESTRECORD_GetQuestState, UnitIterate"
+ ],
+ "functions_verified": [
+  "0x000000014031FB10",
+  "0x000000014033C940"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x1da",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "986af265da8495c9f845adbbf277caaae9f9b3c65ccbcb80da54b6a20df231d8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:29:40",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_000000014033C940: ours is 392 bytes, the original is 497 with 1 LTCG dropped-argument setup(s) removed: sub_000000014033C940: ours is 385 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014033C940: ours is 392 bytes, the original is 497 with 1 LTCG dropped-argument setup(s) removed: sub_000000014033C940: ours is 385 bytes, the origina"
+  }
+ ]
+}

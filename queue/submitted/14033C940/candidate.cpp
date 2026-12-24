@@ -40,7 +40,27 @@ struct D2QuestDataStrc
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 // Actual full matched quest GUID-removal body; private noinline exposes genuine preserved registers.
 static __declspec(noinline) void sub_000000014031FB10(D2QuestDataStrc*,D2QuestArgStrc*);
@@ -90,7 +110,7 @@ void sub_000000014033C940(D2QuestDataStrc*q,D2QuestArgStrc*e){
  const int level=e->nNewLevel;if(level==111||level==112){
  if(q->bNotIntro && q->nKilledWussies<5){
  bool started=false;
- if(q->nInitNo==1||q->nInitNo==2){QUESTS_StateDebug(q,3);started=true;}
+ if(q->nInitNo==1||q->nInitNo==2){QUESTS_StateDebug_Inline(q,3);started=true;}
  if(!q->nState){UnitIterate(q,1);q->pfCallback=nullptr;}
  else if(!started)return;
  SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014033BE50));return;
@@ -102,7 +122,7 @@ void sub_000000014033C940(D2QuestDataStrc*q,D2QuestArgStrc*e){
  const int quest=q->nQuest;
  D2_ASSERT(f);
  if(QUESTRECORD_GetQuestState(f,quest,0)==1||QUESTRECORD_GetQuestState(f,quest,1)==1)return;
- QUESTS_StateDebug(q,3);
+ QUESTS_StateDebug_Inline(q,3);
  SUNIT_IterateUnitsOfType(q->pGame,0,nullptr,reinterpret_cast<int(*)(D2GameStrc*, D2UnitStrc*, void*)>(sub_000000014033BE50));
  if(q->nState || !q->bNotIntro || q->nKilledWussies>=5)return;
  UnitIterate(q,1);q->pfCallback=nullptr;
