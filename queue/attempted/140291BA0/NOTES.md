@@ -1,0 +1,9 @@
+
+## 2r-mkh0 (esk), 2026-12-24 00:55:44Z
+
+# Full GetUseState first source port, bounded negative
+Primary Common/SKILLS/Skills.cpp3083 and full Level1328, StartMana1217, Charges3050, Inventory first/next helpers. High source pairing independently corroborated by entire1009B flow, return codes, flags, check call sequence and modern combo threshold tail. All eleven direct gameplay API roles known and kept opaque; no protected/body work. 291880 ordinary skill-linked stat350 sum independently established by matched44BFB0/44D0B0/44EF50 callers. Mana291FA0 modern FOUR inputs are current life/current mana snapshots, classic two-input body antecedent; skill delay modern Unit/Skill order retained.
+
+Initial literal cap source1020raw/992normalized, repeated normal log same. AGENTS requires exact shared D2R/SkillLevel.h for observed +1500 reload cap, so initial homemade-cap sources are NOT adoption candidates. Preferred corrected source includes UNMODIFIED owner SkillLevel.h with true pLimit_1500 field and GetTables guard,1022raw/994normalized/native1009, all four retail assertions. Process-only CL adds exact pinned SDK19041 ucrt/shared include directories because common's pinned system paths omit their nondefault campaign location. No settings/tool/header/checker changes. Same flags/optimization, all header files actual preexisting SDK.
+
+Inventory next source guard on itemData retained. Native instead checks adjusted extra-data subobject address; no unproven valid-data assumption or null guard deletion was used to force this. All stat snapshots, charge traversal, 64-layer computation, skill level clamps, inferno state12 count guard/dynamic state word and combo threshold preserved. Broad instruction/control/layout differences remain, not an isolated15B scheduling issue. No EQUAL/helper parity claim.
