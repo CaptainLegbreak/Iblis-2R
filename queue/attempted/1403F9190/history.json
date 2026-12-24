@@ -9,5 +9,15 @@
   "distance": 1003,
   "last_problem": "sub_00000001403F9190: ours is 799 bytes, the original is 818",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:26:51Z",
+  "released": "2026-12-24 08:27:01Z",
+  "reason": "SetGuidedTarget: 26 bytes; the original keeps a second copy of the path pointer in r9 (0 when null) between the x and y getters and an assert in y. Walk no gain",
+  "compiles": 13,
+  "distance": 1033,
+  "last_problem": "MISSMODE_SetGuidedTarget: ours is 784 bytes, the original is 818"
  }
 ]
