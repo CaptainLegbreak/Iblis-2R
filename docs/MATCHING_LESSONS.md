@@ -5124,3 +5124,11 @@ Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for
 - `for (;;) { ...; return; }` after an early `X(); return;` gives the tail call without a frame pointer (0x141368F60). `pPart ? pPart : nullptr` moves a base pointer's `lea` to the prologue (0x1413AE490).
 - **Protobuf MergeFrom with repeated fields**: the disabled `GOOGLE_DCHECK_GE/LT` in `Get()` use up temporaries' flags; write them for the first list only (0x1413CD0A0).
 - Open: the order of two independent stores, a vtable or pointer against a zero (0x1413AE490, 0x14130ED70: 4 bytes each). Forty forms and three walks did nothing; it needs a new idea, not more of the same.
+- **A hash map lookup inlined whole** (0x1401418A0, after 0x140CC8590): when the key is loaded between the bucket pointer's load and its null test
+  (`mov r9,[map+8]; mov r8,[key]; test r9,r9; je`), the find returns an iterator (node, bucket, end) and has its own FindLink loop; a find that
+  returns the node loads the key after the test. Keep the key in a local of the caller, and test `it.pNode`.
+- **An owning reference returned from an inlined function** (0x1401418A0): the function builds it in a holder without a destructor and returns
+  the raw pointer (early `return nullptr` for each missing piece), the caller wraps it. The two references of one class can need two destructor
+  shapes: the temporary's reads its pointer into a local once, the named one's passes the member itself on by reference.
+- **`append(const String&)` against `append(data, size)`** (0x1401418A0): the reference form decides which of two registers is the base in
+  an earlier `mov [rax+r12], 0`. Try it when only a base and index are swapped.
