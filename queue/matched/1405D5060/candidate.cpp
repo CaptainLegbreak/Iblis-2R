@@ -1,6 +1,6 @@
 struct D2GlobalStateStrc
 {
-    char pad0x0000[0x1290A0];
+    char pad0x0000[0x129090];
     unsigned char nDifficultyMode;          // 0x1290A0
 };
 

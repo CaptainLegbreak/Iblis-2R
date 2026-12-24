@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140186050",
+ "target": "sub_0000000140186050",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables, StateBits, CheckState, AnimationFrame"
+ ],
+ "functions_verified": [
+  "0x0000000140186050"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x228",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x24e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fb951e391332fe4e5784651b0ce5ec8aa2f02f71cbbb89e75e4d92307e3d108c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:22:49",
+ "contributor": "claude",
+ "chat": "2r-vt32",
+ "attempts": 1,
+ "history": []
+}

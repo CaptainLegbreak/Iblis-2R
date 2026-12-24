@@ -50,7 +50,7 @@ void sub_00000001404794F0()
         tRequest.nKind = 0;
         tRequest.n08 = 0;
         tRequest.n10 = 0;
-        if (sub_0000000140BA7E90((char*)sub_0000000140B8B7B0() + 0x545490, 0, &tRequest) != 2
+        if (sub_0000000140BA7E90((char*)sub_0000000140B8B7B0() + 0x544FC0, 0, &tRequest) != 2
             && g_0000000141C813CB && g_0000000141C8146E)
             sub_0000000140C086E0();
     }

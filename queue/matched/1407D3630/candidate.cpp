@@ -243,7 +243,7 @@ struct Loader_1407C3620
 };
 __forceinline ResourceRef_1407C3620 Open(const char* szPath)
 {
-    return reinterpret_cast<Loader_1407C3620*>((char*)sub_00000001407EA880() + 0x160B8)->Load(szPath, 1);
+    return reinterpret_cast<Loader_1407C3620*>((char*)sub_00000001407EA880() + 0x160A8)->Load(szPath, 1);
 }
 struct Entry_1407D2040;
 struct Vector_1407D2040

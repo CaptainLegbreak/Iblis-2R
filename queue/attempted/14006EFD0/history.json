@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 the bytes are equal, but ?4??sub_000000014006EFD0::s_tObject would start at 0x141e99e90 (sub_000000014006EFD0+0x64) and at 0x141e99ea0 (??__Fs_tObject@?4??sub_0",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 the bytes are equal, but ?4??sub_000000014006EFD0::s_tObject would start at 0x141e99e90 (sub_000000014006EFD0+0x64) and at 0x141e99ea0 (??__Fs_tObject@?4??sub_0"
+ }
+]

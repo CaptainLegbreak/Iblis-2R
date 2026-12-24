@@ -17,5 +17,5 @@ void sub_0000000140BDDF60(void* pContext)
     Flags140BDDF60 flags;
     flags.bFirst = true;
     flags.bSecond = true;
-    sub_0000000140BADC00(pObject + 0x50b5f0, &flags);
+    sub_0000000140BADC00(pObject + 0x50B340, &flags);
 }

@@ -188,7 +188,7 @@ struct Resource : ResourceBase, EnableShared<Resource>   // vtable 0x00000001416
 struct ResourceBlock : RefCount   // vtable 0x0000000141645AF8
 {
     __forceinline explicit ResourceBlock(const char* pPath) : tResource(pPath) {}
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     int GetDeleter() override;    // 0x0000000140078600
     void Destroy() override;      // 0x00000001400785F0
     void DeleteThis() override;   // 0x00000001400785D0

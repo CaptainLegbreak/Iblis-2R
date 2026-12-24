@@ -41,7 +41,7 @@ struct Record_1403838E0
 
 struct Object_1403838E0
 {
-    char pad00000[0x19008];
+    char pad00000[0x176F8];
     Map_1403838E0 tMap;                         // 0x19008
 };
 

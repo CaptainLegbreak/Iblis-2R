@@ -1,0 +1,23 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:56:13Z",
+  "released": "2026-12-24 07:59:54Z",
+  "reason": "All 605 code bytes are equal; only the unwind entries differ (3 on our side, 1 in the original, whose 47-byte prologue holds the early return). Needs tools/pgo.py to join them, see NOTES.md; source is finished.",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x4d; added the TLS slot to the epoch's offset at +0x53; moved the static guard's initialiser inline at +0x67 (61 bytes); moved the static guard's initialiser inline at +0x89 (69 bytes); moved the static guard's initialiser inline at +0xc6 (61 bytes); ",
+  "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:10:45Z",
+  "released": "2026-12-24 08:19:54Z",
+  "reason": "all bytes equal; only the unwind data differs: one entry in the original, three in ours (see NOTES.md)",
+  "compiles": 5,
+  "distance": 1007,
+  "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x4d; added the TLS slot to the epoch's offset at +0x53; moved the static guard's initialiser inline at +0x67 (61 bytes); moved the static guard's initialiser inline at +0x89 (69 bytes); moved the static guard's initialiser inline at +0xc6 (61 bytes); "
+ }
+]

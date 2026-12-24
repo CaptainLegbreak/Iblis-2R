@@ -20,5 +20,25 @@
   "distance": 0,
   "last_problem": "sub_00000001412BF980: ours is 212 bytes, the original is 196",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:39:09Z",
+  "released": "2026-12-24 07:42:21Z",
+  "reason": "equal with 0x140B911F0 argument 1 in the dropped-argument table (requested); pass 0x80 and 0x10 for the last two",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): Store_1412BF980"
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:01:03Z",
+  "released": "2026-12-24 08:02:39Z",
+  "reason": "equal; waits only for 0x140B911F0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): Store_1412BF980"
  }
 ]

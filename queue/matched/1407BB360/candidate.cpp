@@ -125,7 +125,7 @@ ResourceRef_1407C3820 sub_00000001407BB360(entt::registry& tRegistry, const entt
     ResourceRef_1407C3820 tResource;
     if (tPath.nSize != 0)
     {
-        tResource = reinterpret_cast<Manager_1407C3820*>((char*)sub_00000001407EA880() + 0x16328)->Open(tPath.pData);
+        tResource = reinterpret_cast<Manager_1407C3820*>((char*)sub_00000001407EA880() + 0x16318)->Open(tPath.pData);
         if (tResource.p->nState != 4)
         {
             Resources_1407BB360& t = tRegistry.get_or_emplace<Component_1407BB360>(nEntity).tResources;

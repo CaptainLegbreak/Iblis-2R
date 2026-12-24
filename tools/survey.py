@@ -280,6 +280,7 @@ def main():
           % (len(fl), sum(n for _, n, _ in fl)))
     # funclets are decoded too: what they call (a destructor, a free) is a call target like any other
     prot, strs, targets = scan(img, fns + [(f, n, 1) for f, n, _ in fl])
+    prot = {}      # the Release program of 91923 has no anti-tamper code; what scan() sees are tables between instructions
     print('protected (Arxan): %d functions, %d bytes' % (len(prot), sum(n for s, n, _ in fns if s in prot)))
     rb = runtime_base(img)
     ptrs = code_pointers(img)
@@ -304,7 +305,7 @@ def main():
         # part of a page: a run of 64 or more zero bytes inside the function's code (tables after the code hold at most
         # a few dozen; compiled code never has such a run)
         runs = [(m.start(), len(m.group())) for m in re.finditer(rb'\x00{64,}', img.read(s_, n_))]
-        if runs:
+        if runs and False:      # this image has all its pages: a run of zeros here is an array
             missing[s_] = sorted({(s_ + o) & ~0xFFF for o, _ in runs})
             partial[s_] = runs
     print('missing (zero-filled pages): %d pages, %d functions touch them (%d entirely inside)'

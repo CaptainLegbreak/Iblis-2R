@@ -13,22 +13,22 @@ __forceinline Record* GetRecord(unsigned char v,int id){auto*t=GetTables(v);if(i
 void sub_00000001402ABD90(unsigned char,Level*,int,int,int,int,bool); // 0x00000001402ABD90
 // iblis: differs Complete primary Outdoors151/actual current parent proves all seven physical inputs including dataset, Level, x,y,preset,picked,flag. Old three-slot callback view is partial only.
 struct Cave{int level,arg,relative,tall,wide;};
-const Cave g_0000000141731010[3]={{112,0,0,913,914},{117,0,1,983,984},{117,0,0,985,986}}; // 0x0000000141731010
+const Cave g_0000000141644A20[3]={{112,0,0,913,914},{117,0,1,983,984},{117,0,0,985,986}}; // 0x0000000141644A20
 // 0x00000001402BA990
 void sub_00000001402BA990(unsigned char v,Level*l){
  Outdoor*out=l->out;
  for(int i=0;i<3;++i){
- if(l->id==g_0000000141731010[i].level){
+ if(l->id==g_0000000141644A20[i].level){
  int preset;int x;int y;
  if(l->coord.w>l->coord.h){
- preset=g_0000000141731010[i].wide;
+ preset=g_0000000141644A20[i].wide;
  GetRecord(v,preset);
- x=g_0000000141731010[i].relative?out->gridWidth-2:0;y=2;
+ x=g_0000000141644A20[i].relative?out->gridWidth-2:0;y=2;
  }else{
- preset=g_0000000141731010[i].tall;
+ preset=g_0000000141644A20[i].tall;
  GetRecord(v,preset);
- x=2;y=g_0000000141731010[i].relative?out->gridHeight-2:0;
+ x=2;y=g_0000000141644A20[i].relative?out->gridHeight-2:0;
  }
- sub_00000001402ABD90(v,l,x,y,preset,g_0000000141731010[i].arg,false);
+ sub_00000001402ABD90(v,l,x,y,preset,g_0000000141644A20[i].arg,false);
  }}
 }

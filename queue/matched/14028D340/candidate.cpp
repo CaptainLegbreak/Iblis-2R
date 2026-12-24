@@ -2,7 +2,7 @@
 struct Object_1401B5340;
 struct SkillFormulaContext {
  virtual void* Evaluate(bool,void*); // 0x000000014028D1D0
- virtual void EvaluateOther(unsigned char,unsigned char); // 0x00000001402C20A0
+ virtual void EvaluateOther(unsigned char,unsigned char); // 0x000000014028D6D0
  Object_1401B5340* owner0;Object_1401B5340* owner1;Object_1401B5340* owner2;Object_1401B5340* owner3;Object_1401B5340* owner4;Object_1401B5340* owner5;Object_1401B5340* owner6;
  int level;bool enabled;int skillId,skillLevel;
  void BindOwner(Object_1401B5340* owner){owner0=owner;owner2=owner;owner4=owner;owner5=owner;}

@@ -60,7 +60,7 @@ void sub_00000001404995B0(Panel_1404995B0* pPanel)
     g_0000000141C78737 = false;
     pPanel->pTabs = Cast_1404995B0<sub_00000001405F8B00>(UI_FindDescendantByName((Widget*)pPanel, "Tabs"));
     pPanel->pCharacters = Cast_1404995B0<sub_000000014060F1E0>(UI_FindDescendantByName((Widget*)pPanel, "CharacterList"));
-    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x545490, 1)
+    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x544FC0, 1)
         && (((Player_1404995B0*)g_0000000141D3AA00)[(unsigned int)g_PlayerIndex].nFlags & 0x10))
         return;
     sub_00000001405FADC0(pPanel->pTabs, 1, 0);

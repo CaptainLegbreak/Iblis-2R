@@ -79,14 +79,14 @@ extern bool g_0000000141C79063;   // 0x0000000141C79063
 // 0x000000014047ABE0
 void sub_000000014047ABE0(Callback_14047ABE0* pCallback)
 {
-    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x545490, 1))
+    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x544FC0, 1))
     {
         if (!g_0000000141C79063)
         {
             g_0000000141C79063 = true;
             g_0000000141C813CA = false;
             Argument_14047ABE0 tArgument(5, sub_000000014047A310);
-            sub_0000000140BA8100((Signal_140120330*)((char*)sub_0000000140B8B7B0() + 0x545490), (Argument_140120330*)&tArgument);
+            sub_0000000140BA8100((Signal_140120330*)((char*)sub_0000000140B8B7B0() + 0x544FC0), (Argument_140120330*)&tArgument);
             (Callback_14047ABE0&)g_00000001419034E8 = *pCallback;
         }
     }

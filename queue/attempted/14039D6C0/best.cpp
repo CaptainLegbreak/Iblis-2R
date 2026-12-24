@@ -1,39 +1,320 @@
 #include "D2Assert.h"
-extern "C" float ceilf(float); // 0x0000000141518C38
-extern "C" void* memset(void*,int,unsigned long long);
-struct Unit;struct StatList;struct StatRecord;struct Room;
-struct Game{char pad0[0x104];unsigned char difficulty;char pad105;unsigned char version;char pad107[0x1D];int expansion;unsigned short flags;char pad12A[0x2106];Unit*players[128];Unit*monsters[128];Unit*objects[128];Unit*items[128];Unit*missiles[128];};
-struct Seed{unsigned low,high;};struct Coord{int x,y;};struct Path{unsigned short pad0,x,pad4,y;char pad8[0x40];unsigned flags;};struct StaticPath{char pad[0x10];Coord coord;};
-struct MissileData{char pad[0xC];short skill,level,total,pad12;float milliseconds;char pad18[0x18];int step;unsigned char triggered;};
-struct Unit{int type,classId;unsigned id;int mode;MissileData*data;char pad18[0x10];Seed seed;char pad30[8];union{Path*path;StaticPath*fixed;};char pad40[0x48];StatList*stats;char pad90[0x22];unsigned short sound;char padB4[4];Unit*soundTarget;char padC0[0x28];int ownerType,ownerId;char padF0[0x34];unsigned flags,flagsEx;int context;char pad130[0x28];Unit*next;char pad160[0x5D];unsigned char version;};
-struct Record_1400C5F30{char pad[0x3A];short sub;char pad3C[0x1C];short overlay;char pad5A[2];int param[5];char pad70[0x4C];unsigned rangeCalc;char padC0[0x10C];};
-struct Skill{char pad[0x84];unsigned auraRange;char pad88[0x108];unsigned calc[4];};
-Record_1400C5F30* sub_00000001400C5F30(unsigned char,int); // 0x00000001400C5F30
-void* GetSkill(unsigned char,int); // 0x0000000140067390
-Unit* Server(Game*,int,int); // 0x000000014032BC80
-// iblis: differs equivalent known gameplay game/unit prefixes and actualpointerresult/full3formals.
-int sub_0000000140399200(Game*,Unit*); // 0x0000000140399200
-// iblis: differs actual known collisionintresult andfulltwoformaltypedgameplayview.
-int Evaluate(unsigned char,Unit*,unsigned,int,int); // 0x000000014028D240
-// iblis: differs equivalent actual ordinary ownerpointer andunsignedcalc bitrepresentation, fullfiveformals retained.
-inline unsigned ClassId(Unit*u){if(!u)return ~0u;return(unsigned)u->classId;}
-// Non-original unsigned low32 ClassId representation preserves nullUINT_MAX conversion to actual intrecordindex.
-inline int SkillId(Unit*u){if(u&&u->type==3){auto data=u->data;if(!data)return 0;return data->skill;}return 0;}
-inline int Level(Unit*u){if(u&&u->type==3){auto data=u->data;if(!data)return 0;return data->level;}return 0;}
-__forceinline int Frames(const Unit*u){if(u&&u->type==3){const auto*data=u->data;if(!data)return 0;return(int)ceilf(data->milliseconds/40.0f);}return 0;}
-inline int Elapsed(const Unit*u){if(u&&u->type==3){const auto*data=u->data;if(!data)return 0;const int frames=Frames(u);return data->total-frames;}return 0;}
-inline Unit* Owner(Game*g,Unit*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return Server(g,u->ownerType,u->ownerId);}
-inline int Dead(Unit*u){if(!u)return 1;if(u->flags&0x10000)return 1;switch(u->type){case 0:if(u->mode==0||u->mode==17)return 1;return 0;case 1:if(u->mode==0||u->mode==12)return 1;return 0;}if(u->flagsEx&0x4000000)return 1;return 0;}
-inline int Step(Unit*u){if(u&&u->type==3){auto data=u->data;if(data){auto field=&data->step;if(field)return*field;}}return 0;}
-inline void SetStep(Unit*u,int value){if(u&&u->type==3){auto data=u->data;if(data){auto field=&data->step;if(field)*field=value;}}}
-inline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord.x;default:if(u->path){D2_ASSERT(u->path);return u->path->x;}return 0;}}
-inline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord.y;default:if(u->path){D2_ASSERT(u->path);return u->path->y;}return 0;}}
-// Non-original scalar low32 result/publication view of the complete actual SEED state update; realLimited has the same one-update positive-range semantics. Force-inlined where retail expands it.
-__forceinline unsigned Random(Seed*s){unsigned long long value=0x6AC690C5ull*s->low+s->high;s->low=(unsigned)value;s->high=(unsigned)(value>>32);return(unsigned)value;}
-__forceinline unsigned Limited(Seed*s,int max){if(max<=0)return 0;unsigned roll=Random(s);if(max&(max-1))return roll%(unsigned)max;return roll&(max-1);}
-struct D2MissileStrc{unsigned flags;Unit*owner;Unit*origin;Unit*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level;char pad44[0x24];int castId;char pad6C[0x2C];};
-Unit* Create(Game*,D2MissileStrc*); // 0x00000001403AEEA0
-// iblis: differs actualsourceknown gameplay gamepointer; full parameterrecord pointer API.
-// Whole primaryMissMode5162/005AFB80 andfullsupported45A670, anchoredtable28. Actual modern castId,elapsedframes,ordinaryseedLCG andskillformulas, no protected/crypto/networkbody.
+
+
+struct StatList;
+struct D2ActiveRoomStrc;
+struct D2DynamicPathStrc
+{
+    unsigned short wOffsetX, wX, wOffsetY, wY;
+    char pad08[8];
+    unsigned short nAimX, nAimY;
+    char pad14[0xC];
+    D2ActiveRoomStrc* pRoom;
+    char pad28[0x20];
+    unsigned dwFlags;
+    char pad4C[0xC];
+    int nMissilePattern;
+    char pad5C[0x14];
+    struct D2UnitStrc* pTargetUnit;
+};
+struct D2StaticPathStrc { char pad00[0x10]; int nX, nY; };
+struct D2MissileDataStrc
+{
+    char pad00[0xC];
+    short nSkill, nSkillLevel;
+    short nTotalFrames;
+    char pad12[2];
+    float flCurrentFrame;
+    char pad18[4];
+    unsigned int dwFlags;
+    char pad20[0x10];
+    int nTargetX, nTargetY;
+};
+struct D2SeedStrc { unsigned int nLowSeed, nHighSeed; };
+struct D2UnitStrc
+{
+    int dwUnitType, dwClassId;
+    unsigned dwUnitId;
+    int mode;
+    D2MissileDataStrc* pMissileData;
+    char pad18[0x10];
+    D2SeedStrc pSeed;
+    char pad30[8];
+    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
+    char pad40[0x48];
+    StatList* pStatList;
+    char pad90[0x58];
+    int nOwnerType, nOwnerId;
+    char padF0[0x34];
+    unsigned dwFlagEx;
+    unsigned secondaryFlags;
+    int dwOwnerGUID;
+    char pad130[0x28];
+    D2UnitStrc* pListNext;
+    char pad160[0x5D];
+    unsigned char nVersion;
+};
+struct D2GameStrc
+{
+    char pad00[0x106];
+    unsigned char nVersion;
+    char pad107[0x69];
+    int dwGameFrame;
+    char pad174[0x20BC];
+    D2UnitStrc* pPlayerList[128];
+    D2UnitStrc* pMonsterList[128];
+    D2UnitStrc* pObjectList[128];
+    D2UnitStrc* pItemList[128];
+    D2UnitStrc* pMissileList[128];
+};
+struct Record_1400C5F30
+{
+    char pad00[0x3A];
+    short nSubMissile[3];
+    char pad40[6];
+    short nHitSubMissile[4];
+    char pad4E[0xE];
+    int dwParam[5];
+    int dwHitPar[13];
+    int dwSrvCalc;
+    char padA8[0x14];
+    int dwRangeCalc;
+    char padC0[0xE8];
+    unsigned char nSubLoops;
+};
+struct Record_1401B7560
+{
+    char pad00[0x70];
+    int dwAuraFilter;
+    char pad74[0xC];
+    int dwAuraLenCalc;
+    int auraRange;
+    char pad88[0x1A];
+    short nAuraState;
+    char padA4[0xEC];
+    int dwCalc[4];
+    char pad1A0[0x18];
+    int dwParam[8];
+};
+struct D2MissileStrc
+{
+    unsigned dwFlags;
+    D2UnitStrc* pOwner;
+    D2UnitStrc* pOrigin;
+    D2UnitStrc* pTarget;
+    int nMissile;
+    int nX, nY;
+    int nTargetX, nTargetY;
+    int nGFXArg;
+    int nVelocity;
+    int nSkill, nSkillLevel;
+    int nLoops;
+    char pad48[0x20];
+    int castId;
+    char pad6C[0x2C];
+};
+
+struct Object_1401B5340;
+extern "C" float __cdecl ceilf(float _X);   // 0x0000000141518C38
+Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
+Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);   // 0x00000001400C5F30
+int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nCalc, int nSkillId, int nSkillLevel);   // 0x000000014028D240
+D2UnitStrc* sub_000000014032BC80(D2GameStrc* pGame, int nType, int nGUID);   // 0x000000014032BC80
+int sub_0000000140399200(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140399200
+D2UnitStrc* Create(D2GameStrc* pGame, D2MissileStrc* pParams);   // 0x00000001403AEEA0
+
+inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+
+inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0xFFFFFFFF;
+    return pUnit->dwClassId;
+}
+
+inline int MISSILE_GetSkill(D2UnitStrc* pUnit)
+{
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nSkill;
+}
+
+inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
+{
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nSkillLevel;
+}
+
+inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
+{
+    if (UNITS_GetUnitType(pUnit) != 3)
+        return nullptr;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return nullptr;
+    return &pData->nTargetX;
+}
+
+inline int MISSILE_GetTargetX(D2UnitStrc* pUnit)
+{
+    int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
+    if (!pTargetX)
+        return 0;
+    return *pTargetX;
+}
+
+inline void MISSILE_SetTargetX(D2UnitStrc* pUnit, int nTargetX)
+{
+    int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
+    if (pTargetX)
+        *pTargetX = nTargetX;
+}
+
+inline int MISSILE_GetRemainingFrames(D2UnitStrc* pUnit)
+{
+    if (!pUnit || pUnit->dwUnitType != 3 || !pUnit->pMissileData)
+        return 0;
+    return pUnit->pMissileData->nTotalFrames - static_cast<int>(ceilf(pUnit->pMissileData->flCurrentFrame / 40.0f));
+}
+
+inline int UNITS_GetCastId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwOwnerGUID;
+}
+
+inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return nullptr;
+    if (!(pUnit->secondaryFlags & 0x400))
+        return nullptr;
+    return sub_000000014032BC80(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
+}
+
+__forceinline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nX;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wX;
+        return 0;
+    }
+}
+
+__forceinline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nY;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wY;
+        return 0;
+    }
+}
+
+inline int D2_Max(int a, int b)
+{
+    return a < b ? b : a;
+}
+
+inline int SKILLS_EvalCalc(D2GameStrc* pGame, D2UnitStrc* pUnit, int nCalc, int nSkillId, int nSkillLevel)
+{
+    return sub_000000014028D240(pGame->nVersion, reinterpret_cast<Object_1401B5340*>(pUnit), nCalc, nSkillId, nSkillLevel);
+}
+
+inline void SEED_InitLowSeed(D2SeedStrc* pSeed, int nLowSeed)
+{
+    pSeed->nLowSeed = nLowSeed;
+    pSeed->nHighSeed = 666;
+}
+
+inline unsigned long long SEED_RollRandomNumber(D2SeedStrc* pSeed)
+{
+    const unsigned long long nValue = pSeed->nHighSeed + 0x6AC690C5ull * pSeed->nLowSeed;
+    pSeed->nLowSeed = (unsigned int)nValue;
+    pSeed->nHighSeed = (unsigned int)(nValue >> 32);
+    return (unsigned long long)nValue;
+}
+
+__forceinline int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    if ((nMax - 1) & nMax)
+        return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) % nMax;
+    return static_cast<unsigned int>(SEED_RollRandomNumber(pSeed)) & (nMax - 1);
+}
+
 // 0x000000014039D6C0
-int MISSMODE_SrvDo28_Volcano(Game*g,Unit*u){const auto* row=sub_00000001400C5F30(g->version,(int)ClassId(u));if(!row||row->sub<0)return 2;int skill=SkillId(u);auto record=(const Skill*)GetSkill(g->version,skill);if(!record)return 2;int level=Level(u);auto owner=Owner(g,u);if(!owner)return sub_0000000140399200(g,u);int range=row->param[1];if(range<=0){range=Evaluate(g->version,owner,record->auraRange,skill,level);if(range<1)range=1;}int frequency=row->param[0];if(frequency<=0){frequency=Evaluate(g->version,owner,record->calc[3],skill,level);if(frequency<1)frequency=1;}int frames=Elapsed(u);if(frames>row->param[2]&&frames<row->param[3]&&!(frames%frequency)){auto seed=&u->seed;seed->low=Step(u);seed->high=666;int offsetX=(int)Limited(seed,2*range+1)-range;int offsetY=(int)Limited(seed,2*range+1)-range;SetStep(u,seed->low);D2MissileStrc params={};params.flags=0x520;params.owner=owner;params.origin=u;params.targetX=X(u)+offsetX;params.targetY=Y(u)+offsetY;params.gfx=row->param[4];params.skill=skill;params.level=level;params.castId=u->context;params.missile=row->sub;Create(g,&params);}return sub_0000000140399200(g,u);}
+int MISSMODE_SrvDo28_Volcano(D2GameStrc* pGame, D2UnitStrc* pMissile)
+{
+    Record_1400C5F30* pMissilesTxtRecord = sub_00000001400C5F30(pGame->nVersion, MISSILE_GetClassId(pMissile));
+    if (!pMissilesTxtRecord || pMissilesTxtRecord->nSubMissile[0] < 0)
+        return 2;
+
+    const int nSkillId = MISSILE_GetSkill(pMissile);
+    Record_1401B7560* pSkillsTxtRecord = sub_0000000140067390(pGame->nVersion, nSkillId);
+    if (!pSkillsTxtRecord)
+        return 2;
+
+    const int nLevel = MISSILE_GetLevel(pMissile);
+    D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
+    if (!pOwner)
+        return sub_0000000140399200(pGame, pMissile);
+
+    int nAuraRange = pMissilesTxtRecord->dwParam[1];
+    if (nAuraRange <= 0)
+        nAuraRange = D2_Max(SKILLS_EvalCalc(pGame, pOwner, pSkillsTxtRecord->auraRange, nSkillId, nLevel), 1);
+
+    int nFrames = pMissilesTxtRecord->dwParam[0];
+    if (nFrames <= 0)
+        nFrames = D2_Max(SKILLS_EvalCalc(pGame, pOwner, pSkillsTxtRecord->dwCalc[3], nSkillId, nLevel), 1);
+
+    const int nRemainingFrames = MISSILE_GetRemainingFrames(pMissile);
+    if (nRemainingFrames > pMissilesTxtRecord->dwParam[2] && nRemainingFrames < pMissilesTxtRecord->dwParam[3] && !(nRemainingFrames % nFrames))
+    {
+        D2SeedStrc* pSeed = &pMissile->pSeed;
+        SEED_InitLowSeed(pSeed, MISSILE_GetTargetX(pMissile));
+        const int nOffsetX = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
+        const int nOffsetY = SEED_RollLimitedRandomNumber(pSeed, 2 * nAuraRange + 1) - nAuraRange;
+        MISSILE_SetTargetX(pMissile, pMissile->pSeed.nLowSeed);
+
+        D2MissileStrc missileParams = {};
+        missileParams.dwFlags = 0x520;
+        missileParams.pOwner = pOwner;
+        missileParams.pOrigin = pMissile;
+        missileParams.nTargetX = CLIENTS_GetUnitX(pMissile) + nOffsetX;
+        missileParams.nTargetY = CLIENTS_GetUnitY(pMissile) + nOffsetY;
+        missileParams.nSkill = nSkillId;
+        missileParams.nGFXArg = pMissilesTxtRecord->dwParam[4];
+        missileParams.castId = UNITS_GetCastId(pMissile);
+        missileParams.nSkillLevel = nLevel;
+        missileParams.nMissile = pMissilesTxtRecord->nSubMissile[0];
+        Create(pGame, &missileParams);
+    }
+
+    return sub_0000000140399200(pGame, pMissile);
+}

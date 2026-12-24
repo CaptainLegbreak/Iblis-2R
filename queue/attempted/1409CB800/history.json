@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:29:00Z",
+  "released": "2026-12-24 08:39:31Z",
+  "reason": "9 diff lines left, register choice and scheduling only; NOTES.md and best.cpp",
+  "compiles": 21,
+  "distance": 1081,
+  "last_problem": "Device_1409CB800::sub_00000001409CB800+0x1ca: g_0000000141C1DD88 is marked 0x141c1dd88 but the original uses 0x13fa51388. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one)",
+  "best": true
+ }
+]

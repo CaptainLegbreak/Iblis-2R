@@ -47,7 +47,7 @@ void sub_0000000140CA7850(Screen_0000000140CA7850* pScreen)
     sub_00000001407EA880();
     g_0000000141CFB8C8 = nullptr;
     g_0000000141CFB8D0 = false;
-    Flagged_0000000140CA7850** ppFlagged = *(Flagged_0000000140CA7850***)(sub_00000001407EA880() + 0x126370);
+    Flagged_0000000140CA7850** ppFlagged = *(Flagged_0000000140CA7850***)(sub_00000001407EA880() + 0x126360);
     if (ppFlagged)
         (*ppFlagged)->b160 = false;
     for (Child_0000000140CA7850** p = pScreen->pChildren, ** pEnd = pScreen->pChildren + pScreen->nChildren; p != pEnd; ++p)

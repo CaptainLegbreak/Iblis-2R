@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:47:06Z",
+  "released": "2026-12-24 07:43:20Z",
+  "reason": "five instructions: the original shares one 32-bit zero (ebx) between the position getters, the stat getter and the point count, ours makes a byte zero for the count; see NOTES.md, solves a family of four",
+  "compiles": 17,
+  "distance": 1002,
+  "last_problem": "sub_000000014030EB30: ours is 748 bytes, the original is 729",
+  "best": true
+ }
+]

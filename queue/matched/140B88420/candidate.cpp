@@ -50,7 +50,7 @@ struct Settings_140BB0CF0
 
 struct Manager
 {
-    char _unk0x0[0x50BA20];
+    char _unk0x0[0x50B770];
     Settings_140BB0CF0 tSettings; // 0x50BA20
 };
 

@@ -8,6 +8,6 @@ void sub_0000000140BEBB90(void* pOwner, void* pValue, int nCode)
     if (nCode != 0)
     {
         char* pBase = sub_0000000140B8B7B0(pOwner);
-        sub_0000000140B9AC30(pBase + 0x50BAC0, pValue, nullptr, nCode == 0x2721);
+        sub_0000000140B9AC30(pBase + 0x50B810, pValue, nullptr, nCode == 0x2721);
     }
 }

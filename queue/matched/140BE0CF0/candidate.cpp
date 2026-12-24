@@ -96,7 +96,7 @@ __forceinline void PostString_140BE0CF0(const String_140BE0CF0& tText)
     {
         Message_140BE0CF0 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
+        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
     }
 }
 
@@ -138,21 +138,21 @@ __forceinline void Accept(Command_140BE0CF0* pCommand, String_140BE0CF0& tIndex,
         unsigned int nIndex = sub_00000001414F3AE8(tIndex.pData, nullptr, 10);
         if (nIndex < nInvites)
         {
-            Owner_140B9BC40* pChannels = (Owner_140B9BC40*)((char*)sub_0000000140B8B7B0() + 0x50BAC0);
+            Owner_140B9BC40* pChannels = (Owner_140B9BC40*)((char*)sub_0000000140B8B7B0() + 0x50B810);
             sub_0000000140B9BC40(pChannels, &tInvites.pData[nIndex]);
         }
         else
             Say("D2CommandChannelResponseCantFindInvite");
     }
     else if (nInvites == 1)
-        sub_0000000140B9BC40((Owner_140B9BC40*)((char*)sub_0000000140B8B7B0() + 0x50BAC0), tInvites.pData);
+        sub_0000000140B9BC40((Owner_140B9BC40*)((char*)sub_0000000140B8B7B0() + 0x50B810), tInvites.pData);
 }
 // The chat command that accepts a channel invite; says so when there is none.
 // 0x0000000140BE0CF0
 void sub_0000000140BE0CF0(Command_140BE0CF0* pCommand)
 {
     Array_140B9BB20 tInvites;
-    ((Table_140B9BB20*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->sub_0000000140B9BB20(&tInvites);
+    ((Table_140B9BB20*)((char*)sub_0000000140B8B7B0() + 0x50B810))->sub_0000000140B9BB20(&tInvites);
     unsigned long long nInvites = tInvites.nSize;
     if (nInvites != 0)
     {

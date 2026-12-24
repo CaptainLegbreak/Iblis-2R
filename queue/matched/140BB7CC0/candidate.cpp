@@ -72,7 +72,7 @@ void sub_0000000140BB7CC0(Session_140BB7CC0* pSession, Target_140BB92B0* pTarget
 {
     sub_0000000140BB92B0(reinterpret_cast<Source_140BB92B0*>(pSession), pTarget);
     pSession->tShared.Reset();
-    reinterpret_cast<ClientChatService_140B97730*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x50BAC0)->CloseStream(&g_0000000141C2F670);
+    reinterpret_cast<ClientChatService_140B97730*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x50B810)->CloseStream(&g_0000000141C2F670);
     Sender_140BB7CC0* pSender = reinterpret_cast<Sender_140BB7CC0*>(&g_0000000141935890);
     if (pSession->nState == 1)
         pSender->Slot3();

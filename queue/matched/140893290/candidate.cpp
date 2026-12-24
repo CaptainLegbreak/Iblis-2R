@@ -12,7 +12,7 @@ PathFlags_1408933F0 sub_00000001408933F0(const char* szPath, unsigned char bGlob
 
 struct Instance_14152C930
 {
-    char pad0[0x1290A0];
+    char pad0[0x129090];
     unsigned char nDifficultyMode;          // 0x1290A0
 };
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880

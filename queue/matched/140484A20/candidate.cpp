@@ -302,7 +302,7 @@ extern unsigned long long g_0000000141D26560;   // 0x0000000141D26560
 bool sub_000000014007D670();   // 0x000000014007D670
 struct Registry_140B8B7B0
 {
-    char unk0x000000[0x516410];
+    char unk0x000000[0x515F40];
     bool b516410;                          // 0x516410
     char unk0x516411[7];
     bool b516418;                           // 0x516418

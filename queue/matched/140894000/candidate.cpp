@@ -15,7 +15,7 @@ struct Pool_140537190
 
 struct World_140894000
 {
-    char pad0[0x25F78];
+    char pad0[0x25F68];
     char tQueue[0x8];       // 0x25F78
 };
 

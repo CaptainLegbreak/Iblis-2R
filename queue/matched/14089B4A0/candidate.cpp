@@ -5,7 +5,7 @@ extern "C" __declspec(dllimport) void Sleep(unsigned long);
 struct sub_00000001408909E0_Entry{unsigned nKey;char gap4[0x18];unsigned char mask;char gap1D[7];int offset24;char tail28[4];};
 struct sub_00000001408909E0_Table{unsigned nCount;int nOffset;};
 sub_00000001408909E0_Entry*sub_00000001408909E0(sub_00000001408909E0_Table*,unsigned); // 0x00000001408909E0
-struct Instance_14152C930{char prefix[0x160a0];sub_00000001408909E0_Table*table;};
+struct Instance_14152C930{char prefix[0x16090];sub_00000001408909E0_Table*table;};
 Instance_14152C930*sub_00000001407EA880(); // 0x00000001407EA880
 struct Self_90CAC0{char prefix[0xc8];std::atomic<unsigned char>state;char gapC9[0x23];unsigned key;char gapF0[0xb8];unsigned char layer;};
 struct Mapping_90CAC0{unsigned first,second,third;};

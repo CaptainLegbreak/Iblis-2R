@@ -1,1 +1,0 @@
-Byte-equal as soon as build/ltcg_dropped_args.json has 0x14023E300 argument 6 and 0x14023ED00 argument 2 (asked in docs/handoff/verifier-requests.md). Source: docs/handoff/lane8osc/waiting/1400A8C80.cpp.

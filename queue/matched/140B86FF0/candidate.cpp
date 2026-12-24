@@ -134,7 +134,7 @@ struct Dispatcher_140BDAC50
 
 struct Registry_140B8B7B0
 {
-    char _unk0x0[0x5089B0];
+    char _unk0x0[0x508980];
     Dispatcher_140BDAC50 tDispatcher;                // 0x5089B0
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

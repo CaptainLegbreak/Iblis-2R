@@ -73,7 +73,7 @@ public:
     Message_14135FC20() { SharedCtor(); }
     void SharedCtor() { nCachedSize = 0; memset(aHasBits, 0, sizeof(aHasBits)); }
     ~Message_14135FC20() {}
-    void* Destroy(unsigned int nFlags) override;   // 0x00000001413EB580
+    void* Destroy(unsigned int nFlags) override;   // 0x000000014135C870
     String_14135FC20 GetTypeName() const override;   // 0x000000014135CB10
 
     String_14135FC20 tUnknownFields;       // 0x08

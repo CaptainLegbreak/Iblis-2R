@@ -15,7 +15,7 @@ struct D2SkillStrc_140310DD0
 {
     D2SkillsTxt_140310DD0* pSkillsTxt;      // 0x00
     D2SkillStrc_140310DD0* pNextSkill;      // 0x08
-    char pad10[0x34];
+    char pad10[0x3C];
     int nOwnerGUID;                         // 0x44
 };
 struct D2SkillListStrc_140310DD0
@@ -32,7 +32,7 @@ struct D2OwnerRefStrc
 };
 struct D2MonsterDataStrc
 {
-    char _unk0x00[0x38];
+    char _unk0x00[0x30];
     D2OwnerRefStrc* pOwnerRef;                       // +0x38
 };
 struct Target_140313930;

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:06:49Z",
+  "released": "2026-12-24 08:11:34Z",
+  "reason": "same instructions, only three registers differ: class/x/y are esi/ebp/r14d in the image, r14d/esi/ebp in ours; see NOTES.md for what was tried",
+  "compiles": 5,
+  "distance": 1003,
+  "last_problem": "sub_0000000140396B10: ours is 380 bytes, the original is 377",
+  "best": true
+ }
+]

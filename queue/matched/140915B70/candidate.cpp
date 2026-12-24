@@ -4,7 +4,7 @@ extern "C" void _mm_storeu_ps(float* pDest, __m128 v);
 
 struct D2Screen140915B70Strc
 {
-    char pad0x0000[0xEED8];
+    char pad0x0000[0xEEC8];
     unsigned int nWidth;                // 0xEED8
     unsigned int nHeight;               // 0xEEDC
 };

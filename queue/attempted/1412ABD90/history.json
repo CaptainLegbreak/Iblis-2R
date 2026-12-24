@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 06:40:24",
+  "released": "2026-12-24 08:47:47",
   "compiles": 1,
   "distance": null,
   "last_problem": "Values::sub_00000001412ABD90: ours is 679 bytes, the original is 677 with 1 LTCG dropped-argument setup(s) removed: data ??_8StringStream@@7B@: 1 byte(s) differ",

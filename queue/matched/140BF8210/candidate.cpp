@@ -143,7 +143,7 @@ void sub_0000000140BF8210(Owner_140BF8210* pThis)
     {
         char* pRegistry = reinterpret_cast<char*>(sub_0000000140B8B7B0());
         void* p60 = pSettings->p60;
-        *reinterpret_cast<Record_140BA25C0*>(pRegistry + 0x522008) = pSettings->tRecord;
-        *reinterpret_cast<void**>(pRegistry + 0x522020) = p60;
+        *reinterpret_cast<Record_140BA25C0*>(pRegistry + 0x521B38) = pSettings->tRecord;
+        *reinterpret_cast<void**>(pRegistry + 0x521B50) = p60;
     }
 }

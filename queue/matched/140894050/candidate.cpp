@@ -28,5 +28,5 @@ void sub_0000000140894050(void* pContext, unsigned int nId)
 {
     Pool_140539740* pTable = (&((Registry_140539740*)pContext)->Assure());
     Record_140894050* pRecord = &pTable->pRecords[pTable->ppPages[(nId >> 8) & 0xFFF][nId & 0xFF]];
-    sub_0000000140864DC0((char*)sub_00000001407EA880() + 0x25F78, pRecord->pValue);
+    sub_0000000140864DC0((char*)sub_00000001407EA880() + 0x25F68, pRecord->pValue);
 }

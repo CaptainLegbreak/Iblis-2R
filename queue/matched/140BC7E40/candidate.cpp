@@ -251,7 +251,7 @@ struct Names_140BC7E40
 };
 struct Client_140BC7E40
 {
-    char aUnknown000000[0x5089B0];
+    char aUnknown000000[0x508980];
     Names_140BC7E40 tNames;                          // at +0x5089B0
 };
 struct Registry_140B8B7B0;

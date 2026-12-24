@@ -12,7 +12,7 @@ void sub_0000000140BADC00(char* pObject, D2Flags140BDDF30Strc* pFlags);   // 0x0
 // 0x0000000140BDDF30
 void sub_0000000140BDDF30(void* pUnused)
 {
-    char* pObject = sub_0000000140B8B7B0() + 0x50B5F0;
+    char* pObject = sub_0000000140B8B7B0() + 0x50B340;
     D2Flags140BDDF30Strc tFlags;
     tFlags.nSecond = 0;
     sub_0000000140BADC00(pObject, &tFlags);

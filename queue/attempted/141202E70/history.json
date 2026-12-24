@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud9",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 data ??_7GenerateAuthTokenRequest@client@v2@authentication@protocol@bgs@@6B@+0x18: bgs::protocol::authentication::v2::client::GenerateAuthTokenRequest::Clear is",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7GenerateAuthTokenRequest@client@v2@authentication@protocol@bgs@@6B@+0x18: bgs::protocol::authentication::v2::client::GenerateAuthTokenRequest::Clear is"
+ }
+]

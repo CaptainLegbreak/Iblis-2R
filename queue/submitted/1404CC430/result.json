@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404CC430",
+ "target": "sub_00000001404CC430",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, Packed_1404CC430::size, SparseSet_1404CC430::size, PoolA_1404CC430::TypeIndex, PoolB_1404CC430::TypeIndex, PEBUPoolB_1404CC430::?$tuple::?$tuple, PEBUPoolB_1404CC430::?$_Tuple_val::?$_Tuple_val, PEBUPoolA_1404CC430::?$tuple::?$tuple, PEBUPoolA_1404CC430::?$_Tuple_val::?$_Tuple_val, View_1404CC430::candidate, View_1404CC430::each, View_1404CC430::View_1404CC430, View_1404CC430::View_1404CC430, ?0PEBUPoolA_1404CC430, View_1404CC430::View_1404CC430, get, get, min, PEBUSparseSet_1404CC430::?$initializer_list::?$initializer_list, PEBUSparseSet_1404CC430::?$initializer_list::begin, PEBUSparseSet_1404CC430::?$initializer_list::end, <move>, get, get, ?0PEBUPoolA_1404CC430, Registry_1404CC430::size, Registry_1404CC430::View, assure, assure, ?R$$CBUPoolA_1404CC430, ?0PEBUPoolB_1404CC430, _Pass_fn, _Min_element_unchecked, forward, forward, ?0U_Exact_args_t, ?RUSparseSet_1404CC430, ?0U_Exact_args_t, ?0PEBUPoolA_1404CC430, ?0U_Exact_args_t, ?0PEBUPoolB_1404CC430"
+ ],
+ "functions_verified": [
+  "0x00000001404CC430"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5fb56cddcef95624886116d6cf36f8460a0e1283ecba014250c1c0d2b2da71a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:52:05",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 2,
+ "history": []
+}

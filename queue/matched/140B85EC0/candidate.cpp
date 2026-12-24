@@ -90,7 +90,7 @@ bool sub_0000000140B85EC0(long long nValue)
     char* pRegistry = reinterpret_cast<char*>(sub_0000000140B8B7B0());
     unsigned long long nKey = g_00000001418AFBF8;
     Message_140B85EC0 tMessage;
-    Map_140B85EC0* pMap = *reinterpret_cast<Map_140B85EC0**>(pRegistry + 0x5089B0);
+    Map_140B85EC0* pMap = *reinterpret_cast<Map_140B85EC0**>(pRegistry + 0x508980);
     tMessage.set_value(static_cast<int>(nValue));
     return sub_00000001410917D0(pMap->Get(nKey), &tMessage);
 }

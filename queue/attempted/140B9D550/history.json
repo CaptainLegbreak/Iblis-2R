@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "Queue_140B9D550::Queue_140B9D550: ours is 212 bytes, the original is 196",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:01:03Z",
+  "released": "2026-12-24 08:02:07Z",
+  "reason": "equal; waits only for 0x140B911F0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "Queue_140B9D550::Queue_140B9D550: ours is 212 bytes, the original is 196"
  }
 ]

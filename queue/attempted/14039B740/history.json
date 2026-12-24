@@ -9,5 +9,16 @@
   "distance": 1032,
   "last_problem": "sub_000000014039B740: ours is 586 bytes, the original is 554",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:27:31Z",
+  "released": "2026-12-24 08:27:46Z",
+  "reason": "9 bytes: only esi/edi of the two new offsets and one lea operand order; loops, header styles, walk: no gain",
+  "compiles": 23,
+  "distance": 1012,
+  "last_problem": "MISSMODE_SrvDo16_FrozenOrbNova: ours is 572 bytes, the original is 554",
+  "best": true
  }
 ]

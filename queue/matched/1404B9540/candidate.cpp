@@ -25,7 +25,7 @@ struct Registry_1404B9540
 
 struct Instance_14152C930
 {
-    unsigned char aUnknown0000[0xEEE8];
+    unsigned char aUnknown0000[0xEED8];
     int nSelected;                  // 0xEEE8
 };
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880

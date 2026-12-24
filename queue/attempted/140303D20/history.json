@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:56:59Z",
+  "released": "2026-12-24 07:34:19Z",
+  "reason": "logic in; the deferred capture is copied twice in the original; see NOTES.md",
+  "compiles": 23,
+  "distance": 1038,
+  "last_problem": "sub_0000000140303D20: ours is 559 bytes, the original is 624",
+  "best": true
+ }
+]

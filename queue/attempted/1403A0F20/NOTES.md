@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 19:05:30
-
-Whole primary MissMode.cpp577/005AA650 plus full known FindGuided2047, anchored srvhit10 table. Current direct dependencies ordinary gameplay source-known, mask cached68/countA0 refresh calls already matched2AC370. No unknown/protected/network body reconstruction.
-
-Six bounded scratch probes: raw786/native746 baseline. Explicit if returns replacing ternary return expressions reduced raw775/normalized754. Nullable path target snapshot before self exclusion yields raw770/normalized749/native746; three real assert-message7-byte setup removals handled stock. NOT a three-byte operand hit: native game R15,target R14,path RBP,zero RSI versus source game R14,target RBP,path RSI,zero R15. Native Target uses CMOVNE RSI,RAX; ours CMOVE RAX,R15, changing all later roles. PathTarget separate genuine helper boundary and result-null initialization inert; changing complete Find forceinline to ordinary inline inert, all actual target calls inspected (no unmarked local helper calls). Main branch expressions now ordinary explicit returns; full source semantics retained. No EQUAL claimed. Further source/helper null-result phase evidence needed; no broad RA spelling.

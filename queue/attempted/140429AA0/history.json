@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 06:40:24",
+  "released": "2026-12-24 08:47:47",
   "compiles": 1,
   "distance": null,
   "last_problem": "SKILLS_SrvDo078_LeapAttack: ours is 573 bytes, the original is 556 with 3 LTCG dropped-argument setup(s) removed: SKILLS_SrvDo078_LeapAttack: 2 byte(s) differ, ",

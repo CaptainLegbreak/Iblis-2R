@@ -243,7 +243,7 @@ struct ResourceTable
 
 struct Instance_14152C930
 {
-    char aUnk00[0x160B8];                   // 0x00000
+    char aUnk00[0x160A8];                   // 0x00000
     ResourceTable tTimelines;               // 0x160B8
 };
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880

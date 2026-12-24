@@ -1,6 +1,6 @@
 struct D2UnknownStrc
 {
-    char unk0x0000[0xEEE8];
+    char unk0x0000[0xEED8];
     int nEEE8;                              // 0xEEE8
 };
 

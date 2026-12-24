@@ -147,7 +147,7 @@ void sub_00000001408AA3D0(Resource_1408AAD30* pResource);   // 0x00000001408AA3D
 void Resource_1408AAD30::Release()
 {
     Pointer_1408AAD30<Registry_1408AAD30> tRegistry;
-    tRegistry.p = (Registry_1408AAD30*)((char*)sub_00000001407EA880() + 0x164C8);
+    tRegistry.p = (Registry_1408AAD30*)((char*)sub_00000001407EA880() + 0x164B8);
     Lock_1408AAD30 tLock(&tRegistry.p->pLock);
     if (nUses.fetch_sub(1) == 1)
     {

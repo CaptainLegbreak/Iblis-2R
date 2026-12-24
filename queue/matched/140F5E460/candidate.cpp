@@ -194,9 +194,9 @@ struct Row_140F5E460
     void* pIntIndexed;                      // 0x20
     void* pIntPlain;                        // 0x28
 };
-extern const Row_140F5E460 g_00000001416D18E0[3];   // 0x00000001416D18E0
-extern Row_140F5E460 g_0000000141D26DE0[4];   // 0x0000000141D26DE0
-extern Row_140F5E460 g_0000000141D26C30[9];   // 0x0000000141D26C30
+extern const Row_140F5E460 g_00000001415E9790[3];   // 0x00000001415E9790
+extern Row_140F5E460 g_0000000141C37BC0[4];   // 0x0000000141C37BC0
+extern Row_140F5E460 g_0000000141C37A10[9];   // 0x0000000141C37A10
 struct D2Args1405ADFD0Strc;
 void sub_00000001405ADFD0(D2Args1405ADFD0Strc* pArguments, void* pUnused, void (*pFunction)(void*, void*, void*, void*));   // 0x00000001405ADFD0
 void sub_00000001405ADFD0(void*);   // 0x00000001405ADFD0
@@ -249,20 +249,20 @@ bool sub_0000000140F5E460()
         for (unsigned int i = 0; i < 2; ++i)
         {
             if (nWay)
-                tBinding.Set((void*)(void (*)(D2Args1405ADFD0Strc*, void*, void (*)(void*, void*, void*, void*)))&sub_00000001405ADFD0, g_00000001416D18E0[i].pIndexed);
+                tBinding.Set((void*)(void (*)(D2Args1405ADFD0Strc*, void*, void (*)(void*, void*, void*, void*)))&sub_00000001405ADFD0, g_00000001415E9790[i].pIndexed);
             else
-                tBinding.Set((void*)(void (*)(Obj140845730*, void*, void (*)(void* p1, void* p2, void* p3)))&sub_0000000140845730, g_00000001416D18E0[i].pPlain);
+                tBinding.Set((void*)(void (*)(Obj140845730*, void*, void (*)(void* p1, void* p2, void* p3)))&sub_0000000140845730, g_00000001415E9790[i].pPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_00000001416D18E0[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_00000001415E9790[i].tName.pText, szEnd)), tBinding);
             }
             if (nWay)
-                tBinding.Set((void*)(void (*)(Args_1405ADFF0*, void*, Callback_1405ADFF0))&sub_00000001405ADFF0, g_00000001416D18E0[i].pIntIndexed);
+                tBinding.Set((void*)(void (*)(Args_1405ADFF0*, void*, Callback_1405ADFF0))&sub_00000001405ADFF0, g_00000001415E9790[i].pIntIndexed);
             else
-                tBinding.Set((void*)(void (*)(void*))&sub_00000001405ADFD0, g_00000001416D18E0[i].pIntPlain);
+                tBinding.Set((void*)(void (*)(void*))&sub_00000001405ADFD0, g_00000001415E9790[i].pIntPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_00000001416D18E0[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_00000001415E9790[i].tName.pText, szEnd)), tBinding);
             }
         }
         if (nWay)
@@ -271,7 +271,7 @@ bool sub_0000000140F5E460()
             tBinding.Set((void*)(void (*)(void*))&sub_0000000140845730, (void*)&sub_0000000140F5FE80);
         {
             Text_140F5E460 tText;
-            bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_00000001416D18E0[2].tName.pText, szEnd)), tBinding);
+            bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_00000001415E9790[2].tName.pText, szEnd)), tBinding);
         }
         if (nWay)
             tBinding.Set((void*)(void (*)(void*))&sub_00000001405ADFF0, (void*)&sub_0000000140F60530);
@@ -279,44 +279,44 @@ bool sub_0000000140F5E460()
             tBinding.Set((void*)(void (*)(void*, void*))&sub_00000001405ADFD0, (void*)&sub_0000000140F609A0);
         {
             Text_140F5E460 tText;
-            bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_00000001416D18E0[2].tName.pText, szEnd)), tBinding);
+            bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_00000001415E9790[2].tName.pText, szEnd)), tBinding);
         }
         for (unsigned int i = 0; i < 4; ++i)
         {
             if (nWay)
-                tBinding.Set((void*)(void (*)(const void*))&sub_00000001405ADFF0, g_0000000141D26DE0[i].pIndexed);
+                tBinding.Set((void*)(void (*)(const void*))&sub_00000001405ADFF0, g_0000000141C37BC0[i].pIndexed);
             else
-                tBinding.Set((void*)(void (*)(const void*, void*))&sub_00000001405ADFD0, g_0000000141D26DE0[i].pPlain);
+                tBinding.Set((void*)(void (*)(const void*, void*))&sub_00000001405ADFD0, g_0000000141C37BC0[i].pPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float3_float%s", g_0000000141D26DE0[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float3_float%s", g_0000000141C37BC0[i].tName.pText, szEnd)), tBinding);
             }
             if (nWay)
-                tBinding.Set((void*)&sub_0000000140845750, g_0000000141D26DE0[i].pIntIndexed);
+                tBinding.Set((void*)&sub_0000000140845750, g_0000000141C37BC0[i].pIntIndexed);
             else
-                tBinding.Set((void*)(void (*)(void*, void*))&sub_00000001405ADFF0, g_0000000141D26DE0[i].pIntPlain);
+                tBinding.Set((void*)(void (*)(void*, void*))&sub_00000001405ADFF0, g_0000000141C37BC0[i].pIntPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float3_float_int%s", g_0000000141D26DE0[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float3_float_int%s", g_0000000141C37BC0[i].tName.pText, szEnd)), tBinding);
             }
         }
         for (unsigned int i = 0; i < 9; ++i)
         {
             if (nWay)
-                tBinding.Set((void*)(void (*)(void*, const void*))&sub_00000001405ADFD0, g_0000000141D26C30[i].pIndexed);
+                tBinding.Set((void*)(void (*)(void*, const void*))&sub_00000001405ADFD0, g_0000000141C37A10[i].pIndexed);
             else
-                tBinding.Set((void*)(void (*)(const void*))&sub_0000000140845730, g_0000000141D26C30[i].pPlain);
+                tBinding.Set((void*)(void (*)(const void*))&sub_0000000140845730, g_0000000141C37A10[i].pPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_0000000141D26C30[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float%s", g_0000000141C37A10[i].tName.pText, szEnd)), tBinding);
             }
             if (nWay)
-                tBinding.Set((void*)(void (*)(const void*, void*))&sub_00000001405ADFF0, g_0000000141D26C30[i].pIntIndexed);
+                tBinding.Set((void*)(void (*)(const void*, void*))&sub_00000001405ADFF0, g_0000000141C37A10[i].pIntIndexed);
             else
-                tBinding.Set((void*)(void (*)(const void*, const void*))&sub_00000001405ADFD0, g_0000000141D26C30[i].pIntPlain);
+                tBinding.Set((void*)(void (*)(const void*, const void*))&sub_00000001405ADFD0, g_0000000141C37A10[i].pIntPlain);
             {
                 Text_140F5E460 tText;
-                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_0000000141D26C30[i].tName.pText, szEnd)), tBinding);
+                bLinked &= Link(tScope, TextView_140FFEEA0(*(const Text_140F5E460*)sub_0000000140773C90((SharedRef_00000001405A5060*)&tText, "%s_float_int%s", g_0000000141C37A10[i].tName.pText, szEnd)), tBinding);
             }
         }
     }

@@ -1,0 +1,100 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403425F0",
+ "target": "ACT5Q5_Callback11_ScrollMessage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_SetQuestState, QUESTS_UnitIterate, SUNIT_GetServerUnit, UNITS_GetRoomInline, QUESTS_CycleStatus, ACT5Q5_ActivateAncientStatues, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x000000014032BC10",
+  "0x00000001403425F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x439",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x45f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x485",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4ab",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4d1",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4f7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x51d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fb9a09634a6f67c8cbbaf60bf59eed706df32521bbef0ac7dcf80e1e87d4d00e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:55:40",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-24 05:14:15Z",
+   "released": "2026-12-24 05:16:33Z",
+   "reason": "Complete1290 A5Q5 scroll/statue source two fullbodies1338raw1289norm then verifiedGetRoom1323raw1274norm; opaquehash/sourcephase broad, equiv11ours18native refused. All bounded3pointer initialization/7asserts/APIinputs retained.",
+   "compiles": 2,
+   "distance": 1033,
+   "last_problem": "ACT5Q5_Callback11_ScrollMessage: ours is 1323 bytes, the original is 1290",
+   "best": true
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 // 0x00000001408A8A20  rebuild the two lists of indices of entries whose type matches the object's flags, then refresh
 struct D2GlobalStateStrc
 {
-    char pad0x0000[0x1290A0];
+    char pad0x0000[0x129090];
     unsigned char nDifficultyMode;          // 0x1290A0
 };
 D2GlobalStateStrc* sub_00000001407EA880();   // 0x00000001407EA880

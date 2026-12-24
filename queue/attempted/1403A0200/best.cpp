@@ -30,12 +30,19 @@ inline int X(Unit*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord
 inline int Y(Unit*u){switch(u->type){case 2:case 4:case 5:return u->fixed->coord.y;default:if(u->path){D2_ASSERT(u->path);return u->path->y;}return 0;}}
 // Non-original two-word publication view keeps the full public64-bit SEED roll result; actual positive-max branch placement retained.
 __forceinline unsigned long long Random(Seed*s){unsigned long long value=s->high+0x6AC690C5ull*s->low;s->low=(unsigned)value;s->high=(unsigned)(value>>32);return value;}
-__forceinline unsigned Limited(Seed*s,int max){if(max>0){if((max-1)&max)return(unsigned)Random(s)%(unsigned)max;return(unsigned)(Random(s)&(max-1));}return 0;}
+inline unsigned int Limited(Seed* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    if ((nMax - 1) & nMax)
+        return static_cast<unsigned int>(Random(pSeed)) % nMax;
+    return static_cast<unsigned int>(Random(pSeed)) & (nMax - 1);
+}
 
 struct D2MissileStrc{unsigned flags;Unit*owner;Unit*origin;Unit*target;int missile,x,y,targetX,targetY,gfx,velocity,skill,level;char pad44[0x24];int castId;char pad6C[0x2C];};
 Unit* Create(Game*,D2MissileStrc*); // 0x00000001403AEEA0
 // iblis: differs actualsourceknown gameplay gamepointer; full parameterrecord pointer API.
-struct Record_1400670E0{char pad[0x3D];unsigned char flags;};
+struct Record_1400670E0{char pad[0x3D];union{unsigned char flags;struct{unsigned char b0:1,b1:1,b2:1,b3:1,b4:1,b5:1;};};};
 Record_1400670E0* MonsterRecord(unsigned char,int); // 0x00000001400670E0
 int CanPet(Game*,Unit*,Unit*,int); // 0x000000014032E560
 int CanAlly(Game*,Unit*,Unit*,int); // 0x000000014032E600
@@ -50,8 +57,96 @@ void SetUnitStat(Unit*,int,int,unsigned short); // 0x000000014020E5D0
 void Overlay(Unit*,int); // 0x000000014023A360
 __forceinline int Stat(Unit*u,int stat){if(!u)return 0;auto list=u->stats;if(!list)return 0;auto record=Cost(u->version,stat);if(!record)return 0;return GetTotal(list,stat<<16,record);}
 inline Seed* UnitSeed(Unit*u){D2_ASSERT(u);return&u->seed;}
-__forceinline bool Demon(Unit*u){if(u&&u->type==1){auto row=MonsterRecord(u->version,u->classId);if(row)return(row->flags>>5)&1;}return false;}
-__forceinline bool Undead(Unit*u){if(u&&u->type==1){auto row=MonsterRecord(u->version,u->classId);if(row)return(row->flags&8)||(row->flags&16);}return false;}
-// Whole CodexMissMode1293/005A9FB0 +publicD2MOO2307, anchoredSrvHit7. CurrentordinaryD2R record-mode extensions: healreturnmode1/3, eligiblehitmode2/3, combineddemon/undead filter3 andhitPar11 fallback. Allcurrentdirectroles corroborated, no unknown/protectedbody.
+inline int MONSTERS_IsDemon(Unit* pUnit)
+{
+    if (!pUnit || pUnit->type != 1)
+        return 0;
+    Record_1400670E0* pRecord = MonsterRecord(pUnit->version, pUnit->classId);
+    if (!pRecord)
+        return 0;
+    return (pRecord->flags >> 5) & 1;
+}
+
+inline bool MONSTERS_HasFlag(Record_1400670E0* pRecord, int nFlag)
+{
+    return (pRecord->flags & nFlag) != 0;
+}
+
+inline bool MONSTERS_IsUndead(Unit* pUnit)
+{
+    if (!pUnit || pUnit->type != 1)
+        return 0;
+    Record_1400670E0* pRecord = MonsterRecord(pUnit->version, pUnit->classId);
+    if (!pRecord)
+        return 0;
+    return pRecord->b3 ? 1 : pRecord->b4 ? 1 : 0;
+}
+
 // 0x00000001403A0200
-int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(Game*g,Unit*u,Unit*target){const auto* row=sub_00000001400C5F30(g->version,(int)ClassId(u));if(!row||!target)return 1;const int skill=SkillId(u);const int level=Level(u);auto owner=Owner(g,u);if(row->hitPar[0]&&owner&&(CanPet(g,owner,target,skill)||CanAlly(g,owner,target,skill))){auto record=(const Skill*)GetSkill(g->version,skill);if(!record)return 1;const int min=Evaluate(g->version,owner,record->calc[0],skill,level)<<8;const int max=Evaluate(g->version,owner,record->calc[1],skill,level)<<8;int amount=(int)Limited(UnitSeed(u),max-min)+min;if(amount<=0)amount=RollDamage(u,21,22,-1);int hp=amount+Stat(target,6);const int limit=MaxLife(target);if(hp>=limit)hp=limit;SetUnitStat(target,6,hp,0);if(row->overlay>0)Overlay(target,row->overlay);return(row->hitPar[2]==1||row->hitPar[2]==3)?1:0;}bool hit=false;switch(target->type){case 0:hit=row->hitPar[1]==0;break;case 1:switch(row->hitPar[1]){case 0:hit=true;break;case 1:hit=Undead(target);break;case 2:hit=Demon(target);break;case 3:hit=Demon(target)||Undead(target);break;}break;default:return 4;}if(hit)return(row->hitPar[2]==2||row->hitPar[2]==3)?3:2;return row->hitPar[11]>0?2:4;}
+int MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt(Game* pGame, Unit* pMissile, Unit* pUnit)
+{
+    Record_1400C5F30* pMissilesTxtRecord = sub_00000001400C5F30(pGame->version, ClassId(pMissile));
+    if (!pMissilesTxtRecord || !pUnit)
+        return 1;
+
+    const int nSkillId = SkillId(pMissile);
+    const int nLevel = Level(pMissile);
+    Unit* pOwner = Owner(pGame, pMissile);
+    if (pMissilesTxtRecord->hitPar[0] && pOwner && (CanPet(pGame, pOwner, pUnit, nSkillId) || CanAlly(pGame, pOwner, pUnit, nSkillId)))
+    {
+        Skill* pSkillsTxtRecord = reinterpret_cast<Skill*>(GetSkill(pGame->version, nSkillId));
+        if (!pSkillsTxtRecord)
+            return 1;
+
+        const int nMin = Evaluate(pGame->version, pOwner, pSkillsTxtRecord->calc[0], nSkillId, nLevel) << 8;
+        const int nMax = Evaluate(pGame->version, pOwner, pSkillsTxtRecord->calc[1], nSkillId, nLevel) << 8;
+        int nRand = Limited(UnitSeed(pMissile), nMax - nMin) + nMin;
+        if (nRand <= 0)
+            nRand = RollDamage(pMissile, 21, 22, -1);
+
+        const int nHp = Stat(pUnit, 6) + nRand;
+        const int nMaxHp = MaxLife(pUnit);
+        SetUnitStat(pUnit, 6, nHp < nMaxHp ? nHp : nMaxHp, 0);
+        if (pMissilesTxtRecord->overlay > 0)
+            Overlay(pUnit, pMissilesTxtRecord->overlay);
+        if (pMissilesTxtRecord->hitPar[2] == 1 || pMissilesTxtRecord->hitPar[2] == 3)
+            return 1;
+        return 0;
+    }
+
+    bool bHit = false;
+    switch (pUnit->type)
+    {
+    case 0:
+        bHit = pMissilesTxtRecord->hitPar[1] == 0;
+        break;
+    case 1:
+        switch (pMissilesTxtRecord->hitPar[1])
+        {
+        case 0:
+            bHit = true;
+            break;
+        case 1:
+            bHit = MONSTERS_IsUndead(pUnit);
+            break;
+        case 2:
+            bHit = MONSTERS_IsDemon(pUnit);
+            break;
+        case 3:
+            bHit = MONSTERS_IsDemon(pUnit) || MONSTERS_IsUndead(pUnit);
+            break;
+        }
+        break;
+    default:
+        return 4;
+    }
+
+    if (bHit)
+    {
+        if (pMissilesTxtRecord->hitPar[2] == 2 || pMissilesTxtRecord->hitPar[2] == 3)
+            return 3;
+    }
+    else if (pMissilesTxtRecord->hitPar[11] <= 0)
+        return 4;
+    return 2;
+}

@@ -176,7 +176,7 @@ struct Holder_1412D3AC0 : Counts_1412D3AC0
 
     __forceinline Holder_1412D3AC0(const Text_1412D3AC0& tName) : tObject(tName, 0.0, Text_1412D3AC0("", 0), 0x18) {}
     ~Holder_1412D3AC0();
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001412D3D00
     void DeleteThis() override;   // 0x00000001400785D0
 };

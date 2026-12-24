@@ -143,7 +143,7 @@ struct Resource_1408DF3D0
 void Resource_1408DF3D0::Release()
 {
     Pointer_1408DF3D0<Registry_1408DF3D0> tRegistry;
-    tRegistry.p = (Registry_1408DF3D0*)((char*)sub_00000001407EA880() + 0xEDF8);
+    tRegistry.p = (Registry_1408DF3D0*)((char*)sub_00000001407EA880() + 0xEDE8);
     bool bLast = false;
     {
         Lock_1408DF3D0 tLock(&tRegistry.p->pLock);

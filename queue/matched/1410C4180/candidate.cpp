@@ -52,7 +52,7 @@ struct Block_1410C4180 : Counts_1410C4180
 {
     String_1410C4180 tValue;        // 0x10
 
-    void Slot0() override;          // 0x00000001400784A0
+    void Slot0() override;          // 0x000000014006E660
     Block_1410C4180() {}
 };
 

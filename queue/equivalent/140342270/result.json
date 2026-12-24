@@ -1,0 +1,30 @@
+{
+ "va": "0x0000000140342270",
+ "target": "ACT5Q5_SpawnAncientMonsters",
+ "bytes": 602,
+ "instructions": 154,
+ "states": 30,
+ "differs": "register choice",
+ "ltcg": [
+  {
+   "callee": "0x0000000140320CD0",
+   "argument": 4
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  },
+  {
+   "callee": "0x000000014074FB60",
+   "argument": 2
+  }
+ ],
+ "status": "EQUIVALENT",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "time": "2026-12-24 07:38:47Z"
+}

@@ -43,7 +43,7 @@ struct Other_140B89610
 
 struct Registry_140B8B7B0
 {
-    char pad000000[0x50B4B0];
+    char pad000000[0x50B200];
     Message_141D20718 tFirst;               // 0x50B4B0
     Other_140B89610 tSecond;                // 0x50B4D8
 };

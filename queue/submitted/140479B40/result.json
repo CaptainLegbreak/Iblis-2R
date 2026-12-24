@@ -1,0 +1,59 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140479B40",
+ "target": "Step_140479B40::sub_0000000140479B40",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Callable_14007BF60::Callable_14007BF60, Callable_14007BF60::~Callable_14007BF60, Handle_14007A460::Handle_14007A460, Handle_14007A460::Handle_14007A460, Handle_14007A460::Handle_14007A460, Handle_14007A460::~Handle_14007A460, Handle_14007A460::Reset, Handle_14007A460::operator=, Handle_14007A460::TakeNext, Handle_14007A460::Append, ??_GHandle_14007A460@@QEAAPEAXI@Z, Callbacks_14009DF80::Add, Start_14009DF80, Raw_140479B40::Raw_140479B40, Raw_140479B40::~Raw_140479B40, Raw2_140479B40::Raw2_140479B40, Raw2_140479B40::~Raw2_140479B40"
+ ],
+ "functions_verified": [
+  "0x0000000140479B40"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9e",
+   "callee": "0x000000014007BD30",
+   "name": "sub_000000014007BD30",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0x87",
+   "callee": "0x000000014007BD30",
+   "name": "sub_000000014007BD30",
+   "argument": 5,
+   "removed": "mov byte ptr [rsp + 0x20], 0",
+   "bytes": "c644242000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "006e324d6c2dcdb6a8e8add4fcdf07451c7c20b5fd3f48b246106dc9a2c8a444",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:36:04",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "2026-12-24 01:57:41Z",
+   "released": "2026-12-24 02:11:18Z",
+   "reason": "Byte-equal once argument 4 of 0x14007BD30 is in the reviewed table (asked 02:02 Dec 24 in verifier-requests.md). best.cpp is the source; 2r-l21a submits it then.",
+   "compiles": 1,
+   "distance": 1005,
+   "last_problem": "Step_140479B40::sub_0000000140479B40: ours is 441 bytes, the original is 436",
+   "best": true
+  }
+ ]
+}

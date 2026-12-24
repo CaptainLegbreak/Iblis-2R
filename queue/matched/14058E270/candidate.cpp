@@ -32,7 +32,7 @@ struct FunctionImpl_14058E270 : SmallFunctionImplBase, Callable_14058E270
 {
 	FunctionImpl_14058E270(const Callable_14058E270& tCallable) : Callable_14058E270(static_cast<const Callable_14058E270&>(tCallable)) {}
 	void* Destroy(unsigned int nFlags) override;
-	void Invoke() override;   // 0x00000001405FD0D0
+	void Invoke() override;   // 0x000000014058E290
 	SmallFunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
 };
 

@@ -97,7 +97,7 @@ Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 
 struct Client_140BDA6E0
 {
-    static __forceinline Client_140BDA6E0* Get() { return (Client_140BDA6E0*)((char*)sub_0000000140B8B7B0() + 0x5089B0); }
+    static __forceinline Client_140BDA6E0* Get() { return (Client_140BDA6E0*)((char*)sub_0000000140B8B7B0() + 0x508980); }
     __forceinline void Send(const String_1400357E0& t) { sub_0000000140BDA6E0(t, Function_14007FF80()); }
     void sub_0000000140BDA6E0(const String_1400357E0& tName, Function_14007FF80&& tCallback);   // 0x0000000140BDA6E0
 };

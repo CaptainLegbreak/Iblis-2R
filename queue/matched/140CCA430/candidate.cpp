@@ -255,7 +255,7 @@ unsigned char sub_0000000140CCB6D0(const Map* m);   // 0x0000000140CCB6D0
 bool sub_000000014007D670();   // 0x000000014007D670
 struct Registry_140B8B7B0
 {
-    char unk0x000000[0x516448];
+    char unk0x000000[0x515F78];
     long long nSeason;                      // 0x516448
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

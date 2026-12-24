@@ -514,7 +514,7 @@ void sub_0000000140CC15A0(Panel_140CC15A0* pThis)
         SetDisabled(pThis->pConfirm, true);
     CopyText(g_0000000141C34980, pText->tText);
     const bool bModal = IsModalOpen();
-    if (g_0000000141C814A4 == 1 && !sub_0000000140BA7B60(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x545490, 1) && !bModal)
+    if (g_0000000141C814A4 == 1 && !sub_0000000140BA7B60(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x544FC0, 1) && !bModal)
         sub_00000001405E59C0();
     sub_00000001404956A0();
     if (pThis->pVideo)

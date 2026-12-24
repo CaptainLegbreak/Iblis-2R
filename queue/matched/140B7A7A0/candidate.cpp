@@ -40,8 +40,8 @@ int stbi__zexpand(stbi__zbuf* z, char* zout, int n);   // 0x0000000140B7A710
 int stbi__zhuffman_decode_slowpath(stbi__zbuf* a, stbi__zhuffman* z);   // 0x0000000140B7A620
 // iblis: differs stb_image names the bit reader stbi__zbuf and the table stbi__zhuffman
 
-extern const int stbi__zlength_base[31];   // 0x00000001416B0940
-extern const int stbi__zlength_extra[31];   // 0x00000001416B09C0
+extern const int stbi__zlength_base[31];   // 0x00000001415CA8D0
+extern const int stbi__zlength_extra[31];   // 0x00000001415CAA20
 extern const int stbi__zdist_base[32];   // 0x00000001415CA9A0
 extern const int stbi__zdist_extra[32];   // 0x00000001415CAAD0
 

@@ -109,7 +109,7 @@ __forceinline int PageCount_140CAD8A0(LadderPanel_140CAD8A0* pPanel)
 {
     LadderKey_140CAD8A0 tKey;
     sub_0000000140CAEEE0(pPanel, &tKey);
-    unsigned long long nRows = sub_0000000140BA2630((char*)sub_0000000140B8B7B0() + 0x516430, &tKey);
+    unsigned long long nRows = sub_0000000140BA2630((char*)sub_0000000140B8B7B0() + 0x515F60, &tKey);
     if (!nRows)
         return 1;
     return (int)((nRows - 1) / pPanel->nRowsPerPage) + 1;

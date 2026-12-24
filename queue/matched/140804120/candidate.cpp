@@ -13,7 +13,7 @@ struct RefCount_140804120
 };
 struct Owner_140804120
 {
-    char aUnk00[0x25F90];
+    char aUnk00[0x25F80];
     void* pObject;                              // 0x25F90
     RefCount_140804120* pRefCount;              // 0x25F98
 };

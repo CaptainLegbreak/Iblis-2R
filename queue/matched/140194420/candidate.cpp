@@ -2,7 +2,7 @@
 
 struct Manager
 {
-    unsigned char pad0[0x512B68];
+    unsigned char pad0[0x5128B8];
     unsigned int nOptions;
 };
 struct Registry_140B8B7B0;

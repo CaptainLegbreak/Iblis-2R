@@ -8935,7 +8935,7 @@ address,name,source,evidence,module,file,note
 0x000000014031B570,QUESTS_CreateTimer,d2moo,codex-name,,,Iblis-Codex 0x00543F10 Source/D2Game/Quests/QUESTS.CPP
 0x000000014031B630,QUESTS_RefreshStatus,d2moo,codex-growth,,,Iblis-Codex 0x00543F90 Source/D2Game/Quests/QUESTS.CPP
 0x000000014031B7D0,QUESTS_StatusCallback,d2moo,codex-growth,,,Iblis-Codex 0x00546040 Source/D2Game/Quests/QUESTS.CPP
-0x000000014031BB80,QUESTS_StateDebug,d2moo,codex-name,D2Game,Source/D2Game/Quests/Quests.cpp,Arxan: ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141
+0x000000014031BB80,QUESTS_StateDebug,d2moo,codex-name,D2Game,Source/D2Game/Quests/Quests.cpp,Iblis-Codex 0x00544350 Source/D2Game/Quests/QUESTS.CPP
 0x000000014031BC90,QUESTS_DeleteItemEx,d2moo,codex-growth,,,Iblis-Codex 0x005440A0 Source/D2Game/Quests/QUESTS.CPP
 0x000000014031C300,QUESTS_StatusCyclerEx,d2moo,codex-growth,,,Iblis-Codex 0x00544190 Source/D2Game/Quests/QUESTS.CPP
 0x000000014031C510,QUESTS_UnitIterate,d2moo,codex-growth,,,Iblis-Codex 0x00544300 Source/D2Game/Quests/QUESTS.CPP
@@ -49784,7 +49784,7 @@ address,name,source,evidence,module,file,note
 0x000000014138E550,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::`scalar deleting destructor',blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
 0x000000014138E5F0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::New,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
 0x000000014138E660,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::Clear,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
-0x000000014138E6F0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::MergePartialFromCodedStream,blizzard,generated-source,,,missing: 368 byte(s) of zeros inside the code
+0x000000014138E6F0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::MergePartialFromCodedStream,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
 0x000000014138EBD0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::SerializeWithCachedSizes,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
 0x000000014138ECE0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::SerializeWithCachedSizesToArray,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc
 0x000000014138EDE0,classic::protocol::common_client::v1::limited_time_event::LimitedTimeEventModifier::ByteSize,blizzard,generated-source,,,Source/Proto/rpc_external/v1/limited_time_event_common.pb.cc

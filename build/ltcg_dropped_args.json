@@ -5140,6 +5140,24 @@
    "sites": 16,
    "manual": true,
    "evidence": "The recorded definition names it pUnused; the body never reads r8. None of the 16 calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
+  },
+  "0x00000001408766F0": {
+   "name": "sub_00000001408766F0",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body never reads rcx. Its one call (0x1408DDF17) doesn't set it: what rcx holds there is a value the caller has just added to rdx. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 07:15)."
+  },
+  "0x000000014059C390": {
+   "name": "sub_000000014059C390",
+   "dropped": [
+    4
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never touches the slot [rsp+28h] of its entry. None of the three calls (in 0x1405969E0, 0x14059A570 and 0x14059D810) stores it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 07:15)."
   }
  }
 }

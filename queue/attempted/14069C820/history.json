@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "sub_000000014069C820: ours is 950 bytes, the original is 904 bodies not compared (no marker and not used by the target): operator new, ?A0x92a51f5b::JsonValue::GetDouble, It::It, It::It, It::It, It::operator==, It::operator->, Find, MemberEnd, String_14025D300::String_14025D300, Item_14069E080::Item",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_000000014069C820: ours is 950 bytes, the original is 904 bodies not compared (no marker and not used by the target): operator new, ?A0x92a51f5b::JsonValue::GetDouble, It::It, It::It, It::It, It::o"
+ }
+]

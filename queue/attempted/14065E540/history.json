@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude-lane21",
   "claimed": "",
-  "released": "2026-12-24 06:40:24",
+  "released": "2026-12-24 08:47:47",
   "compiles": 1,
   "distance": null,
   "last_problem": "0 with the PGO layout (folded _tls_index to 0 at +0x1b1; moved the static guard's initialiser inline at +0x1c9 (52 bytes)): Step_14065E540::sub_000000014065E540: ",

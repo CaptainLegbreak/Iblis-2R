@@ -48,7 +48,7 @@ struct D2GameStrc
 {
     char unk0x00000[0x12C];
     unsigned int dwInitSeed;                // 0x12C
-    char unk0x00130[0x18E50];
+    char unk0x00130[0x17540];
     unsigned int dwUberSandsCounter;        // 0x18F80
 };
 void SUNIT_SpawnPresetUnit(D2GameStrc* pGame, D2ActiveRoomStrc* pRoom, D2PresetUnitStrc* pPresetUnit);   // 0x000000014032CBD0

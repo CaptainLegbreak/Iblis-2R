@@ -1,18 +1,6 @@
 {
  "note": "States the owner set by hand, each with its reason, for what tools/survey.py's detection misses. They win over the detected state, and the reason becomes the function's note in names.csv. Only protected, middleware and missing may be set. The owner's ruling, 2026-12-20 (docs/notes/claude.md).",
  "functions": {
-  "0x000000014008FB30": {
-   "state": "protected",
-   "reason": "Arxan: after its switch, cases call the protected 0x140179E00 and run into Arxan junk (rdtsc, opaque jumps, mov bl,bl); only 266 of its 524 bytes decode as compiler output"
-  },
-  "0x000000014031BB80": {
-   "state": "protected",
-   "reason": "Arxan: ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141"
-  },
-  "0x00000001401211C0": {
-   "state": "protected",
-   "reason": "Arxan: byte-equal source up to its call to the protected 0x140120D50, then 64 bytes of Arxan filler (+0xA9..+0xE8)"
-  },
   "0x00000001414E6D40": {
    "state": "middleware",
    "reason": "Microsoft runtime leftover: a 1-byte ret beside libvcruntime's objects; no C++ body compiles to it (an empty function is ret 0)"
@@ -104,10 +92,6 @@
   "0x000000014151DC60": {
    "state": "middleware",
    "reason": "catch funclet (catch (...) { cleanup; throw; }) of NVIDIA NGX code, with __CxxFrameHandler3 data; its cleanups call the NGX functions 0x1414B22A0 and 0x1414B4290"
-  },
-  "0x000000014007D670": {
-   "state": "protected",
-   "reason": "Arxan junk woven in after compiling: bytes +0x20 to +0x8F are opaque predicates, calls into the middle of other functions (0x1400A438F, 0x1400A83D1, 0x14008D239, 0x140095B15, 0x1400996AB) and nonsense arithmetic that the scan did not flag; it also calls the protected 0x140B88AA0"
   },
   "0x0000000140002CB2": {
    "state": "middleware",

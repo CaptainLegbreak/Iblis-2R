@@ -51,7 +51,7 @@ void sub_000000014027B330(OptionalSteps_14006FB90* pResult); // 0x000000014027B3
 
 struct Registry_140B8B7B0
 {
-    char pad[0x50B5F0];
+    char pad[0x50B340];
     char tValue[1];     // 0x50B5F0
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

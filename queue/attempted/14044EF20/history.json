@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 AITHINK_TryRestoreGroundCollision: ours is 608 bytes, the original is 594 with 3 LTCG dropped-argument setup(s) removed: AITHINK_TryRestoreGroundCollision: ours",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 AITHINK_TryRestoreGroundCollision: ours is 608 bytes, the original is 594 with 3 LTCG dropped-argument setup(s) removed: AITHINK_TryRestoreGroundCollision: ours"
+ }
+]

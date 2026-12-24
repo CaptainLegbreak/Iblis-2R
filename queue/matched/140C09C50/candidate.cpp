@@ -30,7 +30,7 @@ struct StatsRecord_140C09C50
 // Load timing state inside the registry singleton.
 struct Clock_140C09C50
 {
-    char aPad[0x508758];
+    char aPad[0x508728];
     int nMode;                      // 0x508758
     unsigned int nCount;            // 0x50875C
     char aPad508760[8];

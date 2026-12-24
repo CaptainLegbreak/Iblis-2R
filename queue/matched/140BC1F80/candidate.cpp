@@ -38,7 +38,7 @@ struct Map_140BC1F80
 
 struct Registry_140B8B7B0
 {
-    char unk0x00[0x50B5B0];
+    char unk0x00[0x50B300];
     Map_140BC1F80 tPlayers;                     // 0x50B5B0
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

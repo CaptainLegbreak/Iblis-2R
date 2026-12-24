@@ -87,7 +87,7 @@ struct Owner_140B97840
 };
 struct Registry_140B8B7B0
 {
-    char _unk0x0[0x50BAC0];
+    char _unk0x0[0x50B810];
     Owner_140B97840 tChat;              // 0x50BAC0
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

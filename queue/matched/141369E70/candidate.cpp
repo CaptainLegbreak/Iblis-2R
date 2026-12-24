@@ -36,7 +36,7 @@ struct __declspec(novtable) RefBase_141369E70
 
 struct RefCount_141369E70 : RefBase_141369E70
 {
-    virtual void Destroy();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x000000014006E660
     virtual void Slot1();   // 0x0000000140078600
     virtual void Slot2();   // 0x00000001400785F0
     virtual void Slot3();   // 0x00000001400785D0

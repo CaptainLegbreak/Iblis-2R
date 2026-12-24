@@ -249,7 +249,7 @@ struct ResourceRef_1407D3990
 void* sub_000000014090BF60(void* pThis, void* ppOut, const char* szPath, void* pUnused, unsigned int* pNameHash);   // 0x000000014090BF60
 __forceinline void Open(ResourceRef_1407D3990* pOut, NameHash* pHash, const char* szPath)
 {
-    sub_000000014090BF60((char*)sub_00000001407EA880() + 0x16188, pOut, szPath, pOut, reinterpret_cast<unsigned int*>(pHash));
+    sub_000000014090BF60((char*)sub_00000001407EA880() + 0x16178, pOut, szPath, pOut, reinterpret_cast<unsigned int*>(pHash));
 }
 struct Entry_1407D24E0;
 struct Vector_1407D24E0

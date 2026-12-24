@@ -9,5 +9,15 @@
   "distance": 1002,
   "last_problem": "sub_00000001403A25D0+0x66: sub_00000001400C5F30 is marked 0x1400c5f30 but the original uses 0x16b8493ea. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:24:36Z",
+  "released": "2026-12-24 08:24:51Z",
+  "reason": "equal but for the dropped rdx of 0x140397910: our compiler schedules mov rcx after the xor edx,edx (and one store), the original has it before; the call has stack arguments, so it waits for the left-out pass (verifier-requests.md, 2r-l31k). All else is byte-equal.",
+  "compiles": 18,
+  "distance": 1002,
+  "last_problem": "sub_00000001403A25D0: ours is 952 bytes, the original is 950"
  }
 ]

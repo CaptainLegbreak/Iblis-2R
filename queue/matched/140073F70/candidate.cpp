@@ -11,14 +11,14 @@ extern Slot_14009DE20 g_0000000141DEC970[0x80];   // 0x0000000141DEC970
 struct Unit_140073F70
 {
     int nUnitId;                            // 0x000
-    char pad004[0x658 - 0x004];
+    char pad004[0x628 - 0x004];
     Unit_140073F70* pListNext;              // 0x658
 };
 struct Room_140073F70
 {
     char pad00000[0x138];
     Unit_140073F70* pUnitFirst;             // 0x138
-    char pad00140[0x18F68 - 0x140];
+    char pad00140[0x17658 - 0x140];
     int bUpdated;                           // 0x18F68
 };
 void* sub_00000001402C3DA0(unsigned long long nKey);   // 0x00000001402C3DA0

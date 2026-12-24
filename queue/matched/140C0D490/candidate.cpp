@@ -47,7 +47,7 @@ void sub_0000000140C0D490(Owner_140C0D490* pOwner)
     if (pOwner->tSlots.nCapacity == 0)
         (&pOwner->tSlots)->Resize(8);
     Slot_140C0D490* pSlot = &pOwner->tSlots.pData[pOwner->nCurrent];
-    sub_0000000140BFDD10((char*)((Manager*)sub_0000000140B8B7B0()) + 0x5087A8, (Slot*)pSlot);
+    sub_0000000140BFDD10((char*)((Manager*)sub_0000000140B8B7B0()) + 0x508778, (Slot*)pSlot);
     pSlot->nState = 0;
     pSlot->Reset();
     if (pOwner->nCurrent != pOwner->nNext)

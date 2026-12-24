@@ -400,7 +400,7 @@ struct Object_140138CB0 { char aBytes[0x8]; };
 struct Object_140279540 { char aBytes[0x8]; };
 struct Object_1405A6AD0 { char aBytes[0xD0]; };
 struct Object_1405F5EB0 { char aBytes[0x28]; };
-struct Object_1409A2070 { char aBytes[0x50]; };
+struct Object_1409A2070 { char aBytes[0x68]; };
 struct Object_140D86B10 { char aBytes[0x1E0]; };
 struct Object_1412959D0 { char aBytes[0x18]; };
 struct Object_14151EBD0 { char aBytes[0x406]; };
@@ -963,7 +963,6 @@ unsigned long long g_0000000141C1BEF8;                        // 0x0000000141C1B
 void* g_0000000141C1BF00;                                     // 0x0000000141C1BF00
 _RTL_SRWLOCK g_0000000141C1BF08;                              // 0x0000000141C1BF08
 int g_0000000141C1C014 = 64;                                  // 0x0000000141C1C014
-unsigned long long g_0000000141C1C330 = 0xffffffffffffffff;   // 0x0000000141C1C330
 int g_0000000141C1C360 = 64;                                  // 0x0000000141C1C360
 int g_0000000141C1C364 = 16;                                  // 0x0000000141C1C364
 int g_0000000141C1C368 = 32;                                  // 0x0000000141C1C368
@@ -1903,9 +1902,7 @@ bool g_0000000141C8146E;                                      // 0x0000000141C81
 int g_0000000141C814A0;                                       // 0x0000000141C814A0
 int g_0000000141C814A4;                                       // 0x0000000141C814A4
 unsigned long long g_0000000141C814A8;                        // 0x0000000141C814A8
-int g_0000000141C814B0;                                       // 0x0000000141C814B0
 Flags_140580780* g_0000000141C814B8;                          // 0x0000000141C814B8
-int g_0000000141C814C0;                                       // 0x0000000141C814C0
 float g_0000000141C817A0;                                     // 0x0000000141C817A0
 long long g_0000000141C817A8;                                 // 0x0000000141C817A8
 Palette_1404B8670* g_0000000141C817B0;                        // 0x0000000141C817B0
@@ -2016,6 +2013,7 @@ IProvider* g_0000000141CFAF78;                                // 0x0000000141CFA
 unsigned char g_0000000141CFAF80[0x100];                      // 0x0000000141CFAF80
 IProvider* g_0000000141CFB080;                                // 0x0000000141CFB080
 Network_14074FB60* g_0000000141CFB088;                        // 0x0000000141CFB088
+char g_0000000141CFB090[0x10];                                // 0x0000000141CFB090
 Target_14090D9E0* g_0000000141CFB0A0[0x100];                  // 0x0000000141CFB0A0
 Queue_14006E900* g_0000000141CFB8A0;                          // 0x0000000141CFB8A0
 void* g_0000000141CFB8C8;                                     // 0x0000000141CFB8C8
@@ -2731,7 +2729,7 @@ Object_1409A2070 g_0000000141D26BE0;                          // 0x0000000141D26
 Owner_1409A2380 g_0000000141D26C48;                           // 0x0000000141D26C48
 Object_1409A2070 g_0000000141D26C58;                          // 0x0000000141D26C58
 char g_0000000141D26D40[0x98];                                // 0x0000000141D26D40
-char g_0000000141D26DD8[0x8];                                 // 0x0000000141D26DD8
+char g_0000000141D26DD8[0x138];                               // 0x0000000141D26DD8
 Table* g_0000000141D26F10[0x65];                              // 0x0000000141D26F10
 float g_0000000141D2763C;                                     // 0x0000000141D2763C
 float g_0000000141D27640;                                     // 0x0000000141D27640
@@ -5609,8 +5607,6 @@ float g_0000000141DEF340[0x7];                                // 0x0000000141DEF
 int g_0000000141DEF35C;                                       // 0x0000000141DEF35C
 unsigned char g_0000000141DEF360[0x10008];                    // 0x0000000141DEF360
 int g_0000000141DFF368;                                       // 0x0000000141DFF368
-int g_0000000141DFF36C;                                       // 0x0000000141DFF36C
-int g_0000000141DFF370[0x201A];                               // 0x0000000141DFF370
 int g_0000000141E073D8;                                       // 0x0000000141E073D8
 char g_0000000141E07688[0x8];                                 // 0x0000000141E07688
 SRWLOCK g_0000000141E07690;                                   // 0x0000000141E07690
@@ -5941,9 +5937,6 @@ volatile long long g_0000000141E78CD0;                        // 0x0000000141E78
 volatile long long g_0000000141E78CD8;                        // 0x0000000141E78CD8
 volatile long g_0000000141E78CFC;                             // 0x0000000141E78CFC
 bool g_0000000141E78D4C;                                      // 0x0000000141E78D4C
-int g_0000000141E78D78;                                       // 0x0000000141E78D78
-int g_0000000141E78D7C;                                       // 0x0000000141E78D7C
-int g_0000000141E78D80;                                       // 0x0000000141E78D80
 char g_0000000141E78D90[0x400];                               // 0x0000000141E78D90
 volatile long long g_0000000141E79198;                        // 0x0000000141E79198
 Plain_14138D780* g_0000000141E791B0;                          // 0x0000000141E791B0
@@ -5961,7 +5954,6 @@ int g_0000000141E7D6F4;                                       // 0x0000000141E7D
 unsigned int g_0000000141E7D704;                              // 0x0000000141E7D704
 bool g_0000000141E7D7A4;                                      // 0x0000000141E7D7A4
 int g_0000000141E7D7A8;                                       // 0x0000000141E7D7A8
-int g_GoldItemId;                                             // 0x0000000141E7D7B8
 bool g_0000000141E80B78;                                      // 0x0000000141E80B78
 bool g_0000000141E80B80;                                      // 0x0000000141E80B80
 bool g_0000000141E80B87;                                      // 0x0000000141E80B87
@@ -6197,7 +6189,6 @@ void* g_0000000141E8BD70;                                     // 0x0000000141E8B
 unsigned long long g_0000000141E8BD80;                        // 0x0000000141E8BD80
 void* g_0000000141E8BDA0;                                     // 0x0000000141E8BDA0
 unsigned long long g_0000000141E8BDB0;                        // 0x0000000141E8BDB0
-int g_0000000141E8BDD8;                                       // 0x0000000141E8BDD8
 Tables_1400BDBA0 g_0000000141E8BDE0;                          // 0x0000000141E8BDE0
 List_1400C3E50 g_0000000141E8CAD8;                            // 0x0000000141E8CAD8
 void* g_0000000141E8D3F0;                                     // 0x0000000141E8D3F0
@@ -6381,7 +6372,7 @@ void* g_0000000141EACCB8;                                     // 0x0000000141EAC
 Object_1405F5EB0 g_0000000141EACCF0;                          // 0x0000000141EACCF0
 void* g_0000000141EACD20;                                     // 0x0000000141EACD20
 int g_0000000141EACD50;                                       // 0x0000000141EACD50
-char g_0000000141EACD58[0x2E168];                             // 0x0000000141EACD58
+char g_0000000141EACD58[0xBA2F8];                             // 0x0000000141EACD58
 Buffer g_0000000141F67050;                                    // 0x0000000141F67050
 char g_0000000141F67068[0x2000];                              // 0x0000000141F67068
 char g_0000000141F69068[0x3748];                              // 0x0000000141F69068

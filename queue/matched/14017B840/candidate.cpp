@@ -70,7 +70,7 @@ struct Record_1401B7560
 
 struct Tables_14017B840
 {
-    char _unk0x00[0x1160];
+    char _unk0x00[0x1128];
     int nMissiles;                          // 0x1160
     char _unk0x1164[0x1268 - 0x1164];
     int nStates;                            // 0x1268

@@ -66,7 +66,7 @@ struct Object_140BAC300 : Base_140BAC300
 // iblis: __declspec(novtable): its constructor leaves the vtable pointer to the block
 struct __declspec(novtable) RefCount_140BAC300
 {
-    virtual void* Destroy(unsigned int nFlags);   // 0x00000001400784A0
+    virtual void* Destroy(unsigned int nFlags);   // 0x000000014006E660
     virtual void* GetDeleter();                   // 0x0000000140078600
     virtual void DestroyObject();                 // 0x0000000140BAC850
     virtual void DeleteThis();                    // 0x00000001400785D0

@@ -96,7 +96,7 @@ __forceinline void PostString_140C057E0(const String_140C057E0& tText)
     {
         Message_140C057E0 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
+        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
     }
 }
 

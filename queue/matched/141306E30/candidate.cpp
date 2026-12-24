@@ -28,7 +28,7 @@ struct __declspec(novtable) CountBase_141306E30
 
 struct Block_141306E30 : CountBase_141306E30
 {
-    void Slot0() override;          // 0x00000001400784A0
+    void Slot0() override;          // 0x000000014006E660
     virtual void Slot1();           // 0x0000000140078600
     virtual void Destroy();         // 0x0000000140063C80
     virtual void DeleteThis();      // 0x00000001400785D0

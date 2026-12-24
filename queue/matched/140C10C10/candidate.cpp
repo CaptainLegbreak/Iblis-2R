@@ -50,7 +50,7 @@ void sub_0000000140C10C10(Ring_140C10C10* pRing)
         (&pRing->tSlots)->Resize(8);
 
     RingSlot_140C10C10* pSlot = &pRing->tSlots.pEntries[pRing->nCurrent];
-    sub_0000000140BFDD10(reinterpret_cast<char*>(((Manager*)sub_0000000140B8B7B0())) + 0x5087A8, pSlot);
+    sub_0000000140BFDD10(reinterpret_cast<char*>(((Manager*)sub_0000000140B8B7B0())) + 0x508778, pSlot);
     pSlot->nState = 0;
     pSlot->Reset();
 

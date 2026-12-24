@@ -113,7 +113,7 @@ __forceinline Item_140815E30& Vector_140815E30::Add()
 
 struct Owner_140815E30
 {
-    char a00[0x126810];                     // 0x000000
+    char a00[0x126800];                     // 0x000000
     Vector_140815E30 tList;                               // 0x126810
 
     void Add(Ref_140815E30 tObject, float fWeight);

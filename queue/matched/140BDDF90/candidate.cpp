@@ -9,7 +9,7 @@ struct Flags
 struct Subsystem;
 struct Manager
 {
-    unsigned char pad0[0x50B5F0];
+    unsigned char pad0[0x50B340];
     unsigned char aSubsystem[1];
 };
 

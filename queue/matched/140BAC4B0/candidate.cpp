@@ -52,10 +52,10 @@ struct Base_140BAC4B0
 
 struct Object_140BAC4B0 : Base_140BAC4B0
 {
-    virtual void* Destroy(unsigned int nFlags) override;   // 0x0000000140C24410
+    virtual void* Destroy(unsigned int nFlags) override;   // 0x0000000140BA9740
     virtual void Slot1() override;   // 0x0000000140BF22E0
     virtual void Slot2() override;   // 0x0000000140BF84E0
-    virtual void Slot3() override;   // 0x0000000140C73AA0
+    virtual void Slot3() override;   // 0x0000000140BF8580
     virtual void Slot4() override;   // 0x00000001400979B0
     Ref_140BAC4B0<void> tFirst;           // 0x30
     void* p40 = nullptr;                  // 0x40
@@ -68,7 +68,7 @@ struct Object_140BAC4B0 : Base_140BAC4B0
 // iblis: __declspec(novtable): its constructor leaves the vtable pointer to the block
 struct __declspec(novtable) RefCount_140BAC4B0
 {
-    virtual void* Destroy(unsigned int nFlags);   // 0x00000001400784A0
+    virtual void* Destroy(unsigned int nFlags);   // 0x000000014006E660
     virtual void* GetDeleter();                   // 0x0000000140078600
     virtual void DestroyObject();                 // 0x0000000140BAC7E0
     virtual void DeleteThis();                    // 0x00000001400785D0

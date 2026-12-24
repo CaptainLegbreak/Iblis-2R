@@ -9,5 +9,16 @@
   "distance": 1015,
   "last_problem": "sub_000000014036E780: ours is 359 bytes, the original is 344",
   "best": true
+ },
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:51:14Z",
+  "released": "2026-12-24 07:58:38Z",
+  "reason": "two instructions off (unit id load order); see NOTES.md",
+  "compiles": 18,
+  "distance": 1014,
+  "last_problem": "sub_000000014036E780: ours is 358 bytes, the original is 344",
+  "best": true
  }
 ]

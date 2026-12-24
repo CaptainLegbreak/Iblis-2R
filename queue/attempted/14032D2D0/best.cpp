@@ -111,13 +111,13 @@ void sub_000000014032D2D0(D2UnitStrc* pUnit, D2UnitStrc* pOther)
 
     if (D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pOther))
     {
-        D2DrlgCoordsStrc tCoords = pRoom->tCoords;
+        const D2DrlgCoordsStrc& tCoords = pRoom->tCoords;
         pUnit->pUnitData->nRoomX = tCoords.nPosX;
         pUnit->pUnitData->nRoomY = tCoords.nPosY;
     }
     if (D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit))
     {
-        D2DrlgCoordsStrc tCoords = pRoom->tCoords;
+        const D2DrlgCoordsStrc& tCoords = pRoom->tCoords;
         pOther->pUnitData->nRoomX = tCoords.nPosX;
         pOther->pUnitData->nRoomY = tCoords.nPosY;
     }

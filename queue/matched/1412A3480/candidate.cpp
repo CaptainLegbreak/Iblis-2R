@@ -20,9 +20,9 @@ struct Context_1412A3480
 };
 
 extern "C" __declspec(thread)
-bool __tls_guard;   // 0x000000014182CC8C
+bool __tls_guard;   // 0x000000014173FF8C
 extern "C" void __dyn_tls_on_demand_init() noexcept;   // 0x00000001414E030C
-extern thread_local ThreadState_14005A480 g_000000014182DE64;   // 0x000000014182DE64
+extern thread_local ThreadState_14005A480 g_0000000141741164;   // 0x0000000141741164
 extern volatile long long g_0000000141DCE268;   // 0x0000000141DCE268
 struct Shared_14129A080;
 extern Shared_14129A080 g_0000000141DCE1B0;   // 0x0000000141DCE1B0
@@ -36,7 +36,7 @@ bool sub_00000001412A3480(int nLevel)
         return false;
 
     if (g_0000000141DCE268 && g_0000000141DCE268 != GetCurrentThreadId())
-        return (unsigned int)nLevel >= g_000000014182DE64.nValue;
+        return (unsigned int)nLevel >= g_0000000141741164.nValue;
 
     Context_1412A3480* pContext = (Context_1412A3480*)(*(void**)&g_0000000141DCE1B0);
     if (pContext && pContext->IsOverride())

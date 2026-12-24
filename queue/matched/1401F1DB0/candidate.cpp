@@ -62,6 +62,6 @@ void sub_00000001401F1DB0(TextView_140B97840* pObject)
     {
         Key_140B97840 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x50BAC0))->Queue(*(const Key_140B97840*)(&tMessage), *(const TextView_140B97840*)pObject);
+        ((Owner_140B97840*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x50B810))->Queue(*(const Key_140B97840*)(&tMessage), *(const TextView_140B97840*)pObject);
     }
 }

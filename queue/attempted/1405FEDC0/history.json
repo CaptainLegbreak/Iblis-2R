@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 06:40:24",
+  "released": "2026-12-24 08:47:47",
   "compiles": 1,
   "distance": null,
   "last_problem": "0 with the PGO layout (folded _tls_index to 0 at +0xf; added the TLS slot to the epoch's offset at +0x15; moved the static guard's initialiser inline at +0x29 (19",

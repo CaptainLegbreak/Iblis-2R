@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-cloud7",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 error: /home/claude/iblis-nw/work/_shift/1414C3F4C/candidate.cpp: \"// iblis: opt:s\" is closed to new use (owner, 2026-12-22); it is kept only for the units alre",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 error: /home/claude/iblis-nw/work/_shift/1414C3F4C/candidate.cpp: \"// iblis: opt:s\" is closed to new use (owner, 2026-12-22); it is kept only for the units alre"
+ }
+]

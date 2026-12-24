@@ -36,7 +36,7 @@ struct D2DifficultyLevelsTxt
 };
 struct D2DataTables
 {
-    char p00[0x2D0];
+    char p00[0x298];
     int nStatesTxtRecordCount;              // 0x2D0
     char p2D4[0xF94];
     int nOverlayTxtRecordCount;             // 0x1268

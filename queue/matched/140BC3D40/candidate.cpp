@@ -97,7 +97,7 @@ __forceinline void PostString_140BC3D40(const String_1400357E0& tText)
     {
         Message_140BC3D40 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
+        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
     }
 }
 __forceinline const char* Localize_140BC3D40(const StringView_1401A9400& tKey) { return (const char*)sub_0000000140477D70(&tKey); }
@@ -106,7 +106,6 @@ __forceinline const char* Localize_140BC3D40(const StringView_1401A9400& tKey) {
 // 0x0000000140BC3D40
 void sub_0000000140BC3D40()
 {
-    *(unsigned int*)((char*)sub_0000000140B8B7B0() + 0x512B68) &= ~8u;
+    *(unsigned int*)((char*)sub_0000000140B8B7B0() + 0x5128B8) &= ~8u;
     PostString_140BC3D40(StringView_1401A9400(Localize_140BC3D40("D2CommandsResponseUnignorePrivate"), 0));
 }
-

@@ -74,11 +74,11 @@ struct Owner_140B97840
 // 0x0000000140BDDD00
 void sub_0000000140BDDD00()
 {
-    Text_140BDDD00 tText = ((Source_1401F1DB0*)((char*)sub_0000000140B8B7B0() + 0x516430))->sub_0000000140BA1C80();
+    Text_140BDDD00 tText = ((Source_1401F1DB0*)((char*)sub_0000000140B8B7B0() + 0x515F60))->sub_0000000140BA1C80();
     if (tText.nCount > 0)
     {
         Key_140B97840 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)(&tMessage), *(const TextView_140B97840*)(reinterpret_cast<TextView_140B97840*>(&tText)));
+        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)(&tMessage), *(const TextView_140B97840*)(reinterpret_cast<TextView_140B97840*>(&tText)));
     }
 }

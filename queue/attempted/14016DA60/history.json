@@ -19,5 +19,16 @@
   "compiles": 13,
   "distance": 1003,
   "last_problem": "sub_000000014016DA60: ours is 444 bytes, the original is 454"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 04:00:32Z",
+  "released": "2026-12-24 07:35:17Z",
+  "reason": "one instruction out of place, all else equal (was 47 instructions off). Our dropped xor edx,edx (argument 1 of 0x14016D420, approved) makes ours build 9 as lea r9d,[rdx+9] behind the store of 4 to [rsp+20h]; the original has mov r9d,9 in front of it. ltcg.py turns the lea into the mov but leaves it at its place. regargs.py on lane24-both refuses callees with later stack arguments. Search for the ] in its own inline function (FindLast) and the class id as an unsigned local with 0xFFFFFFFF settled the rest",
+  "compiles": 9,
+  "distance": 24,
+  "last_problem": "sub_000000014016DA60: 24 byte(s) differ, first at +0x120: ours 33 d2 48 89 74 24 28 48 / original 48 89 74 24 28 48 8d 4c",
+  "best": true
  }
 ]

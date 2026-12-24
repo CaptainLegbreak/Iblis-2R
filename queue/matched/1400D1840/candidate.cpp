@@ -54,7 +54,7 @@ int sub_00000001400D1840(Object_1400D1840* pObject)
         int nResult;
         {
             String_1400357E0 tName(pObject->szName);
-            Registry_140BC88B0* pRegistry = reinterpret_cast<Registry_140BC88B0*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x5089D8);
+            Registry_140BC88B0* pRegistry = reinterpret_cast<Registry_140BC88B0*>(reinterpret_cast<char*>(sub_0000000140B8B7B0()) + 0x5089A8);
             nResult = sub_0000000140BC88B0(pRegistry, &tName);
         }
         return nResult == 2;

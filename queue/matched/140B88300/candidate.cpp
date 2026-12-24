@@ -33,9 +33,9 @@ bool sub_0000000140BA7B60(void* pThis, int nArg);   // 0x0000000140BA7B60
 int64_t sub_0000000140B88300()
 {
     char* pManager = (char*)((Manager*)sub_0000000140B8B7B0());
-    if (!sub_0000000140BA7B60((char*)((Manager*)sub_0000000140B8B7B0()) + 0x545490, 1))
+    if (!sub_0000000140BA7B60((char*)((Manager*)sub_0000000140B8B7B0()) + 0x544FC0, 1))
         return 0;
-    if (*(int64_t*)(pManager + 0x545470) == (int64_t)0x8000000000000000)
+    if (*(int64_t*)(pManager + 0x544FA0) == (int64_t)0x8000000000000000)
         return 0;
     D2FileTimeStrc tFileTime;
     g_0000000141C2D868(&tFileTime);
@@ -43,5 +43,5 @@ int64_t sub_0000000140B88300()
     tTime.dwHigh = tFileTime.dwHighDateTime;
     tTime.dwLow = tFileTime.dwLowDateTime;
     const uint64_t nNow = (tTime.qwValue - 0x19DB1DED53E8000) * 100;
-    return nNow + *(int64_t*)(pManager + 0x545470);
+    return nNow + *(int64_t*)(pManager + 0x544FA0);
 }

@@ -50,7 +50,7 @@ void sub_0000000140C0F560(Owner_140C0F560* pOwner)
     if (pOwner->tSlots.nCount == 0)
         ((MessageVector_140077A40*)(&pOwner->tSlots))->Resize(1);
     Slot_140C0F560* pSlot = &pOwner->tSlots.pSlots[pOwner->nCurrent];
-    sub_0000000140BFDD10((char*)((Manager*)sub_0000000140B8B7B0()) + 0x5087A8, (Slot*)pSlot);
+    sub_0000000140BFDD10((char*)((Manager*)sub_0000000140B8B7B0()) + 0x508778, (Slot*)pSlot);
     pSlot->nState = 0;
     pSlot->Reset();
     if (pOwner->nCurrent != pOwner->nNext)

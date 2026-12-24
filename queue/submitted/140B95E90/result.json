@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B95E90",
+ "target": "sub_0000000140B95E90",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Localize_140B95E90, LocalString_140B95E90::LocalString_140B95E90, LocalString_140B95E90::~LocalString_140B95E90, String_000000014005D040::String_000000014005D040, String_000000014005D040::~String_000000014005D040, ChatMessage_140B95E90::ChatMessage_140B95E90, ChatMessage_140B95E90::~ChatMessage_140B95E90, LocalizeText_140B95E90"
+ ],
+ "functions_verified": [
+  "0x0000000140B95E90"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8; 2 instruction(s), 1 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "adb0c125e2ba164ea7c4086488eba64e00f64fa53c5d2089da37582e45e037a4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:20:00",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}

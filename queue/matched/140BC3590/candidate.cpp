@@ -104,14 +104,14 @@ __forceinline void PostString_140BC3590(const String_1400357E0& tText)
     {
         Message_140BC3590 tMessage;
         tMessage.nKind = 10;
-        reinterpret_cast<Owner_140B97840*>((char*)sub_0000000140B8B7B0() + 0x50BAC0)->Queue(reinterpret_cast<const Key_140B97840&>(tMessage), reinterpret_cast<const TextView_140B97840&>(tText));
+        reinterpret_cast<Owner_140B97840*>((char*)sub_0000000140B8B7B0() + 0x50B810)->Queue(reinterpret_cast<const Key_140B97840&>(tMessage), reinterpret_cast<const TextView_140B97840&>(tText));
     }
 }
 __forceinline const char* Localize_140BC3590(const StringView_1401A9400& tKey) { return (const char*)sub_0000000140477D70(&tKey); }
 
 struct Options_140BC3590
 {
-    char unk0x000000[0x512B68];
+    char unk0x000000[0x5128B8];
     unsigned int nFlags;                    // 0x512B68
 
     bool IsOn() const { return (nFlags & 1) != 0; }

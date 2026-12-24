@@ -1,5 +1,5 @@
 #include "D2Assert.h"
-struct Game {char pad00[0x106];unsigned char version;char pad107[0x69];int frame;char pad174[0x18edc];int enabled;};
+struct Game {char pad00[0x106];unsigned char version;char pad107[0x69];int frame;char pad174[0x175CC];int enabled;};
 struct Object_1401B5340 {char pad00[0x188];int nextFrame;};
 #pragma pack(push,1)
 struct SkillFlagView {unsigned char low;unsigned short fromByte1;unsigned char high;};

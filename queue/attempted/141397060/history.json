@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude-lane12",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "data ??_7?$Callable_141397060@UFnD0_141397060@@@@6B@+0x20: UFnD0_141397060::?$Callable_141397060::CopyTo is marked 0x1414263e0 but the original uses 0x1413975b0 bodies not compared (no marker and not used by the target): operator new, Slot_14007FF80::Get, AllocPayload_14007FF80, Payload_1412F4B00::S",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_7?$Callable_141397060@UFnD0_141397060@@@@6B@+0x20: UFnD0_141397060::?$Callable_141397060::CopyTo is marked 0x1414263e0 but the original uses 0x1413975b0 bodies not compared (no marker and not "
+ }
+]

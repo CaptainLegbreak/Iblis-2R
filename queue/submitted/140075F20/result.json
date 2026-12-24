@@ -1,0 +1,60 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140075F20",
+ "target": "Step_140075F20::sub_0000000140075F20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14007A460::Handle_14007A460, Handle_14007A460::Handle_14007A460, Handle_14007A460::~Handle_14007A460, Handle_14007A460::Reset, Owned_141D22448::Reset, Table::Clear, TakeNextOf, LeaveWith"
+ ],
+ "functions_verified": [
+  "0x0000000140075F20",
+  "0x00000001405895A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x39",
+   "callee": "0x00000001400771C0",
+   "name": "sub_00000001400771C0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  },
+  {
+   "at": "+0x78",
+   "callee": "0x00000001401356F0",
+   "name": "",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cb01f205052ecfece4f61c42b00275a9aa5ec4e7d1de3b85fe794149585988a5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:36:02",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "2026-12-24 02:11:27Z",
+   "released": "2026-12-24 02:22:23Z",
+   "reason": "Byte-equal once argument 0 of 0x1400771C0 is in the reviewed table (asked Dec 24 in verifier-requests.md). best.cpp is the source; 2r-l21a submits it then.",
+   "compiles": 1,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Handle_14007A460::Handle_14007A460, Handle_14007A460::Handle_14007A460, Handle_14007A460::~Handle_14007A460, Handle_14007A460::Reset, Owned_141D22448::Reset, Table::Clear, TakeNextOf, LeaveWith",
+   "best": true
+  }
+ ]
+}

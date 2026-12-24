@@ -145,7 +145,7 @@ struct Resource_14089C0D0
 void Resource_14089C0D0::Release()
 {
     Pointer_14089C0D0<Registry_14089C0D0> tRegistry;
-    tRegistry.p = (Registry_14089C0D0*)((char*)sub_00000001407EA880() + 0x15FC8);
+    tRegistry.p = (Registry_14089C0D0*)((char*)sub_00000001407EA880() + 0x15FB8);
     bool bLast = false;
     {
         Lock_14089C0D0 tLock(&tRegistry.p->pLock);

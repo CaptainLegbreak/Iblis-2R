@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140ABCA20",
+ "target": "sub_0000000140ABCA20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LockedOp_140ABCA20::~LockedOp_140ABCA20, StartRead_140ABCA20"
+ ],
+ "functions_verified": [
+  "0x0000000140ABCA20"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "5fd0c790c27f0891f5eec099db9e7ba1008cde1ad59bb1cbdb1fad6f77ed1288",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:48:33",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}

@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408C3A10",
+ "target": "sub_00000001408C3A10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Visit_1408C3A10::operator(), entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::size, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::?$basic_sparse_set::index, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UFirst_1408C3A10@@USecond_1408C3A10@@@entt@@QEBA_NXZ, each, get, entt::W4entity::?$basic_storage::begin, entt::W4entity::?$basic_storage::get, entt::W4entity::?$basic_storage::get, UFirst_1408C3A10::?$vector::operator[], UFirst_1408C3A10::?$vector::operator[], move, traverse, get, traverse, get, get_as_tuple, forward_as_tuple, get_as_tuple, make_tuple, tuple_cat, UFirst_1408C3A10::?$storage_iterator::?$storage_iterator, UFirst_1408C3A10::?$storage_iterator::operator++, UFirst_1408C3A10::?$storage_iterator::operator->, UFirst_1408C3A10::?$storage_iterator::operator*, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, dispatch_get, dispatch_get, apply, forward, forward, _Apply_impl, get, invoke, as_const, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, forward, ?0AEAUFirst_1408C3A10, forward, forward_as_tuple, _Tuple_cat, ?8W4entity, ?0U_Exact_args_t, ?0V?$tuple, forward, get, ?BW4entity, ?0U_Exact_args_t, ?0AEAUFirst_1408C3A10, ?0U_Exact_args_t, ?0U_Exact_args_t, ?0V?$tuple, ?0V?$tuple"
+ ],
+ "functions_verified": [
+  "0x00000001408C3A10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f2aafbe84567b378326c8499b8950caf3943e5b29fe4a312e84064bb28ed6477",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:29:41",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l27b",
+   "contributor": "claude",
+   "claimed": "2026-12-23 09:51:30Z",
+   "released": "2026-12-23 09:56:52Z",
+   "reason": "only the home store of the unread visitor argument is missing (mov [rsp+10h],rdx at the start), which also moves the rsi slot; see NOTES.md for the forms tried",
+   "compiles": 1,
+   "distance": 1016,
+   "last_problem": "each: ours is 344 bytes, the original is 360",
+   "best": true
+  }
+ ]
+}

@@ -140,7 +140,7 @@ struct Listener_1412E8D50
 };
 struct RefBase_1412E8D50
 {
-    virtual void Destroy();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x000000014006E660
 
     long nUses;                             // 0x08
     long nWeaks;                            // 0x0C
@@ -152,7 +152,7 @@ struct Block_1412E8D50 : RefBase_1412E8D50
     Listener_1412E8D50 tListener;          // 0x10
 
     Block_1412E8D50(Service_1412E8D50* p) : tListener(p) {}
-    void Destroy() override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x000000014006E660
 };
 struct Weak_1412E8D50
 {

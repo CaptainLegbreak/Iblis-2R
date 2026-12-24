@@ -382,7 +382,7 @@ ObjectRef_1407CDF10 sub_00000001407CDF10(const char* pName, int nMode);   // 0x0
 
 struct Settings_1407EA880
 {
-    char pad0[0x16098];
+    char pad0[0x16088];
     unsigned char nFirstKind;               // 0x16098
     unsigned char nSecondKind;              // 0x16099
 };

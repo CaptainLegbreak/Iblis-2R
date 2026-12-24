@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014077EA80",
+ "target": "Table_14077EA80::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_14077EA80, Shared_00000001405A5060::Shared_00000001405A5060, Shared_00000001405A5060::Count, Shared_00000001405A5060::AddRef, Shared_00000001405A5060::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Value_14077EA80::Value_14077EA80, Link_14077EA80::Link_14077EA80, NodeBase_14077EA80::NodeBase_14077EA80, Node_14077EA80::Node_14077EA80, Allocate_14077EA80, NodeRef_14077EC70::NodeRef_14077EC70, UNode_14077EA80::?$Ref_14077EA80::?$Ref_14077EA80, UNode_14077EA80::?$Ref_14077EA80::~?$Ref_14077EA80, ULink_14077EA80::?$Ref_14077EA80::Assign, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x000000014077EA80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9c4aa604bd50435f568ee807aedf37d29e5cc6f663776734ba0ad4f1694e11f2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:39:29",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}

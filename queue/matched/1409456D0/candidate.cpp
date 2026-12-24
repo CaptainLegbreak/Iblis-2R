@@ -58,7 +58,7 @@ struct Object_1409456D0
 void sub_00000001409456D0(Object_1409456D0* pThis)
 {
     pThis->pVtable = g_0000000141674328;
-    sub_0000000140864DC0((char*)sub_00000001407EA880() + 0x25F78, pThis->pListed);
+    sub_0000000140864DC0((char*)sub_00000001407EA880() + 0x25F68, pThis->pListed);
     pThis->tRef140.~RefPtr_1409456D0();
     pThis->tRef138.~RefPtr_1409456D0();
     pThis->tRef130.~RefPtr_1409456D0();

@@ -14,7 +14,7 @@ struct Target
     char nState;              // +0x22
 };
 
-extern TableEntry g_0000000141D15F88[0x221];   // 0x0000000141D15F88
+extern TableEntry g_0000000141C26DA8[0x221];   // 0x0000000141C26DA8
 
 // 0x00000001409ABC20
 void sub_00000001409ABC20(void* pUnused, Target* pTarget)
@@ -22,9 +22,9 @@ void sub_00000001409ABC20(void* pUnused, Target* pTarget)
     pTarget->nState = 3;
     auto fnCheck = [&](unsigned int i)
     {
-        if (g_0000000141D15F88[i].nId == pTarget->nId)
+        if (g_0000000141C26DA8[i].nId == pTarget->nId)
         {
-            pTarget->nState = g_0000000141D15F88[i].bFlag ? 2 : 3;
+            pTarget->nState = g_0000000141C26DA8[i].bFlag ? 2 : 3;
         }
     };
     for (unsigned int i = 0; i < 0x221; ++i)

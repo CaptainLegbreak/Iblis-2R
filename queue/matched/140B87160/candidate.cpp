@@ -7,7 +7,7 @@ unsigned int sub_0000000140B927D0(AccountStorage_140B927D0* pThis);   // 0x00000
 // 0x0000000140B87160
 int sub_0000000140B87160()
 {
-    switch (sub_0000000140B927D0((AccountStorage_140B927D0*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x5089B0)))
+    switch (sub_0000000140B927D0((AccountStorage_140B927D0*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x508980)))
     {
     case 0:
         return 0;

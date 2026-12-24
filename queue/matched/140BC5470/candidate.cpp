@@ -154,7 +154,7 @@ struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 struct Friends_140BC5470
 {
-    static __forceinline Friends_140BC5470* Get() { return (Friends_140BC5470*)((char*)sub_0000000140B8B7B0() + 0x5089B0); }
+    static __forceinline Friends_140BC5470* Get() { return (Friends_140BC5470*)((char*)sub_0000000140B8B7B0() + 0x508980); }
     __forceinline void Send(const Invite_140BC5470& t) { sub_0000000140BDA9C0(t, Slot_140BC5470()); }
     void sub_0000000140BDA9C0(const Invite_140BC5470& tInvite, Slot_140BC5470&& tCallback);   // 0x0000000140BDA9C0
 };
@@ -165,7 +165,7 @@ __forceinline void PostString_140BC5470(const String_140C057E0& tText)
     {
         Message_140BC5470 tMessage;
         tMessage.nKind = 10;
-        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
+        ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)((Key_140B97840*)&tMessage), *(const TextView_140B97840*)((TextView_140B97840*)&tText));
     }
 }
 

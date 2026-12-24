@@ -1,36 +1,252 @@
-// non-original: real round-up entry placeholder (names.csv) uses identical float ABI without builtin math purity assumptions; knownceil role from independentlyexact401AE0, no body reconstructed.
-// Known ordinary missile srvdo table14164D980 source group14/15/16, full Codex MissMode.cpp.
+// iblis: std:c++17
 #include "D2Assert.h"
-extern "C" float __cdecl sub_0000000141518C38(float); // 0x0000000141518C38
-struct D2GameStrc{char gap[0x106];unsigned char version;};
-struct MissileData{char gap[0xc];short skill,level,totalFrames;char gap12[2];float currentFrame;};
-struct DynamicPath{unsigned short unused,x,unused4,y;char gap08[8];unsigned short targetX,targetY;char gap14[0x5c];void* targetUnit;};
-struct StaticPath{char gap[0x10];int x,y;};
-struct D2UnitStrc{int type,classId,id,mode;MissileData* missileData;char gap18[0x20];union{DynamicPath* path;StaticPath* staticPath;};char gap40[0xa8];int ownerType,ownerId;char gapF0[0x38];unsigned flagsEx,context;};
-struct Record_1400C5F30{char gap[0x3a];short subMissile;char gap3c[0x20];int param0,param1;};
-Record_1400C5F30* sub_00000001400C5F30(unsigned char,int); // 0x00000001400C5F30
-// iblis: differs same physical missile record prefix, exposing true fields3A/5C/60 insidecanonical1CCbyteextent.
-D2UnitStrc* sub_000000014032BC80(D2GameStrc*,int,int); // 0x000000014032BC80
-int sub_0000000140399200(D2GameStrc*,D2UnitStrc*); // 0x0000000140399200
-// iblis: differs full93847collision463100/currentbasic1 establish actualtwoarg intresult vsweakvoidlegacydecl.
-inline unsigned ClassId(D2UnitStrc*u){if(!u)return (unsigned)-1;return u->classId;}
-inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc*g,D2UnitStrc*u){if(!u)return nullptr;if(!(u->flagsEx&0x400))return nullptr;return sub_000000014032BC80(g,u->ownerType,u->ownerId);}
-inline int MISSILE_GetSkill(D2UnitStrc*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->skill;}
-inline int MISSILE_GetLevel(D2UnitStrc*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->level;}
-inline int Remaining(D2UnitStrc*u){auto data=(u&&u->type==3)?u->missileData:nullptr;if(!data)return 0;return data->totalFrames-(int)sub_0000000141518C38(data->currentFrame/40.0f);}
-// non-original: physical nullable member-view of actual optional missile target coordinates30/34; unsigned-address arithmetic retains native nullablefield test.
-inline int* TargetField(D2UnitStrc*u,unsigned offset){if(!u||u->type!=3)return nullptr;auto data=u->missileData;if(!data)return nullptr;return reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(data)+offset);}
-inline int TargetX(D2UnitStrc*u){auto p=TargetField(u,0x30);if(!p)return 0;return *p;}
-inline int TargetY(D2UnitStrc*u){auto p=TargetField(u,0x34);if(!p)return 0;return *p;}
-inline void SetTargetX(D2UnitStrc*u,int x){auto p=TargetField(u,0x30);if(p)*p=x;}
-inline void SetTargetY(D2UnitStrc*u,int y){auto p=TargetField(u,0x34);if(p)*p=y;}
-inline int GetX(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->x;default:if(u->path)return u->path->x;return 0;}}
-inline int GetY(D2UnitStrc*u){switch(u->type){case 2:case 4:case 5:return u->staticPath->y;default:if(u->path)return u->path->y;return 0;}}
 
-int sub_0000000140224420(DynamicPath*,D2UnitStrc*,int,int); // 0x0000000140224420
-// Known ordinary path-calculation role and current four physical args; no body reconstruction.
-inline DynamicPath* UnitPath(D2UnitStrc*u){D2_ASSERT(u->type!=5);return u->path;}
-inline void PATH_SetTargetPos(DynamicPath*p,int x,int y){if(p){p->targetY=(unsigned short)y;p->targetX=(unsigned short)x;p->targetUnit=nullptr;}}
+#include <math.h>
+
+struct StatList;
+struct D2ActiveRoomStrc;
+struct D2DynamicPathStrc
+{
+    unsigned short wOffsetX, wX, wOffsetY, wY;
+    char pad08[8];
+    unsigned short wTargetX, wTargetY;
+    char pad14[0xC];
+    D2ActiveRoomStrc* pRoom;
+    char pad28[0x20];
+    unsigned dwFlags;
+    char pad4C[0xC];
+    int nMissilePattern;
+    char pad5C[0x14];
+    struct D2UnitStrc* pTargetUnit;
+};
+struct D2StaticPathStrc { char pad00[0x10]; int nX, nY; };
+struct D2MissileDataStrc
+{
+    char pad00[0xC];
+    short nSkill, nSkillLevel;
+    short nTotalFrames;
+    char pad12[2];
+    float flCurrentFrame;
+    char pad18[4];
+    unsigned int dwFlags;
+    char pad20[0x10];
+    int nTargetX, nTargetY;
+};
+struct D2SeedStrc { unsigned int nLowSeed, nHighSeed; };
+struct D2UnitStrc
+{
+    int dwUnitType, dwClassId;
+    unsigned dwUnitId;
+    int mode;
+    D2MissileDataStrc* pMissileData;
+    char pad18[0x10];
+    D2SeedStrc pSeed;
+    char pad30[8];
+    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
+    char pad40[0x48];
+    StatList* pStatList;
+    char pad90[0x58];
+    int nOwnerType, nOwnerId;
+    char padF0[0x34];
+    unsigned dwFlagEx;
+    unsigned secondaryFlags;
+    int dwOwnerGUID;
+    char pad130[0x28];
+    D2UnitStrc* pListNext;
+    char pad160[0x5D];
+    unsigned char nVersion;
+};
+struct D2GameStrc
+{
+    char pad00[0x106];
+    unsigned char nVersion;
+    char pad107[0x69];
+    int dwGameFrame;
+    char pad174[0x20BC];
+    D2UnitStrc* pPlayerList[128];
+    D2UnitStrc* pMonsterList[128];
+    D2UnitStrc* pObjectList[128];
+    D2UnitStrc* pItemList[128];
+    D2UnitStrc* pMissileList[128];
+};
+struct Record_1400C5F30
+{
+    char pad00[0x3A];
+    short nSubMissile[3];
+    char pad40[6];
+    short nHitSubMissile[4];
+    char pad4E[0xE];
+    int dwParam[5];
+    int dwHitPar[13];
+    int dwSrvCalc;
+    char padA8[0x14];
+    int dwRangeCalc;
+    char padC0[0xE8];
+    unsigned char nSubLoops;
+};
+
+extern "C" float __cdecl ceilf(float _X);   // 0x0000000141518C38
+Record_1400C5F30* sub_00000001400C5F30(unsigned char nVersion, int nId);   // 0x00000001400C5F30
+int sub_0000000140399200(D2GameStrc* pGame, D2UnitStrc* pMissile);   // 0x0000000140399200
+
+inline unsigned MISSILE_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0xFFFFFFFF;
+    return pUnit->dwClassId;
+}
+
+inline int UNITS_GetUnitType(const D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 6;
+    return pUnit->dwUnitType;
+}
+
+inline int* MISSILE_GetTargetXPointer(D2UnitStrc* pUnit)
+{
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return nullptr;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return nullptr;
+    return &pData->nTargetX;
+}
+
+inline int* MISSILE_GetTargetYPointer(D2UnitStrc* pUnit)
+{
+    if (!pUnit || UNITS_GetUnitType(pUnit) != 3)
+        return nullptr;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return nullptr;
+    return &pData->nTargetY;
+}
+
+inline int MISSILE_GetTargetX(D2UnitStrc* pUnit)
+{
+    int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
+for (int nOnce = 1; nOnce; --nOnce) {}
+    if (!pTargetX)
+        return 0;
+    return *pTargetX;
+}
+
+inline int MISSILE_GetTargetY(D2UnitStrc* pUnit)
+{
+    int* pTargetY = MISSILE_GetTargetYPointer(pUnit);
+    if (!pTargetY)
+        return 0;
+    return *pTargetY;
+}
+
+inline void MISSILE_SetTargetX(D2UnitStrc* pUnit, int nTargetX)
+{
+    int* pTargetX = MISSILE_GetTargetXPointer(pUnit);
+    if (pTargetX)
+        *pTargetX = nTargetX;
+}
+
+inline void MISSILE_SetTargetY(D2UnitStrc* pUnit, int nTargetY)
+{
+    int* pTargetY = MISSILE_GetTargetYPointer(pUnit);
+    if (pTargetY)
+        *pTargetY = nTargetY;
+}
+
+inline int MISSILE_GetRemainingFrames(D2UnitStrc* pUnit)
+{
+    if (!pUnit || pUnit->dwUnitType != 3)
+        return 0;
+    D2MissileDataStrc* pData = pUnit->pMissileData;
+    if (!pData)
+        return 0;
+    return pData->nTotalFrames - (int)ceilf(pData->flCurrentFrame / 40.0f);
+}
+
+inline D2DynamicPathStrc* UNITS_GetDynamicPath(D2UnitStrc* pUnit)
+{
+    D2_ASSERT(pUnit);
+    D2_ASSERT(pUnit->dwUnitType != 5);
+    return pUnit->pDynamicPath;
+}
+
+inline int CLIENTS_GetUnitX(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nX;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wX;
+        return 0;
+    }
+}
+
+inline int CLIENTS_GetUnitY(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nY;
+    default:
+        if (pUnit->pDynamicPath)
+            return pUnit->pDynamicPath->wY;
+        return 0;
+    }
+}
+
+inline int D2_Max(int a, int b)
+{
+    return a < b ? b : a;
+}
+
+inline void PATH_SetTargetPos(D2DynamicPathStrc* pPath, unsigned short nX, unsigned short nY)
+{
+    if (!pPath)
+        return;
+    pPath->wTargetY = nY;
+    pPath->wTargetX = nX;
+    pPath->pTargetUnit = nullptr;
+}
+
+struct Path;
+struct Unit;
+void sub_0000000140224420(Path* pPath, Unit* pUnit, int nArg3, int nArg4);   // 0x0000000140224420
+
+inline void MISSMODE_Rotate(int nX, int nY, int* pX, int* pY)
+{
+    *pX = (nX - nY) / 2;
+    *pY = (nX + nY) / 2;
+}
 
 // 0x000000014039B740
-int sub_000000014039B740(D2GameStrc*g,D2UnitStrc*u){auto rec=sub_00000001400C5F30(g->version,ClassId(u));if(!rec)return 2;int period=rec->param1<1?1:rec->param1;int frames=Remaining(u);if(frames<rec->param0&&!(frames%period)){int x=TargetX(u);int y=TargetY(u);int negativeY=-y;int oldX=x;int nx=(negativeY+x)/2;int ny=(oldX+y)/2;int py=GetY(u);int px=GetX(u);PATH_SetTargetPos(UnitPath(u),px+nx,py+ny);sub_0000000140224420(UnitPath(u),u,0,1);SetTargetX(u,nx);SetTargetY(u,ny);}return sub_0000000140399200(g,u);}
+int MISSMODE_SrvDo16_FrozenOrbNova(D2GameStrc* pGame, D2UnitStrc* pMissile)
+{
+    Record_1400C5F30* pMissilesTxtRecord = sub_00000001400C5F30(pGame->nVersion, MISSILE_GetClassId(pMissile));
+    if (!pMissilesTxtRecord)
+        return 2;
+
+    const int nPeriod = D2_Max(pMissilesTxtRecord->dwParam[1], 1);
+    const int nRemainingFrames = MISSILE_GetRemainingFrames(pMissile);
+    if (nRemainingFrames < pMissilesTxtRecord->dwParam[0] && !(nRemainingFrames % nPeriod))
+    {
+        int nNextX = MISSILE_GetTargetX(pMissile);
+        int nNextY = nNextX;
+        const int nTargetY = MISSILE_GetTargetY(pMissile);
+        nNextX -= nTargetY;
+        nNextX /= 2;
+        nNextY += nTargetY;
+        nNextY /= 2;
+        PATH_SetTargetPos(UNITS_GetDynamicPath(pMissile), nNextX + CLIENTS_GetUnitX(pMissile), nNextY + CLIENTS_GetUnitY(pMissile));
+        sub_0000000140224420(reinterpret_cast<Path*>(UNITS_GetDynamicPath(pMissile)), reinterpret_cast<Unit*>(pMissile), 0, 1);
+        MISSILE_SetTargetX(pMissile, nNextX);
+        MISSILE_SetTargetY(pMissile, nNextY);
+    }
+    return sub_0000000140399200(pGame, pMissile);
+}

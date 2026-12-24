@@ -19,5 +19,16 @@
   "compiles": 2,
   "distance": 1060,
   "last_problem": "MISSMODE_SrvDo11_FingerMageSpider: ours is 950 bytes, the original is 888"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:26:33Z",
+  "released": "2026-12-24 08:26:42Z",
+  "reason": "FingerMageSpider: 28 bytes, register rotation only (original game rbp, record r15, missile x r14; ours r15, r14, rbp). Header styles, empty loops, walk: no gain",
+  "compiles": 14,
+  "distance": 1035,
+  "last_problem": "MISSMODE_SrvDo11_FingerMageSpider: ours is 923 bytes, the original is 888",
+  "best": true
  }
 ]

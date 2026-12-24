@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:10:45Z",
+  "released": "2026-12-24 08:27:31Z",
+  "reason": "only stack slots: the original has the array at the bottom, 8 free bytes, then the slot shared by the capture and the message id; ours has the array above them. alignas(16) on the array makes the frame's size right but keeps the order; declaration order, scopes and helpers do not change it",
+  "compiles": 6,
+  "distance": 21,
+  "last_problem": "Handler_141096C10::sub_0000000141096C10: 33 byte(s) differ, first at +0x1d: ours 37 48 8b 59 08 48 8d 41 / original 3f 48 8b 59 08 48 8d 41",
+  "best": true
+ }
+]

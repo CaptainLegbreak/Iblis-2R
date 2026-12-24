@@ -162,7 +162,7 @@ struct Holder_1412FF090 : Counts_1412FF090
 
     __forceinline Holder_1412FF090(const StringView& tName) : tObject(tName) {}
     ~Holder_1412FF090();
-    void* DeletingDestructor(unsigned int nFlags) override;   // 0x00000001400784A0
+    void* DeletingDestructor(unsigned int nFlags) override;   // 0x000000014006E660
     void Destroy() override;   // 0x00000001412FF2C0
     void DeleteThis() override;   // 0x00000001400785D0
 };

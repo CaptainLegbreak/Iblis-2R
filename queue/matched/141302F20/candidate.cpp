@@ -91,7 +91,7 @@ struct Service_141302F20
 };
 struct RefBase_141302F20
 {
-    virtual void Destroy();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x000000014006E660
 
     long nUses;                             // 0x08
     long nWeaks;                            // 0x0C
@@ -103,7 +103,7 @@ struct Block_141302F20 : RefBase_141302F20
     Service_141302F20 tObject;             // 0x10
 
     Block_141302F20(void* p, const char* const& szName) : tObject(p, String_1400357E0(szName)) {}
-    void Destroy() override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x000000014006E660
 };
 struct Shared_141302F20
 {

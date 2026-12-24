@@ -19,7 +19,7 @@ Insert_140B87E20* Insert(Requests_140B87E20* pRequests, Insert_140B87E20* pResul
 
 struct Manager_140B87E20
 {
-    char unk0x000000[0x550058];
+    char unk0x000000[0x54FB88];
     long long nPendingCharacter;            // 0x550058
     char unk0x550060[0x550198 - 0x550060];
     char tRequests[0x8];                    // 0x550198

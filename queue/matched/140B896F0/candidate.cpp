@@ -31,7 +31,7 @@ struct SharedSlot_140B896F0
 // 0x0000000140B896F0
 void sub_0000000140B896F0()
 {
-    SharedSlot_140B896F0* pSlot = (SharedSlot_140B896F0*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x554408);
+    SharedSlot_140B896F0* pSlot = (SharedSlot_140B896F0*)((char*)((Manager*)sub_0000000140B8B7B0()) + 0x553F38);
     RefCount_00000001407D5F40* pCount = pSlot->pRefCount;
     pSlot->nState = 0;
     pSlot->pObject = 0;

@@ -69,7 +69,7 @@ struct Lock_14006E900
 
 inline bool HasQueued_14006E900()
 {
-    Lock_14006E900 tLock(reinterpret_cast<_RTL_SRWLOCK*>(reinterpret_cast<char*>(sub_00000001407EA880()) + 0x25F78));
+    Lock_14006E900 tLock(reinterpret_cast<_RTL_SRWLOCK*>(reinterpret_cast<char*>(sub_00000001407EA880()) + 0x25F68));
     return g_0000000141CFB8A0 && g_0000000141CFB8A0->p08;
 }
 

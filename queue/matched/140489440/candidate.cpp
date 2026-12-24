@@ -48,7 +48,7 @@ void sub_0000000140498970(int nState, bool bOn);   // 0x0000000140498970
 
 struct LobbyState_140489440
 {
-    char unk0x000000[0x516410];
+    char unk0x000000[0x515F40];
     bool b516410;                           // 0x516410
     char unk0x516411[0x7];
     bool b516418;                           // 0x516418

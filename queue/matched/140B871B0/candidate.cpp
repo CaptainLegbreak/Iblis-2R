@@ -22,5 +22,5 @@ void sub_0000000140B871B0(int nMode)
         nValue = 3;
         break;
     }
-    sub_0000000140B92930((char*)((Manager*)sub_0000000140B8B7B0()) + 0x5089B0, nValue);
+    sub_0000000140B92930((char*)((Manager*)sub_0000000140B8B7B0()) + 0x508980, nValue);
 }

@@ -65,7 +65,7 @@ struct Chat_140CB75A0
 
 inline void Send_140CB75A0(Key_140B97840* pMessage, String_1400357E0* pText)
 {
-    ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue(*(const Key_140B97840*)pMessage, *(const TextView_140B97840*)((TextView_140B97840*)pText));
+    ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue(*(const Key_140B97840*)pMessage, *(const TextView_140B97840*)((TextView_140B97840*)pText));
 }
 
 struct Panel_140CB75A0

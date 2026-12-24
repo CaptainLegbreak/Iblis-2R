@@ -1,5 +1,5 @@
 struct Size_14058DDA0 { int nA; int nB; };
-struct Obj_14058DDA0 { char pad[0xF080]; int nB; int nA; };
+struct Obj_14058DDA0 { char pad[0xF070]; int nB; int nA; };
 Obj_14058DDA0* sub_00000001407EA880(void* p); // 0x00000001407EA880
 // iblis: differs the other unit's declaration is an autogen stub with no parameters; this caller passes its first argument through
 

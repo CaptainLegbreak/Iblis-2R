@@ -1,15 +1,95 @@
+// Caps a value by the townsperson's entry in a data table (indexed by the mercenary act of its row in the
+// townspeople table), unless the game's flag at 0x104 is set.
 #include "D2Assert.h"
-#include <algorithm>
-struct Game {char pad[0x104];bool disabled;char pad105;unsigned char version;};
-struct Unit {int type,id;};
-struct Entry {short id;char pad2[8];unsigned char index;char tail[17];};
-extern Entry g_00000001418FFAE0[43]; // 0x00000001418FFAE0
-struct Record {char pad[8];int value;char tail[0x8c-12];};
-struct Tables {char pad[0x100];Record* records;unsigned long long count;};
-struct D2DataTablesSlotStrc {Tables* pDataTables;void* pUnused;};
-extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
-// iblis: differs typed records/count view at100/108.
-inline int GetId(Unit* p){return p?p->id:-1;}
-// 0x0000000140370C00
-int sub_0000000140370C00(Game* game,Unit* unit,int value){if(!game->disabled){int id=-1;if(unit)id=unit->id;Entry* found=nullptr;for(int i=0;i<43&&!found;++i)if(g_00000001418FFAE0[i].id==id)found=&g_00000001418FFAE0[i];if(found){auto version=game->version;D2_ASSERT(version>=1&&version<=3);auto t=g_aDataTables[version].pDataTables;auto index=found->index;if(index<t->count){return std::max(value,t->records[index].value);}}}return value;}
 
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x00
+    int dwClassId;                          // 0x04
+};
+
+struct D2GameStrc
+{
+    char p000[0x104];
+    unsigned char b104;                     // 0x104
+    char p105;
+    unsigned char nVersion;                 // 0x106
+};
+
+// What each townsperson offers.
+struct Row
+{
+    short id;                               // 0x00
+    char unk0x02[0x5];
+    unsigned char bMercenaries;             // 0x07
+    char unk0x08[0x2];
+    unsigned char nMercAct;                 // 0x0A
+    char unk0x0B[0x11];
+};
+extern Row g_00000001418FFAE0[43];   // 0x00000001418FFAE0
+
+struct Record_8C
+{
+    char p00[8];
+    int nValue;                             // 0x08
+    char p0C[0x80];
+};
+
+struct D2DataTablesStrc
+{
+    char unk0x00[0x100];
+    Record_8C* pRecords_100;                // 0x100
+    unsigned long long nRecords_100;        // 0x108
+};
+
+struct D2DataTablesSlotStrc
+{
+    D2DataTablesStrc* pDataTables;          // 0x00
+    void* pUnused;                          // 0x08
+};
+
+extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
+
+inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
+{
+    D2_ASSERT(nVersion >= 1 && nVersion <= 3);
+    return g_aDataTables[nVersion].pDataTables;
+}
+
+inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwClassId;
+}
+
+inline Row* SUNITNPC_GetTableEntry(int nNpc)
+{
+    Row* pEntry = nullptr;
+    for (int i = 0; i < 43; ++i)
+    {
+        if (pEntry)
+            break;
+        if (g_00000001418FFAE0[i].id == nNpc)
+            pEntry = &g_00000001418FFAE0[static_cast<unsigned int>(i)];
+    }
+    return pEntry;
+}
+
+// 0x0000000140370C00
+int sub_0000000140370C00(D2GameStrc* pGame, D2UnitStrc* pNpc, int nValue)
+{
+    if (pGame->b104)
+        return nValue;
+    Row* pEntry = SUNITNPC_GetTableEntry(UNITS_GetClassId(pNpc));
+    if (!pEntry)
+        return nValue;
+    D2DataTablesStrc* pTables = DATATBLS_GetDataTables(pGame->nVersion);
+    const unsigned long long nIndex = pEntry->nMercAct;
+    if (nIndex >= pTables->nRecords_100)
+        return nValue;
+    Record_8C* pRecord = &pTables->pRecords_100[nIndex];
+    if (pRecord->nValue < nValue)
+        nValue = pRecord->nValue;
+    return nValue;
+}

@@ -1,5 +1,7 @@
+#include <emmintrin.h>
 extern "C" unsigned long long __cdecl strlen(const char* szText);
 #pragma intrinsic(strlen)
+typedef unsigned long long size_t;
 
 struct IAllocator_415AEB00;
 struct IAllocatorVtbl_85FD60
@@ -75,22 +77,22 @@ struct Font_14016DA60
 extern const char g_0000000141568C30[];   // 0x0000000141568C30
 extern char g_0000000141DDF020[0x100];    // 0x0000000141DDF020
 
+// The text behind the last "[xx]" tag, or the whole text when it has none.
+inline unsigned long long FindLast(const char* p, unsigned long long n) { while (n && p[n] != ']') --n; return n; }
+inline unsigned long long FindLastR(const char* p, unsigned long long n) { for (; n; --n) if (p[n] == ']') return n; return 0; }
+inline const char* SkipTag(const char* szText)
+{
+    unsigned long long n = strlen(szText); n = FindLast(szText, n); if (szText[n] == ']' && (unsigned long long)n >= 3 && szText[n - 3] == '[') szText = szText + 1 + n; return szText;
+}
 inline const char* Name_14016DA60(const char* szName)
 {
-    const char* szText = g_0000000141568C30;
-    if (szName && *szName)
-    {
-        const char* szString = (const char*)sub_0000000140477D70(&StringView_1401A9400(szName));
-        szText = szString;
-        unsigned long long n = strlen(szString);
-        while (n && szString[n] != ']')
-            --n;
-        if (szString[n] == ']' && n >= 3 && szString[n - 3] == '[')
-            szText = szString + 1 + n;
-    }
-    return szText;
+    const char* szText = g_0000000141568C30; if (szName && *szName) szText = SkipTag((const char*)sub_0000000140477D70(&StringView_1401A9400(szName))); return szText;
 }
 
+inline int Keep(int n) { return _mm_cvtsi128_si32(_mm_cvtsi32_si128(n)); }
+inline int GetClassId(D2UnitStrc* p) { unsigned int n; if (!p) n = 0xFFFFFFFF; else n = p->dwClassId; return (int)n; }
+inline bool IsAncient(D2UnitStrc* pUnit) { const unsigned short n = (unsigned short)GetClassId(pUnit); return n >= 0x2C0 && n <= 0x2C5; }
+inline unsigned char* GetUMods(D2UnitStrc* p) { if (!p->pMonsterData) return nullptr; return p->pMonsterData->nUMods; }
 // Builds a monster's display name into g_0000000141DDF020: the localized string named szName (from its closing "[xx]"
 // tag on, when it has one), with the unique-monster modifiers in front for a monster that has them.
 // Returns whether a name was written.
@@ -102,14 +104,14 @@ bool sub_000000014016DA60(D2UnitStrc* pUnit, void* pUnused, const char* szName)
     const char* szText = Name_14016DA60(szName);
 
     bool bResult;
-    if ((unsigned short)((pUnit ? pUnit->dwClassId : -1) - 0x2C0) <= 5)
+    if (IsAncient(pUnit))
     {
         sub_0000000140B4BB80(g_0000000141DDF020, 0x100, szText);
         bResult = true;
     }
-    else if (pUnit && pUnit->dwUnitType == 1 && (pUnit->pMonsterData ? pUnit->pMonsterData->nUMods : nullptr))
+    else if (pUnit && pUnit->dwUnitType == 1 && GetUMods(pUnit))
     {
-        Text_140C34FD0 tMods = sub_000000014016D420(false, pUnit->pMonsterData ? pUnit->pMonsterData->nUMods : nullptr, 9, 4, szText);
+        Text_140C34FD0 tMods = sub_000000014016D420(false, GetUMods(pUnit), 9, 4, szText);
         sub_0000000140B4BB80(g_0000000141DDF020, 0x100, szText);
         sub_0000000140B4BB80(g_0000000141DDF020, 0x100, tMods.pData);
         bResult = true;

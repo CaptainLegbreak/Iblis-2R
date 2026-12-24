@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:27:27Z",
+  "reason": "not attempted: float dispatch over six open callees with stack-passed records; better after its callees"
+ }
+]

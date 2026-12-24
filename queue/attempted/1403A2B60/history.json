@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither+0xe6: g_aDataTables is marked 0x141d259c0 but the original uses 0x1b33fb992. That is outside the image: not a",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither+0xe6: g_aDataTables is marked 0x141d259c0 but the original uses 0x1b33fb992. That is outside the image: not a"
+ }
+]

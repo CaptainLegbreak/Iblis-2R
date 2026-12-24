@@ -206,7 +206,7 @@ void sub_00000001408DDAA0(Resource_1408DDF30* pResource);   // 0x00000001408DDAA
 
 struct Instance_14152C930
 {
-    char aUnk00[0x16188];                   // 0x00000
+    char aUnk00[0x16178];                   // 0x00000
     ResourceTable tPending;               // 0x16188
 };
 Instance_14152C930* sub_00000001407EA880();   // 0x00000001407EA880

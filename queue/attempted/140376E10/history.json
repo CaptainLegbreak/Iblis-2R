@@ -3,7 +3,7 @@
   "chat": "port-91923",
   "contributor": "claude",
   "claimed": "",
-  "released": "2026-12-24 06:40:24",
+  "released": "2026-12-24 08:47:47",
   "compiles": 1,
   "distance": null,
   "last_problem": "SUNITNPC_RollGambleUpgrade: ours is 570 bytes, the original is 556 with 2 LTCG dropped-argument setup(s) removed: SUNITNPC_RollGambleUpgrade: 2 byte(s) differ, ",

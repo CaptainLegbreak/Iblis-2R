@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "port-91923",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 08:47:47",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "0 data ??_7BindResponse@v1@connection@protocol@bgs@@6B@+0x18: bgs::protocol::connection::v1::BindResponse::Clear is marked 0x1412776f0 but the original uses 0x141",
+  "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7BindResponse@v1@connection@protocol@bgs@@6B@+0x18: bgs::protocol::connection::v1::BindResponse::Clear is marked 0x1412776f0 but the original uses 0x141"
+ }
+]

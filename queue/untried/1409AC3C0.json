@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 07:39:28Z",
+  "reason": "a worker object's teardown (releases at +0x78, CloseHandle on +0xB0/+0x18/+0x10/+0xB8, drains a ring buffer, SetEvent + WaitForSingleObject, two intrusive lists freed through the allocator at +0xC0, an array of 32-byte entries with a count before it); many types, none matched nearby"
+ }
+]

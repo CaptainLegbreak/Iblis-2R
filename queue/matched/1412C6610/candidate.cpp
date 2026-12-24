@@ -103,7 +103,7 @@ struct Function_1412C6610 : Callback_1412C6610
 };
 struct RefBase_1412C6610
 {
-    virtual void Destroy();   // 0x00000001400784A0
+    virtual void Destroy();   // 0x000000014006E660
 
     long nUses;                             // 0x08
     long nWeaks;                            // 0x0C
@@ -121,7 +121,7 @@ struct Block_1412C6610 : RefBase_1412C6610
     Object_1412C6610 tObject;              // 0x10
 
     Block_1412C6610(void* pOwner, const int& nValue, decltype(nullptr), const Lambda_1412C6610& tDone, void* pLast) : tObject(pOwner, nValue, nullptr, Lambda_1412C6610(tDone), pLast) {}
-    void Destroy() override;   // 0x00000001400784A0
+    void Destroy() override;   // 0x000000014006E660
 };
 struct Shared_1412C6610
 {

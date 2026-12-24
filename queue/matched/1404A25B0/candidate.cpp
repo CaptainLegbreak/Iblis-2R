@@ -51,7 +51,7 @@ struct Transport_1404A25B0
 };
 struct Registry_1404A25B0
 {
-    char _unk0x000000[0x5087E0];
+    char _unk0x000000[0x5087B0];
     Transport_1404A25B0 tTransport;                // +0x5087E0
 };
 

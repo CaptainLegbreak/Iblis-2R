@@ -34,7 +34,7 @@ struct Scale_140251820
     int nDivisor2;
 };
 
-extern const Scale_140251820 g_0000000141728CE0[];   // 0x0000000141728CE0
+extern const Scale_140251820 g_000000014163C8B0[];   // 0x000000014163C8B0
 
 static __forceinline int GetRecordStat(StatList* stats, int nStat, Record_1400DD5D0* record)
 {
@@ -64,7 +64,7 @@ void sub_0000000140251820(Unit* pUnit, int nZero, unsigned char nMode)
         return;
     for (unsigned int i = 0; i < 3; ++i)
     {
-        const Scale_140251820* p = &g_0000000141728CE0[i];
+        const Scale_140251820* p = &g_000000014163C8B0[i];
         int nValue = GetStat_140251820(pUnit, p->nStat);
         if (nMode == 1)
             nValue = ScaleValue(nValue, p->nMultiplier1, p->nDivisor1);

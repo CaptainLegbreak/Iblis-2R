@@ -1,6 +1,6 @@
 struct D2UnknownStrc
 {
-    char unk0x0000[0x12650];
+    char unk0x0000[0x12640];
     int nValue;                              // 0x12650
 };
 

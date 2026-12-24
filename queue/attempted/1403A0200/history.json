@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt: ours is 927 bytes, the original is 942",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:26:11Z",
+  "released": "2026-12-24 08:26:23Z",
+  "reason": "HolyBolt hit: 9 bytes; the undead test of case 1 is shr/and in ours and two tests with xor al,al / mov al,1 in the original, and the last return 2 / return 4 blocks are in the other order. Walk no gain",
+  "compiles": 17,
+  "distance": 1002,
+  "last_problem": "MISSMODE_SrvHit07_HolyBolt_FistOfTheHeavenBolt: ours is 940 bytes, the original is 942",
+  "best": true
  }
 ]

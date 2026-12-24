@@ -62,7 +62,7 @@ public:
 
     void Slot0() override;   // 0x00000001407C4150
     void Slot1() override;   // 0x00000001407C4040
-    void Slot2() override;   // 0x0000000140835180
+    void Slot2() override;   // 0x0000000140506FF0
     void* Destroy(unsigned int nFlags) override;   // 0x000000014052AAA0
 
     Vector_1407C4F80 tFirst;               // 0x50

@@ -82,7 +82,7 @@ struct MonsterAi_14035EEC0
 };
 struct D2MonsterDataStrc
 {
-    char unk0x00[0x38];
+    char unk0x00[0x30];
     MonsterAi_14035EEC0* pAi;               // 0x38
     void* pPathInfo;                           // 0x40
 };

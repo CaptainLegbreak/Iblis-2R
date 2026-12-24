@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140170140",
+ "target": "sub_0000000140170140",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Handle_14089E520::CopyFrom, Handle_14089E520::AddUse, Entry_1401705E0::CopyFrom, Entry_1401705E0::operator=, MoveRange, EraseRange"
+ ],
+ "functions_verified": [
+  "0x0000000140170140"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ce77bca5edd89e3bf743eed73b18de0d0dc761c80238fb21518e012e80b785a3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:44:13",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 2,
+ "history": []
+}

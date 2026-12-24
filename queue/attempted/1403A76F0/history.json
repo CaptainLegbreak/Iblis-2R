@@ -19,5 +19,16 @@
   "compiles": 1,
   "distance": 1020,
   "last_problem": "sub_00000001403A76F0: ours is 410 bytes, the original is 390"
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:25:26Z",
+  "released": "2026-12-24 08:25:42Z",
+  "reason": "SrvDmg01: equal but for mov rdx,rbx one instruction later, beside the dropped argument (left-out pass with stack arguments, verifier-requests.md)",
+  "compiles": 8,
+  "distance": 1003,
+  "last_problem": "MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow: ours is 393 bytes, the original is 390",
+  "best": true
  }
 ]

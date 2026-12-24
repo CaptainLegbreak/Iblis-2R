@@ -97,7 +97,7 @@ bool sub_0000000140BC5DF0(const Text_140BC5DF0* pName, Friend_140BC5DF0* pFriend
 {
     bool bFound = false;
     Friends_140BC5DF0 tFriends;
-    ((List_140BC5DF0*)((char*)sub_0000000140B8B7B0() + 0x5089B0))->sub_0000000140BDA2C0(&tFriends);
+    ((List_140BC5DF0*)((char*)sub_0000000140B8B7B0() + 0x508980))->sub_0000000140BDA2C0(&tFriends);
     for (int i = 0; i < tFriends.nCount; ++i)
     {
         if (Compare(tFriends.pData[i].tTag.pData, pName->pData) == 0)

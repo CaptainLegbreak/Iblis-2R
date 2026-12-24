@@ -5,12 +5,12 @@ struct ThreadState_14005A440
 };
 
 extern "C" __declspec(thread)
-bool __tls_guard;   // 0x000000014182CC8C
+bool __tls_guard;   // 0x000000014173FF8C
 extern "C" void __dyn_tls_on_demand_init() noexcept;   // 0x00000001414E030C
-extern thread_local ThreadState_14005A440 g_000000014182DE60;   // 0x000000014182DE60
+extern thread_local ThreadState_14005A440 g_0000000141741160;   // 0x0000000141741160
 
 // 0x000000014005A440
 void sub_000000014005A440()
 {
-    g_000000014182DE60.bValue = false;
+    g_0000000141741160.bValue = false;
 }

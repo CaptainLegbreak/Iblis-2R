@@ -15,4 +15,4 @@ extern unsigned char g_0000000141C79061; // 0x0000000141C79061
 extern int g_0000000141C79064; // 0x0000000141C79064
 extern int g_0000000141C7906C; // 0x0000000141C7906C
 // 0x0000000140120330
-void sub_0000000140120330(){Argument_140120330 value;auto m=((Manager*)sub_0000000140B8B7B0());sub_0000000140BA8100(reinterpret_cast<Signal_140120330*>(reinterpret_cast<char*>(m)+0x545490),&value);reinterpret_cast<EventState_140120330*>(&g_0000000141935890)->Activate();g_0000000141C79061=true;g_0000000141C79064=0;g_0000000141C7906C=0;}
+void sub_0000000140120330(){Argument_140120330 value;auto m=((Manager*)sub_0000000140B8B7B0());sub_0000000140BA8100(reinterpret_cast<Signal_140120330*>(reinterpret_cast<char*>(m)+0x544FC0),&value);reinterpret_cast<EventState_140120330*>(&g_0000000141935890)->Activate();g_0000000141C79061=true;g_0000000141C79064=0;g_0000000141C7906C=0;}

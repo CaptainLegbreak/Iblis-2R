@@ -37,7 +37,7 @@ struct Linked_140067150
 };
 struct D2DataTablesStrc
 {
-    char aPad000[0xF98];
+    char aPad000[0xF60];
     int nMonStats;                          // 0xF98
 };
 struct D2DataTablesSlotStrc

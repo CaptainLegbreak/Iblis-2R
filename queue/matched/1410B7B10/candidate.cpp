@@ -199,8 +199,8 @@ struct Impl_1410B7B10 : Holder_1410B7B10
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke();   // 0x00000001400C5D10
     virtual void GetInfo(void* pInfo) const;   // 0x00000001400C5CF0
-    virtual void MoveTo(void* pWhere);   // 0x00000001404D5C50
-    virtual void CopyTo(void* pWhere) const;   // 0x00000001404D5C50
+    virtual void MoveTo(void* pWhere);   // 0x00000001400C5CC0
+    virtual void CopyTo(void* pWhere) const;   // 0x00000001400C5CC0
 };
 
 // blz::function

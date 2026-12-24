@@ -95,7 +95,7 @@ struct Registry_140B8B7B0;
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0
 struct Game_140CACDE0
 {
-    char pad000000[0x50B4A8];
+    char pad000000[0x50B1F8];
     Session_140CACDE0* pSession;                // 0x50B4A8
 };
 

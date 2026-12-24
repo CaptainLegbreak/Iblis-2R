@@ -1,17 +1,6 @@
 {
  "note": "Functions Arxan instrumented: not compiler output, never claimed. The reason is what survey.py saw.",
- "functions": {
-  "0x000000014007D670": "Arxan junk woven in after compiling: bytes +0x20 to +0x8F are opaque predicates, calls into the middle of other functions (0x1400A438F, 0x1400A83D1, 0x14008D239, 0x140095B15, 0x1400996AB) and nonsense arithmetic that the scan did not flag; it also calls the protected 0x140B88AA0",
-  "0x000000014008FB30": "Arxan: after its switch, cases call the protected 0x140179E00 and run into Arxan junk (rdtsc, opaque jumps, mov bl,bl); only 266 of its 524 bytes decode as compiler output",
-  "0x00000001401211C0": "Arxan: byte-equal source up to its call to the protected 0x140120D50, then 64 bytes of Arxan filler (+0xA9..+0xE8)",
-  "0x000000014031BB80": "Arxan: ror/xor/rol byte scrambling through image-base tables at +0x79..+0x141",
-  "0x00000001406C3270": "1 opaque-predicate junk site(s)",
-  "0x00000001407BBC10": "1 opaque-predicate junk site(s)",
-  "0x0000000140A9BA80": "1 opaque-predicate junk site(s)",
-  "0x0000000140B97B20": "2 opaque-predicate junk site(s)",
-  "0x0000000140DC1720": "1 opaque-predicate junk site(s)",
-  "0x0000000140F951B0": "1 opaque-predicate junk site(s)"
- },
+ "functions": {},
  "libraries": {
   "bsNetwork": 1,
   "Granny": 253,

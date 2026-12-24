@@ -5,7 +5,7 @@ struct Unit{int type,cls,id,mode;char p10[0x28];Path*path;};
 struct Game{char p0[0x106];unsigned char version;};
 struct Record_1400670E0{char p0[0x3E];unsigned char flags;};
 struct MonsterStats{char p0[4];unsigned char flags[8];};
-struct Tables{char p0[0xF98];int count;};
+struct Tables{char p0[0xF60];int count;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 Record_1400670E0*sub_00000001400670E0(unsigned char,int); // 0x00000001400670E0

@@ -267,7 +267,7 @@ D2CharacterInfo* sub_000000014047D030();   // 0x000000014047D030
 // iblis: differs the same object under the type this unit uses
 struct Registry_140B8B7B0
 {
-    char unk0x00[0x554408];
+    char unk0x00[0x553F38];
     int nJoinState;                         // 0x554408
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

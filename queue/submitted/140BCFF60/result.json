@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BCFF60",
+ "target": "Store_140BCFF60::sub_0000000140BCFF60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): UnknownFields_140BCFF60::UnknownFields_140BCFF60, Message_140BCFF60::nId, Message_140BCFF60::nKind, Message_140BCFF60::nLimit, Message_140BCFF60::Message_140BCFF60, Message_140BCFF60::~Message_140BCFF60, Message_140BCFF60::set_id, Message_140BCFF60::set_kind, Message_140BCFF60::set_limit, Bound_140BCFF60::Bound_140BCFF60, Bind_140BCFF60::Bind_140BCFF60, Bind_140BCFF60::Bind_140BCFF60, Callable_140BCFF60::Callable_140BCFF60, operator new, Comparator_140BD5D30::Comparator_140BD5D30"
+ ],
+ "functions_verified": [
+  "0x0000000140BCFF60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x183",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ddb4d7a0e4ffd2173ad307c8c8edb09844ef2c000e8e3289d960a161d3fac357",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 07:45:38",
+ "contributor": "claude",
+ "chat": "2r-l37k",
+ "attempts": 1,
+ "history": []
+}

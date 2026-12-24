@@ -1,0 +1,82 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014031D780",
+ "target": "QUESTS_ObjectEvents",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_GetQuestData, SEED_RollRandomNumber, SEED_RollLimitedRandomNumber, SUNIT_GetServerUnit, PATH_GetX, PATH_GetY, CLIENTS_GetUnitX, CLIENTS_GetUnitY, DUNGEON_GetLevelIdFromRoom, QUESTS_GetGlobalSeed, OBJECTS_RollRandomNumber, QUESTS_SetEvent, ACT1Q4_UpdatePortalInTown, GetDataEx, ACT5Q2_UpdatePortalMode, GetDataEx, ACT5Q3_UpdateDrehyaPortalMode, GetDataEx, ACT3Q6_UpdateHellGatePortal, GetDataEx, ACT1Q4_DropWirtsBodyGold, ACT3Q2_OpenSewerStairs, GetDataEx, ACT5Q3_RemoveNihlathakFromTown, ACT5Q4_RetryDrehyaPortal, GetDataEx, ACT5Q3_SpawnFrozenDrehya, ACT1Q5_SpawnChestMissilesAndEvent, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x000000014031D780",
+  "0x000000014032BC10"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x472",
+   "callee": "0x00000001402E3B40",
+   "name": "DropItem",
+   "argument": 5,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x472",
+   "callee": "0x00000001402E3B40",
+   "name": "DropItem",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument",
+   "bytes": ""
+  },
+  {
+   "at": "+0x98e",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9b4",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x9da",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0xa00",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6c8dd960ff9134cc6c1587221d0a2abda193f1470a12703e0b91519caad68161",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:44:08",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 3,
+ "history": []
+}

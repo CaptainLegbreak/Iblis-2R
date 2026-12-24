@@ -26,7 +26,7 @@ struct Game_1403836E0
 {
     char unk0x00000[0x170];
     int nFrame;                             // 0x00170
-    char unk0x00174[0x18FC8 - 0x174];
+    char unk0x00174[0x176B8 - 0x174];
     int nHelpers;                           // 0x18FC8
     char unk0x18FCC[0x1902C - 0x18FCC];
     int aFirstStageFrame[3];                // 0x1902C

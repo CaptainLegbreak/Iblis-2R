@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:47:12Z",
+  "released": "2026-12-24 08:04:22Z",
+  "reason": "605 of 608 bytes, 29 lines: the image loads the 5th argument (nY) into r14d at the entry and keeps the seed pointer in rdx with a copy in r8; ours reads nY at the call and has r8 only. Body, constants and store order agree. See NOTES.md for what was tried.",
+  "compiles": 15,
+  "distance": 1003,
+  "last_problem": "sub_0000000140322E30: ours is 605 bytes, the original is 608",
+  "best": true
+ }
+]

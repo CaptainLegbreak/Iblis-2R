@@ -243,7 +243,7 @@ struct Manager_1407D4400
 };
 __forceinline ResourceRef_1407D4400 Open(const char* szPath)
 {
-    return reinterpret_cast<Manager_1407D4400*>((char*)sub_00000001407EA880() + 0xEDF8)->Open(szPath);
+    return reinterpret_cast<Manager_1407D4400*>((char*)sub_00000001407EA880() + 0xEDE8)->Open(szPath);
 }
 struct Entry_1407D1D40;
 struct Vector_1407D1D40

@@ -57,11 +57,11 @@ extern Message_1401F1DB0 g_0000000141C348C8;   // 0x0000000141C348C8
 // 0x0000000140CB76B0
 void sub_0000000140CB76B0()
 {
-    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x545490, 1))
+    if (sub_0000000140BA7B60((char*)sub_0000000140B8B7B0() + 0x544FC0, 1))
     {
         {
             String_1401F1DB0 tEmpty("", 0);
-            ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50BAC0))->Queue((const Key_140B97840&)g_0000000141C348C8, (const TextView_140B97840&)tEmpty);
+            ((Owner_140B97840*)((char*)sub_0000000140B8B7B0() + 0x50B810))->Queue((const Key_140B97840&)g_0000000141C348C8, (const TextView_140B97840&)tEmpty);
         }
         void* pListener = sub_00000001405EE970();
         sub_00000001405EFD80(pListener, g_0000000141C348C8, true);

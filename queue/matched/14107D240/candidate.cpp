@@ -106,7 +106,7 @@ struct KeptImpl_14107D240 : FunctionImplBase, Kept_14107D240
     KeptImpl_14107D240(Kept_14107D240&& t) : Kept_14107D240(static_cast<Kept_14107D240&&>(t)) {}
     void* Destroy(unsigned int nFlags) override;   // 0x000000014005F110
     void Invoke() override;   // 0x000000014107DA20
-    void GetTypeInfo() override;   // 0x000000014006C750
+    void GetTypeInfo() override;   // 0x0000000140066F60
     FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;   // 0x000000014107DA00
     FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x000000014107DA00
     void* GetCallable() override;   // 0x000000014005F0E0

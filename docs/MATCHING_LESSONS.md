@@ -4878,6 +4878,16 @@ Matched from it: 0x1400E9270, 0x140177240, 0x14024FA80, 0x1403C6EB0, 0x1403C70E0
   setup counts while the compiler schedules. Seven to ten bytes are left in 0x140399820 (callee 0x140399640), 0x14039FA70 and 0x14039F620
   (0x140397910), 0x1403A2DD0 (0x1403BD1C0). All else in them is equal. tools/regargs.py on lane24-left-out refuses these ("takes a later
   argument on the stack"), so they wait for a version of it that handles such calls; don't spend variants on them.
+**More from the larger missile functions (2r-l39k, 2026-12-24)**
+- `MISSILE_SetFlags(p, MISSILE_GetFlags(p) | 4)` through the two getters gives `mov ecx; or; mov`; a plain `|=` doesn't (0x14039A5E0).
+- D2MissileStrc with member initialisers (+0x78, +0x8C, +0x90) followed by a memset, and the params declared after the record test (0x14039A5E0). The order in
+  which the params are assigned decides the stores: nMissile right before nTargetX in 0x140399CF0.
+- SUNIT_IsDead switches on `UNITS_GetUnitType(pUnit)` and ends with `if (flags & 0x4000000) return 1; return 0;` (0x140399F20).
+- 0x14039BAA0: the range formula sits in an inline helper that looks up the owner itself (game, missile, calc, class id, level).
+- Parameters by `const int&` move an argument's evaluation: before the setter's own type test (0x14039EF70), or right to left in the create wrapper (0x1403A9DA0).
+- 0x14039EF70: with everything else right, two stores addressed from the wrong base register (`[rdi+4]` for `[rbx+2Ch]`) went away with one empty loop
+  (`for (int nOnce = 1; nOnce; --nOnce) {}`) at the start of the inlined TargetY pointer getter. Try one loop at every statement of the helpers and the body by machine
+  once only registers, bases or operand order are left.
 
 ## Heap sorts, medians and constructors (2026-12-23, seventh)
 
@@ -4940,6 +4950,15 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   round (0x1403E1D50, `case 0: default:` first, then 1, then the tail call for 2).
 - **A pointer's destructor runs before a member object's** in a free routine: the member at a lower offset is a struct with
   its own destructor, freed after the later array member (reverse declaration order), inside `D2_DELETE_OBJECT` (0x14035EEC0).
+
+- **BGSAccountStorage lookups** (0x140BCFF60, 0x140BCFDD0, both equal at once): copy the shape of 0x140BCFCB0 / 0x140BCA8B0
+  (the protobuf handle key with set_id, set_limit(100), set_kind(0x4F5349), the Bind/Callable comparator for 0x140BD5D30,
+  `goto Done` after each success, one log call with the chosen message). Only the entry field offsets, the insert callee and
+  the message change between siblings.
+- **An optional that the image keeps next to the /GS cookie** (0x140BCF1E0): hold the value in `alignas(16) char
+  aStorage[sizeof(T)]`, not in a union; a union member is not treated as a GS buffer and lands below the other locals.
+- **EnTT view each() that reads the driving pool's component through the sparse set** (0x1404C7340): make that component
+  `const` in the view's type; `__declspec(noalias)` on the visit's callee lets the two copies of the visit share one slot.
 
 ### Game items lane notes (2r-l35k, 2026-12-23)
 
@@ -5360,6 +5379,27 @@ Solved with these: 0x1402FBE60, 0x1402FACF0, 0x14030B450, 0x140339DF0, 0x14030AD
 - **`cmp byte ptr [rdx+rax],5Dh` where ours has `[rax+rdx]`** in a search back through a string: put the search in an inline function with two returns, the text behind the match and the text itself, not in one
   that assigns a local (0x14016D820).
 - **A global tested before the stores in front of it** in a constructor: declare the global `static` with its address marker, not `extern` (0x1401871C0).
+- **Entity loops**: `shr rcx,8; and ecx,0FFFh; ... and eax,0FFFFFh; cmp eax,0FFFFFh` is EnTT's sparse set look-up; about 170 open functions (180 KB) hold it, many of them small. Use the published header first
+  (`contrib`: "The `each` recipe" above; `template void entt::basic_view<...>::each(Func) const;` or `::traverse<Comp, Func>(Func) const;`): 0x1405565C0 was equal at once with it, after 550 tries at a view written out by hand.
+  A function that starts with `cmp qword ptr [rcx+18h],0` and walks one pool is `traverse`. A functor that holds an optional: the value has its own copy constructor and is made with placement new, or the saves go to other
+  home slots (0x1401737E0, 0x140173600). Three SSE steps `shufps 99h; addss; shufps 55h; addss` are DirectXMath's 3D dot product with SSE only (0x140556700).
+- **One register off in an array's `resize` or erase-to-the-end**: write the library's full `erase(first, last)`: move everything behind `last` down in a loop, destroy from the moved end to `end()`, set the size from it. With
+  `last == end()` the compiler folds the loop away, but the registers follow it (`pLast` in r8, not rcx). About 700 other forms without the loop didn't (0x140170140).
+- **`test rdi,rdi` before each element in a copy loop**: placement new tests its pointer; assign the members in a `CopyFrom` instead (0x140170140).
+- **-1 kept in a register** (`mov r12d,0FFFFFFFFh`, compared later): an `unsigned int` local set to `0xFFFFFFFF` or the value in an if/else, not a getter's result (0x14006D0B0).
+- **A type or flag tested twice that ours tests once**: `__forceinline` getter with an early return (`if (!u) return 6; return u->type;`), or a helper that returns 0 or 1 (0x14006D6C0, 0x14006D390).
+- **Pointer parameters under /GS**: pass them by value in a one-member class with a converting constructor (0x140173170).
+- **EnTT `each`, the shapes seen so far** (15 more matched, nearly all at the first try). Pools lie last component first, then the
+  excluded pools, then the smallest set: `[rcx+18h]` smallest with two pools, `[rcx+20h]` with three. A pool whose value is never read
+  is an empty struct (0x1405267D0); a pool that must *not* hold the entity is `exclude_t<...>` (0x140527BC0).
+  - The visitor's address in rcx: a member `operator()` of the visitor. 16 bytes and more are copied to one stack slot; if all loops
+    share that slot, the callee is `__declspec(noalias)` (0x1404C7A70).
+  - rdx spilled at the start (`mov [rsp+10h],rdx`) and never read, the callee called as a plain function: the original is the caller
+    of `each` with the library's loop inside. Write `void f(const View* pView, Visit tVisit) { pView->each(tVisit); }` and define
+    `each` and `traverse` as `__forceinline` macros around the include of `entity/view.hpp` (0x14059BD50, 0x1408411C0, 0x14059BA10).
+  - A tuple of pointers built on the stack, `mov al,1 / xor al,al / test al,al` after the look-ups: `std::apply` out of line,
+    `noalias` as well (0x140528000, 0x1408EF370).
+  - rcx = an unread stack buffer, then edx = entity: the callee returns a struct that nobody reads (0x140840FC0).
 
 ## JSON component loaders and /GS slots (2r-cx7a, 2026-12-23, night)
 
@@ -5377,3 +5417,75 @@ Solved with these: 0x1402FBE60, 0x1402FACF0, 0x14030B450, 0x140339DF0, 0x14030AD
   members don't (0x14058E8C0). One slot for several look-ups and a copied reference needs one variable.
 - **Two hashes copied together before a load behind them**: copy them in a loop, `for (i < 2) (&nA)[i] = (&t.nA)[i];`.
 - **A mask computed into the index**: `nIndex = nBuckets - 1; nIndex &= nHash;`, for table look-ups through 0x140064A60.
+
+## The TACT library (0x140B1B000 to 0x140B5C000): what the link knew of its helpers (2r-l38k, 2026-12-24)
+
+Solved with these: 0x140ABCB40, 0x140ABD5F0, 0x140ABCA20, 0x140ABF320; 0x140AB39B0 waits for a dropped argument.
+
+- **`lea edx,[r9+11h]` behind a call of 0x140B4BD10** (bytes to hex text), or a text's address in r8 (`lea r8,[rsp+40h]; mov [rsp+28h],r8`) on the way to the log call: the link knew that 0x140B4BD10 leaves r9
+  alone. Put its verified body in the unit (`namespace Known_140B4BD10 {... static __declspec(noinline) ...}`, queue/submitted/140ABCB40). It settled 15 of 25 lines in one step. Any function that logs a key wants it.
+- **A locked operation returned by value (0x140AB4050) whose pointer isn't read again after calls and stores**, until behind the `lock xadd`: `__declspec(noalias)` on the function that returns it. The caller hands it the
+  address of the result, and without the mark the compiler thinks that this address was kept, so every later call may change the result (0x140ABCA20, 0x140AB39B0). Try it on any callee that returns a struct by value.
+- **An operation's id is a one-member struct** (`struct OpId { unsigned long long n; };`), as a parameter, a member and a return value. As a plain integer it swaps rbx and rdi, or gets another home slot (0x140ABF320, 0x140AB39B0).
+- **Two identical tails in the order "first block falls into the tail, second jumps back to it"**: two helper calls behind early returns of one inline member function, not an if / else-if chain (0x140ABF320).
+- **A loop whose skip test jumps past a second test** (`test dil,dil; jne L; cmp; jbe next; ...; L: cmp; jae`): `if (!bFound && x) { bFound = true; ... } if (bFound) { if (y) return ...; }`, not one test behind the other
+  (0x140ABD5F0). It also stopped the compiler from reading a member ahead of both branches.
+
+## Run-time tables, data-table slots, IsDead (chat 2r-l34k, 2026-12-24)
+
+- **A static table filled at run time with values our compiler folds** (protobuf's oneof offsets): a plain `static const int t[] = {...}` becomes static data and the guard goes. Let a `__forceinline`
+  function fill a local `const int a[]`, `memcpy` it into a `template <int N> struct FieldOffsets { int aOffsets[N]; FieldOffsets() {} };` and return that by value; `static const FieldOffsets<N> t(Make(p));`
+  keeps the guard and gives `movdqa` of the constant, `movdqu`, then immediates for the rest. No barrier needed. Constants in front of the run-time part are static data: declare the table's start extern
+  and put the class behind it. `contrib/lane13/oneof-statics/nobarrier.py` does it (0x141141C30, 0x14114B160; six more wait for a tool review).
+- **Registers off in a function that reads a data table**: name the slot again at each use, `DATATBLS_GetSlot(nVersion)->...`, instead of holding it in a pointer (0x14017B840, all registers at once).
+  There `const short nState` gave `movsx eax; test ax,ax`.
+- **Two branches threaded where the original has a value**: an inlined IsDead written flat, `if (x) return 1; return 0;`, keeps the original's jumps (0x1404082E0).
+
+## Client packet senders and small constructors (2r-l33k, 2026-12-24)
+
+- **Loads of a packet's fields that keep three registers alive at once** (`movzx edx, [unit+0Ch]; mov ecx, [unit+124h]; mov eax, [unit+8]`, stores after, ours reuses eax for each): the values travel in
+  a small struct, `const Info tInfo = { ... };`, that goes by `const&` to the inline function that fills the packet. The order of the struct's members is the order of the loads (0x14038DAE0).
+- **`and ecx, 1` in front of `mov byte ptr [..], cl`** where ours has `and cl, 1`: the value is an `int` narrowed with a check that folds away, `D2_ASSERT(n == static_cast<uint8_t>(n));` (0x14038DAE0).
+- **A coordinate read back as `movzx eax, word ptr [rbp-24h]`** where ours loads eight bytes and shifts: hand the out-structure over through a named pointer (`D2CoordStrc* pC = &tCoord;`) (0x14038DAE0).
+- **A frame pointer `lea rbp, [rsp-27h]` in a sender with a cookie**: value-init the packet (`T tPacket = T();`, a member class whose constructor clears it) and let the sender build its range with a zeroing
+  constructor and pass it by `const&` to an inner sender that copies it (0x14030F4C0). A 61-byte name cleared with `xorps`/`movups` is a member class with `memset(sz, 0, sizeof(sz))`, not `= {}`.
+- **Order of the assert blocks**: `if (pTarget) { ...; return; } D2_ASSERT(false);` puts the sender's assert first (0x14030F4C0).
+- **Header, count and page stored as separate bytes**: work the pages out between the header and the count, and index `tPacket.aRecords[nCount].x` each time instead of keeping a reference (0x14030F130).
+- **`test r9b, r9b / je default` in front of a `sub ecx, 1` switch**: write `case 0:` next to `default:` (0x140322E30, open).
+- **A register saved in no home slot although the function has a cookie**: some parameter still goes on to a call; `if (nParam == 0x173) nId = nParam;` counts, `nId = 0x173` does not (0x140322E30, open).
+- **A blz::string's terminator stored last**: `*m_str = 0` in its constructor, `m_storage[0] = 0` moves the store up. A hash map's last two zeros in falling order are two assignments in the body, size first (0x1402EAAF0).
+
+## D2Game quest functions and parameter forms (2r-l35k, 2026-12-24)
+
+- **Fresh functions in D2Game/Quests have a body in Iblis-Codex although the queue names none.** Find which one through the quest's init function, which stores the callbacks at 0x270 + 8 * event
+  (0 NpcActivate, 2 NpcDeactivate, 3 ChangedLevel, 4 ItemPickedUp, 8 MonsterKilled, 10 PlayerLeaves, 11 ScrollMessage, 13 PlayerStartedGame, 14 PlayerJoinedGame), the status filter at 0x2F8, the active
+  filter at 0x300 and the sequence filter at 0x308. The quest's own struct sits at quest + 0x20. Most match on the first or second compile (0x1403425F0, 1,290 bytes, on the second).
+- **GetQuestState / SetQuestState**: `const long long nBit = static_cast<long long>(16 * nQuest) + nState;`; Set reads `pBuffer` into a local first.
+- **Quest functions that loop over the three difficulties with asserts inside** have the type assert's block in front of the null assert's; about 80 forms don't move it (0x1403EDE80 and some thirty more). Skip them.
+- **`contrib/paramforms.py <VA>`** tries, in two seconds, each parameter through a reference, as a one-member struct by value, with unused parameters behind it, with a dropped byte buffer and with noalias callees.
+  It settled 0x1403453C0 (rsi and rdi swapped: both parameters as one-member structs), 0x1403461B0, 0x1403ED1D0 and 0x1403E8C60's home slots (one parameter through a reference) and 0x140E3B3A0 (dropped buffer).
+- **An `ItemPosition` on the stack draws a cookie** (16 bytes without a pointer); as a temporary, `ItemPosition(4)` bound to a `const&`, it does not (0x1403B9E20, open).
+- **`mov byte [x], 0; jmp` twice, once for no inventory and once for a wrong signature**: test the inventory, then `pInventory = Check(pInventory); return pInventory ? pInventory->pCursorItem : nullptr;` (0x1403B9E20).
+- **A null local that the original loads again (`mov rdx, r15`) in a coordinate getter**: `if (pPath) return PATH_GetX(pPath); return 0;` with a null test inside PATH_GetX too (0x1403453C0).
+- **A tail call where ours calls and returns**: a local whose address is taken stands in the same scope. Put the rest of the function in the `else` (0x140342270).
+- **A copied call sent before the test in the other order** (`mov r8d, [rsi]` first): declare the two locals in the original's load order (0x1403425F0: the townsperson before the message).
+
+## Near-twins of every open function, EnTT visits, enum readers, callables (2r-l32k, 2026-12-24)
+
+- **Fresh functions with a solved twin go fast.** contrib/lane32/look.py compares every OPEN function (not only the tried ones, as contrib/lookalike.py does) with the solved ones, and `look.py pair VA SOLVED` prints
+  the two side by side. Starting from the twin's source, 0x140DAF8D0, 0x140244810, 0x140BD76E0 and 0x14092DE30 took one to three compiles. Rebuild the list after a day, others take them too.
+- **`entt::basic_view::each` as an explicit instantiation** (`std:c++17`, `ENTT_PAGE_SIZE 1024`, the published 3.6 header): the strides give the component sizes, the pools' tuple lies last component first. When the visit takes the
+  whole pack through `std::apply`, put an override of `std::apply` in front of the include. `__declspec(noalias)` on the visit's `operator()` (or on what it calls) puts the two copies of the closure into one stack slot
+  (0x140525360, 0x14051D860, 0x1404C7140).
+- **`view().each(f)` with the two `each<Component>` out of line**: the pools and the view's driving set are read once into locals (`const auto [a, b] = pools;`), both callees `noalias`, and the 16 captured bytes an `alignas(16)`
+  struct: the copy to the argument slot is then `movaps` (0x1404CC430).
+- **PopcornFX enum text readers**: `if (pEnum > nullptr)` for the first test stops the compiler from threading the jump, so that the dropped stack argument lines up; a value kept in the home slot of an unread third argument
+  is a union parameter; `alignas(16)` on the text pointer keeps it in the frame; an inlined `ReadName(pEnum, pText, *pValue)` that returns the length gives the partly threaded paths (0x1407A11F0 and its neighbours).
+- **A big value caught by a lambda, twice on the stack** (each 16 bytes loaded once and stored at [rsp+40h] and [rsp+C0h]): a local copy taken through `const T& Get() const { return *this; }` (that gives the `movaps` loads), caught by value,
+  and the closure handed by value to an inlined `Set(F f)`. The function object's vtable comes after the copy with `std::launder(this)->pVtbl = ...` (0x1409032B0).
+- **`if (p) Free(p); p = nullptr;` for several members in a row**, where ours loads the next member before it stores the null: an inline `Release(T*& p)` for each keeps the order (0x14092DE30).
+- **`return condition ? Text(A) : Text(B)`**: the inline function has to take the string view by value; by reference the `lea` lands behind the branch (0x140C491D0, as in 0x140C56340).
+- **An optional moved through a temporary, with a cookie in the original**: the optional's storage is a `char` array with a cast; a union with the string inside gives no cookie (0x140BD76E0).
+- **Two increments in the wrong order at the end of a copy loop**: swap them in the `for` (`++pDest, ++pFirst`) before looking further (0x140CBA300).
+- Open, and what is known: 0x140550FA0 (the compiler goes over to an rbp frame from the 139th use of the frame on), 0x14079EA00 (a third argument handed on into a dropped argument of 0x14079B3C0), 0x14054C350 (rsi and rdi
+  swapped; right as soon as the load factor is not worked out, or with four more uses of the node), 0x14075C200 (all bytes equal, the unwind entries aren't), 0x1404BB670 (registers of two inlined removals).
