@@ -1,0 +1,61 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140124660",
+ "target": "sub_0000000140124660",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, Owner, GetRecord, Skill, Level, GetSeed"
+ ],
+ "functions_verified": [
+  "0x0000000140124660"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xf0",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ce8fc25ef41cabb11ffa9ab6e36188ade46f764f6ac0e108844c3f3df3105838",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 02:04:18",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:39:22",
+   "released": "2026-12-19 17:40:56",
+   "reason": "Four source bodies; normalized260/native263, gameplay operations exact after record lookup; nullable version/class branch layout and cold exit constant reuse differ. Full nine request slots retained.",
+   "compiles": 4,
+   "distance": 1004,
+   "last_problem": "sub_0000000140124660: ours is 267 bytes, the original is 263",
+   "best": true
+  },
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-19 17:55:31",
+   "released": "2026-12-19 17:56:55",
+   "reason": "Fresh-owner unsigned32-local/null-first mechanism from exact Hit2/10 tested once, normalized256/native263 and lookup-relocation alignment differs. Prior faithful source restored; no broad null grammar.",
+   "compiles": 5,
+   "distance": 1004,
+   "last_problem": "sub_0000000140124660+0x20: sub_00000001400DD730 is marked 0x1400dd730 but the original uses 0x1939d4684"
+  }
+ ]
+}
