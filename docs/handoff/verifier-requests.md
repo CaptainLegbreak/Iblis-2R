@@ -77,6 +77,9 @@ How it works:
   0x1411CF930 and 0x1411C6390 matched with the same source form on main. 1,477 recorded functions with a static's guard or a PGO note come out of normalise() byte for byte as before; pgo_guardtest.py has
   15 new cases, tls_test and pgo_droppedtest pass; three of the six with two offsets swapped stay DIFF. Merging needs the owner's yes, which I don't have.
 - 2026-12-24 08:02, 2r-l32k, to chat **2r-7ngj**: we both took 0x140F96B20 at 07:55 and the claim is yours. My source is EQUAL (1,184 bytes): contrib/lane32/140F96B20.cpp. Please submit it if yours isn't done.
+- 2026-12-24 09:20, 2r-l31k, `argument`, three alike: `0x00000001408D3830`, `0x00000001408D2F90` and `0x000000014092E810`, argument 1 (rdx) of each: the entity that EnTT's `each` hands to a visitor, which these visitors don't use.
+  Each has two call sites, both in its own `each` (0x1408D2D29 and 0x1408D2DE7; 0x1408D2B59 and 0x1408D2C27; 0x140935DC8 and 0x140935E89). There rcx, r8 and r9 are set for the call and rdx still holds a pool's address or
+  its index from the look-up before. With the entries 0x1408D2C50 (443 bytes) and 0x1408D2A80 (459 bytes) are byte-equal as they stand in queue/attempted; 0x140935D00 (418) stays 9 bytes off. The sources pass 0.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
