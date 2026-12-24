@@ -20,5 +20,16 @@
     "first_problem": "with the PGO layout (folded _tls_index to 0 at +0x22; gave the index register to the guard read at +0x31; padded the loop heads again for their new place): sub_000000014003B630: ours is 1241 bytes, the original is 2406"
    }
   ]
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:41:50Z",
+  "released": "2026-12-24 09:05:00Z",
+  "reason": "equal with branch lane34-left-out-room and two dropped-argument entries (0x140708710: 2, 3, 4; 0x140708FC0: 0), all requested; the source to submit is docs/handoff/lane34/waiting/14003B630.cpp",
+  "compiles": 42,
+  "distance": 0,
+  "last_problem": "sub_000000014003B630: ours is 2438 bytes, the original is 2406",
+  "best": true
  }
 ]
