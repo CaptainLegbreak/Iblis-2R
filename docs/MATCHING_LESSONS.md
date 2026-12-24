@@ -4935,6 +4935,11 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **A type-erased callable's inline storage as a char array** goes next to the /GS cookie and pushes the other locals (here a
   0x98-byte missile params struct) below it; storage as `void* aStorage[n]` keeps the original order (0x1403DEE80, still DIFF for
   other reasons).
+- **A switch whose two cases assert the same pointer**: the first cold assert block belongs to the case written as
+  `if (p) { ...; return; } D2_ASSERT(false);` in its inline helper; plain `D2_ASSERT(p);` in both put them the other way
+  round (0x1403DE6C0, `case 0: default:` first, then 1, then the tail call for 2).
+- **A pointer's destructor runs before a member object's** in a free routine: the member at a lower offset is a struct with
+  its own destructor, freed after the later array member (reverse declaration order), inside `D2_DELETE_OBJECT` (0x1403AAC60).
 
 ### Game items lane notes (2r-l35k, 2026-12-23)
 
