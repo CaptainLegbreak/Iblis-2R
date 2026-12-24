@@ -3518,6 +3518,11 @@ it reads it). The sources kept in queue/attempted match as they stand once the e
   source in queue/attempted) (2r-l39k).
 - 0x00000001402E9510, argument 0 (rcx): its one call site, in 0x1402E9700 (+0x18F), sets rdx, never rcx; the callee writes ecx at +0x31
   before reading it (the old pMemPool). Solves 0x1402E9700 (bytes equal, source in queue/attempted) (2r-l38k).
+- 0x000000014022DED0, argument 2 (r8): its four call sites (0x140218134, 0x14021971A, 0x14022B3CD, 0x14022B5E0) set rcx, rdx,
+  r9b and the stack arguments, never r8. Leaves 0x14022B2E0 one load and one scheduled store from equal (source in queue/attempted) (2r-l40k).
+- 0x00000001400BDC60, arguments 3, 4 and 5 (r9, [rsp+0x20], [rsp+0x28]): its four call sites (0x1400C1D4D, 0x1400C210F,
+  0x1400C245F, 0x1400C4EDC) set rcx, rdx, r8 and [rsp+0x30] only; the verified body names them pUnused4, pUnused5, nUnused6.
+  0x1400C2390 is then 8 bytes off, one store around that call that a compile without the three should place (2r-l40k).
 - 0x00000001402E92F0 and 0x00000001402E9390, argument 0 (rcx): none of their call sites sets rcx (0x1402E92F0: five in 0x1402E9390, two
   in 0x1402E9510; 0x1402E9390: two in 0x1402E9510); the verified 0x1402E92F0 never reads it (the old pMemPool). Needed by 0x1402E9510 (2r-l38k).
 - 0x00000001402CA5D0 (DRLGROOM_AllocPresetUnit), argument 0 (rcx): none of its 3 call sites (0x1402FA06E in 0x1402F9E60, 0x1402FA62C in
