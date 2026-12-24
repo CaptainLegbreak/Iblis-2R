@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 01:52:58Z",
+  "released": "2026-12-24 01:57:29Z",
+  "reason": "Complete primary/current legacy set selection with3actual inputs and bounded6item rows; two full RNG source packets1205/1221normalized versus1217, broad phase. All6classic Assign slots retained; no ABI shortcut.",
+  "compiles": 2,
+  "distance": 1030,
+  "last_problem": "sub_00000001403CD280: ours is 1263 bytes, the original is 1217",
+  "best": true
+ }
+]
