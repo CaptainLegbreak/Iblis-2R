@@ -1,34 +1,15 @@
-// A RapidJSON value: 16 bytes, the top 16 bits of its second word are flags.
+// iblis: std:c++17
 struct JsonValue
 {
-    union
-    {
-        union
-        {
-            int nInt;
-            unsigned int nUint;
-            double dDouble;
-            long long nInt64;
-            unsigned long long nUint64;
-        } n;                                // 0x00
-        char aShort[14];
-        struct
-        {
-            unsigned long long nLength;
-            unsigned long long nPointer;    // 0x08: the text in the low 48 bits
-        };
-        struct
-        {
-            unsigned short aPad[7];
-            unsigned short nFlags;          // 0x0E
-        };
-    };
+    union { int nInt; unsigned long long nData; };   // 0x00
+    unsigned short an08[3];                 // 0x08
+    unsigned short nFlags;                  // 0x0E
 
-    bool IsInt() const { return (nFlags >> 5) & 1; }
-    bool IsUint() const { return (nFlags >> 6) & 1; }
-    bool IsString() const { return (nFlags >> 10) & 1; }
-    bool GetBool() const { return nFlags == 10; }
-    const char* GetString() const { return (nFlags & 0x1000) ? aShort : (const char*)(nPointer & 0xFFFFFFFFFFFFull); }
+    __forceinline JsonValue* Begin() const { return reinterpret_cast<JsonValue*>(*reinterpret_cast<const unsigned long long*>(an08) & 0xFFFFFFFFFFFFull); }
+    __forceinline JsonValue* End() const { return Begin() + *reinterpret_cast<const unsigned int*>(this); }
+
+    __forceinline int GetInt() const { return nInt; }
+    __forceinline bool IsInt() const { return (nFlags >> 5) & 1; }
 };
 struct JsonMember
 {
@@ -42,25 +23,39 @@ struct JsonObject
     unsigned long long nMembers;            // 0x08
 };
 JsonMember** FindMember(JsonObject* pObject, JsonMember** ppOut, const void* szName);   // 0x0000000140069470
-
-// The iterator over an object's members.
+// iblis: differs the member function with the address of its result written out
 struct It
 {
     JsonMember* p;
+
     It() {}
-    explicit It(JsonMember* q) : p(q) {}
+    It(JsonMember* q) : p(q) {}
     It(const It& o) : p(o.p) {}
-    bool operator!=(It o) const { return p != o.p; }
     bool operator==(const It& o) const { return p == o.p; }
+    bool operator!=(It o) const { return p != o.p; }
     JsonMember* operator->() const { return p; }
 };
-__forceinline It Find(JsonObject* const& pObject, const char* szName, It& tOut)
+static __forceinline It Find(JsonObject* pObject, const char* szName)
 {
-    return It(*FindMember(pObject, &tOut.p, szName));
+    It tOut;
+    return It(*reinterpret_cast<It*>(FindMember(pObject, &tOut.p, szName)));
 }
-__forceinline It MemberEnd(JsonObject* pObject) { return It((JsonMember*)(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize); }
-
-
+static __forceinline It MemberEnd(JsonObject* pObject) { return It(reinterpret_cast<JsonMember*>(pObject->nMembers & 0xFFFFFFFFFFFFull) + pObject->nSize); }
+static __forceinline int ReadInt(JsonObject* pObject, const char* szName)
+{
+    It t = Find(pObject, szName);
+    if (t == MemberEnd(pObject))
+        return 0;
+    return t->value.IsInt() ? t->value.nInt : 0;
+}
+static __forceinline bool ReadBool(JsonObject* pObject, const char* szName)
+{
+    const It t = Find(pObject, szName);
+    if (t != MemberEnd(pObject))
+        return t->value.nFlags == 10;
+    return false;
+}
+static __forceinline It Find(JsonObject* const& pObject, const char* szName, It& tOut) { return It(*reinterpret_cast<It*>(FindMember(pObject, &tOut.p, szName))); }
 struct ValueRef
 {
     JsonValue* pValue;
@@ -90,10 +85,13 @@ void sub_000000014070D850(void* pFirst, void* pSecond, void* pThird, JsonObject*
     ValueRef& tValue = reinterpret_cast<ValueRef&>(tObject);
     Transform_14070D850* pTransform = sub_000000014070E840(pFirst, pSecond, pThird, &tObject);
     {
-        It tMember = Find(*ppObject, "yawMotion", tFound);
-        if (!(tMember == MemberEnd(*ppObject)))
+        const It& tMember = *reinterpret_cast<It*>(FindMember(*ppObject, &tFound.p, "yawMotion"));
+        JsonMember* const& pMember = tMember.p;
+        struct Ref { JsonObject* p; } tRef;
+        tRef.p = *ppObject;
+        if (MemberEnd(tRef.p).p != pMember)
         {
-            tValue.pValue = &tMember->value;
+            tValue.pValue = &pMember->value;
             sub_000000014070D720(&pTransform->aProperties[0], &tValue);
             pTransform->aProperties[0].fValue = pTransform->aProperties[0].fValue * 3.14159265f / 180.0f;
         }

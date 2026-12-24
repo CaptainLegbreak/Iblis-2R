@@ -8,3 +8,7 @@ radians. candidate.cpp equals the original but for ten instructions in the first
 `*ppObject` in r9 and builds the end of the members in rdx, ours uses rdx and rcx. About 25 forms tried: iterator by
 value and by reference, `!(a == end)`, the slot as a parameter (as in 0x1407C8C20), helper functions returning the
 iterator or a pointer, the object as a reference, a one-member struct, and automut at two changes. None moves it.
+
+## 2r-cx7a (claude), 2026-12-24 05:25:59Z
+
+still the first look-up's end test (32 bytes): the original keeps *ppObject in r9 (and reuses it for the next look-up's call when the member is missing), reads the member pointer into rcx early and builds members + size in rdx. Tried on top of the 25 forms before: RapidJSON's own iterators with and without safebuffers (36 combinations), the forms that solved 0x1402C5D60, 0x140602D30 and 0x14097E480, 64 combinations of pointer, object and comparison forms, 202 s of random search. A reference to the returned slot gives r9 but another order.
