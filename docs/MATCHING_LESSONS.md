@@ -4962,3 +4962,24 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **A search loop followed by `jmp assert; found: test p,p; jne`**: leave the loop with `break` when found, and return null from inside the loop when the list ends
   (0x14033DD90, with a labelled empty loop before that return).
 - **The store through the out pointer after the other one** (`*body = 5; *out = item;`): swap the two statements before trying anything larger (0x1402884A0).
+
+## Seed rolls: three shapes, and which one a function wants (2r-ai7z, 2026-12-23)
+
+All shapes compute the same; the bytes tell which one the image was built from. `contrib/permute/seedroll.py OUTDIR [VA ...]` tries them on a released source.
+On 218 unfinished sources that roll, a union brought 33 closer; with the shapes below 0x1401314C0, 0x14048F8D0, 0x140431230 and Diablo (0x1404863B0) became equal.
+
+- **1. Split through a union, low half read back from the seed.** Signs: the high half is stored before the `mul` and the low half right after it (`mov rax,r8; mov ecx,r8d; shr rax,20h;
+  mov [rbx+2Ch],eax; mov eax,51EB851Fh; mul r8d; mov [rbx+28h],r8d`); the next roll reloads the high half from memory but not the low one; a roll of a random path type ends in `movzx eax, dl`.
+  Percentages go through the limited roll, which rolls in each of its two branches:
+  `union D2SeedValue { unsigned long long lSeed; struct { unsigned int nLowSeed; unsigned int nHighSeed; }; };`
+  `tSeed.lSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed; pSeed->nHighSeed = tSeed.nHighSeed; pSeed->nLowSeed = tSeed.nLowSeed; return pSeed->nLowSeed;`
+  Returning `tSeed.nLowSeed`, casting `&nSeed` to an array in place of the union, or `% 100` without the limited roll each change registers. Blood Raven (0x1404B4560, 12 rolls), Uber Diablo
+  (0x1404876F0), 0x140372380. The same signs are in 0x1402F23A0, 0x1403716C0, 0x1403726B0, 0x140372EE0, 0x140373520, 0x140374100, 0x1403C4040, 0x1403D4020, 0x14044AC50, 0x14046EFE0,
+  0x140499580, 0x1404B32A0, 0x1404B38D0, 0x1404BBAD0.
+- **2. Plain product, limited roll that rolls once** (`const unsigned int nRoll = Roll(pSeed); if ((nMax - 1) & nMax) return nRoll % (unsigned int)nMax; return nRoll & (nMax - 1);`): both halves
+  stay in registers from one roll to the next. 0x14048F8D0; the Fetish (0x14049E820) but for one store.
+- **3. Plain product, `% 100` or a limited roll that rolls in each branch**: the shape most sources had.
+- **A point around the unit** (0x14048F8D0): X into a local first (`const int nXFirst = nX + Roll(20) - 40;`), then Y. As call arguments they are rolled from right to left.
+- **A room's tile position is the second half of its coordinates**: copy the whole 32 bytes at room+0x80; 16 bytes at +0x90 give a frame 0x10 too small (0x140431230).
+- **The empty command an AI makes** is a full 0x28-byte AiCommand local; 0x140377260 has to be in the unit with its body (`static __declspec(noinline)`), or r8 isn't kept over its call (0x1404863B0).
+- **Skill or idle in a switch over actions** (Diablo): write every case as `if (nSkill >= 0) use; else idle;`. The early way out first swaps rsi and rdi in the whole function.
