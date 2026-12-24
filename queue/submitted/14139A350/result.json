@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014139A350",
+ "target": "sub_000000014139A350",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): TextView_14131BB40::TextView_14131BB40, TextView_14131BB40::~TextView_14131BB40, String_14139ABB0::String_14139ABB0, String_14139ABB0::String_14139ABB0, String_14139ABB0::~String_14139ABB0, Address_141346120::~Address_141346120, Value_14139A350::IPv4, Value_14139A350::Print, Cards_14139A350::begin, Cards_14139A350::end, Cards_14139A350::~Cards_14139A350, Entry_14139ABB0::~Entry_14139ABB0, Vector_14139ABB0::Vector_14139ABB0, ToText_14139A350, ToAddress_14139A350"
+ ],
+ "functions_verified": [
+  "0x000000014139A350"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7101252f73f2e78ad5a9c5fd5816bf7d2ddafea899ef89f11f4f5253ef654539",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:03:14",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
