@@ -5288,6 +5288,17 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **`add eax,-4` before a jump table**, ours `sub eax,4`: `switch (nQuality - 4) { case 0: ... }` (0x140383420).
 - **A 12-byte copy (`mov rax,[rdx]; ... mov eax,[rdx+8]`) into a 16-byte temp, then `movaps`/`movdqa` of the temp onto itself, before a call that takes an ICU StringPiece by value** (0x140326E70): build the piece in a lambda, `Call([&] { StringPiece t; t.pText = p->pText; t.nLength = p->nLength; return t; }())`. Copying `*p` gives one movups; member assignment into a named local, a brace temporary or a derived class with a copy constructor give the copy but save rbx/rsi one home slot too far on (`[rsp+0x18]` for `[rsp+0x10]`). The ICU calls there: 0x140AC1A60 is `UnicodeString(StringPiece)` (hidden result pointer), 0x140AC1B60 copyFrom, 0x140AC19E0 the destructor; a default UnicodeString is the vtable 0x141732068 plus flags 2.
 - **Twins over neighbouring table ranges** (0x140327220 and 0x140327480): one walks [0x15E0, 0x15E8), the other [0x15D8, 0x15E0) of the data tables; the second matched from the first source with the offsets changed. Look for a same-size sibling before writing from scratch.
+- **The packet's copy lies among the other locals instead of lowest in the frame**: in a function with a stack cookie an array sorts with the arrays. `Packet aPackets[1]; memcpy(aPackets, pPacket, nSize);
+  const Packet& tPacket = aPackets[0];` put it in the image's place and settled 100 instructions at once (0x1403469B0, also the frame of 0x1403557E0). An array inside the packet's struct changes nothing.
+- **`cmp [place],1; mov eax,[free]; jne`** (the value loaded between a test and its jump): compare whole places, `ItemPosition tFree; SetBodyPosition(tFree, nFreeLoc); if (!IsSamePosition(aTo[0], tFree)) return 1;`
+  with mode, body location, page, X, Y in that order (0x1403469B0).
+- **`Keep(nullptr)` in SUNIT_GetClient isn't always right**: when the null client shares the register of the function's zero, write a plain `nullptr` (0x140344FE0: 86 -> 24 instructions).
+- **`mov eax,1; mov edi,eax; cmp rax,rsi; jae` at the top of a loop from 1** where ours has `mov edi,1; cmp rsi,rdi; jbe`: the bound goes through a vector register, `_mm_cvtsi128_si64(_mm_cvtsi64_si128(n))` (0x1403557E0).
+- **`mov eax,r15d; test rsi,rsi; je; mov eax,[rsi+8]` for a unit's id**: `int nUnitId = -1; if (pUnit) nUnitId = pUnit->nUnitId; return nUnitId;`, not the conditional operator (0x14034C490).
+- **`mov ecx,[n]; movzx eax,word [n]; shr ecx,10h` and only then the stores of a place** (ours stores each half as it is read): a labelled empty loop at the top of the place's constructor, which takes both halves
+  as `unsigned short` (0x1403557E0, solved; no effect in 0x1403417A0).
+- **`mov eax,[point]; movzx edx,ax` before the test of the item's data, the point read again after the store**: `const int nValue = tFromPoint.X; D2ItemDataStrc* pItemData = pItem->dwUnitType == 4 ? pItem->pItemData : nullptr;
+  if (pItemData) pItemData->nSocketPosition = nValue;`, not `if (type == 4 && pItem->pItemData)` (0x1403557E0).
 
 ## A parameter's home slot in a function with a stack cookie, and other levers (2r-l34k, 2026-12-24)
 
