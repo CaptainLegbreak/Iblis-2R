@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407BB740",
+ "target": "sub_00000001407BB740",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Ref_1408BC4F0::Ref_1408BC4F0, Resource_1407BB740::IsLoaded, GetSource"
+ ],
+ "functions_verified": [
+  "0x00000001407BB740"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "31722e90cae4ac4768434709d3fb24921897088a1f7a4ec6455806c7a303f5e2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:54:53",
+ "contributor": "claude",
+ "chat": "2r-l38k",
+ "attempts": 1,
+ "history": []
+}
