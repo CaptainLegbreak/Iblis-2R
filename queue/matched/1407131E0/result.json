@@ -29,5 +29,17 @@
  "attempts": 1,
  "history": [],
  "verifier": "claude",
- "verified": "2026-12-21 23:38:56"
+ "verified": "2026-12-21 23:38:56",
+ "reworks": [
+  {
+   "contributor": "protohelpers",
+   "chat": null,
+   "verified": "2026-12-24T02:02:29Z",
+   "verifier": "claude",
+   "what": [
+    "protobuf's own source"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

@@ -1,193 +1,47 @@
-// Writes a length-delimited sub-message: tag, cached size, its has-bit fields, then any unknown fields.
-struct Node_141191740
-{
-    void* p0;
-    void* p8;
-};
+// WireFormatLite::WriteMessageNoVirtualToArray<bgs::protocol::account::v1::RestrictionStatus>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_Bool
+#define IBLIS_KEPT_UInt64
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Metadata_141191740
-{
-    Node_141191740* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
+__forceinline ::google::protobuf::uint8* bgs::protocol::account::v1::RestrictionStatus::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.RestrictionStatus)
+  // optional bool active = 1;
+  if (has_active()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(1, this->active(), target);
+  }
 
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
+  // optional uint64 expiration_us = 2;
+  if (has_expiration_us()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(2, this->expiration_us(), target);
+  }
 
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.RestrictionStatus)
+  return target;
 }
 
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = (unsigned char)nValue;
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
+namespace google {
+namespace protobuf {
+namespace internal {
+
+// 0x0000000141191740
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::account::v1::RestrictionStatus>(
+    int field_number, const ::bgs::protocol::account::v1::RestrictionStatus& value,
+    uint8* target) {
+  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::bgs::protocol::account::v1::RestrictionStatus::GetCachedSize(), target);
+  return value.::bgs::protocol::account::v1::RestrictionStatus
+      ::SerializeWithCachedSizesToArray(target);
 }
 
-inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
-{
-    if (nTag < (1 << 7))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag);
-        return pTarget + 1;
-    }
-    else if (nTag < (1 << 14))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag | 0x80);
-        pTarget[1] = static_cast<unsigned char>(nTag >> 7);
-        return pTarget + 2;
-    }
-    return sub_0000000140A6B9B0(nTag, pTarget);
-}
-
-inline unsigned char* WriteLittleEndian32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = static_cast<unsigned char>(nValue);
-    pTarget[1] = static_cast<unsigned char>(nValue >> 8);
-    pTarget[2] = static_cast<unsigned char>(nValue >> 16);
-    pTarget[3] = static_cast<unsigned char>(nValue >> 24);
-    return pTarget + sizeof(nValue);
-}
-
-static __declspec(noinline) unsigned char* sub_000000014071CC80(int nField, unsigned char nValue, unsigned char* pTarget);
-
-// 0x000000014071CC80
-static unsigned char* sub_000000014071CC80(int nField, unsigned char nValue, unsigned char* pTarget)
-// iblis: differs defined here as LTCG saw it: a field writer
-{
-    return WriteVarint32ToArray(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
-}
-
-// The 64-bit varint writer (middleware), defined here as LTCG saw it: callers keep values in r11 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6BAE0(unsigned long long nValue, unsigned char* pTarget)
-{
-    unsigned int nPart0 = static_cast<unsigned int>(nValue);
-    unsigned int nPart1 = static_cast<unsigned int>(nValue >> 28);
-    unsigned int nPart2 = static_cast<unsigned int>(nValue >> 56);
-    int nSize;
-
-    if (nPart2 == 0)
-    {
-        if (nPart1 == 0)
-        {
-            if (nPart0 < (1 << 14))
-            {
-                if (nPart0 < (1 << 7)) { nSize = 1; goto size1; }
-                else { nSize = 2; goto size2; }
-            }
-            else
-            {
-                if (nPart0 < (1 << 21)) { nSize = 3; goto size3; }
-                else { nSize = 4; goto size4; }
-            }
-        }
-        else
-        {
-            if (nPart1 < (1 << 14))
-            {
-                if (nPart1 < (1 << 7)) { nSize = 5; goto size5; }
-                else { nSize = 6; goto size6; }
-            }
-            else
-            {
-                if (nPart1 < (1 << 21)) { nSize = 7; goto size7; }
-                else { nSize = 8; goto size8; }
-            }
-        }
-    }
-    else
-    {
-        if (nPart2 < (1 << 7)) { nSize = 9; goto size9; }
-        else { nSize = 10; goto size10; }
-    }
-
-size10: pTarget[9] = static_cast<unsigned char>((nPart2 >> 7) | 0x80);
-size9:  pTarget[8] = static_cast<unsigned char>(nPart2 | 0x80);
-size8:  pTarget[7] = static_cast<unsigned char>((nPart1 >> 21) | 0x80);
-size7:  pTarget[6] = static_cast<unsigned char>((nPart1 >> 14) | 0x80);
-size6:  pTarget[5] = static_cast<unsigned char>((nPart1 >> 7) | 0x80);
-size5:  pTarget[4] = static_cast<unsigned char>(nPart1 | 0x80);
-size4:  pTarget[3] = static_cast<unsigned char>((nPart0 >> 21) | 0x80);
-size3:  pTarget[2] = static_cast<unsigned char>((nPart0 >> 14) | 0x80);
-size2:  pTarget[1] = static_cast<unsigned char>((nPart0 >> 7) | 0x80);
-size1:  pTarget[0] = static_cast<unsigned char>(nPart0 | 0x80);
-
-    pTarget[nSize - 1] &= 0x7F;
-    return pTarget + nSize;
-}
-
-static __declspec(noinline) unsigned char* sub_0000000140711FE0(int nField, unsigned long long nValue, unsigned char* pTarget);
-
-// 0x0000000140711FE0
-static unsigned char* sub_0000000140711FE0(int nField, unsigned long long nValue, unsigned char* pTarget)
-// iblis: differs defined here as LTCG saw it: a field writer
-{
-    return sub_0000000140A6BAE0(nValue, WriteTagToArray(static_cast<unsigned int>(nField << 3), pTarget));
-}
-
-struct Message_141191740
-{
-    void* pVtbl;                    // 0x00
-    Metadata_141191740 tMetadata;   // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
-    int nCachedSize;                // 0x14
-    unsigned long long nField2;   // 0x18
-    unsigned char nField1;   // 0x20
-
-    bool HasBit(int n) const
-    {
-        return (nHasBits >> n) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget) const
-    {
-        if (nFirstByte & 1)
-            pTarget = sub_000000014071CC80(1, nField1, pTarget);
-        if (HasBit(1))
-            pTarget = sub_0000000140711FE0(2, nField2, pTarget);
-        if (tMetadata.HasFields())
-            pTarget = tMetadata.Get(pTarget);
-        return pTarget;
-    }
-};
-
-// 0x000000141191740
-unsigned char* sub_000000141191740(int nField, const Message_141191740& tMessage, unsigned char* pTarget)
-{
-    unsigned char* pSize = WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget);
-    pTarget = WriteVarint32ToArray(tMessage.nCachedSize, pSize);
-    return tMessage.Serialize(pTarget);
-}
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

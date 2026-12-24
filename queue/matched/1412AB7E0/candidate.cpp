@@ -1,58 +1,30 @@
-// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::EmbedHTML>, from google/protobuf/wire_format_lite_inl.h
+#include "bgs/low/pb/client/embed_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_1412AB7E0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline bool has_field_24() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint32 field_24() const { return field_24_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-    ::google::protobuf::uint32 field_20_;   // 0x20
-    ::google::protobuf::uint32 field_24_;   // 0x24
-};
-
-__forceinline int Message_1412AB7E0::ByteSize() const {
+__forceinline int bgs::protocol::EmbedHTML::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional string
-    if (has_field_18()) {
+    // optional string content = 1;
+    if (has_content()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_18());
+          this->content());
     }
 
-    // optional uint32
-    if (has_field_20()) {
+    // optional uint32 width = 2;
+    if (has_width()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_20());
+          this->width());
     }
 
-    // optional uint32
-    if (has_field_24()) {
+    // optional uint32 height = 3;
+    if (has_height()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_24());
+          this->height());
     }
 
   }
@@ -71,11 +43,11 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x00000001412AB7E0
-int WireFormatLite::MessageSizeNoVirtual<Message_1412AB7E0>(const Message_1412AB7E0& value)
-{
-  return LengthDelimitedSize(value.Message_1412AB7E0::ByteSize());
+template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::EmbedHTML>(
+    const ::bgs::protocol::EmbedHTML& value) {
+  return LengthDelimitedSize(
+      value.::bgs::protocol::EmbedHTML::ByteSize());
 }
 
 }  // namespace internal

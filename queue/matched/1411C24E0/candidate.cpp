@@ -1,125 +1,52 @@
-struct Node_14118E480
-{
-    void* p0;
-    void* p8;
-};
+// WireFormatLite::WriteMessageNoVirtualToArray<bgs::protocol::account::v1::Identity>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/account_types.ltcg.h"
 
-struct Metadata_14118E480
-{
-    Node_14118E480* pNode;
-    bool HasFields() const
-    {
-        return pNode && pNode->p8;
-    }
+__forceinline ::google::protobuf::uint8* bgs::protocol::account::v1::Identity::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.account.v1.Identity)
+  // optional .bgs.protocol.account.v1.AccountId account = 1;
+  if (has_account()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->account(), target);
+  }
 
-    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
-};
+  // optional .bgs.protocol.account.v1.GameAccountHandle game_account = 2;
+  if (has_game_account()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        2, this->game_account(), target);
+  }
 
-// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
-static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = (unsigned char)(nValue | 0x80);
-    if (nValue >= (1 << 7))
-    {
-        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
-        if (nValue >= (1 << 14))
-        {
-            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
-            if (nValue >= (1 << 21))
-            {
-                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
-                if (nValue >= (1 << 28))
-                {
-                    pTarget[4] = (unsigned char)(nValue >> 28);
-                    return pTarget + 5;
-                }
-                pTarget[3] &= 0x7F;
-                return pTarget + 4;
-            }
-            pTarget[2] &= 0x7F;
-            return pTarget + 3;
-        }
-        pTarget[1] &= 0x7F;
-        return pTarget + 2;
-    }
-    pTarget[0] &= 0x7F;
-    return pTarget + 1;
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.account.v1.Identity)
+  return target;
 }
 
-inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    if (nValue < 0x80)
-    {
-        *pTarget = (unsigned char)nValue;
-        return pTarget + 1;
-    }
-    return sub_0000000140A6B9B0(nValue, pTarget);
-}
+namespace google {
+namespace protobuf {
+namespace internal {
 
-inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
-{
-    if (nTag < (1 << 7))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag);
-        return pTarget + 1;
-    }
-    else if (nTag < (1 << 14))
-    {
-        pTarget[0] = static_cast<unsigned char>(nTag | 0x80);
-        pTarget[1] = static_cast<unsigned char>(nTag >> 7);
-        return pTarget + 2;
-    }
-    return sub_0000000140A6B9B0(nTag, pTarget);
-}
-
-inline unsigned char* WriteLittleEndian32ToArray(unsigned int nValue, unsigned char* pTarget)
-{
-    pTarget[0] = static_cast<unsigned char>(nValue);
-    pTarget[1] = static_cast<unsigned char>(nValue >> 8);
-    pTarget[2] = static_cast<unsigned char>(nValue >> 16);
-    pTarget[3] = static_cast<unsigned char>(nValue >> 24);
-    return pTarget + sizeof(nValue);
-}
-
-struct IMessage;
-unsigned char* sub_000000014118E480(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E480
-unsigned char* sub_000000014118E0E0(int nField, IMessage* pMessage, unsigned char* pTarget);   // 0x000000014118E0E0
-
-struct Sub_1411C24E0
-{
-    void* pVtbl;
-    Metadata_14118E480 tMetadata;   // 0x08
-    union { unsigned char nFirstByte; unsigned int nHasBits; };   // 0x10
-    int nCachedSize;                // 0x14
-    IMessage* pField1;              // 0x18
-    IMessage* pField2;              // 0x20
-
-    bool HasBit(int nIndex) const
-    {
-        return (nHasBits >> nIndex) & 1;
-    }
-
-    unsigned char* Serialize(unsigned char* pTarget) const;
-};
-
-extern void* Identity_default_instance_;   // 0x0000000141E0F938
-
-inline unsigned char* Sub_1411C24E0::Serialize(unsigned char* pTarget) const
-{
-    if (nFirstByte & 1)
-        pTarget = sub_000000014118E480(1, pField1 ? pField1 : ((Sub_1411C24E0*)Identity_default_instance_)->pField1, pTarget);
-    if (HasBit(1))
-        pTarget = sub_000000014118E0E0(2, pField2 ? pField2 : ((Sub_1411C24E0*)Identity_default_instance_)->pField2, pTarget);
-    if (tMetadata.HasFields())
-        pTarget = tMetadata.Get(pTarget);
-    return pTarget;
-}
-
-// WriteMessageNoVirtualToArray with the serializer of a two-message sub-message inlined.
 // 0x00000001411C24E0
-unsigned char* sub_00000001411C24E0(int nField, IMessage* pMessage, unsigned char* pTarget)
-{
-    const Sub_1411C24E0* pSub = reinterpret_cast<const Sub_1411C24E0*>(pMessage);
-    pTarget = WriteVarint32ToArray(pSub->nCachedSize, WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget));
-    return pSub->Serialize(pTarget);
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::account::v1::Identity>(
+    int field_number, const ::bgs::protocol::account::v1::Identity& value,
+    uint8* target) {
+  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::bgs::protocol::account::v1::Identity::GetCachedSize(), target);
+  return value.::bgs::protocol::account::v1::Identity
+      ::SerializeWithCachedSizesToArray(target);
 }
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

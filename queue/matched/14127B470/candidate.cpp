@@ -1,71 +1,54 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::session::v2::client::BillingState::mutable_benefactor, as protoc wrote it in session_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_BillingState_benefactor
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BenefactorState* BenefactorState_default_instance_;   // 0x0000000141E10328
+}  // namespace client
+}  // namespace v2
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::session::v2::client::BenefactorState::SharedCtor() {
+  _cached_size_ = 0;
+  benefactor_id_ = NULL;
+  registered_location_ = false;
+  activated_ = false;
+  igr_paid_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern const char g_00000001417ECB80[];   // 0x00000001417ECB80
+IBLIS_CTOR bgs::protocol::session::v2::client::BenefactorState::BenefactorState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v2.client.BenefactorState)
+}
 
-struct SubMessage_14127B470
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    short nB;             // 0x20
-    bool bC;              // 0x22
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::BenefactorState::SharedDtor() {
+  if (this != BenefactorState_default_instance_) {
+    delete benefactor_id_;
+  }
+}
 
-    SubMessage_14127B470()
-    {
-        pVtbl = g_00000001417ECB80;
-        pMetadata = nullptr;
-        dwHasBits = 0;
-        nCachedSize = 0;
-        pA = nullptr;
-        nB = 0;
-        bC = false;
-    }
-};
-
-struct Message_14127B470
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x18 - 0x14];
-    SubMessage_14127B470* pSubMessage;      // 0x18
-};
+IBLIS_DTOR bgs::protocol::session::v2::client::BenefactorState::~BenefactorState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.BenefactorState)
+  SharedDtor();
+}
 
 // 0x000000014127B470
-SubMessage_14127B470* sub_000000014127B470(Message_14127B470* pThis)
-{
-    pThis->dwHasBits |= 1;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14127B470 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::session::v2::client::BenefactorState* bgs::protocol::session::v2::client::BillingState::mutable_benefactor() {
+  set_has_benefactor();
+  if (benefactor_ == NULL) benefactor_ = new ::bgs::protocol::session::v2::client::BenefactorState;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.BillingState.benefactor)
+  return benefactor_;
 }

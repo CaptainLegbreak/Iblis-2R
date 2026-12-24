@@ -1,89 +1,35 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::connection::v1::ConnectRequest::mutable_bind_request, as protoc wrote it in connection_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ConnectRequest_bind_request
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::connection::v1::BindRequest::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417EB9D8[];   // 0x00000001417EB9D8
+IBLIS_CTOR bgs::protocol::connection::v1::BindRequest::BindRequest()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.connection.v1.BindRequest)
+}
 
-// A generated message, 0x78 bytes, every field zeroed by its constructor.
-struct SubMessage_141271BE0
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    unsigned char pad28[0x8];
-    void* n30;
-    void* n38;
-    unsigned int n40;
-    unsigned char pad44[0x4];
-    void* n48;
-    void* n50;
-    unsigned int n58;
-    unsigned char pad5C[0x4];
-    void* n60;
-    void* n68;
-    unsigned int n70;
-    unsigned char pad74[0x4];
+IBLIS_SHDTOR void bgs::protocol::connection::v1::BindRequest::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_141271BE0()
-    {
-        pVtbl = g_00000001417EB9D8;
-        n08 = 0;
-        n18 = 0;
-        n20 = 0;
-        n30 = 0;
-        n38 = 0;
-        n40 = 0;
-        n48 = 0;
-        n50 = 0;
-        n58 = 0;
-        n60 = 0;
-        n68 = 0;
-        n70 = 0;
-        n10 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::connection::v1::BindRequest::~BindRequest() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.connection.v1.BindRequest)
+  SharedDtor();
+}
 
-struct Message_141271BE0
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0xC];
-    SubMessage_141271BE0* pSub;                    // 0x20
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x0000000141271BE0
-SubMessage_141271BE0* sub_0000000141271BE0(Message_141271BE0* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_141271BE0;
-    return pThis->pSub;
+::bgs::protocol::connection::v1::BindRequest* bgs::protocol::connection::v1::ConnectRequest::mutable_bind_request() {
+  set_has_bind_request();
+  if (bind_request_ == NULL) bind_request_ = new ::bgs::protocol::connection::v1::BindRequest;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectRequest.bind_request)
+  return bind_request_;
 }

@@ -1,60 +1,37 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
+// bgs::protocol::SignedFieldRestriction::mutable_limits, as protoc wrote it in field_options.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_SignedFieldRestriction_limits
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "bgs/low/pb/client/global_extensions/range.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::SignedIntRange::SharedCtor() {
+  _cached_size_ = 0;
+  min_ = GOOGLE_LONGLONG(0);
+  max_ = GOOGLE_LONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417F6378[];   // 0x00000001417F6378
+IBLIS_CTOR bgs::protocol::SignedIntRange::SignedIntRange()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.SignedIntRange)
+}
 
-struct Value_14128DF60
-{
-    void** pVtable;     // 0x00
-    void* p08;          // 0x08
-    void* p10;          // 0x10
-    void* p18;          // 0x18
-    void* p20;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::SignedIntRange::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    Value_14128DF60() : pVtable((void**)g_00000001417F6378), p08(0), p10(0), p18(0), p20(0) {}
-};
+IBLIS_DTOR bgs::protocol::SignedIntRange::~SignedIntRange() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.SignedIntRange)
+  SharedDtor();
+}
 
-struct Owner_14128DF60
-{
-    char pad0[0x10];
-    unsigned aHasBits[1];       // 0x10
-    int nCachedSize;            // 0x14
-    Value_14128DF60* pValue;    // 0x18
-};
-
-// Marks the field present and creates its value on first use.
 // 0x000000014128DF60
-Value_14128DF60* sub_000000014128DF60(Owner_14128DF60* pThis)
-{
-    pThis->aHasBits[0] |= 0x1;
-    if (!pThis->pValue)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(Value_14128DF60), 0x10);
-        pThis->pValue = pMemory ? new (pMemory) Value_14128DF60() : 0;
-    }
-    return pThis->pValue;
+::bgs::protocol::SignedIntRange* bgs::protocol::SignedFieldRestriction::mutable_limits() {
+  set_has_limits();
+  if (limits_ == NULL) limits_ = new ::bgs::protocol::SignedIntRange;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.SignedFieldRestriction.limits)
+  return limits_;
 }

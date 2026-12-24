@@ -1,68 +1,52 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern char g_00000001417EFEE0[];   // 0x00000001417EFEE0
+// bgs::protocol::channel::v1::ChannelInfo::mutable_description, as protoc wrote it in channel_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_ChannelInfo_description
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChannelDescription* ChannelDescription_default_instance_;   // 0x0000000141E10438
+}  // namespace v1
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v1::ChannelDescription::SharedCtor() {
+  _cached_size_ = 0;
+  channel_id_ = NULL;
+  current_members_ = 0u;
+  state_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Child_141296E00
-{
-    const void* pVtbl;          // 0x00
-    void* p08;                  // 0x08
-    void* p10;                  // 0x10
-    void* p18;                  // 0x18
-    void* p20;                  // 0x20
-    int n28;                    // 0x28
-    char pad2C[0x4];
+IBLIS_CTOR bgs::protocol::channel::v1::ChannelDescription::ChannelDescription()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v1.ChannelDescription)
+}
 
-    Child_141296E00()
-    {
-        pVtbl = g_00000001417EFEE0;
-        p08 = nullptr;
-        p10 = nullptr;
-        p18 = nullptr;
-        n28 = 0;
-        p20 = nullptr;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::channel::v1::ChannelDescription::SharedDtor() {
+  if (this != ChannelDescription_default_instance_) {
+    delete channel_id_;
+    delete state_;
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+IBLIS_DTOR bgs::protocol::channel::v1::ChannelDescription::~ChannelDescription() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v1.ChannelDescription)
+  SharedDtor();
+}
 
-struct Message_141296E00
-{
-    char unk0x00[0x10];
-    unsigned int nHasBits;                  // 0x10
-    char unk0x14[0x18 - 0x14];
-    Child_141296E00* pChild;                // 0x18
-};
-
-// Marks the child field present and creates it on first use.
 // 0x0000000141296E00
-Child_141296E00* sub_0000000141296E00(Message_141296E00* pMessage)
-{
-    pMessage->nHasBits |= 1;
-    if (!pMessage->pChild)
-        pMessage->pChild = new (GetAllocator()->Allocate(sizeof(Child_141296E00), 0x10)) Child_141296E00;
-    return pMessage->pChild;
+::bgs::protocol::channel::v1::ChannelDescription* bgs::protocol::channel::v1::ChannelInfo::mutable_description() {
+  set_has_description();
+  if (description_ == NULL) description_ = new ::bgs::protocol::channel::v1::ChannelDescription;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.ChannelInfo.description)
+  return description_;
 }

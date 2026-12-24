@@ -1,58 +1,30 @@
-// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::account::v1::GameSessionLocation>, from google/protobuf/wire_format_lite_inl.h
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_141190260 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline bool has_field_28() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint32 field_28() const { return field_28_; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline const ::google::protobuf::string& field_20() const { return *field_20_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-    ::google::protobuf::string* field_20_;   // 0x20
-    ::google::protobuf::uint32 field_28_;   // 0x28
-};
-
-__forceinline int Message_141190260::ByteSize() const {
+__forceinline int bgs::protocol::account::v1::GameSessionLocation::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional string
-    if (has_field_18()) {
+    // optional string ip_address = 1;
+    if (has_ip_address()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_18());
+          this->ip_address());
     }
 
-    // optional uint32
-    if (has_field_28()) {
+    // optional uint32 country = 2;
+    if (has_country()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_28());
+          this->country());
     }
 
-    // optional string
-    if (has_field_20()) {
+    // optional string city = 3;
+    if (has_city()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_20());
+          this->city());
     }
 
   }
@@ -71,11 +43,11 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x0000000141190260
-int WireFormatLite::MessageSizeNoVirtual<Message_141190260>(const Message_141190260& value)
-{
-  return LengthDelimitedSize(value.Message_141190260::ByteSize());
+template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameSessionLocation>(
+    const ::bgs::protocol::account::v1::GameSessionLocation& value) {
+  return LengthDelimitedSize(
+      value.::bgs::protocol::account::v1::GameSessionLocation::ByteSize());
 }
 
 }  // namespace internal

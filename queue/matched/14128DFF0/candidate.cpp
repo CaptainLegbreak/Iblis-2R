@@ -1,73 +1,37 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::FloatFieldRestriction::mutable_limits, as protoc wrote it in field_options.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_FloatFieldRestriction_limits
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "bgs/low/pb/client/global_extensions/range.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::FloatRange::SharedCtor() {
+  _cached_size_ = 0;
+  min_ = 0;
+  max_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417CB230[];   // 0x00000001417CB230
+IBLIS_CTOR bgs::protocol::FloatRange::FloatRange()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.FloatRange)
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_SHDTOR void bgs::protocol::FloatRange::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-extern const char g_00000001417F62E0[];   // 0x00000001417F62E0
+IBLIS_DTOR bgs::protocol::FloatRange::~FloatRange() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.FloatRange)
+  SharedDtor();
+}
 
-struct SubMessage_14128DFF0
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned char aHasBits[4];              // 0x10
-    unsigned int nCachedSize;               // 0x14
-    unsigned int nValue;                    // 0x18
-    unsigned char aValue1C[4];              // 0x1C
-
-    SubMessage_14128DFF0()
-        : pVtbl(g_00000001417F62E0), pMetadata(0)
-    {
-        nCachedSize = 0;
-        nValue = 0;
-        aValue1C[0] = 0;
-        aValue1C[1] = 0;
-        aValue1C[2] = 0;
-        aValue1C[3] = 0;
-        aHasBits[0] = 0;
-        aHasBits[1] = 0;
-        aHasBits[2] = 0;
-        aHasBits[3] = 0;
-    }
-};
-
-struct Message_14128DFF0
-{
-    void* pVtbl;                            // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x18 - 0x14];
-    SubMessage_14128DFF0* pSub;             // 0x18
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x000000014128DFF0
-SubMessage_14128DFF0* sub_000000014128DFF0(Message_14128DFF0* pThis)
-{
-    pThis->nHasBits |= 1;
-    if (pThis->pSub == 0)
-        pThis->pSub = new (GetAllocator()->Allocate(0x20, 0x10)) SubMessage_14128DFF0;
-    return pThis->pSub;
+::bgs::protocol::FloatRange* bgs::protocol::FloatFieldRestriction::mutable_limits() {
+  set_has_limits();
+  if (limits_ == NULL) limits_ = new ::bgs::protocol::FloatRange;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.FloatFieldRestriction.limits)
+  return limits_;
 }

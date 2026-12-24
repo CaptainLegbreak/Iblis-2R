@@ -1,51 +1,50 @@
-#include "D2R/Allocator.h"
+// bgs::protocol::channel::ChannelRole::mutable_privilege, as protoc wrote it in channel_role_set.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ChannelRole_privilege
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "bgs/low/pb/client/channel_role_set.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417E2A40[];   // 0x00000001417E2A40
+IBLIS_SHCTOR void bgs::protocol::channel::ChannelPrivilegeSet::SharedCtor() {
+  _cached_size_ = 0;
+  can_invite_ = false;
+  can_invite_with_reservation_ = false;
+  can_revoke_other_invitation_ = false;
+  can_revoke_own_invitation_ = false;
+  can_kick_ = false;
+  can_dissolve_ = false;
+  can_set_privacy_ = false;
+  can_send_message_ = false;
+  can_receive_message_ = false;
+  can_set_attribute_ = false;
+  can_set_other_member_attribute_ = false;
+  can_set_own_member_attribute_ = false;
+  can_enter_game_ = false;
+  can_suggest_ = false;
+  can_approve_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct SubMessage_141236150
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    unsigned char aHasBits[8];              // 0x10  the has-bits, then the cached size
-    unsigned long long n18;                 // 0x18
-    unsigned char a20[4];   // 0x20
-    bool b24;                               // 0x24
-    bool b25;                               // 0x25
-    bool b26;                               // 0x26
+IBLIS_CTOR bgs::protocol::channel::ChannelPrivilegeSet::ChannelPrivilegeSet()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.ChannelPrivilegeSet)
+}
 
-    // non-original: a field cleared byte by byte, which makes the compiler store every zero as an immediate, as the original does.
-    SubMessage_141236150()
-    {
-        pVtbl = g_00000001417E2A40;
-        pUnknownFields = nullptr;
-        for (int i = 0; i < 8; ++i)
-            aHasBits[i] = 0;
-        n18 = 0;
-        for (int i = 0; i < 4; ++i)
-            a20[i] = 0;
-        b24 = false;
-        b25 = false;
-        b26 = false;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::channel::ChannelPrivilegeSet::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_141236150
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0xC];
-    SubMessage_141236150* pSubMessage;     // 0x20
-};
+IBLIS_DTOR bgs::protocol::channel::ChannelPrivilegeSet::~ChannelPrivilegeSet() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.ChannelPrivilegeSet)
+  SharedDtor();
+}
 
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
 // 0x0000000141236150
-SubMessage_141236150* sub_0000000141236150(Message_141236150* pThis)
-{
-    pThis->dwHasBits |= 4;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(SubMessage_141236150), 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141236150() : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::channel::ChannelPrivilegeSet* bgs::protocol::channel::ChannelRole::mutable_privilege() {
+  set_has_privilege();
+  if (privilege_ == NULL) privilege_ = new ::bgs::protocol::channel::ChannelPrivilegeSet;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.ChannelRole.privilege)
+  return privilege_;
 }

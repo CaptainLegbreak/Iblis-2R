@@ -1,0 +1,120 @@
+// Writes a length-delimited sub-message with one float field, its serializer inlined.
+struct Node_140717ED0
+{
+    void* p0;
+    void* p8;
+};
+
+struct Metadata_140717ED0
+{
+    Node_140717ED0* pNode;
+    bool HasFields() const
+    {
+        return pNode && pNode->p8;
+    }
+
+    unsigned char* Get(unsigned char* pTarget) const;   // 0x0000000140A6CCA0
+};
+
+// The varint fallback (middleware), defined here as LTCG saw it: callers keep values in r8-r10 across it.
+static __declspec(noinline) unsigned char* sub_0000000140A6B9B0(unsigned int nValue, unsigned char* pTarget)
+{
+    pTarget[0] = (unsigned char)(nValue | 0x80);
+    if (nValue >= (1 << 7))
+    {
+        pTarget[1] = (unsigned char)((nValue >> 7) | 0x80);
+        if (nValue >= (1 << 14))
+        {
+            pTarget[2] = (unsigned char)((nValue >> 14) | 0x80);
+            if (nValue >= (1 << 21))
+            {
+                pTarget[3] = (unsigned char)((nValue >> 21) | 0x80);
+                if (nValue >= (1 << 28))
+                {
+                    pTarget[4] = (unsigned char)(nValue >> 28);
+                    return pTarget + 5;
+                }
+                pTarget[3] &= 0x7F;
+                return pTarget + 4;
+            }
+            pTarget[2] &= 0x7F;
+            return pTarget + 3;
+        }
+        pTarget[1] &= 0x7F;
+        return pTarget + 2;
+    }
+    pTarget[0] &= 0x7F;
+    return pTarget + 1;
+}
+
+inline unsigned char* WriteVarint32ToArray(unsigned int nValue, unsigned char* pTarget)
+{
+    if (nValue < 0x80)
+    {
+        *pTarget = (unsigned char)nValue;
+        return pTarget + 1;
+    }
+    return sub_0000000140A6B9B0(nValue, pTarget);
+}
+
+inline unsigned char* WriteTagToArray(unsigned int nTag, unsigned char* pTarget)
+{
+    if (nTag < (1 << 7))
+    {
+        pTarget[0] = static_cast<unsigned char>(nTag);
+        return pTarget + 1;
+    }
+    else if (nTag < (1 << 14))
+    {
+        pTarget[0] = static_cast<unsigned char>(nTag | 0x80);
+        pTarget[1] = static_cast<unsigned char>(nTag >> 7);
+        return pTarget + 2;
+    }
+    return sub_0000000140A6B9B0(nTag, pTarget);
+}
+
+inline unsigned char* WriteLittleEndian32ToArray(unsigned int nValue, unsigned char* pTarget)
+{
+    pTarget[0] = static_cast<unsigned char>(nValue);
+    pTarget[1] = static_cast<unsigned char>(nValue >> 8);
+    pTarget[2] = static_cast<unsigned char>(nValue >> 16);
+    pTarget[3] = static_cast<unsigned char>(nValue >> 24);
+    return pTarget + sizeof(nValue);
+}
+
+inline unsigned int EncodeFloat(float fValue)
+{
+    union { float fValue; unsigned int nValue; } tUnion;
+    tUnion.fValue = fValue;
+    return tUnion.nValue;
+}
+
+inline unsigned char* WriteFloatToArray(int nField, float fValue, unsigned char* pTarget)
+{
+    *pTarget++ = static_cast<unsigned char>((nField << 3) | 5);
+    return WriteLittleEndian32ToArray(EncodeFloat(fValue), pTarget);
+}
+
+struct Message_140717ED0
+{
+    void* pVtbl;                        // 0x00
+    Metadata_140717ED0 tMetadata;       // 0x08
+    union { unsigned char nFirstByte; unsigned int nHasBits; }; // 0x10
+    int nCachedSize;                    // 0x14
+    float fValue;                       // 0x18
+
+    unsigned char* Serialize(unsigned char* pTarget) const
+    {
+        if (nFirstByte & 1)
+            pTarget = WriteFloatToArray(1, fValue, pTarget);
+        if (tMetadata.HasFields())
+            pTarget = tMetadata.Get(pTarget);
+        return pTarget;
+    }
+};
+
+// 0x0000000140717ED0
+unsigned char* sub_0000000140717ED0(int nField, const Message_140717ED0& tMessage, unsigned char* pTarget)
+{
+    return tMessage.Serialize(WriteVarint32ToArray(tMessage.nCachedSize, WriteTagToArray(static_cast<unsigned int>((nField << 3) | 2), pTarget)));
+}

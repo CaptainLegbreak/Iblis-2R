@@ -1,79 +1,50 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::channel::v1::Member::mutable_state, as protoc wrote it in channel_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#define IBLIS_KEPT_Member_state
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace channel {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static MemberState* MemberState_default_instance_;   // 0x0000000141E10430
+}  // namespace v1
+}  // namespace channel
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::channel::v1::MemberState::SharedCtor() {
+  _cached_size_ = 0;
+  privileges_ = GOOGLE_ULONGLONG(0);
+  info_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern void* g_00000001417F0010[];   // 0x00000001417F0010
+IBLIS_CTOR bgs::protocol::channel::v1::MemberState::MemberState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.channel.v1.MemberState)
+}
 
-// A generated message, 0x58 bytes, every field zeroed by its constructor.
-struct SubMessage_141296FD0
-{
-    const void* pVtbl;   // 0x00
-    void* n08;
-    void* n10;
-    void* n18;
-    void* n20;
-    unsigned int n28;
-    unsigned char pad2C[0x4];
-    void* n30;
-    void* n38;
-    unsigned char pad40[0x8];
-    void* n48;
-    void* n50;
+IBLIS_SHDTOR void bgs::protocol::channel::v1::MemberState::SharedDtor() {
+  if (this != MemberState_default_instance_) {
+    delete info_;
+  }
+}
 
-    SubMessage_141296FD0()
-    {
-        pVtbl = (const char*)g_00000001417F0010;
-        n08 = 0;
-        n18 = 0;
-        n20 = 0;
-        n28 = 0;
-        n30 = 0;
-        n38 = 0;
-        n10 = 0;
-        n48 = 0;
-        n50 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::channel::v1::MemberState::~MemberState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.channel.v1.MemberState)
+  SharedDtor();
+}
 
-struct Message_141296FD0
-{
-    void* pVtbl;                            // 0x00
-    unsigned char pad08[0x8];
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0xC];
-    SubMessage_141296FD0* pSub;                    // 0x20
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x0000000141296FD0
-SubMessage_141296FD0* sub_0000000141296FD0(Message_141296FD0* pThis)
-{
-    pThis->nHasBits |= 0x2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_141296FD0;
-    return pThis->pSub;
+::bgs::protocol::channel::v1::MemberState* bgs::protocol::channel::v1::Member::mutable_state() {
+  set_has_state();
+  if (state_ == NULL) state_ = new ::bgs::protocol::channel::v1::MemberState;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.channel.v1.Member.state)
+  return state_;
 }

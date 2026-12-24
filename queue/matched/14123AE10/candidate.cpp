@@ -1,42 +1,36 @@
-#include "D2R/Allocator.h"
+// bgs::protocol::friends::v2::client::GetFriendsRequest::mutable_options, as protoc wrote it in friends_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_GetFriendsRequest_options
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern const char g_00000001417D4E60[];   // 0x00000001417D4E60
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::GetFriendsOptions::SharedCtor() {
+  _cached_size_ = 0;
+  fetch_names_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-struct SubMessage_14123AE10
-{
-    const void* pVtbl;                      // 0x00
-    void* pUnknownFields;                   // 0x08
-    unsigned char aHasBits[8];              // 0x10  the has-bits, then the cached size
-    bool b18;                               // 0x18
+IBLIS_CTOR bgs::protocol::friends::v2::client::GetFriendsOptions::GetFriendsOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.GetFriendsOptions)
+}
 
-    // non-original: a field cleared byte by byte, which makes the compiler store every zero as an immediate, as the original does.
-    SubMessage_14123AE10()
-    {
-        pVtbl = g_00000001417D4E60;
-        pUnknownFields = nullptr;
-        for (int i = 0; i < 8; ++i)
-            aHasBits[i] = 0;
-        b18 = false;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::GetFriendsOptions::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_14123AE10
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x4];
-    SubMessage_14123AE10* pSubMessage;     // 0x18
-};
+IBLIS_DTOR bgs::protocol::friends::v2::client::GetFriendsOptions::~GetFriendsOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.GetFriendsOptions)
+  SharedDtor();
+}
 
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
 // 0x000000014123AE10
-SubMessage_14123AE10* sub_000000014123AE10(Message_14123AE10* pThis)
-{
-    pThis->dwHasBits |= 1;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Allocate(sizeof(SubMessage_14123AE10), 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14123AE10() : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::friends::v2::client::GetFriendsOptions* bgs::protocol::friends::v2::client::GetFriendsRequest::mutable_options() {
+  set_has_options();
+  if (options_ == NULL) options_ = new ::bgs::protocol::friends::v2::client::GetFriendsOptions;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.friends.v2.client.GetFriendsRequest.options)
+  return options_;
 }

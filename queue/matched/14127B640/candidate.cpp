@@ -1,76 +1,37 @@
-// Sets flag 8 and returns the lazily made helper object, creating it (0x28 bytes, 16-aligned, from the default
-// allocator) on first use; a failed allocation leaves the pointer null.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::session::v2::client::SessionState::mutable_constraint, as protoc wrote it in session_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_SessionState_constraint
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator_000000014127B640()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::session::v2::client::SessionConstraint::SharedCtor() {
+  _cached_size_ = 0;
+  parental_controls_active_ = false;
+  next_pc_kick_time_ms_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern char g_00000001417ECAC8[];   // 0x00000001417ECAC8
-
-struct Helper_000000014127B640
-{
-    const void* pVtbl;                      // 0x00
-    unsigned long long n08;                 // 0x08
-    unsigned long long n10;                 // 0x10
-    unsigned long long n18;                 // 0x18
-    unsigned char n20;                      // 0x20
-    char pad21[0x7];
-
-    Helper_000000014127B640()
-    {
-        pVtbl = g_00000001417ECAC8;
-        n08 = 0;
-        n10 = 0;
-        n20 = 0;
-        n18 = 0;
-    }
-};
-
-typedef unsigned long long size_t;
-inline void* __cdecl operator new(size_t nSize, void* pWhere) noexcept
-{
-    (void)nSize;
-    return pWhere;
+IBLIS_CTOR bgs::protocol::session::v2::client::SessionConstraint::SessionConstraint()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v2.client.SessionConstraint)
 }
 
-struct Owner_000000014127B640
-{
-    char a00[0x10];
-    unsigned int nFlags;                    // 0x10
-    char a14[0x1C];
-    Helper_000000014127B640* pHelper;       // 0x30
-};
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::SessionConstraint::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::session::v2::client::SessionConstraint::~SessionConstraint() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.SessionConstraint)
+  SharedDtor();
+}
 
 // 0x000000014127B640
-Helper_000000014127B640* sub_000000014127B640(Owner_000000014127B640* pThis)
-{
-    pThis->nFlags |= 8;
-    if (!pThis->pHelper)
-    {
-        void* pMemory = GetAllocator_000000014127B640()->Alloc(0x28, 0x10);
-        Helper_000000014127B640* p = pMemory ? new (pMemory) Helper_000000014127B640() : 0;
-        pThis->pHelper = p;
-    }
-    return pThis->pHelper;
+::bgs::protocol::session::v2::client::SessionConstraint* bgs::protocol::session::v2::client::SessionState::mutable_constraint() {
+  set_has_constraint();
+  if (constraint_ == NULL) constraint_ = new ::bgs::protocol::session::v2::client::SessionConstraint;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.session.v2.client.SessionState.constraint)
+  return constraint_;
 }

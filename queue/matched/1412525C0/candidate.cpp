@@ -1,69 +1,28 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::notification::v1::Notification::mutable_forwarding_identity, as protoc wrote it in notification_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_Notification_forwarding_identity
+#include "bgs/low/pb/client/notification_types.pb.h"
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::account::v1::Identity::SharedCtor() {
+  _cached_size_ = 0;
+  account_ = NULL;
+  game_account_ = NULL;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern void* g_00000001417CAB10[];   // 0x00000001417CAB10
-
-struct SubMessage_1412525C0
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    void* pB;             // 0x20
-
-    SubMessage_1412525C0()
-    {
-        pVtbl = g_00000001417CAB10;
-        pMetadata = nullptr;
-        dwHasBits = 0;
-        nCachedSize = 0;
-        pA = nullptr;
-        pB = nullptr;
-    }
-};
-
-struct Message_1412525C0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x68 - 0x14];
-    SubMessage_1412525C0* pSubMessage;      // 0x68
-};
+IBLIS_CTOR bgs::protocol::account::v1::Identity::Identity()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.account.v1.Identity)
+}
 
 // 0x00000001412525C0
-SubMessage_1412525C0* sub_00000001412525C0(Message_1412525C0* pThis)
-{
-    pThis->dwHasBits |= 0x100;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_1412525C0 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::account::v1::Identity* bgs::protocol::notification::v1::Notification::mutable_forwarding_identity() {
+  set_has_forwarding_identity();
+  if (forwarding_identity_ == NULL) forwarding_identity_ = new ::bgs::protocol::account::v1::Identity;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v1.Notification.forwarding_identity)
+  return forwarding_identity_;
 }

@@ -1,63 +1,45 @@
-// WireFormatLite::WriteMessageNoVirtualToArray for a protobuf 2.6 generated message, out of line, with its serializer inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
-
-class Message_141295F70 : public ::google::protobuf::Message
-{
-};
+// WireFormatLite::WriteMessageNoVirtualToArray<bgs::protocol::StringFieldRestriction>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_141295F70>(int field_number, const Message_141295F70& value, uint8* target);   // 0x0000000141295EE0
+uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::UnsignedIntRange>(int field_number_arg, const ::bgs::protocol::UnsignedIntRange& value, uint8* target);   // 0x0000000141295EE0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_141295680 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline const Message_141295F70& field_18() const { return field_18_ != NULL ? *field_18_ : *default_instance_->field_18_; }
-    inline int field_20_size() const { return field_20_.size(); }
-    inline const ::google::protobuf::string& field_20(int index) const { return field_20_.Get(index); }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    static Message_141295680* default_instance_;   // 0x0000000141E103B0
-    __forceinline ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_141295F70* field_18_;   // 0x18
-    ::google::protobuf::RepeatedPtrField< ::google::protobuf::string > field_20_;   // 0x20
-};
-
-__forceinline ::google::protobuf::uint8* Message_141295680::SerializeWithCachedSizesToArray(
+__forceinline ::google::protobuf::uint8* bgs::protocol::StringFieldRestriction::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional .Message_141295F70 field_18 = 1;
-  if (has_field_18()) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.StringFieldRestriction)
+  // optional .bgs.protocol.UnsignedIntRange size = 1;
+  if (has_size()) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->size(), target);
   }
 
-  // repeated string field_20 = 2;
-  for (int i = 0; i < this->field_20_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(2, this->field_20(i), target);
+  // repeated string exclude = 2;
+  for (int i = 0; i < this->exclude_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteStringToArray(2, this->exclude(i), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.StringFieldRestriction)
   return target;
 }
 
@@ -65,13 +47,15 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x0000000141295680
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_141295680>(int field_number, const Message_141295680& value, uint8* target)
-{
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::StringFieldRestriction>(
+    int field_number, const ::bgs::protocol::StringFieldRestriction& value,
+    uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_141295680::GetCachedSize(), target);
-  return value.Message_141295680::SerializeWithCachedSizesToArray(target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::bgs::protocol::StringFieldRestriction::GetCachedSize(), target);
+  return value.::bgs::protocol::StringFieldRestriction
+      ::SerializeWithCachedSizesToArray(target);
 }
 
 }  // namespace internal

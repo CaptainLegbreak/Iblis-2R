@@ -1,90 +1,42 @@
-// WireFormatLite::WriteMessageNoVirtualToArray for a protobuf 2.6 generated message, out of line, with its serializer inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
+// WireFormatLite::WriteMessageNoVirtualToArray<Blizzard::Telemetry::Fenway::Client::InventoryState>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "common_inventory_state.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "common_inventory_state.ltcg.h"
 
-class Message_140725350 : public ::google::protobuf::Message
-{
-public:
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;   // 0x000000014075BEE0
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-};
-
-namespace google {
-namespace protobuf {
-namespace internal {
-template <>
-__forceinline uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_140725350>(int field_number, const Message_140725350& value, uint8* target) {
-  target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_140725350::GetCachedSize(), target);
-  return value.Message_140725350::SerializeWithCachedSizesToArray(target);
-}
-}  // namespace internal
-}  // namespace protobuf
-}  // namespace google
-
-class Message_140724F20 : public ::google::protobuf::Message
-{
-public:
-    inline int field_18_size() const { return field_18_.size(); }
-    inline const Message_140725350& field_18(int index) const { return field_18_.Get(index); }
-    inline bool has_field_30() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline ::google::protobuf::uint64 field_30() const { return field_30_; }
-    inline bool has_field_38() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint64 field_38() const { return field_38_; }
-    inline bool has_field_40() const { return (_has_bits_[0] & 0x00000008u) != 0; }
-    inline ::google::protobuf::uint32 field_40() const { return field_40_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::RepeatedPtrField< Message_140725350 > field_18_;   // 0x18
-    ::google::protobuf::uint64 field_30_;   // 0x30
-    ::google::protobuf::uint64 field_38_;   // 0x38
-    ::google::protobuf::uint32 field_40_;   // 0x40
-};
-
-__forceinline ::google::protobuf::uint8* Message_140724F20::SerializeWithCachedSizesToArray(
+__forceinline ::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::InventoryState::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // repeated .Message_140725350 field_18 = 1;
-  for (int i = 0; i < this->field_18_size(); i++) {
-    target = ::google::protobuf::internal::WireFormatLite::WriteMessageNoVirtualToArray(
-        1, this->field_18(i), target);
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.InventoryState)
+  // repeated .Blizzard.Telemetry.Fenway.Client.Item items = 1;
+  for (int i = 0; i < this->items_size(); i++) {
+    target = ::google::protobuf::internal::WireFormatLite::
+      WriteMessageNoVirtualToArray(
+        1, this->items(i), target);
   }
 
-  // optional uint64 field_30 = 2;
-  if (has_field_30()) {
-    target = ::google::protobuf::internal::Inline_WriteUInt64ToArray(2, this->field_30(), target);
+  // optional uint64 gold_carried = 2;
+  if (has_gold_carried()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(2, this->gold_carried(), target);
   }
 
-  // optional uint64 field_38 = 3;
-  if (has_field_38()) {
-    target = ::google::protobuf::internal::Inline_WriteUInt64ToArray(3, this->field_38(), target);
+  // optional uint64 gold_bank = 3;
+  if (has_gold_bank()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(3, this->gold_bank(), target);
   }
 
-  // optional uint32 field_40 = 4;
-  if (has_field_40()) {
-    target = ::google::protobuf::internal::Inline_WriteUInt32ToArray(4, this->field_40(), target);
+  // optional uint32 charm_count = 4;
+  if (has_charm_count()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt32ToArray(4, this->charm_count(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.InventoryState)
   return target;
 }
 
@@ -92,13 +44,15 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x0000000140724F20
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_140724F20>(int field_number, const Message_140724F20& value, uint8* target)
-{
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::Blizzard::Telemetry::Fenway::Client::InventoryState>(
+    int field_number, const ::Blizzard::Telemetry::Fenway::Client::InventoryState& value,
+    uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_140724F20::GetCachedSize(), target);
-  return value.Message_140724F20::SerializeWithCachedSizesToArray(target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::Blizzard::Telemetry::Fenway::Client::InventoryState::GetCachedSize(), target);
+  return value.::Blizzard::Telemetry::Fenway::Client::InventoryState
+      ::SerializeWithCachedSizesToArray(target);
 }
 
 }  // namespace internal

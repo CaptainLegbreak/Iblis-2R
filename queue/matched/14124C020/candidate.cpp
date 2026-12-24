@@ -1,61 +1,36 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::notification::v2::client::Notification::mutable_sender, as protoc wrote it in notification_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_Notification_sender
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::notification::v2::client::UserDescription::SharedCtor() {
+  _cached_size_ = 0;
+  account_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417E5738[];   // 0x00000001417E5738
+IBLIS_CTOR bgs::protocol::notification::v2::client::UserDescription::UserDescription()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.notification.v2.client.UserDescription)
+}
 
-struct SubMessage_14120B5B0
-{
-    const void* pVtbl;   // 0x00
-    void* p08;
-    void* p10;
-    void* p18;
+IBLIS_SHDTOR void bgs::protocol::notification::v2::client::UserDescription::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_14120B5B0()
-        : pVtbl(g_00000001417E5738), p08(0), p10(0), p18(0)
-    {
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::notification::v2::client::UserDescription::~UserDescription() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v2.client.UserDescription)
+  SharedDtor();
+}
 
-struct Message_14120B5B0
-{
-    void* pVtbl;                            // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    unsigned char pad14[0x20 - 0x14];
-    SubMessage_14120B5B0* pSub;             // 0x20
-};
-
-// Generated mutable_ accessor: marks the field present and creates the sub-message on first use.
 // 0x000000014124C020
-SubMessage_14120B5B0* sub_000000014124C020(Message_14120B5B0* pThis)
-{
-    pThis->nHasBits |= 2;
-    if (pThis->pSub == 0)
-        pThis->pSub = new SubMessage_14120B5B0;
-    return pThis->pSub;
+::bgs::protocol::notification::v2::client::UserDescription* bgs::protocol::notification::v2::client::Notification::mutable_sender() {
+  set_has_sender();
+  if (sender_ == NULL) sender_ = new ::bgs::protocol::notification::v2::client::UserDescription;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.Notification.sender)
+  return sender_;
 }

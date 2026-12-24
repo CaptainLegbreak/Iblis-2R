@@ -1,51 +1,26 @@
-// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::account::v1::GameAccountHandle>, from google/protobuf/wire_format_lite_inl.h
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_bit1() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline bool has_field_20() const { return (_has_bits_[0] & 0x00000004u) != 0; }
-    inline ::google::protobuf::uint32 field_20() const { return field_20_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    char aUnknown018[0x20 - 0x18];
-    ::google::protobuf::uint32 field_20_;   // 0x20
-};
-
-__forceinline int Message_14118E1C0::ByteSize() const {
+__forceinline int bgs::protocol::account::v1::GameAccountHandle::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional fixed32
-    if (has_bit0()) {
+    // required fixed32 id = 1;
+    if (has_id()) {
       total_size += 1 + 4;
     }
 
-    // optional fixed32
-    if (has_bit1()) {
+    // required fixed32 program = 2;
+    if (has_program()) {
       total_size += 1 + 4;
     }
 
-    // optional uint32
-    if (has_field_20()) {
+    // required uint32 region = 3;
+    if (has_region()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt32Size(
-          this->field_20());
+          this->region());
     }
 
   }
@@ -64,11 +39,11 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x000000014118E1C0
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value)
-{
-  return LengthDelimitedSize(value.Message_14118E1C0::ByteSize());
+template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(
+    const ::bgs::protocol::account::v1::GameAccountHandle& value) {
+  return LengthDelimitedSize(
+      value.::bgs::protocol::account::v1::GameAccountHandle::ByteSize());
 }
 
 }  // namespace internal

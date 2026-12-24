@@ -1,44 +1,21 @@
-// WireFormatLite::MessageSizeNoVirtual for a protobuf 2.6 generated message, out of line, with its ByteSize inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
+// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::channel::v2::UniqueChannelType>, from google/protobuf/wire_format_lite_inl.h
+#include "bgs/low/pb/client/api/client/v2/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_1411AD2E0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_bit0() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline bool has_field_18() const { return (_has_bits_[0] & 0x00000002u) != 0; }
-    inline const ::google::protobuf::string& field_18() const { return *field_18_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::string* field_18_;   // 0x18
-};
-
-__forceinline int Message_1411AD2E0::ByteSize() const {
+__forceinline int bgs::protocol::channel::v2::UniqueChannelType::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional fixed32
-    if (has_bit0()) {
+    // optional fixed32 program = 2;
+    if (has_program()) {
       total_size += 1 + 4;
     }
 
-    // optional string
-    if (has_field_18()) {
+    // optional string channel_type = 3;
+    if (has_channel_type()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::StringSize(
-          this->field_18());
+          this->channel_type());
     }
 
   }
@@ -57,11 +34,11 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x00000001411AD2E0
-int WireFormatLite::MessageSizeNoVirtual<Message_1411AD2E0>(const Message_1411AD2E0& value)
-{
-  return LengthDelimitedSize(value.Message_1411AD2E0::ByteSize());
+template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::channel::v2::UniqueChannelType>(
+    const ::bgs::protocol::channel::v2::UniqueChannelType& value) {
+  return LengthDelimitedSize(
+      value.::bgs::protocol::channel::v2::UniqueChannelType::ByteSize());
 }
 
 }  // namespace internal

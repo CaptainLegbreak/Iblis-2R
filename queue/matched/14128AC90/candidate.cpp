@@ -1,71 +1,38 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::mutable_state, as protoc wrote it in authentication_listener.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_LogonQueueUpdateNotification_state
+#include "bgs/low/pb/client/api/client/v2/authentication_listener.pb.h"
+#include "bgs/low/pb/client/api/client/v2/authentication_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::authentication::v2::client::LogonQueueState::SharedCtor() {
+  _cached_size_ = 0;
+  position_ = 0u;
+  estimated_queue_exit_time_s_ = GOOGLE_ULONGLONG(0);
+  exit_time_deviation_s_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern char g_00000001417EDBF0[];   // 0x00000001417EDBF0
+IBLIS_CTOR bgs::protocol::authentication::v2::client::LogonQueueState::LogonQueueState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.authentication.v2.client.LogonQueueState)
+}
 
-struct SubMessage_14128AC90
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    void* pB;             // 0x20
-    int nC;               // 0x28
+IBLIS_SHDTOR void bgs::protocol::authentication::v2::client::LogonQueueState::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_14128AC90()
-    {
-        pVtbl = g_00000001417EDBF0;
-        pMetadata = nullptr;
-        dwHasBits = 0;
-        nCachedSize = 0;
-        nC = 0;
-        pA = nullptr;
-        pB = nullptr;
-    }
-};
-
-struct Message_14128AC90
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x18 - 0x14];
-    SubMessage_14128AC90* pSubMessage;      // 0x18
-};
+IBLIS_DTOR bgs::protocol::authentication::v2::client::LogonQueueState::~LogonQueueState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.authentication.v2.client.LogonQueueState)
+  SharedDtor();
+}
 
 // 0x000000014128AC90
-SubMessage_14128AC90* sub_000000014128AC90(Message_14128AC90* pThis)
-{
-    pThis->dwHasBits |= 1;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x30, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_14128AC90 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::authentication::v2::client::LogonQueueState* bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::mutable_state() {
+  set_has_state();
+  if (state_ == NULL) state_ = new ::bgs::protocol::authentication::v2::client::LogonQueueState;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.authentication.v2.client.LogonQueueUpdateNotification.state)
+  return state_;
 }

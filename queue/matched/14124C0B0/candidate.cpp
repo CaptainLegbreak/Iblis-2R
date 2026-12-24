@@ -1,70 +1,36 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_00000001417E5738[];   // 0x00000001417E5738
+// bgs::protocol::notification::v2::client::Notification::mutable_target, as protoc wrote it in notification_types.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_Notification_target
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "bgs/low/pb/client/api/client/v2/notification_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::notification::v2::client::UserDescription::SharedCtor() {
+  _cached_size_ = 0;
+  account_id_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct Object_14124CE40
-{
-    const void* pVtbl;   // 0x00
-    unsigned long long n08;   // 0x08
-    unsigned long long n10;   // 0x10
-    unsigned char n18, n19, n1A, n1B;   // 0x18
-    unsigned int n1C;
+IBLIS_CTOR bgs::protocol::notification::v2::client::UserDescription::UserDescription()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.notification.v2.client.UserDescription)
+}
 
-    Object_14124CE40()
-    {
-        pVtbl = (char*)g_00000001417E5738;
-        n08 = 0;
-        n10 = 0;
-        n18 = 0;
-        n19 = 0;
-        n1A = 0;
-        n1B = 0;
-        n1C = 0;
-    }
-};
+IBLIS_SHDTOR void bgs::protocol::notification::v2::client::UserDescription::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_DTOR bgs::protocol::notification::v2::client::UserDescription::~UserDescription() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.notification.v2.client.UserDescription)
+  SharedDtor();
+}
 
-struct Owner_14124C0B0
-{
-    char aUnknown00[0x10];
-    unsigned int nFlags;            // 0x10
-    char aUnknown14[0x14];
-    Object_14124CE40* pObject;      // 0x28
-
-    Object_14124CE40* GetObject();
-};
-
-// Marks the owner and returns its object, creating it on the default allocator on first use.
 // 0x000000014124C0B0
-Object_14124CE40* Owner_14124C0B0::GetObject()
-{
-    nFlags |= 4;
-    if (!pObject)
-        pObject = new (GetAllocator()->Allocate(0x20, 0x10)) Object_14124CE40;
-    return pObject;
+::bgs::protocol::notification::v2::client::UserDescription* bgs::protocol::notification::v2::client::Notification::mutable_target() {
+  set_has_target();
+  if (target_ == NULL) target_ = new ::bgs::protocol::notification::v2::client::UserDescription;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.notification.v2.client.Notification.target)
+  return target_;
 }

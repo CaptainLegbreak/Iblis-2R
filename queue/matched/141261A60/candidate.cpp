@@ -1,56 +1,45 @@
-struct Unknown_14074CA20
-{
-    void* p0;                               // 0x00
-    void* p8;                               // 0x08 (non-null when there are unknown fields)
-};
-int Size(Unknown_14074CA20** ppUnknown);   // 0x0000000140A6CFB0
+// WireFormatLite::MessageSizeNoVirtual<bgs::protocol::recent_players::v1::client::RecentPlayersState>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v1/recent_players_types.ltcg.h"
 
-struct Item_1412B8610;
-int sub_00000001411DC280(Item_1412B8610* pItem);   // 0x00000001411DC280
+__forceinline int bgs::protocol::recent_players::v1::client::RecentPlayersState::ByteSize() const {
+  int total_size = 0;
 
-struct RepeatedPtr_141261A60
-{
-    void** ppElements;                      // 0x00
-    int nCurrentSize;                       // 0x08
-    int nAllocatedSize;                     // 0x0C
-    int nTotalSize;                         // 0x10
+  // repeated .bgs.protocol.recent_players.v1.client.RecentPlayer player = 1;
+  total_size += 1 * this->player_size();
+  for (int i = 0; i < this->player_size(); i++) {
+    total_size +=
+      ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
+        this->player(i));
+  }
 
-    int size() const { return nCurrentSize; }
-    Item_1412B8610* Get(int nIndex) const { return static_cast<Item_1412B8610*>(ppElements[nIndex]); }
-};
-
-struct Message_141261A60
-{
-    void* pVtbl;                            // 0x00
-    Unknown_14074CA20* pUnknown;            // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    RepeatedPtr_141261A60 tItems;           // 0x18
-};
-
-inline int VarintSize32_141261A60(unsigned int nValue)
-{
-    if (nValue < (1 << 7))
-        return 1;
-    if (nValue < (1 << 14))
-        return 2;
-    if (nValue < (1 << 21))
-        return 3;
-    if (nValue < (1 << 28))
-        return 4;
-    return 5;
+  if (!unknown_fields().empty()) {
+    total_size +=
+      ::google::protobuf::internal::WireFormat::ComputeUnknownFieldsSize(
+        unknown_fields());
+  }
+  GOOGLE_SAFE_CONCURRENT_WRITES_BEGIN();
+  _cached_size_ = total_size;
+  GOOGLE_SAFE_CONCURRENT_WRITES_END();
+  return total_size;
 }
 
-// Computes the serialized size (each repeated sub-message, then unknown fields), caches it at +0x14 and returns
-// it with its own length prefix.
+namespace google {
+namespace protobuf {
+namespace internal {
+
 // 0x0000000141261A60
-int sub_0000000141261A60(Message_141261A60* pThis)
-{
-    int nSize = 1 * pThis->tItems.size();
-    for (int i = 0; i < pThis->tItems.size(); ++i)
-        nSize += sub_00000001411DC280(pThis->tItems.Get(i));
-    if (pThis->pUnknown && pThis->pUnknown->p8)
-        nSize += Size(&pThis->pUnknown);
-    pThis->nCachedSize = nSize;
-    return VarintSize32_141261A60(nSize) + nSize;
+template <> int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::recent_players::v1::client::RecentPlayersState>(
+    const ::bgs::protocol::recent_players::v1::client::RecentPlayersState& value) {
+  return LengthDelimitedSize(
+      value.::bgs::protocol::recent_players::v1::client::RecentPlayersState::ByteSize());
 }
+
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google

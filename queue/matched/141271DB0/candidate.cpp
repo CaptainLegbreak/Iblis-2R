@@ -1,71 +1,35 @@
-// A mutable accessor: sets the field's has-bit and creates the sub-message on first use.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::connection::v1::ConnectResponse::mutable_content_handle_array, as protoc wrote it in connection_service.pb.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ConnectResponse_content_handle_array
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::connection::v1::ConnectionMeteringContentHandles::SharedCtor() {
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-inline void* operator new(unsigned long long, void* p) { return p; }
-extern void* g_00000001417EB6E0[];   // 0x00000001417EB6E0
+IBLIS_CTOR bgs::protocol::connection::v1::ConnectionMeteringContentHandles::ConnectionMeteringContentHandles()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.connection.v1.ConnectionMeteringContentHandles)
+}
 
-struct SubMessage_141271DB0
-{
-    const void* pVtbl;          // 0x00
-    void* pMetadata;            // 0x08
-    unsigned int dwHasBits;     // 0x10
-    int nCachedSize;            // 0x14
-    void* pA;             // 0x18
-    void* pB;             // 0x20
-    int nC;               // 0x28
+IBLIS_SHDTOR void bgs::protocol::connection::v1::ConnectionMeteringContentHandles::SharedDtor() {
+  if (this != default_instance_) {
+  }
+}
 
-    SubMessage_141271DB0()
-    {
-        pVtbl = (const char*)g_00000001417EB6E0;
-        pMetadata = nullptr;
-        pA = nullptr;
-        pB = nullptr;
-        nC = 0;
-        dwHasBits = 0;
-        nCachedSize = 0;
-    }
-};
-
-struct Message_141271DB0
-{
-    char pad00[0x10];
-    unsigned int dwHasBits;                 // 0x10
-    char pad14[0x30 - 0x14];
-    SubMessage_141271DB0* pSubMessage;      // 0x30
-};
+IBLIS_DTOR bgs::protocol::connection::v1::ConnectionMeteringContentHandles::~ConnectionMeteringContentHandles() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.connection.v1.ConnectionMeteringContentHandles)
+  SharedDtor();
+}
 
 // 0x0000000141271DB0
-SubMessage_141271DB0* sub_0000000141271DB0(Message_141271DB0* pThis)
-{
-    pThis->dwHasBits |= 0x10;
-    if (!pThis->pSubMessage)
-    {
-        void* pMemory = GetAllocator()->Alloc(0x30, 0x10);
-        pThis->pSubMessage = pMemory ? new (pMemory) SubMessage_141271DB0 : nullptr;
-    }
-    return pThis->pSubMessage;
+::bgs::protocol::connection::v1::ConnectionMeteringContentHandles* bgs::protocol::connection::v1::ConnectResponse::mutable_content_handle_array() {
+  set_has_content_handle_array();
+  if (content_handle_array_ == NULL) content_handle_array_ = new ::bgs::protocol::connection::v1::ConnectionMeteringContentHandles;
+  // @@protoc_insertion_point(field_mutable:bgs.protocol.connection.v1.ConnectResponse.content_handle_array)
+  return content_handle_array_;
 }

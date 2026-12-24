@@ -1,76 +1,59 @@
-// WireFormatLite::WriteMessageNoVirtualToArray for a protobuf 2.6 generated message, out of line, with its serializer inlined
-// as protoc 2.6.1 writes it (drafted by tools/pbtoarray.py from the tags and writers of the original).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format_lite_array_ltcg.h"
-#include "google/protobuf/wire_format.h"
+// WireFormatLite::WriteMessageNoVirtualToArray<bgs::protocol::v2::Variant>, from google/protobuf/wire_format_lite_inl.h
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_Bool
+#define IBLIS_KEPT_UInt64
+#define IBLIS_KEPT_Double
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/attribute_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/api/client/v2/attribute_types.ltcg.h"
 
-class Message_1411C4B00 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_case1() const { return union_18_case_ == 1; }
-    inline bool case1() const { return union_18_.case1_; }
-    inline bool has_case2() const { return union_18_case_ == 2; }
-    inline ::google::protobuf::uint64 case2() const { return union_18_.case2_; }
-    inline bool has_case3() const { return union_18_case_ == 3; }
-    inline double case3() const { return union_18_.case3_; }
-    inline bool has_case4() const { return union_18_case_ == 4; }
-    inline const ::google::protobuf::string& case4() const { return *union_18_.case4_; }
-    inline bool has_case5() const { return union_18_case_ == 5; }
-    inline const ::google::protobuf::string& case5() const { return *union_18_.case5_; }
-    inline bool has_case6() const { return union_18_case_ == 6; }
-    inline ::google::protobuf::uint64 case6() const { return union_18_.case6_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    __forceinline ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* target) const;
-    inline int GetCachedSize() const { return _cached_size_; }
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    union { bool case1_; ::google::protobuf::uint64 case2_; double case3_; ::google::protobuf::string* case4_; ::google::protobuf::string* case5_; ::google::protobuf::uint64 case6_; } union_18_;   // 0x18
-    ::google::protobuf::uint32 union_18_case_;   // 0x20
-};
-
-__forceinline ::google::protobuf::uint8* Message_1411C4B00::SerializeWithCachedSizesToArray(
+__forceinline ::google::protobuf::uint8* bgs::protocol::v2::Variant::SerializeWithCachedSizesToArray(
     ::google::protobuf::uint8* target) const {
-  // optional bool case1 = 1;
-  if (has_case1()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteBoolToArray(1, this->case1(), target);
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.v2.Variant)
+  // optional bool bool_value = 1;
+  if (has_bool_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteBoolToArray(1, this->bool_value(), target);
   }
 
-  // optional uint64 case2 = 2;
-  if (has_case2()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(2, this->case2(), target);
+  // optional int64 int_value = 2;
+  if (has_int_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteInt64ToArray(2, this->int_value(), target);
   }
 
-  // optional double case3 = 3;
-  if (has_case3()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteDoubleToArray(3, this->case3(), target);
+  // optional double float_value = 3;
+  if (has_float_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteDoubleToArray(3, this->float_value(), target);
   }
 
-  // optional string case4 = 4;
-  if (has_case4()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(4, this->case4(), target);
+  // optional string string_value = 4;
+  if (has_string_value()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        4, this->string_value(), target);
   }
 
-  // optional string case5 = 5;
-  if (has_case5()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteStringToArray(5, this->case5(), target);
+  // optional bytes blob_value = 5;
+  if (has_blob_value()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteBytesToArray(
+        5, this->blob_value(), target);
   }
 
-  // optional uint64 case6 = 6;
-  if (has_case6()) {
-    target = ::google::protobuf::internal::WireFormatLite_WriteUInt64ToArray(6, this->case6(), target);
+  // optional uint64 uint_value = 6;
+  if (has_uint_value()) {
+    target = ::google::protobuf::internal::WireFormatLite::WriteUInt64ToArray(6, this->uint_value(), target);
   }
 
   if (!unknown_fields().empty()) {
     target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
         unknown_fields(), target);
   }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.v2.Variant)
   return target;
 }
 
@@ -78,13 +61,15 @@ namespace google {
 namespace protobuf {
 namespace internal {
 
-template <>
 // 0x00000001411C4B00
-uint8* WireFormatLite::WriteMessageNoVirtualToArray<Message_1411C4B00>(int field_number, const Message_1411C4B00& value, uint8* target)
-{
+template <> uint8* WireFormatLite::WriteMessageNoVirtualToArray< ::bgs::protocol::v2::Variant>(
+    int field_number, const ::bgs::protocol::v2::Variant& value,
+    uint8* target) {
   target = WriteTagToArray(field_number, WIRETYPE_LENGTH_DELIMITED, target);
-  target = io::CodedOutputStream::WriteVarint32ToArray(value.Message_1411C4B00::GetCachedSize(), target);
-  return value.Message_1411C4B00::SerializeWithCachedSizesToArray(target);
+  target = io::CodedOutputStream::WriteVarint32ToArray(
+    value.::bgs::protocol::v2::Variant::GetCachedSize(), target);
+  return value.::bgs::protocol::v2::Variant
+      ::SerializeWithCachedSizesToArray(target);
 }
 
 }  // namespace internal
