@@ -45,7 +45,7 @@ extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 Widget* sub_0000000140620140(UI* pUI, const char* szName);   // 0x0000000140620140
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 
 // 0x0000000140C87F30
 void sub_0000000140C87F30(Panel_140C87F30* pPanel)
@@ -60,7 +60,7 @@ void sub_0000000140C87F30(Panel_140C87F30* pPanel)
         }
     }
     if (g_0000000141DCF25F)
-        sub_00000001405FED20(g_0000000141E076A8->group, reinterpret_cast<IObject_1405FED20*>(pPanel));
+        sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(pPanel));
     Entry_140C87F30** ppEnd = pPanel->ppEntries + pPanel->nEntries;
     for (Entry_140C87F30** ppEntry = pPanel->ppEntries; ppEntry != ppEnd; ++ppEntry)
     {

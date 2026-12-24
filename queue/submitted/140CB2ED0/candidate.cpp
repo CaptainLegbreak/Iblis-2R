@@ -18,8 +18,9 @@ extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
 Item_140CB4170* sub_000000014047D030();   // 0x000000014047D030
 // iblis: differs the function takes no argument; this caller leaves rcx alone
 bool sub_0000000140B889E0(unsigned short nType, int nId, unsigned char nLevel);   // 0x0000000140B889E0
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 void sub_00000001407B3040(Object_1407B3040* pObject, int nInput);   // 0x00000001407B3040
+// iblis: differs the same parameters, under the types this unit uses
 Setting_0000000140093760* sub_0000000140C2A580();   // 0x0000000140C2A580
 Setting_0000000140093760* sub_0000000140C2A6A0();   // 0x0000000140C2A6A0
 Setting_0000000140093760* sub_0000000140C2A7D0();   // 0x0000000140C2A7D0
@@ -104,7 +105,7 @@ void Panel_140CB2ED0::Leave()
     Item_140CB4170* const pItem = sub_000000014047D030();
     if (pToggle1E8 && pItem && sub_0000000140B889E0(pItem->nType, nDifficulty, pItem->nLevel))
         Store_140CB2ED0(sub_0000000140C2AC50(), pToggle1E8);
-    sub_00000001405FED20(g_0000000141E076A8->group, reinterpret_cast<IObject_1405FED20*>(this));
+    sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(this));
     Widget_140CB2ED0** const pEnd = ppChildren + nChildren;
     for (Widget_140CB2ED0** it = ppChildren; it != pEnd; ++it)
     {

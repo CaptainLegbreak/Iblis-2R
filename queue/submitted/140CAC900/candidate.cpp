@@ -15,7 +15,7 @@ struct Entry_140C87F30
     virtual void slot5();
     virtual void slot6();
     virtual void Refresh();                     // 0x38
-    char unk0x08[0x50 - 0x08];
+    char unk0x08[0x50 - 0x8];
     bool bActive;                               // 0x50
 };
 struct Panel_140CAC900
@@ -36,7 +36,7 @@ extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 
 // Stops the panel's two sounds (through the manager's player at +0x545490), hands the panel to the UI group when that
 // flag is on, then refreshes every active entry.
@@ -45,16 +45,16 @@ void sub_0000000140CAC900(Panel_140CAC900* pPanel)
 {
     if (void* pSound = pPanel->pFirstSound)
     {
-        sub_0000000140BA94C0((char*)sub_0000000140B8B7B0() + 0x545490, pSound);
+        sub_0000000140BA94C0((char*)sub_0000000140B8B7B0() + 0x544FC0, pSound);
         pPanel->pFirstSound = nullptr;
     }
     if (void* pSound = pPanel->pSecondSound)
     {
-        sub_0000000140BA94C0((char*)sub_0000000140B8B7B0() + 0x545490, pSound);
+        sub_0000000140BA94C0((char*)sub_0000000140B8B7B0() + 0x544FC0, pSound);
         pPanel->pSecondSound = nullptr;
     }
     if (g_0000000141DCF25F)
-        sub_00000001405FED20(g_0000000141E076A8->group, reinterpret_cast<IObject_1405FED20*>(pPanel));
+        sub_00000001405FED20(reinterpret_cast<IObject_1405FED20*>(pPanel));
     Entry_140C87F30** ppEnd = pPanel->ppEntries + pPanel->nEntries;
     for (Entry_140C87F30** ppEntry = pPanel->ppEntries; ppEntry != ppEnd; ++ppEntry)
     {

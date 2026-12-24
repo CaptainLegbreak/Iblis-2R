@@ -34,13 +34,13 @@ struct Owner_140C8F5B0
     char pad0[0x58];
     Child_140C8F130** ppChildren;           // 0x58
     unsigned long long nChildren;           // 0x60
-    char pad68[0x1A0 - 0x68];
-    bool bModalOpen;                        // 0x1A0
+    char pad68[0x198 - 0x68];
+    bool bModalOpen;                        // 0x198
 };
 void sub_0000000140C8F5B0(Owner_140C8F5B0* pThis, void* pArg);   // 0x0000000140C8F5B0
 struct Owner_1405FED20;
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pScreen, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 
 __forceinline bool IsUIEnabled_140C8F130()
 {
@@ -62,7 +62,7 @@ void sub_0000000140C8F130(Owner_140C8F5B0* pPanel)
         if (pModal)
             pModal->SetVisible(false);
     }
-    sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pPanel);
+    sub_00000001405FED20((IObject_1405FED20*)pPanel);
     Child_140C8F130** ppEnd = pPanel->ppChildren + pPanel->nChildren;
     for (Child_140C8F130** pp = pPanel->ppChildren; pp != ppEnd; ++pp)
     {

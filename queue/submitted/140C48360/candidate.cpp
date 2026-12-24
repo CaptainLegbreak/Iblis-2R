@@ -15,19 +15,18 @@ struct Object_140C48360
     const void* pVtbl;                      // 0x000
     char unk0x008[0x168 - 0x8];
     void* p168;                             // 0x168
-    void* p170;                             // 0x170
-    void* p178;                             // 0x178
-    void* p180;                             // 0x180
-    void* p188;                             // 0x188
-    void* p190;                             // 0x190
-    void* p198;                             // 0x198
-    bool b1A0;                              // 0x1A0
-    bool b1A1;                              // 0x1A1
+    void* p178;                             // 0x170
+    void* p180;                             // 0x178
+    void* p188;                             // 0x180
+    void* p190;                             // 0x188
+    void* p198;                             // 0x190
+    bool b1A0;                              // 0x198
+    bool b1A1;                              // 0x199
     char unk0x1A2[6];
-    void* p1A8;                             // 0x1A8
-    void* p1B0;                             // 0x1B0
-    void* p1B8;                             // 0x1B8
-    void* p1C0;                             // 0x1C0
+    void* p1A8;                             // 0x1A0
+    void* p1B0;                             // 0x1A8
+    void* p1B8;                             // 0x1B0
+    void* p1C0;                             // 0x1B8
 };
 #pragma pack(pop)
 
@@ -38,7 +37,6 @@ inline Object_140C48360* Construct_140C48360(Object_140C48360* pThis, void* pFir
     pThis->b1A1 = true;
     pThis->p168 = 0;
     pThis->pVtbl = g_00000001416A8B58;
-    pThis->p170 = 0;
     pThis->p178 = 0;
     pThis->p180 = 0;
     pThis->p188 = 0;
@@ -56,6 +54,6 @@ inline Object_140C48360* Construct_140C48360(Object_140C48360* pThis, void* pFir
 // 0x0000000140C48360
 Object_140C48360* sub_0000000140C48360(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140C48360*>((char*)&g_0000000141998D18)->Alloc(0x1C8, 4);
+    void* pMemory = reinterpret_cast<Allocator_140C48360*>((char*)&g_0000000141998D18)->Alloc(0x1C0, 4);
     return pMemory ? Construct_140C48360((Object_140C48360*)pMemory, pFirst, pSecond) : 0;
 }

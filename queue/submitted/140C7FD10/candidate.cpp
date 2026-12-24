@@ -11,7 +11,7 @@ Panel_14060E770* sub_000000014060E770(Panel_14060E770* pThis, void* szName, void
 struct Object_140C7FD10
 {
     const void* pVtbl;
-    char aPad[0x830 - 0x08];
+    char aPad[0x830 - 0x8];
     void* p830; void* p838; void* p840; void* p848; void* p850; void* p858; void* p860; void* p868;
     char aPad870[0x08];
     void* p878;
@@ -28,12 +28,11 @@ inline Object_140C7FD10* Construct_140C7FD10(Object_140C7FD10* pThis, void* pFir
     pThis->p858 = 0;
     pThis->p860 = 0;
     pThis->p868 = 0;
-    pThis->p878 = 0;
     return pThis;
 }
 // 0x0000000140C7FD10
 Object_140C7FD10* sub_0000000140C7FD10(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<IAllocator_140605050*>((char*)&g_0000000141998D18)->Alloc(0x880, 4);
+    void* pMemory = reinterpret_cast<IAllocator_140605050*>((char*)&g_0000000141998D18)->Alloc(0x878, 4);
     return pMemory ? Construct_140C7FD10((Object_140C7FD10*)pMemory, pFirst, pSecond) : 0;
 }

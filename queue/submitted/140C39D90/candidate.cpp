@@ -20,12 +20,9 @@ struct Object_140C39D90
     unsigned long long n210;                // 0x210
     int n218;                               // 0x218
     int n21C;                               // 0x21C
-    void* p220;                             // 0x220
-    void* p228;                             // 0x228
-    void* p230;                             // 0x230
-    void* p238;                             // 0x238
-    void* p240;                             // 0x240
-    void* p248;                             // 0x248
+    void* p238;                             // 0x220
+    void* p240;                             // 0x228
+    void* p248;                             // 0x230
 };
 #pragma pack(pop)
 
@@ -39,9 +36,6 @@ inline Object_140C39D90* Construct_140C39D90(Object_140C39D90* pThis, void* pFir
     pThis->n210 = 0x3ull;
     pThis->n218 = 94;
     pThis->n21C = 190;
-    pThis->p220 = 0;
-    pThis->p228 = 0;
-    pThis->p230 = 0;
     pThis->p238 = 0;
     pThis->p240 = 0;
     pThis->p248 = 0;
@@ -53,6 +47,6 @@ inline Object_140C39D90* Construct_140C39D90(Object_140C39D90* pThis, void* pFir
 // 0x0000000140C39D90
 Object_140C39D90* sub_0000000140C39D90(void* pUnused, void* pFirst, void* pSecond)
 {
-    void* pMemory = reinterpret_cast<Allocator_140C39D90*>((char*)&g_0000000141998D18)->Alloc(0x250, 4);
+    void* pMemory = reinterpret_cast<Allocator_140C39D90*>((char*)&g_0000000141998D18)->Alloc(0x238, 4);
     return pMemory ? Construct_140C39D90((Object_140C39D90*)pMemory, pFirst, pSecond) : 0;
 }
