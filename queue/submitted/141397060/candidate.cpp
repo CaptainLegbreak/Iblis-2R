@@ -49,7 +49,7 @@ struct Payload_1412F4B00;
 struct PayloadSlot_141095C00;
 void sub_0000000141095C00(PayloadSlot_141095C00* pThis, PayloadSlot_141095C00* pOther);   // 0x0000000141095C00
 
-template <typename F> struct Callable_141325B70;
+template <typename F> struct Callable_141397060;
 struct Payload_1412F4B00
 {
     unsigned long long nValue;
@@ -79,14 +79,14 @@ struct Payload_1412F4B00
     {
         nValue = 1;
         void* pWhere;
-        if (sizeof(Callable_141325B70<F>) <= sizeof(*this))
+        if (sizeof(Callable_141397060<F>) <= sizeof(*this))
             pWhere = this;
         else
-            pWhere = AllocPayload_14007FF80(sizeof(Callable_141325B70<F>));
+            pWhere = AllocPayload_14007FF80(sizeof(Callable_141397060<F>));
         if (pWhere != this)
             nValue = (unsigned long long)pWhere | 1;
         Storage tStorage(pWhere, this);
-        new (tStorage.pWhere) Callable_141325B70<F>(tFunction);
+        new (tStorage.pWhere) Callable_141397060<F>(tFunction);
         tStorage.Release();
     }
     __forceinline ~Payload_1412F4B00() { Clear(); }
@@ -113,9 +113,9 @@ extern "C" int __cdecl _purecall();   // 0x00000001414E0E0C
 // iblis: differs the compiler declares it this way itself
 
 // The interface of the function objects a payload holds.
-struct CallableBase_141325B70   // vtable 0x000000014162B7F8
+struct CallableBase_141397060   // vtable 0x000000014162B7F8
 {
-    __forceinline CallableBase_141325B70() {}
+    __forceinline CallableBase_141397060() {}
     virtual void Destroy(int nFlags);   // 0x000000014005F160
     virtual void Invoke() = 0;
     virtual void GetInfo(PayloadInfo_14007FF80* pInfo) const = 0;
@@ -123,9 +123,9 @@ struct CallableBase_141325B70   // vtable 0x000000014162B7F8
     virtual void CopyTo(void* pWhere) const = 0;
 };
 // One function object behind that interface.
-template <typename F> struct Callable_141325B70 : CallableBase_141325B70, F
+template <typename F> struct Callable_141397060 : CallableBase_141397060, F
 {
-    __forceinline Callable_141325B70(const F& other) : F(other) {}
+    __forceinline Callable_141397060(const F& other) : F(other) {}
     void Destroy(int nFlags) override;
     void Invoke() override;
     void GetInfo(PayloadInfo_14007FF80* pInfo) const override;
@@ -134,53 +134,53 @@ template <typename F> struct Callable_141325B70 : CallableBase_141325B70, F
 };
 
 // The captureless callbacks.
-struct Fn30_141325B70 {};
-struct Fn58_141325B70 {};
-struct FnD0_141325B70 {};
-struct FnF8_141325B70 {};
+struct Fn30_141397060 {};
+struct Fn58_141397060 {};
+struct FnD0_141397060 {};
+struct FnF8_141397060 {};
 
-struct ITransport_141325B70;
+struct ITransport_141397060;
 
 // The function object a finished request calls: the caller's callback and the transport.
-struct Handler_141325B70
+struct Handler_141397060
 {
     Payload_1412F4B00 tCallback;            // 0x00
-    ITransport_141325B70* pTransport;       // 0x28
+    ITransport_141397060* pTransport;       // 0x28
 
-    __forceinline Handler_141325B70(const Payload_1412F4B00& other, ITransport_141325B70* p) : tCallback(other), pTransport(p) {}
-    __forceinline Handler_141325B70(const Handler_141325B70& other) : tCallback(other.tCallback), pTransport(other.pTransport) {}
+    __forceinline Handler_141397060(const Payload_1412F4B00& other, ITransport_141397060* p) : tCallback(other), pTransport(p) {}
+    __forceinline Handler_141397060(const Handler_141397060& other) : tCallback(other.tCallback), pTransport(other.pTransport) {}
 };
 
-template <> void Callable_141325B70<Fn30_141325B70>::Destroy(int nFlags);   // 0x000000014005F160
-template <> void Callable_141325B70<Fn30_141325B70>::Invoke();   // 0x0000000141326000
-template <> void Callable_141325B70<Fn30_141325B70>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
-template <> void Callable_141325B70<Fn30_141325B70>::MoveTo(void* pWhere);   // 0x0000000141325FF0
-template <> void Callable_141325B70<Fn30_141325B70>::CopyTo(void* pWhere) const;   // 0x0000000141325FF0
-template <> void Callable_141325B70<Fn58_141325B70>::Destroy(int nFlags);   // 0x000000014005F160
-template <> void Callable_141325B70<Fn58_141325B70>::Invoke();   // 0x0000000141326050
-template <> void Callable_141325B70<Fn58_141325B70>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
-template <> void Callable_141325B70<Fn58_141325B70>::MoveTo(void* pWhere);   // 0x0000000141326040
-template <> void Callable_141325B70<Fn58_141325B70>::CopyTo(void* pWhere) const;   // 0x0000000141326040
-template <> void Callable_141325B70<Handler_141325B70>::Destroy(int nFlags);   // 0x000000014108C7C0
-template <> void Callable_141325B70<Handler_141325B70>::Invoke();   // 0x00000001413258B0
-template <> void Callable_141325B70<Handler_141325B70>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140488EC0
-template <> void Callable_141325B70<Handler_141325B70>::MoveTo(void* pWhere);   // 0x0000000141325850
-template <> void Callable_141325B70<Handler_141325B70>::CopyTo(void* pWhere) const;   // 0x0000000141325850
-template <> void Callable_141325B70<FnD0_141325B70>::Destroy(int nFlags);   // 0x000000014005F160
-template <> void Callable_141325B70<FnD0_141325B70>::Invoke();   // 0x00000001413260E0
-template <> void Callable_141325B70<FnD0_141325B70>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
-template <> void Callable_141325B70<FnD0_141325B70>::MoveTo(void* pWhere);   // 0x00000001413260D0
-template <> void Callable_141325B70<FnD0_141325B70>::CopyTo(void* pWhere) const;   // 0x00000001413B4450
-template <> void Callable_141325B70<FnF8_141325B70>::Destroy(int nFlags);   // 0x000000014005F160
-template <> void Callable_141325B70<FnF8_141325B70>::Invoke();   // 0x00000001413260A0
-template <> void Callable_141325B70<FnF8_141325B70>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
-template <> void Callable_141325B70<FnF8_141325B70>::MoveTo(void* pWhere);   // 0x0000000141326090
-template <> void Callable_141325B70<FnF8_141325B70>::CopyTo(void* pWhere) const;   // 0x0000000141326090
+template <> void Callable_141397060<Fn30_141397060>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141397060<Fn30_141397060>::Invoke();   // 0x00000001413974E0
+template <> void Callable_141397060<Fn30_141397060>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141397060<Fn30_141397060>::MoveTo(void* pWhere);   // 0x00000001413974D0
+template <> void Callable_141397060<Fn30_141397060>::CopyTo(void* pWhere) const;   // 0x00000001413974D0
+template <> void Callable_141397060<Fn58_141397060>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141397060<Fn58_141397060>::Invoke();   // 0x0000000141397530
+template <> void Callable_141397060<Fn58_141397060>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141397060<Fn58_141397060>::MoveTo(void* pWhere);   // 0x0000000141397520
+template <> void Callable_141397060<Fn58_141397060>::CopyTo(void* pWhere) const;   // 0x0000000141397520
+template <> void Callable_141397060<Handler_141397060>::Destroy(int nFlags);   // 0x000000014108C7C0
+template <> void Callable_141397060<Handler_141397060>::Invoke();   // 0x00000001413258B0
+template <> void Callable_141397060<Handler_141397060>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140488EC0
+template <> void Callable_141397060<Handler_141397060>::MoveTo(void* pWhere);   // 0x0000000141325850
+template <> void Callable_141397060<Handler_141397060>::CopyTo(void* pWhere) const;   // 0x0000000141325850
+template <> void Callable_141397060<FnD0_141397060>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141397060<FnD0_141397060>::Invoke();   // 0x00000001413975C0
+template <> void Callable_141397060<FnD0_141397060>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141397060<FnD0_141397060>::MoveTo(void* pWhere);   // 0x00000001413975B0
+template <> void Callable_141397060<FnD0_141397060>::CopyTo(void* pWhere) const;   // 0x00000001413975B0
+template <> void Callable_141397060<FnF8_141397060>::Destroy(int nFlags);   // 0x000000014005F160
+template <> void Callable_141397060<FnF8_141397060>::Invoke();   // 0x0000000141397580
+template <> void Callable_141397060<FnF8_141397060>::GetInfo(PayloadInfo_14007FF80* pInfo) const;   // 0x0000000140066BF0
+template <> void Callable_141397060<FnF8_141397060>::MoveTo(void* pWhere);   // 0x0000000141397570
+template <> void Callable_141397060<FnF8_141397060>::CopyTo(void* pWhere) const;   // 0x0000000141397570
 
 __declspec(noreturn) void sub_000000014130A780(const char* szExpression, const char* szFile, int nLine);   // 0x000000014130A780
 // iblis: differs its matched body ignores the three arguments every caller passes
 
-struct Object_141325B70
+struct Object_141397060
 {
     char unk0x00[0x30];
     Payload_1412F4B00 tCallback30;          // 0x30
@@ -190,24 +190,24 @@ struct Object_141325B70
     Payload_1412F4B00 tCallbackD0;          // 0xD0
     Payload_1412F4B00 tCallbackF8;          // 0xF8
 
-    void Start(ITransport_141325B70* transport, Payload_1412F4B00& tCallback);
+    void Start(ITransport_141397060* transport, Payload_1412F4B00& tCallback);
 };
 
 // Installs the request's callbacks: tCallback is what the answer goes to, over transport.
-// 0x0000000141325B70
-void Object_141325B70::Start(ITransport_141325B70* transport, Payload_1412F4B00& tCallback)
+// 0x0000000141397060
+void Object_141397060::Start(ITransport_141397060* transport, Payload_1412F4B00& tCallback)
 {
     IPayload_14007FF80* callback = tCallback.Get();
     if (callback)
     {
         if (transport)
         {
-            Handler_141325B70 tHandler(tCallback, transport);
-            tCallback30 = Payload_1412F4B00(Fn30_141325B70());
-            tCallback58 = Payload_1412F4B00(Fn58_141325B70());
+            Handler_141397060 tHandler(tCallback, transport);
+            tCallback30 = Payload_1412F4B00(Fn30_141397060());
+            tCallback58 = Payload_1412F4B00(Fn58_141397060());
             tCallback80 = tHandler;
-            tCallbackD0 = FnD0_141325B70();
-            tCallbackF8 = FnF8_141325B70();
+            tCallbackD0 = FnD0_141397060();
+            tCallbackF8 = FnF8_141397060();
             return;
         }
         sub_000000014130A780("ASSERT(transport)", "D:\\jenkins\\workspace\\diablo2_pipeline\\src\\lib\\Rpc\\include\\Rpc\\Transport.h", 0x14B);
