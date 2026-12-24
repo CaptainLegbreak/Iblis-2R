@@ -61,3 +61,49 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
   - rank 14 1401F6960: `sub_00000001401F6960`, 341 B; best DIFF 338/341, 81/83.
   - rank 15 140B3D330: `Cache_140B3D330::SetData`, 250 B; best DIFF 252/250, 67/67 (pData/nBytes register swap).
 - Job 3 retry 140F305A0 (rank 2): copied neighbour `FiniteAbs2(tInf, x)` operand pairing, giving xmm1/xmm0/xmm2 as target; EQUAL 426/426, 108/108 on the single real attempt; source audit passed; submitted.
+
+**First near-miss fix:** when the size and the instruction count are both equal and only an operand differs, look for the matched neighbour that shows the same pairing and copy that pairing.
+
+## Round 29 results
+
+- `140F305A0` matched by the verifier (Round 28 submit).
+- Near-miss retries: `1409F6750` (rank 11) best DIFF 881/881, 216/216 (6-byte store order at +0x146, one retry); `140B3D330` (rank 15) best DIFF 252/250, 67/67 (pData/nBytes register swap, one retry).
+- Rank 16 `140A5D8A0`: `pm_dx12::CmdQueue::Present`, 456 B; best DIFF 469/456, 114/114.
+- Rank 17 `140223C80`: `sub_0000000140223C80`, 226 B; best DIFF 227/226, 60/59.
+- Rank 18 `1409E6B90`: FreeType `sfnt_init_face`, 2292 B; EQUAL 2292/2292, 626/626; audit passed; submitted and matched by verifier.
+- Rank 19 `1408B6500`: `Owner_1408B6500::SwapAt`, 471 B; best DIFF 471/471, 95/95.
+- Rank 20 `14136FD50`: `sub_000000014136FD50`, 615 B; real attempt DIFF 612/615, 149/152 (recorded at start of Round 30).
+
+## Round 30 results
+
+- Job 1 leftovers closed: `14136FD50` real attempt DIFF 612/615, 149/152; Round 29 results written; `1409E6B90` matched by verifier; consistency rebuilt and pushed.
+- Job 2 targets worked in order: rank 21 `14150DBB0`, rank 22 `1401BD6F0`, rank 24 `14012D0F0`. Rank 23 `140FBCB90` was skipped because it is already matched.
+  - rank 21 `14150DBB0`: `Wrapper_14150DBB0::GetInstallationId`, 429 B; best DIFF 420/429, 103/115.
+  - rank 22 `1401BD6F0`: `sub_00000001401BD6F0`, 409 B; EQUAL 409/409, 112/112 (1 LTCG dropped-argument setup); audit passed; submitted.
+  - rank 24 `14012D0F0`: `sub_000000014012D0F0`, 1129 B; best DIFF 1128/1129, 317/323.
+- Job 3 near misses `1409F6750` and `140B3D330` left closed; no tiny fix found in Round 29 retries.
+
+## Round 31 results
+
+- Supply check: 43 distinct functions in vtable_nbr2; 19 worked, 6 matched by others, 2 attempted by others, and **16 open and unworked** at ranks 25, 26, 29, 30, 31, 32, 33, 35, 39, 40, 42, 43, 45, 46, 48, 50. Fewer than 10 did not apply, so no fresh ranking was needed.
+- Worked next three unworked ranks:
+  - rank 25 `14080E7D0`: `sub_000000014080E7D0`, 289 B; best DIFF 291/289, 83/82.
+  - rank 26 `140D0FD30`: `sub_0000000140D0FD30`, 637 B; best DIFF 630/637, 147/154.
+  - rank 29 `140CE3700`: `sub_0000000140CE3700`, 705 B; best DIFF 692/705, 169/172.
+- Verifier check: `1401BD6F0` now matched by the verifier (fifth confirmed close from the ranking scan).
+
+## Round 32 results
+
+- Worked vtable_nbr2 ranks 30-32:
+  - rank 30 `1403B72B0`: `sub_00000001403B72B0`, 950 B; best DIFF 952/950, 241/244 (2 LTCG dropped-argument removals). Not within the operand-pairing condition because instruction counts are not equal.
+  - rank 31 `140B3BCF0`: `sub_0000000140B3BCF0`, 379 B; best DIFF 362/379, 99/100.
+  - rank 32 `1401BD3E0`: `sub_00000001401BD3E0`, 606 B; EQUAL 606/606, 158/158 (2 LTCG); audit passed; submitted.
+- Built vtable_nbr3: gap limit 40%, accepts the second-nearest matched slot when it is the close one, drops matched/occupied/worked. Result: 65 new distinct functions in 56 tables (76 slots; 23 via second-nearest).
+
+## Round 34: move to build 91923
+
+- Switched local branch back to `main` at origin build 91923 and read `docs/BUILD91923.md` and commit `e4ebe72bf5`. Old branch `round33b-95032` and its commits were left untouched.
+- New build config image: `d2r91923.exe` (sha256 820f0ef2...), unprotected Release D2R.exe, image base 0x140000000. The image file does not exist on this computer: absent at `C:/D2-Matching/ROTW-95032/image/d2r91923.exe`, `C:/D2-Matching/ROTW-95032/d2r91923.exe`, and `~/d2r91923.exe`. `~/.iblis-2r.json` still points at `d2r95032-filled.pe`, so `common.settings()` exits with the build 91923 error; it was not edited.
+- New tree: `build/functions.json` has 56,727 functions (44,189 unattributed, 6,874 named_unfiled, 5,663 middleware, 1 stub). Open targets after excluding middleware and queue matched/submitted/equivalent/claimed: **12,076** (11,190 unattributed, 885 named_unfiled, 1 stub).
+- Old vtable_nbr3 target list (65 distinct functions): old VAs and old `sub_...` names are absent from the new tree; 62 of 65 map by address through `build/r95032.json` / `build/r91923.json` pairs to new VAs (58 unattributed, 4 named_unfiled); 3 do not map (`14136FFC0`, `140CD5530`, `140404B70`). No old target maps by name.
+- Step 3 vtable scan did not run: the scan needs the new image, and `d2r91923.exe` is missing. No scan ranking and no Round 34 target work. Need the owner to provide `d2r91923.exe` and run `tools/setup.py --image PATH` without editing `~/.iblis-2r.json` by hand.
