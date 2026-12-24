@@ -9,5 +9,16 @@
   "distance": 1038,
   "last_problem": "sub_000000014048D350: ours is 1639 bytes, the original is 1601",
   "best": true
+ },
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:46:11Z",
+  "released": "2026-12-24 01:27:40Z",
+  "reason": "18.1: Every instruction is there. Left: the image keeps pGame in r14, pTarget in r12 and pFound in r15; ours has the three rotated",
+  "compiles": 11,
+  "distance": 1026,
+  "last_problem": "sub_000000014048D350: ours is 1627 bytes, the original is 1601",
+  "best": true
  }
 ]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:46:11Z",
+  "released": "2026-12-24 01:27:40Z",
+  "reason": "7.15: Left: pInventory should be in rbp, and nBodyLoc and pOther both in rdi (xor edi,edi before the weapon's null test); one lea has its operands the other way round (lea eax,[r10+rdx]). noalias on the callees fixes the stack places",
+  "compiles": 5,
+  "distance": 1011,
+  "last_problem": "sub_000000014044B990: ours is 1576 bytes, the original is 1565",
+  "best": true
+ }
+]

@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:46:11Z",
+  "released": "2026-12-24 01:27:40Z",
+  "reason": "161.5: The image copies nSkillId, nSkillLevel, nMissileId and pGame to locals at [rsp+68h], [6Ch], [70h], [88h] at entry instead of using the home slots, as if the body were a second function that takes them by reference. Wrappers, references, a lambda and an argumen",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_00000001404587F0: ours is 1360 bytes, the original is 1291",
+  "best": true
+ }
+]

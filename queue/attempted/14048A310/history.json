@@ -9,5 +9,15 @@
   "distance": 1031,
   "last_problem": "sub_000000014048A310: ours is 1799 bytes, the original is 1768",
   "best": true
+ },
+ {
+  "chat": "2r-l22d",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:46:11Z",
+  "released": "2026-12-24 01:27:40Z",
+  "reason": "47.7: Blocked by the skill lookup loop of 0x14028FAC0: the image enters it by a jump to the test at the bottom. About 45 source forms tried, none does it (docs/handoff/verifier-requests.md, 2026-12-24 01:00)",
+  "compiles": 9,
+  "distance": 1031,
+  "last_problem": "sub_000000014048A310: ours is 1799 bytes, the original is 1768"
  }
 ]

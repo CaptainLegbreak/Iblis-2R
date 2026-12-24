@@ -187,7 +187,7 @@ if (local_687 == nSkillId && pSkill->bExcludeFromHighest == 0)
                 pHighestLevelSkill = pSkill;
             else if (pSkill->nOwnerGUID == -1)
                 pHighestLevelSkill = pSkill;
-            else if (pHighestLevelSkill->nOwnerGUID != -1 && pSkill->nSkillLevel > pHighestLevelSkill->nSkillLevel)
+            else if (pHighestLevelSkill->nOwnerGUID != -1 && pSkill->nSkillLevel > (long long)pHighestLevelSkill->nSkillLevel)
                 pHighestLevelSkill = pSkill;
         }
      pSkill = pSkill->pNextSkill; } }
@@ -265,10 +265,9 @@ inline bool SUNIT_IsAlive(D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return false;
-    const auto local_115 = pUnit->dwFlagEx;
-if (local_115 & 0x10000)
+    if (pUnit->dwFlagEx & 0x10000)
         return false;
-    switch (pUnit->dwUnitType != 0)
+    switch (pUnit->dwUnitType)
     {
     case 0:
         if (pUnit->dwAnimMode == 0 || pUnit->dwAnimMode == 17)
@@ -327,12 +326,13 @@ void sub_000000014048D350(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     int bCombat = pAiTickParam->bCombat;
     if (UNITS_GetDistanceToOtherUnit(pUnit, pOwner) >= pMonStatsTxt->nAiParam5[nDifficulty] && sub_00000001404B0570(pGame, pOwner, pUnit, 3, 0, 0, 6))
         return;
-    Record_1401B7560* pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, pMonStatsTxt->nSkill1);
     if (pTarget && !SUNIT_IsAlive(pTarget))
     {
         pTarget = nullptr;
         bCombat = 0;
     }
+    Record_1401B7560* pSkillsTxt;
+pSkillsTxt = sub_000000014006CD90(pGame->nItemsTxtVersion, pMonStatsTxt->nSkill1);
     const short nSkillId = pMonStatsTxt->nSkill1;
     D2SkillStrc* pSkill = SKILLS_GetHighestLevelSkillFromSkillId(pUnit, nSkillId);
     if (nSkillId > 0 && pSkillsTxt && pSkill)
@@ -363,12 +363,7 @@ void sub_000000014048D350(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         if (nMana < MaxMana(reinterpret_cast<Unit*>(pOwner)))
             bNeeded = 1;
     }
-    if (pFound && bInReach && bNeeded && pAiControl->dwAiParam[1] + pMonStatsTxt->nAiParam1[nDifficulty] < pGame->dwGameFrame)
-    {
-        UseSkill(pGame, pUnit, 8, pMonStatsTxt->nSkill1, pFound, 0, 0, 0);
-        pAiControl->dwAiParam[1] = pGame->dwGameFrame;
-    }
-    else if (bCombat && pTarget && AI_RollPercentage(pUnit) < 25)
+    if (!(pFound && bInReach && bNeeded && pAiControl->dwAiParam[1] + pMonStatsTxt->nAiParam1[nDifficulty] < pGame->dwGameFrame)) { if (bCombat && (unsigned int)pTarget && AI_RollPercentage(pUnit) < 25)
     {
         sub_000000014042CD00(pGame, pUnit, pTarget, pMonStatsTxt->nAiParam4[nDifficulty], 0);
     }
@@ -379,5 +374,8 @@ void sub_000000014048D350(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
     else
     {
         sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->nAiParam3[nDifficulty]);
+    } } else {
+        UseSkill(pGame, pUnit, 8, pMonStatsTxt->nSkill1, pFound, 0, 0, 0);
+        pAiControl->dwAiParam[1] = pGame->dwGameFrame;
     }
 }
