@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-24 02:18:19Z
+
+Full primary AiUtil.cpp1513..1651 +IsOverrideTargetValid1437, actual modern six inputs ordering(Game*,Unit*,checkCollision,useEligibility,outTarget,outDistance). Complete current body/deps audited. Existing exact413680 provides callback argument112-byte physical view, current observed target/alternative0/8,distance18/1C,max20,area28,bool30 initialized exactly; unknown members untouched, no fabricated initialization. All three actual retail Game assertions retained. Coordinate/Room/Tile-index and Server lookup source roles fully known, no protection/network implementation.
+Complete private generic Hash377260 source from exact30FE10 retained real noinline external API boundary/three slots; BOTH scratch receipts independently confirm112B EQUAL. No fake preservation/clobber claim or partial helper reconstruction. Do not count helper as new; already matched.
+Main fullsource1138raw/1117normalized versus1088. Second actual byteverified sourceMasked291 full64 expression with signedintreturn inert1117; no further grammar. All four override cases, alignment random restore, actual callback IDs4/5, validity/death branches preserved. Broad target/context/getter and frame/register phases remain, no EQUAL/equiv for main. Normal stock tools only, no flags/rawbytes/qualifiers/extrauses.
