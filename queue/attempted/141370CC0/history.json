@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:04:08Z",
+  "released": "2026-12-24 01:46:49Z",
+  "reason": "One instruction out of place: original has lea rcx,[rbp+8] after lea rax,[vtable], ours before it. tools/equiv.py accepts it (filed as equivalent). A 290 s random walk (900 sources) did not move it.",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "data ??_7Impl_141370CC0@@6B@ would sit at 0x146c456b6, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ }
+]
