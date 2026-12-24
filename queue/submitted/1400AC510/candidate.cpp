@@ -1,12 +1,11 @@
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
 struct Record_140214DE0
 {
     char pad000[0x144];
     unsigned char nPanel;                   // 0x144
 };
 Record_140214DE0* sub_0000000140214DE0(unsigned char nVersion, unsigned int nIndex);   // 0x0000000140214DE0
-bool sub_00000001400A03E0(int nId);   // 0x00000001400A03E0
+extern bool g_0000000141DDF000[];   // 0x0000000141DDF000
+inline bool IsFeatureEnabled(int nId) { return g_0000000141DDF000[nId]; }
 void sub_0000000140090750(int, int);   // 0x0000000140090750
 void sub_0000000140133CD0(void* pContext, unsigned long long nValue);   // 0x0000000140133CD0
 extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
@@ -38,7 +37,7 @@ bool sub_00000001400AC510(Unit_1400AC510* pUnit)
     Record_140214DE0* pRecord = sub_0000000140214DE0(nVersion, nClassId);
     if (pRecord->nPanel < 10)
     {
-    if (!sub_00000001400A03E0(1))
+    if (!IsFeatureEnabled(1))
     {
         if (g_0000000141DCF25F)
         {

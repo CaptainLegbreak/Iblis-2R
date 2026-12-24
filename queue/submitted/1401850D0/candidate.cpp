@@ -21,7 +21,7 @@ struct Stats
 {
     char a[0x1C];
     int flags;
-    char b[0xB10];
+    char b[0xAD0];
     unsigned stateFlags;
 };
 struct D2UnitStrc
@@ -39,11 +39,11 @@ struct Unit_140193570;
 Record_1401B7560* sub_0000000140067390(unsigned char, int); // 0x0000000140067390
 void sub_0000000140193570(Unit_140193570*, int);            // 0x0000000140193570
 int sub_0000000140190620(D2UnitStrc*, int, int);            // 0x0000000140190620
-void sub_000000014018F390(D2UnitStrc*, Skill*);             // 0x000000014018F390
+void SKILLSBAR_ResetLeapCollision(D2UnitStrc*);             // 0x000000014018F390
 // Modern entry passes current used Skill pointer instead of classic numeric id; opaque ordinary EndLoopSound API.
 struct Tables
 {
-    char a[0x2D0];
+    char a[0x298];
     int stateCount;
 };
 struct D2DataTablesSlotStrc
@@ -104,7 +104,7 @@ void sub_00000001401850D0(unsigned char tableIndex, D2UnitStrc* u, int state, D2
         break;
     case 77:
     case 78:
-        sub_000000014018F390(u, Used(u));
+        SKILLSBAR_ResetLeapCollision(u);
         break;
     }
 }

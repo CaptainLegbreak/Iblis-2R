@@ -21,7 +21,6 @@ struct Settings_077F30
     char pad0[0x0C];
     int n0C;                            // 0x0C
     char pad10[0x08];
-    float f18;                          // 0x18
 };
 
 struct Unit_140249320;
@@ -32,7 +31,24 @@ extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 
 int sub_00000001401251F0(int id, int ownerId);   // 0x00000001401251F0
 Unit* sub_000000014006B290(int);   // 0x000000014006B290
-void sub_0000000140120D50(unsigned char nMessage, int nArg, int nUnitId);   // 0x0000000140120D50
+void sub_0000000140120D50(const void* pPacket, int nSize);   // 0x0000000140120D50
+// iblis: differs the same parameters, under the types this unit uses
+#pragma pack(push, 1)
+struct Packet_140120D50
+{
+    unsigned char nCommand;
+    int nArg1;
+    int nArg2;
+};
+#pragma pack(pop)
+inline void CLIENT_SendCommand(unsigned char nCommand, int nArg1, int nArg2)
+{
+    Packet_140120D50 tPacket;
+    tPacket.nCommand = nCommand;
+    tPacket.nArg1 = nArg1;
+    tPacket.nArg2 = nArg2;
+    sub_0000000140120D50(&tPacket, sizeof(tPacket));
+}
 void sub_0000000140249320(Unit_140249320* pUnit, int nId, int nValue);   // 0x0000000140249320
 void sub_00000001402493E0(Unit_1402493E0* pUnit, int nId, int nValue);   // 0x00000001402493E0
 
@@ -43,7 +59,7 @@ bool sub_0000000140125260(int nId, bool bFirst, int nOwnerId)
     if (bResult)
     {
         Unit* pPlayer = sub_000000014006B290(g_PlayerIndex);
-        sub_0000000140120D50(0x3C, ((int)bFirst << 31) | nId, nOwnerId);
+        CLIENT_SendCommand(0x3C, ((int)bFirst << 31) | nId, nOwnerId);
         D2_ASSERT(pPlayer);
         D2_ASSERT(pPlayer->type == 0);
         PlayerData_140125260* pPlayerData = pPlayer->pPlayerData;

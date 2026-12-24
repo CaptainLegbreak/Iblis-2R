@@ -1,3 +1,4 @@
+#include "D2R/SkillLevel.h"
 #include "D2Assert.h"
 #include <algorithm>
 
@@ -9,10 +10,10 @@ struct D2SkillsTxt
 struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
-    char pad08[0x38 - 0x08];
-    int nSkillLevel;                        // 0x38
-    char pad3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
+    char pad08[0x40 - 0x8];
+    int nSkillLevel;                        // 0x40
+    char pad3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
 };
 
 struct D2SkillListStrc
@@ -30,7 +31,7 @@ struct D2MonsterDataStrc
 struct Unit
 {
     int type;                               // 0x00
-    char pad04[0x10 - 0x04];
+    char pad04[0x10 - 0x4];
     D2MonsterDataStrc* pMonsterData;        // 0x10
     char pad18[0x100 - 0x18];
     D2SkillListStrc* pPath;                 // 0x100
@@ -42,8 +43,8 @@ struct Unit
 
 struct D2DataTablesStrc
 {
-    char pad00[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char pad00[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 
 struct D2DataTablesSlotStrc
@@ -56,15 +57,26 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 extern int g_PlayerIndex;                       // 0x0000000141DD2314
 
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 int sub_000000014024B130(Unit* pUnit, D2SkillStrc* pSkill, bool bOther);   // 0x000000014024B130
 // iblis: differs registry prototype takes (Game_14024AAB0*, Entry_14024AAB0*, int); the call passes a unit, its skill and a byte flag
-int sub_0000000140182F20(Unit* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x0000000140182F20
+int SKILLS_DoClientSkill(Unit* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x0000000140182F20
 
 inline Unit* GetOwner(Unit* pUnit)
 {
     if (pUnit->type == 1 && pUnit->pMonsterData && pUnit->pMonsterData->nOwnerId != -1)
-        return sub_0000000140067470(pUnit->pMonsterData->nOwnerId, 0);
+        return CLIENT_FindUnit(pUnit->pMonsterData->nOwnerId, 0);
     return nullptr;
 }
 
@@ -90,10 +102,7 @@ int sub_0000000140183300(Unit* pUnit)
         nLevel += sub_000000014024B130(pUnit, pSkill, bOther);
 
     D2_ASSERT(pUnit->tableIndex >= 1 && pUnit->tableIndex <= 3);
-    int* pLimit = g_aDataTables[pUnit->tableIndex].pDataTables->pLimit_1500;
-    int nResult = nLevel > 0 ? nLevel : 0;
-    if (nResult >= *pLimit)
-        nResult = *(const volatile int*)pLimit;
+    int nResult = SKILLS_CapSkillLevel(nLevel, g_aDataTables[pUnit->tableIndex].pDataTables);
 
-    return sub_0000000140182F20(pUnit, nSkillId, nResult, 0, true);
+    return SKILLS_DoClientSkill(pUnit, nSkillId, nResult, 0, true);
 }
