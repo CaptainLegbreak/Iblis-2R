@@ -14,12 +14,12 @@ struct D2MissileDataStrc
     short nSkill;
     short nSkillLevel;
     char pad10[4];
-    float fMilliseconds;
+    float flCurrentFrame;
     char pad18[0x18];
     int nTargetX;
     int nTargetY;
     int nValue38;
-    int nValue3C;
+    int tWave;
     char pad40[0x10];
     D2MissileHitInfoStrc tHitInfo;
 };
@@ -40,9 +40,9 @@ struct D2UnitStrc
     char pad30[8];
     union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };
     char pad40[0x48];
-    StatList* pStatListEx;
+    StatList* stats;
     char pad90[0x48];
-    struct D2GameStrc* pGame;
+    struct D2GameStrc* pUnkD8;
     char padE0[0x4C];
     int dwOwnerGUID;
     char pad130[0x8D];
@@ -71,6 +71,8 @@ struct Entry_14035E560
     unsigned char nValue38;                 // 0x2A
     D2SeedStrc tSeed;                       // 0x2B
     D2MissileHitInfoStrc tHitInfo;          // 0x33
+
+    Entry_14035E560();   // 0x00000001403F9E50
 };
 
 struct Packet_14035E560
@@ -84,6 +86,8 @@ struct Packet_14035E560
     unsigned int nUnitId;                   // 0x10
     unsigned char nEntries;                 // 0x14
     Entry_14035E560 aEntries[5];            // 0x15
+
+    Packet_14035E560() { memset(&nSkill, 0, sizeof(*this) - 5); nHeader = 0x73; nUnknown01 = 0; }
 };
 #pragma pack(pop)
 
@@ -140,6 +144,13 @@ inline int UNITS_GetTargetY(D2UnitStrc* pUnit)
     return pUnit->pDynamicPath->wTargetY;
 }
 
+inline unsigned UNITS_GetCastId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return 0xFFFFFFFF;
+    return pUnit->dwOwnerGUID;
+}
+
 inline unsigned UNITS_GetUnitId(D2UnitStrc* pUnit)
 {
     if (!pUnit)
@@ -168,7 +179,7 @@ inline int MISSILE_GetCurrentFrame(D2UnitStrc* pUnit)
     D2MissileDataStrc* pData = pUnit->pMissileData;
     if (!pData)
         return 0;
-    return (int)ceilf(pData->fMilliseconds / 40.0f);
+    return (int)ceilf(pData->flCurrentFrame / 40.0f);
 }
 
 inline int MISSILE_GetLevel(D2UnitStrc* pUnit)
@@ -210,7 +221,7 @@ inline int MISSILE_GetValue3C(D2UnitStrc* pUnit)
     D2MissileDataStrc* pData = pUnit->pMissileData;
     if (!pData)
         return 0;
-    return pData->nValue3C;
+    return pData->tWave;
 }
 
 inline int MISSILE_GetValue38(D2UnitStrc* pUnit)
@@ -232,7 +243,7 @@ inline D2MissileHitInfoStrc* MISSILE_GetHitInfo(D2UnitStrc* pUnit)
 
 inline int STATLIST_GetUnitStatUnsigned(D2UnitStrc* pUnit, int nStatId, int nLayer)
 {
-    StatList* pStatList = pUnit->pStatListEx;
+    StatList* pStatList = pUnit->stats;
     if (!pStatList)
         return 0;
     StatRecord* pRecord = sub_00000001400F94C0(pUnit->nVersion, nStatId);
@@ -249,22 +260,19 @@ struct MissilePacketBuilder_1403F9A50
     D2UnitStrc*& rpSource;
     D2UnitStrc*& rpTarget;
 
-    void operator()(Owner_140408200* pClient) const;
+    void operator()(Owner_140408200* pClient) const;   // 0x00000001403F9A50
 };
 
 
 struct D2ClientStrc
 {
     char pad000[0x2A0];
-    int nAccountKey;
+    int nUnitId;
     char pad2A4[0x3B4];
     D2ClientStrc* pListNext;
 };
 struct D2PlayerDataStrc { char pad00[0xF0]; D2ClientStrc* pClient; };
 struct D2GameStrc { char pad000[0x138]; D2ClientStrc* pClientList; };
-
-struct sub_00000001403F9E50_Record;
-sub_00000001403F9E50_Record* sub_00000001403F9E50(sub_00000001403F9E50_Record* pRecord);   // 0x00000001403F9E50
 
 __forceinline int MISSILE_GetSkill(D2UnitStrc* pUnit)
 {
@@ -286,31 +294,20 @@ void sub_00000001403F97C0(D2UnitStrc* pUnit, D2UnitStrc** ppMissiles, unsigned c
         nCount -= nBatch;
 
         Packet_14035E560 tPacket;
-        for (int i = 0; i < 5; ++i)
-            sub_00000001403F9E50((sub_00000001403F9E50_Record*)&tPacket.aEntries[i]);
-        memset(&tPacket.nSkill, 0, sizeof(tPacket) - 5);
-        tPacket.nHeader = 0x73;
-        tPacket.nUnknown01 = 0;
         tPacket.nSkill = MISSILE_GetSkill(*ppMissiles);
-        tPacket.nValue = *ppMissiles ? (*ppMissiles)->dwOwnerGUID : 0xFFFFFFFF;
+        tPacket.nValue = UNITS_GetCastId(*ppMissiles);
         tPacket.nEntries = nBatch;
-        if (pUnit)
-        {
-            tPacket.nUnitType = pUnit->dwUnitType;
-            tPacket.nUnitId = pUnit->dwUnitId;
-        }
-        else
-        {
-            tPacket.nUnitType = 6;
-            tPacket.nUnitId = 0xFFFFFFFF;
-        }
+        tPacket.nUnitType = UNITS_GetUnitType(pUnit);
+        tPacket.nUnitId = UNITS_GetUnitId(pUnit);
 
-        MissilePacketBuilder_1403F9A50 tBuilder = { tPacket, nBatch, ppMissiles, pSource, pTarget };
+        // the original's lambda; its body is 0x1403F9A50, so only its captures are taken here
+        const auto fnCaptures = [&]() { return MissilePacketBuilder_1403F9A50{ tPacket, nBatch, ppMissiles, pSource, pTarget }; };
+        const MissilePacketBuilder_1403F9A50& tBuilder = reinterpret_cast<const MissilePacketBuilder_1403F9A50&>(fnCaptures);
         D2ClientStrc* pOwnClient = (pUnit && pUnit->dwUnitType == 0) ? pUnit->pPlayerData->pClient : nullptr;
         D2_ASSERT(pUnit);
-        for (D2ClientStrc* pClient = pUnit->pGame->pClientList; pClient; pClient = pClient->pListNext)
+        for (D2ClientStrc* pClient = pUnit->pUnkD8->pClientList; pClient; pClient = pClient->pListNext)
         {
-            if (!pOwnClient || pOwnClient->nAccountKey != pClient->nAccountKey)
+            if (!pOwnClient || pOwnClient->nUnitId != pClient->nUnitId)
                 tBuilder((Owner_140408200*)pClient);
         }
 
