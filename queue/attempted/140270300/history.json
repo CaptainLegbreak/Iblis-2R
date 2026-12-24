@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:53:46Z",
+  "released": "2026-12-24 02:56:06Z",
+  "reason": "Complete BonusStats pricing source plus bounded511 FullStats and full TimeAdjustment; one substantive body1609raw/1595normalized versus1773, broad70groups of frame/NV/loop and encoding2/3 block sharing. Allfiveinputs/twoasserts/knownAPIs retained; no EQUAL/grammar workaround.",
+  "compiles": 1,
+  "distance": 1164,
+  "last_problem": "sub_0000000140270300: ours is 1609 bytes, the original is 1773",
+  "best": true
+ }
+]
