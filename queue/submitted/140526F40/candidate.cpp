@@ -66,7 +66,8 @@ static float sub_000000014051F080(int nLevel)
     return fScale;
 }
 
-void sub_00000001405261F0(void* p1, int n2, int n3, int n4, const Style_140526F40* pStyle, bool b6);   // 0x00000001405261F0
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+__declspec(noalias) void sub_00000001405261F0(void* p1, int n2, int n3, int n4, const Style_140526F40* pStyle, bool b6);   // 0x00000001405261F0
 
 // 0x0000000140526F40
 void sub_0000000140526F40(void* p1, int n2, int n3, int n4, int nLevel, int nColor)

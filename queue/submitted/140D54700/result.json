@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140D54700",
+ "target": "Screen_140D54BD0::sub_0000000140D54700",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_14066E050::Point_14066E050::Point_14066E050, Known_14066E050::Point_14066E050::operator=, Known_14066E050::Point_14066E050::operator+, Known_14066E050::SetTextPosition, Known_14066E0F0::Point_14066E050::Point_14066E050, Known_14066E0F0::Point_14066E050::operator=, Known_14066E0F0::Point_14066E050::operator+, Known_14066E0F0::CopyOf, Known_14066E0F0::SetFrame, Known_14066E0F0::sub_000000014066E0F0, UI_CastWidget, SetDisabled, CopyText"
+ ],
+ "functions_verified": [
+  "0x000000014066E050",
+  "0x0000000140D54700"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c7cddf7ed29282060e143c19c185addb7c0987ffaf7175f7660d15895e74f4e7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:51:26",
+ "contributor": "claude",
+ "chat": "2r-l22d",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "2026-12-23 03:56:10Z",
+   "released": "2026-12-23 04:25:40Z",
+   "reason": "one instruction out of place: the original reads the character's game type (movzx eax,[r14+0x124], +0x108) before it stores the mode, ours two stores later",
+   "compiles": 8,
+   "distance": 14,
+   "last_problem": "Screen_140D54BD0::sub_0000000140D54700: 16 byte(s) differ, first at +0x108: ours 89 6c 24 44 89 7c 24 40 / original 41 0f b6 86 24 01 00 00",
+   "best": true
+  }
+ ]
+}

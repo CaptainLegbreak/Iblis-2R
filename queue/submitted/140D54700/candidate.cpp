@@ -208,13 +208,17 @@ struct D2CharacterInfo
     unsigned char nGameType;                // 0x124
 };
 D2CharacterInfo* sub_00000001404C9460();   // 0x00000001404C9460
+// iblis: differs the same object under the type this unit uses
 extern const char g_00000001415F6C40[];   // 0x00000001415F6C40
 extern int g_0000000141EAB2D8;   // 0x0000000141EAB2D8
 extern bool g_0000000141EAB2A4;   // 0x0000000141EAB2A4
 extern int g_0000000141EAB2A0;   // 0x0000000141EAB2A0
 struct SharedPtr_1404D4910;
 void sub_00000001404D4910(SharedPtr_1404D4910* pThis);   // 0x00000001404D4910
-void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+struct String_140035890
+{
+    String_140035890& assign(const char* pText, unsigned long long nLength);   // 0x0000000140069E00
+};
 
 // What the lobby asks for when it looks for games.
 struct GameQuery_140D54700
@@ -229,7 +233,8 @@ struct GameQuery_140D54700
     int nMode;                              // 0x24
     unsigned char nGameType;                // 0x28
 };
-void sub_0000000140C041E0(const GameQuery_140D54700* pQuery);   // 0x0000000140C041E0
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+__declspec(noalias) void sub_0000000140C041E0(const GameQuery_140D54700* pQuery);   // 0x0000000140C041E0
 struct EditBox_140D54700
 {
     char unk0x000[0x558];
@@ -304,6 +309,6 @@ void Screen_140D54BD0::sub_0000000140D54700()
     sub_0000000140C041E0(&tQuery);
     SetDisabled(pJoin, true);
     sub_00000001404D4910(reinterpret_cast<SharedPtr_1404D4910*>(tSelected));
-    sub_0000000140069E00(tFilter, g_00000001415F6C40, 0);
+    reinterpret_cast<String_140035890*>(tFilter)->assign(g_00000001415F6C40, 0);
     nSelected = 0;
 }

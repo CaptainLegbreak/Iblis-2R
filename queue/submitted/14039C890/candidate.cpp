@@ -29,10 +29,10 @@ struct D2UnitStrc
     char unk0x04[0x4];
     int id;                                 // 0x008
     char unk0x0C[0xDC];
-    int dwOwnerType;                        // 0x0E8
-    int dwOwnerId;                          // 0x0EC
+    int nOwnerType;                        // 0x0E8
+    int nOwnerId;                          // 0x0EC
     char unk0xF0[0x38];
-    unsigned int dwFlagEx2;                 // 0x128
+    unsigned int secondaryFlags;                 // 0x128
 };
 
 struct D2GameStrc
@@ -43,7 +43,7 @@ struct D2GameStrc
 
 struct D2ActiveRoomStrc;
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-D2ActiveRoomStrc* sub_000000014029DA80(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
+D2ActiveRoomStrc* COLLISION_GetRoomBySubTileCoordinates(D2ActiveRoomStrc* pRoom, int nX, int nY);   // 0x000000014029DA80
 D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitGUID);   // 0x00000001403772D0
 int sub_0000000140379B10(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, bool bFlag);   // 0x0000000140379B10
 int sub_00000001402948B0(int nX, int nY, D2UnitStrc* pUnit, unsigned int nMask);   // 0x00000001402948B0
@@ -95,6 +95,7 @@ struct Damage_1403991D0
     Damage_1403991D0(const Damage_1403991D0& other);   // 0x00000001403991D0
 };
 void MISSMODE_SetDamageFlags(D2GameStrc* pGame, D2UnitStrc* pMissile, D2UnitStrc* pDefender, Damage_1403991D0* pDamage);   // 0x0000000140401460
+// iblis: differs the fourth argument is set at this call (r9 is the damage)
 
 struct Params_1403AEB70
 {
@@ -148,15 +149,17 @@ struct Event_1403AEB70
     int nSecond;                            // 0x38
     int nThird;                             // 0x3C
 };
-void sub_00000001402DFEC0(unsigned char nQueue, Event_1403AEB70* pEvent);   // 0x00000001402DFEC0
+struct D2UnitFindDataStrc;
+// Not in the original source: noalias, for the callee below. It tells the compiler what the link knew from its body.
+__declspec(noalias) int UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(unsigned char bFlag, D2UnitFindDataStrc* pUnitFindData);   // 0x00000001402DFEC0
 
 inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 {
     if (!pUnit)
         return nullptr;
-    if (!(pUnit->dwFlagEx2 & 0x400))
+    if (!(pUnit->secondaryFlags & 0x400))
         return nullptr;
-    return sub_00000001403772D0(pGame, pUnit->dwOwnerType, pUnit->dwOwnerId);
+    return sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->nOwnerId);
 }
 
 // A missile hits everything its owner may attack around a point, each with a copy of the damage. True when something was hit.
@@ -164,7 +167,7 @@ inline D2UnitStrc* SUNIT_GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
 int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pGame, D2UnitStrc* pMissile, int nX, int nY, int nSize, const Damage_1403991D0* pDamage, int nArg7, int nArg8, int nArg9, int nFlags)
 {
     D2ActiveRoomStrc* pMissileRoom = UNITS_GetRoom(pMissile);
-    D2ActiveRoomStrc* pRoom = sub_000000014029DA80(pMissileRoom, nX, nY);
+    D2ActiveRoomStrc* pRoom = COLLISION_GetRoomBySubTileCoordinates(pMissileRoom, nX, nY);
     Params_1403AEB70 tParams;
     memset(&tParams, 0, sizeof(tParams));
     tParams.nType = nFlags ? nFlags : 0x583;
@@ -179,7 +182,7 @@ int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pGame, D2UnitStrc* 
     tEvent.nFirst = nX;
     tEvent.nSecond = nY;
     tEvent.nThird = nSize;
-    sub_00000001402DFEC0(pGame->nItemsTxtVersion, &tEvent);
+    UNITFINDS_FindAllMatchingUnitsInNeighboredRooms(pGame->nItemsTxtVersion, reinterpret_cast<D2UnitFindDataStrc*>(&tEvent));
     int bHit = 0;
     D2UnitStrc* pOwner = SUNIT_GetOwner(pGame, pMissile);
     if (!pOwner)
