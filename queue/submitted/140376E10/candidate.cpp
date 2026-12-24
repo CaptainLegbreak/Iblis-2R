@@ -22,7 +22,7 @@ struct D2GameStrc
 struct Record_140214DE0
 {
     char unk0x000[0x88];
-    unsigned int dwUberCode;                // 0x088
+    unsigned int nValueC;                // 0x088
     unsigned int elite;                     // 0x08C
     char unk0x090[0x7D];
     unsigned char nLevel;                   // 0x10D
@@ -30,10 +30,10 @@ struct Record_140214DE0
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x258];
-    const Table_140761FF0* pItemCodes;      // 0x0258
-    char unk0x0260[0x1360];
-    Record_140214DE0* pRecords;             // 0x15C0
+    char unk0x0000[0x220];
+    const Table_140761FF0* pItemCodes;      // 0x0220
+    char unk0x0260[0x1378];
+    Record_140214DE0* pRecords;             // 0x15A0
 };
 struct D2DataTablesSlotStrc
 {
@@ -85,9 +85,9 @@ int SUNITNPC_RollGambleUpgrade(D2GameStrc* pGame, int nItemId, int nItemLevel, i
     D2SeedStrc* pSeed = &pGame->tNpcSeed;
     const unsigned int dwUltraCode = pItemsTxtRecord->elite;
     int nNewItemId;
-    if (pItemsTxtRecord->dwUberCode != 0x20202020 && pItemsTxtRecord->dwUberCode)
+    if (pItemsTxtRecord->nValueC != 0x20202020 && pItemsTxtRecord->nValueC)
     {
-        Record_140214DE0* pUberItemsTxtRecord = DATATBLS_GetItemRecordFromItemCode(pGame->nItemsTxtVersion, pItemsTxtRecord->dwUberCode, &nNewItemId);
+        Record_140214DE0* pUberItemsTxtRecord = DATATBLS_GetItemRecordFromItemCode(pGame->nItemsTxtVersion, pItemsTxtRecord->nValueC, &nNewItemId);
         if (pUberItemsTxtRecord)
         {
             const int nUberItemChance = (nItemLevel - pUberItemsTxtRecord->nLevel) * nUberChance + 1;

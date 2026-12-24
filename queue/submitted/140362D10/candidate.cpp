@@ -20,11 +20,11 @@ struct D2SkillsTxt
 struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
-    char pad08[0x38 - 0x08];
-    int nSkillLevel;                        // 0x38
-    char pad3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
-    int nChargesLeft;                           // 0x48
+    char pad08[0x40 - 0x8];
+    int nSkillLevel;                        // 0x40
+    char pad3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
+    int nChargesLeft;                           // 0x50
 };
 
 struct D2SkillListStrc
@@ -40,7 +40,7 @@ struct Record_1400DD5D0;
 struct Unit
 {
     int type;                               // 0x00
-    char pad04[0x88 - 0x04];
+    char pad04[0x88 - 0x4];
     StatList* stats;                    // 0x88
     char pad90[0x100 - 0x90];
     D2SkillListStrc* pPath;               // 0x100
@@ -52,8 +52,8 @@ struct Unit
 
 struct D2DataTablesStrc
 {
-    char pad00[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char pad00[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 
 struct D2DataTablesSlotStrc
@@ -66,7 +66,7 @@ extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
 struct Game_14024AAB0;
 struct Entry_14024AAB0;
-int sub_000000014024B130(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
+int SKILLS_GetBonusSkillLevel(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
 Record_1400DD5D0* sub_00000001400DD5D0(uint8_t nVersion, int nId);   // 0x00000001400DD5D0
 int sub_000000014020BB70(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB70
 
@@ -106,7 +106,7 @@ int sub_0000000140362D10(Unit* pUnit)
                 return 0;
 
             int nLevel = pSkill->nSkillLevel;
-            nLevel += sub_000000014024B130((Game_14024AAB0*)pUnit, (Entry_14024AAB0*)pSkill, 0);
+            nLevel += SKILLS_GetBonusSkillLevel((Game_14024AAB0*)pUnit, (Entry_14024AAB0*)pSkill, 0);
             uint8_t nVersion = pUnit->tableIndex;
             D2_ASSERT(nVersion >= 1 && nVersion <= 3);
             const int nClamped = SKILLS_CapSkillLevel(nLevel, g_aDataTables[nVersion].pDataTables);

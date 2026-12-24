@@ -8,10 +8,10 @@ struct SkillTxt_140366EF0
 struct Skill_140366EF0
 {
     SkillTxt_140366EF0* pTxt;               // 0x00
-    char pad08[0x38 - 0x08];
-    int nLevel;                             // 0x38
-    char pad3C[0x44 - 0x3C];
-    int nQuantity;                          // 0x44
+    char pad08[0x40 - 0x8];
+    int nLevel;                             // 0x40
+    char pad3C[0x4C - 0x44];
+    int nQuantity;                          // 0x4C
 };
 struct Holder
 {
@@ -21,7 +21,7 @@ struct Holder
 struct Unit
 {
     int type;                               // 0x00
-    char pad04[0x100 - 0x04];
+    char pad04[0x100 - 0x4];
     Holder* pPath;                          // 0x100
     char pad108[0x12C - 0x108];
     int nTargetIndex;                               // 0x12C
@@ -31,8 +31,8 @@ struct Unit
 struct Game;
 struct Tables
 {
-    char before[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char before[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {

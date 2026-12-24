@@ -106,21 +106,21 @@ struct D2TradeStrc_1403C2BB0
 struct D2ClientStrc
 {
     int nClientId;                          // 0x000
-    char unk0x04[0x298];
-    int nUnitType;                          // 0x29C
-    int nUnitId;                            // 0x2A0
+    char unk0x04[0x268];
+    int nUnitType;                          // 0x26C
+    int nUnitId;                            // 0x270
     char unk0x2A4[0x04];
-    D2UnitStrc* pPlayer;                    // 0x2A8
+    D2UnitStrc* pPlayer;                    // 0x278
     char unk0x2B0[0x30];
-    Game_1403C2B40* pGame;                      // 0x2E0
+    Game_1403C2B40* pGame;                      // 0x2B0
     char unk0x2E8[0x228];
-    unsigned int dwFlags;                   // 0x510
+    unsigned int dwFlags;                   // 0x4E0
     char unk0x514[0x144];
-    D2ClientStrc* pListNext;                // 0x658
+    D2ClientStrc* pListNext;                // 0x628
     char unk0x660[0x88];
-    D2TradeStrc_1403C2BB0 tTrade;           // 0x6E8
+    D2TradeStrc_1403C2BB0 tTrade;           // 0x6B8
 };
-void sub_00000001403147B0(D2ClientStrc* pClient);   // 0x00000001403147B0
+void D2GAME_PACKETS_SendPacket(D2ClientStrc* pClient);   // 0x00000001403147B0
 void sub_00000001403C2B40(Game_1403C2B40* pGame, D2UnitStrc* pFirst, D2UnitStrc* pSecond);   // 0x00000001403C2B40
 void sub_00000001403C2A50(Game_1403C2B40* pGame, D2UnitStrc* pUnit, D2UnitStrc* pOther);   // 0x00000001403C2A50
 // iblis: differs the same object under the type this unit uses
@@ -209,7 +209,7 @@ inline void CLIENTS_SendPacket(D2ClientStrc* pClient, const D2TradePacketStrc* p
 {
     if (pClient)
     {
-        sub_00000001403147B0(pClient);
+        D2GAME_PACKETS_SendPacket(pClient);
         StringRange_140311430 tRange = { reinterpret_cast<const char*>(pPacket), reinterpret_cast<const char*>(pPacket + 1) };
         reinterpret_cast<IEventSink_140311430*>(g_0000000141915830)->Send(pClient->nClientId, &tRange);
     }
