@@ -1,0 +1,6 @@
+
+## 2r-mkh0 (esk), 2026-12-24 05:27:51Z
+
+# Temporary-target skill: complete first baseline
+Complete primary Unknown_004C9D50.cpp254..331 plus full current1162 flow and independent exact FD7F0/FD880 seven-slot callers. All ordinary direct API roles known: records, target/path first XY/setter, client Start/Do, sound5, overlay7, state record/Toggle/Refresh. Modern Start has5 actual caller slots(Unit,id,-1,level,1), Do5(Unit,id,level,mode,false); every slot retained. Unit castID save/increment/restore from globalSettings68 source-local modern scope preserved, defined unsigned increment handles all low32values. Full true ToggleState118 branch from matched29D1C0 included, canonical false remains opaque; actual state-count signed conversion and dynamic tail pointer view retained, no invented fixed array. Four retailassert sites. No wire/protection/loader bodywork.
+ONE substantive compile1110raw/1096 after2stock dropped setups versus1162, broad difference. All7target source slots/nullableVersion/Flag/Cast and source goto restore maintained. No EQUAL/equivalence claim, no stack/register grammar repeats. Fullsource/tries/hash archived. Claim actualterminal0+separateownJSON precededbrief/writes/compile.
