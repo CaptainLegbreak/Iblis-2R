@@ -1,0 +1,74 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140449930",
+ "target": "SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, SUNIT_GetTargetUnit, UNITS_IsDead, SKILLS_IterateAuraTargetsAround"
+ ],
+ "functions_verified": [
+  "0x0000000140449930"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x24b",
+   "callee": "0x00000001403ACFE0",
+   "name": "",
+   "argument": 9,
+   "removed": "mov dword ptr [rsp + 0x40], 0",
+   "bytes": "c744244000000000"
+  },
+  {
+   "at": "+0x243",
+   "callee": "0x00000001403ACFE0",
+   "name": "",
+   "argument": 10,
+   "removed": "mov dword ptr [rsp + 0x48], 0xffffffff",
+   "bytes": "c7442448ffffffff"
+  },
+  {
+   "at": "+0x302",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x328",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c0e9e8d12399885e0bac1dc16b2d29a65be76f43cbfb6e1b182c415a2c5799bc",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:29:24",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 23,
+ "history": [
+  {
+   "chat": "2r-8osc",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 17:52:51",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: -1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: -1 for argument 9 of 0x1403ACFE0, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}

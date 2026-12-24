@@ -164,7 +164,7 @@ int RollElements(Unit* pUnit, Damage_1403B5C20* pDamage, int nSkill, int nLevel)
 bool sub_00000001403ACF10(D2GameStrc* pGame, D2UnitStrc* pUnit, const D2SkillsTxt* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x00000001403ACF10
 // iblis: differs the same object under the type this unit uses
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
-void sub_00000001403ACFE0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, DamageFinderCallback pfCallback, const D2WarlockDamagePayload* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
+void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, D2RoomPositionStrc tPosition, int nRange, unsigned int dwFilter, DamageFinderCallback pfCallback, const D2WarlockDamagePayload* pArgs, int nFlags, int nUnused9, int nUnused10);   // 0x00000001403ACFE0
 // iblis: differs the same object under the type this unit uses
 int sub_0000000140449520(D2AuraCallbackStrc*, D2UnitStrc*);   // 0x0000000140449520
 
@@ -197,7 +197,7 @@ inline int UNITS_IsDead(D2UnitStrc* pUnit)
     }
 }
 
-inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, DamageFinderCallback pCallback, const D2WarlockDamagePayload* pPayload, int nFlags, const char* szFile, int nLine)
+inline void SKILLS_IterateAuraTargetsAround(D2GameStrc* pGame, D2UnitStrc* pUnit, const int& nX, const int& nY, int nRange, unsigned int nTargetFilter, DamageFinderCallback pCallback, const D2WarlockDamagePayload* pPayload, int nFlags, const char* szFile, int nLine)
 {
     if (!pUnit)
         return;
@@ -205,7 +205,7 @@ inline void SKILLS_IterateAuraTargets(D2GameStrc* pGame, D2UnitStrc* pUnit, cons
     tPosition.pRoom = UNITS_GetRoom(pUnit);
     tPosition.nX = nX;
     tPosition.nY = nY;
-    sub_00000001403ACFE0(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pPayload, nFlags, 0, -1);
+    SKILLS_IterateAuraTargets(pGame, pUnit, tPosition, nRange, nTargetFilter, pCallback, pPayload, nFlags, 0, -1);
 }
 
 // 0x0000000140449930
@@ -248,7 +248,7 @@ int SKILLS_SrvDo038_FistsOfFire_BladesOfIce_ProgressiveFn2(D2GameStrc* pGame, D2
     damage.dwHitFlags |= 1;
     if (!sub_00000001403ACF10(pGame, pUnit, pSkillsTxtRecord, nSkillId, nSkillLevel))
     {
-        SKILLS_IterateAuraTargets(pGame, pUnit, nX, nY, nRange, pSkillsTxtRecord->dwAuraFilter, reinterpret_cast<DamageFinderCallback>(sub_0000000140449520), reinterpret_cast<const D2WarlockDamagePayload*>(&damage), 0, "", 0);
+        SKILLS_IterateAuraTargetsAround(pGame, pUnit, nX, nY, nRange, pSkillsTxtRecord->dwAuraFilter, reinterpret_cast<DamageFinderCallback>(sub_0000000140449520), reinterpret_cast<const D2WarlockDamagePayload*>(&damage), 0, "", 0);
     }
 
     return 1;

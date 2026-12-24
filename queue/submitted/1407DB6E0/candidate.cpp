@@ -15,6 +15,7 @@ extern const char g_0000000141788AB8[];     // 0x0000000141788AB8
 extern DefaultAllocator g_DefaultAllocator; // 0x0000000141F2E6B8
 extern IAllocator* g_pAllocator;            // 0x0000000141F2E780
 
+// iblis: differs the name this unit needs
 inline IAllocator* GetAllocator_1407DB8D0()
 {
     if (!g_pAllocator)
@@ -51,11 +52,11 @@ struct List_1407DB8D0
     int nMoving;                            // 0xAC
     int nCapacity;                          // 0xB0
 
-    bool Insert(Item_1407DB8D0* pItem, long long nIndex);
+    bool InsertFixed(Item_1407DB8D0* pItem, long long nIndex);
 };
 
 // 0x00000001407DB6E0
-bool List_1407DB8D0::Insert(Item_1407DB8D0* pItem, long long nIndex)
+bool List_1407DB8D0::InsertFixed(Item_1407DB8D0* pItem, long long nIndex)
 {
     if (!pItem)
         return false;
