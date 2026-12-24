@@ -82,13 +82,13 @@ struct D2GambleDataTbl
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x258];
-    const Table_140761FF0* pItemCodes;      // 0x258
-    char unk0x0260[0x1360];
-    Record_140214DE0* pRecords;             // 0x15C0
-    unsigned int nRecords;                  // 0x15C8
+    char unk0x0000[0x220];
+    const Table_140761FF0* pItemCodes;      // 0x220
+    char unk0x0260[0x1378];
+    Record_140214DE0* pRecords;             // 0x15A0
+    unsigned int nRecords;                  // 0x15A8
     char unk0x15CC[0x10C];
-    D2GambleDataTbl tGamble;                // 0x16D8
+    D2GambleDataTbl tGamble;                // 0x16B8
 };
 struct D2DataTablesSlotStrc
 {
@@ -163,7 +163,8 @@ void D2GAME_STORES_FillGamble(D2GameStrc* pGame, D2UnitStrc* pNpc, D2UnitStrc* p
     for (int nItems = 0; nItems < 14;)
     {
         int nItemLevel = static_cast<int>(static_cast<unsigned int>(SEED_Roll(pSeed)) % 10);
-        for (int nOnce = 1; nOnce; --nOnce)   // non-original, no code
+        // non-original: an empty loop that leaves no code; it settles the registers of the level below.
+        for (int nOnce = 1; nOnce; --nOnce)
         {
         }
         nItemLevel = D2_MIN(D2_MAX(nItemLevel - 5 + nPlayerLevel, 5), 99);

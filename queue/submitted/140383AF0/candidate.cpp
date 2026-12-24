@@ -18,8 +18,8 @@ struct D2StatListStrc
 };
 struct Tables_140383AF0
 {
-    char p00[0x2D0];
-    int nStates;                            // 0x2D0
+    char p00[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -56,11 +56,12 @@ struct D2UnitStrc
 };
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 void SUNIT_SetUninterruptable(D2UnitStrc* pUnit, int bSetUninterruptable);   // 0x000000014032EBF0
+// iblis: differs the same parameters, under the types this unit uses
 void sub_000000014038CB80(D2UnitStrc* pUnit, int nMode, ModeChange* pChange);   // 0x000000014038CB80
-void sub_000000014038C4A0(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
+void D2GAME_ModeChange(D2GameStrc* pGame, ModeChange* pChange, int nArg);   // 0x000000014038C4A0
 void sub_00000001401F79B0(D2ActiveRoomStrc* pRoom, int nUnitType, int nUnitId);   // 0x00000001401F79B0
 // iblis: differs its first argument is the room that UNITS_GetRoom gives back
-void sub_0000000140237A30(D2UnitStrc* pUnit);   // 0x0000000140237A30
+void UNITS_FreeCollisionPath(D2UnitStrc* pUnit);   // 0x0000000140237A30
 void sub_0000000140262690(D2UnitStrc* pUnit);   // 0x0000000140262690
 static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID);
 
@@ -105,7 +106,7 @@ __forceinline Tables_140383AF0* GetTables(unsigned char nVersion)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 inline int CheckState(D2UnitStrc* pUnit, int nState)
@@ -143,9 +144,9 @@ bool sub_0000000140383AF0(D2GameStrc* pGame, unsigned int nUnitId)
     {
         ModeChange tChange;
         sub_000000014038CB80(pUnit, 12, &tChange);
-        sub_000000014038C4A0(pGame, &tChange, 1);
+        D2GAME_ModeChange(pGame, &tChange, 1);
         sub_00000001401F79B0(UNITS_GetRoom(pUnit), 1, nUnitId);
-        sub_0000000140237A30(pUnit);
+        UNITS_FreeCollisionPath(pUnit);
         sub_0000000140262690(pUnit);
     }
     return true;

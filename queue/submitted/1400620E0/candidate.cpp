@@ -18,7 +18,8 @@ public:
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual void Stop();                 // +0x48
+    virtual void Added0();
+    virtual void Stop();                 // +0x50
 };
 
 struct ServiceHost_1400620E0
