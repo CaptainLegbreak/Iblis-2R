@@ -674,7 +674,7 @@ def run_build(va, src, img, log, build, copy=None):
                     # a function can need both: the dropped setups removed, then the home slots moved
                     # (tools/homeslot.py); try the home-slot pass on the stripped object before giving up
                     import homeslot
-                    o3, hnotes = homeslot.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16))
+                    o3, hnotes = homeslot.normalise(o2, o2.symbols[tsym[0]['idx']], img, int(va, 16), homeslot.argument_slots(src, int(va, 16)))
                     if o3 is not None:
                         c3 = Comparer(img, o3, defs, refs)
                         try:
@@ -718,7 +718,7 @@ def run_build(va, src, img, log, build, copy=None):
     homeslot_changes = list(homeslot_both)
     if status == 'DIFF':
         import homeslot
-        o2, hnotes = homeslot.normalise(obj, tsym[0], img, int(va, 16))
+        o2, hnotes = homeslot.normalise(obj, tsym[0], img, int(va, 16), homeslot.argument_slots(src, int(va, 16)))
         if o2 is not None:
             c2 = Comparer(img, o2, defs, refs)
             try:
