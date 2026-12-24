@@ -5411,3 +5411,12 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **A loop whose skip test jumps past a second test** (`test dil,dil; jne L; cmp; jbe next; ...; L: cmp; jae`): `if (!bFound && x) { bFound = true; ... } if (bFound) { if (y) return ...; }`, not one test behind the other
   (0x140B375B0). It also stopped the compiler from reading a member ahead of both branches.
 
+## Run-time tables, data-table slots, IsDead (chat 2r-l34k, 2026-12-24)
+
+- **A static table filled at run time with values our compiler folds** (protobuf's oneof offsets): a plain `static const int t[] = {...}` becomes static data and the guard goes. Let a `__forceinline`
+  function fill a local `const int a[]`, `memcpy` it into a `template <int N> struct FieldOffsets { int aOffsets[N]; FieldOffsets() {} };` and return that by value; `static const FieldOffsets<N> t(Make(p));`
+  keeps the guard and gives `movdqa` of the constant, `movdqu`, then immediates for the rest. No barrier needed. Constants in front of the run-time part are static data: declare the table's start extern
+  and put the class behind it. `contrib/lane13/oneof-statics/nobarrier.py` does it (0x1411C6390, 0x1411CF930; six more wait for a tool review).
+- **Registers off in a function that reads a data table**: name the slot again at each use, `DATATBLS_GetSlot(nVersion)->...`, instead of holding it in a pointer (0x1401C17A0, all registers at once).
+  There `const short nState` gave `movsx eax; test ax,ax`.
+- **Two branches threaded where the original has a value**: an inlined IsDead written flat, `if (x) return 1; return 0;`, keeps the original's jumps (0x140453AD0).
