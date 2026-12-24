@@ -43,7 +43,7 @@ struct D2UnitStrc
 };
 
 void sub_00000001402EB5B0(D2GameStrc* pGame, UnitEvent* pEvent);   // 0x00000001402EB5B0
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pArg, int nEvent, int a7, int a8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pArg, int nEvent, int a7, int a8);   // 0x00000001402EC000
 
 inline void RemoveEvents(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType)
 {
@@ -90,7 +90,7 @@ void sub_000000014032DF20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPosition, i
 
     if (!nRate)
     {
-        Event(pGame, pUnit, 1, pGame->nGameFrame + 1, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pGame, pUnit, 1, pGame->nGameFrame + 1, nullptr, 0, 0, 0);
         return;
     }
 
@@ -110,7 +110,7 @@ void sub_000000014032DF20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPosition, i
                 int nEvent;
                 if (pUnit->pAnimSeq)
                 {
-                    // Inferred: an empty loop here keeps the image's order for the sequence frame lookup.
+                    // non-original: an empty loop here keeps the image's order for the sequence frame lookup.
                 for (int nOnce = 1; nOnce; --nOnce) {}
                 D2AnimSeqFrameStrc* pSeqFrame = GetAnimSeqFrame(pUnit, nIndex << 8);
                     D2_ASSERT(pSeqFrame);
@@ -128,11 +128,11 @@ void sub_000000014032DF20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPosition, i
                     case 1:
                     case 2:
                     case 4:
-                        Event(pGame, pUnit, 0, nGameFrame, nullptr, nEvent, nCounter, 0);
+                        EVENT_ScheduleTimer(pGame, pUnit, 0, nGameFrame, nullptr, nEvent, nCounter, 0);
                         ++nCounter;
                         break;
                     case 3:
-                        Event(pGame, pUnit, 0, nGameFrame, nullptr, 3, 0, 0);
+                        EVENT_ScheduleTimer(pGame, pUnit, 0, nGameFrame, nullptr, 3, 0, 0);
                         break;
                     }
                 }
@@ -140,5 +140,5 @@ void sub_000000014032DF20(D2GameStrc* pGame, D2UnitStrc* pUnit, int nPosition, i
         } while (nNext < nFrameCount);
     }
 
-    Event(pGame, pUnit, 1, (nGameFrame == pGame->nGameFrame ? nGameFrame + 1 : nGameFrame) + 1, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pUnit, 1, (nGameFrame == pGame->nGameFrame ? nGameFrame + 1 : nGameFrame) + 1, nullptr, 0, 0, 0);
 }

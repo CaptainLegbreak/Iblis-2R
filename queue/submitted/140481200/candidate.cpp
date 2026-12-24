@@ -27,7 +27,6 @@ struct Optional_140481200
 {
     long long nValue;
     bool bHasValue;
-    ~Optional_140481200() { bHasValue = false; }
 };
 
 struct Object_140481200

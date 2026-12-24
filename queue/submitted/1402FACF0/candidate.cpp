@@ -96,7 +96,7 @@ struct Inventory
     void* pCursorItem;                      // 0x40
 };
 int sub_00000001402FA760(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nItemId, int nTargetId);   // 0x00000001402FA760
-int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc, unsigned char nArg5);   // 0x0000000140242B60
+int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc);   // 0x0000000140242B60
 int sub_00000001402385C0(D2UnitStrc* pUnit, unsigned char nPage, int bExpansion);   // 0x00000001402385C0
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
 int sub_000000014023F460(void* pInventory, D2UnitStrc* pItem, int nGrid, int* pX, int* pY, unsigned char nPage);   // 0x000000014023F460
@@ -242,7 +242,7 @@ int sub_00000001402FACF0(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
     if (sub_00000001402FA760(pGame, pPlayer, nItemId, nOtherId))
         return 1;
     D2UnitStrc* pOffHand = SUNIT_GetServerUnit(pGame, 4, nOffHandId);
-    if (sub_0000000140242B60(pPlayer, SUNIT_GetServerUnit(pGame, 4, nItemId), pOffHand, nHand, 0xFF))
+    if (sub_0000000140242B60(pPlayer, SUNIT_GetServerUnit(pGame, 4, nItemId), pOffHand, nHand))
         return 1;
 
     D2UnitStrc* pMoved = SUNIT_GetServerUnit(pGame, 4, nOffHandId);

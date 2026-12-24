@@ -62,7 +62,7 @@ void sub_0000000140155B90(Panel_140155B90* pThis, int nId);   // 0x0000000140155
 struct Object_140C4D2B0;
 void sub_00000001405FECC0(Object_140C4D2B0* pObject);   // 0x00000001405FECC0
 struct IObject_1405FED20;
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 
 __forceinline void SendPanel_1401EF7C0(const char* pAction, unsigned long long nSeed)
 {
@@ -104,7 +104,7 @@ void sub_00000001401EF7C0(Widget* pArg1, bool bForce)
     }
     else
     {
-        sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pObject);
+        sub_00000001405FED20((IObject_1405FED20*)pObject);
         SendPanel_1401EF7C0("losePanel", 0xaf63fe4c86022652ull);
     }
 }

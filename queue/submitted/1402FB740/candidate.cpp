@@ -97,7 +97,7 @@ struct Inventory
 int sub_00000001402FA760(D2GameStrc* pGame, D2UnitStrc* pPlayer, int nItemId, int nTargetId);   // 0x00000001402FA760
 int sub_0000000140236280(D2UnitStrc* pUnit, D2UnitStrc* pItem, int* pBodyLoc);   // 0x0000000140236280
 // iblis: differs the same object under the type this unit uses
-int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc, unsigned char nArg5);   // 0x0000000140242B60
+int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc);   // 0x0000000140242B60
 int sub_0000000140240870(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pFirst, D2UnitStrc* pSecond, unsigned int* pFirstPoint, unsigned int* pSecondPoint);   // 0x0000000140240870
 int sub_00000001402F1F70(D2UnitStrc* pFirst, D2UnitStrc* pSecond, const int* pItemIds, const ItemPosition* pFrom, const ItemPosition* pTo, const ItemPosition* pSwap);   // 0x00000001402F1F70
 void* sub_0000000140236970(D2UnitStrc* pUnit);   // 0x0000000140236970
@@ -278,7 +278,7 @@ int sub_00000001402FB740(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
     D2UnitStrc* pSecond = SUNIT_GetServerUnit(pGame, 4, aItemIds[2]);
     if (!pItem || !pFirst || !pSecond)
         return 1;
-    if (sub_0000000140242B60(pPlayer, pItem, pSecond, aTo[0].nBodyLoc, 0xFF))
+    if (sub_0000000140242B60(pPlayer, pItem, pSecond, aTo[0].nBodyLoc))
         return 1;
     {
         int nFreeLoc;

@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014032DF20",
+ "target": "sub_000000014032DF20",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RemoveEvents, GetAnimSeqFrame"
+ ],
+ "functions_verified": [
+  "0x000000014032DF20"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x270",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c8980e49a4e2eccdf3a026f7f429966928aef301f2a73f238477e4c3be7e903",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 18:37:52",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l36k",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:16:45",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, so keep this source. The comment beside the empty loop has to call it non-original (\"Inferred\" says the opposite): change that word and submit again",
+   "reason": "verifier (claude) sent it back: the bytes match, so keep this source. The comment beside the empty loop has to call it non-original (\"Inferred\" says the opposite): change that word and submit again"
+  }
+ ]
+}

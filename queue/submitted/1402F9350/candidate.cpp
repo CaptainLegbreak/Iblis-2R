@@ -58,7 +58,7 @@ bool sub_00000001402D7E10(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition
 void sub_0000000140347120(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, int nMode, int nPage, int nBodyLoc, D2PathPointStrc tPosition);   // 0x0000000140347120
 void sub_0000000140262540(D2UnitStrc* pUnit);   // 0x0000000140262540
 
-int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc, unsigned char nArg5);   // 0x0000000140242B60
+int sub_0000000140242B60(D2UnitStrc* pUnit, D2UnitStrc* pItem, D2UnitStrc* pOther, int nBodyLoc);   // 0x0000000140242B60
 
 // Its body in view (non-original): the link knew that it leaves r8 and r9 alone.
 static __declspec(noinline) D2UnitStrc** sub_000000014032BC10(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)   // 0x000000014032BC10
@@ -171,7 +171,7 @@ int sub_00000001402F9350(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_14
 
     D2UnitStrc* pFirst = SUNIT_GetServerUnit(pGame, 4, aItemIds[0]);
     D2UnitStrc* pOther = SUNIT_GetServerUnit(pGame, 4, aItemIds[1]);
-    if (pFirst && pOther && sub_0000000140242B60(pPlayer, pFirst, pOther, nHand, 0xFF))
+    if (pFirst && pOther && sub_0000000140242B60(pPlayer, pFirst, pOther, nHand))
         return 1;
     if (!sub_00000001402D7E10(pPlayer, aFrom, aTo, aItemIds, 2))
         return 1;

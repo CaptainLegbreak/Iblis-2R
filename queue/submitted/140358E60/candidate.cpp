@@ -12,10 +12,10 @@ struct D2ClientStrc
 {
     char _unk0x00[0x0C];
     unsigned char nClassId;                 // 0x0C
-    char _unk0x0D[0x2E8 - 0x0D];
-    unsigned char nActNo;                     // 0x2E8
-    char _unk0x2E9[0x510 - 0x2E9];
-    unsigned int dwFlagsEx;                 // 0x510
+    char _unk0x0D[0x2B8 - 0xD];
+    unsigned char nActNo;                     // 0x2B8
+    char _unk0x2E9[0x4E0 - 0x2B9];
+    unsigned int dwFlagsEx;                 // 0x4E0
 };
 
 struct D2SkillsTxt
@@ -27,12 +27,12 @@ struct D2SkillStrc
 {
     D2SkillsTxt* pSkillsTxt;                // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
-    char _unk0x10[0x38 - 0x10];
-    int nSkillLevel;                        // 0x38
-    char _unk0x3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
-    char _unk0x48[0x4C - 0x48];
-    int bExcludeFromHighest;                // 0x4C
+    char _unk0x10[0x40 - 0x10];
+    int nSkillLevel;                        // 0x40
+    char _unk0x3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
+    char _unk0x48[0x54 - 0x50];
+    int bExcludeFromHighest;                // 0x54
 };
 
 struct D2SkillListStrc
@@ -51,7 +51,7 @@ struct D2UnitStrc
 {
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
-    char _unk0x08[0x10 - 0x08];
+    char _unk0x08[0x10 - 0x8];
     D2PlayerDataStrc* pPlayerData;          // 0x10
     char _unk0x18[0x100 - 0x18];
     D2SkillListStrc* pSkills;               // 0x100
@@ -73,7 +73,7 @@ Record_14006E750* sub_000000014006E750(unsigned char nVersion, int nId);   // 0x
 void sub_0000000140368060(D2UnitStrc* pUnit, int bLeftSkill, int nSkillId, unsigned int nOwnerId);   // 0x0000000140368060
 // iblis: differs the original passes the constant 0xFFFFFFFF as an unsigned value here
 int sub_00000001403585E0(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc* pPlayer);   // 0x00000001403585E0
-bool sub_000000014029CAF0(unsigned char nMode, int nKind);   // 0x000000014029CAF0
+bool sub_000000014029CAF0(unsigned char nMode);   // 0x000000014029CAF0
 int sub_00000001403582D0(D2GameStrc* pGame, D2ClientStrc* pClient, D2UnitStrc* pPlayer);   // 0x00000001403582D0
 void sub_000000014031C8F0(D2GameStrc* pGame, D2UnitStrc* pPlayer, int bGameEnter);   // 0x000000014031C8F0
 
@@ -161,7 +161,7 @@ int PLRSAVE2_CreateNewbiePlayer(D2GameStrc* pGame, D2ClientStrc* pClient, D2Unit
             return nError;
         }
 
-        if (sub_000000014029CAF0(pGame->nDataSet, 4))
+        if (sub_000000014029CAF0(pGame->nDataSet))
         {
             nError = sub_00000001403582D0(pGame, pClient, pPlayer);
             if (nError)
