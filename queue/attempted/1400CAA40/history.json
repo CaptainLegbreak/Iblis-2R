@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:38:35Z",
+  "released": "2026-12-24 02:51:19Z",
+  "reason": "filed equivalent: only nX/nY in ebp/r14 swapped; tried store order, param copies, abs(), asmclimb; see NOTES",
+  "compiles": 10,
+  "distance": 1002,
+  "last_problem": "sub_00000001400CAA40: ours is 479 bytes, the original is 477",
+  "best": true
+ }
+]
