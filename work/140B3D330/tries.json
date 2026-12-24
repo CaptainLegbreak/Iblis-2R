@@ -5,5 +5,12 @@
   "status": "DIFF",
   "distance": 1002,
   "first_problem": "Cache_140B3D330::SetData: ours is 252 bytes, the original is 250"
+ },
+ {
+  "time": "2026-12-23 19:39:57",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1002,
+  "first_problem": "Cache_140B3D330::SetData: ours is 252 bytes, the original is 250"
  }
 ]

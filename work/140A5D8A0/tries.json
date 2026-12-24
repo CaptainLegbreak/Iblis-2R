@@ -1,0 +1,23 @@
+[
+ {
+  "time": "2026-12-23 19:48:49",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1052,
+  "first_problem": "sub_0000000140A5D8A0: ours is 508 bytes, the original is 456"
+ },
+ {
+  "time": "2026-12-23 19:49:41",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140A5D8A0\\candidate.cpp(115): error C2065: 'pThis': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 20:04:38",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "CmdQueue_140A5D8A0::Present: ours is 469 bytes, the original is 456"
+ }
+]

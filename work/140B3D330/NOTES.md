@@ -21,3 +21,9 @@
 - Target: 250 bytes, 67 instructions. Best: DIFF, 252/250 bytes, 67/67 instructions; only register assignment differs: target uses rbp for pData and r15 for nBytes (and pushes rbx/rbp/rdi early), while the build uses r15 for pData and rbp for nBytes (pushes rbx/rdi/r15 early). Everything else matches instruction for instruction.
 - Attempts: 1 real `run_match.py` attempt logged (252/250 DIFF). Many `--scratch` variants tested (types, const/restrict, branch order, local aliases, free function) and recorded nothing; no EQUAL.
 - Blocker: MSVC register allocation of the two long-lived callee-saved values pData and nBytes is swapped; source form did not change the allocation. No claim/submit.
+
+## Round 29 one-attempt retry
+
+- Checked matched neighbours sharing the same code shape: 140B3CEC0 (228 B) and 140B3CFB0 (236 B) both take r8 as a pointer and keep it in rbp (`mov rbp, r8`); nearest matched 140B3D240 keeps its 4th argument in ebp. This confirms the target pairing: r8 pData -> rbp, r9d nSize -> edi, total nBytes -> r15.
+- Tried scratch variants changing only declarations, constness, aliases, memcpy casts and local declaration order (all still 252/250 bytes, 67 instructions) plus helper/cstring forms; none changed the compiler allocation to rbp for pData. No size padding or logic change was made.
+- One real attempt logged (2nd real try): DIFF, 252/250 bytes, 67/67 instructions. No EQUAL, no claim, no submit.

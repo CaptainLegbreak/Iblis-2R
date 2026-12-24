@@ -61,3 +61,15 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
   - rank 14 1401F6960: `sub_00000001401F6960`, 341 B; best DIFF 338/341, 81/83.
   - rank 15 140B3D330: `Cache_140B3D330::SetData`, 250 B; best DIFF 252/250, 67/67 (pData/nBytes register swap).
 - Job 3 retry 140F305A0 (rank 2): copied neighbour `FiniteAbs2(tInf, x)` operand pairing, giving xmm1/xmm0/xmm2 as target; EQUAL 426/426, 108/108 on the single real attempt; source audit passed; submitted.
+
+**First near-miss fix:** when the size and the instruction count are both equal and only an operand differs, look for the matched neighbour that shows the same pairing and copy that pairing.
+
+## Round 29 results
+
+- `140F305A0` matched by the verifier (Round 28 submit).
+- Near-miss retries: `1409F6750` (rank 11) best DIFF 881/881, 216/216 (6-byte store order at +0x146, one retry); `140B3D330` (rank 15) best DIFF 252/250, 67/67 (pData/nBytes register swap, one retry).
+- Rank 16 `140A5D8A0`: `pm_dx12::CmdQueue::Present`, 456 B; best DIFF 469/456, 114/114.
+- Rank 17 `140223C80`: `sub_0000000140223C80`, 226 B; best DIFF 227/226, 60/59.
+- Rank 18 `1409E6B90`: FreeType `sfnt_init_face`, 2292 B; EQUAL 2292/2292, 626/626; audit passed; submitted and matched by verifier.
+- Rank 19 `1408B6500`: `Owner_1408B6500::SwapAt`, 471 B; best DIFF 471/471, 95/95.
+- Rank 20 `14136FD50`: `sub_000000014136FD50`, 615 B; real attempt DIFF 612/615, 149/152 (recorded at start of Round 30).
