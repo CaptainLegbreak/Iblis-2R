@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:09:53Z",
+  "released": "2026-12-24 00:19:45Z",
+  "reason": "one byte: mov byte [rax+rbx], 0 (the text's end after the added backslash) where ours has [rbx+rax]. Filed as equivalent. Twenty ways to write the append, C++14 and 17, a 150 s walk: the same byte",
+  "compiles": 7,
+  "distance": 1,
+  "last_problem": "sub_0000000141399F90: 1 byte(s) differ, first at +0x9c: ours 03 00 48 89 5d cf 4c 8b / original 18 00 48 89 5d cf 4c 8b",
+  "best": true
+ }
+]
