@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403C9E30",
+ "target": "sub_00000001403C9E30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, QUESTS_GetQuestData"
+ ],
+ "functions_verified": [
+  "0x00000001403C9E30"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xc0",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bcf2648c1bd5df7ba2843e5be373cfdf3f6ea53946e3a9809b4c48a1142af322",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:24:30",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403C9E30: ours is 155 bytes, the original is 215 with 1 LTCG dropped-argument setup(s) removed: sub_00000001403C9E30: ours is 148 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403C9E30: ours is 155 bytes, the original is 215 with 1 LTCG dropped-argument setup(s) removed: sub_00000001403C9E30: ours is 148 bytes, the origina"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}

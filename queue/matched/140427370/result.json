@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140427370",
+ "target": "sub_0000000140427370_HitAndSetState",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DamageCallbackStorage::DamageCallbackStorage, DamageCallbackStorage::getObject, DamageCallbackStorage::~DamageCallbackStorage, DamageList::DamageList, DamageList::~DamageList, D2DamageStrc::~D2DamageStrc, DATATBLS_GetStatesTxtCount, STATLIST_SetExpireFrame, SUNIT_GetTargetUnit, STATLIST_SetRemoveCallback"
+ ],
+ "functions_verified": [
+  "0x0000000140427370"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3d7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3fd",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x423",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c24f081aa45c37a9c47191e561618f4ebc46a278104c20d47589c09ab27866da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:26:31",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140427370_HitAndSetState: ours is 1090 bytes, the original is 1068 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140427370_HitAndSetState",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140427370_HitAndSetState: ours is 1090 bytes, the original is 1068 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140427370_HitAndSetState"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}

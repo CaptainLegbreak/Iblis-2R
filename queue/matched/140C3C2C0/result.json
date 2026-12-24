@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C3C2C0",
+ "target": "sub_0000000140C3C2C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Children_0000000140C3C2C0::begin, Children_0000000140C3C2C0::end, CLIENT_SendCommand"
+ ],
+ "functions_verified": [
+  "0x0000000140C3C2C0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8b4472928d996e9bf5a733bd85b565a8746f2360ff0562d672002ab20ef84eec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:26:35",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140C3C2C0: ours is 115 bytes, the original is 120 bodies not compared (no marker and not used by the target): Children_0000000140C3C2C0::begin, Child",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140C3C2C0: ours is 115 bytes, the original is 120 bodies not compared (no marker and not used by the target): Children_0000000140C3C2C0::begin, Child"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}

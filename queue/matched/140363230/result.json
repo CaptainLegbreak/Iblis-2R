@@ -1,0 +1,68 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140363230",
+ "target": "sub_0000000140363230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, GetVersion, GetType, GetId, GetExtended, ApplyRatio, UnitGetStatValue, CheckState, FindStatListByFlag, GetStatListFromUnitAndFlag, GetState, SetExpiry, CheckStateMaskExp, STATLIST_SetRemoveCallback"
+ ],
+ "functions_verified": [
+  "0x0000000140363230"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x46f",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x495",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x4bb",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bd1e00455285c4a416a0f3e6d5b8521ff5f07687e3285fd6e1ea9b0acf81b2a1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:30:06",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140363230: ours is 1242 bytes, the original is 1220 with 5 LTCG dropped-argument setup(s) removed: sub_0000000140363230: ours is 1212 bytes, the orig",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140363230: ours is 1242 bytes, the original is 1220 with 5 LTCG dropped-argument setup(s) removed: sub_0000000140363230: ours is 1212 bytes, the orig"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}

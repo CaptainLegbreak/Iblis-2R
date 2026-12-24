@@ -1,0 +1,52 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403A2B60",
+ "target": "MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, DATATBLS_IsState, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, UNITS_GetUnitType, UNITS_GetUnitId, D2_Max, SKILLS_EvalCalc, STATLIST_GetStatListFromUnitAndState, STATLIST_SetState, STATLIST_SetExpireFrame, STATLIST_SetRemoveCallback"
+ ],
+ "functions_verified": [
+  "0x00000001403A2B60"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x250",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "a60d926de646ac7aa150d026f47f2bf9a65d043a406728266dda74e34e4b958f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:30:08",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither+0xe6: g_aDataTables is marked 0x141d259c0 but the original uses 0x1b33fb992. That is outside the image: not a",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither+0xe6: g_aDataTables is marked 0x141d259c0 but the original uses 0x1b33fb992. That is outside the image: not a"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}

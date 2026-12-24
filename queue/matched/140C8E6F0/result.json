@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140C8E6F0",
+ "target": "sub_0000000140C8E6F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Call_140C8E6F0::Get, GetValue_140C8E6F0, As_140C8E6F0, Read_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0, Cast_140C8E6F0"
+ ],
+ "functions_verified": [
+  "0x0000000140C8E6F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "630a965b1a2b611ad6832d09e5f2cf7e4d4d8216afdc15782caa2c3ba889d2f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:26:36",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "4 sub_0000000140C8E6F0: ours is 611 bytes, the original is 570 bodies not compared (no marker and not used by the target): Call_140C8E6F0::Get, GetValue_140C8E6F0",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 sub_0000000140C8E6F0: ours is 611 bytes, the original is 570 bodies not compared (no marker and not used by the target): Call_140C8E6F0::Get, GetValue_140C8E6F0"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 19:32:53"
+}
