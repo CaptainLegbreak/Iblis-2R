@@ -24,12 +24,12 @@ struct Page_14029BEF0
 
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x1340];
-    Page_14029BEF0* pPages;                 // 0x1340
-    unsigned long long nPages;              // 0x1348
-    char unk0x1350[0x1880 - 0x1350];
-    Record_14029BEF0* pRecords;             // 0x1880
-    unsigned long long nRecords;            // 0x1888
+    char unk0x0000[0x1320];
+    Page_14029BEF0* pPages;                 // 0x1320
+    unsigned long long nPages;              // 0x1328
+    char unk0x1330[0x1860 - 0x1330];
+    Record_14029BEF0* pRecords;             // 0x1860
+    unsigned long long nRecords;            // 0x1868
 };
 
 struct D2DataTablesSlotStrc

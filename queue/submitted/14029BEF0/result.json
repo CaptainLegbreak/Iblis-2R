@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014029BEF0",
+ "target": "sub_000000014029BEF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HasPage, AnyHasPage, MakeRange, URecord_14029BEF0::?$PointerArray::begin, URecord_14029BEF0::?$PointerArray::end"
+ ],
+ "functions_verified": [
+  "0x000000014029BEF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xaa",
+   "callee": "0x000000014029D500",
+   "name": "sub_000000014029D500",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0xff",
+   "callee": "0x000000014029D300",
+   "name": "sub_000000014029D300",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  },
+  {
+   "at": "+0x1e5",
+   "callee": "0x000000014029D300",
+   "name": "sub_000000014029D300",
+   "argument": 1,
+   "removed": "lea rcx, [rip]",
+   "bytes": "488d0d00000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "890c864f9589625d013fe0b657eda77347c27a13bfea6fdccad96e53f1d2d636",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:29:33",
+ "contributor": "claude",
+ "chat": "2r-l33k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l33k",
+   "contributor": "claude",
+   "claimed": "2026-12-24 08:37:17Z",
+   "released": "2026-12-24 08:45:57Z",
+   "reason": "EQUAL; waits for the reviewed dropped-argument entries of 0x14029D500 and 0x14029D300 (verifier-requests.md)",
+   "compiles": 6,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): HasPage, AnyHasPage, MakeRange, URecord_14029BEF0::?$PointerArray::begin, URecord_14029BEF0::?$PointerArray::end",
+   "best": true
+  }
+ ]
+}
