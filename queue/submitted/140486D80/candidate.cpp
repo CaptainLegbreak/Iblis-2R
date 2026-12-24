@@ -21,14 +21,14 @@ void sub_0000000140481200(Object_140481200* pThis);   // 0x0000000140481200
 // The pending request kept by the registry: an optional object, its engaged flag and some state.
 struct Pending_140486D80
 {
-    char aValue[0x120];                     // 0x000
-    bool bEngaged;                          // 0x120
-    char _unk0x121[7];
-    bool b128;                              // 0x128
-    bool b129;                              // 0x129
-    bool b12A;                              // 0x12A
-    int n12C;                               // 0x12C
-    bool b130;                              // 0x130
+    char aValue[0x100];                     // 0x000
+    bool bEngaged;                          // 0x100
+    char _unk0x121[6];
+    bool b128;                              // 0x107
+    bool b129;                              // 0x108
+    bool b12A;                              // 0x109
+    int n12C;                               // 0x10B
+    bool b130;                              // 0x10F
 
     __forceinline void Reset()
     {
@@ -39,13 +39,12 @@ struct Pending_140486D80
         b12A = false;
         n12C = 0;
         b130 = false;
-        b128 = false;
     }
 };
 
 struct Registry_140B8B7B0
 {
-    char _unk0x00[0x5162F0];
+    char _unk0x00[0x515E40];
     Pending_140486D80 tPending;             // 0x5162F0
 };
 Registry_140B8B7B0* sub_0000000140B8B7B0();   // 0x0000000140B8B7B0

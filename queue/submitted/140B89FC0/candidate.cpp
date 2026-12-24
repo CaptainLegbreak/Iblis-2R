@@ -48,15 +48,15 @@ extern void* Identity_default_instance_;   // 0x0000000141D20718
 
 struct Session_140B89FC0
 {
-    char pad000[0x120];
-    bool bOpen;          // 0x120
+    char pad000[0x100];
+    bool bOpen;          // 0x100
     char pad121[7];
-    bool bPending;       // 0x128
-    bool bFlag129;       // 0x129
-    bool bFlag12A;       // 0x12A
+    bool bPending;       // 0x108
+    bool bFlag129;       // 0x109
+    bool bFlag12A;       // 0x10A
     char pad12B;
-    int nCount;          // 0x12C
-    bool bFlag130;       // 0x130
+    int nCount;          // 0x10C
+    bool bFlag130;       // 0x110
 };
 
 struct Object_140481200;
@@ -65,7 +65,7 @@ void sub_0000000140BC7950(void* pTarget, void* pMessage);   // 0x0000000140BC795
 
 inline void* GetMessage(char* pManager)
 {
-    void* pMessage = *(void**)(pManager + 0x50B4D0);
+    void* pMessage = *(void**)(pManager + 0x50B220);
     return pMessage ? pMessage : *(void**)((char*)Identity_default_instance_ + 0x20);
 }
 // Ends the current session: unless one is pending, sends the closing message to the connected client first; then
@@ -73,21 +73,20 @@ inline void* GetMessage(char* pManager)
 // 0x0000000140B89FC0
 void sub_0000000140B89FC0()
 {
-    Session_140B89FC0* pSession = (Session_140B89FC0*)(sub_0000000140B8B7B0() + 0x5162F0);
+    Session_140B89FC0* pSession = (Session_140B89FC0*)(sub_0000000140B8B7B0() + 0x515E40);
     if (pSession->bPending)
     {
         pSession->bPending = false;
-        pSession->bFlag129 = false;
     }
     else
     {
         char* pManager = sub_0000000140B8B7B0();
-        char* pClient = *(char**)(pManager + 0x50B4A8);
+        char* pClient = *(char**)(pManager + 0x50B1F8);
         // The state is an atomic: the image writes it with a locked exchange (xchg [rcx+50819Ch], eax at 0x140C38AA5,
         // and at 0x140C37D25 and 0x140C387FF).
-        if (pClient && ((std::atomic<int>*)(pClient + 0x50819C))->load() == 1)
+        if (pClient && ((std::atomic<bool>*)(pClient + 0x50819C))->load())
         {
-            void* pTarget = sub_0000000140B95100(*(HashMap_140B95100**)(pManager + 0x50B4A8));
+            void* pTarget = sub_0000000140B95100(*(HashMap_140B95100**)(pManager + 0x50B1F8));
             void* pMessage = GetMessage(pManager);
             sub_0000000140BC7950(pTarget, pMessage);
         }
@@ -96,7 +95,6 @@ void sub_0000000140B89FC0()
         sub_0000000140481200((Object_140481200*)pSession);
     pSession->bOpen = false;
     pSession->bFlag129 = false;
-    pSession->bFlag12A = false;
     pSession->nCount = 0;
     pSession->bFlag130 = false;
     pSession->bPending = false;

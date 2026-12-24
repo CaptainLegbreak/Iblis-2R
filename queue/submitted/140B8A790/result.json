@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8A790",
+ "target": "sub_0000000140B8A790",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer::~Buffer, Object_140481200::Object_140481200, Object_140481200::~Object_140481200, Holder_140B8A790::Holder_140B8A790, Holder_140B8A790::~Holder_140B8A790, OptionalRecord_140B8A790::Get, OptionalRecord_140B8A790::Reset, OptionalRecord_140B8A790::Take"
+ ],
+ "functions_verified": [
+  "0x0000000140B8A790"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b5d9d2d9f3b98172091a043179c9fbc1e34964ef956e1e70814a89638f71158a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 18:38:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "4 sub_0000000140B8A790: ours is 348 bytes, the original is 332 bodies not compared (no marker and not used by the target): Buffer::~Buffer, Optional_140481200::~O",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 4 sub_0000000140B8A790: ours is 348 bytes, the original is 332 bodies not compared (no marker and not used by the target): Buffer::~Buffer, Optional_140481200::~O"
+  }
+ ]
+}

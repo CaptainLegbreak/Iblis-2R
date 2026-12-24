@@ -68,7 +68,6 @@ struct Object_140C33D10
 // 0x0000000140C33D10
 Object_140C33D10* sub_0000000140C33D10(Object_140C33D10* pThis, unsigned int nFlags)
 {
-    sub_0000000140CAA430((Object_0000000140CAA430*)pThis->tVectors.aMember428);
     pThis->tVectors.~Vectors_140C33D10();
     sub_00000001405FEA90((char*)pThis);
     if (nFlags & 1)
@@ -76,7 +75,7 @@ Object_140C33D10* sub_0000000140C33D10(Object_140C33D10* pThis, unsigned int nFl
         if (!(nFlags & 4))
             g_Allocator_140C33D10.Free(pThis);
         else
-            sub_0000000140063C80(pThis, 0x478);
+            sub_0000000140063C80(pThis, 0x428);
     }
     return pThis;
 }

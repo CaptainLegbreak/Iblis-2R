@@ -32,13 +32,13 @@ struct Result_140AA06B0
     }
 };
 
-Result_140AA06B0* sub_0000000140AA0BC0(Result_140AA06B0* pResult, Span_140AA06B0 tText, int nValue);   // 0x0000000140AA0BC0
+Result_140AA06B0* sub_0000000140AA0BC0(Result_140AA06B0* pResult, Span_140AA06B0 tText);   // 0x0000000140AA0BC0
 
 // Runs 0x140AA0BC0 on a copy of the text and says whether its result reports a hit.
 // 0x0000000140AA06B0
 bool sub_0000000140AA06B0(Span_140AA06B0* pText, int nValue)
 {
     Result_140AA06B0 tResult;
-    sub_0000000140AA0BC0(&tResult, *pText, nValue);
+    sub_0000000140AA0BC0(&tResult, *pText);
     return tResult.nFound != 0;
 }

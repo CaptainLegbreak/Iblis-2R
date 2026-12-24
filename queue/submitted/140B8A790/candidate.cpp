@@ -28,7 +28,6 @@ struct Optional_140481200
 {
     long long nValue;
     bool bHasValue;
-    ~Optional_140481200() { bHasValue = false; }
 };
 
 struct Object_140481200
@@ -41,7 +40,6 @@ struct Object_140481200
     unsigned char padC8[0xE0 - 0xC8];
     Optional_140481200 tOptionalA;          // 0xE0
     Optional_140481200 tOptionalB;          // 0xF0
-    unsigned char pad100[0x20];             // 0x100
 
     Object_140481200() {}
 };
@@ -60,8 +58,8 @@ struct Holder_140B8A790 : Object_140481200
 
 struct OptionalRecord_140B8A790
 {
-    char aStorage[0x120];                   // 0x000
-    bool bHasValue;                         // 0x120
+    char aStorage[0x100];                   // 0x000
+    bool bHasValue;                         // 0x100
 
     Object_140481200* Get() { return reinterpret_cast<Object_140481200*>(aStorage); }
     __forceinline void Reset()
