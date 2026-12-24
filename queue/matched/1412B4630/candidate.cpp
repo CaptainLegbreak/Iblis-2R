@@ -1,134 +1,48 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::RoleState::New, as protoc wrote it in role_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/role_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static RoleState* RoleState_default_instance_;   // 0x0000000141E104F0
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::RoleState::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  required_ = false;
+  unique_ = false;
+  relegation_role_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F39E8[];   // 0x00000001417F39E8
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::RoleState::RoleState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.RoleState)
+}
 
-struct UnknownFieldSet_1412B4630
-{
-    void* pFields;
-    UnknownFieldSet_1412B4630() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::RoleState::SharedDtor() {
+  if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete name_;
+  }
+  if (this != RoleState_default_instance_) {
+  }
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_1412B4630_20
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    Repeated_1412B4630_20()
-        : pElements(0), n08(0), n0C(0)
-    {
-    }
-};
+IBLIS_DTOR bgs::protocol::RoleState::~RoleState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.RoleState)
+  SharedDtor();
+}
 
-// A repeated field: its constructor zeroes it.
-struct Repeated_1412B4630_40
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    Repeated_1412B4630_40()
-        : pElements(0), n08(0), n0C(0)
-    {
-    }
-};
-
-// A repeated field: its constructor zeroes it.
-struct Repeated_1412B4630_58
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    Repeated_1412B4630_58()
-        : pElements(0), n08(0), n0C(0)
-    {
-    }
-};
-
-// A repeated field: its constructor zeroes it.
-struct Repeated_1412B4630_70
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    Repeated_1412B4630_70()
-        : pElements(0), n08(0), n0C(0)
-    {
-    }
-};
-
-// A generated protobuf (2.x) message, 0x88 bytes.
-struct Message_1412B4630
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1412B4630 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    ProtoString_1413B9650* p18;
-    Repeated_1412B4630_20 tRepeated20;   // 0x20
-    unsigned char pad30[0x4];
-    unsigned short n34;
-    unsigned char pad36[0x2];
-    unsigned int n38;
-    unsigned char pad3C[0x4];
-    Repeated_1412B4630_40 tRepeated40;   // 0x40
-    unsigned char pad50[0x8];
-    Repeated_1412B4630_58 tRepeated58;   // 0x58
-    unsigned char pad68[0x8];
-    Repeated_1412B4630_70 tRepeated70;   // 0x70
-    unsigned char pad80[0x8];
-
-    Message_1412B4630()
-        : pVtbl(g_00000001417F39E8)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p18 = pEmpty;
-        n34 = 0;
-        n38 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-// New(): a fresh default message.
 // 0x00000001412B4630
-Message_1412B4630* sub_00000001412B4630()
-{
-    return new Message_1412B4630;
+bgs::protocol::RoleState* bgs::protocol::RoleState::New() const {
+  return new RoleState;
 }

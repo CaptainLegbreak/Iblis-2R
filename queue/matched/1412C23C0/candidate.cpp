@@ -1,64 +1,38 @@
-extern "C" void* __cdecl memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-// Creates an empty message (a string field set to the shared empty string and one bool) from the default allocator.
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::challenge::v1::ChallengeExternalResult::New, as protoc wrote it in challenge_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/challenge_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace challenge {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static ChallengeExternalResult* ChallengeExternalResult_default_instance_;   // 0x0000000141E10570
+}  // namespace v1
+}  // namespace challenge
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::challenge::v1::ChallengeExternalResult::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  request_token_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  passed_ = true;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417F5FC8[];   // 0x00000001417F5FC8
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-
-struct Message_1412C23C0
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pName;           // 0x18
-    bool bFlag;                             // 0x20
-};
-
-inline Message_1412C23C0* Construct(void* pMemory)
-{
-    Message_1412C23C0* pMessage = static_cast<Message_1412C23C0*>(pMemory);
-    pMessage->pVtbl = g_00000001417F5FC8;
-    pMessage->pMetadata = nullptr;
-    sub_0000000140713320();
-    ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-    pMessage->nCachedSize = 0;
-    pMessage->pName = pEmpty;
-    pMessage->bFlag = true;
-    memset(&pMessage->nHasBits, 0, sizeof(pMessage->nHasBits));
-    return pMessage;
+IBLIS_CTOR bgs::protocol::challenge::v1::ChallengeExternalResult::ChallengeExternalResult()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.challenge.v1.ChallengeExternalResult)
 }
 
 // 0x00000001412C23C0
-Message_1412C23C0* sub_00000001412C23C0()
-{
-    void* pMemory = GetAllocator()->Alloc(0x28, 0x10);
-    return pMemory ? Construct(pMemory) : nullptr;
+bgs::protocol::challenge::v1::ChallengeExternalResult* bgs::protocol::challenge::v1::ChallengeExternalResult::New() const {
+  return new ChallengeExternalResult;
 }

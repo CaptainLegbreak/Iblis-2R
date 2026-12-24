@@ -1,136 +1,53 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::channel::v1::ListChannelsOptions::Clear, as protoc wrote it in channel_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/channel_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct UnknownField_141298DC0
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_141298DC0
-{
-    UnknownField_141298DC0* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_141298DC0
-{
-    UnknownFields_141298DC0* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;
-    int nCount;
-};
-
-void sub_00000001407245B0(List_1407245B0* pThis);   // 0x00000001407245B0
-
-struct Child_141298DC0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141298DC0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    List_1407245B0 tList;                   // 0x18
-    char pad28[0x08];                       // 0x28
-    int nSize30;                            // 0x30
-
-    void Clear()
-    {
-        nSize30 = 0;
-        sub_00000001407245B0(&tList);
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_141298DC0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141298DC0 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    int nValue18;                           // 0x18
-    int nValue1C;                           // 0x1C
-    ProtoString_1413B9650* pStr20;          // 0x20
-    int nValue28;                           // 0x28
-    int nValue2C;                           // 0x2C
-    Child_141298DC0* pChild30;              // 0x30
-    ProtoString_1413B9650* pStr38;          // 0x38
-    int nValue40;                           // 0x40
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// attribute_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::AttributeFilter::Clear() {
+  op_ = 0;
+  attribute_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000141298DC0
-void Message_141298DC0::Clear()
-{
-    if (aHasBits[0] & 0xFF)
-    {
-        memset(&nValue28, 0, (char*)&nValue2C - (char*)&nValue28 + sizeof(nValue2C));
-        nValue18 = 0;
-        nValue1C = 0x10;
-        if (HasBit(2) && pStr20 != g_0000000141DEAF58)
-            pStr20->Clear();
-        nValue40 = 0;
-        if (HasBit(6) && pChild30)
-            pChild30->Clear();
-        if (HasBit(7) && pStr38 != g_0000000141DEAF58)
-            pStr38->Clear();
+void bgs::protocol::channel::v1::ListChannelsOptions::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<ListChannelsOptions*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 255) {
+    ZR_(program_, locale_);
+    start_index_ = 0u;
+    max_results_ = 16u;
+    if (has_name()) {
+      if (name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        name_->clear();
+      }
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    capacity_full_ = 0u;
+    if (has_attribute_filter()) {
+      if (attribute_filter_ != NULL) attribute_filter_->::bgs::protocol::AttributeFilter::Clear();
+    }
+    if (has_channel_type()) {
+      if (channel_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        channel_type_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

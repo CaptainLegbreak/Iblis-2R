@@ -1,132 +1,116 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::account::v1::GetLicensesRequest::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_GetLicensesRequest_target_id
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14118E940;
-bool sub_000000014118E940(::google::protobuf::io::CodedInputStream* input, Message_14118E940* value);   // 0x000000014118E940
-bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
+namespace google {
+namespace protobuf {
+namespace internal {
 
-// the message whose vtable at slot 0 has 0x0000000141213190 (its deleting destructor)
-class Object_141213190 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_14118E940* mutable_field1();   // 0x00000001410E8580
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::EntityId>(io::CodedInputStream* input_arg, ::bgs::protocol::EntityId* value);   // 0x000000014118E940
 
-    Object_141213190();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-    inline void set_has_field6() { _has_bits_[0] |= 0x00000020u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14118E940* field1_;
-    bool field2_;
-    bool field3_;
-    bool field4_;
-    bool field6_;
-    ::google::protobuf::uint32 field5_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141213320
-bool Object_141213190::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::GetLicensesRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.GetLicensesRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_14118E940 field1 = 1;
+      // optional .bgs.protocol.EntityId target_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118E940(input, mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_target_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_fetch_account_licenses;
         break;
       }
 
-      // optional bool field2 = 2;
+      // optional bool fetch_account_licenses = 2;
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_fetch_account_licenses:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &fetch_account_licenses_)));
+          set_has_fetch_account_licenses();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_fetch_game_account_licenses;
         break;
       }
 
-      // optional bool field3 = 3;
+      // optional bool fetch_game_account_licenses = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_fetch_game_account_licenses:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field3_)));
-          set_has_field3();
+                 input, &fetch_game_account_licenses_)));
+          set_has_fetch_game_account_licenses();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_fetch_dynamic_account_licenses;
         break;
       }
 
-      // optional bool field4 = 4;
+      // optional bool fetch_dynamic_account_licenses = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_fetch_dynamic_account_licenses:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field4_)));
-          set_has_field4();
+                 input, &fetch_dynamic_account_licenses_)));
+          set_has_fetch_dynamic_account_licenses();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(45)) goto parse_field5;
+        if (input->ExpectTag(45)) goto parse_program;
         break;
       }
 
-      // optional fixed32 field5 = 5;
+      // optional fixed32 program = 5;
       case 5: {
         if (tag == 45) {
-         parse_field5:
-          DO_((sub_0000000140753F60(input, &field5_)));
-          set_has_field5();
+         parse_program:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_FIXED32>(
+                 input, &program_)));
+          set_has_program();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(48)) goto parse_field6;
+        if (input->ExpectTag(48)) goto parse_exclude_unknown_program;
         break;
       }
 
-      // optional bool field6 = 6;
+      // optional bool exclude_unknown_program = 6 [default = false];
       case 6: {
         if (tag == 48) {
-         parse_field6:
+         parse_exclude_unknown_program:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field6_)));
-          set_has_field6();
+                 input, &exclude_unknown_program_)));
+          set_has_exclude_unknown_program();
         } else {
           goto handle_unusual;
         }
@@ -148,8 +132,10 @@ bool Object_141213190::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.GetLicensesRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.GetLicensesRequest)
   return false;
 #undef DO_
 }

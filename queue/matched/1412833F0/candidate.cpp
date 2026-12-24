@@ -1,63 +1,53 @@
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+// bgs::protocol::profanity::v1::WordFilter::New, as protoc wrote it in profanity_filter_config.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/profanity_filter_config.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+namespace profanity {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static WordFilter* WordFilter_default_instance_;   // 0x0000000141E10340
+}  // namespace v1
+}  // namespace profanity
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::profanity::v1::WordFilter::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  regex_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417ECEE0[];   // 0x00000001417ECEE0
+IBLIS_CTOR bgs::protocol::profanity::v1::WordFilter::WordFilter()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.profanity.v1.WordFilter)
+}
 
-struct Message_1412833F0
-{
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned aHasBits[1];                   // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;          // 0x18
-    ProtoString_1413B9650* pSecond;         // 0x20
+IBLIS_SHDTOR void bgs::protocol::profanity::v1::WordFilter::SharedDtor() {
+  if (type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete type_;
+  }
+  if (regex_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete regex_;
+  }
+  if (this != WordFilter_default_instance_) {
+  }
+}
 
-    Message_1412833F0()
-        : pVtbl(g_00000001417ECEE0), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        pFirst = pEmpty;
-        pSecond = pEmpty;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
+IBLIS_DTOR bgs::protocol::profanity::v1::WordFilter::~WordFilter() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.profanity.v1.WordFilter)
+  SharedDtor();
+}
 
-// The message's New(): a fresh default instance from the default allocator.
 // 0x00000001412833F0
-Message_1412833F0* sub_00000001412833F0()
-{
-    return new Message_1412833F0;
+bgs::protocol::profanity::v1::WordFilter* bgs::protocol::profanity::v1::WordFilter::New() const {
+  return new WordFilter;
 }

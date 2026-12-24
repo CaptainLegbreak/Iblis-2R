@@ -1,68 +1,49 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::BGSFieldOptions::New, as protoc wrote it in field_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BGSFieldOptions* BGSFieldOptions_default_instance_;   // 0x0000000141E103D8
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::BGSFieldOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  log_ = 1;
+  shard_key_ = false;
+  fanout_key_ = false;
+  client_instance_key_ = false;
+  realized_enum_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417EEF28[];   // 0x00000001417EEF28
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_CTOR bgs::protocol::BGSFieldOptions::BGSFieldOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.BGSFieldOptions)
+}
 
-// A protobuf message with a string, an enum (default 1) and three bools.
-struct Msg_000000014128FA70
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    int nEnum;                          // 0x18
-    bool bFirst;                        // 0x1C
-    bool bSecond;                       // 0x1D
-    bool bThird;                        // 0x1E
-    ProtoString_1413B9650* pName;       // 0x20
+IBLIS_SHDTOR void bgs::protocol::BGSFieldOptions::SharedDtor() {
+  if (realized_enum_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete realized_enum_;
+  }
+  if (this != BGSFieldOptions_default_instance_) {
+  }
+}
 
-    Msg_000000014128FA70() : pVtbl(g_00000001417EEF28), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        pName = pEmpty;
-        nEnum = 1;
-        bFirst = false;
-        bSecond = false;
-        bThird = false;
-        memset(aHasBits, 0, sizeof(aHasBits));
-    }
-};
+IBLIS_DTOR bgs::protocol::BGSFieldOptions::~BGSFieldOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.BGSFieldOptions)
+  SharedDtor();
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
 // 0x000000014128FA70
-Msg_000000014128FA70* sub_000000014128FA70()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_000000014128FA70), 0x10);
-    return pMemory ? new (pMemory) Msg_000000014128FA70() : 0;
+bgs::protocol::BGSFieldOptions* bgs::protocol::BGSFieldOptions::New() const {
+  return new BGSFieldOptions;
 }

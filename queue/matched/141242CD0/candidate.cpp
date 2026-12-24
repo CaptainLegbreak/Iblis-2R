@@ -1,65 +1,56 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::friends::v2::client::UpdateFriendStateRequest::MergePartialFromCodedStream, as protoc wrote it in friends_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_UpdateFriendStateRequest_options
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/friends_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_141244340;
-bool sub_0000000141244340(::google::protobuf::io::CodedInputStream* input, Message_141244340* value);   // 0x0000000141244340
+namespace google {
+namespace protobuf {
+namespace internal {
 
-// the message whose vtable at slot 0 has 0x0000000141242B00 (its deleting destructor)
-class Object_141242B00 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_141244340* mutable_field2();   // 0x0000000141111230
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions>(io::CodedInputStream* input_arg, ::bgs::protocol::friends::v2::client::UpdateFriendStateOptions* value);   // 0x0000000141244340
 
-    Object_141242B00();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    Message_141244340* field2_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141242CD0
-bool Object_141242B00::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::friends::v2::client::UpdateFriendStateRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 field1 = 1;
+      // optional uint64 target_account_id = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &target_account_id_)));
+          set_has_target_account_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_options;
         break;
       }
 
-      // optional Message_141244340 field2 = 2;
+      // optional .bgs.protocol.friends.v2.client.UpdateFriendStateOptions options = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000141244340(input, mutable_field2()));
+         parse_options:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_options()));
         } else {
           goto handle_unusual;
         }
@@ -81,8 +72,10 @@ bool Object_141242B00::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.friends.v2.client.UpdateFriendStateRequest)
   return false;
 #undef DO_
 }

@@ -1,97 +1,71 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include <new>
+// bgs::protocol::session::v1::GetSessionStateByBenefactorRequest::MergePartialFromCodedStream, as protoc wrote it in session_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_GetSessionStateByBenefactorRequest_benefactor_handle
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/session_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+namespace google {
+namespace protobuf {
+namespace internal {
 
-class Helper_0000000140C60AA0;
-struct CodedInput_14122C5C0;
-struct Message_14118DE90;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::GameAccountHandle* value);   // 0x000000014118DE90
 
-// the message whose vtable at slot 0 has 0x00000001411BA3C0 (its deleting destructor)
-class Object_1411BA3C0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Helper_0000000140C60AA0* mutable_field1();   // 0x0000000140C60AA0
-    inline const ::google::protobuf::string& field3() const { return *field3_; }
-    inline ::google::protobuf::string* mutable_field3() {
-      set_has_field3();
-      if (field3_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field3_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field3_;
-    }
-
-    Object_1411BA3C0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Helper_0000000140C60AA0* field1_;
-    ::google::protobuf::string* field3_;
-    bool field2_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411BA610
-bool Object_1411BA3C0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::session::v1::GetSessionStateByBenefactorRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.session.v1.GetSessionStateByBenefactorRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Helper_0000000140C60AA0 field1 = 1;
+      // optional .bgs.protocol.account.v1.GameAccountHandle benefactor_handle = 1 [deprecated = true];
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_benefactor_handle()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(16)) goto parse_field2;
+        if (input->ExpectTag(16)) goto parse_include_billing_disabled;
         break;
       }
 
-      // optional bool field2 = 2;
+      // optional bool include_billing_disabled = 2 [default = false];
       case 2: {
         if (tag == 16) {
-         parse_field2:
+         parse_include_billing_disabled:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    bool, ::google::protobuf::internal::WireFormatLite::TYPE_BOOL>(
-                 input, &field2_)));
-          set_has_field2();
+                 input, &include_billing_disabled_)));
+          set_has_include_billing_disabled();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_benefactor_uuid;
         break;
       }
 
-      // optional string field3 = 3;
+      // optional string benefactor_uuid = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
+         parse_benefactor_uuid:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field3()));
+                input, this->mutable_benefactor_uuid()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field3(), ::google::protobuf::internal::WireFormat::PARSE, "field3"));
+            this->benefactor_uuid(), ::google::protobuf::internal::WireFormat::PARSE, "benefactor_uuid"));
         } else {
           goto handle_unusual;
         }
@@ -113,8 +87,10 @@ bool Object_1411BA3C0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.session.v1.GetSessionStateByBenefactorRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.session.v1.GetSessionStateByBenefactorRequest)
   return false;
 #undef DO_
 }

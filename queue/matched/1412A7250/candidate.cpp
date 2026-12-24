@@ -1,67 +1,55 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::VoiceCredentials::New, as protoc wrote it in voice_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/voice_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static VoiceCredentials* VoiceCredentials_default_instance_;   // 0x0000000141E10498
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::VoiceCredentials::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  voice_id_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  token_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  url_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  join_type_ = 0;
+  mute_reason_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern void* g_00000001417F1B20[];   // 0x00000001417F1B20
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs legacy source spelling; ABI-identical to the verified prototype
+IBLIS_CTOR bgs::protocol::VoiceCredentials::VoiceCredentials()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.VoiceCredentials)
+}
 
-// A protobuf message with three string fields and one pointer field.
-struct Msg_1412A7250
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pFirst;      // 0x18
-    ProtoString_1413B9650* pSecond;     // 0x20
-    ProtoString_1413B9650* pThird;      // 0x28
-    void* p30;                          // 0x30
+IBLIS_SHDTOR void bgs::protocol::VoiceCredentials::SharedDtor() {
+  if (voice_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete voice_id_;
+  }
+  if (token_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete token_;
+  }
+  if (url_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete url_;
+  }
+  if (this != VoiceCredentials_default_instance_) {
+  }
+}
 
-    Msg_1412A7250() : pVtbl(g_00000001417F1B20), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pFirst = pEmpty;
-        pSecond = pEmpty;
-        pThird = pEmpty;
-        p30 = 0;
-    }
-};
+IBLIS_DTOR bgs::protocol::VoiceCredentials::~VoiceCredentials() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.VoiceCredentials)
+  SharedDtor();
+}
 
-// Creates a new message with the default allocator.
 // 0x00000001412A7250
-Msg_1412A7250* sub_00000001412A7250()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_1412A7250), 0x10);
-    return pMemory ? new (pMemory) Msg_1412A7250() : 0;
+bgs::protocol::VoiceCredentials* bgs::protocol::VoiceCredentials::New() const {
+  return new VoiceCredentials;
 }

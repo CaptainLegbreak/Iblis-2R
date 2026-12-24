@@ -1,148 +1,71 @@
-// Clears the message: its strings and child when set, its scalar, its presence bits and its unknown fields.
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::authentication::v2::client::LogonRequest::Clear, as protoc wrote it in authentication_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/authentication_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// protobuf's release GOOGLE_DCHECK (stubs/common.h): its dead LogFinisher/LogMessage temporaries keep rcx's home slot.
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-
-struct UnknownField_141286A90
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields_141286A90
-{
-    UnknownField_141286A90* pData;   // 0x00
-    unsigned long long nSize;        // 0x08
-};
-
-struct UnknownFieldSet_141286A90
-{
-    UnknownFields_141286A90* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
+// authentication_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::authentication::v2::client::LogonOptions::Clear() {
+  if (_has_bits_[0 / 32] & 39) {
+    if (has_auth_token()) {
+      if (auth_token_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        auth_token_->clear();
+      }
     }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
+    if (has_user_agent()) {
+      if (user_agent_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        user_agent_->clear();
+      }
     }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
+    if (has_device_id()) {
+      if (device_id_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        device_id_->clear();
+      }
     }
-};
-
-static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-inline void ClearString(ProtoString_1413B9650* pDefault, ProtoString_1413B9650* pString)
-{
-    if (pString != pDefault)
-        pString->Clear();
+    if (has_auth_platform()) {
+      if (auth_platform_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        auth_platform_->clear();
+      }
+    }
+  }
+  clear_additional_id();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }
 
-struct Message_141288C60;
-void sub_0000000141288C60(Message_141288C60* pThis);   // 0x0000000141288C60
-
-struct Message_141288C60
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141286A90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;          // 0x18
-    ProtoString_1413B9650* pSecond;         // 0x20
-    ProtoString_1413B9650* pThird;          // 0x28
-    ProtoString_1413B9650* pFourth;         // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear(ProtoString_1413B9650* pEmpty)
-    {
-        if (aHasBits[0] & 0x27)
-        {
-            if (HasBit(0))
-            ClearString(pEmpty, pFirst);
-            if (HasBit(1))
-            ClearString(pEmpty, pSecond);
-            if (HasBit(2))
-            ClearString(pEmpty, pThird);
-            if (HasBit(5))
-            ClearString(pEmpty, pFourth);
-        }
-        sub_0000000141288C60(this);
-        memset(aHasBits, 0, sizeof(aHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_141286A90
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet_141286A90 tUnknown;     // 0x08
-    unsigned int aHasBits[1];               // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pFirst;          // 0x18
-    unsigned long long nSecond;             // 0x20
-    ProtoString_1413B9650* pThird;          // 0x28
-    Message_141288C60* pFourth;               // 0x30
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
-
 // 0x0000000141286A90
-void Message_141286A90::Clear()
-{
-    if (aHasBits[0] & 0x1F)
-    {
-        auto* pEmpty = g_0000000141DEAF58;
-        memset(&nSecond, 0, sizeof(nSecond));
-        if (HasBit(1))
-            ClearString(pEmpty, pFirst);
-        if (HasBit(2))
-            ClearString(pEmpty, pThird);
-        if (HasBit(4) && pFourth)
-            pFourth->Clear(pEmpty);
+void bgs::protocol::authentication::v2::client::LogonRequest::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<LogonRequest*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 31) {
+    ZR_(title_id_, application_version_);
+    if (has_platform()) {
+      if (platform_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        platform_->clear();
+      }
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_locale()) {
+      if (locale_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        locale_->clear();
+      }
+    }
+    if (has_logon_options()) {
+      if (logon_options_ != NULL) logon_options_->::bgs::protocol::authentication::v2::client::LogonOptions::Clear();
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

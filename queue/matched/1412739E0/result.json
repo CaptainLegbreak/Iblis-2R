@@ -34,5 +34,17 @@
   }
  ],
  "verifier": "legbreak",
- "verified": "2026-12-20 12:22:16"
+ "verified": "2026-12-20 12:22:16",
+ "reworks": [
+  {
+   "contributor": "protogen",
+   "chat": null,
+   "verified": "2026-12-24T00:54:13Z",
+   "verifier": "claude",
+   "what": [
+    "Blizzard's own generated source (Source/Proto)"
+   ],
+   "replaced": "previous1.cpp"
+  }
+ ]
 }

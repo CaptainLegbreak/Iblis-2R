@@ -1,90 +1,70 @@
-// A protobuf 2.6 message's MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted from the tags, readers
-// and accessors the original uses).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include <assert.h>
+// bgs::protocol::channel::v2::membership::ChannelAddedNotification::MergePartialFromCodedStream, as protoc wrote it in channel_membership_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_ChannelAddedNotification_agent_id
+#define IBLIS_KEPT_ChannelAddedNotification_subscriber_id
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct Msg_14118DE90;
-bool sub_000000014118DE90(::google::protobuf::io::CodedInputStream* input, Msg_14118DE90* value);   // 0x000000014118DE90
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_0000000140C60AA0(void* pMessage);   // 0x0000000140C60AA0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* sub_0000000140C35770(void* pMessage);   // 0x0000000140C35770
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-struct Msg_1411ADED0;
-bool sub_00000001411ADED0(::google::protobuf::io::CodedInputStream* input, Msg_1411ADED0* value);   // 0x00000001411ADED0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
-void* Object_1411A68D0(void* pMessage);   // 0x00000001411A68D0
-// iblis: differs declared with the types this parser uses (protobuf's own), as protoc calls it
+namespace google {
+namespace protobuf {
+namespace internal {
 
-struct Message_1411FBBA0
-{
-    const void* pVtbl;   // 0x00
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;   // 0x08
-    ::google::protobuf::uint32 _has_bits_[1];   // 0x10
-    int _cached_size_;
-    Msg_14118DE90* field1_;   // 0x18
-    Msg_14118DE90* field2_;   // 0x20
-    Msg_1411ADED0* field3_;   // 0x28
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::GameAccountHandle* value);   // 0x000000014118DE90
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::channel::v2::ChannelDescription>(io::CodedInputStream* input_arg, ::bgs::protocol::channel::v2::ChannelDescription* value);   // 0x00000001411ADED0
 
-    inline Msg_14118DE90* mutable_field1() { return static_cast<Msg_14118DE90*>(sub_0000000140C60AA0(this)); }
-    inline Msg_14118DE90* mutable_field2() { return static_cast<Msg_14118DE90*>(sub_0000000140C35770(this)); }
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline Msg_1411ADED0* mutable_field3() {
-      set_has_field3();
-      if (field3_ == NULL) {
-        void* pMemory = GetAllocator()->Allocate(0x60, 16);
-        field3_ = pMemory == NULL ? NULL : static_cast<Msg_1411ADED0*>(Object_1411A68D0(pMemory));
-      }
-      return field3_;
-    }
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411FBBA0
-bool sub_00000001411FBBA0(Message_1411FBBA0* pThis, ::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::membership::ChannelAddedNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.membership.ChannelAddedNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // field 1 (msg)
+      // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90(input, pThis->mutable_field1()));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_agent_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_subscriber_id;
         break;
       }
 
-      // field 2 (msg)
+      // optional .bgs.protocol.account.v1.GameAccountHandle subscriber_id = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_000000014118DE90(input, pThis->mutable_field2()));
+         parse_subscriber_id:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_subscriber_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_membership;
         break;
       }
 
-      // field 3 (msg)
+      // optional .bgs.protocol.channel.v2.ChannelDescription membership = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_00000001411ADED0(input, pThis->mutable_field3()));
+         parse_membership:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_membership()));
         } else {
           goto handle_unusual;
         }
@@ -100,14 +80,16 @@ bool sub_00000001411FBBA0(Message_1411FBBA0* pThis, ::google::protobuf::io::Code
           goto success;
         }
         DO_(::google::protobuf::internal::WireFormat::SkipField(
-              input, tag, &pThis->_unknown_fields_));
+              input, tag, mutable_unknown_fields()));
         break;
       }
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.membership.ChannelAddedNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.membership.ChannelAddedNotification)
   return false;
 #undef DO_
 }

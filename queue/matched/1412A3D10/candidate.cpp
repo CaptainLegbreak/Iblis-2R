@@ -1,61 +1,37 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141280C10 (sub_0000000141280C10): the same code once relocations are masked.
-// 0x0000000141280C10: allocates and default-constructs a small generated message (0x28 bytes).
+// bgs::protocol::session::v1::IgrId::New, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#include "bgs/low/pb/client/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
-
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::session::v1::IgrId::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  clear_has_type();
 }
 
-inline void* operator new(unsigned long long, void* pWhere) noexcept { return pWhere; }
+IBLIS_CTOR bgs::protocol::session::v1::IgrId::IgrId()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.IgrId)
+}
 
-extern void* g_00000001417F0CD0[];   // 0x00000001417F0CD0
-void sub_0000000140713320();   // 0x0000000140713320
-// iblis: differs ported from a verified twin with the same code (tools/clone_port.py)
+IBLIS_SHDTOR void bgs::protocol::session::v1::IgrId::SharedDtor() {
+  if (has_type()) {
+    clear_type();
+  }
+  if (this != default_instance_) {
+  }
+}
 
-struct Message_141280C10
-{
-    void** pVtbl;                           // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned aHasBits[1];                   // 0x10
-    int nCachedSize;                        // 0x14
-    void* pOneof;                           // 0x18
-    int nOneofCase;                         // 0x20
-
-    Message_141280C10() : pVtbl(g_00000001417F0CD0), pMetadata(0)
-    {
-        sub_0000000140713320();
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        nOneofCase = 0;
-    }
-};
+IBLIS_DTOR bgs::protocol::session::v1::IgrId::~IgrId() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.IgrId)
+  SharedDtor();
+}
 
 // 0x00000001412A3D10
-Message_141280C10* sub_00000001412A3D10()
-{
-    return new (GetAllocator()->Alloc(0x28, 0x10)) Message_141280C10();
+bgs::protocol::session::v1::IgrId* bgs::protocol::session::v1::IgrId::New() const {
+  return new IgrId;
 }

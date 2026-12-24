@@ -1,62 +1,47 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::EmbedHTML::New, as protoc wrote it in embed_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/embed_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static EmbedHTML* EmbedHTML_default_instance_;   // 0x0000000141E104B8
+}  // namespace protocol
+}  // namespace bgs
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::EmbedHTML::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  content_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  width_ = 0u;
+  height_ = 0u;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417F1E98[];   // 0x00000001417F1E98
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_CTOR bgs::protocol::EmbedHTML::EmbedHTML()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.EmbedHTML)
+}
 
-// A protobuf message with one string field and one 64-bit field.
-struct Msg_00000001412A9AE0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pName;       // 0x18
-    unsigned long long nValue;          // 0x20
+IBLIS_SHDTOR void bgs::protocol::EmbedHTML::SharedDtor() {
+  if (content_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete content_;
+  }
+  if (this != EmbedHTML_default_instance_) {
+  }
+}
 
-    Msg_00000001412A9AE0() : pVtbl(g_00000001417F1E98), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pName = pEmpty;
-        nValue = 0;
-    }
-};
+IBLIS_DTOR bgs::protocol::EmbedHTML::~EmbedHTML() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.EmbedHTML)
+  SharedDtor();
+}
 
-// Creates the message in memory from the default allocator (its factory's create).
 // 0x00000001412A9AE0
-Msg_00000001412A9AE0* sub_00000001412A9AE0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_00000001412A9AE0), 0x10);
-    return pMemory ? new (pMemory) Msg_00000001412A9AE0() : 0;
+bgs::protocol::EmbedHTML* bgs::protocol::EmbedHTML::New() const {
+  return new EmbedHTML;
 }

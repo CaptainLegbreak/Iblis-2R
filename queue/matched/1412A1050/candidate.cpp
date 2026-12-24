@@ -1,91 +1,67 @@
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+// bgs::protocol::session::v1::SessionState::New, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Installs the default allocator on first use.
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v1 {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SessionState* SessionState_default_instance_;   // 0x0000000141E10460
+}  // namespace v1
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::session::v1::SessionState::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  handle_ = NULL;
+  client_address_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  last_tick_time_ = GOOGLE_ULONGLONG(0);
+  create_time_ = GOOGLE_ULONGLONG(0);
+  parental_controls_active_ = false;
+  location_ = NULL;
+  using_igr_address_ = false;
+  has_benefactor_ = false;
+  igr_id_ = NULL;
+  deductible_ = false;
+  expire_time_ms_ = GOOGLE_ULONGLONG(0);
+  mac_address_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  igr_paid_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-extern const char g_00000001417F0D68[];   // 0x00000001417F0D68
-struct ProtoString_1413B9650;
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-// GetEmptyString(): makes sure the shared empty string exists.
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
+IBLIS_CTOR bgs::protocol::session::v1::SessionState::SessionState()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v1.SessionState)
+}
 
-struct UnknownFieldSet_1412A1050
-{
-    void* pFields;
-    UnknownFieldSet_1412A1050() : pFields(nullptr) {}
-};
+IBLIS_SHDTOR void bgs::protocol::session::v1::SessionState::SharedDtor() {
+  if (client_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete client_address_;
+  }
+  if (mac_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete mac_address_;
+  }
+  if (this != SessionState_default_instance_) {
+    delete handle_;
+    delete location_;
+    delete igr_id_;
+  }
+}
 
-// A generated protobuf (2.x) message, 0x60 bytes.
-struct Message_1412A1050
-{
-    const void* pVtbl;                         // 0x00
-    UnknownFieldSet_1412A1050 tUnknownFields;  // 0x08
-    unsigned int aHasBits[1];                  // 0x10
-    int nCachedSize;                           // 0x14
-    void* n18;
-    ProtoString_1413B9650* p20;
-    void* n28;
-    void* n30;
-    void* n38;
-    unsigned int n40;
-    unsigned char n44;
-    unsigned char pad45[0x3];
-    void* n48;
-    void* n50;
-    ProtoString_1413B9650* p58;
+IBLIS_DTOR bgs::protocol::session::v1::SessionState::~SessionState() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v1.SessionState)
+  SharedDtor();
+}
 
-    Message_1412A1050()
-        : pVtbl(g_00000001417F0D68)
-    {
-        SharedCtor();
-    }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        p58 = pEmpty;
-        n18 = 0;
-        n28 = 0;
-        n30 = 0;
-        n40 = 0;
-        n38 = 0;
-        n48 = 0;
-        n50 = 0;
-        n44 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept
-    {
-        return GetAllocator()->Allocate(nSize, 0x10);
-    }
-};
-
-// New(): a fresh default message.
 // 0x00000001412A1050
-Message_1412A1050* sub_00000001412A1050()
-{
-    return new Message_1412A1050;
+bgs::protocol::session::v1::SessionState* bgs::protocol::session::v1::SessionState::New() const {
+  return new SessionState;
 }

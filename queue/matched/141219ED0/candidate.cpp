@@ -1,92 +1,19 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_1411788A0
-{
-    void Clear();   // 0x00000001411788A0
-};
-
-struct Item_1407245B0;
-struct List_1407245B0
-{
-    Item_1407245B0** ppItems;   // 0x00
-    int nCount;                 // 0x08
-};
-void sub_00000001407245B0(List_1407245B0* pRepeated);   // 0x00000001407245B0
-
-struct Message_141219ED0
-{
-    void* pVtbl;                            // 0x00
-    UnknownFieldSet tUnknown;               // 0x08
-    unsigned int nHasBits;                  // 0x10
-    int nCachedSize;                        // 0x14
-    List_1407245B0 items;                   // 0x18
-    char unk0x28[8];
-    long long nValue;                       // 0x30
-    Message_1411788A0* pSub;                    // 0x38
-
-    void Clear();
-};
+// bgs::protocol::account::v1::GameAccountNotification::Clear, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_REPEATED_CLEAR __declspec(noinline)
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000141219ED0
-void Message_141219ED0::Clear()
-{
-    if (nHasBits & 6)
-    {
-        nValue = 0;
-        if (static_cast<bool>((nHasBits >> 2) & 1) && pSub)
-            pSub->Clear();
+void bgs::protocol::account::v1::GameAccountNotification::Clear() {
+  if (_has_bits_[0 / 32] & 6) {
+    subscriber_id_ = GOOGLE_ULONGLONG(0);
+    if (has_account_tags()) {
+      if (account_tags_ != NULL) account_tags_->::bgs::protocol::account::v1::AccountFieldTags::Clear();
     }
-    sub_00000001407245B0(&items);
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+  }
+  game_accounts_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

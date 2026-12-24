@@ -1,61 +1,57 @@
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern char g_00000001417D5370[];   // 0x00000001417D5370
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+// bgs::protocol::friends::v2::client::FriendOfFriend::New, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static FriendOfFriend* FriendOfFriend_default_instance_;   // 0x0000000141E0FC28
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
 
-struct Msg_00000001411D7F10
-{
-    Msg_00000001411D7F10() : pVtbl(g_00000001417D5370), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pA = pEmpty;
-        pB = pEmpty;
-        n18 = 0;
-        n30 = 0;
-    }
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::FriendOfFriend::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  level_ = 0u;
+  full_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  battle_tag_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned aHasBits[1];                   // 0x10
-    int nCachedSize;                        // 0x14
-    long long n18;                          // 0x18
-    ProtoString_1413B9650* pA;              // 0x20
-    ProtoString_1413B9650* pB;              // 0x28
-    int n30;                                // 0x30
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+IBLIS_CTOR bgs::protocol::friends::v2::client::FriendOfFriend::FriendOfFriend()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.FriendOfFriend)
+}
 
-// Allocates a two-string protobuf message from the default allocator and constructs it empty.
+IBLIS_SHDTOR void bgs::protocol::friends::v2::client::FriendOfFriend::SharedDtor() {
+  if (full_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete full_name_;
+  }
+  if (battle_tag_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete battle_tag_;
+  }
+  if (this != FriendOfFriend_default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::friends::v2::client::FriendOfFriend::~FriendOfFriend() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.friends.v2.client.FriendOfFriend)
+  SharedDtor();
+}
+
 // 0x00000001411D7F10
-Msg_00000001411D7F10* sub_00000001411D7F10()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x38, 0x10)) Msg_00000001411D7F10();
+bgs::protocol::friends::v2::client::FriendOfFriend* bgs::protocol::friends::v2::client::FriendOfFriend::New() const {
+  return new FriendOfFriend;
 }

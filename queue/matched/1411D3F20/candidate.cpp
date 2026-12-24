@@ -1,173 +1,154 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::friends::v2::client::ReceivedInvitation::MergePartialFromCodedStream, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_ReceivedInvitation_inviter
+#define IBLIS_KEPT_ReceivedInvitation_invitee
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "google/protobuf/repeated_field.h"
+// kept out of line by link-time code generation
+namespace bgs { namespace protocol { namespace v2 { class Attribute; }}}
+namespace google {
+namespace protobuf {
+template <> ::bgs::protocol::v2::Attribute* RepeatedPtrField< ::bgs::protocol::v2::Attribute>::Add();   // 0x0000000140C31730
+}  // namespace protobuf
+}  // namespace google
 
-class Message_1411D3470;
-bool sub_00000001411D8770(::google::protobuf::io::CodedInputStream* input, Message_1411D3470* value);   // 0x00000001411D8770
-bool sub_0000000140711F50(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140711F50
-bool sub_0000000140753F60(::google::protobuf::io::CodedInputStream* input, ::google::protobuf::uint32* value);   // 0x0000000140753F60
-class Message_1411AC9B0;
-// protobuf's RepeatedPtrFieldBase: the elements, how many are in use, how many exist, the array's size
-struct RepeatedPtrField_14015C740
-{
-    void** ppElements;   // 0x00
-    int nSize;           // 0x08
-    int nAllocated;      // 0x0C
-    int nCapacity;       // 0x10
-};
-bool sub_00000001411AC9B0(::google::protobuf::io::CodedInputStream* input, Message_1411AC9B0* value);   // 0x00000001411AC9B0
-class Sub_1411ACEE0_3;
-Sub_1411ACEE0_3* sub_0000000140C31730(RepeatedPtrField_14015C740* pField);   // 0x0000000140C31730
-// iblis: differs Sub_1411ACEE0_3 and Message_1411AC9B0 are one message: Add() makes what the reader reads
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// the message whose vtable at slot 0 has 0x00000001411D3D20 (its deleting destructor)
-class Object_1411D3D20 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Message_1411D3470* mutable_field2();   // 0x00000001411CF7B0
-    Message_1411D3470* mutable_field3();   // 0x00000001411CF870
-    inline Message_1411AC9B0* add_field6() { return reinterpret_cast<Message_1411AC9B0*>(sub_0000000140C31730(&field6_)); }
+namespace google {
+namespace protobuf {
+namespace internal {
 
-    Object_1411D3D20();
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::v2::Attribute>(io::CodedInputStream* input_arg, ::bgs::protocol::v2::Attribute* value);   // 0x00000001411AC9B0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::friends::v2::client::UserDescription>(io::CodedInputStream* input_arg, ::bgs::protocol::friends::v2::client::UserDescription* value);   // 0x00000001411D8770
 
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-    inline void set_has_field5() { _has_bits_[0] |= 0x00000010u; }
-    inline void set_has_field7() { _has_bits_[0] |= 0x00000040u; }
-    inline void set_has_field8() { _has_bits_[0] |= 0x00000080u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-    Message_1411D3470* field2_;
-    Message_1411D3470* field3_;
-    ::google::protobuf::uint32 field4_;
-    ::google::protobuf::uint32 field5_;
-    RepeatedPtrField_14015C740 field6_;
-    ::google::protobuf::uint64 field7_;
-    ::google::protobuf::uint64 field8_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411D3F20
-bool Object_1411D3D20::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::friends::v2::client::ReceivedInvitation::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.friends.v2.client.ReceivedInvitation)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional uint64 field1 = 1;
+      // optional uint64 id = 1;
       case 1: {
         if (tag == 8) {
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field1_)));
-          set_has_field1();
+                 input, &id_)));
+          set_has_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_inviter;
         break;
       }
 
-      // optional Message_1411D3470 field2 = 2;
+      // optional .bgs.protocol.friends.v2.client.UserDescription inviter = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_00000001411D8770(input, mutable_field2()));
+         parse_inviter:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_inviter()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_invitee;
         break;
       }
 
-      // optional Message_1411D3470 field3 = 3;
+      // optional .bgs.protocol.friends.v2.client.UserDescription invitee = 3 [deprecated = true];
       case 3: {
         if (tag == 26) {
-         parse_field3:
-          DO_(sub_00000001411D8770(input, mutable_field3()));
+         parse_invitee:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_invitee()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_level;
         break;
       }
 
-      // optional uint32 field4 = 4;
+      // optional uint32 level = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
-          DO_((sub_0000000140711F50(input, &field4_)));
-          set_has_field4();
+         parse_level:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_UINT32>(
+                 input, &level_)));
+          set_has_level();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(45)) goto parse_field5;
+        if (input->ExpectTag(45)) goto parse_program;
         break;
       }
 
-      // optional fixed32 field5 = 5;
+      // optional fixed32 program = 5;
       case 5: {
         if (tag == 45) {
-         parse_field5:
-          DO_((sub_0000000140753F60(input, &field5_)));
-          set_has_field5();
+         parse_program:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint32, ::google::protobuf::internal::WireFormatLite::TYPE_FIXED32>(
+                 input, &program_)));
+          set_has_program();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(50)) goto parse_field6;
+        if (input->ExpectTag(50)) goto parse_attributes;
         break;
       }
 
-      // repeated Message_1411AC9B0 field6 = 6;
+      // repeated .bgs.protocol.v2.Attribute attributes = 6;
       case 6: {
         if (tag == 50) {
-         parse_field6:
-          DO_(sub_00000001411AC9B0(input, add_field6()));
+         parse_attributes:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+                input, add_attributes()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(50)) goto parse_field6;
-        if (input->ExpectTag(56)) goto parse_field7;
+        if (input->ExpectTag(50)) goto parse_attributes;
+        if (input->ExpectTag(56)) goto parse_creation_time_s;
         break;
       }
 
-      // optional uint64 field7 = 7;
+      // optional uint64 creation_time_s = 7;
       case 7: {
         if (tag == 56) {
-         parse_field7:
+         parse_creation_time_s:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field7_)));
-          set_has_field7();
+                 input, &creation_time_s_)));
+          set_has_creation_time_s();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(64)) goto parse_field8;
+        if (input->ExpectTag(64)) goto parse_expiration_time_s;
         break;
       }
 
-      // optional uint64 field8 = 8;
+      // optional uint64 expiration_time_s = 8;
       case 8: {
         if (tag == 64) {
-         parse_field8:
+         parse_expiration_time_s:
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_UINT64>(
-                 input, &field8_)));
-          set_has_field8();
+                 input, &expiration_time_s_)));
+          set_has_expiration_time_s();
         } else {
           goto handle_unusual;
         }
@@ -189,8 +170,10 @@ bool Object_1411D3D20::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.friends.v2.client.ReceivedInvitation)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.friends.v2.client.ReceivedInvitation)
   return false;
 #undef DO_
 }

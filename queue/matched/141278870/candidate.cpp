@@ -1,73 +1,45 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format.h"
-
-bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);   // 0x0000000140A6C3F0
-
-// the message whose vtable at slot 0 has 0x00000001412786E0 (its deleting destructor)
-class Object_1412786E0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field2() const { return *field2_; }
-    inline ::google::protobuf::string* mutable_field2() {
-      set_has_field2();
-      if (field2_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field2_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field2_;
-    }
-
-    Object_1412786E0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-    inline void set_has_field2() { _has_bits_[0] |= 0x00000002u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    double field1_;
-    ::google::protobuf::string* field2_;
-};
+// bgs::protocol::connection::v1::EchoResponse::MergePartialFromCodedStream, as protoc wrote it in connection_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/connection_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/connection_service.ltcg.h"
 
 // 0x0000000141278870
-bool Object_1412786E0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::connection::v1::EchoResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.connection.v1.EchoResponse)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional double field1 = 1;
+      // optional fixed64 time = 1;
       case 1: {
         if (tag == 9) {
-          DO_((sub_0000000140A6C3F0(input, &field1_)));
-          set_has_field1();
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_FIXED64>(
+                 input, &time_)));
+          set_has_time();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_payload;
         break;
       }
 
-      // optional bytes field2 = 2;
+      // optional bytes payload = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
+         parse_payload:
           DO_(::google::protobuf::internal::WireFormatLite::ReadBytes(
-                input, this->mutable_field2()));
+                input, this->mutable_payload()));
         } else {
           goto handle_unusual;
         }
@@ -89,8 +61,10 @@ bool Object_1412786E0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.connection.v1.EchoResponse)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.connection.v1.EchoResponse)
   return false;
 #undef DO_
 }

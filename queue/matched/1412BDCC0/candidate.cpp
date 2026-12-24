@@ -1,68 +1,57 @@
-typedef unsigned long long size_t;
-[[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
+// bgs::protocol::BGSServiceOptions::New, as protoc wrote it in service_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/global_extensions/service_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
+namespace bgs {
+namespace protocol {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static BGSServiceOptions* BGSServiceOptions_default_instance_;   // 0x0000000141E10558
+}  // namespace protocol
+}  // namespace bgs
 
-inline IAllocator* GetAllocator()
-{
-    if (!g_pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
-    }
-    return g_pAllocator;
+IBLIS_SHCTOR void bgs::protocol::BGSServiceOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  descriptor_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  version_ = 0u;
+  shard_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  resolve_client_instance_ = false;
+  type_ = 0;
+  api_type_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  is_global_ = false;
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
 
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417F5500[];   // 0x00000001417F5500
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+IBLIS_CTOR bgs::protocol::BGSServiceOptions::BGSServiceOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.BGSServiceOptions)
+}
 
-struct Msg_00000001412BDCC0
-{
-    const void* pVtbl;                  // 0x00
-    void* pMetadata;                    // 0x08
-    unsigned aHasBits[1];               // 0x10
-    int nCachedSize;                    // 0x14
-    ProtoString_1413B9650* pStr1;       // 0x18
-    ProtoString_1413B9650* pStr2;       // 0x20
-    void* p28;                          // 0x28
-    ProtoString_1413B9650* pStr3;       // 0x30
-    bool b38;                           // 0x38
-    bool b39;                           // 0x39
-    unsigned char aPad3A[6];            // 0x3A
+IBLIS_SHDTOR void bgs::protocol::BGSServiceOptions::SharedDtor() {
+  if (descriptor_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete descriptor_name_;
+  }
+  if (shard_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete shard_name_;
+  }
+  if (api_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete api_type_;
+  }
+  if (this != BGSServiceOptions_default_instance_) {
+  }
+}
 
-    Msg_00000001412BDCC0() : pVtbl(g_00000001417F5500), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pStr1 = pEmpty;
-        pStr2 = pEmpty;
-        pStr3 = pEmpty;
-        p28 = 0;
-        b38 = false;
-        b39 = false;
-    }
-};
+IBLIS_DTOR bgs::protocol::BGSServiceOptions::~BGSServiceOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.BGSServiceOptions)
+  SharedDtor();
+}
 
 // 0x00000001412BDCC0
-Msg_00000001412BDCC0* sub_00000001412BDCC0()
-{
-    void* pMemory = GetAllocator()->Allocate(sizeof(Msg_00000001412BDCC0), 0x10);
-    return pMemory ? new (pMemory) Msg_00000001412BDCC0() : 0;
+bgs::protocol::BGSServiceOptions* bgs::protocol::BGSServiceOptions::New() const {
+  return new BGSServiceOptions;
 }

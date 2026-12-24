@@ -1,105 +1,72 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/generated_message_util.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::whisper::v1::WhisperNotification::MergePartialFromCodedStream, as protoc wrote it in whisper_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_WhisperNotification_subscriber_id
+#define IBLIS_KEPT_WhisperNotification_whisper
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/whisper_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
+namespace google {
+namespace protobuf {
+namespace internal {
 
-class Child_140C356E0;
-class Owner_140C356E0
-{
-public:
-    Child_140C356E0* GetChild();   // 0x0000000140C356E0
-};
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::AccountId>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::AccountId* value);   // 0x000000014118E2B0
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::whisper::v1::Whisper>(io::CodedInputStream* input_arg, ::bgs::protocol::whisper::v1::Whisper* value);   // 0x0000000141202340
 
-class CodedInput_14122C5C0;
-class Message_14118E2B0;
-bool sub_000000014118E2B0(CodedInput_14122C5C0* input, Message_14118E2B0* value);   // 0x000000014118E2B0
-
-class Message_1411FE540;
-class Owner_1411FE540;
-Message_1411FE540* sub_00000001411FE540(Owner_1411FE540* pThis);   // 0x00000001411FE540
-
-class CodedInput_14122C5C0;
-class Message_141203360;
-bool sub_0000000141202340(CodedInput_14122C5C0* input, Message_141203360* value);   // 0x0000000141202340
-
-
-// the message whose vtable at slot 0 has 0x0000000141214C00 (its deleting destructor)
-class Object_1411FF7D0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    inline const ::google::protobuf::string& field3() const { return *field3_; }
-    inline ::google::protobuf::string* mutable_field3() {
-      set_has_field3();
-      if (field3_ == &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
-        // Blizzard's build: a new string from the game's allocator, null if that fails
-        void* pMemory = GetAllocator()->Allocate(sizeof(::google::protobuf::string), 16);
-        field3_ = pMemory == NULL ? NULL : new (pMemory) ::google::protobuf::string;
-      }
-      return field3_;
-    }
-
-    Object_1411FF7D0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-    void* field2_;
-    ::google::protobuf::string* field3_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x00000001411FF7D0
-bool Object_1411FF7D0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::whisper::v1::WhisperNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.whisper.v1.WhisperNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_14118E940 field1 = 1;
+      // optional .bgs.protocol.account.v1.AccountId subscriber_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118E2B0(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_14118E2B0*>(reinterpret_cast<Owner_140C356E0*>(this)->GetChild())));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_subscriber_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_whisper;
         break;
       }
 
-      // optional Message_14118E940 field2 = 2;
+      // optional .bgs.protocol.whisper.v1.Whisper whisper = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_0000000141202340(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_141203360*>(sub_00000001411FE540(reinterpret_cast<Owner_1411FE540*>(this)))));
+         parse_whisper:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_whisper()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(26)) goto parse_field3;
+        if (input->ExpectTag(26)) goto parse_sender_battle_tag;
         break;
       }
 
-      // optional string field3 = 3;
+      // optional string sender_battle_tag = 3;
       case 3: {
         if (tag == 26) {
-         parse_field3:
+         parse_sender_battle_tag:
           DO_(::google::protobuf::internal::WireFormatLite::ReadString(
-                input, this->mutable_field3()));
+                input, this->mutable_sender_battle_tag()));
           DO_(::google::protobuf::internal::WireFormat::VerifyUTF8StringNamedField(
-            this->field3(), ::google::protobuf::internal::WireFormat::PARSE, "field3"));
+            this->sender_battle_tag(), ::google::protobuf::internal::WireFormat::PARSE, "sender_battle_tag"));
         } else {
           goto handle_unusual;
         }
@@ -121,8 +88,10 @@ bool Object_1411FF7D0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.whisper.v1.WhisperNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.whisper.v1.WhisperNotification)
   return false;
 #undef DO_
 }

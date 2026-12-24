@@ -1,55 +1,51 @@
-extern "C" void* memset(void*, int, unsigned long long);
-#pragma intrinsic(memset)
-struct ProtoString_1413B9650;
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-extern const char g_00000001417EC690[];   // 0x00000001417EC690
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+// bgs::protocol::session::v2::client::CreateOptions::New, as protoc wrote it in session_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/session_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
+namespace bgs {
+namespace protocol {
+namespace session {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static CreateOptions* CreateOptions_default_instance_;   // 0x0000000141E102E8
+}  // namespace client
+}  // namespace v2
+}  // namespace session
+}  // namespace protocol
+}  // namespace bgs
 
-struct Msg_00000001411CF010
-{
-    Msg_00000001411CF010() : pVtbl((char*)g_00000001417EC690), pMetadata(0)
-    {
-        sub_0000000140713320();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        pValue = pEmpty;
-    }
+IBLIS_SHCTOR void bgs::protocol::session::v2::client::CreateOptions::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  mac_address_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+}
 
-    const void* pVtbl;                      // 0x00
-    void* pMetadata;                        // 0x08
-    unsigned aHasBits[1];                   // 0x10
-    int nCachedSize;                        // 0x14
-    ProtoString_1413B9650* pValue;          // 0x18
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+IBLIS_CTOR bgs::protocol::session::v2::client::CreateOptions::CreateOptions()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.session.v2.client.CreateOptions)
+}
 
-// Allocates a one-string protobuf message from the default allocator and constructs it empty.
+IBLIS_SHDTOR void bgs::protocol::session::v2::client::CreateOptions::SharedDtor() {
+  if (mac_address_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete mac_address_;
+  }
+  if (this != CreateOptions_default_instance_) {
+  }
+}
+
+IBLIS_DTOR bgs::protocol::session::v2::client::CreateOptions::~CreateOptions() {
+  // @@protoc_insertion_point(destructor:bgs.protocol.session.v2.client.CreateOptions)
+  SharedDtor();
+}
+
 // 0x000000014127CF50
-Msg_00000001411CF010* sub_000000014127CF50()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return new (pAllocator->Alloc(0x20, 0x10)) Msg_00000001411CF010();
+bgs::protocol::session::v2::client::CreateOptions* bgs::protocol::session::v2::client::CreateOptions::New() const {
+  return new CreateOptions;
 }

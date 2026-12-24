@@ -1,29 +1,31 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::channel::v2::membership::ReceivedInvitationRemovedNotification::MergePartialFromCodedStream, as protoc wrote it in channel_membership_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#define IBLIS_KEPT_ReceivedInvitationRemovedNotification_agent_id
+#define IBLIS_KEPT_ReceivedInvitationRemovedNotification_subscriber_id
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_membership_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Helper_0000000140C60AA0;
-struct CodedInput_14122C5C0;
-struct Message_14118DE90;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
-bool sub_0000000140A6C3F0(::google::protobuf::io::CodedInputStream* input, double* value);   // 0x0000000140A6C3F0
+namespace google {
+namespace protobuf {
+namespace internal {
 
-enum Object_1411FD6A0_Field4 {
-  Object_1411FD6A0_Field4_0 = 0,
-  Object_1411FD6A0_Field4_1 = 1,
-  Object_1411FD6A0_Field4_2 = 2,
-  Object_1411FD6A0_Field4_3 = 3,
-  Object_1411FD6A0_Field4_4 = 4,
-  Object_1411FD6A0_Field4_5 = 5
-};
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::GameAccountHandle* value);   // 0x000000014118DE90
 
-inline bool Object_1411FD6A0_Field4_IsValid(int value) {
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+// the enum checks, inlined here by link-time code generation
+namespace bgs {
+namespace protocol {
+__forceinline bool InvitationRemovedReason_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -36,93 +38,70 @@ inline bool Object_1411FD6A0_Field4_IsValid(int value) {
       return false;
   }
 }
-
-// the message whose vtable at slot 0 has 0x00000001411FD6A0 (its deleting destructor)
-class Object_1411FD6A0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Helper_0000000140C60AA0* mutable_field1();   // 0x0000000140C60AA0
-    Helper_0000000140C60AA0* mutable_field2();   // 0x0000000140C35770
-    inline void set_field4(Object_1411FD6A0_Field4 value) {
-      assert(Object_1411FD6A0_Field4_IsValid(value));
-      set_has_field4();
-      field4_ = value;
-    }
-
-    Object_1411FD6A0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-    inline void set_has_field4() { _has_bits_[0] |= 0x00000008u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Helper_0000000140C60AA0* field1_;
-    Helper_0000000140C60AA0* field2_;
-    double field3_;
-    Object_1411FD6A0_Field4 field4_;
-};
+}
+}
 
 // 0x00000001411FD880
-bool Object_1411FD6A0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::membership::ReceivedInvitationRemovedNotification::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Helper_0000000140C60AA0 field1 = 1;
+      // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_agent_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_subscriber_id;
         break;
       }
 
-      // optional Helper_0000000140C60AA0 field2 = 2;
+      // optional .bgs.protocol.account.v1.GameAccountHandle subscriber_id = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field2())));
+         parse_subscriber_id:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_subscriber_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(25)) goto parse_field3;
+        if (input->ExpectTag(25)) goto parse_invitation_id;
         break;
       }
 
-      // optional double field3 = 3;
+      // optional fixed64 invitation_id = 3;
       case 3: {
         if (tag == 25) {
-         parse_field3:
-          DO_((sub_0000000140A6C3F0(input, &field3_)));
-          set_has_field3();
+         parse_invitation_id:
+          DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
+                   ::google::protobuf::uint64, ::google::protobuf::internal::WireFormatLite::TYPE_FIXED64>(
+                 input, &invitation_id_)));
+          set_has_invitation_id();
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(32)) goto parse_field4;
+        if (input->ExpectTag(32)) goto parse_reason;
         break;
       }
 
-      // optional enum Object_1411FD6A0_Field4 field4 = 4;
+      // optional .bgs.protocol.InvitationRemovedReason reason = 4;
       case 4: {
         if (tag == 32) {
-         parse_field4:
+         parse_reason:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_1411FD6A0_Field4_IsValid(value)) {
-            set_field4(static_cast< Object_1411FD6A0_Field4 >(value));
+          if (::bgs::protocol::InvitationRemovedReason_IsValid(value)) {
+            set_reason(static_cast< ::bgs::protocol::InvitationRemovedReason >(value));
           } else {
             mutable_unknown_fields()->AddVarint(4, value);
           }
@@ -147,8 +126,10 @@ bool Object_1411FD6A0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.membership.ReceivedInvitationRemovedNotification)
   return false;
 #undef DO_
 }

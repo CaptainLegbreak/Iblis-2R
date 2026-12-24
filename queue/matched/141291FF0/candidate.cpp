@@ -1,90 +1,35 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::SignedFieldRestriction::Clear, as protoc wrote it in field_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/field_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// range.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::SignedIntRange::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<SignedIntRange*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+  ZR_(min_, max_);
 
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Child_141291FF0
-{
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    int nHasBits;               // 0x10
-    int nCachedSize;            // 0x14
-    int aValues[4];
-
-    void Clear()
-    {
-        memset(aValues, 0, sizeof(aValues));
-        memset(&nHasBits, 0, sizeof(nHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_141291FF0
-{
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    int nHasBits;               // 0x10
-    int nCachedSize;            // 0x14
-    Child_141291FF0* pChild;
-    void* pElements;
-    int nCount;
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x0000000141291FF0
-void Message_141291FF0::Clear()
-{
-    if ((nHasBits & 1) && pChild)
-        pChild->Clear();
-    nCount = 0;
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void bgs::protocol::SignedFieldRestriction::Clear() {
+  if (has_limits()) {
+    if (limits_ != NULL) limits_->::bgs::protocol::SignedIntRange::Clear();
+  }
+  exclude_.Clear();
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

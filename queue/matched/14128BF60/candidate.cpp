@@ -1,87 +1,34 @@
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-#pragma intrinsic(memset)
+// bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::Clear, as protoc wrote it in authentication_listener.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/api/client/v2/authentication_listener.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
+// authentication_types.pb.cc, inlined here by link-time code generation
+__forceinline void bgs::protocol::authentication::v2::client::LogonQueueState::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<LogonQueueState*>(16)->f) - \
+   reinterpret_cast<char*>(16))
 
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
 
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
+  ZR_(estimated_queue_exit_time_s_, position_);
 
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
+#undef OFFSET_OF_FIELD_
+#undef ZR_
 
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Child_14128BF60
-{
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    int nHasBits;               // 0x10
-    int nCachedSize;            // 0x14
-    int aValues[5];
-
-    void Clear()
-    {
-        memset(aValues, 0, sizeof(aValues));
-        memset(&nHasBits, 0, sizeof(nHasBits));
-        tUnknown.Clear();
-    }
-};
-
-struct Message_14128BF60
-{
-    void* pVtbl;                // 0x00
-    UnknownFieldSet tUnknown;   // 0x08
-    int nHasBits;               // 0x10
-    int nCachedSize;            // 0x14
-    Child_14128BF60* pChild;
-
-    void Clear();
-};
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
+}
 
 // 0x000000014128BF60
-void Message_14128BF60::Clear()
-{
-    if ((nHasBits & 1) && pChild)
-        pChild->Clear();
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+void bgs::protocol::authentication::v2::client::LogonQueueUpdateNotification::Clear() {
+  if (has_state()) {
+    if (state_ != NULL) state_->::bgs::protocol::authentication::v2::client::LogonQueueState::Clear();
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

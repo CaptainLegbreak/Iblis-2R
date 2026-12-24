@@ -1,26 +1,33 @@
-// A protobuf 2.6 generated message: MergePartialFromCodedStream as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::channel::v2::SetTypingIndicatorRequest::MergePartialFromCodedStream, as protoc wrote it in channel_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_READ
+#define IBLIS_POP_LIMIT __forceinline
+#define IBLIS_KEPT_SetTypingIndicatorRequest_agent_id
+#define IBLIS_KEPT_SetTypingIndicatorRequest_channel_id
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/api/client/v2/channel_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Helper_0000000140C60AA0;
-struct CodedInput_14122C5C0;
-struct Message_14118DE90;
-bool sub_000000014118DE90(CodedInput_14122C5C0* input, Message_14118DE90* value);   // 0x000000014118DE90
-class Message_1411AD4B0;
-bool sub_00000001411AD4B0(::google::protobuf::io::CodedInputStream* input, Message_1411AD4B0* value);   // 0x00000001411AD4B0
+namespace google {
+namespace protobuf {
+namespace internal {
 
-enum Object_1411E7ED0_Field3 {
-  Object_1411E7ED0_Field3_0 = 0,
-  Object_1411E7ED0_Field3_1 = 1
-};
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::GameAccountHandle* value);   // 0x000000014118DE90
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::channel::v2::ChannelId>(io::CodedInputStream* input_arg, ::bgs::protocol::channel::v2::ChannelId* value);   // 0x00000001411AD4B0
 
-inline bool Object_1411E7ED0_Field3_IsValid(int value) {
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
+
+// the enum checks, inlined here by link-time code generation
+namespace bgs {
+namespace protocol {
+__forceinline bool TypingIndicator_IsValid(int value) {
   switch(value) {
     case 0:
     case 1:
@@ -29,78 +36,55 @@ inline bool Object_1411E7ED0_Field3_IsValid(int value) {
       return false;
   }
 }
-
-// the message whose vtable at slot 0 has 0x00000001411E7ED0 (its deleting destructor)
-class Object_1411E7ED0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-    Helper_0000000140C60AA0* mutable_field1();   // 0x0000000140C60AA0
-    Message_1411AD4B0* mutable_field2();   // 0x00000001411036F0
-    inline void set_field3(Object_1411E7ED0_Field3 value) {
-      assert(Object_1411E7ED0_Field3_IsValid(value));
-      set_has_field3();
-      field3_ = value;
-    }
-
-    Object_1411E7ED0();
-
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);
-
-private:
-    inline void set_has_field3() { _has_bits_[0] |= 0x00000004u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Helper_0000000140C60AA0* field1_;
-    Message_1411AD4B0* field2_;
-    Object_1411E7ED0_Field3 field3_;
-};
+}
+}
 
 // 0x00000001411E80A0
-bool Object_1411E7ED0::MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::channel::v2::SetTypingIndicatorRequest::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.channel.v2.SetTypingIndicatorRequest)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Helper_0000000140C60AA0 field1 = 1;
+      // optional .bgs.protocol.account.v1.GameAccountHandle agent_id = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014118DE90((CodedInput_14122C5C0*)input, (Message_14118DE90*)(mutable_field1())));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_agent_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(18)) goto parse_field2;
+        if (input->ExpectTag(18)) goto parse_channel_id;
         break;
       }
 
-      // optional Message_1411AD4B0 field2 = 2;
+      // optional .bgs.protocol.channel.v2.ChannelId channel_id = 2;
       case 2: {
         if (tag == 18) {
-         parse_field2:
-          DO_(sub_00000001411AD4B0(input, mutable_field2()));
+         parse_channel_id:
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_channel_id()));
         } else {
           goto handle_unusual;
         }
-        if (input->ExpectTag(24)) goto parse_field3;
+        if (input->ExpectTag(24)) goto parse_action;
         break;
       }
 
-      // optional enum Object_1411E7ED0_Field3 field3 = 3;
+      // optional .bgs.protocol.TypingIndicator action = 3;
       case 3: {
         if (tag == 24) {
-         parse_field3:
+         parse_action:
           int value;
           DO_((::google::protobuf::internal::WireFormatLite::ReadPrimitive<
                    int, ::google::protobuf::internal::WireFormatLite::TYPE_ENUM>(
                  input, &value)));
-          if (Object_1411E7ED0_Field3_IsValid(value)) {
-            set_field3(static_cast< Object_1411E7ED0_Field3 >(value));
+          if (::bgs::protocol::TypingIndicator_IsValid(value)) {
+            set_action(static_cast< ::bgs::protocol::TypingIndicator >(value));
           } else {
             mutable_unknown_fields()->AddVarint(3, value);
           }
@@ -125,8 +109,10 @@ bool Object_1411E7ED0::MergePartialFromCodedStream(::google::protobuf::io::Coded
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.channel.v2.SetTypingIndicatorRequest)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.channel.v2.SetTypingIndicatorRequest)
   return false;
 #undef DO_
 }

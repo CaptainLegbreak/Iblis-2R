@@ -1,52 +1,40 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141211B10 (Object_14125A8A0::MergePartialFromCodedStream): the same code once relocations are masked.
-// A protobuf 2.6 generated message: sub_000000014125A8A0 as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::whisper::v1::SendWhisperResponse::MergePartialFromCodedStream, as protoc wrote it in whisper_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/whisper_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class CodedInput_14122C5C0;
-class Message_141203360;
-bool sub_0000000141202340(CodedInput_14122C5C0* input, Message_141203360* value);   // 0x0000000141202340
+namespace google {
+namespace protobuf {
+namespace internal {
 
-class Message_141257600;
-class Owner_141257600;
-Message_141257600* sub_0000000141257600(Owner_141257600* pThis);   // 0x0000000141257600
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::whisper::v1::Whisper>(io::CodedInputStream* input_arg, ::bgs::protocol::whisper::v1::Whisper* value);   // 0x0000000141202340
 
-// the message whose vtable at slot 0 has 0x0000000141211A10 (its deleting destructor)
-class Object_14125A8A0 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_14125A8A0();
-
-    bool sub_000000014125A8A0(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    void* field1_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x000000014125A8A0
-bool Object_14125A8A0::sub_000000014125A8A0(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::whisper::v1::SendWhisperResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.whisper.v1.SendWhisperResponse)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_141202340 field1 = 1;
+      // optional .bgs.protocol.whisper.v1.Whisper whisper = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_0000000141202340(reinterpret_cast<CodedInput_14122C5C0*>(input), reinterpret_cast<Message_141203360*>(sub_0000000141257600(reinterpret_cast<Owner_141257600*>(this)))));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_whisper()));
         } else {
           goto handle_unusual;
         }
@@ -68,8 +56,10 @@ bool Object_14125A8A0::sub_000000014125A8A0(::google::protobuf::io::CodedInputSt
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.whisper.v1.SendWhisperResponse)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.whisper.v1.SendWhisperResponse)
   return false;
 #undef DO_
 }

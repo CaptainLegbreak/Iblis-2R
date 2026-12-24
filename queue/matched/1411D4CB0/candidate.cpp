@@ -1,74 +1,43 @@
-#include <intrin.h>
-struct IAllocator
-{
-    virtual void Slot0();
-    virtual void* Allocate(unsigned long long nSize, unsigned long long nAlignment);
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-struct DefaultAllocator
-{
-    const void* pVtbl;
-};
-extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
-extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
-inline IAllocator* GetAllocator()
-{
-    IAllocator* pAllocator = g_pAllocator;
-    if (!pAllocator)
-    {
-        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
-        pAllocator = (IAllocator*)&g_DefaultAllocator;
-        g_pAllocator = pAllocator;
-    }
-    return pAllocator;
+// bgs::protocol::friends::v2::client::SentInvitation::New, as protoc wrote it in friends_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_DTOR __declspec(noinline)
+#define IBLIS_KEPT_EMPTY_STRING
+#define IBLIS_LOCAL
+#include "bgs/low/pb/client/api/client/v2/friends_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+
+namespace bgs {
+namespace protocol {
+namespace friends {
+namespace v2 {
+namespace client {
+// written by this file alone (protobuf_AddDesc), which whole-program optimisation knew
+static SentInvitation* SentInvitation_default_instance_;   // 0x0000000141E0FC40
+}  // namespace client
+}  // namespace v2
+}  // namespace friends
+}  // namespace protocol
+}  // namespace bgs
+
+IBLIS_SHCTOR void bgs::protocol::friends::v2::client::SentInvitation::SharedCtor() {
+  ::google::protobuf::internal::GetEmptyString();
+  _cached_size_ = 0;
+  id_ = GOOGLE_ULONGLONG(0);
+  target_name_ = const_cast< ::google::protobuf::string*>(&::google::protobuf::internal::GetEmptyStringAlreadyInited());
+  level_ = 0u;
+  program_ = 0u;
+  creation_time_s_ = GOOGLE_ULONGLONG(0);
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
 }
-struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320(); // 0x0000000140713320
-// iblis: differs verified initializer returns the default pointer; this caller discards it.
-extern ProtoString_1413B9650* g_0000000141DEAF58; // 0x0000000141DEAF58
-extern void* g_00000001417D4D30[]; // 0x00000001417D4D30
-extern "C" void* memset(void* pDest, int nValue, unsigned long long nSize);
-struct UnknownFieldSet_1411D4CB0
-{
-    void* pFields;
-    UnknownFieldSet_1411D4CB0() : pFields(nullptr) {}
-};
-struct Repeated_1411D4CB0
-{
-    void* pElements;
-    int n08;
-    int n0C;
-    int n10;
-    Repeated_1411D4CB0() : pElements(0), n08(0), n0C(0), n10(0) {}
-};
-struct Message_1411D4CB0
-{
-    const void* pVtbl;
-    UnknownFieldSet_1411D4CB0 tUnknownFields;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    void* p18;
-    ProtoString_1413B9650* p20;
-    void* p28;
-    Repeated_1411D4CB0 tRepeated30;
-    void* p48;
-    Message_1411D4CB0() : pVtbl(g_00000001417D4D30) { SharedCtor(); }
-    void SharedCtor()
-    {
-        sub_0000000140713320();
-        _ReadWriteBarrier();
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        nCachedSize = 0;
-        memset(aHasBits, 0, sizeof(aHasBits));
-        p20 = pEmpty;
-        p18 = 0;
-        p28 = 0;
-        p48 = 0;
-    }
-    static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 0x10); }
-};
+
+IBLIS_CTOR bgs::protocol::friends::v2::client::SentInvitation::SentInvitation()
+  : ::google::protobuf::Message() {
+  SharedCtor();
+  // @@protoc_insertion_point(constructor:bgs.protocol.friends.v2.client.SentInvitation)
+}
+
 // 0x00000001411D4CB0
-Message_1411D4CB0* sub_00000001411D4CB0() { return new Message_1411D4CB0; }
+bgs::protocol::friends::v2::client::SentInvitation* bgs::protocol::friends::v2::client::SentInvitation::New() const {
+  return new SentInvitation;
+}

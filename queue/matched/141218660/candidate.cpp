@@ -1,51 +1,41 @@
-// Ported by tools/clone_port.py from the verified 0x0000000141211B10 (Object_141218660::MergePartialFromCodedStream): the same code once relocations are masked.
-// A protobuf 2.6 generated message: sub_0000000141218660 as protoc 2.6.1 writes it (drafted by
-// tools/pbgen.py from the fields the original reads).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format.h"
+// bgs::protocol::account::v1::GetAccountPlatformRestrictionsResponse::MergePartialFromCodedStream, as protoc wrote it in account_service.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_PLAIN
+#define IBLIS_KEPT_GetAccountPlatformRestrictionsResponse_restriction_info
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_service.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-class Message_14121B060;
-bool sub_000000014121B060(::google::protobuf::io::CodedInputStream* input, Message_14121B060* value);   // 0x000000014121B060
+namespace google {
+namespace protobuf {
+namespace internal {
 
-class Value_14120B330;
-class Owner_14120B330;
-Value_14120B330* sub_000000014120B330(Owner_14120B330* pThis);   // 0x000000014120B330
+template <>
+bool WireFormatLite::ReadMessageNoVirtual< ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo>(io::CodedInputStream* input_arg, ::bgs::protocol::account::v1::AccountPlatformRestrictionInfo* value);   // 0x000000014121B060
 
-// the message whose vtable at slot 0 has 0x0000000141211A10 (its deleting destructor)
-class Object_141218660 : public ::google::protobuf::Message
-{
-public:
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_141218660();
-
-    bool sub_0000000141218660(::google::protobuf::io::CodedInputStream* input);
-
-private:
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    Message_14121B060* field1_;
-};
+}  // namespace internal
+}  // namespace protobuf
+}  // namespace google
 
 // 0x0000000141218660
-bool Object_141218660::sub_0000000141218660(::google::protobuf::io::CodedInputStream* input)
-{
+bool bgs::protocol::account::v1::GetAccountPlatformRestrictionsResponse::MergePartialFromCodedStream(
+    ::google::protobuf::io::CodedInputStream* input) {
 #define DO_(EXPRESSION) if (!(EXPRESSION)) goto failure
   ::google::protobuf::uint32 tag;
+  // @@protoc_insertion_point(parse_start:bgs.protocol.account.v1.GetAccountPlatformRestrictionsResponse)
   for (;;) {
     ::std::pair< ::google::protobuf::uint32, bool> p = input->ReadTagWithCutoff(127);
     tag = p.first;
     if (!p.second) goto handle_unusual;
     switch (::google::protobuf::internal::WireFormatLite::GetTagFieldNumber(tag)) {
-      // optional Message_14121B060 field1 = 1;
+      // optional .bgs.protocol.account.v1.AccountPlatformRestrictionInfo restriction_info = 1;
       case 1: {
         if (tag == 10) {
-          DO_(sub_000000014121B060(input, reinterpret_cast<Message_14121B060*>(sub_000000014120B330(reinterpret_cast<Owner_14120B330*>(this)))));
+          DO_(::google::protobuf::internal::WireFormatLite::ReadMessageNoVirtual(
+               input, mutable_restriction_info()));
         } else {
           goto handle_unusual;
         }
@@ -67,8 +57,10 @@ bool Object_141218660::sub_0000000141218660(::google::protobuf::io::CodedInputSt
     }
   }
 success:
+  // @@protoc_insertion_point(parse_success:bgs.protocol.account.v1.GetAccountPlatformRestrictionsResponse)
   return true;
 failure:
+  // @@protoc_insertion_point(parse_failure:bgs.protocol.account.v1.GetAccountPlatformRestrictionsResponse)
   return false;
 #undef DO_
 }
