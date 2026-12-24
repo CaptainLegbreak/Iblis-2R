@@ -11,11 +11,11 @@ it, to tools/ltcg.py strip() or to tools/stackargs.py.
    and for a member. Another constant, a 0 at another place and a 0 inside an expression stay.
 5. Refused: a callee whose address is taken, two functions of the name, a parameter with a constructor, a returned struct (in C and in
    C++), a reference.
-6. The small number: 0x140422A80 passes nullptr for the fourth argument of 0x14036AB50, whose verified body is in the unit. The image has the
-   order that `lea r9d, [rbx + n]` leaves. EQUAL, and it must fail when that body reads the argument, when the source has one other
-   constant, when the reviewed table lacks the entry, and for random changes to the image's bytes.
-7. 0x140403510 is the same and has a branch that needs its long form once the padding of the loop it passes is there, which only the image shows
-   (tools/ltcg.py strip()). EQUAL, and it must fail for random changes to the image's bytes.
+6. The small number: 0x14041B140 passes nullptr for the fourth argument of 0x14036AB50 and the third of 0x1403EAB20, and 0x14039CFA0 for the
+   second of 0x140397910. The image has the order that `lea r9d, [r12 + n]` leaves. EQUAL, and it must fail when the source has one other constant,
+   when the reviewed table lacks the entry, and for random changes to the image's bytes.
+(Build 95032 had two more cases, whose functions differ in 91923: a callee with its body in the unit, and a branch that needs its long form once
+the padding of the loop it passes is there. zero_140422A80.cpp and zero_140403510.cpp are their sources, for when they match again.)
 """
 import os, random, shutil, struct, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -138,36 +138,31 @@ try:
             return bytes(d)
 
     rng = random.Random(14)
-    for va in ('0x0000000140422A80', '0x0000000140403510'):
-        n = '6' if '46E1E0' in va else '7'
+    for va, callee, setup, old, new in (('0x000000014041B140', 0x14036AB50, 'lea r9d, [r12 + 0x', '(pUnit, 0, nSkill, nullptr,', '(pUnit, 1, nSkill, nullptr,'),
+                                        ('0x000000014039CFA0', 0x140397910, 'lea edx, [r9 + 0x', 'int nPrevious = 0;', 'int nPrevious = 1;')):
         text = open(os.path.join(HERE, 'ltcg_tests', 'zero_%s.cpp' % short(va))).read()
         r = match.run(va, write(text), img, log=False)
-        recs = [x for x in r.get('standin') or [] if x['callee'] == va_key(0x14036AB50)]
-        if r['status'] != 'EQUAL' or len(recs) != 1 or recs[0]['number'] not in standin.SMALL \
-                or not any(x['removed'].startswith('lea r9d, [rbx + 0x') and int(x['callee'], 16) == 0x14036AB50 for x in r['ltcg']):
-            fails.append('%s: %s %s %s' % (n, r['status'], r.get('standin'), r['problems'][:4]))
+        recs = [x for x in r.get('standin') or [] if x['callee'] == va_key(callee)]
+        # INCONSISTENT: the bytes are equal and only a name or prototype differs from the verified tree's, which may change
+        if r['status'] not in ('EQUAL', 'INCONSISTENT') or len(recs) != 1 or recs[0]['number'] not in standin.SMALL \
+                or not any(x['removed'].startswith(setup) and int(x['callee'], 16) == callee for x in r['ltcg']):
+            fails.append('6: %s: %s %s %s' % (va, r['status'], r.get('standin'), r['problems'][:4]))
         size = functions()[va]['size']
         for i in range(6):
             at, by = rng.randrange(size), rng.randrange(1, 256)
             r = match.run(va, write(text), Changed(int(va, 16) - BASE + at, by), log=False)
             if r['status'] in ('EQUAL', 'INCONSISTENT'):
-                fails.append('%s: equal with the byte at +%#x changed by %#x' % (n, at, by))
-        if n == '7':
-            continue
-        call, body = 'nSkill, nullptr, &nMode', 'nSkill, pUnused, pMode, pX, pY);'
-        assert text.count(call) == 1 and text.count(body) == 1
-        for what, other in (('a body that reads the argument', text.replace(body, body + '\n    if (pUnused) return nMonster;')),
-                            ('another constant', text.replace('return -1;', 'return -2;'))):
-            assert other != text
-            r = match.run(va, write(other), img, log=False)
-            if r['status'] in ('EQUAL', 'INCONSISTENT'):
-                fails.append('6: %s: %s' % (what, r['status']))
+                fails.append('6: %s: equal with the byte at +%#x changed by %#x' % (va, at, by))
+        assert text.count(old) == 1
+        r = match.run(va, write(text.replace(old, new)), img, log=False)
+        if r['status'] in ('EQUAL', 'INCONSISTENT'):
+            fails.append('6: %s: another constant: %s' % (va, r['status']))
         try:
-            less = {k: v for k, v in reviewed().items() if k != 0x14036AB50}
+            less = {k: v for k, v in reviewed().items() if k != callee}
             ltcg.reviewed = lambda: less
             r = match.run(va, write(text), img, log=False)
             if r['status'] in ('EQUAL', 'INCONSISTENT'):
-                fails.append('6: an entry that is not reviewed: %s' % r['status'])
+                fails.append('6: %s: an entry that is not reviewed: %s' % (va, r['status']))
         finally:
             ltcg.reviewed = reviewed
     left = [f for f in os.listdir(tmp) if f.startswith('standin')]

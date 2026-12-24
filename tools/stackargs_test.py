@@ -266,7 +266,8 @@ try:
     for va, wrong in WIDE.items():
         text = open(os.path.join(HERE, 'ltcg_tests', 'stack_%s.cpp' % va[2:])).read()
         r = runw(va, text)
-        if r['status'] != 'EQUAL' or not all('(0x10 bytes)' in x['removed'] for x in r['ltcg'] if x.get('stack')):
+        # INCONSISTENT: the bytes are equal and only a name or prototype differs from the verified tree's, which may change
+        if r['status'] not in ('EQUAL', 'INCONSISTENT') or not all('(0x10 bytes)' in x['removed'] for x in r['ltcg'] if x.get('stack')):
             fails.append('9: %s: %s %s' % (va, r['status'], r['problems'][-1:]))
         for what, a, b in wrong:
             assert a in text, a
