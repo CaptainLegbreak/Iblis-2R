@@ -33,5 +33,19 @@
   "status": "COMPILE_ERROR",
   "distance": null,
   "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\14045F370\\candidate.cpp(205): error C2374: 'nPetMax': redefinition; multiple initialization"
+ },
+ {
+  "time": "2026-12-24 07:34:36",
+  "scratch": true,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): D2SkillUse::D2SkillUse, GetTables, SUNIT_GetTargetUnit, STATLIST_UnitGetStatValue, SEED_RollRandomNumber, ITEMS_RollLimitedRandomNumber, IsExpansion"
+ },
+ {
+  "time": "2026-12-24 07:34:39",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): D2SkillUse::D2SkillUse, GetTables, SUNIT_GetTargetUnit, STATLIST_UnitGetStatValue, SEED_RollRandomNumber, ITEMS_RollLimitedRandomNumber, IsExpansion"
  }
 ]
