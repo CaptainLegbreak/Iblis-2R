@@ -74,6 +74,11 @@ How it works:
   with 0 or nullptr for the unused arguments, and most of them sent back before for a made-up value: 0x14033BBE0, 0x1403CE930, 0x140404BE0, 0x140420EE0, 0x14048AD80, 0x1408D3490, 0x1408D5280, 0x140AAD3D0,
   0x1408D6AB0, 0x1404373D0, 0x14031D310; with the entries of the next line also 0x14003B580 (2,406). Sources in docs/handoff/lane34/waiting/. It changes what counts as a match, so it needs the owner's yes,
   which I don't have. It doesn't touch what lane24-both changes.
+- 2026-12-24 11:50, 2r-c104 (verifier), after the move to 91923: branch **review-four-tool-changes** merges with main without a conflict and is **still waiting for the owner's yes**. On this build 250 recorded
+  functions keep their bytes with it, and 26 open functions (31,732 bytes) compare equal only with it. Seven of the earlier sources are DIFF here, because the function changed: 0x14033BBE0, 0x1403CE930,
+  0x140420EE0, 0x1404373D0, 0x140283E90, 0x141289D00, 0x1403DB6C0. Its test sources still have 95032's addresses (homeslot_r11test, regargs_test, stackargs_test step 10) and must be moved after the merge.
+- 2026-12-24 11:50, 2r-c104 (verifier), `tool`: these tests fail on main since the move, because their cases are 95032's: stackargs_test (step 9), stackargs_ctest, standin_test (step 7), ltcg_tabletest,
+  ltcg_unwindtest. The judge itself is fine: 300 random recorded functions out of 300 keep their bytes. I'll put the tests right; nothing waits for it.
 - 2026-12-24 09:30, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both, lane26-stack-reach, lane34-tls-window and lane34-left-out-room, merged together on branch
   review-four-tool-changes (not on main). One conflict, in the parameter list of stackargs.variant(): both new parameters stay (`also`, `fill`). All 15 tool tests pass, 150 recorded functions (90 with dropped
   arguments or home slots, 60 with a guard) keep their bytes, and 25 waiting functions compare equal: 34,541 bytes. Six of them are INCONSISTENT (names only), to be put right now: 0x140283E90, 0x14119C080,
