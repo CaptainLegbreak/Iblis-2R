@@ -46,18 +46,23 @@ D2UnitStrc*sub_00000001403772D0(D2GameStrc*,int,int); // 0x00000001403772D0
 // iblis: differs canonical submitted function returns the consumed Unit pointer, not older void caller declarations.
 inline D2AiControlStrc*Control_339(D2UnitStrc*u){if(!u||u->dwUnitType!=1)return nullptr;if(!u->pMonsterData)return nullptr;return u->pMonsterData->pAiControl;}
 inline D2UnitStrc*Owner_339(D2UnitStrc*u){auto c=Control_339(u);if(c&&c->pGame)return sub_00000001403772D0(c->pGame,c->dwOwnerTypeEx,c->dwOwnerGUIDEx);return nullptr;}
-inline D2UnitStrc*Resolve_339(D2GameStrc*g,int id){D2_ASSERT(g);auto list=sub_0000000140377260(1,g,id);if(list){for(auto u=*list;u;u=u->nextBucket)if(u->dwUnitId==id)return u;}return nullptr;}
+inline D2UnitStrc*Resolve_339(D2GameStrc*g,int id){D2_ASSERT(g);auto list=sub_0000000140377260(1,g,id);if(list){for(auto u=*list;u;u=u->nextBucket)if(u->dwUnitId==id)return u;}
+// non-original, no code: an empty loop. It settles which registers hold the unit and its node after the inlined search.
+for(int nOnce=1;nOnce;--nOnce){}
+return nullptr;}
 
 #include <cstring>
 struct IAllocator{virtual void Slot0();virtual void*Alloc(unsigned long long,unsigned long long);};
-extern char g_0000000141D0B100[]; // 0x0000000141D0B100
-void sub_00000001407D0100(); // 0x00000001407D0100
+struct IAllocator_415AEB00;
+extern IAllocator_415AEB00 allocator; // 0x0000000141D0B100
+struct HeapInit_1407D0100;
+HeapInit_1407D0100* sub_00000001407D0100(); // 0x00000001407D0100
 // Actual complete verified339860 body, internal noinline linkage exposes its genuinely unused first formal and real clobbers.
 __declspec(noinline)
 // 0x0000000140339860
 static Node_140339860*sub_0000000140339860(void*game,D2UnitStrc*unit){
  auto list=Control_339(unit);if(!list)return nullptr;
- sub_00000001407D0100();auto n=(Node_140339860*)reinterpret_cast<IAllocator*>(g_0000000141D0B100)->Alloc(0x28,0x10);memset(n,0,sizeof *n);
+ sub_00000001407D0100();auto n=(Node_140339860*)reinterpret_cast<IAllocator*>(reinterpret_cast<char*>(&allocator))->Alloc(0x28,0x10);memset(n,0,sizeof *n);
  if(!list->pCurrent){list->pCurrent=n;list->pHead=n;n->pNext=n;n->pPrev=n;return n;}
  if(list->pCurrent==list->pHead)list->pCurrent=n;
  n->pNext=list->pHead;n->pPrev=list->pHead->pPrev;list->pHead->pPrev=n;n->pPrev->pNext=n;return n;

@@ -1,8 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-17 06:34:51
-
-Original-image provenance: mandatory guarded runner and original88ea02724b7681cdeb79706de7f5af45e33e7306b2a8251c83086fbaba821e4c, recovered pages excluded.
-
-Actual AIGENERAL_AllocCommandsForMinions, Codex AiGeneral.cpp~715-750. D2R command has six DWORD parameters (24-byte copy), actual command/current pointer50, owner game60/id68/type6C/minion70. Full actual generic377260 and actual193-byte339860 command allocator included internal noinline. Both freshly independently EQUAL in both scratch receipts:112B and193B respectively; no substitute helper/clobber model. All native minion resolution/copy/control writes are recovered.
-
-Two compiler calls. Faithful actual game argument keeps original gameRCX inR14 and MOVRCX,R14 before actual339860; native omits this unused formal setup. Full compared helper proves firstformal unused, but local C2 call still materializes it. First358raw/351normalized vs353. Labelled unused-slot adaptation using literal1 avoids preservinggameR14, but still MOVECX1 (5B) and changes natural loop-continuation alignment:354raw/347normalized. It is not exact and not original source; private3399D0-unused-slot354.cpp retains it, toolbest may point to that2nd receipt. Faithful358 restored to candidate/private3399D0-faithful358.cpp. Do not claim omitted setup is the sole byte gap: original has natural seven-byte alignment before loop-next while alternate omits it. Do not fabricate padding/unused arguments or edit verifier to bypass this. Need grounded unused-RCX call ABI/LTCG handling with fresh semantic review. No assembly/flags/barriers/volatile.
