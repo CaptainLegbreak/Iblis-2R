@@ -1,0 +1,235 @@
+// Runs a unit's operate function from its record (1 to 52) unless the unit or its owner is in a town, or a missile
+// says so; when that runs or the function answers 2, every client that sees the unit is sent packet 0x86 with its id.
+#include "D2Assert.h"
+
+struct StringRange_14035EB80
+{
+    const char* pBegin;
+    const char* pEnd;
+};
+struct IEventSink_14035EB80
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Send(int nTarget, StringRange_14035EB80* pName);
+};
+extern char g_0000000141A04A30[];   // 0x0000000141A04A30
+
+struct D2UnitStrc;
+struct D2ClientStrc
+{
+    int nClientId;                          // 0x000
+    char pad004[0x654];
+    D2ClientStrc* pListNext;                // 0x658
+};
+struct D2GameStrc
+{
+    char p000[0x106];
+    unsigned char nItemsTxtVersion;         // 0x106
+    char p107[0x31];
+    D2ClientStrc* pClientList;              // 0x138
+};
+struct D2DynamicPathStrc
+{
+    unsigned short nOffsetX;                // 0x000
+    unsigned short nX;                      // 0x002
+    unsigned short nOffsetY;                // 0x004
+    unsigned short nY;                      // 0x006
+};
+struct D2StaticPathStrc
+{
+    char p000[0x10];
+    int nX;                                 // 0x010
+    int nY;                                 // 0x014
+};
+struct D2MissileDataStrc
+{
+    char p000[0x50];
+    char aUnk50[8];                         // 0x050
+    unsigned char nUnk58;                   // 0x058
+};
+struct D2LevelStrc
+{
+    char p000[0x1F8];
+    int nLevelId;                           // 0x1F8
+};
+struct D2RoomExStrc
+{
+    char p000[0x90];
+    D2LevelStrc* pLevel;                    // 0x090
+};
+struct D2ActiveRoomStrc
+{
+    char p000[0x18];
+    D2RoomExStrc* data;                     // 0x018
+};
+struct D2UnitStrc
+{
+    int dwUnitType;                         // 0x000
+    int dwClassId;                          // 0x004
+    int id;                                 // 0x008
+    char p00C[0x4];
+    union { D2MissileDataStrc* pMissileData; void* pData; };   // 0x010
+    char p018[0x20];
+    union { D2DynamicPathStrc* pDynamicPath; D2StaticPathStrc* pStaticPath; };   // 0x038
+    char p040[0xA8];
+    int nOwnerType;                         // 0x0E8
+    int dwOwnerGUID;                        // 0x0EC
+    char p0F0[0x38];
+    unsigned int dwFlags;                   // 0x128
+};
+struct D2ObjectsTxt_1400DD730
+{
+    char p00[0x25];
+    unsigned char nFlags;                   // 0x25
+    char p26[0x6];
+    short nOperateFn;                       // 0x2C
+};
+#pragma pack(push, 1)
+struct D2GSPacketSrv86_140405A10
+{
+    unsigned char nHeader;                  // 0x00
+    int nUnitGUID;                          // 0x01
+};
+#pragma pack(pop)
+
+typedef int (*OperateFn_140405A10)(D2GameStrc* pGame, D2UnitStrc* pUnit);
+extern OperateFn_140405A10 const g_000000014164D980[];   // 0x000000014164D980
+
+D2ObjectsTxt_1400DD730* sub_00000001400DD730(unsigned char nVersion, int nClassId);   // 0x00000001400DD730
+D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x000000014027EBF0
+D2ActiveRoomStrc* sub_000000014029DA80(D2GameStrc* pUnused, int nX, int nY);   // 0x000000014029DA80
+D2UnitStrc* sub_00000001403772D0(D2GameStrc* pGame, int nUnitType, int nUnitId);   // 0x00000001403772D0
+bool sub_00000001404055F0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001404055F0
+bool sub_0000000140408200(D2ClientStrc* pClient, D2UnitStrc* pUnit);   // 0x0000000140408200
+void sub_000000014035FA10(D2ClientStrc* pClient);   // 0x000000014035FA10
+void sub_00000001403757F0(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x00000001403757F0
+
+inline int UNITS_GetXPosition(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nX;
+    default:
+        return pUnit->pDynamicPath ? pUnit->pDynamicPath->nX : 0;
+    }
+}
+inline int UNITS_GetYPosition(D2UnitStrc* pUnit)
+{
+    switch (pUnit->dwUnitType)
+    {
+    case 2:
+    case 4:
+    case 5:
+        return pUnit->pStaticPath->nY;
+    default:
+        return pUnit->pDynamicPath ? pUnit->pDynamicPath->nY : 0;
+    }
+}
+__forceinline bool IsTownLevel(int nLevelId)
+{
+    switch (nLevelId)
+    {
+    case 1:
+    case 40:
+    case 75:
+    case 103:
+    case 109:
+        return true;
+    }
+    return false;
+}
+__forceinline bool IsInTown(D2ActiveRoomStrc* pRoom)
+{
+    return IsTownLevel(pRoom->data->pLevel->nLevelId);
+}
+template<class T>
+inline void D2GAME_SendPacket(D2ClientStrc* pClient, const T& tPacket)
+{
+    if (!pClient)
+        return;
+    sub_000000014035FA10(pClient);
+    StringRange_14035EB80 tRange = { reinterpret_cast<const char*>(&tPacket), reinterpret_cast<const char*>(&tPacket) + sizeof(tPacket) };
+    reinterpret_cast<IEventSink_14035EB80*>(g_0000000141A04A30)->Send(pClient->nClientId, &tRange);
+}
+
+inline int UNITS_GetUnitId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->id;
+}
+inline int UNITS_GetClassId(D2UnitStrc* pUnit)
+{
+    if (!pUnit)
+        return -1;
+    return pUnit->dwClassId;
+}
+inline D2ActiveRoomStrc* GetRoomOrFind(D2UnitStrc* pUnit)
+{
+    D2ActiveRoomStrc* pRoom = UNITS_GetRoom(pUnit);
+    if (pRoom)
+        return pRoom;
+    return sub_000000014029DA80(nullptr, UNITS_GetXPosition(pUnit), UNITS_GetYPosition(pUnit));
+}
+inline D2UnitStrc* GetOwner(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    if (!pUnit || !(pUnit->dwFlags & 0x400))
+        return nullptr;
+    return sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->dwOwnerGUID);
+}
+
+inline unsigned int ClassIdOf(D2UnitStrc* pUnit)
+{
+    unsigned int nId = -1;
+    if (pUnit)
+        nId = pUnit->dwClassId;
+    return nId;
+}
+
+// 0x0000000140405A10
+void sub_0000000140405A10(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    D2ObjectsTxt_1400DD730* pRecord = sub_00000001400DD730(pGame->nItemsTxtVersion, !pUnit ? 0xFFFFFFFF : (unsigned)pUnit->dwClassId);
+    if (!pRecord || pRecord->nOperateFn < 1 || pRecord->nOperateFn > 52)
+        return;
+
+    D2ActiveRoomStrc* pRoom = GetRoomOrFind(pUnit);
+    D2UnitStrc* pOwner = nullptr;
+    if (pUnit && (pUnit->dwFlags & 0x400))
+        pOwner = sub_00000001403772D0(pGame, pUnit->nOwnerType, pUnit->dwOwnerGUID);
+    int bOwnerInTown = 0;
+    if ((pRecord->nFlags & 8) && pOwner)
+    {
+        D2ActiveRoomStrc* pOwnerRoom = UNITS_GetRoom(pOwner);
+        if (pOwnerRoom && IsInTown(pOwnerRoom))
+            bOwnerInTown = 1;
+    }
+
+    if (!(pUnit && pUnit->dwUnitType == 3 && pUnit->pMissileData && pUnit->pMissileData->nUnk58 && pUnit->pMissileData->aUnk50 && sub_00000001404055F0(pGame, pUnit))
+        && !bOwnerInTown
+        && ((pRecord->nFlags & 4) || !pRoom || !IsInTown(pRoom)))
+    {
+        const OperateFn_140405A10 pfnOperate = g_000000014164D980[pRecord->nOperateFn];
+        if (pfnOperate(pGame, pUnit) != 2)
+            return;
+    }
+
+    for (D2ClientStrc* pClient = pGame->pClientList, *pNext = pClient ? pClient->pListNext : nullptr; pClient; pClient = pNext, pNext = pClient ? pClient->pListNext : nullptr)
+    {
+        if (sub_0000000140408200(pClient, pUnit))
+        {
+            D2GSPacketSrv86_140405A10 tPacket;
+            tPacket.nHeader = 0x86;
+            tPacket.nUnitGUID = UNITS_GetUnitId(pUnit);
+            D2GAME_SendPacket(pClient, tPacket);
+        }
+    }
+    sub_00000001403757F0(pGame, pUnit);
+}
