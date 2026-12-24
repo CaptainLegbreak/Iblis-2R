@@ -5051,3 +5051,21 @@ From UnitSnd.cpp: 0x1401425C0, 0x140142EC0, 0x140143FD0 and 0x140141670 (matched
 - **MINIMUM as a macro** (0x140141DA0): the last comparison is finished before the next `if`; as an inline function it sinks past it.
 - **Pointer to one of two members** (0x140141670): `if (p) { if (bFlag) return &p->tA; return &p->tB; } return nullptr;` gives the two `add`s;
   testing `!p` first gives a cmov.
+
+## Follower AI functions: registers and stack places by structure (2r-l22d, 2026-12-24)
+
+Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for one unused argument), 0x14048D000.
+
+- **Two locals share a stack place, or a spilled value lands in a dead out argument's place** (0x14048E0B0, 0x14048F480): the compiler packs places only when it knows that no address got out. A callee that
+  takes `int*` and returns a pointer could return that address, so nothing is packed after it; with an `int` return it packs. The link had seen the body: declare that callee `__declspec(noalias)`
+  (label it non-original) and put each search with its own locals into a small static helper. Trying `noalias` on every callee of 39 open sources solved 0x140472E70 and brought four others closer.
+- **`if (!Call(...)) { rest }` against `if (Call(...)) return; rest`**: same code, but the early return makes the rest weigh less, and long-lived values change registers (0x14048E0B0: 44 to 37).
+- **A difficulty byte read again from the stack before every index** (`movzx ecx, byte [rsp+C8h]; movsx eax,[rbx+rcx*2+A8h]`): `const int nDifficulty = pParam->nDifficulty;` An `unsigned char` local is widened once and kept as a qword.
+- **`mov r13d,64h; cmp eax,r13d; cmovl r13d,eax`**: a Min helper around the value, `Min(Bonus(pTxt), 100)`, not an assignment under an `if`.
+- **`UNITS_GetUnitId(pUnit)`** (`pUnit ? pUnit->dwUnitId : -1`) even where the unit is known: the null test folds away, but the next free register moves for the whole block behind it (0x14048E780: 12.6 to 4.8).
+- **An out argument used again for another value** (one place, one register in the image): one variable, declared in a scope that starts after the place's earlier owner is done (0x14048E780, 0x14048F480).
+- **`xor ecx,ecx; mov [rsp+30h],ecx; mov r8,rax` before a call**: the third argument was in a local of its own (`Room* const pRoom = GetRoom(pOwner);`), so the zeros are set while eax is still taken (0x14048F480).
+- **`cmp [p],0; je; mov [rsp+20h],5; jmp; mov [rsp+20h],6; call`** and no `sbb`: both arms call and return by themselves, `if (b) { if (F(5)) return; } else { if (F(6)) return; }`. A helper or a ternary gives `sbb` (0x14048DB10).
+- **Getters in the last arguments**: calling `UNITS_GetSeed(pUnit)` in each roll instead of keeping a seed pointer moved the saved registers of 0x14047B380 into place.
+- **A sum kept in its own local until both parts are done** (`nKick += Ratio(nKick); ... nMin += nKick;`): the image's late `lea r10d,[rbx+r11]` (0x14044B990).
+- **`else if (id && (p = Find(id), level >= 0 && p))`**: the comma keeps the order of the tests and one shared fail block (0x14048E780).
