@@ -1,6 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 19:17:34
-
-Anchored SrvHit25 plus complete actual primary638/2323 PantherGreen body/helper and both source8word offsettables, direct only ordinary record/owner/Create. Five probes. First602/native586 spilled owner while evaluating inline-call actual getter arguments. Explicit skill THEN level snapshots before complete forceinline helper produces586 but first call misaligned by2 because signed nullClassId emitsLEA; unsigned low32/nullUINT_MAX labelled representation recovers native first-call offset and gives exact586 length,57 operand bytes. These57 are ownerR13/levelR12 versus native ownerR12/levelR13 and their homes, not a missing semantic operation. Actual scalar output/98B missile data/table loop/tail align. No EQUAL.
-
-Manual LTCG flatten complete helper (labelled, no operations omitted) inert. Swapping real getter snapshot declaration level-before-skill reintroduces602/spilledowner. Restored unsigned586-57diff.cpp source as candidate; baseline, snapshot586 and flattened variant receipts preserved. Both old source offsettables anchored171C820/171C758, no arbitrary image scan. Header-free; full Create API/actual98B struct retained. No padding/qualifier/clobber/flag/tool change. Future fresh source boundary needed for R12/R13 roles, avoid broad grammar.
