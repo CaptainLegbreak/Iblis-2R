@@ -40,6 +40,9 @@ How it works:
 - 2026-12-24 03:25, 2r-l34k, `argument`: 0x14013DAA0 argument 1 (rdx, `tUnread` in the recorded definition), for 0x140138630 (571 bytes, byte-equal with it; source in queue/attempted/140138630)
   and later 0x140138340. The body stores rdx in its home slot, never reads it, and overwrites that slot at 0x14013DB79 before the first read. Its only two calls, 0x14013856A and 0x1401387C1, set rcx and
   r8 and leave rdx. It is the same component setter as 0x140183930 above.
+- 2026-12-24 04:20, 2r-l34k, `tool`: one more function waits for the jump-table padding in tools/ltcg.py strip() that 2r-ai7z found (four lines, queue/attempted/1404876F0/NOTES.md): 0x140101970
+  (812 bytes, source in queue/attempted/140101970). Its table lies on a multiple of 4 by itself in the unit build and lands 2 bytes early once two `lea rdx, ""` are gone; EQUAL with the lines in a
+  private copy. Merging needs the owner's yes, which I don't have.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
