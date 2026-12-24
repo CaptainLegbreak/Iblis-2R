@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400C3330",
+ "target": "sub_00000001400C3330",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_CheckItemFlag, ITEMS_GetExtra, ITEMS_GetInventory, ITEMS_SetPage, INVENTORY_GetCursorItem"
+ ],
+ "functions_verified": [
+  "0x00000001400C3330"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x14d",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x173",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2d094d307351fc9267f2664b9c80c161dc25e18aa0088a72239861e8bdda1ace",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:32:53",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": []
+}
