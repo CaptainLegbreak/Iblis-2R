@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "sub_0000000140456710: ours is 762 bytes, the original is 753",
   "best": true
+ },
+ {
+  "chat": "2r-l24p",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:16:08Z",
+  "released": "2026-12-24 02:25:21Z",
+  "reason": "equal only with picked values for the unused arguments 5 and 10 of 0x1403B6D00; everything else is right (D2CurseStrc tCurse{}), see NOTES.md",
+  "compiles": 6,
+  "distance": 0,
+  "last_problem": "bodies not compared (no marker and not used by the target): GetVersion, GetStatOr, GetStat, TypeOf, IdOf, GetOwnerGuidU"
  }
 ]
