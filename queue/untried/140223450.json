@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:22:11Z",
+  "reason": "grid cell placement through two virtual calls (+0xF0 cell rect, +0x88 cell valid) with 8-byte coordinate pairs passed by value, then the open draw call 0x140527430 with a colour from a table at 0x141E164B8."
+ }
+]
