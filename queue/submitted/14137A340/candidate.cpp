@@ -173,6 +173,7 @@ __forceinline void Swap(PayloadSlot_14111A250* pThis, PayloadSlot_14111A250* pOt
 
 // Stand in for the compiler's vtable stores, and for the tables of the function objects.
 extern void* g_000000014178BDC8[];   // 0x000000014178BDC8
+// iblis: differs the others declare it as char[], this function needs the members
 extern void* g_00000001417FFEF0[];   // 0x00000001417FFEF0
 extern void* g_00000001417FFE38[];   // 0x00000001417FFE38
 extern void* g_0000000141800048[];   // 0x0000000141800048
@@ -233,7 +234,8 @@ struct InsertResult_141333800
 };
 struct Set_141333800
 {
-    InsertResult_141333800 sub_0000000141313A70(void* const& pValue);   // 0x0000000141313A70
+    // noalias (non-original): the link had this function's body and knew that it changes nothing the caller reads
+    __declspec(noalias) InsertResult_141333800 sub_0000000141313A70(void* const& pValue);   // 0x0000000141313A70
 };
 struct IListener
 {

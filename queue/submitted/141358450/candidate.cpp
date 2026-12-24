@@ -33,17 +33,17 @@ struct DefaultAllocator
     const void* pVtbl;
 };
 extern const char g_0000000141788AB8[];   // 0x0000000141788AB8
-extern DefaultAllocator g_0000000141F2E6B8;   // 0x0000000141F2E6B8
-extern IAllocator* g_0000000141F2E780;   // 0x0000000141F2E780
+extern DefaultAllocator g_DefaultAllocator;   // 0x0000000141F2E6B8
+extern IAllocator* g_pAllocator;   // 0x0000000141F2E780
 
 inline IAllocator* GetAllocator()
 {
-    if (!g_0000000141F2E780)
+    if (!g_pAllocator)
     {
-        g_0000000141F2E6B8.pVtbl = g_0000000141788AB8;
-        g_0000000141F2E780 = reinterpret_cast<IAllocator*>(&g_0000000141F2E6B8);
+        g_DefaultAllocator.pVtbl = g_0000000141788AB8;
+        g_pAllocator = reinterpret_cast<IAllocator*>(&g_DefaultAllocator);
     }
-    return g_0000000141F2E780;
+    return g_pAllocator;
 }
 
 struct Allocate_141358450 {};
@@ -66,7 +66,9 @@ struct CType_1407C3750
     virtual char do_widen(char c) const;   // 0x40
     char widen(char c) const { return do_widen(c); }
 };
-const CType_1407C3750& sub_00000001407C3750(Locale_141358450 tLocale);   // 0x00000001407C3750
+// noalias (non-original): the link had this function's body and knew that it changes nothing the caller reads
+__declspec(noalias) const CType_1407C3750& sub_00000001407C3750(Locale_141358450 tLocale);   // 0x00000001407C3750
+// iblis: differs the others declare it as std const :: locale :: facet*(std const :: locale*), this function needs the members
 
 struct Ios_141358450
 {

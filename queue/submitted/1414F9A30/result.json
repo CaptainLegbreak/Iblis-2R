@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001414F9A30",
+ "target": "Endpoints_1414F9A30::Endpoints_1414F9A30",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_14008DCB0::String_14008DCB0, String_14008DCB0::String_14008DCB0, String_14008DCB0::~String_14008DCB0, String_14008DCB0::Compare"
+ ],
+ "functions_verified": [
+  "0x00000001414F9A30"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0de5e3b5edf9f00ca95300aab112175ed41f5ad04277a58e17e335c8cb90786d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:10:01",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:13:02Z",
+   "released": "2026-12-22 19:19:18Z",
+   "reason": "13 bytes, registers only: the original keeps the config pointer in rsi and the string-ownership mask in rbp; here they swap (rbp/rsi); param-as-reference, held-struct, return-by-value and compare forms all give the same swap",
+   "compiles": 11,
+   "distance": 13,
+   "last_problem": "Endpoints_1414F9A30::Endpoints_1414F9A30: 13 byte(s) differ, first at +0x1d: ours ea 48 8b f9 48 8d 15 00 / original f2 48 8b f9 48 8d 15 a8",
+   "best": true
+  }
+ ]
+}

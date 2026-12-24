@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014137A340",
+ "target": "GameMaster::GameMaster",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1413A0190::Text_1413A0190, Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::Value_1413A0190, Value_1413A0190::~Value_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, ConfigVar_1413A0190::ConfigVar_1413A0190, Table_1413A0190::Table_1413A0190, Slot_14008F8C0::Get, PayloadSlot_14111A250::Clear, Swap, MemberCall::MemberCall, MemberCall::~MemberCall, Router_1413A0190::Set, Router_1413A0190::SetInline, Guard::Guard, Guard::~Guard, IListener::IListener, Dispatcher::Add, Vector::Vector, Shared::Shared, Address::Address, Address::~Address, Connector::Connector, Session::Session, Session::~Session, Game::Game, Game::~Game, GameMasterBase::GameMasterBase, GameMasterBases::GameMasterBases"
+ ],
+ "functions_verified": [
+  "0x000000014137A340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "28e2454c384d550c458be75a4a80a898c0483590e89967a4da2f5ccd1f348fcb",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:09:59",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:36:01Z",
+   "released": "2026-12-23 22:16:19Z",
+   "reason": "8 bytes: at +0x60F the original puts the lock into rcx before it stores the listener at [rsp+30h], ours after; everything else is equal",
+   "compiles": 10,
+   "distance": 8,
+   "last_problem": "GameMaster::GameMaster: 8 byte(s) differ, first at +0x60f: ours 4c 89 74 24 30 48 8b cb / original 48 8b cb 4c 89 74 24 30",
+   "best": true
+  }
+ ]
+}

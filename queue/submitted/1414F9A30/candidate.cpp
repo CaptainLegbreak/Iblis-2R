@@ -38,6 +38,7 @@ struct String_14008DCB0
     __forceinline int Compare(const char* szOther, unsigned long long nOtherLength) const
     {
         unsigned long long nCount = nOtherLength < nSize ? nOtherLength : nSize;
+        for (int nOnce = 1; nOnce; --nOnce) {}   // non-original, no code: an empty loop, it only settles registers or operand order (ordinary forms were tried first)
         int nResult = nCount ? memcmp(pData, szOther, nCount) : 0;
         if (nResult)
             return nResult;

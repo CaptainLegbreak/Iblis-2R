@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140954B80",
+ "target": "Callable_140954B80::Callable_140954B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, ??B?$atomic@J@std@@QEBAJXZ, RefCount_140954B80::IncrefNz, SharedRef_140954B80::SharedRef_140954B80, Owned_140954B80::Owned_140954B80, Captures_140954B80::Captures_140954B80, CallableBase_140954B80::CallableBase_140954B80, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140954B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cebd31ff1f6c95b44cb6a879895c7519f66a1ccb740d28508171359d3e87fa6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:09:58",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-r19",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 18:41:43",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "_ReadWriteBarrier() in MoveBound only steers the order of a store and a load, which the owner has ruled out, and it isn't equal without it (7 bytes from +0x17): resubmit once it is. The volatile reference count is fine. Writing Event as a class with virtual functions and a move constructor, instead ",
+   "reason": "verifier (claude) sent it back: _ReadWriteBarrier() in MoveBound only steers the order of a store and a load, which the owner has ruled out, and it isn't equal without it (7 bytes from +0x17): resubmit once it is. The volatile reference count is fine. Writing Event as a class with virtual functions and a move constructor, instead of storing the vtable from a g_ array, may give the order by itself"
+  }
+ ]
+}

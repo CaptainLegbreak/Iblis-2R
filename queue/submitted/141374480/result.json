@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141374480",
+ "target": "sub_0000000141374480",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::String_140035890, String_140035890::~String_140035890, Callback_141374480::~Callback_141374480, Now_141374480, ImplBase_141374480::ImplBase_141374480, Impl_141374480::Impl_141374480, Callback2_141374480::Callback2_141374480, Callback2_141374480::~Callback2_141374480"
+ ],
+ "functions_verified": [
+  "0x0000000141374480"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fdf05275edcfdade939e053cb8f694fbc82a50e398b66bbeaef787d76146c19a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:09:48",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-20 22:45:09",
+   "released": "2026-12-20 22:47:29",
+   "reason": "session time cutoff: not attempted",
+   "compiles": 3,
+   "distance": 1364,
+   "last_problem": "sub_0000000141374480: ours is 3 bytes, the original is 367",
+   "best": true
+  }
+ ]
+}

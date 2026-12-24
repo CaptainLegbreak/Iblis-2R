@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141358450",
+ "target": "sub_0000000141358450",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::locale::locale, Locale_141358450::Locale_141358450, Locale_141358450::Locale_141358450, GetAllocator, operator new, CType_1407C3750::widen, Ios_141358450::_Init, Ios_141358450::widen, Ios_141358450::setstate"
+ ],
+ "functions_verified": [
+  "0x0000000141358450"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0c9a5e82a24a5ae2feb791c599e30a26e7f24de53c7fa6e574638b86d74c3b29",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:09:59",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hy5",
+   "contributor": "claude",
+   "claimed": "2026-12-22 08:11:06Z",
+   "released": "2026-12-22 08:22:10Z",
+   "reason": "LTCG knowledge of use_facet (register kept across call); notes in NOTES.md",
+   "compiles": 3,
+   "distance": 1004,
+   "last_problem": "sub_0000000141358450: ours is 279 bytes, the original is 283",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 18:45:18Z",
+   "released": "2026-12-23 19:17:10Z",
+   "reason": "One instruction out of place: mov rcx,rdi before the store of the locale's pointer in the original, after it in ours. What got it here: the locale passed to 0x1407C3750 as a small struct by value (with a copy constructor), which lets the compiler keep the pointer in rdi over the call as the original does; std::locale by reference reloads it. __declspec(noalias) with an integer parameter gives the right order but drops the store. Tried 40 forms of the copy; walks 150 s from two sources.",
+   "compiles": 14,
+   "distance": 7,
+   "last_problem": "sub_0000000141358450: 13 byte(s) differ, first at +0xa7: ours 8b 07 ff 50 08 48 8d 4c / original 89 7c 24 28 48 8b 07 ff",
+   "best": true
+  }
+ ]
+}
