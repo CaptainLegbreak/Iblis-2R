@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-c104",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:19:07Z",
+  "released": "2026-12-24 00:56:37Z",
+  "reason": "registers at +0x1C7..+0x207 (settings pointer rcx, product r8d, tick r10d copied to r8d; ours r11, ecx, r8d) and the previous frame [rbx+60h] loaded in both arms at +0x319/+0x31F where ours loads it once before the test; the rest is equal, see NOTES.md",
+  "compiles": 2,
+  "distance": 1005,
+  "last_problem": "UNITSND_UpdateFootsteps: ours is 1205 bytes, the original is 1200",
+  "best": true
+ }
+]
