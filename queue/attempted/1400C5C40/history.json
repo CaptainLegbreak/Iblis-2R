@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:38:35Z",
+  "released": "2026-12-24 02:53:04Z",
+  "reason": "479 vs 488, 29 diffs: dead load of item+0xC into r8d, flag/bSet kept in registers, null test of &itemData->pOwnerInventory not folded in the original; see NOTES",
+  "compiles": 3,
+  "distance": 1009,
+  "last_problem": "sub_00000001400C5C40: ours is 473 bytes, the original is 488",
+  "best": true
+ }
+]
