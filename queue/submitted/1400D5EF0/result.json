@@ -1,0 +1,39 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400D5EF0",
+ "target": "ControllerManager::ReadDefaultClassButtonMapping",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::Begin, JsonValue::End, JsonValue::GetMembersPointer, JsonValue::IsInt, JsonValue::GetInt, JsonValue::MemberEnd, $0A::?$JsonMemberIterator::?$JsonMemberIterator, $0A::?$JsonMemberIterator::operator=, $0A::?$JsonMemberIterator::?$JsonMemberIterator, $0A::?$JsonMemberIterator::operator!=, $0A::?$JsonMemberIterator::operator->, JsonObject::FindMember, JsonObject::MemberEnd, ReadInt, $00::?$JsonMemberIterator::?$JsonMemberIterator, $00::?$JsonMemberIterator::operator!=, $00::?$JsonMemberIterator::operator->, GetDataVersion, GetSkillCount, H$0BA::V?$array::?$array::operator[], H$0BA::?$array::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001400D5EF0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x20e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "49403261817f7e7c250e9cdf372b17478f0cb40685428cc2035dc78de071597c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 20:37:28",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
