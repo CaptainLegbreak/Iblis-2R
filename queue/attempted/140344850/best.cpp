@@ -1,184 +1,211 @@
 #include "D2Assert.h"
 #include <cstring>
 
-struct Room;
-struct ItemData
+struct D2PathPointStrc
 {
-    unsigned char aUnk00[0x18];
-    unsigned int flags;              // 0x18
+    unsigned short X;
+    unsigned short Y;
+};
+// One place an item can be: on the ground, in a grid, on the body or on the cursor.
+struct ItemPosition
+{
+    int nMode;                              // 0x00
+    int nPage;                              // 0x04
+    D2PathPointStrc tPoint;                 // 0x08
+    int nBodyLoc;                           // 0x0C
+
+    // On the cursor (0x14028A520).
+    ItemPosition()
+    {
+        nMode = 4;
+        nPage = 0xFF;
+        tPoint.X = 0;
+        tPoint.Y = 0;
+        nBodyLoc = 0;
+    }
+};
+struct D2ItemDataStrc
+{
+    char unk0x00[0x18];
+    unsigned int dwItemFlags;               // 0x18
+    char unk0x1C[0x40];
+    unsigned char nPrevPage;                // 0x5C
 };
 struct D2UnitStrc
 {
-    int type;                        // 0x00
-    unsigned int classId;            // 0x04
-    unsigned int nId;                // 0x08
-    int mode;                        // 0x0C
-    ItemData* data;                  // 0x10
-    unsigned char aUnk18[0x10C];
-    unsigned int dwFlags;            // 0x124
-    unsigned int dwFlagsEx;          // 0x128
-    unsigned char aUnk12C[0x2C];
-    D2UnitStrc* pNext;               // 0x158
-    unsigned char aUnk160[0x5D];
-    unsigned char tableIndex;        // 0x1BD
+    int dwUnitType;                         // 0x000
+    int dwClassId;                          // 0x004
+    int nUnitId;                            // 0x008
+    int mode;                               // 0x00C
+    D2ItemDataStrc* pItemData;              // 0x010
+    char unk0x018[0x110];
+    unsigned int secondaryFlags;            // 0x128
+    char unk0x12C[0x2C];
+    D2UnitStrc* pListNext;                  // 0x158
+    char unk0x160[0x5D];
+    unsigned char tableIndex;               // 0x1BD
 };
 struct D2GameStrc
 {
-    unsigned char aUnk000[0x106];
-    unsigned char nItemsTxtVersion;  // 0x106
+    char unk0x0000[0x106];
+    unsigned char nVersion;                 // 0x0106
+    char unk0x0107[0x2129];
+    D2UnitStrc* pPlayerList[128];           // 0x2230
+    D2UnitStrc* pMonsterList[128];          // 0x2630
+    D2UnitStrc* pObjectList[128];           // 0x2A30
+    D2UnitStrc* pItemList[128];             // 0x2E30
+    D2UnitStrc* pMissileList[128];          // 0x3230
 };
-struct Inventory
+
+bool sub_0000000140321300(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition* pTo, int* pItemIds, size_t nItems);   // 0x0000000140321300
+// iblis: differs the same object under the type this unit uses
+void sub_00000001403923A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, int nMode, int nPage, int nBodyLoc, D2PathPointStrc tPosition);   // 0x00000001403923A0
+void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+
+struct Record
 {
-    unsigned int dwSignature;        // 0x00
-    unsigned char aUnk04[0x48];
-    unsigned int nItemCount;         // 0x4C
+    void* a[36];
 };
 struct Record_14025BCE0
 {
-    unsigned char aUnk000[0x147];
-    unsigned char hasInventory;      // 0x147
-    unsigned char aUnk148[0x78];
+    char unk0x00[0x147];
+    unsigned char bSocketable;              // 0x147
 };
-struct Record
+struct Inventory
 {
-    unsigned char data[0x120];
+    unsigned int signature;                 // 0x00
+    char unk0x04[0x48];
+    unsigned int nItems;                    // 0x4C
 };
-
-// A packet that uses an item by its id.
-#pragma pack(push, 1)
-struct UseItemPacket_140344850
-{
-    unsigned char nPacketId;         // 0x00
-    unsigned int nItemId;            // 0x01
-    unsigned int nAction;            // 0x05
-};
-#pragma pack(pop)
-struct Reference_140344850
-{
-    int nType;                       // 0x00
-    int nIndex;                      // 0x04
-    unsigned short nWord08;          // 0x08
-    unsigned short nWord0A;          // 0x0A
-    unsigned int nAction;            // 0x0C
-};
-struct Result_140344850
-{
-    int nType;                       // 0x00
-    int nIndex;                      // 0x04
-    unsigned long long nTarget;      // 0x08
-};
-
-void sub_00000001402E1A40(unsigned char version, int id, void* unused, Record* output);   // 0x00000001402E1A40
-bool sub_0000000140321300(D2UnitStrc* pUnit, void* pContext, D2UnitStrc* pOther, void* pData, unsigned long long nCount);   // 0x0000000140321300
-D2UnitStrc** sub_0000000140377260(int nType, D2GameStrc* pGame, unsigned int nId);   // 0x0000000140377260
-void sub_00000001403923A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int bHasItems, int nEvent, int nType, int nIndex,
-                          int nAction, int nTarget);   // 0x00000001403923A0
-void sub_00000001402AA2B0(D2UnitStrc* pUnit);   // 0x00000001402AA2B0
+void sub_00000001402E1A40(unsigned char nVersion, int nId, void* pUnused, Record* pOutput);   // 0x00000001402E1A40
 Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
-void* GetPlayerData(D2UnitStrc* pUnit);   // 0x000000014027D6D0
+void* sub_000000014027D6D0(D2UnitStrc* pUnit);   // 0x000000014027D6D0
 
-inline D2UnitStrc* FindUnit(D2GameStrc* pGame, int nType, unsigned int nId)
+// Its body in view (non-original): the link knew that it leaves r8 and r9 alone.
+static __declspec(noinline) D2UnitStrc** sub_0000000140377260(int nUnitType, D2GameStrc* pGame, unsigned int nUnitGUID)   // 0x0000000140377260
 {
-    D2UnitStrc** ppFirst = sub_0000000140377260(nType, pGame, nId);
-    if (!ppFirst)
+    switch (nUnitType)
+    {
+    case 0:
+        return &pGame->pPlayerList[nUnitGUID & 0x7F];
+    case 1:
+        return &pGame->pMonsterList[nUnitGUID & 0x7F];
+    case 2:
+        return &pGame->pObjectList[nUnitGUID & 0x7F];
+    case 3:
+        return &pGame->pMissileList[nUnitGUID & 0x7F];
+    case 4:
+        return &pGame->pItemList[nUnitGUID & 0x7F];
+    }
+    return nullptr;
+}
+
+inline D2UnitStrc* SUNIT_GetServerUnit(D2GameStrc* pGame, int nUnitType, int nUnitId)
+{
+    D2_ASSERT(pGame);
+    D2UnitStrc** ppList = sub_0000000140377260(nUnitType, pGame, nUnitId);
+    if (!ppList)
         return nullptr;
-    for (D2UnitStrc* pUnit = *ppFirst; pUnit; pUnit = pUnit->pNext)
-        if (pUnit->nId == nId)
+    for (D2UnitStrc* pUnit = *ppList; pUnit; pUnit = pUnit->pListNext)
+        if (pUnit->nUnitId == nUnitId)
             return pUnit;
     return nullptr;
+}
 
-}
-inline void ClearItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+inline void ITEMS_SetItemFlag(D2UnitStrc* pItem, unsigned int dwFlag, int bSet)
 {
-    if (pItem && pItem->type == 4 && pItem->data)
-        pItem->data->flags &= ~dwFlag;
+    if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
+    {
+        if (bSet)
+            pItem->pItemData->dwItemFlags |= dwFlag;
+        else
+            pItem->pItemData->dwItemFlags &= ~dwFlag;
+    }
 }
-inline int HasInventoryValue(D2UnitStrc* pItem)
+
+inline void ITEMS_SetPrevPage(D2UnitStrc* pItem, unsigned char nPage)
 {
-    Record_14025BCE0* pRecord = sub_000000014025BCE0(pItem->tableIndex, pItem->classId);
-    if (!pRecord)
-        return 0;
-    return pRecord->hasInventory;
+    D2ItemDataStrc* pItemData = pItem && pItem->dwUnitType == 4 ? pItem->pItemData : nullptr;
+    if (pItemData)
+        pItemData->nPrevPage = nPage;
 }
-inline int HasInventory(D2UnitStrc* pItem)
-{
-    if (pItem->type != 4)
-        return 0;
-    return HasInventoryValue(pItem);
-}
-inline unsigned int GetInventoryItemCount(Inventory* pInventory)
-{
-    if (!pInventory || pInventory->dwSignature != 0x1020304)
-        return 0;
-    return pInventory->nItemCount;
-}
-inline void SetSecondaryFlag(D2UnitStrc* pUnit, unsigned int dwFlag)
+
+inline void UNITS_SetUpdateFlag(D2UnitStrc* pUnit, unsigned int nFlag)
 {
     if (pUnit)
-        pUnit->dwFlagsEx |= dwFlag;
-}
-inline void MarkForUpdate(D2UnitStrc* pUnit)
-{
-    if (!pUnit)
-        return;
-    SetSecondaryFlag(pUnit, 1);
-    if (pUnit->type == 0)
-        SetSecondaryFlag(pUnit, 2);
+        pUnit->secondaryFlags |= nFlag;
 }
 
-inline unsigned int ReadPacket(const UseItemPacket_140344850* pPacket, unsigned int* pItemId)
+inline void SUNIT_SetUpdate(D2UnitStrc* pUnit)
 {
-    const UseItemPacket_140344850 tPacket = *pPacket;
-    *pItemId = tPacket.nItemId;
-    return tPacket.nAction < 11 ? tPacket.nAction : 0;
-}
-
-inline void LoadRecord(unsigned char nVersion, int nId)
-{
-    Record tRecord;
-    sub_00000001402E1A40(nVersion, nId, nullptr, &tRecord);
-}
-
-struct Bytes_140344850 { unsigned char a[9]; };
-struct Result2_140344850 : Result_140344850 { };
-inline unsigned int ReadBytes(const void* p, unsigned int* pItemId)
-{
-    unsigned char aBytes[9];
-    memcpy(aBytes, p, 9);
-    *pItemId = *(const unsigned int*)&aBytes[1];
-    const unsigned int n = *(const unsigned int*)&aBytes[5];
-    return n < 11 ? n : 0;
-}
-
-// Handles the packet with which a player uses an item.
-// 0x0000000140344850
-int sub_0000000140344850(D2GameStrc* pGame, D2UnitStrc* pPlayer, const UseItemPacket_140344850* pPacket, int nSize)
-{
-    D2_ASSERT(nSize == sizeof(UseItemPacket_140344850));
-    unsigned int nItemId;
-    unsigned int nAction = 0;
+    if (pUnit)
     {
-        const Bytes_140344850 tBytes = *(const Bytes_140344850*)pPacket;
-        nItemId = *(const unsigned int*)&tBytes.a[1];
-        if (*(const unsigned int*)&tBytes.a[5] < 11)
-            nAction = *(const unsigned int*)&tBytes.a[5];
+        UNITS_SetUpdateFlag(pUnit, 1);
+        if (pUnit->dwUnitType == 0)
+            UNITS_SetUpdateFlag(pUnit, 2);
     }
-    Reference_140344850 tReference = { 1, 0xFF, (unsigned short)nAction, 0, nAction };
-    Result_140344850 tResult = { 4, 0xFF, 0 };
-    Record tRecord;
-    sub_00000001402E1A40(pGame->nItemsTxtVersion, 2, nullptr, &tRecord);
-    if (!sub_0000000140321300(pPlayer, &tReference, (D2UnitStrc*)&tResult, &nItemId, 1))
-        return 1;
-    D2UnitStrc* pItem = FindUnit(pGame, 4, nItemId);
+}
+
+inline void SUNIT_MoveItem(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, const ItemPosition& tTo)
+{
+    sub_00000001403923A0(pGame, pUnit, pItem, nArg4, nArg5, tTo.nMode, tTo.nPage, tTo.nBodyLoc, tTo.tPoint);
+}
+
+#pragma pack(push, 1)
+struct Packet_140344850
+{
+    unsigned char nId;                      // 0x00
+    int nItemId;                            // 0x01
+    unsigned int nBodyLoc;                  // 0x05
+};
+#pragma pack(pop)
+
+inline int ITEMS_GetSocketable(D2UnitStrc* pItem)
+{
+    Record_14025BCE0* pRecord = sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId);
+    int nSocketable = !pRecord ? 0 : pRecord->bSocketable;
+    // non-original: an empty loop that leaves no code; it keeps the test on the value apart from the null test.
+    for (int nOnce = 1; nOnce; --nOnce) {}
+    return nSocketable;
+}
+
+inline int ITEMS_IsSocketable(D2UnitStrc* pItem)
+{
+    return pItem && pItem->dwUnitType == 4 ? ITEMS_GetSocketable(pItem) : 0;
+}
+
+// Client packet: takes an item off the body and puts it on the cursor.
+// 0x0000000140344850
+int sub_0000000140344850(D2GameStrc* pGame, D2UnitStrc* pPlayer, const Packet_140344850* pPacket, int nSize)
+{
+    D2_ASSERT(nSize == sizeof(Packet_140344850));
+    Packet_140344850 tPacket;
+    memcpy(&tPacket, pPacket, nSize);
+    int nItemId = tPacket.nItemId;
     int bHasItems = 0;
-    if (pItem && pItem->type == 4)
+    const int nBodyLoc = tPacket.nBodyLoc < 11 ? tPacket.nBodyLoc : 0;
+    ItemPosition tFrom;
+    tFrom.nMode = 1;
+    tFrom.nPage = 0xFF;
+    tFrom.tPoint.X = (unsigned short)nBodyLoc;
+    tFrom.tPoint.Y = 0;
+    tFrom.nBodyLoc = nBodyLoc;
+    ItemPosition tTo;
+    Record tRecord;
+    sub_00000001402E1A40(pGame->nVersion, 2, nullptr /* never read; the original value isn't known */, &tRecord);
+    if (!sub_0000000140321300(pPlayer, &tFrom, &tTo, &nItemId, 1))
+        return 1;
+
+    D2UnitStrc* pItem = SUNIT_GetServerUnit(pGame, 4, nItemId);
+    ITEMS_SetItemFlag(pItem, 0x4000, 0);
+    if (ITEMS_IsSocketable(pItem))
     {
-        ClearItemFlag(pItem, 0x4000);
-        if (HasInventory(pItem) && GetInventoryItemCount((Inventory*)GetPlayerData(pItem)) > 0)
+        Inventory* pInventory = (Inventory*)sub_000000014027D6D0(pItem);
+        if (pInventory && pInventory->signature == 0x1020304 && pInventory->nItems > 0)
             bHasItems = 1;
     }
-    sub_00000001403923A0(pGame, pPlayer, pItem, bHasItems, 0x10, tResult.nType, tResult.nIndex, tReference.nAction, (int)tResult.nTarget);
+    sub_00000001403923A0(pGame, pPlayer, pItem, bHasItems, 0x10, tTo.nMode, tTo.nPage, tFrom.nBodyLoc, tTo.tPoint);
     sub_00000001402AA2B0(pPlayer);
-    MarkForUpdate(pPlayer);
+    SUNIT_SetUpdate(pPlayer);
     return 0;
 }

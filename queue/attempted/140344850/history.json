@@ -9,5 +9,16 @@
   "distance": 1017,
   "last_problem": "sub_0000000140344850: ours is 614 bytes, the original is 597",
   "best": true
+ },
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:34:50Z",
+  "released": "2026-12-24 02:01:29Z",
+  "reason": "player and zero registers exchanged (rsi/rdi) and the socketable value tested through eax over a null path",
+  "compiles": 56,
+  "distance": 1006,
+  "last_problem": "sub_0000000140344850: ours is 629 bytes, the original is 597",
+  "best": true
  }
 ]

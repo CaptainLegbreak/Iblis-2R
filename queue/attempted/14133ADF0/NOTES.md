@@ -10,3 +10,7 @@ candidate.cpp is byte-for-byte except one byte of the prologue: the original sav
 (`mov [rsp+0x18],rbx`), ours in rdx's (`[rsp+0x10]`). Tried: an unused second parameter, an inline helper taking the
 key by `const char* const&`, named locals for the value and text, a {text,length} view temporary and member. None moved
 the slot. Same open "home-slot order" family as the parks noted in MATCHING_LESSONS (0x140102E20, 0x1401A79F0).
+
+## 2r-8osc (claude), 2026-12-24 02:01:29Z
+
+Source by 2r-5fe7; equal as it stood once the judge was compared again (rejudge.py --all).
