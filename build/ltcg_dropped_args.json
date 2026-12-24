@@ -5042,12 +5042,13 @@
   "0x0000000140C0BEC0": {
    "name": "sub_0000000140C0BEC0",
    "dropped": [
+    1,
     3,
     4
    ],
    "sites": 10,
    "manual": true,
-   "evidence": "The block count and the alignment of a pool: the body itself writes the constants 0x80 (+0x81) and 0x10 (+0x8D) that every caller passes, and never reads r9 or the slot. None of the ten calls sets them. A caller passes those two values, not 0. Passed by the verifier (2r-c104, Dec 24 03:20)."
+   "evidence": "The block count and the alignment of a pool: the body itself writes the constants 0x80 (+0x81) and 0x10 (+0x8D) that every caller passes, and never reads r9 or the slot. None of the ten calls sets them. A caller passes those two values, not 0. Passed by the verifier (2r-c104, Dec 24 03:20). Argument 1: the body writes rdx (+0x24) before any read, and none of the ten calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
   },
   "0x00000001403F1C10": {
    "name": "sub_00000001403F1C10",
@@ -5158,6 +5159,180 @@
    "sites": 3,
    "manual": true,
    "evidence": "The body never touches the slot [rsp+28h] of its entry. None of the three calls (in 0x1406058B0, 0x140609460 and 0x14060C750) stores it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 07:15)."
+  },
+  "0x0000000140914960": {
+   "name": "sub_0000000140914960",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body stores edx in its home slot and writes that slot again before every read of it. Neither call (0x14091379A, 0x14091387B) sets rdx. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001403F0E40": {
+   "name": "sub_00000001403F0E40",
+   "dropped": [
+    2
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "MISSMODE_AddDamageValue's target, which the 1.14d body declares and never reads either. The body never touches r8, and none of the four calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001401ADA90": {
+   "name": "sub_00000001401ADA90",
+   "dropped": [
+    0
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body only hands rcx on to 0x1401ADC60, whose recorded body never reads it. Its one call, 0x1401AC411, doesn't set it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001408D3830": {
+   "name": "sub_00000001408D3830",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The entity EnTT hands to a visitor. The body never reads rdx, and none of its 2 calls, all in its own `each`, sets it: an address or index of the look-up before is left in it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001408D2F90": {
+   "name": "sub_00000001408D2F90",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The entity EnTT hands to a visitor. The body never reads rdx, and none of its 2 calls, all in its own `each`, sets it: an address or index of the look-up before is left in it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x000000014092E810": {
+   "name": "sub_000000014092E810",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The entity EnTT hands to a visitor. The body never reads rdx, and none of its 2 calls, all in its own `each`, sets it: an address or index of the look-up before is left in it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x000000014092EBF0": {
+   "name": "sub_000000014092EBF0",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The entity EnTT hands to a visitor. The body never reads rdx, and none of its 3 calls, all in its own `each`, sets it: an address or index of the look-up before is left in it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x0000000140941BC0": {
+   "name": "sub_0000000140941BC0",
+   "dropped": [
+    1
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The entity EnTT hands to a visitor. The body never reads rdx, and none of its 3 calls, all in its own `each`, sets it: an address or index of the look-up before is left in it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x000000014060E2D0": {
+   "name": "sub_000000014060E2D0",
+   "dropped": [
+    3,
+    4
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body writes r9 before it reads it and never touches the slot of argument 4. None of the three calls sets either. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001402DF2D0": {
+   "name": "sub_00000001402DF2D0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes rcx (+0x6) before any read. Neither call in 0x1402DDD20 sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001402DF0D0": {
+   "name": "sub_00000001402DF0D0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes rcx (+0x6) before any read. Neither call in 0x1402DDD20 sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x0000000140708FC0": {
+   "name": "sub_0000000140708FC0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x0000000140708710": {
+   "name": "sub_0000000140708710",
+   "dropped": [
+    2,
+    3,
+    4
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body never reads r8 or r9 and never touches the slot of argument 4. None of the four calls, all in 0x14003B630, sets any of them. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x0000000140D647B0": {
+   "name": "sub_0000000140D647B0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x0000000140C03910": {
+   "name": "sub_0000000140C03910",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001406D6530": {
+   "name": "sub_00000001406D6530",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001406D6720": {
+   "name": "sub_00000001406D6720",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001406D6910": {
+   "name": "sub_00000001406D6910",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
+  },
+  "0x00000001406D8ED0": {
+   "name": "sub_00000001406D8ED0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "A rehash function of one global hash map: the body writes rcx (+0x6) before any read and works on the global. Neither call, both in the map's initializer, sets rcx for it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 09:20)."
   }
  }
 }
