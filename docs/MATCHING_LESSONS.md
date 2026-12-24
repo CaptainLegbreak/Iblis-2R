@@ -5434,3 +5434,18 @@ Solved with these: 0x140B36B00, 0x140B375B0, 0x140B369E0, 0x140B392E0; 0x140B2DA
 - **`test r9b, r9b / je default` in front of a `sub ecx, 1` switch**: write `case 0:` next to `default:` (0x14036E280, open).
 - **A register saved in no home slot although the function has a cookie**: some parameter still goes on to a call; `if (nParam == 0x173) nId = nParam;` counts, `nId = 0x173` does not (0x14036E280, open).
 - **A blz::string's terminator stored last**: `*m_str = 0` in its constructor, `m_storage[0] = 0` moves the store up. A hash map's last two zeros in falling order are two assignments in the body, size first (0x140333EC0).
+
+## D2Game quest functions and parameter forms (2r-l35k, 2026-12-24)
+
+- **Fresh functions in D2Game/Quests have a body in Iblis-Codex although the queue names none.** Find which one through the quest's init function, which stores the callbacks at 0x270 + 8 * event
+  (0 NpcActivate, 2 NpcDeactivate, 3 ChangedLevel, 4 ItemPickedUp, 8 MonsterKilled, 10 PlayerLeaves, 11 ScrollMessage, 13 PlayerStartedGame, 14 PlayerJoinedGame), the status filter at 0x2F8, the active
+  filter at 0x300 and the sequence filter at 0x308. The quest's own struct sits at quest + 0x20. Most match on the first or second compile (0x14038DA10, 1,290 bytes, on the second).
+- **GetQuestState / SetQuestState**: `const long long nBit = static_cast<long long>(16 * nQuest) + nState;`; Set reads `pBuffer` into a local first.
+- **Quest functions that loop over the three difficulties with asserts inside** have the type assert's block in front of the null assert's; about 80 forms don't move it (0x140439930 and some thirty more). Skip them.
+- **`contrib/paramforms.py <VA>`** tries, in two seconds, each parameter through a reference, as a one-member struct by value, with unused parameters behind it, with a dropped byte buffer and with noalias callees.
+  It settled 0x1403906F0 (rsi and rdi swapped: both parameters as one-member structs), 0x140391430, 0x140438D10 and 0x140434A70's home slots (one parameter through a reference) and 0x140EBF670 (dropped buffer).
+- **An `ItemPosition` on the stack draws a cookie** (16 bytes without a pointer); as a temporary, `ItemPosition(4)` bound to a `const&`, it does not (0x140412200, open).
+- **`mov byte [x], 0; jmp` twice, once for no inventory and once for a wrong signature**: test the inventory, then `pInventory = Check(pInventory); return pInventory ? pInventory->pCursorItem : nullptr;` (0x140412200).
+- **A null local that the original loads again (`mov rdx, r15`) in a coordinate getter**: `if (pPath) return PATH_GetX(pPath); return 0;` with a null test inside PATH_GetX too (0x1403906F0).
+- **A tail call where ours calls and returns**: a local whose address is taken stands in the same scope. Put the rest of the function in the `else` (0x14038D690).
+- **A copied call sent before the test in the other order** (`mov r8d, [rsi]` first): declare the two locals in the original's load order (0x14038DA10: the townsperson before the message).
