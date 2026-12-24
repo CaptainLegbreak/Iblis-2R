@@ -245,7 +245,7 @@ struct NotifyImpl_140B94560 : FunctionImplBase, Notify_140B94560
     NotifyImpl_140B94560(Notify_140B94560&& t) : Notify_140B94560(static_cast<Notify_140B94560&&>(t)) {}
     void* Destroy(unsigned int nFlags) override;   // 0x000000014005F110
     void Invoke() override;   // 0x0000000140B95AF0
-    void GetTypeInfo() override;   // 0x000000014006C750
+    void GetTypeInfo() override;   // 0x0000000140066F60
     FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;   // 0x0000000140B95AD0
     FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x0000000140B95AD0
     void* GetCallable() override;   // 0x000000014005F0E0
@@ -270,9 +270,9 @@ struct Queue_140B94560
 struct Owner_140B94560
 {
     char aUnknown0000[0x30];
-    char tMember[0x2AC8];                           // 0x0030
-    Services_140B94560* pServices;                  // 0x2AF8
-    Message_00000001410F3650 tCurrent;              // 0x2B00
+    char tMember[0x2848];                           // 0x0030
+    Services_140B94560* pServices;                  // 0x2878
+    Message_00000001410F3650 tCurrent;              // 0x2880
 
     void sub_0000000140B94560(void* pUnused, const Message_00000001410F3650& tMessage);
 };

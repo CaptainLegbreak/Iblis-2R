@@ -44,8 +44,8 @@ EnumType_0000000140122310* sub_0000000140C627C0()
 {
     static Property_1401AE120 s_aProperties[] = {
         { nullptr, 0, 0, (const void*)((long long)sub_00000001405F6130((const char*)("Color"))), { 0x10, -1, -1 } },
-        { "vramUsageBarDefaultTintColor", 4, 0x1C0, (const void*)((long long)sub_00000001405F6130((const char*)("Color"))), { 0x10, -1, -1 } },
-        { "vramUsageBarOffset", 4, 0x1D0, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
+        { "vramUsageBarDefaultTintColor", 4, 0x1B8, (const void*)((long long)sub_00000001405F6130((const char*)("Color"))), { 0x10, -1, -1 } },
+        { "vramUsageBarOffset", 4, 0x1C8, (const void*)((long long)sub_00000001405F6130((const char*)("IntPoint"))), { 8, -1, -1 } },
         { nullptr, 0, 0, nullptr, {} },
     };
     static VideoOptionsPanel_0000000140C627C0 s_tType("VideoOptionsPanel", ((long long)sub_00000001405F6130((const char*)("OptionsPanel"))), s_aProperties);

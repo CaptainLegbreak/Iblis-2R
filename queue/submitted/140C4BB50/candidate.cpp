@@ -272,8 +272,8 @@ struct StatList
 {
     char unk0x00[0x1C];
     int flags;                              // 0x1C (negative: an extended list)
-    char unk0x20[0xB10];
-    unsigned int StatFlags[1];              // 0xB30 one bit per states.txt row
+    char unk0x20[0xAD0];
+    unsigned int StatFlags[1];              // 0xAF0 one bit per states.txt row
 };
 struct D2UnitStrc
 {
@@ -285,8 +285,8 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char unk0x000[0x2D0];
-    int nFlagCount;                         // 0x2D0
+    char unk0x000[0x298];
+    int nFlagCount;                         // 0x298
 };
 struct D2DataTablesSlotStrc
 {

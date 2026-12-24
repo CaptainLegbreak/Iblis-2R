@@ -23,7 +23,7 @@ struct Args_1412FC470
     void* pSecond;   // 0x08
 };
 
-void sub_000000014131D080(Entry_1412FC470* pEntry, Args_1412FC470* pArgs);   // 0x000000014131D080
+void sub_000000014131CB90(Entry_1412FC470* pEntry, Args_1412FC470* pArgs);   // 0x000000014131CB90
 
 struct Node_1412FC470
 {
@@ -60,9 +60,9 @@ public:
 
     char unk0x00[0x20];
     ILock_1412FC470* pLock;                   // 0x20
-    char unk0x28[0x2E0 - 0x28];
-    unsigned long long nBucketCount;          // 0x2E0
-    Node_1412FC470** ppBuckets;               // 0x2E8
+    char unk0x28[0x2E8 - 0x28];
+    unsigned long long nBucketCount;          // 0x2E8
+    Node_1412FC470** ppBuckets;               // 0x2F0
 };
 
 // 0x00000001412FC470
@@ -76,7 +76,7 @@ void Owner_1412FC470::sub_00000001412FC470(unsigned long long nKey, void* pFirst
         {
             Entry_1412FC470* pEntry = (*ppLink)->pEntry;
             Args_1412FC470 tArgs{ pFirst, pSecond };
-            sub_000000014131D080(pEntry, &tArgs);
+            sub_000000014131CB90(pEntry, &tArgs);
         }
     }
 }

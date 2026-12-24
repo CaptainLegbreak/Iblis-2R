@@ -28,7 +28,7 @@ inline IAllocator* GetAllocator()
 
 extern const char g_0000000141670118[];   // 0x0000000141670118
 extern const char g_000000014171DA28[];   // 0x000000014171DA28
-extern const char g_000000014164B0D0[];   // 0x000000014164B0D0
+extern const char g_00000001416697B8[];   // 0x00000001416697B8
 struct Owner_1412D6230
 {
     virtual void vfunc0();
@@ -71,12 +71,12 @@ struct Object_1412D6230
     char unk0x20[0x28];
     const void* pSecondVtbl;                // 0x48
     char unk0x50[8];
-    char aFirst[0x20];                      // 0x58
-    char aSecond[0x20];                     // 0x78
-    char aThird[0x120];                     // 0x98
-    char aFourth[0xF0];                     // 0x1B8
-    char aFifth[0xE0];                      // 0x2A8
-    char aSixth[1];                         // 0x388
+    char aFirst[0x28];                      // 0x58
+    char aSecond[0x20];                     // 0x80
+    char aThird[0x120];                     // 0xA0
+    char aFourth[0xF0];                     // 0x1C0
+    char aFifth[0xD0];                      // 0x2B0
+    char aSixth[1];                         // 0x380
 };
 
 // 0x00000001412D6230
@@ -91,7 +91,7 @@ Object_1412D6230* sub_00000001412D6230(Object_1412D6230* pObject, unsigned int n
     pObject->pSecondVtbl = g_0000000141670118;
     // non-original: the lambda keeps the block's loads behind the store above
     [&]() { pObject->tBlock.~Block_1412D6230(); }();
-    pObject->pVtbl = g_000000014164B0D0;
+    pObject->pVtbl = g_00000001416697B8;
     if (nFlags & 1)
         GetAllocator()->Free(pObject);
     return pObject;
