@@ -9,5 +9,15 @@
   "distance": 1084,
   "last_problem": "Registry_141313450::sub_0000000141313450+0x119: g_00000001417F7080 is marked 0x1417f7080 but the original uses 0x1413135fd",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:35:11Z",
+  "released": "2026-12-24 03:40:03Z",
+  "reason": "92 lines to 7 with ParamHold, no callee body needed; the order of two loads (rcx/r8) left, see NOTES.md",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "Registry_141313450::sub_0000000141313450+0x119: g_00000001417F7080 is marked 0x1417f7080 but the original uses 0x1413135fd"
  }
 ]
