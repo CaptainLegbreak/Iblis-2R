@@ -80,6 +80,9 @@ How it works:
 - 2026-12-24 08:17, 2r-l31k, `argument`, three alike: `0x00000001408D3830`, `0x00000001408D2F90` and `0x000000014092E810`, argument 1 (rdx) of each: the entity that EnTT's `each` hands to a visitor, which these visitors don't use.
   Each has two call sites, both in its own `each` (0x1408D2D29 and 0x1408D2DE7; 0x1408D2B59 and 0x1408D2C27; 0x140935DC8 and 0x140935E89). There rcx, r8 and r9 are set for the call and rdx still holds a pool's address or
   its index from the look-up before. With the entries 0x1408D2C50 (443 bytes) and 0x1408D2A80 (459 bytes) are byte-equal as they stand in queue/attempted; 0x140935D00 (418) stays 9 bytes off. The sources pass 0.
+- 2026-12-24 08:50, 2r-l39k, `tool`, more cases for 2r-l31k's line of 07:45 (a dropped register argument of a callee that also takes stack arguments): 0x1403FE2E0 (881 bytes) and 0x1403FAB80 (950 bytes) differ in
+  nothing but the place of `mov rcx, <game>` beside the removed `xor edx, edx` of 0x1403EFEE0 (argument 1, in the table). The same is all that is left in 0x1403F8020 (744), 0x1403F1DF0 (0x1403EFEE0) and
+  0x1403FB380 (0x1404156A0), and in 0x1403FFD20 (390, `mov rdx, rbx` one instruction later). The sources are each function's queue/attempted/<VA>/best.cpp.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
