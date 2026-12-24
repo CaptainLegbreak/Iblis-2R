@@ -9,8 +9,8 @@ struct Target_1412FD890
 {
     char pad000[0x288];
     Listener_1412FD890 tListener;           // 0x288
-    char pad290[0x2B8 - 0x290];
-    bool bActive;                           // 0x2B8
+    char pad290[0x2C0 - 0x290];
+    bool bActive;                           // 0x2C0
 };
 
 struct Owner_1412FD890
@@ -35,8 +35,8 @@ void sub_00000001412FD890(Owner_1412FD890* pThis, const bool* pFlag, const unsig
     if (pThis->pTarget->bActive)
     {
         pThis->pTarget->bActive = false;
-        pThis->pTarget->tListener.OnEvent(0x500000012ull, "");
+        pThis->pTarget->tListener.OnEvent(0x500000012ull, "[INTERNAL] Unbound");
         return;
     }
-    pThis->pTarget->tListener.OnEvent(0x500000011ull, "");
+    pThis->pTarget->tListener.OnEvent(0x500000011ull, "[INTERNAL] Failed to bind to local port");
 }

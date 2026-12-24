@@ -104,11 +104,11 @@ struct Service_1412F8900
     char p048[8];
     Session_1412F8900* pSession;            // 0x50
     ErrorSink_1412F8900 tErrors;            // 0x58
-    char p060[0x28];
-    bool bReady;                            // 0x88
+    char p060[0x30];
+    bool bReady;                            // 0x90
     char p089[0xAF];
-    unsigned long long nBucketCount;        // 0x138
-    Node_1412F8900** ppBuckets;             // 0x140
+    unsigned long long nBucketCount;        // 0x140
+    Node_1412F8900** ppBuckets;             // 0x148
 
     Node_1412F8900* Find(unsigned long long nKey)
     {
@@ -132,13 +132,13 @@ void Service_1412F8900::sub_00000001412F8900(unsigned long long nKey, const char
     Guard_1412F8900 tGuard(pLock);
     if (!bReady)
     {
-        tErrors.Report(0x50000000Dull, "");
+        tErrors.Report(0x50000000Dull, "[INTERNAL] Not connected");
         return;
     }
     Node_1412F8900* pNode = Find(nKey);
     if (!pNode)
     {
-        tErrors.Report(0x500000007ull, "");
+        tErrors.Report(0x500000007ull, "[INTERNAL] Invalid toon");
         return;
     }
     Message_1412F8900 tMessage;

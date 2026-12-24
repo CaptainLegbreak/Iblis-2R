@@ -12,8 +12,8 @@ struct Target_1412FD7E0
 {
     char unk0x000[0x288];
     Sink_1412FD7E0 tSink;                   // 0x288
-    char unk0x290[0x28];
-    bool bEnabled;                          // 0x2B8
+    char unk0x290[0x30];
+    bool bEnabled;                          // 0x2C0
 };
 
 struct Owner_1412FD7E0
@@ -36,10 +36,10 @@ void sub_00000001412FD7E0(Owner_1412FD7E0* pOwner, const bool* pEnabled, const u
     else if (pOwner->pTarget->bEnabled)
     {
         pOwner->pTarget->bEnabled = false;
-        pOwner->pTarget->tSink.Fail(0x500000012, "");
+        pOwner->pTarget->tSink.Fail(0x500000012, "[INTERNAL] Unbound");
     }
     else
     {
-        pOwner->pTarget->tSink.Fail(0x500000011, "");
+        pOwner->pTarget->tSink.Fail(0x500000011, "[INTERNAL] Failed to bind to local port");
     }
 }
