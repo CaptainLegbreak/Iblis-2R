@@ -23,6 +23,9 @@
    difference its arguments don't explain.
 9. 0x141087190 (a longer displacement, no loop, no jump) and 0x140464630 (the same with rbp as the frame register) are EQUAL.
    Must fail: small mistakes in their sources, a frame 0x10 too large, and every far local reached from rsp.
+10. A register argument before the stack argument goes with it (0x1409483E0), the frame is measured with a number where the unit
+   keeps a 0 in a saved register (0x14048AD80), and the padding before a loop head is made again (0x1403873A0): EQUAL. Must
+   fail: small mistakes in their sources, no third copy, the padding left as it was, and a table entry without the register.
 """
 import os, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -288,6 +291,37 @@ try:
             stackargs._reach = reach
             if r['status'] != 'DIFF':
                 fails.append('9: %s: %s with a far local reached from rsp' % (va, r['status']))
+    LEFT = {
+        '0x1409483E0': (('the context swapped with the request', 'pContext, tRequest, nullptr, 0)', 'this, tRequest, nullptr, 0)'),
+                        ('no result', 'const bool bDone =', 'const bool bDone = true ||')),
+        '0x14048AD80': (('another mode', 'tUnit.p, 0, 1, 0, 0)', 'tUnit.p, 0, 1, 1, 0)'),),
+        '0x1403873A0': (('another mask', '2, 0x100, &pRoom', '2, 0x101, &pRoom'), ('another size', '2, 0x100, &pRoom', '3, 0x100, &pRoom')),
+    }
+    for va, wrong in LEFT.items():
+        text = open(os.path.join(HERE, 'ltcg_tests', 'stack_%s.cpp' % va[2:])).read()
+        r = runw(va, text)
+        if r['status'] != 'EQUAL' or not any(x.get('stack') for x in r['ltcg']):
+            fails.append('10: %s: %s %s' % (va, r['status'], r['problems'][-1:]))
+        for what, a, b in wrong:
+            assert a in text, a
+            r = runw(va, text.replace(a, b))
+            if r['status'] != 'DIFF':
+                fails.append('10: %s: %s with %s' % (va, r['status'], what))
+    text = {va: open(os.path.join(HERE, 'ltcg_tests', 'stack_%s.cpp' % va[2:])).read() for va in LEFT}
+    whole, stackargs._compiled = stackargs._compiled, lambda src, t, name, tag, real=stackargs._compiled: \
+        real(src, t if tag != 'stackroom' else 'int nothing;\n', name, tag)
+    if runw('0x14048AD80', text['0x14048AD80'])['status'] != 'DIFF':
+        fails.append('10: 0x14048AD80 is equal without the copy that passes a number')
+    stackargs._compiled = whole
+    pad, ltcg._pad_bytes = ltcg._pad_bytes, lambda at, align, lead: 4
+    if runw('0x1403873A0', text['0x1403873A0'])['status'] != 'DIFF':
+        fails.append('10: 0x1403873A0 is equal with other padding')
+    ltcg._pad_bytes = pad
+    table = ltcg.reviewed
+    ltcg.reviewed = lambda: {k: v - {3} for k, v in table().items()}
+    if runw('0x1409483E0', text['0x1409483E0'])['status'] != 'DIFF':
+        fails.append('10: 0x1409483E0 is equal without the entry of its register argument')
+    ltcg.reviewed = table
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 if fails:

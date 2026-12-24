@@ -16,16 +16,21 @@ Narrow on purpose. The pass refuses unless all of this holds:
   nothing it would do is lost;
 - a callee with a C name, which doesn't say what it returns, has a declaration that shows a plain return type (c_returns), so that no hidden
   pointer counts as an argument;
+- a register argument goes with it only when the reviewed table drops it too and it stands right before the parameter (then no
+  argument after it moves to another register): `wanted`;
 - for every call of that callee in the function, each later stack argument is one store in the same block, and moving
   it up by 8 keeps its encoding's length.
 The original also keeps the stack room of all the arguments, unused ones included, where our copy only makes room for the
 arguments it passes. The compiler rounds that room up to 16 bytes and puts everything else of the frame above it, so when
 the count crosses such a step the copy's frame is 0x10 (or more) smaller and every local sits that much lower. room() then
 moves the copy's frame up by that much. How much isn't read from the original: it is how much smaller the copy's frame is
-than the unit's own, which passes all the arguments, and only where the two argument counts explain it.
+than the unit's own, which passes all the arguments, and only where the two argument counts explain it. Where the unit's own
+frame can't say, because it saves a register that holds the 0 of the arguments themselves, it is measured against a third
+copy, which has the parameters as ints and passes the number FILL: that goes straight into the slots.
 A displacement that needs a longer instruction then is written the way the compiler writes it: from rsp up to 0x7F, from
 rbp above that when the function has it as its frame register (`lea rbp, [rsp - x]` before the frame is made), otherwise
-from rsp in 32 bits. The code after it moves, with its jumps, relocations, labels and unwind records. All of it follows
+from rsp in 32 bits. The code after it moves, with its jumps, relocations, labels and unwind records, and the padding before a
+loop head is made again by the compiler's rule. All of it follows
 from the copy alone; the original is only read by the compare afterwards.
 Nothing else is changed: the registers and every other instruction are the compiler's own for that copy.
 
@@ -111,10 +116,10 @@ def c_returns(code, name):
     return bool(found) and all(found)
 
 
-def variant(text, name, params, c=False, also=None):
+def variant(text, name, params, c=False, also=None, fill=None):
     """(the unit's source with parameters `params` (counted from 0) of the callee `name` left out of its declaration and of
     every call, the number of parameters it had). `c`: the unit is compiled as C. Raises Refused where that is not a plain edit. `also`: a pattern
-    of further arguments that do nothing."""
+    of further arguments that do nothing. With `fill` the parameters stay: each is declared an int and passed that number."""
     code = blank(text)
     macros = set(re.findall(r'^[ \t]*#[ \t]*define[ \t]+(\w+)', code, re.M)) if c else None
     edits, counts, declared, called = [], set(), 0, 0
@@ -149,7 +154,10 @@ def variant(text, name, params, c=False, also=None):
                 if not plain(entries[p], macros) and not (also and also.match(entries[p])):
                     raise Refused('argument %d of %s is "%s": more than a constant or a name' % (p, name, entries[p]))
         a, b = items[0][0], items[-1][1]
-        kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)
+        if fill is None:
+            kept = ','.join(text[x:y] for p, (x, y) in enumerate(items) if p not in params)
+        else:
+            kept = ','.join(text[x:y] if p not in params else ' int' if declares else ' %d' % fill for p, (x, y) in enumerate(items))
         # line breaks stay, so the markers after the lists keep their lines
         edits.append((a, b, kept + '\n' * (text.count('\n', a, b) - kept.count('\n'))))
     if not declared or not called or len(counts) != 1:
@@ -300,7 +308,8 @@ def room(unit, usym, new, nsym, most, fewest):
 def _rewrite(obj, fsym, insns, repl):
     """A copy of `obj` with the instructions at the addresses in `repl` replaced. Where a length changes, the code behind
     it moves, and with it the relocations, the labels, the .pdata entries and the unwind codes; a jump is short where it
-    reaches, as the compiler makes it. Padding before a loop isn't made again: such a function stays different."""
+    reaches, as the compiler makes it, and the padding before a loop head is made again by the compiler's rule
+    (ltcg._pad_bytes)."""
     sec = obj.sections[fsym['sec'] - 1]
     data, (start, end) = sec['data'], _span(obj, fsym)
     out = copy.copy(obj)
@@ -328,11 +337,24 @@ def _rewrite(obj, fsym, insns, repl):
             jumps[i.address] = (i.operands[0].imm, None if i.bytes[0] in (0xE9, 0xEB) else i.bytes[i.size == 6] & 15)
         else:
             code[i.address] = bytes(i.bytes)
+    # the padding before a loop head (or another aligned jump target) is the compiler's: made again where it moves
+    starts, heads, pads = [i.address for i in insns], {t for a, (t, _) in jumps.items() if t <= a}, {}
+    for k, i in enumerate(insns):
+        if i.address % 16 == 0 and any(t == i.address for t, _ in jumps.values()):
+            j = k
+            while j and ltcg._is_nop(insns[j - 1]):
+                j -= 1
+            if j < k and not any(starts[n] in rel_at for n in range(j, k)):
+                pads[starts[j]] = (ltcg._lead(insns[k:k + 16]) if i.address in heads else 0)
+                for n in range(j, k):
+                    code[starts[n]] = b''
     far = set()
     while True:                                         # all short, then the ones that don't reach get longer, until all do
         pos, at = {}, start
         for i in insns:
             a = pos[i.address] = at
+            if i.address in pads:
+                code[i.address] = ltcg.NOPS_FOR(ltcg._pad_bytes(a, 16, pads[i.address]))
             at += len(code[i.address]) if i.address in code else 2 if i.address not in far else 5 if jumps[i.address][1] is None else 6
         pos[end] = at
         more = {a for a, (t, _) in jumps.items() if a not in far and not -0x80 <= pos[t] - pos[a] - 2 <= 0x7F}
@@ -353,14 +375,14 @@ def _rewrite(obj, fsym, insns, repl):
         else:
             new_code += bytes([0x0F, 0x80 | cc]) + struct.pack('<i', pos[t] - pos[a] - 6)
     new_code += data[end:]
-    heads = sorted(sizes)
+    order = sorted(sizes)
 
     def new(off):
         if off < start:
             return off
         if off >= end:
             return off - end + pos[end]
-        a = heads[bisect.bisect_right(heads, off) - 1]
+        a = order[bisect.bisect_right(order, off) - 1]
         # in a changed instruction only what follows the displacement can be pointed at: counted from its end
         return pos[a] + len(code[a]) - (a + sizes[a] - off) if a in repl and off != a else pos[a] + off - a
 
@@ -512,6 +534,9 @@ def wanted(obj, fsym, marker_for, text=''):
         params = [p for p in rev.get(callee, ()) if p >= 4]
         if not params:
             continue
+        # the register arguments right before them go too when they are dropped as well: nothing after them moves
+        while params[0] - 1 in rev[callee]:
+            params.insert(0, params[0] - 1)
         name = undecorate_base(sym['name'])
         # a member's `this` and a returned struct's hidden pointer count as arguments but aren't in the source's list
         # (?A to ?D: plain, const, volatile, both); an extern "C" name doesn't say what is returned
@@ -525,19 +550,14 @@ def wanted(obj, fsym, marker_for, text=''):
     return out
 
 
-def attempt(src, obj, fsym, marker_for):
-    """The object of the unit compiled without the dropped stack parameters of the callees `fsym` calls, their later stack
-    arguments moved back up, and one record per callee and parameter for the result: (obj, its symbol of the function,
-    records), or (None, None, []) when there is nothing to do."""
-    text, counts = open(src, errors='replace').read(), {}
-    todo = wanted(obj, fsym, marker_for, text)
-    if not todo:
-        return None, None, []
-    for callee, (name, params) in todo.items():
-        text, counts[callee] = variant(text, name, params, unit_language(src) == 'c')
+FILL = 107                                              # any number that needs no register and that nothing else shares
+
+
+def _compiled(src, text, name, tag):
+    """(the object of `text`, compiled beside `src`, its symbol of the function called `name`)."""
     base = os.path.splitext(os.path.basename(src))[0]
     # beside the source, so its includes and options are found as they are for the source itself
-    p = os.path.join(os.path.dirname(os.path.abspath(src)), '%s.stackargs.%d' % (base, os.getpid()))
+    p = os.path.join(os.path.dirname(os.path.abspath(src)), '%s.%s.%d' % (base, tag, os.getpid()))
     try:
         open(p + '.cpp', 'w').write(text)
         ok, out = compile_unit(p + '.cpp', p + '.obj')
@@ -548,17 +568,41 @@ def attempt(src, obj, fsym, marker_for):
         for ext in ('.cpp', '.obj'):
             if os.path.exists(p + ext):
                 os.remove(p + ext)
-    fs = [s for s in new.functions() if s['name'] == fsym['name']]
+    fs = [s for s in new.functions() if s['name'] == name]
     if len(fs) != 1:
         raise Refused('the function has another name in the copy')
+    return new, fs[0]
+
+
+def attempt(src, obj, fsym, marker_for):
+    """The object of the unit compiled without the dropped stack parameters of the callees `fsym` calls, their later stack
+    arguments moved back up, and one record per callee and parameter for the result: (obj, its symbol of the function,
+    records), or (None, None, []) when there is nothing to do."""
+    text, counts = open(src, errors='replace').read(), {}
+    todo = wanted(obj, fsym, marker_for, text)
+    if not todo:
+        return None, None, []
+    for callee, (name, params) in todo.items():
+        text, counts[callee] = variant(text, name, params, unit_language(src) == 'c')
+    new, fs = _compiled(src, text, fsym['name'], 'stackargs')
     recs, larger = [], 0
+    most, fewest = max(counts.values()), max(counts[c] - len(p) for c, (_, p) in todo.items())
     try:
-        new, larger = room(obj, fsym, new, fs[0], max(counts.values()), max(counts[c] - len(p) for c, (_, p) in todo.items()))
+        new, larger = room(obj, fsym, new, fs, most, fewest)
     except Refused:
-        pass                                            # compared with the frame the compiler gave the copy
+        # the unit's own frame may hold something for the arguments themselves, such as a register that keeps their 0: measured
+        # once more against a copy that passes a number instead, which goes straight into its slot
+        try:
+            text = open(src, errors='replace').read()
+            for callee, (name, params) in todo.items():
+                text, _ = variant(text, name, params, unit_language(src) == 'c', fill=FILL)
+            whole, ws = _compiled(src, text, fsym['name'], 'stackroom')
+            new, larger = room(whole, ws, new, fs, most, fewest)
+        except Refused:
+            pass                                        # compared with the frame the compiler gave the copy
     kept = '; its frame keeps the room of the arguments left out (%#x bytes)' % larger if larger else ''
     for callee, (name, params) in todo.items():
-        new, calls = shift(new, new.symbols[fs[0]['idx']], marker_for, callee, params, counts[callee])
+        new, calls = shift(new, new.symbols[fs['idx']], marker_for, callee, params, counts[callee])
         recs += [dict(at=', '.join(calls), callee=va_key(callee), name=name, argument=p + 1, stack=True,
                       removed='nothing: the call was compiled without this stack argument' + kept, bytes='') for p in params]
-    return new, new.symbols[fs[0]['idx']], recs
+    return new, new.symbols[fs['idx']], recs
