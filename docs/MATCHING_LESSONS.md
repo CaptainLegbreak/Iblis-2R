@@ -5602,7 +5602,8 @@ Matched on 95032 before the move; the addresses here are 91923's. All with `std:
   (0x1408EF880, 0x1405ACE60, 0x1405ACB90).
 - **`basic_view::each` that calls two `traverse` out of line**: specialise them, `template<> template<> inline void V::traverse<X, Visit>(Visit v) const { sub_...(this, v); }`, with `void sub_...(const void* pView, Visit v);`,
   because the tool can't tell two marked `traverse` apart (0x140526EF0).
-- **A visitor's callee out of line, with the closure copied into one stack slot**: `__declspec(noalias)` on it and `_ReadWriteBarrier()` behind it, marked non-original (0x140694D70).
+- **A visitor's callee out of line, with the closure copied into one stack slot**: `__declspec(noalias)` on it. Mine also had a `_ReadWriteBarrier()` behind it, and the verifier sent it back for that: a barrier that ends up in
+  the target is ruled out. 0x140694D70 is open again and needs another way.
 - **`registry.has<T>(e)` with the component's number out of line** (the pools' vector is read, divided by 0x28, compared with the number): specialise
   `template<> inline entt::id_type entt::type_seq<T>::value() ENTT_NOEXCEPT { return sub_...(); }`. Three in a row joined by `||`, one `has<T>` each, not `any<A, B, C>`, which stays out of line (0x1407B9FF0, 0x140698330).
 - **`try_get<T>` with the pool from an out-of-line function**: declare the specialisation `template<> template<> entt::storage_traits<entt::entity, T>::storage_type* entt::registry::assure<T>();   // 0x...`.
