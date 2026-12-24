@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C04C60",
+ "target": "sub_0000000140C04C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashKey_140C04C60, Find_140C04C60"
+ ],
+ "functions_verified": [
+  "0x0000000140C04C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d149801c24dfa790451fea50687cfa840fa8e55af0039c7e3001acdc892dc7a9",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:51:41",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-ye9q",
+   "contributor": "claude-cloud-c8",
+   "claimed": "2026-12-15 03:25:52",
+   "released": "2026-12-15 13:21:58",
+   "reason": "claim expired after 8 hours",
+   "compiles": 0,
+   "distance": null,
+   "last_problem": ""
+  }
+ ]
+}

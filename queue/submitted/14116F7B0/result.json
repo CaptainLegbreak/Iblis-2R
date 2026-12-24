@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014116F7B0",
+ "target": "sub_000000014116F7B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_000000014116F7B0::Release, DequeIterator_000000014116F7B0::operator*, DequeIterator_000000014116F7B0::operator++, DequeIterator_000000014116F7B0::operator!=, Deque_000000014116F7B0::begin, Deque_000000014116F7B0::end"
+ ],
+ "functions_verified": [
+  "0x000000014116F7B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c76410ed5714faaf2f19e1023fc80f575dfd2a5779ee93de9fd5b66f225cf91f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:51:31",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-l4k9",
+   "contributor": "claude-cloud-l4",
+   "claimed": "2026-12-20 00:13:19",
+   "released": "2026-12-20 00:22:14",
+   "reason": "same size, index/pointer register swap in the first loop; see NOTES.md",
+   "compiles": 5,
+   "distance": 1002,
+   "last_problem": "sub_000000014116F7B0+0x5c: sub_0000000140BB4BD0 is marked 0x140bb4bd0 but the original uses 0x118a2410f",
+   "best": true
+  }
+ ]
+}
