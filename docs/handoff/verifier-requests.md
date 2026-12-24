@@ -89,6 +89,9 @@ How it works:
 - 2026-12-24 08:50, 2r-l34k, `argument`: argument 0 (rcx, the table) of six rehash functions of global hash maps: 0x140D647B0, 0x140C03910, 0x1406D6530, 0x1406D6720, 0x1406D6910, 0x1406D8ED0. Each body writes rcx at +0x6, its second or third
   instruction, before any read on every path (it works on the global itself), and each has two direct calls, both in the map's initializer, which leave rcx (a hash or a shifted count is still in it). For
   0x140056010, 0x140046900, 0x140039EB0, 0x140039C40, 0x140039840 and 0x14003A360 (7,698 bytes, all EQUAL with nullptr; sources in queue/attempted).
+- 2026-12-24 08:45, 2r-l33k, `argument`: for build/ltcg_dropped_args.json, argument 0 (rcx) of 0x00000001402DF2D0 and of 0x00000001402DF0D0 (both verified). Each writes rcx (`mov rcx, [rip+..]` at +0x6)
+  before anything reads it. All callers are in 0x00000001402DDD20, two sites each: +0x4c (rcx holds the sign-extended result of the call before), +0xaa and +0x1d5 (rcx holds the array's size, compared with
+  its capacity just before) and +0x106 (nothing sets rcx after the loop); none sets it for the call. With both entries 0x1402DDD20 (574 bytes) compares EQUAL; its source is in queue/attempted/1402DDD20.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
