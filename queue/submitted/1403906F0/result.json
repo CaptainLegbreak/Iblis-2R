@@ -1,0 +1,63 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403906F0",
+ "target": "ACT5Q6_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, SEED_RollRandomNumber, QUESTS_UnitIterate, min, QUESTS_TriggerFX, PATH_GetX, PATH_GetY, CLIENTS_GetUnitX, CLIENTS_GetUnitY, QUESTS_GetGlobalSeed, OBJECTS_RollRandomNumber, ITEMS_DropGoldPile, QUESTS_SetGlobalState, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x00000001403906F0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x3ad",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3d3",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x3f9",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x41f",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e5395dc26cd1a1ac742122060fa29edf0c9f86950320af5310d6ff05b3c38f44",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:08:13",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": []
+}
