@@ -17,9 +17,9 @@ struct D2MonRegDataStrc
 {
     int unk0x00;
     int nRoomsVisited;                      // 0x04
-    char unk0x08[0x2D0];
-    int nMonstersSpawned;                   // 0x2D8
-    int nMonstersKilled;                    // 0x2DC
+    char unk0x08[0x2C4];
+    int nMonstersSpawned;                   // 0x2CC
+    int nMonstersKilled;                    // 0x2D0
 };
 struct D2DrlgActStrc;
 struct D2QuestControlStrc
@@ -64,7 +64,6 @@ struct D2Act1Quest1Strc
 struct D2QuestDataStrc
 {
     int nQuestId;                           // 0x00
-    int unk0x04;
     D2GameStrc* pGame;                      // 0x08
     char unk0x10[0x01];
     unsigned char bNotIntro;                // 0x11
@@ -83,13 +82,31 @@ struct D2QuestDataStrc
 typedef int (*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
 
 extern int g_dwBitMasks[];   // 0x0000000141578EC0
-extern int questDebug;   // 0x0000000141D70684
 
 unsigned char DATATBLS_GetActFromLevel(unsigned char nItemsTxtVersion, int nLevelId);   // 0x0000000140212520
 int sub_00000001401F80B0(unsigned char nItemsTxtVersion, D2DrlgActStrc* actII, int nLevelId);   // 0x00000001401F80B0
 // iblis: differs the same object under the type this unit uses
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    D2GameStrc* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
+
 // iblis: differs the same object under the type this unit uses
 void sub_000000014031FF00(D2GameStrc* pGame, PlayerList* pList, int nQuest);   // 0x000000014031FF00
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
@@ -171,11 +188,11 @@ void ACT1Q1_Callback08_MonsterKilled(D2QuestDataStrc* pQuestData, D2QuestArgStrc
     {
         if (pMonReg->nMonstersKilled == pMonReg->nMonstersSpawned)
         {
-            if (questDebug)
-                LogQuest(pQuestData->pGame, "Finished quest", 14, 4);
+            
+                QUESTS_StateDebug(pQuestData->pGame, "Finished quest");
             pQuestDataEx->bFinished = 1;
             pQuestData->pfCallback[2] = nullptr;
-            QUESTS_StateDebug(pQuestData, 4);
+            QUESTS_StateDebug_Inline(pQuestData, 4);
             pQuestData->pfCallback[8] = nullptr;
             QUESTRECORD_SetQuestState(QUESTS_GetGlobalState(pQuestArg->pGame), pQuestData->nQuest, 13);
             sub_000000014031FF00(pQuestArg->pGame, &pQuestDataEx->tPlayerGUIDs, pQuestData->nQuest);

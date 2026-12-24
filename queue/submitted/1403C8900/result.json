@@ -1,0 +1,66 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403C8900",
+ "target": "ACT1Q1_Callback08_MonsterKilled",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, QUESTRECORD_SetQuestState, QUESTS_IsPlayerInList, QUESTS_AddPlayerGUID, QUESTS_GetGlobalState, DUNGEON_GetAct"
+ ],
+ "functions_verified": [
+  "0x00000001403C8900"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2e6",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x30c",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x332",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e98adcf70c11094e26322032949cda1fb4bc6ece948667549f8a2116928dac6d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:24:28",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ACT1Q1_Callback08_MonsterKilled: ours is 831 bytes, the original is 827 with 5 LTCG dropped-argument setup(s) removed: ACT1Q1_Callback08_MonsterKilled: ours is ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT1Q1_Callback08_MonsterKilled: ours is 831 bytes, the original is 827 with 5 LTCG dropped-argument setup(s) removed: ACT1Q1_Callback08_MonsterKilled: ours is "
+  }
+ ]
+}
