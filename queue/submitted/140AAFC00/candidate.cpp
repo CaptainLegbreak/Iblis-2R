@@ -41,7 +41,6 @@ bool FileTact_140AAFC00::Read(void* pBuffer, unsigned long long* pSize)
         nError = ((unsigned char (*)(void*, void*))sub_0000000140ABA020)(pTracker->tState, pOp);
     if (nError)
     {
-        sub_0000000140B57020("FileTact", 4, "<>", 0, "Failed to read: %s | Error (%u): %s", szName, (unsigned int)nError, g_0000000141C2D480[nError]);
         return false;
     }
     nPosition += *pSize;

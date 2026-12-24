@@ -136,7 +136,6 @@ struct D2SkillsTxt
 struct D2SkillListStrc
 {
     char unk0x00[0x18];
-    D2SkillStrc* pUsedSkill;                // 0x18
 };
 
 struct D2UnitStrc
@@ -147,7 +146,6 @@ struct D2UnitStrc
     char unk0x0C[0x2C];
     D2DynamicPathStrc* pDynamicPath;        // 0x38
     char unk0x40[0xC0];
-    D2SkillListStrc* pSkills;               // 0x100
 };
 
 struct D2DynamicPathStrc
@@ -178,8 +176,8 @@ struct D2StatListStrc
 };
 struct D2DataTables
 {
-    char unk0x00[0x2D0];
-    unsigned long long nStatesTxtRecordCount; // 0x2D0
+    char unk0x00[0x298];
+    unsigned long long nStatesTxtRecordCount; // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -189,13 +187,22 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 D2StatListStrc* sub_000000014020EC20(D2UnitStrc* pUnit, int nState);   // 0x000000014020EC20
 // iblis: differs the same object under the type this unit uses
-D2StatListStrc* AllocState(unsigned int dwFlags, unsigned int nExpireFrame, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+D2StatListStrc* FOG_AllocPool(unsigned int dwFlags, unsigned int nExpireFrame, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 // iblis: differs the same object under the type this unit uses
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 // iblis: differs the same object under the type this unit uses
-void Event(Game* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(Game* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pfCallback, int nArg5, int nArg6, int nArg7);   // 0x00000001402EC000
 void sub_000000014041B5C0(D2UnitStrc* pUnit, D2StatListStrc* pList, const D2SkillsTxt* pSkillsTxtRecord, int nSkillId, int nSkillLevel);   // 0x000000014041B5C0
 // iblis: differs the same object under the type this unit uses
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nDataSet, D2UnitStrc* pUnit, int nState, D2StatListStrc* pList);   // 0x0000000140363150
@@ -282,20 +289,20 @@ int sub_0000000140427370_HitAndSetState(Game* pGame, D2UnitStrc* pUnit, int nSki
         D2StatListStrc* pList = sub_000000014020EC20(pUnit, pSkillsTxtRecord->wAuraState);
         if (!pList)
         {
-            pList = AllocState(2, nExpireFrame, pUnit->dwUnitType, pUnit->id);
+            pList = FOG_AllocPool(2, nExpireFrame, pUnit->dwUnitType, pUnit->id);
             if (!pList)
             {
                 return 1;
             }
 
             pList->nState = pSkillsTxtRecord->wAuraState;
-            sub_0000000140255AD0(pList, SKILLS_RemoveStateAndRefreshPassives);
+            STATLIST_SetRemoveCallback(pList, SKILLS_RemoveStateAndRefreshPassives);
             Merge(pUnit, pList, 1);
             sub_00000001402554A0(pUnit, pSkillsTxtRecord->wAuraState, 1);
         }
 
         STATLIST_SetExpireFrame(pList, nExpireFrame);
-        Event(pGame, pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pGame, pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
         sub_000000014041B5C0(pUnit, pList, pSkillsTxtRecord, nSkillId, nSkillLevel);
     }
 

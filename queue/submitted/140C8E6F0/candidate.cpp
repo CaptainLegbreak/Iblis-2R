@@ -20,8 +20,6 @@ struct Widget
     virtual WidgetType* GetType();          // +0x58
 
     char pad8[0x50 - 8];
-    bool active;                            // 0x50
-    bool visible;                           // 0x51
     char pad52[6];
     Widget** ppChildren;                    // 0x58
     unsigned long long nChildren;           // 0x60
@@ -55,7 +53,6 @@ struct Setting_140C8E6F0
 {
     virtual void Slot0();
     virtual void Load();
-    bool bText;                             // 0x08
     int nValue;                             // 0x0C
     char szText[1];                         // 0x10
 };
@@ -96,7 +93,6 @@ void sub_0000000140646BB0(ScrollController_140646BB0* pThis, int nValue, bool bM
 struct Slider_140C8E6F0 : Widget
 {
     char pad68[0x5B8 - 0x68];
-    int nMaximum;                           // 0x5B8
     char pad5BC[0x5C4 - 0x5BC];
     int nValue;                             // 0x5C4
 
@@ -112,8 +108,6 @@ struct DropDown_140C8E6F0 : Widget
 struct Keys_140C8E6F0 : Widget
 {
     char pad68[0x558 - 0x68];
-    void* pTextBegin;                       // 0x558
-    void* pTextEnd;                         // 0x560
     char pad568[0x580 - 0x568];
     void* p580;                             // 0x580
     char pad588[0x12E4 - 0x588];
@@ -199,7 +193,6 @@ void sub_0000000140C8E6F0(Row_140C8E6F0* pRow, Widget* pPanel)
     else if (Keys_140C8E6F0* pKeys = Cast_140C8E6F0<Keys_140C8E6F0>(pWidget, sub_000000014061B110))
     {
         sub_000000014061BE10(pKeys, Read_140C8E6F0(pRow->pSetting));
-        pKeys->p580 = sub_0000000140479150(*reinterpret_cast<const Range_140613270*>(&pKeys->pTextBegin));
     }
     else if (CheckBox_140C8E6F0* pBox = Cast_140C8E6F0<CheckBox_140C8E6F0>(pWidget, sub_000000014060BB50))
         sub_000000014060C1B0(reinterpret_cast<Object*>(pBox), Read_140C8E6F0(pRow->pSetting) != 0);
