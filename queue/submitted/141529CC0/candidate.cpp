@@ -10,7 +10,7 @@ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct Element_141529CC0
 {
-    char aData[0x158];
+    char aData[0x138];
 };
 
 struct Array_141529CC0

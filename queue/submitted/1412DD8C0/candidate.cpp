@@ -12,8 +12,8 @@ struct Target_1412DD8C0
 {
     char _pad00[0x20];
     Listener_1412DD8C0 tListener;   // 0x20
-    char _pad28[0x50 - 0x28];
-    bool bFlag;                     // 0x50
+    char _pad28[0x58 - 0x28];
+    bool bFlag;                     // 0x58
 };
 
 struct Owner_1412DD8C0
@@ -30,7 +30,7 @@ void sub_00000001412DD8C0(Owner_1412DD8C0* pOwner, void** ppItem)
     pOwner->pTarget->bFlag = false;
     if (pItem)
     {
-        pOwner->pTarget->tListener.Slot1(pOwner->pContext, pItem, "");
+        pOwner->pTarget->tListener.Slot1(pOwner->pContext, pItem, "[INTERNAL] Failed agent request");
     }
     else
     {

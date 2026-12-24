@@ -80,8 +80,8 @@ struct Context_141321390
     char _unk0x28[0x10];
     Sink_141321390* pSink;                  // 0x38
     Handler_141321390* tHandler[1];         // 0x40 (an embedded handler object; its vtable pointer sits here)
-    char _unk0x48[0x28];
-    bool bBusy;                             // 0x70
+    char _unk0x48[0x30];
+    bool bBusy;                             // 0x78
 };
 
 struct Request_141321390
@@ -107,7 +107,7 @@ void Request_141321390::Finish(const Status_141321390* pStatus, const Info_14132
     {
         pResult->SetDone(false);
         pResult->SetError(*pStatus);
-        ((Handler_141321390*)pContext->tHandler)->OnError(pArg, pStatus->Code(), "");
+        ((Handler_141321390*)pContext->tHandler)->OnError(pArg, pStatus->Code(), "[INTERNAL] Failed to create IGR account");
     }
     pContext->pSink->Take(pResult);
     pContext->bBusy = false;
