@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-23 23:00:11Z",
+  "released": "2026-12-24 02:41:16Z",
+  "reason": "DIFF (1127 vs 1123): PATH_FindSubpathWithoutObstacles; cache init stores and register choice left, see NOTES",
+  "compiles": 9,
+  "distance": 1011,
+  "last_problem": "PATH_FindSubpathWithoutObstacles: ours is 1134 bytes, the original is 1123",
+  "best": true
+ }
+]
