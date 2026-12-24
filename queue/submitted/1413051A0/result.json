@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001413051A0",
+ "target": "Request_1413051A0::Set",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_1413051A0::String_1413051A0, String_1413051A0::operator=, String_1413051A0::~String_1413051A0, GetValue, Function_1413051A0::Function_1413051A0, Function_1413051A0::~Function_1413051A0, Guard_1413051A0::Guard_1413051A0, Guard_1413051A0::~Guard_1413051A0"
+ ],
+ "functions_verified": [
+  "0x00000001413051A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "348681a6289dbd7c344694db3a567145d639490d2eeb86a876c41e046b1f55f6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:55:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): String_1413051A0::St",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_C@_00CNPNBAHC@@: 1 byte(s) differ, first at +0x0: ours 00 / original 5b bodies not compared (no marker and not used by the target): String_1413051A0::St"
+  }
+ ]
+}
