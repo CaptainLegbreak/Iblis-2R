@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l38k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:40:36Z",
+  "released": "2026-12-24 07:57:05Z",
+  "reason": "frame 0x10 smaller and the last length in rax instead of rcx: the variadic concat template's form isn't found yet (see notes)",
+  "compiles": 7,
+  "distance": 1001,
+  "last_problem": "sub_0000000140B43FF0: ours is 341 bytes, the original is 342",
+  "best": true
+ }
+]
