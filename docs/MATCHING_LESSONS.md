@@ -5360,3 +5360,20 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **`cmp byte ptr [rdx+rax],5Dh` where ours has `[rax+rdx]`** in a search back through a string: put the search in an inline function with two returns, the text behind the match and the text itself, not in one
   that assigns a local (0x1401AB170).
 - **A global tested before the stores in front of it** in a constructor: declare the global `static` with its address marker, not `extern` (0x1401C95E0).
+
+## JSON component loaders and /GS slots (2r-cx7a, 2026-12-23, night)
+
+- **RapidJSON end checks, which source gives which order.** `It t = Find(p, "x"); if (!(t == MemberEnd(p)))` (reference compare): size, members, shift, mask, iterator last (0x140602D30, 0x14051B3B0). `const It t; if (t != MemberEnd(p))`
+  (compare by value): members first, iterator in rcx. When the object comes through a pointer (`*ppObject`) and its first check comes out differently, take a copy after the look-up: `JsonObject* const pHere = *ppObject;` and test against
+  `MemberEnd(pHere)` (0x14070C4F0), or keep the copy for the next look-up and test against `MemberEnd(*ppObject)` (0x14070D720).
+- **A value kept in r9 over `GetDouble` (0x1400DC530)**: its verified body in the unit, with the `JsonValue` struct in an unnamed namespace, `__declspec(noinline)`. Without the unnamed namespace the compiler ignores what it knows (0x14070D720).
+- **An element added at the end of an array**: use the pointer placement new returns, `T* const p = new (pData + nSize) T();`. Constructing in a pointer worked out before swaps the first two instructions of the constructor (0x14070C4F0).
+  A type with default member values and no constructor of its own is zeroed whole first (`memset`), as the image does.
+- **Moving an array of strings, base and index of `lea rdx,[rsi+rbx]` the wrong way round**: a loop over two pointers with a 64-bit count, `do { p->MoveFrom(*s); ++p; ++s; } while (--n);` with `long long n`, not an index and not a defaulted
+  move assignment (0x14051B3B0).
+- **A temporary built before a hash is worked out**: both are arguments of one inline `Insert(Hash(szName), Names())`; the key is copied once more inside (`const unsigned int nPlace = nKey;`) so that it stays in a register (0x14051B3B0).
+- **A handle's count kept in rbx over the next call**: the loader that filled the handle is `__declspec(noalias)` in the unit (0x14070D020, one join still open).
+- **Stack slots under /GS**: a one-member class filled by its constructor from a parameter frees that parameter's home slot; `alignas(8) char aX[8]` objects of one scope get a slot each; an array member moves a struct next to the cookie, two named
+  members don't (0x1405FD720). One slot for several look-ups and a copied reference needs one variable.
+- **Two hashes copied together before a load behind them**: copy them in a loop, `for (i < 2) (&nA)[i] = (&t.nA)[i];`.
+- **A mask computed into the index**: `nIndex = nBuckets - 1; nIndex &= nHash;`, for table look-ups through 0x140069FB0.

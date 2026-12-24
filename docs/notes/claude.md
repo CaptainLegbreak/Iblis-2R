@@ -760,3 +760,8 @@ Submitted 14 functions of 0x14130F000-0x1413CD000. These bodies unlock released 
 The owner allows the 91923 debug and release builds as reference (names, files, statement order); the binaries and anything copied from them stay out of the repo. Submitted with them: four loot filter modals,
 YouDiedModal, CharacterStatsPanel, GlobalData, and 0x141330EA0. Close and worth a fresh pair of eyes: 0x140D03A00 (8 bytes), 0x141350000 (7 bytes once 0x14131F0A0's r8 is in the table; it unlocks 0x141312880 and
 0x1413ADEC0), 0x141313450 (one place), 0x141314AE0 (r14/r15 swapped), 0x14019C520 (rbp/rsi swapped), 0x1403A3BF0 (a loop's entry test), 0x1402C6B80 (registers of three end tests).
+
+## 2026-12-23, night — 2r-cx7a: JSON component loaders
+Submitted 14: 0x1400D5C60, 0x1400D5EF0, 0x140CEA100, 0x140D075D0, 0x140CB4D30, 0x140CC3B00, 0x140D0BD60, 0x1402C6B80, 0x14097E480, 0x1402C6050, 0x140602D30, 0x14051B3B0, 0x14070D720, 0x14070C4F0. Equal, waiting for an argument
+review (docs/handoff/verifier-requests.md): 0x1408DDD20, 0x140609460. Close: 0x14070D020 with twins 0x14070D3A0 and 0x14070CCA0 (one join, 14 of 895 bytes; one solves all three), 0x1405FD720 (8 of 796), 0x14097D8E0 with twin
+0x14097DA40 (one register swap), 0x140CFAA60 (3 bytes), 0x140CCAAD0 (one register).
