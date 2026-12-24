@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140431230",
+ "target": "sub_0000000140431230",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RollRandomNumber, RollLimitedRandomNumber, GetSeed, GetCoordsIf"
+ ],
+ "functions_verified": [
+  "0x0000000140431230"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f23f7884f90e3db5008ca18b16e7b7e7c9ac0f148446ffcb6d71c34e05a4d8e4",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:19:54",
+ "contributor": "claude",
+ "chat": "2r-ai7z",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m2zg",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:54:02Z",
+   "released": "2026-12-22 13:19:43Z",
+   "reason": "frame 0x10 larger (an inlined size check's box) and the seed roll's and/test order not reproduced; 405 of 408 bytes",
+   "compiles": 102,
+   "distance": 1003,
+   "last_problem": "sub_0000000140431230+0x123: g_0000000141733D60 is marked 0x141733d60 but the original uses 0x149fc545b. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

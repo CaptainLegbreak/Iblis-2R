@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141348CE0",
+ "target": "Server_141348CE0::Bind",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, RefCount_0000000140847080::Lock, RefCount_0000000140847080::ReleaseWeak, RefCount_0000000140847080::Release, String_140035890::String_140035890, String_140035890::~String_140035890, Address_141348CE0::~Address_141348CE0, Shared_141348CE0::Shared_141348CE0, Shared_141348CE0::~Shared_141348CE0, Address_1413465A0::Address_1413465A0, Address_1413465A0::~Address_1413465A0, Options_14081FD10::Options_14081FD10, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141348CE0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1ce86d38268d0fcdbabe9cca0fcab4436886c1e68898318977c19245811fd816",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:11:29",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

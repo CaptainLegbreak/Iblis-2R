@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001407623B0",
+ "target": "sub_00000001407623B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): At, UEntry_1407623B0::?$ArrayView::operator[]"
+ ],
+ "functions_verified": [
+  "0x00000001407623B0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7b2efc3c8bb1ccd49a5431d2639132f084d7689149dbd63d1cc7a6cf2f6bedec",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:05:29",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 08:34:21",
+   "released": "2026-12-14 08:37:03",
+   "reason": "Handle-to-record lookup (same family as 140761AE0). Best source: Handle struct {u32 index; u16 serial; u16 table} with inline GetTable/GetRecord keeps the -1 check and the 0x800 in r8d; left: operand order of the table compare (cmp ax,r8w vs cmp r8w,ax) and the record address formed as base+offset once instead of [rax+r8] each access. Indexing through pRecords[nIndex] directly moved the registers further off.",
+   "compiles": 10,
+   "distance": null,
+   "last_problem": "sub_00000001407623B0: ours ends after 190 bytes, but the original continues (next byte 00)"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

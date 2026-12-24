@@ -1,0 +1,79 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014047BEA0",
+ "target": "sub_000000014047BEA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): PathTarget, Target, X, Y, Count"
+ ],
+ "functions_verified": [
+  "0x000000014047BEA0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x282",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2a8",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x2ce",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b75a4e0c446720f36025518bcff7d54f2ae8cb1aa96f1bbe7cac7b2f43783527",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:40:10",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 5,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:09:05",
+   "released": "2026-12-18 20:16:38",
+   "reason": "6 source probes: closest typed-scalar727-7diff.cpp actual748raw727norm only7PathTarget RAX/RCX operandbytes; auto metric737raw716norm kept honest. Complete known Count inline/modern component/Origin source, no padding/flags/argsomission.",
+   "compiles": 6,
+   "distance": 1010,
+   "last_problem": "sub_000000014047BEA0: ours is 750 bytes, the original is 727",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 20:55:17",
+   "released": "2026-12-18 20:56:47",
+   "reason": "New verifiedTargetWord + actualSUNIT_GetTarget boundaries inert;727normalized/7same PathTarget RAX/RCX operandbytes. Two bounded genuine fresh-source probes; full source retained.",
+   "compiles": 8,
+   "distance": 1010,
+   "last_problem": "sub_000000014047BEA0: ours is 748 bytes, the original is 727"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

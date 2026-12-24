@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001400C3580",
+ "target": "sub_00000001400C3580",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Quality, FileIndex"
+ ],
+ "functions_verified": [
+  "0x00000001400C3580"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "fa86954dd62a0d2731de9cf880628f8e4f49f25c72bd1af1d684a5d100ae1516",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:08:29",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-q7hd",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-20 00:49:58",
+   "released": "2026-12-20 01:00:21",
+   "reason": "quality compare reloaded and null-arm layout; looks like LTCG item helpers",
+   "compiles": 18,
+   "distance": 1003,
+   "last_problem": "sub_00000001400C3580: ours is 210 bytes, the original is 213",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402884A0",
+ "target": "INVENTORY_GetEquippedWeapon",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Body, Flag, CanEquip"
+ ],
+ "functions_verified": [
+  "0x00000001402884A0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d38952a5488290df2bd279d5d03495bdeb73e8442ed32d7b874811594f161e7e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:07:08",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 23:04:22",
+   "released": "2026-12-18 23:06:27",
+   "reason": "Completeprimary350/native347, four bounded source probes. Nullitemdata shortcircuit/CSE differs and nativejoins outitemstore acrosssuccessarms; literalgetter374,nested338,guard340. Not3byte localhit.",
+   "compiles": 4,
+   "distance": 1003,
+   "last_problem": "INVENTORY_GetEquippedWeapon: ours is 340 bytes, the original is 347",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

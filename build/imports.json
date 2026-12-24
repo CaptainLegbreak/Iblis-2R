@@ -168,6 +168,7 @@
   "0x00000001415DCC40": "SHGetKnownFolderPath",
   "0x00000001415DCC48": "SHGetFolderPathW",
   "0x00000001415DCC50": "ShellExecuteW",
+  "0x00000001415DCC68": "SHGetSpecialFolderPathW",
   "0x00000001415DCC80": "PathCanonicalizeW",
   "0x00000001415DCCA8": "GetMonitorInfoW",
   "0x00000001415DCCB8": "ClientToScreen",

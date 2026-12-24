@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401E17F0",
+ "target": "sub_00000001401E17F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Buffer_1401E17F0::Buffer_1401E17F0, Buffer_1401E17F0::~Buffer_1401E17F0, Buffer_1401E17F0::Set, ??_GBuffer_1401E17F0@@QEAAPEAXI@Z, Owned_1400F9010::Owned_1400F9010, Owned_1400F9010::~Owned_1400F9010, Iterator_1401E17F0::Iterator_1401E17F0, IdObjectMap_1400F9010::Find"
+ ],
+ "functions_verified": [
+  "0x00000001401E17F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "0232c30650425b7405074c7bf23e84b3ace4aa118e1dbcb58522a3737dfb10da",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:20:49",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:00:49Z",
+   "released": "2026-12-22 19:20:27Z",
+   "reason": "16 bytes left, registers only: twin of 14013DAA0, same source and notes",
+   "compiles": 1,
+   "distance": 16,
+   "last_problem": "sub_00000001401E17F0: 16 byte(s) differ, first at +0x5: ours 56 57 48 83 ec 68 48 8b / original 55 56 48 83 ec 68 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:19:32Z",
+   "released": "2026-12-23 00:39:58Z",
+   "reason": "16 bytes, registers only: retail never uses rdi (source pointer in rbp); clear/iterator forms tried, see notes",
+   "compiles": 1,
+   "distance": 16,
+   "last_problem": "sub_00000001401E17F0: 16 byte(s) differ, first at +0x5: ours 56 57 48 83 ec 68 48 8b / original 55 56 48 83 ec 68 48 8b"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

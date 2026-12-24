@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140288930",
+ "target": "sub_0000000140288930",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Candidate, Flag, CanEquip, Body"
+ ],
+ "functions_verified": [
+  "0x0000000140288930"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "95e05d1e4079c9e34d99b29bcf233c8b0aa7cb6febd08292ad7124c7afa8a32c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:43:46",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 05:49:19",
+   "released": "2026-12-17 05:56:33",
+   "reason": "Best297/293B rawlength4, not bytewise4diff; inline grid getter and DWORD flag guards improve shape, separate native AND/load schedule unresolved.",
+   "compiles": 6,
+   "distance": 1004,
+   "last_problem": "sub_0000000140288930: ours is 288 bytes, the original is 293",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

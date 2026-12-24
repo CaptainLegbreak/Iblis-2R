@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141356EB0",
+ "target": "sub_0000000141356EB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Stream_141356EB0::SetBase, Stream_141356EB0::From"
+ ],
+ "functions_verified": [
+  "0x0000000141356EB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "db79fb8956fbf5455641be9d3c66fd6141ffa5c0abce88878c12c39caa0e0100",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:12:32",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-38pl",
+   "contributor": "claude-cloud",
+   "claimed": "2026-12-14 10:59:42",
+   "released": "2026-12-14 11:04:53",
+   "reason": "iostream class destructor through a virtual base (vtordisp stores, std::ios_base::_Ios_base_dtor): needs the MS STL basic_ios/basic_ostream hierarchy with its vftables, which this tree has no headers or precedent for",
+   "compiles": 1,
+   "distance": 1137,
+   "last_problem": "sub_0000000141356EB0: ours is 3 bytes, the original is 140",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}

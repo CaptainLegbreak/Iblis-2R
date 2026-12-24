@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141374A50",
+ "target": "Worker::Tick",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Iterator::Iterator, Jobs::end, Jobs::begin, Now"
+ ],
+ "functions_verified": [
+  "0x0000000141374A50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c271c3d9a87b643a075be9a670938553aa10785688f22ef6a6953b768a6c6a7f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 16:03:59",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 00:47:56"
+}
