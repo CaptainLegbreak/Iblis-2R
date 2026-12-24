@@ -1,0 +1,5 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-24 04:08:36Z
+
+Complete source identity from exact3C5BC0 quest37/7 reward caller, full supplied a5q3.cpp271 ApplyResistanceReward and1658 UpdateResistances; current whole593B flow corroborates all fields, modern dataset1 earlyreturn and four resistance updates. Full supplied Units2156 GetPlayerData and QuestRecord18 GetQuestState helpers included, all five actual assertions retained. Current four-input allocator has no classic pool pointer; actual owner type/id supplied, null projection retained. Post253E30 known ordinary role stays opaque (its fixed16 standalone capacity hold does not change this source call). Set254220 and notification33BC50 keep all actual inputs and remain opaque; no notification implementation or wire construction. All direct roles independently known, no unknown/protected body work.
+ONE full source scratch compile628raw/593normalized versus593:86 bytes differ across register/save/layout roles. Stock readonlyequiv REFUSED4 ours/4 native instructions. No EQUAL/equivalent filed, no further source-width/register grammar variants.
