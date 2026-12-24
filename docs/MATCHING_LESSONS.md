@@ -5000,3 +5000,12 @@ On 218 unfinished sources that roll, a union brought 33 closer; with the shapes 
 - **Stream destructors with a virtual base** (0x141356EB0, 0x141356F40, 0x14139BB90): write them from the virtual base's address, one table store per base, then the buffer's destructor, then the base's.
 - **Hash map `Insert`** returns `{iterator, bool}` through constructors and reads the buckets from the member everywhere (0x1413395C0); `begin()` returns inside `if (ppBuckets)` and `end()` after it (0x141374A50).
 - **A clamp through references**: `const T& Min(const T& a, const T& b) { if (a < b) return a; return b; }`, not `?:` (0x14132C810).
+
+## Protobuf functions: read what was inlined from the calls (2r-9zy1, 2026-12-23)
+
+Every remaining difference between protoc's text and the image was a choice of link-time code generation, and the original's own calls say which:
+a helper it calls was kept, one it doesn't call was inlined. `tools/protogen.py` does this for the generated files; the same reading works for any
+library whose source is known. Three that are easy to miss:
+- **A value read once before several calls** (a default instance) needs a local in the source: no compiler setting gives it, even for a static.
+- **A kept accessor names itself**: `mutable_x()` sets one has-bit of its message.
+- **Registers one off after a call to a kept helper**: call the unit's own copy of it directly, not through a class member that forwards to it.
