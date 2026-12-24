@@ -1,5 +1,5 @@
 // blz::function's CopyTo: copies the implementation object into the destination's inline storage. The callable is a base
-// of the implementation, so its captures are copied between the two vtable stores. CopyTo and MoveTo share this code.
+// of the implementation, so its captures are copied between the two vtable stores. MoveTo has the same code 0x20 behind.
 typedef unsigned long long size_t;
 [[nodiscard]] inline void* __cdecl operator new(size_t _Size, void* _Where) noexcept { (void)_Size; return _Where; }
 
@@ -37,7 +37,7 @@ struct FunctionImpl_14048D270 : FunctionImplBase, Callable_14048D270
 	void Invoke() override;   // 0x000000014048D2B0
 	void GetTypeInfo() override;   // 0x000000014005F0C0
 	FunctionImplBase* CopyTo(FunctionStorage& tWhere) const override;
-	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x000000014048D270
+	FunctionImplBase* MoveTo(FunctionStorage& tWhere) override;   // 0x000000014048D290
 	void* GetCallable() override;   // 0x000000014005F0E0
 };
 

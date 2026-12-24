@@ -10,10 +10,10 @@ struct Unit {
 };
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int); // 0x1402EC310
 
-// 0x1403DCCB0
-void sub_00000001403DCCB0(Game* game, Unit* unit, unsigned char param)
+// 0x1403DB680
+void sub_00000001403DB680(Game* game, Unit* unit, int param, int enabled)
 {
-    if (unit && unit->mode != 3 && unit->mode != 0)
+    if (!enabled || (unit && unit->mode != 0))
         return;
-    EVENT_SetEvent(game, unit, 7, game->frame + 2, param, 0, 0);
+    EVENT_SetEvent(game, unit, 7, game->frame + 4, param, 0, 0);
 }
