@@ -190,7 +190,9 @@ static IProvider* g_0000000141E10958;   // 0x0000000141E10958
 static IProvider* g_0000000141E10940;   // 0x0000000141E10940
 static Deletable_000000014140FB00* g_0000000141E10950;   // 0x0000000141E10950
 extern const char g_000000014180C310[];   // 0x000000014180C310
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_000000014140FB00* g_0000000141E10938;   // 0x0000000141E10938
 extern const char g_000000014180C250[];   // 0x000000014180C250
@@ -248,7 +250,7 @@ struct Object4_14140FBA0
         : pVtbl(g_000000014180C310)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -269,7 +271,7 @@ struct Object5_14140FBA0
         : pVtbl(g_000000014180C250)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

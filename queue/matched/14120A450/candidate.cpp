@@ -74,7 +74,10 @@ struct Message_1411B8EA0;
 void sub_00000001411B8EA0(Message_1411B8EA0* pMessage);   // 0x00000001411B8EA0
 // iblis: differs the definition only adds __restrict to the parameter
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650
 {
     char* pData;                            // 0x00
@@ -104,7 +107,7 @@ struct Response_14120A450
 
     __forceinline Response_14120A450() : pVtbl(g_00000001417D2428), pUnknown(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString18 = g_0000000141DEAF58;
         nField20 = 0;

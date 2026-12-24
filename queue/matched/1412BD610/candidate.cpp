@@ -213,7 +213,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
 }
 void sub_0000000140A956B0();   // 0x0000000140A956B0
 void* sub_00000001412BD4B0(void* p1, void* p2);   // 0x00000001412BD4B0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object1_1412BD610
@@ -233,7 +235,7 @@ struct Object1_1412BD610
     Object1_1412BD610()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));

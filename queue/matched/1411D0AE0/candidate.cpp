@@ -170,7 +170,9 @@ void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2finvitation_types_2eproto();   //
 extern const char g_00000001417D4590[];   // 0x00000001417D4590
 void* sub_00000001411D05A0(void*,void*);   // 0x00000001411D05A0
 extern const char g_00000001417D4F28[];   // 0x00000001417D4F28
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static void* g_0000000141E0FBF8;   // 0x0000000141E0FBF8
@@ -226,7 +228,7 @@ struct Object1_1411D0AE0
     {
         pVtbl = g_00000001417D4F28;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -325,7 +327,7 @@ struct Object6_1411D0AE0
     {
         pVtbl = g_00000001417D4DC8;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -392,7 +394,7 @@ struct Object8_1411D0AE0
         p30 = nullptr;
         p38 = nullptr;
         n40 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -489,7 +491,7 @@ struct Object12_1411D0AE0
         p30 = nullptr;
         p38 = nullptr;
         n40 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -545,7 +547,7 @@ struct Object14_1411D0AE0
     {
         pVtbl = g_00000001417D5370;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

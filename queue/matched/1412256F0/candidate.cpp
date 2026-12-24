@@ -74,7 +74,10 @@ extern void* g_00000001417E1380[];   // 0x00000001417E1380
 struct Message_141226EB0;
 void sub_0000000141226EB0(Message_141226EB0* pMessage);   // 0x0000000141226EB0
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650
 {
     char* pData;                            // 0x00
@@ -106,7 +109,7 @@ struct Response_1412256F0
 
     __forceinline Response_1412256F0() : pVtbl(g_00000001417E1380), pUnknown(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString20 = g_0000000141DEAF58;
         pString28 = g_0000000141DEAF58;

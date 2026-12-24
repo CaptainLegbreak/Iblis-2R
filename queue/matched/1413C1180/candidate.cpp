@@ -191,7 +191,9 @@ inline bool IsStartupProtobufLibraryComplete() { return g_0000000141DEAADB; }
 } } }
 
 void sub_0000000140A6C280(void (*pfnShutdown)());   // 0x0000000140A6C280
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object1_1413C1180
 {
@@ -212,7 +214,7 @@ struct Object1_1413C1180
         n48 = 0;
         n4C = 0;
         n50 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p38 = g_0000000141DEAF58;
         memset(&nHasBits, 0, sizeof(nHasBits));
@@ -227,7 +229,6 @@ struct Object_1413C1E10
     Object_1413C1E10();   // 0x00000001413C1E10
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object2_1413C1180
 {
     virtual void* sub_00000001413C2860(unsigned int nFlags);   // 0x00000001413C2860
@@ -240,7 +241,7 @@ struct Object2_1413C1180
 
     Object2_1413C1180()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p38 = g_0000000141DEAF58;
         p40 = g_0000000141DEAF58;
@@ -250,7 +251,6 @@ struct Object2_1413C1180
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object3_1413C1180
 {
     virtual void* sub_00000001413C3320(unsigned int nFlags);   // 0x00000001413C3320
@@ -270,7 +270,7 @@ struct Object3_1413C1180
         n48 = 0;
         n4C = 0;
         n50 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p38 = g_0000000141DEAF58;
         memset(&nHasBits, 0, sizeof(nHasBits));

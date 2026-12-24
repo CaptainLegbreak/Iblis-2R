@@ -3,7 +3,10 @@
 struct ProtoString_1413B9650;
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct Object_14127D3E0
 {
     virtual void* sub_000000014127D440(unsigned int nFlags);   // 0x000000014127D440
@@ -27,7 +30,7 @@ struct Object_14127D3E0
 Object_14127D3E0::Object_14127D3E0()
 {
     p08 = 0;
-    sub_0000000140713320();
+    ::google::protobuf::internal::GetEmptyString();
     nCachedSize = 0;
     memset(&nHasBits, 0, sizeof(nHasBits));
     p18 = g_0000000141DEAF58;

@@ -188,7 +188,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
     sub_0000000140A69E20(pFactory, szFile, pfnRegister);
 }
 void* sub_000000014073E980(void* p1, void* p2);   // 0x000000014073E980
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object1_14073EA70
 {
@@ -203,7 +205,7 @@ struct Object1_14073EA70
     Object1_14073EA70()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));

@@ -180,7 +180,9 @@ extern const char g_0000000141748B60[];   // 0x0000000141748B60
 void* sub_00000001407140A0(void* p1, void* p2);   // 0x00000001407140A0
 extern const char g_00000001417492A0[];   // 0x00000001417492A0
 extern const char g_00000001417491C0[];   // 0x00000001417491C0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static Deletable_0000000140714120* GameClientClosed_ClosingContext_default_instance_;   // 0x0000000141DDCD20
@@ -265,7 +267,7 @@ struct Object2_140714190
     {
         pVtbl = g_00000001417491C0;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

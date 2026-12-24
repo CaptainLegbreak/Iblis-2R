@@ -66,6 +66,16 @@
     "callees' signatures"
    ],
    "replaced": "previous3.cpp"
+  },
+  {
+   "contributor": "claude",
+   "chat": "2r-9zy1",
+   "verified": "2026-12-24T02:14:27Z",
+   "verifier": "claude",
+   "what": [
+    "prototype its callers use"
+   ],
+   "replaced": "previous4.cpp"
   }
  ]
 }

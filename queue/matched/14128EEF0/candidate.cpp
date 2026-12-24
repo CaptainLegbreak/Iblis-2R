@@ -214,7 +214,9 @@ inline void InternalRegisterGeneratedFile(const char* szFile, void (*pfnRegister
 void sub_0000000140A956B0();   // 0x0000000140A956B0
 void protobuf_AddDesc_bgs_2flow_2fpb_2fclient_2fglobal_extensions_2frange_2eproto();   // 0x00000001412C2F10
 void* sub_000000014128EA90(void* pArg1, void* pArg2);   // 0x000000014128EA90
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local: the link knew that no pointer reaches it
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object1_14128EEF0
@@ -233,7 +235,7 @@ struct Object1_14128EEF0
     Object1_14128EEF0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         p20 = pEmpty;
         n14 = 0;
@@ -388,7 +390,6 @@ struct Object8_14128EEF0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object9_14128EEF0
 {
     virtual void* sub_0000000141293790(unsigned int nFlags);   // 0x0000000141293790
@@ -409,7 +410,7 @@ struct Object9_14128EEF0
         n28 = 0;
         n2C = 0;
         n30 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(&nHasBits, 0, sizeof(nHasBits));

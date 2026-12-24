@@ -110,7 +110,9 @@ struct String_000000014005CDA0
 };
 
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 void sub_0000000140A7CCF0(void* pMember);   // 0x0000000140A7CCF0
 extern void* g_00000001417CFD20[];   // 0x00000001417CFD20
@@ -159,7 +161,7 @@ struct Owner_1411B33E0
 
     __forceinline Owner_1411B33E0() : pVtbl((void* const*)g_00000001417CFD20), internal_metadata(nullptr), elements_(nullptr), current_size_(0), allocated_size_(0), total_size_(0)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         f_18 = g_0000000141DEAF58;
         memset(has_bits, 0, sizeof(has_bits));

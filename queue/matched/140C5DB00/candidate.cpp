@@ -25,7 +25,10 @@ struct ProtoString_1413B9650
     unsigned long long nSize;               // 0x08
 };
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern const char g_00000001417D3290[];   // 0x00000001417D3290
 void sub_0000000140069E00(void* pString, const char* pText, unsigned long long nLength);   // 0x0000000140069E00
 // iblis: differs it assigns a text of a given length to a string (rdx is the text, r8 its length)
@@ -66,7 +69,7 @@ struct Attribute_140C5DB00
     ~Attribute_140C5DB00();   // 0x00000001411C7CC0
     void SharedCtor()
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pName = g_0000000141DEAF58;
         pValue = nullptr;

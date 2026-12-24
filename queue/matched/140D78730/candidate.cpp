@@ -234,7 +234,9 @@ struct Object1_140D78730
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct Object2_140D78730
 {
     virtual void* sub_0000000140D78B60(unsigned int nFlags);   // 0x0000000140D78B60
@@ -251,7 +253,7 @@ struct Object2_140D78730
     Object2_140D78730()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p18 = g_0000000141DEAF58;
         p20 = g_0000000141DEAF58;

@@ -266,7 +266,9 @@ static void* g_0000000141E0F848;   // 0x0000000141E0F848
 extern void* g_00000001417CBF80[];   // 0x00000001417CBF80
 static void* g_0000000141E0F8E0;   // 0x0000000141E0F8E0
 extern const char g_00000001417CA948[];   // 0x00000001417CA948
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern void* g_00000001417CAB10[];   // 0x00000001417CAB10
 extern char g_00000001417CB828[];   // 0x00000001417CB828
@@ -420,7 +422,7 @@ struct Object4_141173F50
     {
         pVtbl = g_00000001417CA948;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -688,7 +690,7 @@ struct Object16_141173F50
         p08 = nullptr;
         p28 = nullptr;
         p30 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -714,7 +716,7 @@ struct Object17_141173F50
         p08 = nullptr;
         p18 = nullptr;
         p20 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -745,7 +747,7 @@ struct Object18_141173F50
         p28 = nullptr;
         p30 = nullptr;
         n38 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -835,7 +837,7 @@ struct Object22_141173F50
     {
         pVtbl = g_00000001417CBA20;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -903,7 +905,7 @@ struct Object25_141173F50
     {
         pVtbl = g_00000001417CB580;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -1109,7 +1111,7 @@ struct Object33_141173F50
         p08 = nullptr;
         p20 = nullptr;
         p28 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -1131,7 +1133,7 @@ struct Object34_141173F50
     {
         pVtbl = (const char*)g_00000001417CAF78;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
         n20 = 0;
@@ -1160,7 +1162,7 @@ struct Object36_141173F50
     {
         pVtbl = g_00000001417CAA78;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));
@@ -1211,7 +1213,7 @@ struct Object38_141173F50
     {
         pVtbl = g_00000001417CB6D8;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

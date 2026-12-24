@@ -165,7 +165,9 @@ struct Message_141225160_18
 extern const char g_00000001417E1190[];   // 0x00000001417E1190
 void* sub_0000000141226A00(void* p1, void* p2);   // 0x0000000141226A00
 extern void* g_00000001417E1380[];   // 0x00000001417E1380
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 extern Deletable_0000000141226A80* g_0000000141E0FFB0;   // 0x0000000141E0FFB0
 extern const char g_00000001417E12D8[];   // 0x00000001417E12D8
@@ -204,7 +206,7 @@ struct Object1_141226AF0
     {
         pVtbl = g_00000001417E1380;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         p20 = (void*)pEmpty;
         p28 = (void*)pEmpty;

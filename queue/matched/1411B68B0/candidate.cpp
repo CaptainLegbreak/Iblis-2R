@@ -200,7 +200,9 @@ struct Object_1411B75D0
     Object_1411B75D0();   // 0x00000001411B75D0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct Object1_1411B68B0
 {
     virtual void* sub_00000001411B8E40(unsigned int nFlags);   // 0x00000001411B8E40
@@ -214,7 +216,7 @@ struct Object1_1411B68B0
     Object1_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p18 = g_0000000141DEAF58;
         n20 = 0;
@@ -223,7 +225,6 @@ struct Object1_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object2_1411B68B0
 {
     virtual void* sub_00000001411B9140(unsigned int nFlags);   // 0x00000001411B9140
@@ -237,7 +238,7 @@ struct Object2_1411B68B0
     Object2_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p28 = g_0000000141DEAF58;
         p18 = 0;
@@ -247,7 +248,6 @@ struct Object2_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object3_1411B68B0
 {
     virtual void* sub_00000001411B9A60(unsigned int nFlags);   // 0x00000001411B9A60
@@ -260,7 +260,7 @@ struct Object3_1411B68B0
     Object3_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -269,7 +269,6 @@ struct Object3_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object4_1411B68B0
 {
     virtual void* sub_00000001411BA3C0(unsigned int nFlags);   // 0x00000001411BA3C0
@@ -284,7 +283,7 @@ struct Object4_1411B68B0
     Object4_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -433,7 +432,6 @@ struct Object10_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object11_1411B68B0
 {
     virtual void* sub_00000001411BCFC0(unsigned int nFlags);   // 0x00000001411BCFC0
@@ -445,7 +443,7 @@ struct Object11_1411B68B0
     Object11_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p18 = g_0000000141DEAF58;
         memset(&nHasBits, 0, sizeof(nHasBits));
@@ -453,7 +451,6 @@ struct Object11_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object12_1411B68B0
 {
     virtual void* sub_00000001411BD2B0(unsigned int nFlags);   // 0x00000001411BD2B0
@@ -466,7 +463,7 @@ struct Object12_1411B68B0
     Object12_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p18 = g_0000000141DEAF58;
         p20 = 0;
@@ -475,7 +472,6 @@ struct Object12_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object13_1411B68B0
 {
     virtual void* sub_00000001411BD9A0(unsigned int nFlags);   // 0x00000001411BD9A0
@@ -487,7 +483,7 @@ struct Object13_1411B68B0
     Object13_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p18 = g_0000000141DEAF58;
         memset(&nHasBits, 0, sizeof(nHasBits));
@@ -531,7 +527,6 @@ struct Object15_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object16_1411B68B0
 {
     virtual void* sub_00000001411BE7C0(unsigned int nFlags);   // 0x00000001411BE7C0
@@ -548,7 +543,7 @@ struct Object16_1411B68B0
     Object16_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p28 = g_0000000141DEAF58;
@@ -560,7 +555,6 @@ struct Object16_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object17_1411B68B0
 {
     virtual void* sub_00000001411BF3F0(unsigned int nFlags);   // 0x00000001411BF3F0
@@ -574,7 +568,7 @@ struct Object17_1411B68B0
     Object17_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -584,7 +578,6 @@ struct Object17_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object18_1411B68B0
 {
     virtual void* sub_00000001411BFD80(unsigned int nFlags);   // 0x00000001411BFD80
@@ -599,7 +592,7 @@ struct Object18_1411B68B0
     Object18_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -609,7 +602,6 @@ struct Object18_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object19_1411B68B0
 {
     virtual void* sub_00000001411C0640(unsigned int nFlags);   // 0x00000001411C0640
@@ -623,7 +615,7 @@ struct Object19_1411B68B0
     Object19_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -633,7 +625,6 @@ struct Object19_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object20_1411B68B0
 {
     virtual void* sub_00000001411C0FD0(unsigned int nFlags);   // 0x00000001411C0FD0
@@ -650,7 +641,7 @@ struct Object20_1411B68B0
     Object20_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;
@@ -662,7 +653,6 @@ struct Object20_1411B68B0
     __forceinline static void* operator new(unsigned long long nSize) noexcept { return GetAllocator()->Allocate(nSize, 16); }
     __forceinline static void* operator new(unsigned long long, void* pMemory) noexcept { return pMemory; }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
 struct Object21_1411B68B0
 {
     virtual void* sub_00000001411C1A10(unsigned int nFlags);   // 0x00000001411C1A10
@@ -677,7 +667,7 @@ struct Object21_1411B68B0
     Object21_1411B68B0()
     {
         p08 = 0;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         p20 = g_0000000141DEAF58;
         p18 = 0;

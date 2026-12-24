@@ -243,7 +243,9 @@ struct Object_1413DF010
 };
 void protobuf_AddDesc_rpc_external_2fheader_2eproto();   // 0x00000001413BCB00
 extern const char g_00000001418074D0[];   // 0x00000001418074D0
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 static void* g_0000000141E10738;   // 0x0000000141E10738
@@ -302,7 +304,7 @@ struct Object1_1413D20D0
         : pVtbl(g_00000001418074D0)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -325,7 +327,7 @@ struct Object2_1413D20D0
         : pVtbl(g_0000000141807350)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -369,7 +371,7 @@ struct Object10_1413D20D0
         : pVtbl(g_0000000141807230)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -394,7 +396,7 @@ struct Object11_1413D20D0
         : pVtbl(g_0000000141807110)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;
@@ -472,7 +474,7 @@ struct Object17_1413D20D0
         : pVtbl(g_0000000141807470)
     {
         
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         p38 = (void*)pEmpty;

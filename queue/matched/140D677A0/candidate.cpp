@@ -179,7 +179,9 @@ extern const char g_00000001417A3620[];   // 0x00000001417A3620
 void* sub_0000000140D676B0(void* p1, void* p2);   // 0x0000000140D676B0
 extern const char g_00000001417A3978[];   // 0x00000001417A3978
 extern const char g_00000001417A3A10[];   // 0x00000001417A3A10
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 // file-local here: the link knew that nobody takes the address of a default instance pointer
 static Deletable_0000000140D67730* CompletedRespec_RespecDetails_default_instance_;   // 0x0000000141DEB870
@@ -247,7 +249,7 @@ struct Object2_140D677A0
     {
         pVtbl = g_00000001417A3A10;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

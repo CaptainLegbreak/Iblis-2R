@@ -79,7 +79,10 @@ struct Metadata_1412854E0
 extern const char g_00000001417D4300[];   // 0x00000001417D4300
 // The reply (a generated protobuf message), empty when there is none.
 struct ProtoString_1413B9650;
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct String_140035890;
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 struct ProtoString_1413B9650
 {
     char* pData;                            // 0x00
@@ -108,7 +111,7 @@ struct Response_1412854E0
 
     __forceinline Response_1412854E0() : pVtbl(g_00000001417D4300)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         pString18 = g_0000000141DEAF58;
         aHasBits[0] = 0;

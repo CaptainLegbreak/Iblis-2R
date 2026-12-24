@@ -141,7 +141,9 @@ struct ProtoString_1413B9650
         aInline[0] = 0;
     }
 };
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Param2_140069E00 { unsigned long long value; };
 String_140035890* sub_0000000140069E00(String_140035890* pString, const char* pText, Param2_140069E00 nCount);   // 0x0000000140069E00
@@ -180,7 +182,7 @@ struct Message_00000001411BA1C0
 
     __forceinline Message_00000001411BA1C0(const Message_00000001411BA1C0& from) : pVtbl(g_00000001417D1C58), internal_metadata(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         nCachedSize = 0;
         f_20 = g_0000000141DEAF58;
         f_18 = nullptr;
@@ -203,7 +205,7 @@ struct Owner_1411B9AC0
 
     __forceinline Owner_1411B9AC0() : pVtbl(g_00000001417D1C58), internal_metadata(nullptr)
     {
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         f_20 = g_0000000141DEAF58;
         *(unsigned long long*)has_bits = 0;   // non-original: with nCachedSize, in one store
         f_18 = nullptr;

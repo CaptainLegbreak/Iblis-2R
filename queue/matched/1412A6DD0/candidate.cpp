@@ -160,7 +160,9 @@ struct ProtoString_1413B9650;
 extern const char g_00000001417F18F0[];   // 0x00000001417F18F0
 void sub_00000001412A6D40();   // 0x00000001412A6D40
 extern void* g_00000001417F1B20[];   // 0x00000001417F1B20
-ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+namespace google { namespace protobuf { namespace internal {
+const String_140035890& GetEmptyString();   // 0x0000000140713320
+} } }
 extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
 struct Object_00000001412A6D90;
 extern Object_00000001412A6D90* g_0000000141E10498;   // 0x0000000141E10498
@@ -190,7 +192,7 @@ struct Object1_1412A6DD0
     {
         pVtbl = (const char*)g_00000001417F1B20;
         p08 = nullptr;
-        sub_0000000140713320();
+        ::google::protobuf::internal::GetEmptyString();
         ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
         nCachedSize = 0;
         memset(aHasBits, 0, sizeof(aHasBits));

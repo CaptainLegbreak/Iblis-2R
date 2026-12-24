@@ -1,0 +1,43 @@
+#include <cstring>
+
+struct ProtoString_1413B9650;
+// file-local: the link knew that no pointer reaches it
+static ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
+ProtoString_1413B9650* sub_0000000140713320();   // 0x0000000140713320
+struct Object_1411A0670
+{
+    virtual void* sub_00000001411A06D0(unsigned int nFlags);   // 0x00000001411A06D0
+    void* p08;                                // 0x08
+    unsigned int nHasBits;                           // 0x10
+    int nCachedSize;                        // 0x14
+    void* p18;                                // 0x18
+    void* p20;                                // 0x20
+    void* p28;                                // 0x28
+    int n30;                                // 0x30
+    int n34;                                // 0x34
+    int n38;                                // 0x38
+    char unk0x3c[4];
+    void* p40;                                // 0x40
+    int n48;                                // 0x48
+    char unk0x4c[4];
+
+    Object_1411A0670();
+};
+
+// A message's constructor: its members cleared, its strings at the shared empty string.
+// 0x00000001411A0670
+Object_1411A0670::Object_1411A0670()
+{
+    p08 = 0;
+    p28 = 0;
+    n30 = 0;
+    n34 = 0;
+    n38 = 0;
+    sub_0000000140713320();
+    nCachedSize = 0;
+    memset(&nHasBits, 0, sizeof(nHasBits));
+    p20 = g_0000000141DEAF58;
+    p18 = 0;
+    n48 = 1;
+    p40 = 0;
+}
