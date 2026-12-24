@@ -104,8 +104,8 @@ How it works:
   0x1409483E0, 0x140482A30, 0x140368700; with the entries of the next line also 0x14003B630 (2,406). Sources in docs/handoff/lane34/waiting/. It changes what counts as a match, so it needs the owner's yes,
   which I don't have. It doesn't touch what lane24-both changes.
 - 2026-12-24 10:55, 2r-l34k, `argument`: for 0x14003B630: argument 0 of 0x140708FC0 (a rehash function like the six above: writes rcx at +0x6 before any read, two calls, neither sets it) and arguments 2, 3 and 4 of
-  0x140708710 (r8, r9 and [rsp+0x20]). Its four calls are all in 0x14003B630: none sets r8 or r9 or stores to [rsp+0x20], the frame keeps 0x10 bytes at [rsp+0x20] that nothing touches, and the body writes r8
-  and r9 before it reads them. blz's map constructor takes a bucket count, a hasher, a comparison and an allocator after the list.
+  0x140708710 (r8, r9 and [rsp+0x20]). Its four calls are all in 0x14003B630: none sets r8 or r9 or stores to [rsp+0x20], the frame keeps 0x10 bytes at [rsp+0x20] that nothing touches, and the body never
+  touches r8 or r9 up to its first calls (0x140097280, which takes two arguments, and the allocator, which takes none). blz's map constructor takes a bucket count, a hasher, a comparison and an allocator after the list.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
