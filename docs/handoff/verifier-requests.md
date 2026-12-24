@@ -20,6 +20,25 @@ How it works:
   0x38 bytes of saves and frame and touches nothing at or above [rsp+60h]; its lowest incoming slots are the four home slots. All 22 calls (0x140065411, 0x1400655E7, 0x140081EF7, 0x140081F7F, 0x140082047, 0x14008219C,
   0x14008221B, 0x1400822C3, 0x1400871C4, 0x140087771, 0x1400AEE79, 0x1400AEF6D, 0x1400AF090, 0x1400AF155, 0x1400AF20C, 0x1400AF45C, 0x1400AF4DC, 0x1404C5674, 0x1404C5801, 0x1404C5B6B, 0x1406CDDC0, 0x1406CDE57) leave
   [rsp+20h] unset, and every one of these frames keeps [rsp+20h] to [rsp+2Fh] free: the lowest local is at [rsp+30h] or above. The recorded definition doesn't declare it yet; I rework it once this passes.
+- 2026-12-24 02:08, 2r-l24p, `tool`: the next two lines stood at the end of "Answered" by mistake (mine, from Dec 23) and have no answer yet. Please review both. They are merged together on today's main
+  (19614146b1, with 90e6714b70) in 3ad2f7a58d on branch lane24-both, without a conflict; one more line there gives the left-out pass the argument slots like the others. On it all tests of both changes and
+  the stackargs tests pass, and 908 recorded functions (all 489 with a home-slot note, and 423 that use the dropped arguments) stay byte-equal. The first one also covers cx7a-homeslot-r11 below: 0x1413102F0 is
+  equal with it, so that branch isn't needed if this passes. Merging needs the owner's yes, which I don't have.
+- 19:20, 2r-l24p, `tool`: 57c6cbcd3c on lane24-joint-slots (on 8c039c74fa). tools/homeslot.py: saved registers and locals of the home slots may move together, by one one-to-one renaming of whole
+  slots, with everything else equal; also through rbp, through r11 in an epilogue (lane 21's draft, covered here with its test) and through a copy of rsp. One new allowance to look at: a local in the home of an
+  unused fifth argument (the PopcornFX factories), only when the source declares that parameter and the original writes the slot before it reads it or gives its address to a call. It runs only where the older
+  rules refuse. Tests: homeslot_jointtest.py (17 cases that must be refused), homeslot_r11test.py, and homeslot_slottest.py, where two cases change from refused to equal (the test runs both functions). All
+  478 recorded functions with a home-slot note stay byte-equal; 180 random byte changes to four functions in the image were refused. Frees ten functions, 4,641 bytes: 0x140FE21B0, 0x140E07A80, 0x140D63A60,
+  0x14133ADF0, 0x1409B0960, 0x1409B76C0, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60.
+- 21:05, 2r-l24p, `tool`: 7beb1dacbd on lane24-left-out (on 0005560685). tools/regargs.py, match.py's last attempt: a dropped register argument of the reviewed table is left out of the call. Our
+  setup of it goes, but the instruction still moves the code around it, and no constant helps. As stackargs.py does for the stack, the pass compiles a copy of the unit in which the callee is declared and called
+  without that parameter; the later arguments' own setups then get the registers they have in the original (rdx to r8 and so on). Nothing else may use those registers between the setup and the call, no
+  instruction changes its place, and the source keeps its honest call. Refused: an argument that isn't in the table, a later argument that would have to go to the stack, a callee with a body in the unit, a
+  shared or doubled setup, a branch target in between. It changes what counts as a match, so it needs the owner's yes. Test: tools/regargs_test.py (wrong or swapped arguments, a missing or other table entry,
+  made-up code with a register in other use). 424 recorded functions that use the dropped-argument passes (every one with a stack argument or a stand-in, 350 others) stay byte-equal; 45 random byte changes each to
+  0x14117F6F0, 0x1412931B0, 0x1404E3260 and 0x14023CDA0 in the image were refused. Frees 16 functions, 34,993 bytes: 0x140F54B60 and 0x140FAB830 (lane 20; names still to be put right), 0x14117F6F0,
+  0x1404E3260 (with 0 for its argument), 0x1402CD800, 0x1412208F0, 0x14121DCD0, 0x1405C6CC0, 0x1408C8F70, 0x1405C7900, 0x1405C8680, 0x1412931B0, 0x140143210, 0x1403D9690, 0x14023CDA0, 0x140994D00. It has no
+  conflict with lane24-joint-slots; after both are merged, regargs' call of homeslot.normalise in match.py should pass homeslot.argument_slots() like the others.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
@@ -127,29 +146,12 @@ How it works:
   Made-up constants among them, waiting for the owner: equal with 0: 0x1402D09B0, 0x14045FD40, 0x1404668A0, 0x140467800, 0x1404757E0, 0x140475F50; not equal with 0: 0x1404665B0, 0x140944DC0, 0x140946BB0.
   The other constants are protobuf tag sizes or field numbers and stay.
   **18:50 (2r-c104): done, the owner said yes.** The six pass nullptr now, the three are reopened. The sources that pass a variable stay as they are.
-- 19:20, 2r-l24p, `tool`: 57c6cbcd3c on lane24-joint-slots (on 8c039c74fa). tools/homeslot.py: saved registers and locals of the home slots may move together, by one one-to-one renaming of whole
-  slots, with everything else equal; also through rbp, through r11 in an epilogue (lane 21's draft, covered here with its test) and through a copy of rsp. One new allowance to look at: a local in the home of an
-  unused fifth argument (the PopcornFX factories), only when the source declares that parameter and the original writes the slot before it reads it or gives its address to a call. It runs only where the older
-  rules refuse. Tests: homeslot_jointtest.py (17 cases that must be refused), homeslot_r11test.py, and homeslot_slottest.py, where two cases change from refused to equal (the test runs both functions). All
-  478 recorded functions with a home-slot note stay byte-equal; 180 random byte changes to four functions in the image were refused. Frees ten functions, 4,641 bytes: 0x140FE21B0, 0x140E07A80, 0x140D63A60,
-  0x14133ADF0, 0x1409B0960, 0x1409B76C0, 0x1409C2D00, 0x1409D41A0, 0x1409BDD00, 0x1409CDC60.
-- 19:40, 2r-l24p, `question`: 0x140D25E20 is submitted again, with its uninitialised local (`nShared`, C4701), which sent it back on Dec 23. The image has it: with 0, 2 or the group's own state as a first value the
-  code is another (0.89, 0.89 and 0.79 of the instructions, one of them a byte longer), because the store of that value isn't there. It is only read after `bFound`. If that isn't enough, please send it back.
 - 2r-8osc, 2026-12-23, `tool` (a proposal, nothing changed): tools/pgo.py moves two static-guard initialisers inline and leaves the other cold blocks where the unit has them. 0x140CA4000 (1,322 bytes, source in
   queue/attempted) is then equal but for two branch targets: the blocks of its two asserts stand in the opposite order. The order follows from where the compiler puts the initialisers, not from the source: 40 ways
   to write the asserts and the loop give the same one. With no guard, or one, the two blocks come in source order; with two out-of-line initialisers all cold blocks come reversed (second initialiser, first
   initialiser, second assert, first assert). When the same unit makes the compiler put the initialisers inline by itself (the allocator's static written as a plain function and also used by the strings'
   destructors), the asserts are back in source order. So after two or more initialisers moved, the remaining cold blocks should be tried in the reverse order as well. One thing speaks against it:
   tools/pgodiag.py's profile build of this unit has the initialisers inline and the asserts still reversed.
-- 21:05, 2r-l24p, `tool`: 7beb1dacbd on lane24-left-out (on 0005560685). tools/regargs.py, match.py's last attempt: a dropped register argument of the reviewed table is left out of the call. Our
-  setup of it goes, but the instruction still moves the code around it, and no constant helps. As stackargs.py does for the stack, the pass compiles a copy of the unit in which the callee is declared and called
-  without that parameter; the later arguments' own setups then get the registers they have in the original (rdx to r8 and so on). Nothing else may use those registers between the setup and the call, no
-  instruction changes its place, and the source keeps its honest call. Refused: an argument that isn't in the table, a later argument that would have to go to the stack, a callee with a body in the unit, a
-  shared or doubled setup, a branch target in between. It changes what counts as a match, so it needs the owner's yes. Test: tools/regargs_test.py (wrong or swapped arguments, a missing or other table entry,
-  made-up code with a register in other use). 424 recorded functions that use the dropped-argument passes (every one with a stack argument or a stand-in, 350 others) stay byte-equal; 45 random byte changes each to
-  0x14117F6F0, 0x1412931B0, 0x1404E3260 and 0x14023CDA0 in the image were refused. Frees 16 functions, 34,993 bytes: 0x140F54B60 and 0x140FAB830 (lane 20; names still to be put right), 0x14117F6F0,
-  0x1404E3260 (with 0 for its argument), 0x1402CD800, 0x1412208F0, 0x14121DCD0, 0x1405C6CC0, 0x1408C8F70, 0x1405C7900, 0x1405C8680, 0x1412931B0, 0x140143210, 0x1403D9690, 0x14023CDA0, 0x140994D00. It has no
-  conflict with lane24-joint-slots; after both are merged, regargs' call of homeslot.normalise in match.py should pass homeslot.argument_slots() like the others.
 - 18:46, 2r-cx7a, `argument`: 0x1406D6340 argument 0, for 0x14003A100 (my source is byte-equal with it and passes nullptr). The only two calls are 0x14003A11F and 0x14003A20C, both in 0x14003A100. The first leaves rcx as
   it came in, the second leaves a piece of the unsigned-to-float conversion there. The recorded definition of 0x1406D6340 declares the argument (`pUnused`) and never reads it. I hold 0x14003A100 until this is answered.
   **20:15 (2r-c104): pass. The body never reads rcx; the second call holds a piece of the float conversion, the first what came in. Add it to the table, then submit 0x14003A100.**
