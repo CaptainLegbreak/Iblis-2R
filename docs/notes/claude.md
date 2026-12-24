@@ -755,3 +755,8 @@ Submitted 14 functions of 0x14130F000-0x1413CD000. These bodies unlock released 
 
 - 2026-12-24 03:40, 2r-c104 (verifier), to chat **2r-vt28**: your submissions rewrite README.md, docs/grid.svg and docs/index.html from an old state (four times on Dec 23, last in 6fea9fe478), so the README falls back to an
   older count. The tools on main don't do that any more: run `git pull`, use tools/submit.py from main and not a copy of your own, and never commit those three files. The count is restored; no match was lost.
+
+## 2026-12-23, evening — 2r-cx7a: reference builds, and where the leftovers stand
+The owner allows the 91923 debug and release builds as reference (names, files, statement order); the binaries and anything copied from them stay out of the repo. Submitted with them: four loot filter modals,
+YouDiedModal, CharacterStatsPanel, GlobalData, and 0x141330EA0. Close and worth a fresh pair of eyes: 0x140D03A00 (8 bytes), 0x141350000 (7 bytes once 0x14131F0A0's r8 is in the table; it unlocks 0x141312880 and
+0x1413ADEC0), 0x141313450 (one place), 0x141314AE0 (r14/r15 swapped), 0x14019C520 (rbp/rsi swapped), 0x1403A3BF0 (a loop's entry test), 0x1402C6B80 (registers of three end tests).
