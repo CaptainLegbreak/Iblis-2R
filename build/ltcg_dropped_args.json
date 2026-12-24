@@ -4644,11 +4644,12 @@
   "0x000000014008ADD0": {
    "name": "sub_000000014008ADD0",
    "dropped": [
-    2
+    2,
+    4
    ],
    "sites": 22,
    "manual": true,
-   "evidence": "The body overwrites r8 before any read. All 22 calls leave in r8 what their own code had there. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40)."
+   "evidence": "The body overwrites r8 before any read. All 22 calls leave in r8 what their own code had there. Passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:40). The hash map's insert with a piecewise tag, the key and an empty value tag. The body never touches [rsp+28h] of its entry, and none of the 22 calls stores [rsp+20h]. An empty tag object: it has no value. Passed by the verifier (2r-c104, Dec 24 03:00)."
   },
   "0x00000001405686E0": {
    "name": "sub_00000001405686E0",
@@ -4867,6 +4868,91 @@
    "sites": 4,
    "manual": true,
    "evidence": "The body writes r9 before it reads it. The calls 0x140BD4089, 0x140BD40CA, 0x140BD4233 and 0x140BD4274 leave r9. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:15)."
+  },
+  "0x000000014036C0C0": {
+   "name": "sub_000000014036C0C0",
+   "dropped": [
+    3
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes r9 (+0x77) before it reads it. Neither call (0x1404348DB, 0x14038D7FE) sets it for the callee; at the second it holds the game pointer the caller itself uses. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x00000001404D43B0": {
+   "name": "sub_00000001404D43B0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. Neither call (0x1404CE9C9, 0x1404D4254) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x00000001404D4500": {
+   "name": "sub_00000001404D4500",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body writes rcx before it reads it. Neither call (0x1404CEA0A, 0x1404D4343) sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x00000001402250F0": {
+   "name": "sub_00000001402250F0",
+   "dropped": [
+    2
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body writes r8 at 0x14022512A before it reads it; the one path that leaves r8 alone goes to a virtual call that gets only its object and 0. Its only call, 0x14022550B, sets rcx, rdx and r9 and leaves r8. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x0000000140183930": {
+   "name": "sub_0000000140183930",
+   "dropped": [
+    1
+   ],
+   "sites": 10,
+   "manual": true,
+   "evidence": "The body stores rdx in its home slot, writes that slot again (+0xD9) before the first read of it, and never uses the value. None of the 10 calls sets rdx. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x0000000140085ED0": {
+   "name": "sub_0000000140085ED0",
+   "dropped": [
+    0
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "`this` of a stateless deleter. The body never reads rcx before it writes it. The calls 0x140081E8B and 0x140082409 and the tail jump 0x1415AD8CA set only rdx. A member function called on an object: it needs no made-up value. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x000000014039C890": {
+   "name": "sub_000000014039C890",
+   "dropped": [
+    6,
+    7,
+    8
+   ],
+   "sites": 5,
+   "manual": true,
+   "evidence": "The body reads the stack arguments 4, 5 and 9 and never touches the three slots between. None of the five calls (0x1403D8317, 0x1403D86E0, 0x1403DB02A, 0x1403DB572, 0x1403E312F) stores them. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x00000001400BDC60": {
+   "name": "sub_00000001400BDC60",
+   "dropped": [
+    3,
+    4,
+    5
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body writes r9 before it reads it and never touches the slots of arguments 4 and 5. None of the four calls (0x1400C1D4D, 0x1400C210F, 0x1400C245F, 0x1400C4EDC) sets any of the three. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
+  },
+  "0x00000001402E1A40": {
+   "name": "sub_00000001402E1A40",
+   "dropped": [
+    2
+   ],
+   "sites": 9,
+   "manual": true,
+   "evidence": "The body's one use of r8 is a write. None of the nine calls sets r8 for it (at 0x14031F461 and 0x140348BC8 an earlier value of the caller's own is left in it). The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 03:00)."
   }
  }
 }
