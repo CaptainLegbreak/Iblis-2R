@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001410F3EA0",
+ "target": "thunk:vdtor:bgs::protocol::account::v1::RegionTag",
+ "problems": [],
+ "functions_verified": [
+  "0x00000001405DB460",
+  "0x00000001406A2100",
+  "0x00000001406A2160",
+  "0x00000001406A2180",
+  "0x00000001410F3EA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "ac48816e462b406e116b189b690480386d3a9a0214401f966bf48d8b8987a9fd",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:51:18",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 data ??_7RegionTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::RegionTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 data ??_7RegionTag@v1@account@protocol@bgs@@6B@+0x18: bgs::protocol::account::v1::RegionTag::Clear is marked 0x141177e20 but the original uses 0x140a1ed50"
+  }
+ ]
+}
