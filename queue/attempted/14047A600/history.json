@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 03:37:17Z",
+  "released": "2026-12-24 03:45:20Z",
+  "reason": "Full4-input DiabRun1480 source; actualsuppliedmodern unsigned Ratio fixes1426to1471norm, readonlyequiv refused12/17. Preferredmodernbody/all4asserts/Damage180 RAII/fullAPI calls preserved; no exact.",
+  "compiles": 2,
+  "distance": 1019,
+  "last_problem": "SKILLS_SrvDo103_DiabRun: ours is 1499 bytes, the original is 1480",
+  "best": true
+ }
+]
