@@ -93,6 +93,8 @@ How it works:
   equal; the judge also compares the padding up to our next symbol, and in the image another constant begins there. Padding behind a table isn't part of it.
 - 2026-12-24 17:30, 2r-c104 (verifier), **lessons for functions that came back with the move**: the atomic at +0x50819C of the session is a `std::atomic<bool>` here (an int in 95032); the skill level cap is at +0x14E0; nStates is at +0x298
   and the state bits at +0xAF0; the BGS errors `""` have a text here (`[INTERNAL] ...`); 33 virtual functions in Source/Proto had another address (put right).
+- 2026-12-24 19:45, 2r-c104 (verifier), **shared causes of the functions that came back with the move**: docs/MATCHING_LESSONS.md, "What changed between 95032 and 91923", and contrib/port91923/shared_changes.py. The state logger
+  alone freed 59 quest functions. names.csv calls 0x14031BB80 QUESTS_StateDebug; it is the function QUESTS_StateDebug calls (owner side).
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and

@@ -5628,3 +5628,23 @@ Matched on 95032 before the move; the addresses here are 91923's. All with `std:
 - **A switch without its jump table**: name some cases on the default's label (`case -1: case 400: default:`), which moves the root of the compare tree (0x140AC7BE0).
 - **`mov eax,[m]; test eax,eax`** where ours compares in memory: `std::atomic<int>::load()` (0x140ABFB10).
 - **A stack cookie the original lacks**: a struct without pointers over 8 bytes, filled through `void f(T* pOut, ...)`. Declared as the return value it gets none.
+
+## What changed between 95032 and 91923 (2r-c104, 2026-12-24)
+
+For the functions that came back with the move. `contrib/port91923/shared_changes.py <in.cpp> <out.cpp>` writes the first five into a source.
+
+- **The client's unit lookup 0x140067470** takes four arguments: `sub(&gUnits[nType], nId & 0x7F, nId, nType)`, with `gUnits` (0x141DCF310) one
+  table of 128 lists for each unit type. For type 1 the `lea` is therefore of 0x141DCF710. Declare a table as a struct of `void* apFirst[128]`; the
+  marker of a two-dimensional array isn't read.
+- **QUESTS_StateDebug is inlined everywhere**: `state = n; Format(szMessage[128], "changing state to %d\n", n); 0x14031BB80(pGame, szMessage)`, with
+  `__forceinline` (it has a buffer, so the compiler alone gives up at the second call). 0x14031BB80 is the function it calls (names.csv has the wrong
+  one of the two); its length and level are gone and it tests the debug flag itself, so `if (questDebug)` before a direct call goes too.
+- **Feature flags**: `sub_00000001400A03E0(n)` is `g_0000000141DDF000[n]`, a table of bool.
+- **0x140120D50 sends a packet**: `(const void* pPacket, int nSize)`. `Send(0x49)` is a packed one-byte struct on the stack, `Send(0x39, n)` five bytes.
+- **0x140255AD0 (a state list's remove callback)** is a store to +0x80 of the list.
+- **0x1405FED20** no longer takes the manager (`g_141E076A8->group`) first, only the object.
+- **0x140111770** gives the relation's record back, not the flag: `p && p->nFlags(+4) & nMask`.
+- **Offsets**: stat lists' states +0xB30 -> +0xAF0, a skill's nStates +0x2D0 -> +0x298, the skill level cap +0x1500 -> +0x14E0; the setting entries of
+  0x140076AF0 are 0x14 bytes, not 0x10; the session's flag at +0x50819C is a `std::atomic<bool>`.
+- **Widgets** lost or gained one member with its initialiser in the constructor: take the member out (or add a bool) before you touch anything else.
+- **BGS errors** have their text (`[INTERNAL] Invalid agent uid`) where 95032 had "".
