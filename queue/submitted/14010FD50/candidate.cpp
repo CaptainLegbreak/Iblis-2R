@@ -87,7 +87,7 @@ static __declspec(noinline) int sub_00000001400AB780(int nIndex)
 // 0x000000014010FEE0
 static __declspec(noinline) bool sub_000000014010FEE0(void* pKey, int nIndex)
 {
-    // non-original: a compiler barrier in this copied-in body only; the original reads pKey again after the call.
+    // non-original: a compiler barrier in this copied-in body only; the original reads pKey again after the call, at 0x14010FDF1.
     _ReadWriteBarrier();
     if (!pKey)
         return false;

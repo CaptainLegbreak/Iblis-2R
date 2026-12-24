@@ -214,6 +214,7 @@ static __declspec(noinline) Style_140377340 sub_0000000140377340(Defaults_140377
 // 0x0000000140377340
 static Style_140377340 sub_0000000140377340(Defaults_140377340* pDefaults, Unit_140377340* pUnit)
 {
+    // non-original: a compiler barrier in this copied-in body only; the original reads the value again after the call, at 0x14045AFDB.
     _ReadWriteBarrier();
     Style_140377340 tStyle;
     tStyle.nFirst = pDefaults->nFirst;
