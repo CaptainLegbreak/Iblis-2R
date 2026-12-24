@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014132F3F0",
+ "target": "sub_000000014132F3F0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Padded_14132FAC0::Padded_14132FAC0, Calendar_13992D0::Calendar_13992D0, operator<<, operator<<, ToCalendar_14132F3F0"
+ ],
+ "functions_verified": [
+  "0x000000014132F3F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {
+  "FileTimeToLocalFileTime": "0x00000001415DC458"
+ },
+ "source_sha256": "7092e34f6cc42c41042c0a378945c8becd6eb9447cf912a75554675abc99e98f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:20:35",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
