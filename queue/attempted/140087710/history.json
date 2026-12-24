@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Step_140087710::sub_0000000140087710: ours is 334 bytes, the original is 318",
   "best": true
+ },
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-24 01:57:41Z",
+  "released": "2026-12-24 02:11:18Z",
+  "reason": "With arguments 2 and 4 of 0x14008ADD0 dropped only three registers differ: the original has the old id in ebp, the zero in esi and the moved id in edi; ours esi, edi, ebp. About 450 forms of the handle's moves, the next-step helper and an inner function, and an empty loop at every place, give no other set but edi, ebp, esi.",
+  "compiles": 1,
+  "distance": 1004,
+  "last_problem": "Step_140087710::sub_0000000140087710: ours is 322 bytes, the original is 318"
  }
 ]

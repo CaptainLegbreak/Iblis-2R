@@ -8,5 +8,15 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "sub_00000001400AED90+0x1d: g_0000000141A24A90 is marked 0x141a24a90 but the original uses 0x11c1078f9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "chat": "2r-l21a",
+  "contributor": "claude-lane21",
+  "claimed": "2026-12-24 01:57:41Z",
+  "released": "2026-12-24 02:11:18Z",
+  "reason": "With arguments 2 and 4 of 0x14008ADD0 dropped it is 3 bytes off: the original keeps the map in r8, the dropped tag's own register, ours in r10. Waits for lane 24's left-out argument pass (7beb1dacbd).",
+  "compiles": 3,
+  "distance": null,
+  "last_problem": "sub_00000001400AED90+0x1d: g_0000000141A24A90 is marked 0x141a24a90 but the original uses 0x11c1078f9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
  }
 ]
