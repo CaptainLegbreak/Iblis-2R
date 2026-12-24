@@ -745,3 +745,6 @@ the register up, and submit.py refuses the match.
   Registers or slots only: 14138FBB0, 1413785C0, 1413A9BB0, 1413553B0, 141348020, 14134B9D0, 14138ECD0. 141351550 has Arxan bytes in it (+0x27F). Not started: 14133B7B0 (9,598 bytes).
 - 2026-12-23 (chat 2r-ai7z), for the owner: one gap in tools/ltcg.py, not changed on main. strip() pads a jump table to 4 again only where the unit build had a `nop` before it. Where the table was
   aligned by itself, taking out a dropped argument leaves it 2 bytes early. Uber Diablo (0x1404876F0, source in queue/attempted) is EQUAL with the four lines in its NOTES.md, tried in a private copy.
+- 2026-12-23 (chat 2r-cx7a), network code, fourth round: submitted 14132E2F0, 141357920, 141335910, 141388050, 14136EBC0, 14132C580, 14132C810, 14138F000, 141344340, 1413395C0, 14138D600, 141374A50, 141356EB0, 141356F40,
+  14139BB90, 14132BE00, 1413B2D80, 141379B30. Equal, waiting for an argument review: 1413389F0 (0x140B760A0), 14138F1C0 (0x1413B2D80), 141340DE0 (0x14081BDD0). One byte: 14134A5B0, 141399F90 (both the order of base and index in an address).
+  Close: 141376080 (4 bytes), 141340ED0 and 14131FE00 (registers), 141377230 (home slots, another length), 1413AB650, 1413A8E90, 14136F2A0, 14139D2E0. 141352460 has Arxan bytes in it (+0x40).

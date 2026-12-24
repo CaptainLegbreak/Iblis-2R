@@ -4983,3 +4983,20 @@ On 218 unfinished sources that roll, a union brought 33 closer; with the shapes 
 - **A room's tile position is the second half of its coordinates**: copy the whole 32 bytes at room+0x80; 16 bytes at +0x90 give a frame 0x10 too small (0x140431230).
 - **The empty command an AI makes** is a full 0x28-byte AiCommand local; 0x140377260 has to be in the unit with its body (`static __declspec(noinline)`), or r8 isn't kept over its call (0x1404863B0).
 - **Skill or idle in a switch over actions** (Diablo): write every case as `if (nSkill >= 0) use; else idle;`. The early way out first swaps rsi and rdi in the whole function.
+
+## Network code, fourth round (2r-cx7a, 2026-12-23)
+
+- **Taking a use of a weak pointer** (`mov eax,[rsi+8]; test eax,eax; je; lea ecx,[rax+1]; lock cmpxchg; jne` back to the load): `do { n = nUses.load(); if (n == 0) return false; }
+  while (!nUses.compare_exchange_strong(n, n + 1)); return true;`. A `for (;;)` with the return inside unrolls the first test. The lock reads the counts into a local first:
+  `Counts* const p = pCounts; if (p && p->TryUse()) return Shared<T>(pObject, p); return Shared<T>();` (0x141348CE0's siblings). `nUses.load()` failing and the counts being null then share one exit.
+- **Compile every draft as C++17 as well as C++14 from the start.** `mov rcx,rax; ...; mov rax,[rax]; call [rax+8]` (0x1413389F0), `codecvt_utf8_utf16::do_in` (0x14132E2F0) and an `istringstream`
+  constructor (0x141357920) are equal only in C++17; a DNS call with its header written as one number (0x1413B2D80) only in C++14.
+- **A temporary view stored before another argument's call**: the parameter is `const StringView&`, not `StringView` by value (0x141379B30).
+- **`mov word [rsp+20h],0; movzx r8d,word [rsp+20h]`** for an argument is a struct of two bytes by value, not a 16-bit number.
+- **libcurl's `initialized`, compared before a member store that comes first in the source**: the counter is file-local in the library, so declare it `static` with a small function that sets it (0x1413389F0).
+- **Settings from a protobuf list**: a range-for over an iterator that gives `const T&`, with `GetName().c_str()`, gave every register where index and pointer loops gave none (0x141377230).
+- **An array push whose value may lie in the array**: choose the source with `if (nIndex < nCount) p = pData + nIndex; else p = &tValue;` and call the constructor explicitly on the slot; a placement `new` leaves a null test (0x1413A8E90).
+- **A vectorised sum** keeps the pointers and the start value as parameters of a helper (`Sum(p, pEnd, 0u)`), and the quotient goes into a local before the message's reference is named (0x141376080, 4 bytes left: xmm1 and xmm2).
+- **Stream destructors with a virtual base** (0x141356EB0, 0x141356F40, 0x14139BB90): write them from the virtual base's address, one table store per base, then the buffer's destructor, then the base's.
+- **Hash map `Insert`** returns `{iterator, bool}` through constructors and reads the buckets from the member everywhere (0x1413395C0); `begin()` returns inside `if (ppBuckets)` and `end()` after it (0x141374A50).
+- **A clamp through references**: `const T& Min(const T& a, const T& b) { if (a < b) return a; return b; }`, not `?:` (0x14132C810).
