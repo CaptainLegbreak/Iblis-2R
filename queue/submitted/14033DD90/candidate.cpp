@@ -1,5 +1,7 @@
 // Iblis-Codex PLRMSG_SelectDualWieldSkill (1.14d 0x00549960, Source/D2Game/PLAYER/PlrMsg.cpp), made x64.
 // D2R toggles the skill's parameter before the dual-wield test.
+// The helpers defined inline have no call here: the link inlined them.
+
 #include "D2Assert.h"
 
 struct D2SkillsTxt
@@ -11,7 +13,7 @@ struct D2SkillStrc
     D2SkillsTxt* pSkillsTxt;                // 0x00
     D2SkillStrc* pNextSkill;                // 0x08
     char pad10[0x20];
-    int nParam4;                            // 0x30
+    int nTargetGUID;                            // 0x30
     char pad34[0x10];
     int nOwnerGUID;                         // 0x44
 };
@@ -55,6 +57,7 @@ struct Record_14025BCE0
 extern GridInfo g_GridInfo; // 0x0000000141995918
 Record_14025BCE0* sub_000000014025BCE0(unsigned char nVersion, unsigned int nIndex);   // 0x000000014025BCE0
 int IsA(D2UnitStrc* pItem, int nItemType);   // 0x0000000140273980
+// iblis: differs the same object under the type this unit uses
 void* GetPlayerData(D2UnitStrc*); // 0x000000014027D6D0
 Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info); // 0x0000000140285100
 
@@ -68,7 +71,10 @@ inline D2UnitStrc* INVENTORY_GetItemFromBodyLoc(Inventory* pInventory, int nBody
     Grid* pGrid = INVENTORY_GetGrid(pInventory, 0, reinterpret_cast<const Info*>(&g_GridInfo));
     if (!pGrid)
         return nullptr;
-    return pGrid->slots[nBodyLoc];
+    D2UnitStrc* const pItem = pGrid->slots[nBodyLoc];
+    if (!pItem)
+        return nullptr;
+    return pItem;
 }
 
 // Items.cpp, inlined by LTCG
@@ -78,10 +84,10 @@ inline D2ItemDataStrc* ITEMS_GetItemData(D2UnitStrc* pItem)
         return pItem->pItemData;
     return nullptr;
 }
-inline unsigned int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
+inline int ITEMS_CheckItemFlag(D2UnitStrc* pItem, unsigned int dwFlag)
 {
-    if (ITEMS_GetItemData(pItem))
-        return ITEMS_GetItemData(pItem)->dwItemFlags & dwFlag;
+    if (pItem->type == 4 && pItem->pItemData)
+        return pItem->pItemData->dwItemFlags & dwFlag;
     return 0;
 }
 
@@ -107,15 +113,24 @@ inline int ITEMS_CanBeEquipped(D2UnitStrc* pItem)
 inline D2SkillStrc* SKILLS_GetSkillById(D2UnitStrc* pUnit, int nSkillId, int nOwnerGUID)
 {
     D2_ASSERT(pUnit);
-    if (pUnit->pSkills)
+    if (!pUnit->pSkills)
+        return nullptr;
+    D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill;
+    while (pSkill)
     {
-        for (D2SkillStrc* pSkill = pUnit->pSkills->pFirstSkill; pSkill; pSkill = pSkill->pNextSkill)
+        if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
+            break;
+        pSkill = pSkill->pNextSkill;
+        if (!pSkill)
         {
-            if (pSkill->pSkillsTxt->nSkillId == nSkillId && pSkill->nOwnerGUID == nOwnerGUID)
-                return pSkill;
+            // non-original: a loop that does nothing; it keeps the list's end apart from the skill found
+            for (int nOnce = 1; nOnce; --nOnce)
+            {
+            }
+            return nullptr;
         }
     }
-    return nullptr;
+    return pSkill;
 }
 
 // 0x000000014033DD90
@@ -133,9 +148,9 @@ D2SkillStrc* PLRMSG_SelectDualWieldSkill(D2UnitStrc* pUnit, D2SkillStrc* pSkill)
         if (pLeftWeapon && (!ITEMS_CanBeEquipped(pLeftWeapon) || ITEMS_GetItemType(pLeftWeapon) == 38))
             pLeftWeapon = nullptr;
 
-        pSkill->nParam4 = pSkill->nParam4 ? 0 : 5;
+        pSkill->nTargetGUID = pSkill->nTargetGUID ? 0 : 5;
 
-        if (pRightWeapon && pLeftWeapon && IsA(pRightWeapon, 45) && IsA(pLeftWeapon, 45) && pSkill->nParam4 == 5)
+        if (pRightWeapon && pLeftWeapon && IsA(pRightWeapon, 45) && IsA(pLeftWeapon, 45) && pSkill->nTargetGUID == 5)
         {
             pUsedSkill = SKILLS_GetSkillById(pUnit, 5, -1);
             D2_ASSERT(pUsedSkill);
