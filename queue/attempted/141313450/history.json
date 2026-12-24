@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:04:08Z",
+  "released": "2026-12-24 01:47:05Z",
+  "reason": "Right length; registers differ because the link knew the callee 0x141330EA0 (788 bytes, nobody has tried it). Blocked on its body: solve 0x141330EA0, then define it in this unit with internal linkage.",
+  "compiles": 10,
+  "distance": 1084,
+  "last_problem": "Registry_141313450::sub_0000000141313450+0x119: g_00000001417F7080 is marked 0x1417f7080 but the original uses 0x1413135fd",
+  "best": true
+ }
+]
