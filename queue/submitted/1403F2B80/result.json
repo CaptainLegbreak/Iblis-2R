@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403F2B80",
+ "target": "ACT3Q5_SpawnCouncil",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, UnitId, GetQuest, UnitIterate, Global"
+ ],
+ "functions_verified": [
+  "0x00000001403F2B80"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x177",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6760aa73f1c9340170a1caff14f2904926fbc5ea11d30591eca0732f72264f9d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:25:41",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ACT3Q5_SpawnCouncil: ours is 357 bytes, the original is 398 with 1 LTCG dropped-argument setup(s) removed: ACT3Q5_SpawnCouncil: ours is 350 bytes, the original ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ACT3Q5_SpawnCouncil: ours is 357 bytes, the original is 398 with 1 LTCG dropped-argument setup(s) removed: ACT3Q5_SpawnCouncil: ours is 350 bytes, the original "
+  }
+ ]
+}

@@ -40,10 +40,11 @@ Record_1400670E0* sub_00000001400670E0(unsigned char, int);   // 0x0000000140067
 D2UnitStrc* sub_00000001402E3B40(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDrop, int nUnused, int nFlags);   // 0x00000001402E3B40
 // iblis: differs D2MOO's D2GAME_DropItemAtUnit: the third argument is the item quality and the dropped item is returned
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+
 D2UnitStrc* SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, void* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 int sub_00000001403EEE00(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);   // 0x00000001403EEE00
-extern int questDebug;   // 0x0000000141D70684
 
 inline bool IsSpecialMonster(D2UnitStrc* pUnit)
 {
@@ -74,8 +75,8 @@ void sub_00000001403F02A0(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
 {
     D2Act3Quest4Strc* pQuestDataEx = &pQuestData->tAct3Quest4;
 
-    if (questDebug)
-        LogQuest(pQuestData->pGame, "killed boss for quest", 21, 4);
+    
+        QUESTS_StateDebug(pQuestData->pGame, "killed boss for quest");
     if (!pQuestDataEx->bDropPending || !pQuestData->bNotIntro)
         return;
     if (!IsSpecialMonster(pQuestArg->pTarget) && !IsBossMonster(pQuestArg->pTarget))

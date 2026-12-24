@@ -45,13 +45,31 @@ struct D2QuestDataStrc
     int nQuest;                             // 0x2F0
 };
 typedef int(*SUNIT_IterateCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pData);
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
-extern int questDebug;   // 0x0000000141D70684
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    D2GameStrc* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 D2ItemStrc* DropItem(D2GameStrc* pGame, D2UnitStrc* pUnit, int nQuality, int* pItemLevel, void* pItemDropDesc, int nMinLevel, int nFlags);   // 0x00000001402E3B40
 // iblis: differs it returns the item, which the callers test; the third argument is a quality (2 or 7), not a unit
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
@@ -72,8 +90,8 @@ void sub_00000001403F1E40(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
 {
     D2Act3Quest1Strc* pQuestDataEx = &pQuestData->ex;
 
-    if (questDebug)
-        LogQuest(pQuestData->pGame, "killed boss for quest", 21, 4);
+    
+        QUESTS_StateDebug(pQuestData->pGame, "killed boss for quest");
     if (!pQuestData->bNotIntro || !pQuestData->bBossKilled || !pQuestDataEx->bDropPending)
         return;
     if (pQuestArg->pPlayer)
@@ -94,7 +112,7 @@ void sub_00000001403F1E40(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
         pQuestDataEx->bDropPending = 0;
         pQuestDataEx->bDropped = 1;
         if (pQuestData->nInitNo < 1)
-            QUESTS_StateDebug(pQuestData, 1);
+            QUESTS_StateDebug_Inline(pQuestData, 1);
         if (pQuestData->nState == 0)
         {
             pQuestData->nState = 1;

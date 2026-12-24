@@ -69,7 +69,27 @@ struct D2QuestDataStrc
 };
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the same object under the type this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs the same object under the type this unit uses
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, void (*pfCallback)(), bool bFlag);   // 0x000000014031C510
 // iblis: differs the same object under the type this unit uses
@@ -83,7 +103,7 @@ struct D2OptionalBoolStrc
 
     D2OptionalBoolStrc() : bHasValue(false) {}
 };
-void DeleteItem(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
+void QUESTS_DeleteItemEx(D2GameStrc* pGame, D2UnitStrc* pPlayer, unsigned int nCode, const D2OptionalBoolStrc& tFlag);   // 0x000000014031BC90
 // iblis: differs the same object under the type this unit uses
 int sub_0000000140281330(D2BitBufferStrc* pQuestFlags, int nQuest, int nState);   // 0x0000000140281330
 // 0x0000000141578EC0
@@ -177,11 +197,11 @@ void ACT3Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (nMessageIndex == 594)
         {
             // a local pointer keeps the two calls apart until the branches are laid out
-            void (*const pfStateDebug)(D2QuestDataStrc*, int) = QUESTS_StateDebug;
+            void (*const pfStateDebug)(D2QuestDataStrc*, int) = QUESTS_StateDebug_Inline;
             if (QUESTS_GetGlobalState(pQuestArg->pGame, 17, 13) == 1)
                 pfStateDebug(pQuestData, 2);
             else
-                QUESTS_StateDebug(pQuestData, 3);
+                QUESTS_StateDebug_Inline(pQuestData, 3);
             pQuestDataEx->bOrmusActivated = 1;
             sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);
         }
@@ -192,18 +212,18 @@ void ACT3Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         {
             if (QUESTRECORD_GetQuestState(pQuestFlags, 18, 0))
             {
-                DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' yeq', D2OptionalBoolStrc());
-                DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' rhq', D2OptionalBoolStrc());
-                DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' rbq', D2OptionalBoolStrc());
-                DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 1fq', D2OptionalBoolStrc());
-                DeleteItem(pQuestArg->pGame, pQuestArg->pPlayer, ' 2fq', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' yeq', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' rhq', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' rbq', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' 1fq', D2OptionalBoolStrc());
+                QUESTS_DeleteItemEx(pQuestArg->pGame, pQuestArg->pPlayer, ' 2fq', D2OptionalBoolStrc());
             }
             if (QUESTRECORD_GetQuestState(pQuestFlags, 21, 13) && pQuestData->nInitNo != 7)
             {
                 QUESTS_SetGlobalState(pQuestArg->pGame, 21, 13);
                 pQuestData->nStatusFlags = 0;
                 IteratePlayers(pQuestData, 13, 0, VisitPlayer, false);
-                QUESTS_StateDebug(pQuestData, 7);
+                QUESTS_StateDebug_Inline(pQuestData, 7);
             }
             pQuestData->pfSeqFilter(pQuestData);
             QUESTRECORD_SetQuestState(pQuestFlags, 21, 0);

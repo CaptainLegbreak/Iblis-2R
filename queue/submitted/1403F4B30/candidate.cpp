@@ -33,10 +33,28 @@ struct Owner_1402C4E80;struct Unit_1402C4E80;
 void* sub_00000001402C4E80(Owner_1402C4E80*,Unit_1402C4E80*); // 0x00000001402C4E80
 inline D2BitBufferStrc* Record(D2GameStrc*g,D2UnitStrc*u){return (D2BitBufferStrc*)sub_00000001402C4E80((Owner_1402C4E80*)g,(Unit_1402C4E80*)u);}
 inline bool Flag(D2BitBufferStrc*p,int n){D2_ASSERT(p);return(p->pBuffer[44+n/8]&(1u<<(n&7)))!=0;}
-extern int questDebug; // 0x0000000141D70684
-void LogQuest(D2GameStrc*,const char*,int,int); // 0x000000014031BB80
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    D2GameStrc* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs typed gameplay prefix views have the same physical pointer/reference ABI as the verified generic Game/Unit/D2QuestDataStrc aliases; callback typing retains real gameplay argument roles.
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+
 void C10(); // 0x00000001403B0660
 int C1(D2GameStrc*,D2UnitStrc*,void*); // 0x00000001403F4070
 struct Unit_1403F49B0;
@@ -66,7 +84,7 @@ D2UnitStrc* Drop(D2GameStrc*,D2UnitStrc*,int,int*,D2ItemDropStrc*,int,int); // 0
 inline void D2GameReturn(D2QuestDataStrc*,Args*,int){}
 inline void OnSoulstonesDropped(D2GameStrc*,int){}
 // 0x00000001403F4B30
-void ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc*q,Args*a){if(questDebug)LogQuest(q->game,"killed boss for quest",21,4);QUESTS_StateDebug(q, 6);q->callback10=reinterpret_cast<Callback>(C10);
+void ACT3Q6_Callback08_MonsterKilled(D2QuestDataStrc*q,Args*a){QUESTS_StateDebug(q->game,"killed boss for quest");QUESTS_StateDebug_Inline(q, 6);q->callback10=reinterpret_cast<Callback>(C10);
  if(q->notIntro){if(a->player&&!Flag(Record(q->game,a->player),0)){D2GameReturn(q,a,62);if(!Flag(Record(q->game,a->player),11))++q->toDrop;Grant(a->game,a->player,Record(q->game,a->player));}
  SUNIT_IterateUnitsOfType(a->game,0,a->target,C1);SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C2));SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C3));SUNIT_IterateUnitsOfType(a->game,0,a->target,reinterpret_cast<Iterate>(C4));if(!q->timerStarted){QUESTS_CreateTimer(q,T,12);q->timerStarted=1;}}
  auto control=a->game->control;D2_ASSERT(control->active);D2_ASSERT(control->flags);control->flags->pBuffer[45]|=32;
