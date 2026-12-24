@@ -53,28 +53,52 @@ struct Unit_1400C3580
 };
 
 // Reads a short value for an item: from its items record, or from its unique or set record when it has one.
+static inline int ClassId(Unit_1400C3580* p)
+{
+    if (!p)
+        return -1;
+    return p->dwClassId;
+}
+static inline uint8_t Version(Unit_1400C3580* p)
+{
+    if (!p)
+        return 0;
+    return p->nTableIndex;
+}
+static inline int Quality(Unit_1400C3580* pItem)
+{
+    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
+        return pItem->pItemData->dwQualityNo;
+    return 2;
+}
+static inline int FileIndex(Unit_1400C3580* pItem)
+{
+    if (pItem->dwUnitType == UNIT_ITEM && pItem->pItemData)
+        return pItem->pItemData->dwFileIndex;
+    return -1;
+}
+
 // 0x00000001400C3580
 int sub_00000001400C3580(Unit_1400C3580* pItem)
 {
     int nValue = 0;
-    uint8_t nVersion = pItem ? pItem->nTableIndex : 0;
-    int nClassId = pItem ? pItem->dwClassId : -1;
+    uint8_t nVersion = !pItem ? 0 : pItem->nTableIndex;
+    unsigned int nClassId = !pItem ? 0xFFFFFFFFu : pItem->dwClassId;
     ItemsTxt_1400C3580* pItemsTxt = sub_000000014025BCE0(nVersion, nClassId);
     if (pItemsTxt && pItemsTxt->n134 > 0)
         nValue = pItemsTxt->n136;
 
-    if (pItem && pItem->dwUnitType == UNIT_ITEM)
+    if (pItem)
     {
-        ItemData_1400C3580* pItemData = pItem->pItemData;
-        if (pItemData && pItemData->dwQualityNo == ITEMQUAL_UNIQUE)
+        if (Quality(pItem) == ITEMQUAL_UNIQUE)
         {
-            UniqueItemsTxt_1400C3580* pUnique = sub_000000014009A910(nVersion, pItemData->dwFileIndex);
+            UniqueItemsTxt_1400C3580* pUnique = sub_000000014009A910(nVersion, FileIndex(pItem));
             if (pUnique && pUnique->n88 > 0)
                 nValue = pUnique->n8A;
         }
-        else if (pItemData && pItemData->dwQualityNo == ITEMQUAL_SET)
+        else if (Quality(pItem) == ITEMQUAL_SET)
         {
-            SetItemsTxt_1400C3580* pSet = sub_000000014009A8A0(nVersion, pItemData->dwFileIndex);
+            SetItemsTxt_1400C3580* pSet = sub_000000014009A8A0(nVersion, FileIndex(pItem));
             if (pSet && pSet->n86 > 0)
                 nValue = pSet->n88;
         }
