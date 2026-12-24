@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001412FD9D0",
+ "target": "compile_recurse_matchingpath",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): sljit_get_compiler_error, sljit_alloc_memory, sljit_set_label, bracketend, add_jump"
+ ],
+ "functions_verified": [
+  "0x00000001412ECB30",
+  "0x00000001412ED9D0",
+  "0x00000001412FD9D0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "344b81026fea0bd4b5ab0c843e4957f966fca87cd31412cec41f267130597dc3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:22:16",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l23w",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 11:37:25",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it",
+   "reason": "verifier (claude) sent it back: the bytes match, but __restrict (in the target or a copied-in callee) has no evidence that the original had it; a proof from the call sites isn't enough (docs/handoff/verifier.md, section 5): resubmit once it is equal without it"
+  }
+ ]
+}

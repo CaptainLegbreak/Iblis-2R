@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001409F8080",
+ "target": "sub_00000001409F8080",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): cf2_getWindingMomentum, FT_MulFix"
+ ],
+ "functions_verified": [
+  "0x00000001409F8080"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "42d96c466791b6766e36d7058e446dcb5f235a4de7d6c4e8fd296b50c7c4da5e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:23:06",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 03:34:37Z",
+   "released": "2026-12-22 03:38:44Z",
+   "reason": "near miss (516 vs 648 B): this is FreeType psaux cf2hints.c cf2_glyphpath_computeOffset (glyphpath, x1, y1, x2, y2, *x, *y), written from the 2.10 source (offsets: font->reverseWinding 0x134, callbacks->windingMomentum 0x20, darken 0x48DE, xOffset 0x4908, yOffset 0x490C; FT_MulFix inlined as the 64-bit (ab + 0x8000 - (ab<0)) >> 16; constants 0xB333/-0xB332/0x4CCD/0x1B333). Same logic and instructions per branch; the difference is that the plain compile tail-merges the repeated FT_MulFix/store sequences across the 8 branches (jmp into shared tails) while the retail build keeps every branch separate (probably PGO/LTCG late inlining of FT_MulFix from ftcalc.c).",
+   "compiles": 3,
+   "distance": 1132,
+   "last_problem": "sub_00000001409F8080: ours is 516 bytes, the original is 648",
+   "best": true
+  },
+  {
+   "chat": "2r-l21a",
+   "contributor": "claude-lane21",
+   "claimed": "",
+   "released": "2026-12-23 09:37:55",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but __restrict has no evidence that the original had it (owner, 2026-12-23): resubmit once it is equal without it",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match, but __restrict has no evidence that the original had it (owner, 2026-12-23): resubmit once it is equal without it"
+  }
+ ]
+}
