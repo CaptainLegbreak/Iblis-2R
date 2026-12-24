@@ -4805,7 +4805,14 @@ Matched from it: 0x140105920, 0x1401B4B90, 0x1402970C0, 0x14041F480, 0x14041F6B0
 - **A rbx save in the rdx home slot (`mov [rsp+10h],rbx`) in a one-argument function**: give it an unused second parameter
   (0x1401A3BA0). Which home slots the saves take also follows the body: 0x1402069A0's `[rsp+18h]`/`[rsp+20h]` came from writing its
   item flag tests as four separate `if (ITEMS_CheckItemFlag(...)) return nullptr;` with a forceinline value-returning check.
-
+- **A missile's speed set from its frame count** (0x1401BFEB0, SkillDesc random missile): the D2R setter writes the short at unit+0x68 with
+  `MINV(MAXV(n,0),0x7FFF)` macros (as 0x1401C3130) and then announces the unit to the event registry (`sub_14028B4C0()+0x168`), all inside
+  `if (pRecord)`; an inline Min/Max pair narrows the last cmov to `cmovl ax,cx`. Write the clamp of the range as `range = range < 1 ? 1 : range;`:
+  `if (range < 1) range = 1;` lets the compiler prove both operands positive and turns `cdq; idiv` into `xor edx,edx; div`.
+- **`sar eax,8; sub eax,2; shl eax,8`** survives as `((x >> 8) - 2) * 256`; written with `<< 8` it folds to `and eax,0xFFFFFF00; sub eax,0x200`.
+- **Two out-params in separate 8-byte slots** (`[rsp+30h]`, `[rsp+38h]`, the second reused by a later 8-byte event struct): declare them in a
+  block that ends once they are copied into the spawn struct, with the struct declared before the block and cleared by `memset` inside it
+  (a `= {}` assignment there makes a temporary).
 
 ## Missile getters and the server missile helpers (2r-l39k, 2026-12-23)
 
