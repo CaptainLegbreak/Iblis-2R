@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-17 08:29:24
-
-Three probes261/256/265 native284. Initial free string-builder has3pushNV vsnative twohomeNV+pushRDI, bodytag bitBT vsnativeSHRshort/testbyte. Actual String constructor boundary plus real HasBit16 helper fixes tagshift, and sourceguard now checks member!=end BEFOREtagload (do not retain initial eagerend-tagread). Rawuniontemporary256 suppressesGS andwasreplacedwithrealString defaultedconstructor + actual40BString temp265; no rawuntypedlifetime model retained. Remaining prologue/epilogue homes, member/endregister roles, loopalignment and directflagselection. Full guarded069470 read: actual3formals JSONobject/outiterator/nameCString; R9neverread, so no inventedfourthformal forframe. 069470 handles runtime lookup; this function only integrates engineString copy/move/release. No third-party identity proved forwrapper, runtime itselfnotreimplemented.
