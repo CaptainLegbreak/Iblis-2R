@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "time": "2026-12-24 01:56:50Z",
+  "reason": "sketch only, stack places of three SpawnArgs; tools/match.py stops with an error on it (unwind offsets)"
+ }
+]
