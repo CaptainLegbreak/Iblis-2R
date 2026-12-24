@@ -9,5 +9,15 @@
   "distance": 1009,
   "last_problem": "sub_00000001403DDEF0: ours is 247 bytes, the original is 256",
   "best": true
+ },
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:07:54Z",
+  "released": "2026-12-24 03:11:48Z",
+  "reason": "three-call speed shape still merged to two; five more shapes tried, NOTES.md",
+  "compiles": 8,
+  "distance": 1009,
+  "last_problem": "sub_00000001403DDEF0: ours is 247 bytes, the original is 256"
  }
 ]
