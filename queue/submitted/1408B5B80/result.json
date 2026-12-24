@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408B5B80",
+ "target": "Each_1408B5B80::First",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::$$V::?$tuple::?$tuple, entt::W4entity::?$basic_view::unchecked, entt::W4entity::?$basic_sparse_set::page, entt::W4entity::?$basic_sparse_set::offset, entt::W4entity::?$basic_sparse_set::begin, entt::W4entity::?$basic_sparse_set::end, entt::W4entity::?$basic_sparse_set::contains, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::size, entt::W4entity::$$BY0A::V?$unique_ptr::?$vector::operator[], entt::W4entity::?$vector::size, entt::W4entity::?$vector::operator[], entt::W4entity::?$basic_view::begin, ??B?$basic_view@W4entity@entt@@U?$exclude_t@$$V@2@UFirst_1408B5B80@@USecond_1408B5B80@@@entt@@QEBA_NXZ, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::valid, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::sparse_set_iterator, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator++, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator==, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator!=, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator->, entt::W4entity::?$basic_sparse_set::sparse_set_iterator::operator*, entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$array::begin, entt::W4entity::PEBV?$basic_sparse_set::?$array::end, entt::W4entity::PEBV?$basic_sparse_set::?$array::cbegin, entt::W4entity::PEBV?$basic_sparse_set::?$array::cend, entt::W4entity::PEBV?$basic_sparse_set::?$array::operator[], entt::W4entity::?$basic_sparse_set::Vsparse_set_iterator::?$view_iterator::?$view_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::?$_Array_const_iterator, entt::W4entity::PEBV?$basic_sparse_set::?$_Array_const_iterator::_Unwrapped, <lambda_b28bafe1086053285477fc45d66d0943>::operator(), <lambda_b28bafe1086053285477fc45d66d0943>::<lambda_b28bafe1086053285477fc45d66d0943>, all_of, get, get, to_integral, entt::W4entity::$$BY0A::?$unique_ptr::operator[], ??B?$unique_ptr@$$BY0A@W4entity@entt@@U?$default_delete@$$BY0A@W4entity@entt@@@std@@@std@@QEBA_NXZ, ?9W4entity, _Adl_verify_range, _Get_unwrapped, ?8W4entity, ?BW4entity"
+ ],
+ "functions_verified": [
+  "0x00000001408B5B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b726bdf8134479cb0153197cf07401a9dba249d4a339a2b1ec6633c248d0dbc5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 09:01:39",
+ "contributor": "claude",
+ "chat": "2r-l31k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-8hpw",
+   "contributor": "claude",
+   "claimed": "2026-12-19 23:01:49",
+   "released": "2026-12-19 23:17:19",
+   "reason": "4 bytes short (391 vs 395): view begin() with inlined iterator ctor; return pointer in rdi vs rbx, pool loads order, zero arm wants three xorps regs and one shared result temp, last qword copied via rax not movsd; see NOTES",
+   "compiles": 13,
+   "distance": 1004,
+   "last_problem": "View_1408B5B80::begin: ours is 391 bytes, the original is 395",
+   "best": true
+  }
+ ]
+}
