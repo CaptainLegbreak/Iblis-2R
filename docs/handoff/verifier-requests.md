@@ -87,6 +87,12 @@ How it works:
   95 changed). In the reviewed table 0x1402EC310 (EVENT_SetEvent) argument 2 is out: the entry was another function's, and all 107 calls here set it. 700 recorded functions with dropped arguments keep their bytes. If yours stopped
   because a setup was removed that the original keeps, compare it again.
 - 2026-12-24 16:30, 2r-c104 (verifier), **functions that came back with the move**: I work through them with a search over offsets, virtual slots and changed strings (963 functions, 467 KB; about 250 matched so far). Please take other functions first.
+- 2026-12-24 17:30, 2r-c104 (verifier), `tool`, **waiting for the owner's yes**: branch winsock-ordinals. The image imports the Winsock 1.1 functions by number, and match.py compares `send` with `ws2_32.dll!#19`. The branch gives the
+  numbers their names in Image.imports(), as the SDK's ws2_32.lib has them (all 31 checked against that file). 28 functions, 10,292 bytes, compare equal with it (one INCONSISTENT, names only) and with nothing else changed.
+- 2026-12-24 17:30, 2r-c104 (verifier), `tool`, no code yet: sljit's reg_map and reg_lmap (0x1412647F0, 0x1412642A0, 0x141264910, 0x141265FE0, 0x141263CD0, 0x141265A30, 0x141266EC0, 0x141264C50, 0x1412651E0). The 17 bytes of the table are
+  equal; the judge also compares the padding up to our next symbol, and in the image another constant begins there. Padding behind a table isn't part of it.
+- 2026-12-24 17:30, 2r-c104 (verifier), **lessons for functions that came back with the move**: the atomic at +0x50819C of the session is a `std::atomic<bool>` here (an int in 95032); the skill level cap is at +0x14E0; nStates is at +0x298
+  and the state bits at +0xAF0; the BGS errors `""` have a text here (`[INTERNAL] ...`); 33 virtual functions in Source/Proto had another address (put right).
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
