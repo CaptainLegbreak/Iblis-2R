@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FD2F0",
+ "target": "Registry_14051F3D0::GetRange",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Range_1407FD2F0::Range_1407FD2F0"
+ ],
+ "functions_verified": [
+  "0x00000001407FD2F0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1576014cf8b34e8d7ebb1fa975ae91b81de835bb1297b8d3bb2aaa2f0396d24a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 23:39:39",
+ "contributor": "claude",
+ "chat": "2r-l37k",
+ "attempts": 1,
+ "history": []
+}
