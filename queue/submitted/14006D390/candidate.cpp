@@ -13,9 +13,9 @@ struct Record_1401B7560
 };
 struct D2DataTablesStrc
 {
-    char unk0x00[0x11E8];
-    Record_1401B7560* pRecords_11E8;        // 0x11E8
-    unsigned long long nRecords_11F0;       // 0x11F0
+    char unk0x00[0x11B0];
+    Record_1401B7560* pRecords_11E8;        // 0x11B0
+    unsigned long long nRecords_11F0;       // 0x11B8
 };
 struct D2DataTablesSlotStrc
 {
@@ -57,7 +57,7 @@ struct D2UnitStrc
     int dwUnitType;                         // 0x00
     int dwClassId;                          // 0x04
     int dwUnitId;                           // 0x08
-    char unk0x0C[0x100 - 0x0C];
+    char unk0x0C[0x100 - 0xC];
     D2SkillListStrc* pSkills;               // 0x100
     char unk0x108[0x1BD - 0x108];
     unsigned char nVersion;                 // 0x1BD
@@ -66,7 +66,17 @@ extern char g_0000000141DCF25F;   // 0x0000000141DCF25F
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern unsigned char g_0000000141C78ABF;   // 0x0000000141C78ABF
 D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
-int sub_00000001400F5790(int nUnitId);   // 0x00000001400F5790
+struct OwnerRecord_1400F5790
+{
+    char unk0x00[0x0C];
+    int nOwnerId;                           // 0x0C
+};
+OwnerRecord_1400F5790* sub_00000001400F5790(int nUnitId);   // 0x00000001400F5790
+inline int CLIENT_GetOwnerId(int nUnitId)
+{
+    OwnerRecord_1400F5790* pRecord = sub_00000001400F5790(nUnitId);
+    return pRecord ? pRecord->nOwnerId : -1;
+}
 int sub_0000000140125140(int nSlot);   // 0x0000000140125140
 
 void sub_00000001400BD860();   // 0x00000001400BD860
@@ -188,7 +198,7 @@ int sub_000000014006D390(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nSkillId)
         {
             bEnabled |= IsControllerPetSkill(nSkillId);
         }
-        if (bEnabled && sub_00000001400F5790(pTarget->dwUnitId) == pUnit->dwUnitId)
+        if (bEnabled && CLIENT_GetOwnerId(pTarget->dwUnitId) == pUnit->dwUnitId)
             return 1;
     }
     return 0;

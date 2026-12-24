@@ -10,7 +10,6 @@ struct sub_0000000140C6D100_Link
     unsigned int dwUnitId;
     unsigned int dwOwnerId;
     char _unk0x10[0x10];
-    int nState;
     char _unk0x24[0xC];
     sub_0000000140C6D100_Link* pNext;
 };
@@ -25,7 +24,16 @@ struct Packet_1400DE770
 extern int g_PlayerIndex;   // 0x0000000141DD2314
 extern sub_0000000140C6D100_Link* g_0000000141DEAAD0;   // 0x0000000141DEAAD0
 Unit* sub_000000014006B290(int nId);   // 0x000000014006B290
-void sub_0000000140067700(unsigned int dwUnitId, unsigned char nUnitType);   // 0x0000000140067700
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 
 // The id of the unit linked (type-7 link) to the given owner, or -1.
 inline unsigned int GetLinkedUnitId_1400DE770(Unit* pOwner)
@@ -55,5 +63,5 @@ void sub_00000001400DE770(Packet_1400DE770* pPacket)
             return;
         }
     }
-    sub_0000000140067700(dwUnitId, pPacket->nUnitType);
+    CLIENT_RemoveUnit(dwUnitId, pPacket->nUnitType);
 }
