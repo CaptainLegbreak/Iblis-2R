@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:19:59Z",
+  "reason": "panel setup with a thread-safe static (guard 0x141F8A110, initialiser 0x1401619A0 open) and two more open callees (0x14021C250, 0x14066E600) among a run of FindChild-and-hide calls."
+ }
+]

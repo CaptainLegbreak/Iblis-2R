@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:19:59Z",
+  "reason": "four open callees, so their prototypes would have to be guessed."
+ }
+]
