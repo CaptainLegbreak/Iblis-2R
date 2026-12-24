@@ -5389,6 +5389,17 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **-1 kept in a register** (`mov r12d,0FFFFFFFFh`, compared later): an `unsigned int` local set to `0xFFFFFFFF` or the value in an if/else, not a getter's result (0x140076D10).
 - **A type or flag tested twice that ours tests once**: `__forceinline` getter with an early return (`if (!u) return 6; return u->type;`), or a helper that returns 0 or 1 (0x1400772D0, 0x140076FB0).
 - **Pointer parameters under /GS**: pass them by value in a one-member class with a converting constructor (0x1401B0AC0).
+- **EnTT `each`, the shapes seen so far** (15 more matched, nearly all at the first try). Pools lie last component first, then the
+  excluded pools, then the smallest set: `[rcx+18h]` smallest with two pools, `[rcx+20h]` with three. A pool whose value is never read
+  is an empty struct (0x140595100); a pool that must *not* hold the entity is `exclude_t<...>` (0x1405964F0).
+  - The visitor's address in rcx: a member `operator()` of the visitor. 16 bytes and more are copied to one stack slot; if all loops
+    share that slot, the callee is `__declspec(noalias)` (0x140536310).
+  - rdx spilled at the start (`mov [rsp+10h],rdx`) and never read, the callee called as a plain function: the original is the caller
+    of `each` with the library's loop inside. Write `void f(const View* pView, Visit tVisit) { pView->each(tVisit); }` and define
+    `each` and `traverse` as `__forceinline` macros around the include of `entity/view.hpp` (0x14060AC00, 0x1408B25C0, 0x14060A8C0).
+  - A tuple of pointers built on the stack, `mov al,1 / xor al,al / test al,al` after the look-ups: `std::apply` out of line,
+    `noalias` as well (0x140596930, 0x140962040).
+  - rcx = an unread stack buffer, then edx = entity: the callee returns a struct that nobody reads (0x1408B23C0).
 
 ## JSON component loaders and /GS slots (2r-cx7a, 2026-12-23, night)
 
