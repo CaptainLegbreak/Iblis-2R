@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "time": "2026-12-24 02:42:16Z",
+  "reason": "D2R's stat-bitstream switch differs from 1.14d (new cases and version limits); needs a careful jump-table rewrite"
+ }
+]
