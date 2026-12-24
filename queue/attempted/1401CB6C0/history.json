@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:04:19Z",
+  "released": "2026-12-24 03:17:23Z",
+  "reason": "two instructions of 172 out of place: mov esi,edx one place early at +0x1D, the rsi restore early at +0x264; all else equal, see NOTES",
+  "compiles": 5,
+  "distance": 13,
+  "last_problem": "data $LN2: 13 byte(s) differ, first at +0xde: ours 48 8b 74 24 40 89 ab 14 / original 89 ab 14 0b 00 00 48 8b",
+  "best": true
+ }
+]
