@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "time": "2026-12-24 09:04:20Z",
+  "reason": "large constructor of many inline members (texts, arrays, SRW lock); needs a lane that knows the 0x140B5 stream types"
+ }
+]
