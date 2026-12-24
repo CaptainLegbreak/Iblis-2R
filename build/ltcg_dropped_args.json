@@ -4849,6 +4849,24 @@
    "sites": 11,
    "manual": true,
    "evidence": "libcurl's global_init(long flags, bool memoryfuncs). The body never reads ecx and none of the 11 calls sets it. libcurl's own curl_easy_init passes CURL_GLOBAL_DEFAULT (3). Passed by the verifier (2r-c104, Dec 24 00:55)."
+  },
+  "0x000000014132B5D0": {
+   "name": "",
+   "dropped": [
+    1
+   ],
+   "sites": 6,
+   "manual": true,
+   "evidence": "The body never reads rdx. The calls 0x141354F7A, 0x141355120, 0x1413552CD, 0x1413A19C9, 0x1413AF9CE and 0x1413AB794 set r8 and rcx only. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l25r, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:15)."
+  },
+  "0x0000000140BD3DB0": {
+   "name": "",
+   "dropped": [
+    3
+   ],
+   "sites": 4,
+   "manual": true,
+   "evidence": "The body writes r9 before it reads it. The calls 0x140BD4089, 0x140BD40CA, 0x140BD4233 and 0x140BD4274 leave r9. No jumps, address uses or pointers to it. Not recorded yet: its definition has to declare the argument. Found by 2r-l23w, checked by 2r-l26c and passed by the verifier (2r-c104, docs/handoff/verifier-requests.md, Dec 23 20:15)."
   }
  }
 }
