@@ -4950,6 +4950,30 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
 - **Two statements for the first item type and the rest**: leaving a list walk with `break` on the wrong unit type, before the next pointer is read, removes the second type test (0x14031DD40).
 - **0x14036AF70 has eight parameters**; the last two and the first are dropped. Declare all eight when the caller's frame is 0x10 larger than six give (0x14036BC40, 0x140440E00, both open).
 
+## A null test the code has already answered: one `return a && b` expression
+
+(2r-8osc, 2026-12-23: 0x140273F30, 0x140274D40, 0x140274C10.) A predicate that tests the item's flag and then asks for its record had
+`test rcx, rcx; jne; mov edx, -1; xor cl, cl; jmp` after the flag test, though the item is known to be there; every version with early
+returns (`if (Flag(p)) return 0; ... return 1;`) lost that test, whatever the helper looked like. Written as one expression it stays:
+
+```cpp
+return sub_14026E6D0(pItem) != 4
+    && !ITEMS_CheckItemFlag(pItem, 0x1000)                              // int, with the null test inside
+    && (!ITEMS_GetRecord(pItem)->nFlag13A || IsGold(pItem))
+    && ...;
+```
+
+- The compiler carries "not null" out of an `if ... return`, but not out of a term of `&&`. So a repeated null test, or a repeated
+  assert (0x140274C10), right after a flag test says "one expression" (or an inline helper that is one).
+- The asserts and record lookups between the terms sit in inline helpers, one per term. When a helper is called more than twice cl may
+  leave it out of line: `__forceinline`.
+- `!p ? 0xFFFFFFFF : p->dwClassId` puts the null block first; `p ? p->dwClassId : 0xFFFFFFFF` puts it last.
+
+## Released sources that are equal now: rejudge.py --all
+
+(2r-8osc, 2026-12-23.) `rejudge.py` without `--all` compares only the waiting functions. Run with `--all --part 0/2` and `1/2` it found
+sources that had become equal through later judge changes and dropped-argument entries. Run it after each batch of new entries.
+
 ## Two flag tests that load the item data twice, and -1 as an unsigned constant (2r-8osc, 2026-12-23)
 
 - **`mov rax,[item+10h]; test rax,rax; je; mov eax,[rax+18h]; and eax,100h; jne; mov rax,[item+10h]; mov ecx,[rax+18h]; and ecx,4000h`** (the second load
