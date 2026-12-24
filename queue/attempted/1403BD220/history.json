@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l36k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:12:23Z",
+  "released": "2026-12-24 08:14:21Z",
+  "reason": "flow in; register roles far off; see NOTES.md",
+  "compiles": 6,
+  "distance": 1008,
+  "last_problem": "sub_00000001403BD220: ours is 971 bytes, the original is 963",
+  "best": true
+ }
+]
