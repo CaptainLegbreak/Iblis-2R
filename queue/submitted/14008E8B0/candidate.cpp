@@ -24,6 +24,7 @@ public:
     virtual void free(void* p);
 };
 extern char g_0000000141A87F18[];   // 0x0000000141A87F18
+// iblis: differs the same object under the type this unit uses
 
 // An empty button callback: no target, and its storage is freed through the UI heap if one was allocated.
 struct Callback_14008E8B0
