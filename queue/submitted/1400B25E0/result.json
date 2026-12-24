@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001400B25E0",
+ "target": "PARTICLE_ResetGfxMotion",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): CUNIT_GetGfxData, GFX_GetGfxMotion, GFX_SetGfxMotionFlag"
+ ],
+ "functions_verified": [
+  "0x00000001400B25E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x9b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f0c4a38d435aa7815e987b1fef01d61d909fa29fbf5aa5d950b966183637273b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:44:56",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 PARTICLE_ResetGfxMotion: ours is 185 bytes, the original is 178 with 2 LTCG dropped-argument setup(s) removed: PARTICLE_ResetGfxMotion: ours is 171 bytes, the o",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 PARTICLE_ResetGfxMotion: ours is 185 bytes, the original is 178 with 2 LTCG dropped-argument setup(s) removed: PARTICLE_ResetGfxMotion: ours is 171 bytes, the o"
+  }
+ ]
+}

@@ -18,8 +18,8 @@ struct AiControl_1403690A0
 };
 struct D2MonsterDataStrc
 {
-    char p00[0x38];
-    AiControl_1403690A0* pAiControl;        // 0x38
+    char p00[0x30];
+    AiControl_1403690A0* pAiControl;        // 0x30
 };
 struct UnitEvent
 {
@@ -49,8 +49,8 @@ struct D2StatListStrc
 {
     char p00[0x1C];
     int nFlags;                             // 0x1C
-    char p20[0xB10];
-    unsigned int aStates[8];                // 0xB30
+    char p20[0xAD0];
+    unsigned int aStates[8];                // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -76,8 +76,8 @@ struct D2UnitStrc
 };
 struct D2DataTables
 {
-    char p00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char p00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {

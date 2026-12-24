@@ -71,7 +71,7 @@ struct D2DrlgRoomStrc
     char _unk0x00[0x30];
     D2SeedStrc pSeed;                       // +0x30
     char _unk0x38[0x40 - 0x38];
-    D2DrlgPresetRoomStrc* pMaze;            // +0x40
+    D2DrlgPresetRoomStrc* pOutdoor;            // +0x40
     char _unk0x48[0x50 - 0x48];
     unsigned int dwFlags;                   // +0x50
     char _unk0x54[0x90 - 0x54];
@@ -80,8 +80,8 @@ struct D2DrlgRoomStrc
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0xF98];
-    int nMonStatsTxtRecordCount;            // +0xF98
+    char _unk0x00[0xF60];
+    int nMonStatsTxtRecordCount;            // +0xF60
 };
 
 struct D2DataTablesSlotStrc
@@ -139,7 +139,7 @@ inline void DRLGPRESET_AddNaviPresetUnit(uint8_t nVersion, D2DrlgMapStrc* pDrlgM
 // 0x00000001402A18F0
 void DRLGPRESET_SpawnHardcodedPresetUnits(uint8_t nVersion, D2DrlgRoomStrc* pDrlgRoom)
 {
-    D2DrlgMapStrc* pDrlgMap = pDrlgRoom->pMaze->pMap;
+    D2DrlgMapStrc* pDrlgMap = pDrlgRoom->pOutdoor->pMap;
     if (!pDrlgMap->ptFile)
     {
         sub_00000001402A0AF0(nVersion, &pDrlgMap->ptFile, pDrlgMap->pLvlPrestTxtRecord->szFile[pDrlgMap->nPickedFile]);
