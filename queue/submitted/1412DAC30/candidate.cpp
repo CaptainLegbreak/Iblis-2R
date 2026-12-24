@@ -89,8 +89,8 @@ struct Loader_1412DAC30
     ILock_1412D4F40* pLock;                 // 0x08
     char pad10[0x10];
     ISink_1412DAC30 tSink;                  // 0x20
-    char pad28[0x28];
-    bool bLoading;                          // 0x50
+    char pad28[0x30];
+    bool bLoading;                          // 0x58
 
     void sub_00000001412DAC30(void* pRequest, const char* szPath);
     void sub_00000001412DB0E0(String_1400357E0* pPath, Optional_1412DAC30* pOptions, bool bFlag, Function_1412DAC30* pDone);   // 0x00000001412DB0E0
@@ -102,12 +102,12 @@ void Loader_1412DAC30::sub_00000001412DAC30(void* pRequest, const char* szPath)
     Guard_1412D4F40 tGuard(pLock);
     if (bLoading)
     {
-        tSink.OnError(pRequest, 0x50000000Eull, "");
+        tSink.OnError(pRequest, 0x50000000Eull, "[INTERNAL] Pending request");
         return;
     }
     if (!szPath)
     {
-        tSink.OnError(pRequest, 0x500000007ull, "");
+        tSink.OnError(pRequest, 0x500000007ull, "[INTERNAL] Invalid agent uid");
         return;
     }
     Optional_1412DAC30 tOptions;

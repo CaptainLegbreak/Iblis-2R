@@ -68,8 +68,8 @@ struct Config_1412ACE80
 {
     char pad0x000[0x08];
     void* pSettings;                    // 0x08
-    char pad0x010[0x118 - 0x10];
-    bool bEnabled;                      // 0x118
+    char pad0x010[0x120 - 0x10];
+    bool bEnabled;                      // 0x120
 };
 
 struct Device_1412ACE80
@@ -89,9 +89,9 @@ struct Session_1412ACE80
     Device_1412ACE80* pDevice;          // 0x18
     Config_1412ACE80* pConfig;          // 0x20
     ErrorSink_1412ACE80 tErrors;        // 0x28
-    char pad0x30[0x58 - 0x30];
-    bool bStarted;                      // 0x58
-    void* pTarget;                      // 0x60
+    char pad0x30[0x60 - 0x30];
+    bool bStarted;                      // 0x60
+    void* pTarget;                      // 0x68
 
     bool sub_00000001412ACE80();
 };
@@ -106,12 +106,12 @@ bool Session_1412ACE80::sub_00000001412ACE80()
         return true;
     if (!pDevice->IsReady())
     {
-        tErrors.Report(0x50000000Aull, "");
+        tErrors.Report(0x50000000Aull, "[INTERNAL] UPNP not supported");
         return false;
     }
     if (!pConfig->bEnabled)
     {
-        tErrors.Report(0x500000012ull, "");
+        tErrors.Report(0x500000012ull, "[INTERNAL] Local protocol not started");
         return false;
     }
     pDevice->Start(pTarget, pConfig->pSettings, Function_1412ACE80(this));

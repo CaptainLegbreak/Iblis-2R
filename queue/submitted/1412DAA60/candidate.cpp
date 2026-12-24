@@ -121,8 +121,8 @@ struct Session
 {
     char a00[0x20];
     IListener tListener;                    // 0x20
-    char a28[0x50 - 0x28];
-    bool bWaiting;                          // 0x50
+    char a28[0x58 - 0x28];
+    bool bWaiting;                          // 0x58
 };
 struct OnLocales
 {
@@ -132,23 +132,23 @@ struct OnLocales
     void Invoke(unsigned long long nError, const JsonValue_1412DD920& tAnswer) const;
 };
 
-// The answer to a question for the installed locales: hands their names on, or an error.
-// 0x00000001412DA590
+// The answer to a question for the locales to display: hands their names on, or an error.
+// 0x00000001412DAA60
 void OnLocales::Invoke(unsigned long long nError, const JsonValue_1412DD920& tAnswer) const
 {
     pSession->bWaiting = false;
     if (nError)
     {
-        pSession->tListener.OnError(nId, nError, "");
+        pSession->tListener.OnError(nId, nError, "[INTERNAL] Failed agent request");
         return;
     }
     // Non-original: a block that is left by return, so that the call above can end the function.
     for (;;)
     {
-        const JsonValue_1412DD920 tLocales = tAnswer["installed_locales"];
+        const JsonValue_1412DD920 tLocales = tAnswer["display_locales"];
         if (!tLocales.isArray())
         {
-            pSession->tListener.OnError(nId, 0xA00000009ull, "");
+            pSession->tListener.OnError(nId, 0xA00000009ull, "[INTERNAL] Invalid JSON format");
             return;
         }
         Texts tNames;
@@ -156,13 +156,13 @@ void OnLocales::Invoke(unsigned long long nError, const JsonValue_1412DD920& tAn
         {
             if (!(*it).isString())
             {
-                pSession->tListener.OnError(nId, 0xA00000009ull, "");
+                pSession->tListener.OnError(nId, 0xA00000009ull, "[INTERNAL] Invalid JSON format");
                 return;
             }
             const char* const szName = (*it).asCString();
             sub_00000001402811F0((Array_1402811F0*)&tNames, (void* const&)szName);
         }
-        pSession->tListener.OnInstalledLocales(nId, tNames.pData, (int)tNames.nCount);
+        pSession->tListener.OnDisplayLocales(nId, tNames.pData, (int)tNames.nCount);
         return;
     }
 }

@@ -82,8 +82,8 @@ struct Loader_1412DA760
     ILock_1412DA760* pLock;                 // 0x08
     char _unk0x10[0x20 - 0x10];
     ErrorSink_1412DA760 tErrors;            // 0x20
-    char _unk0x28[0x50 - 0x28];
-    bool bBusy;                             // 0x50
+    char _unk0x28[0x58 - 0x28];
+    bool bBusy;                             // 0x58
 
     void sub_00000001412DB0E0(String_1400357E0* pPath, Options_1412DA760* pOptions, bool bFlag, Callback_1412DA760* pCallback);   // 0x00000001412DB0E0
     void sub_00000001412DA760(void* pRequest, const char* pName);
@@ -96,11 +96,11 @@ void Loader_1412DA760::sub_00000001412DA760(void* pRequest, const char* pName)
     Guard_1412DA760 tGuard(pLock);
     if (bBusy)
     {
-        tErrors.Report(pRequest, 0x50000000Eull, "");
+        tErrors.Report(pRequest, 0x50000000Eull, "[INTERNAL] Pending request");
     }
     else if (!pName)
     {
-        tErrors.Report(pRequest, 0x500000007ull, "");
+        tErrors.Report(pRequest, 0x500000007ull, "[INTERNAL] Invalid agent uid");
     }
     else
     {
