@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 07:55:33Z",
+  "reason": "a device's teardown of a list of objects (four COM pointers each, a list of children with their own buffers freed through the allocator, vtables reset to g_0000000141763710) and then six COM pointers of its own"
+ }
+]

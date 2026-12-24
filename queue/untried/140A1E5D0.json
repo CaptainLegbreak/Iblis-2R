@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 07:55:33Z",
+  "reason": "pm_dx11 device probe: adapter desc through slot 0x50 (0x138-byte desc, memory above 0x20000000 picks tier 3), LoadLibraryW d3d11, GetProcAddress D3D11CreateDevice and the call, with three COM pointers released on each early exit"
+ }
+]
