@@ -20,5 +20,16 @@
   "distance": 1015,
   "last_problem": "sub_00000001403AB370: ours is 341 bytes, the original is 356",
   "best": true
+ },
+ {
+  "chat": "2r-l26c",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:17:58Z",
+  "released": "2026-12-24 02:26:20Z",
+  "reason": "loop body and roll solved; preset index register, loop counter and a cmov left",
+  "compiles": 2,
+  "distance": 1013,
+  "last_problem": "sub_00000001403AB370: ours is 343 bytes, the original is 356",
+  "best": true
  }
 ]

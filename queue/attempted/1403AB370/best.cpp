@@ -53,19 +53,49 @@ struct ComponentPresets_1403AB370
     ComponentSet_1403AB370 aSets[1];        // 0x04
 };
 
+union D2SeedValue
+{
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
+
 __forceinline unsigned int SEED_RollRandomNumber_1403AB370(Seed_1403AB370* pSeed)
 {
-    const unsigned long long nNext = (unsigned long long)pSeed->nLow * 0x6AC690C5u + pSeed->nHigh;
-    pSeed->nHigh = (unsigned int)(nNext >> 32);
-    pSeed->nLow = (unsigned int)nNext;
-    return (unsigned int)nNext;
+    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLow + pSeed->nHigh;
+    pSeed->nHigh = (unsigned int)(nSeed >> 32);
+    pSeed->nLow = (unsigned int)nSeed;
+    return pSeed->nLow;
 }
 
-__forceinline unsigned int SEED_RollLimitedRandomNumber_1403AB370(Seed_1403AB370* pSeed, unsigned int nMax)
+__forceinline unsigned int SEED_RollLimitedRandomNumber_1403AB370(Seed_1403AB370* pSeed, int nMax)
 {
+    if (nMax <= 0)
+        return 0;
     if ((nMax - 1) & nMax)
-        return SEED_RollRandomNumber_1403AB370(pSeed) % nMax;
+        return SEED_RollRandomNumber_1403AB370(pSeed) % (unsigned int)nMax;
     return SEED_RollRandomNumber_1403AB370(pSeed) & (nMax - 1);
+}
+
+__forceinline unsigned int UNITS_Roll(Seed_1403AB370* pSeed)
+{
+    D2SeedValue tSeed;
+    tSeed.lSeed = 0x6AC690C5ull * pSeed->nLow + pSeed->nHigh;
+    pSeed->nHigh = tSeed.nHighSeed;
+    pSeed->nLow = tSeed.nLowSeed;
+    return pSeed->nLow;
+}
+
+__forceinline unsigned int UNITS_RollLimited(Seed_1403AB370* pSeed, int nMax)
+{
+    if (nMax <= 0)
+        return 0;
+    if ((nMax - 1) & nMax)
+        return UNITS_Roll(pSeed) % (unsigned int)nMax;
+    return UNITS_Roll(pSeed) & (nMax - 1);
 }
 
 __forceinline uint8_t* MONSTER_GetComponents_1403AB370(Unit_1403AB370* pUnit)
@@ -91,20 +121,17 @@ void sub_00000001403AB370(ComponentPresets_1403AB370* pPresets, Unit_1403AB370* 
 
     if (pPresets && pPresets->nCount)
     {
-        const int nSet = (int)SEED_RollLimitedRandomNumber_1403AB370(&pUnit->tSeed, pPresets->nCount);
+        const ComponentSet_1403AB370* pSet = &pPresets->aSets[(int)UNITS_RollLimited(&pUnit->tSeed, pPresets->nCount)];
         uint8_t* pComponents = MONSTER_GetComponents_1403AB370(pUnit);
         if (pComponents)
-            *(ComponentSet_1403AB370*)pComponents = pPresets->aSets[nSet];
+            *(ComponentSet_1403AB370*)pComponents = *pSet;
         return;
     }
 
     uint8_t* pComponents = MONSTER_GetComponents_1403AB370(pUnit);
     for (uint8_t i = 0; i < 16; ++i)
     {
-        unsigned int nVariant = 0;
         MonStats2_1403AB370* pMonStats2 = MONSTER_GetMonStats2_1403AB370(pUnit);
-        if (pMonStats2 && pMonStats2->nComponents[i])
-            nVariant = SEED_RollLimitedRandomNumber_1403AB370(&pUnit->tSeed, pMonStats2->nComponents[i]);
-        pComponents[i] = (uint8_t)nVariant;
+        pComponents[i] = pMonStats2 ? SEED_RollLimitedRandomNumber_1403AB370(&pUnit->tSeed, pMonStats2->nComponents[i]) : 0;
     }
 }
