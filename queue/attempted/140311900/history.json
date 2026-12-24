@@ -9,5 +9,15 @@
   "distance": 1004,
   "last_problem": "sub_0000000140311900: ours is 370 bytes, the original is 382",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:35:19Z",
+  "released": "2026-12-24 03:37:19Z",
+  "reason": "lead: the original reads the 5th parameter (version) from memory at every use and stores the item GUID in the 3rd parameter's home slot, with mov rbp,rsp: the version looks address-taken (a const& helper), but that alone did not bring the frame pointer; ours also gets a /GS cookie the original lacks, even with ItemPlace's shorts merged into one int; paramhold.py gave 57 lines (from 67), not kept",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "sub_0000000140311900: ours is 358 bytes, the original is 382"
  }
 ]

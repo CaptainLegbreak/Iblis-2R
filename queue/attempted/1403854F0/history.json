@@ -9,5 +9,15 @@
   "distance": 1007,
   "last_problem": "sub_00000001403854F0: ours is 374 bytes, the original is 367",
   "best": true
+ },
+ {
+  "chat": "2r-l33k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:35:19Z",
+  "released": "2026-12-24 03:37:19Z",
+  "reason": "not changed: the only known fix passes 0x140336310's 4th argument as a class, but 14 verified callers declare it unsigned int, so that would be inconsistent",
+  "compiles": 1,
+  "distance": 1007,
+  "last_problem": "sub_00000001403854F0: ours is 374 bytes, the original is 367"
  }
 ]
