@@ -1,4 +1,0 @@
-
-## 2r-lanes0406-esk (esk), 2026-12-19 17:54:12
-
-Complete primary Client/UNIT/Missile.cpp879 with full actual152B descriptor/current initializer6, current formula five inputs, matched row getters and source-known opaque CreateSpiralMissiles two inputs (completeSkills.cpp1989 role). Three source bodies546/596/546 vs563: nested source getter local, literal Codex Common/UNITS/Missile.cpp163/187 combined condition, nested direct field without snapshot. Nested versions recover ALL instruction structure outside initial null record branch and repeated data-null loads between descriptor skill/level/count. Native retains two additional data pointer/null tests while C2 CSE collapses them; literal combined source overexpands guard CFG596. No fake alias/barrier/volatile to force reloads. AllCountCalc/null checks retained; boundedstop. Complete546B source retained, not EQUAL.

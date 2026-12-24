@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140914310",
+ "target": "Texts_140914310::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, Text_140914310::Text_140914310, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::compare_exchange_strong, TryAddRef, Shared_140914310::Shared_140914310, Pair_140914310::Pair_140914310, Node_140914310::Node_140914310, Iterator::Iterator, Inserted::Inserted, CompareText, FindLink, Texts_140914310::BucketOf, operator_new_16, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000140914310"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "50c5357b174c88b8eb4b1f41e0c558a55d4c7d460b9fbbabbdba7572919d7723",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:24:09",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-c9q2",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:20:04Z",
+   "released": "2026-12-22 18:31:20Z",
+   "reason": "2r-c9q2: first draft, logic complete (unordered_map<String, Handle>::insert(const value&): inline size-checked memcmp find keeping the link pointer, append node {next, String copy via 0x1404D4AF0, handle copy that increfs only a live count}, rehash via 0x140086120 and bucket recompute). Register allocation is far off: the original homes rdx/r8 (result, value) at entry, keeps the hash in r9's home (rsp+0x88), the key data/size in rbp/rdi over the loop and the link in r12. Source is the best.cpp for the next try.",
+   "compiles": 2,
+   "distance": 1013,
+   "last_problem": "sub_0000000140914310: ours is 414 bytes, the original is 427",
+   "best": true
+  }
+ ]
+}

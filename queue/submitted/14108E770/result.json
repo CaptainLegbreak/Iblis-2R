@@ -1,0 +1,43 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014108E770",
+ "target": "Table_14108E770::sub_000000014108E770",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ROTL64, getblock64, fmix64, Entry_14108E770::operator=, Data_14108E770, Len_14108E770, Table_14108E770::Insert"
+ ],
+ "functions_verified": [
+  "0x00000001407E73C0",
+  "0x000000014108E770"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cc74c12be201dcf6f47bbd2a981c5da7db65a32b8b45c17e6137bc16286552f7",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:24:21",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 4,
+ "history": [
+  {
+   "chat": "2r-7a4c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:50:23Z",
+   "released": "2026-12-22 09:58:11Z",
+   "reason": "LTCG mod/ref: original keeps the entry key in rbp across the hash call (reloads only after the loop); plus a double read of the key info word. See NOTES.md",
+   "compiles": 5,
+   "distance": 1009,
+   "last_problem": "sub_000000014108E770: ours is 211 bytes, the original is 221",
+   "best": true
+  }
+ ]
+}

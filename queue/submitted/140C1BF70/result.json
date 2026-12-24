@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C1BF70",
+ "target": "sub_0000000140C1BF70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LiteString_140C1BF70::LiteString_140C1BF70, LiteString_140C1BF70::~LiteString_140C1BF70, Message_140C1BF70::Message_140C1BF70, Message_140C1BF70::~Message_140C1BF70, ReplyRef_140C1BF70::Get"
+ ],
+ "functions_verified": [
+  "0x0000000140C1BF70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d267b6f009ce7fbcaaebd9f3abf31a225993abccf531c65297f43b2d8bf5b3f1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:24:00",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cl07",
+   "contributor": "claude",
+   "claimed": "2026-12-22 09:23:17Z",
+   "released": "2026-12-22 09:35:59Z",
+   "reason": "4 bytes off: the order of two stack stores (vtable vs null result); see NOTES",
+   "compiles": 16,
+   "distance": 4,
+   "last_problem": "sub_0000000140C1BF70: 4 byte(s) differ, first at +0x48: ours 4c 24 20 48 89 4c 24 38 / original 7c 24 28 48 89 4c 24 38",
+   "best": true
+  }
+ ]
+}

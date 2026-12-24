@@ -1,0 +1,44 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B1C070",
+ "target": "sub_0000000140B1C070",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): IsEnd_140B1C070, Head_140B1C070, Find_140B1C070"
+ ],
+ "functions_verified": [
+  "0x0000000140B1C070"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "folded _tls_index to 0 at +0x9d"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6fdad74e029bd0e7e4d1bdacd219ed327334848a79eefc5557cee020bf2bfa84",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:24:15",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-gd5r",
+   "contributor": "claude",
+   "claimed": "2026-12-17 06:23:32",
+   "released": "2026-12-17 06:38:12",
+   "reason": "193 vs 198 (PGO layout): list head ternary keeps the link in rbx and cmovs zero in, retail zeroes rbx and cmoves the link from rax; loop body otherwise matches",
+   "compiles": 24,
+   "distance": 1005,
+   "last_problem": "with the PGO layout (folded _tls_index to 0 at +0x9a): sub_0000000140B1C070: ours is 193 bytes, the original is 198",
+   "best": true
+  }
+ ]
+}
