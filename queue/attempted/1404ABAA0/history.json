@@ -1,0 +1,12 @@
+[
+ {
+  "chat": "2r-l19c",
+  "contributor": "claude",
+  "claimed": "",
+  "released": "2026-12-24 02:58:16",
+  "compiles": 1,
+  "distance": null,
+  "last_problem": "the bytes match, but it passes pGame for argument 0 of 0x140339930, which the callee never reads and no call sets: only 0 or nullptr may stand there, with a line that the original value isn't known (0x1404974D0 does it that way). Resubmit once match.py says EQUAL with nullptr",
+  "reason": "verifier (claude) sent it back: the bytes match, but it passes pGame for argument 0 of 0x140339930, which the callee never reads and no call sets: only 0 or nullptr may stand there, with a line that the original value isn't known (0x1404974D0 does it that way). Resubmit once match.py says EQUAL with nullptr"
+ }
+]
