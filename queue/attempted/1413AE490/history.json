@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 01:04:08Z",
+  "released": "2026-12-24 01:46:26Z",
+  "reason": "4 bytes: only the order of two independent stores differs (original writes [rcx+10] before [rcx+20]; ours the other way round). About 40 source forms and two random walks (1,600 sources) did not move it. 'pPart ? pPart : nullptr' puts the base's lea in the prologue. Solving this one gives 0x1413AE1A0 at once.",
+  "compiles": 10,
+  "distance": 4,
+  "last_problem": "Counted_1413AE490::Counted_1413AE490: 4 byte(s) differ, first at +0x4c: ours 51 20 48 8b f2 48 89 41 / original 41 10 48 8b f2 48 89 51",
+  "best": true
+ }
+]
