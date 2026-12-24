@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141092340",
+ "target": "Owner_141092340::sub_0000000141092340",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, ??_GIAllocator@@UEAAPEAXI@Z, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, ??_GDefaultAllocator@@UEAAPEAXI@Z, GetAllocator, google::protobuf::UnknownFieldSet::UnknownFieldSet, Array_1406B4820::Array_1406B4820, Array_1406B4820::~Array_1406B4820, FriendMessage_141092340::FriendMessage_141092340, FriendMessage_141092340::~FriendMessage_141092340, FriendMessage_141092340::SharedCtor, Lambda_141092340::Lambda_141092340, Lambda_141092340::~Lambda_141092340, Lambda_141092340::Lambda_141092340, FunctionImplBase::FunctionImplBase, FunctionImpl_141092340::FunctionImpl_141092340, Callback::Callback, Callback::~Callback, Array_134D420::PushBack, Owner_141092340::Post"
+ ],
+ "functions_verified": [
+  "0x0000000141092340"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8340d9a74b041c41558aab824305d52189963ec1b0c4802fba2cc68eae04af5c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:57:02",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Owner_141092340::sub_0000000141092340: ours is 427 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, opera",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_141092340::sub_0000000141092340: ours is 427 bytes, the original is 363 bodies not compared (no marker and not used by the target): operator delete, opera"
+  }
+ ]
+}

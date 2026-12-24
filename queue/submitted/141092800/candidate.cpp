@@ -28,7 +28,7 @@ void sub_000000014005EF70(Tagged14005F1C0*);   // 0x000000014005EF70
 struct Storage_14006E5A0 { unsigned long long aWords[5]; };
 Storage_14006E5A0* sub_000000014006E5A0(Storage_14006E5A0*, Storage_14006E5A0*);   // 0x000000014006E5A0
 struct Array_C2D740;
-void sub_0000000140BB2850(Array_C2D740*, unsigned long long);   // 0x0000000140BB2850
+void sub_0000000141094FA0(void* pVector, const void* pElement);   // 0x0000000141094FA0
 struct Array_1406B4820;
 __declspec(noalias) void sub_00000001406B4820(Array_1406B4820*);   // 0x00000001406B4820
 
@@ -142,10 +142,7 @@ struct Callback : Storage_14006E5A0
 struct Array_134D420 { Callback* data; unsigned long long size, capacity : 63, notOwned : 1;
     void PushBack(const Callback& v)
     {
-        if (size == capacity)
-            sub_0000000140BB2850(reinterpret_cast<Array_C2D740*>(this), capacity + 1);
-        new (data + size) Callback(v);
-        ++size;
+        sub_0000000141094FA0(this, &v);
     }
 };
 struct Lock_141092800

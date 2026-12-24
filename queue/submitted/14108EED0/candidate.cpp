@@ -18,7 +18,6 @@ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct _RTL_SRWLOCK
 {
-    void* Ptr;
 };
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(_RTL_SRWLOCK* pLock);
 extern "C" __declspec(dllimport) void ReleaseSRWLockExclusive(_RTL_SRWLOCK* pLock);
@@ -151,18 +150,13 @@ struct Error_14108EED0
 
 struct RepeatedPtrField_1411BEBF0
 {
-    void** elements_;
-    int current_size_;
     int allocated_size_;
-    int total_size_;
 };
 struct Message_00000001411B9530
 {
     unsigned char head[8];
     unsigned char internal_metadata[8];
-    unsigned int has_bits;
     unsigned char pad_14[4];
-    RepeatedPtrField_1411BEBF0 f_18;
     unsigned long long f_30;
     void MergeFrom(const Message_00000001411B9530& from);   // 0x00000001411B9530
 };
@@ -240,21 +234,17 @@ struct Callable_14108EED0 : CallableBase_14108EED0
 };
 
 struct Array_C2D740;
-void sub_0000000140BB2850(Array_C2D740* pArray, unsigned long long nCapacity);   // 0x0000000140BB2850
+void sub_0000000141094FA0(void* pVector, const void* pElement);   // 0x0000000141094FA0
 
 struct Array_14108EED0
 {
     Function_14108EED0* pData;              // 0x00
     unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bNotOwned : 1;
 
     __forceinline void PushBack(const Function_14108EED0& fn)
     {
-        if (nSize == nCapacity)
-            sub_0000000140BB2850(reinterpret_cast<Array_C2D740*>(this), nCapacity + 1);
-        new (pData + nSize) Function_14108EED0(fn);
-        ++nSize;
+        sub_0000000141094FA0(this, &fn);
     }
 };
 
