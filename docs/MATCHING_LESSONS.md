@@ -5104,6 +5104,19 @@ Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for
 
 ## Network client code (0x14131F000-0x1413AFFFF), quick levers first (2r-l25r, 2026-12-24)
 
+- **A generated message's constructor (protobuf) in the order of its SharedCtor** decides every register around it: vtable through a root class's constructor (before the unknown-field string),
+  then `GetEmptyString(); nCachedSize = 0; pName = pEmpty; ...; memset(aHasBits, 0, sizeof(aHasBits));` with `unsigned int aHasBits[1]` and `int nCachedSize` behind it. Only this order gives one
+  8-byte zero from the zero register, stored after the next load. With plain stores the shared empty string's stores sink below the next global's load (0x14133E230, 0x1413324A0).
+- **New string of a message field**: `void* p = GetAllocator()->Alloc(...); if (!p) return nullptr; return new (p) String();` in a function of its own gives `test; jne; mov rcx, zero; jmp`.
+- **Text comparison**: `return (int)(nLeft - nRight);` (64-bit difference, then cut) gives `mov eax, r14d; sub eax, ebp`; `(int)nLeft - (int)nRight` gives `cmp`. Texts passed as pointer and length pairs.
+  A view struct built inside the call (`{ nSize = t.nSize; pData = t.pData; }`) loads the size first (0x14133E6A0, 0x1413643F0). Find that returns bool, not a node, drops the test after the loop.
+- **`and` instead of `test`**: the test function returns the masked value itself (`return tEntry.nId >> 32 & nMask;`), not a bool (0x141377FE0).
+- **Swapped home slots**: a helper that returns the struct by value (0x14132F3F0). A member class split in two takes away a `lea` (0x141373CB0).
+- **`cmp [n], 0; je` and a separate `movsxd` of the same field**: size() and empty() of a sub-struct (0x141381B50). `begin()` tests the filled case first (0x141335DA0).
+- **`Address()` with sub-structs that zero themselves** gives 8-byte zero stores plus the constants (0x14137BEF0, 0x1413351A0).
+- **std::chrono form of the time** (`nanoseconds t = Ticks(n); t -= Ticks(116444736000000000ll);`) keeps the epoch constant in its place (0x14134FCF0).
+- **`g_pAllocator` read into a local before the member stores**, with `operator new(size_t, IAllocator*)` (0x141388A20).
+- **A closure copied into a callable**: the callable's constructor takes the captured values, builds the closure in a local and copies it (0x141343000, two lines left).
 - **This code is C++17**: start with `// iblis: std:c++17`. Function pointers and objects are loaded before the arguments, class temporaries are built inside the call.
 - **Four quick levers before any rewording**, each a few seconds for a whole file: `__declspec(noalias)` on one callee, on two, on all; one labelled empty loop at each statement; `std::atomic` in place of
   hand-written `_InterlockedCompareExchange` loops; a one-member struct around a time or a handle. They solved 0x14139A350, 0x141358450, 0x14137A340 (noalias), 0x14134ABF0, 0x1414F9A30 (loop),
