@@ -79,9 +79,10 @@ struct Picker_1408D5280
 
     bool sub_0000000140E5F670(View_1408D5280<const Item_1408D5280* const> tItems);   // 0x0000000140E5F670
 };
+struct Buffers_1408D5280;
+bool sub_00000001409579D0(Buffers_1408D5280* pThis, void* pContext, const Request_1408D5280& tRequest, const void* pViews, unsigned int nKind);   // 0x00000001409579D0
 struct Buffers_1408D5280
 {
-    bool sub_00000001409579D0(void* pContext, const Request_1408D5280& tRequest, const void* pViews, unsigned int nKind);   // 0x00000001409579D0
 };
 struct Batch_1408D5280
 {
@@ -133,7 +134,7 @@ bool Batch_1408D5280::Setup(void* pContext, const View_1408D5280<void*>& tViews,
         tRequest.UseStreams(tItems);
 
     // The callee never reads its last two parameters, so the original has no code for them: the values here are guesses.
-    if (!tBuffers.sub_00000001409579D0(pContext, tRequest, nullptr, 2))
+    if (!sub_00000001409579D0(&tBuffers, pContext, tRequest, nullptr, 0))
         return false;
     return true;
 }
