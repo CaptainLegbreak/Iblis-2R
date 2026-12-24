@@ -13,7 +13,7 @@ Record_1401B7560* sub_0000000140067390(uint8_t nVersion, int nId);   // 0x000000
 struct D2UnitStrc;
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int nArg);   // 0x00000001402554A0
 struct Unit;
-void sub_0000000140248460(Unit*, int, int);   // 0x0000000140248460
+void SKILLS_RefreshSkill(Unit*, int, int);   // 0x0000000140248460
 struct Unit_140249320;
 const int kNoOwner_140248B10 = -1;
 void sub_0000000140249320(Unit_140249320* pUnit, int nId, unsigned int nValue);   // 0x0000000140249320
@@ -25,7 +25,7 @@ void sub_00000001402493E0(Unit_1402493E0* pUnit, int nId, unsigned int nValue); 
 struct SkillsTxt_140248B10
 {
     short nSkillId;                         // 0x00
-    char unk0x02[0xB4 - 0x02];
+    char unk0x02[0xB4 - 0x2];
     short nAuraState;                       // 0xB4
 };
 
@@ -33,10 +33,10 @@ struct Skill_140248B10
 {
     SkillsTxt_140248B10* pSkillsTxt;        // 0x00
     Skill_140248B10* pNext;                 // 0x08
-    char unk0x10[0x38 - 0x10];
-    int nQuantity;                          // 0x38
-    char unk0x3C[0x44 - 0x3C];
-    int nOwnerGUID;                         // 0x44
+    char unk0x10[0x40 - 0x10];
+    int nQuantity;                          // 0x40
+    char unk0x3C[0x4C - 0x44];
+    int nOwnerGUID;                         // 0x4C
 };
 
 struct SkillList_140248B10
@@ -107,5 +107,5 @@ void sub_0000000140248B10(Unit_140248B10* pUnit, int nSkillId, int bDecrement)
     }
     while (pSkill);
 
-    sub_0000000140248460(reinterpret_cast<Unit*>(pUnit), nSkillId, 0);
+    SKILLS_RefreshSkill(reinterpret_cast<Unit*>(pUnit), nSkillId, 0);
 }

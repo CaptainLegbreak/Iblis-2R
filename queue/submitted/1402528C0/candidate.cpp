@@ -19,9 +19,9 @@ void DATATBLS_CompileTxt(unsigned char,const char*,const char*,const char*,D2Bin
 struct Array_140254E80;
 void sub_0000000140254E80(Array_140254E80* pThis, Array_140254E80* pOther);   // 0x0000000140254E80
 // Partial actual360B object-record view, consumed FrameCnt array at152; completeextent proven by row compiler/move iteration.
-struct Record{unsigned char prefix[152];unsigned int frameCount[8];unsigned char tail[360-184];};
+struct Record{unsigned char prefix[152];unsigned int frameCount[8];unsigned char tail[0x168 - 0xB8];};
 static_assert(sizeof(Record)==360,"currentobjects");
-struct Tables{char before[0x2C0];void*objectLink;char gap[0x1548-0x2C8];D2VectorStrc objects;};
+struct Tables{char before[0x288];void*objectLink;char gap[0x1528 - 0x290];D2VectorStrc objects;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140B3AC60();a->pVtbl->Free(a,memory);v->pData=nullptr;}}

@@ -33,10 +33,10 @@ inline void MoveOut(Array_1402587F0<Element_14025CBD0>* pThis, Element_14025CBD0
 
 struct D2DataTablesStrc
 {
-    char unk0x0[0x14C0];
-    Array_1402587F0<Element_14025CBD0> tRecords_14C0; // 0x14C0
-    char unk0x14D8[0x408];
-    Array_1402587F0<int> tRecords_18E0;               // 0x18E0
+    char unk0x0[0x14A0];
+    Array_1402587F0<Element_14025CBD0> tRecords_14C0; // 0x14A0
+    char unk0x14D8[0x3F0];
+    Array_1402587F0<int> tRecords_18E0;               // 0x18A8
 };
 struct D2DataTablesSlotStrc { D2DataTablesStrc* pDataTables; void* pUnused; };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0

@@ -12,11 +12,11 @@ struct Entry_14020EC20
 };
 struct Tables_14024E4A0
 {
-    char unk0x000[0x390];
-    void* pItem;                            // 0x390
-    char unk0x398[0x4B8 - 0x398];
-    short* pStates;                         // 0x4B8
-    unsigned long long nStates;             // 0x4C0
+    char unk0x000[0x358];
+    void* pItem;                            // 0x358
+    char unk0x398[0x480 - 0x360];
+    short* pStates;                         // 0x480
+    unsigned long long nStates;             // 0x488
 };
 struct D2DataTablesSlotStrc
 {

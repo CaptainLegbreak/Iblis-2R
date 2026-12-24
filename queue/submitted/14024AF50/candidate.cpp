@@ -2,10 +2,10 @@
 #include "D2Assert.h"
 #include "D2R/SkillLevel.h"
 struct Record_1401B7560{char gap0[0x4E];short serverDo;char gap50[0x1D8];unsigned char manaShift;char gap229;short mana,levelMana;};
-struct D2SkillStrc{Record_1401B7560*record;char gap8[0x30];int level,bonus,quantity,owner,charges;};
-struct Stats{char gap0[0x1C];int flags;char gap20[0xB1C];unsigned bloodManaWord;};
+struct D2SkillStrc{Record_1401B7560*record;char gap8[0x38];int level,bonus,quantity,owner,charges;};
+struct Stats{char gap0[0x1C];int flags;char gap20[0xADC];unsigned bloodManaWord;};
 struct D2UnitStrc{int type;char gap4[0x84];Stats*stats;char gap90[0x98];unsigned flagsEx;char gap12C[0x91];unsigned char version;};
-struct Tables{char gap0[0x2D0];int states;char gap2D4[0x122C];const int*pLimit_1500;};
+struct Tables{char gap0[0x298];int states;char gap2D4[0x1244];const int*pLimit_1500;};
 struct D2DataTablesSlotStrc{Tables*tables;void*unused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x141D259C0
 int sub_000000014024B130(D2UnitStrc*,D2SkillStrc*,int); // 0x14024B130

@@ -42,13 +42,14 @@ struct D2TxtRowCallback {
 extern void* gpRowFunctorVTable[];   // 0x000000014163DDA8
 
 void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x0000000140203F60
+// iblis: differs the same parameters, under the types this unit uses
 
 // Full LvlTbls384/InitPortal347 source; exact156B records, actualdata loader (not executable loading).
 struct LevelDef{unsigned char prefix[140];int portal;unsigned char tail[12];};
 struct PortalArray{unsigned*pData;Size nCount;Size nCapacity:63;Size bNotOwned:1;};
 void sub_000000014009C760(PortalArray*,Size); // 0x000000014009C760
 // iblis: differs equivalent24B scalarDWORD array view, same4B elements andownership.
-struct D2DataTables{unsigned char before[0x1488];int nLevelsCount;unsigned char gap[0x14C0-0x148C];D2TxtRowVector levelDefs;unsigned char gap2[0x18E0-0x14D8];PortalArray portals;};
+struct D2DataTables{unsigned char before[0x1468];int nLevelsCount;unsigned char gap[0x14A0 - 0x146C];D2TxtRowVector levelDefs;unsigned char gap2[0x18A8 - 0x14B8];PortalArray portals;};
 struct D2DataTablesSlotStrc{D2DataTables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline D2DataTables* DATATBLS_GetDataTables(unsigned char version){D2_ASSERT(version>=1&&version<=3);return g_aDataTables[version].tables;}
