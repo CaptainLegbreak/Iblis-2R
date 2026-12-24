@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014137CCA0",
+ "target": "OnSecondPing::Invoke",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): String_0000000140BC1560::~String_0000000140BC1560, String_0000000140BC1560::c_str, PingResults::begin, PingResults::end, Next::Done"
+ ],
+ "functions_verified": [
+  "0x000000014137CCA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d7ce4bda94f92d1959426e9f53e5bca2c6c02a731c93b5032b206cc53508bd31",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:33:05",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": []
+}
