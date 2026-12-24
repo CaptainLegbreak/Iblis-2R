@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "Operation::Operation: ours is 520 bytes, the original is 521",
   "best": true
+ },
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:48:02Z",
+  "released": "2026-12-24 01:08:36Z",
+  "reason": "One lea: ours keeps the default allocator object's address in rsi, the original does lea rcx twice. Six forms of the allocator getter tried, a 300 s walk. Source: 2r-cx7a's best.",
+  "compiles": 1,
+  "distance": 1001,
+  "last_problem": "Operation::Operation: ours is 520 bytes, the original is 521"
  }
 ]

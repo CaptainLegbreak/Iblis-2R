@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:48:02Z",
+  "released": "2026-12-24 01:08:36Z",
+  "reason": "14 lines in the second of three inlined name compares: the operand order of the two lowered letters (the key's first in the original). Best source: d2r/lane25/set10/14133FF20.cpp.",
+  "compiles": 1,
+  "distance": 30,
+  "last_problem": "Tree_14133FF20::FindPlace: 30 byte(s) differ, first at +0xf5: ours 0f b6 02 41 0f b6 0e 44 / original 41 0f b6 0e 0f b6 02 44",
+  "best": true
+ }
+]

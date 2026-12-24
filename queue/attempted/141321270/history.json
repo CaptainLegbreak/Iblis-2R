@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:48:02Z",
+  "released": "2026-12-24 01:08:36Z",
+  "reason": "The original compares the count in memory and loads it again, saves four registers in the frame instead of pushing them, and stores the object before it loads the counts. noalias on 0x141324230 settled the rest. Best source: d2r/lane25/set10/141321270.cpp.",
+  "compiles": 1,
+  "distance": 1057,
+  "last_problem": "Registries_141321270::Create: ours is 506 bytes, the original is 563",
+  "best": true
+ }
+]

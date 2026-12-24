@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l25r",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:48:02Z",
+  "released": "2026-12-24 01:08:36Z",
+  "reason": "Only the null branch of make_shared: the original has no xor for the null block and computes block+0x10 twice, ours shares it. Best source: d2r/lane25/set10/1413911F0.cpp (project files).",
+  "compiles": 2,
+  "distance": 1001,
+  "last_problem": "Mapper_1413911F0::Map: ours is 525 bytes, the original is 526",
+  "best": true
+ }
+]
