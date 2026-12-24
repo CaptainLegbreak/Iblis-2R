@@ -9,5 +9,16 @@
   "distance": 1003,
   "last_problem": "MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker: ours is 521 bytes, the original is 525",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:37:36Z",
+  "released": "2026-12-24 03:52:39Z",
+  "reason": "rewritten, three places left: the missile data pointer is loaded a second time after the flag test, the new flags sit in r8d (ecx in the original), and the return-2 block is laid out before the epilogue; see NOTES",
+  "compiles": 26,
+  "distance": 1001,
+  "last_problem": "MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker: ours is 533 bytes, the original is 525",
+  "best": true
  }
 ]

@@ -9,5 +9,15 @@
   "distance": 1014,
   "last_problem": "sub_0000000140402A40: ours is 557 bytes, the original is 543",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:37:36Z",
+  "released": "2026-12-24 03:52:39Z",
+  "reason": "still the three rotated registers (coordinates, target, list data); language version, reference parameters and early returns change nothing, see NOTES",
+  "compiles": 4,
+  "distance": 1014,
+  "last_problem": "sub_0000000140402A40: ours is 557 bytes, the original is 543"
  }
 ]
