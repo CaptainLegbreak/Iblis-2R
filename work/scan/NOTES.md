@@ -82,3 +82,12 @@ Added size check under method line in vtable_nbr.md: nearest matched neighbour m
   - rank 22 `1401BD6F0`: `sub_00000001401BD6F0`, 409 B; EQUAL 409/409, 112/112 (1 LTCG dropped-argument setup); audit passed; submitted.
   - rank 24 `14012D0F0`: `sub_000000014012D0F0`, 1129 B; best DIFF 1128/1129, 317/323.
 - Job 3 near misses `1409F6750` and `140B3D330` left closed; no tiny fix found in Round 29 retries.
+
+## Round 31 results
+
+- Supply check: 43 distinct functions in vtable_nbr2; 19 worked, 6 matched by others, 2 attempted by others, and **16 open and unworked** at ranks 25, 26, 29, 30, 31, 32, 33, 35, 39, 40, 42, 43, 45, 46, 48, 50. Fewer than 10 did not apply, so no fresh ranking was needed.
+- Worked next three unworked ranks:
+  - rank 25 `14080E7D0`: `sub_000000014080E7D0`, 289 B; best DIFF 291/289, 83/82.
+  - rank 26 `140D0FD30`: `sub_0000000140D0FD30`, 637 B; best DIFF 630/637, 147/154.
+  - rank 29 `140CE3700`: `sub_0000000140CE3700`, 705 B; best DIFF 692/705, 169/172.
+- Verifier check: `1401BD6F0` now matched by the verifier (fifth confirmed close from the ranking scan).
