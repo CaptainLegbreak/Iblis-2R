@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141346F70",
+ "target": "sub_0000000141346F70",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, std::_Check_memory_order, std::_Load_barrier, std::J$03::?$_Atomic_storage::load, std::J$03::?$_Atomic_storage::compare_exchange_strong, RefCount_0000000140847080::Lock, RefCount_0000000140847080::AddWeak, RefCount_0000000140847080::ReleaseWeak, RefCount_0000000140847080::Release, String_140035890::String_140035890, String_140035890::String_140035890, String_140035890::~String_140035890, Weak_1413441D0::Weak_1413441D0, Weak_1413441D0::~Weak_1413441D0, Address_14134A9F0::Address_14134A9F0, Address_14134A9F0::~Address_14134A9F0, GetAllocator, CountsVirtual_141346F70::CountsVirtual_141346F70, Counts_141346F70::Counts_141346F70, Block_141346F70::Block_141346F70, Shared_141346F70::Shared_141346F70, Shared_141346F70::Shared_141346F70, Shared_141346F70::Shared_141346F70, Shared_141346F70::~Shared_141346F70, Tagged14005F1C0::Get, Impl_141346F70::Impl_141346F70, Callback_141346F70::Callback_141346F70, Callback_141346F70::~Callback_141346F70, MakeHost_141346F70, Result_141346F70::Result_141346F70, _Atomic_reinterpret_as, _Atomic_address_as, addressof, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x0000000141346F70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1c7296818000a9c113f6e480fad9bcbcd1885f596862da474ebd58cc98bc75ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:14:57",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
