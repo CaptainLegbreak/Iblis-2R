@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:51:39Z",
+  "released": "2026-12-24 09:02:10Z",
+  "reason": "Closer than 140F3D0C0 (same body, five functions): 448 of 451 bytes, same instructions and tail call. The loop end falls into the name's null test once ~Ref reads pShared again after the count drops (if (pShared && pShared->Drop()) { T* p = pShared; ... }). One cause left: ours keeps &tMap (this+0x30) in a saved register from before the loop and lets this go; the original keeps this and computes this+0x30 at the Remove call, which shifts the other saved registers. Tried without effect: Remove through helpers, casts, the lock's address, flat reads, whole body in one function",
+  "compiles": 12,
+  "distance": 1003,
+  "last_problem": "Objects_140F83970::sub_0000000140F83970: ours is 448 bytes, the original is 451",
+  "best": true
+ }
+]
