@@ -8,5 +8,16 @@
   "distance": null,
   "last_problem": "0 sub_000000014006D0B0: ours is 660 bytes, the original is 725 bodies not compared (no marker and not used by the target): DUNGEON_IsRoomInTown, CUNIT_IsDeadOrDyi",
   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014006D0B0: ours is 660 bytes, the original is 725 bodies not compared (no marker and not used by the target): DUNGEON_IsRoomInTown, CUNIT_IsDeadOrDyi"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:39:31Z",
+  "released": "2026-12-24 23:39:46Z",
+  "reason": "91923: callees 0x1400F5790 and 0x140111770 hand out records. All steps are there; pUnit and nOtherType swap rsi and rdi, two dead mov edx,eax after the owner look-ups, -1 made by lea. Declaration order, int or unsigned and helper forms tried.",
+  "compiles": 9,
+  "distance": 1002,
+  "last_problem": "sub_000000014006D0B0: ours is 727 bytes, the original is 725",
+  "best": true
  }
 ]
