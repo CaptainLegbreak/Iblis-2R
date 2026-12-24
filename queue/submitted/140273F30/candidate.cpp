@@ -25,10 +25,11 @@ struct Unit_140273F30
     unsigned char nVersion;             // 0x1BD
 };
 
-static __forceinline unsigned int CheckItemFlag(Unit_140273F30* pItem, unsigned int dwFlag)
+// The masked flag, not a bool: callers test the and's result.
+inline int CheckItemFlag(Unit_140273F30* pItem, unsigned int dwFlag)
 {
     if (pItem && pItem->nType == 4 && pItem->pItemData)
-        return (dwFlag & pItem->pItemData->dwFlags) != 0;
+        return pItem->pItemData->dwFlags & dwFlag;
     return 0;
 }
 
@@ -36,13 +37,11 @@ static __forceinline unsigned int CheckItemFlag(Unit_140273F30* pItem, unsigned 
 // 0x0000000140273F30
 int sub_0000000140273F30(Unit_140273F30* pItem)
 {
-    if (CheckItemFlag(pItem, 0x1000))
-        return 0;
-    int nClassId = pItem ? pItem->nClassId : -1;
-    unsigned char nVersion = pItem ? pItem->nVersion : 0;
-    Record_14025BCE0* pRecord = sub_000000014025BCE0(nVersion, nClassId);
-    D2_ASSERT(pRecord);
-    if (*(unsigned char*)&pRecord->data[0x13A] >= 1 || *(short*)&pRecord->data[0x12E] == 0x27)
-        return 0;
-    return 1;
+    if (!CheckItemFlag(pItem, 0x1000))
+    {
+        Record_14025BCE0* pRecord = sub_000000014025BCE0(!pItem ? 0 : pItem->nVersion, !pItem ? 0xFFFFFFFF : pItem->nClassId);
+        D2_ASSERT(pRecord);
+        return *(unsigned char*)&pRecord->data[0x13A] < 1 && *(short*)&pRecord->data[0x12E] != 0x27;
+    }
+    return 0;
 }
