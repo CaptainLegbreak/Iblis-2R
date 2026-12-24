@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FD460",
+ "target": "sub_00000001407FD460",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Free_1407FD460, Shared_0000000140614050::Shared_0000000140614050, Shared_0000000140614050::Count, Shared_0000000140614050::AddRef, Shared_0000000140614050::Release, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_storage::store, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, Text_1407FD460::Data, Text_1407FD460::Length, UText_1407FD460::?$Ref_1407FD460::?$Ref_1407FD460, UText_1407FD460::?$Ref_1407FD460::~?$Ref_1407FD460, Name_1407FD460::Data, Name_1407FD460::Length, Name_1407FD460::~Name_1407FD460, Name_1407FD460::Name_1407FD460, Value_1407FD460::Value_1407FD460, Link_1407FD460::Link_1407FD460, NodeBase_1407FD460::NodeBase_1407FD460, Node_1407FD460::Node_1407FD460, Allocate_1407FD460, ClassMap::ClassMap, ClassMap::ClassMap, ClassMap::~ClassMap, ClassMap::Rehash, HashOf_1407FD460, NodeRef_1407EFD90::NodeRef_1407EFD90, UNode_1407FD460::?$Ref_1407FD460::?$Ref_1407FD460, UNode_1407FD460::?$Ref_1407FD460::~?$Ref_1407FD460, ULink_1407FD460::?$Ref_1407FD460::?$Ref_1407FD460, ULink_1407FD460::?$Ref_1407FD460::~?$Ref_1407FD460, ULink_1407FD460::?$Ref_1407FD460::Assign, New_1407FD460, New_1407FD460, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_reinterpret_as"
+ ],
+ "functions_verified": [
+  "0x00000001407FD460",
+  "0x00000001407FD730",
+  "0x00000001407FD7E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "93873bbd75c54c8e0a8c2ccc67cbddd9b6de932269bb6fe7eb8738ffa259911b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 08:48:15",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
