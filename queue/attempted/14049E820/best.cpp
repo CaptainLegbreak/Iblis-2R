@@ -200,22 +200,34 @@ inline void AITACTICS_SetAiParam(D2UnitStrc* pUnit, int nParam, int nValue, unsi
 {
     MONSTERMODE_SetVelocityParams(MONSTERS_GetPathInfo(pUnit), nParam, nValue, nArg);
 }
+union D2SeedValue
+{
+    unsigned long long lSeed;
+    struct
+    {
+        unsigned int nLowSeed;
+        unsigned int nHighSeed;
+    };
+};
 __forceinline unsigned int AI_RollSeed(D2SeedStrc* pSeed)
 {
-    unsigned long long nSeed = pSeed->nLowSeed;
-    nSeed = nSeed * 0x6AC690C5ull + pSeed->nHighSeed;
-    pSeed->nLowSeed = (unsigned int)nSeed;
+    unsigned long long nSeed = 0x6AC690C5ull * pSeed->nLowSeed + pSeed->nHighSeed;
     pSeed->nHighSeed = (unsigned int)(nSeed >> 32);
+    pSeed->nLowSeed = (unsigned int)nSeed;
     return (unsigned int)nSeed;
 }
-inline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+__forceinline unsigned int SEED_RollLimitedRandomNumber(D2SeedStrc* pSeed, int nMax)
 {
-    D2_ASSERT(pUnit);
-    const unsigned long long nProduct = 0x6AC690C5ull * pUnit->pSeed.nLowSeed;
-    unsigned long long nSeed = nProduct + pUnit->pSeed.nHighSeed;
-    pUnit->pSeed.nLowSeed = (unsigned int)nSeed;
-    pUnit->pSeed.nHighSeed = (unsigned int)(nSeed >> 32);
-    return (unsigned int)nSeed;
+    if (nMax <= 0)
+        return 0;
+    const unsigned int nRoll = AI_RollSeed(pSeed);
+    if ((nMax - 1) & nMax)
+        return nRoll % (unsigned int)nMax;
+    return nRoll & (nMax - 1);
+}
+__forceinline unsigned int AI_RollUnitSeed(D2UnitStrc* pUnit)
+{
+    return AI_RollSeed(&pUnit->pSeed);
 }
 // Walks to the target along one of two kinds of path.
 inline int AITACTICS_WalkToTargetWithRandomPathType(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nNewDistance, int bDeleteEvent)
@@ -332,7 +344,7 @@ void sub_000000014049E820(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
                 pAiControl->dwAiParam[0] = 0;
                 pAiControl->dwAiParam[1] = 0;
             }
-            if ((int)(AI_RollSeed(pSeed) % 100) < 20)
+            if ((int)(SEED_RollLimitedRandomNumber(pSeed, 100)) < 20)
                 AITACTICS_WalkToTargetWithRandomPathType(pGame, pUnit, pTarget, 4, 0);
             else
                 sub_000000014042C5B0(pGame, pUnit, 10);
@@ -356,7 +368,7 @@ void sub_000000014049E820(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         }
         if (bCombat)
         {
-            if ((int)(AI_RollSeed(pSeed) % 100) >= pMonStatsTxt->wAiParam[0][nDifficulty])
+            if ((int)(SEED_RollLimitedRandomNumber(pSeed, 100)) >= pMonStatsTxt->wAiParam[0][nDifficulty])
             {
                 sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[1][nDifficulty]);
                 return;
@@ -372,7 +384,7 @@ void sub_000000014049E820(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiTickParamStr
         {
             pAiControl->dwAiParam[0] = 1;
             pAiControl->dwAiParam[1] = 0;
-            if ((int)(AI_RollSeed(pSeed) % 100) < pMonStatsTxt->wAiParam[0][nDifficulty])
+            if ((int)(SEED_RollLimitedRandomNumber(pSeed, 100)) < pMonStatsTxt->wAiParam[0][nDifficulty])
                 AITACTICS_ChangeModeAndTargetUnit(pGame, pUnit, 4, pTarget);
             else
                 sub_000000014042C5B0(pGame, pUnit, pMonStatsTxt->wAiParam[1][nDifficulty]);

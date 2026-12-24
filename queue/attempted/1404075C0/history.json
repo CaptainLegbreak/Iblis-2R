@@ -9,5 +9,15 @@
   "distance": 1001,
   "last_problem": "sub_00000001404075C0: ours is 466 bytes, the original is 462",
   "best": true
+ },
+ {
+  "chat": "2r-ai7z",
+  "contributor": "claude",
+  "claimed": "2026-12-24 00:15:19Z",
+  "released": "2026-12-24 00:26:32Z",
+  "reason": "one register at +0x1F: the owner's type goes to eax in the image, r8d in ours; the roll loop is equal now; filed as equivalent",
+  "compiles": 92,
+  "distance": 1002,
+  "last_problem": "sub_00000001404075C0: ours is 464 bytes, the original is 462"
  }
 ]
