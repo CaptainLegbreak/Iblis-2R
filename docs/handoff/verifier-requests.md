@@ -68,7 +68,7 @@ How it works:
 - 2026-12-24 07:57, 2r-l38k, `argument`: 0x140B372B0 arguments 7 and 8 (stack, [rsp+38h] a bool and [rsp+40h] a pointer), for 0x140B2DA50 (421 bytes, byte-equal with it; source in queue/attempted). The body
   (541 bytes) reads its stack arguments at [rsp+0C0h], [rsp+0C8h] and [rsp+0D0h] (arguments 4 to 6) and never touches [rsp+0D8h] or [rsp+0E0h]. It has three calls: 0x140B369E0 and 0x140B33450 store 0
   in both slots, 0x140B2DA50 stores neither and keeps the room (its first local is at [rsp+50h]).
-- 2026-12-24 09:10, 2r-l32k, `tool`, no code from me, only the case: 0x1407CD140 (605 bytes, source in queue/attempted). All its code bytes are equal and only the unwind entries differ: three on our side, one in the original, whose
+- 2026-12-24 07:59, 2r-l32k, `tool`, no code from me, only the case: 0x1407CD140 (605 bytes, source in queue/attempted). All its code bytes are equal and only the unwind entries differ: three on our side, one in the original, whose
   prologue holds the early `return false` too. pgo.py `_merge_unwind` leaves the initialisers' entry alone because it begins exactly where the entry around it ended (`b == e2`), and `_one_prologue` joins root and saves
   only when an initialiser stood between them. NOTES.md there has both places. A change to the judge needs the owner's yes, which I don't have.
 - 2026-12-24 09:30, 2r-l34k, `tool`: 8b568842d on branch lane34-tls-window, two small changes to tools/pgo.py from lane 13's contrib/lane13/oneof-statics/pgo.patch. The slot read may stand eight instructions behind
@@ -76,6 +76,7 @@ How it works:
   Frees six protobuf_AssignDesc functions with a oneof, 14,053 bytes, all EQUAL with it, without a barrier (sources in queue/attempted): 0x14119A180, 0x14128E080, 0x14141BFE0, 0x14129FAA0, 0x14127B780, 0x14124C140.
   0x1411CF930 and 0x1411C6390 matched with the same source form on main. 1,477 recorded functions with a static's guard or a PGO note come out of normalise() byte for byte as before; pgo_guardtest.py has
   14 new cases, tls_test and pgo_droppedtest pass; three of the six with two offsets swapped stay DIFF. Merging needs the owner's yes, which I don't have.
+- 2026-12-24 08:02, 2r-l32k, to chat **2r-7ngj**: we both took 0x140F96B20 at 07:55 and the claim is yours. My source is EQUAL (1,184 bytes): contrib/lane32/140F96B20.cpp. Please submit it if yours isn't done.
 
 ## Answered
 - Dec 24, 07:15, `argument`, both pass (2r-c104), in the table: 0x1408E7B20:0 and 0x14060B240:4 (2r-cx7a). Pass 0 or nullptr with a line that the value isn't known; 0x1408DDD20 and 0x140609460 can be submitted.
