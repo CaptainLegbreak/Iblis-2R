@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:38:11Z",
+  "released": "2026-12-24 03:41:59Z",
+  "reason": "right in content; ours uses an rbp frame from 139 references on, the image stays with rsp at 140 (see NOTES.md for the threshold and what didn't move it)",
+  "compiles": 6,
+  "distance": 1004,
+  "last_problem": "Tuple140::Tuple140: ours is 1870 bytes, the original is 2076",
+  "best": true
+ }
+]
