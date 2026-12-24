@@ -88,12 +88,14 @@ struct D2GameStrc
     D2UnitStrc* pMissileList[128];          // 0x3230
 };
 
-bool sub_0000000140321300(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition* pTo, int* pItemIds, size_t nItems);   // 0x0000000140321300
+// non-original: the link had seen that it keeps none of the addresses it gets.
+__declspec(noalias) bool sub_0000000140321300(D2UnitStrc* pPlayer, ItemPosition* pFrom, ItemPosition* pTo, int* pItemIds, size_t nItems);   // 0x0000000140321300
 // iblis: differs the same object under the type this unit uses
 void sub_00000001403923A0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pItem, int nArg4, int nArg5, int nMode, int nPage, int nBodyLoc, D2PathPointStrc tPosition);   // 0x00000001403923A0
 
 int sub_000000014033C780(void* pUnused, D2UnitStrc* pActor, D2UnitStrc* pTarget, int nMode, bool bFlag);   // 0x000000014033C780
-bool sub_0000000140321BF0(D2UnitStrc* pUnit, void* pArg2, ItemPosition* pPosition, void* pArg4, int* pItemIds, unsigned long long nArg6, unsigned long long nItems, bool bArg8);   // 0x0000000140321BF0
+// non-original: the link had seen that it keeps none of the addresses it gets.
+__declspec(noalias) bool sub_0000000140321BF0(D2UnitStrc* pUnit, void* pArg2, ItemPosition* pPosition, void* pArg4, int* pItemIds, unsigned long long nArg6, unsigned long long nItems, bool bArg8);   // 0x0000000140321BF0
 // iblis: differs the same object under the type this unit uses
 
 struct D2DataTablesStrc
@@ -236,12 +238,6 @@ __forceinline int UNITS_GetY(D2UnitStrc* pUnit)
 inline Record_14025BCE0* ITEMS_GetRecord(D2UnitStrc* pItem)
 {
     return sub_000000014025BCE0(pItem->tableIndex, pItem->dwClassId);
-}
-
-// non-original: the same pointer, of which the compiler no longer knows that nothing else leads there.
-__forceinline D2UnitStrc* Forget(D2UnitStrc* pUnit)
-{
-    return reinterpret_cast<D2UnitStrc*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<long long>(pUnit))));
 }
 
 // non-original: keeps the two tests in one flag, which settles the register of the item flags after it.
@@ -431,9 +427,7 @@ void sub_0000000140383420(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pI
         return;
 
     nItemId = pNext->nUnitId;
-    // non-original: the original knows that the item is none of the locals written here.
-    D2UnitStrc* __restrict pSource = Forget(pNext);
-    ItemPosition tNext(pSource);
+    ItemPosition tNext(pNext);
     if (!sub_0000000140321300(pPlayer, &tNext, &tFrom, &nItemId, 1))
         return;
     ITEMS_SetItemFlag(pNext, 0x4000, 0);
