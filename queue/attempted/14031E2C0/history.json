@@ -9,5 +9,16 @@
   "distance": 1024,
   "last_problem": "sub_000000014031E2C0+0x98: sub_000000014035D530 is marked 0x14035d530 but the original uses 0x18544ce5c. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there firs",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:14:42Z",
+  "released": "2026-12-24 03:16:05Z",
+  "reason": "416 B vs 411: client/durability registers and threading of the null-unit case; see NOTES",
+  "compiles": 10,
+  "distance": 1008,
+  "last_problem": "sub_000000014031E2C0: ours is 419 bytes, the original is 411",
+  "best": true
  }
 ]

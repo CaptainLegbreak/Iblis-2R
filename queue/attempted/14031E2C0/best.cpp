@@ -59,9 +59,10 @@ inline void ITEMS_ClearItemFlag(D2UnitStrc* pItem, unsigned int nFlag)
 
 inline D2ClientStrc* UNITS_GetClient(D2UnitStrc* pUnit)
 {
+    D2ClientStrc* pClient = nullptr;
     if (pUnit && pUnit->dwUnitType == 0)
-        return pUnit->pPlayerData->pClient;
-    return nullptr;
+        pClient = pUnit->pPlayerData->pClient;
+    return pClient;
 }
 
 inline void UNITS_RefreshInventory(D2UnitStrc* pUnit)
