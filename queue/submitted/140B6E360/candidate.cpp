@@ -106,11 +106,22 @@ static __forceinline bool Clip(const Range_140B6E360* pRange, const char* pData,
 }
 
 // Finds a key's data and the part of it that a range asks for, and checks that the part is readable.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x0000000140B6E360
 unsigned int sub_0000000140B6E360(Index_140B6E250* pIndex, const Key_140B6E250* pKey, const Range_140B6E360* pRange, Piece_140B6E360* pPiece, Whole_140B6E360* pWhole)
 {
+    ParamHold<const Key_140B6E250*> t_pKey(pKey);
     KeyState_140B73FC0 tState(pIndex->pPool, pIndex->p08);
-    pIndex->sub_0000000140B6FC70(pKey, &tState, nullptr, nullptr);
+    pIndex->sub_0000000140B6FC70(t_pKey.v, &tState, nullptr, nullptr);
     if (!tState.bFound)
         return 2;
     if (!Clip(pRange, tState.Text(), tState.Size(), pPiece))

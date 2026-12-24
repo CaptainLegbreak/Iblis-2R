@@ -60,16 +60,28 @@ struct Owner_14133E5A0
 };
 
 // Copies the service's settings, sets two of their fields and hands them back.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x000000014133E5A0
 void Owner_14133E5A0::sub_000000014133E5A0(void* pFirst, void* pSecond)
 {
+    ParamHold<void*> t_pFirst(pFirst);
+    ParamHold<void*> t_pSecond(pSecond);
     if (!pService)
         return;
     const Message_00000001415180E0* pCurrent = pService->GetSettings();
     Message_00000001415180E0 tSettings;
     tSettings.MergeFrom(*pCurrent);
     tSettings.nHasBits |= 0x180;
-    tSettings.pSecond = pSecond;
-    tSettings.pFirst = pFirst;
+    tSettings.pSecond = t_pSecond.v;
+    tSettings.pFirst = t_pFirst.v;
     pService->SetSettings(&tSettings);
 }
