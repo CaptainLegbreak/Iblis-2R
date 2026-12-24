@@ -43,6 +43,7 @@ void sub_000000014020BDD0(unsigned char nVersion, D2UnitStrc* pUnit, Skill_14020
         nPercent = pSkillsTxt->nDamagePercent;
     nMin += nPercent * nMin / 100;
     nMax += nPercent * nMax / 100;
+    // the fifth argument is never read and the link removed it, so its value here is not known
     sub_0000000140205770(pUnit, &nMin, &nMax, pColor, 0, (D2SkillStrc*)pSkill);
     char szText[32];
     int nTop = nMin + 1;
