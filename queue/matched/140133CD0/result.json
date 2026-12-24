@@ -1,0 +1,50 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000140133CD0",
+ "target": "sub_0000000140133CD0",
+ "problems": [],
+ "functions_verified": [
+  "0x0000000140133CD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x49",
+   "callee": "0x00000001400C0520",
+   "name": "",
+   "argument": 2,
+   "removed": "xor edx, edx",
+   "bytes": "33d2"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "bb60887239e42dcf6c411cdd2c21e78c50c4c9f8f83cf6216e81b0691ee4c058",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:55:00",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_0000000140133CD0: ours is 122 bytes, the original is 94 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140133CD0: ours is 120 bytes, the original",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140133CD0: ours is 122 bytes, the original is 94 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140133CD0: ours is 120 bytes, the original"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:58:46"
+}

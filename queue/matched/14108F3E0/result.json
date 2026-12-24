@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014108F3E0",
+ "target": "Owner_14108F3E0::sub_000000014108F3E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_1400357E0::String_1400357E0, AllocCallable_14108F3E0, CapturedFunction_14108F3E0::CapturedFunction_14108F3E0, CapturedFunction_14108F3E0::CapturedFunction_14108F3E0, CapturedFunction_14108F3E0::~CapturedFunction_14108F3E0, Function_14108F3E0::Word, Function_14108F3E0::~Function_14108F3E0, Error_14108F3E0::Error_14108F3E0, MessageBase_14108F3E0::MessageBase_14108F3E0, Response_14108F3E0::Response_14108F3E0, Capture_14108F3E0::Capture_14108F3E0, Capture_14108F3E0::Capture_14108F3E0, CallableBase_14108F3E0::CallableBase_14108F3E0, Callable_14108F3E0::Callable_14108F3E0, Array_14108F3E0::PushBack, ?0UCallable_14108F3E0"
+ ],
+ "functions_verified": [
+  "0x000000014108F3E0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "59e99495e5e6494e1ea5c6958e6c705d0177568115105dd5fc8521c77c8e10f0",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:57:01",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Owner_14108F3E0::sub_000000014108F3E0: ours is 526 bytes, the original is 465 bodies not compared (no marker and not used by the target): operator new, String_1",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Owner_14108F3E0::sub_000000014108F3E0: ours is 526 bytes, the original is 465 bodies not compared (no marker and not used by the target): operator new, String_1"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:58:46"
+}

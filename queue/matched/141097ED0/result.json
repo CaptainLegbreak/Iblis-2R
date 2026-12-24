@@ -1,0 +1,43 @@
+{
+ "status": "MATCHED",
+ "va": "0x0000000141097ED0",
+ "target": "Handler_141097ED0::sub_0000000141097ED0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, Slot::Slot, Slot::Slot, Slot::Slot, Function::~Function, FunctionArray::PushBack, Service::Post, PayloadBase::PayloadBase, String::String, Result::Result, Answer_141097ED0::Answer_141097ED0, Answer_141097ED0::~Answer_141097ED0, Answer_141097ED0Impl::Answer_141097ED0Impl, ?0UAnswer_141097ED0"
+ ],
+ "functions_verified": [
+  "0x0000000141097ED0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e3949aa1ebf8bbfa871fde56424d77e6ab77f5d81667c546bc6059a2bfdd9e9b",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:57:32",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 Handler_141097ED0::sub_0000000141097ED0: ours is 412 bytes, the original is 339 bodies not compared (no marker and not used by the target): operator new, Slot::",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 Handler_141097ED0::sub_0000000141097ED0: ours is 412 bytes, the original is 339 bodies not compared (no marker and not used by the target): operator new, Slot::"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:58:46"
+}

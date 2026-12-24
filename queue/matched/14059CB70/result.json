@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014059CB70",
+ "target": "sub_000000014059CB70",
+ "problems": [],
+ "functions_verified": [
+  "0x000000014059CB70"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "162d76652297e8ea2a52aa62670f5952d18a2fbd91fd26b853577387a0637954",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 21:56:05",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 sub_000000014059CB70+0x5: sub_000000014059A570 is marked 0x14059a570 but the original uses 0x10d269845. That is outside the image: not a real target, but other ",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014059CB70+0x5: sub_000000014059A570 is marked 0x14059a570 but the original uses 0x10d269845. That is outside the image: not a real target, but other "
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:58:46"
+}

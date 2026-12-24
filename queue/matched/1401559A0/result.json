@@ -1,0 +1,55 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401559A0",
+ "target": "sub_00000001401559A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Initializer_1401559A0::Initializer_1401559A0, Widget::begin, Widget::end, CLIENT_GetInputMode, GetCursorItem, GetPage, DropCursorItem"
+ ],
+ "functions_verified": [
+  "0x00000001401559A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x16b",
+   "callee": "0x00000001400A62C0",
+   "name": "sub_00000001400A62C0",
+   "argument": 1,
+   "removed": "xor ecx, ecx",
+   "bytes": "33c9"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [
+  "moved the static guard's initialiser inline at +0x2b (54 bytes)",
+  "the initialiser at +0x2d shares the unwind entry around it"
+ ],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b8dd1af3ca17c55770b88dd2ef4ad69e2fad31e6cf8c2031e47633510e80e881",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": "exe",
+ "tls_unneeded": false,
+ "time": "2026-12-24 21:54:25",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "0 with the PGO layout (moved the static guard's initialiser inline at +0x2b (54 bytes); the initialiser at +0x2d shares the unwind entry around it): sub_000000014",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 with the PGO layout (moved the static guard's initialiser inline at +0x2b (54 bytes); the initialiser at +0x2d shares the unwind entry around it): sub_000000014"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 21:58:46"
+}
