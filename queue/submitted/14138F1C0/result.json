@@ -1,0 +1,67 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014138F1C0",
+ "target": "sub_000000014138F1C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Text_1413A0190::Text_1413A0190, Text_1413A0190::~Text_1413A0190, DoneFunction::Get, DoneFunction::operator(), TextOf, Assign"
+ ],
+ "functions_verified": [
+  "0x000000014138F1C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xcd",
+   "callee": "0x00000001413B2D80",
+   "name": "sub_00000001413B2D80",
+   "argument": 3,
+   "removed": "xor r8d, r8d",
+   "bytes": "4533c0"
+  },
+  {
+   "at": "+0xbf",
+   "callee": "0x00000001413B2D80",
+   "name": "sub_00000001413B2D80",
+   "argument": 4,
+   "removed": "mov r9d, 0x42",
+   "bytes": "41b942000000"
+  },
+  {
+   "at": "+0xc5",
+   "callee": "0x00000001413B2D80",
+   "name": "sub_00000001413B2D80",
+   "argument": 7,
+   "removed": "mov dword ptr [rsp + 0x30], 0",
+   "bytes": "c744243000000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7621e4317b57d006024cac27cd45f6815a777db3fa1e9b70450cdf598ee39b3c",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:08:02",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 23:41:32Z",
+   "released": "2026-12-24 00:09:47Z",
+   "reason": "equal but for the unused arguments 2, 3 and 6 of 0x1413B2D80 (review requested 2026-12-23 23:52 UTC); submit this source when they are recorded",
+   "compiles": 3,
+   "distance": 1017,
+   "last_problem": "sub_000000014138F1C0: ours is 416 bytes, the original is 399",
+   "best": true
+  }
+ ]
+}

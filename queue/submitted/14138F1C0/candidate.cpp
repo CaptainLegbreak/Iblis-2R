@@ -344,8 +344,8 @@ static __forceinline ipc_msg_hdr* create_hdr(unsigned int op, size_t* len, char*
     return hdr;
 }
 
-struct _DNSRecord_t;
-int DNSServiceAddRecord(DNSServiceOp* sdRef, _DNSRecord_t** RecordRef, unsigned int flags, unsigned short rrtype, unsigned short rdlen, const void* rdata, unsigned int ttl);   // 0x00000001413B2D80
+struct _DNSRecordRef_t;
+int DNSServiceAddRecord(DNSServiceOp* sdRef, _DNSRecordRef_t** RecordRef, unsigned int flags, unsigned short rrtype, unsigned short rdlen, const void* rdata, unsigned int ttl);   // 0x00000001413B2D80
 struct IDone
 {
     virtual void Destroy(int nFlags);
@@ -366,7 +366,7 @@ struct Registration
 {
     void* a00[2];                           // 0x00
     DNSServiceOp* pService;                 // 0x10
-    _DNSRecord_t* pRecord;                  // 0x18
+    _DNSRecordRef_t* pRecord;                  // 0x18
     int nVersion;                           // 0x20
     Text_1413A0190 tName;                   // 0x28
     Text_1413A0190 tDomain;                 // 0x50
