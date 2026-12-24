@@ -1,0 +1,53 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408FBC50",
+ "target": "sub_00000001408FBC50",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, atomic_signal_fence, std::_Check_memory_order, Pools::Allocate, Pools::Free, Holder_1408FBC50::Holder_1408FBC50, Storage_1408FBC50::Storage_1408FBC50, Storage_1408FBC50::Set, Link_1408FBC50::Link_1408FBC50, State_1408FBC50::State_1408FBC50, Job_1408FBC50::Destroy, Job_1408FBC50::Job_1408FBC50, JobPointer_1408FBC50::JobPointer_1408FBC50, JobPointer_1408FBC50::~JobPointer_1408FBC50, std::I$03::?$_Atomic_storage::load, std::I$03::?$_Atomic_integral::fetch_and, ??B?$atomic@I@std@@QEBAIXZ, _Atomic_address_as, _Atomic_address_as"
+ ],
+ "functions_verified": [
+  "0x00000001408FBC50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "629a48068230edf41d783c60fecacf717bd1d942ede2a5a691f7c6b22b241e58",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:16:16",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-19 20:58:52",
+   "released": "2026-12-19 21:12:48",
+   "reason": "close: register allocation and one call form left; see NOTES",
+   "compiles": 12,
+   "distance": 1001,
+   "last_problem": "sub_00000001408FBC50: ours is 507 bytes, the original is 503",
+   "best": true
+  },
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-23 18:09:03Z",
+   "released": "2026-12-23 18:45:10Z",
+   "reason": "One instruction out of place: the load of the ready mask (+0x3324) comes before nBit = 1u << i, in the original after it. With std::atomic_signal_fence(std::memory_order_seq_cst) between the two lines it is byte-equal; asked in docs/handoff/verifier-requests.md (18:46) whether a labelled one is allowed. Tried without it: 60 ways to write the shift and the test, getters, a mask struct, empty loops, volatile and atomic loads.",
+   "compiles": 14,
+   "distance": 0,
+   "last_problem": "sub_00000001408FBC50: 17 byte(s) differ, first at +0x50: ours 8b 83 24 33 00 00 48 8b / original 48 8b ce 41 b8 01 00 00",
+   "best": true
+  }
+ ]
+}

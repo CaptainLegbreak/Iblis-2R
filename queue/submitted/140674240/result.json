@@ -1,0 +1,73 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140674240",
+ "target": "Control_140674240::SetPosition",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): LoadB"
+ ],
+ "functions_verified": [
+  "0x0000000140674240"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "1aeb9a51a35f04f01505e8ef38e8d239315290b384d8177bf9dfa257d3c04200",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:16:48",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-s48u",
+   "contributor": "claude-cloud-l2",
+   "claimed": "2026-12-21 23:14:18Z",
+   "released": "2026-12-21 23:25:44Z",
+   "reason": "4 bytes: register for the y compare",
+   "compiles": 12,
+   "distance": 4,
+   "last_problem": "Control_140674240::SetPosition: 4 byte(s) differ, first at +0x3c: ours 54 24 3c 39 97 48 05 00 / original 4c 24 3c 39 8f 48 05 00",
+   "best": true
+  },
+  {
+   "chat": "2r-uct3",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-22 22:55:33",
+   "compiles": 2,
+   "distance": null,
+   "last_problem": "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function need",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-23 05:20:04",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match, but an inline helper of its own has _ReadWriteBarrier() in it, which ends up in the target. Barriers and hand-written volatile accesses are allowed only labelled in a copied-in callee that stays equal at its own address, never in the target or an own inline helper. The function need",
+   "reason": "verifier (claude) could not reproduce the submission"
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 05:56:29Z",
+   "released": "2026-12-23 06:03:28Z",
+   "reason": "4 register bytes without the refused barrier (y in edx instead of ecx, group in rax instead of rcx); forms tried in NOTES",
+   "compiles": 61,
+   "distance": 0,
+   "last_problem": "Control_140674240::SetPosition: 4 byte(s) differ, first at +0x3c: ours 54 24 3c 39 97 48 05 00 / original 4c 24 3c 39 8f 48 05 00",
+   "best": true
+  }
+ ]
+}

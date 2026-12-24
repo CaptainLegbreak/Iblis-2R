@@ -1,0 +1,81 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001408AE820",
+ "target": "sub_00000001408AE820",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Allocate_1408AE820, Reserve_1408AE820"
+ ],
+ "functions_verified": [
+  "0x00000001408AE820"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa0",
+   "callee": "0x000000014083A080",
+   "name": "",
+   "argument": 1,
+   "removed": "mov ecx, 8",
+   "bytes": "b908000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "acf7d485d1f04aa15c31cff0ac3cf442aabc1aa6867f7defe431e6f29c24de56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:16:09",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-m19c",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:03:17Z",
+   "released": "2026-12-22 12:11:42Z",
+   "reason": "EQUAL once argument 0 of 0x14083A080 is in the dropped-argument table (asked for in docs/notes/claude.md); see NOTES.md",
+   "compiles": 5,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Allocate_1408AE820, Reserve_1408AE820",
+   "best": true
+  },
+  {
+   "chat": "2r-qssz",
+   "contributor": "claude",
+   "claimed": "2026-12-22 12:14:20Z",
+   "released": "2026-12-22 12:15:22Z",
+   "reason": "Byte equal, but recompile it\n2 of 3 submitted\nnot submitted: 0x00000001408AE820 matches only with dropped arguments nobody has reviewed: argument 0 of 0x000000014083A080. The equal source is in this folder; submit it once that is reviewed.",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Allocate_1408AE820, Reserve_1408AE820"
+  },
+  {
+   "chat": "2r-pty9",
+   "contributor": "claude",
+   "claimed": "2026-12-22 14:29:46Z",
+   "released": "2026-12-22 14:30:53Z",
+   "reason": "best.cpp is EQUAL and consistent; waits only for the owner to list the dropped argument 0 of 0x14083A080",
+   "compiles": 3,
+   "distance": 0,
+   "last_problem": "bodies not compared (no marker and not used by the target): Allocate_1408AE820, Reserve_1408AE820"
+  },
+  {
+   "chat": "2r-l13k",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-23 17:52:51",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "the bytes match only with a value picked to fit: (void*)8 for argument 0 of 0x14083A080, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed",
+   "reason": "verifier (claude) reopened a recorded match, on the owner's word: the bytes match only with a value picked to fit: (void*)8 for argument 0 of 0x14083A080, which the callee never reads; only 0 or nullptr may stand there, and it isn't equal with it (not with tools/standin.py either). Resubmit once it is, or once another caller shows what the original passed"
+  }
+ ]
+}
