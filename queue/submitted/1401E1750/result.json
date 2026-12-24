@@ -1,0 +1,47 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001401E1750",
+ "target": "sub_00000001401E1750",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FindTyped_1401E1750, GetTyped_1401E1750"
+ ],
+ "functions_verified": [
+  "0x00000001401E1750"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x115",
+   "callee": "0x00000001401E1450",
+   "name": "sub_00000001401E1450",
+   "argument": 3,
+   "removed": "mov r8d, 0x2b7e1516",
+   "bytes": "41b816157e2b"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [
+  {
+   "callee": "0x00000001401E1450",
+   "name": "sub_00000001401E1450",
+   "argument": 3,
+   "zeros": 1,
+   "number": 729683222
+  }
+ ],
+ "imports": {},
+ "source_sha256": "564a851c58bba595a3358070f044624fdfbeeb0354db51b8c8cec9f0133f9c2a",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 13:55:03",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}

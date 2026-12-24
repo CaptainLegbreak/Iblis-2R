@@ -1,0 +1,48 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001404824E0",
+ "target": "sub_00000001404824E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): HashName, String_1400357E0::String_1400357E0, String_1400357E0::~String_1400357E0, Event_1404824E0::GetText"
+ ],
+ "functions_verified": [
+  "0x000000014005FAB0",
+  "0x00000001404824E0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x139",
+   "callee": "0x0000000140487C90",
+   "name": "sub_0000000140487C90",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  },
+  {
+   "at": "+0x17d",
+   "callee": "0x0000000140487DE0",
+   "name": "sub_0000000140487DE0",
+   "argument": 1,
+   "removed": "mov rcx, rdi",
+   "bytes": "488bcf"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "53a3635d8b61b7c5233db178f231094862557669b11da7c44f179fac369a0065",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 13:54:57",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": []
+}
