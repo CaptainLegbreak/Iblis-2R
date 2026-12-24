@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-mkh0",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:18:22Z",
+  "released": "2026-12-24 04:21:26Z",
+  "reason": "Complete SkillItem1676 timer plus all current Spawn64/Mode48/AI/state/event source helpers; all7callback inputs and9asserts retained. One fullbody2092normalized/native2090; readonlyequiv refuses13ours/11native. Canonical typedef marker-only correction, no source variants/EQUAL. Archived.",
+  "compiles": 1,
+  "distance": 1068,
+  "last_problem": "SKILLITEM_TimerCallback_ReanimateMonster: ours is 2158 bytes, the original is 2090",
+  "best": true
+ }
+]
