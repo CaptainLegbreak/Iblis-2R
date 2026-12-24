@@ -4269,7 +4269,7 @@
 "0x0000000141645AF8": {
 "name": "g_0000000141645AF8",
 "proto": "char[]",
-"source": "declarations in 110 unit(s)",
+"source": "declarations in 111 unit(s)",
 "text": "extern const char g_0000000141645AF8[];"
 },
 "0x0000000141645B18": {
@@ -9465,7 +9465,7 @@
 "0x000000014169B820": {
 "name": "g_000000014169B820",
 "proto": "char[]",
-"source": "declarations in 1770 unit(s)",
+"source": "declarations in 1771 unit(s)",
 "text": "extern const char g_000000014169B820[];"
 },
 "0x000000014169B908": {
@@ -18852,10 +18852,16 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const void* g_000000014170C978[];"
 },
+"0x000000014170C9A8": {
+"name": "g_000000014170C9A8",
+"proto": "char[]",
+"source": "declarations in 2 unit(s)",
+"text": "extern const char g_000000014170C9A8[];"
+},
 "0x000000014170C9E0": {
 "name": "g_000000014170C9E0",
 "proto": "void const*[]",
-"source": "declarations in 1 unit(s)",
+"source": "declarations in 2 unit(s)",
 "text": "extern const void* g_000000014170C9E0[];"
 },
 "0x000000014170CB18": {
@@ -19098,6 +19104,18 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const char g_00000001417119D0[];"
 },
+"0x0000000141711A00": {
+"name": "g_0000000141711A00",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_0000000141711A00[];"
+},
+"0x0000000141711A48": {
+"name": "g_0000000141711A48",
+"proto": "char[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern const char g_0000000141711A48[];"
+},
 "0x0000000141711AB0": {
 "name": "g_0000000141711AB0",
 "proto": "void*[]",
@@ -19170,17 +19188,35 @@
 "source": "declarations in 1 unit(s)",
 "text": "extern const char g_00000001417123C8[0x24];"
 },
+"0x0000000141712518": {
+"name": "g_0000000141712518",
+"proto": "void*[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_0000000141712518[];"
+},
 "0x0000000141712570": {
 "name": "g_0000000141712570",
 "proto": "void*[]",
 "source": "declarations in 2 unit(s)",
 "text": "extern void* g_0000000141712570[];"
 },
+"0x00000001417125A0": {
+"name": "g_00000001417125A0",
+"proto": "void*[]",
+"source": "declarations in 1 unit(s)",
+"text": "extern void* g_00000001417125A0[];"
+},
 "0x00000001417125B0": {
 "name": "g_00000001417125B0",
-"proto": "char[]",
+"proto": "void*[]",
+"source": "declarations in 2 unit(s)",
+"text": "extern void* g_00000001417125B0[];"
+},
+"0x0000000141712638": {
+"name": "g_0000000141712638",
+"proto": "void*[]",
 "source": "declarations in 1 unit(s)",
-"text": "extern const char g_00000001417125B0[];"
+"text": "extern void* g_0000000141712638[];"
 },
 "0x00000001417126B8": {
 "name": "g_00000001417126B8",
@@ -28305,7 +28341,7 @@
 "0x0000000141C2D868": {
 "name": "g_0000000141C2D868",
 "proto": "void(*)(D2FileTimeStrc*)",
-"source": "declarations in 42 unit(s)",
+"source": "declarations in 43 unit(s)",
 "text": "extern D2GetSystemTimeFn g_0000000141C2D868;"
 },
 "0x0000000141C2D870": {
@@ -36597,7 +36633,7 @@
 "0x0000000141C7874C": {
 "name": "g_0000000141C7874C",
 "proto": "unsigned short",
-"source": "declarations in 2 unit(s)",
+"source": "declarations in 3 unit(s)",
 "text": "extern unsigned short g_0000000141C7874C;"
 },
 "0x0000000141C78966": {
@@ -36615,7 +36651,7 @@
 "0x0000000141C78ABF": {
 "name": "g_0000000141C78ABF",
 "proto": "unsigned char",
-"source": "declarations in 23 unit(s)",
+"source": "declarations in 24 unit(s)",
 "text": "extern unsigned char g_0000000141C78ABF;"
 },
 "0x0000000141C78ADA": {
@@ -36641,6 +36677,12 @@
 "proto": "Object_14151EBD0",
 "source": "declarations in 1 unit(s)",
 "text": "extern Object_14151EBD0 g_0000000141C78C40;"
+},
+"0x0000000141C79044": {
+"name": "g_0000000141C79044",
+"proto": "unsigned char",
+"source": "declarations in 1 unit(s)",
+"text": "extern unsigned char g_0000000141C79044;"
 },
 "0x0000000141C79046": {
 "name": "g_0000000141C79046",
@@ -43581,7 +43623,7 @@
 "0x0000000141D259C0": {
 "name": "g_aDataTables",
 "proto": "D2DataTablesSlotStrc[]",
-"source": "declarations in 524 unit(s)",
+"source": "declarations in 525 unit(s)",
 "text": "extern D2DataTablesSlotStrc g_aDataTables[4];"
 },
 "0x0000000141D259D0": {
@@ -60831,7 +60873,7 @@
 "0x0000000141DD2314": {
 "name": "g_PlayerIndex",
 "proto": "int",
-"source": "declarations in 152 unit(s)",
+"source": "declarations in 154 unit(s)",
 "text": "extern int g_PlayerIndex;"
 },
 "0x0000000141DD2318": {
@@ -63783,13 +63825,13 @@
 "0x0000000141E3F448": {
 "name": "g_DefaultAllocator",
 "proto": "DefaultAllocator",
-"source": "declarations in 1797 unit(s)",
+"source": "declarations in 1798 unit(s)",
 "text": "extern DefaultAllocator g_DefaultAllocator;"
 },
 "0x0000000141E3F510": {
 "name": "g_pAllocator",
 "proto": "IAllocator*",
-"source": "declarations in 1813 unit(s)",
+"source": "declarations in 1814 unit(s)",
 "text": "extern IAllocator* g_pAllocator;"
 },
 "0x0000000141E3F518": {
@@ -95363,7 +95405,7 @@
 "0x000000014006B290": {
 "name": "sub_000000014006B290",
 "proto": "Unit*(int)",
-"source": "declarations in 126 unit(s)",
+"source": "declarations in 128 unit(s)",
 "text": "Unit* sub_000000014006B290(int nId);"
 },
 "0x000000014006B2C0": {
@@ -98911,6 +98953,12 @@
 "proto": "Obj1400BDC70*(Obj1400BDC70*)",
 "source": "definition in 0x00000001400BDC70",
 "text": "Obj1400BDC70* sub_00000001400BDC70(Obj1400BDC70* pThis);"
+},
+"0x00000001400BE740": {
+"name": "ControllerManager::ReadDefaultClassButtonMapping",
+"proto": "void(JsonObject)",
+"source": "definition in 0x00000001400BE740",
+"text": "__declspec(safebuffers) void ControllerManager::ReadDefaultClassButtonMapping(JsonObject tObject);"
 },
 "0x00000001400BFB10": {
 "name": "sub_00000001400BFB10",
@@ -103327,6 +103375,12 @@
 "proto": "void(Widget*,Message_140C4C190*)",
 "source": "definition in 0x0000000140159E50",
 "text": "void sub_0000000140159E50(Widget* pThis, Message_140C4C190* pMessage);"
+},
+"0x0000000140159F30": {
+"name": "YouDiedModal::GetMessage",
+"proto": "NewString()",
+"source": "definition in 0x0000000140159F30",
+"text": "NewString YouDiedModal::GetMessage();"
 },
 "0x000000014015A170": {
 "name": "sub_000000014015A170",
@@ -129461,7 +129515,7 @@
 "0x0000000140477D70": {
 "name": "sub_0000000140477D70",
 "proto": "void*(StringView_1401A9400 const*)",
-"source": "declarations in 145 unit(s)",
+"source": "declarations in 146 unit(s)",
 "text": "void* sub_0000000140477D70(const StringView_1401A9400* pName);"
 },
 "0x0000000140477F20": {
@@ -182758,9 +182812,9 @@
 },
 "0x0000000140895930": {
 "name": "sub_0000000140895930",
-"proto": "void(Arg1_1407FA490*,Arg2_1407FA490,Arg3_1407FA490,Arg4_1407FA490)",
-"source": "declarations in 1 unit(s)",
-"text": "void sub_0000000140895930(Arg1_1407FA490* pFirst, Arg2_1407FA490 eSecond, Arg3_1407FA490 tThird, Arg4_1407FA490 tFourth);"
+"proto": "void(entt :: registry&,entt :: entity,entt :: meta_type,JsonObject_140675930 const&)",
+"source": "definition in 0x0000000140895930",
+"text": "void sub_0000000140895930(entt::registry& tRegistry, const entt::entity nEntity, entt::meta_type tType, const JsonObject_140675930& tObject);"
 },
 "0x0000000140895B80": {
 "name": "sub_0000000140895B80",
@@ -206891,7 +206945,7 @@
 "0x0000000140B57020": {
 "name": "sub_0000000140B57020",
 "proto": "void(char const*,int,char const*,int,char const*,...)",
-"source": "declarations in 144 unit(s)",
+"source": "declarations in 145 unit(s)",
 "text": "void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);"
 },
 "0x0000000140B57090": {
@@ -246224,6 +246278,18 @@
 "source": "definition in 0x000000014104AB10",
 "text": "Pair_14104AB10* sub_000000014104AB10(Pair_14104AB10* pOut, const double* pFirst, const double* pSecond);"
 },
+"0x000000014104AE00": {
+"name": "sub_000000014104AE00",
+"proto": "void(Rect_14104AE00 const*,unsigned short const*,List_14104AE00*,Vector2_1410496A0 const*const*,unsigned int,int*)",
+"source": "definition in 0x000000014104AE00",
+"text": "void sub_000000014104AE00(const Rect_14104AE00* pRects, const unsigned short* pIndices, List_14104AE00* pList, const Vector2_1410496A0* const* ppVertices, unsigned int nMask, int* pCounts);"
+},
+"0x000000014104B030": {
+"name": "sub_000000014104B030",
+"proto": "void(Rect_14104B030 const*,unsigned int const*,Triangles_14104B030*,Vertices_14104B030 const*,unsigned int,unsigned int*)",
+"source": "definition in 0x000000014104B030",
+"text": "void sub_000000014104B030(const Rect_14104B030* pTiles, const unsigned int* pIndices, Triangles_14104B030* pTriangles, const Vertices_14104B030* pVertices, unsigned int nListMask, unsigned int* pCounts);"
+},
 "0x000000014104B250": {
 "name": "Indices_14104B250::SetIndexSize",
 "proto": "bool(int)",
@@ -281326,9 +281392,9 @@
 },
 "0x0000000141294C10": {
 "name": "sub_0000000141294C10",
-"proto": "SharedRef<Service_1412933C0>(Transport_1412933C0*,Context_1412933C0*,void*)",
-"source": "declarations in 1 unit(s)",
-"text": "SharedRef<Service_1412933C0> sub_0000000141294C10(Transport_1412933C0* pTransport, Context_1412933C0* pContext, void* pThird);"
+"proto": "SharedAgent(Service*,Transport*,Executor*)",
+"source": "definition in 0x0000000141294C10",
+"text": "SharedAgent sub_0000000141294C10(Service* pService, Transport* pTransport, Executor* pExecutor);"
 },
 "0x0000000141294EA0": {
 "name": "sub_0000000141294EA0",
@@ -284127,10 +284193,10 @@
 "text": "Handle_1412BD4C0* sub_00000001412BD4C0(Handle_1412BD4C0* pThis);"
 },
 "0x00000001412BD730": {
-"name": "Connection_1412BD730",
-"proto": null,
-"source": "declarations in 0 unit(s)",
-"text": null
+"name": "Connection_1412BD730::Connection_1412BD730",
+"proto": "(void*,Weak_1412BD730)",
+"source": "definition in 0x00000001412BD730",
+"text": "Connection_1412BD730::Connection_1412BD730(void* pTheLoop, Weak_1412BD730 tTheClient);"
 },
 "0x00000001412BD890": {
 "name": "~Object_1412BEF40",
@@ -284186,6 +284252,12 @@
 "source": "definition in 0x00000001412BF8B0",
 "text": "unsigned int Host_1412BF8B0::GetAddress();"
 },
+"0x00000001412BF980": {
+"name": "Queue_1412BF980",
+"proto": null,
+"source": "declarations in 0 unit(s)",
+"text": null
+},
 "0x00000001412BFA50": {
 "name": "sub_00000001412BFA50",
 "proto": "void(Queue_1346940*)",
@@ -284205,7 +284277,7 @@
 "text": "bool sub_00000001412BFC50(Queue_1346940*self,unsigned long long*out);"
 },
 "0x00000001412BFDD0": {
-"name": "Value_1412C2E20",
+"name": "Queue_1412BFDD0",
 "proto": null,
 "source": "declarations in 0 unit(s)",
 "text": null
@@ -284389,6 +284461,12 @@
 "proto": "(void*,void*,Address_1412C3C10 const&,Address_1412C3C10 const&,Weak_1412BD730 const&)",
 "source": "definition in 0x00000001412C3C10",
 "text": "Block_1412C3C10::Block_1412C3C10(void* pLoop, void* p20, const Address_1412C3C10& tHost, const Address_1412C3C10& tLocal, const Weak_1412BD730& tListener);"
+},
+"0x00000001412C3E10": {
+"name": "Client_1412C3E10::Client_1412C3E10",
+"proto": "(void*,void*,Weak_1412C3E10,Object_1407AF450*)",
+"source": "definition in 0x00000001412C3E10",
+"text": "Client_1412C3E10::Client_1412C3E10(void* pTheLoop, void* pThe20, Weak_1412C3E10 tTheListener, Object_1407AF450* pHandle);"
 },
 "0x00000001412C3FE0": {
 "name": "Host_1412C3FE0",
@@ -285289,6 +285367,12 @@
 "proto": "void(Registry_1412D4AC0*,unsigned long long)",
 "source": "definition in 0x00000001412D4AC0",
 "text": "void sub_00000001412D4AC0(Registry_1412D4AC0* pThis, unsigned long long nKey);"
+},
+"0x00000001412D4F40": {
+"name": "Request_1412D4F40::Complete",
+"proto": "void(void*,void*)",
+"source": "definition in 0x00000001412D4F40",
+"text": "void Request_1412D4F40::Complete(void* pRequest, void* pResult);"
 },
 "0x00000001412D5100": {
 "name": "sub_00000001412D5100",
@@ -286369,6 +286453,12 @@
 "proto": "()",
 "source": "definition in 0x00000001412E4D50",
 "text": "Service_1412E4D50::~Service_1412E4D50();"
+},
+"0x00000001412E5000": {
+"name": "Client_1412E5000::Client_1412E5000",
+"proto": "(void*,Loop_1412E5000*,void*,void*,void*,void*,void*)",
+"source": "definition in 0x00000001412E5000",
+"text": "Client_1412E5000::Client_1412E5000(void* pThe008, Loop_1412E5000* pTheLoop, void* pThe018, void* pThe020, void* pThe028, void* pThe030, void* pThe038);"
 },
 "0x00000001412E5240": {
 "name": "sub_00000001412E5240",

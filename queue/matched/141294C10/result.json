@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000141294C10",
  "target": "sub_0000000141294C10",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "sub_0000000141294C10: ours is 552 bytes, the original is 558 bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_stor",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000141294C10: ours is 552 bytes, the original is 558 bodies not compared (no marker and not used by the target): operator new, std::J$03::?$_Atomic_stor"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412BD730",
  "target": "Connection_1412BD730::Connection_1412BD730",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "Connection_1412BD730::Connection_1412BD730: ours is 364 bytes, the original is 352 bodies not compared (no marker and not used by the target): std::_Check_memor",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Connection_1412BD730::Connection_1412BD730: ours is 364 bytes, the original is 352 bodies not compared (no marker and not used by the target): std::_Check_memor"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

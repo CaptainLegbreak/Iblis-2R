@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001412E5000",
  "target": "Client_1412E5000::Client_1412E5000",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "Client_1412E5000::Client_1412E5000: ours is 566 bytes, the original is 573 bodies not compared (no marker and not used by the target): Now_1412E5000, operator-,",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Client_1412E5000::Client_1412E5000: ours is 566 bytes, the original is 573 bodies not compared (no marker and not used by the target): Now_1412E5000, operator-,"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

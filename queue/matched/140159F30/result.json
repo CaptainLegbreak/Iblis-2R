@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140159F30",
  "target": "YouDiedModal::GetMessage",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "0 YouDiedModal::GetMessage+0x16b: sub_000000014006B290 is marked 0x14006b290 but the original uses 0xf20543dc. That is outside the image: not a real target, but o",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 YouDiedModal::GetMessage+0x16b: sub_000000014006B290 is marked 0x14006b290 but the original uses 0xf20543dc. That is outside the image: not a real target, but o"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

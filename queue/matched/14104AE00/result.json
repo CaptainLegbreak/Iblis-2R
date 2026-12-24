@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x000000014104AE00",
  "target": "sub_000000014104AE00",
  "problems": [
@@ -37,5 +37,7 @@
    "last_problem": "0 sub_000000014104AE00: ours is 536 bytes, the original is 552 bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Vector_141",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_000000014104AE00: ours is 536 bytes, the original is 552 bodies not compared (no marker and not used by the target): ??_H@YAXPEAX_K1P6APEAX0@Z@Z, Vector_141"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

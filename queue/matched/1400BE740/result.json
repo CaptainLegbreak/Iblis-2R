@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x00000001400BE740",
  "target": "ControllerManager::ReadDefaultClassButtonMapping",
  "problems": [
@@ -46,5 +46,7 @@
    "last_problem": "1 ControllerManager::ReadDefaultClassButtonMapping: ours is 556 bytes, the original is 517 with 1 LTCG dropped-argument setup(s) removed: ControllerManager::ReadD",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 1 ControllerManager::ReadDefaultClassButtonMapping: ours is 556 bytes, the original is 517 with 1 LTCG dropped-argument setup(s) removed: ControllerManager::ReadD"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }

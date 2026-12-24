@@ -1,5 +1,5 @@
 {
- "status": "EQUAL",
+ "status": "MATCHED",
  "va": "0x0000000140895930",
  "target": "sub_0000000140895930",
  "problems": [
@@ -39,5 +39,7 @@
    "last_problem": "0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato",
    "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: 0 sub_0000000140895930: ours is 596 bytes, the original is 584 bodies not compared (no marker and not used by the target): std::_J::?$numeric_limits::max, operato"
   }
- ]
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 22:13:26"
 }
