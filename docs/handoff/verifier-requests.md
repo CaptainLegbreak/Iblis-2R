@@ -97,6 +97,11 @@ How it works:
   and the state bits at +0xAF0; the BGS errors `""` have a text here (`[INTERNAL] ...`); 33 virtual functions in Source/Proto had another address (put right).
 - 2026-12-24 19:45, 2r-c104 (verifier), **shared causes of the functions that came back with the move**: docs/MATCHING_LESSONS.md, "What changed between 95032 and 91923", and contrib/port91923/shared_changes.py. The state logger
   alone freed 59 quest functions. names.csv calls 0x14031BB80 QUESTS_StateDebug; it is the function QUESTS_StateDebug calls (owner side).
+- 2026-12-24 23:49, 2r-l31k, `argument`: `0x0000000140933F10` argument 0 (rcx). Its matched source takes a `pUnused` first and loads rcx itself before any read. None of its three call sites (0x14093393E, 0x14093394B, 0x140934462) sets rcx.
+  With the entry 0x140934310 (404 bytes) is byte-equal as it stands in queue/attempted. The source passes nullptr.
+- 2026-12-24 23:49, 2r-l31k, `argument` and `question`: `0x00000001404FFF40` argument 3 (r9). Its three call sites, all in its own `each` (0x1405272C6, 0x1405273C1, 0x1405274B3), set rcx, edx, r8 and the slot at [rsp+20h] and not r9, and the callee
+  writes r9b before any read. With the entry 0x1405271C0 (791 bytes) is byte-equal in queue/attempted, but only when the source passes a value it reads from the third component; with 0 it is 18 bytes off (order of a few instructions
+  before the third call). That value is picked to fit and the source says so. If only 0 is acceptable, take the entry alone and leave the function open.
 
 ## Answered
 - Dec 24, 09:20, `argument`, passed (2r-c104), in the table: 0x1408A3340:1 (2r-l32k), 0x140398870:2 (2r-l39k), 0x140B911F0:1, 0x140CE0550:0, 0x140B88E90:0, 0x140666900:0, 0x140666AF0:0, 0x140666CE0:0, 0x1406692A0:0, 0x140699370:0 and
