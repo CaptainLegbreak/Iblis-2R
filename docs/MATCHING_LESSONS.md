@@ -5069,3 +5069,26 @@ Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for
 - **Getters in the last arguments**: calling `UNITS_GetSeed(pUnit)` in each roll instead of keeping a seed pointer moved the saved registers of 0x14047B380 into place.
 - **A sum kept in its own local until both parts are done** (`nKick += Ratio(nKick); ... nMin += nKick;`): the image's late `lea r10d,[rbx+r11]` (0x14044B990).
 - **`else if (id && (p = Find(id), level >= 0 && p))`**: the comma keeps the order of the tests and one shared fail block (0x14048E780).
+
+## Network client code (0x14131F000-0x1413AFFFF), quick levers first (2r-l25r, 2026-12-24)
+
+- **This code is C++17**: start with `// iblis: std:c++17`. Function pointers and objects are loaded before the arguments, class temporaries are built inside the call.
+- **Four quick levers before any rewording**, each a few seconds for a whole file: `__declspec(noalias)` on one callee, on two, on all; one labelled empty loop at each statement; `std::atomic` in place of
+  hand-written `_InterlockedCompareExchange` loops; a one-member struct around a time or a handle. They solved 0x14139A350, 0x141358450, 0x14137A340 (noalias), 0x14134ABF0, 0x1414F9A30 (loop),
+  0x140954B80 (`std::atomic<long>`, r8 and r9 swapped before) and 0x141374480 (struct).
+- **noalias on a function that returns a class by value** (0x14139A350): the original reads the returned list's fields once and keeps them in registers over later calls, also for the destructor; without it
+  ours reads the list again after every call, because its address went out as the hidden result pointer.
+- **A time is a class with one member** (`struct Time { unsigned long long n; };`, as std::chrono has it): with plain `unsigned long long` locals the current time lands in rdx, not rax (0x141374480).
+- **An interlocked intrinsic anywhere in a function stops the compiler from packing locals into one stack place**; without one, locals whose lives don't overlap share it.
+- **make_shared by hand**: `!pMemory ? nullptr : ::new (pMemory) T(...)` gives `test; jne; xor; jmp`, `pMemory ? ... : nullptr` gives `je` to an `xor` behind the block. The creation of a new map node in a
+  function of its own (`Insert`) moved r14 and r15 into place (0x141342AC0).
+- **A shared pointer made from a weak one**: `pObject(nullptr), pRep(t.pRep) { if (pRep) { if (pRep->Lock()) pObject = t.pObject; else pRep = nullptr; } }`. Testing `!t.pObject` with an early return
+  doubles the tail (0x141347860).
+- **A reference to the closure** (`Closure& t = *pClosure;`) decides which register copies three pointers (0x141363440).
+- **A throw at the end of the function, behind the epilogue** (std::map's length check, 0x141398AE0): `if (nSize != nMax) { ...; return ...; } Throw();`. The test written the usual way puts all cold blocks
+  in the middle.
+- **A comparison helper that MSVC works out twice in the original** (`cmovbe`, then `ja; add`): the comparison takes its characters by value, `IsLess(char a, char b)`, and is called as `(*pA, *pB)` and
+  `(*pB, *pA)`; `c >= 'A' && c <= 'Z' ? c + 0x20 : c` (0x14133FF20, still open).
+- **An options struct by value with two bools**: `struct { bool a; bool b; }` with a constructor that sets both (0x141348CE0).
+- **A real stream class with a virtual base**: `#pragma vtordisp(off)` and a wrapper whose constructor is out of line drop the hidden "most derived" argument (0x141342840, still open by 16 stack bytes).
+- **A function's listing that stops at a jump table**: compare the whole section, the extent of the object's symbol ends at the table's label.
