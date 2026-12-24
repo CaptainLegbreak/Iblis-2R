@@ -4908,6 +4908,12 @@ Ten more functions of the quicksort family matched by these. The shapes are in `
   later `if (pUnit) nClassId = pUnit->dwClassId;` assigns before its own use (0x1403AB7C0).
 - **`cmovb ebx, eax` / `movzx eax, bl` for a clamped table index**: `const unsigned char n = x >= 5 ? 0 : x;`. `x < 5 ? x : 0` gives
   the inverted `cmovae` (0x1403AB7C0).
+- **Out-parameter slots one 8-byte slot off** (`[rsp+78h]` where the original has `[rsp+70h]` for a pointer filled by a call): put
+  the two out-parameters and their use in a block scope of their own, so their slots are free for the later clamp temporaries
+  (0x1403DD7C0). A `test byte ptr [..],80h` from a `cmp byte,0; jl` was the signed char field of the 3600 note.
+- **A type-erased callable's inline storage as a char array** goes next to the /GS cookie and pushes the other locals (here a
+  0x98-byte missile params struct) below it; storage as `void* aStorage[n]` keeps the original order (0x1403DEE80, still DIFF for
+  other reasons).
 
 ### Game items lane notes (2r-l35k, 2026-12-23)
 
