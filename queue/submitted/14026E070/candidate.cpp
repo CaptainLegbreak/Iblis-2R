@@ -43,8 +43,9 @@ struct D2TxtRowCallback {
 extern void* gpRowFunctorVTable[];   // 0x000000014163FFC8
 
 void DATATBLS_CompileTxt(unsigned char nDataSet, const char* szName, const char* szFile, const char* szTable, D2BinFieldStrc* pFields, Size nRecordSize, D2TxtRowCallback* pCallback); // 0x0000000140203F60
+// iblis: differs the same parameters, under the types this unit uses
 
-struct D2DataTables {char before[0xD70];D2TxtRowVector tTable;char gap[0xFA8-0xD88];void*monStatsLink;};
+struct D2DataTables {char before[0xD38];D2TxtRowVector tTable;char gap[0xF70 - 0xD50];void*monStatsLink;};
 
 struct D2DataTablesSlotStrc { D2DataTables* tables; void* other; };
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0

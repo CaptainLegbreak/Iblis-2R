@@ -21,7 +21,7 @@ struct Array_14029B830;
 void sub_000000014029B830(Array_14029B830* pThis, Array_14029B830* pOther);   // 0x000000014029B830
 struct Table_0000000140761F90;
 Table_0000000140761F90* sub_0000000140761F90();   // 0x0000000140761F90
-struct Tables{char gap[0x530];void*soundLink;char gap2[0x1258-0x538];void*overlayLink;D2VectorStrc overlays;};
+struct Tables{char gap[0x4F8];void*soundLink;char gap2[0x1220 - 0x500];void*overlayLink;D2VectorStrc overlays;};
 struct D2DataTablesSlotStrc{Tables*table;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 __forceinline void FreeVector(D2VectorStrc*v){if(!(v->nCapacity&0x8000000000000000)){void*memory=v->pData;auto a=sub_0000000140B3AC60();a->pVtbl->Free(a,memory);v->pData=nullptr;}}

@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014026C030",
+ "target": "DATATBLS_LoadMonUModTxt",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): D2TxtRowVector::D2TxtRowVector, D2TxtRowCallback::Functor::Functor, D2TxtRowCallback::D2TxtRowCallback, DATATBLS_GetDataTables"
+ ],
+ "functions_verified": [
+  "0x000000014026C030"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x417",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "f8ea55451c9ea02f0c069d783de28cc3ef28ef309d2520c36db6c70d3ff0e750",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:24:20",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "DATATBLS_LoadMonUModTxt: ours is 1077 bytes, the original is 1070 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMonUModTxt: 3 byte(s) differ, firs",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: DATATBLS_LoadMonUModTxt: ours is 1077 bytes, the original is 1070 with 1 LTCG dropped-argument setup(s) removed: DATATBLS_LoadMonUModTxt: 3 byte(s) differ, firs"
+  }
+ ]
+}

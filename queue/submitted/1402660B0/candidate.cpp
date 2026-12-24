@@ -3,10 +3,10 @@
 struct NameTable_1407622C0;
 struct D2DataTables_1402660B0
 {
-    char unk0x0000[0xFA8];
-    NameTable_1407622C0* pLookupFA8;                   // 0x0FA8
-    char unk0x0FB0[0x10C8 - 0xFB0];
-    NameTable_1407622C0* pLookup10C8;                  // 0x10C8
+    char unk0x0000[0xF70];
+    NameTable_1407622C0* pLookupFA8;                   // 0x0F70
+    char unk0x0FB0[0x1090 - 0xF78];
+    NameTable_1407622C0* pLookup10C8;                  // 0x1090
 };
 struct D2DataTablesSlotStrc
 {
@@ -15,6 +15,7 @@ struct D2DataTablesSlotStrc
 };
 extern D2DataTablesSlotStrc g_aDataTables[];   // 0x0000000141D259C0
 int sub_00000001407622C0(NameTable_1407622C0* pLookup, const char* szText);   // 0x00000001407622C0
+// iblis: differs the same parameters, under the types this unit uses
 void sub_0000000140B57020(const char* szCategory, int nLevel, const char* szFunction, int nLine, const char* szFormat, ...);   // 0x0000000140B57020
 
 struct Reference_1402660B0

@@ -1,6 +1,6 @@
 #include "D2Assert.h"
 struct Preset{unsigned char act,type;unsigned short place;};
-struct Tables{char before[0xFA8];void*monStats;char toPlace[0x1008-0xFB0];void*monPlace;char toSuper[0x10C8-0x1010];void*superUnique;};
+struct Tables{char before[0xF70];void*monStats;char toPlace[0xFD0 - 0xF78];void*monPlace;char toSuper[0x1090 - 0xFD8];void*superUnique;};
 struct D2DataTablesSlotStrc{Tables*tables;void*other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 int sub_00000001407622C0(void*,const char*); // 0x00000001407622C0

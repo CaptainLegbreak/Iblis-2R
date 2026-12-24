@@ -3,7 +3,7 @@ typedef long long __time64_t;
 
 __time64_t common_time(__time64_t* pTime);   // 0x00000001414E7F94
 
-struct Defaults_14027B070 { char aData[0x50]; };
+struct Defaults_14027B070 { char aData[0x58]; };
 
 struct Config_14027B070
 {
