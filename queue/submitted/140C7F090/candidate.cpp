@@ -210,15 +210,31 @@ Widget* sub_00000001405F7C10(Widget* pObject, const char* szName);   // 0x000000
 WidgetType* sub_00000001405FC540();   // 0x00000001405FC540
 void sub_00000001405FE410(Widget* pObject, int nFirst, int nSecond, const OptionalInt_140C567B0& tThird, const OptionalInt_140C567B0& tFourth);   // 0x00000001405FE410
 // iblis: differs the same object under the type this unit uses
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 struct D2QuestRecordStrc
 {
     unsigned char* pBits;                   // 0x00
 };
-D2QuestRecordStrc* sub_0000000140180070();   // 0x0000000140180070
-// iblis: differs the same object under the type this unit uses
+extern D2QuestRecordStrc* g_0000000141DEBD08;   // 0x0000000141DEBD08
+// iblis: differs the same object, under the type this unit uses
+inline D2QuestRecordStrc* CLIENT_GetQuestRecord() { return g_0000000141DEBD08; }
 extern int g_dwBitMasks[];   // 0x0000000141578EC0
-void sub_0000000140120D50(unsigned char nCommand, unsigned short nId);   // 0x0000000140120D50
+void sub_0000000140120D50(const void* pPacket, int nSize);   // 0x0000000140120D50
+// iblis: differs the same parameters, under the types this unit uses
+#pragma pack(push, 1)
+struct Packet_140120D50
+{
+    unsigned char nCommand;
+    unsigned short nArg1;
+};
+#pragma pack(pop)
+inline void CLIENT_SendCommand(unsigned char nCommand, unsigned short nArg1)
+{
+    Packet_140120D50 tPacket;
+    tPacket.nCommand = nCommand;
+    tPacket.nArg1 = nArg1;
+    sub_0000000140120D50(&tPacket, sizeof(tPacket));
+}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 struct AnimatedImage_140C7F090
 {
@@ -328,15 +344,15 @@ void sub_0000000140C7F090(QuestButton_140C7F090* pThis, int nState, int nQuest)
         {
             pThis->dwLastFrame = dwTime;
             if (nFrame == 1)
-                sub_00000001400F0180(14, nullptr, nullptr, nullptr, false);
+                SOUNDINST_PlaySound(14, nullptr, nullptr, nullptr, false);
             SetImageFrame(pSeal, nFrame);
             ++nFrame;
             if (nFrame > pThis->nLastFrame)
             {
                 nFrame = pThis->nLastFrame;
                 ShowImage(pSeal, false);
-                QUESTRECORD_SetQuestState(sub_0000000140180070(), nQuest, 12);
-                sub_0000000140120D50(0x4C, static_cast<unsigned short>(nQuest));
+                QUESTRECORD_SetQuestState(CLIENT_GetQuestRecord(), nQuest, 12);
+                CLIENT_SendCommand(0x4C, static_cast<unsigned short>(nQuest));
             }
         }
         SetFrames(pThis, nFrame, nFrame);

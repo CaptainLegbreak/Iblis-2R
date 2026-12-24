@@ -10,7 +10,18 @@ struct Unit_00000001400E7DA0
 };
 extern Unit_00000001400E7DA0* g_0000000141DE5628;   // 0x0000000141DE5628
 
-int sub_0000000140111770(int nOwner, int nOther, int nFlag);   // 0x0000000140111770
+struct Relation_140111770
+{
+    int unk0x00;
+    int nFlags;                             // 0x04
+};
+Relation_140111770* sub_0000000140111770(int nOwner, int nOther);   // 0x0000000140111770
+// iblis: differs the same parameters, under the types this unit uses
+inline int CLIENT_CheckRelation(int nOwner, int nOther, unsigned long long nMask)
+{
+    Relation_140111770* pRelation = sub_0000000140111770(nOwner, nOther);
+    return pRelation ? pRelation->nFlags & nMask : 0;
+}
 
 static bool HasNode(Unit_00000001400E7DA0* pUnit, int nId)
 {
@@ -42,7 +53,7 @@ static Unit_00000001400E7DA0* FindUnit(int nId)
 int sub_00000001400D23B0(int nUnitId, int nOtherId)
 {
     Unit_00000001400E7DA0* pUnit = FindUnit(nOtherId);
-    if (pUnit && (nUnitId == pUnit->nId || sub_0000000140111770(pUnit->nId, nUnitId, 1)))
+    if (pUnit && (nUnitId == pUnit->nId || CLIENT_CheckRelation(pUnit->nId, nUnitId, 1)))
         return 1;
     return 0;
 }

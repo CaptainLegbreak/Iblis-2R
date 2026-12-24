@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B8BA10",
+ "target": "sub_0000000140B8BA10",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Buffer_140B8BA10::~Buffer_140B8BA10, ??_GBuffer_140B8BA10@@QEAAPEAXI@Z"
+ ],
+ "functions_verified": [
+  "0x0000000140B8BA10"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "d60155efa740121034cba2b0ae155daf7f7c5d6f8510124af0c4e7998b5024e1",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:00:35",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-cloud-l4",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140B8BA10+0x64: g_000000014164B0D0 is marked 0x14164b0d0 but the original uses 0x1416697b8 bodies not compared (no marker and not used by the target)",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140B8BA10+0x64: g_000000014164B0D0 is marked 0x14164b0d0 but the original uses 0x1416697b8 bodies not compared (no marker and not used by the target)"
+  }
+ ]
+}

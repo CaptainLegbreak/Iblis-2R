@@ -38,10 +38,19 @@ struct Owner_1405FED20
     ObjectPair_1405FED20 tPair;             // 0x180
 };
 
+struct Manager_1405FED20
+{
+    char unk0x00[0xD0];
+    Owner_1405FED20* pFocus;                // 0xD0
+};
+extern Manager_1405FED20* g_0000000141E076A8;   // 0x0000000141E076A8
+// iblis: differs the same object, under the type this unit uses
+
 // Drops the owner's object pair when pObject is its first object, releasing both if the pair owns them.
 // 0x00000001405FED20
-void sub_00000001405FED20(Owner_1405FED20* pThis, IObject_1405FED20* pObject)
+void sub_00000001405FED20(IObject_1405FED20* pObject)
 {
+    Owner_1405FED20* pThis = g_0000000141E076A8->pFocus;
     if (pThis->tPair.pFirst == pObject)
         pThis->tPair.Reset();
 }

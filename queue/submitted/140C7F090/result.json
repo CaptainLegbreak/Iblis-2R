@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140C7F090",
+ "target": "sub_0000000140C7F090",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Known_1405FE710::Point_1405FE710::Point_1405FE710, Known_1405FE710::Point_1405FE710::operator=, Known_1405FE710::Point_1405FE710::operator+, Known_1405FE710::SetTextPosition, Known_1405FE7B0::Point_1405FE710::Point_1405FE710, Known_1405FE7B0::Point_1405FE710::operator=, Known_1405FE7B0::Point_1405FE710::operator+, Known_1405FE7B0::CopyOf, Known_1405FE7B0::SetFrame, OptionalInt_140C567B0::OptionalInt_140C567B0, CLIENT_GetQuestRecord, CLIENT_SendCommand, UI_CastWidget, SetDisabled, SetFrames, ShowImage, SetImageFrame, QUESTRECORD_SetQuestState"
+ ],
+ "functions_verified": [
+  "0x00000001405FE710",
+  "0x00000001405FE7B0",
+  "0x0000000140C7F090"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x27b",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3024dad0762b57758cfa1537617d03bb1b1f6bab1c0fa1faa06a4c2425ab9819",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 22:00:37",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140C7F090: ours is 650 bytes, the original is 658 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140C7F090: ours is 643 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140C7F090: ours is 650 bytes, the original is 658 with 1 LTCG dropped-argument setup(s) removed: sub_0000000140C7F090: ours is 643 bytes, the origina"
+  }
+ ]
+}

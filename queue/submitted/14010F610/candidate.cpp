@@ -13,9 +13,9 @@ struct Unit_1400EE480
     int nClassId;                                   // 0x004
     unsigned int dwUnitId;                          // 0x008
     char _unk0x00C[0xA8 - 0x0C];
-    sub_0000000140087B30_State* pPending;           // 0x0A8
+    sub_0000000140087B30_State* pA8;           // 0x0A8
     char _unk0x0B0[0x124 - 0xB0];
-    unsigned int dwFlags;                           // 0x124
+    unsigned int nFlags124;                           // 0x124
     char _unk0x128[0x1BD - 0x128];
     unsigned char nSlot;                            // 0x1BD
 };
@@ -26,9 +26,17 @@ struct Item_14011C0A0;
 Item_14011C0A0* sub_000000014011C0A0(Unit_1400EE480* pOwner, int nIndex);   // 0x000000014011C0A0
 void sub_00000001400EE480(void* pKey, Unit_1400EE480* pUnit, int bForce);   // 0x00000001400EE480
 void sub_0000000140087B30(sub_0000000140087B30_State* pState);   // 0x0000000140087B30
-void sub_0000000140067750(int, int);   // 0x0000000140067750
-void sub_0000000140067700(unsigned int dwUnitId, int nUnitType);   // 0x0000000140067700
-// iblis: differs the type is passed as the whole dword here (mov edx, dword), not a zero-extended byte
+void CUNIT_RemoveServerSideUnit(int, int);   // 0x0000000140067750
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+void CUNIT_RemoveClientSideUnit(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(unsigned long long nUnitId, int nUnitType)
+{
+    CUNIT_RemoveClientSideUnit(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
 
 // 0x000000014010F610
 void sub_000000014010F610(Unit_1400EE480* pUnit)
@@ -44,13 +52,13 @@ void sub_000000014010F610(Unit_1400EE480* pUnit)
             sub_00000001400EE480(pHook, pUnit, 0);
     }
 
-    sub_0000000140087B30_State* pPending = pUnit->pPending;
-    pUnit->pPending = 0;
-    if (pPending)
-        sub_0000000140087B30(pPending);
+    sub_0000000140087B30_State* pA8 = pUnit->pA8;
+    pUnit->pA8 = 0;
+    if (pA8)
+        sub_0000000140087B30(pA8);
 
-    if (pUnit->dwFlags & 0x200000)
-        sub_0000000140067750(pUnit->dwUnitId, pUnit->nType);
+    if (pUnit->nFlags124 & 0x200000)
+        CUNIT_RemoveServerSideUnit(pUnit->dwUnitId, pUnit->nType);
     else
-        sub_0000000140067700(pUnit->dwUnitId, pUnit->nType);
+        CLIENT_RemoveUnit(pUnit->dwUnitId, pUnit->nType);
 }
