@@ -8,9 +8,9 @@ struct D2StatListStrc
     float fDelay;                           // 0x24
     char p28[0x40];
     D2StatListStrc* pNext;                  // 0x68
-    char p70[0x60];
-    D2StatListStrc* first;                  // 0xD0
-    D2StatListStrc* second;                 // 0xD8
+    char p70[0x20];
+    D2StatListStrc* first;                  // 0x90
+    D2StatListStrc* second;                 // 0x98
 };
 struct D2SkillRecordStrc
 {
@@ -22,12 +22,12 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill;                // 0x08
     char p10[0x14];
     int nParam1;                            // 0x24
-    char p28[0x10];
-    int nLevel;                             // 0x38
+    char p28[0x18];
+    int nLevel;                             // 0x40
     char p3C[0x8];
-    int nOwnerGuid;                         // 0x44
+    int nOwnerGUID;                         // 0x4C
     char p48[0x4];
-    int nCharges;                           // 0x4C
+    int nCharges;                           // 0x54
 };
 struct D2SkillListStrc
 {
@@ -67,9 +67,18 @@ int sub_00000001403FDFD0(D2UnitStrc* pUnit, int nSkillId);   // 0x00000001403FDF
 Record_1400DD5D0* sub_00000001400DD5D0(unsigned char nVersion, int nId);   // 0x00000001400DD5D0
 int sub_000000014020BB70(D2StatListStrc* pStatList, int nKey, Record_1400DD5D0* pRecord);   // 0x000000014020BB70
 // iblis: differs the same record under the type names this unit uses
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(unsigned char, D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 // iblis: differs the list hands its callback four values, and the callers here give it functions that take them
 int STATLIST_SetStatValue(unsigned char nVersion, D2StatListStrc* pList, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E3E0
 // iblis: differs the same record under the type names this unit uses
@@ -81,8 +90,8 @@ void sub_000000014032DCA0(D2GameStrc* pGame, D2UnitStrc* pUnit, int nMode);   //
 
 struct Tables_140402B50
 {
-    char p00[0x2D0];
-    int nStates;                            // 0x2D0
+    char p00[0x298];
+    int nStates;                            // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -113,7 +122,7 @@ inline unsigned char GetVersion(D2UnitStrc* pUnit)
 
 __forceinline unsigned int* StateBits(D2StatListStrc* pStats)
 {
-    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xB30);
+    return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }
 
 inline D2StatListStrc* GetStateList(D2UnitStrc* pUnit, int nState)
@@ -195,9 +204,9 @@ inline D2SkillStrc* GetSkill(D2UnitStrc* pUnit, int nSkillId)
         {
             if (!pBest)
                 pBest = pSkill;
-            else if (pSkill->nOwnerGuid == -1)
+            else if (pSkill->nOwnerGUID == -1)
                 pBest = pSkill;
-            else if (pBest->nOwnerGuid != -1 && pSkill->nLevel > pBest->nLevel)
+            else if (pBest->nOwnerGUID != -1 && pSkill->nLevel > pBest->nLevel)
                 pBest = pSkill;
         }
     }
@@ -207,7 +216,7 @@ inline D2SkillStrc* GetSkill(D2UnitStrc* pUnit, int nSkillId)
 inline D2StatListStrc* AddList(D2GameStrc* pGame, D2UnitStrc* pUnit, int nLength)
 {
     const int nExpiry = pGame->frame + nLength;
-    D2StatListStrc* pList = AllocState(2, nExpiry, pUnit->dwUnitType, pUnit->id);
+    D2StatListStrc* pList = FOG_AllocPool(2, nExpiry, pUnit->dwUnitType, pUnit->id);
     if (!pList)
         return nullptr;
     Event(pGame, pUnit, 12, nExpiry, nullptr, 0, 0, 0);
@@ -245,7 +254,7 @@ int sub_0000000140402B50(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId)
     
     Merge(pUnit, pNew, 1);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, pNew, 350, nSkillId, 0);
-    sub_0000000140255AD0(pNew, sub_00000001403F75D0);
+    STATLIST_SetRemoveCallback(pNew, sub_00000001403F75D0);
     pNew->nStateId = 12;
     EnableState(pUnit, 12);
     pSkill->nParam1 = 0;

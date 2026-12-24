@@ -70,8 +70,8 @@ struct Record_1401B7560
 };
 struct D2DataTablesStrc
 {
-    char unk0x00[0x2D0];
-    int nStatesTxtRecordCount;              // 0x2D0
+    char unk0x00[0x298];
+    int nStatesTxtRecordCount;              // 0x298
 };
 struct D2DataTablesSlotStrc
 {
@@ -91,12 +91,21 @@ struct Unit_14020EC20;
 struct StatList;
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
-void sub_0000000140255AD0(D2StatListStrc* pList, void (*pfnRemove)(D2UnitStrc*, int, D2StatListStrc*));   // 0x0000000140255AD0
+struct StatListCallback_140255AD0
+{
+    char unk0x00[0x80];
+    void* pfnOnRemove;                      // 0x80
+};
+template<class List, class Callback>
+inline void STATLIST_SetRemoveCallback(List* pList, Callback pfnRemove)
+{
+    reinterpret_cast<StatListCallback_140255AD0*>(pList)->pfnOnRemove = reinterpret_cast<void*>(pfnRemove);
+}
 void sub_00000001402554A0(D2UnitStrc* pUnit, int nState, int bSet);   // 0x00000001402554A0
 void SKILLS_RemoveStateAndRefreshPassives(unsigned char nVersion, D2UnitStrc* pUnit, int nState, StatList* pStatList);   // 0x0000000140363150
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 struct Unit;
 struct Record;
 void sub_000000014041B5C0(Unit* pUnit, StatList* pList, Record* pSkillsTxt, int nSkillId, int nSkillLevel);   // 0x000000014041B5C0
@@ -193,23 +202,23 @@ int sub_000000014041DA10(D2GameStrc* pGame, D2UnitStrc* pUnit, int nSkillId, int
     D2StatListStrc* pStatList = reinterpret_cast<D2StatListStrc*>(sub_000000014020EC20(reinterpret_cast<Unit_14020EC20*>(pUnit), pSkillsTxt->nState));
     if (!pStatList)
     {
-        pStatList = AllocState(2, nExpireFrame, pUnit->dwUnitType, pUnit->dwUnitId);
+        pStatList = FOG_AllocPool(2, nExpireFrame, pUnit->dwUnitType, pUnit->dwUnitId);
         if (!pStatList)
             return 0;
         STATLIST_SetState(pStatList, pSkillsTxt->nState);
-        sub_0000000140255AD0(pStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
+        STATLIST_SetRemoveCallback(pStatList, reinterpret_cast<void(*)(D2UnitStrc*, int, D2StatListStrc*)>(SKILLS_RemoveStateAndRefreshPassives));
         Merge(pUnit, pStatList, 1);
         sub_00000001402554A0(pUnit, pSkillsTxt->nState, 1);
     }
     STATLIST_SetExpireFrame(pStatList, nExpireFrame);
-    Event(pGame, pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
+    EVENT_ScheduleTimer(pGame, pUnit, 12, nExpireFrame, nullptr, 0, 0, 0);
     sub_000000014041B5C0(reinterpret_cast<Unit*>(pUnit), reinterpret_cast<StatList*>(pStatList), reinterpret_cast<Record*>(pSkillsTxt), nSkillId, nSkillLevel);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 0x15E, nSkillId, 0);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 0x15F, nSkillLevel, 0);
     STATLIST_SetStatValue(pGame->nItemsTxtVersion, reinterpret_cast<StatList*>(pStatList), 0xCA, pUnit->dwOwnerGUID, 0);
     const int nNextFrame = pGame->dwGameFrame + SKILLS_GetPeriodicDelay(pGame, nSkillId);
     EVENTS_DeleteBySkill(pGame, pUnit, 5, nSkillId);
-    Event(pGame, pUnit, 5, nNextFrame, nullptr, nSkillId, nSkillLevel, pUnit->dwOwnerGUID);
+    EVENT_ScheduleTimer(pGame, pUnit, 5, nNextFrame, nullptr, nSkillId, nSkillLevel, pUnit->dwOwnerGUID);
     pSkill->nParam1 = nParam1;
     return 1;
 }

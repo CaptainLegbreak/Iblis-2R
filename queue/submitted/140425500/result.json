@@ -1,0 +1,68 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140425500",
+ "target": "sub_0000000140425500",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetDataTables, STATLIST_GetBaseStatValue, UNITS_GetOwnerGUID, min, STATLIST_SetRemoveCallback"
+ ],
+ "functions_verified": [
+  "0x0000000140425500"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x258",
+   "callee": "0x000000014036AFD0",
+   "name": "sub_000000014036AFD0",
+   "argument": 6,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x258",
+   "callee": "0x000000014036AFD0",
+   "name": "sub_000000014036AFD0",
+   "argument": 11,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  },
+  {
+   "at": "+0x2a7",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "7a71f6961421f44727631a249c603d4893da17a2b4dcd756a89b1bed87218022",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:26:11",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140425500: ours is 720 bytes, the original is 702 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140425500: ours is 703 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140425500: ours is 720 bytes, the original is 702 with 3 LTCG dropped-argument setup(s) removed: sub_0000000140425500: ours is 703 bytes, the origina"
+  }
+ ]
+}

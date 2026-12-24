@@ -35,12 +35,12 @@ struct D2UnitStrc
 struct Record_1401B7560;
 struct MonStatsRecord_140273F80
 {
-    char unk0x00[0x74];
-    int nCalc0x74;                          // 0x74
+    char unk0x00[0x40];
+    int nCalc0x40;                          // 0x40
 };
 
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nSkill);   // 0x0000000140067390
-char sub_0000000140407030(unsigned char nVersion, int* pUnit, void* pTarget, void* pSkillsTxt, int nFlags);   // 0x0000000140407030
+char sub_0000000140407030(int* pUnit, void* pTarget, void* pSkillsTxt);   // 0x0000000140407030
 MonStatsRecord_140273F80* sub_0000000140273F80(unsigned char nVersion, short nClassId);   // 0x0000000140273F80
 MonStatsRecord_140273F80* sub_0000000140274000(unsigned char nVersion, int nId);   // 0x0000000140274000
 int sub_000000014028DAE0(unsigned char version, D2UnitStrc* pUnit, D2UnitStrc* pOther, unsigned int calc);   // 0x000000014028DAE0
@@ -93,12 +93,12 @@ bool sub_0000000140407170(D2GameStrc* pGame, D2UnitStrc* pUnit, D2UnitStrc* pTar
     if (UNITS_IsDead(pTarget))
         return false;
     Record_1401B7560* pSkillsTxt = sub_0000000140067390(pGame->nItemsTxtVersion, nSkillId);
-    if (!sub_0000000140407030(pGame->nItemsTxtVersion, reinterpret_cast<int*>(pUnit), reinterpret_cast<void*>(pTarget), reinterpret_cast<void*>(pSkillsTxt), 0))
+    if (!sub_0000000140407030(reinterpret_cast<int*>(pUnit), reinterpret_cast<void*>(pTarget), reinterpret_cast<void*>(pSkillsTxt)))
         return false;
     MonStatsRecord_140273F80* pRecord = MONSTERS_GetRecord(pTarget);
     if (!pRecord)
         return false;
-    const int nChance = sub_000000014028DAE0(pGame->nItemsTxtVersion, pTarget, pUnit, pRecord->nCalc0x74);
+    const int nChance = sub_000000014028DAE0(pGame->nItemsTxtVersion, pTarget, pUnit, pRecord->nCalc0x40);
     if (nChance <= 0)
         return false;
     return (int)(ITEMS_RollRandomNumber(UNITS_GetSeed(pUnit)) % 100) <= nChance;
