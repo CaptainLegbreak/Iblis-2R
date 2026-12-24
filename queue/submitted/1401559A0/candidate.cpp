@@ -80,7 +80,8 @@ struct Place_1401559A0
 bool sub_000000014013D2A0(Unit* pItem, Unit* pTarget, unsigned char nAction, unsigned char nPage, bool bFlag, const Place_1401559A0* pPlace);   // 0x000000014013D2A0
 // iblis: differs the callers of it recorded so far drop its result, and hand it the optional as std::optional
 void sub_00000001401396C0(Unit* pItem, bool b);   // 0x00000001401396C0
-int sub_000000014015FE80();   // 0x000000014015FE80
+extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
+inline int CLIENT_GetInputMode() { return g_0000000141DEBBA8; }
 void sub_00000001400915E0();   // 0x00000001400915E0
 bool sub_00000001400A62C0(bool bFlag);   // 0x00000001400A62C0
 extern int g_00000001418E5E78;   // 0x00000001418E5E78
@@ -131,11 +132,12 @@ void sub_00000001401559A0(Widget* pPanel)
     sub_0000000140156130(pPanel, pPanel->nValue434);
     if (!g_0000000141DD238C)
         DropCursorItem();
-    if (sub_000000014015FE80() == 5)
+    if (CLIENT_GetInputMode() == 5)
         sub_00000001400915E0();
     for (Widget* pChild : *pPanel)
         if (pChild->active)
             pChild->OnDeactivate();
+    // the argument is never read and the link removed it, so its value here is not known
     if (sub_00000001400A62C0(false) && g_00000001418E5E78 != 0x7FFFFFFF)
     {
         void* pSetting = sub_000000014075D5E0("r_frame_limit");
