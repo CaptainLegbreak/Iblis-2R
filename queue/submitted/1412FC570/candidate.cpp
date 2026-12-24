@@ -7,7 +7,8 @@ struct Pair_1412FC570
 };
 
 struct Target_1412FC570;
-void Send(Target_1412FC570* pTarget, Pair_1412FC570 tArgs);   // 0x000000014131CB90
+void Send(Target_1412FC570* pTarget, Pair_1412FC570 tArgs);   // 0x000000014131D080
+// iblis: differs the pair is two pointers here; the definition takes the same sixteen bytes as a text view
 
 struct Node_1412FC570
 {
@@ -47,9 +48,9 @@ struct Owner_1412FC570
 {
     char pad00[0x20];
     Lock_1412FC570* pLock;              // 0x20
-    char pad28[0x2E0 - 0x28];
+    char pad28[0x2E8 - 0x28];
     unsigned long long nBucketCount;    // 0x2E0
-    Node_1412FC570** ppBuckets;         // 0x2E8
+    Node_1412FC570** ppBuckets;         // 0x2F0
 
     void sub_00000001412FC570(unsigned long long nId, void* pFirst, void* pSecond);
 };

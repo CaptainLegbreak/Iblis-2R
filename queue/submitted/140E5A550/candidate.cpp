@@ -43,7 +43,7 @@ Object_140E5A550* sub_0000000140E5A550(Object_140E5A550* pThis)
     pThis->n2C = 1;
     pThis->n30 = 0;
     pThis->pVtbl = reinterpret_cast<void**>(g_00000001416C0F10);
-    pThis->pSecondVtbl = reinterpret_cast<void**>(g_00000001416C0F10 + 0x70);   // the same second vtable, 0x70 past the first
+    pThis->pSecondVtbl = reinterpret_cast<void**>(g_00000001416C0F10 + 0x48);   // the same second vtable, 0x48 past the first
     pThis->p50 = 0;
     pThis->n58 = -1;
     pThis->n60 = 0;

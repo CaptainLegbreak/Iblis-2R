@@ -12,7 +12,7 @@ template<class D> __forceinline D Get_L(const D& d) { typename Raw_L<sizeof(D)>:
 __forceinline float Get_L(const float& d) { return _mm_cvtss_f32(_mm_load_ss(&d)); }
 typedef unsigned char uint8_t;
 
-struct Record_14008A210
+struct Record_14008A1A0
 {
     char pad0[0x30];
     short wUnk30; // 0x30
@@ -55,16 +55,16 @@ struct RecipeItem_140C3DF30
 
 struct Object_140C3DF30
 {
-    char pad0[0x1a8];
-    Controller_140C3DF30* pController; // 0x1a8
+    char pad0[0x1a0];
+    Controller_140C3DF30* pController; // 0x1a0
     char pad1b0[0x58];
-    RecipeItem_140C3DF30* pItems; // 0x208
-    unsigned long long nItems;    // 0x210
+    RecipeItem_140C3DF30* pItems; // 0x200
+    unsigned long long nItems;    // 0x208
     void Method140CB9170(void* pUnused, int nId);
 };
 
 extern unsigned char g_0000000141C78ABF;                                       // 0x0000000141C78ABF
-Record_14008A210* sub_000000014008A210(uint8_t nVersion, int nId);             // 0x000000014008A210
+Record_14008A1A0* sub_000000014008A1A0(uint8_t nVersion, int nId);             // 0x000000014008A1A0
 struct Panel_140C957D0;
 void sub_0000000140C957D0(Panel_140C957D0* pField, unsigned char nValue);   // 0x0000000140C957D0
 void sub_00000001406420D0(void* pOwner, int nIndex, void* pArg1, void* pArg2); // 0x00000001406420D0
@@ -72,7 +72,7 @@ void sub_00000001406420D0(void* pOwner, int nIndex, void* pArg1, void* pArg2); /
 // 0x0000000140C3DF30
 void sub_0000000140C3DF30(Object_140C3DF30* pObject, short pUnused, int nId)
 {
-    Record_14008A210* pRecord = sub_000000014008A210(g_0000000141C78ABF, nId);
+    Record_14008A1A0* pRecord = sub_000000014008A1A0(g_0000000141C78ABF, nId);
     int nKey = pRecord->wUnk30;
     sub_0000000140C957D0((Panel_140C957D0*)&pObject->pItems, (unsigned char)nKey);
     pObject->pController->Slot23();

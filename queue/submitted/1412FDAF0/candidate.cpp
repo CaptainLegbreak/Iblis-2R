@@ -39,8 +39,8 @@ struct Text_1412FDAF0
             sub_0000000140B3AC60()->Free(pBuffer);
         }
     }
-    __forceinline Text_1412FDAF0& Append(const char* pText, unsigned long long nLength) { return *(Text_1412FDAF0*)sub_000000014005EEE0((String_1400357E0*)this, pText, nLength); }
-    static String_1400357E0* sub_000000014005EEE0(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
+    __forceinline Text_1412FDAF0& Append(const char* pText, unsigned long long nLength) { return *(Text_1412FDAF0*)append((String_1400357E0*)this, pText, nLength); }
+    static String_1400357E0* append(String_1400357E0* pString, const char* pText, unsigned long long nLength);   // 0x000000014005EEE0
 };
 
 // The value that a setting starts with.
@@ -94,10 +94,10 @@ struct ConfigVar_1412FDAF0
 };
 // The length of a literal, nothing for an empty one.
 template <int N> __forceinline unsigned long long Length_1412FDAF0(const char (&szText)[N]) { return szText[0] ? N - 1 : 0; }
-extern const char g_00000001416A1520[21];   // 0x00000001416A1520
+extern const char g_00000001416A1520[20];   // 0x00000001416A1520
 struct Aurora_1412FDAF0
 {
-    virtual void Slot0();   // 0x000000014138C940
+    virtual void Slot0();   // 0x00000001412FDDA0
     ConfigVar_1412FDAF0 tDnsName;          // 0x08
     ConfigVar_1412FDAF0 tRegion;           // 0x18
     unsigned char nState;                   // 0x28
@@ -108,6 +108,6 @@ struct Aurora_1412FDAF0
 // 0x00000001412FDAF0
 Aurora_1412FDAF0::Aurora_1412FDAF0()
     : tDnsName(Text_1412FDAF0("Client.Aurora.DnsName", 21), Value_1412FDAF0(g_00000001416A1520, Length_1412FDAF0(g_00000001416A1520)), Text_1412FDAF0("", 0), 0x11),
-      tRegion(Text_1412FDAF0("Client.Aurora.Region", 20), Value_1412FDAF0("??", 2), Text_1412FDAF0("", 0), 0x11), nState(0xF2)
+      tRegion(Text_1412FDAF0("Client.Aurora.Region", 20), Value_1412FDAF0("??", 2), Text_1412FDAF0("", 0), 0x11), nState(0)
 {
 }
