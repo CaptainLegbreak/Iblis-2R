@@ -9,7 +9,7 @@ struct UI
 };
 
 extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
-void sub_00000001405FED20(Owner_1405FED20* pScreen, IObject_1405FED20* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(IObject_1405FED20* pObject);   // 0x00000001405FED20
 void sub_0000000140B896F0();   // 0x0000000140B896F0
 struct SharedPtr_1404881F0;
 void sub_00000001404881F0(SharedPtr_1404881F0* pThis);   // 0x00000001404881F0
@@ -40,7 +40,7 @@ struct Object_140CCD660
 // 0x0000000140CCD660
 void sub_0000000140CCD660(Object_140CCD660* pThis)
 {
-    sub_00000001405FED20(g_0000000141E076A8->group, (IObject_1405FED20*)pThis);
+    sub_00000001405FED20((IObject_1405FED20*)pThis);
     Child_140CCD660** ppEnd = pThis->ppChildren + pThis->nChildren;
     for (Child_140CCD660** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
     {

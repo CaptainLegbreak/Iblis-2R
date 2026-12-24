@@ -5,7 +5,7 @@ struct UI
 };
 
 extern UI* g_0000000141E076A8;   // 0x0000000141E076A8
-void sub_00000001405FED20(void* pScreen, void* pObject);   // 0x00000001405FED20
+void sub_00000001405FED20(void* pObject);   // 0x00000001405FED20
 // iblis: differs legacy source spelling; ABI-identical to the verified prototype
 
 struct Child_140CCA780
@@ -30,7 +30,7 @@ struct Screen_140CCAFE0
 void sub_0000000140CCA780(Screen_140CCAFE0* pThis)
 {
     pThis->ShowHeader(true);
-    sub_00000001405FED20(g_0000000141E076A8->group, pThis);
+    sub_00000001405FED20(pThis);
     Child_140CCA780** ppEnd = pThis->ppChildren + pThis->nChildren;
     for (Child_140CCA780** ppChild = pThis->ppChildren; ppChild != ppEnd; ++ppChild)
     {

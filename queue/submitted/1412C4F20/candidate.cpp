@@ -32,7 +32,6 @@ void sub_00000001412C4F20(char* pThis)
     EnterCriticalSection(pLock);
     pThis[0xE2] = 1;
     LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION*>(pThis + 0x88));
-    sub_0000000140064770(reinterpret_cast<Array_140064770*>(pThis + 0x150));
     if (*(long long*)(pThis + 0x140) >= 0) {
         void* pData = *(void**)(pThis + 0x130);
         sub_0000000140B3AC60()->Free(pData);
