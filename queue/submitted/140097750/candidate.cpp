@@ -1,8 +1,8 @@
 struct Global_0000000140097750
 {
-    char pad0[0x6724];
+    char pad0[0x670C];
     float fScale;
-    char pad6728[0xEED8 - 0x6728];
+    char pad6728[0xEEC8 - 0x6710];
     int nWidth;
     int nHeight;
 };

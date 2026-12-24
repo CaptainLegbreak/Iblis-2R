@@ -20,7 +20,7 @@ struct D2ActiveRoomStrc
 struct D2ObjectsTxt
 {
     char pad000[0xFA];
-    unsigned char nFlagFA;                  // 0x0FA
+    unsigned char nDoorName;                  // 0x0FA
 };
 struct D2ObjectDataStrc
 {
@@ -54,10 +54,10 @@ struct Record_1400670E0
 };
 struct D2DataTablesStrc
 {
-    char pad0000[0xF98];
-    int nMonStatsTxtRecordCount;            // 0x0F98
-    char pad0F9C[0x1550 - 0xF9C];
-    unsigned int nObjectsTxtRecordCount;    // 0x1550
+    char pad0000[0xF60];
+    int nMonStatsTxtRecordCount;            // 0x0F60
+    char pad0F9C[0x1530 - 0xF64];
+    unsigned int nObjectsTxtRecordCount;    // 0x1530
 };
 struct D2DataTablesSlotStrc
 {
@@ -97,9 +97,9 @@ struct Entry_1405A1630
 #pragma pack(pop)
 struct DataTables_14009AA00
 {
-    char unk0x00[0x518];
-    Record_14009AA00* pRecords;             // 0x518
-    int nRecords;                           // 0x520
+    char unk0x00[0x4E0];
+    Record_14009AA00* pRecords;             // 0x4E0
+    int nRecords;                           // 0x4E8
 };
 struct Scale_14009B9F0
 {
@@ -142,7 +142,7 @@ MonSoundsRecord* sub_000000014011BB00(D2UnitStrc* pUnit);   // 0x000000014011BB0
 // iblis: differs the same object, seen through the types this unit names
 void* sub_000000014011C0A0(D2UnitStrc* pUnit, int nSound);   // 0x000000014011C0A0
 // iblis: differs the same object, seen through the types this unit names
-void sub_00000001400F0180(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
+void SOUNDINST_PlaySound(int nSoundId, void* p2, void* p3, void* p4, bool b5);   // 0x00000001400F0180
 void sub_00000001400EE480(void* pKey, D2UnitStrc* pUnit, int bForce);   // 0x00000001400EE480
 // iblis: differs the same object, seen through the types this unit names
 void sub_00000001400EE930(D2UnitStrc* pUnit, int n2, int n3, Coords_1400EE930* pCoords);   // 0x00000001400EE930
@@ -333,21 +333,21 @@ void UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         if (sub_000000014011B9D0(pUnit) == 0x1A && !nMode && !UNITSND_ReadAsyncSoundTick(pUnit)
             && UNITS_GetDistanceToOtherUnit(pUnit, sub_000000014006B290(g_PlayerIndex)) < 0x14)
         {
-            sub_00000001400F0180(0xE57, pUnit, nullptr, nullptr, false);
+            SOUNDINST_PlaySound(0xE57, pUnit, nullptr, nullptr, false);
             UNITSND_WriteAsyncSoundTick(pUnit, GAME_GetTickCount());
         }
 
         const int nSfxMode = UNITSND_GetSfxMode(pUnit);
         if (UNITSND_GetUnitSfxFlag(pUnit) && nMode == nSfxMode)
             return;
-        if (pUnit->dwUnitType == 2 && pUnit->pObjectData->pObjectTxt->nFlagFA && nMode == 2 && nSfxMode == 5)
+        if (pUnit->dwUnitType == 2 && pUnit->pObjectData->pObjectTxt->nDoorName && nMode == 2 && nSfxMode == 5)
             return;
 
         const int nSound = UNITSND_GetObjectModeSound(pUnit, nMode);
         if (nSound)
         {
             if (!sub_000000014011C0A0(pUnit, nSound))
-                sub_00000001400F0180(nSound, pUnit, nullptr, nullptr, false);
+                SOUNDINST_PlaySound(nSound, pUnit, nullptr, nullptr, false);
         }
         else
         {
@@ -362,7 +362,7 @@ void UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
         {
             const int nStopSound = UNITSND_GetObjectStopSound(pUnit, nMode, UNITSND_GetSfxMode(pUnit));
             if (nStopSound)
-                sub_00000001400F0180(nStopSound, pUnit, nullptr, nullptr, false);
+                SOUNDINST_PlaySound(nStopSound, pUnit, nullptr, nullptr, false);
         }
 
         UNITSND_SetUnitSfx(pUnit, 1);
@@ -414,7 +414,7 @@ void UNITSND_UpdateModeSound(D2UnitStrc* pUnit)
     if (sub_000000014016E620(0xF))
         return;
 
-    sub_00000001400F0180(nNeutral, pUnit, nullptr, nullptr, false);
+    SOUNDINST_PlaySound(nNeutral, pUnit, nullptr, nullptr, false);
     g_0000000141C7D28C = nTick;
     UNITSND_WriteAsyncSoundTick(pUnit, nTick);
     g_0000000141C7E290 = SKILLDESC_RandomInRange(0x1E, 0x5A);

@@ -1,9 +1,9 @@
 #include "D2Assert.h"
-struct StatList {char padding[0x1C];int flags;char gap20[0x48];StatList* previous;char gap70[0x60];StatList* last;char gapD8[0xB30-0xD8];unsigned int StatFlags[2];};
-struct Unit {int type;char padding[0x84];StatList* stats;char gap90[0x1BD-0x90];unsigned char tableIndex;};
+struct StatList {char padding[0x1C];int flags;char gap20[0x48];StatList* previous;char gap70[0x20];StatList* last;char gapD8[0xAF0 - 0x98];unsigned int StatFlags[2];};
+struct Unit {int type;char padding[0x84];StatList* stats;char gap90[0x1BD - 0x90];unsigned char tableIndex;};
 Unit* sub_000000014006B290(int); // 0x000000014006B290
 extern int g_PlayerIndex; // 0x0000000141DD2314
-struct D2DataTablesStrc {char padding[0x2D0];int nStatesTxtRecordCount;};
+struct D2DataTablesStrc {char padding[0x298];int nStatesTxtRecordCount;};
 struct D2DataTablesSlotStrc {D2DataTablesStrc* pDataTables;void* pUnused;};
 extern D2DataTablesSlotStrc g_aDataTables[4]; // 0x0000000141D259C0
 // Tests basic linked-stat flags first, then the local player's state54.

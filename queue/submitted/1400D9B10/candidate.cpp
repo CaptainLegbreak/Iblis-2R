@@ -11,18 +11,18 @@ struct Game_14024AAB0
 struct Entry_14024AAB0
 {
     short nSkill;                           // 0x00
-    char unk0x02[0x38 - 0x02];
-    int nValue;                             // 0x38
+    char unk0x02[0x40 - 0x2];
+    int nValue;                             // 0x40
     char unk0x3C[0x8];
-    int nLink;                              // 0x44
-    char unk0x48[0x84 - 0x48];
+    int nLink;                              // 0x4C
+    char unk0x48[0x84 - 0x50];
     int n84;                                // 0x84
 };
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x1500];
-    int* pLimit_1500;                     // 0x1500
+    char unk0x00[0x14E0];
+    int* pLimit_1500;                     // 0x14E0
 };
 
 struct D2DataTablesSlotStrc
@@ -33,7 +33,7 @@ struct D2DataTablesSlotStrc
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 
-int sub_000000014024B130(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
+int SKILLS_GetBonusSkillLevel(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
 
 struct Object_1401B5340;
 int sub_000000014028D240(unsigned char,Object_1401B5340*,int,int,int); // 0x000000014028D240
@@ -61,7 +61,7 @@ int sub_00000001400D9B10(Skill_1400D9B10* pSkill, D2UnitStrc* pTarget, int* pRan
         return 0;
     int nValue = ((Entry_14024AAB0*)pSkill)->nValue;
     if (((Entry_14024AAB0*)pSkill)->nLink == -1)
-        nValue += sub_000000014024B130(pPlayer, (Entry_14024AAB0*)pSkill, 0);
+        nValue += SKILLS_GetBonusSkillLevel(pPlayer, (Entry_14024AAB0*)pSkill, 0);
     uint8_t nVersion = pPlayer->nVersion;
     D2_ASSERT(nVersion >= 1 && nVersion <= 3);
     int* pLimit = g_aDataTables[nVersion].pDataTables->pLimit_1500;

@@ -18,10 +18,10 @@ struct SkillRecord
 struct D2SkillStrc
 {
     SkillRecord* pSkillsTxt;                   // 0x00
-    char aPad08[0x30];
-    int nLevel;                             // 0x38
+    char aPad08[0x38];
+    int nLevel;                             // 0x40
     char aPad3C[8];
-    int nOwnerId;                           // 0x44
+    int nOwnerGUID;                           // 0x4C
 };
 struct SkillList
 {
@@ -39,8 +39,8 @@ struct Unit
 };
 struct D2DataTablesStrc
 {
-    char aPad0000[0x1500];
-    const void* pLimit_1500;                // 0x1500
+    char aPad0000[0x14E0];
+    const void* pLimit_1500;                // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -57,7 +57,7 @@ int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nC
 int UNITS_GetDistanceToOtherUnit(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402818C0
 int sub_00000001402817F0(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2);   // 0x00000001402817F0
 int UNITS_TestCollisionBetweenInteractingUnits(D2UnitStrc* pUnit1, D2UnitStrc* pUnit2, int nCollisionMask);   // 0x000000014023C470
-int sub_000000014023C6E0(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
+int UNITS_IsInMeleeRange(D2UnitStrc* pUnit, D2UnitStrc* pTarget, int nFlags, int* pExtra);   // 0x000000014023C6E0
 int sub_000000014023C940(D2UnitStrc* pUnit, D2UnitStrc* pTarget);   // 0x000000014023C940
 int sub_000000014023D600(D2UnitStrc* pUnit, D2UnitStrc* pObject);   // 0x000000014023D600
 
@@ -80,7 +80,7 @@ inline D2SkillStrc* UNITS_GetRightSkill(Unit* pUnit)
 inline int SKILLS_GetRawLevel(Unit* pUnit, D2SkillStrc* pSkill)
 {
     int nLevel = pSkill->nLevel;
-    if (pSkill->nOwnerId == -1)
+    if (pSkill->nOwnerGUID == -1)
         nLevel += sub_000000014024B130(Cast(pUnit), pSkill, 0);
     return nLevel;
 }
@@ -147,7 +147,7 @@ int sub_00000001400B5A30(Unit* pSlot, Unit* pUnit, int nAction)
             return sub_00000001402817F0(Cast(pUnit), Cast(pPlayer)) > 4;
         }
     }
-    if (sub_000000014023C6E0(Cast(pPlayer), Cast(pUnit), sub_000000014023C940(Cast(pPlayer), Cast(pUnit)), nullptr))
+    if (UNITS_IsInMeleeRange(Cast(pPlayer), Cast(pUnit), sub_000000014023C940(Cast(pPlayer), Cast(pUnit)), nullptr))
         return 0;
     return 1;
 }

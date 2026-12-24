@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140078550",
+ "target": "Object_140078550::~Object_140078550",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): EntryArray_140078550::~EntryArray_140078550, RawArray_140078550::~RawArray_140078550"
+ ],
+ "functions_verified": [
+  "0x0000000140078550"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "6495809dd2d531c23e015f06bb27146e336531a2fc92bcb8e0e1dff0e110f859",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:22:50",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "Object_140078550::~Object_140078550: 5 byte(s) differ, first at +0x10: ours 68 48 69 57 70 d0 00 00 / original 60 48 69 57 68 d0 00 00 bodies not compared (no m",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: Object_140078550::~Object_140078550: 5 byte(s) differ, first at +0x10: ours 68 48 69 57 70 d0 00 00 / original 60 48 69 57 68 d0 00 00 bodies not compared (no m"
+  }
+ ]
+}

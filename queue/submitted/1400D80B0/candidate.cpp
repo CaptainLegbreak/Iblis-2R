@@ -3,8 +3,8 @@
 
 struct D2DataTablesStrc
 {
-    char pad0000[0x1500];
-    int* pLimit_1500;                       // 0x1500
+    char pad0000[0x14E0];
+    int* pLimit_1500;                       // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -25,24 +25,24 @@ struct SkillTxt_1400D80B0
 struct Skill_1400D80B0
 {
     SkillTxt_1400D80B0* pTxt;               // 0x00
-    char pad08[0x38 - 0x08];
-    int nBaseLevel;                         // 0x38
-    char pad3C[0x44 - 0x3C];
-    int nOwnerGuid;                         // 0x44
+    char pad08[0x40 - 0x8];
+    int nBaseLevel;                         // 0x40
+    char pad3C[0x4C - 0x44];
+    int nOwnerGuid;                         // 0x4C
 };
 struct Info_1400D80B0
 {
     int nSkillId;                           // 0x00
     char pad04[4];
     int nFlags;                             // 0x08
-    char pad0C[0x20 - 0x0C];
+    char pad0C[0x20 - 0xC];
     int nLevel;                             // 0x20
 };
 void* sub_0000000140248AB0(Unit*, int, int);   // 0x0000000140248AB0
 int sub_00000001400D7F30(Unit* pUnit, Skill_1400D80B0** ppSkill, int nFlags);   // 0x00000001400D7F30
 struct Game_14024AAB0;
 struct Entry_14024AAB0;
-int sub_000000014024B130(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
+int SKILLS_GetBonusSkillLevel(Game_14024AAB0* pGame, Entry_14024AAB0* pEntry, int nFlags);   // 0x000000014024B130
 
 inline D2DataTablesStrc* DATATBLS_GetDataTables(unsigned char nVersion)
 {
@@ -60,7 +60,7 @@ inline int SKILLS_GetSkillLevel(Unit* pUnit, Skill_1400D80B0* pSkill, int bBonus
     int nLevel = pSkill->nBaseLevel;
     if (bBonus && pSkill->nOwnerGuid == -1)
     {
-        nLevel += sub_000000014024B130(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
+        nLevel += SKILLS_GetBonusSkillLevel(reinterpret_cast<Game_14024AAB0*>(pUnit), reinterpret_cast<Entry_14024AAB0*>(pSkill), 0);
     }
     return SKILLS_CapSkillLevel(nLevel, DATATBLS_GetDataTables(pUnit->tableIndex));
 }

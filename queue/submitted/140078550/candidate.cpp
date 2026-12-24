@@ -12,7 +12,7 @@ IAllocator_415AEB00* sub_0000000140B3AC60();   // 0x0000000140B3AC60
 
 struct Entry_140078550
 {
-    char aData[0xe0];
+    char aData[0xD0];
 };
 
 void sub_0000000140078610(Entry_140078550* pFirst, Entry_140078550* pLast);   // 0x0000000140078610
@@ -56,10 +56,10 @@ struct RawArray_140078550
 
 struct Object_140078550
 {
-    char aUnk00[0x18];
-    RawArray_140078550 tRaw;                    // 0x18
-    char aUnk30[0x58 - 0x30];
-    EntryArray_140078550 tEntries;              // 0x58
+    char aUnk00[0x20];
+    RawArray_140078550 tRaw;                    // 0x20
+    char aUnk30[0x60 - 0x38];
+    EntryArray_140078550 tEntries;              // 0x60
     ~Object_140078550();
 };
 
