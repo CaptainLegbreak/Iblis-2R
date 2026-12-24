@@ -1,0 +1,52 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014013DAA0",
+ "target": "sub_000000014013DAA0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetAllocator, operator new, Buffer_14013DAA0::Buffer_14013DAA0, Buffer_14013DAA0::~Buffer_14013DAA0, Buffer_14013DAA0::Set, ??_GBuffer_14013DAA0@@QEAAPEAXI@Z, Owned_1400F9010::Owned_1400F9010, Owned_1400F9010::~Owned_1400F9010, Iterator_14013DAA0::Iterator_14013DAA0, IdObjectMap_1400F9010::Find"
+ ],
+ "functions_verified": [
+  "0x000000014013DAA0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4abb745ea0cebd6246804a456c07675ab7e2dd763b5b1a4498ebb517b2cc5c39",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:20:46",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-oahk",
+   "contributor": "claude",
+   "claimed": "2026-12-22 19:00:49Z",
+   "released": "2026-12-22 19:20:12Z",
+   "reason": "16 bytes left, registers only: pSource rbp (ours rdi), bucket array r8 and key r9 (ours swapped). Found: the new object's owner lies in the home slot of the unused second parameter; noalias on 1400F9010 and 1406577E0 gives the tail call; the zeros stay immediates when the first one is cleared byte by byte in a loop; the place found is copied with movups over the insertion's result; parameters 2 and 3 as one-pointer structs put the map in rsi. Twin 1401E17F0 has the same source.",
+   "compiles": 36,
+   "distance": 16,
+   "last_problem": "sub_000000014013DAA0: 16 byte(s) differ, first at +0x5: ours 56 57 48 83 ec 68 48 8b / original 55 56 48 83 ec 68 48 8b",
+   "best": true
+  },
+  {
+   "chat": "2r-5d28",
+   "contributor": "claude",
+   "claimed": "2026-12-23 00:19:32Z",
+   "released": "2026-12-23 00:39:52Z",
+   "reason": "16 bytes, registers only: retail never uses rdi (source pointer in rbp); clear/iterator forms tried, see notes",
+   "compiles": 4,
+   "distance": 16,
+   "last_problem": "sub_000000014013DAA0: 16 byte(s) differ, first at +0x5: ours 56 57 48 83 ec 68 48 8b / original 55 56 48 83 ec 68 48 8b"
+  }
+ ]
+}

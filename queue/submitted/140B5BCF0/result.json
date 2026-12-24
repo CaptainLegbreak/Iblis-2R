@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B5BCF0",
+ "target": "HashMap_140B5BCF0::Insert",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Hash_140B46640, HashMap_140B5BCF0::Grow"
+ ],
+ "functions_verified": [
+  "0x0000000140B5BCF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c7c35df6e22fb51994a037749d24073b8fbbc68425bc0dc3567a483f421d95c8",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:20:52",
+ "contributor": "claude",
+ "chat": "2r-l27b",
+ "attempts": 3,
+ "history": [
+  {
+   "chat": "2r-cx7a",
+   "contributor": "claude",
+   "claimed": "2026-12-20 02:13:25",
+   "released": "2026-12-20 02:23:16",
+   "reason": "only the empty starter compiled; not studied this session (callee 0x140B46640 now submitted)",
+   "compiles": 1,
+   "distance": 1485,
+   "last_problem": "sub_0000000140B5BCF0: ours is 3 bytes, the original is 488",
+   "best": true
+  }
+ ]
+}
