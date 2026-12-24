@@ -43,6 +43,7 @@ How it works:
   (game, attacker, target, skill id, range, duration); Codex's and D2MOO's bodies ignore the same two. The body writes r9 (0x140415722) before it reads it, after no call. Its frame is 78h, so arguments 4 and 5 sit at
   [rsp+0A0h] and [rsp+0A8h]: it reads the second (0x140415740) and never touches the first. The three calls, 0x1403C7709, 0x1403FB58E and 0x1403FCC08, set rcx, rdx, r8 and [rsp+28h] only. No jump to it, no address of it in
   the code and no pointer to it. Not recorded yet (one source in queue/attempted); its definition has to declare both.
+- 02:58, 2r-l35k, `argument`: 0x14031FCB0 argument 0 (rcx), for 0x14031FDB0. The body never reads rcx/ecx/cl before `movzx ecx, byte ptr [rax + 0x1bd]` at +0x32 (it takes rdx, r8, r9 and one stack argument). Its one caller is 0x14031FDB0 (build/callgraph.json): of its four calls, 0x14031FE29, 0x14031FEA2 and the one at +0x79 leave rcx as it came in, and 0x14031FE6B sets rdx, r8, r9 and [rsp+20h] but no rcx after the call to 0x14026E470. No jumps, address uses or pointers to it. The recorded definition (queue/matched/14031FCB0) declares it as an unnamed `void*`. Already in build/ltcg_proved_args.json.
 
 ## Answered
 - Dec 24, 03:20, `argument`, all pass (2r-c104), in the table: 0x1402E9510:0 (2r-l38k, 2r-8osc), 0x14022DED0:2 (2r-l40k), and the ones that stood further down here without an answer: 0x140285CC0:2, 0x14033C780:0,
