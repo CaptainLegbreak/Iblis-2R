@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000141381B50",
+ "target": "Handler_141381B50::operator()",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator new, String_140035890::operator=, Map_141381B50::Map_141381B50, Map_141381B50::~Map_141381B50, Map_141381B50::operator[], Map_141381B50::Swap, Swap_141381B50, Swap_141381B50, Swap_141381B50, EntryIterator_141381B50::EntryIterator_141381B50, EntryIterator_141381B50::operator*, EntryIterator_141381B50::operator++, EntryIterator_141381B50::operator!=, Entries_141381B50::size, Entries_141381B50::empty, Entries_141381B50::begin, Entries_141381B50::end, Message_141411CB0::Message_141411CB0, Closure_141381B50::~Closure_141381B50, Closure_141381B50::Closure_141381B50, ImplBase_141381B50::ImplBase_141381B50, Impl_141381B50::Impl_141381B50, Payload_141381B50::Payload_141381B50, Payload_141381B50::~Payload_141381B50"
+ ],
+ "functions_verified": [
+  "0x0000000141381B50"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "df3b120256c84ffe06ea82fdc02b94080e10ac4c7cc773cf20787241a62bbb56",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:42:47",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
