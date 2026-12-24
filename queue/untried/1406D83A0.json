@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:16:23Z",
+  "reason": "text drawer (UTF-8 loop, colour tags, newline recentring); every call of 0x140526F40 leaves r9 unset, so it needs that dropped-argument entry first (requested in docs/handoff/verifier-requests.md). Siblings 0x1406D73C0 and 0x1406D74E0 have the decoder loop."
+ }
+]
