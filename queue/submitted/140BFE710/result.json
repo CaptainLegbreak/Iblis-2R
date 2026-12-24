@@ -1,0 +1,41 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140BFE710",
+ "target": "sub_0000000140BFE710",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Slot_140BFE710::Get, Slot_140BFE710::Slot_140BFE710, Slot_140BFE710::~Slot_140BFE710, Slot_140BFE710::MoveFrom"
+ ],
+ "functions_verified": [
+  "0x0000000140BFE710"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "cab6678812c7d098d45a093965416d9e03b6a7dee16da2e64a770fb398284910",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:01:25",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane21",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_0000000140BFE710: 1 byte(s) differ, first at +0x4e: ours 70 74 0f 49 8b 39 48 83 / original 68 74 0f 49 8b 39 48 83 bodies not compared (no marker and not u",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_0000000140BFE710: 1 byte(s) differ, first at +0x4e: ours 70 74 0f 49 8b 39 48 83 / original 68 74 0f 49 8b 39 48 83 bodies not compared (no marker and not u"
+  }
+ ]
+}

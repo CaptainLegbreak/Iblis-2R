@@ -105,8 +105,7 @@ struct Service_140BFE710
     virtual void Slot10();
     virtual void Slot11();
     virtual void Slot12();
-    virtual void Slot13();
-    virtual void Post(unsigned long long a, unsigned long long b, Slot_140BFE710 tCallback);   // vtable + 0x70
+    virtual void Post(unsigned long long a, unsigned long long b, Slot_140BFE710 tCallback);   // vtable + 0x68
 };
 struct Owner_140BFE710
 {
