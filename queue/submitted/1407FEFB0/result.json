@@ -1,0 +1,32 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001407FEFB0",
+ "target": "Pool_1407FEFB0::sub_00000001407FEFB0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): std::_Check_memory_order, std::H$03::?$_Atomic_storage::load, std::H$03::?$_Atomic_storage::exchange, std::H$03::?$_Atomic_storage::compare_exchange_strong, std::H$03::?$_Atomic_integral::operator++, std::H$03::?$_Atomic_integral::operator--, std::H::?$atomic::compare_exchange_weak, Shared_1407FEFB0::AddRef, Shared_1407FEFB0::Release, std::_N$00::?$_Atomic_storage::load, Worker_1407FEFB0::Join, WorkerRef_1407FEFB0::~WorkerRef_1407FEFB0, WorkerRef_1407FEFB0::Clear, ??_GWorkerRef_1407FEFB0@@QEAAPEAXI@Z, Workers_1407FEFB0::Clear, Semaphore_1407FEFB0::WakeAll, _Atomic_address_as, _Atomic_address_as, _Atomic_reinterpret_as, _Atomic_address_as, addressof"
+ ],
+ "functions_verified": [
+  "0x00000001407FEFB0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [
+  "callee-saved register home slots moved to the original's (rbx home +0x10 -> +0x8; 2 instruction(s), 2 unwind code(s))"
+ ],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "46c4a48991bc997a07272e7ac8515e4fe768b7013949c4dcda7c710e1ac9ab74",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 09:04:58",
+ "contributor": "claude",
+ "chat": "2r-l32k",
+ "attempts": 1,
+ "history": []
+}
