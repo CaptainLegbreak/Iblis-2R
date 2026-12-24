@@ -114,8 +114,80 @@ __forceinline void %s(%s* pQuest, int nState)
     t=re.sub(r'if ?\((?:questDebug|\(\*\(int32_t\*\)&questDebug\)|g_\w*14[0-9A-F]{7})\)(\s*)(?=(?:%s)\()'%('|'.join(logs) or 'zz'),r'\1',t)
     if t.count('questDebug')==1: t=re.sub(r'(?m)^[^\n]*extern[^\n]*questDebug[^\n]*\n','',t)
     return t.replace('@@DECL@@',dc)
+def rule(t,addr,sig,new,name):
+    """the declaration of `addr` (a regular expression after its marker's line start) becomes `new`; its calls become `name`"""
+    M=list(re.finditer(r'(?m)^[ \t]*'+sig+r';[ \t]*//[ \t]*0x0*'+addr+r'[ \t]*$(\n[ \t]*// iblis: differs[^\n]*)?',t,flags=re.I))
+    if len(M)!=1: return t
+    m=M[0]; u=t[:m.start()]+'@@R@@'+t[m.end():]
+    u=re.sub(r'\bsub_0*'+addr+r'\b',name,u,flags=re.I)
+    return u.replace('@@R@@',new)
+def more(t):
+    has='UnitHashTable_140067470' in t
+    tab='' if has else """struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+"""
+    t=rule(t,'140067700',r'void sub_0000000140067700\((?:unsigned|unsigned int|int)(?: \w+)?, ?(?:unsigned char|int)(?: \w+)?\)',tab+"""void sub_0000000140067700(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067700
+inline void CLIENT_RemoveUnit(int nUnitId, int nUnitType)
+{
+    sub_0000000140067700(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}""",'CLIENT_RemoveUnit')
+    t=rule(t,'1400F5790',r'int sub_00000001400F5790\(int(?: \w+)?\)',"""struct OwnerRecord_1400F5790
+{
+    char unk0x00[0x0C];
+    int nOwnerId;                           // 0x0C
+};
+OwnerRecord_1400F5790* sub_00000001400F5790(int nUnitId);   // 0x00000001400F5790
+inline int CLIENT_GetOwnerId(int nUnitId)
+{
+    OwnerRecord_1400F5790* pRecord = sub_00000001400F5790(nUnitId);
+    return pRecord ? pRecord->nOwnerId : -1;
+}""",'CLIENT_GetOwnerId')
+    t=rule(t,'140111770',r'int sub_0000000140111770\(int \w+, ?int \w+, ?int \w+\)',"""struct Relation_140111770
+{
+    int unk0x00;
+    int nFlags;                             // 0x04
+};
+Relation_140111770* sub_0000000140111770(int nOwner, int nOther);   // 0x0000000140111770
+inline int CLIENT_CheckRelation(int nOwner, int nOther, int nMask)
+{
+    Relation_140111770* pRelation = sub_0000000140111770(nOwner, nOther);
+    return pRelation ? pRelation->nFlags & nMask : 0;
+}""",'CLIENT_CheckRelation')
+    t=rule(t,'14015FE80',r'int sub_000000014015FE80\((?:void)?\)',"""extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
+inline int CLIENT_GetInputMode() { return g_0000000141DEBBA8; }""",'CLIENT_GetInputMode')
+    if '140226B90' in t:
+        u=re.sub(r'(?m)^([ \t]*)int (\w+) = -1;\n[ \t]*if \((\w+)\)\n[ \t]*\2 = \3->(\w+);',r'\1D2_ASSERT(\3);\n\1int \2 = \3->\4;',t)
+        u=re.sub(r'(?m)^([ \t]*)((?:const )?int \w+) = (\w+) \? \3->(\w+) : -1;',r'\1D2_ASSERT(\3);\n\1\2 = \3->\4;',u)
+        if u!=t and 'D2Assert.h' not in u:
+            i=0
+            for k in u.split('\n'):
+                if k.startswith('//') or not k.strip(): i+=len(k)+1
+                else: break
+            u=u[:i]+'#include "D2Assert.h"\n'+u[i:]
+        t=u
+    return t
+def more2(t):
+    t=rule(t,'140180070',r'(?:void|D2QuestRecordStrc)\* sub_0000000140180070\((?:void)?\)',"""extern void* g_0000000141DEBD08;   // 0x0000000141DEBD08
+inline void* CLIENT_GetQuestRecord() { return g_0000000141DEBD08; }""",'CLIENT_GetQuestRecord') if 'D2QuestRecordStrc* sub_0000000140180070' not in t else rule(t,'140180070',r'D2QuestRecordStrc\* sub_0000000140180070\((?:void)?\)',"""extern D2QuestRecordStrc* g_0000000141DEBD08;   // 0x0000000141DEBD08
+inline D2QuestRecordStrc* CLIENT_GetQuestRecord() { return g_0000000141DEBD08; }""",'CLIENT_GetQuestRecord')
+    if '140127B10' in t: t=re.sub(r'\* ?1000 ?/ ?25\b','* 40',t)
+    if '140BB2850' in t:
+        D=re.search(r'(?m)^[ \t]*void sub_0000000140BB2850\([^\n]*\n(?:[ \t]*// iblis: differs[^\n]*\n)?',t)
+        P=list(re.finditer(r'\bPushBack\(const [\w:]+ ?& ?(\w+)\)[^{;]*\{',t))
+        if D and P:
+            for m in P[::-1]:
+                d=1; e=m.end()
+                while d and e<len(t): d+={'{':1,'}':-1}.get(t[e],0); e+=1
+                if 'sub_0000000140BB2850' in t[m.end():e]:
+                    ind=re.search(r'[ \t]*$',t[:e-1])[0]; t=t[:m.end()]+'\n'+ind+'    sub_0000000141094FA0(this, &%s);\n'%m[1]+ind+t[e-1:]
+            dc='void sub_0000000141094FA0(void* pVector, const void* pElement);   // 0x0000000141094FA0\n'
+            t=t[:D.start()]+dc+(t[D.start():] if len(re.findall('sub_0000000140BB2850',t))>1 else t[D.end():])
+    return t
 if __name__ == '__main__':
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     text = open(sys.argv[1], errors='surrogateescape').read()
-    open(sys.argv[2], 'w', errors='surrogateescape').write(quest(packet(remcb(feat(unit(text))))))
+    open(sys.argv[2], 'w', errors='surrogateescape').write(more2(more(quest(packet(remcb(feat(unit(text))))))))

@@ -5631,7 +5631,7 @@ Matched on 95032 before the move; the addresses here are 91923's. All with `std:
 
 ## What changed between 95032 and 91923 (2r-c104, 2026-12-24)
 
-For the functions that came back with the move. `contrib/port91923/shared_changes.py <in.cpp> <out.cpp>` writes the first five into a source.
+For the functions that came back with the move. `contrib/port91923/shared_changes.py <in.cpp> <out.cpp>` writes the ones that several functions share into a source.
 
 - **The client's unit lookup 0x140067470** takes four arguments: `sub(&gUnits[nType], nId & 0x7F, nId, nType)`, with `gUnits` (0x141DCF310) one
   table of 128 lists for each unit type. For type 1 the `lea` is therefore of 0x141DCF710. Declare a table as a struct of `void* apFirst[128]`; the
@@ -5648,3 +5648,14 @@ For the functions that came back with the move. `contrib/port91923/shared_change
   0x140076AF0 are 0x14 bytes, not 0x10; the session's flag at +0x50819C is a `std::atomic<bool>`.
 - **Widgets** lost or gained one member with its initialiser in the constructor: take the member out (or add a bool) before you touch anything else.
 - **BGS errors** have their text (`[INTERNAL] Invalid agent uid`) where 95032 had "".
+- **0x140067700 (take a unit out)** has 0x140067470's four arguments: `sub(&gUnits[nType], nId & 0x7F, nId, nType)`.
+- **0x1400F5790** gives back a record, or null: the owner's id is at +0xC, and without a record it is -1.
+- **0x14015FE80 and 0x140180070 are inlined**: they read `g_0000000141DEBBA8` and `g_0000000141DEBD08`.
+- **An item record from 0x140226B90 is asserted** where 95032 fell back to -1: `D2_ASSERT(pRecord); int n = pRecord->nX;`.
+- **Times for 0x140127B10** are `nFrames * 40`, not `nFrames * 1000 / 25`.
+- **A vector's PushBack** calls the growing one, 0x141094FA0 `(this, &tElem)`, where 95032 had it inlined with 0x140BB2850.
+- **Nothing is scrambled.** The pointers and constants that 95032 kept scrambled are plain here (0x141DEBBA0; the screen mode is
+  `g_0000000141C7D150 == 1`), so what a source did only for the unscrambling goes, `volatile` first of all.
+- **AI and skill parameters** that were `unsigned char` are often `int` (a `movzx` that is gone).
+- **`std::function` bodies** (_Copy and _Move of one lambda) are not folded into one: they lie 0x20 apart, each with its own address.
+- **JsonValue's type checks** (`IsInt()`, `IsUint()`) in front of a read are gone.
