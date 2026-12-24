@@ -1,4 +1,0 @@
-
-## 2r-lanes0709-esk (esk), 2026-12-18 21:00:40
-
-Full primaryPlayer1047/Units2385 +complete verified Inventory286D50/1887 source. Current modern body hoists bothhand checks, sourceknown weaponSelect208/flags14, retains monstercontext decision and capabilityfallback opaque. Non-original initialized16B unit/inventory context prefix labelled (no originalclassclaim); privateComposite5 sourcebodyinline, realComposite6 call retained. Baseline675raw/661norm/native698 merges two equipmentreturn bodies; context ctor/memberboundary inert. Explicit faithful distinctMain/Other return paths restore711raw/697norm/native698, but notisolated1B: source body-slot homes/primary loop result/itemRBX-RDI roles and inventorysignature branchphase differ. Single-return Composite5 variant707raw/693norm didnot solve, preservedseparately; restored splitreturn711. Four bounded source-shape probes, actual complete ItemCanEquip flags100/4000 semantics, allformals/asserts preserved.

@@ -1,0 +1,70 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140280BD0",
+ "target": "sub_0000000140280BD0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ITEMS_CheckItemFlag, ITEMS_CanBeEquipped, ITEMS_GetBodyLoc, HoldFlag, INVENTORY_GetMainWeapon, IsUsableClaw"
+ ],
+ "functions_verified": [
+  "0x0000000140280BD0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x181",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1a7",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "74b02e84fd76d4e12ec36227deb59a38810b3d42e99a4202a81d54bfd274745d",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:19:05",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 3,
+ "history": [
+  {
+   "va": "0x0000000140280BD0",
+   "chat": "2r-mn",
+   "contributor": "claude",
+   "reason": "140280BD0 vs matched 140471AB0: attempt 1 COMPILE_ERROR (renamed declaration collided with the callee bool sub_140280BD0 after the bool/int rename); attempt 2 DIFF (464 B ours vs 439 B target; 450 B after LTCG). Exact diff: target is the bool grid/item check sub_140280BD0 itself (calls 0x14027D6D0, 0x140286D50, 0x140285100, 0x140286B70, 0x140273EC0, 0x14025BCE0 and returns al 0/1); matched 140471AB0 is its caller, the weapon-rating function. Released.",
+   "released": "2026-12-23T15:21:50Z",
+   "attempts": 2,
+   "tries": [
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "COMPILE_ERROR",
+     "distance": null,
+     "first_problem": "bool sub_0000000140280BD0(Unit*) overloaded with int definition"
+    },
+    {
+     "time": "2026-12-23 07:21:50",
+     "status": "DIFF",
+     "distance": null,
+     "first_problem": "sub_0000000140280BD0: ours is 464 bytes, the original is 439"
+    }
+   ]
+  }
+ ]
+}
