@@ -20,5 +20,15 @@
   "distance": 0,
   "last_problem": "Queue_1413415F0::Queue_1413415F0+0x23: sub_0000000140C0BEC0 is marked 0x140c0bec0 but the original uses 0xcc8115a3. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look",
   "best": true
+ },
+ {
+  "chat": "2r-l35k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 08:01:03Z",
+  "released": "2026-12-24 08:02:22Z",
+  "reason": "equal; waits only for 0x140C0BEC0 argument 1 in the dropped-argument table (2r-l34k's request). Passes 0x10 and 0x80 for arguments 3 and 4 as the verifier asked. Submit best.cpp as it is then.",
+  "compiles": 3,
+  "distance": 0,
+  "last_problem": "Queue_1413415F0::Queue_1413415F0+0x25: sub_0000000140C0BEC0 is marked 0x140c0bec0 but the original uses 0x189f4a165. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); loo"
  }
 ]
