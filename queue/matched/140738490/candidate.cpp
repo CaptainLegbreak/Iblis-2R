@@ -1,99 +1,39 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct ProtoString_1413B9650
-{
-    char* pData;                // 0x00
-    unsigned long long nSize;   // 0x08
-
-    void Clear()
-    {
-        pData[0] = 0;
-        nSize = 0;
-    }
-};
-
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-struct Message_140738490
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int aHasBits[1];
-    int nCachedSize;
-    ProtoString_1413B9650* pFirst;
-    ProtoString_1413B9650* pSecond;
-    int aValues[2];
-
-    bool HasBit(int nBit) const
-    {
-        return (aHasBits[0] >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::Clear, as protoc wrote it in client_keybindings_updated.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_LOCAL
+#include "client_keybindings_updated.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140738490
-void Message_140738490::Clear()
-{
-    if (aHasBits[0] & 15)
-    {
-        ProtoString_1413B9650* pEmpty = g_0000000141DEAF58;
-        memset(aValues, 0, sizeof(aValues));
-        if (HasBit(0) && pFirst != pEmpty)
-            pFirst->Clear();
-        if (HasBit(1) && pSecond != pEmpty)
-            pSecond->Clear();
+void Blizzard::Telemetry::Fenway::Client::KeybindingsUpdated_KeybindingCommand::Clear() {
+#define OFFSET_OF_FIELD_(f) (reinterpret_cast<char*>(      \
+  &reinterpret_cast<KeybindingsUpdated_KeybindingCommand*>(16)->f) - \
+   reinterpret_cast<char*>(16))
+
+#define ZR_(first, last) do {                              \
+    size_t f = OFFSET_OF_FIELD_(first);                    \
+    size_t n = OFFSET_OF_FIELD_(last) - f + sizeof(last);  \
+    ::memset(&first, 0, n);                                \
+  } while (0)
+
+  if (_has_bits_[0 / 32] & 15) {
+    ZR_(old_value_, new_value_);
+    if (has_command_name()) {
+      if (command_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        command_name_->clear();
+      }
     }
-    memset(aHasBits, 0, sizeof(aHasBits));
-    tUnknown.Clear();
+    if (has_command_type()) {
+      if (command_type_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+        command_type_->clear();
+      }
+    }
+  }
+
+#undef OFFSET_OF_FIELD_
+#undef ZR_
+
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

@@ -1,12 +1,11 @@
-struct D2Record141175960Strc
-{
-    unsigned char pad0x00[0x10];        // 0x00
-    bool bFlag : 1;                     // 0x10
-};
+// bgs::protocol::Address::IsInitialized, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// Returns the record's flag bit.
 // 0x0000000141175960
-bool sub_0000000141175960(const D2Record141175960Strc* pRecord)
-{
-    return pRecord->bFlag;
+bool bgs::protocol::Address::IsInitialized() const {
+  if ((_has_bits_[0] & 0x00000001) != 0x00000001) return false;
+
+  return true;
 }

@@ -1,58 +1,23 @@
-// A protobuf 2.6 generated message: ByteSize as protoc 2.6.1 writes it (drafted by tools/pbsize.py
-// from the class in its parser's unit, 0x14071A7F0).
-#include "google/protobuf/io/coded_stream.h"
-#include "D2R/Allocator.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-
-class Object_14071A6A0 : public ::google::protobuf::Message
-{
-public:
-    inline bool has_field1() const { return (_has_bits_[0] & 0x00000001u) != 0; }
-    inline ::google::protobuf::uint64 field1() const { return field1_; }
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    inline ::google::protobuf::UnknownFieldSet* mutable_unknown_fields() { return &_unknown_fields_; }
-
-    Object_14071A6A0();
-    virtual ~Object_14071A6A0() {}
-
-    Object_14071A6A0* New() const;   // 0x000000014071A710
-    void Clear();   // 0x000000014071A780
-    bool IsInitialized() const;   // 0x00000001400A8580
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream* input);   // 0x000000014071A7F0
-    int ByteSize() const;
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream* output) const;   // 0x000000014071A8D0
-    ::google::protobuf::uint8* SerializeWithCachedSizesToArray(::google::protobuf::uint8* output) const;   // 0x000000014071A940
-    int GetCachedSize() const;   // 0x0000000140711E80
-    void CopyFrom(const ::google::protobuf::Message& from);   // 0x0000000140713050
-    void MergeFrom(const ::google::protobuf::Message& from);   // 0x000000014071A9E0
-    void SetCachedSize(int size) const;   // 0x0000000140712760
-    ::google::protobuf::Metadata GetMetadata() const;   // 0x000000014071AC80
-
-private:
-    inline void set_has_field1() { _has_bits_[0] |= 0x00000001u; }
-
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    ::google::protobuf::uint64 field1_;
-};
+// Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::ByteSize, as protoc wrote it in client_game_opened.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "client_game_opened.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "client_game_opened.ltcg.h"
 
 // 0x000000014071A990
-int Object_14071A6A0::ByteSize() const {
+int Blizzard::Telemetry::Fenway::Client::GameClientOpened_OpeningContext::ByteSize() const {
   int total_size = 0;
 
   if (_has_bits_[0 / 32] & (0xffu << (0 % 32))) {
-    // optional uint64 field1 = 1;
-    if (has_field1()) {
+    // optional uint64 opened_at_timestamp = 1;
+    if (has_opened_at_timestamp()) {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::UInt64Size(
-          this->field1());
+          this->opened_at_timestamp());
     }
 
   }

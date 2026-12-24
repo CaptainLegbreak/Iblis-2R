@@ -1,103 +1,21 @@
-
-#include <cstring>
-
-struct LogMessage
-{
-    LogMessage(int nLevel, const char* szFile, int nLine);
-    ~LogMessage();
-    LogMessage& operator<<(const char* szText);
-    char aData[0x30];
-};
-
-struct LogFinisher
-{
-    void operator=(LogMessage& tMessage);
-};
-
-// protobuf's release GOOGLE_DCHECK: dead code whose temporaries keep rcx's home slot.
-#define GOOGLE_DCHECK(EXPRESSION) \
-    while (false) (EXPRESSION) ? (void)0 : LogFinisher() = LogMessage(3, __FILE__, __LINE__) << "CHECK failed: " #EXPRESSION ": "
-
-struct UnknownField
-{
-    void* p0;
-    void* p8;
-    void Delete();   // 0x0000000140A7D770
-};
-
-struct UnknownFields
-{
-    UnknownField* pData;        // 0x00
-    unsigned long long nSize;   // 0x08
-};
-
-struct UnknownFieldSet
-{
-    UnknownFields* pFields;
-
-    void ClearFallback()
-    {
-        GOOGLE_DCHECK(pFields != 0);
-        for (int i = 0; i < pFields->nSize; i++)
-            pFields->pData[i].Delete();
-        pFields->nSize = 0;
-    }
-
-    void Clear()
-    {
-        if (pFields != 0)
-            ClearFallback();
-    }
-};
-
-struct Message_140748E70;
-struct Message_140748E70
-{
-    void Message_140748E70::Clear();   // 0x0000000140748E70
-};
-
-struct Message_14073D910;
-struct Message_14075B830
-{
-    void Message_14075B830::Clear();   // 0x000000014075B830
-};
-
-struct Message_14073F9D0;
-struct Message_14073F9D0
-{
-    void Message_14073F9D0::Clear();   // 0x000000014073F9D0
-};
-
-struct Message_140D65950
-{
-    void* pVtbl;
-    UnknownFieldSet tUnknown;
-    unsigned int nHasBits;
-    int nCachedSize;
-    Message_140748E70* pChild0;
-    Message_14073D910* pChild1;
-    Message_14073F9D0* pChild2;
-
-    bool HasBit(int nBit) const
-    {
-        return (nHasBits >> nBit) & 1;
-    }
-
-    void Clear();
-};
+// Blizzard::Telemetry::Fenway::Client::ItemConsumed::Clear, as protoc wrote it in item_consumed.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "item_consumed.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 // 0x0000000140D65950
-void Message_140D65950::Clear()
-{
-    if (nHasBits & 7)
-    {
-        if (HasBit(0) && pChild0)
-            ((Message_140748E70*)(pChild0))->Clear();
-        if (HasBit(1) && pChild1)
-            ((Message_14075B830*)(pChild1))->Clear();
-        if (HasBit(2) && pChild2)
-            ((Message_14073F9D0*)(pChild2))->Clear();
+void Blizzard::Telemetry::Fenway::Client::ItemConsumed::Clear() {
+  if (_has_bits_[0 / 32] & 7) {
+    if (has_user_data()) {
+      if (user_data_ != NULL) user_data_->::Blizzard::Telemetry::Fenway::Client::UserData::Clear();
     }
-    memset(&nHasBits, 0, sizeof(nHasBits));
-    tUnknown.Clear();
+    if (has_item()) {
+      if (item_ != NULL) item_->::Blizzard::Telemetry::Fenway::Client::Item::Clear();
+    }
+    if (has_game_context()) {
+      if (game_context_ != NULL) game_context_->::Blizzard::Telemetry::Fenway::Client::GameContext::Clear();
+    }
+  }
+  ::memset(_has_bits_, 0, sizeof(_has_bits_));
+  mutable_unknown_fields()->Clear();
 }

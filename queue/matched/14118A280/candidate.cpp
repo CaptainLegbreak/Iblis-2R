@@ -1,66 +1,48 @@
-// A protobuf 2.6 generated message's ByteSize
-// as protoc 2.6.1 writes it (drafted by tools/pbdecode.py from the sizes the original gives each field).
-#include "google/protobuf/io/coded_stream.h"
-#include "google/protobuf/message.h"
-#include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/wire_format_lite.h"
-#include "google/protobuf/repeated_field.h"
-#include "google/protobuf/wire_format_lite_inl.h"
-#include "google/protobuf/io/coded_stream_ltcg.h"
-#include "google/protobuf/wire_format.h"
-#include "google/protobuf/wire_format_ltcg.h"
-
-class Message_14118E1C0 : public ::google::protobuf::Message
-{
-public:
-};
+// bgs::protocol::account::v1::IgrId::ByteSize, as protoc wrote it in account_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/account_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
 namespace google {
 namespace protobuf {
 namespace internal {
+
 template <>
-int WireFormatLite::MessageSizeNoVirtual<Message_14118E1C0>(const Message_14118E1C0& value);   // 0x000000014118E1C0
+int WireFormatLite::MessageSizeNoVirtual< ::bgs::protocol::account::v1::GameAccountHandle>(const ::bgs::protocol::account::v1::GameAccountHandle& value);   // 0x000000014118E1C0
+
 }  // namespace internal
 }  // namespace protobuf
 }  // namespace google
 
-class Message_14118A280 : public ::google::protobuf::Message
-{
-public:
-    inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const { return _unknown_fields_; }
-    int ByteSize() const;
-private:
-    ::google::protobuf::UnknownFieldSet _unknown_fields_;
-    ::google::protobuf::uint32 _has_bits_[1];
-    mutable int _cached_size_;
-    union { Message_14118E1C0* case1_; ::google::protobuf::string* case3_; } union_18_;   // 0x18
-    ::google::protobuf::uint32 union_18_case_;   // 0x20
-};
-
 // 0x000000014118A280
-int Message_14118A280::ByteSize() const {
+int bgs::protocol::account::v1::IgrId::ByteSize() const {
   int total_size = 0;
 
-  switch (static_cast<int>(union_18_case_)) {
-    // optional Message_14118E1C0 = 1;
-    case 1: {
+  switch (type_case()) {
+    // optional .bgs.protocol.account.v1.GameAccountHandle game_account = 1 [deprecated = true];
+    case kGameAccount: {
       total_size += 1 +
         ::google::protobuf::internal::WireFormatLite::MessageSizeNoVirtual(
-          *union_18_.case1_);
+          this->game_account());
       break;
     }
-    // optional fixed32 = 2;
-    case 2: {
+    // optional fixed32 external_id = 2;
+    case kExternalId: {
       total_size += 1 + 4;
       break;
     }
-    // optional string = 3;
-    case 3: {
+    // optional string uuid = 3;
+    case kUuid: {
       total_size += 1 +
-        ::google::protobuf::internal::WireFormatLite::StringSize(*union_18_.case3_);
+        ::google::protobuf::internal::WireFormatLite::StringSize(
+          this->uuid());
       break;
     }
-    case 0: {
+    case TYPE_NOT_SET: {
       break;
     }
   }

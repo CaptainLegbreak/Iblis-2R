@@ -1,32 +1,22 @@
-struct sub_000000014122C650Node
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Res
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Inner
-{
-    sub_000000014122C650Node* pNode;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
-};
-
-struct sub_000000014122C650Strc
-{
-    void* p0;
-    sub_000000014122C650Inner tInner;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);
-};
+// bgs::protocol::NO_RESPONSE::SerializeWithCachedSizesToArray, as protoc wrote it in rpc_types.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "bgs/low/pb/client/rpc_types.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "bgs/low/pb/client/rpc_types.ltcg.h"
 
 // 0x000000014122C650
-sub_000000014122C650Res* sub_000000014122C650Strc::Get(sub_000000014122C650Res* pOut)
-{
-    if (tInner.pNode && tInner.pNode->p8)
-        return tInner.Get(pOut);
-    return pOut;
+::google::protobuf::uint8* bgs::protocol::NO_RESPONSE::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:bgs.protocol.NO_RESPONSE)
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:bgs.protocol.NO_RESPONSE)
+  return target;
 }

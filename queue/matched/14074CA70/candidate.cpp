@@ -1,40 +1,30 @@
-struct sub_000000014122C650Node
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Res
-{
-    void* p0;
-    void* p8;
-};
-
-struct sub_000000014122C650Inner
-{
-    sub_000000014122C650Node* pNode;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);   // 0x0000000140A6CCA0
-};
-
-struct uint8;
-struct string;
-uint8* sub_0000000140713C40(int field_number, const string& value, uint8* target);   // 0x0000000140713C40
-
-struct Strc_14074CA70
-{
-    void* p0;
-    sub_000000014122C650Inner tInner;
-    unsigned char nFlags;
-    void* pSource;
-    sub_000000014122C650Res* Get(sub_000000014122C650Res* pOut);
-};
+// Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SerializeWithCachedSizesToArray, as protoc wrote it in game_completed_respec.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+// The switches below are what link-time code generation did here, not part of the source.
+#define IBLIS_WRITER __forceinline
+#define IBLIS_KEPT_String
+#define IBLIS_MSG_SIZE __forceinline
+#define IBLIS_MSG_TOARRAY __forceinline
+#define IBLIS_MSG_READ __forceinline
+#include "game_completed_respec.pb.h"
+#include "google/protobuf/generated_ltcg.h"
+#include "game_completed_respec.ltcg.h"
 
 // 0x000000014074CA70
-sub_000000014122C650Res* Strc_14074CA70::Get(sub_000000014122C650Res* pOut)
-{
-    if (nFlags & 1)
-        pOut = ((sub_000000014122C650Res*)sub_0000000140713C40(1, *(const string*)pSource, (uint8*)pOut));
-    if (tInner.pNode && tInner.pNode->p8)
-        return tInner.Get(pOut);
-    return pOut;
+::google::protobuf::uint8* Blizzard::Telemetry::Fenway::Client::CompletedRespec_RespecDetails::SerializeWithCachedSizesToArray(
+    ::google::protobuf::uint8* target) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+  // optional string respec_method = 1;
+  if (has_respec_method()) {
+    target =
+      ::google::protobuf::internal::WireFormatLite::WriteStringToArray(
+        1, this->respec_method(), target);
+  }
+
+  if (!unknown_fields().empty()) {
+    target = ::google::protobuf::internal::WireFormat::SerializeUnknownFieldsToArray(
+        unknown_fields(), target);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Blizzard.Telemetry.Fenway.Client.CompletedRespec.RespecDetails)
+  return target;
 }

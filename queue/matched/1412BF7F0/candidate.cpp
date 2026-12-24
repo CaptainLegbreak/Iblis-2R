@@ -1,65 +1,25 @@
-#include "D2R/Allocator.h"
-struct IAllocator_415AEB00
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Free(void* pMemory);
-};
-IAllocator_415AEB00* sub_0000000140BB4BD0();   // 0x0000000140BB4BD0
+// bgs::protocol::BGSMethodOptions::SharedDtor, as protoc wrote it in method_options.pb.cc
+// (Source/Proto/README.md; drafted by tools/protogen.py).
+#include "bgs/low/pb/client/global_extensions/method_options.pb.h"
+#include "google/protobuf/generated_ltcg.h"
 
-// A heap string: its storage goes back to the engine allocator unless the capacity is negative.
-struct ProtoString_1413B9650
-{
-    char* pData;   // 0x00
-    long long nSize;   // 0x08
-    long long nCapacity;   // 0x10
-
-    ~ProtoString_1413B9650()
-    {
-        if (nCapacity >= 0)
-        {
-            void* pMemory = pData;
-            sub_0000000140BB4BD0()->Free(pMemory);
-        }
-    }
-
-    static void operator delete(void* pMemory)
-    {
-        GetAllocator()->Free(pMemory);
-    }
-};
-
-// the shared empty string
-extern ProtoString_1413B9650* g_0000000141DEAF58;   // 0x0000000141DEAF58
-
-// A generated message with 5 string fields.
-struct Message_1412BF7F0
-{
-    char aPad00[0x20];   // 0x00
-    ProtoString_1413B9650* pString20;   // 0x20
-    ProtoString_1413B9650* pString28;   // 0x28
-    char aPad30[0x8];   // 0x30
-    ProtoString_1413B9650* pString38;   // 0x38
-    ProtoString_1413B9650* pString40;   // 0x40
-    ProtoString_1413B9650* pString48;   // 0x48
-
-    void SharedDtor();
-};
-
-// Frees the strings of its own that the message holds.
 // 0x00000001412BF7F0
-void Message_1412BF7F0::SharedDtor()
-{
-    if (pString20 != g_0000000141DEAF58)
-        delete pString20;
-    if (pString28 != g_0000000141DEAF58)
-        delete pString28;
-    if (pString38 != g_0000000141DEAF58)
-        delete pString38;
-    if (pString40 != g_0000000141DEAF58)
-        delete pString40;
-    if (pString48 != g_0000000141DEAF58)
-        delete pString48;
+void bgs::protocol::BGSMethodOptions::SharedDtor() {
+  if (legacy_fanout_replacement_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete legacy_fanout_replacement_;
+  }
+  if (forward_key_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete forward_key_;
+  }
+  if (custom_region_resolver_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete custom_region_resolver_;
+  }
+  if (forward_key_proto_file_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete forward_key_proto_file_;
+  }
+  if (forward_shard_name_ != &::google::protobuf::internal::GetEmptyStringAlreadyInited()) {
+    delete forward_shard_name_;
+  }
+  if (this != default_instance_) {
+  }
 }
