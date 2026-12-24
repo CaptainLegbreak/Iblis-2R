@@ -21,7 +21,7 @@ struct D2UnitStrc
 struct Record_14025BCE0
 {
     char _unk0x00[0x12E];
-    short nType12E;                                 // 0x12E
+    short wType;                                 // 0x12E
     char _unk0x130[0x23];
     unsigned char b153;                             // 0x153
     char _unk0x154[0x1];
@@ -38,15 +38,9 @@ inline Record_14025BCE0* GetItemRecord(D2UnitStrc* pItem)
 
 inline int CheckItemFlag(D2UnitStrc* pItem, unsigned int nFlag)
 {
-    if (pItem->dwUnitType == 4 && pItem->pItemData)
+    if (pItem && pItem->dwUnitType == 4 && pItem->pItemData)
         return pItem->pItemData->dwItemFlags & nFlag;
     return 0;
-}
-
-inline int HasFlag1000(D2UnitStrc* pItem)
-{
-    D2_ASSERT(pItem);
-    return CheckItemFlag(pItem, 0x1000);
 }
 
 inline int IsType7(D2UnitStrc* pItem)
@@ -55,10 +49,29 @@ inline int IsType7(D2UnitStrc* pItem)
     if (pItem->dwUnitType == 4)
     {
         Record_14025BCE0* pRecord = GetItemRecord(pItem);
-        if (pRecord && pRecord->nType12E == 7)
+        if (pRecord && pRecord->wType == 7)
             return 1;
     }
     return 0;
+}
+
+inline Record_14025BCE0* Record(D2UnitStrc* pItem)
+{
+    Record_14025BCE0* pRecord = GetItemRecord(pItem);
+    D2_ASSERT(pRecord);
+    return pRecord;
+}
+
+inline int CheckValidItemFlag(D2UnitStrc* pItem, unsigned int nFlag)
+{
+    if (pItem->dwUnitType == 4 && pItem->pItemData)
+        return pItem->pItemData->dwItemFlags & nFlag;
+    return 0;
+}
+
+inline bool CheckItemFlagB(D2UnitStrc* pItem, unsigned int nFlag)
+{
+    return pItem->dwUnitType == 4 && pItem->pItemData && (pItem->pItemData->dwItemFlags & nFlag);
 }
 
 // Whether the item passes: not of kind 4, 5 or 6 (0x14026E6D0), without item flags 0x1000, 0x100 or 0x1000000, not of
@@ -66,28 +79,12 @@ inline int IsType7(D2UnitStrc* pItem)
 // 0x0000000140274C10
 int sub_0000000140274C10(D2UnitStrc* pItem)
 {
-    if (sub_000000014026E6D0(pItem) == 4)
-        return 0;
-    if (HasFlag1000(pItem))
-        return 0;
-    if (IsType7(pItem))
-        return 0;
-    if (sub_000000014026E6D0(pItem) == 5)
-        return 0;
-    if (sub_000000014026E6D0(pItem) == 6)
-        return 0;
-    if (pItem->dwUnitType == 4 && pItem->pItemData)
-    {
-        if (CheckItemFlag(pItem, 0x100))
-            return 0;
-        if (pItem->pItemData->dwItemFlags & 0x1000000)
-            return 0;
-    }
-    Record_14025BCE0* pRecord = GetItemRecord(pItem);
-    D2_ASSERT(pRecord);
-    if (pRecord->b153)
-        return 0;
-    if (!GetItemRecord(pItem)->b155)
-        return 0;
-    return 1;
+    return sub_000000014026E6D0(pItem) != 4
+        && !CheckItemFlag(pItem, 0x1000)
+        && !IsType7(pItem)
+        && sub_000000014026E6D0(pItem) != 5
+        && sub_000000014026E6D0(pItem) != 6
+        && !CheckValidItemFlag(pItem, 0x100) && !CheckItemFlagB(pItem, 0x1000000)
+        && !Record(pItem)->b153
+        && GetItemRecord(pItem)->b155;
 }
