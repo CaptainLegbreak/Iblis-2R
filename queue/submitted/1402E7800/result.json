@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402E7800",
+ "target": "sub_00000001402E7800",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Path_1408E13C0::Path_1408E13C0, Path_1408E13C0::~Path_1408E13C0, Function_1408E13C0::Function_1408E13C0, Function_1408E13C0::~Function_1408E13C0, RefCount_0000000140847080::IncrefNz, Handle_1408E13C0::Handle_1408E13C0, Handle_1408E13C0::~Handle_1408E13C0, Loaded_1407B9E10::~Loaded_1407B9E10, Loader_1407B9990::LoadNow, GetLoader, Request_1408E13C0::Request_1408E13C0, Request_1408E13C0::~Request_1408E13C0, Path_1402E7800::Path_1402E7800, Path_1402E7800::~Path_1402E7800, ??BPath_1402E7800@@QEBAAEBUView_140111C30@@XZ, E::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x00000001402E7800"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "e11057b2f6ae18700b08f39b5a4eda878d9cb8a431d8acdc40c5631da7d9439f",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:35:54",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l38k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 22:01:03Z",
+   "released": "2026-12-23 22:13:09Z",
+   "reason": "DIFF 6 bytes (588): combined_ds1.bin load request; only the register save slots are one home slot higher than the image's; see NOTES",
+   "compiles": 8,
+   "distance": 6,
+   "last_problem": "sub_00000001402E7800: 6 byte(s) differ, first at +0x6: ours 20 55 49 8d ab d8 fe ff / original 18 55 49 8d ab d8 fe ff",
+   "best": true
+  }
+ ]
+}

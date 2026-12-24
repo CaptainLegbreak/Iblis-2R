@@ -215,22 +215,33 @@ struct Ds1Cache_1402E7800
 };
 extern Ds1Cache_1402E7800 g_0000000141E155A0[6];    // 0x0000000141E155A0
 extern View_140111C30 g_00000001419F01A0[6];        // 0x00000001419F01A0
-extern const void* g_000000014172EE08[];            // 0x000000014172EE08
+extern void* g_000000014172EE08[];            // 0x000000014172EE08
 
 // Starts loading the act's combined DS1 file unless it is loaded already; the callback keeps the act.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x00000001402E7800
 void sub_00000001402E7800(unsigned char nAct)
 {
-    if (nAct > 5 || g_0000000141E155A0[nAct].nLoaded)
+    ParamHold<unsigned char> t_nAct(nAct);
+    if (t_nAct.v > 5 || g_0000000141E155A0[t_nAct.v].nLoaded)
     {
         return;
     }
 
-    Path_1402E7800 sPath(&g_00000001419F01A0[nAct]);
+    Path_1402E7800 sPath(&g_00000001419F01A0[t_nAct.v]);
     ((String_140035890*)&sPath)->append("combined_ds1.bin", 16);
 
     Request_1408E13C0 tRequest(sPath);
     tRequest.tOnLoaded.aWords[0] = (unsigned long long)g_000000014172EE08;
-    *(unsigned char*)&tRequest.tOnLoaded.aWords[1] = nAct;
+    *(unsigned char*)&tRequest.tOnLoaded.aWords[1] = t_nAct.v;
     GetLoader()->LoadNow(tRequest);
 }
