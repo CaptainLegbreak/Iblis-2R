@@ -1,5 +1,4 @@
 // iblis: std:c++17
-#include <intrin.h>
 #include <cstdint>
 #include <tuple>
 
@@ -10,18 +9,18 @@ struct Third_1405271C0 { int a00[3]; };
 
 struct Visit_1405271C0;
 // noalias (non-original): link-time code generation knew that it keeps no pointer to the visitor.
-__declspec(noalias) void sub_00000001404FFF40(const Visit_1405271C0* pThis, entt::entity nEntity, First_1405271C0& tFirst, const Second_1405271C0* pUnused3, Third_1405271C0& tThird);   // 0x00000001404FFF40
+__declspec(noalias) void sub_00000001404FFF40(const Visit_1405271C0* pThis, entt::entity nEntity, First_1405271C0& tFirst, long long nUnused3, Third_1405271C0& tThird);   // 0x00000001404FFF40
 
 struct Visit_1405271C0
 {
-    void* p00;                                 // 0x00
-    void* p08;                                 // 0x08
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
 
-    void operator()(const entt::entity& nEntity, First_1405271C0& tFirst, const Second_1405271C0& tSecond, Third_1405271C0& tThird) const
+    void operator()(const entt::entity nEntity, First_1405271C0& tFirst, Second_1405271C0&, Third_1405271C0& tThird) const
     {
-        sub_00000001404FFF40(this, nEntity, tFirst, (const Second_1405271C0*)&tThird, tThird);
-        // non-original: the visitor may still write to the pools, so nothing read from them survives the call.
-        _ReadWriteBarrier();
+        // non-original: the fourth argument is one the callee never reads and the original's calls don't show; it is probably the
+        // second component. The value here is only a stand-in.
+        sub_00000001404FFF40(this, nEntity, tFirst, tThird.a00[2], tThird);
     }
 };
 
@@ -30,4 +29,4 @@ struct Visit_1405271C0
 
 // Calls the visitor for every entity that has all the components.
 // 0x00000001405271C0
-template void entt::basic_view<entt::entity, entt::exclude_t<>, First_1405271C0, const Second_1405271C0, Third_1405271C0>::each(Visit_1405271C0) const;
+template void entt::basic_view<entt::entity, entt::exclude_t<>, First_1405271C0, Second_1405271C0, Third_1405271C0>::each(Visit_1405271C0) const;

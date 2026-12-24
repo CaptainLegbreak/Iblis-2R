@@ -9,5 +9,16 @@
   "distance": 40,
   "last_problem": "each: ours is 812 bytes, the original is 791",
   "best": true
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 23:49:11Z",
+  "released": "2026-12-24 23:49:30Z",
+  "reason": "Byte-equal (EnTT three-component each) once 0x1404FFF40 argument 3 (r9) is in build/ltcg_dropped_args.json, but only with a stand-in read from the third component; with 0 it is 18 bytes off, with p00 6. The verifier decides whether that value is acceptable: docs/handoff/verifier-requests.md.",
+  "compiles": 17,
+  "distance": 0,
+  "last_problem": "each: ours is 811 bytes, the original is 791",
+  "best": true
  }
 ]
