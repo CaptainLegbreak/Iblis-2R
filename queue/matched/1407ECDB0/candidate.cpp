@@ -1,21 +1,35 @@
 inline void* operator new(unsigned long long, void* pWhere) { return pWhere; }
-struct Array_1407ECDB0
-{
-    unsigned long long* pData;   // 0x00
-    unsigned int nCount;   // 0x08
-    unsigned int nCapacity;   // 0x0C
-};
+struct MemberInfo;
+struct Array_1407ECDB0;
 bool sub_00000001407E61B0(Array_1407ECDB0* pArray, unsigned int nCapacity);   // 0x00000001407E61B0
-struct Owner_1407ECDB0
+
+// An array of pointers to members.
+struct MemberList
 {
-    char pad0[0x20];
-    Array_1407ECDB0 tArray;   // 0x20
+    MemberInfo** pData;                 // 0x00
+    unsigned int nSize;                 // 0x08
+    unsigned int nCapacity;             // 0x0C
 };
-// 0x00000001407ECDB0
-void sub_00000001407ECDB0(Owner_1407ECDB0* pOwner, unsigned long long nValue)
+
+// Describes one reflected class: its name, category, size and list of members.
+struct ClassInfo
 {
-    Array_1407ECDB0* pArray = &pOwner->tArray;
-    const unsigned int nCount = pArray->nCount;
+    const char* szName;                 // 0x00
+    const char* szCategory;             // 0x08
+    int nTitle;                         // 0x10
+    int nDescription;                   // 0x14
+    int nSize;                          // 0x18
+    int n1C;                            // 0x1C
+    MemberList tMembers;                // 0x20
+
+    void AddMember(MemberInfo* pMember);
+};
+
+// 0x00000001407ECDB0
+void ClassInfo::AddMember(MemberInfo* pMember)
+{
+    MemberList* pArray = &tMembers;
+    const unsigned int nCount = pArray->nSize;
     const unsigned int nNewCount = nCount + 1;
     if (nCount >= pArray->nCapacity)
     {
@@ -32,12 +46,12 @@ void sub_00000001407ECDB0(Owner_1407ECDB0* pOwner, unsigned long long nValue)
                 return;
             }
         }
-        if (!sub_00000001407E61B0(pArray, nCapacity))
+        if (!sub_00000001407E61B0((Array_1407ECDB0*)pArray, nCapacity))
         {
             return;
         }
     }
-    unsigned long long* pData = pArray->pData;
-    pArray->nCount = nNewCount;
-    new (&pData[nCount]) unsigned long long(nValue);
+    MemberInfo** ppData = pArray->pData;
+    pArray->nSize = nNewCount;
+    new (&ppData[nCount]) MemberInfo*(pMember);
 }
