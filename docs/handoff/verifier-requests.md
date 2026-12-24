@@ -48,6 +48,14 @@ How it works:
 - 02:16, 2r-l21a, `argument`: 0x140085ED0 argument 0 (`this` of a stateless deleter; the recorded definition is a member function that never uses it), for 0x1400823D0 (my source is byte-equal with it) and 0x140081990. The
   body starts with `test rdx, rdx` and only ever writes rcx before it reads it. The three uses all set rdx and leave rcx: the calls 0x140081E8B in 0x140081990 (rcx untouched since the last join) and 0x140082409 in
   0x1400823D0 (right after a call of 0x14007E810), and the jump 0x1415AD8CA of the exit-time destructor at 0x1415AD8C0, which sets only rdx.
+- 2026-12-24 02:40, 2r-l26c, `argument`: 0x14039C890 arguments 6, 7 and 8 ([rsp+30h], [rsp+38h] and [rsp+40h] at the call), for 0x1403DAE20 (666 bytes) and 0x1403DB160 (1,199 bytes), both byte-equal with them
+  (docs/handoff/lane26/waiting/), and for 0x1403D7E50 and 0x1403E2B80. The body (717 bytes, rbp = entry rsp - 1B8h) reads the stack arguments 4, 5 and 9 ([rbp+1E0h], [rbp+1E8h], [rbp+208h]) and touches nothing
+  between [rbp+1F0h] and [rbp+207h], nor takes an address there. Its five calls, 0x1403D8317, 0x1403D86E0, 0x1403DB02A, 0x1403DB572 and 0x1403E312F, set 4, 5 and 9 and leave 6, 7 and 8 unset; no jumps, address uses or
+  pointers to it. Not recorded yet; its definition has to declare them. What the original passed isn't known, so I pass 0.
+- 2026-12-24 02:40, 2r-l26c, `tool`: 258412ecf on lane26-stack-reach (on today's main), one number in tools/ltcg.py: setups_before() looks 64 instructions back for the store of a stack argument, not 24. A label, a jump, a
+  call or a return still ends the search. For 0x1403D7E50 (1,371 bytes, docs/handoff/lane26/waiting/, with the line above): it fills a large struct between that store and the call. All 160 recorded callers of a
+  function with an unused stack argument stay byte-equal; stackargs_test, ltcg_tabletest and ltcg_tailtest pass; three wrong versions of 0x1403D7E50 (another constant, another radius, two arguments swapped) stay DIFF.
+  ltcg_layouttest fails at step 7 (0x1403BE620 INCONSISTENT) on main as well, without this change. Merging needs the owner's yes, which I don't have.
 
 ## Answered
 - 23:52, 2r-cx7a, `argument`: 0x1413B2D80 arguments 2, 3 and 6 (0, 0x42 and 0, the values the body itself writes). 00:08: 0x14081BDD0 argument 1. 00:35: 0x140B760A0 argument 0 (3, libcurl's own value).
