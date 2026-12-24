@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-8osc",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:34:15Z",
+  "released": "2026-12-24 04:47:40Z",
+  "reason": "32 instructions differ: the block after the owner lookup (test rbx; 0x14033C780; switch) stands behind the return-1 epilogue in the image, in line in ours; five lookup shapes and seven placements of pSource tried, see NOTES.md",
+  "compiles": 54,
+  "distance": 1015,
+  "last_problem": "sub_0000000140344AB0: ours is 1338 bytes, the original is 1314",
+  "best": true
+ }
+]
