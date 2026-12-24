@@ -52,10 +52,10 @@ struct D2LevelDefBin
 
 struct D2DataTables
 {
-    char unk0x0000[0x1488];
-    int nLevelsCount;                   // 0x1488
-    char unk0x148C[0x14C0 - 0x148C];
-    D2LevelDefBin* pLevelDefs;          // 0x14C0
+    char unk0x0000[0x1468];
+    int nLevelsCount;                   // 0x1468
+    char unk0x148C[0x14A0 - 0x146C];
+    D2LevelDefBin* pLevelDefs;          // 0x14A0
 };
 
 struct D2DataTablesSlotStrc

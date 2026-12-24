@@ -29,15 +29,15 @@ struct StatRecord;
 struct List;
 struct Unit_14020EC20;
 struct Entry_14020EC20;
-struct Record_14008A210
+struct Record_14008A1A0
 {
     char unk0x00[0x30];
     short wUnk30;                           // 0x30
 };
 struct D2DataTablesStrc
 {
-    char unk0x0000[0x13B0];
-    unsigned long long nRecords_13A8; // 0x13B0
+    char unk0x0000[0x1390];
+    unsigned long long nRecords_13A8; // 0x1390
 };
 struct D2DataTablesSlotStrc
 {
@@ -47,14 +47,14 @@ struct D2DataTablesSlotStrc
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
 extern const int g_000000014156F848[6];   // 0x000000014156F848
 
-Record_14008A210* sub_000000014008A210(unsigned char nVersion, int nId);   // 0x000000014008A210
+Record_14008A1A0* sub_000000014008A1A0(unsigned char nVersion, int nId);   // 0x000000014008A1A0
 Entry_14020EC20* sub_000000014020EC20(Unit_14020EC20* pUnit, int nState);   // 0x000000014020EC20
 StatRecord* sub_00000001400DD5D0(unsigned char nVersion, int nStat);   // 0x00000001400DD5D0
 int BaseStat(StatList* pStatList, int nKey, StatRecord* pRecord);   // 0x000000014020BB00
 void sub_000000014020EB10(unsigned char nVersion, D2StatListStrc* pStatList);   // 0x000000014020EB10
 void STATLIST_AddStat(unsigned char nTableIndex, StatList* pStats, int nStat, int nValue, unsigned short nLayer);   // 0x000000014020E2F0
 void ITEMMODS_UpdateFullSetBoni(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nState);   // 0x0000000140287050
-D2StatListStrc* AllocState(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
+D2StatListStrc* FOG_AllocPool(unsigned int nFlags, unsigned int nExpiry, int nUnitType, unsigned int nUnitId);   // 0x000000014020D7D0
 void Merge(D2UnitStrc* pUnit, D2StatListStrc* pList, int nReset);   // 0x000000014020DFF0
 void sub_000000014020D2B0(unsigned char nVersion, void* pStatList);   // 0x000000014020D2B0
 void STATLIST_FreeStatList(unsigned char nVersion, List* pList);   // 0x000000014020D610
@@ -122,7 +122,7 @@ int ITEMS_SetBonusStatList(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nUpdateMode
     if ((!pUnit ? 6 : pUnit->dwUnitType) == 4 && ITEMS_IsMagSetRarUniCrfOrTmp(pUnit))
         return 0;
 
-    Record_14008A210* pSetItemsTxtRecord = sub_000000014008A210(pUnit->nItemsTxtVersion, ITEMS_GetFileIndex(pItem));
+    Record_14008A1A0* pSetItemsTxtRecord = sub_000000014008A1A0(pUnit->nItemsTxtVersion, ITEMS_GetFileIndex(pItem));
     if (!pSetItemsTxtRecord)
         return 0;
 
@@ -164,7 +164,7 @@ int ITEMS_SetBonusStatList(D2UnitStrc* pUnit, D2UnitStrc* pItem, int nUpdateMode
         return 0;
 
     nState = g_000000014156F848[nIndex];
-    pStatList = AllocState(0, 0, !pItem ? 6 : pItem->dwUnitType, pItem->dwUnitId);
+    pStatList = FOG_AllocPool(0, 0, !pItem ? 6 : pItem->dwUnitType, pItem->dwUnitId);
     Merge(pUnit, pStatList, 1);
     STATLIST_SetState(pStatList, nState);
 

@@ -63,8 +63,8 @@ struct D2UnkDrlgRoomTileStrc2
 
 struct D2DataTablesStrc
 {
-    char _unk0x00[0xF98];
-    int nMonStatsTxtRecordCount;            // +0xF98
+    char _unk0x00[0xF60];
+    int nMonStatsTxtRecordCount;            // +0xF60
 };
 
 struct D2DataTablesSlotStrc
@@ -76,8 +76,8 @@ struct D2DataTablesSlotStrc
 struct D2PresetUnitStrc;
 
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0
-extern const D2UnkDrlgRoomTileStrc gaDrlgRoomTileLevelRanges[37];   // 0x0000000141642C00
-extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[];   // 0x0000000141642E30
+extern const D2UnkDrlgRoomTileStrc gaDrlgRoomTileLevelRanges[37];   // 0x0000000141570E00
+extern const D2UnkDrlgRoomTileStrc2 gaDrlgRoomTilePresetUnits[];   // 0x0000000141570FC0
 // Argument 0 of 0x1402810E0 is never read, so the link dropped it, and what the original passed is not known: the nullptr stands for it.
 D2PresetUnitStrc* sub_00000001402810E0(void* pUnused, D2DrlgRoomStrc* pDrlgRoom, int nUnitType, int nUnitId, int nMode, int nX, int nY);   // 0x00000001402810E0
 // iblis: differs DRLGROOM_AllocPresetUnit: its verified source names the preset unit Node and the room Owner

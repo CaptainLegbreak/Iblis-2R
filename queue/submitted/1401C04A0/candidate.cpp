@@ -14,7 +14,7 @@ struct D2ItemStatCostTxt;
 struct D2SkillsTxt
 {
     char _unk0x000[0x74];
-    short aAuraStatIds74[6];                // 0x74
+    short wAuraStat[6];                // 0x74
 };
 
 struct D2SkillDescTxt
@@ -37,12 +37,12 @@ struct D2StateIdVector
 
 struct D2DataTablesStrc
 {
-    char _unk0x000[0x458];
-    D2StateIdVector tProgressiveStates;     // 0x458
-    char _unk0x468[0x11F0 - 0x468];
-    unsigned long long nSkillsTxtCount;   // 0x11F0
-    char _unk0x11F8[0x1298 - 0x11F8];
-    unsigned long long nItemStatCostTxtRecordCount;   // 0x1298
+    char _unk0x000[0x420];
+    D2StateIdVector tProgressiveStates;     // 0x420
+    char _unk0x468[0x11B8 - 0x430];
+    unsigned long long nSkillsTxtCount;   // 0x11B8
+    char _unk0x11F8[0x1260 - 0x11C0];
+    unsigned long long nItemStatCostTxtRecordCount;   // 0x1260
 };
 
 struct D2DataTablesSlotStrc
@@ -127,7 +127,7 @@ void SKILLDESC_AddProgressiveDamage(D2UnitStrc* pUnit, int* pMinDamage, int* pMa
                 const int nSkillLevel = STATLIST_GetStatValue(nDataSet, pStatList, 351, 0);
                 if (nSkillLevel > 0)
                 {
-                    const short nStatId = pSkillsTxt->aAuraStatIds74[0];
+                    const short nStatId = pSkillsTxt->wAuraStat[0];
                     if (nStatId >= 0 && nStatId < (int)DATATBLS_GetDataTables(nDataSet)->nItemStatCostTxtRecordCount)
                     {
                         const int nCharges = STATLIST_GetStatValue(nDataSet, pStatList, nStatId, 0);

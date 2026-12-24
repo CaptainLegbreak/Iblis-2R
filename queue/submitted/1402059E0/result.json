@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001402059E0",
+ "target": "sub_00000001402059E0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): operator delete, operator new, IAllocator::~IAllocator, IAllocator::IAllocator, DefaultAllocator::DefaultAllocator, DefaultAllocator::~DefaultAllocator, GetAllocator, RefCount::RefCount, RefCount::IncrementIfNonZero, DataTables_14009AA00::DataTables_14009AA00, DataTablesBlock::DataTablesBlock, MakeTables, UDataTables_14009AA00::?$SharedRef::?$SharedRef, UDataTables_14009AA00::?$SharedRef::?$SharedRef, UDataTables_14009AA00::?$SharedRef::~?$SharedRef, UDataTables_14009AA00::?$SharedRef::Swap, UDataTables_14009AA00::?$SharedRef::operator=, UDataTables_14009AA00::?$SharedRef::operator="
+ ],
+ "functions_verified": [
+  "0x00000001402059E0",
+  "0x00000001405DB460"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "29a9661ff12a1d0b5d1c62e7147873d62fbad3a0bb27b0b0eb99effc9d39f456",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 15:36:47",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "data ??_7DataTablesBlock@@6B@+0x0: DataTablesBlock::DeletingDestructor is marked 0x1400784a0 but the original uses 0x14006e660 bodies not compared (no marker an",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: data ??_7DataTablesBlock@@6B@+0x0: DataTablesBlock::DeletingDestructor is marked 0x1400784a0 but the original uses 0x14006e660 bodies not compared (no marker an"
+  }
+ ]
+}
