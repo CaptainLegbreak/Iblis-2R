@@ -8,8 +8,20 @@ struct Unit
     unsigned int secondaryFlags;            // 0x128
 };
 
-Unit* sub_0000000140067470(int nUnitId, int nUnitType);   // 0x0000000140067470
-int sub_000000014015FE80();   // 0x000000014015FE80
+// the client's units: one hash table of 128 lists for each unit type
+struct UnitHashTable_140067470
+{
+    void* apFirst[128];                     // by the low seven bits of the id
+};
+extern UnitHashTable_140067470 g_0000000141DCF310[];   // 0x0000000141DCF310
+Unit* sub_0000000140067470(UnitHashTable_140067470* pTable, unsigned int nBucket, int nUnitId, int nUnitType);   // 0x0000000140067470
+// iblis: differs the image passes the table and the bucket as well (see any call); the other declaration is 95032's
+inline Unit* CLIENT_FindUnit(int nUnitId, int nUnitType)
+{
+    return sub_0000000140067470(&g_0000000141DCF310[nUnitType], nUnitId & 0x7F, nUnitId, nUnitType);
+}
+extern int g_0000000141DEBBA8;   // 0x0000000141DEBBA8
+inline int CLIENT_GetInputMode() { return g_0000000141DEBBA8; }
 bool sub_000000014013BFC0();   // 0x000000014013BFC0
 
 // Whether the unit is dying (mode 0) or dead (nDeadMode).
@@ -45,7 +57,7 @@ void sub_000000014019A630(Panel_14019A630* pPanel, Slot_14019A630 tSlot)
 {
     Unit* pUnit = nullptr;
     if (pPanel->nUnitId != -1 || pPanel->nUnitType != 6)
-        pUnit = sub_0000000140067470(pPanel->nUnitId, pPanel->nUnitType);
+        pUnit = CLIENT_FindUnit(pPanel->nUnitId, pPanel->nUnitType);
     if (g_0000000141C79061 || !pUnit || (pUnit->flags & 0x10000))
         return;
     switch (pUnit->type)
@@ -64,7 +76,7 @@ void sub_000000014019A630(Panel_14019A630* pPanel, Slot_14019A630 tSlot)
         break;
     }
     const int nIndex = (int)tSlot.nSlot;
-    if (sub_000000014015FE80() == 5 || nIndex < 0)
+    if (CLIENT_GetInputMode() == 5 || nIndex < 0)
         return;
     sub_000000014019AF50((Widget*)pPanel, nIndex, sub_000000014013BFC0());
 }

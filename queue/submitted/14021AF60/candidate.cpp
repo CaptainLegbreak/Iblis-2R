@@ -31,9 +31,9 @@ struct Entry_14021AF60
 
 struct D2DataTablesStrc
 {
-    char unk0x00[0x16C0];
-    Entry_14021AF60* pRecords_16C0;         // 0x16C0
-    unsigned long long nRecords_16C0;       // 0x16C8
+    char unk0x00[0x16A0];
+    Entry_14021AF60* pRecords_16C0;         // 0x16A0
+    unsigned long long nRecords_16C0;       // 0x16A8
 };
 
 struct D2DataTablesSlotStrc
@@ -58,9 +58,8 @@ Entry_14021AF60* sub_000000014021AF60(uint8_t nVersion, uint32_t nItem, void* pU
     long long nBest = -1;
     int nBestLevel = -1;
     Record_140214DE0* pItem = sub_0000000140214DE0(nVersion, nItem);
-    int nType = -1;
-    if (pItem)
-        nType = pItem->wType;
+    D2_ASSERT(pItem);
+    int nType = pItem->wType;
     Record_140226B90* pType = sub_0000000140226B90(nVersion, nType);
     int bLowGroup = pType ? pType->nGroup < 8 : false;
     int nKind = sub_00000001402280F0(nVersion, nItem);
