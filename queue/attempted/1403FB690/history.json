@@ -9,5 +9,16 @@
   "distance": 1004,
   "last_problem": "MISSMODE_SrvHit19_FingerMageSpider: ours is 613 bytes, the original is 617",
   "best": true
+ },
+ {
+  "chat": "2r-l39k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 02:48:51Z",
+  "released": "2026-12-24 03:04:36Z",
+  "reason": "one register: the state sits in eax, the original has it in r8d (table base rax there, rcx in ours), 5 instructions at +0xC1; the rest is equal; see NOTES",
+  "compiles": 11,
+  "distance": 1003,
+  "last_problem": "MISSMODE_SrvHit19_FingerMageSpider: ours is 622 bytes, the original is 617",
+  "best": true
  }
 ]
