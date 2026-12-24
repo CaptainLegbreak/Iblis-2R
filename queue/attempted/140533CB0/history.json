@@ -19,5 +19,16 @@
   "compiles": 8,
   "distance": 1001,
   "last_problem": "sub_0000000140533CB0: ours is 228 bytes, the original is 196"
+ },
+ {
+  "chat": "2r-l31k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 09:03:46Z",
+  "released": "2026-12-24 09:03:57Z",
+  "reason": "Right size, 7 bytes: two zeroing stores in the other order (ours writes the 0x20 pair before the 0x00 pair). From the published header with its bodies given again: the constructor and valid() inlined, the loop's valid() out of line, and last kept as a difference in a register (that gave rdi). About 170 forms tried (compare forms, member order, how the object is returned).",
+  "compiles": 15,
+  "distance": 7,
+  "last_problem": "sub_0000000140533CB0: 7 byte(s) differ, first at +0x24: ours d2 0f 57 c0 0f 11 51 20 / original c0 0f 57 d2 0f 11 01 0f",
+  "best": true
  }
 ]
