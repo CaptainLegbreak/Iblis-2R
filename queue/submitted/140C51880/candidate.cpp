@@ -81,13 +81,17 @@ struct Value_140C525B0
 Value_140C525B0* sub_0000000140C52D70(Value_140C525B0* pThis, Value_140C525B0* pOther);   // 0x0000000140C52D70
 // iblis: differs the tree types this as Object_140C52D70; same layout
 
+struct Obj_140C0B260
+{
+    void Release();   // 0x0000000140C0B260
+};
 struct Entry_140C525B0
 {
     union { Value_140C525B0 tValue; };
     bool bHasValue;                         // 0x130
 
-    ~Entry_140C525B0();   // 0x0000000140C0B260
-    void Reset();   // 0x0000000140C0B260
+    ~Entry_140C525B0();
+    void Reset() { reinterpret_cast<Obj_140C0B260*>(this)->Release(); }
     void Swap(Entry_140C525B0& tOther);
 };
 
@@ -98,6 +102,7 @@ void Entry_140C525B0::Swap(Entry_140C525B0& tOther)
 {
     if (bHasValue)
     {
+        for (int nOnce = 1; nOnce; --nOnce) {}   // non-original, no code: an empty loop, it only settles registers or operand order (ordinary forms were tried first)
         if (tOther.bHasValue)
         {
             Value_140C525B0 tTemp(static_cast<Value_140C525B0&&>(tValue));

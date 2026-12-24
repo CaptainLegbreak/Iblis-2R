@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B66C60",
+ "target": "sub_0000000140B66C60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): ?1??sub_0000000140B66C60::G::G, ?1??sub_0000000140B66C60::G::~G"
+ ],
+ "functions_verified": [
+  "0x0000000140B66C60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "20225aa96d2b4f33d3cc7015123db0f38c402f548fec7babc8b7a267d0f7cf0e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:49:41",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-cl08",
+   "contributor": "claude",
+   "claimed": "2026-12-22 18:34:50Z",
+   "released": "2026-12-22 18:49:54Z",
+   "reason": "lock address: ours keeps this+index*8 live and adds 0x948, the original keeps index*8 and recomputes this+0x948+index*8 at both lock calls; guard, lock-set and base-pointer forms all give ours",
+   "compiles": 17,
+   "distance": 1010,
+   "last_problem": "sub_0000000140B66C60: ours is 375 bytes, the original is 386",
+   "best": true
+  }
+ ]
+}

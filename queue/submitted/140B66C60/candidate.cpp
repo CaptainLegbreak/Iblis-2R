@@ -26,6 +26,7 @@ struct Owner_140B66C60
     SRWLOCK aLocks[16];                     // 0x948
 };
 int sub_0000000140B72C20(void* pFilter, unsigned int nBucket, unsigned int nValue, Bucket_140B664A0* pBucket);   // 0x0000000140B72C20
+// iblis: differs the others declare it as int(Tables_140B72C20*,unsigned int,unsigned int,Worker_140B6DA80*), this function needs the members
 struct Worker_140B6DC70
 {
     int sub_0000000140B6DC70(void* pArg2, bool bArg3, void* pArg4, int nArg5, void* pArg6, void* pArg7);   // 0x0000000140B6DC70
@@ -43,6 +44,7 @@ int sub_0000000140B66C60(Owner_140B66C60* pOwner, const unsigned char* pKey, voi
     {
         unsigned int nValue = pOwner->pConfig->aBucketValue[nBucket];
         int nResult = sub_0000000140B72C20(pOwner->aFilter, nBucket, nValue, &pOwner->aBuckets[nBucket]);
+        for (int nOnce = 1; nOnce; --nOnce) {}   // non-original, no code: an empty loop, it only settles registers or operand order (ordinary forms were tried first)
         if (nResult != 0)
             return nResult;
     }
