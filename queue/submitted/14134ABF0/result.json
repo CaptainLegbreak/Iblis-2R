@@ -1,0 +1,30 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014134ABF0",
+ "target": "Client_14134ABF0::Client_14134ABF0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): RefCount_0000000140847080::AddWeak, RefCount_0000000140847080::ReleaseWeak, String_140035890::String_140035890, String_140035890::~String_140035890, Weak_14134ABF0::Weak_14134ABF0, Weak_14134ABF0::~Weak_14134ABF0, Address_14134ABF0::Address_14134ABF0, Address_14134ABF0::~Address_14134ABF0, Handle_141343F60::Handle_141343F60, Lock1_14134ABF0::Lock1_14134ABF0, Lock2_14134ABF0::Lock2_14134ABF0, Connection_14134ABF0::Connection_14134ABF0, Connection_14134ABF0::~Connection_14134ABF0"
+ ],
+ "functions_verified": [
+  "0x000000014134ABF0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "8c4ba33b9439b6f38d34cc85480bbc6169131d28c17f80b380416a63569bd2c5",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 00:44:19",
+ "contributor": "claude",
+ "chat": "2r-l25r",
+ "attempts": 1,
+ "history": []
+}
