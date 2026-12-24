@@ -12,8 +12,8 @@ struct D2SkillStrc
     D2SkillStrc* pNextSkill;                // 0x08
     char pad10[0x34 - 0x10];
     int nCooldown;                          // 0x34
-    char pad38[0x44 - 0x38];
-    int nOwnerGUID;                         // 0x44
+    char pad38[0x4C - 0x38];
+    int nOwnerGUID;                         // 0x4C
 };
 struct D2SkillListStrc
 {
@@ -61,7 +61,7 @@ struct Room_140186360
 extern Settings_077F30* g_0000000141D22448;   // 0x0000000141D22448
 Record_1401B7560* sub_0000000140067390(unsigned char nVersion, int nId);   // 0x0000000140067390
 int sub_000000014028D240(unsigned char nVersion, Object_1401B5340* pUnit, int nOffset, int nId, int nLevel);   // 0x000000014028D240
-int sub_0000000140182F20(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x0000000140182F20
+int SKILLS_DoClientSkill(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int nArg3, bool bArg4);   // 0x0000000140182F20
 D2ActiveRoomStrc* UNITS_GetRoom(D2UnitStrc* pUnit);   // 0x0000000140237CA0
 
 inline unsigned char Version(D2UnitStrc* pUnit)
@@ -120,7 +120,7 @@ int sub_0000000140186360(D2UnitStrc* pUnit, int nSkillId, int nLevel)
         }
     }
     pUnit->secondaryFlags |= 0x20000000;
-    sub_0000000140182F20(pUnit, nSkillId, nLevel, 0, true);
+    SKILLS_DoClientSkill(pUnit, nSkillId, nLevel, 0, true);
     pUnit->secondaryFlags &= 0xDFFFFFFF;
 Done:
     pSkill->nCooldown = g_0000000141D22448->nCounter;

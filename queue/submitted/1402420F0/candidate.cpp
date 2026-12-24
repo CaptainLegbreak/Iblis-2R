@@ -53,10 +53,10 @@ struct GridInfo;
 struct Table_140761FF0;
 struct D2DataTablesStrc
 {
-    char aPad0000[0x258];
-    Table_140761FF0* pItemCodes;            // 0x0258
-    char aPad0260[0x1360];
-    Record_140214DE0* pItems;               // 0x15C0
+    char aPad0000[0x220];
+    Table_140761FF0* pItemCodes;            // 0x0220
+    char aPad0260[0x1378];
+    Record_140214DE0* pItems;               // 0x15A0
 };
 struct D2DataTablesSlotStrc
 {
@@ -79,8 +79,8 @@ unsigned short sub_000000014022D2B0(unsigned char nVersion, unsigned int nIndex)
 Grid* INVENTORY_GetGrid(Inventory* inventory, size_t index, const Info* info);   // 0x000000014023E110
 D2UnitStrc* sub_000000014023FBB0(Inventory* pInventory);   // 0x000000014023FBB0
 D2UnitStrc* INVENTORY_GetCompositItem(Inventory* pInventory, unsigned char nComponent);   // 0x000000014023FD90
-void sub_0000000140241D80(unsigned char nVersion);   // 0x0000000140241D80
-void sub_000000014024CFD0(Unit2D69D0*, int*, int*, int*);   // 0x000000014024CFD0
+void INVENTORY_InitializeComponentArray(unsigned char nVersion);   // 0x0000000140241D80
+void D2COMMON_11013_ConvertMode(Unit2D69D0*, int*, int*, int*);   // 0x000000014024CFD0
 int sub_000000014028EE00(Unit*, unsigned int, unsigned int, int, void*, int*, unsigned char);   // 0x000000014028EE00
 // iblis: differs this caller uses the weapon class code it returns in eax
 int sub_0000000140761FF0(const Table_140761FF0* pTable, unsigned int nKey);   // 0x0000000140761FF0
@@ -141,7 +141,7 @@ __forceinline D2UnitStrc* INVENTORY_GetCompositItemInline(Inventory* pInventory,
 }
 __forceinline int INVENTORY_FindComponentArrayIndex(unsigned int dwCode, unsigned int dwAltCode, unsigned char nVersion)
 {
-    sub_0000000140241D80(nVersion);
+    INVENTORY_InitializeComponentArray(nVersion);
     for (unsigned int i = 1; i < 255; ++i)
     {
         if (g_0000000141DEBFF0[i].dwCode == dwAltCode || g_0000000141DEBFF0[i].dwCode == dwCode)
@@ -160,7 +160,7 @@ __forceinline int COMPOSIT_GetWeaponClassId(D2UnitStrc* pUnit, Inventory* pInven
     else
         nMode = pUnit->mode;
     if (pUnit->secondaryFlags & 8)
-        sub_000000014024CFD0(reinterpret_cast<Unit2D69D0*>(pUnit), reinterpret_cast<int*>(&nUnitType), reinterpret_cast<int*>(&nClassId), &nMode);
+        D2COMMON_11013_ConvertMode(reinterpret_cast<Unit2D69D0*>(pUnit), reinterpret_cast<int*>(&nUnitType), reinterpret_cast<int*>(&nClassId), &nMode);
     return sub_000000014028EE00(reinterpret_cast<Unit*>(pUnit), nUnitType, nClassId, nMode, pInventory, pWeaponClassId, pUnit->nVersion);
 }
 

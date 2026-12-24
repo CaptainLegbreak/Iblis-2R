@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014022FBE0",
+ "target": "ITEMS_SetDefenseOrDamage",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Version, GetTables, Record, BaseStat"
+ ],
+ "functions_verified": [
+  "0x000000014022FBE0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x380",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c003d3e9c34b71c9a15b3102da51557a99f044322d4da1a02bee92085de6c8a6",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 14:23:24",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "esk",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "ITEMS_SetDefenseOrDamage: ours is 992 bytes, the original is 984 with 1 LTCG dropped-argument setup(s) removed: ITEMS_SetDefenseOrDamage: 1 byte(s) differ, firs",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: ITEMS_SetDefenseOrDamage: ours is 992 bytes, the original is 984 with 1 LTCG dropped-argument setup(s) removed: ITEMS_SetDefenseOrDamage: 1 byte(s) differ, firs"
+  }
+ ]
+}

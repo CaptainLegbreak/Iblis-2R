@@ -14,12 +14,12 @@ struct Skill
     char unk0x18[0xC];
     int nParam1;                                // 0x24
     int nParam2;                                // 0x28
-    char unk0x2C[0xC];
-    int nSkillLevel;                            // 0x38
+    char unk0x2C[0x14];
+    int nSkillLevel;                            // 0x40
     char unk0x3C[8];
-    int nOwnerGUID;                             // 0x44
+    int nOwnerGUID;                             // 0x4C
     char unk0x48[4];
-    int bExcluded;                              // 0x4C
+    int bExcluded;                              // 0x54
 };
 
 struct SkillList_14018F500
@@ -72,8 +72,8 @@ struct MonStatsRow_14018F500
 
 struct DataTables_14018F500
 {
-    char unk0x00[0xF98];
-    int nMonStatsTxtRecordCount;                // 0xF98
+    char unk0x00[0xF60];
+    int nMonStatsTxtRecordCount;                // 0xF60
 };
 
 struct D2DataTablesSlotStrc
@@ -96,8 +96,8 @@ struct LeapEvent_14018F500
 int sub_000000014018E4A0(Unit_14018E4A0* pUnit, Skill* pSkill);   // 0x000000014018E4A0
 // iblis: differs the call here also passes the skill in rdx, which the definition never reads
 void sub_000000014018E520(D2UnitStrc* pUnit, Skill* pSkill);   // 0x000000014018E520
-void sub_000000014018EA50(D2UnitStrc* pUnit, int nX, int nY);   // 0x000000014018EA50
-int sub_000000014018EC60(D2UnitStrc* pUnit, Skill* pSkill);   // 0x000000014018EC60
+void SKILLSBAR_EndLeapPath(D2UnitStrc* pUnit, int nX, int nY);   // 0x000000014018EA50
+int SKILLSBAR_UpdateLeap(D2UnitStrc* pUnit, Skill* pSkill);   // 0x000000014018EC60
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nClassId);   // 0x00000001400670E0
 Registry_140244490* sub_0000000140244490();   // 0x0000000140244490
 void sub_000000014006E4A0(char* pEvent, const void* pArgs);   // 0x000000014006E4A0
@@ -173,7 +173,7 @@ int sub_000000014018F500(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
     bool bUpdated = false;
     if (flags & 0x100)
     {
-        bUpdated = sub_000000014018EC60(pUnit, pSkill) != 0;
+        bUpdated = SKILLSBAR_UpdateLeap(pUnit, pSkill) != 0;
         if (bUpdated)
             NotifyLeap(pUnit, pSkill, 2);
         else if (!(flags & 2))
@@ -198,7 +198,7 @@ int sub_000000014018F500(D2UnitStrc* pUnit, int nSkillId, int nSkillLevel)
             if (nBaseId >= 0 && nBaseId < GetMonStatsTxtRecordCount(nVersion) && static_cast<short>(nBaseId) == 78 && bUpdated)
                 return 1;
         }
-        sub_000000014018EA50(pUnit, pSkill->nParam1, pSkill->nParam2);
+        SKILLSBAR_EndLeapPath(pUnit, pSkill->nParam1, pSkill->nParam2);
         pSkill->flags = 0;
         return 1;
     }

@@ -11,12 +11,12 @@ struct Skill_1401D19E0
 {
     SkillsTxt_1401D19E0* pSkillsTxt;            // 0x00
     Skill_1401D19E0* pNextSkill;                // 0x08
-    char unk0x10[0x28];
-    int nSkillLevel;                            // 0x38
+    char unk0x10[0x30];
+    int nSkillLevel;                            // 0x40
     char unk0x3C[8];
-    int nOwnerGUID;                             // 0x44
+    int nOwnerGUID;                             // 0x4C
     char unk0x48[4];
-    int bExcluded;                              // 0x4C
+    int bExcluded;                              // 0x54
 };
 struct SkillList_1401D19E0
 {
@@ -26,8 +26,8 @@ struct StatListEx_1401D19E0
 {
     char unk0x000[0x1C];
     int dwFlags;                                // 0x1C
-    char unk0x020[0xB30 - 0x20];
-    unsigned int StatFlags[8];                  // 0xB30
+    char unk0x020[0xAF0 - 0x20];
+    unsigned int StatFlags[8];                  // 0xAF0
 };
 struct D2UnitStrc
 {
@@ -41,10 +41,10 @@ struct D2UnitStrc
 };
 struct D2DataTablesStrc
 {
-    char aPad0000[0x2D0];
-    int nStatesTxtRecordCount;                  // 0x2D0
-    char aPad02D4[0x1500 - 0x2D4];
-    const void* pLimit_1500;                    // 0x1500
+    char aPad0000[0x298];
+    int nStatesTxtRecordCount;                  // 0x298
+    char aPad02D4[0x14E0 - 0x29C];
+    const void* pLimit_1500;                    // 0x14E0
 };
 struct D2DataTablesSlotStrc
 {
@@ -62,7 +62,7 @@ struct D2ItemsTxt
 struct StringView_1401A9400{const char* data;unsigned long long size;};
 
 D2UnitStrc* sub_000000014006B290(int nId);   // 0x000000014006B290
-int IsA(void* pObject, int nType);   // 0x000000014022CD00
+int ITEMSIsA(void* pObject, int nType);   // 0x000000014022CD00
 int sub_000000014024B130(D2UnitStrc* pUnit, Skill_1401D19E0* pSkill, int nFlags);   // 0x000000014024B130
 // iblis: differs the same objects, seen through the types this unit names
 int SKILLS_GetMinPhysDamage(unsigned char nVersion, D2UnitStrc* pUnit, int nSkillId, int nSkillLevel, int bFlag);   // 0x000000014024BF80
@@ -135,7 +135,7 @@ void sub_00000001401D19E0(unsigned char nVersion, D2UnitStrc* pItem, char* szTex
     StringView_1401A9400 view;
     int nMin = pItemsTxt->nMinDam;
     int nMax = pItemsTxt->nMaxDam;
-    if (IsA(pItem, 0x33))
+    if (ITEMSIsA(pItem, 0x33))
     {
         D2UnitStrc* pPlayer = sub_000000014006B290(g_PlayerIndex);
         Skill_1401D19E0* pSkill = GetHighestLevelSkill(pPlayer, 0x75);
@@ -148,7 +148,7 @@ void sub_00000001401D19E0(unsigned char nVersion, D2UnitStrc* pItem, char* szTex
         view = { "ItemStats1o", 0xB };
         sub_000000014014F1F0(szLine, (const char*)sub_0000000140477D70(&view), nMin, nMax);
     }
-    if (IsA(pItem, 0xF))
+    if (ITEMSIsA(pItem, 0xF))
     {
         view = { "ModStre10k", 0xA };
         sub_000000014014F1F0(szLine, (const char*)sub_0000000140477D70(&view), nMin, nMax);

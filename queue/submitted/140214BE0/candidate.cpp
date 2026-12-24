@@ -56,13 +56,13 @@ struct LinkTable_140214BE0
 
 struct D2DataTablesStrc
 {
-    char unk0x0[0x258];
-    LinkTable_140214BE0* pLinkTable_258;              // 0x258
-    Array_140214BE0<int> tRecords_260;                // 0x260
-    char unk0x278[0x1348];
-    Array_140214BE0<Element_1402210E0> tRecords_15C0; // 0x15C0
+    char unk0x0[0x220];
+    LinkTable_140214BE0* pLinkTable_258;              // 0x220
+    Array_140214BE0<int> tRecords_260;                // 0x228
+    char unk0x278[0x1360];
+    Array_140214BE0<Element_1402210E0> tRecords_15C0; // 0x15A0
     char unk0x15D8[0x18];
-    Array_140214BE0<unsigned short> tRecords_15F0;    // 0x15F0
+    Array_140214BE0<unsigned short> tRecords_15F0;    // 0x15D0
 };
 struct D2DataTablesSlotStrc { D2DataTablesStrc* pDataTables; void* pUnused; };
 extern D2DataTablesSlotStrc g_aDataTables[4];   // 0x0000000141D259C0

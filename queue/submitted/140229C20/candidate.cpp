@@ -1,16 +1,16 @@
 #include "D2Assert.h"
 // Full Items.cpp1731..1806 gamble-cost algorithm; current argument order(item,level).
-struct Unit_1402281C0 { unsigned type,cls; char gap[0x1BD-8]; unsigned char version; };
+struct Unit_1402281C0 { unsigned type,cls; char gap[0x1BD - 0x8]; unsigned char version; };
 struct Record_140214DE0 {
  char gap0[0x80];unsigned code,normalCode,uberCode,ultraCode;
- char gap90[0xDC-0x90];int gambleCost;char gapE0[8];int cost,minStack,maxStack;
- char gapF4[0x10D-0xF4];unsigned char level;char tail[0x1C0-0x10E];
+ char gap90[0xDC - 0x90];int gambleCost;char gapE0[8];int cost,minStack,maxStack;
+ char gapF4[0x10D - 0xF4];unsigned char level;char tail[0x1C0 - 0x10E];
 };
 struct Table_140761FF0;
 int sub_00000001402281C0(Unit_1402281C0*); // 0x00000001402281C0
 Record_140214DE0* sub_0000000140214DE0(unsigned char,unsigned int); // 0x0000000140214DE0
 int sub_0000000140761FF0(const Table_140761FF0*,unsigned int); // 0x0000000140761FF0
-struct D2DataTablesStrc {char prefix[0x258];const Table_140761FF0* itemLinker;char gap260[0x15C0-0x260];Record_140214DE0* items;unsigned itemCount;};
+struct D2DataTablesStrc {char prefix[0x220];const Table_140761FF0* itemLinker;char gap260[0x15A0 - 0x228];Record_140214DE0* items;unsigned itemCount;};
 struct D2DataTablesSlotStrc {D2DataTablesStrc* table;void* other;};
 extern D2DataTablesSlotStrc g_aDataTables[]; // 0x0000000141D259C0
 static __forceinline unsigned char Version(Unit_1402281C0* u){if(u)return u->version;return 0;}
