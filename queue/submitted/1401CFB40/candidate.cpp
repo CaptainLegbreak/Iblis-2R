@@ -37,18 +37,19 @@ ItemTypeRecord*sub_000000014026DAD0(unsigned char,int); // 0x14026DAD0
 Unit*sub_00000001402826C0(Unit*); // 0x1402826C0
 // iblis: differs actual modern one-input WeaponForSkill API already proved by matched Throw packets; fixed1 classic selector is internal.
 int sub_000000014026FA00(Unit*); // 0x14026FA00
-int sub_0000000140254600(Unit*,int,unsigned short); // 0x140254600
-int sub_0000000140273980(Unit*,int); // 0x140273980
-Unit*sub_000000014006EC60(Unit*); // 0x14006EC60
+int STATLIST_UnitGetItemStatOrSkillStatValue(Unit*,int,unsigned short); // 0x140254600
+int IsA(void*, int); // 0x140273980
+struct Unit_14006EC60;
+Unit* sub_000000014006EC60(Unit_14006EC60*); // 0x14006EC60
 Unit*sub_00000001401B7840(Unit*,int,int,int,int); // 0x1401B7840
 // iblis: differs actual returned Unit pointer proven by complete source/callers; this caller discards result, allfive inputs retained.
 __forceinline int ThrowableInline(Unit*item){if(!item||item->type!=4)return 0;auto r=sub_000000014025BCE0(item->version,item->cls);int type=-1;if(r)type=r->type;auto t=sub_000000014026DAD0(item->version,type);return t?t->throwable:0;}
 __forceinline int Missile(Unit*item){if(item->type!=4)return 0;return sub_000000014025BCE0(item->version,item->cls)->missile;}
 // Source-known actual full local offset request Missile.cpp2639, specialized only actual zero offsets/target/range values.
-__forceinline void*Offset(Unit*u,int missile,int id,int level){if(!u)return nullptr;int castId=u->castId;Unit*owner=u;if(u->type!=0&&u->type!=1){owner=sub_000000014006EC60(u);if(!owner)return nullptr;}int x=0,y=0;if(!sub_00000001401B7730(u,&x,&y))return nullptr;if(!x||!y)return nullptr;D2MissileStrc p={};p.flags=0x521;p.owner=reinterpret_cast<D2UnitStrc*>(owner);p.x=X(u);p.y=Y(u);p.targetX=x;p.targetY=y;p.gfx=30;p.skill=id;p.level=level;p.castId=castId;p.missile=missile;return sub_00000001401316E0(&p,0);}
+__forceinline void*Offset(Unit*u,int missile,int id,int level,int x,int y){if(!u)return nullptr;int castId=u->castId;Unit*owner=u;if((unsigned int)u->type!=0&&u->type!=1){owner=sub_000000014006EC60(reinterpret_cast<Unit_14006EC60*>(u));if(!owner)return nullptr;}if(!sub_00000001401B7730(u,&x,&y))return nullptr;if(!x||!y)return nullptr;D2MissileStrc p={};p.flags=0x521;p.owner=reinterpret_cast<D2UnitStrc*>(owner);p.x=X(u);p.y=Y(u);p.targetX=x;p.targetY=y;p.gfx=30;p.skill=id;p.level=level;p.castId=castId;p.missile=missile;return sub_00000001401316E0(&p,0);}
 struct AnimView{char gap[0x4C];int sequenceFrame;};
 // Complete primary Skills.cpp2496. Full matched Throwable body inlined at first source call, second stays canonical opaque; real calls unchanged.
 // 0x1401CFB40
-int sub_00000001401CFB40(Unit*u,int id,int level){auto v=Version(u);auto item=sub_00000001402826C0(u);if(!item)return 0;ThrowableInline(item);D2_ASSERT(u);if((reinterpret_cast<AnimView*>(u)->sequenceFrame&~0xFF)>=0x900)u->flags|=0x40;if(!sub_000000014026FA00(item)&&sub_0000000140254600(item,125,0))return 0;int missile=Missile(item);if(missile<=0||missile>=Count(v))return 0;if(sub_0000000140273980(item,0x26)){if(!Offset(u,missile,id,level))return 0;}else{sub_00000001401B7840(u,missile,id,level,u->castId);}return 1;}
+int sub_00000001401CFB40(Unit*u,int id,int level){auto v=Version(u);auto item=sub_00000001402826C0(u);if(!item)return 0;ThrowableInline(item);D2_ASSERT(u);if((reinterpret_cast<AnimView*>(u)->sequenceFrame&~0xFF)>=0x900)u->flags|=0x40;if(!sub_000000014026FA00(item)&&STATLIST_UnitGetItemStatOrSkillStatValue(item,125,0))return 0;int missile=Missile(item);if(missile<=0||missile>=Count(v))return 0;if(IsA(reinterpret_cast<void*>(item), 0x26)){if(!Offset(u,missile,id,level,0,0))return 0;}else{sub_00000001401B7840(u,missile,id,level,u->castId);}return 1;}
 
 

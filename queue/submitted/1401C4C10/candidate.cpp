@@ -33,17 +33,17 @@ struct Vec3{int x,y,z;};struct Motion{unsigned flags;Vec3 a,b;char gap1C[0xC];Ve
 struct Gfx{char gap[0x448];Motion*motion;};
 int sub_00000001402E4EE0(unsigned char,int,int); // 0x1402E4EE0
 // Ordinary source-known MissileTbls637 velocity-by-level API, full three modern inputs retained, opaque.
-extern int g_ringX[64]; // 0x14171C2D0
-extern int g_ringY[64]; // 0x14171C600
+extern int OrbX[64]; // 0x14171C2D0
+extern int OrbY[64]; // 0x14171C600
 inline Gfx*Graphics(Unit*u){if(!u)return nullptr;return u->gfx;}
 inline Motion*GetMotion(Unit*u){auto g=Graphics(u);if(g)return g->motion;return nullptr;}
 // Non-original ordinary flag-value boundary; same single read/publication and bits.
 inline unsigned Replaced(unsigned flags){return(flags&~1u)|8u;}
-inline void Replace(Unit*u){auto m=GetMotion(u);if(m){unsigned flags=Replaced(m->flags);m->flags=flags;}}
+inline void Replace(Unit*u){auto m=GetMotion(u);if(m){m->flags|=8u;m->flags&=~1u;}}
 inline void Clear(Unit*u){auto m=GetMotion(u);if(m)m->flags&=~0x20u;}
 inline void B(Unit*u){auto m=GetMotion(u);if(m){m->b.x=0;m->b.y=0;m->b.z=-6*2048;}}
 inline void C(Unit*u){auto m=GetMotion(u);if(m){m->c.x=0;m->c.y=0;m->c.z=0;}}
 inline void A(Unit*u){auto m=GetMotion(u);if(m){m->a.x=0;m->a.y=0;m->a.z=0x78*2048;}}
 // Complete primary SkillsMon.cpp412 +actual nullable Gfx/GetMotion and GfxUtil motion setters, ordinary local visual effects.
 // 0x1401C4C10
-int sub_00000001401C4C10(Unit*u,int id,int level){auto v=Version(u);auto row=sub_000000014006CD90(v,id);if(!row)return 0;int missile=row->missileA;if(missile<0||missile>=Count(v))return 0;if(u)u->flags|=0x40;if(!sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)))return 0;int velocity=sub_00000001402E4EE0(v,missile,level);D2MissileStrc p={};p.flags=3;p.x=X(u);p.y=Y(u);p.missile=missile;p.level=level;p.flags|=4;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.skill=id;p.velocity=velocity;for(int i=0;i<64;++i){p.targetX=g_ringX[i];p.targetY=g_ringY[i];auto made=reinterpret_cast<Unit*>(sub_00000001401316E0(&p,0));if(made){Replace(made);Clear(made);B(made);C(made);A(made);}}return 1;}
+int sub_00000001401C4C10(Unit*u,int id,int level){auto v=Version(u);auto row=sub_000000014006CD90(v,id);if(!row)return 0;int missile=row->missileA;if(missile<0||missile>=Count(v))return 0;if(u)u->flags|=0x40;if(!sub_0000000140076480(reinterpret_cast<Unit_140076480*>(u)))return 0;int velocity=sub_00000001402E4EE0(v,missile,level);D2MissileStrc p={};p.flags=3;p.x=X(u);p.y=Y(u);p.missile=missile;p.skill=id;p.level=level;p.flags|=4;p.owner=reinterpret_cast<D2UnitStrc*>(u);p.velocity=velocity;for(int i=0;i<64;++i){p.targetX=OrbX[i];p.targetY=OrbY[i];auto made=reinterpret_cast<Unit*>(sub_00000001401316E0(&p,0));if(made){Replace(made);Clear(made);B(made);C(made);A(made);}}return 1;}
