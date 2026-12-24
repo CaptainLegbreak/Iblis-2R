@@ -1,0 +1,7 @@
+
+## 2r-lanes0406-esk (esk), 2026-12-24 02:52:47Z
+
+# ItemSkillAdditionalCosts complete source attempt
+Full primary Common/ITEMS/Items.cpp5670..5707, actualfive target inputs and current no-staffmod enum8 proven matched2728E0. SkillRow actual2EC with costMult2DC/costAdd2E0. Real64-entry Stat{ushortlayer,ushortid,intvalue} stack array, no zeroing needed: complete newly exact244B CopyStats bounds max64 and writes each returned entry before consumption. Actual Unit/extended-statlist wrapper guard and item assert retained; actual per-row dataset assertion retained. No changed zero-divisor, signed overflow/cost, alias or array-capacity assumptions.
+Two substantive source bodies687raw/673normalized vs684: literal complete primary cost loops; then full real GetTables→Skill accessor hierarchy with signed canonical skill ID (input ushort layer provesnonnegative) gives identical bytes. Every pricing arithmetic instruction/control branch and output update is present; remaining instruction differences concern slot-address hoisting outside loop versus repeated native version-indexing, and count register versus spill. Read-only equiv.py refused6instructions onlysource/5onlynative; no equivalence filing or EQUAL.
+No qualifiers/noalias/clobbers/tool/flags/settings changes. Complete sources retained, first-source673.cpp snapshot. All direct dependencies already matched, no fresh ordinary child/body recovery was identified.
