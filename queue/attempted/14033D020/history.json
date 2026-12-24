@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-l37k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 07:39:40Z",
+  "released": "2026-12-24 07:44:10Z",
+  "reason": "near miss: rsi/rdi swap (found unit vs zero/y), notes in NOTES.md",
+  "compiles": 41,
+  "distance": 21,
+  "last_problem": "sub_000000014033D020: 21 byte(s) differ, first at +0x25: ours f8 41 bc 01 00 00 00 48 / original f0 41 bc 01 00 00 00 48",
+  "best": true
+ }
+]
