@@ -60,7 +60,27 @@ D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 struct Target_140313930;
 struct PayloadRef;
 void sub_00000001403130A0(Target_140313930* pClient, void* pUnused, unsigned char nType, unsigned int nArg, PayloadRef* pQuestFlags);   // 0x00000001403130A0
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs declared on the quest tree's game and unit types, with the three-argument unit callback it calls
@@ -124,7 +144,7 @@ void sub_00000001403B1DD0(D2GameStrc* pGame, D2UnitStrc* pPlayer)
     if (pQuestData->bNotIntro)
     {
         if (!pQuestData->nInitNo)
-            QUESTS_StateDebug(pQuestData, 1);
+            QUESTS_StateDebug_Inline(pQuestData, 1);
         if (!pQuestData->nState)
         {
             pQuestData->nStatusFlags = 0;

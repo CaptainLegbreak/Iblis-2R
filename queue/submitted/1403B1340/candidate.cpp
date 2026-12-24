@@ -25,7 +25,6 @@ struct D2QuestDataStrc
     uint8_t nState;                         // 0x13
     uint8_t nInitNo;                        // 0x14
     char unk0x15[0x1C - 0x15];
-    uint8_t nStatusFlags;                   // 0x1C
     char unk0x1D[0x1E8-0x1D];
     PlayerList players;
     char unk26C[0x2F0-0x26C];
@@ -57,7 +56,27 @@ found:
     --list->playerCount;
 }
 
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs actual typed quest prefix shares canonicalQuest pointer ABI.
 void SUNIT_IterateUnitsOfType(D2GameStrc* pGame, int nUnitType, D2UnitStrc* pUnit, SUNIT_IterateCallback pfCallback);   // 0x000000014032D5F0
 // iblis: differs typed gameplay pointer roles share legacy genericpointer/callback ABI.
@@ -84,6 +103,6 @@ void sub_00000001403B1340(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
     D2_ASSERT(pQuestFlags);
     if (QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 0) || QUESTRECORD_GetQuestState(pQuestFlags, nQuest, 1))
         return;
-    QUESTS_StateDebug(pQuestData, 3);
+    QUESTS_StateDebug_Inline(pQuestData, 3);
     SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, reinterpret_cast<SUNIT_IterateCallback>(sub_00000001403B06D0));
 }

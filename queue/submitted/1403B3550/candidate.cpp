@@ -62,7 +62,27 @@ struct D2QuestDataStrc
 };
 D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);   // 0x00000001402C4E80
 // iblis: differs the same object under the type this unit uses
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, void (*pfCallback)(), bool bFlag);   // 0x000000014031C510
 // iblis: differs the same object under the type this unit uses
 void VisitPlayer();   // 0x00000001403B34D0
@@ -154,7 +174,7 @@ void ACT2Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             }
             if (pQuestData->nState_14 == 1)
             {
-                QUESTS_StateDebug(pQuestData, 2);
+                QUESTS_StateDebug_Inline(pQuestData, 2);
                 SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, sub_00000001403B4150);
             }
         }
@@ -177,7 +197,7 @@ void ACT2Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         {
             pQuestData->nStatusFlags = 0;
             IteratePlayers(pQuestData, 13, 0, VisitPlayer, false);
-            QUESTS_StateDebug(pQuestData, 5);
+            QUESTS_StateDebug_Inline(pQuestData, 5);
             pQuestData->pfSeqFilter(pQuestData);
         }
         sub_0000000140320230(pQuestArg->pGame, pQuestArg->pPlayer, pQuestArg->pTarget);

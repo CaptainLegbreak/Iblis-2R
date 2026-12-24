@@ -1,0 +1,50 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B6D50",
+ "target": "OBJECTS_OperateFunction42_SanctuaryTome",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, Mode, GetQuest"
+ ],
+ "functions_verified": [
+  "0x00000001403B6D50"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0xa3",
+   "callee": "0x0000000140320080",
+   "name": "",
+   "argument": 1,
+   "removed": "mov rcx, qword ptr [rdi]",
+   "bytes": "488b0f"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b73c6ca2758275a0434b09d2969ea9081eca36d45530ac2d2ce163f81442e352",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:24:07",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "OBJECTS_OperateFunction42_SanctuaryTome: ours is 324 bytes, the original is 381 with 1 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction42_Sanctua",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: OBJECTS_OperateFunction42_SanctuaryTome: ours is 324 bytes, the original is 381 with 1 LTCG dropped-argument setup(s) removed: OBJECTS_OperateFunction42_Sanctua"
+  }
+ ]
+}

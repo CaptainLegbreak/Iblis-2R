@@ -48,13 +48,33 @@ found:
 struct Game;
 using QuestUpdate=bool(*)(D2GameStrc*,D2QuestDataStrc*);
 bool Darken(Game*,Quest*); // 0x00000001403B3DC0
-bool ApplyDarkness(Quest*); // 0x00000001403B3F30
+bool CanStart(Quest*); // 0x00000001403B3F30
 int UpdateState(D2GameStrc*,void*,void*); // 0x00000001403B4150
 // iblis: differs typed player pointer has unchanged physical pointer ABI.
 void QUESTS_CreateTimer(D2QuestDataStrc*,QuestUpdate,int); // 0x000000014031B570
 void SUNIT_IterateUnitsOfType(D2GameStrc*,int,void*,int(*)(D2GameStrc*,void*,void*)); // 0x000000014032D5F0
 // iblis: differs actual typed gameplay prefix/callback roles share legacy genericpointer ABI.
-void QUESTS_StateDebug(D2QuestDataStrc* quest, int state);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // Actual high-first SEED store order from93847 1405D3390.cpp40; full mathematical state matches primary004BC500.
 inline unsigned long long Roll(D2SeedStrc*s){unsigned long long value=0x6AC690C5ull*s->low+s->high;s->high=(unsigned)(value>>32);s->low=(unsigned)value;return value;}
 // Actual D2MOO D2Seed.h39/Items.cpp621/Objects.cpp1664 three-level return-width chain.
@@ -75,7 +95,7 @@ void ACT2Q3_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         ACT2Q3_CreateDarkenTimer(pQuestData);
     }
 
-    if (nNewLevel == 0x28 && pQuestDataEx->bDarknessPending == 1 && ApplyDarkness(reinterpret_cast<Quest*>(pQuestData)))
+    if (nNewLevel == 0x28 && pQuestDataEx->bDarknessPending == 1 && CanStart(reinterpret_cast<Quest*>(pQuestData)))
     {
         SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, 0, UpdateState);
         pQuestDataEx->bDarknessPending = 0;
@@ -86,7 +106,7 @@ void ACT2Q3_Callback03_ChangedLevel(D2QuestDataStrc* pQuestData, D2QuestArgStrc*
         QUESTS_QuickRemovePlayerGUID(reinterpret_cast<Quest*>(pQuestData),reinterpret_cast<Event*>(pQuestArg));
         if (pQuestData->fState == 2)
         {
-            QUESTS_StateDebug((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
+            QUESTS_StateDebug_Inline((D2QuestDataStrc*)(reinterpret_cast<Quest*>(pQuestData)), 3);
         }
     }
 }

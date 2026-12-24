@@ -50,7 +50,27 @@ D2BitBufferStrc* sub_00000001402C4E80(D2GameStrc* pGame, D2UnitStrc* pPlayer);  
 // iblis: differs the entry it returns is the player's quest flag buffer, read here through its buffer pointer
 void IteratePlayers(D2QuestDataStrc* pQuestData, int nState, int nUnused, SUNIT_IterateCallback pfCallback, bool bFlag);   // 0x000000014031C510
 // iblis: differs declared on the quest tree's D2QuestDataStrc, with the unit iterator's callback type it passes on
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    QuestGame_14031BB80* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 void sub_0000000140320230(D2GameStrc* pGame, D2UnitStrc* pPlayer, D2UnitStrc* pTarget);   // 0x0000000140320230
 int sub_00000001403B7170(D2GameStrc* pGame, D2UnitStrc* pPlayer, void* pData);   // 0x00000001403B7170
@@ -110,7 +130,7 @@ void sub_00000001403B7280(D2QuestDataStrc* pQuestData, D2QuestArgStrc* pQuestArg
             D2_ASSERT(pQuestControl->bPickedSet);
             D2_ASSERT(pQuestControl->pQuestFlags);
             QUESTRECORD_SetQuestState(pQuestControl->pQuestFlags, 13, 13);
-            QUESTS_StateDebug(pQuestData, 3);
+            QUESTS_StateDebug_Inline(pQuestData, 3);
         }
         unsigned int nGUID = -1;
         if (pQuestArg->pPlayer)

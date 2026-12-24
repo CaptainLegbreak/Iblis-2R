@@ -1,0 +1,66 @@
+{
+ "status": "EQUAL",
+ "va": "0x00000001403B7280",
+ "target": "sub_00000001403B7280",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTS_StateDebug_Inline, QUESTRECORD_GetQuestState, QUESTRECORD_SetQuestState, QUESTRECORD_ClearQuestState, QUESTS_AddPlayerGUID"
+ ],
+ "functions_verified": [
+  "0x00000001403B7280"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x17d",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1a3",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x1c9",
+   "callee": "0x000000014074FB60",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "4da73e8d3ab9ecca29c1631fa6f8620feb2a35aebaeed6fc42138ae5a600e2c2",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 19:24:08",
+ "contributor": "claude",
+ "chat": "2r-c104",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "port-91923",
+   "contributor": "claude-lane13",
+   "claimed": "",
+   "released": "2026-12-24 09:29:41",
+   "compiles": 1,
+   "distance": null,
+   "last_problem": "sub_00000001403B7280: ours is 436 bytes, the original is 466 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403B7280: ours is 415 bytes, the origina",
+   "reason": "ported from build 95032, where this source matched exactly; 91923 has another version of the function. Start from best.cpp and change what differs: sub_00000001403B7280: ours is 436 bytes, the original is 466 with 3 LTCG dropped-argument setup(s) removed: sub_00000001403B7280: ours is 415 bytes, the origina"
+  }
+ ]
+}
