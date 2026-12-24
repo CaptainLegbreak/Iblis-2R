@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 04:43:12Z",
+  "released": "2026-12-24 04:45:26Z",
+  "reason": "FullWarcry source2bodies520/522normalized/native518; equiv2ours2native refused. Onlynullableowner/default6/list-state store phase; literalGUIDthenType source correction negative, no RA variants. All5inputs/knownopaque APIs retained.",
+  "compiles": 2,
+  "distance": 1009,
+  "last_problem": "SKILLS_ApplyWarcryStats: ours is 529 bytes, the original is 518",
+  "best": true
+ }
+]
