@@ -181,7 +181,19 @@ inline void QUESTRECORD_SetQuestState(D2BitBufferStrc* pQuestFlags, int nQuest, 
     pBuffer[nBit >> 3] |= g_dwBitMasks[nBit & 7];
 }
 
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+struct QuestGame_14031BB80;
+void QUESTS_StateDebug(QuestGame_14031BB80* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+// Inlined here: it had its own body in build 95032.
+__forceinline void QUESTS_SetState(D2QuestDataStrc* pQuestData, int nState)
+{
+    char szMessage[128];
+    pQuestData->fState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(reinterpret_cast<QuestGame_14031BB80*>(pQuestData->pGame), szMessage);
+}
 // iblis: differs the same object under the type this unit uses
 typedef int (*UnitCallback)(D2GameStrc* pGame, D2UnitStrc* pUnit, void* pArg);
 
@@ -199,7 +211,7 @@ struct D2ClientStrc
     int nClientId;                          // 0x000
 };
 
-void Event(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
+void EVENT_ScheduleTimer(D2GameStrc* pGame, D2UnitStrc* pUnit, int nType, unsigned int nFrame, void* pCallback, int nArg6, int nArg7, int nArg8);   // 0x00000001402EC000
 void UNITS_ChangeAnimMode(D2UnitStrc* pUnit, int nMode);   // 0x0000000140238380
 
 // Its body in view (non-original): the link knew that it leaves r8 and r9 alone.
@@ -252,7 +264,7 @@ struct D2Act5Quest5Strc
     char p002[0xA];
     int nActivePortalCount;                 // 0x00C
     bool bActive;                           // 0x010
-    bool bActivatable;                      // 0x011
+    bool bStatuesReset;                      // 0x011
     char p012[0x2];
     int nAncientStatueGUID[3];              // 0x014
     int nAncientMonsterGUID[3];             // 0x020
@@ -302,7 +314,7 @@ inline bool ACT5Q5_ActivateAncientStatues(D2QuestDataStrc* pQuestData, D2Act5Que
     for (int i = 0; i < 3; ++i)
     {
         UNITS_ChangeAnimMode(apStatues[i], 3);
-        Event(pQuestData->pGame, apStatues[i], 7, pQuestData->pGame->dwGameFrame + 20, nullptr, 0, 0, 0);
+        EVENT_ScheduleTimer(pQuestData->pGame, apStatues[i], 7, pQuestData->pGame->dwGameFrame + 20, nullptr, 0, 0, 0);
         pQuestDataEx->nAncientStatueObjectMode[i] = 3;
     }
     pQuestDataEx->nAncientsSpawned = 0;
@@ -324,7 +336,7 @@ void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         {
             if (!pQuestData->bNotIntro || pQuestData->fState != 1)
                 return;
-            QUESTS_StateDebug(pQuestData, 2);
+            QUESTS_SetState(pQuestData, 2);
             QUESTS_CycleStatus(pQuestData, 1);
             SUNIT_IterateUnitsOfType(pQuestData->pGame, 0, nullptr, (UnitCallback)sub_00000001403424D0);
             pQuestDataEx->bQualKehkActivated = true;
@@ -345,7 +357,7 @@ void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         if (ACT5Q5_ActivateAncientStatues(pQuestData, pQuestDataEx))
         {
             pQuestDataEx->bActive = true;
-            pQuestDataEx->bActivatable = true;
+            pQuestDataEx->bStatuesReset = true;
         }
         return;
     }
