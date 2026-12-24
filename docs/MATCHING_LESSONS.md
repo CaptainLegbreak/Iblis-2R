@@ -5172,3 +5172,24 @@ Solved with these: 0x14048E0B0, 0x14048F480, 0x140472E70, 0x14048E780 (waits for
   shapes: the temporary's reads its pointer into a local once, the named one's passes the member itself on by reference.
 - **`append(const String&)` against `append(data, size)`** (0x1401418A0): the reference form decides which of two registers is the base in
   an earlier `mov [rax+r12], 0`. Try it when only a base and index are swapped.
+
+## Near misses solved by hand after a noalias pass: slots, signedness and one variable for two steps (2r-l22d, 2026-12-24)
+
+Solved with these: 0x14045DB10, 0x1401D0580, 0x140C1E0A0, 0x140C0AF70, 0x14013F6E0, 0x1401C3BA0, 0x1401C4C10, 0x1401CFB40, 0x1401FC750, 0x14039C890, 0x140526F40, 0x140D54700.
+
+- **Try `__declspec(noalias)` on all callees of a near miss first, then read what is left by hand.** Of 3,067 open sources about 200 came closer. Then take off every mark that isn't needed; mostly one stays (label it).
+- **`mov eax,[p]; test eax,eax; je; cmp eax,1; je`** where ours has `cmp [p],1; jbe`: one of the two tests is unsigned, `(unsigned)p->nType != 0 && p->nType != 1` (0x1401CFB40, 0x1401FC750's family).
+- **Two int out arguments 8 bytes apart** (`[rsp+30h]`, `[rsp+38h]`) where locals sit 4 apart: they are by-value parameters of an inlined helper, `Offset(..., int nX, int nY)` called with `0, 0`, whose
+  addresses go to the callee. The zeros are then stored early, before the helper's first test (0x1401CFB40).
+- **`mov eax,-1; test p,p; je; mov eax,[p+x]` into the last stack argument**: `unsigned n = -1; if (p) n = p->nField; return n;`, not an early return (0x1401C5B60's family).
+- **One variable for two steps**: `int nDamage = (a + b) / 2; ... nDamage = Ratio(nDamage, nChance);` against two consts took 0x140484BE0 from 64.5 to 14. The same for a hash and its bucket index, `nHash = nHash & nMask;` (0x14013F6E0).
+- **Zeros in chained form**, `int a, b; a = b = 0;`, settle which register the shared zero lives in.
+- **`mov eax,[m]; and eax,~1; or eax,8; mov [m],eax`** where ours has `and [m]; or [m]`: `m |= 8; m &= ~1;`, the other order in the source (0x1401C4C10).
+- **`lea eax,[r-1]; test eax,eax; jne` after `lock xadd`**: an inline add that keeps the old value in a local, `const long nOld = _InterlockedExchangeAdd(p, n); return nOld + n;`, compared with 0.
+  `_InterlockedDecrement() == 0` and `ExchangeAdd() == 1` both give `cmp r,1` (0x140C0AF70).
+- **`lea eax,[rcx-1]; shl eax,8`** where ours has `shl; add eax,-256`: `unsigned(n - 1) << 8` (0x1401C3BA0). Its byte-to-float is a plain `static_cast<float>(static_cast<unsigned char>(n))`, no intrinsic.
+- **A callee's result stored back into the key's own stack place, then its address passed on**: the lookup is one inline helper that returns the name, the name goes to a named local, and the local to an inline
+  setter whose parameter's address is taken: `const char* pName = Find("..."); SetName(tEntry, pName);` (0x140C1E0A0). The 0x20 string buffer behind it decides the frame.
+- **A value read from a slot and written back to the same slot**: two different locals share it, `Point tAt = {nX, nY};` after the out arguments' last use (0x1401D0580).
+- **A condition named first**, `const bool b = x && y && z; if (b)`, brings back a zero the image keeps in a register (0x14045DB10, 2,592 bytes).
+- **`cmovne r8,rax` with the zero in r8** for `p ? p + n : nullptr`: write `!p ? nullptr : p->field` (0x1401AB3B0).
