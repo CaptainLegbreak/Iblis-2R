@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 03:44:48Z",
+  "reason": "a protobuf_AssignDesc with a oneof; waits on the file-static form in contrib/lane13/oneof-statics (README, 'on hold')"
+ }
+]
