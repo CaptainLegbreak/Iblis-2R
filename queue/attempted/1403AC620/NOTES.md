@@ -1,0 +1,5 @@
+
+## 2r-lanes0709-esk (esk), 2026-12-24 04:02:42Z
+
+First complete source port, 2026-12-24. Positive identity from independently matched3C54C0 caller sequence and full supplied Unknown_00570420.cpp288 PLAYERSTATS_ResetToBaseStats; current entire426-byte flow exactly fits four attribute resets. All seven direct routines ordinary source-known; CharStats078690, StatCostF94C0, Base250EA0, AddStat2544F0, Refresh2AA2B0, Energy3AC110 remain opaque matched APIs; Vitality3AC260 role and two arguments proved by complete primary +current fourth stat-reset position, remains opaque. Main actual game/unit inputs retained, modern dataset byteGame106 preserved, player-only/null and record guards preserved. No target assertions, no wire/protected/unknown body work.
+ONE complete substantive compile:426/native426 with19 operand bytes. Stock equiv accepted116instructions/426bytes and --file successfully filed under queue/equivalent. This is NOT EQUAL and not counted in exact total. No register-allocation grammar, fake uses, barriers, hand-written ordering or additional variants. Full primary Strength/Dexterity helpers retained.
