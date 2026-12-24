@@ -16,3 +16,7 @@ helpers are in contrib/families/settings/settings.inc.
 (`new (&tMember) MemberIterator(pObject->FindMember(...))`), so both use [rsp+20h]; the member found first is kept in pObject's own register (`pObject = tMember.pMember`).
 Left: the first end pointer has count and members in ecx/rax (image eax/rcx), and `lea rcx,[rbx+10h]` comes two instructions early. When the member has a variable of its own,
 those two are right but it sits in rsi, with one saved register more. Both halves are in one source only if the member's variable takes over rbx after `[rbx+8]` was read.
+
+## 2r-cx7a (claude), 2026-12-24 06:09:26Z
+
+13 instructions in the second look-up: the original loads the found member into the object's register (mov rbx,[rsp+20h] right after mov rcx,[rbx+8]) and addresses its value as [rbx+10h]/[rbx+18h] each time; ours computes lea rbx,[rcx+10h] once. An EndOfValue() member on JsonMember gives the right instructions, but then the member sits in rsi and the mask in rbp (341 bytes). Tried: one variable for object and member, the verified body of 0x140069470 in the unit, a 240 s walk

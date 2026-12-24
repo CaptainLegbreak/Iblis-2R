@@ -29,5 +29,16 @@
   "compiles": 1,
   "distance": null,
   "last_problem": "data ??_C@_07EJMBNAEG@license@ would sit at 0x164a2c862, outside the image: the original's instruction there is not ours. It usually means an earlier difference in block order"
+ },
+ {
+  "chat": "2r-cx7a",
+  "contributor": "claude",
+  "claimed": "2026-12-24 05:11:17Z",
+  "released": "2026-12-24 06:09:26Z",
+  "reason": "13 instructions in the second look-up: the original loads the found member into the object's register (mov rbx,[rsp+20h] right after mov rcx,[rbx+8]) and addresses its value as [rbx+10h]/[rbx+18h] each time; ours computes lea rbx,[rcx+10h] once. An EndOfValue() member on JsonMember gives the right instructions, but then the member sits in rsi and the mask in rbp (341 bytes). Tried: one variable for object and member, the verified body of 0x140069470 in the unit, a 240 s walk",
+  "compiles": 60,
+  "distance": 1001,
+  "last_problem": "sub_00000001404E3AB0: ours is 348 bytes, the original is 346",
+  "best": true
  }
 ]
