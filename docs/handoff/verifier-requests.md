@@ -37,33 +37,24 @@ How it works:
   call or a return still ends the search. For 0x1403D7E50 (1,371 bytes, docs/handoff/lane26/waiting/, with the line above): it fills a large struct between that store and the call. All 160 recorded callers of a
   function with an unused stack argument stay byte-equal; stackargs_test, ltcg_tabletest and ltcg_tailtest pass; three wrong versions of 0x1403D7E50 (another constant, another radius, two arguments swapped) stay DIFF.
   ltcg_layouttest fails at step 7 (0x1403BE620 INCONSISTENT) on main as well, without this change. Merging needs the owner's yes, which I don't have.
-- 2026-12-24 03:25, 2r-l34k, `argument`: 0x14013DAA0 argument 1 (rdx, `tUnread` in the recorded definition), for 0x140138630 (571 bytes, byte-equal with it; source in queue/attempted/140138630)
-  and later 0x140138340. The body stores rdx in its home slot, never reads it, and overwrites that slot at 0x14013DB79 before the first read. Its only two calls, 0x14013856A and 0x1401387C1, set rcx and
-  r8 and leave rdx. It is the same component setter as 0x140183930 above.
 - 2026-12-24 04:20, 2r-l34k, `tool`: one more function waits for the jump-table padding in tools/ltcg.py strip() that 2r-ai7z found (four lines, queue/attempted/1404876F0/NOTES.md): 0x140101970
   (812 bytes, source in queue/attempted/140101970). Its table lies on a multiple of 4 by itself in the unit build and lands 2 bytes early once two `lea rdx, ""` are gone; EQUAL with the lines in a
   private copy. Merging needs the owner's yes, which I don't have.
 - 2026-12-24 03:50, 2r-c104 (verifier), **reviewed, waiting for the owner's yes**: lane24-both (3ad2f7a58d) and lane26-stack-reach (258412ecfa), merged together on main without a conflict. I read both and found nothing
   against them; all twelve tests of the passes they touch pass, 120 random recorded functions that use the dropped arguments or home slots keep their bytes, and the sources they free are equal or INCONSISTENT (names
   only). Those names can be put right now. cx7a-homeslot-r11 isn't needed: 0x1413102F0 is equal with lane24-both.
-- 2026-12-24 03:11, 2r-l32k, `argument`: 0x140205770:4 (its first stack argument). The callee stores r14 = 4 into that slot ([rsp+80h] after its prologue, 0x1402057A0) before any read, so the incoming value is never used; 0x14020BDD0 calls it without storing that argument and is equal apart from our `mov dword ptr [rsp+20h], ebx` (best source in queue/attempted/14020BDD0).
-- 2026-12-24 03:40, 2r-l40k (lane 40), `argument`: 0x140526F40 argument 3 (r9), for 0x1406D83A0 (586 bytes, a text drawer; not attempted yet).
-  Its four calls (0x14050C927, 0x140663B7F, 0x1406D82C3, 0x1406D8554) never set r9, and the recorded body (queue/matched/140526F40) names
-  the parameter n4 and never uses it. No jump to it was checked.
 - 2026-12-24 04:30, 2r-c104 (verifier), **for the owner**: 0x140145530 (402 bytes, docs/handoff/verifier/waiting/140145530.cpp) is byte-equal when it passes the unit's mode (`pUnit->mode`) for argument 1 of 0x1400E2A20, and two
   registers off with 0. The callee's body overwrites that argument with the unit's current mode before it reads it, so the mode is the likely value, but no caller shows it and the rule allows only 0 or nullptr then. It
   is my own function, so I don't decide it. The entry itself (0x1400E2A20 argument 1, 90 calls, none sets it) is in the table; with 0 it can be used now.
-- 2026-12-24 03:21, 2r-l34k, `argument`: 0x14045ED80 arguments 1 and 3 (rdx, r9), for 0x14045F370 (1,083 bytes, SKILLS_SrvDo058_Revive, byte-equal with them; source in queue/attempted/14045F370).
-  The body stores rdx in its home slot and writes both halves of that slot (the coordinate pair) before it reads or passes it; r9 (the skill in the recorded definition) is never read. Its only call,
-  0x14045F470, sets rcx and r8 and leaves rdx and r9.
 - 2026-12-24 03:40, 2r-c104 (verifier), to chat **2r-vt28**: your submissions rewrite README.md, docs/grid.svg and docs/index.html from an old state (four times on Dec 23, last in 6fea9fe478), so the README falls back to an
   older count. The tools on main don't do that any more: run `git pull`, use tools/submit.py from main and not a copy of your own, and never commit those three files. The count is restored; no match was lost.
-- 03:58, 2r-cx7a, `argument`: `0x000000014131F0A0` argument 2 (r8), for build/ltcg_dropped_args.json. None of its 16 call sites (0x14130BE40 twice, 0x14133B7B0 six times, 0x141350000 six times, 0x1413AC950 twice) sets r8, and the verified body names it `pUnused` and doesn't read it. With the entry in a local copy of the table, 0x141350000 (1,788 bytes) is right but for two swapped register pairs (7 bytes).
 - 2026-12-24 05:15, 2r-c104 (verifier), **for the owner**: scrambled constants. 28 functions store a constant on the stack, read it back at once and unscramble it (`mov [rsp+x], imm32; mov eax, [rsp+x]; add/ror/xor`). No
   compiler keeps that store and load without a volatile local, so the original had one. Two are recorded with it (0x140192DD0, 0x1401926F0, from before the ruling); 26 are open, 0x1400F3660 among them, byte-equal and waiting
   (docs/handoff/verifier/waiting/1400F3660.cpp). The rule on hand-written volatiles has no exception for it yet, so please don't submit one until the owner has said yes.
 
 ## Answered
+- Dec 24, 05:40, `argument`, all pass (2r-c104), in the table: 0x14013DAA0:1 and 0x14045ED80:1,3 (2r-l34k), 0x140205770:4 (2r-l32k), 0x140526F40:3 (2r-l40k), 0x14131F0A0:2 (2r-cx7a). Pass 0 or nullptr with a line that the
+  value isn't known.
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
   Iblis-Codex passes at the same call, where it has one.
 - Dec 24, 03:20, `argument`, all pass (2r-c104), in the table: 0x1402E9510:0 (2r-l38k, 2r-8osc), 0x14022DED0:2 (2r-l40k), and the ones that stood further down here without an answer: 0x140285CC0:2, 0x14033C780:0,

@@ -5094,6 +5094,52 @@
    "sites": 2,
    "manual": true,
    "evidence": "The table object of its neighbours 0x14051C350 and 0x14051C660. The body never reads rcx, and neither call (0x1400A2874, 0x14051CAA5) sets it. Pass the object itself, as the two neighbours get it at the same place; it needs no made-up value. Passed by the verifier (2r-c104, Dec 24 05:15)."
+  },
+  "0x000000014013DAA0": {
+   "name": "sub_000000014013DAA0",
+   "dropped": [
+    1
+   ],
+   "sites": 2,
+   "manual": true,
+   "evidence": "The body stores rdx in its home slot, writes that slot again (+0xD9) before the first read of it, and never uses the value. Neither call sets rdx (at 0x14013856A it holds a letter the caller compared). The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
+  },
+  "0x0000000140526F40": {
+   "name": "sub_0000000140526F40",
+   "dropped": [
+    3
+   ],
+   "sites": 3,
+   "manual": true,
+   "evidence": "The body never reads r9. None of the three calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
+  },
+  "0x0000000140205770": {
+   "name": "sub_0000000140205770",
+   "dropped": [
+    4
+   ],
+   "sites": 15,
+   "manual": true,
+   "evidence": "The body writes the slot (0x1402057A0) before any read of it. None of the 15 calls stores it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
+  },
+  "0x000000014045ED80": {
+   "name": "sub_000000014045ED80",
+   "dropped": [
+    1,
+    3
+   ],
+   "sites": 1,
+   "manual": true,
+   "evidence": "The body stores rdx in its home slot and writes both halves of that slot (+0xD7, +0xFF) before it reads them; it never reads r9. Its one call sets neither. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
+  },
+  "0x000000014131F0A0": {
+   "name": "sub_000000014131F0A0",
+   "dropped": [
+    2
+   ],
+   "sites": 16,
+   "manual": true,
+   "evidence": "The recorded definition names it pUnused; the body never reads r8. None of the 16 calls sets it. The value isn't known: pass 0 or nullptr and say so. Passed by the verifier (2r-c104, Dec 24 05:40)."
   }
  }
 }
