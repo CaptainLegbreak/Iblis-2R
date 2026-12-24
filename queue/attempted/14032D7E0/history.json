@@ -1,0 +1,13 @@
+[
+ {
+  "chat": "2r-lanes0709-esk",
+  "contributor": "esk",
+  "claimed": "2026-12-24 02:03:17Z",
+  "released": "2026-12-24 02:07:01Z",
+  "reason": "Fullsource1223 normalized/native1223; stockEQUIVALENT FILED322instructions, only4independent argument-order groups36bytes, NOTbyteequal. All6sender slots/source third1 kept; no networkbody/carrierwork.3substantive sourceprobes, fullsafe relookup/notes/hash preserved.",
+  "compiles": 3,
+  "distance": 1055,
+  "last_problem": "ITEMS_UpdateDurability: ours is 1278 bytes, the original is 1223",
+  "best": true
+ }
+]
