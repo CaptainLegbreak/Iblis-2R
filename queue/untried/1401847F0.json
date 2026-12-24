@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l32k",
+  "contributor": "claude",
+  "time": "2026-12-24 02:52:53Z",
+  "reason": "D2R form is a lambda body over 11 by-reference captures (quest text builder for one quest step, cases for Act 1 quest 4 strings and the seven tombs), and its callee 0x1404C3C50 (string by key) is still open."
+ }
+]
