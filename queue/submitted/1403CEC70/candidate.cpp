@@ -15,7 +15,7 @@ struct D2QuestDataStrc
     char unk0x12[0x14 - 0x12];
     uint8_t nInitNo;                         // 0x14
     char unk0x15[0x18 - 0x15];
-    int nLinkedQuest;                       // 0x18
+    int nQuestFilter;                       // 0x18
     char unk0x1C[0x308 - 0x1C];
     QUESTCALLBACK_1403CEC70 pfnCallback;     // 0x308
     D2QuestDataStrc* next;                 // 0x310
@@ -32,9 +32,27 @@ struct D2GameStrc
     D2QuestInfoStrc* pQuestControl;         // 0x21D8
 };
 
-extern int questDebug;   // 0x0000000141D70684
-void LogQuest(D2GameStrc* pGame, const char* szMessage, int nLength, int nLevel);   // 0x000000014031BB80
-void QUESTS_StateDebug(D2QuestDataStrc* pQuestData, int nState);   // 0x000000014031BB80
+void QUESTS_StateDebug(D2GameStrc* pGame, const char* szMessage);   // 0x000000014031BB80
+// iblis: differs the state logger paired with this address is inlined here; this is the function it calls
+void FormatText_140093210(char* szBuffer, const char* szFormat, ...);   // 0x0000000140093210
+// iblis: differs a formatter whose arguments vary
+struct QuestState_14031BB80
+{
+    int nQuestId;                           // 0x00
+    D2GameStrc* pGame;                              // 0x08
+    char unk0x10[0x14 - 0x10];
+    unsigned char nState;                   // 0x14
+};
+// inlined here (its source is refs/d2r95032/140367AF0.cpp; the length and the level are gone in this build)
+__forceinline void QUESTS_StateDebug_Inline(D2QuestDataStrc* pQuest, int nState)
+{
+    QuestState_14031BB80* pQuestData = reinterpret_cast<QuestState_14031BB80*>(pQuest);
+    char szMessage[128];
+    pQuestData->nState = static_cast<unsigned char>(nState);
+    FormatText_140093210(szMessage, "changing state to %d\n", nState);
+    QUESTS_StateDebug(pQuestData->pGame, szMessage);
+}
+
 // iblis: differs takes the quest tree's D2QuestDataStrc, the record its definition calls Quest
 
 inline D2QuestDataStrc* QUESTS_GetQuest_1403CEC70(int nQuest, D2GameStrc* pGame)
@@ -60,9 +78,9 @@ bool sub_00000001403CEC70(D2QuestDataStrc* pQuest)
     {
         if (pQuest->bNotIntro == 1)
         {
-            if (questDebug)
-                LogQuest(pQuest->pGame, "Started quest", 13, 4);
-            QUESTS_StateDebug(pQuest, 1);
+            
+                QUESTS_StateDebug(pQuest->pGame, "Started quest");
+            QUESTS_StateDebug_Inline(pQuest, 1);
             return true;
         }
     }
@@ -74,8 +92,8 @@ bool sub_00000001403CEC70(D2QuestDataStrc* pQuest)
         return true;
 
 Linked:
-    D2QuestDataStrc* pOther = QUESTS_GetQuest_1403CEC70(pQuest->nLinkedQuest, pQuest->pGame);
+    D2QuestDataStrc* pOther = QUESTS_GetQuest_1403CEC70(pQuest->nQuestFilter, pQuest->pGame);
     if (!pOther)
         return false;
-    return pOther->pfnCallback(pOther, pQuest->nLinkedQuest);
+    return pOther->pfnCallback(pOther, pQuest->nQuestFilter);
 }
