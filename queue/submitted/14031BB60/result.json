@@ -1,0 +1,42 @@
+{
+ "status": "EQUAL",
+ "va": "0x000000014031BB60",
+ "target": "sub_000000014031BB60",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): INVENTORY_GetItemFromBodyLoc"
+ ],
+ "functions_verified": [
+  "0x000000014031BB60"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "b40c7b306839bf766037319c6e8e31d32cbd443563ced01caec63c925b2ce436",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 17:21:24",
+ "contributor": "claude",
+ "chat": "2r-8osc",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 11:50:17",
+   "released": "2026-12-17 11:54:32",
+   "reason": "Four grounded getter/scope probes all241/281. Native firstslotretains3 zeroarms and resultESI/itemRBP/ownerRBX; sourcehoistszeroRBX+mergesarms/permanent4NVframe. Actualdualwieldlogic recovered, no fakeclobbers.",
+   "compiles": 4,
+   "distance": 1040,
+   "last_problem": "sub_000000014031BB60: ours is 241 bytes, the original is 281",
+   "best": true
+  }
+ ]
+}
