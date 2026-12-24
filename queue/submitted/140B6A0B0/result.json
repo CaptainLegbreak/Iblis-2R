@@ -1,0 +1,40 @@
+{
+ "status": "EQUAL",
+ "va": "0x0000000140B6A0B0",
+ "target": "Container_140B6A0B0::sub_0000000140B6A0B0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): FileRef_140B6A0B0::FileRef_140B6A0B0, FileRef_140B6A0B0::Slot, FileRef_140B6A0B0::~FileRef_140B6A0B0, Lock_140B6A0B0::Lock_140B6A0B0, Lock_140B6A0B0::~Lock_140B6A0B0, Take"
+ ],
+ "functions_verified": [
+  "0x0000000140B6A0B0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x146",
+   "callee": "0x0000000140B695E0",
+   "name": "sub_0000000140B695E0",
+   "argument": 8,
+   "stack": true,
+   "removed": "nothing: the call was compiled without this stack argument; its frame keeps the room of the arguments left out (0x10 bytes)",
+   "bytes": ""
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "12ed114041919a280ba4f6b13585d927399f8ebfc7f879b45b06824c33ca0b64",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 01:56:36",
+ "contributor": "claude-lane21",
+ "chat": "2r-l21a",
+ "attempts": 2,
+ "history": []
+}
