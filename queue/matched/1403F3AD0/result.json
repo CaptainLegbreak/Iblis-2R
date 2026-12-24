@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F3AD0",
+ "target": "MISSMODE_SrvDo15_FrozenOrb",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, MISSILE_GetTargetXPointer, MISSILE_GetTargetX, MISSILE_SetTargetX, MISSILE_GetRemainingFrames, SUNIT_GetOwner, D2_Max"
+ ],
+ "functions_verified": [
+  "0x00000001403F3AD0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2f5a2f70d2e24258e5fe7860a1216bf2172506923906107f64d71912c6be4b53",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:08:57",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:24:42",
+   "released": "2026-12-18 18:31:17",
+   "reason": "Actualfullsource581/native582 after real opaque15A72F8 name avoids builtinceilf purity (593\u2192581). Owner/frame recovered; remainingSkill/Level/typephase. Cachedkind584 andgroup574discarded.6recordedcompiles incl1unchanged.",
+   "compiles": 6,
+   "distance": 1001,
+   "last_problem": "sub_00000001403F3AD0: ours is 574 bytes, the original is 582",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

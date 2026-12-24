@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403DD7C0",
+ "target": "sub_00000001403DD7C0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): GetTables, SEED_RollRandomNumber, MonsterData, IsActive, Flag3F, Flag05, FlagF0, Max_1403DDAC0, Clamp_1403DDAC0"
+ ],
+ "functions_verified": [
+  "0x00000001403DD7C0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x2dd",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "3d794f07341698136b49c02a390fbdffd82679d4d0ba77458dd3305093915867",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:18:04",
+ "contributor": "claude",
+ "chat": "2r-l37k",
+ "attempts": 6,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

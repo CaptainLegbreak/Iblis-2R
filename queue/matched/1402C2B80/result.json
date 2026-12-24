@@ -1,0 +1,44 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001402C2B80",
+ "target": "Text_1402C2B80::Text_1402C2B80",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): JsonValue::IsString, JsonValue::GetString, ConstMemberIterator::ConstMemberIterator, ConstMemberIterator::ConstMemberIterator, ConstMemberIterator::operator->, Object_140069470::GetMembers, Object_140069470::MemberEnd, Object_140069470::FindMember, String_140035890::String_140035890, String_140035890::~String_140035890, Length, PEBD::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x00000001402C2B80"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "29f5edbaa14f9d39c9b3f5e242e16fc53ab6f10c1b8dcc4f9b08992a16f8257e",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:40:49",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0709-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-17 08:24:07",
+   "released": "2026-12-17 08:29:24",
+   "reason": "Three probes:realString ctor+HasBit fixes tagshift;265/native284 remains prologuehomes/enditeratorroles/loopalignment. Actual069470 uses3formals,R9unused; no phantom4th. Runtime calledonly,sourceendguardfixed. NOTES.",
+   "compiles": 3,
+   "distance": 1019,
+   "last_problem": "String_140035890::String_140035890: ours is 265 bytes, the original is 284",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

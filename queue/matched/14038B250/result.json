@@ -1,0 +1,41 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014038B250",
+ "target": "ACT5Q3_StatusFilterCallback",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): QUESTRECORD_GetQuestState, ITEMS_FindQuestItem, SUNIT_GetPartyId, ACT5Q3_HasDefrostPotion, GetDataEx"
+ ],
+ "functions_verified": [
+  "0x000000014038B250"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x163",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "09bc521d220233b264955ec380142d298bdf90d8023fda6bd1652bcd123dd610",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:57:59",
+ "contributor": "claude",
+ "chat": "2r-l35k",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

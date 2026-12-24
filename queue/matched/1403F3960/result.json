@@ -1,0 +1,54 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F3960",
+ "target": "MISSMODE_SrvDo14_GrimWard",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetSkill, MISSILE_GetLevel, MISSILE_GetRemainingFrames, UNITS_GetCastId, D2_Max, UNITS_SetCastId, SKILLS_ExecuteServerDoFunction"
+ ],
+ "functions_verified": [
+  "0x00000001403F3960"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "c5a07b6ae7a739fe87d468d5c724df9f60bc86455bdc4bb9eaf34d31322cbac3",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:28:54",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 2,
+ "history": [
+  {
+   "chat": "2r-mkh0",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:24:42",
+   "released": "2026-12-18 18:31:00",
+   "reason": "Fullprimary366/native367; cachedSkillDo callback fixes3B but getter/context composition GPRroles differ.7recordedcompiles(1unchangedquoteerror); actualrange/context retained, nobodies/flags/padding.",
+   "compiles": 7,
+   "distance": 1001,
+   "last_problem": "sub_00000001403F3960: ours is 366 bytes, the original is 367",
+   "best": true
+  },
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 19:23:16",
+   "released": "2026-12-18 19:34:03",
+   "reason": "Fresh actual nested Skill/Level getter packet signed and unsigned both374/native367; canonical ceilf retained. Prior366 best unchanged; context/table dispatch register phase still unresolved.",
+   "compiles": 9,
+   "distance": 1001,
+   "last_problem": "sub_00000001403F3960: ours is 374 bytes, the original is 367"
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

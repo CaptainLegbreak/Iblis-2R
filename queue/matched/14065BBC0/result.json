@@ -1,0 +1,32 @@
+{
+ "status": "MATCHED",
+ "va": "0x000000014065BBC0",
+ "target": "GlobalData::OnLoaded",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): Cast"
+ ],
+ "functions_verified": [
+  "0x000000014065BBC0"
+ ],
+ "restored": [],
+ "ltcg": [],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "9a130352b5ac806a22a54161094bbf3fc71926024e717cb93cfc46705f6ab7ed",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++17",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-23 19:55:49",
+ "contributor": "claude",
+ "chat": "2r-cx7a",
+ "attempts": 1,
+ "history": [],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

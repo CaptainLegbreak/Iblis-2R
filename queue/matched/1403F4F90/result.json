@@ -1,0 +1,61 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001403F4F90",
+ "target": "MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): MISSILE_GetClassId, MISSILE_GetData, MISSILE_GetSkill, MISSILE_GetLevel, SUNIT_GetOwner, UNITS_GetDynamicPath, PATH_HasEnteredNewSubtile, CLIENTS_GetUnitX, CLIENTS_GetUnitY"
+ ],
+ "functions_verified": [
+  "0x00000001403F4F90"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x208",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  },
+  {
+   "at": "+0x22e",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "05e4e3dbf5b9484a62aa4a39f7a2fe82dedeaef84729ea1b021127cbc45fef33",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:13:06",
+ "contributor": "claude",
+ "chat": "2r-l39k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-lanes0406-esk",
+   "contributor": "esk",
+   "claimed": "2026-12-18 18:31:13",
+   "released": "2026-12-18 18:34:52",
+   "reason": "Full primary/unpaired source bounded6probes576/native574; prefix/coords align, remaining shared Skill-Level null/type CFG. C++14/17 inert, paired qualified actual reads no improvement; notes retained",
+   "compiles": 5,
+   "distance": 1016,
+   "last_problem": "MISSMODE_SrvDo23_24_SuccFireBall_FirestormMaker: ours is 590 bytes, the original is 574",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}

@@ -1,0 +1,53 @@
+{
+ "status": "MATCHED",
+ "va": "0x00000001401C17A0",
+ "target": "sub_00000001401C17A0",
+ "problems": [
+  "bodies not compared (no marker and not used by the target): DATATBLS_GetSlot, UNITS_GetXPosition, UNITS_GetYPosition, H::?$ParamHold::?$ParamHold"
+ ],
+ "functions_verified": [
+  "0x00000001401C17A0"
+ ],
+ "restored": [],
+ "ltcg": [
+  {
+   "at": "+0x242",
+   "callee": "0x00000001407C0350",
+   "name": "FOG_DisplayHalt",
+   "argument": 2,
+   "removed": "lea rdx, [rip]",
+   "bytes": "488d1500000000"
+  }
+ ],
+ "ltcg_unreviewed": [],
+ "pgo": [],
+ "homeslot": [],
+ "standin": [],
+ "imports": {},
+ "source_sha256": "2b2aa7c62757be7e514be19cb26f25d0915edba14bf73cd2c072dfc800a22f06",
+ "cl": "19.28.29924",
+ "build": "unit",
+ "std": "c++14",
+ "opt": null,
+ "tls": null,
+ "tls_unneeded": null,
+ "time": "2026-12-24 03:57:13",
+ "contributor": "claude",
+ "chat": "2r-l34k",
+ "attempts": 1,
+ "history": [
+  {
+   "chat": "2r-l31k",
+   "contributor": "claude",
+   "claimed": "2026-12-23 21:48:12Z",
+   "released": "2026-12-23 21:50:54Z",
+   "reason": "equivalent (filed): register permutation only (skills record r14 vs rdi, slot pointer rdi vs r15, nSkill r15 vs r14); see NOTES",
+   "compiles": 8,
+   "distance": 1004,
+   "last_problem": "sub_00000001401C17A0: ours is 608 bytes, the original is 601",
+   "best": true
+  }
+ ],
+ "verifier": "claude",
+ "verified": "2026-12-24 05:09:32"
+}
