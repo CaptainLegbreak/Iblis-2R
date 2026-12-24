@@ -116,8 +116,8 @@ struct D2AiControlStrc
 };
 struct D2MonsterDataStrc
 {
-    char p00[0x38];
-    D2AiControlStrc* pAiControl;            // 0x38
+    char p00[0x30];
+    D2AiControlStrc* pAiControl;            // 0x30
 };
 struct D2UnitStrc
 {
@@ -128,11 +128,66 @@ struct D2UnitStrc
 };
 struct Record_1400670E0;
 struct Linked_140067150;
-struct Style_140377340;
+struct Style_140377340
+{
+    unsigned char nFirst;                   // 0x00
+    unsigned char nSecond;                  // 0x01
+    int nValue;                             // 0x04
+    unsigned char nThird;                   // 0x08
+};
+
+struct Block_140377340
+{
+    int aHeader[8];                         // 0x00
+    Style_140377340 tStyle;                 // 0x20
+    int aRest[3];
+};
+
+struct OwnStyleData_140377340
+{
+    char unk0x00[0x58];
+    union
+    {
+        Block_140377340 tBlock;             // 0x58
+        struct { char unk0x58[0x18]; unsigned char nFlags; };   // 0x70
+    };
+};
+
+struct GameStyle_140377340
+{
+    char unk0x000[0x101];
+    unsigned char nThird;                   // 0x101
+    char unk0x102[2];
+    unsigned char nFirst;                   // 0x104
+    char unk0x105;
+    unsigned char nSecond;                  // 0x106
+    char unk0x107;
+    int nValue;                             // 0x108
+};
 Record_1400670E0* sub_00000001400670E0(unsigned char nVersion, int nId);   // 0x00000001400670E0
 Linked_140067150* sub_0000000140067150(unsigned char nVersion, int nIndex);   // 0x0000000140067150
-void* sub_0000000140377340(D2GameStrc* pGame, D2UnitStrc* pUnit);   // 0x0000000140377340
-// iblis: differs the same object under the type this unit uses
+
+// The game's difficulty, act and version, or a monster's own when its data has flag 4 set (0x140377340 in 95032).
+__forceinline Style_140377340 GetStyle(D2GameStrc* pGame, D2UnitStrc* pUnit)
+{
+    GameStyle_140377340* pDefaults = reinterpret_cast<GameStyle_140377340*>(pGame);
+    Style_140377340 tStyle;
+    tStyle.nFirst = pDefaults->nFirst;
+    tStyle.nSecond = pDefaults->nSecond;
+    tStyle.nThird = pDefaults->nThird;
+    tStyle.nValue = pDefaults->nValue;
+    if (pUnit && pUnit->dwUnitType == 1)
+    {
+        OwnStyleData_140377340* pData = *reinterpret_cast<OwnStyleData_140377340**>(reinterpret_cast<char*>(pUnit) + 0x10);
+        if (pData && (pData->nFlags & 4))
+        {
+            Block_140377340 tBlock = pData->tBlock;
+            tStyle = tBlock.tStyle;
+        }
+    }
+    return tStyle;
+}
+
 struct D2AiTickParamStrc
 {
     D2AiControlStrc* pAiControl;            // 0x00
@@ -142,7 +197,8 @@ struct D2AiTickParamStrc
     void* p20;                              // 0x20
     Record_1400670E0* pMonstatsTxt;            // 0x28
     Linked_140067150* pLinkedMonStats;           // 0x30
-    void* pStyle;                           // 0x38
+    Style_140377340 tStyle;                 // 0x38
+    int n44;                                // 0x44
 };
 struct Row
 {
@@ -162,8 +218,8 @@ struct AiModeStart
 extern AiModeStart g_0000000141C3A730[2];   // 0x0000000141C3A730
 struct D2DataTablesStrc
 {
-    char p000[0xF98];
-    int nMonStatsTxtRecordCount;            // 0xF98
+    char p000[0xF60];
+    int nMonStatsTxtRecordCount;            // 0xF60
 };
 struct D2DataTablesSlotStrc
 {
@@ -263,7 +319,7 @@ void sub_00000001403F5EB0(D2GameStrc* pGame, D2UnitStrc* pUnit, D2AiControlStrc*
     {
         D2AiTickParamStrc tTickParam = {};
         tTickParam.pAiControl = pAiControl;
-        tTickParam.pStyle = sub_0000000140377340(pGame, pUnit);
+        tTickParam.tStyle = GetStyle(pGame, pUnit);
         tTickParam.pMonstatsTxt = sub_00000001400670E0(pGame->nItemsTxtVersion, nClassId);
         tTickParam.pLinkedMonStats = sub_0000000140067150(pGame->nItemsTxtVersion, nClassId);
         if (!tTickParam.pMonstatsTxt || !tTickParam.pLinkedMonStats)
