@@ -5370,10 +5370,10 @@ Solved with these: 0x1403470E0, 0x140345F60, 0x140356680, 0x140385660, 0x140355F
 - **`cmp byte ptr [rdx+rax],5Dh` where ours has `[rax+rdx]`** in a search back through a string: put the search in an inline function with two returns, the text behind the match and the text itself, not in one
   that assigns a local (0x1401AB170).
 - **A global tested before the stores in front of it** in a constructor: declare the global `static` with its address marker, not `extern` (0x1401C95E0).
-- **Entity loops (EnTT 3.7 shape)**: `shr rcx,8; and ecx,0FFFh; ... and eax,0FFFFFh; cmp eax,0FFFFFh` is a sparse set's look-up. About 175 open functions (189 KB) hold it. Start from the source of 0x1401B1130:
-  the set (`vtable, vector<uint*> pages, vector<uint> entities`), the pool (`vector<T>` behind it at +38h), the view (`std::tuple<PoolA*, PoolB*>`, last one first in memory, an empty exclude array, the smallest set at +18h)
-  and the call `std::apply(f, std::tuple_cat(std::make_tuple(e), ...))` with real `<tuple>` and `<vector>`. The slot read twice, the second copy of the entity and the reserved home slots only come out with these forms; a hand-written loop
-  loads the slot once. 0x1401B0F50 was equal at the first try with two sizes changed. An optional's value needs its own copy constructor through placement new, or the saves go to other home slots.
+- **Entity loops**: `shr rcx,8; and ecx,0FFFh; ... and eax,0FFFFFh; cmp eax,0FFFFFh` is EnTT's sparse set look-up; about 170 open functions (180 KB) hold it, many of them small. Use the published header first
+  (`contrib`: "The `each` recipe" above; `template void entt::basic_view<...>::each(Func) const;` or `::traverse<Comp, Func>(Func) const;`): 0x1405C5170 was equal at once with it, after 550 tries at a view written out by hand.
+  A function that starts with `cmp qword ptr [rcx+18h],0` and walks one pool is `traverse`. A functor that holds an optional: the value has its own copy constructor and is made with placement new, or the saves go to other
+  home slots (0x1401B1130, 0x1401B0F50). Three SSE steps `shufps 99h; addss; shufps 55h; addss` are DirectXMath's 3D dot product with SSE only (0x1405C52B0).
 - **One register off in an array's `resize` or erase-to-the-end**: write the library's full `erase(first, last)`: move everything behind `last` down in a loop, destroy from the moved end to `end()`, set the size from it. With
   `last == end()` the compiler folds the loop away, but the registers follow it (`pLast` in r8, not rcx). About 700 other forms without the loop didn't (0x1401ADA90).
 - **`test rdi,rdi` before each element in a copy loop**: placement new tests its pointer; assign the members in a `CopyFrom` instead (0x1401ADA90).
