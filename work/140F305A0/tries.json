@@ -1,0 +1,1493 @@
+[
+ {
+  "time": "2026-12-23 16:15:03",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1052,
+  "first_problem": "sub_0000000140F305A0: ours is 374 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:19:35",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:21:22",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:21:56",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:23:33",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1027,
+  "first_problem": "sub_0000000140F305A0: ours is 453 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:23:53",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:51",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:52",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:52",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:53",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:54",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:55",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:24:55",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:43",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:49",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:52",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:25:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:27:44",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:27:45",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:27:46",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:27:46",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1031,
+  "first_problem": "sub_0000000140F305A0: ours is 395 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:52",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:28:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:29:24",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:29:24",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:29:25",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:30:28",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:30:29",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:30:30",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:30:31",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:30:31",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:31:19",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:31:20",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:31:21",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:32:03",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1027,
+  "first_problem": "sub_0000000140F305A0: ours is 453 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:32:03",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1027,
+  "first_problem": "sub_0000000140F305A0: ours is 453 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:32:04",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1027,
+  "first_problem": "sub_0000000140F305A0: ours is 453 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:32:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1027,
+  "first_problem": "sub_0000000140F305A0: ours is 453 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:19",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:20",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1001,
+  "first_problem": "sub_0000000140F305A0: ours is 427 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:20",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0x3a: g_00000001416CEFE0 is marked 0x1416cefe0 but the original uses 0x140f305e2"
+ },
+ {
+  "time": "2026-12-23 16:33:21",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1020,
+  "first_problem": "sub_0000000140F305A0: ours is 406 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:22",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:23",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:33:23",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0x38: g_00000001416CEFE0 is marked 0x1416cefe0 but the original uses 0x140f7bde1"
+ },
+ {
+  "time": "2026-12-23 16:34:03",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1003,
+  "first_problem": "sub_0000000140F305A0: ours is 423 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:34:04",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1003,
+  "first_problem": "sub_0000000140F305A0: ours is 423 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:34:04",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:34:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1003,
+  "first_problem": "sub_0000000140F305A0: ours is 423 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:34:34",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:34:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:35:12",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:35:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:35:13",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27loop\\do_pre.cpp(107): error C2143: syntax error: missing ';' before '}'"
+ },
+ {
+  "time": "2026-12-23 16:35:49",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:35:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1057,
+  "first_problem": "sub_0000000140F305A0: ours is 369 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:35:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1031,
+  "first_problem": "sub_0000000140F305A0: ours is 395 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:39",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1080,
+  "first_problem": "sub_0000000140F305A0: ours is 346 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:40",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1080,
+  "first_problem": "sub_0000000140F305A0: ours is 346 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:40",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1100,
+  "first_problem": "sub_0000000140F305A0: ours is 326 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:41",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1080,
+  "first_problem": "sub_0000000140F305A0: ours is 346 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:42",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1100,
+  "first_problem": "sub_0000000140F305A0: ours is 326 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:55",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:36:56",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:37:48",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:37:48",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:37:49",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:37:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1019,
+  "first_problem": "sub_0000000140F305A0: ours is 407 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:38:43",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:38:43",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:38:44",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:39:30",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27e\\E1.cpp(86): error C2227: left of '->x' must point to class/struct/union/generic type"
+ },
+ {
+  "time": "2026-12-23 16:39:30",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27e\\E2.cpp(89): error C2227: left of '->x' must point to class/struct/union/generic type"
+ },
+ {
+  "time": "2026-12-23 16:39:30",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27e\\E3.cpp(86): error C2227: left of '->x' must point to class/struct/union/generic type"
+ },
+ {
+  "time": "2026-12-23 16:39:44",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:39:45",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:40:26",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:40:27",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1016,
+  "first_problem": "sub_0000000140F305A0: ours is 410 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:40:28",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:40:29",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 432 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:40:29",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1031,
+  "first_problem": "sub_0000000140F305A0: ours is 395 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:06",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:41:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_0000000140F305A0: ours is 419 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:08",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_0000000140F305A0: ours is 419 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1039,
+  "first_problem": "sub_0000000140F305A0: ours is 387 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "sub_0000000140F305A0: ours is 422 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1003,
+  "first_problem": "sub_0000000140F305A0: ours is 423 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:41:19",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:14",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:15",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:16",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:17",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27sf\\finite_mask_first.cpp(79): error C2065: 'x1': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:42:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:48",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:49",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:42:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:14",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:15",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:15",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:16",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:42",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:42",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:43:43",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0xc4: g_0000000142068548 is marked 0x142068548 but the original uses 0x198a215a9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); look there first"
+ },
+ {
+  "time": "2026-12-23 16:43:43",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27v2\\x_volatile.cpp(77): error C2664: '__m128 _mm_load_ss(const float *)': cannot convert argument 1 from 'volatile const float *' to 'const float *'"
+ },
+ {
+  "time": "2026-12-23 16:44:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1010,
+  "first_problem": "sub_0000000140F305A0: ours is 416 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:06",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1010,
+  "first_problem": "sub_0000000140F305A0: ours is 416 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1010,
+  "first_problem": "sub_0000000140F305A0: ours is 416 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1010,
+  "first_problem": "sub_0000000140F305A0: ours is 416 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:43",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:44:44",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1031,
+  "first_problem": "sub_0000000140F305A0: ours is 395 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:45",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:44:45",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:44:46",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1029,
+  "first_problem": "sub_0000000140F305A0: ours is 455 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:47",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1031,
+  "first_problem": "sub_0000000140F305A0: ours is 395 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:44:47",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:45:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 12,
+  "first_problem": "sub_0000000140F305A0: 12 byte(s) differ, first at +0xc3: ours 0b 41 0f af 4f 0c 41 0f / original 13 41 0f af 57 0c 41 0f"
+ },
+ {
+  "time": "2026-12-23 16:45:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 12,
+  "first_problem": "sub_0000000140F305A0: 12 byte(s) differ, first at +0xc3: ours 0b 41 0f af 4f 0c 41 0f / original 13 41 0f af 57 0c 41 0f"
+ },
+ {
+  "time": "2026-12-23 16:45:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:45:19",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:45:36",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:45:37",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:45:38",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 19,
+  "first_problem": "sub_0000000140F305A0: 19 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 d0 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:46:26",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:46:27",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:46:44",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1001,
+  "first_problem": "sub_0000000140F305A0: ours is 427 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:46:45",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1001,
+  "first_problem": "sub_0000000140F305A0: ours is 427 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:46:46",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1001,
+  "first_problem": "sub_0000000140F305A0: ours is 427 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:47:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1007,
+  "first_problem": "sub_0000000140F305A0: ours is 419 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:47:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:47:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:47:55",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:49:33",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:49:34",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:49:35",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:49:36",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:50:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 19,
+  "first_problem": "sub_0000000140F305A0: 19 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 d0 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:50:08",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:50:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 19,
+  "first_problem": "sub_0000000140F305A0: 19 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 d0 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:50:31",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27v7\\arr_x.cpp(80): error C2664: 'int _mm_cvtt_ss2si(__m128)': cannot convert argument 1 from '__m128 [1]' to '__m128'"
+ },
+ {
+  "time": "2026-12-23 16:50:31",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27v7\\arr_x_tfirst_before.cpp(80): error C2664: 'int _mm_cvtt_ss2si(__m128)': cannot convert argument 1 from '__m128 [1]' to '__m128'"
+ },
+ {
+  "time": "2026-12-23 16:50:33",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1010,
+  "first_problem": "sub_0000000140F305A0: ours is 416 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:50:34",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:51:36",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:51:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0xd2: g_0000000142068548 has no address marker; the original uses 0x142068548. Declare it with a trailing \"// 0x0000000142068548\""
+ },
+ {
+  "time": "2026-12-23 16:51:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0xc4: g_0000000142068548 has no address marker, and the original's field here gives 0x198a215a9. That is outside the image: not a real target, but other bytes read at our offset. It usually means an earlier difference in block order (or a changed instruction before this one); lo"
+ },
+ {
+  "time": "2026-12-23 16:51:52",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_0000000140F305A0+0xd2: g_0000000142068548 has no address marker; the original uses 0x142068548. Declare it with a trailing \"// 0x0000000142068548\""
+ },
+ {
+  "time": "2026-12-23 16:52:20",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:21",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:22",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:23",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:55",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:56",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:52:57",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:58",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:52:59",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:00",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:01",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:02",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:03",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:04",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:06",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:11",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:12",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:14",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:15",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:16",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 18,
+  "first_problem": "sub_0000000140F305A0: 18 byte(s) differ, first at +0xd1: ours 05 00 00 00 00 0f 28 c8 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:53:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "sub_0000000140F305A0: ours is 420 bytes, the original is 426"
+ },
+ {
+  "time": "2026-12-23 16:53:18",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_0_0_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:19",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_0_0_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:19",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_0_1_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:19",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_0_1_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:19",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_1_0_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:20",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_1_0_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:20",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_1_1_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:20",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\txc_1_1_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:20",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_0_0_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:21",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_0_0_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:21",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_0_1_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:21",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_0_1_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:21",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_1_0_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:22",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_1_0_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:22",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_1_1_nested.cpp(78): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:53:22",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\AppData\\Local\\Temp\\r27search\\xtc_1_1_sep.cpp(79): error C2065: 'x': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 16:54:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:54:11",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ },
+ {
+  "time": "2026-12-23 16:54:12",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 5,
+  "first_problem": "sub_0000000140F305A0: 5 byte(s) differ, first at +0xd1: ours 15 00 00 00 00 49 03 17 / original 0d d2 7e 13 01 49 03 17"
+ }
+]

@@ -1,0 +1,100 @@
+[
+ {
+  "time": "2026-12-23 17:10:09",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:10:13",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140801830\\candidate.cpp(103): error C2039: 'AddListener': is not a member of 'Dispatcher_140801830'"
+ },
+ {
+  "time": "2026-12-23 17:10:18",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1012,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 358 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:11:19",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140801830\\candidate.cpp(3): error C2653: 'Dispatcher_140801830': is not a class or namespace name"
+ },
+ {
+  "time": "2026-12-23 17:11:32",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1014,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 360 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:13:33",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 359 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:14:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 364 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:14:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 364 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:15:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 364 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:16:34",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1012,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 358 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:16:35",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1013,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 359 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:16:36",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1014,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 360 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:16:37",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 364 bytes, the original is 346"
+ },
+ {
+  "time": "2026-12-23 17:16:38",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1014,
+  "first_problem": "Dispatcher_140801830::AddListener: ours is 360 bytes, the original is 346"
+ }
+]

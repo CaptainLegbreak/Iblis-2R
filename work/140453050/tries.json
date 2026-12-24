@@ -33,5 +33,404 @@
   "status": "DIFF",
   "distance": 1018,
   "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:55:16",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:55:34",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:57:17",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:57:30",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:58:51",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:58:52",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1009,
+  "first_problem": "sub_0000000140453050: ours is 718 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:58:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:58:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 16:58:55",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1009,
+  "first_problem": "sub_0000000140453050: ours is 718 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:00:46",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v5.cpp(182): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:00:46",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v5b.cpp(194): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:00:47",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:00:47",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v6b.cpp(194): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:00:48",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v7.cpp(194): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:00:48",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v8.cpp(194): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:01:04",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140453050\\v5.cpp(182): error C2065: 'pControl': undeclared identifier"
+ },
+ {
+  "time": "2026-12-23 17:01:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:05",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:06",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:07",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:08",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:09",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:52",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:53",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:54",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:55",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:56",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:57",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:58",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:01:59",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:02:20",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:02:21",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:02:22",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:25",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:26",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:27",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:28",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:28",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:29",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:30",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:04:31",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:05:27",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:05:27",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:05:27",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:05:27",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:05:39",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\yvals.h(12): fatal error C1083: Cannot open include file: 'crtdbg.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:05:40",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1021,
+  "first_problem": "sub_0000000140453050: ours is 730 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:05:59",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:00",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:01",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1014,
+  "first_problem": "sub_0000000140453050: ours is 723 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:46",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:47",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1009,
+  "first_problem": "sub_0000000140453050: ours is 718 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:48",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:48",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
+ },
+ {
+  "time": "2026-12-23 17:06:49",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "sub_0000000140453050: ours is 727 bytes, the original is 709"
  }
 ]

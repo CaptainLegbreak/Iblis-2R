@@ -5,3 +5,21 @@ Run 1 table 0x14164C9F8 (D2Game), slot 157. Slot i maps to SKILLS_SrvDo{i+1:03d}
 Facts from matched 140451500: D2Game +0x106 version; D2Unit +0x38 path with +0x70 target, +0x124 flagEx, +0x12C owner GUID, +0x100 skill list; g_aDataTables +0x1160 missile count; D2SkillsTxt from 14006CD90 with state at +0xa0; D2MonsterData/AiControl owner helpers from 140339C50/DC0; allocator g_141D0B100 Free slot +0x20.
 
 Result: 5 match attempts, best DIFF; target 709 bytes, 191 instructions. Best raw candidate 715/709 bytes (694/709 after 3 LTCG dropped-argument removals) and 188/191 instructions in attempt 1; attempt 5 source is 727 raw bytes / 706 stripped, 191 instructions. Remaining gaps: target has a redundant second pMonsterData null test and a mov rbx,rdi before LeaveOwner, plus different register choice for the pControl pointer.
+
+## Round 27 slot selection
+
+- Ranked list: slot rank 5 (unique-target selection), table 0x000000014164C9F8 section .rdata family D2Game.
+- Slot index 157 VA 0x0X0000000140453050 size 709.
+- Nearest matched slot 156 VA 0X0000000140451500 size 723 gap 1.9746%.
+- Before building, read matched slots in the same table (vtable_nbr2.json / vtable_nbr.json) for the name and argument style, and read the nearest matched neighbour candidate for code style.
+- If EQUAL, run the source audit before submission: same register set on entry, same byte/mask setup, same default values as the original.
+
+
+## Round 27 result
+
+- Re-read matched slots 150-165 in table 0x14164C9F8: slot 156 is matched 140451500 (`SKILLS_SrvDo157` style), slot 155 1404543D0, slot 153 140451BA0, slot 161 140456AB0; table slot i maps to SKILLS_SrvDo{i+1:03d}, so guessed name remains `SKILLS_SrvDo158` with signature `int(D2GameStrc*, D2UnitStrc*, int nSkillId, int nSkillLevel)`.
+- Copied nearest matched neighbour queue/matched/140451500/candidate.cpp style (D2Game version, D2Unit +0x38 path, +0x124 flagEx, owner/control helpers, tables +0x2d0 states).
+- Found the source audit issue in the old candidate: target reads `pUnit->dwOwnerGUID` at +0x12c (`mov eax,[rbp+0x12c]`) for sub_1404527B0, not `pTarget->dwOwnerGUID`; fixed in test1/candidate.
+- Remaining target shape: target pControl uses rdx (ours rax/rcx), target has a redundant `test rax,rax; je` after the flags-&2 branch (ours folds it), target saves `mov rbx,rdi` and uses rbx in LeaveOwner (ours uses rdi), and target has no loop-alignment nop. Tried if/else, helper, union, switch, bit-cast, local pointer and `_ReadWriteBarrier` forms; compiler normalizes back to the same 727/706-byte shape.
+- Five new real attempts (plus scratch experiments): best new raw 718/709 bytes, 697/709 after 3 LTCG dropped-argument setup removals, 189/191 instructions (v2, DIFF); final candidate is test1 at 727/709 raw, 706/709 stripped, 192/191 instructions (DIFF). Prior Round 26 best 715/709, 188/191 still stands.
+- No EQUAL, so no source audit and no submission.

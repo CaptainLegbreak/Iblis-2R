@@ -1,0 +1,51 @@
+[
+ {
+  "time": "2026-12-23 16:03:50",
+  "scratch": false,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\1409EEBF0\\candidate.cpp(217): error C2039: 'root': is not a member of 'TT_FaceRec_'"
+ },
+ {
+  "time": "2026-12-23 16:04:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1034,
+  "first_problem": "sub_00000001409EEBF0: ours is 900 bytes, the original is 866"
+ },
+ {
+  "time": "2026-12-23 16:06:34",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1009,
+  "first_problem": "sub_00000001409EEBF0: ours is 875 bytes, the original is 866"
+ },
+ {
+  "time": "2026-12-23 16:07:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": null,
+  "first_problem": "sub_00000001409EEBF0+0x10f: sub_00000001409D96F0 has no address marker; the original uses 0x1409d96f0. Declare it with a trailing \"// 0x00000001409d96f0\""
+ },
+ {
+  "time": "2026-12-23 16:07:57",
+  "scratch": true,
+  "status": "INCONSISTENT",
+  "distance": 0,
+  "first_problem": "the bytes are equal, but the source disagrees with the verified tree (docs/CONSISTENCY.md):"
+ },
+ {
+  "time": "2026-12-23 16:09:02",
+  "scratch": true,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): FT_MulDiv, FT_Stream_Seek, FT_Stream_GetUShort, FT_Stream_ExitFrame"
+ },
+ {
+  "time": "2026-12-23 16:09:07",
+  "scratch": false,
+  "status": "EQUAL",
+  "distance": 0,
+  "first_problem": "bodies not compared (no marker and not used by the target): FT_MulDiv, FT_Stream_Seek, FT_Stream_GetUShort, FT_Stream_ExitFrame"
+ }
+]

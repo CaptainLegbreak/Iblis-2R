@@ -209,7 +209,7 @@ after_context:
     FreeMinionList(pTarget);
     LeaveOwner(pTarget);
 
-    if (sub_00000001404527B0(pGame, pUnit, pTarget, nSkillId, nSkillLevel, pTarget->dwOwnerGUID, 1))
+    if (sub_00000001404527B0(pGame, pUnit, pTarget, nSkillId, nSkillLevel, pUnit->dwOwnerGUID, 1))
     {
         pTarget->dwFlagEx |= 0x800;
         if (pTarget->dwUnitType == 1 && pTarget->pMonsterData)

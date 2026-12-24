@@ -1,0 +1,170 @@
+[
+ {
+  "time": "2026-12-23 17:23:06",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\Users\\Capta\\Downloads\\msvc1428\\VC\\Tools\\MSVC\\14.28.29910\\include\\xmmintrin.h(75): fatal error C1083: Cannot open include file: 'malloc.h': No such file or directory"
+ },
+ {
+  "time": "2026-12-23 17:23:14",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140A23630\\candidate.cpp(196): error C2039: 'pVtbl': is not a member of 'IUnknown_140A23630'"
+ },
+ {
+  "time": "2026-12-23 17:23:27",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:25:56",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140A23630\\candidate.cpp(113): error C3646: 'GetResourceAllocationInfo': unknown override specifier"
+ },
+ {
+  "time": "2026-12-23 17:26:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1046,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 598 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:27:08",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1046,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 598 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:28:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1048,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 596 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:28:56",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:29:10",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1018,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 662 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:29:50",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1039,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 605 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:30:31",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1048,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 596 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:31:35",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140A23630\\candidate.cpp(204): error C3861: 'sub_0000000140A369E0': identifier not found"
+ },
+ {
+  "time": "2026-12-23 17:32:19",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1046,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 598 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:33:23",
+  "scratch": true,
+  "status": "COMPILE_ERROR",
+  "distance": null,
+  "first_problem": "C:\\D2-Matching\\ROTW-95032\\Iblis-2R\\work\\140A23630\\candidate.cpp(258): error C2039: 'pVtbl': is not a member of 'ID3D12Device_140A23630'"
+ },
+ {
+  "time": "2026-12-23 17:33:36",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1046,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 598 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:33:49",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 650 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:34:46",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:35:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:35:13",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:35:18",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:35:48",
+  "scratch": true,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 650 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:36:01",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1006,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 650 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:36:01",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ },
+ {
+  "time": "2026-12-23 17:36:02",
+  "scratch": false,
+  "status": "DIFF",
+  "distance": 1004,
+  "first_problem": "Device_0000000140A23630::CreateBuffer: ours is 648 bytes, the original is 644"
+ }
+]

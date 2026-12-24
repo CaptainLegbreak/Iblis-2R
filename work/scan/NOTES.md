@@ -27,3 +27,17 @@ Run 2 0x1417AE5A0: 140F295A0, 140F28C20, 140F2A420 are SIMD float/coordinate rou
 # Round 26 size-checked run 1 and PsychicHammer retry
 
 Added size check under method line in vtable_nbr.md: nearest matched neighbour must be within 30% of target size. Run 1 passing open slots: 14045F370 SKILLS_SrvDo058_Revive DIFF 1088/1083, 273/273; 140453050 SKILLS_SrvDo158 DIFF 715/709, 188/191. Only 2 slots in run 1 passed the check. 140447790 SKILLS_SrvDo033_PsychicHammer retry: 2 attempts, best 1278/1283 bytes, 326/332 ins; seven missing instructions identified before edit (3 version-pointer leas, 2 skill-record spill/reload, nSkillLevel reload, MONSTERS_IsBoss movzx/and); attempt 1 change fixed the flag-test instruction. 1403B0DD0 release reason recorded in near_misses.md and not retried.
+
+## Round 27
+
+- Added vtable_nbr2 scan over the 546 runs with open slots: 1221 currently open slots, 50 qualified at <=30% nearest-matched size gap in 41 tables (43 unique functions).
+- Selected top 5 unique target slots by gap: 1409EEBF0 (rank 1), 140F305A0 (rank 2; ranks 3 and 4 repeat it), 140453050 (rank 5), 140801830 (rank 6; ranks 7 and 8 repeat it), 140A23630 (rank 9).
+
+## Round 27 results
+
+- Ranked list top 5 unique targets worked in order:
+  - 1409EEBF0 (rank 1): tt_face_load_strike_metrics, 866 B; EQUAL 866/866, 252/252; source audit matches entry registers, byte/mask setup and defaults; submitted (claim `0a28d0d549`, submit `cfeebd9a7e`).
+  - 140F305A0 (rank 2): sub_0000000140F305A0, 426 B; best DIFF 426/426, 108/108 (5-byte XMM register diff).
+  - 140453050 (rank 5): SKILLS_SrvDo158, 709 B; best DIFF 718/709, 189/191 (Round 26 best 715/709, 188/191 remains closer in bytes).
+  - 140801830 (rank 6): Dispatcher_140801830::AddListener, 346 B; best DIFF 358/346, 110/100.
+  - 140A23630 (rank 9): pm_dx12::Device::CreateBuffer, 644 B; best DIFF 648/644, 157/157.
