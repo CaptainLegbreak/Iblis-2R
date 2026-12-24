@@ -9,5 +9,16 @@
   "distance": 1014,
   "last_problem": "sub_0000000140B23450: ours is 393 bytes, the original is 407",
   "best": true
+ },
+ {
+  "chat": "2r-l34k",
+  "contributor": "claude",
+  "claimed": "2026-12-24 03:27:01Z",
+  "released": "2026-12-24 03:31:37Z",
+  "reason": "frame solved with ParamHold; 4 bytes left (rsi/rdi, rcx/rdx), see NOTES.md",
+  "compiles": 3,
+  "distance": 4,
+  "last_problem": "sub_0000000140B23450: 4 byte(s) differ, first at +0xed: ours f0 49 8d 8e 20 01 00 00 / original f8 49 8d 8e 20 01 00 00",
+  "best": true
  }
 ]

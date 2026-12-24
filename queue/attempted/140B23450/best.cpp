@@ -199,16 +199,27 @@ struct Folder_140B23450
 
 // Opens a file under the folder's root path and makes an archive object over it, or returns null. The open function's
 // body is in the unit because link-time code generation knew that it doesn't keep the handle's address.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
 // 0x0000000140B23450
 Archive_140B297D0* sub_0000000140B23450(Folder_140B23450* pFolder, const StringView_140B1A200* pName)
 {
+    ParamHold<const StringView_140B1A200*> t_pName(pName);
     PathText_140B23450 tPath(pFolder->tRoot);
-    ((String_140035890*)&tPath)->append(pName->pData, pName->nSize);
+    ((String_140035890*)&tPath)->append(t_pName.v->pData, t_pName.v->nSize);
     Handle_140B1A200 tFile;
     if (sub_0000000140B74FB0(static_cast<Worker_140B74E90*>(g_0000000141DEB0B8), &tFile.hFile, tPath.pData, 2) != 0)
         return nullptr;
     AcquireSRWLockExclusive(&pFolder->tLock);
     void* pMemory = sub_0000000140BC8000((sub_0000000140BC7BB0_Object*)pFolder->aPool);
     ReleaseSRWLockExclusive(&pFolder->tLock);
-    return new (pMemory) Archive_140B297D0(static_cast<Handle_140B1A200&&>(tFile), pName->Get(), pFolder);
+    return new (pMemory) Archive_140B297D0(static_cast<Handle_140B1A200&&>(tFile), t_pName.v->Get(), pFolder);
 }

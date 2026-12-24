@@ -50,6 +50,21 @@ inline int CompareText(const char* pLeft, unsigned long long nLeft, const char* 
     return (int)(nLeft - nRight);
 }
 
+template <class S> inline bool SetText(S* pText, const char* pData, unsigned long long nSize)
+{
+    if (CompareText(pText->pData, pText->nSize, pData, nSize) == 0)
+        return false;
+    sub_0000000140069E00(pText, pData, nSize);
+    return true;
+}
+template <class S> inline bool SetText(S* pText, const View_1404C50D0& t)
+{
+    if (CompareText(pText->pData, pText->nSize, t.pData, t.nSize) == 0)
+        return false;
+    sub_0000000140069E00(pText, t.pData, t.nSize);
+    return true;
+}
+
 template <class T>
 inline const T& Min_140682400(const T& a, const T& b)
 {
@@ -95,16 +110,29 @@ public:
 };
 
 // Sets the label's text when it changed, refreshes it, and caps the width to that of the new text.
+// Inferred: the parameter goes to its uses through a small class with a constructor. That leaves its argument slot free, and the
+// image saves a register there.
+template<class T>
+struct ParamHold
+{
+    T v;
+
+    ParamHold(T p) : v(p) {}
+};
+
+__forceinline void SetLabelText(Label_140682400* pLabel, const View_1404C50D0* P)
+{
+    if (CompareText(pLabel->tText.pData, pLabel->tText.nSize, P->pData, P->nSize) == 0)
+        return;
+    sub_0000000140069E00(&pLabel->tText, P->pData, P->nSize);
+    pLabel->Refresh();
+}
+
 // 0x0000000140682400
 void Label_140682400::sub_0000000140682400(const View_1404C50D0* pText)
 {
-    if ((unsigned int)tText.nSize == (unsigned int)pText->nSize)
-    {
-    }
-    if (CompareText(tText.pData, tText.nSize, pText->pData, pText->nSize) == 0)
-        return;
-    sub_0000000140069E00(&tText, pText->pData, pText->nSize);
-    Refresh();
+    ParamHold<const View_1404C50D0*> t_pText(pText);
+    SetLabelText(this, t_pText.v);
     String_140035890 tShown;
     String_140035890* pShown = GetText(&tShown);
     View_1404C50D0 tView = { pShown->pData, pShown->nSize };
