@@ -1,0 +1,8 @@
+[
+ {
+  "chat": "2r-l40k",
+  "contributor": "claude",
+  "time": "2026-12-24 08:54:04Z",
+  "reason": "dx11 object create with a 0x120-byte object built in place (many sub-ids), and two cleanup callees called with rcx left from an earlier call (dropped arguments)"
+ }
+]
