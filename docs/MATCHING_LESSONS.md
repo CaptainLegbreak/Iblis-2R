@@ -5009,3 +5009,21 @@ library whose source is known. Three that are easy to miss:
 - **A value read once before several calls** (a default instance) needs a local in the source: no compiler setting gives it, even for a static.
 - **A kept accessor names itself**: `mutable_x()` sets one has-bit of its message.
 - **Registers one off after a call to a kept helper**: call the unit's own copy of it directly, not through a class member that forwards to it.
+
+## Unit sounds (2r-c104, 2026-12-24)
+
+From UnitSnd.cpp: 0x1401425C0, 0x140142EC0, 0x140143FD0 and 0x140141670 (matched), 0x140141DA0 and 0x14010DCF0 (nearly).
+
+- **Two stores to a global and a member before a call, `mov ecx, imm` first** (0x1401425C0): a module's own variable is `static` in the
+  original. Declared `static` (with its marker) instead of `extern`, the compiler knows no pointer reaches it and schedules the
+  argument in front of both stores. The same moved `gnTimedHint...` stores in 0x140143FD0. Try it whenever only a global's store is one place off.
+- **A null test in the argument** (0x1401425C0): `GetLoopFlag(pSound ? GetIdByHandle(pSound) : 0)` puts the id in ecx, the same test inside
+  the inlined callee puts it in eax.
+- **`x && Valid(...) ? id : -1` in one expression** keeps the jump to the shared `movzx esi, di`; the test written in steps jumps past it.
+- **A call's result as an argument** (0x140143FD0): put it in a local first when the original moves it to its argument register last.
+- **A 12-byte float struct filled through a pointer, no /GS cookie** (0x14010DCF0's callers): give it an empty constructor.
+- **An `nMask` local or the expression written out** (0x140141DA0): `n & (n - 1)` and `v & (n - 1)` written out each time let the compiler
+  compute `v & (n - 1)` once, in front of the test, for several inlined copies; an `nMask` local keeps it inside each arm.
+- **MINIMUM as a macro** (0x140141DA0): the last comparison is finished before the next `if`; as an inline function it sinks past it.
+- **Pointer to one of two members** (0x140141670): `if (p) { if (bFlag) return &p->tA; return &p->tB; } return nullptr;` gives the two `add`s;
+  testing `!p` first gives a cmov.
