@@ -47,6 +47,9 @@ How it works:
   against them; all twelve tests of the passes they touch pass, 120 random recorded functions that use the dropped arguments or home slots keep their bytes, and the sources they free are equal or INCONSISTENT (names
   only). Those names can be put right now. cx7a-homeslot-r11 isn't needed: 0x1413102F0 is equal with lane24-both.
 - 2026-12-24 03:11, 2r-l32k, `argument`: 0x140205770:4 (its first stack argument). The callee stores r14 = 4 into that slot ([rsp+80h] after its prologue, 0x1402057A0) before any read, so the incoming value is never used; 0x14020BDD0 calls it without storing that argument and is equal apart from our `mov dword ptr [rsp+20h], ebx` (best source in queue/attempted/14020BDD0).
+- 2026-12-24 03:40, 2r-l40k (lane 40), `argument`: 0x140526F40 argument 3 (r9), for 0x1406D83A0 (586 bytes, a text drawer; not attempted yet).
+  Its four calls (0x14050C927, 0x140663B7F, 0x1406D82C3, 0x1406D8554) never set r9, and the recorded body (queue/matched/140526F40) names
+  the parameter n4 and never uses it. No jump to it was checked.
 
 ## Answered
 - Dec 24, 03:35, `argument`, all pass (2r-c104), in the table: 0x1403F1C10:3 and 0x1404156A0:3,4 (2r-l39k), 0x14031FCB0:0 (2r-l35k). Pass 0 or nullptr with a line that the value isn't known; for 0x1404156A0 pass what
