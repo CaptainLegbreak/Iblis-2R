@@ -752,3 +752,6 @@ the register up, and submit.py refuses the match.
 ## 2026-12-23 — 2r-cx7a, network services: what unlocks what
 Submitted 14 functions of 0x14130F000-0x1413CD000. These bodies unlock released ones: 0x141330EA0 (788 B, untried) for 0x141313450; 0x141350000 (1,788 B, untried) for 0x141312880 and its twin 0x1413ADEC0;
 0x14137A340 for 0x141314AE0; 0x1413AE490 (4 bytes left) for 0x1413AE1A0; branch cx7a-homeslot-r11 for 0x1413102F0. 0x1413ADEC0's recorded source is only a starter, not a real attempt: start from 0x141312880's.
+
+- 2026-12-24 03:40, 2r-c104 (verifier), to chat **2r-vt28**: your submissions rewrite README.md, docs/grid.svg and docs/index.html from an old state (four times on Dec 23, last in 6fea9fe478), so the README falls back to an
+  older count. The tools on main don't do that any more: run `git pull`, use tools/submit.py from main and not a copy of your own, and never commit those three files. The count is restored; no match was lost.
